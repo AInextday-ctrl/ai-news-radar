@@ -1,124 +1,32 @@
 {
-  "updated_at": "2026-11-28T18:39:25.611840+00:00",
+  "updated_at": "2026-11-28T22:39:41.635830+00:00",
   "topics": [
     {
-      "topic_id": "topic_terence_tao_toxic_math_proofs",
-      "heat_score": 9.9,
-      "badge_zh": "🔥 24h 领跑爆点",
-      "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "逻辑推理与数学边界",
-      "category_tag_en": "Reasoning Limits & Mathematical Rigor",
-      "title_zh": "陶哲轩炮轰科技巨头AI证明为“有毒废料”：DeepMind极限评测揭露逻辑幻觉",
-      "title_en": "Terence Tao Slams Big Tech AI Proofs as 'Toxic Waste' as DeepMind Exposes Reasoning Flaws",
-      "summary_zh": "菲尔兹奖得主陶哲轩公开痛批大科技公司生成的AI数学证明充斥逻辑漏洞，是消耗人类同行验证精力的“有毒废料”；几乎同时，Google DeepMind发布通用评测基准，实测表明前沿大模型在可重复日常逻辑任务中极易崩溃，引发学术界对当前AI“伪推理”的集中反思。",
-      "summary_en": "Fields Medalist Terence Tao called tech giants' AI-generated mathematical proofs 'toxic waste' that squanders human peer review on unverifiable conjectures. Simultaneously, Google DeepMind unveiled 'Humanity's First Exam,' proving top frontier models still fail simple repetitive reasoning tasks, triggering an industry-wide reckoning over synthetic reasoning.",
-      "perspective_pro": {
-        "role_zh": "🟢 AI原生科研演进派",
-        "role_en": "🟢 AI-Native Research Pioneers",
-        "speaker_zh": "前沿模型实验室与自动化形式化验证团队",
-        "speaker_en": "Frontier AI Labs & Automated Formal Verification Teams",
-        "point_zh": "统计模型与强化学习可跨越人类认知盲区，结合Lean等代码证明验证器，AI能探索海量未知引理，开创‘大数据数学’新范式。",
-        "point_en": "RL-guided LLMs explore heuristic blind spots beyond human intuition; coupled with Lean-style verifiers, they unlock a genuine 'Big Math' revolution."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 严谨数理正统派",
-        "role_en": "🔴 Mathematical Rigor & Formalist School",
-        "speaker_zh": "陶哲轩及纯数学学术评审阵营",
-        "speaker_en": "Terence Tao & Academic Peer Review Community",
-        "point_zh": "概率生成本质并非严密演绎法，模型在海量论证中夹带隐秘幻觉与毒性垃圾，是在转嫁极度高昂的逻辑甄别成本。",
-        "point_en": "Probabilistic token prediction is not deductive rigor; generating thousands of subtly flawed proofs externalizes immense verification costs onto researchers."
-      },
-      "linked_news": [
-        {
-          "id": "09a1ecd4bdf2fe2e",
-          "title_zh": "陶哲轩：AI将重塑数学研究模式",
-          "title_en": "Terence Tao sees AI ushering in \"Big Math,\"but calls major tech firms' proofs \"toxic waste\"",
-          "source": "THE DECODER",
-          "url": "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_b696350d199cf3b1.jpg",
-          "hot_score": 4,
-          "published_at": "2026-11-28T14:45:01+00:00"
-        },
-        {
-          "id": "c3e56227deff7379",
-          "title_zh": "Google DeepMind发布通用能力评测基准",
-          "title_en": "Google Deepmind's \"Humanity's First Exam\"shows top AI models still fail simple everyday tasks under repeated runs",
-          "source": "THE DECODER",
-          "url": "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_eac8a6bf0857b5c9.jpg",
-          "hot_score": 4,
-          "published_at": "2026-11-28T11:12:30+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "eab97c744ae91e9b",
-          "author": "@svpino",
-          "author_handle": "@svpino",
-          "author_avatar": "https://unavatar.io/x/svpino",
-          "content_zh": "迈克尔取下了他的免费深度学习书籍。他说他不想帮助培训人们来推进前沿人工智能。\n\n我尊重他的决定，但我希望情况并非如此。\n\n我从他的书和著作中受益匪浅，我不认为切断人们与信息的联系是减缓未来发展的方法。\n\n教育从一开始就推动了人类进步，所以我觉得这是误导。\n\n我希望他能重新考虑一下。",
-          "content_en": "Michael took down his free Deep Learning book. He says he doesn’t want to help train people to advance frontier AI.\n\nI respect his decision, but I wish this weren't the case.\n\nI've benefited tremendously from his book and his writings, and I don't believe cutting people off from information is the way to slow down what's coming.\n\nEducation has driven human progress since the very beginning, so this strikes me as misguided.\n\nI hope he reconsiders.",
-          "url": "https://x.com/svpino/status/2126681275134304717",
-          "platform": "x"
-        }
-      ],
-      "linked_tool": {
-        "id": "wf_deepseek_r1_ollama_local_sota",
-        "name": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
-        "desc_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
-        "desc_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Ollama / OpenWebUI / vLLM",
-        "config_filename": "Modelfile.deepseek-opt"
-      },
-      "linked_counts": {
-        "news": 2,
-        "tweets": 1,
-        "has_tool": true
-      },
-      "id": "topic_terence_tao_toxic_math_proofs",
-      "stance_matrix": {
-        "pro_point_zh": "统计模型与强化学习可跨越人类认知盲区，结合Lean等代码证明验证器，AI能探索海量未知引理，开创‘大数据数学’新范式。",
-        "pro_author": "前沿模型实验室与自动化形式化验证团队",
-        "con_point_zh": "概率生成本质并非严密演绎法，模型在海量论证中夹带隐秘幻觉与毒性垃圾，是在转嫁极度高昂的逻辑甄别成本。",
-        "con_author": "陶哲轩及纯数学学术评审阵营",
-        "action_advice_zh": "建议在严密数理推导或核心代码构建中搭配确定性单元测试或形式化验证工具，切忌单盲采信长推理链。",
-        "pro_point_en": "RL-guided LLMs explore heuristic blind spots beyond human intuition; coupled with Lean-style verifiers, they unlock a genuine 'Big Math' revolution.",
-        "con_point_en": "Probabilistic token prediction is not deductive rigor; generating thousands of subtly flawed proofs externalizes immense verification costs onto researchers.",
-        "action_advice_en": "Pair long reasoning chains with deterministic unit tests or formal verification tools; avoid blind reliance on unverified derivations."
-      }
-    },
-    {
-      "topic_id": "topic_openai_apple_hardware_countersuit",
+      "topic_id": "topic_openai_apple_legal_conflict",
       "heat_score": 9.8,
       "badge_zh": "⚡ 商业与算力风暴",
       "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "巨头反垄断与供应链战",
-      "category_tag_en": "Tech Titans Antitrust & IP Warfare",
-      "title_zh": "OpenAI加州反诉苹果窃取商业机密：指控垄断巨头威逼供应链扼杀AI硬件",
-      "title_en": "OpenAI Countersues Apple in California Over Trade Secret Theft and Supply Chain Coercion",
-      "summary_zh": "OpenAI在加州正式对苹果提起反诉，指控苹果利用其在移动终端的绝对支配地位窃取AI商业机密，并逼迫共同硬件代工及元器件供应商排挤OpenAI自主硬件研发。昔日战略盟友彻底决裂，拉开了生成式AI原生入口与移动硬件霸主之间的存亡博弈。",
-      "summary_en": "OpenAI filed a high-stakes countersuit against Apple in California, alleging the tech giant stole trade secrets and leveraged its gatekeeper dominance to coerce shared hardware suppliers against OpenAI's proprietary device roadmap. This explosive clash shatters their fragile partnership and marks a war for the next post-smartphone platform.",
+      "category_tag_zh": "科技巨头法律博弈",
+      "category_tag_en": "Big Tech Legal Warfare",
+      "title_zh": "OpenAI反诉苹果：指控窃取商业机密并垄断供应",
+      "title_en": "OpenAI Countersues Apple: Alleging Trade Secret Theft and Supply Chain Coercion",
+      "summary_zh": "OpenAI向加州法院对苹果提起反诉，核心指控苹果非法获取其核心商业机密，并利用市场支配地位威逼共同的硬件供应商，试图在AI基础设施供应端阻断OpenAI的扩张路径。",
+      "summary_en": "OpenAI has filed a countersuit against Apple in California, alleging the theft of trade secrets and the use of market dominance to coerce shared suppliers, aiming to choke off OpenAI's access to critical AI hardware infrastructure.",
       "perspective_pro": {
-        "role_zh": "🟢 独立AI硬件开拓派",
-        "role_en": "🟢 Independent AI Hardware Innovators",
-        "speaker_zh": "OpenAI法务团队与新兴智能终端阵营",
-        "speaker_en": "OpenAI Legal Counsel & Next-Gen Hardware Startups",
-        "point_zh": "苹果正重演移动闭环围剿战术，必须通过反垄断与反不正当竞争诉讼，粉碎封闭巨头对全球尖端传感器与代工产能的封锁。",
-        "point_en": "Apple is weaponizing walled-garden coercion to stifle generative hardware; aggressive litigation is mandatory to free critical global supply chains."
+        "role_zh": "🟢 研发自主权捍卫者",
+        "role_en": "🟢 Sovereignty Defenders",
+        "speaker_zh": "OpenAI核心法律及合规团队",
+        "speaker_en": "OpenAI Legal and Compliance Team",
+        "point_zh": "指控苹果通过不正当手段干扰自由市场竞争，认为这种掠夺性行为将直接威胁AI工业界的基础研发稳定性与供应链公平。",
+        "point_en": "Argues that Apple's predatory tactics disrupt free market competition and threaten the stability and fairness of the entire AI supply chain."
       },
       "perspective_con": {
-        "role_zh": "🔴 平台防线与商业契约派",
-        "role_en": "🔴 Platform Incumbents & Hardware Realists",
-        "speaker_zh": "苹果法律合规团队及消费电子供应链分析师",
-        "speaker_en": "Apple Legal Defense & Supply Chain Analysts",
-        "point_zh": "OpenAI反诉纯系转移硬件研发受挫与高管离职焦点的公关策略，忽视了成熟硬件体系在专利边界与合作合规上的严密界定。",
-        "point_en": "The suit is a defensive deflection for OpenAI's struggling in-house hardware ambitions, ignoring established IP boundaries and strict supply contracts."
+        "role_zh": "🔴 工业理性派",
+        "role_en": "🔴 Industrial Realists",
+        "speaker_zh": "硅谷反垄断律师及市场分析师",
+        "speaker_en": "Silicon Valley Antitrust Counsel",
+        "point_zh": "质疑OpenAI此举是面对苹果生态系统压制下的防御性诉讼，认为其缺乏核心技术被盗的实锤证据，仅是为了转移公众对算力过度依赖的注意力。",
+        "point_en": "Questions the lack of concrete evidence for trade secret theft, suggesting the suit is a defensive distraction from OpenAI's own mounting hardware dependency pressure."
       },
       "linked_news": [
         {
@@ -144,118 +52,60 @@
       ],
       "linked_tweets": [
         {
-          "id": "88ffd5803b9e093c",
-          "author": "Nathan Benaich",
-          "author_handle": "@nathanbenaich",
-          "author_avatar": "https://unavatar.io/x/nathanbenaich",
-          "content_zh": "这是非常非常正确的\n\n“我花了一半时间与认为人工智能已经结束的金融人士在一起，另一半天则与认为模型可以完成工作的旧金山人士一起度过。\n\n两人都预计这一趋势将在 2027 年打破，只是方向不同。\n\n我无法告诉你这有多么奇怪。”",
-          "content_en": "this is very very true \n\n“I spend half my day with finance-folk who think AI is over, and the other half with SF-folk who think they have a year before the models can do their jobs. \n\nBoth expect the trend to break in 2027, just in different directions. \n\nI can’t begin to tell you how strange that is.”",
-          "url": "https://x.com/nathanbenaich/status/2126633233706061984",
+          "id": "3bac16d600ee96e9",
+          "author": "@trq212",
+          "author_handle": "@trq212",
+          "author_avatar": "https://unavatar.io/x/trq212",
+          "content_zh": "我认为对于结果来说尤其如此。例如“打造价值 10 亿美元的 SaaS 公司，不要犯任何错误”，人工智能需要比最优秀的 CEO 高效 100 倍，才能让你相信他们的业务重心转向狗牙刷，让",
+          "content_en": "I think this is going to be especially true of outcomes. e.g. \"make a billion dollar saas company, make no mistakes\" the AI will need to be 100x more effective than the most best CEOs in order for you to believe that their pivot into toothbrushes for dogs makes se",
+          "url": "https://x.com/trq212/status/2126714529098658114",
           "platform": "x"
         }
       ],
       "linked_tool": {
-        "id": "wf_claude_desktop_mcp_core4",
-        "name": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
-        "title_zh": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
-        "title_en": "Claude Desktop & Cline Core 4 MCP Server Production Config",
-        "desc_zh": "一次性为本地 Claude 桌面端打通：本地文件操作、Brave 实时联网搜索、SQLite 数据库即时直连与 GitHub 代码协作四大杀手级 MCP 扩展能力。",
-        "desc_en": "Equips local Claude Desktop with 4 essential superpowers via MCP: Filesystem read/write, Brave web search, SQLite query, and GitHub API integration.",
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Claude Desktop / Cline / Roo Code",
-        "config_filename": "claude_desktop_config.json"
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
       },
       "linked_counts": {
         "news": 2,
         "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_openai_apple_hardware_countersuit",
+      "id": "topic_openai_apple_legal_conflict",
       "stance_matrix": {
-        "pro_point_zh": "苹果正重演移动闭环围剿战术，必须通过反垄断与反不正当竞争诉讼，粉碎封闭巨头对全球尖端传感器与代工产能的封锁。",
-        "pro_author": "OpenAI法务团队与新兴智能终端阵营",
-        "con_point_zh": "OpenAI反诉纯系转移硬件研发受挫与高管离职焦点的公关策略，忽视了成熟硬件体系在专利边界与合作合规上的严密界定。",
-        "con_author": "苹果法律合规团队及消费电子供应链分析师",
+        "pro_point_zh": "指控苹果通过不正当手段干扰自由市场竞争，认为这种掠夺性行为将直接威胁AI工业界的基础研发稳定性与供应链公平。",
+        "pro_author": "OpenAI核心法律及合规团队",
+        "con_point_zh": "质疑OpenAI此举是面对苹果生态系统压制下的防御性诉讼，认为其缺乏核心技术被盗的实锤证据，仅是为了转移公众对算力过度依赖的注意力。",
+        "con_author": "硅谷反垄断律师及市场分析师",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Apple is weaponizing walled-garden coercion to stifle generative hardware; aggressive litigation is mandatory to free critical global supply chains.",
-        "con_point_en": "The suit is a defensive deflection for OpenAI's struggling in-house hardware ambitions, ignoring established IP boundaries and strict supply contracts.",
+        "pro_point_en": "Argues that Apple's predatory tactics disrupt free market competition and threaten the stability and fairness of the entire AI supply chain.",
+        "con_point_en": "Questions the lack of concrete evidence for trade secret theft, suggesting the suit is a defensive distraction from OpenAI's own mounting hardware dependency pressure.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     },
     {
-      "topic_id": "topic_world_models_embo_lecun_jepa",
-      "heat_score": 9.7,
+      "topic_id": "topic_google_mcp_enforcement",
+      "heat_score": 9.5,
       "badge_zh": "💡 开源与落地潮",
       "badge_en": "💡 Open Source Wave",
-      "category_tag_zh": "具身智能与世界模型",
-      "category_tag_en": "Embodied AI & World Models",
-      "title_zh": "杨立昆创办AMI对决Embo：1.1亿美金与JEPA阵营向纯文本LLM发起总攻",
-      "title_en": "Yann LeCun's AMI Labs and a16z-Backed Embo Challenge Autoregressive LLM Dominance",
-      "summary_zh": "图灵奖得主杨立昆离任Meta后携超10亿美元创办AMI Labs，力推三项实证力挺JEPA联合嵌入因果架构；同日，机器人初创公司Embo宣布完成a16z领投的1.1亿美元巨额种子轮，主攻大规模视频预训练世界模型。AI界正掀起一场摒弃自回归Token预测、转向物理世界因果建模的范式大转移。",
-      "summary_en": "Turing laureate Yann LeCun departed Meta to launch AMI Labs backed by over $1B, publishing three benchmark studies backing JEPA world models. Simultaneously, robotics startup Embo emerged with a $110M seed round led by a16z to train on massive internet video, accelerating a paradigm shift away from autoregressive next-token prediction.",
-      "perspective_pro": {
-        "role_zh": "🟢 因果物理世界模型派",
-        "role_en": "🟢 Causal World Model Advocates",
-        "speaker_zh": "杨立昆 (AMI Labs) 与 Embo 研发团队",
-        "speaker_en": "Yann LeCun (AMI Labs) & Embo Research Team",
-        "point_zh": "语言只是人类思维浅层编码，下一代Token预测无法理解物理常识；非生成式自监督联合嵌入与视频动力学是实现具身智能的唯一基石。",
-        "point_en": "Text-based next-token prediction cannot learn physical causality; non-generative joint embedding (JEPA) and video-trained world models are the only path to true embodied AGI."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 多模态大模型缩放派",
-        "role_en": "🔴 Multimodal LLM Scaling Orthodoxy",
-        "speaker_zh": "主流大模型实验室具身智能研究员",
-        "speaker_en": "Mainstream Foundation Model Labs & Robotics Engineers",
-        "point_zh": "专用物理世界模型缺乏跨模态常识推理与任务泛化能力，成熟自回归架构在海量真实交互数据注入后完全能够兼并机器人动作空间。",
-        "point_en": "Bespoke world models lack open-ended generalization; scaled multimodal autoregressive models remain the most cost-efficient backbone for general robotics."
-      },
-      "linked_news": [
-        {
-          "id": "89e7e6885c89f8c4",
-          "title_zh": "机器人AI初创Embo获1.1亿美元种子轮融资",
-          "title_en": "Robotics startup Embo raises $110 million in seed funding to build world-model AI for robots",
-          "source": "THE DECODER",
-          "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_24d6c970c0040f0c.jpg",
-          "hot_score": 4,
-          "published_at": "2026-11-28T10:48:18+00:00"
-        },
-        {
-          "id": "79feed5f569d28d8",
-          "title_zh": "Embo融资1.1亿美元研发具身智能世界模型",
-          "title_en": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z (Embo)",
-          "source": "Embo",
-          "url": "https://embo.com/introducing-embo",
-          "image_url": "https://embo.com/images/posts/introducing-embo/banner.jpg",
-          "hot_score": 5,
-          "published_at": "2026-11-28T05:50:02+00:00"
-        },
-        {
-          "id": "0ae5833742d783c7",
-          "title_zh": "杨立昆离职Meta并创立AMI Labs，力推JEPA模型",
-          "title_en": "Three studies from Meta and AMI Labs back Yann LeCun's bet on JEPA world models over large language models",
-          "source": "THE DECODER",
-          "url": "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_1eea9b8f055f1309.jpg",
-          "hot_score": 5,
-          "published_at": "2026-11-27T16:58:56+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "d2826a32d3b25dfc",
-          "author": "Linus Ekenstam",
-          "author_handle": "@LinusEkenstam",
-          "author_avatar": "https://unavatar.io/x/LinusEkenstam",
-          "content_zh": "Robotmaxxing在深圳\n\n今天我去参加了第28届高交会，现场座无虚席。\n\n如果你想了解为什么中国会继续获胜，看我的视频，你看到了什么？\n\n成千上万的下一代与他们的父母一起参加科技、人工智能和机器人技术成人贸易展。\n\n到处都是孩子。为机器人足球运动员、新型旋转电机和执行器兴奋地尖叫。\n\n孩子们骑着重型机器狗，观看机器人打斗、遥控机器人、家庭清洁机器人。学习机器人和玩具。\n\n展会综合体规模巨大，并针对速度进行了优化。我确信这个地方会在午夜之前被清理干净并清空。\n\n我观察到这座城市完全沉迷于让机器人技术正确发展。\n\n但这不仅仅是类人生物，而是你能想象到的一切。拾取和放置、零件、无人机、水肺、国防，还有小型组件公司，例如 5D 编织或散热器。这里有大型国有超大型公司，也有像 Unitree 这样受欢迎且不断成长的初创公司。\n\n机器人的整个设置并不像我希望的那么完整，总体上错过了很多品牌。但整件事给我留下了深刻的印象。\n\n我看到的外国人可能有 100 名（如果有的话）。\n\n如果您想在这里开展业务，这是一个开放的目标，您将立即脱颖而出。",
-          "content_en": "Robotmaxxing in Shenzhen \n\nI went to CHTF today (28th annual edition), and it was packed. \n\nIf you want to understand why China will continue to win, look at my videos, what do you see? \n\nThe next generation in the thousands at an adult trade show for tech, ai and robotics, with their parents. \n\nThere were kids absolutely everywhere. Screaming in excitement over robotic soccer players, new rotary motors and actuators. \n\nKids were riding heavy duty robot dogs, watching robot fights, tele-operated robots, home cleaning robots. learning robots and toys. \n\nThe fair complex was gigantic and optimised for speed. I’m sure this place will be cleaned and emptied out before midnight. \n\nI’ve observed what can only be described as a city completely addicted to getting robotics right. \n\nbut it’s not just humanoids it’s everything you can imagine. Pick and place, parts, drones, scubas, defense, there are small component companies, like 5d knitting or heat sinks. The you have the large state owned mega companies as well as the popular and growing startups like Unitree. \n\nThe entire setup for robotics was not as complete as I would have hoped, missed a lot of brands in general. but I was very impressed by the entire thing. \n\nI saw perhaps 100 foreigners if even. \n\nIf you want to do business here, it’s an open goal, you’ll stand out in a heartbeat.",
-          "url": "https://x.com/LinusEkenstam/status/2126641573027045706",
-          "platform": "x"
-        }
-      ],
+      "category_tag_zh": "开发者协议强制化",
+      "category_tag_en": "Developer Protocol Mandate",
+      "title_zh": "谷歌强制AI Agent接入Workspace必须遵循MCP协议",
+      "title_en": "Google Mandates MCP Protocol for AI Agents Accessing Workspace Apps",
+      "summary_zh": "谷歌宣布自2027年2月起，AI Agent访问Workspace应用将全面禁用REST API，必须通过MCP（模型上下文协议）服务器接入，此举引发开发者对于平台封闭化管控的剧烈争议。",
+      "summary_en": "Google announced that starting February 2027, AI agents must use MCP servers instead of REST APIs to access Workspace apps, sparking intense backlash from developers over centralized control and platform lock-in.",
+      "perspective_pro": {},
+      "perspective_con": {},
+      "linked_news": [],
+      "linked_tweets": [],
       "linked_tool": {
         "id": "wf_cursorrules_fullstack_2026",
         "name": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
@@ -271,19 +121,99 @@
         "config_filename": ".cursorrules"
       },
       "linked_counts": {
-        "news": 3,
+        "news": 0,
+        "tweets": 0,
+        "has_tool": true
+      },
+      "id": "topic_google_mcp_enforcement",
+      "stance_matrix": {
+        "pro_point_zh": "大模型在前沿推理与自动化工作流演进中展现了全新突破，显著压缩了工程交付与自探索成本。",
+        "pro_author": "AGI前沿探索者",
+        "con_point_zh": "学界与工业界审慎指出，当前方案在边界可靠性、算力成本与企业级闭环上仍面临严峻检验。",
+        "con_author": "工程理性与审慎学者",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "大模型在前沿推理与自动化工作流演进中展现了全新突破，显著压缩了工程交付与自探索成本。",
+        "con_point_en": "学界与工业界审慎指出，当前方案在边界可靠性、算力成本与企业级闭环上仍面临严峻检验。",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_ai_2",
+      "heat_score": 9.5,
+      "badge_zh": "🔥 24h 领跑爆点",
+      "badge_en": "🔥 24h Breakthrough",
+      "category_tag_zh": "焦点前沿",
+      "category_tag_en": "Frontier Focus",
+      "title_zh": "",
+      "title_en": "",
+      "summary_zh": "",
+      "summary_en": "",
+      "perspective_pro": {
+        "role_zh": "🟢 协议标准化倡导者",
+        "role_en": "🟢 Standard Protocol Advocates",
+        "speaker_zh": "谷歌云及企业级Agent架构师",
+        "speaker_en": "Google Cloud/Agent Architects",
+        "point_zh": "MCP能统一上下文处理，强化企业数据安全权限与审计管控，是实现AI Agent在企业生态中安全部署的必要技术演进路径。",
+        "point_en": "MCP unifies context handling and strengthens security/auditing, serving as the essential evolutionary step for secure deployment in corporate ecosystems."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 开发效率极客",
+        "role_en": "🔴 Developer Experience Purists",
+        "speaker_zh": "独立SaaS开发者群体",
+        "speaker_en": "Independent SaaS Developer Community",
+        "point_zh": "批评此举是强制性的垄断壁垒，严重增加了中小开发者的适配成本，使得基于传统REST API的轻量级工具直接面临报废风险。",
+        "point_en": "Criticizes the mandate as a monopolistic barrier, significantly inflating adaptation costs for small developers and rendering traditional REST API tools obsolete."
+      },
+      "linked_news": [
+        {
+          "id": "67b91e3ea870a4a1",
+          "title_zh": "谷歌强制AI Agent接入Workspace需遵循MCP协议",
+          "title_en": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash (The Information)",
+          "source": "The Information",
+          "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+          "image_url": "https://tii.imgix.net/production/articles/18299/8b206a1d-309f-47ee-9fff-249662292f1d.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+          "hot_score": 4,
+          "published_at": "2026-11-28T19:30:01+00:00"
+        }
+      ],
+      "linked_tweets": [
+        {
+          "id": "c2facaa7df297206",
+          "author": "@Techmeme",
+          "author_handle": "@Techmeme",
+          "author_avatar": "https://unavatar.io/x/Techmeme",
+          "content_zh": "从 2 月份开始，Google 将要求 AI 代理使用 MCP 服务器而不是 REST API 来访问 Workspace 应用程序，这引起了开发人员的强烈反对（信息）（请访问 Techmeme dot com 以获取链接和完整上下文！）",
+          "content_en": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash (The Information) (Visit Techmeme dot com for the link and full context!)",
+          "url": "https://x.com/Techmeme/status/2126760726450835570",
+          "platform": "x"
+        }
+      ],
+      "linked_tool": {
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
+      },
+      "linked_counts": {
+        "news": 1,
         "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_world_models_embo_lecun_jepa",
+      "id": "topic_ai_2",
       "stance_matrix": {
-        "pro_point_zh": "语言只是人类思维浅层编码，下一代Token预测无法理解物理常识；非生成式自监督联合嵌入与视频动力学是实现具身智能的唯一基石。",
-        "pro_author": "杨立昆 (AMI Labs) 与 Embo 研发团队",
-        "con_point_zh": "专用物理世界模型缺乏跨模态常识推理与任务泛化能力，成熟自回归架构在海量真实交互数据注入后完全能够兼并机器人动作空间。",
-        "con_author": "主流大模型实验室具身智能研究员",
+        "pro_point_zh": "MCP能统一上下文处理，强化企业数据安全权限与审计管控，是实现AI Agent在企业生态中安全部署的必要技术演进路径。",
+        "pro_author": "谷歌云及企业级Agent架构师",
+        "con_point_zh": "批评此举是强制性的垄断壁垒，严重增加了中小开发者的适配成本，使得基于传统REST API的轻量级工具直接面临报废风险。",
+        "con_author": "独立SaaS开发者群体",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Text-based next-token prediction cannot learn physical causality; non-generative joint embedding (JEPA) and video-trained world models are the only path to true embodied AGI.",
-        "con_point_en": "Bespoke world models lack open-ended generalization; scaled multimodal autoregressive models remain the most cost-efficient backbone for general robotics.",
+        "pro_point_en": "MCP unifies context handling and strengthens security/auditing, serving as the essential evolutionary step for secure deployment in corporate ecosystems.",
+        "con_point_en": "Criticizes the mandate as a monopolistic barrier, significantly inflating adaptation costs for small developers and rendering traditional REST API tools obsolete.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     }
