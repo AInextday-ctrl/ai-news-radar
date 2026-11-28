@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-28 19:19:16 UTC",
+  "generated_at": "2026-11-28 19:35:07 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-28 19:19:16 UTC",
+      "updated_at": "2026-11-28 19:35:07 UTC",
       "headline_item": {
-        "id": "d97dcb24dfdff758",
+        "id": "67b91e3ea870a4a1",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "三星开发Recompose功能，支持后期重构照片透视",
-        "title_en": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
-        "source": "The Verge AI",
-        "author": "Terrence O'Brien",
-        "cover_image": "https://ainewsradar.xyz/images/verge_fe0929ed6a70eeaa.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_fe0929ed6a70eeaa.jpg",
-        "published_at": "2026-11-28T18:54:58+00:00",
-        "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
-        "event_summary_zh": "三星在One UI 9.5测试版中引入Recompose功能，通过3D深度图与生成式AI实现照片后期角度与透视调整",
-        "event_summary_en": "Samsung has introduced 'Recompose' in the One UI 9.5 beta, integrated into the Photo Editor app. It utilizes the Spatial Core to generate 3D depth maps, enabling users to adjust photo perspectives post-capture and use generative AI to synthesize missing visual information in the cloud.",
+        "title_zh": "谷歌强制AI Agent接入Workspace需遵循MCP协议",
+        "title_en": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash (The Information)",
+        "source": "The Information",
+        "author": "The Information",
+        "cover_image": "https://tii.imgix.net/production/articles/18299/8b206a1d-309f-47ee-9fff-249662292f1d.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+        "image_url": "https://tii.imgix.net/production/articles/18299/8b206a1d-309f-47ee-9fff-249662292f1d.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+        "published_at": "2026-11-28T19:30:01+00:00",
+        "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+        "event_summary_zh": "谷歌宣布自2027年2月起，AI Agent访问Workspace应用须通过MCP服务器而非REST API，并同步强化企业权限与审计管控",
+        "event_summary_en": "Google has launched Workspace Model Context Protocol (MCP) servers and CLI, mandating that AI agents use standardized MCP instead of REST APIs to access apps like Gmail and Drive. Developers must designate OAuth clients as agentic, supported by new audit logging and DLP controls to ensure granular enterprise-grade security and accountability.",
         "core_facts_zh": [
-          "【核心事件】三星电子（Samsung Electronics）：推出 Recompose 功能，支持后期调整照片拍摄角度与透视",
-          "【起因与机理】利用 Spatial Core 与云端生成式AI优化移动端计算摄影能力",
-          "【核心事实细节】集成至One UI 9.5测试版中的Photo Editor。",
-          "【各方立场与态度】打破物理镜头局限，实现后期透视视角自由调节。"
+          "【核心事件】谷歌（Google）在企业办公协作平台（Workspace）：强制推行MCP协议标准，取缔部分REST API集成模式，并实施新的审计与合规要求",
+          "【起因与机理】解决无序AI Agent访问导致的安全隐患，实现数据交互的标准化与透明度",
+          "【关键技术规格】2027年2月1日起强制执行MCP协议作为AI Agent访问Workspace的唯一入口。",
+          "【各方立场与态度】明确禁止将相关数据用于模型训练或在授权撤销后留存。"
         ],
         "core_facts_en": [
-          "[Core Event] Samsung Electronics (One UI 9.5 beta / Photo Editor app): Launched 'Recompose' for post-capture perspective and angle adjustment",
-          "[Root Cause & Mechanism] Enhancing mobile computational photography via Spatial Core and cloud-based GenAI",
-          "[Key Fact Detail] Integrated into One UI 9.5 beta Photo Editor.",
-          "[Key Position & Outlook] Enables post-capture perspective adjustment, bypassing fixed lens constraints."
+          "[Core Event] Google (Workspace ecosystem): Mandating MCP standards over REST API and imposing new audit/compliance requirements",
+          "[Root Cause & Mechanism] To eliminate security risks from unregulated AI agent access and ensure standardized data governance",
+          "[Key Technical Spec] MCP mandated as the sole entry point for Workspace AI agents starting Feb 1, 2027.",
+          "[Key Position & Outlook] Explicit prohibition on using Workspace data for model training post-integration."
         ],
-        "industry_impact_zh": "三星正通过将空间感知能力与云端生成式AI解耦，尝试突破传统光学模组的硬件限制，使移动摄影进入“几何重构”阶段。此举将计算摄影的重心从单纯的画质增强转向对图像空间信息的重塑，增加了厂商对用户视觉体验的定义权。",
-        "industry_impact_en": "Samsung is bypassing hardware constraints by decoupling spatial perception from cloud-based GenAI, shifting mobile photography into a 'geometric reconstruction' era. This move transitions the focus of computational photography from image enhancement to the semantic reconstruction of visual data, granting OEMs greater control over user visual perception."
+        "industry_impact_zh": "谷歌通过强推MCP协议将AI Agent集成权收归底层标准，实质是建立基于身份与行为审计的统一接口协议壁垒。此举虽增加了开发者的迁移成本，但通过统一权限架构，有效化解了AI Agent在企业环境下“权限滥用”的监管合规风险，标志着企业级AI从“功能联通”进入“安全治理”阶段。",
+        "industry_impact_en": "Google’s mandate to consolidate AI agent integrations via MCP creates a foundational architectural barrier based on identity and auditability. While raising migration costs, this transition shifts enterprise AI from mere feature connectivity to strict, policy-driven governance, effectively mitigating agentic security risks."
       },
       "headlines": [
+        {
+          "id": "67b91e3ea870a4a1",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌强制AI Agent接入Workspace需遵循MCP协议",
+          "title_en": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash (The Information)",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/production/articles/18299/8b206a1d-309f-47ee-9fff-249662292f1d.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+          "image_url": "https://tii.imgix.net/production/articles/18299/8b206a1d-309f-47ee-9fff-249662292f1d.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+          "published_at": "2026-11-28T19:30:01+00:00",
+          "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+          "event_summary_zh": "谷歌宣布自2027年2月起，AI Agent访问Workspace应用须通过MCP服务器而非REST API，并同步强化企业权限与审计管控",
+          "event_summary_en": "Google has launched Workspace Model Context Protocol (MCP) servers and CLI, mandating that AI agents use standardized MCP instead of REST APIs to access apps like Gmail and Drive. Developers must designate OAuth clients as agentic, supported by new audit logging and DLP controls to ensure granular enterprise-grade security and accountability.",
+          "core_facts_zh": [
+            "【核心事件】谷歌（Google）在企业办公协作平台（Workspace）：强制推行MCP协议标准，取缔部分REST API集成模式，并实施新的审计与合规要求",
+            "【起因与机理】解决无序AI Agent访问导致的安全隐患，实现数据交互的标准化与透明度",
+            "【关键技术规格】2027年2月1日起强制执行MCP协议作为AI Agent访问Workspace的唯一入口。",
+            "【各方立场与态度】明确禁止将相关数据用于模型训练或在授权撤销后留存。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google (Workspace ecosystem): Mandating MCP standards over REST API and imposing new audit/compliance requirements",
+            "[Root Cause & Mechanism] To eliminate security risks from unregulated AI agent access and ensure standardized data governance",
+            "[Key Technical Spec] MCP mandated as the sole entry point for Workspace AI agents starting Feb 1, 2027.",
+            "[Key Position & Outlook] Explicit prohibition on using Workspace data for model training post-integration."
+          ],
+          "industry_impact_zh": "谷歌通过强推MCP协议将AI Agent集成权收归底层标准，实质是建立基于身份与行为审计的统一接口协议壁垒。此举虽增加了开发者的迁移成本，但通过统一权限架构，有效化解了AI Agent在企业环境下“权限滥用”的监管合规风险，标志着企业级AI从“功能联通”进入“安全治理”阶段。",
+          "industry_impact_en": "Google’s mandate to consolidate AI agent integrations via MCP creates a foundational architectural barrier based on identity and auditability. While raising migration costs, this transition shifts enterprise AI from mere feature connectivity to strict, policy-driven governance, effectively mitigating agentic security risks."
+        },
         {
           "id": "d97dcb24dfdff758",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI监控系统的鲁棒性正面临“不对称防御”挑战，攻击者利用代理模型优化策略即可轻易突破现有的静态防御体系。该研究的核心启示在于，监控系统若缺乏动态对抗训练和对日志篡改的鲁棒性，将无法在真实的复杂代理任务中承担安全底线角色。",
           "industry_impact_en": "AI monitoring systems are facing an 'asymmetric defense' challenge, where attackers can easily bypass static defense frameworks by optimizing strategies via proxy models. The findings suggest that without dynamic adversarial training and robustness against log manipulation, current monitors fail to function as reliable safety guardrails in complex agentic workflows."
-        },
-        {
-          "id": "e1972e03c504a0bd",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "特朗普家族关联加密货币WLFI单日腰斩",
-          "title_en": "Trump-backed World Liberty crypto token falls around 50% overnight",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_36ae86d262d11339.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_36ae86d262d11339.jpg",
-          "published_at": "2026-11-28T17:25:00+00:00",
-          "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-          "event_summary_zh": "由美国总统特朗普及其家族支持的World Liberty Financial代币在币安清算合约影响下，单日价值跌幅约50%",
-          "event_summary_en": "The World Liberty Financial token suffered a sharp decline around November 28, losing over 90% of its value since its September launch. The latest sell-off was triggered by Binance automatically settling perpetual futures contracts linked to the token, exacerbating the already high liquidity risks associated with the politically-linked asset.",
-          "core_facts_zh": [
-            "【核心事件】World Liberty Financial（特朗普家族支持的DeFi项目）、币安（加密货币交易所）在加密货币二级市场及去中心化金融协议：代币价格单日下跌50%，市值较历史高点跌超90%，币安触发永续合约强制平仓",
-            "【起因与机理】政治关联资产的投机属性叠加市场流动性枯竭与合约杠杆清算机制",
-            "【关键数据与实测】特朗普家族关联项目World Liberty Financial代币单日下跌50%。",
-            "【各方立场与态度】币安触发永续合约强制清算导致流动性连锁反应。"
-          ],
-          "core_facts_en": [
-            "[Core Event] World Liberty Financial (DeFi venture backed by Donald Trump's family), Binance: Token value dropped 50% overnight; total losses exceeded 90% from launch; Binance liquidated linked perpetual futures",
-            "[Root Cause & Mechanism] Speculative nature of politically-linked assets coupled with liquidity shifts and automated margin calls",
-            "[Key Metrics] WLFI token lost 50% value overnight.",
-            "[Key Position & Outlook] Binance triggered liquidation of perpetual futures contracts."
-          ],
-          "industry_impact_zh": "该代币的极度震荡再次验证了“政治明星背书+高杠杆金融产品”在缺乏真实业务支撑下的极高脆弱性。此轮清算凸显了中心化交易所作为市场流动性阀门的控制力，对于寻求政治资本变现的初创项目而言，此类资产在监管与流动性双重夹击下正面临彻底出清的合规与市场信任危机。",
-          "industry_impact_en": "The extreme volatility of this token validates the fragility of celebrity-endorsed, high-leverage crypto ventures lacking fundamental value. This liquidation underscores the gatekeeper power of centralized exchanges, signaling that politically-linked assets face a severe crisis of market confidence and regulatory scrutiny."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-28 19:19:16 UTC",
+      "updated_at": "2026-11-28 19:35:07 UTC",
       "author": "Aravind Srinivas",
       "author_handle": "@AravSrinivas",
       "author_role_zh": "Perplexity AI CEO",
@@ -134,7 +134,7 @@
       "author_avatar": "https://unavatar.io/x/AravSrinivas",
       "url": "https://x.com/AravSrinivas/status/2126582346937930238",
       "published_at": "2026-11-28T07:41:56+00:00",
-      "quote_zh": "这并不疯狂。自从数字化同事（Perplexity Teammates）形式的持久代理开始工作以来，我们的内部支出份额增长了 4 倍。总体而言，我们目前正在追踪 Anthropic 的三分之一，但增长速度很快。对于真正知道如何充分利用前沿人工智能的公司来说，这将成为常态，并将在员工人均收入和净利润方面造成巨大鸿沟。",
+      "quote_zh": "这并不疯狂。自从数字同事（Perplexity Teammates）形式的持久代理开始工作以来，我们的内部支出份额增长了 4 倍。总体而言，我们目前正在追踪 Anthropic 的三分之一，但增长速度很快。对于真正知道如何充分利用前沿人工智能的公司来说，这将成为常态，并将在员工人均收入和净利润方面造成巨大鸿沟。",
       "quote_en": "This isn’t crazy. Since persistent agents in the form of digital coworkers  (Perplexity Teammates) started working, internal spend share grew 4x for us. Overall, we’re tracking at one third of Anthropic right now, but ramping fast. This will be the norm for companies that actually know how to make the best use of frontier AI and will create a massive divide in revenue per employee and net margins.",
       "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
       "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "event_context_zh": "能的公司来说，这将成为常态，并将在员工人均收入和净利润方面造成巨大鸿沟。",
           "event_context_en": "This isn’t crazy. Since persistent agents in the form of digital coworkers  (Perplexity Teammates) started working, inte",
-          "quote_zh": "这并不疯狂。自从数字化同事（Perplexity Teammates）形式的持久代理开始工作以来，我们的内部支出份额增长了 4 倍。总体而言，我们目前正在追踪 Anthropic 的三分之一，但增长速度很快。对于真正知道如何充分利用前沿人工智能的公司来说，这将成为常态，并将在员工人均收入和净利润方面造成巨大鸿沟。",
+          "quote_zh": "这并不疯狂。自从数字同事（Perplexity Teammates）形式的持久代理开始工作以来，我们的内部支出份额增长了 4 倍。总体而言，我们目前正在追踪 Anthropic 的三分之一，但增长速度很快。对于真正知道如何充分利用前沿人工智能的公司来说，这将成为常态，并将在员工人均收入和净利润方面造成巨大鸿沟。",
           "quote_en": "This isn’t crazy. Since persistent agents in the form of digital coworkers  (Perplexity Teammates) started working, internal spend share grew 4x for us. Overall, we’re tracking at one third of Anthropic right now, but ramping fast. This will be the norm for companies that actually know how to make the best use of frontier AI and will create a massive divide in revenue per employee and net margins.",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -234,6 +234,34 @@
           "url": "https://x.com/Zephyr_hg/status/2126712736881197408"
         },
         {
+          "id": "83d45d88244e6683",
+          "name": "@natolambert",
+          "handle": "@natolambert",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/natolambert",
+          "topic_zh": "@natolambert 行业前",
+          "topic_en": "@natolambert on AI",
+          "event_context_zh": "新视频介绍了训练后如何成为人工智能进步的中心、训练后未来最重要的研究问题，以及 RSI 风格的动态如何改变我的研究方式。\n\n这是我的演讲“推动开放语言模型的前沿”的录音",
+          "event_context_en": "New video on how post-training became the center of AI progress, the most important research questions for the future of",
+          "quote_zh": "新视频介绍了训练后如何成为人工智能进步的中心、训练后未来最重要的研究问题，以及 RSI 风格的动态如何改变我的研究方式。\n\n这是我的演讲“推动开放语言模型的前沿”的录音",
+          "quote_en": "New video on how post-training became the center of AI progress, the most important research questions for the future of post-training, and how RSI-style dynamics are changing how I approach research.\n\nThis is a recording of my talk \"Pushing Frontiers in Open Language Model",
+          "thesis_zh": "深入探讨@natolambert 行业前的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @natolambert on AI, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-28T16:13:50+00:00",
+          "url": "https://x.com/natolambert/status/2126711171277304053"
+        },
+        {
           "id": "881a7ce4f82b8e75",
           "name": "Jack Clark",
           "handle": "@jackclarkSF",
@@ -260,40 +288,12 @@
           },
           "published_at": "2026-11-28T16:12:09+00:00",
           "url": "https://x.com/jackclarkSF/status/2126710747682234671"
-        },
-        {
-          "id": "viral_8c5683953d8baea5",
-          "name": "swapnakpanda",
-          "handle": "@swapnakpanda",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/swapnakpanda",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "成广告创意\n\n这是从“我需要该产品的内容”到您可以实际发布或测试的内容的更快方式。",
-          "event_context_en": "Inside Dreamina Marketing Studio there are two features that are especially useful if you’re making your own ads:\n\n• AI ",
-          "quote_zh": "如果您要制作自己的广告，Dreamina Marketing Studio 内部有两个功能特别有用：\n\n• AI 代理 - 帮助您集思广益并规划创意工作流程，这样您就不会盯着空白页\n\n• 产品广告 - 上传您的产品照片和其他资源并围绕它们生成广告创意\n\n这是从“我需要该产品的内容”到您可以实际发布或测试的内容的更快方式。",
-          "quote_en": "Inside Dreamina Marketing Studio there are two features that are especially useful if you’re making your own ads:\n\n• AI Agent - helps you brainstorm ideas and map out the creative workflow so you’re not staring at a blank page\n\n• Product Ads - upload your product photos and other assets and generate ad creatives around them\n\nIt’s a faster way to go from “I need content for this product” to something you can actually post or test.",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "47.5k",
-            "likes": "3.1k",
-            "comments": "44",
-            "retweets": "68",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-28T16:01:04+00:00",
-          "url": "https://x.com/swapnakpanda/status/2126707958985949330"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-28 19:19:16 UTC",
+      "updated_at": "2026-11-28 19:35:07 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
