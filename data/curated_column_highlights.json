@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 04:34:43 UTC",
+  "generated_at": "2026-11-29 04:49:45 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 04:34:43 UTC",
+      "updated_at": "2026-11-29 04:49:45 UTC",
       "headline_item": {
-        "id": "a76e229a05fc0ff5",
+        "id": "0d0f8659f1dbd276",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "英国就业与养老金部遭受网络攻击",
-        "title_en": "UK's Department for Work and Pensions confirms a cyberattack a day after taking its portal offline; officials say no evidence personal data was compromised (Nadeem Badshah/The Guardian)",
-        "source": "The Guardian",
-        "author": "The Guardian",
-        "cover_image": "https://i.guim.co.uk/img/media/c6984092659bb4d83cb554d43946da1a292e4a85/114_0_6630_5304/master/6630.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=75abe1bf803fba0632d0bbe2b90e5134",
-        "image_url": "https://i.guim.co.uk/img/media/c6984092659bb4d83cb554d43946da1a292e4a85/114_0_6630_5304/master/6630.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=75abe1bf803fba0632d0bbe2b90e5134",
-        "published_at": "2026-11-29T04:10:14+00:00",
-        "url": "https://www.theguardian.com/technology/2026/nov/28/department-for-work-and-pensions-cyber-attack-benefits-pension-services",
-        "event_summary_zh": "英国就业与养老金部检测到异常活动后主动关闭公共门户网站，经查未发现个人数据泄露，养老金支付未受影响",
-        "event_summary_en": "The UK Department for Work and Pensions (DWP) took its public portal offline on Thursday after detecting unauthorized access attempts. While internal systems were restored on Friday, officials confirmed that benefit payments remain unaffected and no evidence suggests personal data compromise, with investigations ongoing alongside the National Cyber Security Centre.",
+        "title_zh": "印度政府DIGIT平台爆出高危SQL注入漏洞",
+        "title_en": "India's free e-government platform DIGIT, serving up to 2B people in 10 countries, has a critical SQL injection bug; over 1,000 live deployments must patch (Simon Sharwood/The Register)",
+        "source": "The Register",
+        "author": "The Register",
+        "cover_image": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image_url": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "published_at": "2026-11-29T04:35:00+00:00",
+        "url": "https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449",
+        "event_summary_zh": "印度DIGIT电子政务平台存在CVE-2026-136706高危漏洞，全球超20亿公民数据面临泄露风险，超1000个部署点需紧急修复",
+        "event_summary_en": "India’s e-government platform DIGIT has been identified with a critical SQL injection vulnerability (CVE-2026-136706, CVSS 9.3) within its User and Access Control Service. As a 'digital public good' utilized by over 20,000 entities in India and exported to 9 other nations, the flaw potentially exposes the sensitive data of over 2 billion citizens to unauthenticated remote exploitation. eGov India has released source code patches, mandating immediate remediation for over 1,000 active live deployments globally.",
         "core_facts_zh": [
-          "【核心事件】英国就业与养老金部（Department for Work and Pensions）、国家网络安全中心在英国政府公共门户网站及内网系统：遭受疑似攻击后进行预防性停机与安全筛查",
-          "【起因与机理】检测到针对核心业务系统的未授权访问尝试",
-          "【调查与监管诉求】核心调查：针对部门内部系统的未授权访问及异常流量监测。",
-          "【涉及范围与推进】后续动态：国家级网络协调机构介入，重点强化系统防御韧性。"
+          "【核心事件】印度电子政务部门 (eGov India)：修复编号为CVE-2026-136706的高危SQL注入漏洞",
+          "【起因与机理】漏洞允许远程攻击者执行任意SQL查询，导致数据泄露、篡改或删除",
+          "【关键数据与实测】DIGIT平台存在9.3分高危SQL注入漏洞。",
+          "【涉及范围与推进】eGov India已发布补丁并要求千余个节点紧急修复。"
         ],
         "core_facts_en": [
-          "[Core Event] UK Department for Work and Pensions (DWP), National Cyber Security Centre: Preemptive system shutdown and security investigation",
-          "[Root Cause & Mechanism] Detection of unauthorized access attempts",
-          "[Key Metrics] 5m regular payments a day and it is understood that reported delays are not related to the incident.",
-          "[Scope & Next Steps] Outlook: Ongoing investigation by national cybersecurity bodies to fortify infrastructure resilience."
+          "[Core Event] eGov India: Patching critical SQL injection flaw CVE-2026-136706",
+          "[Root Cause & Mechanism] Vulnerability allows unauthorized database access and data manipulation via API endpoints",
+          "[Key Metrics] Affects administrative data of 2B+ citizens across India and 9 other nations.",
+          "[Key Position & Outlook] Immediate patch deployment mandated for over 1,000 nodes."
         ],
-        "industry_impact_zh": "此次事件凸显了政府核心民生基础设施在面临分布式攻击时的防御策略：即通过主动下线公共接口以换取对内网核心数据的保护，以支付稳定性保障政局稳定性。在AI辅助攻击日益成熟的背景下，政府部门必须从传统的被动防守转向具备边缘隔离能力的分布式架构，以防范针对跨部门养老及福利系统的供应链式数据渗透。",
-        "industry_impact_en": "This incident highlights the defensive strategy of critical public infrastructure: choosing preemptive service interruption to ensure internal data integrity and payment continuity. As AI-powered attack vectors evolve, government departments must shift toward distributed, edge-isolated architectures to safeguard interconnected welfare systems against sophisticated infiltration."
+        "industry_impact_zh": "数字公共产品（DPI）在全球范围的快速推广带来了严重的系统性脆弱性，单一底层代码缺陷通过复用效应迅速演变为地缘数据治理风险。此事件凸显了开源政务基础设施在追求快速部署时，其安全审计链条与全球运维响应机制存在明显的错位，成为未来跨国政务互联的高风险节点。",
+        "industry_impact_en": "The rapid global adoption of digital public infrastructure (DPI) introduces systemic fragility, where a single code defect cascades into a geopolitical data security risk. This incident highlights a misalignment between the rapid deployment of open-source government frameworks and the necessity for rigorous global security audit and response mechanisms, marking a high-risk vector for transnational administrative systems."
       },
       "headlines": [
+        {
+          "id": "0d0f8659f1dbd276",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "印度政府DIGIT平台爆出高危SQL注入漏洞",
+          "title_en": "India's free e-government platform DIGIT, serving up to 2B people in 10 countries, has a critical SQL injection bug; over 1,000 live deployments must patch (Simon Sharwood/The Register)",
+          "source": "The Register",
+          "author": "The Register",
+          "cover_image": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "image_url": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "published_at": "2026-11-29T04:35:00+00:00",
+          "url": "https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449",
+          "event_summary_zh": "印度DIGIT电子政务平台存在CVE-2026-136706高危漏洞，全球超20亿公民数据面临泄露风险，超1000个部署点需紧急修复",
+          "event_summary_en": "India’s e-government platform DIGIT has been identified with a critical SQL injection vulnerability (CVE-2026-136706, CVSS 9.3) within its User and Access Control Service. As a 'digital public good' utilized by over 20,000 entities in India and exported to 9 other nations, the flaw potentially exposes the sensitive data of over 2 billion citizens to unauthenticated remote exploitation. eGov India has released source code patches, mandating immediate remediation for over 1,000 active live deployments globally.",
+          "core_facts_zh": [
+            "【核心事件】印度电子政务部门 (eGov India)：修复编号为CVE-2026-136706的高危SQL注入漏洞",
+            "【起因与机理】漏洞允许远程攻击者执行任意SQL查询，导致数据泄露、篡改或删除",
+            "【关键数据与实测】DIGIT平台存在9.3分高危SQL注入漏洞。",
+            "【涉及范围与推进】eGov India已发布补丁并要求千余个节点紧急修复。"
+          ],
+          "core_facts_en": [
+            "[Core Event] eGov India: Patching critical SQL injection flaw CVE-2026-136706",
+            "[Root Cause & Mechanism] Vulnerability allows unauthorized database access and data manipulation via API endpoints",
+            "[Key Metrics] Affects administrative data of 2B+ citizens across India and 9 other nations.",
+            "[Key Position & Outlook] Immediate patch deployment mandated for over 1,000 nodes."
+          ],
+          "industry_impact_zh": "数字公共产品（DPI）在全球范围的快速推广带来了严重的系统性脆弱性，单一底层代码缺陷通过复用效应迅速演变为地缘数据治理风险。此事件凸显了开源政务基础设施在追求快速部署时，其安全审计链条与全球运维响应机制存在明显的错位，成为未来跨国政务互联的高风险节点。",
+          "industry_impact_en": "The rapid global adoption of digital public infrastructure (DPI) introduces systemic fragility, where a single code defect cascades into a geopolitical data security risk. This incident highlights a misalignment between the rapid deployment of open-source government frameworks and the necessity for rigorous global security audit and response mechanisms, marking a high-risk vector for transnational administrative systems."
+        },
         {
           "id": "a76e229a05fc0ff5",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "视觉生成从“绘画”向“工程”转型，标志着AI创作已进入资产生产级阶段。代码生成路径不仅赋予了模型空间逻辑与组件化能力，更彻底打破了以往端到端生成模型在长链路修改中的黑盒限制，未来将重塑游戏开发与工业设计的标准交付流程。",
           "industry_impact_en": "The transition from 'drawing' to 'engineering' indicates that AI creation is entering a production-grade asset generation phase. Code-driven workflows grant models spatial logic and modularity, bypassing the black-box limitations of end-to-end models and poised to redefine standard delivery pipelines in gaming and industrial design."
-        },
-        {
-          "id": "26221fee1d2f0778",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "伊朗被曝利用星链支持对美军事行动",
-          "title_en": "Iran used Elon Musk’s Starlink to help wage attacks against U.S.",
-          "source": "Washington Post",
-          "author": "Ellen Nakashima, Elizabeth Dwoskin, Tara  Copp, and Alex Horton",
-          "cover_image": "https://ainewsradar.xyz/images/wapo_96f4d1a5cf9b7214.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wapo_96f4d1a5cf9b7214.jpg",
-          "published_at": "2026-11-28T21:20:01+00:00",
-          "url": "https://www.washingtonpost.com/national-security/2026/11/28/iran-used-elon-musks-starlink-internet-satellite-system-attack-us/",
-          "event_summary_zh": "SpaceX内部调查确认伊朗未经授权使用星链网络，以支持针对美军基地的军事打击行动",
-          "event_summary_en": "SpaceX internal investigations revealed that Iran leveraged unauthorized Starlink terminals to coordinate military strikes against U.S. bases in March. Concurrently, the U.S. military reportedly utilized Starshield for drone operations under ground-level service plans, prompting internal personnel terminations at SpaceX.",
-          "core_facts_zh": [
-            "【核心事件】SpaceX（运营商）、伊朗（使用方）、美国军方（使用方）在中东冲突地区：未经授权使用星链卫星终端进行作战协调与违规使用星盾协议",
-            "【起因与机理】星链系统在复杂作战环境下的网络安全边界模糊及军事准入合规缺失",
-            "【核心事实细节】伊朗利用星链终端违规进行军事指挥链路通信。",
-            "【各方立场与态度】SpaceX内部因网络监管缺失引发管理层人事变动。"
-          ],
-          "core_facts_en": [
-            "[Core Event] SpaceX, Iran, U.S. Military (Middle East combat zones): Unauthorized use of Starlink for military coordination and protocol breaches in Starshield deployments",
-            "[Root Cause & Mechanism] Blurred cybersecurity boundaries in satellite networks and gaps in military service compliance",
-            "[Key Metrics] The monthly fee, which was once $60, jumped to $200.",
-            "[Key Position & Outlook] Internal SpaceX management restructuring due to network usage governance failures."
-          ],
-          "industry_impact_zh": "星链的全球化军事价值已完全超越其民用商业边界，这种高带宽低延迟的低轨卫星网络正成为地缘博弈中极难管控的数字基础设施。此次事件暴露了SpaceX在终端地理围栏与分层接入授权上的技术短板，未来针对卫星链路的出口管制与合规审查将成为各国核心安全议题。",
-          "industry_impact_en": "The militarization of Starlink has transcended commercial utility, emerging as a critical, hard-to-regulate digital infrastructure in geopolitical conflicts. This incident exposes technical gaps in geo-fencing and tier-based access control, signaling that future regulatory focus will pivot toward stringent satellite-link export controls."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 04:34:43 UTC",
+      "updated_at": "2026-11-29 04:49:45 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 04:34:43 UTC",
+      "updated_at": "2026-11-29 04:49:45 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {

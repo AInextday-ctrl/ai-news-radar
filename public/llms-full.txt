@@ -1,12 +1,22 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-11-29 04:36:55Z
+Generated: 2026-11-29 04:51:55Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### India's free e-government platform DIGIT, serving up to 2B people in 10 countries, has a critical SQL injection bug; over 1,000 live deployments must patch (Simon Sharwood/The Register)
+- Canonical URL: https://ainewsradar.xyz/news/0d0f8659f1dbd276
+- Primary Source: The Register (https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449)
+- Executive Summary: India’s e-government platform DIGIT has been identified with a critical SQL injection vulnerability (CVE-2026-136706, CVSS 9.3) within its User and Access Control Service. As a 'digital public good' utilized by over 20,000 entities in India and exported to 9 other nations, the flaw potentially exposes the sensitive data of over 2 billion citizens to unauthenticated remote exploitation. eGov India has released source code patches, mandating immediate remediation for over 1,000 active live deployments globally.
+- Key Verified Facts:
+* [Core Event] eGov India: Patching critical SQL injection flaw CVE-2026-136706
+* [Root Cause & Mechanism] Vulnerability allows unauthorized database access and data manipulation via API endpoints
+* [Key Metrics] Affects administrative data of 2B+ citizens across India and 9 other nations.
+* [Key Position & Outlook] Immediate patch deployment mandated for over 1,000 nodes.
 
 ### UK's Department for Work and Pensions confirms a cyberattack a day after taking its portal offline; officials say no evidence personal data was compromised (Nadeem Badshah/The Guardian)
 - Canonical URL: https://ainewsradar.xyz/news/a76e229a05fc0ff5
@@ -296,16 +306,6 @@ Canonical: https://ainewsradar.xyz
 * [Regulatory & Investigation Focus] Attackers bypassed security via stolen authentication tokens.
 * [Industry Impact & Outlook] Supply chain integrity faces critical access control challenges.
 
-### Hackers breached the US Air Force's flagship Cloud One platform, report says
-- Canonical URL: https://ainewsradar.xyz/news/0a5b089d05b54945
-- Primary Source: THE DECODER (https://the-decoder.com/hackers-breached-the-us-air-forces-flagship-cloud-one-platform-report-says/)
-- Executive Summary: The US Air Force's Cloud One platform has been breached by hackers who exploited a software vulnerability to infiltrate the control plane, potentially exposing sensitive air defense and logistics data. The Air Force has responded by blocking updates, revoking admin privileges, and engaging US Cyber Command to assess the breach impact.
-- Key Verified Facts:
-* [Core Event] US Air Force, US Cyber Command (Cloud One cloud infrastructure): Breached control plane, potential exposure of sensitive tactical data
-* [Root Cause & Mechanism] Exploitation of software vulnerability during routine upgrades
-* [Key Fact Detail] Target: USAF's Cloud One platform hosting critical air defense/logistics systems.
-* [Official Stance & Demand] Response: Immediate lockdown of migrations and updates, ongoing damage assessment by Cyber Command.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -314,8 +314,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/adbd0d0908f7dd83
 - Official Source: https://github.com/vercel-labs/agent-browser?ref=ainewsradar
 - Headline: Browser automation CLI for AI agents
-- Overview: agent-browser is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,290 stars this week, 54,516 total). Browser automation CLI for AI agents.
-- Features: ['📈 Exponential community momentum: +1,290 stars this week (54,516 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: agent-browser is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,290 stars this week, 54,517 total). Browser automation CLI for AI agents.
+- Features: ['📈 Exponential community momentum: +1,290 stars this week (54,517 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/vercel-labs/agent-browser.git`
 
@@ -323,8 +323,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0831ca93321eceea
 - Official Source: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - Headline: A Claude Code skill bundle for bug hunting and external red-team work - 85 skill
-- Overview: Claude-BugHunter is a fast-growing open-source AI tool for AI Coding & Developer Tools (+11,632 stars this week, 27,494 total). A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices..
-- Features: ['📈 Exponential community momentum: +11,632 stars this week (27,494 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Claude-BugHunter is a fast-growing open-source AI tool for AI Coding & Developer Tools (+11,632 stars this week, 27,511 total). A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices..
+- Features: ['📈 Exponential community momentum: +11,632 stars this week (27,511 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -332,8 +332,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5765d0dd8c4b61bf
 - Official Source: https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar
 - Headline: Local video editor for coding agents: 42 FFmpeg tools with a machine-readable co
-- Overview: ffmpeg-skill is a fast-growing open-source AI tool for Video Editing & Generation (+3,065 stars this week, 12,352 total). Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys..
-- Features: ['📈 Exponential community momentum: +3,065 stars this week (12,352 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: ffmpeg-skill is a fast-growing open-source AI tool for Video Editing & Generation (+3,065 stars this week, 12,356 total). Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys..
+- Features: ['📈 Exponential community momentum: +3,065 stars this week (12,356 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/kajisho5/ffmpeg-skill.git`
 
@@ -341,8 +341,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/204fecd7e0bc86d7
 - Official Source: https://github.com/meta/astryx?ref=ainewsradar
 - Headline: An open source design system that's fully customizable and agent ready
-- Overview: astryx is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,042 stars this week, 33,724 total). An open source design system that's fully customizable and agent ready.
-- Features: ['📈 Exponential community momentum: +2,042 stars this week (33,724 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: astryx is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,042 stars this week, 33,726 total). An open source design system that's fully customizable and agent ready.
+- Features: ['📈 Exponential community momentum: +2,042 stars this week (33,726 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/meta/astryx.git`
 
@@ -350,8 +350,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5b083f806d24b3ce
 - Official Source: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - Headline: AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymark
-- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,043 stars this week, 76,943 total). AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.
-- Features: ['📈 Exponential community momentum: +5,043 stars this week (76,943 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,043 stars this week, 76,945 total). AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.
+- Features: ['📈 Exponential community momentum: +5,043 stars this week (76,945 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -359,8 +359,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/3924c8f295303f30
 - Official Source: https://github.com/alibaba/open-code-review?ref=ainewsradar
 - Headline: Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture c
-- Overview: open-code-review is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+2,117 stars this week, 57,104 total). Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible..
-- Features: ['📈 Exponential community momentum: +2,117 stars this week (57,104 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: open-code-review is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+2,117 stars this week, 57,105 total). Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible..
+- Features: ['📈 Exponential community momentum: +2,117 stars this week (57,105 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/alibaba/open-code-review.git`
 
@@ -377,8 +377,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6eabee8f4881846c
 - Official Source: https://github.com/backnotprop/plannotator?ref=ainewsradar
 - Headline: The workspace to stay in the loop and on top of agents - shape, decide, plan, an
-- Overview: plannotator is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,487 stars this week, 15,579 total). The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click..
-- Features: ['📈 Exponential community momentum: +1,487 stars this week (15,579 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: plannotator is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,487 stars this week, 15,580 total). The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click..
+- Features: ['📈 Exponential community momentum: +1,487 stars this week (15,580 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/backnotprop/plannotator.git`
 
@@ -386,10 +386,19 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/c033e01ce67d18e4
 - Official Source: https://github.com/nexu-io/opengame?ref=ainewsradar
 - Headline: The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games t
-- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+2,800 stars this week, 3,043 total). The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more..
-- Features: ['📈 Exponential community momentum: +2,800 stars this week (3,043 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+2,802 stars this week, 3,046 total). The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more..
+- Features: ['📈 Exponential community momentum: +2,802 stars this week (3,046 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/nexu-io/opengame.git`
+
+### agy-fast
+- URL: https://ainewsradar.xyz/tools/a82633ecd0b222b0
+- Official Source: https://github.com/INK-Q/agy-fast?ref=ainewsradar
+- Headline: Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cu
+- Overview: agy-fast is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,740 stars this week, 2,483 total). Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs..
+- Features: ['📈 Exponential community momentum: +1,740 stars this week (2,483 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/INK-Q/agy-fast.git`
 
 ### hermes-agent
 - URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
@@ -426,15 +435,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +4,330 stars this week (4,706 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/fast-anything.git`
-
-### agy-fast
-- URL: https://ainewsradar.xyz/tools/a82633ecd0b222b0
-- Official Source: https://github.com/INK-Q/agy-fast?ref=ainewsradar
-- Headline: Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cu
-- Overview: agy-fast is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,724 stars this week, 2,414 total). Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs..
-- Features: ['📈 Exponential community momentum: +1,724 stars this week (2,414 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/INK-Q/agy-fast.git`
 
 ### univer
 - URL: https://ainewsradar.xyz/tools/f689ccec41c0119a
