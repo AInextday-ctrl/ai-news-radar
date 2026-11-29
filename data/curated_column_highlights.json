@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 22:21:04 UTC",
+  "generated_at": "2026-11-29 22:35:12 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 22:21:04 UTC",
+      "updated_at": "2026-11-29 22:35:12 UTC",
       "headline_item": {
-        "id": "3fef8945ada23ca1",
+        "id": "02412595fc9af80f",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "黄仁勋将出席国会闭门听证会",
-        "title_en": "Jensen Huang scheduled to testify before Congress this week",
-        "source": "The Verge AI",
-        "author": "Terrence O'Brien",
-        "cover_image": "https://ainewsradar.xyz/images/verge_36ef7cd8486ec25f.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_36ef7cd8486ec25f.jpg",
-        "published_at": "2026-11-29T21:43:48+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-        "event_summary_zh": "英伟达CEO黄仁勋及总法律顾问蒂姆·泰特本周将出席美国国会多项闭门听证会，就供应链合规及涉外安全风险接受质询",
-        "event_summary_en": "Nvidia CEO Jensen Huang and General Counsel Tim Teter are scheduled to attend closed-door hearings before the US House Intelligence and Foreign Affairs Committees and the Senate this week. The sessions will focus on questioning regarding potential links to restricted entities and compliance issues surrounding the unauthorized transshipment of AI chips to regulated markets.",
+        "title_zh": "全球21位密码学家组建应急审查小组",
+        "title_en": "21 prominent cryptographers form an incident review group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis was among the first to share the news (Greg Otto/CyberScoop)",
+        "source": "CyberScoop",
+        "author": "CyberScoop",
+        "cover_image": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/11/GettyImages-2283773201.jpg",
+        "image_url": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/11/GettyImages-2283773201.jpg",
+        "published_at": "2026-11-29T22:25:00+00:00",
+        "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
+        "event_summary_zh": "针对AI可能破解现有加密算法的传闻，21位专家组建密码学应急审查小组，旨在评估并应对潜在威胁",
+        "event_summary_en": "21 prominent cryptographers, led by researchers including Steve Weis from Anthropic, have formed the Cryptography Incident Review Group (CIRG) to assess the impact of generative AI on modern encryption foundations. The group aims to provide advisory services on cryptographic resilience and risk disclosure, addressing widespread industry rumors regarding breakthroughs in cryptanalysis by frontier AI labs.",
         "core_facts_zh": [
-          "【核心事件】英伟达CEO黄仁勋、英伟达总法律顾问蒂姆·泰特在美国国会众议院情报与外交委员会、参议院听证会：接受闭门质询，澄清芯片销售合规性及个人关联风险",
-          "【起因与机理】国会对高端芯片供应链安全及绕道规避出口限制的调查升级",
-          "【调查与监管诉求】国会针对英伟达算力流向及合规性发起深度闭门调查。",
-          "【核心诉求与态度】英伟达管理层需回应有关公司实体与特定敏感人员关联的指控。"
+          "【核心事件】密码学应急审查小组（CIRG），成员包括Anthropic安全研究员Steve Weis及美亚欧多国学者在加密安全研究与评估领域：组建独立审查小组，评估AI对密码学威胁并规划抗量子加密弹性方案",
+          "【起因与机理】针对AI实验室可能实现多项式时间大数分解算法的传闻，旨在前置应对数据泄露风险",
+          "【关键技术规格】核心诉求：建立评估AI加密威胁的独立机制，防范RSA等算法被突破的系统性风险。",
+          "【行业影响与走向】行业影响：促使加密资产与金融行业加速对存量数据安全漏洞的压力测试。"
         ],
         "core_facts_en": [
-          "[Core Event] Jensen Huang (CEO, Nvidia), Tim Teter (General Counsel, Nvidia): Undergo private questioning regarding chip sales compliance and potential security risks",
-          "[Root Cause & Mechanism] Heightened congressional scrutiny on supply chain security and potential evasion of export controls",
-          "[Regulatory & Investigation Focus] Congressional probe into Nvidia's supply chain transparency and compliance.",
-          "[Key Position & Outlook] Executives to address queries regarding corporate ties to specific sensitive individuals."
+          "[Core Event] Cryptography Incident Review Group (CIRG), including Steve Weis (Anthropic) and global academic researchers: Formed an independent review group to audit cryptanalysis advances and provide resilience planning",
+          "[Root Cause & Mechanism] Responding to rumors of potential polynomial-time breakthroughs in integer factoring by AI labs",
+          "[Key Fact Detail] Core demand: Establish an independent mechanism to evaluate AI-driven crypto threats and mitigate systematic risks to algorithms like RSA.",
+          "[Industry Impact & Outlook] Impact: Driving accelerated stress-testing of legacy data security within the crypto and financial sectors."
         ],
-        "industry_impact_zh": "此轮质询标志着监管机构对AI算力供应链的穿透式审计进入白热化阶段。英伟达面临从单纯的商业实体审查转向地缘安全代理人审查的风险，若无法证明对中间商分销网络的绝对管控，其后续全球出货政策或将遭受更严苛的行政干预。",
-        "industry_impact_en": "This hearing signifies a shift from mere commercial auditing to a deeper geopolitical scrutiny of AI compute supply chains. Nvidia faces the risk of being viewed as a security liability, and failure to provide absolute transparency over its intermediary distribution network could trigger more aggressive administrative constraints on its future global shipments."
+        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
       },
       "headlines": [
+        {
+          "id": "02412595fc9af80f",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "全球21位密码学家组建应急审查小组",
+          "title_en": "21 prominent cryptographers form an incident review group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis was among the first to share the news (Greg Otto/CyberScoop)",
+          "source": "CyberScoop",
+          "author": "CyberScoop",
+          "cover_image": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/11/GettyImages-2283773201.jpg",
+          "image_url": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/11/GettyImages-2283773201.jpg",
+          "published_at": "2026-11-29T22:25:00+00:00",
+          "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
+          "event_summary_zh": "针对AI可能破解现有加密算法的传闻，21位专家组建密码学应急审查小组，旨在评估并应对潜在威胁",
+          "event_summary_en": "21 prominent cryptographers, led by researchers including Steve Weis from Anthropic, have formed the Cryptography Incident Review Group (CIRG) to assess the impact of generative AI on modern encryption foundations. The group aims to provide advisory services on cryptographic resilience and risk disclosure, addressing widespread industry rumors regarding breakthroughs in cryptanalysis by frontier AI labs.",
+          "core_facts_zh": [
+            "【核心事件】密码学应急审查小组（CIRG），成员包括Anthropic安全研究员Steve Weis及美亚欧多国学者在加密安全研究与评估领域：组建独立审查小组，评估AI对密码学威胁并规划抗量子加密弹性方案",
+            "【起因与机理】针对AI实验室可能实现多项式时间大数分解算法的传闻，旨在前置应对数据泄露风险",
+            "【关键技术规格】核心诉求：建立评估AI加密威胁的独立机制，防范RSA等算法被突破的系统性风险。",
+            "【行业影响与走向】行业影响：促使加密资产与金融行业加速对存量数据安全漏洞的压力测试。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Cryptography Incident Review Group (CIRG), including Steve Weis (Anthropic) and global academic researchers: Formed an independent review group to audit cryptanalysis advances and provide resilience planning",
+            "[Root Cause & Mechanism] Responding to rumors of potential polynomial-time breakthroughs in integer factoring by AI labs",
+            "[Key Fact Detail] Core demand: Establish an independent mechanism to evaluate AI-driven crypto threats and mitigate systematic risks to algorithms like RSA.",
+            "[Industry Impact & Outlook] Impact: Driving accelerated stress-testing of legacy data security within the crypto and financial sectors."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "3fef8945ada23ca1",
           "tag_zh": "📰 业界动态",
@@ -91,41 +120,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "32ba5ac90d601de8",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英伟达强化对新晋云服务商芯片合规监管",
-          "title_en": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late (The Information)",
-          "source": "The Information",
-          "author": "The Information",
-          "cover_image": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
-          "image_url": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
-          "published_at": "2026-11-29T18:10:00+00:00",
-          "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
-          "event_summary_zh": "英伟达要求云服务商提交客户名单及算力需求，以执行对华远程访问禁令",
-          "event_summary_en": "Nvidia is requiring emerging cloud providers to submit detailed customer lists and compute capacity requirements before allocating high-performance GPUs, explicitly prohibiting the leasing of capacity to Chinese firms subject to U.S. export controls. This move aligns with Department of Commerce regulations on remote access to AI chips, granting Nvidia the authority to reclaim resources if data centers fail to enforce stringent compliance.",
-          "core_facts_zh": [
-            "【核心事件】英伟达（Nvidia Corp.）；美国商务部在美国科技硬件贸易监管环境：对云服务商实行客户溯源审查，并建立撤回算力机制以执行对华禁令",
-            "【起因与机理】应对美国商务部针对AI算力远程访问的强化出口限制",
-            "【调查与监管诉求】英伟达强制实施客户准入审查与合规溯源。",
-            "【行业影响与走向】不合规的算力供应商面临配额撤回与供应中断风险。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Nvidia Corp.; U.S. Department of Commerce: Mandating customer sourcing audits and establishing compute revocation protocols",
-            "[Root Cause & Mechanism] Compliance with U.S. restrictions on remote access to AI computing resources",
-            "[Key Fact Detail] Nvidia enforces mandatory customer vetting and compliance tracing.",
-            "[Key Position & Outlook] Non-compliant providers face immediate quota revocation and supply termination."
-          ],
-          "industry_impact_zh": "英伟达正通过将商业决策与出口合规绑定，实质性地将供应链审查延伸至云租用端的最后一公里。此举确立了从“卖硬件”向“管算力流向”的模式转型，标志着GPU配额已成为地缘政治博弈中的高权重筹码，对中国算力租赁市场形成强力挤压。",
-          "industry_impact_en": "Nvidia is effectively extending supply chain oversight to the 'last mile' of cloud consumption by tethering hardware allocation to strict export compliance. This marks a strategic shift from pure hardware sales to governing compute flow, solidifying GPU quotas as a high-stakes geopolitical lever and creating significant headwinds for China’s AI-as-a-Service providers."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 22:21:04 UTC",
+      "updated_at": "2026-11-29 22:35:12 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -261,20 +261,20 @@
           "url": "https://x.com/omarsar0/status/2126820737369649635"
         },
         {
-          "id": "90ba6c35a2bcb9c0",
-          "name": "@EdLudlow",
-          "handle": "@EdLudlow",
+          "id": "b226eb036ac25f75",
+          "name": "@NFL",
+          "handle": "@NFL",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/EdLudlow",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：到目前为止，Instict 是假日优惠中非常好的人工智能代理。 Dots/chatgpt 更适合项目规划。 Grok 用于正在进行的更大项目和工作，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "Instict is a very good ai agent so far for holiday deals. Dots/chatgpt much better for project planning. Grok for ongoin",
-          "quote_zh": "到目前为止，Instict 是假日优惠中非常好的人工智能代理。 Dots/chatgpt 更适合项目规划。 Grok 用于正在进行的更大项目和工作",
-          "quote_en": "Instict is a very good ai agent so far for holiday deals. Dots/chatgpt much better for project planning. Grok for ongoing bigger projects and work",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/NFL",
+          "topic_zh": "@NFL 行业前沿观察",
+          "topic_en": "@NFL on AI",
+          "event_context_zh": "本赛季最受期待的比赛之一变成了一场屠杀，旧金山 49 人队在“周日橄榄球之夜”中以 35 比 10 横扫明尼苏达维京人队，在墨西哥城大获全胜。旧金山队可以说是联盟中进攻最好的球队，绝对可以说是击败了联盟",
+          "event_context_en": "FINAL: The @Vikings win by two scores to move to 8-3!",
+          "quote_zh": "决赛：@Vikings 以两分获胜，以 8-3 获胜！",
+          "quote_en": "FINAL: The @Vikings win by two scores to move to 8-3!",
+          "thesis_zh": "深入探讨@NFL 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @NFL on AI, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -285,14 +285,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-29T20:13:02+00:00",
-          "url": "https://x.com/EdLudlow/status/2127133756066762815"
+          "published_at": "2026-11-29T21:02:02+00:00",
+          "url": "https://x.com/NFL/status/2127146087039578548"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 22:21:04 UTC",
+      "updated_at": "2026-11-29 22:35:12 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
