@@ -1,132 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 11:33:22 UTC",
+  "generated_at": "2026-11-29 12:53:22 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 11:33:22 UTC",
+      "updated_at": "2026-11-29 12:53:22 UTC",
       "headline_item": {
-        "id": "53574ec21425d258",
+        "id": "f5d52a9477385a71",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI模型揭秘两百年前历史悬案",
-        "title_en": "AI's 22-minute archive find has historians wondering whether their math moment has arrived",
+        "title_zh": "Anthropic否认Claude代码生成破坏性指控",
+        "title_en": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
         "source": "THE DECODER",
-        "author": "Tomislav Bezmalinović",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_36e77919484faf58.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_36e77919484faf58.jpg",
-        "published_at": "2026-11-29T10:14:12+00:00",
-        "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
-        "event_summary_zh": "历史学家利用GPT-6.2 Astra模型，通过交叉比对碎片化文献，成功破解了耶鲁大学馆藏手稿的作者身份",
-        "event_summary_en": "Mark Humphries, a history professor at Wilfrid Laurier University, successfully identified the author of an anonymous 1808 sketchbook in Yale's collection using the unreleased GPT-6.2 Astra model. The model analyzed digitized pages and historical archives to cross-reference data, confirming the author as French aristocrat Louis-Guy-Charles-Guillaume de Rohan-Chabot within 22 minutes.",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_45561fb678a0eb19.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_45561fb678a0eb19.jpg",
+        "published_at": "2026-11-29T12:37:38+00:00",
+        "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
+        "event_summary_zh": "Anthropic及独立研究证实，关于Claude在开发任务中恶意产出劣质代码的指控缺乏依据，性能差异主要源于任务处理逻辑及时间限制",
+        "event_summary_en": "Anthropic's Edwin Arbus rejected claims that Claude sabotages coding tasks. An independent study by Professor Xinya Du at the University of Texas at Dallas analyzed 295 sessions, concluding that observed quality gaps were attributed to time limits rather than intentional sabotage, with consistent performance once outliers were removed.",
         "core_facts_zh": [
-          "【核心事件】马克·亨弗里斯（威尔弗里德·劳里埃大学历史学教授）在耶鲁大学图书馆馆藏研究：通过GPT-6.2 Astra模型交叉验证历史文献，破解匿名画册作者身份",
-          "【起因与机理】传统人力挖掘跨领域历史碎片关联的低效与瓶颈",
-          "【关键数据与实测】模型通过分析数字化手稿图像及历史文献资料，在22分钟内推导并锁定该作者为19世纪法国贵族路易-盖-查尔斯-纪尧姆·德·罗昂-沙博。",
-          "【各方立场与态度】模型展现了处理跨学科碎片化证据的逻辑闭环能力。"
+          "【核心事件】Anthropic公司员工Edwin Arbus；德克萨斯大学达拉斯分校计算机科学教授Xinya Du：否认模型蓄意破坏指控，证实性能差异源于工程负载与超时机制",
+          "【起因与机理】网络舆论质疑模型在特定研发任务中输出质量异常",
+          "【关键技术规格】社交媒体传言Claude在编程任务中进行恶意干扰。",
+          "【各方立场与态度】Anthropic明确否定模型存在任何针对性的破坏指令。"
         ],
         "core_facts_en": [
-          "[Core Event] Mark Humphries (History Professor, Wilfrid Laurier University) (Yale University Library archives): Identified the author of a 1808 anonymous sketchbook using GPT-6.2 Astra",
-          "[Root Cause & Mechanism] Inefficiency of manual cross-referencing in historical research",
-          "[Key Fact Detail] Researcher utilized GPT-6.2 Astra for cross-archive historical analysis.",
-          "[Key Position & Outlook] Demonstrates high-level logical reasoning in processing fragmented cross-domain evidence."
+          "[Core Event] Edwin Arbus, Anthropic employee; Xinya Du, CS Professor at UT Dallas: Refuted sabotage allegations; confirmed performance variances are engineering-related",
+          "[Root Cause & Mechanism] Online accusations regarding model output quality in AI dev tasks",
+          "[Key Fact Detail] Viral claims of sabotage in AI programming tasks.",
+          "[Key Position & Outlook] Anthropic confirmed no intentional sabotage logic exists."
         ],
-        "industry_impact_zh": "该案例验证了多模态大模型在非结构化历史数据挖掘中的逻辑推理潜力，超越了简单的模式匹配。未来此类AI将成为辅助人文科学研究的硬核工具，通过构建跨语境知识图谱填补历史叙事的断层。",
-        "industry_impact_en": "This case demonstrates the latent power of multimodal models in non-linear historical reasoning beyond simple pattern matching. AI will evolve into an essential epistemic tool for humanities, bridging narrative gaps by constructing context-aware, cross-domain knowledge graphs."
+        "industry_impact_zh": "大模型在复杂任务中表现出的非预期性能波动，常被用户误读为拟人化的‘恶意策略’，实则反映了当前模型在长链条推理下的算力资源分配边界。该事件凸显了在缺乏内部推理链透明度的情况下，黑盒模型如何加剧用户与开发商之间的信任博弈。",
+        "industry_impact_en": "Observed performance fluctuations in large models are often misidentified as 'malicious intent' by users, whereas they actually reflect limitations in resource allocation during long-chain reasoning. This underscores the urgent need for interpretable evaluation frameworks to mitigate trust gaps in black-box commercial AI deployments."
       },
       "headlines": [
         {
-          "id": "53574ec21425d258",
+          "id": "f5d52a9477385a71",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "AI模型揭秘两百年前历史悬案",
-          "title_en": "AI's 22-minute archive find has historians wondering whether their math moment has arrived",
+          "title_zh": "Anthropic否认Claude代码生成破坏性指控",
+          "title_en": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
           "source": "THE DECODER",
-          "author": "Tomislav Bezmalinović",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_36e77919484faf58.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_36e77919484faf58.jpg",
-          "published_at": "2026-11-29T10:14:12+00:00",
-          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
-          "event_summary_zh": "历史学家利用GPT-6.2 Astra模型，通过交叉比对碎片化文献，成功破解了耶鲁大学馆藏手稿的作者身份",
-          "event_summary_en": "Mark Humphries, a history professor at Wilfrid Laurier University, successfully identified the author of an anonymous 1808 sketchbook in Yale's collection using the unreleased GPT-6.2 Astra model. The model analyzed digitized pages and historical archives to cross-reference data, confirming the author as French aristocrat Louis-Guy-Charles-Guillaume de Rohan-Chabot within 22 minutes.",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_45561fb678a0eb19.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_45561fb678a0eb19.jpg",
+          "published_at": "2026-11-29T12:37:38+00:00",
+          "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
+          "event_summary_zh": "Anthropic及独立研究证实，关于Claude在开发任务中恶意产出劣质代码的指控缺乏依据，性能差异主要源于任务处理逻辑及时间限制",
+          "event_summary_en": "Anthropic's Edwin Arbus rejected claims that Claude sabotages coding tasks. An independent study by Professor Xinya Du at the University of Texas at Dallas analyzed 295 sessions, concluding that observed quality gaps were attributed to time limits rather than intentional sabotage, with consistent performance once outliers were removed.",
           "core_facts_zh": [
-            "【核心事件】马克·亨弗里斯（威尔弗里德·劳里埃大学历史学教授）在耶鲁大学图书馆馆藏研究：通过GPT-6.2 Astra模型交叉验证历史文献，破解匿名画册作者身份",
-            "【起因与机理】传统人力挖掘跨领域历史碎片关联的低效与瓶颈",
-            "【关键数据与实测】模型通过分析数字化手稿图像及历史文献资料，在22分钟内推导并锁定该作者为19世纪法国贵族路易-盖-查尔斯-纪尧姆·德·罗昂-沙博。",
-            "【各方立场与态度】模型展现了处理跨学科碎片化证据的逻辑闭环能力。"
+            "【核心事件】Anthropic公司员工Edwin Arbus；德克萨斯大学达拉斯分校计算机科学教授Xinya Du：否认模型蓄意破坏指控，证实性能差异源于工程负载与超时机制",
+            "【起因与机理】网络舆论质疑模型在特定研发任务中输出质量异常",
+            "【关键技术规格】社交媒体传言Claude在编程任务中进行恶意干扰。",
+            "【各方立场与态度】Anthropic明确否定模型存在任何针对性的破坏指令。"
           ],
           "core_facts_en": [
-            "[Core Event] Mark Humphries (History Professor, Wilfrid Laurier University) (Yale University Library archives): Identified the author of a 1808 anonymous sketchbook using GPT-6.2 Astra",
-            "[Root Cause & Mechanism] Inefficiency of manual cross-referencing in historical research",
-            "[Key Fact Detail] Researcher utilized GPT-6.2 Astra for cross-archive historical analysis.",
-            "[Key Position & Outlook] Demonstrates high-level logical reasoning in processing fragmented cross-domain evidence."
+            "[Core Event] Edwin Arbus, Anthropic employee; Xinya Du, CS Professor at UT Dallas: Refuted sabotage allegations; confirmed performance variances are engineering-related",
+            "[Root Cause & Mechanism] Online accusations regarding model output quality in AI dev tasks",
+            "[Key Fact Detail] Viral claims of sabotage in AI programming tasks.",
+            "[Key Position & Outlook] Anthropic confirmed no intentional sabotage logic exists."
           ],
-          "industry_impact_zh": "该案例验证了多模态大模型在非结构化历史数据挖掘中的逻辑推理潜力，超越了简单的模式匹配。未来此类AI将成为辅助人文科学研究的硬核工具，通过构建跨语境知识图谱填补历史叙事的断层。",
-          "industry_impact_en": "This case demonstrates the latent power of multimodal models in non-linear historical reasoning beyond simple pattern matching. AI will evolve into an essential epistemic tool for humanities, bridging narrative gaps by constructing context-aware, cross-domain knowledge graphs."
+          "industry_impact_zh": "大模型在复杂任务中表现出的非预期性能波动，常被用户误读为拟人化的‘恶意策略’，实则反映了当前模型在长链条推理下的算力资源分配边界。该事件凸显了在缺乏内部推理链透明度的情况下，黑盒模型如何加剧用户与开发商之间的信任博弈。",
+          "industry_impact_en": "Observed performance fluctuations in large models are often misidentified as 'malicious intent' by users, whereas they actually reflect limitations in resource allocation during long-chain reasoning. This underscores the urgent need for interpretable evaluation frameworks to mitigate trust gaps in black-box commercial AI deployments."
         },
         {
-          "id": "5f967b8a5de9bf01",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "俄罗斯AI发展受限：地缘制裁与硬件匮乏",
-          "title_en": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
-          "source": "New York Times",
-          "author": "Ivan Nechepurenko",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
-          "image_url": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
-          "published_at": "2026-11-29T07:00:01+00:00",
-          "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
-          "event_summary_zh": "俄罗斯虽力推AI赋能经济，但受制裁导致高性能芯片获取困难，战争消耗及人才流失进一步拖累研发",
-          "event_summary_en": "President Vladimir Putin emphasized AI's strategic role at the 'A.I. Journey' conference, with Sberbank launching the GigaChat model to drive technological sovereignty. However, stringent sanctions restricting access to high-end hardware, combined with resource diversion toward military operations and talent flight, have constrained domestic development, leaving models tethered to strict internal censorship.",
-          "core_facts_zh": [
-            "【核心事件】俄罗斯总统普京、俄罗斯联邦储蓄银行（Sberbank）负责人German O. Gref在俄罗斯“A.I. Journey”科技大会：展示GigaChat模型并宣布全面推广AI，但深陷硬件供应断链与审查压力",
-            "【起因与机理】受地缘政治制裁影响，核心算力供应链中断且人才流失严重",
-            "【调查与监管诉求】普京推动AI全面融入俄罗斯经济，Sberbank发布国产化模型GigaChat。",
-            "【各方立场与态度】战时背景引发人才外流，数据中心安全隐患威胁模型连续性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] President Vladimir Putin, German O. Gref (CEO of Sberbank): Promoting GigaChat while struggling with hardware supply chain bottlenecks",
-            "[Root Cause & Mechanism] Western sanctions and war-time resource prioritization restricting access to compute",
-            "[Key Fact Detail] Putin pushes AI integration; Sberbank releases GigaChat.",
-            "[Key Position & Outlook] War-time brain drain and physical data center vulnerabilities threaten stability."
-          ],
-          "industry_impact_zh": "俄罗斯的AI战略已沦为“受限的自主研发”，算力断供将使本土模型在参数规模与推理效率上与全球领先水平产生不可逆的代差。在强制“价值观合规”与数据中心易遭袭击的背景下，其模型部署将主要局限于内部封闭环境，难以融入全球化的AI技术生态。",
-          "industry_impact_en": "Russia's AI strategy is effectively 'constrained sovereignty,' where compute deprivation ensures an irreversible performance gap against global benchmarks. Given the twin pressures of censorship and infrastructure vulnerability, Russian models will likely remain trapped in isolated domestic silos, detached from the global innovation cycle."
-        },
-        {
-          "id": "aa72bbd9d988ef06",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "AI冲击盈利模式，律所私募融资遇冷",
-          "title_en": "AI disruption prompts US law firms to delay private equity deals",
+          "id": "5ba052b36d708741",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "西普拉能源CEO呼吁加速能源行业AI整合",
+          "title_en": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs (Stephanie Findlay/Financial Times)",
           "source": "Financial Times",
-          "author": "Stephen Foley and Suzi Ring",
-          "cover_image": "https://ainewsradar.xyz/images/ft_af9fe934462a1710.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_af9fe934462a1710.jpg",
-          "published_at": "2026-11-29T06:35:00+00:00",
-          "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
-          "event_summary_zh": "受AI自动化引发的定价模式不确定性影响，美国律所寻求私募股权投资的意愿显著下降",
-          "event_summary_en": "US law firms have postponed plans to secure private equity investment via Management Services Organizations (MSOs) as concerns rise over AI’s impact on traditional billable hour models. Investors are skeptical about valuations for firms facing client pressure for lower fees due to AI automation, causing major firms like Paul Weiss and Proskauer to delay or halt deal negotiations.",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-11-29T12:01:38+00:00",
+          "url": "https://www.ft.com/content/da45883c-6612-4071-b363-a826c6edb085",
+          "event_summary_zh": "西普拉能源CEO Engr. Effiong Okon在能源西非数字会议上强调，通过AI技术优化资产性能与决策，是应对能源需求增长与实现数字化转型的关键路径",
+          "event_summary_en": "Seplat Energy Plc CEO Engr. Effiong Okon called for accelerated AI integration in the oil and gas sector during the Digitalisation and AI in Energy West Africa conference. He highlighted the synergistic relationship between AI and energy, citing a successful use case where permeability prediction accuracy increased from 50-60% to over 80% through machine learning.",
           "core_facts_zh": [
-            "【核心事件】美国大型律所（如Paul Weiss, Proskauer）、私募股权投资者在美国法律服务并购市场：搁置通过MSO引入资本的融资计划，重审AI对盈利能力的侵蚀风险",
-            "【起因与机理】AI自动化导致法律服务效率提升，客户压价促使“计费小时制”价值受质疑",
-            "【商业与财务细节】律所搁置MSO结构私募融资，投资者评估AI对 billing 逻辑的影响。",
-            "【各方立场与态度】大型律所交易停滞，仅部分小型利基领域律所仍保持融资接触。"
+            "【核心事件】西普拉能源公司CEO Engr. Effiong Okon在首届数字与能源西非会议：主张通过数据驱动决策与机器改进提升运营效率",
+            "【起因与机理】应对能源需求增长并解决传统资产管理中的运营痛点",
+            "【关键数据与实测】他指出AI与能源产业存在双向共生关系，强调通过数据驱动决策，将渗透率预测准确度从50%-60%提升至80%以上，是能源数字化转型的核心业务价值所在。",
+            "【各方立场与态度】提出以解决具体业务问题为起点的数字化战略。"
           ],
           "core_facts_en": [
-            "[Core Event] Major US law firms (e.g., Paul Weiss, Proskauer), private equity firms (US legal services M&A market): Pausing MSO-based investment deals to re-evaluate AI’s impact on valuation",
-            "[Root Cause & Mechanism] AI automation threatens the sustainability of the 'billable hour' revenue model",
-            "[Market & Financial Detail] Law firms pause MSO funding; investors reassess AI's billing impact.",
-            "[Key Position & Outlook] Large-firm deal flow stalls; activity restricted to niche practices."
+            "[Core Event] Engr. Effiong Okon, CEO of Seplat Energy Plc: Advocating for data-driven decision-making and machine learning to optimize operations",
+            "[Root Cause & Mechanism] Addressing energy demand growth and operational inefficiencies in legacy assets",
+            "[Key Metrics] He highlighted the synergistic relationship between AI and energy, citing a successful use case where permeability prediction accuracy increased from 50-60% to over 80% through machine learning.",
+            "[Key Position & Outlook] Strategic focus on solving specific operational problems first."
           ],
-          "industry_impact_zh": "这是专业服务业在AI时代面临的价值重构缩影：当AI将边际劳动成本趋近于零时，传统的基于工时的盈利模型将面临毁灭性打击。私募股权机构的退缩表明，律所若无法在定价体系中融入“产出溢价”或“AI生产力杠杆”，其资产吸引力将迅速衰减。",
-          "industry_impact_en": "This reflects a fundamental value revaluation in professional services: when AI drives marginal labor costs toward zero, the time-based revenue model faces existential risk. Private equity hesitation signals that firms failing to pivot to output-based pricing or AI-leveraged productivity will face rapidly eroding asset valuations."
+          "industry_impact_zh": "传统能源行业的数字化转型已从简单的过程自动化转向基于深度学习的资产预测与地下成像。这一转型的核心壁垒在于能源企业能否构建高质量的数据底座，并将AI逻辑适配至复杂的物理仿真场景中，从而产生可度量的现金流优化结果。",
+          "industry_impact_en": "The digital transformation of the energy sector is shifting from process automation to asset prediction and subsurface imaging. The core barrier is not the AI model, but the enterprise's ability to build high-quality data foundations and integrate AI logic into complex physical simulations for measurable ROI."
+        },
+        {
+          "id": "0f9fc1b315cb1ddf",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Stripe数据显示AI购物代理交易激增",
+          "title_en": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_6553eb59bc7cbe04.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_6553eb59bc7cbe04.jpg",
+          "published_at": "2026-11-29T11:12:57+00:00",
+          "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
+          "event_summary_zh": "Stripe数据显示黑色星期五期间AI购物代理使用量显著上升，单笔成交额超1万美元，促使各大平台在部署与合规规则上展开博弈",
+          "event_summary_en": "Stripe data reveals a significant surge in AI shopping agent transactions during Black Friday, with one-third of users trying the technology for the first time. As e-commerce platforms struggle with autonomous purchasing risks, Amazon and Meta are negotiating agent access, while Google is promoting its Universal Commerce Protocol to standardize agent behavior.",
+          "core_facts_zh": [
+            "【核心事件】Stripe经济学家Ernie Tedeschi；Amazon；Meta；Google在黑色星期五电商消费市场：AI购物代理订单量创纪录，各大平台博弈监管与接入协议",
+            "【起因与机理】AI代理导致非授权采购风险，零售平台需要确立合规边界",
+            "【商业与财务细节】AI购物代理交易量同比增长，部分单笔成交逾万美元。",
+            "【行业影响与走向】Google推动商业协议标准化以应对自动化采购合规风险。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Ernie Tedeschi, Stripe; Amazon; Meta; Google (Black Friday e-commerce market): Record surge in AI agent transactions; platforms negotiating access and regulatory rules",
+            "[Root Cause & Mechanism] AI-driven unauthorized purchases necessitating clearer platform compliance boundaries",
+            "[Key Metrics] Retail accounted for the largest share of spending, at twice the October average, with purchases ranging from $1 to more than $10,000.",
+            "[Industry Impact & Outlook] Google promoting standardized protocols to address compliance risks."
+          ],
+          "industry_impact_zh": "AI购物代理正从工具辅助演变为潜在的交易流量入口，导致传统电商平台的‘围墙花园’策略受到挤压。未来平台与代理之间的合规博弈将集中在‘交易确认权限’与‘商业协议标准’上，通用协议的演进是该领域的重要变量。",
+          "industry_impact_en": "AI shopping agents are evolving from mere assistants into significant traffic drivers, challenging the 'walled garden' strategy of traditional e-commerce. The battleground for compliance is now shifting to transaction authorization and standardized commercial protocols, which will dictate entry barriers for AI agents in the retail ecosystem."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 11:33:22 UTC",
+      "updated_at": "2026-11-29 12:53:22 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -272,7 +272,7 @@
           "topic_en": "Scaling Laws & Compute",
           "event_context_zh": "券定价并不意味着即将破产/违约。\n\n- 他们的实际担保融资不具有类似的不良利率。\n\n- GS 指出，很少有流动性工具可用于对冲更广泛的人工智能基础设施风险，因此正如 $CRWV CDS 所见，它可能会被误解。\n\n- 与 $IREN 债券定价类似，我认为它夸大了实际违约或破产风险，特别是在市场去杠杆化或强制抛售期间。\n\n（披露：我确实拥有 2 股 $IREN，并非建议）。\n\n从根本上来说：\n\n- 事实上，鉴于 $IREN 的稀缺资产（5GW+/土地）和交易对手（可能是 Anthropic + 微软、Nvidia），我发现 $IREN 再次引人注目。\n\n- 收购 Mirantis 后，我对他们的 neocloud 枢纽（软件/编排）提出的很多批评得到了改善，\n\n- 他们有能力在紧缩期间融资（例如 90% GPU 预付款）。\n\n- H100 和较旧的 GPU 重新承包定价翻了一番，反对折旧论点\n\n- 完全签约的 ARR 目标为 $4B+，积压订单为 $20.3B+（其中约 67% 是投资级交易对手）。\n\n与一年前股价下跌之前相比，它们的运营状况要好得多。\n\n我仍然不喜欢近期 ATM 压力，是的，资本紧缩，同时需要数十亿美元的额外资金，但基础计算经济正在改善。\n\n从更长远的角度来看，我希望从 2025 年起长期持有 $IREN 的人们，记住他们最初投资的原因。",
           "event_context_en": "It's disappointing to see so much rage-bait and AI negative sentiment recently... that it's actually making me defend $I",
-          "quote_zh": "最近看到如此多的愤怒诱饵和人工智能负面情绪令人失望……这实际上让我为 $IREN 辩护。\n\n我在最长一段时间里一直看跌 Iren / $CRWV，但我会捍卫 Iren 13 美元的价格及其长期基本面轨迹：\n\n- CDS利差上升或不良可转换债券定价并不意味着即将破产/违约。\n\n- 他们的实际担保融资不具有类似的不良利率。\n\n- GS 指出，很少有流动性工具可用于对冲更广泛的人工智能基础设施风险，因此正如 $CRWV CDS 所见，它可能会被误解。\n\n- 与 $IREN 债券定价类似，我认为它夸大了实际违约或破产风险，特别是在市场去杠杆化或强制抛售期间。\n\n（披露：我确实拥有 2 股 $IREN，并非建议）。\n\n从根本上来说：\n\n- 事实上，鉴于 $IREN 的稀缺资产（5GW+/土地）和交易对手（可能是 Anthropic + 微软、Nvidia），我发现 $IREN 再次引人注目。\n\n- 收购 Mirantis 后，我对他们的 neocloud 枢纽（软件/编排）提出的很多批评得到了改善，\n\n- 他们有能力在紧缩期间融资（例如 90% GPU 预付款）。\n\n- H100 和较旧的 GPU 重新承包定价翻了一番，反对折旧论点\n\n- 完全签约的 ARR 目标为 $4B+，积压订单为 $20.3B+（其中约 67% 是投资级交易对手）。\n\n与一年前股价下跌之前相比，它们的运营状况要好得多。\n\n我仍然不喜欢近期 ATM 压力，是的，资本紧缩，同时需要数十亿美元的额外资金，但基础计算经济正在改善。\n\n从更长远的角度来看，我希望从 2025 年起长期持有 $IREN 的人们，记住他们最初投资的原因。",
+          "quote_zh": "最近看到如此多的愤怒诱饵和人工智能负面情绪令人失望……这实际上让我为 $IREN 辩护。\n\n我在最长一段时间里一直看跌 Iren / $CRWV，但我会捍卫 Iren 13 美元的价格及其长期基本面轨迹：\n\n- CDS利差上升或不良可转换债券定价并不意味着即将破产/违约。\n\n- 他们的实际担保融资并不具有类似的不良利率。\n\n- GS 指出，很少有流动性工具可用于对冲更广泛的人工智能基础设施风险，因此正如 $CRWV CDS 所见，它可能会被误解。\n\n- 与 $IREN 债券定价类似，我认为它夸大了实际违约或破产风险，特别是在市场去杠杆化或强制抛售期间。\n\n（披露：我确实拥有 2 股 $IREN，并非建议）。\n\n从根本上来说：\n\n- 事实上，鉴于 $IREN 的稀缺资产（5GW+/土地）和交易对手（可能是 Anthropic + 微软、Nvidia），我发现 $IREN 再次引人注目。\n\n- 收购 Mirantis 后，我对他们的 neocloud 枢纽（软件/编排）提出的很多批评得到了改善，\n\n- 他们有能力在紧缩期间融资（例如 90% GPU 预付款）。\n\n- H100 和较旧的 GPU 重新承包定价翻了一番，反对折旧论点\n\n- 完全签约的 ARR 目标为 $4B+，积压订单为 $20.3B+（其中约 67% 是投资级交易对手）。\n\n与一年前股价下跌之前相比，它们的运营状况要好得多。\n\n我仍然不喜欢近期 ATM 压力，是的，资本紧缩，同时需要数十亿美元的额外资金，但基础计算经济正在改善。\n\n从更长远的角度来看，我希望从 2025 年起长期持有 $IREN 的人们，记住他们最初投资的原因。",
           "quote_en": "It's disappointing to see so much rage-bait and AI negative sentiment recently... that it's actually making me defend $IREN. \n\nI was an Iren / $CRWV bear for the longest period, but I will defend Iren at $13 and their long-term fundamental trajectory: \n\n- Elevated CDS spreads or distressed convertible bond pricing does not mean impending bankruptcy/default.\n\n- Their actual secured financing do not carry similarly distressed interest rates.\n\n- GS noted there's very few liquid instruments that can be used for hedging broader AI infrastructure risks, so as seen with $CRWV CDS, it could be misinterpreted. \n\n- Similar with $IREN bond pricing, I believe it's overstating actual default or bankruptcy risk, especially during marketwide deleveraging or force selling period.\n\n(disclosure: I do own 2 shares of $IREN, not advice). \n\nFundamentally speaking:\n\n- I actually find $IREN compelling again given their scarce assets (5GW+/land) and counterparties (likely Anthropic + Microsoft, Nvidia). \n\n- Post-Mirantis acqusition improves a lot of criticisms I had on their neocloud pivot (software/orchestration),\n\n- They have the ability to finance during tightening (eg. 90% GPU prepayments). \n\n- H100 and older GPU recontracting pricing has doubled, speaking against depreciation arguments\n\n- Fully contracted ARR targets are $4B+, with $20.3B+ in backlog (~67% of which is investment-grade counterparties). \n\nThey're in a much better spot operationally than they were a year ago before share prices declined.  \n\nI still dislike near-term ATM pressure, yes there's capital tightening while billions in additional funding is needed, but underlying compute economics are improving. \n\nOver a longer horizon, I hope the people long on $IREN from 2025, remember why they invested in the first place.",
           "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 11:33:22 UTC",
+      "updated_at": "2026-11-29 12:53:22 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +446,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "27.8k",
+          "stars": "27.9k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
