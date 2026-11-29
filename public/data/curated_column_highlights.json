@@ -1,128 +1,131 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 06:17:46 UTC",
+  "generated_at": "2026-11-29 06:34:55 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 06:17:46 UTC",
+      "updated_at": "2026-11-29 06:34:55 UTC",
       "headline_item": {
-        "id": "cfdebac69daff574",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善",
-        "title_en": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "https://ainewsradar.xyz/images/ft_468d835320ee3613.jpg",
-        "image_url": "https://ainewsradar.xyz/images/ft_468d835320ee3613.jpg",
-        "published_at": "2026-11-29T05:55:15+00:00",
-        "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1",
-        "event_summary_zh": "亨利·谢夫林 (Henry Shevlin) 表示，在现阶段有目的地构建有意识的人工智能是“相当鲁莽的”。他是谷歌 DeepMind 的内部哲学家，他向英国《金融时报》阐述了这一观点。 Shevlin 自称是人工智能伦理学家和认知科学哲学家，于 5 月加入 DeepMind",
-        "event_summary_en": "Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+        "id": "628203675cce925a",
+        "tag_zh": "💼 商业落地",
+        "tag_en": "💼 Business Cases",
+        "title_zh": "深度求索发布AI安全独立评估报告",
+        "title_en": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed \"limited ability\" to self-replicate or deceive its creators (Chong Ming Lee/South China Morning Post)",
+        "source": "South China Morning Post",
+        "author": "South China Morning Post",
+        "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
+        "published_at": "2026-11-29T06:30:00+00:00",
+        "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
+        "event_summary_zh": "深度求索委托Concordia AI完成V4 Pro模型安全评估，显示其自我复制与欺诈能力有限但仍存在潜在风险",
+        "event_summary_en": "DeepSeek commissioned Beijing-based consultancy Concordia AI to conduct an independent risk assessment of its flagship V4 Pro model. The report concluded that the model demonstrates safety improvements across five categories, including cyberattack and loss of control, while warning that existing safeguards could still be circumvented by sophisticated actors.",
         "core_facts_zh": [
-          "【核心事件】谷歌 (Google / DeepMind)：谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善",
-          "【核心事实细节】谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善。",
-          "【行业研判】他致力于机器意识、人与人工智能的关系。"
+          "【核心事件】深度求索（DeepSeek）、Concordia AI（安全咨询机构）在北京/AI行业安全评估：完成对V4 Pro 0813版本的独立安全审计，并发布涵盖五大风险类别的评估结果",
+          "【起因与机理】应对开源权重模型潜在的滥用风险，建立行业信任与合规管理机制",
+          "【关键技术规格】深度求索委托第三方评估以增强模型安全透明度。",
+          "【行业影响与走向】行业通过独立审计建立AI风险管理标准，旨在平衡开源权重模型的易用性与安全管控。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
-          "[Root Cause & Mechanism] Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI.",
-          "[Key Fact] Building conscious AI on purpose would be “pretty reckless” at this stage, says Henry Shevlin."
+          "[Core Event] DeepSeek, Concordia AI: Conducted an independent audit of V4 Pro 0813 covering five risk categories, maintaining independence without DeepSeek intervention",
+          "[Root Cause & Mechanism] To address misuse risks in open-weight models and establish industry trust",
+          "[Market & Financial Detail] DeepSeek commissions third-party audit to enhance model transparency.",
+          "[Industry Impact & Outlook] The industry is standardizing AI risk management to balance the accessibility and security of open-weight models."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "开源权重模型正面临从技术领先转向安全合规的博弈期，通过第三方独立审计消除“黑箱”顾虑是获取全球监管准入的核心策略。然而，审计结果暗示现有的防护层在对抗性攻击面前依然脆弱，预示着未来AI安全治理将从单一模型加固转向全链路动态合规管理。",
+        "industry_impact_en": "Open-weight models are shifting from a focus on performance to regulatory compliance, where independent auditing is now a critical tool for market entry. The vulnerability of these safeguards against adversarial actors suggests that future AI governance must evolve beyond static model hardening toward full-lifecycle compliance monitoring."
       },
       "headlines": [
         {
-          "id": "cfdebac69daff574",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善",
-          "title_en": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
+          "id": "628203675cce925a",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "深度求索发布AI安全独立评估报告",
+          "title_en": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed \"limited ability\" to self-replicate or deceive its creators (Chong Ming Lee/South China Morning Post)",
+          "source": "South China Morning Post",
+          "author": "South China Morning Post",
+          "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
+          "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
+          "published_at": "2026-11-29T06:30:00+00:00",
+          "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
+          "event_summary_zh": "深度求索委托Concordia AI完成V4 Pro模型安全评估，显示其自我复制与欺诈能力有限但仍存在潜在风险",
+          "event_summary_en": "DeepSeek commissioned Beijing-based consultancy Concordia AI to conduct an independent risk assessment of its flagship V4 Pro model. The report concluded that the model demonstrates safety improvements across five categories, including cyberattack and loss of control, while warning that existing safeguards could still be circumvented by sophisticated actors.",
+          "core_facts_zh": [
+            "【核心事件】深度求索（DeepSeek）、Concordia AI（安全咨询机构）在北京/AI行业安全评估：完成对V4 Pro 0813版本的独立安全审计，并发布涵盖五大风险类别的评估结果",
+            "【起因与机理】应对开源权重模型潜在的滥用风险，建立行业信任与合规管理机制",
+            "【关键技术规格】深度求索委托第三方评估以增强模型安全透明度。",
+            "【行业影响与走向】行业通过独立审计建立AI风险管理标准，旨在平衡开源权重模型的易用性与安全管控。"
+          ],
+          "core_facts_en": [
+            "[Core Event] DeepSeek, Concordia AI: Conducted an independent audit of V4 Pro 0813 covering five risk categories, maintaining independence without DeepSeek intervention",
+            "[Root Cause & Mechanism] To address misuse risks in open-weight models and establish industry trust",
+            "[Market & Financial Detail] DeepSeek commissions third-party audit to enhance model transparency.",
+            "[Industry Impact & Outlook] The industry is standardizing AI risk management to balance the accessibility and security of open-weight models."
+          ],
+          "industry_impact_zh": "开源权重模型正面临从技术领先转向安全合规的博弈期，通过第三方独立审计消除“黑箱”顾虑是获取全球监管准入的核心策略。然而，审计结果暗示现有的防护层在对抗性攻击面前依然脆弱，预示着未来AI安全治理将从单一模型加固转向全链路动态合规管理。",
+          "industry_impact_en": "Open-weight models are shifting from a focus on performance to regulatory compliance, where independent auditing is now a critical tool for market entry. The vulnerability of these safeguards against adversarial actors suggests that future AI governance must evolve beyond static model hardening toward full-lifecycle compliance monitoring."
+        },
+        {
+          "id": "e69654ee49441513",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "俄籍投资人被曝持有Tether巨额股份",
+          "title_en": "The Russian billionaire with a secret stake in Tether",
           "source": "Financial Times",
           "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_468d835320ee3613.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_468d835320ee3613.jpg",
-          "published_at": "2026-11-29T05:55:15+00:00",
-          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1",
-          "event_summary_zh": "亨利·谢夫林 (Henry Shevlin) 表示，在现阶段有目的地构建有意识的人工智能是“相当鲁莽的”。他是谷歌 DeepMind 的内部哲学家，他向英国《金融时报》阐述了这一观点。 Shevlin 自称是人工智能伦理学家和认知科学哲学家，于 5 月加入 DeepMind",
-          "event_summary_en": "Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+          "cover_image": "https://ainewsradar.xyz/images/ft_067e7f04d1c68496.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ft_067e7f04d1c68496.jpg",
+          "published_at": "2026-11-29T06:25:16+00:00",
+          "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13",
+          "event_summary_zh": "知情人士透露，俄罗斯风投家Vitaly Bezrodnykh自2017年起持有稳定币巨头Tether的巨额股份",
+          "event_summary_en": "Russian venture capitalist Vitaly Bezrodnykh has been identified as holding a multibillion-dollar stake in Tether, the issuer of the world's largest USD-pegged stablecoin, since 2017. This revelation highlights concerns over the ownership transparency and potential geopolitical regulatory implications for the stablecoin entity.",
           "core_facts_zh": [
-            "【核心事件】谷歌 (Google / DeepMind)：谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善",
-            "【核心事实细节】谷歌DeepMind负责人表示，最近人工智能能力的飞跃来自于自我完善。",
-            "【行业研判】他致力于机器意识、人与人工智能的关系。"
+            "【核心事件】Vitaly Bezrodnykh（俄籍风险投资人）、Tether（稳定币发行机构）在全球加密资产市场：被披露持有Tether巨额股权，持股时间可追溯至2017年",
+            "【起因与机理】加密货币行业监管透明度要求与金融制裁背景下的股权穿透调查",
+            "【商业与财务细节】俄籍投资者被证实为Tether大股东。",
+            "【涉及范围与推进】可能触发监管对稳定币股权架构的深度调查。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
-            "[Root Cause & Mechanism] Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI.",
-            "[Key Fact] Building conscious AI on purpose would be “pretty reckless” at this stage, says Henry Shevlin."
+            "[Core Event] Vitaly Bezrodnykh, Tether (Global crypto asset market): Identified as a major shareholder since 2017",
+            "[Root Cause & Mechanism] Scrutiny over ownership transparency and cross-border financial regulations",
+            "[Regulatory & Investigation Focus] Russian investor confirmed as major Tether shareholder.",
+            "[Scope & Next Steps] Likely to trigger deeper regulatory investigations into stablecoin ownership structures."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "Tether作为离岸美元金融生态的核心节点，其股东结构一直处于监管阴影之下。此类披露将加剧全球金融监管机构对其资金来源与洗钱风控体系的穿透式审计压力，直接冲击其在去中心化金融体系中的信用背书。",
+          "industry_impact_en": "As a cornerstone of the offshore dollar ecosystem, Tether’s ownership structure remains a regulatory blind spot. This disclosure intensifies pressure for transparent audits from global regulators regarding its funding sources and AML frameworks, posing a significant risk to its credit standing in decentralized finance."
         },
         {
-          "id": "04976077358b620c",
+          "id": "73685e9dc94d2b5c",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "三星电子准备推出首款人形机器人",
-          "title_en": "Samsung Electronics gears up for debut of its first humanoid robot",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_a49a49b9600ef458.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_a49a49b9600ef458.jpg",
-          "published_at": "2026-11-29T05:50:01+00:00",
-          "url": "https://www.reuters.com/world/asia-pacific/samsung-electronics-gears-up-debut-its-first-humanoid-robot-2026-11-29/",
-          "event_summary_zh": "业务线办公桌上的交互式阅读\n\n今年 3 月，三星电子表示，其目标是到 2030 年将其工厂转变为人工智能驱动的工厂，并将人形机器人引入制造流程。 |\n三星电子上周向董事会展示了其人形机器人原型，并计划向董事会公布该模型",
-          "event_summary_en": "Interactive reads from the businessline desk\n\nIn March, Samsung Electronics said it aims to turn its factories into AI-driven plants by 2030 and introduce humanoid robots into manufacturing processes. | Photo Credit: Dado Ruvic\n\nSamsung Electronics presented its humanoid robot prototype to its board last week and plans to unveil the model to the public in January, a person familiar with the matter said, as the maker of memory chips and smartphones seeks new growth drivers.\n\nThe South Korean firm",
+          "title_zh": "资料来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者必须在订阅的基础上支付 BBC 许可费（泰晤士报）",
+          "title_en": "Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions (The Times)",
+          "source": "The Times",
+          "author": "The Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-11-29T06:10:17+00:00",
+          "url": "https://www.thetimes.com/uk/media/article/netflix-viewers-pay-bbc-licence-fee-8jzj0ql68",
+          "event_summary_zh": "泰晤士报：\n消息来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者除订阅外还必须支付 BBC 许可费——“Netflix 观众即使不观看其节目，也将被迫支付 BBC 许可费”。",
+          "event_summary_en": "“Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its programmes under plans for streaming giants to help fund the corporation.",
           "core_facts_zh": [
-            "【核心事件】三星电子准备推出首款人形机器人",
-            "【起因与机理】生成式数字人与虚拟演员渗透演艺工业引发行业伦理与从业者权益博弈，算法在敏感议题上的回避机制暴露出防御性对齐的技术短板。",
-            "【核心事实细节】三星电子准备推出首款人形机器人在全球产业与技术前沿一线。",
-            "【行业研判】|照片来源：Dado Ruvic\n\n三星电子上周向董事会展示了其人形机器人原型，并计划向董事会公布该模型。"
+            "【核心事件】资料来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者必须在订阅的基础上支付 BBC 许可费（泰晤士报）",
+            "【起因与机理】该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
+            "【核心事实细节】资料来源在印度移动金融与大额数字支付市场。",
+            "【行业研判】泰晤士报：\n英国文化大臣计划在圣诞节前宣布，流媒体订阅者除订阅外还必须支付 BBC 许可费——“Netflix 观众将被迫支付 BBC 许可费，即使他们不观看其内容。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Samsung Electronics gears up for debut of its first humanoid robot",
-            "[Root Cause & Mechanism] |\nSamsung Electronics presented its humanoid robot prototype to its board last week and plans to unveil the model to the public in January, a person familiar with the matter said, as the maker of memory chips and smartphones seeks new growth drivers.",
-            "[Key Fact Detail] Interactive reads from the businessline desk\n\nIn March, Samsung Electronics said it aims to turn its factories into AI-driven plants by 2030 and introduce humanoid robots into manufacturing processes.",
-            "[Industry Analysis] The South Korean firm."
+            "[Core Event] Industry Leaders: Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions (The Times)",
+            "[Context & Motivation] Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its programmes under plans for streaming giants to help fund the corporation..",
+            "[Key Fact] Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions&nbsp; &mdash;&nbsp; &ldquo;Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its."
           ],
-          "industry_impact_zh": "生成式数字人与虚拟演员渗透演艺工业引发行业伦理与从业者权益博弈，算法在敏感议题上的回避机制暴露出防御性对齐的技术短板。",
+          "industry_impact_zh": "该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "0d0f8659f1dbd276",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "印度政府DIGIT平台爆出高危SQL注入漏洞",
-          "title_en": "India's free e-government platform DIGIT, serving up to 2B people in 10 countries, has a critical SQL injection bug; over 1,000 live deployments must patch (Simon Sharwood/The Register)",
-          "source": "The Register",
-          "author": "The Register",
-          "cover_image": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "image_url": "https://image.theregister.com/5312454.jpg?imageId=5312454&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "published_at": "2026-11-29T04:35:00+00:00",
-          "url": "https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449",
-          "event_summary_zh": "印度DIGIT电子政务平台存在CVE-2026-136706高危漏洞，全球超20亿公民数据面临泄露风险，超1000个部署点需紧急修复",
-          "event_summary_en": "India’s e-government platform DIGIT has been identified with a critical SQL injection vulnerability (CVE-2026-136706, CVSS 9.3) within its User and Access Control Service. As a 'digital public good' utilized by over 20,000 entities in India and exported to 9 other nations, the flaw potentially exposes the sensitive data of over 2 billion citizens to unauthenticated remote exploitation. eGov India has released source code patches, mandating immediate remediation for over 1,000 active live deployments globally.",
-          "core_facts_zh": [
-            "【核心事件】印度电子政务部门 (eGov India)：修复编号为CVE-2026-136706的高危SQL注入漏洞",
-            "【起因与机理】漏洞允许远程攻击者执行任意SQL查询，导致数据泄露、篡改或删除",
-            "【关键数据与实测】DIGIT平台存在9.3分高危SQL注入漏洞。",
-            "【涉及范围与推进】eGov India已发布补丁并要求千余个节点紧急修复。"
-          ],
-          "core_facts_en": [
-            "[Core Event] eGov India: Patching critical SQL injection flaw CVE-2026-136706",
-            "[Root Cause & Mechanism] Vulnerability allows unauthorized database access and data manipulation via API endpoints",
-            "[Key Metrics] Affects administrative data of 2B+ citizens across India and 9 other nations.",
-            "[Key Position & Outlook] Immediate patch deployment mandated for over 1,000 nodes."
-          ],
-          "industry_impact_zh": "数字公共产品（DPI）在全球范围的快速推广带来了严重的系统性脆弱性，单一底层代码缺陷通过复用效应迅速演变为地缘数据治理风险。此事件凸显了开源政务基础设施在追求快速部署时，其安全审计链条与全球运维响应机制存在明显的错位，成为未来跨国政务互联的高风险节点。",
-          "industry_impact_en": "The rapid global adoption of digital public infrastructure (DPI) introduces systemic fragility, where a single code defect cascades into a geopolitical data security risk. This incident highlights a misalignment between the rapid deployment of open-source government frameworks and the necessity for rigorous global security audit and response mechanisms, marking a high-risk vector for transnational administrative systems."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 06:17:46 UTC",
+      "updated_at": "2026-11-29 06:34:56 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -289,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 06:17:46 UTC",
+      "updated_at": "2026-11-29 06:34:56 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
