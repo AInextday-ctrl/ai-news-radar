@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 09:35:35 UTC",
+  "generated_at": "2026-11-29 09:49:58 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 09:35:36 UTC",
+      "updated_at": "2026-11-29 09:49:58 UTC",
       "headline_item": {
-        "id": "5f967b8a5de9bf01",
+        "id": "c0f0b9ddf335fd96",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "俄罗斯AI发展受限：地缘制裁与硬件匮乏",
-        "title_en": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
-        "source": "New York Times",
-        "author": "Ivan Nechepurenko",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
-        "published_at": "2026-11-29T07:00:01+00:00",
-        "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
-        "event_summary_zh": "俄罗斯虽力推AI赋能经济，但受制裁导致高性能芯片获取困难，战争消耗及人才流失进一步拖累研发",
-        "event_summary_en": "President Vladimir Putin emphasized AI's strategic role at the 'A.I. Journey' conference, with Sberbank launching the GigaChat model to drive technological sovereignty. However, stringent sanctions restricting access to high-end hardware, combined with resource diversion toward military operations and talent flight, have constrained domestic development, leaving models tethered to strict internal censorship.",
+        "title_zh": "AI代理辅助天文数据分析发现潜在系外行星",
+        "title_en": "Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data",
+        "source": "THE DECODER",
+        "author": "Jonathan Kemper",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_881333340fd49fa1.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_881333340fd49fa1.jpg",
+        "published_at": "2026-11-29T09:35:23+00:00",
+        "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/",
+        "event_summary_zh": "研究人员利用OpenAI的Codex与GPT-6.2 Astra分析NASA望远镜旧数据，初步筛选出疑似系外行星信号",
+        "event_summary_en": "OpenAI engineer Kevin Bond and entrepreneur Ethan Byrd utilized Codex and GPT-6.2 Astra to automate the analysis of light curve data from Kepler and TESS missions. By employing AI agents for pattern recognition and automated coding, they identified dozens of exoplanet candidates, currently awaiting ground-based observational verification.",
         "core_facts_zh": [
-          "【核心事件】俄罗斯总统普京、俄罗斯联邦储蓄银行（Sberbank）负责人German O. Gref在俄罗斯“A.I. Journey”科技大会：展示GigaChat模型并宣布全面推广AI，但深陷硬件供应断链与审查压力",
-          "【起因与机理】受地缘政治制裁影响，核心算力供应链中断且人才流失严重",
-          "【调查与监管诉求】普京推动AI全面融入俄罗斯经济，Sberbank发布国产化模型GigaChat。",
-          "【各方立场与态度】战时背景引发人才外流，数据中心安全隐患威胁模型连续性。"
+          "【核心事件】OpenAI工程师Kevin Bond、Primitive创始人Ethan Byrd在开普勒计划与TESS卫星天文数据集：利用AI模型自动化筛选恒星光变曲线中的行星凌星信号",
+          "【起因与机理】AI能够处理大规模历史天文数据，识别传统人工分析可能遗漏的微弱信号",
+          "【关键数据与实测】从1900万颗恒星数据中筛选出高置信度系外行星候选者。",
+          "【各方立场与态度】通过多代理协作系统实现从代码编写到数据验证的全链路自动化。"
         ],
         "core_facts_en": [
-          "[Core Event] President Vladimir Putin, German O. Gref (CEO of Sberbank): Promoting GigaChat while struggling with hardware supply chain bottlenecks",
-          "[Root Cause & Mechanism] Western sanctions and war-time resource prioritization restricting access to compute",
-          "[Key Fact Detail] Putin pushes AI integration; Sberbank releases GigaChat.",
-          "[Key Position & Outlook] War-time brain drain and physical data center vulnerabilities threaten stability."
+          "[Core Event] Kevin Bond (OpenAI), Ethan Byrd (Primitive) (Kepler and TESS datasets): Automated identification of transit signals in stellar light curves using AI agents",
+          "[Root Cause & Mechanism] AI's capability to process massive datasets and identify faint anomalies missed by manual screening",
+          "[Key Technical Spec] Automated pipeline construction for light curve analysis using LLMs.",
+          "[Key Position & Outlook] End-to-end automation from code generation to data verification via multi-agent systems."
         ],
-        "industry_impact_zh": "俄罗斯的AI战略已沦为“受限的自主研发”，算力断供将使本土模型在参数规模与推理效率上与全球领先水平产生不可逆的代差。在强制“价值观合规”与数据中心易遭袭击的背景下，其模型部署将主要局限于内部封闭环境，难以融入全球化的AI技术生态。",
-        "industry_impact_en": "Russia's AI strategy is effectively 'constrained sovereignty,' where compute deprivation ensures an irreversible performance gap against global benchmarks. Given the twin pressures of censorship and infrastructure vulnerability, Russian models will likely remain trapped in isolated domestic silos, detached from the global innovation cycle."
+        "industry_impact_zh": "此案例印证了AI代理在长尾科研数据挖掘中的范式转移，即从传统的“数据筛选工具”演变为具备跨学科自动化建模与假说验证能力的科研协作伙伴。未来科学发现的瓶颈将不再是数据量，而是AI在多模态观测数据中的特征归因与去噪能力。",
+        "industry_impact_en": "This case validates a paradigm shift in scientific discovery, where AI agents evolve from simple search tools to autonomous research partners capable of cross-disciplinary modeling. The bottleneck of scientific discovery is shifting from data scarcity to the AI's ability to attribute features and denoise multi-modal observational datasets."
       },
       "headlines": [
+        {
+          "id": "c0f0b9ddf335fd96",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI代理辅助天文数据分析发现潜在系外行星",
+          "title_en": "Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data",
+          "source": "THE DECODER",
+          "author": "Jonathan Kemper",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_881333340fd49fa1.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_881333340fd49fa1.jpg",
+          "published_at": "2026-11-29T09:35:23+00:00",
+          "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/",
+          "event_summary_zh": "研究人员利用OpenAI的Codex与GPT-6.2 Astra分析NASA望远镜旧数据，初步筛选出疑似系外行星信号",
+          "event_summary_en": "OpenAI engineer Kevin Bond and entrepreneur Ethan Byrd utilized Codex and GPT-6.2 Astra to automate the analysis of light curve data from Kepler and TESS missions. By employing AI agents for pattern recognition and automated coding, they identified dozens of exoplanet candidates, currently awaiting ground-based observational verification.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI工程师Kevin Bond、Primitive创始人Ethan Byrd在开普勒计划与TESS卫星天文数据集：利用AI模型自动化筛选恒星光变曲线中的行星凌星信号",
+            "【起因与机理】AI能够处理大规模历史天文数据，识别传统人工分析可能遗漏的微弱信号",
+            "【关键数据与实测】从1900万颗恒星数据中筛选出高置信度系外行星候选者。",
+            "【各方立场与态度】通过多代理协作系统实现从代码编写到数据验证的全链路自动化。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Kevin Bond (OpenAI), Ethan Byrd (Primitive) (Kepler and TESS datasets): Automated identification of transit signals in stellar light curves using AI agents",
+            "[Root Cause & Mechanism] AI's capability to process massive datasets and identify faint anomalies missed by manual screening",
+            "[Key Technical Spec] Automated pipeline construction for light curve analysis using LLMs.",
+            "[Key Position & Outlook] End-to-end automation from code generation to data verification via multi-agent systems."
+          ],
+          "industry_impact_zh": "此案例印证了AI代理在长尾科研数据挖掘中的范式转移，即从传统的“数据筛选工具”演变为具备跨学科自动化建模与假说验证能力的科研协作伙伴。未来科学发现的瓶颈将不再是数据量，而是AI在多模态观测数据中的特征归因与去噪能力。",
+          "industry_impact_en": "This case validates a paradigm shift in scientific discovery, where AI agents evolve from simple search tools to autonomous research partners capable of cross-disciplinary modeling. The bottleneck of scientific discovery is shifting from data scarcity to the AI's ability to attribute features and denoise multi-modal observational datasets."
+        },
         {
           "id": "5f967b8a5de9bf01",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "这是专业服务业在AI时代面临的价值重构缩影：当AI将边际劳动成本趋近于零时，传统的基于工时的盈利模型将面临毁灭性打击。私募股权机构的退缩表明，律所若无法在定价体系中融入“产出溢价”或“AI生产力杠杆”，其资产吸引力将迅速衰减。",
           "industry_impact_en": "This reflects a fundamental value revaluation in professional services: when AI drives marginal labor costs toward zero, the time-based revenue model faces existential risk. Private equity hesitation signals that firms failing to pivot to output-based pricing or AI-leveraged productivity will face rapidly eroding asset valuations."
-        },
-        {
-          "id": "628203675cce925a",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "深度求索发布AI安全独立评估报告",
-          "title_en": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed \"limited ability\" to self-replicate or deceive its creators (Chong Ming Lee/South China Morning Post)",
-          "source": "South China Morning Post",
-          "author": "South China Morning Post",
-          "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
-          "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
-          "published_at": "2026-11-29T06:30:00+00:00",
-          "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
-          "event_summary_zh": "深度求索委托Concordia AI完成V4 Pro模型安全评估，显示其自我复制与欺诈能力有限但仍存在潜在风险",
-          "event_summary_en": "DeepSeek commissioned Beijing-based consultancy Concordia AI to conduct an independent risk assessment of its flagship V4 Pro model. The report concluded that the model demonstrates safety improvements across five categories, including cyberattack and loss of control, while warning that existing safeguards could still be circumvented by sophisticated actors.",
-          "core_facts_zh": [
-            "【核心事件】深度求索（DeepSeek）、Concordia AI（安全咨询机构）在北京/AI行业安全评估：完成对V4 Pro 0813版本的独立安全审计，并发布涵盖五大风险类别的评估结果",
-            "【起因与机理】应对开源权重模型潜在的滥用风险，建立行业信任与合规管理机制",
-            "【关键技术规格】深度求索委托第三方评估以增强模型安全透明度。",
-            "【行业影响与走向】行业通过独立审计建立AI风险管理标准，旨在平衡开源权重模型的易用性与安全管控。"
-          ],
-          "core_facts_en": [
-            "[Core Event] DeepSeek, Concordia AI: Conducted an independent audit of V4 Pro 0813 covering five risk categories, maintaining independence without DeepSeek intervention",
-            "[Root Cause & Mechanism] To address misuse risks in open-weight models and establish industry trust",
-            "[Market & Financial Detail] DeepSeek commissions third-party audit to enhance model transparency.",
-            "[Industry Impact & Outlook] The industry is standardizing AI risk management to balance the accessibility and security of open-weight models."
-          ],
-          "industry_impact_zh": "开源权重模型正面临从技术领先转向安全合规的博弈期，通过第三方独立审计消除“黑箱”顾虑是获取全球监管准入的核心策略。然而，审计结果暗示现有的防护层在对抗性攻击面前依然脆弱，预示着未来AI安全治理将从单一模型加固转向全链路动态合规管理。",
-          "industry_impact_en": "Open-weight models are shifting from a focus on performance to regulatory compliance, where independent auditing is now a critical tool for market entry. The vulnerability of these safeguards against adversarial actors suggests that future AI governance must evolve beyond static model hardening toward full-lifecycle compliance monitoring."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 09:35:36 UTC",
+      "updated_at": "2026-11-29 09:49:58 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 09:35:36 UTC",
+      "updated_at": "2026-11-29 09:49:58 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
