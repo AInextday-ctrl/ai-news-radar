@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 18:09:17 UTC",
+  "generated_at": "2026-11-29 18:22:06 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 18:09:17 UTC",
+      "updated_at": "2026-11-29 18:22:06 UTC",
       "headline_item": {
-        "id": "ef939fefe030f952",
+        "id": "32ba5ac90d601de8",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "前OpenAI研究员发布AI超预期演进报告",
-        "title_en": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others doubt its timelines, its claim that AI erases moats, and more (Truman Dickerson/Business Insider)",
-        "source": "Business Insider",
-        "author": "Business Insider",
-        "cover_image": "https://i.insider.com/6b0b55f4d6c5d341c9b4e172?width=1200&format=jpeg",
-        "image_url": "https://i.insider.com/6b0b55f4d6c5d341c9b4e172?width=1200&format=jpeg",
-        "published_at": "2026-11-29T17:35:01+00:00",
-        "url": "https://www.businessinsider.com/leopold-aschenbrenner-investor-letter-reaction-tech-investors-elon-musk-2026-11",
-        "event_summary_zh": "前OpenAI研究员Leopold Aschenbrenner发布报告，预测超智能将颠覆实体资产并重塑行业格局",
-        "event_summary_en": "Leopold Aschenbrenner, former OpenAI researcher and founder of Situational Awareness, released a Q3 investor letter predicting an accelerated trajectory toward superintelligence. The report suggests that AI and autonomous robotics will devalue traditional assets like real estate and gold, while challenging the long-term competitive moat of companies like Nvidia.",
+        "title_zh": "英伟达强化对新晋云服务商芯片合规监管",
+        "title_en": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late (The Information)",
+        "source": "The Information",
+        "author": "The Information",
+        "cover_image": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+        "image_url": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+        "published_at": "2026-11-29T18:10:00+00:00",
+        "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
+        "event_summary_zh": "英伟达要求云服务商提交客户名单及算力需求，以执行对华远程访问禁令",
+        "event_summary_en": "Nvidia is requiring emerging cloud providers to submit detailed customer lists and compute capacity requirements before allocating high-performance GPUs, explicitly prohibiting the leasing of capacity to Chinese firms subject to U.S. export controls. This move aligns with Department of Commerce regulations on remote access to AI chips, granting Nvidia the authority to reclaim resources if data centers fail to enforce stringent compliance.",
         "core_facts_zh": [
-          "【核心事件】Leopold Aschenbrenner（Situational Awareness创始人、前OpenAI研究员）在投资者通讯（泄露版）：发布关于超智能演进及行业颠覆性的预测报告",
-          "【起因与机理】基于对模型缩放定律与算力增长趋势的极端激进推演",
-          "【核心事实细节】预测超智能将快速落地并引发全球资产价值重估。",
-          "【各方立场与态度】引发AI技术界关于Scaling Laws效能阈值的激烈争议。"
+          "【核心事件】英伟达（Nvidia Corp.）；美国商务部在美国科技硬件贸易监管环境：对云服务商实行客户溯源审查，并建立撤回算力机制以执行对华禁令",
+          "【起因与机理】应对美国商务部针对AI算力远程访问的强化出口限制",
+          "【调查与监管诉求】英伟达强制实施客户准入审查与合规溯源。",
+          "【行业影响与走向】不合规的算力供应商面临配额撤回与供应中断风险。"
         ],
         "core_facts_en": [
-          "[Core Event] Leopold Aschenbrenner, Founder of Situational Awareness and former OpenAI researcher (Investor letter (leaked)): Published aggressive predictions on superintelligence and industrial disruption",
-          "[Root Cause & Mechanism] Extrapolated analysis based on scaling laws and compute trajectory",
-          "[Market & Financial Detail] Predicts rapid arrival of superintelligence causing global asset revaluation.",
-          "[Key Position & Outlook] Triggers intense industry debate over scaling laws and performance thresholds."
+          "[Core Event] Nvidia Corp.; U.S. Department of Commerce: Mandating customer sourcing audits and establishing compute revocation protocols",
+          "[Root Cause & Mechanism] Compliance with U.S. restrictions on remote access to AI computing resources",
+          "[Key Fact Detail] Nvidia enforces mandatory customer vetting and compliance tracing.",
+          "[Key Position & Outlook] Non-compliant providers face immediate quota revocation and supply termination."
         ],
-        "industry_impact_zh": "该预测将AI研究从技术参数评估引向宏观资产配置的逻辑对抗，暴露了当前资本市场对算力基础设施能否转化为持久垄断权的根本分歧。对于Nvidia等硬件巨头而言，护城河的消解风险不仅在于技术更新，更在于AI全要素生产率提升后，通用计算成本的边际归零趋势。",
-        "industry_impact_en": "This discourse shifts the AI debate from technical benchmarking to macroeconomic asset-class disruption, highlighting fundamental skepticism regarding the sustainability of compute-heavy moats. The risk to hardware incumbents lies not just in technical obsolescence, but in the eventual marginalization of specialized compute costs as AI-driven productivity gains redefine capital structures."
+        "industry_impact_zh": "英伟达正通过将商业决策与出口合规绑定，实质性地将供应链审查延伸至云租用端的最后一公里。此举确立了从“卖硬件”向“管算力流向”的模式转型，标志着GPU配额已成为地缘政治博弈中的高权重筹码，对中国算力租赁市场形成强力挤压。",
+        "industry_impact_en": "Nvidia is effectively extending supply chain oversight to the 'last mile' of cloud consumption by tethering hardware allocation to strict export compliance. This marks a strategic shift from pure hardware sales to governing compute flow, solidifying GPU quotas as a high-stakes geopolitical lever and creating significant headwinds for China’s AI-as-a-Service providers."
       },
       "headlines": [
+        {
+          "id": "32ba5ac90d601de8",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "英伟达强化对新晋云服务商芯片合规监管",
+          "title_en": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late (The Information)",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+          "image_url": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
+          "published_at": "2026-11-29T18:10:00+00:00",
+          "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
+          "event_summary_zh": "英伟达要求云服务商提交客户名单及算力需求，以执行对华远程访问禁令",
+          "event_summary_en": "Nvidia is requiring emerging cloud providers to submit detailed customer lists and compute capacity requirements before allocating high-performance GPUs, explicitly prohibiting the leasing of capacity to Chinese firms subject to U.S. export controls. This move aligns with Department of Commerce regulations on remote access to AI chips, granting Nvidia the authority to reclaim resources if data centers fail to enforce stringent compliance.",
+          "core_facts_zh": [
+            "【核心事件】英伟达（Nvidia Corp.）；美国商务部在美国科技硬件贸易监管环境：对云服务商实行客户溯源审查，并建立撤回算力机制以执行对华禁令",
+            "【起因与机理】应对美国商务部针对AI算力远程访问的强化出口限制",
+            "【调查与监管诉求】英伟达强制实施客户准入审查与合规溯源。",
+            "【行业影响与走向】不合规的算力供应商面临配额撤回与供应中断风险。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia Corp.; U.S. Department of Commerce: Mandating customer sourcing audits and establishing compute revocation protocols",
+            "[Root Cause & Mechanism] Compliance with U.S. restrictions on remote access to AI computing resources",
+            "[Key Fact Detail] Nvidia enforces mandatory customer vetting and compliance tracing.",
+            "[Key Position & Outlook] Non-compliant providers face immediate quota revocation and supply termination."
+          ],
+          "industry_impact_zh": "英伟达正通过将商业决策与出口合规绑定，实质性地将供应链审查延伸至云租用端的最后一公里。此举确立了从“卖硬件”向“管算力流向”的模式转型，标志着GPU配额已成为地缘政治博弈中的高权重筹码，对中国算力租赁市场形成强力挤压。",
+          "industry_impact_en": "Nvidia is effectively extending supply chain oversight to the 'last mile' of cloud consumption by tethering hardware allocation to strict export compliance. This marks a strategic shift from pure hardware sales to governing compute flow, solidifying GPU quotas as a high-stakes geopolitical lever and creating significant headwinds for China’s AI-as-a-Service providers."
+        },
         {
           "id": "ef939fefe030f952",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "内容订阅平台的流量红利已触及瓶颈，单一的Newsletter订阅模式正面临短视频与多模态内容平台的流量挤压。未来平台竞争将从单纯的流量分发转向深度的创作者粘性经营，缺乏生态护城河的纯工具型平台将面临严峻的整合压力或估值重构。",
           "industry_impact_en": "The growth narrative for subscription platforms is stalling as the newsletter model loses share to multi-modal content ecosystems. Survival will depend on transitioning from simple distribution tools to platforms that foster deeper creator-audience ecosystems, as pure-play providers face consolidation or significant valuation haircuts."
-        },
-        {
-          "id": "4fd9a1a01a2e849a",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "AI实验室或破译理论密码屏障",
-          "title_en": "A 21-member cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
-          "published_at": "2026-11-29T15:40:31+00:00",
-          "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/",
-          "event_summary_zh": "由21名顶级密码学专家组成的审查小组正酝酿声明，暗示AI实验室在理论密码分析领域取得突破性进展",
-          "event_summary_en": "The Cryptography Incident Review Group (CIRG), comprising 21 experts from Stanford, MIT, and Johns Hopkins, is preparing a statement regarding AI breakthroughs in theoretical cryptanalysis. While no deployed cryptosystems are currently at risk, the industry is urgently preparing for disclosures and cryptographic resilience.",
-          "core_facts_zh": [
-            "【核心事件】密码学事件审查小组（CIRG）在密码学理论与AI应用领域：酝酿关于AI实验室在理论密码分析取得重大突破的披露声明",
-            "【起因与机理】AI在P vs. NP等复杂数学问题研究上的进展可能削弱传统加密逻辑",
-            "【核心事实细节】21名顶级密码学专家组成的CIRG小组正准备发布关于AI理论密码突破的说明。",
-            "【各方立场与态度】行业焦点集中在P vs. NP等基础数学难题与算法破解的关联性评估。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Cryptography Incident Review Group (CIRG): Preparing a statement on AI breakthroughs in cryptanalysis",
-            "[Root Cause & Mechanism] Progress in complex mathematical problems suggests potential shifts in cryptographic security models",
-            "[Key Fact Detail] CIRG group of 21 experts preparing statement on AI breakthroughs.",
-            "[Key Position & Outlook] Industry concerns linked to P vs. NP problem and algorithmic cryptanalysis."
-          ],
-          "industry_impact_zh": "此突破若被证实，标志着AI从工具属性转向计算数学原语的破解，将引发全球数字基础设施的加密协议重构需求。未来需密切关注各实验室在披露口径上的协作，这将直接映射出AI模型在数学推理能力的真实水位及其对现有信任体系的冲击程度。",
-          "industry_impact_en": "This breakthrough signals a shift from AI as a generative tool to a threat to computational mathematical primitives, necessitating a total overhaul of global digital infrastructure. The coordinated disclosure strategy will reveal the genuine mathematical reasoning capabilities of these models and their disruptive potential to current trust systems."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 18:09:17 UTC",
+      "updated_at": "2026-11-29 18:22:06 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -195,10 +195,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 18:09:17 UTC",
+      "updated_at": "2026-11-29 18:22:06 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +446,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "28.2k",
+          "stars": "28.3k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
