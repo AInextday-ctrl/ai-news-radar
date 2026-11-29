@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 06:47:52 UTC",
+  "generated_at": "2026-11-29 07:06:53 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 06:47:52 UTC",
+      "updated_at": "2026-11-29 07:06:53 UTC",
       "headline_item": {
-        "id": "628203675cce925a",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "深度求索发布AI安全独立评估报告",
-        "title_en": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed \"limited ability\" to self-replicate or deceive its creators (Chong Ming Lee/South China Morning Post)",
-        "source": "South China Morning Post",
-        "author": "South China Morning Post",
-        "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
-        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/27/7e590134-bc03-4ad1-b4d8-5c23f8db3f90_7f2d8f3b.jpg?itok=aXRMvPWi&v=1795772960",
-        "published_at": "2026-11-29T06:30:00+00:00",
-        "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
-        "event_summary_zh": "深度求索委托Concordia AI完成V4 Pro模型安全评估，显示其自我复制与欺诈能力有限但仍存在潜在风险",
-        "event_summary_en": "DeepSeek commissioned Beijing-based consultancy Concordia AI to conduct an independent risk assessment of its flagship V4 Pro model. The report concluded that the model demonstrates safety improvements across five categories, including cyberattack and loss of control, while warning that existing safeguards could still be circumvented by sophisticated actors.",
+        "id": "5f967b8a5de9bf01",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "俄罗斯AI发展受限：地缘制裁与硬件匮乏",
+        "title_en": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
+        "source": "New York Times",
+        "author": "Ivan Nechepurenko",
+        "cover_image": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
+        "image_url": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
+        "published_at": "2026-11-29T07:00:01+00:00",
+        "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
+        "event_summary_zh": "俄罗斯虽力推AI赋能经济，但受制裁导致高性能芯片获取困难，战争消耗及人才流失进一步拖累研发",
+        "event_summary_en": "President Vladimir Putin emphasized AI's strategic role at the 'A.I. Journey' conference, with Sberbank launching the GigaChat model to drive technological sovereignty. However, stringent sanctions restricting access to high-end hardware, combined with resource diversion toward military operations and talent flight, have constrained domestic development, leaving models tethered to strict internal censorship.",
         "core_facts_zh": [
-          "【核心事件】深度求索（DeepSeek）、Concordia AI（安全咨询机构）在北京/AI行业安全评估：完成对V4 Pro 0813版本的独立安全审计，并发布涵盖五大风险类别的评估结果",
-          "【起因与机理】应对开源权重模型潜在的滥用风险，建立行业信任与合规管理机制",
-          "【关键技术规格】深度求索委托第三方评估以增强模型安全透明度。",
-          "【行业影响与走向】行业通过独立审计建立AI风险管理标准，旨在平衡开源权重模型的易用性与安全管控。"
+          "【核心事件】俄罗斯总统普京、俄罗斯联邦储蓄银行（Sberbank）负责人German O. Gref在俄罗斯“A.I. Journey”科技大会：展示GigaChat模型并宣布全面推广AI，但深陷硬件供应断链与审查压力",
+          "【起因与机理】受地缘政治制裁影响，核心算力供应链中断且人才流失严重",
+          "【调查与监管诉求】普京推动AI全面融入俄罗斯经济，Sberbank发布国产化模型GigaChat。",
+          "【各方立场与态度】战时背景引发人才外流，数据中心安全隐患威胁模型连续性。"
         ],
         "core_facts_en": [
-          "[Core Event] DeepSeek, Concordia AI: Conducted an independent audit of V4 Pro 0813 covering five risk categories, maintaining independence without DeepSeek intervention",
-          "[Root Cause & Mechanism] To address misuse risks in open-weight models and establish industry trust",
-          "[Market & Financial Detail] DeepSeek commissions third-party audit to enhance model transparency.",
-          "[Industry Impact & Outlook] The industry is standardizing AI risk management to balance the accessibility and security of open-weight models."
+          "[Core Event] President Vladimir Putin, German O. Gref (CEO of Sberbank): Promoting GigaChat while struggling with hardware supply chain bottlenecks",
+          "[Root Cause & Mechanism] Western sanctions and war-time resource prioritization restricting access to compute",
+          "[Key Fact Detail] Putin pushes AI integration; Sberbank releases GigaChat.",
+          "[Key Position & Outlook] War-time brain drain and physical data center vulnerabilities threaten stability."
         ],
-        "industry_impact_zh": "开源权重模型正面临从技术领先转向安全合规的博弈期，通过第三方独立审计消除“黑箱”顾虑是获取全球监管准入的核心策略。然而，审计结果暗示现有的防护层在对抗性攻击面前依然脆弱，预示着未来AI安全治理将从单一模型加固转向全链路动态合规管理。",
-        "industry_impact_en": "Open-weight models are shifting from a focus on performance to regulatory compliance, where independent auditing is now a critical tool for market entry. The vulnerability of these safeguards against adversarial actors suggests that future AI governance must evolve beyond static model hardening toward full-lifecycle compliance monitoring."
+        "industry_impact_zh": "俄罗斯的AI战略已沦为“受限的自主研发”，算力断供将使本土模型在参数规模与推理效率上与全球领先水平产生不可逆的代差。在强制“价值观合规”与数据中心易遭袭击的背景下，其模型部署将主要局限于内部封闭环境，难以融入全球化的AI技术生态。",
+        "industry_impact_en": "Russia's AI strategy is effectively 'constrained sovereignty,' where compute deprivation ensures an irreversible performance gap against global benchmarks. Given the twin pressures of censorship and infrastructure vulnerability, Russian models will likely remain trapped in isolated domestic silos, detached from the global innovation cycle."
       },
       "headlines": [
+        {
+          "id": "5f967b8a5de9bf01",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "俄罗斯AI发展受限：地缘制裁与硬件匮乏",
+          "title_en": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
+          "source": "New York Times",
+          "author": "Ivan Nechepurenko",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_19f82a56304ac413.jpg",
+          "published_at": "2026-11-29T07:00:01+00:00",
+          "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
+          "event_summary_zh": "俄罗斯虽力推AI赋能经济，但受制裁导致高性能芯片获取困难，战争消耗及人才流失进一步拖累研发",
+          "event_summary_en": "President Vladimir Putin emphasized AI's strategic role at the 'A.I. Journey' conference, with Sberbank launching the GigaChat model to drive technological sovereignty. However, stringent sanctions restricting access to high-end hardware, combined with resource diversion toward military operations and talent flight, have constrained domestic development, leaving models tethered to strict internal censorship.",
+          "core_facts_zh": [
+            "【核心事件】俄罗斯总统普京、俄罗斯联邦储蓄银行（Sberbank）负责人German O. Gref在俄罗斯“A.I. Journey”科技大会：展示GigaChat模型并宣布全面推广AI，但深陷硬件供应断链与审查压力",
+            "【起因与机理】受地缘政治制裁影响，核心算力供应链中断且人才流失严重",
+            "【调查与监管诉求】普京推动AI全面融入俄罗斯经济，Sberbank发布国产化模型GigaChat。",
+            "【各方立场与态度】战时背景引发人才外流，数据中心安全隐患威胁模型连续性。"
+          ],
+          "core_facts_en": [
+            "[Core Event] President Vladimir Putin, German O. Gref (CEO of Sberbank): Promoting GigaChat while struggling with hardware supply chain bottlenecks",
+            "[Root Cause & Mechanism] Western sanctions and war-time resource prioritization restricting access to compute",
+            "[Key Fact Detail] Putin pushes AI integration; Sberbank releases GigaChat.",
+            "[Key Position & Outlook] War-time brain drain and physical data center vulnerabilities threaten stability."
+          ],
+          "industry_impact_zh": "俄罗斯的AI战略已沦为“受限的自主研发”，算力断供将使本土模型在参数规模与推理效率上与全球领先水平产生不可逆的代差。在强制“价值观合规”与数据中心易遭袭击的背景下，其模型部署将主要局限于内部封闭环境，难以融入全球化的AI技术生态。",
+          "industry_impact_en": "Russia's AI strategy is effectively 'constrained sovereignty,' where compute deprivation ensures an irreversible performance gap against global benchmarks. Given the twin pressures of censorship and infrastructure vulnerability, Russian models will likely remain trapped in isolated domestic silos, detached from the global innovation cycle."
+        },
+        {
+          "id": "aa72bbd9d988ef06",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI冲击盈利模式，律所私募融资遇冷",
+          "title_en": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices (Financial Times)",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-11-29T06:35:00+00:00",
+          "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
+          "event_summary_zh": "受AI自动化引发的定价模式不确定性影响，美国律所寻求私募股权投资的意愿显著下降",
+          "event_summary_en": "US law firms have postponed plans to secure private equity investment via Management Services Organizations (MSOs) as concerns rise over AI’s impact on traditional billable hour models. Investors are skeptical about valuations for firms facing client pressure for lower fees due to AI automation, causing major firms like Paul Weiss and Proskauer to delay or halt deal negotiations.",
+          "core_facts_zh": [
+            "【核心事件】美国大型律所（如Paul Weiss, Proskauer）、私募股权投资者在美国法律服务并购市场：搁置通过MSO引入资本的融资计划，重审AI对盈利能力的侵蚀风险",
+            "【起因与机理】AI自动化导致法律服务效率提升，客户压价促使“计费小时制”价值受质疑",
+            "【商业与财务细节】律所搁置MSO结构私募融资，投资者评估AI对 billing 逻辑的影响。",
+            "【各方立场与态度】大型律所交易停滞，仅部分小型利基领域律所仍保持融资接触。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Major US law firms (e.g., Paul Weiss, Proskauer), private equity firms (US legal services M&A market): Pausing MSO-based investment deals to re-evaluate AI’s impact on valuation",
+            "[Root Cause & Mechanism] AI automation threatens the sustainability of the 'billable hour' revenue model",
+            "[Key Metrics] Kirkland & Ellis has committed $500 million to AI initiatives.",
+            "[Key Position & Outlook] Large-firm deal flow stalls; activity restricted to niche practices."
+          ],
+          "industry_impact_zh": "这是专业服务业在AI时代面临的价值重构缩影：当AI将边际劳动成本趋近于零时，传统的基于工时的盈利模型将面临毁灭性打击。私募股权机构的退缩表明，律所若无法在定价体系中融入“产出溢价”或“AI生产力杠杆”，其资产吸引力将迅速衰减。",
+          "industry_impact_en": "This reflects a fundamental value revaluation in professional services: when AI drives marginal labor costs toward zero, the time-based revenue model faces existential risk. Private equity hesitation signals that firms failing to pivot to output-based pricing or AI-leveraged productivity will face rapidly eroding asset valuations."
+        },
         {
           "id": "628203675cce925a",
           "tag_zh": "💼 商业落地",
@@ -63,69 +121,12 @@
           ],
           "industry_impact_zh": "开源权重模型正面临从技术领先转向安全合规的博弈期，通过第三方独立审计消除“黑箱”顾虑是获取全球监管准入的核心策略。然而，审计结果暗示现有的防护层在对抗性攻击面前依然脆弱，预示着未来AI安全治理将从单一模型加固转向全链路动态合规管理。",
           "industry_impact_en": "Open-weight models are shifting from a focus on performance to regulatory compliance, where independent auditing is now a critical tool for market entry. The vulnerability of these safeguards against adversarial actors suggests that future AI governance must evolve beyond static model hardening toward full-lifecycle compliance monitoring."
-        },
-        {
-          "id": "e69654ee49441513",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "俄籍投资人被曝持有Tether巨额股份",
-          "title_en": "The Russian billionaire with a secret stake in Tether",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_067e7f04d1c68496.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_067e7f04d1c68496.jpg",
-          "published_at": "2026-11-29T06:25:16+00:00",
-          "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13",
-          "event_summary_zh": "知情人士透露，俄罗斯风投家Vitaly Bezrodnykh自2017年起持有稳定币巨头Tether的巨额股份",
-          "event_summary_en": "Russian venture capitalist Vitaly Bezrodnykh has been identified as holding a multibillion-dollar stake in Tether, the issuer of the world's largest USD-pegged stablecoin, since 2017. This revelation highlights concerns over the ownership transparency and potential geopolitical regulatory implications for the stablecoin entity.",
-          "core_facts_zh": [
-            "【核心事件】Vitaly Bezrodnykh（俄籍风险投资人）、Tether（稳定币发行机构）在全球加密资产市场：被披露持有Tether巨额股权，持股时间可追溯至2017年",
-            "【起因与机理】加密货币行业监管透明度要求与金融制裁背景下的股权穿透调查",
-            "【商业与财务细节】俄籍投资者被证实为Tether大股东。",
-            "【涉及范围与推进】可能触发监管对稳定币股权架构的深度调查。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Vitaly Bezrodnykh, Tether (Global crypto asset market): Identified as a major shareholder since 2017",
-            "[Root Cause & Mechanism] Scrutiny over ownership transparency and cross-border financial regulations",
-            "[Regulatory & Investigation Focus] Russian investor confirmed as major Tether shareholder.",
-            "[Scope & Next Steps] Likely to trigger deeper regulatory investigations into stablecoin ownership structures."
-          ],
-          "industry_impact_zh": "Tether作为离岸美元金融生态的核心节点，其股东结构一直处于监管阴影之下。此类披露将加剧全球金融监管机构对其资金来源与洗钱风控体系的穿透式审计压力，直接冲击其在去中心化金融体系中的信用背书。",
-          "industry_impact_en": "As a cornerstone of the offshore dollar ecosystem, Tether’s ownership structure remains a regulatory blind spot. This disclosure intensifies pressure for transparent audits from global regulators regarding its funding sources and AML frameworks, posing a significant risk to its credit standing in decentralized finance."
-        },
-        {
-          "id": "73685e9dc94d2b5c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "资料来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者必须在订阅的基础上支付 BBC 许可费（泰晤士报）",
-          "title_en": "Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions (The Times)",
-          "source": "The Times",
-          "author": "The Times",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-11-29T06:10:17+00:00",
-          "url": "https://www.thetimes.com/uk/media/article/netflix-viewers-pay-bbc-licence-fee-8jzj0ql68",
-          "event_summary_zh": "泰晤士报：\n消息来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者除订阅外还必须支付 BBC 许可费——“Netflix 观众即使不观看其节目，也将被迫支付 BBC 许可费”。",
-          "event_summary_en": "“Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its programmes under plans for streaming giants to help fund the corporation.",
-          "core_facts_zh": [
-            "【核心事件】资料来源：英国文化大臣计划在圣诞节前宣布，流媒体订阅者必须在订阅的基础上支付 BBC 许可费（泰晤士报）",
-            "【起因与机理】该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
-            "【核心事实细节】资料来源在印度移动金融与大额数字支付市场。",
-            "【行业研判】泰晤士报：\n英国文化大臣计划在圣诞节前宣布，流媒体订阅者除订阅外还必须支付 BBC 许可费——“Netflix 观众将被迫支付 BBC 许可费，即使他们不观看其内容。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions (The Times)",
-            "[Context & Motivation] Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its programmes under plans for streaming giants to help fund the corporation..",
-            "[Key Fact] Sources: the UK Culture Secretary plans to announce before Christmas that streaming subscribers must pay the BBC license fee on top of their subscriptions&nbsp; &mdash;&nbsp; &ldquo;Netflix viewers will be forced to pay the BBC licence fee even if they do not watch its."
-          ],
-          "industry_impact_zh": "该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 06:47:52 UTC",
+      "updated_at": "2026-11-29 07:06:54 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -205,7 +206,7 @@
           "url": "https://x.com/AravSrinivas/status/2126731322123227495"
         },
         {
-          "id": "ec00fc858ffec21e",
+          "id": "5c8fc239fff2a9ac",
           "name": "@omarsar0",
           "handle": "@omarsar0",
           "role_zh": "AI 先锋观察者",
@@ -213,10 +214,10 @@
           "avatar": "https://unavatar.io/x/omarsar0",
           "topic_zh": "智能体架构与协同",
           "topic_en": "Agentic Workflows",
-          "event_context_zh": "）构建它时，我观察到了很多有趣的事情。我注意到使用 DESIGN.md 对于 UI/设计部分效果非常好。\n\n如果一切顺利，完成后我会尝试将其上线。如果有兴趣，我还将分享一些关于使用代理群构建如此复杂的事物的更多想法。\n\n我也非常有兴趣将其推向模拟类型的游戏。或者也许我会把它留给别人来做。\n\n尽快分享更多。",
-          "event_context_en": "The world version is cooking. \n\nMy agent swarm has been working on it for 12+ hours already. \n\nClose to a quarter billio",
-          "quote_zh": "世界版正在做饭。\n\n我的代理群已经为此工作了 12 个多小时。\n\n到目前为止，已使用了近 2.5 亿代币。希望我的订阅不会屈服。\n\n它仍在致力于设计和交互。\n\n看到有多少开放数据可以创建这样的复杂世界，真是令人兴奋。\n\n当代理群（在留言板上）构建它时，我观察到了很多有趣的事情。我注意到使用 DESIGN.md 对于 UI/设计部分效果非常好。\n\n如果一切顺利，完成后我会尝试将其上线。如果有兴趣，我还将分享一些关于使用代理群构建如此复杂的事物的更多想法。\n\n我也非常有兴趣将其推向模拟类型的游戏。或者也许我会把它留给别人来做。\n\n尽快分享更多。",
-          "quote_en": "The world version is cooking. \n\nMy agent swarm has been working on it for 12+ hours already. \n\nClose to a quarter billion tokens have been used so far. Hope my subscriptions don't give in. \n\nIt's still working on the design and interaction.  \n\nIt's kind of mind-blowing to see how much open data there is to create complex worlds like this. \n\nSo many interesting things I have observed from the agent swarms (on the message board) as they build it out. I've noticed that using a DESIGN.md has worked quite well for the UI/design parts. \n\nIf all goes well, I will try to get it online once it's done. If there is interest, I will also share a few more thoughts on building things with this complexity with agent swarms.\n\nI am also very interested in pushing this for a simulation-type game. Or maybe I would just leave it for someone else to do it.  \n\nSharing more soon.",
+          "event_context_zh": "因。这是帮助您的代理检索解决复杂任务所需的上下文的最被低估的方法之一。\n\n我通过论文、推文、想法、代码库、项目、研究笔记、消息、联系人等来做到这一点。这确实是我为我的代理提供正确背景以准确可靠地完成工作的最重要方式。\n\n现在就开始构建您的知识工厂。只有在其上构建自动机和工作流程后，您才会真正开始看到好处和复合效果。\n\nhttps://github.com/NVIDIA/auto-ontology",
+          "event_context_en": "Banger open tool from NVIDIA.\n\nIt's worth a look.\n\nIt's an open library that automatically builds ontologies and exposes",
+          "quote_zh": "来自 NVIDIA 的 Banger 打开工具。\n\n值得一看。\n\n它是一个开放库，可以自动构建本体并通过 MCP、CLI 和 API 将它们公开给任何代理工具。\n\n代理喜欢结构化和格式化的内容。\n\n这就是为什么我与我的代理大量使用知识图的原因。这是帮助您的代理检索解决复杂任务所需的上下文的最被低估的方法之一。\n\n我通过论文、推文、想法、代码库、项目、研究笔记、消息、联系人等来做到这一点。这确实是我为我的代理提供正确背景以准确可靠地完成工作的最重要方式。\n\n现在就开始构建您的知识工厂。只有在其上构建自动机和工作流程后，您才会真正开始看到好处和复合效果。\n\nhttps://github.com/NVIDIA/auto-ontology",
+          "quote_en": "Banger open tool from NVIDIA.\n\nIt's worth a look.\n\nIt's an open library that automatically builds ontologies and exposes them to any agent harness through MCP, CLI, and API.\n\nAgents love structured and formatted content.\n\nThis is why I use knowledge graphs a ton with my agents. It's one of the most underrated ways to help your agent retrieve the context it needs to solve a complex task.\n\nI do this with papers, tweets, ideas, codebases, projects, research notes, messages, contacts, etc. It's really the most important way I get my agents the right context to do the job accurately and reliably.\n\nStart building your knowledge factory now. You only really start to see the benefits and compounding effects once you build automatons and workflows on top of it.\n\nhttps://github.com/NVIDIA/auto-ontology",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
@@ -229,8 +230,8 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-28T15:35:15+00:00",
-          "url": "https://x.com/omarsar0/status/2126701463078347225"
+          "published_at": "2026-11-28T23:29:12+00:00",
+          "url": "https://x.com/omarsar0/status/2126820737369649635"
         },
         {
           "id": "e368bc998e6e1269",
@@ -292,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 06:47:52 UTC",
+      "updated_at": "2026-11-29 07:06:54 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
