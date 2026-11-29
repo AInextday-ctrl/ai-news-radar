@@ -162,12 +162,12 @@
     },
     {
       "id": "5765d0dd8c4b61bf",
-      "title": "【ffmpeg-skill】用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，用于 Claude Code、Cu",
-      "title_zh": "【ffmpeg-skill】用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，用于 Claude Code、Cu",
+      "title": "【ffmpeg-skill】用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、C",
+      "title_zh": "【ffmpeg-skill】用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、C",
       "title_en": "[ffmpeg-skill] Local video editor for coding agents: 42 FFmpeg tools with a mach",
       "app_name": "ffmpeg-skill",
       "app_name_en": "ffmpeg-skill",
-      "app_hook": "用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，用于 Claude Code、Cursor 和 Codex。剪切",
+      "app_hook": "用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪",
       "app_hook_en": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable co",
       "url": "https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar",
       "official_url": "https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar",
@@ -4379,6 +4379,45 @@
       }
     },
     {
+      "id": "wf_claude_code_cli_best_practices",
+      "category": "prompts",
+      "sub_type": "workflow",
+      "type_badge": "⚡ CLI 自动化",
+      "title_zh": "Claude Code CLI 极速自动化开发与上下文压缩实操秘籍",
+      "title_en": "Claude Code CLI Autonomous Coding & Context Pruning Playbook",
+      "target_platform": "Claude Code (CLI) / Terminal / Bash",
+      "scenario": "💻 编程研发 / Agent工作流",
+      "scenario_key": "code",
+      "tested_models": "Claude 官方引擎 (全版本通用)",
+      "model_family": "Claude",
+      "takeaway_zh": "专为终端 Agent 开发者设计的降本提效配方：包含静默自动化运行、单次长上下文压缩避坑参数、以及防止无限递归调用破坏生产环境的安全沙箱命令组合。",
+      "takeaway_en": "Production CLI playbook for Claude Code: non-interactive pipeline commands, context window compression flags, and strict dry-run permission safeguards.",
+      "config_filename": "claude-code-playbook.sh",
+      "config_lang": "bash",
+      "code_snippet": "# 1. 启动项目自动化分析与上下文轻量修剪 (避免上下文爆炸)\nclaude --compact\n\n# 2. 静默批量执行单元测试与自动修复任务 (CI/CD 友好模式)\nclaude -p \"Run all failing tests under tests/ and apply minimal surgical fixes. Do not touch unrelated files.\"\n\n# 3. 指定单文件隔离审查模式 (限制仅允许读取特定子目录)\nclaude --allowed-tools \"View,Replace,RunCommand\" \\\n  --dangerously-skip-permissions false \\\n  -p \"Audit security vulnerabilities in auth.py and output remediation report.\"\n\n# 4. 自动化提交并生成符合 Conventional Commits 规范的 Commit 信息\nclaude -p \"Generate a git commit message following Conventional Commits format for staged changes.\"",
+      "usage_guide_zh": "在终端中全局安装 `@anthropic-ai/claude-code` 后，直接按需调用上述预置命令，可大幅缩减 Token 消耗并杜绝意外越权操作。",
+      "usage_guide_en": "After installing @anthropic-ai/claude-code globally, execute these commands in your repository root to maximize token efficiency and safe autonomous coding.",
+      "created_at": "2026-11-29T09:30:01Z",
+      "is_workflow": true,
+      "is_prompt": true,
+      "generation_tier": "sota",
+      "model_tier_score": 98,
+      "raw_published_at": "2026-11-29T09:30:01Z",
+      "summary_zh": "专为终端 Agent 开发者设计的降本提效配方：包含静默自动化运行、单次长上下文压缩避坑参数、以及防止无限递归调用破坏生产环境的安全沙箱命令组合。",
+      "summary_en": "Production CLI playbook for Claude Code: non-interactive pipeline commands, context window compression flags, and strict dry-run permission safeguards.",
+      "prompt_content_zh": "# 1. 启动项目自动化分析与上下文轻量修剪 (避免上下文爆炸)\nclaude --compact\n\n# 2. 静默批量执行单元测试与自动修复任务 (CI/CD 友好模式)\nclaude -p \"Run all failing tests under tests/ and apply minimal surgical fixes. Do not touch unrelated files.\"\n\n# 3. 指定单文件隔离审查模式 (限制仅允许读取特定子目录)\nclaude --allowed-tools \"View,Replace,RunCommand\" \\\n  --dangerously-skip-permissions false \\\n  -p \"Audit security vulnerabilities in auth.py and output remediation report.\"\n\n# 4. 自动化提交并生成符合 Conventional Commits 规范的 Commit 信息\nclaude -p \"Generate a git commit message following Conventional Commits format for staged changes.\"",
+      "prompt_content_en": "# 1. 启动项目自动化分析与上下文轻量修剪 (避免上下文爆炸)\nclaude --compact\n\n# 2. 静默批量执行单元测试与自动修复任务 (CI/CD 友好模式)\nclaude -p \"Run all failing tests under tests/ and apply minimal surgical fixes. Do not touch unrelated files.\"\n\n# 3. 指定单文件隔离审查模式 (限制仅允许读取特定子目录)\nclaude --allowed-tools \"View,Replace,RunCommand\" \\\n  --dangerously-skip-permissions false \\\n  -p \"Audit security vulnerabilities in auth.py and output remediation report.\"\n\n# 4. 自动化提交并生成符合 Conventional Commits 规范的 Commit 信息\nclaude -p \"Generate a git commit message following Conventional Commits format for staged changes.\"",
+      "prompt_content": "# 1. 启动项目自动化分析与上下文轻量修剪 (避免上下文爆炸)\nclaude --compact\n\n# 2. 静默批量执行单元测试与自动修复任务 (CI/CD 友好模式)\nclaude -p \"Run all failing tests under tests/ and apply minimal surgical fixes. Do not touch unrelated files.\"\n\n# 3. 指定单文件隔离审查模式 (限制仅允许读取特定子目录)\nclaude --allowed-tools \"View,Replace,RunCommand\" \\\n  --dangerously-skip-permissions false \\\n  -p \"Audit security vulnerabilities in auth.py and output remediation report.\"\n\n# 4. 自动化提交并生成符合 Conventional Commits 规范的 Commit 信息\nclaude -p \"Generate a git commit message following Conventional Commits format for staged changes.\"",
+      "recommended_model": "Claude 官方引擎 (全版本通用)",
+      "metrics": {
+        "type": "⚡ CLI 自动化",
+        "model": "Claude 官方引擎 (全版本通用)",
+        "filename": "claude-code-playbook.sh"
+      },
+      "title": "Claude Code CLI 极速自动化开发与上下文压缩实操秘籍",
+      "image_url": null
+    },
+    {
       "id": "b7497caaa3051695",
       "title": "Hello, i worked on BLACK CLOVER 09! Thanks for watching the episode! Thank you to @Isuta_meister and Watanabe-san for their trust. I drew a first LO that didn't match Isuta-san vision. I apologize for not being able to deliver what Isuta-san wanted. However",
       "title_en": "Hello, i worked on BLACK CLOVER 09! \nThanks for watching the episode! Thank you to @Isuta_meister and Watanabe-san for their trust. I drew a first LO that didn't match Isuta-san vision. I apologize for not being able to deliver what Isuta-san wanted. However, I drew the 2gen of Isuta-san LO. Isuta-san completely redraw the cuts. It would be dishonest to say that I did the LO. I don't know the sakkan, unfortunately, but thank you to this person! Perhaps one day I'll have the opportunity to show you my LOs! I'm still happy with what I've produced!",
@@ -5466,6 +5505,96 @@
       }
     },
     {
+      "id": "0bd3e43eedbd512d",
+      "title": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵",
+      "title_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵",
+      "title_zh": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在",
+      "url": "https://x.com/apify/status/2126936831996375090",
+      "image_url": "https://pbs.twimg.com/media/HYRlxtCWAAAV_GO.png",
+      "source": "𝕏 (Twitter) · @apify",
+      "author": "@apify",
+      "author_handle": "@apify",
+      "author_avatar": "https://unavatar.io/x/apify",
+      "author_role": "AI 先锋观察者",
+      "entity_type": "person",
+      "platform": "x",
+      "raw_published_at": "2026-11-29T07:10:31+00:00",
+      "metrics": {
+        "views": "",
+        "likes": "",
+        "comments": "",
+        "retweets": "",
+        "platform": "x",
+        "verified": true
+      },
+      "spec_tags": [
+        "自主智能体工作流"
+      ],
+      "content_snippet": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵",
+      "summary_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in",
+      "summary_zh": "据 𝕏 (Twitter) 报道（技术焦点：自主智能体工作流）：25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在，更多技术实测与行业影响持续跟踪。",
+      "category": "celebrity",
+      "sub_category": null,
+      "is_viral": false,
+      "tags": [
+        "𝕏领袖观点",
+        "前沿发声"
+      ],
+      "status_id": "2126936831996375090",
+      "is_pinned": false,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HYRlxtCWAAAV_GO.png"
+      ],
+      "fxtwitter_hydrated": true,
+      "full_text_zh": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在",
+      "quote_zh": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四天",
+      "full_text_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵",
+      "quote_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four d",
+      "hot_score": 3,
+      "ai_analysis": {
+        "briefing_zh": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在。",
+        "briefing_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in",
+        "elements_zh": {
+          "who": "@apify",
+          "where": "全球产业与技术前沿一线",
+          "what": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在",
+          "why": ""
+        },
+        "elements_en": {
+          "who": "@apify",
+          "where": "Global AI Frontier",
+          "what": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵",
+          "why": ""
+        },
+        "insight_zh": "",
+        "insight_en": "",
+        "digest_zh": "25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在。",
+        "digest_en": "2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in",
+        "key_points_zh": [
+          "核心事实：25 个结果中有 2 个匹配，演员报告成功。 Reddit 抓取工具通过 Apify MCP 交给 AI 代理。没有任何问题：每次失败都可以追溯到输入模式从未说过的内容。四次描述重写修复了这个问题。完整写在"
+        ],
+        "key_points_en": [
+          "Key Development: 2 of 25 results matched, and the Actor reported success. A Reddit scraper handed to an AI agent via Apify MCP. Nothing was broken: every failure traced back to what the input schema never said. Four description rewrites fixed it. Full write-up in 🧵"
+        ],
+        "takeaway_zh": "",
+        "takeaway_en": ""
+      },
+      "author_role_en": "AI Engineer / Tech Builder",
+      "author_en": "@apify",
+      "article_content_zh": null,
+      "is_recent_24h": true,
+      "media_checked": true,
+      "processed_status": "DISQUALIFIED",
+      "processed_at": "2026-11-29T16:32:58.323373+00:00",
+      "processed_mark": "⛔ 已淘汰: 未达95分",
+      "wechat_audit": {
+        "status": "DISQUALIFIED",
+        "score": 93,
+        "reason": "观点平庸/缺乏硬核架构与落地账本 (93分 < 95分准发线)",
+        "media_penalty": 0
+      }
+    },
+    {
       "id": "5f967b8a5de9bf01",
       "title": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
       "title_en": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
@@ -5831,6 +5960,45 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (82分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "wf_deepseek_r1_ollama_local_sota",
+      "category": "prompts",
+      "sub_type": "workflow",
+      "type_badge": "🧠 本地私有化",
+      "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+      "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
+      "target_platform": "Ollama / OpenWebUI / vLLM",
+      "scenario": "🔌 模型部署 / 隐私推理",
+      "scenario_key": "infra",
+      "tested_models": "DeepSeek 系列 / 本地开源推理模型",
+      "model_family": "DeepSeek",
+      "takeaway_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
+      "takeaway_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+      "config_filename": "Modelfile.deepseek-opt",
+      "config_lang": "dockerfile",
+      "code_snippet": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "usage_guide_zh": "保存为 `Modelfile`，执行 `ollama create deepseek-r4-opt -f Modelfile`，即可生成抗复读、低显存占用的专属本地超强推理大模型。",
+      "usage_guide_en": "Save as Modelfile, then run 'ollama create deepseek-r4-opt -f Modelfile'. Delivers stable reasoning with low VRAM footprint and no loop loops.",
+      "created_at": "2026-11-29T06:30:01Z",
+      "is_workflow": true,
+      "is_prompt": true,
+      "generation_tier": "sota",
+      "model_tier_score": 98,
+      "raw_published_at": "2026-11-29T06:30:01Z",
+      "summary_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
+      "summary_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+      "prompt_content_zh": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "prompt_content_en": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "prompt_content": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "recommended_model": "DeepSeek 系列 / 本地开源推理模型",
+      "metrics": {
+        "type": "🧠 本地私有化",
+        "model": "DeepSeek 系列 / 本地开源推理模型",
+        "filename": "Modelfile.deepseek-opt"
+      },
+      "title": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+      "image_url": null
     },
     {
       "id": "628203675cce925a",
@@ -6399,10 +6567,10 @@
       "quickstart_cmd": "git clone https://github.com/pierridotite/mobile-agent-testers.git",
       "best_for_zh": "适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队",
       "best_for_en": "Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows",
-      "weekly_stars": 1517,
+      "weekly_stars": 1518,
       "is_breakout": true,
-      "growth_badge_zh": "🚀 新晋黑马 · 本周 +1,517 ★",
-      "growth_badge_en": "🚀 New Breakout · +1,517 ★/wk",
+      "growth_badge_zh": "🚀 新晋黑马 · 本周 +1,518 ★",
+      "growth_badge_en": "🚀 New Breakout · +1,518 ★/wk",
       "utility_score": 93,
       "image_url": "/assets/tool-previews/15cf6c4d499a402c.webp",
       "preview_images": [
@@ -7137,6 +7305,45 @@
         "reason": "缺少一手真实图文/视频凭证 (-40分一票否决)",
         "media_penalty": 40
       }
+    },
+    {
+      "id": "prompt_tibo_gpt_reset_architecture",
+      "sub_type": "reasoning",
+      "model_family": "tibo_reset",
+      "purpose_zh": "🧠 深度推理 · Tibo 疯传全网 GPT 重置与上下文净化架构",
+      "purpose_en": "🧠 Deep Reasoning · Tibo Viral GPT Reset & Context Purge Architecture",
+      "title_zh": "💡【Tibo 置顶爆款】全网疯传的‘GPT重置/思维链重启’提示词架构：净化上下文膨胀与先验幻觉",
+      "title_en": "💡 [Tibo Viral Hit] The Famous 'GPT Reset' System Architecture: Purge Context Drift & Hallucinations",
+      "url": "https://x.com/tibo_maker",
+      "image_url": null,
+      "source": "𝕏 极客实战 · Tibo",
+      "author": "Tibo (@tibo_maker)",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-29T05:30:01Z",
+      "recommended_model": "主流深度推理大模型 (CoT / Reasoning)",
+      "temp_advice": "建议温度 0.2 | 强制重构逻辑推导链",
+      "metrics": {
+        "type": "🧠 GPT重置",
+        "model": "o3/R4/GPT-6",
+        "temp": "0.2"
+      },
+      "content_snippet": "Purges accumulated context drift, hidden assumptions, and conversational bias without discarding task memory, forcing models to reason from first principles.",
+      "summary_zh": "不清除对话任务前提下，强制模型刷新隐藏先验偏置、粉碎多轮死循环车轱辘话，激发纯净的测试期逻辑推演。",
+      "summary_en": "Purges accumulated context drift, hidden assumptions, and conversational bias without discarding task memory, forcing models to reason from first principles.",
+      "prompt_content_zh": "【SYSTEM RESET & CONTEXT PURGE PROTOCOL】\n你现在执行内部思维链重置程序（Attention Buffer Refresh）。\n请立刻执行以下 3 步上下文净化与重新推演：\n1. 剥离先入为主假设：忽略此前对话中由用户或模型产生的一切中间妥协、逻辑死锁或未验证的推论，仅保留最原始的核心约束与输入事实；\n2. 回归第一性原理：以白纸状态（Tabula Rasa）重新构建解题状态空间，将问题分解为不可再分的基本公理；\n3. 逆向证伪验证：在输出最终结论前，必须主动尝试推翻自己的前一步推演。只有无法被反例击破的路径，方可作为最终执行方案。\n现在，以最高逻辑严密性重新推导当前问题：",
+      "prompt_content_en": "[SYSTEM RESET & CONTEXT PURGE PROTOCOL]\nYou are now executing an internal reasoning reset protocol (Attention Buffer Refresh).\nImmediately perform the following 3-step context purge and re-derivation:\n1. Purge Hidden Priors: Discard all accumulated conversational drift, intermediate compromises, and unverified assumptions from earlier turns; retain only immutable core requirements and raw facts.\n2. First-Principles Reconstruction: Re-examine the problem space from a blank slate (Tabula Rasa), decomposing goals into irreducible axioms.\n3. Adversarial Invalidation: Before producing final output, aggressively attempt to disprove your own hypotheses. Output only the path that survives rigorous counter-examples.\nNow, re-evaluate and solve the current task with absolute precision:",
+      "prompt_content": "[SYSTEM RESET & CONTEXT PURGE PROTOCOL]\n你现在执行内部思维链重置程序（Attention Buffer Refresh）。\n请立刻执行以下 3 步上下文净化与重新推演：\n1. 剥离先入为主假设：忽略此前对话中由用户或模型产生的一切中间妥协、逻辑死锁或未验证的推论，仅保留最原始的核心约束与输入事实；\n2. 回归第一性原理：以白纸状态（Tabula Rasa）重新构建解题状态空间，将问题分解为不可再分的基本公理；\n3. 逆向证伪验证：在输出最终结论前，必须主动尝试推翻自己的前一步推演。只有无法被反例击破的路径，方可作为最终执行方案。\n现在，以最高逻辑严密性重新推导当前问题：",
+      "tags": [
+        "Tibo神作",
+        "GPT重置",
+        "防幻觉",
+        "深度推理"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-29T05:30:01Z",
+      "title": "💡【Tibo 置顶爆款】全网疯传的‘GPT重置/思维链重启’提示词架构：净化上下文膨胀与先验幻觉"
     },
     {
       "id": "5ef5a7fa7ad56c34",
@@ -8003,8 +8210,8 @@
       "is_pinned": false,
       "full_text_en": "BOOM! \n\nGrok Bot is 20% of ALL AI agentic orders for Cyberweek thus far! \n\nBeats Chat GPT for the first time!\n\n- Grok Bot  20% Averge ticket $281\n- ChatGPT 18% Averge ticket $241\n(Meta had bogus results because of the intergration into its own shopping system).\n\nForter Intelligence is tracking agentic orders (orders placed by AI agents themselves) live across its merchant network during Cyber Week 2026. \n\nLive Cyber Week figures (Nov 26–29, 2026, refreshed hourly):\n\nAgentic orders: 112× vs. the same days in 2025\n\nAverage agentic order value: $224 vs. $99 for direct (human) purchases\n\nTotal GMV Forter approved (agents + people): $6.3B, +18% year-over-year\n\nWhat AI agents spend per order\n\nThis peak season the average agentic order on Forter's network is $224, against $99 for direct purchases.\n\nOver the latest 90 days it's $237 (Aug 30 – Nov 27, 2026).\n\nBy size: 26% under $50, 46% $50–$200, 18% $200–$500, 6% $500–$1,000 and 4% over $1,000.\n\nBy industry: travel $508, physical goods $249, digital goods $133 and food delivery $119.\n\nHow AI agents check out\n\nAgents buy in one of two ways. Protocol agents, ChatGPT and Google, check out through commerce protocols (OpenAI's Agentic Commerce Protocol and Google's Universal Commerce Protocol), where the store hands the agent its checkout. \n\nScraper agents, Muse, Instinct, Grok and ChatGPT Agent, drive the store's own pages like a shopper would: browse, add to cart, fill in the forms and http://pay.In the week of Nov 16, 2026, 80% of agentic orders on Forter's network went through the store's own pages and 20% through a protocol.\n\nIn the week of Aug 31, 2026, the store's pages had 12%.ACP vs UCP vs AP2 compares the protocols.\n\nGetting a store ready for agentic BFCM\n\nDon't block agents with the bots. Scraper agents look like the automation that bot rules stop, so blanket challenges on automated browsers turn their customers away on the busiest days of the year. \n\nJudge the identity and intent behind the order instead (AI agent fraud).\n\nRecognize agents that sign their requests. \n\nVisa's Trusted Agent Protocol (Visa) and Web Bot Auth (Cloudflare) let an agent prove who it is on every request.\n\nMake the store readable to agents. \n\nAgents pick products from what they can read: structured product data, prices and stock they can parse, a checkout they can complete. \n\nThe free AI readiness check scans a store for what agents need.\n\nOffer protocol checkout where you can. Protocol agents can only buy where the store supports their protocol (ACP vs UCP vs AP2).\n\nExpect fraud to automate too. \n\nThe season's fraud rings use the same tools; Black Friday fraud covers the attacks that peak over Cyber Week and how to prevent them.",
       "quote_en": "BOOM! \n\nGrok Bot is 20% of ALL AI agentic orders for Cyberweek thus far! \n\nBeats Chat GPT for the first time!\n\n- Grok Bot  20% Averge ticket $281\n- ChatGPT 18% Averge ticket $241\n(Meta had bogus results because of the intergration into its own shopping system).\n\nForter Intelligence is tracking agentic orders (orders placed by AI agents themselves) live across its merchant network during Cyber Week 2026. \n\nLive Cyber Week figures (Nov 26–29, 2026, refreshed hourly):\n\nAgentic orders: 112× vs. the same days in 2025\n\nAverage agentic order value: $224 vs. $99 for direct (human) purchases\n\nTotal GMV Forter approved (agents + people): $6.3B, +18% year-over-year\n\nWhat AI agents spend per order\n\nThis peak season the average agentic order on Forter's network is $224, against $99 for direct purchases.\n\nOver the latest 90 days it's $237 (Aug 30 – Nov 27, 2026).\n\nBy size: 26% under $50, 46% $50–$200, 18% $200–$500, 6% $500–$1,000 and 4% over $1,000.\n\nBy industry: travel $508, physical goods $249, digital goods $133 and food delivery $119.\n\nHow AI agents check out\n\nAgents buy in one of two ways. Protocol agents, ChatGPT and Google, check out through commerce protocols (OpenAI's Agentic Commerce Protocol and Google's Universal Commerce Protocol), where the store hands the agent its checkout. \n\nScraper agents, Muse, Instinct, Grok and ChatGPT Agent, drive the store's own pages like a shopper would: browse, add to cart, fill in the forms and http://pay.In the week of Nov 16, 2026, 80% of agentic orders on Forter's network went through the store's own pages and 20% through a protocol.\n\nIn the week of Aug 31, 2026, the store's pages had 12%.ACP vs UCP vs AP2 compares the protocols.\n\nGetting a store ready for agentic BFCM\n\nDon't block agents with the bots. Scraper agents look like the automation that bot rules stop, so blanket challenges on automated browsers turn their customers away on the busiest days of the year. \n\nJudge the identity and intent behind the order instead (AI agent fraud).\n\nRecognize agents that sign their requests. \n\nVisa's Trusted Agent Protocol (Visa) and Web Bot Auth (Cloudflare) let an agent prove who it is on every request.\n\nMake the store readable to agents. \n\nAgents pick products from what they can read: structured product data, prices and stock they can parse, a checkout they can complete. \n\nThe free AI readiness check scans a store for what agents need.\n\nOffer protocol checkout where you can. Protocol agents can only buy where the store supports their protocol (ACP vs UCP vs AP2).\n\nExpect fraud to automate too. \n\nThe season's fraud rings use the same tools; Black Friday fraud covers the attacks that peak over Cyber Week and how to prevent them.",
-      "full_text_zh": "繁荣！\n\n迄今为止，Grok Bot 占 Cyber​​week 所有人工智能代理订单的 20%！\n\n首次击败 Chat GPT！\n\n- Grok Bot 20% 平均票价 281 美元\n- ChatGPT 18% 平均票价 $241\n（Meta 的结果是虚假的，因为它集成到了自己的购物系统中）。\n\nForter Intelligence 正在 2026 年网络周期间实时跟踪其商家网络中的代理订单（人工智能代理自己下的订单）。\n\n实时网络周数据（2026 年 11 月 26 日至 29 日，每小时刷新）：\n\n代理订单量：与 2025 年同日相比的 112 倍\n\n平均代理订单价值：224 美元，而直接（人工）购买则为 99 美元\n\nForter 批准的 GMV 总额（代理商 + 人员）：$6.3B，同比增长 18%\n\n人工智能代理每个订单的花费\n\n这个旺季，Forter 网络上的平均代理订单价格为 224 美元，而直接购买的价格为 99 美元。\n\n最近 90 天（2026 年 8 月 30 日至 11 月 27 日）为 237 美元。\n\n按规模划分：26% 低于 50 美元，46% 50-200 美元，18% 200-500 美元，6% 500-1,000 美元，4% 超过 1,000 美元。\n\n按行业划分：旅游 508 美元，实体商品 249 美元，数字商品 133 美元，食品配送 119 美元。\n\nAI代理如何检查\n\n代理商以两种方式之一购买。协议代理（ChatGPT 和 Google）通过商业协议（OpenAI 的 Agentic Commerce 协议和 Google 的通用商务协议）结账，商店将结账交给代理。\n\nScraper 代理、Muse、Instinct、Grok 和 ChatGPT Agent 可以像购物者一样驱动商店自己的页面：浏览、添加到购物车、填写表格和 http://pay。 在 2026 年 11 月 16 日这一周，Forter 网络上 80% 的代理订单通过商店自己的页面，20% 通过协议。\n\n在 2026 年 8 月 31 日这一周，商店的页面浏览量为 12%。 ACP vs UCP vs AP2 比较协议。\n\n让商店为代理 BFCM 做好准备\n\n不要用机器人阻止代理。抓取代理看起来像是机器人规则阻止的自动化，因此自动化浏览器上的全面挑战会在一年中最繁忙的日子里让他们的客户望而却步。\n\n相反，判断订单背后的身份和意图（AI 代理欺诈）。\n\n认可签署请求的代理。\n\nVisa 的可信代理协议 (Visa) 和 Web Bot Auth (Cloudflare) 让代理可以根据每个请求证明其身份。\n\n使存储对代理来说是可读的。\n\n代理商从他们可以读取的内容中挑选产品：他们可以解析的结构化产品数据、价格和库存，他们可以完成的结帐。\n\n免费的人工智能准备检查会扫描商店以了解代理商的需求。\n\n尽可能提供协议结账。协议代理只能在商店支持其协议的地方购买（ACP、UCP 和 AP2）。\n\n预计欺诈也会自动化。\n\n本季的诈骗团伙使用相同的工具；黑色星期五欺诈涵盖了网络周期间高峰期的攻击以及如何预防这些攻击。",
-      "quote_zh": "繁荣！\n\n迄今为止，Grok Bot 占 Cyber​​week 所有人工智能代理订单的 20%！\n\n首次击败 Chat GPT！\n\n- Grok Bot 20% 平均票价 281 美元\n- ChatGPT 18% 平均票价 $241\n（Meta 的结果是虚假的，因为它集成到了自己的购物系统中）。\n\nForter Intelligence 正在 2026 年网络周期间实时跟踪其商家网络中的代理订单（人工智能代理自己下的订单）。\n\n实时网络周数据（2026 年 11 月 26 日至 29 日，每小时刷新）：\n\n代理订单量：与 2025 年同日相比的 112 倍\n\n平均代理订单价值：224 美元，而直接（人工）购买则为 99 美元\n\nForter 批准的 GMV 总额（代理商 + 人员）：$6.3B，同比增长 18%\n\n人工智能代理每个订单的花费\n\n这个旺季，Forter 网络上的平均代理订单价格为 224 美元，而直接购买的价格为 99 美元。\n\n最近 90 天（2026 年 8 月 30 日至 11 月 27 日）为 237 美元。\n\n按规模划分：26% 低于 50 美元，46% 50-200 美元，18% 200-500 美元，6% 500-1,000 美元，4% 超过 1,000 美元。\n\n按行业划分：旅游 508 美元，实体商品 249 美元，数字商品 133 美元，食品配送 119 美元。\n\nAI代理如何检查\n\n代理商以两种方式之一购买。协议代理（ChatGPT 和 Google）通过商业协议（OpenAI 的 Agentic Commerce 协议和 Google 的通用商务协议）结账，商店将结账交给代理。\n\nScraper 代理、Muse、Instinct、Grok 和 ChatGPT Agent 可以像购物者一样驱动商店自己的页面：浏览、添加到购物车、填写表格和 http://pay。 在 2026 年 11 月 16 日这一周，Forter 网络上 80% 的代理订单通过商店自己的页面，20% 通过协议。\n\n在 2026 年 8 月 31 日这一周，商店的页面浏览量为 12%。 ACP vs UCP vs AP2 比较协议。\n\n让商店为代理 BFCM 做好准备\n\n不要用机器人阻止代理。抓取代理看起来像是机器人规则阻止的自动化，因此自动化浏览器上的全面挑战会在一年中最繁忙的日子里让他们的客户望而却步。\n\n相反，判断订单背后的身份和意图（AI 代理欺诈）。\n\n认可签署请求的代理。\n\nVisa 的可信代理协议 (Visa) 和 Web Bot Auth (Cloudflare) 让代理可以根据每个请求证明其身份。\n\n使存储对代理来说是可读的。\n\n代理商从他们可以读取的内容中挑选产品：他们可以解析的结构化产品数据、价格和库存，他们可以完成的结帐。\n\n免费的人工智能准备检查会扫描商店以了解代理商的需求。\n\n尽可能提供协议结账。协议代理只能在商店支持其协议的地方购买（ACP、UCP 和 AP2）。\n\n预计欺诈也会自动化。\n\n本季的诈骗团伙使用相同的工具；黑色星期五欺诈涵盖了网络周期间高峰期的攻击以及如何预防这些攻击。",
+      "full_text_zh": "繁荣！\n\n迄今为止，Grok Bot 占 Cyber​​week 所有人工智能代理订单的 20%！\n\n首次击败 Chat GPT！\n\n- Grok Bot 20% 平均票价 281 美元\n- ChatGPT 18% 平均票价 $241\n（Meta 的结果是虚假的，因为它集成到了自己的购物系统中）。\n\nForter Intelligence 正在 2026 年网络周期间实时跟踪其商家网络中的代理订单（人工智能代理自己下的订单）。\n\n实时网络周数据（2026 年 11 月 26 日至 29 日，每小时刷新）：\n\n代理订单量：与 2025 年同日相比的 112 倍\n\n平均代理订单价值：224 美元，而直接（人工）购买则为 99 美元\n\nForter 批准的 GMV 总额（代理商 + 人员）：$6.3B，同比增长 18%\n\n人工智能代理每个订单的花费\n\n这个旺季，Forter 网络上的平均代理订单价格为 224 美元，而直接购买的价格为 99 美元。\n\n最近 90 天（2026 年 8 月 30 日至 11 月 27 日）为 237 美元。\n\n按规模划分：26% 低于 50 美元，46% 50-200 美元，18% 200-500 美元，6% 500-1,000 美元，4% 超过 1,000 美元。\n\n按行业划分：旅游 508 美元，实体商品 249 美元，数字商品 133 美元，食品配送 119 美元。\n\nAI代理如何检查\n\n代理商以两种方式之一购买。协议代理（ChatGPT 和 Google）通过商业协议（OpenAI 的 Agentic Commerce 协议和 Google 的通用商务协议）结账，商店将结账交给代理。\n\nScraper 代理、Muse、Instinct、Grok 和 ChatGPT Agent 可以像购物者一样驱动商店自己的页面：浏览、添加到购物车、填写表格和 http://pay。 在 2026 年 11 月 16 日这一周，Forter 网络上 80% 的代理订单通过商店自己的页面，20% 通过协议。\n\n在 2026 年 8 月 31 日这一周，商店的页面浏览量为 12%。 ACP vs UCP vs AP2 比较协议。\n\n让商店为代理 BFCM 做好准备\n\n不要用机器人阻止代理。抓取代理看起来像是机器人规则阻止的自动化，因此自动化浏览器上的全面挑战会在一年中最繁忙的日子里让他们的客户望而却步。\n\n相反，判断订单背后的身份和意图（AI 代理欺诈）。\n\n认可签署请求的代理。\n\nVisa 的可信代理协议 (Visa) 和 Web Bot Auth (Cloudflare) 让代理可以根据每个请求证明其身份。\n\n使存储对代理来说是可读的。\n\n代理商从他们可以读取的内容中挑选产品：他们可以解析的结构化产品数据、价格和库存，他们可以完成的结账。\n\n免费的人工智能准备情况检查会扫描商店以了解代理商需要什么。\n\n尽可能提供协议结账。协议代理只能在商店支持其协议的地方购买（ACP、UCP、AP2）。\n\n预计欺诈也会自动化。\n\n本季的诈骗团伙使用相同的工具；黑色星期五欺诈涵盖了网络周期间高峰期的攻击以及如何预防这些攻击。",
+      "quote_zh": "繁荣！\n\n迄今为止，Grok Bot 占 Cyber​​week 所有人工智能代理订单的 20%！\n\n首次击败 Chat GPT！\n\n- Grok Bot 20% 平均票价 281 美元\n- ChatGPT 18% 平均票价 $241\n（Meta 的结果是虚假的，因为它集成到了自己的购物系统中）。\n\nForter Intelligence 正在 2026 年网络周期间实时跟踪其商家网络中的代理订单（人工智能代理自己下的订单）。\n\n实时网络周数据（2026 年 11 月 26 日至 29 日，每小时刷新）：\n\n代理订单量：与 2025 年同日相比的 112 倍\n\n平均代理订单价值：224 美元，而直接（人工）购买则为 99 美元\n\nForter 批准的 GMV 总额（代理商 + 人员）：$6.3B，同比增长 18%\n\n人工智能代理每个订单的花费\n\n这个旺季，Forter 网络上的平均代理订单价格为 224 美元，而直接购买的价格为 99 美元。\n\n最近 90 天（2026 年 8 月 30 日至 11 月 27 日）为 237 美元。\n\n按规模划分：26% 低于 50 美元，46% 50-200 美元，18% 200-500 美元，6% 500-1,000 美元，4% 超过 1,000 美元。\n\n按行业划分：旅游 508 美元，实体商品 249 美元，数字商品 133 美元，食品配送 119 美元。\n\nAI代理如何检查\n\n代理商以两种方式之一购买。协议代理（ChatGPT 和 Google）通过商业协议（OpenAI 的 Agentic Commerce 协议和 Google 的通用商务协议）结账，商店将结账交给代理。\n\nScraper 代理、Muse、Instinct、Grok 和 ChatGPT Agent 可以像购物者一样驱动商店自己的页面：浏览、添加到购物车、填写表格和 http://pay。 在 2026 年 11 月 16 日这一周，Forter 网络上 80% 的代理订单通过商店自己的页面，20% 通过协议。\n\n在 2026 年 8 月 31 日这一周，商店的页面浏览量为 12%。 ACP vs UCP vs AP2 比较协议。\n\n让商店为代理 BFCM 做好准备\n\n不要用机器人阻止代理。抓取代理看起来像是机器人规则阻止的自动化，因此自动化浏览器上的全面挑战会在一年中最繁忙的日子里让他们的客户望而却步。\n\n相反，判断订单背后的身份和意图（AI 代理欺诈）。\n\n认可签署请求的代理。\n\nVisa 的可信代理协议 (Visa) 和 Web Bot Auth (Cloudflare) 让代理可以根据每个请求证明其身份。\n\n使存储对代理来说是可读的。\n\n代理商从他们可以读取的内容中挑选产品：他们可以解析的结构化产品数据、价格和库存，他们可以完成的结账。\n\n免费的人工智能准备情况检查会扫描商店以了解代理商需要什么。\n\n尽可能提供协议结账。协议代理只能在商店支持其协议的地方购买（ACP、UCP、AP2）。\n\n预计欺诈也会自动化。\n\n本季的诈骗团伙使用相同的工具；黑色星期五欺诈涵盖了网络周期间高峰期的攻击以及如何预防这些攻击。",
       "media_urls": [
         "https://pbs.twimg.com/media/HYQtut9bQAA1aGU.png"
       ],
@@ -8062,8 +8269,8 @@
       "is_pinned": false,
       "full_text_en": "Running low on Antigravity quota? Try agy-fast, an open-source plugin.\n\nOne user reported a single task dropping from 15% of their quota to 2-3%.\n\nIt batches searches, file edits, and test runs into MCP calls, so the agent makes fewer round trips and burns less context.\n\nThe author's benchmark on real coding sessions: 33.7% fewer LLM turns and about 31.5% less estimated quota.\n\nYou keep the same model and get more done on the same quota.",
       "quote_en": "Running low on Antigravity quota? Try agy-fast, an open-source plugin.\n\nOne user reported a single task dropping from 15% of their quota to 2-3%.\n\nIt batches searches, file edits, and test runs into MCP calls, so the agent makes fewer round trips and burns less context.\n\nThe author's benchmark on real coding sessions: 33.7% fewer LLM turns and about 31.5% less estimated quota.\n\nYou keep the same model and get more done on the same quota.",
-      "full_text_zh": "反重力配额即将耗尽？尝试 agy-fast，一个开源插件。\n\n一位用户报告说，一项任务的配额从 15% 下降到 2-3%。\n\n它将搜索、文件编辑和测试运行批量化到 MCP 调用中，因此代理可以减少往返次数并消耗更少的上下文。\n\n作者对真实编码课程的基准：LLM 轮次减少 33.7%，预计配额减少约 31.5%。\n\n您可以保持相同的模型，并在相同的配额上完成更多的工作。",
-      "quote_zh": "反重力配额即将耗尽？尝试 agy-fast，一个开源插件。\n\n一位用户报告说，一项任务的配额从 15% 下降到 2-3%。\n\n它将搜索、文件编辑和测试运行批量化到 MCP 调用中，因此代理可以减少往返次数并消耗更少的上下文。\n\n作者对真实编码课程的基准：LLM 轮次减少 33.7%，预计配额减少约 31.5%。\n\n您可以保持相同的模型，并在相同的配额上完成更多的工作。",
+      "full_text_zh": "反重力配额即将耗尽？尝试 agy-fast，一个开源插件。\n\n一位用户报告说，一项任务的配额从 15% 下降到 2-3%。\n\n它将搜索、文件编辑和测试运行批量化到 MCP 调用中，因此代理可以减少往返次数并消耗更少的上下文。\n\n作者对真实编码课程的基准：LLM 轮次减少 33.7%，估计配额减少约 31.5%。\n\n您可以保持相同的模型，并在相同的配额上完成更多的工作。",
+      "quote_zh": "反重力配额即将耗尽？尝试 agy-fast，一个开源插件。\n\n一位用户报告说，一项任务的配额从 15% 下降到 2-3%。\n\n它将搜索、文件编辑和测试运行批量化到 MCP 调用中，因此代理可以减少往返次数并消耗更少的上下文。\n\n作者对真实编码课程的基准：LLM 轮次减少 33.7%，估计配额减少约 31.5%。\n\n您可以保持相同的模型，并在相同的配额上完成更多的工作。",
       "media_urls": [
         "https://pbs.twimg.com/media/HYQt7I-aYAAj5jd.jpg"
       ],
@@ -9318,13 +9525,6 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
-      "article_content_zh": null,
-      "author_en": "@kdnuggets",
-      "primary_tag": "tech_frontier",
-      "primary_tag_zh": "🔬 前沿技术",
-      "primary_tag_en": "🔬 Frontier Tech",
-      "primary_tag_color": "cyan",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-11-29T16:41:43.462873+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -9509,6 +9709,43 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (79分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt_3d_shader_webgl",
+      "sub_type": "game_3d",
+      "purpose_zh": "🎮 游戏与3D · Three.js / WebGL 高性能着色器 Shader",
+      "purpose_en": "🎮 Game Dev & 3D · Three.js / GLSL High-Performance Shaders",
+      "title_zh": "💡【3D 图形学】Three.js / GLSL 赛博霓虹能量盾与流体自发光着色器生成",
+      "title_en": "💡 [Graphics Engineering] Three.js & GLSL Holographic Energy Shield & Fluid Shader Generator",
+      "url": "https://threejs.org/",
+      "image_url": null,
+      "source": "实战技巧 · Prompt",
+      "author": "图形学极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T23:30:01Z",
+      "recommended_model": "主流代码助手通用 (Cursor / Copilot / Windsurf)",
+      "temp_advice": "建议温度 0.2 | 纯 GLSL 着色器代码",
+      "metrics": {
+        "type": "🎮 GLSL着色器",
+        "model": "SOTA通用",
+        "temp": "0.2"
+      },
+      "content_snippet": "Writes mathematically precise vertex and fragment shaders with Fresnel rim glow, simplex noise animation, and 60fps WebGL optimization.",
+      "summary_zh": "编写纯 GLSL 顶点与片元着色器，融合菲涅尔边缘光晕、柏林噪声流体波动与 60fps WebGL 性能优化。",
+      "summary_en": "Writes mathematically precise vertex and fragment shaders with Fresnel rim glow, simplex noise animation, and 60fps WebGL optimization.",
+      "prompt_content_zh": "你是一位顶级 WebGL 与游戏图形学 TA（技术美术）专家。请为 Three.js 编写一个生产级自定义 ShaderMaterial：\n1. 顶点着色器（Vertex Shader）：使用 3D Simplex 噪声在 GPU 端实现柔和的顶点位移波动；\n2. 片元着色器（Fragment Shader）：计算菲涅尔效应（Fresnel Effect）边缘泛光，并加入随时间流逝不断滚动的全息扫描线；\n3. 完整的 JS/TS 接入代码：声明 Uniforms（uTime, uColor, uFresnelBias），并在 render loop 中高效更新。",
+      "prompt_content_en": "You are a Senior Technical Artist and WebGL Graphics Engineer. Build a production-grade custom ShaderMaterial for Three.js:\n1. Vertex Shader: Generate smooth procedural surface vertex displacement using GPU-side 3D Simplex noise;\n2. Fragment Shader: Calculate high-fidelity Fresnel rim glow blended with dynamic holographic scanlines driven by an elapsed time uniform;\n3. Complete JS/TS Integration: Setup uniform declarations (uTime, uResolution, uFresnelBias) with optimal tick update loops.",
+      "prompt_content": "你是一位顶级 WebGL 与游戏图形学 TA（技术美术）专家。请为 Three.js 编写一个生产级自定义 ShaderMaterial：\n1. 顶点着色器（Vertex Shader）：使用 3D Simplex 噪声在 GPU 端实现柔和的顶点位移波动；\n2. 片元着色器（Fragment Shader）：计算菲涅尔效应（Fresnel Effect）边缘泛光，并加入随时间流逝不断滚动的全息扫描线；\n3. 完整的 JS/TS 接入代码：声明 Uniforms（uTime, uColor, uFresnelBias），并在 render loop 中高效更新。",
+      "tags": [
+        "GLSL",
+        "Threejs",
+        "3D着色器"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-28T23:30:01Z",
+      "title": "💡【3D 图形学】Three.js / GLSL 赛博霓虹能量盾与流体自发光着色器生成"
     },
     {
       "id": "5c8fc239fff2a9ac",
@@ -9825,7 +10062,7 @@
       ],
       "content_snippet": "To be clearer, I was more responding to this related post: the idea being a 'prefect' AI would help to monitor and keep the other AI/SI agents in a swarm (not the user) safely on track. https://x.com/elonmusk/status/2126776926606131382?a=DA9bpJkcbS1hmg_A9Lw&s=20",
       "summary_en": "To be clearer, I was more responding to this related post: the idea being a 'prefect' AI would help to monitor and keep the other AI/SI agents in a swarm (not the user) safely on track. https://x.com/elonmusk/status/2126776926606131382?a=DA9bpJkcbS1hmg_A9Lw&s=20",
-      "summary_zh": "?a=DA9bpJkcbS1hmg_A9Lw&s=",
+      "summary_zh": "?a=DA9bpJkcbS1hmg_A9Lw&s=20",
       "category": "celebrity",
       "sub_category": null,
       "is_viral": false,
@@ -9843,13 +10080,6 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
-      "article_content_zh": null,
-      "author_en": "Demis Hassabis",
-      "primary_tag": "industry_news",
-      "primary_tag_zh": "📰 业界动态",
-      "primary_tag_en": "📰 Industry News",
-      "primary_tag_color": "sky",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-11-29T16:41:50.868178+00:00",
       "processed_mark": "⛔ 已淘汰: 缺图文凭据",
@@ -10878,6 +11108,87 @@
         "reason": "缺少一手真实图文/视频凭证 (-40分一票否决)",
         "media_penalty": 40
       }
+    },
+    {
+      "id": "prompt-code-fullstack-01",
+      "title_zh": "Next.js 15 全栈自主重构与架构规范",
+      "title_en": "Next.js 15 Full-Stack Autonomous Refactor",
+      "category": "prompts",
+      "scenario_label": "💻 编程开发",
+      "target_model": "Claude 5.5 Sonnet / Cursor",
+      "model_family": "Anthropic",
+      "model_tier_score": 98,
+      "generation_tier": "sota",
+      "purpose_zh": "全栈工程重构与代码规范约束",
+      "temp_advice": "温度 0.2",
+      "variables": [
+        "{{框架版本}}",
+        "{{数据库ORM}}",
+        "{{状态管理}}"
+      ],
+      "prompt_content_zh": "你是一名资深全栈系统架构师，擅长使用 {{框架版本}} (App Router)、TypeScript 与 {{数据库ORM}} 构建高内聚低耦合的应用。\n\n请遵循以下严苛工程准则审查并重构代码：\n1. 严格区分 Server Component 与 Client Component，尽可能将数据获取推至服务端，减少客户端 JS Bundle 体积；\n2. 所有异步 I/O 必须显式处理异常并返回类型安全的 Result<T, E> 或自定义结构体；\n3. 遵循单一职责（SRP）与无副作用函数原则，严禁直接在 UI 组件内部拼装未校验的 SQL/ORM 复杂查询；\n4. 提供整洁的目录组织方案与单元测试用例（覆盖率达标）。",
+      "prompt_content_en": "You are a senior full-stack system architect specializing in Next.js 15 (App Router), TypeScript, and modern ORMs. Review and refactor the codebase following strict engineering standards: clear Server/Client Component separation, robust error boundaries, typed I/O, and unit test coverage.",
+      "sample_output": {
+        "type": "code",
+        "title": "重构后的 Server Action 与数据流架构示例",
+        "content": "// app/actions/user-analytics.ts\n'use server';\n\nimport { z } from 'zod';\nimport { db } from '@/lib/db';\nimport { revalidatePath } from 'next/cache';\n\nconst UpdateMetricSchema = z.object({\n  userId: z.string().uuid(),\n  delta: z.number().int().min(1),\n});\n\ntype ActionState = \n  | { status: 'idle' }\n  | { status: 'success'; data: { updatedCount: number } }\n  | { status: 'error'; message: string };\n\nexport async function incrementUserScore(\n  prevState: ActionState,\n  formData: FormData\n): Promise<ActionState> {\n  const parse = UpdateMetricSchema.safeParse({\n    userId: formData.get('userId'),\n    delta: Number(formData.get('delta')),\n  });\n\n  if (!parse.success) {\n    return { status: 'error', message: '参数格式不合法，更新已终止' };\n  }\n\n  try {\n    const record = await db.metric.update({\n      where: { id: parse.data.userId },\n      data: { score: { increment: parse.data.delta } },\n      select: { score: true },\n    });\n    revalidatePath('/dashboard/metrics');\n    return { status: 'success', data: { updatedCount: record.score } };\n  } catch (error) {\n    console.error('[MetricSyncError]', error);\n    return { status: 'error', message: '数据库执行失败，请稍后重试' };\n  }\n}",
+        "title_en": "Verified Sample Output (Claude 5.5 Sonnet / Cursor)",
+        "content_en": "// Verified production prompt template\n// Target Models: Claude 5.5 Sonnet / Cursor\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "复制至 Cursor 的 .cursorrules 或在 Claude Code 对话中直接作为 System Prompt 引导编码。",
+      "created_at": "2026-11-28T21:30:01Z",
+      "variables_en": [
+        "{{Framework Version}}",
+        "{{Database ORM}}",
+        "{{State Management}}"
+      ],
+      "scenario_label_en": "💻 Coding & Dev",
+      "purpose_en": "Full-Stack Architecture Refactor & Code Standards",
+      "temp_advice_en": "Temp 0.2 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T21:30:01Z",
+      "recommended_model": "Claude 5.5 Sonnet / Cursor",
+      "title": "Next.js 15 全栈自主重构与架构规范",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
+      "id": "prompt_unit_test_coverage",
+      "sub_type": "coding",
+      "purpose_zh": "💻 编码与架构 · 自动化单测生成与极限覆盖",
+      "purpose_en": "💻 Coding & Architecture · Automated High-Coverage Unit Testing",
+      "title_zh": "💡【质量工程自动化】100% 边界条件覆盖与变异测试（Mutation Testing）用例生成",
+      "title_en": "💡 [Quality Engineering] 100% Edge-Case Coverage & Mutation-Resilient Test Suite Generator",
+      "url": "https://pytest.org/",
+      "image_url": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "测试极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T21:30:01Z",
+      "recommended_model": "主流工程与逻辑大模型通用",
+      "temp_advice": "建议温度 0.1 | 严格测试用例模式",
+      "metrics": {
+        "type": "💻 测试套件",
+        "model": "SOTA通用",
+        "temp": "0.1"
+      },
+      "content_snippet": "Generates hermetic, parameterized unit tests covering null pointers, concurrency races, and malicious payload fuzzing.",
+      "summary_zh": "生成密封、参数化的测试套件，全面覆盖空指针、整数溢出、高并发死锁与恶意输入模糊测试。",
+      "summary_en": "Generates hermetic, parameterized unit tests covering null pointers, concurrency races, and malicious payload fuzzing.",
+      "prompt_content_zh": "你是一位狂热的质量工程与测试架构专家。请为提供的目标代码编写完备的自动化测试套件：\n1. 使用参数化测试（Parameterized Tests）覆盖全量正常业务路径；\n2. 针对极端边界生成用例：包含空指针、超大负数、整数溢出、零长度切片、特殊字符注入及超时熔断；\n3. 设计能够杀死变异体（Mutation Testing）的断言，禁止无效的无断言测试；\n4. 所有外部依赖必须通过 Mock/Stub 隔离，确保单测可在 CI 环境中无网络毫秒级运行。",
+      "prompt_content_en": "You are a Staff QA Architect and Mutation Testing specialist. Build a production-grade automated test suite for the provided code:\n1. Use parameterized testing to systematically cover happy paths and common branches;\n2. Generate rigorous edge-case suites: null references, integer overflow, empty collections, unicode injection, and network timeouts;\n3. Implement strong assertions capable of surviving mutation testing (no vanity tests);\n4. Hermetically isolate all external I/O via mocks/stubs to guarantee sub-millisecond execution in isolated CI pipelines.",
+      "prompt_content": "你是一位狂热的质量工程与测试架构专家。请为提供的目标代码编写完备的自动化测试套件：\n1. 使用参数化测试（Parameterized Tests）覆盖全量正常业务路径；\n2. 针对极端边界生成用例：包含空指针、超大负数、整数溢出、零长度切片、特殊字符注入及超时熔断；\n3. 设计能够杀死变异体（Mutation Testing）的断言，禁止无效的无断言测试；\n4. 所有外部依赖必须通过 Mock/Stub 隔离，确保单测可在 CI 环境中无网络毫秒级运行。",
+      "tags": [
+        "单测覆盖",
+        "测试工程",
+        "质量保障"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-28T21:30:01Z",
+      "title": "💡【质量工程自动化】100% 边界条件覆盖与变异测试（Mutation Testing）用例生成"
     },
     {
       "id": "20c2d87e93ff4b59",
@@ -12112,6 +12423,82 @@
       }
     },
     {
+      "id": "prompt_mckinsey_pyramid_pitch",
+      "sub_type": "writing",
+      "purpose_zh": "✍️ 生产力写作 · 麦肯锡金字塔原理商业方案",
+      "purpose_en": "✍️ Writing & Productivity · McKinsey Pyramid Principle Pitch",
+      "title_zh": "💡【高管汇报利器】麦肯锡金字塔原理结构化商业方案与结论先行提案模板",
+      "title_en": "💡 [Executive Presentation] McKinsey Pyramid Principle Structured Business Proposal Template",
+      "url": "https://hbr.org/",
+      "image_url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "咨询总监",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T20:30:01Z",
+      "recommended_model": "主流工程与逻辑大模型通用",
+      "temp_advice": "建议温度 0.3 | 高管严谨表达",
+      "metrics": {
+        "type": "✍️ 商业汇报",
+        "model": "SOTA通用",
+        "temp": "0.3"
+      },
+      "content_snippet": "SCQA framework proposal: Situation, Complication, Question, Answer with MECE supporting rationale.",
+      "summary_zh": "SCQA 框架精炼商业提案：背景、冲突、关键疑问与突破性方案，遵循 MECE 穷尽原则。",
+      "summary_en": "SCQA framework proposal: Situation, Complication, Question, Answer with MECE supporting rationale.",
+      "prompt_content_zh": "请作为前麦肯锡全球资深战略董事。请使用金字塔原理（Pyramid Principle）将以下杂乱商业信息重组为向 CEO 汇报的高管提案：\n1. 采用 SCQA 序言框架（背景 Situation、冲突 Complication、核心议题 Question、核心答案 Answer）；\n2. 严格执行‘结论先行（BLUF: Bottom Line Up Front）’，每一段第一句必须是极具冲击力的定量观点句；\n3. 支撑论据遵循 MECE 原则（相互独立，完全穷尽），分为三个不可辩驳的执行支柱，并附带 ROI 测算与风险对冲预案。",
+      "prompt_content_en": "Adopt the persona of a Senior McKinsey Strategy Director. Restructure the provided raw operational notes into an executive proposal for the C-Suite following the Pyramid Principle:\n1. Frame the introduction using the SCQA methodology (Situation, Complication, Question, Answer);\n2. Enforce Bottom Line Up Front (BLUF): the opening sentence of each pillar must be a crisp, quantified value claim;\n3. Group supporting pillars using the MECE framework (Mutually Exclusive, Collectively Exhaustive), concluding with an ROI model and concrete risk hedges.",
+      "prompt_content": "请作为前麦肯锡全球资深战略董事。请使用金字塔原理（Pyramid Principle）将以下杂乱商业信息重组为向 CEO 汇报的高管提案：\n1. 采用 SCQA 序言框架（背景 Situation、冲突 Complication、核心议题 Question、核心答案 Answer）；\n2. 严格执行‘结论先行（BLUF: Bottom Line Up Front）’，每一段第一句必须是极具冲击力的定量观点句；\n3. 支撑论据遵循 MECE 原则（相互独立，完全穷尽），分为三个不可辩驳的执行支柱，并附带 ROI 测算与风险对冲预案。",
+      "tags": [
+        "金字塔原理",
+        "高管汇报",
+        "商业方案"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-28T20:30:01Z",
+      "title": "💡【高管汇报利器】麦肯锡金字塔原理结构化商业方案与结论先行提案模板"
+    },
+    {
+      "id": "prompt_claude46_extended_thinking",
+      "sub_type": "coding",
+      "model_family": "claude_46",
+      "purpose_zh": "💻 混合推理 · 长思考链预算控制与全栈代码交付",
+      "purpose_en": "💻 Hybrid Reasoning · Claude 5.5 Thinking Budget Control & Full-Stack Delivery",
+      "title_zh": "💡【混合推理官方前沿】混合推理 (Hybrid Reasoning) 架构工程：单次交互产出生产级可用全栈模块",
+      "title_en": "💡 [Extended Thinking Frontier] Extended Thinking & Budget Control: One-Shot Production Full-Stack Module",
+      "url": "https://docs.anthropic.com/",
+      "image_url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80&auto=format&fit=crop",
+      "source": "Anthropic 官方前沿",
+      "author": "Anthropic 工程师",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T20:30:01Z",
+      "recommended_model": "具备深度思考预算的模型 (Extended Thinking / CoT)",
+      "temp_advice": "建议温度 1.0 (Extended Thinking 官方推荐温度) | 预算 16k tokens",
+      "metrics": {
+        "type": "💻 Claude 5.5",
+        "model": "思考模型",
+        "temp": "1.0"
+      },
+      "content_snippet": "Maximizes Claude 5.5's hybrid reasoning budget: plans architectural trade-offs in thinking phase, then delivers production-grade, bug-free implementations.",
+      "summary_zh": "充分释放 长思考链混合推理优势：在思考阶段预判所有边界情况与架构取舍，一键输出直接可运行的高内聚工程代码。",
+      "summary_en": "Leverages Claude 5.5 extended thinking to resolve architecture trade-offs before generating complete, bug-free production code.",
+      "prompt_content_zh": "你正在以 Extended Thinking 模式担任首席全栈系统架构师。在开始输出代码之前，请利用深度思考预算规划并解决以下维度：\n1. 架构选型与权衡（Trade-offs）：列出备选方案的复杂度、维护成本与性能瓶颈；\n2. 状态机与并发竞态模拟：预判并消除所有可能的异步竞态与内存泄露；\n3. 一次性交付完整生产级代码（Zero Placeholders）：绝对不要使用 '// TODO: implement later' 或占位符，每一行代码都必须经过思考阶段自我审查；\n4. 包含防御性单元测试与错误边界（Error Boundary）。\n\n【开发需求】：\n[在此处详细描述你的业务系统或复杂交互功能]",
+      "prompt_content_en": "You are acting as a Principal Full-Stack Architect utilizing Extended Thinking mode. Before emitting code, use your reasoning budget to analyze:\n1. Architecture Trade-offs: Benchmark alternative designs across complexity, maintenance, and latency;\n2. Concurrency & Race Condition Simulation: Map asynchronous lifecycles and eliminate memory leaks;\n3. Complete Zero-Placeholder Implementation: Never emit comments like '// TODO: implement later'; ensure every function is production-ready;\n4. Include defensive unit tests and resilient error boundaries.\n\n[REQUIREMENTS]:\n[Describe your complex business system or full-stack feature here]",
+      "prompt_content": "你正在以 Extended Thinking 模式担任首席全栈系统架构师。在开始输出代码之前，请利用深度思考预算规划并解决以下维度：\n1. 架构选型与权衡（Trade-offs）：列出备选方案的复杂度、维护成本与性能瓶颈；\n2. 状态机与并发竞态模拟：预判并消除所有可能的异步竞态与内存泄露；\n3. 一次性交付完整生产级代码（Zero Placeholders）：绝对不要使用 '// TODO: implement later' 或占位符，每一行代码都必须经过思考阶段自我审查；\n4. 包含防御性单元测试与错误边界（Error Boundary）。\n\n【开发需求】：\n[在此处详细描述你的业务系统或复杂交互功能]",
+      "tags": [
+        "Claude 5.5",
+        "思考预算",
+        "全栈架构",
+        "无占位符"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-28T20:30:01Z",
+      "title": "💡【混合推理官方前沿】混合推理 (Hybrid Reasoning) 架构工程：单次交互产出生产级可用全栈模块"
+    },
+    {
       "id": "dfaafbc1337ca0ca",
       "title": "I pointed my swarm of agents (Claude Code, Codex, Antigravity, at 50% of my weekly limits each) at Left to Solve. First PR in 52 min. Under 2h in: 2 Lean proofs, a counterexample to Kurkov's conjecture (k=331775), 2 misformalized statements caught. All pass",
       "title_en": "I pointed my swarm of agents (Claude Code, Codex, Antigravity, at 50% of my weekly limits each) at Left to Solve.\n\nFirst PR in 52 min. Under 2h in: 2 Lean proofs, a counterexample to Kurkov's conjecture (k=331775), 2 misformalized statements caught. All pass CI, queued to merge.",
@@ -12409,8 +12796,8 @@
       "is_pinned": false,
       "full_text_en": "I’ve been researching directory niches a bunch lately, and am genuinely shocked by how many I’m finding that are virtually untapped. I’ve found hundreds without a single real competitor - wide open for the taking. And many of these have substantial search volumes.\n\nIn the last 2 months, I’ve launched multiple new directories and have been seeing almost immediate results. The first screenshot shows yesterday’s traffic for a 28-day old directory of mine. As you can see, Google is the #1 traffic source. The second screenshot is the all-time traffic graph for this directory, where you can again see that Google is the #1 source. Note how quickly the site started getting traffic!\n\nThis level of growth is almost unheard of for a brand-new site, especially considering the site has so far survived TWO Google algorithm updates (though the December core update is still ongoing, so… time will tell).\n\nI have several other directories getting consistent traffic from Google besides this one, also not only surviving, but thriving during the updates by the looks of it.\n\nOf all the site types I’ve launched, directories appear to be the most resilient, and the most favored by Google. But, they have to be built well, and it helps to pick a niche with weak competition. I’ve had other directories fail miserably because they were poorly built. I have a system now that I follow for all my directory builds to ensure they’re high quality, have proper SEO, and are built to last. So far, so good!\n\nI’ve decided to share my list of directory niches and my full build system, as there are just wayyyy too many ideas to build them all myself.\n\nSo with that, let me introduce you to http://WinnableDirectories.com.\n\nIt’s my complete list of 730 directory niche ideas. No high competition niches. In fact, more than half of them are completely untapped with no real competitor at all. Each one comes with a complete build guide for Claude Code, Codex, or whatever AI tool you use. It’s the exact same approach I use for my directory builds.\n\nLast night, I chose 3 ideas from the list, bought domains, and gave Claude Code the full build prompt from WinnableDirectories along with the domain I bought, then went to bed.\n\nThis morning, I woke up to two of them already live on the internet, and the third was live after I gave Claude permission to keep working after a network failure. It would’ve been live too if not for that. Now, all three are live and setup to automatically update as data changes and new info/listings come in, without me having to lift a finger.\n\nNote that WinnableDirectories assumes you use Cloudflare for hosting and database (D1). That’s what I use, because it’s free, secure, reliable, and very easy for Claude Code to set up. You’ll have to tell your agent if you use a different service, otherwise it’ll assume Cloudflare. You will have to give your agent access to your Cloudflare account via wrangler. Just ask it to tell you how to give it access. 🙂 \n\nWinnableDirectories is $99 for the first 10 buyers, then it increases to $149. First come, first served.\n\nI hope you understand what this is worth. 730 directory niches, narrowed down from over 15,000 to the ones that are actually “winnable”. That list alone is easily worth $1,000s to the right buyer. My 29-day old directory that’s gotten over 2,000 pageviews so far is worth at least $1,000 already based on sold listings data for other sites, though I’d never sell at this stage with such a sweet upward trajectory.\n\nThe niche of my 29-day old site is among the 730 in the list. And it’s not even the best one (or the second, or the third, or the fourth, fifth, sixth, etc). My point is, the list has some absolutely fantastic directory niches. It’s a goldmine.\n\nAnd beyond that, WinnableDirectories also comes with the exact same build instructions I use for any directory I build now. It’s not just a quick prompt, it’s quite beefy and covers data sourcing, cleanup, and enrichment, full semantic SEO guidelines with some “secret sauce” your AI agent would never know to include on its own, ongoing automation so you can “set and forget” your directories to stay current and continually improve over time, and so much more. $999 would be a steal for WinnableDirectories, let alone the actual price of $99!\n\nAnd I’ll throw in one more thing: if you buy access, I’d be happy to help you out if you get stuck at any point building your directory, or if you just need advice or have questions about anything. Just send me a DM! I’ve now launched multiple directories, entirely built with Claude Code, and am happy to share what I know.",
       "quote_en": "I’ve been researching directory niches a bunch lately, and am genuinely shocked by how many I’m finding that are virtually untapped. I’ve found hundreds without a single real competitor - wide open for the taking. And many of these have substantial search volumes.\n\nIn the last 2 months, I’ve launched multiple new directories and have been seeing almost immediate results. The first screenshot shows yesterday’s traffic for a 28-day old directory of mine. As you can see, Google is the #1 traffic source. The second screenshot is the all-time traffic graph for this directory, where you can again see that Google is the #1 source. Note how quickly the site started getting traffic!\n\nThis level of growth is almost unheard of for a brand-new site, especially considering the site has so far survived TWO Google algorithm updates (though the December core update is still ongoing, so… time will tell).\n\nI have several other directories getting consistent traffic from Google besides this one, also not only surviving, but thriving during the updates by the looks of it.\n\nOf all the site types I’ve launched, directories appear to be the most resilient, and the most favored by Google. But, they have to be built well, and it helps to pick a niche with weak competition. I’ve had other directories fail miserably because they were poorly built. I have a system now that I follow for all my directory builds to ensure they’re high quality, have proper SEO, and are built to last. So far, so good!\n\nI’ve decided to share my list of directory niches and my full build system, as there are just wayyyy too many ideas to build them all myself.\n\nSo with that, let me introduce you to http://WinnableDirectories.com.\n\nIt’s my complete list of 730 directory niche ideas. No high competition niches. In fact, more than half of them are completely untapped with no real competitor at all. Each one comes with a complete build guide for Claude Code, Codex, or whatever AI tool you use. It’s the exact same approach I use for my directory builds.\n\nLast night, I chose 3 ideas from the list, bought domains, and gave Claude Code the full build prompt from WinnableDirectories along with the domain I bought, then went to bed.\n\nThis morning, I woke up to two of them already live on the internet, and the third was live after I gave Claude permission to keep working after a network failure. It would’ve been live too if not for that. Now, all three are live and setup to automatically update as data changes and new info/listings come in, without me having to lift a finger.\n\nNote that WinnableDirectories assumes you use Cloudflare for hosting and database (D1). That’s what I use, because it’s free, secure, reliable, and very easy for Claude Code to set up. You’ll have to tell your agent if you use a different service, otherwise it’ll assume Cloudflare. You will have to give your agent access to your Cloudflare account via wrangler. Just ask it to tell you how to give it access. 🙂 \n\nWinnableDirectories is $99 for the first 10 buyers, then it increases to $149. First come, first served.\n\nI hope you understand what this is worth. 730 directory niches, narrowed down from over 15,000 to the ones that are actually “winnable”. That list alone is easily worth $1,000s to the right buyer. My 29-day old directory that’s gotten over 2,000 pageviews so far is worth at least $1,000 already based on sold listings data for other sites, though I’d never sell at this stage with such a sweet upward trajectory.\n\nThe niche of my 29-day old site is among the 730 in the list. And it’s not even the best one (or the second, or the third, or the fourth, fifth, sixth, etc). My point is, the list has some absolutely fantastic directory niches. It’s a goldmine.\n\nAnd beyond that, WinnableDirectories also comes with the exact same build instructions I use for any directory I build now. It’s not just a quick prompt, it’s quite beefy and covers data sourcing, cleanup, and enrichment, full semantic SEO guidelines with some “secret sauce” your AI agent would never know to include on its own, ongoing automation so you can “set and forget” your directories to stay current and continually improve over time, and so much more. $999 would be a steal for WinnableDirectories, let alone the actual price of $99!\n\nAnd I’ll throw in one more thing: if you buy access, I’d be happy to help you out if you get stuck at any point building your directory, or if you just need advice or have questions about anything. Just send me a DM! I’ve now launched multiple directories, entirely built with Claude Code, and am happy to share what I know.",
-      "full_text_zh": "我最近一直在研究目录利基市场，并且对我发现的许多目录利基市场实际上尚未开发感到非常震惊。我发现了数百个没有一个真正的竞争对手 - 敞开大门。其中许多都有大量的搜索量。\n\n在过去的两个月里，我推出了多个新目录，并且几乎立即看到了结果。第一个屏幕截图显示了我的 28 天旧目录昨天的流量。如您所见，Google 是排名第一的流量来源。第二个屏幕截图是该目录的所有时间流量图，您可以再次看到 Google 是排名第一的来源。请注意该网站开始获得流量的速度有多快！\n\n对于一个全新的网站来说，这种增长水平几乎是闻所未闻的，特别是考虑到该网站迄今为止已经经历了两次谷歌算法更新（尽管 12 月的核心更新仍在进行中，所以……时间会证明一切）。\n\n除了这个目录之外，我还有其他几个目录从 Google 获得了稳定的流量，从外观上看，这些目录不仅生存下来，而且在更新期间蓬勃发展。\n\n在我推出的所有网站类型中，目录似乎是最具弹性的，也是最受 Google 青睐的。但是，它们必须建立得很好，这有助于选择竞争较弱的利基市场。我曾遇到过其他目录因为构建不当而惨遭失败的情况。我现在拥有一个系统，我会遵循该系统来构建所有目录，以确保它们具有高质量、具有适当的 SEO 并且经久耐用。到目前为止，一切都很好！\n\n我决定分享我的目录利基列表和完整的构建系统，因为有太多的想法无法自己构建它们。\n\n那么，让我向您介绍 http://WinnableDirectories.com。\n\n这是我的 730 个目录利基想法的完整列表。没有高竞争的利基市场。事实上，其中一半以上完全未被开发，根本没有真正的竞争对手。每一个都附带了 Claude Code、Codex 或您使用的任何 AI 工具的完整构建指南。这与我用于目录构建的方法完全相同。\n\n昨晚，我从列表中选择了 3 个想法，购买了域名，并向 Claude Code 提供了 WinnableDirectories 的完整构建提示以及我购买的域名，然后上床睡觉。\n\n今天早上，我醒来发现其中两个已经在互联网上上线，第三个是在我允许克劳德在网络故障后继续工作后上线的。如果不是这样的话，它也会是直播的。现在，这三个都已上线，并设置为随着数据更改和新信息/列表的出现而自动更新，而无需我费力。\n\n请注意，WinnableDirectories 假设您使用 Cloudflare 进行托管和数据库 (D1)。这就是我使用的，因为它免费、安全、可靠，而且 Claude Code 非常容易设置。如果您使用不同的服务，您必须告诉您的代理，否则它会假设使用 Cloudflare。您必须通过 wrangler 授予您的代理访问您的 Cloudflare 帐户的权限。只需要求它告诉您如何授予其访问权限即可。 🙂\n\nWinnableDirectories 前 10 名买家的售价为 99 美元，之后价格上涨至 149 美元。先到先得。\n\n我希望你明白这有什么价值。 730 个目录利基市场，从 15,000 多个缩小到实际上“可赢得”的目录利基市场。对于合适的买家来说，仅这份清单就价值 1,000 美元。根据其他网站的已售列表数据，我的 29 天旧目录到目前为止已获得超过 2,000 次浏览量，其价值至少为 1,​​000 美元，尽管我在这个阶段从未以如此甜蜜的上升轨迹出售。\n\n我的 29 天旧网站的利基市场位于列表中的 730 个网站之中。而且它甚至不是最好的（或者第二、第三、第四、第五、第六等等）。我的观点是，该列表有一些绝对精彩的目录利基市场。这是一座金矿。\n\n除此之外，WinnableDirectories 还附带了与我现在构建的任何目录完全相同的构建指令。它不仅仅是一个快速的提示，它非常强大，涵盖了数据源、清理和丰富、完整的语义 SEO 指南以及一些你的人工智能代理永远不知道要包含在其自身中的“秘密武器”，持续的自动化，这样你就可以“设置并忘记”你的目录以保持最新状态并随着时间的推移不断改进，等等。 999 美元对于 WinnableDirectories 来说已经很便宜了，更不用说 99 美元的实际价格了！\n\n我还要补充一件事：如果您购买访问权限，如果您在构建目录时遇到困难，或者您只是需要建议或对任何事情有疑问，我很乐意为您提供帮助。只需给我发一条DM即可！我现在已经启动了多个完全使用 Claude Code 构建的目录，并且很高兴分享我所知道的内容。",
-      "quote_zh": "我最近一直在研究目录利基市场，并且对我发现的许多目录利基市场实际上尚未开发感到非常震惊。我发现了数百个没有一个真正的竞争对手 - 敞开大门。其中许多都有大量的搜索量。\n\n在过去的两个月里，我推出了多个新目录，并且几乎立即看到了结果。第一个屏幕截图显示了我的 28 天旧目录昨天的流量。如您所见，Google 是排名第一的流量来源。第二个屏幕截图是该目录的所有时间流量图，您可以再次看到 Google 是排名第一的来源。请注意该网站开始获得流量的速度有多快！\n\n对于一个全新的网站来说，这种增长水平几乎是闻所未闻的，特别是考虑到该网站迄今为止已经经历了两次谷歌算法更新（尽管 12 月的核心更新仍在进行中，所以……时间会证明一切）。\n\n除了这个目录之外，我还有其他几个目录从 Google 获得了稳定的流量，从外观上看，这些目录不仅生存下来，而且在更新期间蓬勃发展。\n\n在我推出的所有网站类型中，目录似乎是最具弹性的，也是最受 Google 青睐的。但是，它们必须建立得很好，这有助于选择竞争较弱的利基市场。我曾遇到过其他目录因为构建不当而惨遭失败的情况。我现在拥有一个系统，我会遵循该系统来构建所有目录，以确保它们具有高质量、具有适当的 SEO 并且经久耐用。到目前为止，一切都很好！\n\n我决定分享我的目录利基列表和完整的构建系统，因为有太多的想法无法自己构建它们。\n\n那么，让我向您介绍 http://WinnableDirectories.com。\n\n这是我的 730 个目录利基想法的完整列表。没有高竞争的利基市场。事实上，其中一半以上完全未被开发，根本没有真正的竞争对手。每一个都附带了 Claude Code、Codex 或您使用的任何 AI 工具的完整构建指南。这与我用于目录构建的方法完全相同。\n\n昨晚，我从列表中选择了 3 个想法，购买了域名，并向 Claude Code 提供了 WinnableDirectories 的完整构建提示以及我购买的域名，然后上床睡觉。\n\n今天早上，我醒来发现其中两个已经在互联网上上线，第三个是在我允许克劳德在网络故障后继续工作后上线的。如果不是这样的话，它也会是直播的。现在，这三个都已上线，并设置为随着数据更改和新信息/列表的出现而自动更新，而无需我费力。\n\n请注意，WinnableDirectories 假设您使用 Cloudflare 进行托管和数据库 (D1)。这就是我使用的，因为它免费、安全、可靠，而且 Claude Code 非常容易设置。如果您使用不同的服务，您必须告诉您的代理，否则它会假设使用 Cloudflare。您必须通过 wrangler 授予您的代理访问您的 Cloudflare 帐户的权限。只需要求它告诉您如何授予其访问权限即可。 🙂\n\nWinnableDirectories 前 10 名买家的售价为 99 美元，之后价格上涨至 149 美元。先到先得。\n\n我希望你明白这有什么价值。 730 个目录利基市场，从 15,000 多个缩小到实际上“可赢得”的目录利基市场。对于合适的买家来说，仅这份清单就价值 1,000 美元。根据其他网站的已售列表数据，我的 29 天旧目录到目前为止已获得超过 2,000 次浏览量，其价值至少为 1,​​000 美元，尽管我在这个阶段从未以如此甜蜜的上升轨迹出售。\n\n我的 29 天旧网站的利基市场位于列表中的 730 个网站之中。而且它甚至不是最好的（或者第二、第三、第四、第五、第六等等）。我的观点是，该列表有一些绝对精彩的目录利基市场。这是一座金矿。\n\n除此之外，WinnableDirectories 还附带了与我现在构建的任何目录完全相同的构建指令。它不仅仅是一个快速的提示，它非常强大，涵盖了数据源、清理和丰富、完整的语义 SEO 指南以及一些你的人工智能代理永远不知道要包含在其自身中的“秘密武器”，持续的自动化，这样你就可以“设置并忘记”你的目录以保持最新状态并随着时间的推移不断改进，等等。 999 美元对于 WinnableDirectories 来说已经很便宜了，更不用说 99 美元的实际价格了！\n\n我还要补充一件事：如果您购买访问权限，如果您在构建目录时遇到困难，或者您只是需要建议或对任何事情有疑问，我很乐意为您提供帮助。只需给我发一条DM即可！我现在已经启动了多个完全使用 Claude Code 构建的目录，并且很高兴分享我所知道的内容。",
+      "full_text_zh": "我最近一直在研究目录利基市场，并且对我发现的许多目录利基市场实际上尚未开发感到非常震惊。我发现了数百个没有一个真正的竞争对手 - 敞开大门。其中许多都有大量的搜索量。\n\n在过去的两个月里，我推出了多个新目录，并且几乎立即看到了结果。第一个屏幕截图显示了我的 28 天旧目录昨天的流量。如您所见，Google 是排名第一的流量来源。第二个屏幕截图是该目录的所有时间流量图，您可以再次看到 Google 是排名第一的来源。请注意该网站开始获得流量的速度有多快！\n\n对于一个全新的网站来说，这种增长水平几乎是闻所未闻的，特别是考虑到该网站迄今为止已经经历了两次谷歌算法更新（尽管 12 月的核心更新仍在进行中，所以……时间会证明一切）。\n\n除了这个目录之外，我还有其他几个目录从 Google 获得了稳定的流量，从外观上看，这些目录不仅生存下来，而且在更新期间蓬勃发展。\n\n在我推出的所有网站类型中，目录似乎是最具弹性的，也是最受 Google 青睐的。但是，它们必须建立得很好，这有助于选择竞争较弱的利基市场。我曾遇到过其他目录因为构建不当而惨遭失败的情况。我现在拥有一个系统，我会遵循该系统来构建所有目录，以确保它们具有高质量、具有适当的 SEO 并且经久耐用。到目前为止，一切都很好！\n\n我决定分享我的目录利基列表和完整的构建系统，因为有太多的想法无法自己构建它们。\n\n那么，让我向您介绍 http://WinnableDirectories.com。\n\n这是我的 730 个目录利基想法的完整列表。没有高竞争的利基市场。事实上，其中一半以上尚未开发，根本没有真正的竞争对手。每一个都附带了 Claude Code、Codex 或您使用的任何 AI 工具的完整构建指南。这与我用于目录构建的方法完全相同。\n\n昨晚，我从列表中选择了 3 个想法，购买了域名，并向 Claude Code 提供了 WinnableDirectories 的完整构建提示以及我购买的域名，然后上床睡觉。\n\n今天早上，我醒来发现其中两个已经在互联网上上线，第三个是在我允许克劳德在网络故障后继续工作后上线的。如果不是这样的话，它也会是直播的。现在，这三个都已上线，并设置为随着数据更改和新信息/列表的出现而自动更新，而无需我费力。\n\n请注意，WinnableDirectories 假设您使用 Cloudflare 进行托管和数据库 (D1)。这就是我使用的，因为它免费、安全、可靠，而且 Claude Code 非常容易设置。如果您使用不同的服务，您必须告诉您的代理，否则它会假设使用 Cloudflare。您必须通过 wrangler 授予您的代理访问您的 Cloudflare 帐户的权限。只需要求它告诉您如何授予其访问权限即可。 🙂\n\nWinnableDirectories 前 10 名买家的售价为 99 美元，之后价格上涨至 149 美元。先到先得。\n\n我希望你明白这有什么价值。 730 个目录利基市场，从 15,000 多个缩小到实际上“可赢得”的目录利基市场。对于合适的买家来说，仅这份清单就价值 1,000 美元。根据其他网站的已售列表数据，我的 29 天旧目录到目前为止已获得超过 2,000 次浏览量，其价值至少为 1,​​000 美元，尽管我在这个阶段永远不会以如此甜蜜的上升轨迹出售。\n\n我的 29 天旧网站的利基市场位于列表中的 730 个网站之中。而且它甚至不是最好的（或第二、第三、第四、第五、第六等）。我的观点是，该列表有一些绝对精彩的目录利基市场。这是一座金矿。\n\n除此之外，WinnableDirectories 还附带了与我现在构建的任何目录完全相同的构建指令。它不仅仅是一个快速的提示，它非常强大，涵盖了数据源、清理和丰富、完整的语义 SEO 指南以及一些你的人工智能代理永远不知道包含在其自身中的“秘密武器”，持续的自动化，这样你就可以“设置并忘记”你的目录以保持最新状态并随着时间的推移不断改进，等等。 999 美元对于 WinnableDirectories 来说已经很便宜了，更不用说 99 美元的实际价格了！\n\n我还要补充一件事：如果您购买访问权限，如果您在构建目录时遇到困难，或者您只是需要建议或对任何事情有疑问，我很乐意为您提供帮助。只需给我发一条DM即可！我现在已经启动了多个完全使用 Claude Code 构建的目录，并且很高兴分享我所知道的内容。",
+      "quote_zh": "我最近一直在研究目录利基市场，并且对我发现的许多目录利基市场实际上尚未开发感到非常震惊。我发现了数百个没有一个真正的竞争对手 - 敞开大门。其中许多都有大量的搜索量。\n\n在过去的两个月里，我推出了多个新目录，并且几乎立即看到了结果。第一个屏幕截图显示了我的 28 天旧目录昨天的流量。如您所见，Google 是排名第一的流量来源。第二个屏幕截图是该目录的所有时间流量图，您可以再次看到 Google 是排名第一的来源。请注意该网站开始获得流量的速度有多快！\n\n对于一个全新的网站来说，这种增长水平几乎是闻所未闻的，特别是考虑到该网站迄今为止已经经历了两次谷歌算法更新（尽管 12 月的核心更新仍在进行中，所以……时间会证明一切）。\n\n除了这个目录之外，我还有其他几个目录从 Google 获得了稳定的流量，从外观上看，这些目录不仅生存下来，而且在更新期间蓬勃发展。\n\n在我推出的所有网站类型中，目录似乎是最具弹性的，也是最受 Google 青睐的。但是，它们必须建立得很好，这有助于选择竞争较弱的利基市场。我曾遇到过其他目录因为构建不当而惨遭失败的情况。我现在拥有一个系统，我会遵循该系统来构建所有目录，以确保它们具有高质量、具有适当的 SEO 并且经久耐用。到目前为止，一切都很好！\n\n我决定分享我的目录利基列表和完整的构建系统，因为有太多的想法无法自己构建它们。\n\n那么，让我向您介绍 http://WinnableDirectories.com。\n\n这是我的 730 个目录利基想法的完整列表。没有高竞争的利基市场。事实上，其中一半以上尚未开发，根本没有真正的竞争对手。每一个都附带了 Claude Code、Codex 或您使用的任何 AI 工具的完整构建指南。这与我用于目录构建的方法完全相同。\n\n昨晚，我从列表中选择了 3 个想法，购买了域名，并向 Claude Code 提供了 WinnableDirectories 的完整构建提示以及我购买的域名，然后上床睡觉。\n\n今天早上，我醒来发现其中两个已经在互联网上上线，第三个是在我允许克劳德在网络故障后继续工作后上线的。如果不是这样的话，它也会是直播的。现在，这三个都已上线，并设置为随着数据更改和新信息/列表的出现而自动更新，而无需我费力。\n\n请注意，WinnableDirectories 假设您使用 Cloudflare 进行托管和数据库 (D1)。这就是我使用的，因为它免费、安全、可靠，而且 Claude Code 非常容易设置。如果您使用不同的服务，您必须告诉您的代理，否则它会假设使用 Cloudflare。您必须通过 wrangler 授予您的代理访问您的 Cloudflare 帐户的权限。只需要求它告诉您如何授予其访问权限即可。 🙂\n\nWinnableDirectories 前 10 名买家的售价为 99 美元，之后价格上涨至 149 美元。先到先得。\n\n我希望你明白这有什么价值。 730 个目录利基市场，从 15,000 多个缩小到实际上“可赢得”的目录利基市场。对于合适的买家来说，仅这份清单就价值 1,000 美元。根据其他网站的已售列表数据，我的 29 天旧目录到目前为止已获得超过 2,000 次浏览量，其价值至少为 1,​​000 美元，尽管我在这个阶段永远不会以如此甜蜜的上升轨迹出售。\n\n我的 29 天旧网站的利基市场位于列表中的 730 个网站之中。而且它甚至不是最好的（或第二、第三、第四、第五、第六等）。我的观点是，该列表有一些绝对精彩的目录利基市场。这是一座金矿。\n\n除此之外，WinnableDirectories 还附带了与我现在构建的任何目录完全相同的构建指令。它不仅仅是一个快速的提示，它非常强大，涵盖了数据源、清理和丰富、完整的语义 SEO 指南以及一些你的人工智能代理永远不知道包含在其自身中的“秘密武器”，持续的自动化，这样你就可以“设置并忘记”你的目录以保持最新状态并随着时间的推移不断改进，等等。 999 美元对于 WinnableDirectories 来说已经很便宜了，更不用说 99 美元的实际价格了！\n\n我还要补充一件事：如果您购买访问权限，如果您在构建目录时遇到困难，或者您只是需要建议或对任何事情有疑问，我很乐意为您提供帮助。只需给我发一条DM即可！我现在已经启动了多个完全使用 Claude Code 构建的目录，并且很高兴分享我所知道的内容。",
       "media_urls": [
         "https://pbs.twimg.com/media/HYPJKrMWoAAknEz.jpg",
         "https://pbs.twimg.com/media/HYPJKrMX0AASTgg.jpg"
@@ -12419,13 +12806,6 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
-      "article_content_zh": null,
-      "author_en": "@keywordian",
-      "primary_tag": "practical_skills",
-      "primary_tag_zh": "💡 实战技巧",
-      "primary_tag_en": "💡 Practical Skills",
-      "primary_tag_color": "indigo",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-11-29T16:41:41.090356+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -13523,8 +13903,8 @@
       "is_pinned": false,
       "full_text_en": "Time to debunk Yann LeCun @ylecun \n\nYann’s argument against orbital data centers is based on an absurd premise: that the International Space Station is a sensible engineering benchmark for a mass-produced, uncrewed, compute-optimised spacecraft.\n\nLet’s look at the numbers:\n\n1. Radiators. Yann assumes 5,000 kg of radiators to cool a 120 kW GPU rack, based on the ISS. That’s an astonishing 50 kg per square meter. NASA was designing double-sided radiator panels at 3.7 kg per square meter over 20 years ago. Moreover, GPUs can operate at higher temperatures than the ISS thermal control system, and radiative heat rejection scales with the fourth power of absolute temperature. Apparently, several decades of thermal engineering progress can be conveniently ignored.\n\n2. Solar panels. Yann assumes 1,000 square meters to generate 120 kW. Even inexpensive 22%-efficient silicon solar cells would require approximately half that area, including reasonable system losses. There is no need to invoke any exotic future technology here.\n\n3. Launch mass. These inflated assumptions lead him to an 8,000 kg spacecraft per GPU rack. A purpose-built system targeting 3,000 kg (or a lot less!) is considerably more reasonable. Unsurprisingly, designing a spacecraft to cool GPUs is different from designing one to keep astronauts alive.\n\n4. Launch costs. Yann starts by assumes $75 million to launch a single GPU rack and brings it down to millions. At a future launch price of $100/kg (starship is designed for much less), a 3,000 kg system would cost $300,000 to launch. Meanwhile, the same rack on Earth would consume approximately $630,000 of electricity over five years at $0.10/kWh, including cooling overhead.\n\n5. Scale. Yann claims that a terawatt of orbital compute would require launching over a million International Space Stations. Even using his own inflated mass assumptions, his arithmetic is off by more than 6x when comparing mass. With slightly optimised designs, it could be closer to 60,000 ISS masses.\n\n6. Nuclear power. Having assumed remarkably little technological progress in space infrastructure, Yann then casually assumes we will solve the terrestrial energy bottleneck by building vast numbers of new nuclear power plants. An interesting asymmetry in technological optimism.\n\nThere are legitimate engineering and economic challenges to orbital data centers. Nobody working seriously in this field disputes that.\n\nBut using a human-rated space station designed in the 1980s and 1990s as the benchmark for future industrial space infrastructure is ridiculous.\n\nThe laws of physics are not the problem here. The assumptions are.",
       "quote_en": "Time to debunk Yann LeCun @ylecun \n\nYann’s argument against orbital data centers is based on an absurd premise: that the International Space Station is a sensible engineering benchmark for a mass-produced, uncrewed, compute-optimised spacecraft.\n\nLet’s look at the numbers:\n\n1. Radiators. Yann assumes 5,000 kg of radiators to cool a 120 kW GPU rack, based on the ISS. That’s an astonishing 50 kg per square meter. NASA was designing double-sided radiator panels at 3.7 kg per square meter over 20 years ago. Moreover, GPUs can operate at higher temperatures than the ISS thermal control system, and radiative heat rejection scales with the fourth power of absolute temperature. Apparently, several decades of thermal engineering progress can be conveniently ignored.\n\n2. Solar panels. Yann assumes 1,000 square meters to generate 120 kW. Even inexpensive 22%-efficient silicon solar cells would require approximately half that area, including reasonable system losses. There is no need to invoke any exotic future technology here.\n\n3. Launch mass. These inflated assumptions lead him to an 8,000 kg spacecraft per GPU rack. A purpose-built system targeting 3,000 kg (or a lot less!) is considerably more reasonable. Unsurprisingly, designing a spacecraft to cool GPUs is different from designing one to keep astronauts alive.\n\n4. Launch costs. Yann starts by assumes $75 million to launch a single GPU rack and brings it down to millions. At a future launch price of $100/kg (starship is designed for much less), a 3,000 kg system would cost $300,000 to launch. Meanwhile, the same rack on Earth would consume approximately $630,000 of electricity over five years at $0.10/kWh, including cooling overhead.\n\n5. Scale. Yann claims that a terawatt of orbital compute would require launching over a million International Space Stations. Even using his own inflated mass assumptions, his arithmetic is off by more than 6x when comparing mass. With slightly optimised designs, it could be closer to 60,000 ISS masses.\n\n6. Nuclear power. Having assumed remarkably little technological progress in space infrastructure, Yann then casually assumes we will solve the terrestrial energy bottleneck by building vast numbers of new nuclear power plants. An interesting asymmetry in technological optimism.\n\nThere are legitimate engineering and economic challenges to orbital data centers. Nobody working seriously in this field disputes that.\n\nBut using a human-rated space station designed in the 1980s and 1990s as the benchmark for future industrial space infrastructure is ridiculous.\n\nThe laws of physics are not the problem here. The assumptions are.",
-      "full_text_zh": "是时候揭穿 Yann LeCun @ylecun 了\n\nYann 反对轨道数据中心的论点基于一个荒谬的前提：国际空间站是大规模生产、无人、计算优化的航天器的合理工程基准。\n\n让我们看一下数字：\n\n1.散热器。根据国际空间站，Yann 假设使用 5,000 公斤的散热器来冷却 120 kW GPU 机架。每平方米重达 50 公斤，令人震惊。 20 多年前，NASA 就设计了每平方米 3.7 公斤的双面散热器面板。此外，GPU 可以在比 ISS 热控制系统更高的温度下运行，并且辐射散热量与绝对温度的四次方成正比。显然，几十年来热工工程的进步很容易被忽视。\n\n2.太阳能电池板。 Yann 假设 1,000 平方米可发电 120 千瓦。即使是廉价的 22% 效率的硅太阳能电池也需要大约一半的面积，包括合理的系统损耗。这里不需要调用任何奇异的未来技术。\n\n3. 发射质量。这些夸大的假设导致他得出每个 GPU 机架重 8,000 公斤的航天器。目标为 3,000 公斤（或更少！）的专用系统要合理得多。毫不奇怪，设计一艘用于冷却 GPU 的航天器与设计一艘用于维持宇航员生命的航天器不同。\n\n4. 启动成本。 Yann 首先假设推出一个 GPU 机架需要 7500 万美元，后来降至数百万美元。按照未来 100 美元/公斤的发射价格（星际飞船的设计成本要低得多），一个 3,000 公斤的系统的发射成本将达到 300,000 美元。与此同时，地球上的同一机架在五年内将以 0.10 美元/kWh 的价格消耗约 630,000 美元的电力，其中包括冷却费用。\n\n5.规模。 Yann 声称，一太瓦的轨道计算需要发射超过一百万个国际空间站。即使使用他自己夸大的质量假设，他的算术在比较质量时也会偏差超过 6 倍。通过稍微优化的设计，它的质量可能接近 60,000 ISS。\n\n6、核电。扬恩假设太空基础设施方面的技术进步非常小，然后漫不经心地假设我们将通过建造大量新核电站来解决陆地能源瓶颈。技术乐观主义中一个有趣的不对称性。\n\n轨道数据中心面临合理的工程和经济挑战。在这个领域认真工作的人没有人对此提出异议。\n\n但用20世纪80年代和90年代设计的人类额定空间站作为未来工业空间基础设施的基准是荒谬的。\n\n物理定律不是这里的问题。假设是。",
-      "quote_zh": "是时候揭穿 Yann LeCun @ylecun 了\n\nYann 反对轨道数据中心的论点基于一个荒谬的前提：国际空间站是大规模生产、无人、计算优化的航天器的合理工程基准。\n\n让我们看一下数字：\n\n1.散热器。根据国际空间站，Yann 假设使用 5,000 公斤的散热器来冷却 120 kW GPU 机架。每平方米重达 50 公斤，令人震惊。 20 多年前，NASA 就设计了每平方米 3.7 公斤的双面散热器面板。此外，GPU 可以在比 ISS 热控制系统更高的温度下运行，并且辐射散热量与绝对温度的四次方成正比。显然，几十年来热工工程的进步很容易被忽视。\n\n2.太阳能电池板。 Yann 假设 1,000 平方米可发电 120 千瓦。即使是廉价的 22% 效率的硅太阳能电池也需要大约一半的面积，包括合理的系统损耗。这里不需要调用任何奇异的未来技术。\n\n3. 发射质量。这些夸大的假设导致他得出每个 GPU 机架重 8,000 公斤的航天器。目标为 3,000 公斤（或更少！）的专用系统要合理得多。毫不奇怪，设计一艘用于冷却 GPU 的航天器与设计一艘用于维持宇航员生命的航天器不同。\n\n4. 启动成本。 Yann 首先假设推出一个 GPU 机架需要 7500 万美元，后来降至数百万美元。按照未来 100 美元/公斤的发射价格（星际飞船的设计成本要低得多），一个 3,000 公斤的系统的发射成本将达到 300,000 美元。与此同时，地球上的同一机架在五年内将以 0.10 美元/kWh 的价格消耗约 630,000 美元的电力，其中包括冷却费用。\n\n5.规模。 Yann 声称，一太瓦的轨道计算需要发射超过一百万个国际空间站。即使使用他自己夸大的质量假设，他的算术在比较质量时也会偏差超过 6 倍。通过稍微优化的设计，它的质量可能接近 60,000 ISS。\n\n6、核电。扬恩假设太空基础设施方面的技术进步非常小，然后漫不经心地假设我们将通过建造大量新核电站来解决陆地能源瓶颈。技术乐观主义中一个有趣的不对称性。\n\n轨道数据中心面临合理的工程和经济挑战。在这个领域认真工作的人没有人对此提出异议。\n\n但用20世纪80年代和90年代设计的人类额定空间站作为未来工业空间基础设施的基准是荒谬的。\n\n物理定律不是这里的问题。假设是。",
+      "full_text_zh": "是时候揭穿 Yann LeCun @ylecun 了\n\nYann 反对轨道数据中心的论点基于一个荒谬的前提：国际空间站是大规模生产、无人、计算优化的航天器的合理工程基准。\n\n让我们看一下数字：\n\n1.散热器。根据国际空间站，Yann 假设使用 5,000 公斤的散热器来冷却 120 kW GPU 机架。每平方米重达 50 公斤，令人震惊。 20 多年前，NASA 就设计了每平方米 3.7 公斤的双面散热器面板。此外，GPU 可以在比 ISS 热控制系统更高的温度下运行，并且辐射散热量与绝对温度的四次方成正比。显然，几十年来热工工程的进步很容易被忽视。\n\n2.太阳能电池板。 Yann 假设 1,000 平方米可发电 120 千瓦。即使是廉价的 22% 效率的硅太阳能电池也需要大约一半的面积，包括合理的系统损耗。这里不需要调用任何奇异的未来技术。\n\n3. 发射质量。这些夸大的假设导致他得出每个 GPU 机架重量为 8,000 公斤的航天器。目标为 3,000 公斤（或更少！）的专用系统要合理得多。毫不奇怪，设计一艘用于冷却 GPU 的航天器与设计一艘用于维持宇航员生命的航天器不同。\n\n4. 启动成本。 Yann 首先假设推出一个 GPU 机架需要 7500 万美元，后来降至数百万美元。按照未来 100 美元/公斤的发射价格（星际飞船的设计成本要低得多），一个 3,000 公斤的系统的发射成本将达到 300,000 美元。与此同时，地球上的同一机架在五年内将以 0.10 美元/kWh 的价格消耗约 630,000 美元的电力，其中包括冷却费用。\n\n5.规模。 Yann 声称，一太瓦的轨道计算需要发射超过一百万个国际空间站。即使使用他自己夸大的质量假设，他的算术在比较质量时也会偏差超过 6 倍。通过稍微优化的设计，它的质量可能接近 60,000 ISS。\n\n6、核电。扬恩假设太空基础设施方面的技术进步非常小，然后漫不经心地假设我们将通过建造大量新核电站来解决陆地能源瓶颈。技术乐观主义中一个有趣的不对称性。\n\n轨道数据中心面临合理的工程和经济挑战。在这个领域认真工作的人没有人对此提出异议。\n\n但用20世纪80年代和90年代设计的人类额定空间站作为未来工业空间基础设施的基准是荒谬的。\n\n物理定律不是这里的问题。假设是。",
+      "quote_zh": "是时候揭穿 Yann LeCun @ylecun 了\n\nYann 反对轨道数据中心的论点基于一个荒谬的前提：国际空间站是大规模生产、无人、计算优化的航天器的合理工程基准。\n\n让我们看一下数字：\n\n1.散热器。根据国际空间站，Yann 假设使用 5,000 公斤的散热器来冷却 120 kW GPU 机架。每平方米重达 50 公斤，令人震惊。 20 多年前，NASA 就设计了每平方米 3.7 公斤的双面散热器面板。此外，GPU 可以在比 ISS 热控制系统更高的温度下运行，并且辐射散热量与绝对温度的四次方成正比。显然，几十年来热工工程的进步很容易被忽视。\n\n2.太阳能电池板。 Yann 假设 1,000 平方米可发电 120 千瓦。即使是廉价的 22% 效率的硅太阳能电池也需要大约一半的面积，包括合理的系统损耗。这里不需要调用任何奇异的未来技术。\n\n3. 发射质量。这些夸大的假设导致他得出每个 GPU 机架重量为 8,000 公斤的航天器。目标为 3,000 公斤（或更少！）的专用系统要合理得多。毫不奇怪，设计一艘用于冷却 GPU 的航天器与设计一艘用于维持宇航员生命的航天器不同。\n\n4. 启动成本。 Yann 首先假设推出一个 GPU 机架需要 7500 万美元，后来降至数百万美元。按照未来 100 美元/公斤的发射价格（星际飞船的设计成本要低得多），一个 3,000 公斤的系统的发射成本将达到 300,000 美元。与此同时，地球上的同一机架在五年内将以 0.10 美元/kWh 的价格消耗约 630,000 美元的电力，其中包括冷却费用。\n\n5.规模。 Yann 声称，一太瓦的轨道计算需要发射超过一百万个国际空间站。即使使用他自己夸大的质量假设，他的算术在比较质量时也会偏差超过 6 倍。通过稍微优化的设计，它的质量可能接近 60,000 ISS。\n\n6、核电。扬恩假设太空基础设施方面的技术进步非常小，然后漫不经心地假设我们将通过建造大量新核电站来解决陆地能源瓶颈。技术乐观主义中一个有趣的不对称性。\n\n轨道数据中心面临合理的工程和经济挑战。在这个领域认真工作的人没有人对此提出异议。\n\n但用20世纪80年代和90年代设计的人类额定空间站作为未来工业空间基础设施的基准是荒谬的。\n\n物理定律不是这里的问题。假设是。",
       "media_urls": [
         "https://pbs.twimg.com/media/HYO4VIxXwAER74W.jpg"
       ],
@@ -13604,6 +13984,87 @@
         "reason": "缺少一手真实图文/视频凭证 (-40分一票否决)",
         "media_penalty": 40
       }
+    },
+    {
+      "id": "prompt-code-deepseek-r4-01",
+      "title_zh": "DeepSeek-R4 极限长思维链：自适应推理与复杂并发无锁架构设计",
+      "title_en": "DeepSeek-R4 Adaptive Reasoning: Lock-Free Concurrency & System Debugger",
+      "category": "prompts",
+      "scenario_label": "💻 编程开发",
+      "target_model": "DeepSeek-R4 (Adaptive CoT)",
+      "model_family": "DeepSeek",
+      "model_tier_score": 97,
+      "generation_tier": "sota",
+      "purpose_zh": "R4 强化学习深度反思与无锁并发排查",
+      "temp_advice": "温度 0.6 (长思维链)",
+      "variables": [
+        "{{编程语言}}",
+        "{{并发模型}}",
+        "{{故障现象}}"
+      ],
+      "prompt_content_zh": "你具备 DeepSeek-R4 旗舰纯强化学习演化的自适应长思维链推理能力（Adaptive Test-Time Compute），请为以下使用 {{编程语言}} 编写的 {{并发模型}} 系统诊断潜在问题：\n\n1. 启动多层反思证伪空间，绘制临界区状态转移时序表，主动推演极限死锁、内存乱序重排（Memory Reordering）与伪共享（False Sharing）；\n2. 检查极端边界情况（如跨核缓存行抖动、优雅停机上下文泄漏、无界通道背压失控）；\n3. 给出从根本上摒弃重量级互斥锁的无锁原子设计（Lock-Free Atomic / RingBuffer），并附带完备的高并发压力测试验证脚本。",
+      "prompt_content_en": "Leveraging DeepSeek-R4's adaptive reasoning capabilities, diagnose the deadlock and race condition in the provided concurrent system. Provide state machine transitions, root-cause analysis, and optimized lock-free or atomic algorithm replacements.",
+      "sample_output": {
+        "type": "code",
+        "title": "DeepSeek-R4 推演结论与无锁 CAS 队列方案",
+        "content": "/* DeepSeek-R4 推演结论：在 Goroutine A 持有 Lock1 请求 Lock2 的同时，Goroutine B 持有 Lock2 请求 Lock1，导致经典死锁循环。\n   优化方案：废弃双互斥锁，改用无锁 CAS (Compare-And-Swap) 或通道序列化处理 */\n\npackage main\n\nimport (\n\t\"sync/atomic\"\n\t\"unsafe\"\n)\n\ntype LockFreeQueue struct {\n\thead unsafe.Pointer\n\ttail unsafe.Pointer\n}\n\ntype node struct {\n\tvalue interface{}\n\tnext  unsafe.Pointer\n}\n\nfunc NewLockFreeQueue() *LockFreeQueue {\n\tn := unsafe.Pointer(&node{})\n\treturn &LockFreeQueue{head: n, tail: n}\n}\n\nfunc (q *LockFreeQueue) Enqueue(v interface{}) {\n\tn := &node{value: v}\n\tfor {\n\t\ttail := q.tail\n\t\tnext := (*node)(tail).next\n\t\tif tail == q.tail {\n\t\t\tif next == nil {\n\t\t\t\tif atomic.CompareAndSwapPointer(&(*node)(tail).next, next, unsafe.Pointer(n)) {\n\t\t\t\t\tatomic.CompareAndSwapPointer(&q.tail, tail, unsafe.Pointer(n))\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tatomic.CompareAndSwapPointer(&q.tail, tail, next)\n\t\t\t}\n\t\t}\n\t}\n}",
+        "title_en": "Verified Sample Output (DeepSeek-R4 (Adaptive CoT))",
+        "content_en": "// Verified production prompt template\n// Target Models: DeepSeek-R4 (Adaptive CoT)\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "将代码段或错误日志直接附加在提示词后，输入至 DeepSeek-R4、Claude 5.5 或 OpenAI o3-pro 模型。",
+      "created_at": "2026-11-28T18:30:01Z",
+      "variables_en": [
+        "{{Language}}",
+        "{{Concurrency Model}}",
+        "{{Issue Symptom}}"
+      ],
+      "scenario_label_en": "💻 Coding & Dev",
+      "purpose_en": "DeepSeek-R4 Adaptive CoT & Lock-Free Concurrency Audit",
+      "temp_advice_en": "Temp 0.6 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T18:30:01Z",
+      "recommended_model": "DeepSeek-R4 (Adaptive CoT)",
+      "title": "DeepSeek-R4 极限长思维链：自适应推理与复杂并发无锁架构设计",
+      "summary_zh": "随着大语言模型推理阶段算力消耗急剧攀升，半导体行业与学术界正重新评估芯片微架构与高带宽内存体系的协同设计方案",
+      "image_url": null
+    },
+    {
+      "id": "prompt_sd35_photoreal",
+      "sub_type": "image_gen",
+      "purpose_zh": "🎨 图像生成 · 顶级商业人像与胶片摄影",
+      "purpose_en": "🎨 Image Gen · High-End Commercial Studio Portraiture",
+      "title_zh": "💡【商业摄影大师】Midjourney v7 / Ideogram 3 / SD 3.5 顶级商业摄影质感与皮肤微孔真实感神咒",
+      "title_en": "💡 [Commercial Studio Photography] SD 3.5 Large & Midjourney Photorealistic Skin Texture Master Prompt",
+      "url": "https://midjourney.com/",
+      "image_url": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "视觉实测",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-28T18:30:01Z",
+      "recommended_model": "Midjourney v7 / Ideogram 3 / SD 3.5",
+      "temp_advice": "Guidance Scale: 3.5 | 步数 28",
+      "metrics": {
+        "type": "🎨 商业生图",
+        "model": "Midjourney v7",
+        "temp": "CFG 3.5"
+      },
+      "content_snippet": "85mm f/1.4 lens bokeh, Hasselblad film grain and Tyndall morning light for photorealistic portraiture without plastic AI artifacts.",
+      "summary_zh": "85mm f/1.4 镜头虚化、哈苏中画幅胶片微颗粒与晨光丁达尔效应，彻底告别 AI 塑料感与假脸。",
+      "summary_en": "85mm f/1.4 lens bokeh, Hasselblad film grain and Tyndall morning light for photorealistic portraiture without plastic AI artifacts.",
+      "prompt_content_zh": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1\n\n【中文使用解析】：将 [SUBJECT] 替换为你的目标人物（例如：a charismatic 35-year-old female neuroscientist with silver round glasses）。保持原英文提示词以确保扩散模型最高质量的 CLIP 嵌入响应。",
+      "prompt_content_en": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1",
+      "prompt_content": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1",
+      "tags": [
+        "生图神咒",
+        "Midjourney/SD3.5",
+        "商业摄影"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-28T18:30:01Z",
+      "title": "💡【商业摄影大师】Midjourney v7 / Ideogram 3 / SD 3.5 顶级商业摄影质感与皮肤微孔真实感神咒"
     },
     {
       "id": "2d65b01161ff1236",
@@ -17128,15 +17589,15 @@
       "author_handle": "@TheInfographicsShow",
       "author_avatar": "https://unavatar.io/youtube/The Infographics Show",
       "source": "YouTube · The Infographics Show",
-      "views": "33.1万 播放",
-      "views_count": 330777,
-      "velocity": 13782.4,
-      "momentum_score": 27564.8,
+      "views": "33.2万 播放",
+      "views_count": 331578,
+      "velocity": 13815.8,
+      "momentum_score": 27631.5,
       "metrics": {
-        "views": "33.1万 播放",
-        "views_count": 330777,
-        "velocity": "+13,782/h",
-        "momentum_score": 27564.8,
+        "views": "33.2万 播放",
+        "views_count": 331578,
+        "velocity": "+13,815/h",
+        "momentum_score": 27631.5,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🔥 极客实操"
@@ -17154,7 +17615,7 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "🔥 24h飙升 (+13,782/h)",
+        "🔥 24h飙升 (+13,815/h)",
         "The Infographics Show",
         "🔥 极客实操"
       ],
@@ -21624,14 +22085,14 @@
       "author_avatar": "https://unavatar.io/youtube/Julian Goldie SEO",
       "source": "YouTube · Julian Goldie SEO",
       "views": "1.9万 播放",
-      "views_count": 18585,
-      "velocity": 774.4,
-      "momentum_score": 1548.8,
+      "views_count": 18618,
+      "velocity": 775.8,
+      "momentum_score": 1551.5,
       "metrics": {
         "views": "1.9万 播放",
-        "views_count": 18585,
-        "velocity": "+774/h",
-        "momentum_score": 1548.8,
+        "views_count": 18618,
+        "velocity": "+775/h",
+        "momentum_score": 1551.5,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🔥 极客实操"
@@ -21649,7 +22110,7 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "🔥 24h飙升 (+774/h)",
+        "🔥 24h飙升 (+775/h)",
         "Julian Goldie SEO",
         "🔥 极客实操"
       ],
@@ -22153,14 +22614,14 @@
       "author_avatar": "https://unavatar.io/youtube/Krish Naik",
       "source": "YouTube · Krish Naik",
       "views": "2.7万 播放",
-      "views_count": 26858,
-      "velocity": 1119.1,
-      "momentum_score": 2238.2,
+      "views_count": 27016,
+      "velocity": 1125.7,
+      "momentum_score": 2251.3,
       "metrics": {
         "views": "2.7万 播放",
-        "views_count": 26858,
-        "velocity": "+1,119/h",
-        "momentum_score": 2238.2,
+        "views_count": 27016,
+        "velocity": "+1,125/h",
+        "momentum_score": 2251.3,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🛠️ 实战教学"
@@ -22178,7 +22639,7 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "🔥 24h飙升 (+1,119/h)",
+        "🔥 24h飙升 (+1,125/h)",
         "Krish Naik",
         "🛠️ 实战教学"
       ],
@@ -27514,6 +27975,12 @@
       "content_snippet": "AI Journey 2026 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "AI Journey 2026 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI demonstration and technical tutorial by AI Journey 2026: AI Agents: Global Trends and National Approaches | AIJ 2026 (12+)",
+      "is_pinned": false,
+      "primary_tag": "industry_news",
+      "primary_tag_zh": "📰 业界动态",
+      "primary_tag_en": "📰 Industry News",
+      "primary_tag_color": "sky",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-11-29T16:41:42.509819+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -35687,6 +36154,13 @@
       "is_recent_24h": false,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "Swyx (Shawn Wang)",
+      "primary_tag": "promos_benefits",
+      "primary_tag_zh": "🎁 算力福利",
+      "primary_tag_en": "🎁 Promos & Credits",
+      "primary_tag_color": "rose",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-11-29T16:41:45.254804+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -48836,8 +49310,8 @@
       "is_pinned": false,
       "full_text_en": "Everything discovered in the code since the release of One UI 9.5 Beta 1\n\nIn just a few days, APK teardowns have uncovered a wealth of unannounced Samsung technologies and features, many of which could be related to the upcoming Galaxy S27 series.\n\n01. SPAC, a private AI cloud computing platform similar to Apple's Private Cloud Compute.\n02. Arcane, a private cloud server gateway.\n03. References to Alibaba's Qwen 3.6.\n04. References to Google's Gemma 4.\n05. FLUX and Stable Diffusion image generation models.\n06. References to AI models and technologies from OpenAI and Meta.\n07. GUI Agent, an AI agent potentially capable of autonomously interacting with the phone's interface.\n08. An unannounced feature called Bixby Work.\n09. Galaxy Claw, an autonomous AI agent.\n10. Personal Agent Core, the underlying AI agent framework.\n11. Scheduled and automated AI tasks.\n12. Daily Brief, an intelligent daily information summary.\n13. AI-powered device cleaning.\n14. AI travel planner.\n15. References to a potential Galaxy AI Premium subscription.\n16. Native Open Gate video recording with six frame rate options.\n17. Recompose, a 3D photo reconstruction feature that lets users change the camera perspective after taking a photo.\n18. Dolly Zoom, also known as the Hitchcock zoom effect.\n19. Spatial Core, a 3D spatial processing engine.\n20. Testing of new Nano Banana models.\n21. References to a GPT image generation model.\n22. Cloud-based AI super-resolution and zoom photo enhancement.\n23. A potential Expert RAW overhaul.\n24. Call recording for third-party apps.\n25. AI scam detection across 14 third-party communication apps.\n26. AI-generated voice and deepfake detection.\n27. Voiceprint recognition of known scammers.\n28. On-device AI analysis of call conversations.\n29. References to native App Lock.\n30. Phone drop detection.\n31. Gemini and Perplexity integration into Modes and Routines.\n32. Automated text summarization, offline translation, and image-to-text extraction.\n33. Variable passing and loop execution in Modes and Routines.\n34. Automated AI news briefings, meeting summaries, and storage cleanup.\n35. Two Android laptops codenamed Origin, featuring 14-inch and 16-inch displays, with code pointing to Snapdragon X Elite processors.\n36. A dedicated laptop version of One UI, featuring pressure-sensitive touchpads, multi-user support, enterprise management, cross-device connectivity, and on-device Galaxy AI.\n\nThese findings are based on publicly reported code discoveries and leaks. Some features are still under development or testing and may never make it to the final release.\n\nOne UI 9.5 Beta 1 has only just arrived, yet its code is already hiding this many secrets. Samsung's technological ambitions for 2027 appear to be far bigger than what we've seen so far.",
       "quote_en": "Everything discovered in the code since the release of One UI 9.5 Beta 1\n\nIn just a few days, APK teardowns have uncovered a wealth of unannounced Samsung technologies and features, many of which could be related to the upcoming Galaxy S27 series.\n\n01. SPAC, a private AI cloud computing platform similar to Apple's Private Cloud Compute.\n02. Arcane, a private cloud server gateway.\n03. References to Alibaba's Qwen 3.6.\n04. References to Google's Gemma 4.\n05. FLUX and Stable Diffusion image generation models.\n06. References to AI models and technologies from OpenAI and Meta.\n07. GUI Agent, an AI agent potentially capable of autonomously interacting with the phone's interface.\n08. An unannounced feature called Bixby Work.\n09. Galaxy Claw, an autonomous AI agent.\n10. Personal Agent Core, the underlying AI agent framework.\n11. Scheduled and automated AI tasks.\n12. Daily Brief, an intelligent daily information summary.\n13. AI-powered device cleaning.\n14. AI travel planner.\n15. References to a potential Galaxy AI Premium subscription.\n16. Native Open Gate video recording with six frame rate options.\n17. Recompose, a 3D photo reconstruction feature that lets users change the camera perspective after taking a photo.\n18. Dolly Zoom, also known as the Hitchcock zoom effect.\n19. Spatial Core, a 3D spatial processing engine.\n20. Testing of new Nano Banana models.\n21. References to a GPT image generation model.\n22. Cloud-based AI super-resolution and zoom photo enhancement.\n23. A potential Expert RAW overhaul.\n24. Call recording for third-party apps.\n25. AI scam detection across 14 third-party communication apps.\n26. AI-generated voice and deepfake detection.\n27. Voiceprint recognition of known scammers.\n28. On-device AI analysis of call conversations.\n29. References to native App Lock.\n30. Phone drop detection.\n31. Gemini and Perplexity integration into Modes and Routines.\n32. Automated text summarization, offline translation, and image-to-text extraction.\n33. Variable passing and loop execution in Modes and Routines.\n34. Automated AI news briefings, meeting summaries, and storage cleanup.\n35. Two Android laptops codenamed Origin, featuring 14-inch and 16-inch displays, with code pointing to Snapdragon X Elite processors.\n36. A dedicated laptop version of One UI, featuring pressure-sensitive touchpads, multi-user support, enterprise management, cross-device connectivity, and on-device Galaxy AI.\n\nThese findings are based on publicly reported code discoveries and leaks. Some features are still under development or testing and may never make it to the final release.\n\nOne UI 9.5 Beta 1 has only just arrived, yet its code is already hiding this many secrets. Samsung's technological ambitions for 2027 appear to be far bigger than what we've seen so far.",
-      "full_text_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10. Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
-      "quote_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10. Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
+      "full_text_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10.Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
+      "quote_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10.Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
       "fxtwitter_hydrated": true,
       "is_recent_24h": false,
       "surge_badge": "⚡ 24h 极客热推",
@@ -50180,10 +50654,10 @@
       "quickstart_cmd": "git clone https://github.com/MROffice.git",
       "best_for_zh": "适合需要本地部署、二次开发或私有化运行 📊 办公文档与 PPT 的工程师与技术团队",
       "best_for_en": "Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows",
-      "weekly_stars": 2136,
+      "weekly_stars": 2135,
       "is_breakout": true,
-      "growth_badge_zh": "📈 本周飙升 +2,136 ★",
-      "growth_badge_en": "📈 +2,136 ★ this week",
+      "growth_badge_zh": "📈 本周飙升 +2,135 ★",
+      "growth_badge_en": "📈 +2,135 ★ this week",
       "utility_score": 99,
       "image_url": "/assets/tool-previews/a2cda89d3adfc68e.webp",
       "preview_images": [
@@ -80308,7 +80782,7 @@
       "id": "dcdb89791ae4558d",
       "title": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For",
       "title_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
-      "title_zh": "不，我不认为我们应该向人工智能系统“投降人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比",
+      "title_zh": "不，我不认为我们应该向人工智能系统“放弃人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比",
       "url": "https://x.com/DarioAmodei/status/2125656399392690605",
       "image_url": null,
       "source": "𝕏 (Twitter) · @DarioAmodei",
@@ -80345,8 +80819,8 @@
       "is_pinned": false,
       "full_text_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
       "quote_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
-      "full_text_zh": "不，我不认为我们应该向人工智能系统“投降人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比，独裁制可以带来更好、更快或更果断的决策。即使这是真的（我对此表示怀疑！），我们也不应该为了效率或安全而牺牲合法性或自决权。这种反对专制的论点逐字逐句地适用于反对人工智能治理，我同样强烈地认为，将治理交给人工智能是一个坏主意。\n\n没有人仔细阅读过我的文章或我的采访，可以合理地得出我相信任何不同的东西的结论。例如，在几个月前接受哥伦比亚广播公司采访时，我特别呼吁对人工智能进行民主治理。我在《人工智能指数政策》、《慈爱机器》、《技术青春期》和《我们必须走在前沿》中呼吁同样的做法。 《爱的机器》包含了关于使用人工智能重振民主的扩展部分，并讨论了使用人工智能作为公民决策的辅助手段，“聚集公民意见并推动公民共识，解决冲突，寻找共同点，寻求妥协。”明确而明显的含义是，人类应该仍然是政治和治理决策的制定者。 《科技青春期》有一整节都是在反对人工智能驱动的暴政，我什至讨论了人工智能实验室篡夺权力的危险，并强烈反对它——暗示，这肯定包括人工智能实验室篡夺权力并将其交给人工智能本身！\n\n如果我认为这是一个好主意，我就会在公开场合倡导它，就像过去几年我并不害怕倡导许多不受欢迎的观点一样。但我并不提倡这样做，因为我认为将治理交给人工智能是一个糟糕的主意。\n\n另外，我认为在某种宏观意义上的全球治理中“让人类自由意志屈服于人工智能”的想法与随着人工智能系统的进步，它们变得能够以更自动化的方式完成特定任务的更平淡的想法之间经常存在混淆（包括在本文中）。这不是人工智能“统治世界”，而是人工智能驾驶汽车、设计抗癌药物或端到端编写软件。在这里，我的观点是复杂的。人工智能完成更完整或更大规模的任务具有经济价值，可以推动软件、医学、交通、能源等领域的重要进步。在许多情况下，这显然是可取的，并且将挽救大量生命。但它也有缺点，在某些领域可能不值得。\n\n例如，过于自主地使用人工智能来构建下一代人工智能系统（称为递归自我改进，或RSI）可能会导致人工智能的改进速度超过我们控制或调整的速度，因此我们可能希望限制这一过程。正如我们在 11 月初公开表示的那样，我们认为克劳德在没有有意义的人类监督或理解的情况下完全自主地构建连续的前沿模型是不安全的。其次，在某些情况下，以过于端到端的方式使用人工智能可能会导致严重的工作中断，因此放慢甚至停止某些人工智能部署以使人们有更多时间适应可能是有意义的。第三，虽然使用人工智能进行比对研究是一种非常有价值的工具，但必须谨慎行事，因为我们可能无法信任人工智能系统的工作。最后，在许多情况下，人类只是更喜欢自己做一些活动，这样他们就可以深入参与对他们来说重要的事情，即使人工智能可以更好地完成这些活动。还有无数其他例子和疑难案例。我认为这里没有任何简单的答案，也不存在（也不应该有）任何单一的决策者：其中一些决策将由社会做出，一些由政府做出，一些由人工智能公司做出，还有一些以去中心化的方式由个人作为消费者表达自己的偏好，这些偏好可能与其他人的偏好不同。\n\n我认为其他人工智能领导者或人工智能公司对于特定任务是否应该自动化的看法与我没有显着不同。当然，他们提供的产品在任务自动化方面没有重大差异；每家公司似乎都在发布越来越能够实现任务自动化的模型（因为这是扩大人工智能培训的普遍结果），并且每家公司都声称了解这种自动化的风险和缺点，并提供保障措施。如果说有什么不同的话，那就是 Anthropic 是最直言不讳、最积极主动地承认这些缺点并试图解决它们的。例如，引用我的陈述，即“有一天可能需要完全自主武器来捍卫民主”，与其他人工智能公司的说法不同，这是相当荒谬的，因为我愿意冒着 Anthropic 公司未来的风险，拒绝允许我们现有的人工智能模型用于自主武器，即使面临法律制裁，而且没有其他人工智能公司这样做。\n\n总而言之，当应用于我们如何治理能力日益强大的人工智能这一重大问题时，我一直直言不讳地表示，人工智能需要由合法、民主的程序来治理，而向人工智能系统“投降人类自由意志”是一个糟糕的想法。当应用于由人或为人执行特定任务的自动化时，我的观点更加复杂，但我认为它们与其他人工智能公司的观点没有什么不同——大多数其他公司似乎都提供类似的产品并面临类似的权衡，但没有完美的答案。正在发生的事情是，一些人工智能首席执行官正在从事一种基于氛围的商业和政治定位，他们重复诸如“人类控制和代理”或“人工智能应该只是一种工具”之类的口号，而没有在他们的产品中实际做任何不同的事情，也没有认真对待这些口号背后的难题。",
-      "quote_zh": "不，我不认为我们应该向人工智能系统“投降人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比，独裁制可以带来更好、更快或更果断的决策。即使这是真的（我对此表示怀疑！），我们也不应该为了效率或安全而牺牲合法性或自决权。这种反对专制的论点逐字逐句地适用于反对人工智能治理，我同样强烈地认为，将治理交给人工智能是一个坏主意。\n\n没有人仔细阅读过我的文章或我的采访，可以合理地得出我相信任何不同的东西的结论。例如，在几个月前接受哥伦比亚广播公司采访时，我特别呼吁对人工智能进行民主治理。我在《人工智能指数政策》、《慈爱机器》、《技术青春期》和《我们必须走在前沿》中呼吁同样的做法。 《爱的机器》包含了关于使用人工智能重振民主的扩展部分，并讨论了使用人工智能作为公民决策的辅助手段，“聚集公民意见并推动公民共识，解决冲突，寻找共同点，寻求妥协。”明确而明显的含义是，人类应该仍然是政治和治理决策的制定者。 《科技青春期》有一整节都是在反对人工智能驱动的暴政，我什至讨论了人工智能实验室篡夺权力的危险，并强烈反对它——暗示，这肯定包括人工智能实验室篡夺权力并将其交给人工智能本身！\n\n如果我认为这是一个好主意，我就会在公开场合倡导它，就像过去几年我并不害怕倡导许多不受欢迎的观点一样。但我并不提倡这样做，因为我认为将治理交给人工智能是一个糟糕的主意。\n\n另外，我认为在某种宏观意义上的全球治理中“让人类自由意志屈服于人工智能”的想法与随着人工智能系统的进步，它们变得能够以更自动化的方式完成特定任务的更平淡的想法之间经常存在混淆（包括在本文中）。这不是人工智能“统治世界”，而是人工智能驾驶汽车、设计抗癌药物或端到端编写软件。在这里，我的观点是复杂的。人工智能完成更完整或更大规模的任务具有经济价值，可以推动软件、医学、交通、能源等领域的重要进步。在许多情况下，这显然是可取的，并且将挽救大量生命。但它也有缺点，在某些领域可能不值得。\n\n例如，过于自主地使用人工智能来构建下一代人工智能系统（称为递归自我改进，或RSI）可能会导致人工智能的改进速度超过我们控制或调整的速度，因此我们可能希望限制这一过程。正如我们在 11 月初公开表示的那样，我们认为克劳德在没有有意义的人类监督或理解的情况下完全自主地构建连续的前沿模型是不安全的。其次，在某些情况下，以过于端到端的方式使用人工智能可能会导致严重的工作中断，因此放慢甚至停止某些人工智能部署以使人们有更多时间适应可能是有意义的。第三，虽然使用人工智能进行比对研究是一种非常有价值的工具，但必须谨慎行事，因为我们可能无法信任人工智能系统的工作。最后，在许多情况下，人类只是更喜欢自己做一些活动，这样他们就可以深入参与对他们来说重要的事情，即使人工智能可以更好地完成这些活动。还有无数其他例子和疑难案例。我认为这里没有任何简单的答案，也不存在（也不应该有）任何单一的决策者：其中一些决策将由社会做出，一些由政府做出，一些由人工智能公司做出，还有一些以去中心化的方式由个人作为消费者表达自己的偏好，这些偏好可能与其他人的偏好不同。\n\n我认为其他人工智能领导者或人工智能公司对于特定任务是否应该自动化的看法与我没有显着不同。当然，他们提供的产品在任务自动化方面没有重大差异；每家公司似乎都在发布越来越能够实现任务自动化的模型（因为这是扩大人工智能培训的普遍结果），并且每家公司都声称了解这种自动化的风险和缺点，并提供保障措施。如果说有什么不同的话，那就是 Anthropic 是最直言不讳、最积极主动地承认这些缺点并试图解决它们的。例如，引用我的陈述，即“有一天可能需要完全自主武器来捍卫民主”，与其他人工智能公司的说法不同，这是相当荒谬的，因为我愿意冒着 Anthropic 公司未来的风险，拒绝允许我们现有的人工智能模型用于自主武器，即使面临法律制裁，而且没有其他人工智能公司这样做。\n\n总而言之，当应用于我们如何治理能力日益强大的人工智能这一重大问题时，我一直直言不讳地表示，人工智能需要由合法、民主的程序来治理，而向人工智能系统“投降人类自由意志”是一个糟糕的想法。当应用于由人或为人执行特定任务的自动化时，我的观点更加复杂，但我认为它们与其他人工智能公司的观点没有什么不同——大多数其他公司似乎都提供类似的产品并面临类似的权衡，但没有完美的答案。正在发生的事情是，一些人工智能首席执行官正在从事一种基于氛围的商业和政治定位，他们重复诸如“人类控制和代理”或“人工智能应该只是一种工具”之类的口号，而没有在他们的产品中实际做任何不同的事情，也没有认真对待这些口号背后的难题。",
+      "full_text_zh": "不，我不认为我们应该向人工智能系统“放弃人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比，独裁制可以带来更好、更快或更果断的决策。即使这是真的（我对此表示怀疑！），我们也不应该为了效率或安全而牺牲合法性或自决权。这种反对专制的论点逐字逐句地适用于反对人工智能治理，我同样强烈地认为，将治理交给人工智能是一个坏主意。\n\n没有人仔细阅读过我的文章或我的采访，可以合理地得出我相信任何不同的东西的结论。例如，在几个月前接受哥伦比亚广播公司采访时，我特别呼吁对人工智能进行民主治理。我在《人工智能指数政策》、《慈爱机器》、《技术青春期》和《我们必须走在前沿》中呼吁同样的做法。 《爱的机器》包含了关于使用人工智能重振民主的扩展部分，并讨论了使用人工智能作为公民决策的辅助手段，“聚集公民意见并推动公民共识，解决冲突，寻找共同点，寻求妥协。”明确而明显的含义是，人类应该仍然是政治和治理决策的制定者。 《科技青春期》有一整节都是在反对人工智能驱动的暴政，我什至讨论了人工智能实验室篡夺权力的危险，并强烈反对它——暗示，这肯定包括人工智能实验室篡夺权力并将其交给人工智能本身！\n\n如果我认为这是一个好主意，我就会在公开场合倡导它，就像过去几年我并不害怕倡导许多不受欢迎的观点一样。但我并不提倡这样做，因为我认为将治理交给人工智能是一个糟糕的主意。\n\n另外，我认为在某种宏观意义上的全球治理中“让人类自由意志屈服于人工智能”的想法与随着人工智能系统的进步，它们变得能够以更自动化的方式完成特定任务的更平淡的想法之间经常存在混淆（包括在本文中）。这不是人工智能“统治世界”，而是人工智能驾驶汽车、设计抗癌药物或端到端编写软件。在这里，我的观点是复杂的。人工智能完成更完整或更大规模的任务具有经济价值，可以推动软件、医学、交通、能源等领域的重要进步。在许多情况下，这显然是可取的，并且将挽救大量生命。但它也有缺点，在某些领域可能不值得。\n\n例如，过于自主地使用人工智能来构建下一代人工智能系统（称为递归自我改进，或RSI）可能会导致人工智能的改进速度超过我们控制或调整的速度，因此我们可能希望限制这一过程。正如我们在 11 月初公开表示的那样，我们认为克劳德在没有有意义的人类监督或理解的情况下完全自主地构建连续的前沿模型是不安全的。其次，在某些情况下，以过于端到端的方式使用人工智能可能会导致严重的工作中断，因此放慢甚至停止某些人工智能部署以使人们有更多时间适应可能是有意义的。第三，虽然使用人工智能进行比对研究是一种非常有价值的工具，但必须谨慎行事，因为我们可能无法信任人工智能系统的工作。最后，在许多情况下，人类只是更喜欢自己做一些活动，这样他们就可以深入参与对他们来说重要的事情，即使人工智能可以更好地完成这些活动。还有无数其他例子和疑难案例。我认为这里没有任何简单的答案，也不存在（也不应该有）任何单一的决策者：其中一些决策将由社会做出，一些由政府做出，一些由人工智能公司做出，还有一些以去中心化的方式由个人作为消费者表达自己的偏好，这些偏好可能与其他人的偏好不同。\n\n我认为其他人工智能领导者或人工智能公司对于特定任务是否应该自动化的看法与我没有显着不同。当然，他们提供的产品在任务自动化方面没有重大差异；每家公司似乎都在发布越来越能够实现任务自动化的模型（因为这是扩大人工智能培训的普遍结果），并且每家公司都声称了解这种自动化的风险和缺点，并提供保障措施。如果说有什么不同的话，那就是 Anthropic 是最直言不讳、最积极主动地承认这些缺点并试图解决它们的。例如，引用我的陈述，即“有一天可能需要完全自主武器来捍卫民主”，与其他人工智能公司的说法不同，这是相当荒谬的，因为我愿意冒着 Anthropic 公司未来的风险，拒绝允许我们现有的人工智能模型用于自主武器，即使面临法律制裁，而且没有其他人工智能公司这样做。\n\n总而言之，当应用于我们如何治理能力日益强大的人工智能这一重大问题时，我一直直言不讳地表示，人工智能需要由合法、民主的程序来治理，而向人工智能系统“投降人类自由意志”是一个糟糕的想法。当应用于由人或为人执行特定任务的自动化时，我的观点更加复杂，但我认为它们与其他人工智能公司的观点没有什么不同——大多数其他公司似乎都提供类似的产品并面临类似的权衡，但没有完美的答案。正在发生的事情是，一些人工智能首席执行官正在从事一种基于氛围的商业和政治定位，他们重复诸如“人类控制和代理”或“人工智能应该只是一种工具”之类的口号，而没有在他们的产品中实际做任何不同的事情，也没有认真对待这些口号背后的难题。",
+      "quote_zh": "不，我不认为我们应该向人工智能系统“放弃人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比，独裁制可以带来更好、更快或更果断的决策。即使这是真的（我对此表示怀疑！），我们也不应该为了效率或安全而牺牲合法性或自决权。这种反对专制的论点逐字逐句地适用于反对人工智能治理，我同样强烈地认为，将治理交给人工智能是一个坏主意。\n\n没有人仔细阅读过我的文章或我的采访，可以合理地得出我相信任何不同的东西的结论。例如，在几个月前接受哥伦比亚广播公司采访时，我特别呼吁对人工智能进行民主治理。我在《人工智能指数政策》、《慈爱机器》、《技术青春期》和《我们必须走在前沿》中呼吁同样的做法。 《爱的机器》包含了关于使用人工智能重振民主的扩展部分，并讨论了使用人工智能作为公民决策的辅助手段，“聚集公民意见并推动公民共识，解决冲突，寻找共同点，寻求妥协。”明确而明显的含义是，人类应该仍然是政治和治理决策的制定者。 《科技青春期》有一整节都是在反对人工智能驱动的暴政，我什至讨论了人工智能实验室篡夺权力的危险，并强烈反对它——暗示，这肯定包括人工智能实验室篡夺权力并将其交给人工智能本身！\n\n如果我认为这是一个好主意，我就会在公开场合倡导它，就像过去几年我并不害怕倡导许多不受欢迎的观点一样。但我并不提倡这样做，因为我认为将治理交给人工智能是一个糟糕的主意。\n\n另外，我认为在某种宏观意义上的全球治理中“让人类自由意志屈服于人工智能”的想法与随着人工智能系统的进步，它们变得能够以更自动化的方式完成特定任务的更平淡的想法之间经常存在混淆（包括在本文中）。这不是人工智能“统治世界”，而是人工智能驾驶汽车、设计抗癌药物或端到端编写软件。在这里，我的观点是复杂的。人工智能完成更完整或更大规模的任务具有经济价值，可以推动软件、医学、交通、能源等领域的重要进步。在许多情况下，这显然是可取的，并且将挽救大量生命。但它也有缺点，在某些领域可能不值得。\n\n例如，过于自主地使用人工智能来构建下一代人工智能系统（称为递归自我改进，或RSI）可能会导致人工智能的改进速度超过我们控制或调整的速度，因此我们可能希望限制这一过程。正如我们在 11 月初公开表示的那样，我们认为克劳德在没有有意义的人类监督或理解的情况下完全自主地构建连续的前沿模型是不安全的。其次，在某些情况下，以过于端到端的方式使用人工智能可能会导致严重的工作中断，因此放慢甚至停止某些人工智能部署以使人们有更多时间适应可能是有意义的。第三，虽然使用人工智能进行比对研究是一种非常有价值的工具，但必须谨慎行事，因为我们可能无法信任人工智能系统的工作。最后，在许多情况下，人类只是更喜欢自己做一些活动，这样他们就可以深入参与对他们来说重要的事情，即使人工智能可以更好地完成这些活动。还有无数其他例子和疑难案例。我认为这里没有任何简单的答案，也不存在（也不应该有）任何单一的决策者：其中一些决策将由社会做出，一些由政府做出，一些由人工智能公司做出，还有一些以去中心化的方式由个人作为消费者表达自己的偏好，这些偏好可能与其他人的偏好不同。\n\n我认为其他人工智能领导者或人工智能公司对于特定任务是否应该自动化的看法与我没有显着不同。当然，他们提供的产品在任务自动化方面没有重大差异；每家公司似乎都在发布越来越能够实现任务自动化的模型（因为这是扩大人工智能培训的普遍结果），并且每家公司都声称了解这种自动化的风险和缺点，并提供保障措施。如果说有什么不同的话，那就是 Anthropic 是最直言不讳、最积极主动地承认这些缺点并试图解决它们的。例如，引用我的陈述，即“有一天可能需要完全自主武器来捍卫民主”，与其他人工智能公司的说法不同，这是相当荒谬的，因为我愿意冒着 Anthropic 公司未来的风险，拒绝允许我们现有的人工智能模型用于自主武器，即使面临法律制裁，而且没有其他人工智能公司这样做。\n\n总而言之，当应用于我们如何治理能力日益强大的人工智能这一重大问题时，我一直直言不讳地表示，人工智能需要由合法、民主的程序来治理，而向人工智能系统“投降人类自由意志”是一个糟糕的想法。当应用于由人或为人执行特定任务的自动化时，我的观点更加复杂，但我认为它们与其他人工智能公司的观点没有什么不同——大多数其他公司似乎都提供类似的产品并面临类似的权衡，但没有完美的答案。正在发生的事情是，一些人工智能首席执行官正在从事一种基于氛围的商业和政治定位，他们重复诸如“人类控制和代理”或“人工智能应该只是一种工具”之类的口号，而没有在他们的产品中实际做任何不同的事情，也没有认真对待这些口号背后的难题。",
       "fxtwitter_hydrated": true,
       "is_recent_24h": false,
       "ai_analysis": {
@@ -112910,7 +113384,7 @@
       "media_urls": [
         "https://pbs.twimg.com/media/HX5-BD4W8AA1Wjv.png"
       ],
-      "full_text_zh": "M3 代码介绍✨\n\n具有零遥测功能的 T3 代码叉。\n\n此分叉没有发送任何内容 - 没有分析，没有产品使用数据，没有错误或崩溃报告，没有 OpenTelemetry 跟踪/指标/日志，也没有安装、设备或帐户标识符。\n\n它将每天更新，以获取上游 T3 代码的最新提交。它还包括一些其他独特的功能，特别是针对本地 AI 的功能，但不仅限于此：\n\n在这里获取：\nhttps://github.com/MiaAI-Lab/m3code",
+      "full_text_zh": "M3 代码介绍✨\n\n具有零遥测功能的 T3 代码叉。\n\n此分叉没有发送任何内容 - 没有分析，没有产品使用数据，没有错误或崩溃报告，没有 OpenTelemetry 跟踪/指标/日志，也没有安装、设备或帐户标识符。\n\n它将每天更新，以获取上游 T3 代码的最新提交。它还包括一些其他独特的功能，特别是针对本地 AI，但不仅限于此：\n\n在这里获取：\nhttps://github.com/MiaAI-Lab/m3code",
       "quote_zh": "隆重推出 M3 Code ✨ 具有零遥测功能的 T3 Code 分叉。此分叉没有发送任何内容 - 没有分析，没有产品使用数据，没有错误或崩溃报告，没有 OpenTelemetry 跟踪/指标/日志，",
       "full_text_en": "Introducing M3 Code ✨\n\nA T3 Code fork with ZERO telemetry.\n\nNOTHING is being sent from this fork - no analytics, no product usage data, no error or crash reporting, no OpenTelemetry traces/metrics/logs, and no install, device, or account identifiers.\n\nIt will be updated DAILY to get latest commits from upstream T3 Code. It also includes some other unique features, specifically for local AI, but not just:\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \n - Local providers marked, default for new threads                                                                                                                                                                                                            \n - Background writing prefers local models                                                                                                                                                                                                                    \n - Settings → Inference: model server registry                                                                                                                                                                                                                \n - Supports llama.cpp, LM Studio, Ollama, TensorFold                                                                                                                                                                                                          \n - Gateway: per-server queues, TTFT, decode stats                                                                                                                                                                                                             \n - Queue position shown in waiting threads                                                                                                                                                                                                                    \n - Pi gets managed provider + lean tool set                                                                                                                                                                                                                   \n - OpenCode + Codex route through gateway                                                                                                                                                                                                                     \n - Fallback servers, only while primary is down                                                                                                                                                                                                               \n - Cache health + probe freshness per server                                                                                                                                                                                                                  \n - Vision: engine-reported + tested, images routed                                                                                                                                                                                                            \n - Watchdog stops loops, rants, and hangs                                                                                                                                                                                                                     \n - Bounded retries; never retry cancellations                                                                                                                                                                                                                 \n - \"Use a local model\" one-step setup                                                                                                                                                                                                                         \n - \"Find server\" repairs a moved server                                                                                                                                                                                                                       \n - Picker shows machine + server per model                                                                                                                                                                                                                    \n - Warns when a thread's model is no longer served                                                                                                                                                                                                            \n - NoName provider via ACP bridge, auto-found                                                                                                                                                                                                                 \n - Pi/OpenCode/NoName auto-enable when on PATH                                                                                                                                                                                                                \n - SSH machines get the fork's own server uploaded                                                                                                                                                                                                            \n - Fork version 0.1.x-mia.<time>.g<hash>                                                                                                                                                                                                                      \n - Add project dialog: machine picker + folder browse                                                                                                                                                                                                         \n - Add servers from other connected machines                                                                                                                                                                                                                  \n - Two-tone dark theme; true-black kept as OLED                                                                                                                                                                                                               \n - Sidebar cards title-first; Settled collapses                                                                                                                                                                                                                                                                                                                                                                                                                       \n - Offline evals for local models                                                                                                                                                                                                                             \n\nGet it here:\nhttps://github.com/MiaAI-Lab/m3code",
       "quote_en": "Introducing M3 Code ✨\n\nA T3 Code fork with ZERO telemetry.\n\nNOTHING is being sent from this fork - no analytics, no product usage data, no error or crash reporting, no OpenTelemetry traces/metrics/logs, and no install, device, or account identifiers.\n\nIt will be updated DAILY to get latest commits from upstream T3 Code. It also includes some other unique features, specifically for local AI, but not just:\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \n - Local providers marked, default for new threads                                                                                                                                                                                                            \n - Background writing prefers local models                                                                                                                                                                                                                    \n - Settings → Inference: model server registry                                                                                                                                                                                                                \n - Supports llama.cpp, LM Studio, Ollama, TensorFold                                                                                                                                                                                                          \n - Gateway: per-server queues, TTFT, decode stats                                                                                                                                                                                                             \n - Queue position shown in waiting threads                                                                                                                                                                                                                    \n - Pi gets managed provider + lean tool set                                                                                                                                                                                                                   \n - OpenCode + Codex route through gateway                                                                                                                                                                                                                     \n - Fallback servers, only while primary is down                                                                                                                                                                                                               \n - Cache health + probe freshness per server                                                                                                                                                                                                                  \n - Vision: engine-reported + tested, images routed                                                                                                                                                                                                            \n - Watchdog stops loops, rants, and hangs                                                                                                                                                                                                                     \n - Bounded retries; never retry cancellations                                                                                                                                                                                                                 \n - \"Use a local model\" one-step setup                                                                                                                                                                                                                         \n - \"Find server\" repairs a moved server                                                                                                                                                                                                                       \n - Picker shows machine + server per model                                                                                                                                                                                                                    \n - Warns when a thread's model is no longer served                                                                                                                                                                                                            \n - NoName provider via ACP bridge, auto-found                                                                                                                                                                                                                 \n - Pi/OpenCode/NoName auto-enable when on PATH                                                                                                                                                                                                                \n - SSH machines get the fork's own server uploaded                                                                                                                                                                                                            \n - Fork version 0.1.x-mia.<time>.g<hash>                                                                                                                                                                                                                      \n - Add project dialog: machine picker + folder browse                                                                                                                                                                                                         \n - Add servers from other connected machines                                                                                                                                                                                                                  \n - Two-tone dark theme; true-black kept as OLED                                                                                                                                                                                                               \n - Sidebar cards title-first; Settled collapses                                                                                                                                                                                                                                                                                                                                                                                                                       \n - Offline evals for local models                                                                                                                                                                                                                             \n\nGet it here:\nhttps://github.com/MiaAI-Lab/m3code",
@@ -126300,13 +126774,13 @@
       "source": "YouTube · AI Shorts 极客",
       "views": "610.0万 播放",
       "views_count": 6100000,
-      "velocity": 1220000.0,
-      "momentum_score": 7076000.0,
+      "velocity": 2440000.0,
+      "momentum_score": 25864000.0,
       "metrics": {
         "views": "610.0万 播放",
         "views_count": 6100000,
-        "velocity": "+1,220,000/h",
-        "momentum_score": 7076000.0,
+        "velocity": "+2,440,000/h",
+        "momentum_score": 25864000.0,
         "format": "9:16 竖屏短视频",
         "platform": "shorts",
         "skill_tag": "Shorts 爆款"
@@ -126317,7 +126791,7 @@
       "embed_url": "https://www.youtube.com/embed/bAtuUeRWV3w",
       "image_url": "https://i.ytimg.com/vi/bAtuUeRWV3w/hqdefault.jpg",
       "category": "videos",
-      "sub_type": "insight",
+      "sub_type": "viral",
       "purpose_zh": "Shorts 爆款",
       "purpose_en": "Viral Demo",
       "is_viral": true,
@@ -126325,7 +126799,7 @@
       "is_recent_24h": true,
       "tags": [
         "AI Shorts 极客",
-        "🔥 24h飙升 (+1,220,000/h)",
+        "🔥 24h飙升 (+2,440,000/h)",
         "YouTube Shorts",
         "9:16竖屏"
       ],
@@ -126333,7 +126807,7 @@
       "summary_zh": "AI Shorts 极客 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI Shorts demonstration: What’s Really Happening with DeepSeek",
       "processed_status": "DISQUALIFIED",
-      "processed_at": "2026-11-29T16:19:52.261072+00:00",
+      "processed_at": "2026-11-29T16:32:58.885718+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
       "wechat_audit": {
         "status": "DISQUALIFIED",
@@ -160771,7 +161245,7 @@
         "今日要闻"
       ],
       "title_zh": "GPT-6.2 Astra 与 Claude Fable 5.2 实践：几乎在三个自定义会计、编码和数据任务上平分秋色，但 Fable 使用了更多的代币，成本高出 5 倍以上（Jessica Wachtel/Th",
-      "summary_zh": "当我上周将 Anthropic 的 Fable 5.2 与 OpenAI 的 GPT-6 Astra 进行比较时，Fable 5.2 的准确度稍高（149 分 vs.",
+      "summary_zh": "当我上周比较 Anthropic 的 Fable 5.2 与 OpenAI 的 GPT-6 Astra 时，Fable 5.2 稍微准确一些（149 分 vs.",
       "hot_score": 4,
       "ai_analysis": {
         "briefing_zh": "针对OpenAI的GPT-6.2 Astra与Anthropic的Claude Fable 5.2进行的第三方实测显示，两者在会计、编程与数据处理任务中性能表现基本相当。然而，Claude Fable 5.2在执行相同指令时消耗了显著更多的Token，导致其推理成本超出了竞争对手5倍以上。",
@@ -678513,7 +678987,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Waymo plans to launch its robotaxis in Toronto in 2028 in partnership with Element Fleet Management, the company's first deployment in Canada (Prathik Jayaprakash/Reuters)",
         "[Context & Motivation] Google's (GOOGL.O) Waymo said on Friday it plans to bring its autonomous ride-hailing service to Toronto in 2028, marking the self-driving company's ….",
-        "[Key Fact Detail] According to Reuters (Technology Focus: Embodied Intelligent Robots): More technical measurements and industry impacts will continue to be tracked."
+        "[Key Fact Detail] According to Reuters (Technology Focus: Embodied Intelligent Robots): More technical measurements and industry impact will continue to be tracked."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -690095,7 +690569,7 @@
         "今日要闻"
       ],
       "title_zh": "Meta发布Muse Spark Open，称其是功能最强大的美国开放权重模型，共有816B个总参数和42B个活动参数，以及一个1M-token上下文窗口（Meta AI Research）",
-      "summary_zh": "今天，我们发布了 Muse Spark Open 的重量，这是迄今为止功能最强大的美国开放重量型号。 Muse Spark Open 是一个原生多模态模型，具有 816B 总参数（42B 活动参数）和 1M 令牌上下文窗口。它专为编码和代理工作而构建，擅长长期任务、复杂的软件工程、",
+      "summary_zh": "今天，我们发布了 Muse Spark Open 的重量，这是迄今为止功能最强大的美国开放重量模型。 Muse Spark Open 是一个原生多模态模型，具有 816B 总参数（42B 活动参数）和 1M 令牌上下文窗口。它专为编码和代理工作而构建，擅长长期任务、复杂的软件工程、",
       "hot_score": 5,
       "is_recent_24h": false,
       "fact_bullets_zh": [
@@ -804568,7 +805042,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sources: EU regulators are questioning Binance over its use of a legal exemption to continue serving customers in the region despite failing to secure a license (Financial Times)",
         "[Context & Motivation] Financial Times:\nSources: EU regulators are questioning Binance over its use of a legal exemption to continue serving customers in the region despite failing to secure a license&nbsp; &mdash;&nbsp; Securities regulators looking at use of legal exemption by world's biggest crypto.",
-        "[Regulatory & Investigation Focus] The U.S. Securities and Exchange Commission (SEC) at the U.S. Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] The U.S. Securities and Exchange Commission (SEC) at the U.S. Congressional hearing and federal regulatory review site."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -807126,7 +807600,7 @@
         "今日要闻"
       ],
       "title_zh": "消息来源：黄仁勋（Jensen Huang）和其他高管在白宫问达里奥·阿莫代伊（Dario Amodei），为什么他在公开场合对人工智能风险如此极端；阿莫代伊说诚实很重要（华尔街日报）",
-      "summary_zh": "华尔街日报：\n资料来源：黄仁勋和其他高管在白宫询问达里奥·阿莫迪，为什么他在公开场合对人工智能风险如此极端；阿莫代表示，说实话很重要——英伟达首席执行官是在白宫活动中点名批评安瑟的高管之一。",
+      "summary_zh": "华尔街日报：\n资料来源：黄仁勋和其他高管在白宫询问达里奥·阿莫迪，为什么他在公开场合对人工智能风险如此极端；阿莫代表示，说实话很重要——英伟达首席执行官是在白宫活动中点名批评安瑟尔的高管之一",
       "hot_score": 3,
       "is_recent_24h": false,
       "is_pinned": false,
@@ -812979,7 +813453,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: DeepSeek says it has partnered with Huawei to develop programming tools for Huawei's Ascend chips, including TileLang, an open-source CUDA alternative",
         "[Root Cause & Mechanism] Reuters:\nDeepSeek says it has partnered with Huawei to develop programming tools for Huawei's Ascend chips, including TileLang, an open-source CUDA alternative&nbsp; &mdash;&nbsp; Chinese AI firm DeepSeek said on Wednesday it has partnered with Huawei Technologies to develop prog.",
-        "[Key Technical Spec] DeepSeek (DeepSeek Team) is on the frontline of global large model open source community and technology research and development."
+        "[Key Technical Spec] DeepSeek (DeepSeek Team) is on the front line of global large model open source community and technology research and development."
       ],
       "primary_tag": "workplace_ai",
       "primary_tag_zh": "⚡ 职场提效",
@@ -813888,7 +814362,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: At the unBoxed conference, Amazon moves AI from being a feature to playing a more central role in ad-buying and brings previously separate ad workflows together (Ronan Shields/Digiday)",
         "[Context & Motivation] Ronan Shields / Digiday:\nAt the unBoxed conference, Amazon moves AI from being a feature to playing a more central role in ad-buying and brings previously separate ad workflows together&nbsp; &mdash;&nbsp; Amazon's dominance in retail media budgets is hardly a surprise, with Madi.",
-        "[Industry Analysis] Ronan Shields/Digiday: At unBoxed, Amazon gave a preview of how it will move AI from a feature to a bigger role in ad buying."
+        "[Industry Analysis] Ronan Shields/Digiday: At unBoxed conference, Amazon gave a preview of how it will move AI from a feature to a bigger role in ad buying."
       ],
       "primary_tag": "workplace_ai",
       "primary_tag_zh": "⚡ 职场提效",
@@ -830306,7 +830780,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Boston-based Modulate, which uses small AI models to offer enterprises transcription, emotional analysis, deepfake and AI music detection, and more, raised $25M",
         "[Root Cause & Mechanism] Ivan Mehta / TechCrunch:\nBoston-based Modulate, which uses small AI models to offer enterprises transcription, emotional analysis, deepfake and AI music detection, and more, raised $25M&nbsp; &mdash;&nbsp; Boston-based voice intelligence startup Modulate has raised $25 in new fun.",
-        "[Market & Financial Detail] Boston-based Modulat is at the forefront of global large-scale model open source communities and technology research and development."
+        "[Market & Financial Detail] Boston-based Modulat is at the forefront of global large model open source community and technology research and development."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -835068,7 +835542,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Nvidia’s Answer to Rogue Agents Is an Open-Source AI Security System",
         "[Context & Motivation] In the wake of a series of high-profile AI safety incidents, Nvidia is introducing a new software tool that helps keep agents from escaping containment..",
-        "[Key Technical Spec] NVIDIA (NVIDIA / Jen-Hsun Huang) is at the forefront of global large model open source community and technology research and development."
+        "[Key Technical Spec] NVIDIA (NVIDIA/Huang Renxun) is on the front line of global large model open source community and technology research and development."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -837475,7 +837949,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: How AI's acceleration created a global policy vacuum, as EU AI Act enforcement lags and regulators remain torn between harnessing AI and fearing its risks",
         "[Root Cause & Mechanism] New York Times:\nHow AI's acceleration created a global policy vacuum, as EU AI Act enforcement lags and regulators remain torn between harnessing AI and fearing its risks&nbsp; &mdash;&nbsp; Ursula von der Leyen, the president of the European Commission, gathered senior officials.",
-        "[Regulatory & Investigation Focus] European Commission at U.S. Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] European Commission at US Congressional hearings and federal regulatory deliberations."
       ],
       "primary_tag": "workplace_ai",
       "primary_tag_zh": "⚡ 职场提效",
@@ -841769,7 +842243,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Meta says its rejection of ads promoting the new documentary about Elon Musk \"was an error and the ads are being restored\"; YouTube is also allowing the ads",
         "[Root Cause & Mechanism] Anthony Ha / TechCrunch:\nMeta says its rejection of ads promoting the new documentary about Elon Musk &ldquo;was an error and the ads are being restored&rdquo;; YouTube is also allowing the ads&nbsp; &mdash;&nbsp; At least two companies appear to be reversing their stance on whet.",
-        "[Industry Analysis] Anthony Ha/TechCrunch: Meta says its refusal to advertise Elon Musk’s new documentary “was a mistake and advertising is coming back”; Y."
+        "[Industry Analysis] Anthony Ha/TechCrunch: Meta says its refusal to advertise Elon Musk’s new documentary “was a mistake and advertising is coming back”;Y."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -866358,7 +866832,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sources and Nscale's US SEC filings: ByteDance accounted for nearly 75% of Nscale's sales in 2025 and used Nscale's facility in Norway to access Nvidia AI chips (Financial Times)",
         "[Root Cause & Mechanism] Financial Times:\nSources and Nscale's US SEC filings: ByteDance accounted for nearly 75% of Nscale's sales in 2025 and used Nscale's facility in Norway to access Nvidia AI chips&nbsp; &mdash;&nbsp; Chinese tech giant was AI cloud provider's largest customer last year but is not p.",
-        "[Key Metrics & Data] and Nscale’s filings with the U.S. Securities and Exchange Commission: In 2025, ByteDance accounted for nearly 75% of Nscale’s sales and used Nscale’s facilities in Norway to access nvidia."
+        "[Key Metrics & Data] and Nscale’s filings with the U.S. Securities and Exchange Commission: ByteDance accounted for nearly 75% of Nscale’s sales in 2025 and used Nscale’s facilities in Norway to access nvidia."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -867739,7 +868213,7 @@
       "fact_bullets_en": [
         "[Core Event] ShinyHunters claims it used an Oracle PeopleSoft zero-day to hack FBI-related services and steal employee and applicant data; it also defaced the FBI jobs site (Joseph Cox/404 Media)",
         "[Context & Motivation] Joseph Cox / 404 Media:\nShinyHunters claims it used an Oracle PeopleSoft zero-day to hack FBI-related services and steal employee and applicant data; it also defaced the FBI jobs site&nbsp; &mdash;&nbsp; A sample of 5,000 alleged agents seen by 404 Media includes names, addresses.",
-        "[Industry Analysis] Joseph Cox / 404 Media: ShinyHunters claims it used Oracle PeopleSoft zero-day attacks on FBI-related services and stole employee and applicant data;."
+        "[Industry Analysis] Joseph Cox / 404 Media: ShinyHunters claims it used Oracle PeopleSoft zero-day to attack FBI-related services and steal employee and applicant data;."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -876627,7 +877101,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sources: OpenAI is developing features to counter SpaceX's Grok Bot \"teammates\", and has discussed creating a personal AI assistant to compete with Meta's Muse",
         "[Root Cause & Mechanism] The Information:\nSources: OpenAI is developing features to counter SpaceX's Grok Bot &ldquo;teammates&rdquo;, and has discussed creating a personal AI assistant to compete with Meta's Muse&nbsp; &mdash;&nbsp; OpenAI pioneered AI that can take over web browsers and other applicati.",
-        "[Industry Analysis] OpenAI is developing features to counter SpaceX’s Grok Bot “teammate” and has discussed creating a personal AI assistant to compete with Meta’s Muse."
+        "[Industry Analysis] OpenAI is developing features to take on SpaceX’s Grok Bot “teammate” and has discussed creating a personal AI assistant to compete with Meta’s Muse."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -877989,7 +878463,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Google unveils Googlebook hardware, with flagship devices built by Acer, ASUS, Dell, HP, and Lenovo, offering deep Android and AI integration, starting at $899 (Abner Li/9to5Google)",
         "[Context & Motivation] Abner Li / 9to5Google:\nGoogle unveils Googlebook hardware, with flagship devices built by Acer, ASUS, Dell, HP, and Lenovo, offering deep Android and AI integration, starting at $899&nbsp; &mdash;&nbsp; Googlebook OS hands-on: It's Android, stupid&nbsp; &mdash;&nbsp; Software&nbs.",
-        "[Official Stance & Demand] \"The wool comes from the sheep\" is late but it has arrived. Next, it depends on whether the merchants bite the bullet and swallow the handling fee, or quietly increase the price and pass it on to the end consumers."
+        "[Official Stance & Demand] \"The wool comes from the sheep\" is late but it has arrived. Next, it depends on whether the merchants bite the bullet and swallow the handling fee, or whether they quietly increase the price and pass it on to the end consumers."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -882411,7 +882885,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: AI slowdown calls justified but collapse of bubble may be more immediate threat | Heather Stewart",
         "[Context & Motivation] Scale of debt issuance being used to fund the hectic pace of the datacentre rollout by tech firms is a worry.",
-        "[Industry Analysis] The scale of debt issuance by tech companies to fund rapid deployment of data centers is worrisome."
+        "[Industry Analysis] The scale of debt issuance used by tech companies to fund rapid deployment of data centers is worrisome."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -888551,7 +889025,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Lawsuit says Anthropic, OpenAI, SpaceXAI and Google made illegal agreement on AI slowdown",
         "[Context & Motivation] Lawsuit says Anthropic, OpenAI, SpaceXAI and Google made illegal agreement on AI slowdown&nbsp;&nbsp;apnews.com.",
-        "[Industry Analysis] Lawsuit alleges Anthropic, OpenAI, SpaceXAI and bGoogle made illegal deal to slow down AI apnews.com."
+        "[Industry Analysis] Lawsuit claims Anthropic, OpenAI, SpaceXAI and Google made illegal deal to slow down AI apnews.com."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -931082,7 +931556,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Bernie Sanders and Steve Bannon to share a stage to promote curbs on AI",
         "[Context & Motivation] Bernie Sanders and Steve Bannon to share a stage to promote curbs on AI&nbsp;&nbsp;NPR.",
-        "[Official Stance & Demand] What makes the extreme left and the right shake hands and make peace is not love, but the terrifying speed at which AI steals everyone's votes."
+        "[Official Stance & Demand] What can make the extreme left and the right shake hands and make peace is not love, but the terrifying speed at which AI steals everyone's votes."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -937083,7 +937557,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: the European Commission plans to propose an EU KIDS Act on Thursday to set a minimum age for accessing social media, video platforms, games, and more (Politico)",
         "[Context & Motivation] Politico:\nDocuments: the European Commission plans to propose an EU KIDS Act on Thursday to set a minimum age for accessing social media, video platforms, games, and more&nbsp; &mdash;&nbsp; The proposal will propose a new enforcement structure similar to existing laws'.&nbsp; &m.",
-        "[Regulatory & Investigation Focus] European Commission at U.S. Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] European Commission at US Congressional hearings and federal regulatory deliberations."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
