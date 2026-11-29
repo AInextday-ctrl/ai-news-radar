@@ -1,40 +1,67 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-29 19:51:58 UTC",
+  "generated_at": "2026-11-29 20:06:14 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-29 19:51:58 UTC",
+      "updated_at": "2026-11-29 20:06:14 UTC",
       "headline_item": {
-        "id": "32ba5ac90d601de8",
+        "id": "eb43bcfc83450c3c",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "英伟达强化对新晋云服务商芯片合规监管",
-        "title_en": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late (The Information)",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18292/ff5ff93f-6726-475b-b638-a78290d853d7-5Hqy3N.jpg?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-11-29T18:10:00+00:00",
-        "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
-        "event_summary_zh": "英伟达要求云服务商提交客户名单及算力需求，以执行对华远程访问禁令",
-        "event_summary_en": "Nvidia is requiring emerging cloud providers to submit detailed customer lists and compute capacity requirements before allocating high-performance GPUs, explicitly prohibiting the leasing of capacity to Chinese firms subject to U.S. export controls. This move aligns with Department of Commerce regulations on remote access to AI chips, granting Nvidia the authority to reclaim resources if data centers fail to enforce stringent compliance.",
+        "title_zh": "马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回",
+        "title_en": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+        "source": "CNBC",
+        "author": "Luke Fountain",
+        "cover_image": "https://ainewsradar.xyz/images/cnbc_26957f819f57d416.jpg",
+        "image_url": "https://ainewsradar.xyz/images/cnbc_26957f819f57d416.jpg",
+        "published_at": "2026-11-29T19:55:02+00:00",
+        "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+        "event_summary_zh": "埃隆·马斯克 (Elon Musk) 旗下的 SpaceX 周日否认了《华盛顿邮报》的一篇报道，该报道称伊朗军队利用该公司的 Starlink 卫星互联网服务攻击美国军方，要求该报撤稿并道歉。 “我们内部或五角大楼没有证据表明星链被伊朗使用",
+        "event_summary_en": "Elon Musk's SpaceX on Sunday denied a Washington Post report that said Iranian forces used the company's Starlink satellite internet service to attack the U.S. military, demanding a retraction and apology from the newspaper.\n\n\"We have no evidence either internally or from the Pentagon that Starlink was used by Iranian forces. Because it never happened,\"SpaceX said in a statement on X, calling the report \"patently false.\"\n\nThe Pentagon also disputed elements of the Post report, which comes as con",
         "core_facts_zh": [
-          "【核心事件】英伟达（Nvidia Corp.）；美国商务部在美国科技硬件贸易监管环境：对云服务商实行客户溯源审查，并建立撤回算力机制以执行对华禁令",
-          "【起因与机理】应对美国商务部针对AI算力远程访问的强化出口限制",
-          "【调查与监管诉求】英伟达强制实施客户准入审查与合规溯源。",
-          "【行业影响与走向】不合规的算力供应商面临配额撤回与供应中断风险。"
+          "【核心事件】埃隆·马斯克 (Elon Musk)：马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回",
+          "【核心事实细节】马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回。",
+          "【行业研判】我们内部或五角大楼没有证据表明星链被伊朗军队使用。"
         ],
         "core_facts_en": [
-          "[Core Event] Nvidia Corp.; U.S. Department of Commerce: Mandating customer sourcing audits and establishing compute revocation protocols",
-          "[Root Cause & Mechanism] Compliance with U.S. restrictions on remote access to AI computing resources",
-          "[Key Fact Detail] Nvidia enforces mandatory customer vetting and compliance tracing.",
-          "[Key Position & Outlook] Non-compliant providers face immediate quota revocation and supply termination."
+          "[Core Event] Luke Fountain: Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+          "[Root Cause & Mechanism] We have no evidence either internally or from the Pentagon that Starlink was used by Iranian forces.",
+          "[Key Fact Detail] Elon Musk's SpaceX on Sunday denied a Washington Post report that said Iranian forces used the company's Starlink satellite internet service to attack the U.S.",
+          "[Industry Analysis] Because it never happened,\"SpaceX said in a statement on X, calling the report \"patently false.\"\n\nThe Pentagon also disputed elements of the Post report, which comes as con."
         ],
-        "industry_impact_zh": "英伟达正通过将商业决策与出口合规绑定，实质性地将供应链审查延伸至云租用端的最后一公里。此举确立了从“卖硬件”向“管算力流向”的模式转型，标志着GPU配额已成为地缘政治博弈中的高权重筹码，对中国算力租赁市场形成强力挤压。",
-        "industry_impact_en": "Nvidia is effectively extending supply chain oversight to the 'last mile' of cloud consumption by tethering hardware allocation to strict export compliance. This marks a strategic shift from pure hardware sales to governing compute flow, solidifying GPU quotas as a high-stakes geopolitical lever and creating significant headwinds for China’s AI-as-a-Service providers."
+        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
       },
       "headlines": [
+        {
+          "id": "eb43bcfc83450c3c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回",
+          "title_en": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+          "source": "CNBC",
+          "author": "Luke Fountain",
+          "cover_image": "https://ainewsradar.xyz/images/cnbc_26957f819f57d416.jpg",
+          "image_url": "https://ainewsradar.xyz/images/cnbc_26957f819f57d416.jpg",
+          "published_at": "2026-11-29T19:55:02+00:00",
+          "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+          "event_summary_zh": "埃隆·马斯克 (Elon Musk) 旗下的 SpaceX 周日否认了《华盛顿邮报》的一篇报道，该报道称伊朗军队利用该公司的 Starlink 卫星互联网服务攻击美国军方，要求该报撤稿并道歉。 “我们内部或五角大楼没有证据表明星链被伊朗使用",
+          "event_summary_en": "Elon Musk's SpaceX on Sunday denied a Washington Post report that said Iranian forces used the company's Starlink satellite internet service to attack the U.S. military, demanding a retraction and apology from the newspaper.\n\n\"We have no evidence either internally or from the Pentagon that Starlink was used by Iranian forces. Because it never happened,\"SpaceX said in a statement on X, calling the report \"patently false.\"\n\nThe Pentagon also disputed elements of the Post report, which comes as con",
+          "core_facts_zh": [
+            "【核心事件】埃隆·马斯克 (Elon Musk)：马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回",
+            "【核心事实细节】马斯克的 SpaceX 否认伊朗利用星链对抗美军的报道，要求撤回。",
+            "【行业研判】我们内部或五角大楼没有证据表明星链被伊朗军队使用。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Luke Fountain: Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+            "[Root Cause & Mechanism] We have no evidence either internally or from the Pentagon that Starlink was used by Iranian forces.",
+            "[Key Fact Detail] Elon Musk's SpaceX on Sunday denied a Washington Post report that said Iranian forces used the company's Starlink satellite internet service to attack the U.S.",
+            "[Industry Analysis] Because it never happened,\"SpaceX said in a statement on X, calling the report \"patently false.\"\n\nThe Pentagon also disputed elements of the Post report, which comes as con."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "32ba5ac90d601de8",
           "tag_zh": "📰 业界动态",
@@ -92,41 +119,12 @@
           ],
           "industry_impact_zh": "该预测将AI研究从技术参数评估引向宏观资产配置的逻辑对抗，暴露了当前资本市场对算力基础设施能否转化为持久垄断权的根本分歧。对于Nvidia等硬件巨头而言，护城河的消解风险不仅在于技术更新，更在于AI全要素生产率提升后，通用计算成本的边际归零趋势。",
           "industry_impact_en": "This discourse shifts the AI debate from technical benchmarking to macroeconomic asset-class disruption, highlighting fundamental skepticism regarding the sustainability of compute-heavy moats. The risk to hardware incumbents lies not just in technical obsolescence, but in the eventual marginalization of specialized compute costs as AI-driven productivity gains redefine capital structures."
-        },
-        {
-          "id": "561a141fb546f219",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "内容订阅平台增长放缓与人才流失加剧",
-          "title_en": "The Newsletter Bonanza Is Slowing Down",
-          "source": "Wall Street Journal",
-          "author": "Alexandra Bruell and Suzanne Vranica",
-          "cover_image": "https://ainewsradar.xyz/images/wsj_c8fb112a56d6a565.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wsj_c8fb112a56d6a565.jpg",
-          "published_at": "2026-11-29T17:00:13+00:00",
-          "url": "https://www.wsj.com/business/media/the-newsletter-bonanza-is-slowing-down-32a8ba0a?st=axDDCg&reflink=desktopwebshare_permalink",
-          "event_summary_zh": "Substack高管团队离职频发，竞争对手Beehiiv第三季度营收未达预期，内容变现平台行业进入存量博弈阶段",
-          "event_summary_en": "Newsletter platforms are facing headwinds as Substack experiences executive turnover and talent attrition, while challenger Beehiiv missed its Q3 revenue targets. This trend signals a transition from explosive expansion to a saturated, competitive phase in the creator economy, characterized by rising acquisition costs and retention struggles.",
-          "core_facts_zh": [
-            "【核心事件】订阅平台Substack与Beehiiv在北美内容创作者经济市场：高管变动与三季度营收指标未达标",
-            "【起因与机理】流量红利消退与创作者变现效能边际递减",
-            "【核心事实细节】Substack出现高管流失与头部资源动荡。",
-            "【各方立场与态度】订阅经济从爆发期进入存量竞争与模式整合阶段。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Substack and Beehiiv: Executive churn and Q3 revenue underperformance",
-            "[Root Cause & Mechanism] Diminishing traffic dividends and lower creator monetization efficiency",
-            "[Key Metrics] 9%), followed by clothing (up 42.",
-            "[Key Position & Outlook] Transition from growth phase to saturation in subscription economy."
-          ],
-          "industry_impact_zh": "内容订阅平台的流量红利已触及瓶颈，单一的Newsletter订阅模式正面临短视频与多模态内容平台的流量挤压。未来平台竞争将从单纯的流量分发转向深度的创作者粘性经营，缺乏生态护城河的纯工具型平台将面临严峻的整合压力或估值重构。",
-          "industry_impact_en": "The growth narrative for subscription platforms is stalling as the newsletter model loses share to multi-modal content ecosystems. Survival will depend on transitioning from simple distribution tools to platforms that foster deeper creator-audience ecosystems, as pure-play providers face consolidation or significant valuation haircuts."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-29 19:51:58 UTC",
+      "updated_at": "2026-11-29 20:06:14 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -195,10 +193,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -237,7 +235,7 @@
           "id": "5c8fc239fff2a9ac",
           "name": "@omarsar0",
           "handle": "@omarsar0",
-          "role_zh": "AI 先锋观察者",
+          "role_zh": "AI 先锋极客",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/x/omarsar0",
           "topic_zh": "智能体架构与协同",
@@ -251,10 +249,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
             "platform": "x",
             "verified": true
           },
@@ -293,7 +291,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-29 19:51:58 UTC",
+      "updated_at": "2026-11-29 20:06:14 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +444,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "28.3k",
+          "stars": "28.4k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
