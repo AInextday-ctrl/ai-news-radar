@@ -1,130 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 16:36:48 UTC",
+  "generated_at": "2026-11-30 16:51:25 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 16:36:48 UTC",
+      "updated_at": "2026-11-30 16:51:25 UTC",
       "headline_item": {
-        "id": "a7e1a4144e6cc156",
+        "id": "8b07c4762500345d",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的”",
-        "title_en": "Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham",
-        "source": "Financial Times",
-        "author": "George Parker, Lucy Fisher, and David Sheppard",
-        "cover_image": "https://ainewsradar.xyz/images/ft_003f34664bfea234.jpg",
-        "image_url": "https://ainewsradar.xyz/images/ft_003f34664bfea234.jpg",
-        "published_at": "2026-11-30T15:40:01+00:00",
-        "url": "https://www.ft.com/content/0729dd21-af59-4f59-a1ad-aca66967012f",
-        "event_summary_zh": "安迪·伯纳姆（Andy Burnham）表示，英国对人工智能的态度发生了巨大转变，并警告说，在没有人类控制的情况下，该技术的发展可能会带来“潜在的重大危害后果”。首相还告诉国会议员，上周针对英国福利体系的攻击中使用了人工智能，该体系",
-        "event_summary_en": "Andy Burnham has indicated a dramatic shift in the UK’s approach to AI, warning that the possible development of the technology without human controls posed “potentially significant consequences for harm”.\n\nThe prime minister also told MPs that AI was used in last week’s attack against Britain’s welfare system, which led to almost all online services for claiming benefits being taken offline.\n\n“It was an AI-enabled attack,” Burnham told MPs on the Commons liaison committee on Monday.\n\nHe reveale",
+        "title_zh": "关于AI破解RSA加密算法的传言分析",
+        "title_en": "Here’s what you need to know about AI’s potential threat to encryption",
+        "source": "MIT Tech Review",
+        "author": "Jessica Hamzelou",
+        "cover_image": "https://ainewsradar.xyz/images/mittr_543b96c24ee67226.jpg",
+        "image_url": "https://ainewsradar.xyz/images/mittr_543b96c24ee67226.jpg",
+        "published_at": "2026-11-30T16:40:30+00:00",
+        "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+        "event_summary_zh": "顶级AI实验室被传在数学领域取得重大突破，可能威胁现有RSA加密安全性，引发业界高度关注与核实需求",
+        "event_summary_en": "Speculation has emerged that a frontier AI lab achieved a mathematical breakthrough in integer factorization, potentially threatening RSA encryption. While the rumor has sparked widespread discussion among industry leaders, there is currently no substantiated evidence confirming that AI labs have developed capabilities to compromise existing cryptographic standards.",
         "core_facts_zh": [
-          "【核心事件】乔治·帕克、露西·费希尔和大卫·谢泼德：安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的",
-          "【起因与机理】首相还告诉国会议员，上周针对英国福利系统的攻击中使用了人工智能，这导致几乎所有在线服务都无法使用。",
-          "【核心事实细节】安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的。",
-          "【行业研判】安迪·伯纳姆（Andy Burnham）表示，英国对人工智能的态度发生了巨大转变，并警告说，在没有人类控制的情况下，该技术的发展可能会带来“潜在的重大危害后果。"
+          "【核心事件】Anthropic、OpenAI（前沿AI实验室）在计算机科学与加密技术领域：关于大数分解算法突破的流言",
+          "【起因与机理】RSA加密体系高度依赖大数分解难题，AI可能通过算法优化缩短破解周期",
+          "【关键技术规格】传言核心：AI实验室疑似掌握高效大数分解算法，威胁传统RSA加密基础。",
+          "【行业影响与走向】后续影响：业界呼吁在缺乏实证前保持谨慎，相关领域正评估对数据传输安全的长远风险。"
         ],
         "core_facts_en": [
-          "[Core Event] George Parker, Lucy Fisher, and David Sheppard: Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham",
-          "[Root Cause & Mechanism] Andy Burnham has indicated a dramatic shift in the UK’s approach to AI, warning that the possible development of the technology without human controls posed “potentially significant consequences for harm.",
-          "[Key Fact Detail] Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham.",
-          "[Industry Analysis] It was an AI-enabled attack,” Burnham told MPs on the Commons liaison committee on Monday."
+          "[Core Event] Anthropic, OpenAI (Frontier AI Labs) (Computer Science and Cryptography): Rumors of a breakthrough in integer factorization algorithms",
+          "[Root Cause & Mechanism] RSA security relies on the hardness of integer factorization; AI-driven optimization could lower the computational threshold",
+          "[Key Fact Detail] Core Rumor: Potential breakthrough in integer factorization threatening RSA standards.",
+          "[Key Position & Outlook] Outlook: Industry remains cautious pending evidence while evaluating long-term security implications."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "现阶段加密领域的恐慌更多源于对AI涌现能力的认知偏差，而非真实算法路径的突破。在无大规模量子计算加持下，此类AI算法优化对传统加密设施的影响处于可控范围内，但防御策略需从后量子密码学（PQC）向更深层的数学加固转型。",
+        "industry_impact_en": "The current market anxiety stems from cognitive biases regarding AI emergent capabilities rather than proven algorithmic breakthroughs. Without large-scale quantum computing, the impact of such AI-driven optimizations remains manageable, though it accelerates the urgency for the industry to transition to Post-Quantum Cryptography (PQC)."
       },
       "headlines": [
         {
-          "id": "a7e1a4144e6cc156",
+          "id": "8b07c4762500345d",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的”",
-          "title_en": "Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham",
-          "source": "Financial Times",
-          "author": "George Parker, Lucy Fisher, and David Sheppard",
-          "cover_image": "https://ainewsradar.xyz/images/ft_003f34664bfea234.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_003f34664bfea234.jpg",
-          "published_at": "2026-11-30T15:40:01+00:00",
-          "url": "https://www.ft.com/content/0729dd21-af59-4f59-a1ad-aca66967012f",
-          "event_summary_zh": "安迪·伯纳姆（Andy Burnham）表示，英国对人工智能的态度发生了巨大转变，并警告说，在没有人类控制的情况下，该技术的发展可能会带来“潜在的重大危害后果”。首相还告诉国会议员，上周针对英国福利体系的攻击中使用了人工智能，该体系",
-          "event_summary_en": "Andy Burnham has indicated a dramatic shift in the UK’s approach to AI, warning that the possible development of the technology without human controls posed “potentially significant consequences for harm”.\n\nThe prime minister also told MPs that AI was used in last week’s attack against Britain’s welfare system, which led to almost all online services for claiming benefits being taken offline.\n\n“It was an AI-enabled attack,” Burnham told MPs on the Commons liaison committee on Monday.\n\nHe reveale",
+          "title_zh": "关于AI破解RSA加密算法的传言分析",
+          "title_en": "Here’s what you need to know about AI’s potential threat to encryption",
+          "source": "MIT Tech Review",
+          "author": "Jessica Hamzelou",
+          "cover_image": "https://ainewsradar.xyz/images/mittr_543b96c24ee67226.jpg",
+          "image_url": "https://ainewsradar.xyz/images/mittr_543b96c24ee67226.jpg",
+          "published_at": "2026-11-30T16:40:30+00:00",
+          "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+          "event_summary_zh": "顶级AI实验室被传在数学领域取得重大突破，可能威胁现有RSA加密安全性，引发业界高度关注与核实需求",
+          "event_summary_en": "Speculation has emerged that a frontier AI lab achieved a mathematical breakthrough in integer factorization, potentially threatening RSA encryption. While the rumor has sparked widespread discussion among industry leaders, there is currently no substantiated evidence confirming that AI labs have developed capabilities to compromise existing cryptographic standards.",
           "core_facts_zh": [
-            "【核心事件】乔治·帕克、露西·费希尔和大卫·谢泼德：安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的",
-            "【起因与机理】首相还告诉国会议员，上周针对英国福利系统的攻击中使用了人工智能，这导致几乎所有在线服务都无法使用。",
-            "【核心事实细节】安迪·伯纳姆 (Andy Burnham) 表示，针对英国养老金部门的网络攻击是“人工智能驱动的。",
-            "【行业研判】安迪·伯纳姆（Andy Burnham）表示，英国对人工智能的态度发生了巨大转变，并警告说，在没有人类控制的情况下，该技术的发展可能会带来“潜在的重大危害后果。"
+            "【核心事件】Anthropic、OpenAI（前沿AI实验室）在计算机科学与加密技术领域：关于大数分解算法突破的流言",
+            "【起因与机理】RSA加密体系高度依赖大数分解难题，AI可能通过算法优化缩短破解周期",
+            "【关键技术规格】传言核心：AI实验室疑似掌握高效大数分解算法，威胁传统RSA加密基础。",
+            "【行业影响与走向】后续影响：业界呼吁在缺乏实证前保持谨慎，相关领域正评估对数据传输安全的长远风险。"
           ],
           "core_facts_en": [
-            "[Core Event] George Parker, Lucy Fisher, and David Sheppard: Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham",
-            "[Root Cause & Mechanism] Andy Burnham has indicated a dramatic shift in the UK’s approach to AI, warning that the possible development of the technology without human controls posed “potentially significant consequences for harm.",
-            "[Key Fact Detail] Cyber attack on UK pensions department was ‘AI-enabled’, says Andy Burnham.",
-            "[Industry Analysis] It was an AI-enabled attack,” Burnham told MPs on the Commons liaison committee on Monday."
+            "[Core Event] Anthropic, OpenAI (Frontier AI Labs) (Computer Science and Cryptography): Rumors of a breakthrough in integer factorization algorithms",
+            "[Root Cause & Mechanism] RSA security relies on the hardness of integer factorization; AI-driven optimization could lower the computational threshold",
+            "[Key Fact Detail] Core Rumor: Potential breakthrough in integer factorization threatening RSA standards.",
+            "[Key Position & Outlook] Outlook: Industry remains cautious pending evidence while evaluating long-term security implications."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "现阶段加密领域的恐慌更多源于对AI涌现能力的认知偏差，而非真实算法路径的突破。在无大规模量子计算加持下，此类AI算法优化对传统加密设施的影响处于可控范围内，但防御策略需从后量子密码学（PQC）向更深层的数学加固转型。",
+          "industry_impact_en": "The current market anxiety stems from cognitive biases regarding AI emergent capabilities rather than proven algorithmic breakthroughs. Without large-scale quantum computing, the impact of such AI-driven optimizations remains manageable, though it accelerates the urgency for the industry to transition to Post-Quantum Cryptography (PQC)."
         },
         {
-          "id": "e64cae4d79ebcca0",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "伯纳姆警告前沿人工智能的“巨大风险”，称民选政府必须塑造其未来",
-          "title_en": "Burnham warns of 'huge risks' from frontier AI, says elected governments must shape its future",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_374b2225efc7f3bf.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_374b2225efc7f3bf.jpg",
-          "published_at": "2026-11-30T15:35:01+00:00",
-          "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
-          "event_summary_zh": "英国首相安迪·伯纳姆 (Andy Burnham) 将于周一向议会委员会表示，前沿人工智能的发展速度比预期快得多，带来了重大风险，民选政府必须在塑造人工智能未来以符合公共利益方面发挥核心作用\n\n英国首相安迪·伯纳姆警告说，边境",
-          "event_summary_en": "British Prime Minister Andy Burnham will tell a parliamentary committee on Monday that frontier AI is advancing much faster than expected, posing significant risks, and that elected governments must play a central role in shaping its future in the public interest\n\nBritish Prime Minister Andy Burnham warned that frontier artificial intelligence models are developing faster than anyone anticipated, and argued that elected governments, must determine how the technology is shaped in the public inter",
-          "core_facts_zh": [
-            "【核心事件】伯纳姆警告前沿人工智能的“巨大风险”，称民选政府必须塑造其未来",
-            "【核心事实细节】英国首相安迪·伯纳姆 (Andy Burnham) 将于周一向议会委员会表示，前沿人工智能的发展速度比预期快得多，带来了重大风险，民选政府必须在塑造人工智能未来以符合公共利益方面发挥核心作用\n\n英国首相安迪·伯纳姆警告前沿人工智能模式。",
-            "【核心事实细节】British Prime Minister Andy Burnham will tell a parliamentary committee on Monday that frontier AI is advancing much faster than expected, posing significant risks, and that elected governments must play a central role in shaping its future in the public interest。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Burnham warns of 'huge risks' from frontier AI, says elected governments must shape its future",
-            "[Context & Motivation] British Prime Minister Andy Burnham will tell a parliamentary committee on Monday that frontier AI is advancing much faster than expected, posing significant risks, and that elected governments must play a central role in shaping its future in the public interest\n\nBritish Prime Minister Andy Burnham warned that frontier artificial intelligence models are developing faster than anyone anticipated, and argued that elected governments, must determine how the technology is shaped in the public inter.",
-            "[Key Fact] British Prime Minister Andy Burnham will tell a parliamentary committee on Monday that frontier AI is advancing much faster than expected, posing significant risks, and that elected governments must play a central role in shaping its future in the public interest."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "75534a6522d7567e",
+          "id": "5c111ca8b064ee6f",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "看看 Substack，员工们担心其战略愿景和停滞不前的科技产品，一些作家表示他们的订阅量在过去一年中趋于平稳",
-          "title_en": "A look at Substack, as staff worry about its strategic vision and a stagnant tech product and some writers say their subscriptions flatlined in the past year (Charlotte Klein/New York Magazine)",
-          "source": "New York Magazine",
-          "author": "New York Magazine",
-          "cover_image": "https://pyxis.nymag.com/v1/imgs/5be/58c/87c426c77550be8a1d6bd4f5773a452788-substack-2026.1x.rsocial.w1200.jpg",
-          "image_url": "https://pyxis.nymag.com/v1/imgs/5be/58c/87c426c77550be8a1d6bd4f5773a452788-substack-2026.1x.rsocial.w1200.jpg",
-          "published_at": "2026-11-30T15:30:02+00:00",
-          "url": "https://nymag.com/intelligencer/article/substack-hamish-mckenzie-emily-sundberg-max-stein.html",
-          "event_summary_zh": "保存这篇文章以供稍后阅读。在您帐户的“保存以供稍后使用”部分中找到这个故事。但Substack实际上已经进入了一个漂移的季节",
-          "event_summary_en": "Save this article to read it later.\n\nFind this story in your account’s ‘Saved for Later’ section.\n\nBut Substack has actually entered a season of drift. When McKenzie went on book leave last winter, many at Substack didn’t think he would return. The chief writing officer, as he was known, seemed uncertain about his future, telling some people he was on “indefinite book leave.” In September, McKenzie was back. Upon his return, the company parted ways with Lauren Schutte, who had been head of partn",
+          "title_zh": "苹果将向新闻出版商支付Siri内容授权费",
+          "title_en": "Sources: Apple will pay publishers based on how much of their content is used in Siri AI answers, out of a pool of money Apple has set aside (The Information)",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/global/defaults/article_image_unavailable.jpg",
+          "image_url": "https://tii.imgix.net/global/defaults/article_image_unavailable.jpg",
+          "published_at": "2026-11-30T16:40:00+00:00",
+          "url": "https://www.theinformation.com/briefings/apple-pays-publishers-revenue-pool-improve-siri-ai-news-answers",
+          "event_summary_zh": "苹果公司计划在Siri AI问答服务中整合出版商内容，并通过专项资金根据调用量向内容方支付费用",
+          "event_summary_en": "Apple has established partnerships with multiple news publishers to incorporate their reporting into Siri AI answers. Since Apple does not derive direct advertising revenue from Siri, these agreements involve a dedicated fund, with compensation determined by the frequency and usage of the publishers' content.",
           "core_facts_zh": [
-            "【核心事件】美国证券交易委员会 (SEC)在全球社交网络与AI增值服务商业化市场：看看 Substack，员工们担心其战略愿景和停滞不前的科技产品，一些作家表示他们的订阅量在过去一年中趋于平稳",
-            "【起因与机理】该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
-            "【调查与监管诉求】美国证券交易委员会 (SEC)在全球社交网络与AI增值服务商业化市场。",
-            "【核心诉求与态度】看看 Substack，员工们担心其战略愿景和停滞不前的科技产品，一些作家表示他们的订阅量在过去一年中趋于平稳。"
+            "【核心事件】苹果公司 (Apple Inc.)在Siri AI 内容生态与商业谈判：建立内容付费授权模式与专项激励池",
+            "【起因与机理】补足Siri AI在实时准确信息供给上的短板，同时应对出版商内容版权争议",
+            "【核心事实细节】核心诉求：以按量付费机制获取权威内容源，提升Siri AI问答可信度。",
+            "【行业影响与走向】行业影响：确立了AI内容生态的分润样板，可能迫使其他AI大模型厂商调整版权政策。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: A look at Substack, as staff worry about its strategic vision and a stagnant tech product and some writers say their subscriptions flatlined in the past year (Charlotte Klein/New York Magazine)",
-            "[Root Cause & Mechanism] But Substack has actually entered a season of drift.",
-            "[Key Metrics] ” Still, Substack does have $100 million to play with, which is more than most news organizations can say.",
-            "[Industry Analysis] Upon his return, the company parted ways with Lauren Schutte, who had been head of partn."
+            "[Core Event] Apple Inc.: Establishing a usage-based payment model and incentive fund for publishers",
+            "[Root Cause & Mechanism] To address gaps in real-time information retrieval and resolve ongoing intellectual property disputes",
+            "[Regulatory & Investigation Focus] Core Demand: Securing authoritative content via usage-based payment to enhance Siri AI's credibility.",
+            "[Industry Impact & Outlook] Industry Impact: Establishing a blueprint for AI-content revenue sharing, potentially influencing wider AI model licensing policies."
           ],
-          "industry_impact_zh": "该调整标志着核心数字基础设施正告别长期的免费补贴模式，通过向高频商业结算收取增值服务费以分摊高昂的结算与算力基础设施运维成本。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+          "industry_impact_zh": "苹果选择“付费换内容”而非直接爬取，是在严格合规要求下构建高壁垒生态的典型策略。此举旨在规避像传统搜索模式一样的版权围剿，同时利用资金注入确保其AI模型的训练与推理数据质量领先，巩固iPhone闭环的知识护城河。",
+          "industry_impact_en": "Apple’s 'pay-for-content' strategy represents a deliberate effort to build a high-barrier ecosystem under strict regulatory scrutiny. By avoiding the common scraping-based pitfalls, Apple secures high-quality data for training and inference, reinforcing the competitive moat of its closed-loop information services."
+        },
+        {
+          "id": "0366c1cddd9a9c1d",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic推迟模型预训练并呼吁加强监管",
+          "title_en": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+          "source": "TechCrunch",
+          "author": "Rebecca Bellan",
+          "cover_image": "https://ainewsradar.xyz/images/tc_13bdd5cff9fb8ea2.jpg",
+          "image_url": "https://ainewsradar.xyz/images/tc_13bdd5cff9fb8ea2.jpg",
+          "published_at": "2026-11-30T16:35:00+00:00",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+          "event_summary_zh": "Anthropic宣布将其下一代模型预训练推迟六周，旨在加强安全评估并呼吁政府建立AI监管标准",
+          "event_summary_en": "Anthropic CEO Dario Amodei announced a minimum six-week delay in the pre-training of the company's next-generation model, reallocating technical teams to focus on safety alignment and security evaluations. This decision serves to demonstrate Anthropic’s commitment to self-regulation while advocating for government-mandated risk assessments for frontier AI models.",
+          "core_facts_zh": [
+            "【核心事件】达里奥·阿莫代伊（CEO，Anthropic）在前沿AI研发与监管政策倡议：延迟预训练周期，将研发资源向安全对齐（Alignment）倾斜",
+            "【起因与机理】通过自我约束来倒逼政府设立强制监管框架，降低大模型突发安全风险",
+            "【调查与监管诉求】核心举措：将研发重点从模型规模提升转向安全对齐与漏洞修复。",
+            "【行业影响与走向】战略影响：利用企业合规自律行为，尝试定义行业前沿开发的风险边界。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Dario Amodei, CEO of Anthropic: Delaying pre-training cycles while reallocating resources to model alignment",
+            "[Root Cause & Mechanism] To pressure government agencies to adopt mandatory regulatory frameworks for frontier AI models",
+            "[Regulatory & Investigation Focus] Core Action: Shifting focus from model scaling to security alignment and vulnerability remediation.",
+            "[Industry Impact & Outlook] Strategic Impact: Using corporate self-regulation to define the risk boundaries of frontier AI development."
+          ],
+          "industry_impact_zh": "Anthropic的主动放慢并非单纯的风险规避，而是一种地缘监管层面的“策略性卡位”。通过将研发节奏与政府监管挂钩，Anthropic试图确立一套符合其利益的研发标准，从而在行业安全准入竞赛中建立竞争门槛，以此锁定先发优势。",
+          "industry_impact_en": "Anthropic’s self-imposed slowdown is a strategic positioning within the geopolitical regulatory landscape. By synchronizing R&D timelines with state-led governance, the firm aims to establish industry-wide standards that mirror its own infrastructure, effectively creating a compliance barrier for competitors."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 16:36:49 UTC",
+      "updated_at": "2026-11-30 16:51:25 UTC",
       "author": "@DarioAmodei",
       "author_handle": "@DarioAmodei",
       "author_role_zh": "AI 先锋观察者",
@@ -204,6 +206,34 @@
           "url": "https://x.com/swyx/status/2127227032551792874"
         },
         {
+          "id": "c560ddb0d6177e6b",
+          "name": "Clément Delangue",
+          "handle": "@ClementDelangue",
+          "role_zh": "Hugging Face 联合创始人兼 CEO",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ClementDelangue",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "的 Terminal-Bench 2.1 分数，而不是 60！在相同的 1 小时预算下，其得分从 56.2% 跃升至 70.8% (pass@3)。\n\n在任务上，两个模型都解决：\n• Terminal-Bench 2.1：输出令牌减少38%，工具调用减少22%。\n• SWE-bench Pro 硬子集：输出令牌减少 40%，工具调用减少 33%。\n\n我们通过强化学习对其进行训练，奖励成功的解决方案，同时鼓励有效的工具使用和减少不必要的代币。通过针对实际工作环境训练模型，还有很多性能有待释放。\n\n一个有趣的发现：在时间和上下文预算更大的情况下，两个版本都能解决同样多的终端工作台任务。调整后的模型仍将求解中值时间从 12 分钟缩短至 8 分钟。当您有真正的截止日期并计算预算时，效率就很重要！\n\n该版本包括 UltraTerminals，这是我们包含 2,597 个 RL 环境的新数据集，可供其他人在此基础上进行构建。\n\n在 B300 GPU 上使用 TRL AsyncGRPO + OpenEnv 进行训练。非常感谢@yb2698 和所有贡献者！\n\n这就是我喜欢开放模型的原因：您可以使它们适应您的工具和工作流程，改进它们，并与每个人分享这些改进。 🤗\n\n型号：https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\n训练数据：https://huggingface.co/datasets/harness-hub/UltraTerminals\n方法论：https://huggingface.co/blog/harness-adapters-at-scale",
+          "event_context_en": "Today, we’re releasing a new model: Inkling-2-Mini-pi-adapted (+ gguf, training recipe, eval traces & data)! 🤗\n\nIt’s @th",
+          "quote_zh": "今天，我们发布了一个新模型：Inkling-2-Mini-pi-adapted（+ gguf、训练配方、评估轨迹和数据）！ 🤗\n\n这是 @thinkymachines 的 Inkling-2-Mini，适用于 Pi：在 25 分钟内获得相同的 Terminal-Bench 2.1 分数，而不是 60！在相同的 1 小时预算下，其得分从 56.2% 跃升至 70.8% (pass@3)。\n\n在任务上，两个模型都解决：\n• Terminal-Bench 2.1：输出令牌减少38%，工具调用减少22%。\n• SWE-bench Pro 硬子集：输出令牌减少 40%，工具调用减少 33%。\n\n我们通过强化学习对其进行训练，奖励成功的解决方案，同时鼓励有效的工具使用和减少不必要的代币。通过针对实际工作环境训练模型，还有很多性能有待释放。\n\n一个有趣的发现：在时间和上下文预算更大的情况下，两个版本都能解决同样多的终端工作台任务。调整后的模型仍将求解中值时间从 12 分钟缩短至 8 分钟。当您有真正的截止日期并计算预算时，效率就很重要！\n\n该版本包括 UltraTerminals，这是我们包含 2,597 个 RL 环境的新数据集，可供其他人在此基础上进行构建。\n\n在 B300 GPU 上使用 TRL AsyncGRPO + OpenEnv 进行训练。非常感谢@yb2698 和所有贡献者！\n\n这就是我喜欢开放模型的原因：您可以使它们适应您的工具和工作流程，改进它们，并与每个人分享这些改进。 🤗\n\n型号：https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\n训练数据：https://huggingface.co/datasets/harness-hub/UltraTerminals\n方法论：https://huggingface.co/blog/harness-adapters-at-scale",
+          "quote_en": "Today, we’re releasing a new model: Inkling-2-Mini-pi-adapted (+ gguf, training recipe, eval traces & data)! 🤗\n\nIt’s @thinkymachines’ Inkling-2-Mini adapted for Pi: the same Terminal-Bench 2.1 score in 25 minutes instead of 60! With the same 1-hour budget, its score jumps from 56.2% to 70.8% (pass@3).\n\nOn tasks both models solve:\n• Terminal-Bench 2.1: 38% fewer output tokens and 22% fewer tool calls.\n• SWE-bench Pro hard subset: 40% fewer output tokens and 33% fewer tool calls.\n\nWe trained it with reinforcement learning, rewarding successful solutions while encouraging efficient tool use and fewer unnecessary tokens. There’s so much performance left to unlock by training models for the environments they actually work in.\n\nAn interesting finding: with a much larger time and context budget, both versions solve about as many Terminal-Bench tasks. The adapted model still cuts median time to solve from 12 to 8 minutes. Efficiency matters when you have real deadlines and compute budgets!\n\nThe release includes UltraTerminals, our new dataset of 2,597 RL environments for others to build on.\n\nTrained with TRL AsyncGRPO + OpenEnv on B300 GPUs. Huge thanks to @yb2698 and everyone who contributed!\n\nThis is what I love about open models: you can adapt them to your tools and workflows, improve them, and share those improvements with everyone. 🤗\n\nModel: https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\nTraining data: https://huggingface.co/datasets/harness-hub/UltraTerminals\nMethodology: https://huggingface.co/blog/harness-adapters-at-scale",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T16:24:27+00:00",
+          "url": "https://x.com/ClementDelangue/status/2127438618348146891"
+        },
+        {
           "id": "596d44a1c567df10",
           "name": "@BleepinComputer",
           "handle": "@BleepinComputer",
@@ -258,40 +288,12 @@
           },
           "published_at": "2026-11-30T14:35:01+00:00",
           "url": "https://x.com/BNBCHAIN/status/2127411080901149081"
-        },
-        {
-          "id": "743228818f7774f8",
-          "name": "@nothing",
-          "handle": "@nothing",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/nothing",
-          "topic_zh": "硬件基建与芯片架构",
-          "topic_en": "Hardware & Systems",
-          "event_context_zh": "al 应用程序是为 Ear 开发的（注），这是我们的回应。\n\nEar（注）是一种集成的硬件和软件体验，可通过通话和面对面时刻的高质量音频捕捉来捕捉丢失的上下文。一切尽在您熟悉的设备中。\n\n然后 Essential 开始工作。一个互联的图书馆，将对话转化为可搜索的文字记录、摘要和任务。重新审视所说的内容，找到您需要的细节，并将上下文引入您已经使用的人工智能工具中。 一种让人工智能更有用的新方法。帮助您花更少的时间管理信息，而将更多的时间用于实际工作。\n\nEssential 可通过以下六种方式帮助您完成更多工作。",
-          "event_context_en": "Introducing a new era of Essential. \n\nWhen we first launched Essential Space, it connected spontaneous thoughts, screens",
-          "quote_zh": "引入 Essential 新时代。\n\n当我们第一次推出 Essential Space 时，它​​将自发的想法、屏幕截图和您在线保存的内容与您当下需要的内容联系起来。但今天的人工智能已经变得更加聪明，它应该更加努力地工作。\n\nEssential 应用程序是为 Ear 开发的（注），这是我们的回应。\n\nEar（注）是一种集成的硬件和软件体验，可通过通话和面对面时刻的高质量音频捕捉来捕捉丢失的上下文。一切尽在您熟悉的设备中。\n\n然后 Essential 开始工作。一个互联的图书馆，将对话转化为可搜索的文字记录、摘要和任务。重新审视所说的内容，找到您需要的细节，并将上下文引入您已经使用的人工智能工具中。 一种让人工智能更有用的新方法。帮助您花更少的时间管理信息，而将更多的时间用于实际工作。\n\nEssential 可通过以下六种方式帮助您完成更多工作。",
-          "quote_en": "Introducing a new era of Essential. \n\nWhen we first launched Essential Space, it connected spontaneous thoughts, screenshots and things you saved online with what you needed in the moment. But today’s AI has gotten smarter, and it should work harder. \n\nDeveloped for Ear (note), the Essential app is our response. \n\nAn integrated hardware and software experience, Ear (note) catches the missing context with high-quality audio capture for calls and in-person moments. All in a device you know.\n\nThen Essential gets to work. One connected library, turning conversations into searchable transcripts, summaries and tasks. Revisit what was said, find the details you need and bring  context into the AI tools you already use.   A new way to make AI more useful. Helping you spend less time managing information and more time doing the real work.\n\nHere are six ways Essential helps you do more.",
-          "thesis_zh": "深入探讨硬件基建与芯片架构的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Hardware & Systems, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T14:30:07+00:00",
-          "url": "https://x.com/nothing/status/2127409844781023620"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 16:36:49 UTC",
+      "updated_at": "2026-11-30 16:51:26 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
