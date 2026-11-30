@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 11:04:53 UTC",
+  "generated_at": "2026-11-30 11:20:01 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 11:04:53 UTC",
+      "updated_at": "2026-11-30 11:20:01 UTC",
       "headline_item": {
-        "id": "a2b79869edf2b508",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "量子纠错初创公司Riverlane获1.4亿美元融资晋升独角兽",
-        "title_en": "Riverlane joins the quantum unicorn club with $140M in funding at a $1.2B valuation",
-        "source": "SiliconANGLE",
-        "author": "Mike Wheatley",
-        "cover_image": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
-        "image_url": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
-        "published_at": "2026-11-30T10:55:02+00:00",
-        "url": "https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/",
-        "event_summary_zh": "英国量子纠错初创企业Riverlane在D轮融资中筹集1.4亿美元，估值达12亿美元，英伟达、AMD等巨头参投",
-        "event_summary_en": "UK-based quantum error correction startup Riverlane Limited raised $140 million in a Series D round led by Planet First Partners, achieving a post-money valuation exceeding $1.2 billion. Notable investors including Nvidia, AMD, and Rigetti Computing participated in the round, supporting the company's hardware-agnostic architecture designed to mitigate error rates in superconducting and silicon-spin qubits.",
+        "id": "2c9bab9d07f04e1c",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "谷歌优化账户申诉机制以减少误封",
+        "title_en": "Google says it is \"significantly expanding\" SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident (Abner Li/9to5Google)",
+        "source": "9to5Google",
+        "author": "9to5Google",
+        "cover_image": "https://9to5google.com/wp-content/uploads/sites/4/2021/12/Google-Account-screen.jpg?quality=82&strip=all&resize=1200,628",
+        "image_url": "https://9to5google.com/wp-content/uploads/sites/4/2021/12/Google-Account-screen.jpg?quality=82&strip=all&resize=1200,628",
+        "published_at": "2026-11-30T11:10:01+00:00",
+        "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/",
+        "event_summary_zh": "针对账户封禁风波，谷歌宣布自12月1日起优化SMS验证流程，以加速解决误判导致的账户禁用问题",
+        "event_summary_en": "Google responded to recent viral account suspension incidents, clarifying that bans were not related to Gemini or Antigravity usage. To address high false-positive rates from automated security systems, Google is significantly expanding SMS verification protocols starting December 1 to allow for more efficient user-driven account restoration.",
         "core_facts_zh": [
-          "【核心事件】Riverlane Limited（首席执行官Steve Brierley）；参投方包括Planet First Partners、英伟达（Nvidia Corp.）、AMD（Advanced Micro Devices Inc.）及Rigetti Computing在量子计算硬件技术与商业化领域：完成1.4亿美元D轮融资，估值达12亿美元，旨在研发持续检测并修复量子纠错的技术方案",
-          "【起因与机理】量子处理器因极易受环境噪声干扰导致计算崩塌，纠错技术是实现商业化应用的关键门槛",
-          "【关键数据与实测】Riverlane完成1.4亿美元D轮融资，估值晋升12亿美元独角兽。",
-          "【各方立场与态度】核心技术点在于开发硬件无关的纠错软件，以解决量子位对噪声极度敏感的计算崩塌难题。"
+          "【核心事件】谷歌（Google）在账户申诉与风险审核系统：从12月1日起通过扩展SMS验证流程，缩短自动化封禁后的申诉恢复周期",
+          "【起因与机理】针对近期系统自动风控引发的高误判率舆情，旨在平衡账户防滥用策略与用户资产权益",
+          "【核心事实细节】针对自动化审核误报事件进行技术与流程纠偏。",
+          "【各方立场与态度】明确区分AI服务违规与账户全局封禁的策略界限。"
         ],
         "core_facts_en": [
-          "[Core Event] Riverlane Limited (CEO Steve Brierley); investors include Planet First Partners, Nvidia, AMD, and Rigetti Computing: Raised $140M in Series D at $1.2B valuation to develop hardware-agnostic quantum error correction technology",
-          "[Root Cause & Mechanism] Quantum processors are prone to catastrophic errors due to environmental noise, necessitating error correction for viable commercial scaling",
-          "[Key Metrics] Riverlane raised $140M in Series D, reaching a $1.2B valuation.",
-          "[Key Position & Outlook] Development of hardware-agnostic software stack to solve high qubit error rates in noisy environments."
+          "[Core Event] Google (Account security and appeal system): Expanding SMS verification coverage from December 1 to expedite restoration for mistakenly suspended accounts",
+          "[Root Cause & Mechanism] To balance aggressive anti-abuse automation with user access rights following viral negative feedback",
+          "[Key Fact Detail] Addressing false-positive triggers in automated moderation systems.",
+          "[Key Position & Outlook] Clarifying the distinction between specific service violations and full account suspensions."
         ],
-        "industry_impact_zh": "量子计算博弈重心已从单纯增加量子位数量（Qubit count）转移至纠错层面的架构可靠性，Riverlane获得主流芯片巨头注资表明，算力厂商正急于通过软件层面的纠错算法弥补物理硬件的底层脆弱性。此轮融资意味着量子纠错有望成为计算堆栈中的标准中间件，对后续高性能量子计算在材料学与分子模拟领域的部署具有极高的战略护城河效应。",
-        "industry_impact_en": "The focus in quantum computing has shifted from raw qubit counts to architectural reliability via error correction, with major chipmakers betting on Riverlane to solve the inherent fragility of current hardware. By treating error correction as standard middleware, these investors are accelerating the commercial viability of quantum machines for molecular modeling and material science."
+        "industry_impact_zh": "在强力风控背景下，谷歌的算法黑箱机制正面临日益增长的合规压力与舆论成本。此举实质是迫于高用户粘性资产管理需求，对“自动化拒绝”模式进行纠偏，试图通过低摩擦验证手段降低用户流失的连锁风险。",
+        "industry_impact_en": "Google’s shift reflects the increasing regulatory and reputational costs of opaque, algorithm-driven account moderation. By introducing lower-friction verification, the company is attempting to mitigate user churn risks while managing the tension between aggressive anti-abuse signals and the preservation of critical user digital assets."
       },
       "headlines": [
+        {
+          "id": "2c9bab9d07f04e1c",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "谷歌优化账户申诉机制以减少误封",
+          "title_en": "Google says it is \"significantly expanding\" SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident (Abner Li/9to5Google)",
+          "source": "9to5Google",
+          "author": "9to5Google",
+          "cover_image": "https://9to5google.com/wp-content/uploads/sites/4/2021/12/Google-Account-screen.jpg?quality=82&strip=all&resize=1200,628",
+          "image_url": "https://9to5google.com/wp-content/uploads/sites/4/2021/12/Google-Account-screen.jpg?quality=82&strip=all&resize=1200,628",
+          "published_at": "2026-11-30T11:10:01+00:00",
+          "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/",
+          "event_summary_zh": "针对账户封禁风波，谷歌宣布自12月1日起优化SMS验证流程，以加速解决误判导致的账户禁用问题",
+          "event_summary_en": "Google responded to recent viral account suspension incidents, clarifying that bans were not related to Gemini or Antigravity usage. To address high false-positive rates from automated security systems, Google is significantly expanding SMS verification protocols starting December 1 to allow for more efficient user-driven account restoration.",
+          "core_facts_zh": [
+            "【核心事件】谷歌（Google）在账户申诉与风险审核系统：从12月1日起通过扩展SMS验证流程，缩短自动化封禁后的申诉恢复周期",
+            "【起因与机理】针对近期系统自动风控引发的高误判率舆情，旨在平衡账户防滥用策略与用户资产权益",
+            "【核心事实细节】针对自动化审核误报事件进行技术与流程纠偏。",
+            "【各方立场与态度】明确区分AI服务违规与账户全局封禁的策略界限。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google (Account security and appeal system): Expanding SMS verification coverage from December 1 to expedite restoration for mistakenly suspended accounts",
+            "[Root Cause & Mechanism] To balance aggressive anti-abuse automation with user access rights following viral negative feedback",
+            "[Key Fact Detail] Addressing false-positive triggers in automated moderation systems.",
+            "[Key Position & Outlook] Clarifying the distinction between specific service violations and full account suspensions."
+          ],
+          "industry_impact_zh": "在强力风控背景下，谷歌的算法黑箱机制正面临日益增长的合规压力与舆论成本。此举实质是迫于高用户粘性资产管理需求，对“自动化拒绝”模式进行纠偏，试图通过低摩擦验证手段降低用户流失的连锁风险。",
+          "industry_impact_en": "Google’s shift reflects the increasing regulatory and reputational costs of opaque, algorithm-driven account moderation. By introducing lower-friction verification, the company is attempting to mitigate user churn risks while managing the tension between aggressive anti-abuse signals and the preservation of critical user digital assets."
+        },
         {
           "id": "a2b79869edf2b508",
           "tag_zh": "💼 商业落地",
@@ -92,62 +121,62 @@
           ],
           "industry_impact_zh": "AWS此举标志着从基础设施向应用层转型的深度布局，通过Agent协作模式试图绕过微软在Office 365上的生态护城河。对于企业级市场而言，AWS的竞争核心已从单一云存储转向了对工作流（Workflow）的主导权，这对依赖办公软件粘性的既有厂商构成长期实质威胁。",
           "industry_impact_en": "AWS is signaling a pivot from infrastructure to application-layer dominance, attempting to bypass Microsoft's ecosystem moats via native agentic workflows. By integrating directly into business processes, AWS is targeting the control of enterprise workflows rather than just cloud storage, posing a long-term threat to the stickiness of legacy productivity suites."
-        },
-        {
-          "id": "1e7ea2faa84f2b20",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "人工智能向我们学习。我们如何向人工智能学习？",
-          "title_en": "AI learns from us. How can we learn from AI?",
-          "source": "MIT Tech Review",
-          "author": "Grace Huckins",
-          "cover_image": "https://ainewsradar.xyz/images/mittr_ab060ca556bec43e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/mittr_ab060ca556bec43e.jpg",
-          "published_at": "2026-11-30T10:00:00+00:00",
-          "url": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
-          "event_summary_zh": "“数据让我们失望了吗？”这就是人工智能记者 Grace Huckins 在他们获奖的图书提案中想要回答的问题，该提案探讨了人工智能如何从根本上改变科学。由此产生的书《预测革命：人工智能与科学的未来》将于 12 月 3 日在美国出版。在这段摘录中，胡克",
-          "event_summary_en": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal , which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on December 3 in the US. In this excerpt, Huckins explores whether we will ever manage to gain new insights from neural networks—or if they will remain forever obscure to us. — Mary Beth Griggs, science editor, MIT Technology",
-          "core_facts_zh": [
-            "【核心事件】格蕾丝·哈金斯：人工智能向我们学习。我们如何向人工智能学习？",
-            "【核心事实细节】人工智能向我们学习。我们如何向人工智能学习？。",
-            "【行业研判】在这段摘录中，哈金斯探讨了我们是否会。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Grace Huckins: AI learns from us. How can we learn from AI?",
-            "[Root Cause & Mechanism] Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal , which explored how AI was fundamentally changing science.",
-            "[Key Fact Detail] AI learns from us. How can we learn from AI?.",
-            "[Industry Analysis] — Mary Beth Griggs, science editor, MIT Technology."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 11:04:54 UTC",
-      "author": "ivnways",
-      "author_handle": "@ivnways",
-      "author_role_zh": "AI 极客 / 社区开发者",
+      "updated_at": "2026-11-30 11:20:01 UTC",
+      "author": "@Phemex_official",
+      "author_handle": "@Phemex_official",
+      "author_role_zh": "AI 先锋观察者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://unavatar.io/x/ivnways",
-      "url": "https://x.com/ivnways/status/2127307252491260383",
-      "published_at": "2026-11-30T07:42:27+00:00",
-      "quote_zh": "CapCut Pro 用户，不要错过这个 Dreamina 福利！\n\n登录即可领取最多 10 个免费 Seedance 2.0 视频。\n\n想要更多吗？添加 5 美元即可解锁 7 天无限制访问 Seedance 2.0 系列。\n\n链接中有额外的黑色星期五优惠。\n\n以下是如何获得你的\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
-      "quote_en": "CapCut Pro users, don't miss this Dreamina perk!\n\nSign in to claim up to 10 free Seedance 2.0 video generations.\n\nWant more? Add $5 to unlock 7 days of unlimited access to the Seedance 2.0 lineup.\n\nExtra Black Friday offers in the link.\n\nHere's how to get yours 👇\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
-      "thesis_zh": "深入探讨ivnways 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in ivnways on AI, highlighting system trade-offs and engineering shifts.",
+      "author_avatar": "https://unavatar.io/x/Phemex_official",
+      "url": "https://x.com/Phemex_official/status/2127343910053953827",
+      "published_at": "2026-11-30T10:08:06+00:00",
+      "quote_zh": "Phemex AI Agent 已上线。🤖\n\n你问。代理人起草订单。你确认一下。\n\n开始需要三个步骤：开设您的代理账户，检查其是否准备就绪，并在需要时为其提供资金。您的其他帐户保持只读状态。\n\n😍 你问的第一个问题是什么？\n👉 启动您的 Phemex AI 代理：https://phemex.com/a/k/PhemexAIAgentRegister",
+      "quote_en": "Phemex AI Agent is live.🤖\n\nYou ask. The Agent drafts the order. You confirm.\n\nGetting started takes three steps: open your Agent Account, check that it's ready, and fund it when you want. Your other accounts stay read-only.\n\n😍 What's the first question you'd ask it? \n👉 Start your Phemex AI Agent: https://phemex.com/a/k/PhemexAIAgentRegister",
+      "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "33.5k",
-        "likes": "3.4k",
-        "comments": "29",
-        "retweets": "73",
+        "views": "",
+        "likes": "",
+        "comments": "",
+        "retweets": "",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "035fafe647aec810",
+          "name": "@Phemex_official",
+          "handle": "@Phemex_official",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/Phemex_official",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "Phemex AI Agent 已上线。🤖 你问。代理人起草订单。你确认一下。开始需要三个步骤：开设您的代理账户，检查其是否准备就绪，并在需要时为其提供资金。您的其他帐户保持只读状态。 😍 你要问的第一个问题是什么",
+          "event_context_en": "Phemex AI Agent is live.🤖\n\nYou ask. The Agent drafts the order. You confirm.\n\nGetting started takes three steps: open yo",
+          "quote_zh": "Phemex AI Agent 已上线。🤖\n\n你问。代理人起草订单。你确认一下。\n\n开始需要三个步骤：开设您的代理账户，检查其是否准备就绪，并在需要时为其提供资金。您的其他帐户保持只读状态。\n\n😍 你问的第一个问题是什么？\n👉 启动您的 Phemex AI 代理：https://phemex.com/a/k/PhemexAIAgentRegister",
+          "quote_en": "Phemex AI Agent is live.🤖\n\nYou ask. The Agent drafts the order. You confirm.\n\nGetting started takes three steps: open your Agent Account, check that it's ready, and fund it when you want. Your other accounts stay read-only.\n\n😍 What's the first question you'd ask it? \n👉 Start your Phemex AI Agent: https://phemex.com/a/k/PhemexAIAgentRegister",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T10:08:06+00:00",
+          "url": "https://x.com/Phemex_official/status/2127343910053953827"
+        },
         {
           "id": "viral_813c9509b8e8c9ae",
           "name": "ivnways",
@@ -233,46 +262,18 @@
           "url": "https://x.com/ktwu01/status/2127301750180688161"
         },
         {
-          "id": "viral_cda7a8381b1d29f4",
-          "name": "SeharShinwari",
-          "handle": "@SeharShinwari",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/SeharShinwari",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "常友好。只需打开 Drama Studio，上传剧本或让 AI 编剧为您创建剧本，选择您的视觉风格（真人剧、韩剧、漫画等），将宽高比设置为 9:16，然后添加您的角色和场景。\n\n那就让代理来接管吧！在智能预览中预览剪辑，渲染完整视频，并获得具有一致角色的完整剧集，并延续到下一集。\n\n这就是事情变得更加令人兴奋的地方：您可以将单个故事变成整个系列，而不是停留在某一集上。一旦获得批准，您的短剧甚至可能有机会被专业平台收购，每集最低保证，上线后收益分成。\n\n另外，Dreamina 现在提供无限优惠！符合条件的订阅者可以享受无限代 Dreamina Seedance 2.5、Seedream 5.5 和其他选定的 SOTA 型号。\n\n准备好创作自己的电视剧了吗？\n\n这里无限生成：\nhttps://dreamina.capcut.com/ai-tool/novel?utm_medium=social&utm_source=x&utm_campaign=nov_drama_seharshinwari\n\n#Dreamina #DreaminaAI #DreaminaDramaStudio #ShortDrama #MicroDrama",
-          "event_context_en": "Meet Dreamina Drama Studio, the world's first short-drama Agent! 🎬\n\nYou can now turn a simple story into an entire drama",
-          "quote_zh": "来认识一下 Dreamina Drama Studio，世界上第一个短剧特工！ 🎬\n\n现在，您可以利用人工智能将一个简单的故事变成一个完整的连续剧。最好的部分是什么？ AI 代理会为您自动执行从剧本编写到剧集生成的制作过程。\n\n它对初学者非常友好。只需打开 Drama Studio，上传剧本或让 AI 编剧为您创建剧本，选择您的视觉风格（真人剧、韩剧、漫画等），将宽高比设置为 9:16，然后添加您的角色和场景。\n\n那就让代理来接管吧！在智能预览中预览剪辑，渲染完整视频，并获得具有一致角色的完整剧集，并延续到下一集。\n\n这就是事情变得更加令人兴奋的地方：您可以将单个故事变成整个系列，而不是停留在某一集上。一旦获得批准，您的短剧甚至可能有机会被专业平台收购，每集最低保证，上线后收益分成。\n\n另外，Dreamina 现在提供无限优惠！符合条件的订阅者可以享受无限代 Dreamina Seedance 2.5、Seedream 5.5 和其他选定的 SOTA 型号。\n\n准备好创作自己的电视剧了吗？\n\n这里无限生成：\nhttps://dreamina.capcut.com/ai-tool/novel?utm_medium=social&utm_source=x&utm_campaign=nov_drama_seharshinwari\n\n#Dreamina #DreaminaAI #DreaminaDramaStudio #ShortDrama #MicroDrama",
-          "quote_en": "Meet Dreamina Drama Studio, the world's first short-drama Agent! 🎬\n\nYou can now turn a simple story into an entire drama series with AI. And the best part? The AI Agent automates the production process for you, from scriptwriting to episode generation.\n\nIt's incredibly beginner-friendly. Just open Drama Studio, upload your script or let the AI Scriptwriter create one for you, choose your visual style (live action, K-drama, comic, and more), set your aspect ratio to 9:16, and add your characters and scenes.\n\nThen let the Agent take over! Preview your clips in Smart Preview, render the full video, and get a complete episode with consistent characters that carry over into the next one.\n\nAnd here's where things get even more exciting: you can turn a single story into an entire series instead of stopping at one episode. Once approved, your short dramas may even have opportunities to be acquired by professional platforms, with minimum guarantees per episode and revenue sharing after launch.\n\nPlus, Dreamina is now offering an UNLIMITED deal! Eligible subscribers can enjoy UNLIMITED generations with Dreamina Seedance 2.5, Seedream 5.5, and other selected SOTA models.\n\nReady to create your own drama series?\n\nUNLIMITED GENERATION HERE:\nhttps://dreamina.capcut.com/ai-tool/novel?utm_medium=social&utm_source=x&utm_campaign=nov_drama_seharshinwari\n\n#Dreamina #DreaminaAI #DreaminaDramaStudio #ShortDrama #MicroDrama",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "56.5k",
-            "likes": "5.8k",
-            "comments": "96",
-            "retweets": "136",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T06:50:11+00:00",
-          "url": "https://x.com/SeharShinwari/status/2127294100928164176"
-        },
-        {
-          "id": "cfc86301be3d3b7e",
-          "name": "@InfoQ",
-          "handle": "@InfoQ",
+          "id": "fc49c599982d54bb",
+          "name": "@eladgil",
+          "handle": "@eladgil",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/InfoQ",
+          "avatar": "https://unavatar.io/x/eladgil",
           "topic_zh": "智能体架构与协同",
           "topic_en": "Agentic Workflows",
-          "event_context_zh": "2026 年#AI、#ML 和#DataEngineering 的下一步是什么？ 🔹更小的模型，更智能的推理🔹人工智能代理从个人扩展到整个组织🔹人工智能评估确保代理做正确的事情🔹等等🔗完整的#TrendsReport 👉https://bit.ly/4iuDzjR #I",
-          "event_context_en": "What’s next for #AI, #ML & #DataEngineering in 2026?\n\n🔹 Smaller models, smarter reasoning\n🔹 AI agents scaling from indiv",
-          "quote_zh": "2026 年#AI、#ML 和#DataEngineering 的下一步是什么？\n\n🔹更小的模型，更智能的推理\n🔹 人工智能代理从个人扩展到整个组织\n🔹人工智能评估确保代理做正确的事情\n🔹及更多\n\n🔗 完整#TrendsReport 👉 https://bit.ly/4iuDzjR\n\n#InfoQ",
-          "quote_en": "What’s next for #AI, #ML & #DataEngineering in 2026?\n\n🔹 Smaller models, smarter reasoning\n🔹 AI agents scaling from individuals to entire organizations\n🔹 AI evaluations ensuring agents do the right things\n🔹 & more\n\n🔗 Full #TrendsReport 👉 https://bit.ly/4iuDzjR\n\n#InfoQ",
+          "event_context_zh": "完成更复杂的工作\n\nSOTA 实验室比其他技术领先约 6-9 (?) 个月，所以我们很快就会生活在这个世界上",
+          "event_context_en": "The series of math results via AI this month are another elbow in the curve showing what is coming in many areas in 2027",
+          "quote_zh": "本月通过人工智能得出的一系列数学结果是曲线中的另一个弯头，显示了 2027 年许多领域的发展趋势\n\n与一年前这个月编码的转变类似的氛围\n\n即将到来：\n1. 使用人工智能大规模增强和扩展人类能力、知识和成果\n\n2. 长时间运行的代理和代理群来完成更复杂的工作\n\nSOTA 实验室比其他技术领先约 6-9 (?) 个月，所以我们很快就会生活在这个世界上",
+          "quote_en": "The series of math results via AI this month are another elbow in the curve showing what is coming in many areas in 2027\n\nSimilar vibe to shift in coding a year ago this month\n\nComing:\n1. use of AI to enhance & expand human capabilities, knowledge, outcomes at scale\n\n2. long running agents & agentic swarms to complete ever more complex work\n\nSOTA labs are ~6-9 (?) months ahead of rest of tech, so we will be living in this world soon",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
@@ -285,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-30T06:18:01+00:00",
-          "url": "https://x.com/InfoQ/status/2127286005686210625"
+          "published_at": "2026-11-30T07:17:53+00:00",
+          "url": "https://x.com/eladgil/status/2127301073593602371"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 11:04:54 UTC",
+      "updated_at": "2026-11-30 11:20:01 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
