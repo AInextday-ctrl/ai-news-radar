@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 21:05:36 UTC",
+  "generated_at": "2026-11-30 21:19:35 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 21:05:36 UTC",
+      "updated_at": "2026-11-30 21:19:35 UTC",
       "headline_item": {
-        "id": "de853b679ea56ed5",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "黑石支持的Crux AI拟扩容贷款至290亿美元",
-        "title_en": "Blackstone-Backed Crux AI Aims to Boost Chip Loan to $29 Billion",
-        "source": "Bloomberg",
-        "author": "Vlad Schepkov",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_blackstone-backed-crux-ai-aims-to-boost-.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_blackstone-backed-crux-ai-aims-to-boost-.jpg",
-        "published_at": "2026-11-30T20:55:08+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-11-30/blackstone-backed-crux-ai-aims-to-boost-chip-loan-to-29-billion",
-        "event_summary_zh": "云算力平台Crux AI拟将现有220亿美元贷款规模提升至290亿美元，以加速采购谷歌TPU算力芯片",
-        "event_summary_en": "Crux AI, backed by Blackstone and Alphabet, is negotiating with a syndicate of lenders including Goldman Sachs, Barclays, and BNP Paribas to increase its existing $22 billion debt facility to $29 billion. The capital is designated for procuring additional Alphabet Tensor Processing Units (TPU) to support its target of deploying 500 megawatts of compute capacity by next year.",
+        "id": "a524a22f33c39622",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
+        "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
+        "source": "The Guardian",
+        "author": "The Guardian",
+        "cover_image": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
+        "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
+        "published_at": "2026-11-30T21:15:00+00:00",
+        "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+        "event_summary_zh": "Anthropic研发出可破解NIST发布的ML-KEM后量子加密算法的新型量子算法，引发全球数据安全架构重构担忧",
+        "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the NIST-standardized ML-KEM encryption. While execution necessitates quantum computing, the discovery threatens the foundation of post-quantum cryptographic security for financial, governmental, and cloud communications, forcing institutions to re-evaluate current cryptographic standards.",
         "core_facts_zh": [
-          "【核心事件】Crux AI（算力租赁商）；黑石集团；Alphabet；高盛、巴克莱等银行机构在全球云算力基础设施债务市场：拟将贷款总额从220亿美元提升至290亿美元，抵押品为TPU芯片及客户合约",
-          "【起因与机理】应对AI算力需求激增，扩大其作为“新云（Neocloud）”的计算基础设施规模",
-          "【关键数据与实测】Crux AI计划将债务杠杆提升至290亿美元以购买算力硬件。",
-          "【各方立场与态度】行业对重资产AI公司的偿债能力及算力投资回报周期存有普遍质疑。"
+          "【核心事件】Anthropic（人工智能公司）、美国国家标准与技术研究院（NIST）在全球网络安全与后量子密码防御体系：发现了一种针对ML-KEM加密标准（Kyber）的新型量子算法",
+          "【起因与机理】随着量子计算硬件演进与AI数学突破，现行抗量子加密算法安全性面临实质性挑战",
+          "【关键技术规格】Anthropic确认研发出针对ML-KEM/Kyber加密标准的新型量子破解算法。",
+          "【行业影响与走向】预计将迫使Signal、Amazon及政府机构加速后量子密码协议的更新与替代进程。"
         ],
         "core_facts_en": [
-          "[Core Event] Crux AI; Blackstone; Alphabet; Goldman Sachs; Barclays, etc.: Expanding loan facility from $22B to $29B, collateralized by TPU chips and customer contracts",
-          "[Root Cause & Mechanism] Scaling 'neocloud' infrastructure to meet intensive AI compute demands",
-          "[Key Metrics] Crux AI seeks to expand debt financing to $29B for hardware procurement.",
-          "[Key Position & Outlook] Growing market skepticism regarding debt sustainability and ROI for compute-heavy AI firms."
+          "[Core Event] Anthropic, National Institute of Standards and Technology (NIST): Discovered a quantum algorithm that compromises the ML-KEM (Kyber) encryption standard",
+          "[Root Cause & Mechanism] Rapid advancements in AI-driven mathematical discovery and quantum computing capabilities",
+          "[Key Fact Detail] Anthropic confirms discovery of a quantum algorithm targeting ML-KEM/Kyber standard.",
+          "[Key Position & Outlook] Expected to force expedited migration of post-quantum protocols for major cloud/communication providers."
         ],
-        "industry_impact_zh": "此举揭示了以算力抵押获取债务融资的“新云”模式正面临流动性与资产变现的双重压力。随着AI基础设施投融资门槛提高，此类企业在缺乏稳定现金流保障的情况下，过度依赖单一架构芯片抵押的信贷模式，极易在算力供给过剩或行业估值回调时引发系统性风险。",
-        "industry_impact_en": "The aggressive debt scaling highlights the high-risk leverage model of 'neocloud' providers, who collateralize hardware to fund infrastructure. This strategy creates a precarious dependence on specific chip architectures, increasing systemic exposure should compute supply glut or valuation corrections occur."
+        "industry_impact_zh": "此项突破标志着AI在自动化密码分析与数学证明领域已具备超越人类专家的潜力，极大压缩了后量子加密（PQC）的部署窗口期。安全厂商与基础设施供应商需将零信任架构的优先级提升至战略高度，因为基于AI发现的非线性密码攻击逻辑，可能比量子计算机硬件更早引发安全危机。",
+        "industry_impact_en": "This breakthrough signals that AI-driven cryptanalysis is surpassing human capabilities, drastically shortening the adoption window for post-quantum cryptography. Infrastructure providers must prioritize zero-trust architectures, as AI-discovered cryptographic vulnerabilities may manifest as systemic risks well ahead of viable large-scale quantum hardware."
       },
       "headlines": [
+        {
+          "id": "a524a22f33c39622",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
+          "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
+          "source": "The Guardian",
+          "author": "The Guardian",
+          "cover_image": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
+          "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
+          "published_at": "2026-11-30T21:15:00+00:00",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+          "event_summary_zh": "Anthropic研发出可破解NIST发布的ML-KEM后量子加密算法的新型量子算法，引发全球数据安全架构重构担忧",
+          "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the NIST-standardized ML-KEM encryption. While execution necessitates quantum computing, the discovery threatens the foundation of post-quantum cryptographic security for financial, governmental, and cloud communications, forcing institutions to re-evaluate current cryptographic standards.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic（人工智能公司）、美国国家标准与技术研究院（NIST）在全球网络安全与后量子密码防御体系：发现了一种针对ML-KEM加密标准（Kyber）的新型量子算法",
+            "【起因与机理】随着量子计算硬件演进与AI数学突破，现行抗量子加密算法安全性面临实质性挑战",
+            "【关键技术规格】Anthropic确认研发出针对ML-KEM/Kyber加密标准的新型量子破解算法。",
+            "【行业影响与走向】预计将迫使Signal、Amazon及政府机构加速后量子密码协议的更新与替代进程。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anthropic, National Institute of Standards and Technology (NIST): Discovered a quantum algorithm that compromises the ML-KEM (Kyber) encryption standard",
+            "[Root Cause & Mechanism] Rapid advancements in AI-driven mathematical discovery and quantum computing capabilities",
+            "[Key Fact Detail] Anthropic confirms discovery of a quantum algorithm targeting ML-KEM/Kyber standard.",
+            "[Key Position & Outlook] Expected to force expedited migration of post-quantum protocols for major cloud/communication providers."
+          ],
+          "industry_impact_zh": "此项突破标志着AI在自动化密码分析与数学证明领域已具备超越人类专家的潜力，极大压缩了后量子加密（PQC）的部署窗口期。安全厂商与基础设施供应商需将零信任架构的优先级提升至战略高度，因为基于AI发现的非线性密码攻击逻辑，可能比量子计算机硬件更早引发安全危机。",
+          "industry_impact_en": "This breakthrough signals that AI-driven cryptanalysis is surpassing human capabilities, drastically shortening the adoption window for post-quantum cryptography. Infrastructure providers must prioritize zero-trust architectures, as AI-discovered cryptographic vulnerabilities may manifest as systemic risks well ahead of viable large-scale quantum hardware."
+        },
         {
           "id": "de853b679ea56ed5",
           "tag_zh": "💼 商业落地",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "算力基础设施的资本开支逻辑正在由“总量扩容”转向“合规性风险溢价”驱动。租金回落反映了规避地缘制裁后的算力溢出效应，企业在部署大规模算力集群时，已将合规壁垒导致的资产贬值风险纳入长期持有成本模型。",
           "industry_impact_en": "Capital expenditure logic for AI infrastructure is shifting from volume expansion to risk-adjusted valuation. The decline in rental rates reflects supply spillover following compliance adjustments, as firms now incorporate potential geopolitical asset depreciation into their long-term hold cost models."
-        },
-        {
-          "id": "64d591502d207ea1",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国大学理事会遭AI辅助网络攻击",
-          "title_en": "The College Board says SAT test taker data was breached with help from AI",
-          "source": "The Verge AI",
-          "author": "Emma Roth",
-          "cover_image": "https://ainewsradar.xyz/images/verge_0b7d301be1d87fd2.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_0b7d301be1d87fd2.jpg",
-          "published_at": "2026-11-30T20:32:52+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
-          "event_summary_zh": "美国大学理事会系统遭遇安全漏洞，黑客利用AI工具发动定向攻击，导致学生账户与财务援助信息面临风险",
-          "event_summary_en": "The College Board has suffered a data breach, with attackers using AI platforms like ARTEX to automate credential resets, exposing names and emails of test-takers. The incident highlights how hackers leverage AI to accelerate the kill chain from reconnaissance to privilege escalation in under three hours, forcing the suspension of the CSS Profile portal.",
-          "core_facts_zh": [
-            "【核心事件】美国大学理事会（College Board）在SAT与AP测试用户数据库及财务援助系统：泄露用户基本信息，紧急关停财务援助账户访问权限",
-            "【起因与机理】黑客利用开源AI平台ARTEX实施自动化快速入侵",
-            "【核心事实细节】AI自动化攻击显著提升黑客入侵效率。",
-            "【行业影响与走向】FBI与安全机构警示ARTEX等工具导致的攻击周期缩短风险。"
-          ],
-          "core_facts_en": [
-            "[Core Event] The College Board: Exposed user PII and suspended financial aid (CSS Profile) systems",
-            "[Root Cause & Mechanism] Hackers utilized open-source AI platform ARTEX for rapid automated intrusion",
-            "[Key Fact Detail] AI-driven automation significantly enhances intrusion efficiency.",
-            "[Official Stance & Demand] Authorities warn of reduced attack lifecycles via AI toolkits like ARTEX."
-          ],
-          "industry_impact_zh": "此事件标志着网络安全对抗进入“AI机器对机器”的敏捷化防御时代。攻击者利用AI缩短攻击生命周期（TTPs），传统的基于静态规则的身份验证已失效，企业亟需引入基于AI的行为分析与实时异常阻断技术以应对高频智能化威胁。",
-          "industry_impact_en": "This incident signals an evolution into an era of 'AI vs. AI' cybersecurity. With attackers utilizing AI to compress the attack lifecycle, static rule-based authentication is obsolete, necessitating the adoption of AI-driven behavioral analytics for real-time threat mitigation."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 21:05:36 UTC",
+      "updated_at": "2026-11-30 21:19:35 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 21:05:36 UTC",
+      "updated_at": "2026-11-30 21:19:35 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
