@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 10:50:11 UTC",
+  "generated_at": "2026-11-30 11:04:53 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 10:50:11 UTC",
+      "updated_at": "2026-11-30 11:04:53 UTC",
       "headline_item": {
-        "id": "4ac09eb3da34bdfc",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "亚马逊发布AWS Quick原生AI办公套件",
-        "title_en": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google (Todd Bishop/GeekWire)",
-        "source": "GeekWire",
-        "author": "GeekWire",
-        "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
-        "image_url": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
-        "published_at": "2026-11-30T10:45:01+00:00",
-        "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
-        "event_summary_zh": "亚马逊AWS推出AI原生文档、表格与演示工具，旨在深度整合Agent协作以挑战微软与谷歌的办公软件垄断",
-        "event_summary_en": "AWS introduced the AWS Quick AI-native office suite, featuring document, spreadsheet, and presentation tools. Spearheaded by Swami Sivasubramanian, the platform enables real-time collaboration between AI agents and human users within the same file, challenging legacy plugin-based AI models and integrating directly with enterprise ecosystems like Slack and Salesforce.",
+        "id": "a2b79869edf2b508",
+        "tag_zh": "💼 商业落地",
+        "tag_en": "💼 Business Cases",
+        "title_zh": "量子纠错初创公司Riverlane获1.4亿美元融资晋升独角兽",
+        "title_en": "Riverlane joins the quantum unicorn club with $140M in funding at a $1.2B valuation",
+        "source": "SiliconANGLE",
+        "author": "Mike Wheatley",
+        "cover_image": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
+        "image_url": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
+        "published_at": "2026-11-30T10:55:02+00:00",
+        "url": "https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/",
+        "event_summary_zh": "英国量子纠错初创企业Riverlane在D轮融资中筹集1.4亿美元，估值达12亿美元，英伟达、AMD等巨头参投",
+        "event_summary_en": "UK-based quantum error correction startup Riverlane Limited raised $140 million in a Series D round led by Planet First Partners, achieving a post-money valuation exceeding $1.2 billion. Notable investors including Nvidia, AMD, and Rigetti Computing participated in the round, supporting the company's hardware-agnostic architecture designed to mitigate error rates in superconducting and silicon-spin qubits.",
         "core_facts_zh": [
-          "【核心事件】AWS代理AI副总裁 Swami Sivasubramanian在拉斯维加斯 re:Invent 大会前夕：发布AWS Quick AI原生文档、表格与演示应用，提供智能体实时协作功能",
-          "【起因与机理】解决传统文档导出与AI交互割裂问题，正面竞争微软Copilot与Google Workspace",
-          "【关键技术规格】AWS通过AI原生架构解决人机协作效率损耗。",
-          "【各方立场与态度】对标微软Copilot与谷歌Gemini，意图抢占企业级办公软件市场。"
+          "【核心事件】Riverlane Limited（首席执行官Steve Brierley）；参投方包括Planet First Partners、英伟达（Nvidia Corp.）、AMD（Advanced Micro Devices Inc.）及Rigetti Computing在量子计算硬件技术与商业化领域：完成1.4亿美元D轮融资，估值达12亿美元，旨在研发持续检测并修复量子纠错的技术方案",
+          "【起因与机理】量子处理器因极易受环境噪声干扰导致计算崩塌，纠错技术是实现商业化应用的关键门槛",
+          "【关键数据与实测】Riverlane完成1.4亿美元D轮融资，估值晋升12亿美元独角兽。",
+          "【各方立场与态度】核心技术点在于开发硬件无关的纠错软件，以解决量子位对噪声极度敏感的计算崩塌难题。"
         ],
         "core_facts_en": [
-          "[Core Event] Swami Sivasubramanian, VP of Agentic AI at AWS: Launch of AWS Quick native productivity suite with agentic collaboration",
-          "[Root Cause & Mechanism] To eliminate friction in AI-human workflows and compete against Microsoft Copilot and Google Workspace",
-          "[Key Metrics] Quick itself launched last year at $20 per user per month for its Professional plan and $40 for Enterprise.",
-          "[Key Position & Outlook] Directly challenges Microsoft Copilot and Google Workspace."
+          "[Core Event] Riverlane Limited (CEO Steve Brierley); investors include Planet First Partners, Nvidia, AMD, and Rigetti Computing: Raised $140M in Series D at $1.2B valuation to develop hardware-agnostic quantum error correction technology",
+          "[Root Cause & Mechanism] Quantum processors are prone to catastrophic errors due to environmental noise, necessitating error correction for viable commercial scaling",
+          "[Key Metrics] Riverlane raised $140M in Series D, reaching a $1.2B valuation.",
+          "[Key Position & Outlook] Development of hardware-agnostic software stack to solve high qubit error rates in noisy environments."
         ],
-        "industry_impact_zh": "AWS此举标志着从基础设施向应用层转型的深度布局，通过Agent协作模式试图绕过微软在Office 365上的生态护城河。对于企业级市场而言，AWS的竞争核心已从单一云存储转向了对工作流（Workflow）的主导权，这对依赖办公软件粘性的既有厂商构成长期实质威胁。",
-        "industry_impact_en": "AWS is signaling a pivot from infrastructure to application-layer dominance, attempting to bypass Microsoft's ecosystem moats via native agentic workflows. By integrating directly into business processes, AWS is targeting the control of enterprise workflows rather than just cloud storage, posing a long-term threat to the stickiness of legacy productivity suites."
+        "industry_impact_zh": "量子计算博弈重心已从单纯增加量子位数量（Qubit count）转移至纠错层面的架构可靠性，Riverlane获得主流芯片巨头注资表明，算力厂商正急于通过软件层面的纠错算法弥补物理硬件的底层脆弱性。此轮融资意味着量子纠错有望成为计算堆栈中的标准中间件，对后续高性能量子计算在材料学与分子模拟领域的部署具有极高的战略护城河效应。",
+        "industry_impact_en": "The focus in quantum computing has shifted from raw qubit counts to architectural reliability via error correction, with major chipmakers betting on Riverlane to solve the inherent fragility of current hardware. By treating error correction as standard middleware, these investors are accelerating the commercial viability of quantum machines for molecular modeling and material science."
       },
       "headlines": [
+        {
+          "id": "a2b79869edf2b508",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "量子纠错初创公司Riverlane获1.4亿美元融资晋升独角兽",
+          "title_en": "Riverlane joins the quantum unicorn club with $140M in funding at a $1.2B valuation",
+          "source": "SiliconANGLE",
+          "author": "Mike Wheatley",
+          "cover_image": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
+          "image_url": "https://ainewsradar.xyz/images/sa_3ff37875ea5260b0.jpg",
+          "published_at": "2026-11-30T10:55:02+00:00",
+          "url": "https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/",
+          "event_summary_zh": "英国量子纠错初创企业Riverlane在D轮融资中筹集1.4亿美元，估值达12亿美元，英伟达、AMD等巨头参投",
+          "event_summary_en": "UK-based quantum error correction startup Riverlane Limited raised $140 million in a Series D round led by Planet First Partners, achieving a post-money valuation exceeding $1.2 billion. Notable investors including Nvidia, AMD, and Rigetti Computing participated in the round, supporting the company's hardware-agnostic architecture designed to mitigate error rates in superconducting and silicon-spin qubits.",
+          "core_facts_zh": [
+            "【核心事件】Riverlane Limited（首席执行官Steve Brierley）；参投方包括Planet First Partners、英伟达（Nvidia Corp.）、AMD（Advanced Micro Devices Inc.）及Rigetti Computing在量子计算硬件技术与商业化领域：完成1.4亿美元D轮融资，估值达12亿美元，旨在研发持续检测并修复量子纠错的技术方案",
+            "【起因与机理】量子处理器因极易受环境噪声干扰导致计算崩塌，纠错技术是实现商业化应用的关键门槛",
+            "【关键数据与实测】Riverlane完成1.4亿美元D轮融资，估值晋升12亿美元独角兽。",
+            "【各方立场与态度】核心技术点在于开发硬件无关的纠错软件，以解决量子位对噪声极度敏感的计算崩塌难题。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Riverlane Limited (CEO Steve Brierley); investors include Planet First Partners, Nvidia, AMD, and Rigetti Computing: Raised $140M in Series D at $1.2B valuation to develop hardware-agnostic quantum error correction technology",
+            "[Root Cause & Mechanism] Quantum processors are prone to catastrophic errors due to environmental noise, necessitating error correction for viable commercial scaling",
+            "[Key Metrics] Riverlane raised $140M in Series D, reaching a $1.2B valuation.",
+            "[Key Position & Outlook] Development of hardware-agnostic software stack to solve high qubit error rates in noisy environments."
+          ],
+          "industry_impact_zh": "量子计算博弈重心已从单纯增加量子位数量（Qubit count）转移至纠错层面的架构可靠性，Riverlane获得主流芯片巨头注资表明，算力厂商正急于通过软件层面的纠错算法弥补物理硬件的底层脆弱性。此轮融资意味着量子纠错有望成为计算堆栈中的标准中间件，对后续高性能量子计算在材料学与分子模拟领域的部署具有极高的战略护城河效应。",
+          "industry_impact_en": "The focus in quantum computing has shifted from raw qubit counts to architectural reliability via error correction, with major chipmakers betting on Riverlane to solve the inherent fragility of current hardware. By treating error correction as standard middleware, these investors are accelerating the commercial viability of quantum machines for molecular modeling and material science."
+        },
         {
           "id": "4ac09eb3da34bdfc",
           "tag_zh": "📰 业界动态",
@@ -91,41 +120,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "837b2a10275fdcb2",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "亚马逊AWS拟对外售卖自研Trainium AI芯片",
-          "title_en": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
-          "published_at": "2026-11-30T09:45:01+00:00",
-          "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
-          "event_summary_zh": "亚马逊AI主管Peter DeSantis证实，AWS正计划向第三方企业直接销售Trainium AI芯片以对抗Nvidia市场垄断",
-          "event_summary_en": "AWS AI Chief Peter DeSantis confirmed that Amazon is in discussions to sell its proprietary Trainium AI chips to third-party clients. This strategic move aims to challenge Nvidia's dominance by offering superior price-performance ratios to enterprises and AI firms building their own data centers.",
-          "core_facts_zh": [
-            "【核心事件】Peter DeSantis (AWS AI主管), Andy Jassy (亚马逊CEO)在亚马逊云服务（AWS）业务体系：拟向第三方销售Trainium AI芯片，脱离仅在云内托管的模式",
-            "【起因与机理】寻求AI基础设施的多样化，通过性价比差异化撬动Nvidia主导的芯片市场",
-            "【商业与财务细节】AWS拓展商业模式，计划直接向第三方销售Trainium芯片。",
-            "【各方立场与态度】战略重心在于通过极致性价比打破对单一算力平台的依赖。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Peter DeSantis (AWS AI Chief), Andy Jassy (CEO of Amazon) (AWS cloud infrastructure ecosystem): Plan to sell Trainium AI chips to third-party enterprises",
-            "[Root Cause & Mechanism] To diversify AI infrastructure and disrupt Nvidia's market dominance through price-performance",
-            "[Key Metrics] In April, Amazon said that the chip has produced more than $225 billion in revenue commitments.",
-            "[Key Position & Outlook] Strategy focuses on breaking dependence on single-platform dominance via cost efficiency."
-          ],
-          "industry_impact_zh": "亚马逊意图复刻Graviton芯片在CPU市场的成功逻辑，通过自研硬件的垂直整合能力重塑AWS的成本结构。若Trainium成功实现第三方交付，将标志着云服务商从“算力出租者”向“硬件供应商”角色的实质转型，加剧对英伟达CUDA生态系统护城河的侵蚀。",
-          "industry_impact_en": "Amazon aims to replicate the success of its Graviton CPUs by vertically integrating hardware to optimize AWS cost structures. Transitioning to a hardware supplier model directly threatens Nvidia’s CUDA-driven moat and signifies a paradigm shift in cloud-based AI infrastructure delivery."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 10:50:11 UTC",
+      "updated_at": "2026-11-30 11:04:54 UTC",
       "author": "ivnways",
       "author_handle": "@ivnways",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -215,7 +215,7 @@
           "topic_en": "AI Coding & Engineering",
           "event_context_zh": "年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
           "event_context_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% o",
-          "quote_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
+          "quote_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 7 月 8 日的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
           "quote_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about 30% broken. The two count different defect types, so don't add or compare them.\n- Terminal-Bench 2.1: 40/83 passing tasks pass with workspace files deleted.\n- DeepSWE v1.0: 4/113 official solutions fail their own graders; v1.1 fixed 3.",
           "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
@@ -292,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 10:50:11 UTC",
+      "updated_at": "2026-11-30 11:04:54 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
