@@ -1,12 +1,22 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-11-30 19:37:39Z
+生成时间: 2026-11-30 19:52:57Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### OpenAI发布超智能治理原则
+- 落地页链接: https://ainewsradar.xyz/zh/news/5e85a552fb8bac95
+- 原始信源: THE DECODER (https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/)
+- 核心摘要: OpenAI首席执行官Sam Altman及团队提出超智能治理两大原则，主张设立能力上限并强制执行安全准入标准
+- 核验事实清单:
+  * 【核心事件】Sam Altman (CEO), Greg Brockman (联合创始人), OpenAI在OpenAI官方战略博客：提出“设置智能能力上限”与“建立能力阈值安全门槛”两大治理原则
+  * 【起因与机理】应对超智能失控风险，缓解商业竞速与技术安全间的结构性矛盾
+  * 【关键技术规格】提出对超智能模型设置进化性能力上限，以防超额能力失控。
+  * 【核心诉求与态度】呼吁建立跨企业协作的行业标准，以平衡商业竞争与国家安全诉求。
 
 ### OpenAI 反诉苹果涉嫌窃取商业机密
 - 落地页链接: https://ainewsradar.xyz/zh/news/8b6d0c936fbfff32
@@ -305,16 +315,6 @@
   * 【关键技术规格】谷歌 (Google / DeepMind)在算力芯片供应链与云端基础设施。
   * 【各方立场与态度】亚马逊计划从 2027 年底开始直接向外部数据中心出售其 Trainium AI 芯片。
 
-### 达里奥·阿莫迪 (Dario Amodei) 发布了一篇新的“前沿步伐”文章，敦促国会通过有关风险评估和防止全面 RSI 的法律，并详细介绍了 Anthropic 的举措 (Dario Amodei)
-- 落地页链接: https://ainewsradar.xyz/zh/news/3938c75164069300
-- 原始信源: Dario Amodei (https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
-- 核心摘要: 我的职业生涯始于生物学家，希望找到更好的治疗重大疾病的方法，包括那些影响我和我家人的疾病。我于 2014 年加入人工智能领域，因为当时看到的进展让我相信人工智能最终将成为加速这些生物医学工作的最有效方式。乙
-- 核验事实清单:
-  * 【核心事件】美国国会立法机构：达里奥·阿莫迪 (Dario Amodei) 发布了一篇新的“前沿步伐”文章，敦促国会通过有关风险评估和防止全面 RSI 的法律，并详细介绍了 Anthropic 的举措 (Dario Amodei)
-  * 【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。
-  * 【调查与监管诉求】美国国会立法机构在美国国会听证会与联邦监管审议现场。
-  * 【行业研判】我于 2014 年加入人工智能领域，因为当时看到的进展让我相信人工智能最终将成为加速这些生物医学工作的最有效方式。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -323,19 +323,100 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/adbd0d0908f7dd83
 - 官方/开源地址: https://github.com/vercel-labs/agent-browser?ref=ainewsradar
 - 一句话亮点: 用于 AI 代理的浏览器自动化 CLI
-- 核心概览: agent-browser 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,290 Stars，总计 54,777 Stars）。用于 AI 代理的浏览器自动化 CLI，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,290 Stars (总星标 54,777)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: agent-browser 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,290 Stars，总计 54,778 Stars）。用于 AI 代理的浏览器自动化 CLI，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,290 Stars (总星标 54,778)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/vercel-labs/agent-browser.git`
+
+### design.md
+- 落地页链接: https://ainewsradar.xyz/zh/tools/9cd3d57e39d17d18
+- 官方/开源地址: https://github.com/google-labs-code/design.md?ref=ainewsradar
+- 一句话亮点: 用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。
+- 核心概览: design.md 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +197 Stars，总计 29,232 Stars）。用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +197 Stars (总星标 29,232)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/google-labs-code/design.md.git`
+
+### OpenBot
+- 落地页链接: https://ainewsradar.xyz/zh/tools/62a8982796e5111f
+- 官方/开源地址: https://github.com/CopilotKit/OpenBot?ref=ainewsradar
+- 一句话亮点: 封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。
+- 核心概览: OpenBot 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +826 Stars，总计 14,104 Stars）。封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +826 Stars (总星标 14,104)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/CopilotKit/OpenBot.git`
+
+### lobehub
+- 落地页链接: https://ainewsradar.xyz/zh/tools/dadf770f64fb5aff
+- 官方/开源地址: https://github.com/lobehub/lobehub?ref=ainewsradar
+- 一句话亮点: 🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。
+- 核心概览: lobehub 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +326 Stars，总计 86,292 Stars）。🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +326 Stars (总星标 86,292)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/lobehub/lobehub.git`
+
+### codex-security
+- 落地页链接: https://ainewsradar.xyz/zh/tools/a9682d2a9aa41848
+- 官方/开源地址: https://github.com/openai/codex-security?ref=ainewsradar
+- 一句话亮点: OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npm
+- 核心概览: codex-security 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +222 Stars，总计 14,496 Stars）。OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npmjs.com/package/@openai/codex-se，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +222 Stars (总星标 14,496)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/openai/codex-security.git`
+
+### ardia
+- 落地页链接: https://ainewsradar.xyz/zh/tools/4d8cf7d41550149d
+- 官方/开源地址: https://github.com/ardia-browser/ardia?ref=ainewsradar
+- 一句话亮点: 免费、开源的 Chromium 浏览器，带有 Arc 的侧边栏、Dia 的 Polish、uBlock Origin 以及供您自己的代理使用的 CLI。 Mac
+- 核心概览: ardia 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +562 Stars，总计 3,414 Stars）。免费、开源的 Chromium 浏览器，带有 Arc 的侧边栏、Dia 的 Polish、uBlock Origin 以及供您自己的代理使用的 CLI。 Mac、Windows、Linux、iOS 和 Android。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +562 Stars (总星标 3,414)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/ardia-browser/ardia.git`
+
+### qwen-code
+- 落地页链接: https://ainewsradar.xyz/zh/tools/03ee96d1f7317517
+- 官方/开源地址: https://qwenlm.github.io/qwen-code-docs/en/users/overview?ref=ainewsradar
+- 一句话亮点: 位于您终端中的开源人工智能编码代理。
+- 核心概览: qwen-code 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +711 Stars，总计 28,454 Stars）。面向AI 编程与开发场景的实用 AI 工具，支持终端命令行交互与自动化脚本执行，赋能全流程代码编写、审查与工程构建，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +711 Stars (总星标 28,454)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/QwenLM/qwen-code.git`
+
+### posthog
+- 落地页链接: https://ainewsradar.xyz/zh/tools/1f2b7790c96f827c
+- 官方/开源地址: https://github.com/PostHog/posthog?ref=ainewsradar
+- 一句话亮点: 🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观察性、分析、会话重放、标志、实验、错误
+- 核心概览: posthog 是一款专注于 🔌 模型 API 与本地部署 的开源 AI 工具（本周新增 +246 Stars，总计 41,259 Stars）。🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观察性、分析、会话重放、标志、实验、错误，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +246 Stars (总星标 41,259)', '🎯 针对 🔌 模型 API 与本地部署 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🔌 模型 API 与本地部署 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/PostHog/posthog.git`
 
 ### Claude-BugHunter
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
 - 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +11,133 Stars，总计 29,898 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +11,133 Stars (总星标 29,898)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +11,133 Stars，总计 29,921 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +11,133 Stars (总星标 29,921)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
+
+### PyRIT
+- 落地页链接: https://ainewsradar.xyz/zh/tools/97b6a2f9f5d7d2ab
+- 官方/开源地址: https://github.com/microsoft/PyRIT?ref=ainewsradar
+- 一句话亮点: Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。
+- 核心概览: PyRIT 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +164 Stars，总计 5,209 Stars）。Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +164 Stars (总星标 5,209)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/microsoft/PyRIT.git`
+
+### claude-code-templates
+- 落地页链接: https://ainewsradar.xyz/zh/tools/6d6dd5c1f1dfdf98
+- 官方/开源地址: https://github.com/davila7/claude-code-templates?ref=ainewsradar
+- 一句话亮点: Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod
+- 核心概览: claude-code-templates 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +193 Stars，总计 34,500 Stars）。Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +193 Stars (总星标 34,500)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/davila7/claude-code-templates.git`
 
 ### ffmpeg-skill
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5765d0dd8c4b61bf
@@ -346,21 +427,48 @@
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/kajisho5/ffmpeg-skill.git`
 
+### univer
+- 落地页链接: https://ainewsradar.xyz/zh/tools/f689ccec41c0119a
+- 官方/开源地址: https://github.com/dream-num/univer?ref=ainewsradar
+- 一句话亮点: 使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔
+- 核心概览: univer 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,068 Stars，总计 32,231 Stars）。使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,068 Stars (总星标 32,231)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/dream-num/univer.git`
+
 ### astryx
 - 落地页链接: https://ainewsradar.xyz/zh/tools/204fecd7e0bc86d7
 - 官方/开源地址: https://github.com/meta/astryx?ref=ainewsradar
 - 一句话亮点: 完全可定制且可供代理使用的开源设计系统
-- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,803 Stars，总计 34,084 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,803 Stars (总星标 34,084)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,803 Stars，总计 34,085 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,803 Stars (总星标 34,085)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/meta/astryx.git`
+
+### ag-ui
+- 落地页链接: https://ainewsradar.xyz/zh/tools/10af45cace9eba68
+- 官方/开源地址: https://github.com/ag-ui-protocol/ag-ui?ref=ainewsradar
+- 一句话亮点: AG-UI：代理-用户交互协议。将代理引入前端应用程序。
+- 核心概览: ag-ui 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,753 Stars，总计 21,709 Stars）。AG-UI: the Agent-User Interaction Protocol.将代理引入前端应用程序。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,753 Stars (总星标 21,709)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/ag-ui-protocol/ag-ui.git`
+
+### chrome-devtools-mcp
+- 落地页链接: https://ainewsradar.xyz/zh/tools/1c5edee7c934959a
+- 官方/开源地址: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
+- 一句话亮点: 用于编码代理的 Chrome DevTools
+- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,061 Stars，总计 59,941 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,061 Stars (总星标 59,941)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
 ### last30days-skill
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
 - 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - 一句话亮点: AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,898 Stars，总计 78,098 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,898 Stars (总星标 78,098)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,898 Stars，总计 78,102 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,898 Stars (总星标 78,102)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -368,8 +476,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/3924c8f295303f30
 - 官方/开源地址: https://github.com/alibaba/open-code-review?ref=ainewsradar
 - 一句话亮点: 安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释
-- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,958 Stars，总计 57,436 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,958 Stars (总星标 57,436)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
+- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,958 Stars，总计 57,442 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,958 Stars (总星标 57,442)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🧠 知识库与学术研究 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/alibaba/open-code-review.git`
 
@@ -377,8 +485,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/46d8a8c5c5bcc404
 - 官方/开源地址: https://github.com/GoogleChrome/modern-web-guidance-src?ref=ainewsradar
 - 一句话亮点: 让您的编码代理了解最新的网络最佳实践
-- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,662 Stars，总计 11,985 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,662 Stars (总星标 11,985)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,662 Stars，总计 11,986 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,662 Stars (总星标 11,986)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/GoogleChrome/modern-web-guidance-src.git`
 
@@ -386,8 +494,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6eabee8f4881846c
 - 官方/开源地址: https://github.com/backnotprop/plannotator?ref=ainewsradar
 - 一句话亮点: 保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席
-- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,370 Stars，总计 15,844 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,370 Stars (总星标 15,844)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,370 Stars，总计 15,848 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,370 Stars (总星标 15,848)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/backnotprop/plannotator.git`
 
@@ -426,114 +534,6 @@
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,743 Stars (总星标 4,068)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
-
-### design.md
-- 落地页链接: https://ainewsradar.xyz/zh/tools/9cd3d57e39d17d18
-- 官方/开源地址: https://github.com/google-labs-code/design.md?ref=ainewsradar
-- 一句话亮点: 用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。
-- 核心概览: design.md 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +197 Stars，总计 29,230 Stars）。用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +197 Stars (总星标 29,230)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/google-labs-code/design.md.git`
-
-### OpenBot
-- 落地页链接: https://ainewsradar.xyz/zh/tools/62a8982796e5111f
-- 官方/开源地址: https://github.com/CopilotKit/OpenBot?ref=ainewsradar
-- 一句话亮点: 封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。
-- 核心概览: OpenBot 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +826 Stars，总计 14,079 Stars）。封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +826 Stars (总星标 14,079)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/CopilotKit/OpenBot.git`
-
-### lobehub
-- 落地页链接: https://ainewsradar.xyz/zh/tools/dadf770f64fb5aff
-- 官方/开源地址: https://github.com/lobehub/lobehub?ref=ainewsradar
-- 一句话亮点: 🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。
-- 核心概览: lobehub 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +326 Stars，总计 86,289 Stars）。🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +326 Stars (总星标 86,289)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/lobehub/lobehub.git`
-
-### codex-security
-- 落地页链接: https://ainewsradar.xyz/zh/tools/a9682d2a9aa41848
-- 官方/开源地址: https://github.com/openai/codex-security?ref=ainewsradar
-- 一句话亮点: OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npm
-- 核心概览: codex-security 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +222 Stars，总计 14,493 Stars）。OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npmjs.com/package/@openai/codex-se，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +222 Stars (总星标 14,493)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/openai/codex-security.git`
-
-### ardia
-- 落地页链接: https://ainewsradar.xyz/zh/tools/4d8cf7d41550149d
-- 官方/开源地址: https://github.com/ardia-browser/ardia?ref=ainewsradar
-- 一句话亮点: 适用于 Mac 的免费 Chromium 浏览器：Arc 的侧边栏、Dia 的润色。在 Discord 上聊天：discord.gg/TdhuXrbcA6
-- 核心概览: ardia 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +562 Stars，总计 3,399 Stars）。适用于 Mac 的免费 Chromium 浏览器：Arc 的侧边栏、Dia 的润色。在 Discord 上聊天：discord.gg/TdhuXrbcA6，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +562 Stars (总星标 3,399)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ardia-browser/ardia.git`
-
-### qwen-code
-- 落地页链接: https://ainewsradar.xyz/zh/tools/03ee96d1f7317517
-- 官方/开源地址: https://qwenlm.github.io/qwen-code-docs/en/users/overview?ref=ainewsradar
-- 一句话亮点: 位于您终端中的开源人工智能编码代理。
-- 核心概览: qwen-code 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +711 Stars，总计 28,454 Stars）。面向AI 编程与开发场景的实用 AI 工具，支持终端命令行交互与自动化脚本执行，赋能全流程代码编写、审查与工程构建，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +711 Stars (总星标 28,454)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/qwen-code.git`
-
-### posthog
-- 落地页链接: https://ainewsradar.xyz/zh/tools/1f2b7790c96f827c
-- 官方/开源地址: https://github.com/PostHog/posthog?ref=ainewsradar
-- 一句话亮点: 🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观察性、分析、会话重放、标志、实验、错误
-- 核心概览: posthog 是一款专注于 🔌 模型 API 与本地部署 的开源 AI 工具（本周新增 +246 Stars，总计 41,258 Stars）。🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观察性、分析、会话重放、标志、实验、错误，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +246 Stars (总星标 41,258)', '🎯 针对 🔌 模型 API 与本地部署 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🔌 模型 API 与本地部署 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/PostHog/posthog.git`
-
-### PyRIT
-- 落地页链接: https://ainewsradar.xyz/zh/tools/97b6a2f9f5d7d2ab
-- 官方/开源地址: https://github.com/microsoft/PyRIT?ref=ainewsradar
-- 一句话亮点: Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。
-- 核心概览: PyRIT 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +164 Stars，总计 5,205 Stars）。Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +164 Stars (总星标 5,205)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/microsoft/PyRIT.git`
-
-### claude-code-templates
-- 落地页链接: https://ainewsradar.xyz/zh/tools/6d6dd5c1f1dfdf98
-- 官方/开源地址: https://github.com/davila7/claude-code-templates?ref=ainewsradar
-- 一句话亮点: Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod
-- 核心概览: claude-code-templates 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +193 Stars，总计 34,480 Stars）。Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +193 Stars (总星标 34,480)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/davila7/claude-code-templates.git`
-
-### univer
-- 落地页链接: https://ainewsradar.xyz/zh/tools/f689ccec41c0119a
-- 官方/开源地址: https://github.com/dream-num/univer?ref=ainewsradar
-- 一句话亮点: 使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔
-- 核心概览: univer 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,068 Stars，总计 32,226 Stars）。使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,068 Stars (总星标 32,226)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/dream-num/univer.git`
-
-### ag-ui
-- 落地页链接: https://ainewsradar.xyz/zh/tools/10af45cace9eba68
-- 官方/开源地址: https://github.com/ag-ui-protocol/ag-ui?ref=ainewsradar
-- 一句话亮点: AG-UI：代理-用户交互协议。将代理引入前端应用程序。
-- 核心概览: ag-ui 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,753 Stars，总计 21,709 Stars）。AG-UI: the Agent-User Interaction Protocol.将代理引入前端应用程序。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,753 Stars (总星标 21,709)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ag-ui-protocol/ag-ui.git`
-
-### chrome-devtools-mcp
-- 落地页链接: https://ainewsradar.xyz/zh/tools/1c5edee7c934959a
-- 官方/开源地址: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
-- 一句话亮点: 用于编码代理的 Chrome DevTools
-- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,061 Stars，总计 59,924 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,061 Stars (总星标 59,924)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
 ### agy-fast
 - 落地页链接: https://ainewsradar.xyz/zh/tools/a82633ecd0b222b0
