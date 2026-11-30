@@ -1,15 +1,15 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 21:36:19 UTC",
+  "generated_at": "2026-11-30 21:51:04 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 21:36:19 UTC",
+      "updated_at": "2026-11-30 21:51:04 UTC",
       "headline_item": {
         "id": "a524a22f33c39622",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic研发出破解ML-KEM加密算法的量子算法",
+        "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
         "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
         "source": "The Guardian",
         "author": "The Guardian",
@@ -17,29 +17,29 @@
         "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
         "published_at": "2026-11-30T21:15:00+00:00",
         "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
-        "event_summary_zh": "Anthropic发现了一种可破解NIST后量子加密标准ML-KEM的新型量子算法，引发全球网络安全架构调整恐慌",
-        "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the ML-KEM encryption standard set by the NIST. While the exploit requires quantum hardware and does not pose an immediate threat, it forces critical infrastructure providers and communication services, including Signal, Amazon, and the NSA, to re-evaluate their post-quantum migration strategies.",
+        "event_summary_zh": "Anthropic研发出可破解NIST发布的ML-KEM后量子加密算法的新型量子算法，引发全球数据安全架构重构担忧",
+        "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the NIST-standardized ML-KEM encryption. While execution necessitates quantum computing, the discovery threatens the foundation of post-quantum cryptographic security for financial, governmental, and cloud communications, forcing institutions to re-evaluate current cryptographic standards.",
         "core_facts_zh": [
-          "【核心事件】人工智能企业Anthropic在全球网络安全基础设施领域：研发出针对ML-KEM后量子加密标准的破解算法",
-          "【起因与机理】作为量子计算与AI交叉领域的重大研究成果，旨在验证量子计算对现有安全标准的冲击",
-          "【关键技术规格】Anthropic研发并发现针对ML-KEM加密标准的高效量子破解算法。",
-          "【各方立场与态度】迫使政府机构与云服务商重新审视后量子迁移进度及算法安全性评估。"
+          "【核心事件】Anthropic（人工智能公司）、美国国家标准与技术研究院（NIST）在全球网络安全与后量子密码防御体系：发现了一种针对ML-KEM加密标准（Kyber）的新型量子算法",
+          "【起因与机理】随着量子计算硬件演进与AI数学突破，现行抗量子加密算法安全性面临实质性挑战",
+          "【关键技术规格】Anthropic确认研发出针对ML-KEM/Kyber加密标准的新型量子破解算法。",
+          "【行业影响与走向】预计将迫使Signal、Amazon及政府机构加速后量子密码协议的更新与替代进程。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic: Discovered a quantum algorithm to break the NIST ML-KEM standard",
-          "[Root Cause & Mechanism] Testing the resilience of post-quantum standards against quantum-AI hybrid attacks",
-          "[Key Fact Detail] Anthropic discovered a quantum-based exploit for the NIST-approved ML-KEM standard.",
-          "[Key Position & Outlook] Forces global entities to re-assess post-quantum transition timelines and cryptographic resilience."
+          "[Core Event] Anthropic, National Institute of Standards and Technology (NIST): Discovered a quantum algorithm that compromises the ML-KEM (Kyber) encryption standard",
+          "[Root Cause & Mechanism] Rapid advancements in AI-driven mathematical discovery and quantum computing capabilities",
+          "[Key Fact Detail] Anthropic confirms discovery of a quantum algorithm targeting ML-KEM/Kyber standard.",
+          "[Key Position & Outlook] Expected to force expedited migration of post-quantum protocols for major cloud/communication providers."
         ],
-        "industry_impact_zh": "此事件标志着AI辅助科学发现已正式切入顶级加密算法的安全核心，后量子密码学的防御边界正在被AI驱动的算法迭代能力重构。未来加密标准将不再是静态的防御协议，必须引入针对AI算力暴力破解与算法推理的动态鲁棒性设计，否则现有的国家级安全加密标准将面临全线崩溃风险。",
-        "industry_impact_en": "This development signals that AI-accelerated scientific discovery has penetrated the core of top-tier cryptographic security, necessitating a reconstruction of post-quantum defense boundaries. Future encryption standards must evolve from static protocols into dynamically robust architectures capable of withstanding AI-driven algorithmic inference and brute-force cycles."
+        "industry_impact_zh": "此项突破标志着AI在自动化密码分析与数学证明领域已具备超越人类专家的潜力，极大压缩了后量子加密（PQC）的部署窗口期。安全厂商与基础设施供应商需将零信任架构的优先级提升至战略高度，因为基于AI发现的非线性密码攻击逻辑，可能比量子计算机硬件更早引发安全危机。",
+        "industry_impact_en": "This breakthrough signals that AI-driven cryptanalysis is surpassing human capabilities, drastically shortening the adoption window for post-quantum cryptography. Infrastructure providers must prioritize zero-trust architectures, as AI-discovered cryptographic vulnerabilities may manifest as systemic risks well ahead of viable large-scale quantum hardware."
       },
       "headlines": [
         {
           "id": "a524a22f33c39622",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic研发出破解ML-KEM加密算法的量子算法",
+          "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
           "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
           "source": "The Guardian",
           "author": "The Guardian",
@@ -47,22 +47,22 @@
           "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
           "published_at": "2026-11-30T21:15:00+00:00",
           "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
-          "event_summary_zh": "Anthropic发现了一种可破解NIST后量子加密标准ML-KEM的新型量子算法，引发全球网络安全架构调整恐慌",
-          "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the ML-KEM encryption standard set by the NIST. While the exploit requires quantum hardware and does not pose an immediate threat, it forces critical infrastructure providers and communication services, including Signal, Amazon, and the NSA, to re-evaluate their post-quantum migration strategies.",
+          "event_summary_zh": "Anthropic研发出可破解NIST发布的ML-KEM后量子加密算法的新型量子算法，引发全球数据安全架构重构担忧",
+          "event_summary_en": "Anthropic has developed a quantum algorithm capable of breaking the NIST-standardized ML-KEM encryption. While execution necessitates quantum computing, the discovery threatens the foundation of post-quantum cryptographic security for financial, governmental, and cloud communications, forcing institutions to re-evaluate current cryptographic standards.",
           "core_facts_zh": [
-            "【核心事件】人工智能企业Anthropic在全球网络安全基础设施领域：研发出针对ML-KEM后量子加密标准的破解算法",
-            "【起因与机理】作为量子计算与AI交叉领域的重大研究成果，旨在验证量子计算对现有安全标准的冲击",
-            "【关键技术规格】Anthropic研发并发现针对ML-KEM加密标准的高效量子破解算法。",
-            "【各方立场与态度】迫使政府机构与云服务商重新审视后量子迁移进度及算法安全性评估。"
+            "【核心事件】Anthropic（人工智能公司）、美国国家标准与技术研究院（NIST）在全球网络安全与后量子密码防御体系：发现了一种针对ML-KEM加密标准（Kyber）的新型量子算法",
+            "【起因与机理】随着量子计算硬件演进与AI数学突破，现行抗量子加密算法安全性面临实质性挑战",
+            "【关键技术规格】Anthropic确认研发出针对ML-KEM/Kyber加密标准的新型量子破解算法。",
+            "【行业影响与走向】预计将迫使Signal、Amazon及政府机构加速后量子密码协议的更新与替代进程。"
           ],
           "core_facts_en": [
-            "[Core Event] Anthropic: Discovered a quantum algorithm to break the NIST ML-KEM standard",
-            "[Root Cause & Mechanism] Testing the resilience of post-quantum standards against quantum-AI hybrid attacks",
-            "[Key Fact Detail] Anthropic discovered a quantum-based exploit for the NIST-approved ML-KEM standard.",
-            "[Key Position & Outlook] Forces global entities to re-assess post-quantum transition timelines and cryptographic resilience."
+            "[Core Event] Anthropic, National Institute of Standards and Technology (NIST): Discovered a quantum algorithm that compromises the ML-KEM (Kyber) encryption standard",
+            "[Root Cause & Mechanism] Rapid advancements in AI-driven mathematical discovery and quantum computing capabilities",
+            "[Key Fact Detail] Anthropic confirms discovery of a quantum algorithm targeting ML-KEM/Kyber standard.",
+            "[Key Position & Outlook] Expected to force expedited migration of post-quantum protocols for major cloud/communication providers."
           ],
-          "industry_impact_zh": "此事件标志着AI辅助科学发现已正式切入顶级加密算法的安全核心，后量子密码学的防御边界正在被AI驱动的算法迭代能力重构。未来加密标准将不再是静态的防御协议，必须引入针对AI算力暴力破解与算法推理的动态鲁棒性设计，否则现有的国家级安全加密标准将面临全线崩溃风险。",
-          "industry_impact_en": "This development signals that AI-accelerated scientific discovery has penetrated the core of top-tier cryptographic security, necessitating a reconstruction of post-quantum defense boundaries. Future encryption standards must evolve from static protocols into dynamically robust architectures capable of withstanding AI-driven algorithmic inference and brute-force cycles."
+          "industry_impact_zh": "此项突破标志着AI在自动化密码分析与数学证明领域已具备超越人类专家的潜力，极大压缩了后量子加密（PQC）的部署窗口期。安全厂商与基础设施供应商需将零信任架构的优先级提升至战略高度，因为基于AI发现的非线性密码攻击逻辑，可能比量子计算机硬件更早引发安全危机。",
+          "industry_impact_en": "This breakthrough signals that AI-driven cryptanalysis is surpassing human capabilities, drastically shortening the adoption window for post-quantum cryptography. Infrastructure providers must prioritize zero-trust architectures, as AI-discovered cryptographic vulnerabilities may manifest as systemic risks well ahead of viable large-scale quantum hardware."
         },
         {
           "id": "de853b679ea56ed5",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 21:36:19 UTC",
+      "updated_at": "2026-11-30 21:51:05 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 21:36:19 UTC",
+      "updated_at": "2026-11-30 21:51:05 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
