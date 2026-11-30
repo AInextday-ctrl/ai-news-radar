@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 18:06:07 UTC",
+  "generated_at": "2026-11-30 18:21:25 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 18:06:07 UTC",
+      "updated_at": "2026-11-30 18:21:25 UTC",
       "headline_item": {
-        "id": "8ae89fa2da4d90c1",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "谷歌撤回利用用户搜索历史训练AI的争议政策",
-        "title_en": "Google backtracks on controversial AI training policy",
-        "source": "TechCrunch",
-        "author": "Sarah Perez",
-        "cover_image": "https://ainewsradar.xyz/images/tc_f10f658c98d6aef6.jpg",
-        "image_url": "https://ainewsradar.xyz/images/tc_f10f658c98d6aef6.jpg",
-        "published_at": "2026-11-30T17:50:03+00:00",
-        "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-        "event_summary_zh": "谷歌宣布将用户搜索历史与AI训练解绑，用户可在保留历史记录的同时自主选择是否拒绝个人数据被用于生成式AI训练",
-        "event_summary_en": "Google has decoupled user search history from its generative AI training processes, allowing users to maintain account history without mandatory data contribution to model training. This policy shift follows significant pressure from privacy advocacy groups and a formal legal investigation into whether the company utilized user media for model training without explicit consent.",
+        "id": "ad9ddf7bf4539a56",
+        "tag_zh": "🎁 算力福利",
+        "tag_en": "🎁 Promos & Credits",
+        "title_zh": "英伟达在以色列部署AI算力集群",
+        "title_en": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius, and SDS AI to deploy 200,000+ advanced chips by 2030 (Associated Press)",
+        "source": "Associated Press",
+        "author": "Associated Press",
+        "cover_image": "https://dims.apnews.com/dims4/default/dd4dcbc/2147483647/strip/true/crop/6000x3999+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fcb%2Fe47c1e001807a36e5ee18c5b5b2b%2Faff2016e0bcd489fa78d8a30fea3f9d8",
+        "image_url": "https://dims.apnews.com/dims4/default/dd4dcbc/2147483647/strip/true/crop/6000x3999+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fcb%2Fe47c1e001807a36e5ee18c5b5b2b%2Faff2016e0bcd489fa78d8a30fea3f9d8",
+        "published_at": "2026-11-30T18:15:00+00:00",
+        "url": "https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe",
+        "event_summary_zh": "英伟达承诺至2030年前，向以色列AI工厂部署超20万枚Blackwell及Rubin GPU，构建完整AI生命周期算力底座",
+        "event_summary_en": "Nvidia announced a massive AI infrastructure build-out in Israel, with deployment partners including Crusoe, Highrise AI, Nebius, and SDS AI. The initiative involves deploying over 200,000 Blackwell and Rubin GPUs in phases through 2030 to establish AI factories capable of orchestrating the full AI lifecycle for local sectors like cybersecurity and healthcare.",
         "core_facts_zh": [
-          "【核心事件】谷歌（Google）：解绑搜索历史与AI训练，提供独立的选择性退出（Opt-out）控制开关",
-          "【起因与机理】应对隐私组织舆论压力及针对搜索服务历史数据采集合规性的法律调查",
-          "【核心事实细节】谷歌取消强制利用搜索历史训练AI的绑定策略。",
-          "【涉及范围与推进】正面临隐私组织抗议及法律事务所关于违规使用多媒体数据训练模型的合规调查。"
+          "【核心事件】英伟达(Nvidia)；Crusoe、Highrise AI、Nebius、SDS AI在以色列：部署超20万枚Blackwell与Rubin GPU，构建AI工厂",
+          "【起因与机理】强化以色列本土算力底座，拓展全球数据中心布局",
+          "【关键数据与实测】计划投入超20万枚Blackwell及Rubin GPU。",
+          "【各方立场与态度】建设周期贯穿至2030年以支撑区域科技研发。"
         ],
         "core_facts_en": [
-          "[Core Event] Google: Decoupling search history from AI training and offering an independent opt-out mechanism",
-          "[Root Cause & Mechanism] Responding to privacy advocacy pressure and potential legal litigation regarding data usage",
-          "[Key Fact Detail] Google decouples search history from AI training policy.",
-          "[Scope & Next Steps] Ongoing legal investigations regarding unauthorized use of user media for model training."
+          "[Core Event] Nvidia; Crusoe, Highrise AI, Nebius, SDS AI (Israel): Deploying 200,000+ Blackwell and Rubin GPUs for AI factories",
+          "[Root Cause & Mechanism] Strengthening local compute capabilities and global infrastructure footprint",
+          "[Key Fact Detail] Nvidia partners with four firms to build AI factories in Israel.",
+          "[Key Position & Outlook] Timeline spans through 2030 to support regional R&D."
         ],
-        "industry_impact_zh": "此举标志着科技巨头在数据获取策略上面临从‘默认全量抓取’向‘合规许可制’的范式转移，以降低因《数据保护法》或反不正当竞争诉讼引发的法律风险。随着模型训练数据集对合规性和数据源透明度要求的提升，未来大型科技公司在用户数据使用权上的博弈将成为常态。",
-        "industry_impact_en": "This shift signifies a paradigm move from 'default data harvesting' to 'compliant opt-in models' to mitigate growing legal and antitrust risks. As model training demands higher transparency and source legitimacy, large-scale tech companies are entering a new phase of strategic friction regarding proprietary user data rights."
+        "industry_impact_zh": "此举标志着英伟达从单一芯片供货商向“算力工厂架构师”转型的深化，通过与特定区域伙伴深度捆绑，实质性锁定了以色列高精尖科技初创生态的算力标准。在地缘政治敏感期，英伟达此举不仅巩固了其在中东的核心研发纽带，更试图通过算力输出提升其在关键市场的影响力边界。",
+        "industry_impact_en": "Nvidia is transitioning from a hardware supplier to an orchestrator of AI infrastructure, strategically binding its high-end compute roadmap to the Israeli innovation ecosystem. This move cements their geopolitical footprint while establishing a standardized compute environment that creates significant switching costs for local AI development."
       },
       "headlines": [
+        {
+          "id": "ad9ddf7bf4539a56",
+          "tag_zh": "🎁 算力福利",
+          "tag_en": "🎁 Promos & Credits",
+          "title_zh": "英伟达在以色列部署AI算力集群",
+          "title_en": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius, and SDS AI to deploy 200,000+ advanced chips by 2030 (Associated Press)",
+          "source": "Associated Press",
+          "author": "Associated Press",
+          "cover_image": "https://dims.apnews.com/dims4/default/dd4dcbc/2147483647/strip/true/crop/6000x3999+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fcb%2Fe47c1e001807a36e5ee18c5b5b2b%2Faff2016e0bcd489fa78d8a30fea3f9d8",
+          "image_url": "https://dims.apnews.com/dims4/default/dd4dcbc/2147483647/strip/true/crop/6000x3999+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fcb%2Fe47c1e001807a36e5ee18c5b5b2b%2Faff2016e0bcd489fa78d8a30fea3f9d8",
+          "published_at": "2026-11-30T18:15:00+00:00",
+          "url": "https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe",
+          "event_summary_zh": "英伟达承诺至2030年前，向以色列AI工厂部署超20万枚Blackwell及Rubin GPU，构建完整AI生命周期算力底座",
+          "event_summary_en": "Nvidia announced a massive AI infrastructure build-out in Israel, with deployment partners including Crusoe, Highrise AI, Nebius, and SDS AI. The initiative involves deploying over 200,000 Blackwell and Rubin GPUs in phases through 2030 to establish AI factories capable of orchestrating the full AI lifecycle for local sectors like cybersecurity and healthcare.",
+          "core_facts_zh": [
+            "【核心事件】英伟达(Nvidia)；Crusoe、Highrise AI、Nebius、SDS AI在以色列：部署超20万枚Blackwell与Rubin GPU，构建AI工厂",
+            "【起因与机理】强化以色列本土算力底座，拓展全球数据中心布局",
+            "【关键数据与实测】计划投入超20万枚Blackwell及Rubin GPU。",
+            "【各方立场与态度】建设周期贯穿至2030年以支撑区域科技研发。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia; Crusoe, Highrise AI, Nebius, SDS AI (Israel): Deploying 200,000+ Blackwell and Rubin GPUs for AI factories",
+            "[Root Cause & Mechanism] Strengthening local compute capabilities and global infrastructure footprint",
+            "[Key Fact Detail] Nvidia partners with four firms to build AI factories in Israel.",
+            "[Key Position & Outlook] Timeline spans through 2030 to support regional R&D."
+          ],
+          "industry_impact_zh": "此举标志着英伟达从单一芯片供货商向“算力工厂架构师”转型的深化，通过与特定区域伙伴深度捆绑，实质性锁定了以色列高精尖科技初创生态的算力标准。在地缘政治敏感期，英伟达此举不仅巩固了其在中东的核心研发纽带，更试图通过算力输出提升其在关键市场的影响力边界。",
+          "industry_impact_en": "Nvidia is transitioning from a hardware supplier to an orchestrator of AI infrastructure, strategically binding its high-end compute roadmap to the Israeli innovation ecosystem. This move cements their geopolitical footprint while establishing a standardized compute environment that creates significant switching costs for local AI development."
+        },
+        {
+          "id": "badabf5a1363abb9",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "意大利间谍软件潜伏苹果商店",
+          "title_en": "Researchers: UltraMob, a government spyware tool developed by Italy's Robco remained on Apple's App Store for six months, disguised as a network utility app (Lorenzo Franceschi-Bicchierai/404 Media)",
+          "source": "404 Media",
+          "author": "404 Media",
+          "cover_image": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2026/11/VIENNA_POLICE_VIENNA_26331516295218.jpg",
+          "image_url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2026/11/VIENNA_POLICE_VIENNA_26331516295218.jpg",
+          "published_at": "2026-11-30T18:05:03+00:00",
+          "url": "https://www.404media.co/government-malware-was-just-sitting-on-the-apple-app-store-for-months/",
+          "event_summary_zh": "意大利Robco开发的政府间谍软件UltraMob伪装成网络工具，在苹果App Store违规上架六个月",
+          "event_summary_en": "Digital rights group Osservatorio Nessuno discovered that UltraMob, a government-grade spyware developed by Italy's Robco, remained on the Apple App Store for six months disguised as a network utility app. The spyware was capable of activating microphones, tracking locations, and accessing private messages; Apple removed the app following alerts from security researchers.",
+          "core_facts_zh": [
+            "【核心事件】Robco（意大利监控公司）；Osservatorio Nessuno（研究组织）在苹果应用商店：伪装成工具类App潜伏并具备间谍功能，被发现后下架",
+            "【起因与机理】利用App Store审查漏洞向政府客户提供监控工具",
+            "【核心事实细节】间谍软件伪装为网络工具绕过审查。",
+            "【各方立场与态度】暴露出App Store在专业攻击面前的审核防御缺口。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Robco (Italian spyware vendor); Osservatorio Nessuno (research group) (Apple App Store): Disguised spyware bypassed vetting to remain active for six months",
+            "[Root Cause & Mechanism] Exploitation of App Store review gaps to provide surveillance software to government clients",
+            "[Key Fact Detail] Spyware bypassed App Store vetting by mimicking utility apps.",
+            "[Key Position & Outlook] Highlights gaps in Apple’s defense against professional surveillance tools."
+          ],
+          "industry_impact_zh": "此事件揭示了封闭生态在应对定制化隐蔽式攻击时的结构性漏洞，即App Store的审核机制难以识别具备动态功能激活特性的复杂恶意载荷。此类“伪装式”渗透不仅削弱了iOS的安全口碑，更引发了监管机构对苹果在政府级间谍软件审查合规性方面的严厉拷问。",
+          "industry_impact_en": "This incident exposes structural vulnerabilities in walled gardens regarding custom, covert payloads that can activate features post-installation. The failure to detect such malware undermines the security-first narrative of iOS and invites further regulatory scrutiny into Apple’s vetting processes for government-grade spyware."
+        },
         {
           "id": "8ae89fa2da4d90c1",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "此举标志着科技巨头在数据获取策略上面临从‘默认全量抓取’向‘合规许可制’的范式转移，以降低因《数据保护法》或反不正当竞争诉讼引发的法律风险。随着模型训练数据集对合规性和数据源透明度要求的提升，未来大型科技公司在用户数据使用权上的博弈将成为常态。",
           "industry_impact_en": "This shift signifies a paradigm move from 'default data harvesting' to 'compliant opt-in models' to mitigate growing legal and antitrust risks. As model training demands higher transparency and source legitimacy, large-scale tech companies are entering a new phase of strategic friction regarding proprietary user data rights."
-        },
-        {
-          "id": "30d375979b81f69d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "欧盟警告格里尔，限制 ASML 出口的法案将损害经济",
-          "title_en": "EU Warns Greer That Bill to Curb ASML Exports Would Hurt Economy",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-11-30T17:35:02+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/eu-warns-greer-that-bill-to-curb-asml-exports-would-hurt-economy",
-          "event_summary_zh": "欧盟加大力度废除一项美国法律，该法律将阻止 ASML Holding NV 等公司向中国出口关键技术，并警告美国贸易代表杰米森·格里尔 (Jamieson Greer)，该措施将...",
-          "event_summary_en": "The European Union upped its campaign to kill a US law that would block key tech exports to China from firms like ASML Holding NV …",
-          "core_facts_zh": [
-            "【核心事件】欧盟委员会 (European Commission)：欧盟警告格里尔，限制 ASML 出口的法案将损害经济",
-            "【起因与机理】此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-            "【调查与监管诉求】欧盟委员会 (European Commission)在美国国会听证会与联邦监管审议现场。",
-            "【核心诉求与态度】欧盟警告格里尔，限制 ASML 出口的法案将损害经济。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: EU Warns Greer That Bill to Curb ASML Exports Would Hurt Economy",
-            "[Context & Motivation] The European Union upped its campaign to kill a US law that would block key tech exports to China from firms like ASML Holding NV ….",
-            "[Regulatory & Investigation Focus] EU Warns Greer That Bill to Curb ASML Exports Would Hurt Economy.",
-            "[Official Stance & Demand] EU Warns Greer That Bill to Curb ASML Exports Would Hurt Economy."
-          ],
-          "industry_impact_zh": "此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "b5c2956bc12df140",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国限制人型机器人进口引发市场缩水预测",
-          "title_en": "China Curbs Some Humanoid Robot Exports Over Security Concerns",
-          "source": "Bloomberg",
-          "author": "Jay Ganglani",
-          "cover_image": "https://ainewsradar.xyz/images/fortune_54be576311052052.jpg",
-          "image_url": "https://ainewsradar.xyz/images/fortune_54be576311052052.jpg",
-          "published_at": "2026-11-30T16:50:04+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-curbs-some-humanoid-robot-exports-over-security-concerns",
-          "event_summary_zh": "美国联邦通信委员会（FCC）将外国机器人列入审查清单，导致IDC预测美国人型机器人市场到2030年规模将缩减近60%",
-          "event_summary_en": "The U.S. FCC added foreign-produced advanced robotics to its Covered List on July 28, blocking new models from market entry while restricting firmware updates for existing ones through 2029. IDC projects this will lead to a $6 billion revenue loss for the U.S. humanoid sector by 2030, exacerbated by heavy supply chain reliance on non-U.S. components, hindering domestic scaling efforts.",
-          "core_facts_zh": [
-            "【核心事件】美国联邦通信委员会（FCC）、IDC分析师、Intel Corporation在美国通信及贸易监管环境：限制外国先进机器人进口，通过许可审批制度设置准入壁垒",
-            "【起因与机理】基于国家安全考量，试图切断对非美供应链关键组件的依赖",
-            "【关键数据与实测】IDC预测美国市场规模缩水58%，造成超60亿美元损失。",
-            "【行业影响与走向】供应链依赖风险导致初创企业面临组件断供与生产合规双重压力。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Federal Communications Commission (FCC), IDC analysts, Intel Corporation: Restricting imports of foreign advanced robotics and enforcing rigorous licensing",
-            "[Root Cause & Mechanism] National security concerns and supply chain de-risking",
-            "[Key Metrics] IDC forecasts a 58% market contraction, with $6B in losses by 2030.",
-            "[Industry Impact & Outlook] Supply chain dependency creates scaling bottlenecks for startups."
-          ],
-          "industry_impact_zh": "此举本质上是通过监管工具强行割裂人型机器人全球供应链，美国试图通过阻断软件升级与准入强制企业回流生产，但短期内将导致其产业链出现严重的组件“空窗期”。对于机器人产业而言，缺乏成本优势的电机与电池支撑，依赖高频迭代的人型机器人行业将面临技术研发的结构性降速。",
-          "industry_impact_en": "This regulatory action forcibly bifurcates the global humanoid robotics supply chain, aiming to trigger domestic re-shoring through restricted market access and software updates. However, it leaves a critical component vacuum, and without cost-effective alternatives for motors and batteries, the U.S. sector will face structural innovation deceleration."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 18:06:07 UTC",
+      "updated_at": "2026-11-30 18:21:25 UTC",
       "author": "@DarioAmodei",
       "author_handle": "@DarioAmodei",
       "author_role_zh": "AI 先锋观察者",
@@ -206,6 +206,34 @@
           "url": "https://x.com/swyx/status/2127227032551792874"
         },
         {
+          "id": "5c054d4a5f704b90",
+          "name": "@Architect_Fi",
+          "handle": "@Architect_Fi",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/Architect_Fi",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "人工智能代理现在可以购买自己的推理。没有帐户，没有卡，没有注册。它通过 x402 以 USDC 支付，并获取带有余额的 API 密钥，或者以付款作为其唯一凭证按每次调用进行支付。每个电话仍然与其他人一样经历相同的拍卖",
+          "event_context_en": "An AI agent can now buy its own inference.\n\nNo account, no card, no sign-up. It pays in USDC over x402 and gets an API k",
+          "quote_zh": "人工智能代理现在可以购买自己的推理。\n\n没有帐户，没有卡，没有注册。它通过 x402 以 USDC 支付，并获取带有余额的 API 密钥，或者以付款作为其唯一凭证按每次调用进行支付。\n\n每个电话仍然与其他人一样经历相同的拍卖。\n\nhttp://architect.co/inference/docs/x402?utm_source=x&utm_medium=social&utm_campaign=x402",
+          "quote_en": "An AI agent can now buy its own inference.\n\nNo account, no card, no sign-up. It pays in USDC over x402 and gets an API key with a balance, or pays per call with the payment as its only credential.\n\nEvery call still runs through the same auction as everyone else's.\n\nhttp://architect.co/inference/docs/x402?utm_source=x&utm_medium=social&utm_campaign=x402",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T18:01:11+00:00",
+          "url": "https://x.com/Architect_Fi/status/2127462965251117553"
+        },
+        {
           "id": "c291954c21ad30f5",
           "name": "OpenRouter",
           "handle": "@openrouter",
@@ -234,48 +262,20 @@
           "url": "https://x.com/openrouter/status/2127441848339988867"
         },
         {
-          "id": "c560ddb0d6177e6b",
-          "name": "Clément Delangue",
-          "handle": "@ClementDelangue",
-          "role_zh": "Hugging Face 联合创始人兼 CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/ClementDelangue",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "的 Terminal-Bench 2.1 分数，而不是 60！在相同的 1 小时预算下，其得分从 56.2% 跃升至 70.8% (pass@3)。\n\n在任务上，两个模型都解决：\n• Terminal-Bench 2.1：输出令牌减少38%，工具调用减少22%。\n• SWE-bench Pro 硬子集：输出令牌减少 40%，工具调用减少 33%。\n\n我们通过强化学习对其进行训练，奖励成功的解决方案，同时鼓励有效的工具使用和减少不必要的代币。通过针对实际工作环境训练模型，还有很多性能有待释放。\n\n一个有趣的发现：在时间和上下文预算更大的情况下，两个版本都能解决同样多的终端工作台任务。调整后的模型仍将求解中值时间从 12 分钟缩短至 8 分钟。当您有真正的截止日期并计算预算时，效率就很重要！\n\n该版本包括 UltraTerminals，这是我们包含 2,597 个 RL 环境的新数据集，可供其他人在此基础上进行构建。\n\n在 B300 GPU 上使用 TRL AsyncGRPO + OpenEnv 进行训练。非常感谢@yb2698 和所有贡献者！\n\n这就是我喜欢开放模型的原因：您可以使它们适应您的工具和工作流程，改进它们，并与每个人分享这些改进。 🤗\n\n型号：https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\n训练数据：https://huggingface.co/datasets/harness-hub/UltraTerminals\n方法论：https://huggingface.co/blog/harness-adapters-at-scale",
-          "event_context_en": "Today, we’re releasing a new model: Inkling-2-Mini-pi-adapted (+ gguf, training recipe, eval traces & data)! 🤗\n\nIt’s @th",
-          "quote_zh": "今天，我们发布了一个新模型：Inkling-2-Mini-pi-adapted（+ gguf、训练配方、评估轨迹和数据）！ 🤗\n\n这是 @thinkymachines 的 Inkling-2-Mini，适用于 Pi：在 25 分钟内获得相同的 Terminal-Bench 2.1 分数，而不是 60！在相同的 1 小时预算下，其得分从 56.2% 跃升至 70.8% (pass@3)。\n\n在任务上，两个模型都解决：\n• Terminal-Bench 2.1：输出令牌减少38%，工具调用减少22%。\n• SWE-bench Pro 硬子集：输出令牌减少 40%，工具调用减少 33%。\n\n我们通过强化学习对其进行训练，奖励成功的解决方案，同时鼓励有效的工具使用和减少不必要的代币。通过针对实际工作环境训练模型，还有很多性能有待释放。\n\n一个有趣的发现：在时间和上下文预算更大的情况下，两个版本都能解决同样多的终端工作台任务。调整后的模型仍将求解中值时间从 12 分钟缩短至 8 分钟。当您有真正的截止日期并计算预算时，效率就很重要！\n\n该版本包括 UltraTerminals，这是我们包含 2,597 个 RL 环境的新数据集，可供其他人在此基础上进行构建。\n\n在 B300 GPU 上使用 TRL AsyncGRPO + OpenEnv 进行训练。非常感谢@yb2698 和所有贡献者！\n\n这就是我喜欢开放模型的原因：您可以使它们适应您的工具和工作流程，改进它们，并与每个人分享这些改进。 🤗\n\n型号：https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\n训练数据：https://huggingface.co/datasets/harness-hub/UltraTerminals\n方法论：https://huggingface.co/blog/harness-adapters-at-scale",
-          "quote_en": "Today, we’re releasing a new model: Inkling-2-Mini-pi-adapted (+ gguf, training recipe, eval traces & data)! 🤗\n\nIt’s @thinkymachines’ Inkling-2-Mini adapted for Pi: the same Terminal-Bench 2.1 score in 25 minutes instead of 60! With the same 1-hour budget, its score jumps from 56.2% to 70.8% (pass@3).\n\nOn tasks both models solve:\n• Terminal-Bench 2.1: 38% fewer output tokens and 22% fewer tool calls.\n• SWE-bench Pro hard subset: 40% fewer output tokens and 33% fewer tool calls.\n\nWe trained it with reinforcement learning, rewarding successful solutions while encouraging efficient tool use and fewer unnecessary tokens. There’s so much performance left to unlock by training models for the environments they actually work in.\n\nAn interesting finding: with a much larger time and context budget, both versions solve about as many Terminal-Bench tasks. The adapted model still cuts median time to solve from 12 to 8 minutes. Efficiency matters when you have real deadlines and compute budgets!\n\nThe release includes UltraTerminals, our new dataset of 2,597 RL environments for others to build on.\n\nTrained with TRL AsyncGRPO + OpenEnv on B300 GPUs. Huge thanks to @yb2698 and everyone who contributed!\n\nThis is what I love about open models: you can adapt them to your tools and workflows, improve them, and share those improvements with everyone. 🤗\n\nModel: https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted\nTraining data: https://huggingface.co/datasets/harness-hub/UltraTerminals\nMethodology: https://huggingface.co/blog/harness-adapters-at-scale",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T16:24:27+00:00",
-          "url": "https://x.com/ClementDelangue/status/2127438618348146891"
-        },
-        {
-          "id": "82bc2c0fab1c9837",
-          "name": "@_philschmid",
-          "handle": "@_philschmid",
+          "id": "28444e2f21c1abd3",
+          "name": "@allen_ai",
+          "handle": "@allen_ai",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/_philschmid",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "什么是代理群，它们与子代理有何不同？代理在 1 个目标上并行运行，通过留言板进行协作，主要有 4 个核心部分 - 协调器或队列 - 独立的工作人员 - 共享留言板 - 独立验证器，更多内容见下文。 https",
-          "event_context_en": "What are agent swarms, and how do they differ from sub-agents? Agents running in parallel on 1 goal, collaborating via m",
-          "quote_zh": "什么是代理群，它们与子代理有何不同？代理在 1 个目标上并行运行，通过留言板进行协作，主要是 4 个核心部分\n\n- 协调器或队列\n- 孤立的工人\n- 共享留言板\n- 独立验证者\n\n更多内容见下文。 https://x.com/i/article/2127368691373223936",
-          "quote_en": "What are agent swarms, and how do they differ from sub-agents? Agents running in parallel on 1 goal, collaborating via message boards, mostly 4 core parts\n\n- Coordinator or queue\n- Isolated workers\n- Shared message board\n- Independent verifier\n\nmore below. https://x.com/i/article/2127368691373223936",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/allen_ai",
+          "topic_zh": "Scaling 路线与算力",
+          "topic_en": "Scaling Laws & Compute",
+          "event_context_zh": "今天，我们发布了 Olmicro：五个完全开放的小语言模型 (275M–2.7B)，带有跨训练的检查点，旨在使现代语言模型的研究在适度的计算预算下更容易进行。\n\nhttps://github.com/allenai/olmicro",
+          "event_context_en": "Today we’re releasing Olmicro: five fully open small language models (275M–2.7B) with checkpoints from across training, ",
+          "quote_zh": "今天，我们发布了 Olmicro：五个完全开放的小语言模型 (275M–2.7B)，带有跨训练的检查点，旨在使现代语言模型的研究在适度的计算预算下更容易进行。\n\nhttps://github.com/allenai/olmicro",
+          "quote_en": "Today we’re releasing Olmicro: five fully open small language models (275M–2.7B) with checkpoints from across training, designed to make research into modern language models more accessible at modest compute budgets. 🧵\n\nhttps://github.com/allenai/olmicro",
+          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-30T16:17:58+00:00",
-          "url": "https://x.com/_philschmid/status/2127436989637251123"
+          "published_at": "2026-11-30T16:31:02+00:00",
+          "url": "https://x.com/allen_ai/status/2127440274473292054"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 18:06:07 UTC",
+      "updated_at": "2026-11-30 18:21:25 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
