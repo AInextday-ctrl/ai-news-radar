@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 20:05:59 UTC",
+  "generated_at": "2026-11-30 20:20:46 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 20:05:59 UTC",
+      "updated_at": "2026-11-30 20:20:46 UTC",
       "headline_item": {
-        "id": "c60cce96414e7c56",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "SpaceXSI 将 Cursor 并入 Grok Build，使其在 8 月份斥资 600 亿美元收购的品牌退役",
-        "title_en": "SpaceXSI absorbs Cursor into Grok Build, retiring the brand it bought for $60 billion in August",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_a1350828f1003d0b.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_a1350828f1003d0b.jpg",
-        "published_at": "2026-11-30T20:00:35+00:00",
-        "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/",
-        "event_summary_zh": "SpaceXSI 正在将 Cursor 与其现有的人工智能编码产品合并在一起，并命名为 Grok Build。在 8 月份完成对 Cursor 的收购后，该公司表示将把两个团队及其产品合并到 Grok 品牌下。 Cursor 成为 Grok Build 桌面应用程序。",
-        "event_summary_en": "SpaceXSI is combining Cursor and its existing AI coding products under a new name, Grok Build. After closing its acquisition of Cursor in August, the company says it's merging both teams and their products under the Grok brand. Cursor becomes the Grok Build desktop app. The existing Grok Build TUI becomes its terminal companion, running on Cursor's agent harness and third-party models.\n\nThe team says it rebuilt the Agents Window from scratch for the launch, and that it now loads faster and uses",
+        "id": "bbf924bc35c5e481",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "SpaceXSI整合Cursor推出Grok Build开发平台",
+        "title_en": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models (Grok)",
+        "source": "Grok",
+        "author": "Grok",
+        "cover_image": "https://media.x.ai/v1/website/grok-build_og-088e01ec.webp",
+        "image_url": "https://media.x.ai/v1/website/grok-build_og-088e01ec.webp",
+        "published_at": "2026-11-30T20:15:03+00:00",
+        "url": "https://grok.com/news/cursor-is-now-grok-build",
+        "event_summary_zh": "SpaceXSI完成对Cursor收购后，正式将产品线整合为Grok Build，并发布重构后的Agents Window及终端工具",
+        "event_summary_en": "Following the acquisition of Cursor, SpaceX's SpaceXSI division has unified its AI coding product line under the brand 'Grok Build.' The release features a rearchitected Agents Window that decouples from VS Code internals to support high-performance, parallel multi-agent orchestration.",
         "core_facts_zh": [
-          "【核心事件】Anysphere (Cursor 团队)：SpaceXSI 将 Cursor 并入 Grok Build，使其在 8 月份斥资 600 亿美元收购的品牌退役",
-          "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
-          "【关键数据与实测】SpaceXSI 将 Cursor 并入 Grok Build，使其在 8 月份斥资 600 亿美元收购的品牌退役。",
-          "【各方立场与态度】Anysphere (Cursor 团队)在全球产业与技术前沿一线。"
+          "【核心事件】SpaceXSI（SpaceX旗下部门）在企业内部开发生态与产品线整合：发布Grok Build，重构代理窗口并集成多模型开发能力",
+          "【起因与机理】通过整合产品与机器学习团队，加速AI驱动的软件工程规模化落地",
+          "【核心事实细节】品牌整合：SpaceXSI与Cursor合并为Grok Build。",
+          "【各方立场与态度】互操作性：支持MCP协议及Claude Code配置一键迁移。"
         ],
         "core_facts_en": [
-          "[Core Event] Matthias Bastian: SpaceXSI absorbs Cursor into Grok Build, retiring the brand it bought for $60 billion in August",
-          "[Context & Motivation] SpaceXSI is combining Cursor and its existing AI coding products under a new name, Grok Build.",
-          "[Market & Financial Detail] After closing its acquisition of Cursor in August, the company says it's merging both teams and their products under the Grok brand.",
-          "[Industry Analysis] The team says it rebuilt the Agents Window from scratch for the launch, and that it now loads faster and uses."
+          "[Core Event] SpaceXSI (SpaceX division): Launched Grok Build, rearchitected agent interface, and integrated multi-model capabilities",
+          "[Root Cause & Mechanism] To unify engineering and ML resources for scalable, agentic software development",
+          "[Key Technical Spec] Brand unification: SpaceXSI and Cursor merged into Grok Build.",
+          "[Key Position & Outlook] Interoperability: Supports MCP protocols and one-click migration for Claude Code configs."
         ],
-        "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
-        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        "industry_impact_zh": "此次重构标志着AI编程工具正在从简单的代码辅助进化为独立的多智能体协调架构，直接绕过通用IDE的性能瓶颈。SpaceX将自身工程实践内化为产品标准，预示着未来企业级开发工具将深度绑定Agent集群化能力，而非单纯依赖底层编辑器的生态兼容性。",
+        "industry_impact_en": "This rearchitecture signals a shift from mere code assistance to independent multi-agent orchestration, bypassing the performance bottlenecks of legacy IDEs. By internalizing SpaceX's engineering workflows into product standards, the move confirms that future enterprise dev-tools will prioritize agent-swarm capabilities over traditional editor ecosystem compatibility."
       },
       "headlines": [
+        {
+          "id": "bbf924bc35c5e481",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "SpaceXSI整合Cursor推出Grok Build开发平台",
+          "title_en": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models (Grok)",
+          "source": "Grok",
+          "author": "Grok",
+          "cover_image": "https://media.x.ai/v1/website/grok-build_og-088e01ec.webp",
+          "image_url": "https://media.x.ai/v1/website/grok-build_og-088e01ec.webp",
+          "published_at": "2026-11-30T20:15:03+00:00",
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "event_summary_zh": "SpaceXSI完成对Cursor收购后，正式将产品线整合为Grok Build，并发布重构后的Agents Window及终端工具",
+          "event_summary_en": "Following the acquisition of Cursor, SpaceX's SpaceXSI division has unified its AI coding product line under the brand 'Grok Build.' The release features a rearchitected Agents Window that decouples from VS Code internals to support high-performance, parallel multi-agent orchestration.",
+          "core_facts_zh": [
+            "【核心事件】SpaceXSI（SpaceX旗下部门）在企业内部开发生态与产品线整合：发布Grok Build，重构代理窗口并集成多模型开发能力",
+            "【起因与机理】通过整合产品与机器学习团队，加速AI驱动的软件工程规模化落地",
+            "【核心事实细节】品牌整合：SpaceXSI与Cursor合并为Grok Build。",
+            "【各方立场与态度】互操作性：支持MCP协议及Claude Code配置一键迁移。"
+          ],
+          "core_facts_en": [
+            "[Core Event] SpaceXSI (SpaceX division): Launched Grok Build, rearchitected agent interface, and integrated multi-model capabilities",
+            "[Root Cause & Mechanism] To unify engineering and ML resources for scalable, agentic software development",
+            "[Key Technical Spec] Brand unification: SpaceXSI and Cursor merged into Grok Build.",
+            "[Key Position & Outlook] Interoperability: Supports MCP protocols and one-click migration for Claude Code configs."
+          ],
+          "industry_impact_zh": "此次重构标志着AI编程工具正在从简单的代码辅助进化为独立的多智能体协调架构，直接绕过通用IDE的性能瓶颈。SpaceX将自身工程实践内化为产品标准，预示着未来企业级开发工具将深度绑定Agent集群化能力，而非单纯依赖底层编辑器的生态兼容性。",
+          "industry_impact_en": "This rearchitecture signals a shift from mere code assistance to independent multi-agent orchestration, bypassing the performance bottlenecks of legacy IDEs. By internalizing SpaceX's engineering workflows into product standards, the move confirms that future enterprise dev-tools will prioritize agent-swarm capabilities over traditional editor ecosystem compatibility."
+        },
+        {
+          "id": "1d9b7c2f85d6eda4",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "众议院共和党限制Nvidia闭门听证会权限",
+          "title_en": "Sources: House GOP excluded the Intelligence Committee from Tuesday's closed-door Jensen Huang briefing, limiting it to Foreign Affairs and China Select panels (Axios)",
+          "source": "Axios",
+          "author": "Axios",
+          "cover_image": "https://images.axios.com/SuSTKGMERc6jFP0QMGy5-7GxU_0=/0x365:4096x2669/1366x768/2026/11/30/1796062866182.jpeg",
+          "image_url": "https://images.axios.com/SuSTKGMERc6jFP0QMGy5-7GxU_0=/0x365:4096x2669/1366x768/2026/11/30/1796062866182.jpeg",
+          "published_at": "2026-11-30T20:10:02+00:00",
+          "url": "https://www.axios.com/2026/11/30/jensen-huang-briefing-intelligence-committee-gop",
+          "event_summary_zh": "美众议院共和党排除了情报委员会参与对Nvidia CEO黄仁勋的闭门听证，仅限外交与中国问题特别委员会参加",
+          "event_summary_en": "House GOP leadership restricted attendance at a closed-door briefing with Nvidia CEO Jensen Huang to the Foreign Affairs and China Select committees, excluding the Intelligence Committee. This move has triggered bipartisan friction, with Intelligence Committee members arguing it limits oversight on chip export control evasion.",
+          "core_facts_zh": [
+            "【核心事件】黄仁勋（Nvidia CEO）、众议院共和党领导层在美国国会闭门听证会：限制情报委员会出席权限，缩小听证会范围",
+            "【起因与机理】针对芯片出口管制及其规避行为的国会管辖权争夺",
+            "【调查与监管诉求】程序变动：情报委员会被排除出Nvidia简报会。",
+            "【涉及范围与推进】后续博弈：民主党预计在一月重获多数席位后重新审视权限。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Jensen Huang (Nvidia CEO), House GOP leadership (Closed-door Congressional hearing): Restricted Intelligence Committee access, limiting hearing scope",
+            "[Root Cause & Mechanism] Internal jurisdictional struggle over oversight of chip export control enforcement",
+            "[Key Fact Detail] Procedural change: Intelligence Committee excluded from Nvidia briefing.",
+            "[Official Stance & Demand] Legislative outlook: Democrats poised to reclaim majority control in January."
+          ],
+          "industry_impact_zh": "听证会权限的切割反映了美国国会内部对AI与芯片供应链安全监管的博弈。将情报委员会排除在外，可能掩盖了关于Nvidia产品在华受限后规避路径的技术情报披露，显示出部分立法者试图将“技术供应链审查”转化为单纯的“地缘政治议程”工具，而非全面的国家安全监管。",
+          "industry_impact_en": "The restriction of committee access reflects a deep jurisdictional rift over the regulation of AI and semiconductor supply chains. Excluding the Intelligence Committee may suppress technical intelligence on chip evasion paths, signaling that some lawmakers are instrumentalizing supply-chain oversight as a narrow geopolitical tool rather than a comprehensive security protocol."
+        },
         {
           "id": "c60cce96414e7c56",
           "tag_zh": "💼 商业落地",
@@ -63,69 +121,12 @@
           ],
           "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "8b6d0c936fbfff32",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI 反诉苹果涉嫌窃取商业机密",
-          "title_en": "OpenAI countersues Apple for allegedly stealing trade secrets",
-          "source": "The Verge AI",
-          "author": "Jess Weatherbed",
-          "cover_image": "https://ainewsradar.xyz/images/verge_0927d120ba82b717.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_0927d120ba82b717.jpg",
-          "published_at": "2026-11-30T19:14:07+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
-          "event_summary_zh": "几个月前，苹果起诉 OpenAI 涉嫌窃取商业机密，现在 OpenAI 做出了回应，声称苹果通过一名前 OpenAI 员工窃取了机密信息。在周五于加州提起的反诉讼中，ChatGPT 制造商还指责苹果阻碍竞争、破坏供应",
-          "event_summary_en": "Apple sued OpenAI for allegedly stealing trade secrets a few months ago, and now OpenAI has responded, claiming that Apple stole confidential information through a former OpenAI employee. In the countersuit filed in California on Friday, the ChatGPT maker also accused Apple of hindering competition, undermining supplier relationships with “threats and coercion,” and using unfair staffing policies to prevent employees from jumping ship.\n\nIn July Apple alleged that former engineers who joined Open",
-          "core_facts_zh": [
-            "【核心事件】美国证券交易委员会 (SEC)：OpenAI 反诉苹果涉嫌窃取商业机密",
-            "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
-            "【调查与监管诉求】美国证券交易委员会 (SEC)在全球产业与技术前沿一线。",
-            "【各方立场与态度】OpenAI 反诉苹果涉嫌窃取商业机密。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Jess Weatherbed: OpenAI countersues Apple for allegedly stealing trade secrets",
-            "[Root Cause & Mechanism] Apple sued OpenAI for allegedly stealing trade secrets a few months ago, and now OpenAI has responded, claiming that Apple stole confidential information through a former OpenAI employee.",
-            "[Regulatory & Investigation Focus] In the countersuit filed in California on Friday, the ChatGPT maker also accused Apple of hindering competition, undermining supplier relationships with “threats and coercion,” and using unfair staffing policies to prevent employees from jumping ship.",
-            "[Industry Analysis] In July Apple alleged that former engineers who joined Open."
-          ],
-          "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "ab8a494ff5e2c747",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic 使用 Claude 来发现加密中的潜在缺陷，以抵御未来的量子计算机",
-          "title_en": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
-          "published_at": "2026-11-30T19:10:31+00:00",
-          "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
-          "event_summary_zh": "2026 年 11 月 30 日更新：\n\n密码学研究员纳迪姆·科贝西 (Nadim Koheissi) 表示，Anthropic 计划在本周发布一项密码分析结果，该结果显然完全是在克劳德的提示下发现的。科比西在 X 上写道，他已收到一份副本。他称这一发现很重要，但表示这不会影响 RSA，这是一种古老的技术",
-          "event_summary_en": "Update, November 30, 2026:\n\nCryptography researcher Nadim Kobeissi says Anthropic plans to publish a cryptanalytic result this week, one that was apparently found entirely by prompting Claude.\n\nKobeissi writes on X that he has received a copy. He calls the finding important but says it doesn't affect RSA, one of the oldest encryption methods on the internet. In his view, it doesn't threaten major cryptocurrencies such as Bitcoin and Ethereum either.\n\nCogniton security researcher Jack Cable poste",
-          "core_facts_zh": [
-            "【核心事件】美国证券交易委员会 (SEC)：Anthropic 使用 Claude 来发现加密中的潜在缺陷，以抵御未来的量子计算机",
-            "【核心事实细节】2026 年 11 月 30 日更新：\n\n密码学研究员纳迪姆·科贝西 (Nadim Koheissi) 表示，Anthropic 计划在本周发布一项密码分析结果，该结果显然完全是在克劳德的提示下发现的。",
-            "【行业研判】他称这一发现很重要，但表示它不会影响 RSA，这是世界上最古老的加密方法之一。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Matthias Bastian: Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
-            "[Root Cause & Mechanism] Update, November 30, 2026:\n\nCryptography researcher Nadim Kobeissi says Anthropic plans to publish a cryptanalytic result this week, one that was apparently found entirely by prompting Claude.",
-            "[Key Technical Spec] Kobeissi writes on X that he has received a copy.",
-            "[Industry Analysis] Cogniton security researcher Jack Cable poste."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 20:05:59 UTC",
+      "updated_at": "2026-11-30 20:20:46 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -205,6 +206,34 @@
           "url": "https://x.com/DarioAmodei/status/2127395811915145423"
         },
         {
+          "id": "41809c566598251a",
+          "name": "OpenAI 官方",
+          "handle": "@OpenAI",
+          "role_zh": "OpenAI 官方发布与模型前沿",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/openai",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "人们必须保持对未来的控制。我们相信人工智能应该扩展人类的潜力，而不是削弱人类的能动性。这种信念既是继续构建更智能的人工智能的原因，也是对超级智能施加限制的原因。我们向他提出两条原则",
+          "event_context_en": "People must remain in control of the future.\n\nWe believe AI should expand human potential, not diminish human agency. Th",
+          "quote_zh": "人们必须保持对未来的控制。\n\n我们相信人工智能应该扩展人类的潜力，而不是削弱人类的能动性。这种信念既是继续构建更智能的人工智能的原因，也是对超级智能施加限制的原因。\n\n我们提出两个原则来帮助规划这条道路：\n\nhttps://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "quote_en": "People must remain in control of the future.\n\nWe believe AI should expand human potential, not diminish human agency. That belief is both the reason to keep building smarter AI and the reason to place limits on superintelligence.\n\nWe propose two principles to help chart that path:\n\nhttps://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T18:48:23+00:00",
+          "url": "https://x.com/OpenAI/status/2127474840118702200"
+        },
+        {
           "id": "ee7de409cef6aa1d",
           "name": "Mistral AI",
           "handle": "@MistralAI",
@@ -259,40 +288,12 @@
           },
           "published_at": "2026-11-30T02:23:41+00:00",
           "url": "https://x.com/swyx/status/2127227032551792874"
-        },
-        {
-          "id": "697b08a06912055a",
-          "name": "@tobi",
-          "handle": "@tobi",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/tobi",
-          "topic_zh": "@tobi 行业前沿观察",
-          "topic_en": "@tobi on AI",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：支持本地/端侧部署）：使用这个和 neon 为我的 DGX Station 制作了一个纯 Rust 推理服务器。 Deepseek 4.1-flash 现在为 425 TPS，比 Nvidia 优化的 vllm 设置提高了 90 TPS。，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "Used this and neon to make a pure rust inference server for my DGX Station. Deepseek 4.1-flash at 425 TPS now, 90 TPS up",
-          "quote_zh": "使用这个和 neon 为我的 DGX Station 制作了一个纯 Rust 推理服务器。 Deepseek 4.1-flash 现在为 425 TPS，比 Nvidia 优化的 vllm 设置提高了 90 TPS。",
-          "quote_en": "Used this and neon to make a pure rust inference server for my DGX Station. Deepseek 4.1-flash at 425 TPS now, 90 TPS up from Nvidia optimized vllm setup.",
-          "thesis_zh": "深入探讨@tobi 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @tobi on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T18:47:56+00:00",
-          "url": "https://x.com/tobi/status/2127474727698448777"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 20:05:59 UTC",
+      "updated_at": "2026-11-30 20:20:46 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -445,7 +446,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "29.9k",
+          "stars": "30k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
