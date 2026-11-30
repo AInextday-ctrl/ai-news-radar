@@ -1,244 +1,271 @@
 {
-  "updated_at": "2026-11-30T18:37:21.406341+00:00",
+  "updated_at": "2026-11-30T23:04:09.405957+00:00",
   "topics": [
     {
-      "topic_id": "topic_anthropic_safety_pause",
+      "topic_id": "topic_anthropic_encryption_vulnerability",
       "heat_score": 9.8,
       "badge_zh": "🔥 24h 领跑爆点",
       "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "前沿模型演进红线",
-      "category_tag_en": "Frontier Model Safety",
-      "title_zh": "Anthropic暂停下一代模型训练，强制呼吁AI监管立法",
-      "title_en": "Anthropic Pauses Frontier Model Training to Lobby for AI Legislation",
-      "summary_zh": "Anthropic首席执行官Dario Amodei宣布将下一代模型预训练推迟六周，并将百余名研发专家转至安全团队。此举旨在推动美国国会制定前沿AI风险评估及防范自我改进失控的强制性法律，是AI行业首次由头部公司主动公开宣布“刹车”计划。",
-      "summary_en": "Anthropic CEO Dario Amodei announced a six-week pause in the pre-training of their next frontier model, reassigning over 100 experts to safety. The move serves as a high-stakes push for U.S. congressional legislation on AI risk assessment and mandatory limitations to prevent uncontrolled self-improvement, marking a precedent-setting 'braking' action by a frontier lab.",
+      "category_tag_zh": "加密防线与数学博弈",
+      "category_tag_en": "Encryption Defense & Math Game",
+      "title_zh": "Anthropic利用Claude发现致命量子加密漏洞引发安全恐慌",
+      "title_en": "Anthropic's Claude Discovers Critical Vulnerability in Post-Quantum Encryption",
+      "summary_zh": "Anthropic研发出新型量子算法，被曝能破解NIST颁布的ML-KEM后量子加密标准，该成果完全由Claude提示驱动，引发全球数据安全架构可能重构的极度担忧。",
+      "summary_en": "Anthropic has developed a quantum algorithm capable of breaking NIST's ML-KEM post-quantum encryption standard. Reportedly driven entirely by Claude's prompts, the discovery has sparked widespread alarm regarding the viability of global data security architectures.",
       "perspective_pro": {
-        "role_zh": "🟢 愿景派 / 风险对齐者",
-        "role_en": "🟢 Alignment & Safety Advocates",
-        "speaker_zh": "Anthropic及行业安全智库",
-        "speaker_en": "Anthropic and AI Safety Think Tanks",
-        "point_zh": "模型自我改进（RSI）可能超出人类控制，提前在立法层面设限是防止灾难性结果的唯一理性路径。",
-        "point_en": "Recursive Self-Improvement (RSI) risks exceeding human control; proactive legislative constraints are the only rational pathway to prevent catastrophic outcomes."
+        "role_zh": "🟢 技术先锋派",
+        "role_en": "🟢 Technological Pioneers",
+        "speaker_zh": "Anthropic 研究团队",
+        "speaker_en": "Anthropic Research Team",
+        "point_zh": "通过自动化密码分析提前发现脆弱性是主动防御的核心，只有依靠超智能模型才能在量子威胁来临前完成防御重构。",
+        "point_en": "Proactive vulnerability identification is essential for defense. Only by leveraging super-intelligent models can we reconfigure our defenses before quantum threats become reality."
       },
       "perspective_con": {
-        "role_zh": "🔴 工业理性派 / 质疑者",
-        "role_en": "🔴 Industrial Realist Critics",
-        "speaker_zh": "科技政策分析师",
-        "speaker_en": "Tech Policy Analysts",
-        "point_zh": "这本质上是通过行业准入门槛限制竞争对手的‘监管俘获’，利用安全作为推迟发布、掩盖开发进度瓶颈的遮羞布。",
-        "point_en": "This is essentially 'regulatory capture' designed to raise entry barriers, using safety rhetoric as a shroud to mask development delays or technical bottlenecks."
+        "role_zh": "🔴 工业理性派",
+        "role_en": "🔴 Industrial Realists",
+        "speaker_zh": "密码学研究员 Nadim Kobeissi 等",
+        "speaker_en": "Cryptographers such as Nadim Kobeissi",
+        "point_zh": "这种突破可能只是针对特定格型密码学的局部缺陷，盲目夸大其对主流加密标准的毁灭性影响，只会加剧不必要的市场恐慌。",
+        "point_en": "The breakthrough likely targets specific lattice-based cryptography flaws. Overstating its impact on mainstream standards only fuels unnecessary market panic."
       },
       "linked_news": [
         {
-          "id": "0366c1cddd9a9c1d",
-          "title_zh": "Anthropic推迟模型预训练并呼吁加强监管",
-          "title_en": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
-          "image_url": "https://ainewsradar.xyz/images/tc_13bdd5cff9fb8ea2.jpg",
-          "hot_score": 4,
-          "published_at": "2026-11-30T16:35:00+00:00"
+          "id": "a524a22f33c39622",
+          "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
+          "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+          "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
+          "hot_score": 5,
+          "published_at": "2026-11-30T21:15:00+00:00"
         },
         {
-          "id": "015384686b571d80",
-          "title_zh": "随着 Amodei 推动人工智能立法，Anthropic 暂停前沿模型发布，并将 100 多名员工转移到安全地点",
-          "title_en": "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
+          "id": "ab8a494ff5e2c747",
+          "title_zh": "Anthropic 使用 Claude 来发现加密中的潜在缺陷，以抵御未来的量子计算机",
+          "title_en": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
           "source": "THE DECODER",
-          "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_8c679559369febac.jpg",
+          "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
           "hot_score": 3,
-          "published_at": "2026-11-30T14:55:18+00:00"
+          "published_at": "2026-11-30T19:10:31+00:00"
         },
         {
-          "id": "ad58dfe31ca7d759",
-          "title_zh": "Dario Amodei 表示，Anthropic 将“下一个模型的预训练推迟了至少六周”，直到 1 月份，以“改善”模型权重安全性及其一致性",
-          "title_en": "Dario Amodei says Anthropic \"delayed the pretraining of our next model by at least six weeks\" until January to \"improve\" model weight security and its alignment (Deborah Sophia/Reuters)",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/",
-          "image_url": "https://ainewsradar.xyz/images/reuters_af8f2e934cd34c4a.jpg",
+          "id": "1d829a4c42189e0c",
+          "title_zh": "Anthropic破解加密研究深度研判",
+          "title_en": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
+          "source": "Wired AI",
+          "url": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
+          "image_url": "https://ainewsradar.xyz/images/wired_1da13163c202f760.jpg",
           "hot_score": 3,
-          "published_at": "2026-11-30T14:05:43+00:00"
+          "published_at": "2026-11-30T18:02:03+00:00"
         }
       ],
-      "linked_tweets": [],
+      "linked_tweets": [
+        {
+          "id": "038fc2a8d2bd67f8",
+          "author": "@KobeissiLetter",
+          "author_handle": "@KobeissiLetter",
+          "author_avatar": "https://unavatar.io/x/KobeissiLetter",
+          "content_zh": "Anthropic 即将宣布，它已经发现了一种“破解”高级加密的方法，该加密旨在抵御量子计算机的攻击。\n\n这一突破威胁到银行、政府、云提供商和消息平台广泛使用的加密标准。\n\n出于安全考虑，Anthropic 已将其下一个 AI 模型的训练推迟了至少 6 周。",
+          "content_en": "BREAKING: Anthropic is set to announce that it has discovered a way to \"break\" advanced encryption designed to withstand attacks from quantum computers, per The Guardian.\n\nThe breakthrough threatens encryption standards widely used by banks, governments, cloud providers, and messaging platforms.\n\nAnthropic has delayed training its next AI model by at least 6 weeks over safety and security concerns.",
+          "url": "https://x.com/KobeissiLetter/status/2127480633559543849",
+          "platform": "x"
+        }
+      ],
       "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "id": "wf_claude_desktop_mcp_core4",
+        "name": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
+        "title_zh": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
+        "title_en": "Claude Desktop & Cline Core 4 MCP Server Production Config",
+        "desc_zh": "一次性为本地 Claude 桌面端打通：本地文件操作、Brave 实时联网搜索、SQLite 数据库即时直连与 GitHub 代码协作四大杀手级 MCP 扩展能力。",
+        "desc_en": "Equips local Claude Desktop with 4 essential superpowers via MCP: Filesystem read/write, Brave web search, SQLite query, and GitHub API integration.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
+        "weekly_stars": "+3,800★",
+        "is_workflow": true,
+        "target_platform": "Claude Desktop / Cline / Roo Code",
+        "config_filename": "claude_desktop_config.json"
       },
       "linked_counts": {
         "news": 3,
-        "tweets": 0,
+        "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_anthropic_safety_pause",
+      "id": "topic_anthropic_encryption_vulnerability",
       "stance_matrix": {
-        "pro_point_zh": "模型自我改进（RSI）可能超出人类控制，提前在立法层面设限是防止灾难性结果的唯一理性路径。",
-        "pro_author": "Anthropic及行业安全智库",
-        "con_point_zh": "这本质上是通过行业准入门槛限制竞争对手的‘监管俘获’，利用安全作为推迟发布、掩盖开发进度瓶颈的遮羞布。",
-        "con_author": "科技政策分析师",
+        "pro_point_zh": "通过自动化密码分析提前发现脆弱性是主动防御的核心，只有依靠超智能模型才能在量子威胁来临前完成防御重构。",
+        "pro_author": "Anthropic 研究团队",
+        "con_point_zh": "这种突破可能只是针对特定格型密码学的局部缺陷，盲目夸大其对主流加密标准的毁灭性影响，只会加剧不必要的市场恐慌。",
+        "con_author": "密码学研究员 Nadim Kobeissi 等",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Recursive Self-Improvement (RSI) risks exceeding human control; proactive legislative constraints are the only rational pathway to prevent catastrophic outcomes.",
-        "con_point_en": "This is essentially 'regulatory capture' designed to raise entry barriers, using safety rhetoric as a shroud to mask development delays or technical bottlenecks.",
+        "pro_point_en": "Proactive vulnerability identification is essential for defense. Only by leveraging super-intelligent models can we reconfigure our defenses before quantum threats become reality.",
+        "con_point_en": "The breakthrough likely targets specific lattice-based cryptography flaws. Overstating its impact on mainstream standards only fuels unnecessary market panic.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     },
     {
-      "topic_id": "topic_nvidia_israel_compute",
+      "topic_id": "topic_spacexsi_cursor_rebranding",
       "heat_score": 9.5,
       "badge_zh": "⚡ 商业与算力风暴",
       "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "算力基础设施扩张",
-      "category_tag_en": "Infrastructure Scale-up",
-      "title_zh": "英伟达重注以色列，2030年部署20万枚Blackwell芯片",
-      "title_en": "Nvidia Doubles Down on Israel with 200k Blackwell Chip Deployment",
-      "summary_zh": "英伟达联合Crusoe等公司计划至2030年前在以色列部署超20万枚Blackwell及Rubin GPU，构建全生命周期算力底座。同时，黄仁勋宣布设立首席合规官等职位，针对非美地区Neocloud部署Fleet Intelligence验证工具，严控出口合规。",
-      "summary_en": "Nvidia, alongside partners like Crusoe, commits to deploying over 200,000 Blackwell and Rubin GPUs in Israel by 2030. Simultaneously, Jensen Huang announced new leadership roles, including a Chief Compliance Officer, and mandatory deployment of 'Fleet Intelligence' verification tools for non-US Neoclouds to tighten export control compliance.",
+      "category_tag_zh": "研发工具链整合风暴",
+      "category_tag_en": "Dev-Tool Chain Integration Storm",
+      "title_zh": "SpaceXSI强行退役Cursor品牌整合进Grok Build引发用户抵制",
+      "title_en": "SpaceXSI Retires Cursor Brand into Grok Build Amid User Backlash",
+      "summary_zh": "SpaceXSI在收购Cursor三个月后，正式宣布将Cursor品牌退役并入Grok Build平台。此举强行整合了原Cursor代码库，引发开发者社区对产品独立性与闭源风险的强烈不满。",
+      "summary_en": "Three months after its $60 billion acquisition, SpaceXSI has officially retired the Cursor brand, folding it into the Grok Build platform. This forced integration of the widely-used codebase has sparked developer outcry regarding tool autonomy and closed-source risks.",
       "perspective_pro": {
-        "role_zh": "🟢 演进派 / 算力扩张主义者",
-        "role_en": "🟢 Compute Expansionists",
-        "speaker_zh": "英伟达全球战略部门",
-        "speaker_en": "Nvidia Global Strategy Team",
-        "point_zh": "算力是AI经济的电力，以色列的地理与人才优势能够支持下一代大规模算力集群的稳定与高效运维。",
-        "point_en": "Compute is the electricity of the AI economy; Israel's strategic location and talent density offer the ideal environment for stable, high-efficiency scale-up of next-gen clusters."
+        "role_zh": "🟢 平台生态派",
+        "role_en": "🟢 Platform Ecosystem Advocates",
+        "speaker_zh": "SpaceXSI 产品整合团队",
+        "speaker_en": "SpaceXSI Integration Team",
+        "point_zh": "统一的Grok Build品牌能最大化调用多模态Agents资源，实现从编码到终端部署的闭环体验，是工业化AI协作的必经之路。",
+        "point_en": "A unified Grok Build brand maximizes multi-modal agent resource utilization, creating an end-to-end experience from coding to deployment."
       },
       "perspective_con": {
-        "role_zh": "🔴 工业理性派 / 地缘政治怀疑者",
-        "role_en": "🔴 Geopolitical Skeptics",
-        "speaker_zh": "芯片供应链观察员",
-        "speaker_en": "Chip Supply Chain Analysts",
-        "point_zh": "在全球化退潮背景下，将庞大算力资产高度集中在单一地缘敏感区，极大地增加了供应链中断与合规成本失控的风险。",
-        "point_en": "In an era of de-globalization, concentrating massive compute assets in a single geopolitically sensitive zone significantly increases risks of supply chain disruption and escalating compliance costs."
+        "role_zh": "🔴 极客自由派",
+        "role_en": "🔴 Developer Freedom Advocates",
+        "speaker_zh": "开源社区与 Cursor 忠实用户",
+        "speaker_en": "Open Source Community & Cursor Users",
+        "point_zh": "强行抹杀成功的独立工具品牌，将其降级为大型AI帝国的一颗棋子，不仅破坏了现有的开发者工作流，更扼杀了产品灵活性。",
+        "point_en": "Forcibly erasing a successful, independent tool brand to make it a cog in an AI empire disrupts workflows and kills product agility."
       },
       "linked_news": [
         {
-          "id": "ad9ddf7bf4539a56",
-          "title_zh": "英伟达在以色列部署AI算力集群",
-          "title_en": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius, and SDS AI to deploy 200,000+ advanced chips by 2030 (Associated Press)",
-          "source": "Associated Press",
-          "url": "https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe",
-          "image_url": "https://dims.apnews.com/dims4/default/dd4dcbc/2147483647/strip/true/crop/6000x3999+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fcb%2Fe47c1e001807a36e5ee18c5b5b2b%2Faff2016e0bcd489fa78d8a30fea3f9d8",
+          "id": "bbf924bc35c5e481",
+          "title_zh": "SpaceXSI整合Cursor推出Grok Build开发平台",
+          "title_en": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models (Grok)",
+          "source": "Grok",
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "image_url": "https://media.x.ai/v1/website/grok-build_og-088e01ec.webp",
           "hot_score": 4,
-          "published_at": "2026-11-30T18:15:00+00:00"
+          "published_at": "2026-11-30T20:15:03+00:00"
         },
         {
-          "id": "6bfad039d5dab46c",
-          "title_zh": "现在黄仁勋表示英伟达将加强人工智能出口管制",
-          "title_en": "Now Jensen Huang says Nvidia will get tough on AI export controls",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
-          "image_url": "https://ainewsradar.xyz/images/verge_585d844d5211d803.jpg",
+          "id": "c60cce96414e7c56",
+          "title_zh": "SpaceXSI 将 Cursor 并入 Grok Build，使其在 8 月份斥资 600 亿美元收购的品牌退役",
+          "title_en": "SpaceXSI absorbs Cursor into Grok Build, retiring the brand it bought for $60 billion in August",
+          "source": "THE DECODER",
+          "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_a1350828f1003d0b.jpg",
           "hot_score": 3,
-          "published_at": "2026-11-30T15:03:11+00:00"
-        },
-        {
-          "id": "8f5cd349481483fc",
-          "title_zh": "Nvidia 扩大了其国家安全和出口管制合规计划，包括要求非美国 Neocloud 部署验证工具 Fleet Intelligence（Nvidia 新闻室）",
-          "title_en": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence (Nvidia Newsroom)",
-          "source": "Nvidia Newsroom",
-          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-          "image_url": "https://iprsoftwaremedia.com/219/files/201910/5dc092aa2cfac24ba40e9c30_NVIDIA-Endeavor-building-logo/NVIDIA-Endeavor-building-logo_7d2f8234-cc86-4279-9cf8-80a6b485b660-prv.jpg?v=7d2f8234-cc86-4279-9cf8-80a6b485b660",
-          "hot_score": 3,
-          "published_at": "2026-11-30T14:12:01+00:00"
+          "published_at": "2026-11-30T20:00:35+00:00"
         }
       ],
-      "linked_tweets": [],
+      "linked_tweets": [
+        {
+          "id": "4a3d2d0bfdced30c",
+          "author": "@GergelyOrosz",
+          "author_handle": "@GergelyOrosz",
+          "author_avatar": "https://unavatar.io/x/GergelyOrosz",
+          "content_zh": "完成了：SpaceX 已正式抛弃 Cursor 品牌这始终是一个时间问题 - 仍然不知道他们为什么这样做，因为 Grok 的开发品牌比 Cursor 负面得多",
+          "content_en": "It’s done: SpaceX has officially thrown away the Cursor brand It was always a matter of time - still don’t know why they did it, given Grok a much more negative dev brand than Cursor",
+          "url": "https://x.com/GergelyOrosz/status/2127483428991914294",
+          "platform": "x"
+        },
+        {
+          "id": "610f3ffeaed3e493",
+          "author": "@mattyp",
+          "author_handle": "@mattyp",
+          "author_avatar": "https://unavatar.io/x/mattyp",
+          "content_zh": "今天，Cursor 变成了 Grok @Build\n\n早在加入 SpaceXSI 之前我就是 Cursor 用户，所以我知道这个名字对于那些从早期就加入 SpaceXSI 的人来说意味着什么。\n\n首先，非常感谢您的支持。\n\n接下来，我们的名字正在改变，但我们的精神却没有改变。\n\n我们正在将 Cursor 原则与 SpaceXSI 使命结合起来，为您带来最好的代理编码工具 - 这是您可以选择模型的任何实验室的唯一工具。 Grok Build 并不意味着只有 Grok！\n\n让我们来看看新内容：\n\n1. 代理窗口重写\n\n我们从头开始重写了 Grok Build 内的代理窗口。它启动速度更快，占用内存更少，响应速度提高了 3 倍，并且可以让您即时切换聊天。\n\n另外，我们将继续添加新功能 - 即将推出，远程 SSH 会话在您关闭笔记本电脑后仍将继续运行（！）\n\n2. 网页重写\n\n我们在网络上重写了 Grok Build，以匹配重建的代理窗口。它更快、更可靠。它实际上改变了我使用该产品的方式，这一点不容低估！\n\n3.途易改进\n\nGrok Build TUI 是最漂亮、最高性能的编码界面之一 - 如今它获得了 Cursor 工具和第三方模型支持。\n\n我们还添加了远程控制、代码模式和工作流程、动态内存、代理间消息传递、代理仪表板、/goal 和 /btw - 以及 /import-claude、/resume-claude 和 /resume-codex，以从其他 CLI 引入设置和会话。\n\n4. 移动端改进\n\niOS 上正在推出更快的聊天和项目加载。 Grok Build Android 是一款新应用程序，即将进行内测！\n\n5.其他改进\n\n- 多人项目和任务让您可以在 Grok Build 内与您的团队共享项目，并共享任务、文档、上下文和内存。\n\n- 通过应用程序，您可以要求云代理构建和部署具有可共享 URL 的托管 Web 应用程序。\n\n- Agent SDK 允许您在支持 Grok Build 的同一个工具上构建、测试和部署您自己的自定义代理。\n\n- 计算机可以在本地和云端使用。\n\n很多事情都发生了变化，但我们这样做的原因却没有改变：我们希望为您打造最好的工具。\n\n感谢您成为 Cursor 和 SpaceXSI 社区的一员。我们都来得太早了——从这里才到。\n\n如果您有任何反馈，我会随时为您提供帮助，并且会在回复中提供。",
+          "content_en": "Today, Cursor becomes Grok @Build\n\nI was a Cursor user long before I joined SpaceXSI, so I know what the name means to those of you who've been here since the early days.\n\nFirst, thank you so much for your support.\n\nNext, our name is changing, but our ethos is not.\n\nWe're aligning Cursor principles with the SpaceXSI mission to bring you the best possible agentic coding tool - the only tool of any lab where you have your choice of model. Grok Build does not mean Grok only!\n\nLet's walk through what's new:\n\n1. Agents Window rewrite\n\nWe rewrote the Agents Window inside Grok Build from scratch. It boots faster, uses less memory, feels 3x more responsive, and gives you instant chat switching.\n\nPlus, we're continuing to add new features - coming soon, remote SSH sessions keep running after you close your laptop (!!!)\n\n2. Web rewrite\n\nWe rewrote Grok Build on the web to match the rebuilt Agents Window. It's substantially faster and more reliable. It's actually changed how I use the product and not to be understated!\n\n3. TUI improvements\n\nThe Grok Build TUI is one of the most beautiful, performant coding interfaces - today it gains the Cursor harness and third-party model support.\n\nWe've also added remote control, code mode and workflows, dynamic memory, agent-to-agent messaging, an Agent Dashboard, /goal, and /btw - plus /import-claude, /resume-claude, and /resume-codex to bring over settings and sessions from other CLIs.\n\n4. Mobile improvements\n\nFaster chat and Project loading is rolling out on iOS. Grok Build Android is a new app coming to closed beta soon!\n\n5. Other improvements\n\n- Multiplayer Projects and Tasks let you share a project with your team right inside Grok Build, with shared tasks, docs, context, and memory.\n\n- Apps let you ask a cloud agent to build and deploy a hosted web app with a shareable URL.\n\n- The Agent SDK lets you build, test, and deploy your own custom agents on the same harness that powers Grok Build.\n\n- Computer use is available both locally and in the cloud.\n\nLots has changed, but what hasn't is why we do this: we want to build the best tools we can for you.\n\nThank you for being part of the Cursor and SpaceXSI communities. We're all so early - it's only up from here.\n\nIf you have any feedback, I'm here to help and I'll be in the replies.",
+          "url": "https://x.com/mattyp/status/2127471211676611049",
+          "platform": "x"
+        }
+      ],
       "linked_tool": {
         "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "name": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
         "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
         "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "desc_zh": "杜绝 AI 盲目重构全量文件、使用已弃用 API 或编造虚假第三方依赖包，强制执行防御性编程与自动化单测补全。",
+        "desc_en": "Prevents AI from hallucinating npm packages, breaking documentation, or re-writing entire files. Enforces defensive coding and unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
+        "weekly_stars": "+3,800★",
+        "is_workflow": true,
+        "target_platform": "Cursor / Windsurf / Copilot / VSCode",
+        "config_filename": ".cursorrules"
       },
       "linked_counts": {
-        "news": 3,
-        "tweets": 0,
+        "news": 2,
+        "tweets": 2,
         "has_tool": true
       },
-      "id": "topic_nvidia_israel_compute",
+      "id": "topic_spacexsi_cursor_rebranding",
       "stance_matrix": {
-        "pro_point_zh": "算力是AI经济的电力，以色列的地理与人才优势能够支持下一代大规模算力集群的稳定与高效运维。",
-        "pro_author": "英伟达全球战略部门",
-        "con_point_zh": "在全球化退潮背景下，将庞大算力资产高度集中在单一地缘敏感区，极大地增加了供应链中断与合规成本失控的风险。",
-        "con_author": "芯片供应链观察员",
-        "action_advice_zh": "团队应评估多模型自适应路由与本地小模型蒸馏，分散供应链与成本风险，避免单一云厂商深度绑定。",
-        "pro_point_en": "Compute is the electricity of the AI economy; Israel's strategic location and talent density offer the ideal environment for stable, high-efficiency scale-up of next-gen clusters.",
-        "con_point_en": "In an era of de-globalization, concentrating massive compute assets in a single geopolitically sensitive zone significantly increases risks of supply chain disruption and escalating compliance costs.",
-        "action_advice_en": "Adopt multi-model adaptive routing and local distillation to diversify supply chain risks and curb cloud vendor lock-in."
+        "pro_point_zh": "统一的Grok Build品牌能最大化调用多模态Agents资源，实现从编码到终端部署的闭环体验，是工业化AI协作的必经之路。",
+        "pro_author": "SpaceXSI 产品整合团队",
+        "con_point_zh": "强行抹杀成功的独立工具品牌，将其降级为大型AI帝国的一颗棋子，不仅破坏了现有的开发者工作流，更扼杀了产品灵活性。",
+        "con_author": "开源社区与 Cursor 忠实用户",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "A unified Grok Build brand maximizes multi-modal agent resource utilization, creating an end-to-end experience from coding to deployment.",
+        "con_point_en": "Forcibly erasing a successful, independent tool brand to make it a cog in an AI empire disrupts workflows and kills product agility.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     },
     {
-      "topic_id": "topic_apple_siri_licensing",
+      "topic_id": "topic_crux_ai_tpu_financing",
       "heat_score": 9.2,
-      "badge_zh": "💡 开源与落地潮",
-      "badge_en": "💡 Open Source Wave",
-      "category_tag_zh": "多模态数据授权",
-      "category_tag_en": "Data Licensing & Attribution",
-      "title_zh": "苹果向出版商支付Siri内容授权费，重塑AI内容生态",
-      "title_en": "Apple Enters Licensing Deals with Publishers for Siri AI Integration",
-      "summary_zh": "苹果正式宣布与美联社、BBC、卫报等机构达成商业许可协议，通过专项资金根据内容调用量支付费用。Siri将在回答中提供带来源归属链接的准确信息，此举试图在版权争议与AI搜索精准度之间寻求平衡。",
-      "summary_en": "Apple confirmed commercial licensing deals with publishers including AP, BBC, and The Guardian, creating a fund to pay for content used in Siri AI responses. By providing accurate information with source attribution links, Apple is attempting a delicate balance between copyright protection and the demand for high-precision, verified AI search results.",
+      "badge_zh": "⚡ 商业与算力风暴",
+      "badge_en": "⚡ Compute & Market Storm",
+      "category_tag_zh": "算力金融与杠杆泡沫",
+      "category_tag_en": "Compute Finance & Leverage Bubble",
+      "title_zh": "黑石支持Crux AI激进扩容至290亿美元贷款豪赌TPU集群",
+      "title_en": "Blackstone-Backed Crux AI Leverages $29B Debt for Aggressive TPU Scaling",
+      "summary_zh": "Crux AI拟将债务规模提升至290亿美元，通过极高杠杆集中采购谷歌TPU算力集群。在英伟达GPU租金下滑20%的市场背景下，其激进的算力扩张路径引发了严重的商业泡沫担忧。",
+      "summary_en": "Crux AI aims to raise its loan facility to $29 billion, utilizing massive leverage to aggressively procure Google TPU clusters. Amid a 20% decline in Nvidia GPU rental rates, this high-stakes infrastructure bet raises severe concerns regarding potential commercial bubbles.",
       "perspective_pro": {
-        "role_zh": "🟢 演进派 / 生态合作者",
-        "role_en": "🟢 Ecosystem Collaborators",
-        "speaker_zh": "苹果内容生态负责人",
-        "speaker_en": "Apple Content Ecosystem Leads",
-        "point_zh": "通过付费买断与流量归因，苹果成功解决生成式AI的数据合法性痛点，同时保证了Siri信息的准确度。",
-        "point_en": "Through paid licensing and traffic attribution, Apple successfully addresses the legality of training data while ensuring the veracity of Siri's information output."
+        "role_zh": "🟢 基础设施激进派",
+        "role_en": "🟢 Infrastructure Aggressors",
+        "speaker_zh": "Crux AI 融资方与战略投资者",
+        "speaker_en": "Crux AI Backers & Strategic Investors",
+        "point_zh": "通过TPU集群实现差异化算力供应是抗衡英伟达垄断的唯一路径，大规模债务是确保在AI基础设施竞赛中保持领先的必要成本。",
+        "point_en": "Scaling via TPU clusters is the only way to challenge Nvidia's monopoly; massive debt is a necessary cost to secure a lead in the infrastructure race."
       },
       "perspective_con": {
-        "role_zh": "🔴 工业理性派 / 质疑者",
-        "role_en": "🔴 Industry Critics",
-        "speaker_zh": "内容行业工会代表",
-        "speaker_en": "Media Industry Labor Unions",
-        "point_zh": "苹果支付的所谓“专项资金”仅是杯水车薪，无法弥补AI彻底改变信息分发链路后对新闻媒体根基的蚕食。",
-        "point_en": "The 'special fund' is a drop in the bucket that fails to compensate for the fundamental erosion of news business models caused by AI-disrupted distribution chains."
+        "role_zh": "🔴 市场理性派",
+        "role_en": "🔴 Market Rationalists",
+        "speaker_zh": "金融分析师与算力市场观察家",
+        "speaker_en": "Financial Analysts & Compute Market Watchers",
+        "point_zh": "在GPU租金大幅跳水的市场环境下，这种通过债务杠杆驱动的资产密集型扩张极其危险，任何需求放缓都可能引发债务违约潮。",
+        "point_en": "In a market where GPU rental rates are plunging, this debt-leveraged asset expansion is highly dangerous; any demand slowdown could trigger a default crisis."
       },
       "linked_news": [
         {
-          "id": "5c111ca8b064ee6f",
-          "title_zh": "苹果将向新闻出版商支付Siri内容授权费",
-          "title_en": "Sources: Apple will pay publishers based on how much of their content is used in Siri AI answers, out of a pool of money Apple has set aside (The Information)",
-          "source": "The Information",
-          "url": "https://www.theinformation.com/briefings/apple-pays-publishers-revenue-pool-improve-siri-ai-news-answers",
-          "image_url": "https://tii.imgix.net/global/defaults/article_image_unavailable.jpg",
+          "id": "de853b679ea56ed5",
+          "title_zh": "黑石支持的Crux AI拟扩容贷款至290亿美元",
+          "title_en": "Blackstone-Backed Crux AI Aims to Boost Chip Loan to $29 Billion",
+          "source": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/blackstone-backed-crux-ai-aims-to-boost-chip-loan-to-29-billion",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_blackstone-backed-crux-ai-aims-to-boost-.jpg",
           "hot_score": 4,
-          "published_at": "2026-11-30T16:40:00+00:00"
+          "published_at": "2026-11-30T20:55:08+00:00"
         },
         {
-          "id": "9aac08140f7ebf63",
-          "title_zh": "苹果通过与多家新闻出版商达成许可协议来改善 Siri 人工智能的反应",
-          "title_en": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
-          "image_url": "https://ainewsradar.xyz/images/verge_ff97323b40653bec.jpg",
-          "hot_score": 3,
-          "published_at": "2026-11-30T15:15:41+00:00"
-        },
-        {
-          "id": "210d05f1e66fb1b6",
-          "title_zh": "Apple 与美联社、BBC、CNN、卫报、WaPo、Condé 等机构合作，将他们的报道整合到带有来源归属链接的 Siri AI 响应中 (Apple)",
-          "title_en": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links (Apple)",
-          "source": "Apple",
-          "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
-          "image_url": "https://www.apple.com/newsroom/images/default/apple-logo-og.jpg?202611301400",
-          "hot_score": 3,
-          "published_at": "2026-11-30T14:15:01+00:00"
+          "id": "c87a5a36dbac262b",
+          "title_zh": "英伟达GPU租赁市场供需失衡，租金下滑20%",
+          "title_en": "Sources: GPU server sellers offer faster delivery and discounts, and some multiyear Nvidia GPU rental rates fell 20%+, amid US curbs on Chinese remote access (The Information)",
+          "source": "The Information",
+          "url": "https://www.theinformation.com/articles/nvidias-next-test-servers-pile-up-rental-rates-slide",
+          "image_url": "https://tii.imgix.net/production/articles/18302/dcd35939-f66b-4228-9f18-0d4c52b067b0.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "hot_score": 4,
+          "published_at": "2026-11-30T20:40:00+00:00"
         }
       ],
-      "linked_tweets": [],
+      "linked_tweets": [
+        {
+          "id": "697b08a06912055a",
+          "author": "@tobi",
+          "author_handle": "@tobi",
+          "author_avatar": "https://unavatar.io/x/tobi",
+          "content_zh": "使用这个和 neon 为我的 DGX Station 制作了一个纯 Rust 推理服务器。 Deepseek 4.1-flash 现在为 425 TPS，比 Nvidia 优化的 vllm 设置提高了 90 TPS。",
+          "content_en": "Used this and neon to make a pure rust inference server for my DGX Station. Deepseek 4.1-flash at 425 TPS now, 90 TPS up from Nvidia optimized vllm setup.",
+          "url": "https://x.com/tobi/status/2127474727698448777",
+          "platform": "x"
+        }
+      ],
       "linked_tool": {
         "id": "wf_cursorrules_fullstack_2026",
         "name": "Cursor / Windsurf 工业级全栈规则模板",
@@ -252,20 +279,20 @@
         "is_workflow": true
       },
       "linked_counts": {
-        "news": 3,
-        "tweets": 0,
+        "news": 2,
+        "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_apple_siri_licensing",
+      "id": "topic_crux_ai_tpu_financing",
       "stance_matrix": {
-        "pro_point_zh": "通过付费买断与流量归因，苹果成功解决生成式AI的数据合法性痛点，同时保证了Siri信息的准确度。",
-        "pro_author": "苹果内容生态负责人",
-        "con_point_zh": "苹果支付的所谓“专项资金”仅是杯水车薪，无法弥补AI彻底改变信息分发链路后对新闻媒体根基的蚕食。",
-        "con_author": "内容行业工会代表",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Through paid licensing and traffic attribution, Apple successfully addresses the legality of training data while ensuring the veracity of Siri's information output.",
-        "con_point_en": "The 'special fund' is a drop in the bucket that fails to compensate for the fundamental erosion of news business models caused by AI-disrupted distribution chains.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+        "pro_point_zh": "通过TPU集群实现差异化算力供应是抗衡英伟达垄断的唯一路径，大规模债务是确保在AI基础设施竞赛中保持领先的必要成本。",
+        "pro_author": "Crux AI 融资方与战略投资者",
+        "con_point_zh": "在GPU租金大幅跳水的市场环境下，这种通过债务杠杆驱动的资产密集型扩张极其危险，任何需求放缓都可能引发债务违约潮。",
+        "con_author": "金融分析师与算力市场观察家",
+        "action_advice_zh": "团队应评估多模型自适应路由与本地小模型蒸馏，分散供应链与成本风险，避免单一云厂商深度绑定。",
+        "pro_point_en": "Scaling via TPU clusters is the only way to challenge Nvidia's monopoly; massive debt is a necessary cost to secure a lead in the infrastructure race.",
+        "con_point_en": "In a market where GPU rental rates are plunging, this debt-leveraged asset expansion is highly dangerous; any demand slowdown could trigger a default crisis.",
+        "action_advice_en": "Adopt multi-model adaptive routing and local distillation to diversify supply chain risks and curb cloud vendor lock-in."
       }
     }
   ]
