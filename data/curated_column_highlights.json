@@ -1,40 +1,97 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 10:34:42 UTC",
+  "generated_at": "2026-11-30 10:50:11 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 10:34:42 UTC",
+      "updated_at": "2026-11-30 10:50:11 UTC",
       "headline_item": {
-        "id": "837b2a10275fdcb2",
+        "id": "4ac09eb3da34bdfc",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "亚马逊AWS拟对外售卖自研Trainium AI芯片",
-        "title_en": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
-        "published_at": "2026-11-30T09:45:01+00:00",
-        "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
-        "event_summary_zh": "亚马逊AI主管Peter DeSantis证实，AWS正计划向第三方企业直接销售Trainium AI芯片以对抗Nvidia市场垄断",
-        "event_summary_en": "AWS AI Chief Peter DeSantis confirmed that Amazon is in discussions to sell its proprietary Trainium AI chips to third-party clients. This strategic move aims to challenge Nvidia's dominance by offering superior price-performance ratios to enterprises and AI firms building their own data centers.",
+        "title_zh": "亚马逊发布AWS Quick原生AI办公套件",
+        "title_en": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google (Todd Bishop/GeekWire)",
+        "source": "GeekWire",
+        "author": "GeekWire",
+        "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
+        "image_url": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
+        "published_at": "2026-11-30T10:45:01+00:00",
+        "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+        "event_summary_zh": "亚马逊AWS推出AI原生文档、表格与演示工具，旨在深度整合Agent协作以挑战微软与谷歌的办公软件垄断",
+        "event_summary_en": "AWS introduced the AWS Quick AI-native office suite, featuring document, spreadsheet, and presentation tools. Spearheaded by Swami Sivasubramanian, the platform enables real-time collaboration between AI agents and human users within the same file, challenging legacy plugin-based AI models and integrating directly with enterprise ecosystems like Slack and Salesforce.",
         "core_facts_zh": [
-          "【核心事件】Peter DeSantis (AWS AI主管), Andy Jassy (亚马逊CEO)在亚马逊云服务（AWS）业务体系：拟向第三方销售Trainium AI芯片，脱离仅在云内托管的模式",
-          "【起因与机理】寻求AI基础设施的多样化，通过性价比差异化撬动Nvidia主导的芯片市场",
-          "【商业与财务细节】AWS拓展商业模式，计划直接向第三方销售Trainium芯片。",
-          "【各方立场与态度】战略重心在于通过极致性价比打破对单一算力平台的依赖。"
+          "【核心事件】AWS代理AI副总裁 Swami Sivasubramanian在拉斯维加斯 re:Invent 大会前夕：发布AWS Quick AI原生文档、表格与演示应用，提供智能体实时协作功能",
+          "【起因与机理】解决传统文档导出与AI交互割裂问题，正面竞争微软Copilot与Google Workspace",
+          "【关键技术规格】AWS通过AI原生架构解决人机协作效率损耗。",
+          "【各方立场与态度】对标微软Copilot与谷歌Gemini，意图抢占企业级办公软件市场。"
         ],
         "core_facts_en": [
-          "[Core Event] Peter DeSantis (AWS AI Chief), Andy Jassy (CEO of Amazon) (AWS cloud infrastructure ecosystem): Plan to sell Trainium AI chips to third-party enterprises",
-          "[Root Cause & Mechanism] To diversify AI infrastructure and disrupt Nvidia's market dominance through price-performance",
-          "[Key Metrics] In April, Amazon said that the chip has produced more than $225 billion in revenue commitments.",
-          "[Key Position & Outlook] Strategy focuses on breaking dependence on single-platform dominance via cost efficiency."
+          "[Core Event] Swami Sivasubramanian, VP of Agentic AI at AWS: Launch of AWS Quick native productivity suite with agentic collaboration",
+          "[Root Cause & Mechanism] To eliminate friction in AI-human workflows and compete against Microsoft Copilot and Google Workspace",
+          "[Key Metrics] Quick itself launched last year at $20 per user per month for its Professional plan and $40 for Enterprise.",
+          "[Key Position & Outlook] Directly challenges Microsoft Copilot and Google Workspace."
         ],
-        "industry_impact_zh": "亚马逊意图复刻Graviton芯片在CPU市场的成功逻辑，通过自研硬件的垂直整合能力重塑AWS的成本结构。若Trainium成功实现第三方交付，将标志着云服务商从“算力出租者”向“硬件供应商”角色的实质转型，加剧对英伟达CUDA生态系统护城河的侵蚀。",
-        "industry_impact_en": "Amazon aims to replicate the success of its Graviton CPUs by vertically integrating hardware to optimize AWS cost structures. Transitioning to a hardware supplier model directly threatens Nvidia’s CUDA-driven moat and signifies a paradigm shift in cloud-based AI infrastructure delivery."
+        "industry_impact_zh": "AWS此举标志着从基础设施向应用层转型的深度布局，通过Agent协作模式试图绕过微软在Office 365上的生态护城河。对于企业级市场而言，AWS的竞争核心已从单一云存储转向了对工作流（Workflow）的主导权，这对依赖办公软件粘性的既有厂商构成长期实质威胁。",
+        "industry_impact_en": "AWS is signaling a pivot from infrastructure to application-layer dominance, attempting to bypass Microsoft's ecosystem moats via native agentic workflows. By integrating directly into business processes, AWS is targeting the control of enterprise workflows rather than just cloud storage, posing a long-term threat to the stickiness of legacy productivity suites."
       },
       "headlines": [
+        {
+          "id": "4ac09eb3da34bdfc",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "亚马逊发布AWS Quick原生AI办公套件",
+          "title_en": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google (Todd Bishop/GeekWire)",
+          "source": "GeekWire",
+          "author": "GeekWire",
+          "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
+          "image_url": "https://cdn.geekwire.com/wp-content/uploads/2026/11/aws-quick-sphere.jpg",
+          "published_at": "2026-11-30T10:45:01+00:00",
+          "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+          "event_summary_zh": "亚马逊AWS推出AI原生文档、表格与演示工具，旨在深度整合Agent协作以挑战微软与谷歌的办公软件垄断",
+          "event_summary_en": "AWS introduced the AWS Quick AI-native office suite, featuring document, spreadsheet, and presentation tools. Spearheaded by Swami Sivasubramanian, the platform enables real-time collaboration between AI agents and human users within the same file, challenging legacy plugin-based AI models and integrating directly with enterprise ecosystems like Slack and Salesforce.",
+          "core_facts_zh": [
+            "【核心事件】AWS代理AI副总裁 Swami Sivasubramanian在拉斯维加斯 re:Invent 大会前夕：发布AWS Quick AI原生文档、表格与演示应用，提供智能体实时协作功能",
+            "【起因与机理】解决传统文档导出与AI交互割裂问题，正面竞争微软Copilot与Google Workspace",
+            "【关键技术规格】AWS通过AI原生架构解决人机协作效率损耗。",
+            "【各方立场与态度】对标微软Copilot与谷歌Gemini，意图抢占企业级办公软件市场。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Swami Sivasubramanian, VP of Agentic AI at AWS: Launch of AWS Quick native productivity suite with agentic collaboration",
+            "[Root Cause & Mechanism] To eliminate friction in AI-human workflows and compete against Microsoft Copilot and Google Workspace",
+            "[Key Metrics] Quick itself launched last year at $20 per user per month for its Professional plan and $40 for Enterprise.",
+            "[Key Position & Outlook] Directly challenges Microsoft Copilot and Google Workspace."
+          ],
+          "industry_impact_zh": "AWS此举标志着从基础设施向应用层转型的深度布局，通过Agent协作模式试图绕过微软在Office 365上的生态护城河。对于企业级市场而言，AWS的竞争核心已从单一云存储转向了对工作流（Workflow）的主导权，这对依赖办公软件粘性的既有厂商构成长期实质威胁。",
+          "industry_impact_en": "AWS is signaling a pivot from infrastructure to application-layer dominance, attempting to bypass Microsoft's ecosystem moats via native agentic workflows. By integrating directly into business processes, AWS is targeting the control of enterprise workflows rather than just cloud storage, posing a long-term threat to the stickiness of legacy productivity suites."
+        },
+        {
+          "id": "1e7ea2faa84f2b20",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "人工智能向我们学习。我们如何向人工智能学习？",
+          "title_en": "AI learns from us. How can we learn from AI?",
+          "source": "MIT Tech Review",
+          "author": "Grace Huckins",
+          "cover_image": "https://ainewsradar.xyz/images/mittr_ab060ca556bec43e.jpg",
+          "image_url": "https://ainewsradar.xyz/images/mittr_ab060ca556bec43e.jpg",
+          "published_at": "2026-11-30T10:00:00+00:00",
+          "url": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
+          "event_summary_zh": "“数据让我们失望了吗？”这就是人工智能记者 Grace Huckins 在他们获奖的图书提案中想要回答的问题，该提案探讨了人工智能如何从根本上改变科学。由此产生的书《预测革命：人工智能与科学的未来》将于 12 月 3 日在美国出版。在这段摘录中，胡克",
+          "event_summary_en": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal , which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on December 3 in the US. In this excerpt, Huckins explores whether we will ever manage to gain new insights from neural networks—or if they will remain forever obscure to us. — Mary Beth Griggs, science editor, MIT Technology",
+          "core_facts_zh": [
+            "【核心事件】格蕾丝·哈金斯：人工智能向我们学习。我们如何向人工智能学习？",
+            "【核心事实细节】人工智能向我们学习。我们如何向人工智能学习？。",
+            "【行业研判】在这段摘录中，哈金斯探讨了我们是否会。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Grace Huckins: AI learns from us. How can we learn from AI?",
+            "[Root Cause & Mechanism] Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal , which explored how AI was fundamentally changing science.",
+            "[Key Fact Detail] AI learns from us. How can we learn from AI?.",
+            "[Industry Analysis] — Mary Beth Griggs, science editor, MIT Technology."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "837b2a10275fdcb2",
           "tag_zh": "📰 业界动态",
@@ -63,70 +120,12 @@
           ],
           "industry_impact_zh": "亚马逊意图复刻Graviton芯片在CPU市场的成功逻辑，通过自研硬件的垂直整合能力重塑AWS的成本结构。若Trainium成功实现第三方交付，将标志着云服务商从“算力出租者”向“硬件供应商”角色的实质转型，加剧对英伟达CUDA生态系统护城河的侵蚀。",
           "industry_impact_en": "Amazon aims to replicate the success of its Graviton CPUs by vertically integrating hardware to optimize AWS cost structures. Transitioning to a hardware supplier model directly threatens Nvidia’s CUDA-driven moat and signifies a paradigm shift in cloud-based AI infrastructure delivery."
-        },
-        {
-          "id": "14eac7441b3b919f",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Neuralink完成13亿美元融资并开启规模化临床",
-          "title_en": "A profile of Neuralink, which raised a reported $1.3B and implanted ~30 people, with 40K pending applications, as it aims to develop general-purpose implants (LIFE Magazine)",
-          "source": "LIFE Magazine",
-          "author": "LIFE Magazine",
-          "cover_image": "https://framerusercontent.com/images/iDHf3FiRLDM3OONHlCM3FVLxcbE.webp?width=2000&height=3000",
-          "image_url": "https://framerusercontent.com/images/iDHf3FiRLDM3OONHlCM3FVLxcbE.webp?width=2000&height=3000",
-          "published_at": "2026-11-30T09:20:31+00:00",
-          "url": "https://new.life.com/stories-details/neuralink-noland-arbaugh-cover-story",
-          "event_summary_zh": "Neuralink累计融资达13亿美元，已完成约30例植入手术，且持有4万份待处理申请，旨在推进通用脑机接口技术",
-          "event_summary_en": "Neuralink, founded by Elon Musk in 2016, has raised a cumulative $1.3 billion for its brain-computer interface (BCI) technology. With approximately 30 implants completed—including the first recipient Noland Arbaugh—and a backlog of 40,000 applications, the company is pivoting toward the development of general-purpose BCI platforms.",
-          "core_facts_zh": [
-            "【核心事件】埃隆·马斯克（创始人），Neuralink（脑机接口开发公司）在美国临床试验与研发总部：完成13亿美元融资，植入约30例患者，拥有4万份临床申请储备",
-            "【起因与机理】利用神经科学与AI加速人类意识与机器的深度整合",
-            "【关键数据与实测】核心主体Neuralink已获13亿美元融资并启动多例临床植入。",
-            "【各方立场与态度】目标是从医疗辅助向通用脑机接口平台转型，面临长期植入安全性与数据处理能力的挑战。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Elon Musk (Founder), Neuralink (BCI developer): Raised $1.3B, completed ~30 implants, and managing 40k applications",
-            "[Root Cause & Mechanism] To accelerate the integration of human consciousness with AI via BCI",
-            "[Key Metrics] Neuralink secured $1.3B in funding and has completed ~30 implant procedures.",
-            "[Key Position & Outlook] Strategic focus is shifting toward general-purpose interfaces, facing hurdles in long-term safety and data integration."
-          ],
-          "industry_impact_zh": "Neuralink已从单纯的技术验证阶段进入规模化数据采集与产品迭代周期，其商业护城河取决于如何将高带宽神经数据与大模型深度耦合。面对4万份庞大的临床申请，其产能扩张与术后长期神经稳态维护将是制约其成为通用交互终端的关键瓶颈。",
-          "industry_impact_en": "Neuralink is transitioning from experimental validation to data-driven product iteration, where its competitive moats will rely on coupling high-bandwidth neural data with AI models. Scalability and long-term neuro-stability are the primary technical and operational hurdles in transitioning from specialized medical interventions to general-purpose interfaces."
-        },
-        {
-          "id": "9040617c8f011938",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "日本网络攻击频发，人均受损率首超美国",
-          "title_en": "Japanese companies hit by surge in cyber attacks",
-          "source": "Financial Times",
-          "author": "David Keohane and Leo Lewis",
-          "cover_image": "https://ainewsradar.xyz/images/ft_2b78dadccbb487bc.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_2b78dadccbb487bc.jpg",
-          "published_at": "2026-11-30T08:47:52+00:00",
-          "url": "https://www.ft.com/content/5928d2f1-b351-420e-a871-ec6f178ed084",
-          "event_summary_zh": "受AI辅助攻击激增影响，日本企业安全防御缺口扩大，今年已超6亿条个人记录疑似泄露，人均攻击率跃居全球前列",
-          "event_summary_en": "Japan is facing a surge in AI-enhanced cyberattacks, affecting major firms like Mitsui Fudosan and Peach Aviation, with over 617 million personal records potentially compromised this year. Reports show that Japan's per capita hacking incident rate surpassed the US in October, with the volume of incidents increasing more than fourfold since June according to MM Research Institute.",
-          "core_facts_zh": [
-            "【核心事件】三井不动产、Peach航空、乐天证券等日本头部企业在日本数字基础设施与企业办公网络：遭遇AI辅助的网络攻击，累计逾6亿条个人信息泄露",
-            "【起因与机理】日本人口老龄化背景下企业网络安全实践滞后，且AI技术降低了攻击门槛",
-            "【关键数据与实测】今年已导致逾6亿条个人隐私数据泄露，影响覆盖银行、航空及零售业。",
-            "【各方立场与态度】政府定性为“网络空间紧急状态”，暴露出传统企业安全防御体系的结构性失效。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Major Japanese firms (Mitsui Fudosan, Peach Aviation, Rakuten Securities): AI-enhanced data breaches affecting over 600M+ personal records",
-            "[Root Cause & Mechanism] Lagging cybersecurity practices in an aging society and the proliferation of AI-driven attack tools",
-            "[Key Fact Detail] Japan's per capita cyberattack rate has surpassed the US.",
-            "[Official Stance & Demand] Government warning of a 'cyber space emergency' highlighting structural failures in legacy security."
-          ],
-          "industry_impact_zh": "此次安全危机的核心在于日本传统企业软件迭代滞后，导致其在AI自动化扫描与漏洞挖掘面前彻底丧失被动防御优势。此事件不仅是单纯的技术防范问题，更预示着东亚金融与零售业在数字化转型中需面临从合规成本向系统性安全重构的范式转移。",
-          "industry_impact_en": "The core of this crisis lies in the legacy software infrastructure of Japanese firms, which renders them helpless against AI-automated vulnerability scanning. This represents a paradigm shift where firms must move beyond basic compliance toward a complete systemic security overhaul to survive the evolving threat landscape."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 10:34:42 UTC",
+      "updated_at": "2026-11-30 10:50:11 UTC",
       "author": "ivnways",
       "author_handle": "@ivnways",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -206,6 +205,34 @@
           "url": "https://x.com/dreamina_ai/status/2127302510985744881"
         },
         {
+          "id": "9056ea4669597242",
+          "name": "@ktwu01",
+          "handle": "@ktwu01",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ktwu01",
+          "topic_zh": "AI 编程范式变革",
+          "topic_en": "AI Coding & Engineering",
+          "event_context_zh": "年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
+          "event_context_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% o",
+          "quote_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
+          "quote_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about 30% broken. The two count different defect types, so don't add or compare them.\n- Terminal-Bench 2.1: 40/83 passing tasks pass with workspace files deleted.\n- DeepSWE v1.0: 4/113 official solutions fail their own graders; v1.1 fixed 3.",
+          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T07:20:35+00:00",
+          "url": "https://x.com/ktwu01/status/2127301750180688161"
+        },
+        {
           "id": "viral_cda7a8381b1d29f4",
           "name": "SeharShinwari",
           "handle": "@SeharShinwari",
@@ -232,34 +259,6 @@
           },
           "published_at": "2026-11-30T06:50:11+00:00",
           "url": "https://x.com/SeharShinwari/status/2127294100928164176"
-        },
-        {
-          "id": "5b665f8918152dc4",
-          "name": "@ktwu01",
-          "handle": "@ktwu01",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/ktwu01",
-          "topic_zh": "@ktwu01 行业前沿观察",
-          "topic_en": "@ktwu01 on AI",
-          "event_context_zh": "h Pro 上得分为 45.9%。 OpenAI o3 在 ARC-AGI-1 上得分为 53%，在 ARC-AGI-2 上得分为 2.9%。\n\n较简单的测试的分数无法回答较难的测试的问题。",
-          "event_context_en": "Can a model's score on one AI test predict its score on a harder one? Often not.\n\nFrom my Cohere Labs talk: Claude Opus ",
-          "quote_zh": "模型在一项人工智能测试中的得分能否预测其在更难的测试中的得分？通常不会。\n\n来自我的 Cohere Labs 演讲：Claude Opus 4.5 在 SWE-bench Verified 上得分为 80.9%，但在较难的 SWE-bench Pro 上得分为 45.9%。 OpenAI o3 在 ARC-AGI-1 上得分为 53%，在 ARC-AGI-2 上得分为 2.9%。\n\n较简单的测试的分数无法回答较难的测试的问题。",
-          "quote_en": "Can a model's score on one AI test predict its score on a harder one? Often not.\n\nFrom my Cohere Labs talk: Claude Opus 4.5 scores 80.9% on SWE-bench Verified but 45.9% on the harder SWE-bench Pro. OpenAI o3 scores 53% on ARC-AGI-1 and 2.9% on ARC-AGI-2.\n\nA score on an easier test can't answer a question about a harder one.",
-          "thesis_zh": "深入探讨@ktwu01 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @ktwu01 on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T06:40:01+00:00",
-          "url": "https://x.com/ktwu01/status/2127291541001494632"
         },
         {
           "id": "cfc86301be3d3b7e",
@@ -293,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 10:34:42 UTC",
+      "updated_at": "2026-11-30 10:50:11 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +445,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "29.2k",
+          "stars": "29.3k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
