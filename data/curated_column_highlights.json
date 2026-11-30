@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 23:35:09 UTC",
+  "generated_at": "2026-11-30 23:50:39 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 23:35:10 UTC",
+      "updated_at": "2026-11-30 23:50:39 UTC",
       "headline_item": {
-        "id": "626c3fd7b476998d",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "Anthropic加密算法突破引发的安全恐慌",
-        "title_en": "A mystery cybersecurity paper is sowing panic in the AI world",
-        "source": "The Verge AI",
-        "author": "Hayden Field",
-        "cover_image": "https://ainewsradar.xyz/images/verge_b4efd43d1264070b.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_b4efd43d1264070b.jpg",
-        "published_at": "2026-11-30T23:06:28+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-        "event_summary_zh": "Anthropic工程师预告加密研究小组成立，引发学术界对现行RSA加密算法被AI破解的恐慌与猜测",
-        "event_summary_en": "Anthropic software engineer Steve Weis announced the formation of a 'Cryptography Incident Review Group' (CIRG) involving experts from Stanford, MIT, and IBM Research. Speculation is mounting that Anthropic has achieved a significant cryptanalysis breakthrough potentially affecting RSA-2048, though no official research paper has been released, leaving the security community concerned over existing encryption standards.",
+        "id": "313aaa0bfcde8a7f",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "Anthropic量子抗性加密算法研究进展",
+        "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
+        "source": "Scientific American",
+        "author": "Scientific American",
+        "cover_image": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
+        "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
+        "published_at": "2026-11-30T23:40:00+00:00",
+        "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
+        "event_summary_zh": "Anthropic研究团队发现一种能够更快求解模格（Module-Lattice）问题的算法，引发对后量子密码学数学假设的重新评估",
+        "event_summary_en": "Anthropic researchers have developed a new algorithm targeting the Module Learning with Errors (Module-LWE) problem, which serves as a mathematical foundation for post-quantum cryptography (PQC). While demonstrating theoretical speed improvements, the algorithm remains slower than brute force at practical key sizes, posing no immediate threat to current encryption standards.",
         "core_facts_zh": [
-          "【核心事件】Anthropic软件工程师Steve Weis、斯坦福大学、麻省理工学院（MIT）、IBM Research专家在社交媒体及学术界密码分析讨论环境：宣布成立加密事件审查小组，疑似掌握威胁现有加密协议（如RSA-2048）的技术突破",
-          "【起因与机理】应对AI驱动的密码分析能力提升及后量子密码学的前瞻性安全布局需求",
-          "【关键技术规格】核心动因：AI实验室在复杂密码分析领域取得理论突破引发行业关注。",
-          "【涉及范围与推进】行业后续：需密切关注Anthropic官方关于后量子加密技术的正式发布与技术白皮书。"
+          "【核心事件】Anthropic研究团队在量子加密与数学假设领域：发现了一种针对模格问题的新型快速求解算法",
+          "【起因与机理】评估当前被美国国家标准与技术研究院（NIST）采纳的量子抗性加密方案的稳健性",
+          "【关键数据与实测】Editor’s Note (1/26): This is a developing story and will be updated.。",
+          "【各方立场与态度】行业意义：该发现提示当前被多国采纳的后量子密码学数学假设需进一步压力测试。"
         ],
         "core_facts_en": [
-          "[Core Event] Steve Weis (Anthropic Software Engineer) and researchers from Stanford, MIT, and IBM Research: Formed a Cryptography Incident Review Group (CIRG) amid rumors of an AI-driven breakthrough in breaking encryption standards like RSA-2048",
-          "[Root Cause & Mechanism] The need for proactive security measures against advancing AI-powered cryptanalysis capabilities",
-          "[Regulatory & Investigation Focus] Motivation: AI-driven theoretical breakthroughs in cryptanalysis triggering industry alarm.",
-          "[Key Position & Outlook] Outlook: Awaiting official announcement and technical documentation from Anthropic."
+          "[Core Event] Anthropic Research Team: Discovered a faster algorithm to solve module-lattice problems",
+          "[Root Cause & Mechanism] To stress-test the mathematical assumptions underlying NIST-backed post-quantum encryption schemes",
+          "[Key Metrics] Editor’s Note (1/26): This is a developing story and will be updated.",
+          "[Key Position & Outlook] Industry implication: Highlights the need for deeper mathematical stress-testing of NIST-backed encryption standards."
         ],
-        "industry_impact_zh": "若AI实验室确认具备高效破解RSA算法的能力，意味着现有基于计算困难性假设的公钥加密体系将面临生存危机，安全防御重心将不可逆地转向后量子密码（PQC）标准。此事件反映出AI作为“双刃剑”已开始向底层数字信任架构发起冲击，商业侧需立即评估核心业务数据加密协议的脆弱性与升级成本。",
-        "industry_impact_en": "If AI laboratories prove capable of efficient RSA decryption, the fundamental assumption of computational difficulty in current public-key infrastructure is invalidated, necessitating an immediate shift toward post-quantum cryptography (PQC). This underscores that AI is now destabilizing the foundational architecture of digital trust, compelling enterprises to reassess the cryptographic resilience of their data infrastructure."
+        "industry_impact_zh": "此项研究揭示了AI在数学推演领域的“勘误”能力，通过AI寻找密码学原语的逻辑弱点将成为未来攻防博弈的新常态。尽管当前算法在工程实现上属“银河级”复杂度，但随着AI对高维数学空间解析效率的提升，后量子密码学的参数规模与安全性边界或将面临更严苛的审计要求。",
+        "industry_impact_en": "This development highlights the emerging capability of AI in mathematical derivation, marking a shift where AI is used to audit the logical vulnerabilities of cryptographic primitives. While currently inefficient at practical scales, the evolution of AI-driven high-dimensional analysis necessitates a more rigorous safety margin for future post-quantum cryptographic standards."
       },
       "headlines": [
+        {
+          "id": "313aaa0bfcde8a7f",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic量子抗性加密算法研究进展",
+          "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
+          "source": "Scientific American",
+          "author": "Scientific American",
+          "cover_image": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
+          "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
+          "published_at": "2026-11-30T23:40:00+00:00",
+          "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
+          "event_summary_zh": "Anthropic研究团队发现一种能够更快求解模格（Module-Lattice）问题的算法，引发对后量子密码学数学假设的重新评估",
+          "event_summary_en": "Anthropic researchers have developed a new algorithm targeting the Module Learning with Errors (Module-LWE) problem, which serves as a mathematical foundation for post-quantum cryptography (PQC). While demonstrating theoretical speed improvements, the algorithm remains slower than brute force at practical key sizes, posing no immediate threat to current encryption standards.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic研究团队在量子加密与数学假设领域：发现了一种针对模格问题的新型快速求解算法",
+            "【起因与机理】评估当前被美国国家标准与技术研究院（NIST）采纳的量子抗性加密方案的稳健性",
+            "【关键数据与实测】Editor’s Note (1/26): This is a developing story and will be updated.。",
+            "【各方立场与态度】行业意义：该发现提示当前被多国采纳的后量子密码学数学假设需进一步压力测试。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anthropic Research Team: Discovered a faster algorithm to solve module-lattice problems",
+            "[Root Cause & Mechanism] To stress-test the mathematical assumptions underlying NIST-backed post-quantum encryption schemes",
+            "[Key Metrics] Editor’s Note (1/26): This is a developing story and will be updated.",
+            "[Key Position & Outlook] Industry implication: Highlights the need for deeper mathematical stress-testing of NIST-backed encryption standards."
+          ],
+          "industry_impact_zh": "此项研究揭示了AI在数学推演领域的“勘误”能力，通过AI寻找密码学原语的逻辑弱点将成为未来攻防博弈的新常态。尽管当前算法在工程实现上属“银河级”复杂度，但随着AI对高维数学空间解析效率的提升，后量子密码学的参数规模与安全性边界或将面临更严苛的审计要求。",
+          "industry_impact_en": "This development highlights the emerging capability of AI in mathematical derivation, marking a shift where AI is used to audit the logical vulnerabilities of cryptographic primitives. While currently inefficient at practical scales, the evolution of AI-driven high-dimensional analysis necessitates a more rigorous safety margin for future post-quantum cryptographic standards."
+        },
+        {
+          "id": "849fdd3b916fde70",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
+          "title_en": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
+          "source": "Ars Technica",
+          "author": "Scharon Harding",
+          "cover_image": "https://ainewsradar.xyz/images/ars_032476b7bd0c86f2.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ars_032476b7bd0c86f2.jpg",
+          "published_at": "2026-11-30T23:29:26+00:00",
+          "url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
+          "event_summary_zh": "公司在从 VMware 虚拟化平台迁移时面临的一项主要挑战是放弃他们多年来依赖的技术和流程。这涉及学习新技术、培训员工以及确定完成可能依赖 vSphere 内置功能的任务的替代方法",
+          "event_summary_en": "Curtis Hanible, Senior IT Manager at Romanoff Renovations, confirmed that following a threefold increase in renewal quotes for VMware’s virtualization platform, the company migrated its hybrid cloud infrastructure (65 VMs) to Microsoft Hyper-V. With support from Summit, the company successfully transitioned within six weeks, achieving a 40% reduction in IT operational costs.",
+          "core_facts_zh": [
+            "【核心事件】Romanoff Renovations（信息技术高级经理 Curtis Hanible）与服务商 Summit在企业混合云IT基础设施管理：从VMware vSphere迁移至Microsoft Hyper-V",
+            "【起因与机理】应对Broadcom收购后VMware授权费用的大幅上涨",
+            "【关键数据与实测】成本动因：VMware续费报价溢价约300%，驱动中小企业寻求替代方案。",
+            "【各方立场与态度】量化收益：通过技术栈切换实现IT总拥有成本（TCO）降低40%。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Romanoff Renovations (Senior IT Manager Curtis Hanible) and infrastructure partner Summit: Migrated from VMware vSphere to Microsoft Hyper-V",
+            "[Root Cause & Mechanism] To counter the significant price hikes in VMware licensing following its acquisition",
+            "[Key Metrics] Cost driver: VMware renewal quotes surged ~300%, forcing enterprise alternatives.",
+            "[Industry Impact & Outlook] Financial impact: Achieved a 40% reduction in total IT operational costs."
+          ],
+          "industry_impact_zh": "Broadcom收购后VMware的激进定价策略正引发广泛的“去虚拟化”潮，企业不再将平台粘性视为不可逾越的护城河。此案例显示，中型企业通过管理外包服务商与Hyper-V等竞争性产品的组合方案，已具备高效剔除高溢价虚拟化技术栈的技术储备与决策路径。",
+          "industry_impact_en": "Broadcom’s aggressive pricing strategy for VMware is triggering a widespread 'de-virtualization' trend, as enterprises no longer view platform lock-in as an insurmountable barrier. This case proves that mid-sized firms, leveraging managed services and competitive alternatives like Hyper-V, have developed the technical resilience and strategic pathways to effectively exit over-priced virtualization stacks."
+        },
         {
           "id": "626c3fd7b476998d",
           "tag_zh": "🔬 前沿技术",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "若AI实验室确认具备高效破解RSA算法的能力，意味着现有基于计算困难性假设的公钥加密体系将面临生存危机，安全防御重心将不可逆地转向后量子密码（PQC）标准。此事件反映出AI作为“双刃剑”已开始向底层数字信任架构发起冲击，商业侧需立即评估核心业务数据加密协议的脆弱性与升级成本。",
           "industry_impact_en": "If AI laboratories prove capable of efficient RSA decryption, the fundamental assumption of computational difficulty in current public-key infrastructure is invalidated, necessitating an immediate shift toward post-quantum cryptography (PQC). This underscores that AI is now destabilizing the foundational architecture of digital trust, compelling enterprises to reassess the cryptographic resilience of their data infrastructure."
-        },
-        {
-          "id": "aae36dc497b5294d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "特朗普家族与英伟达的关联引发合规质疑",
-          "title_en": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
-          "source": "New York Times",
-          "author": "Eric Lipton",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_0e4baffa23b9db1d.jpg",
-          "image_url": "https://ainewsradar.xyz/images/nyt_0e4baffa23b9db1d.jpg",
-          "published_at": "2026-11-30T22:30:00+00:00",
-          "url": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html",
-          "event_summary_zh": "特朗普家族成员所持企业与英伟达存在多重利益捆绑，且涉及前任CEO黄仁勋违规被调查后的复职背景，引发政界对其商业利益与国家安全决策潜在冲突的审视",
-          "event_summary_en": "Nvidia CEO Jensen Huang was reinstated by the board following Trump’s personal intervention, despite ongoing federal investigations into Huang's ties to individuals accused of smuggling advanced AI chips to China. Concurrently, Trump family members maintain significant financial interests in firms like Hut 8, which holds substantial infrastructure and data center partnerships with Nvidia, triggering congressional concerns regarding ethical conflicts of interest in critical technology sectors.",
-          "core_facts_zh": [
-            "【核心事件】美国总统唐纳德·特朗普、其子埃里克·特朗普、小唐纳德·特朗普，以及英伟达CEO黄仁勋在美国国会、英伟达董事会：总统介入被调查CEO复职过程，且家族关联企业与英伟达存在大量业务协同与股权投资",
-            "【起因与机理】利用总统职权干预企业治理并从中获取潜在经济收益，同时引发国家安全审查隐忧",
-            "【调查与监管诉求】特朗普总统介入涉及国家安全调查的英伟达CEO复职流程。",
-            "【行业影响与走向】国会关注总统在任期间深度介入科技领域投资导致的伦理风险与潜在内幕监管缺失。"
-          ],
-          "core_facts_en": [
-            "[Core Event] U.S. President Donald Trump, Eric Trump, Donald Trump Jr., and Nvidia CEO Jensen Huang: Presidential intervention in CEO reinstatement and deep business ties/equity overlaps between family-linked firms and Nvidia",
-            "[Root Cause & Mechanism] Concerns over ethical conflicts of interest and national security implications of presidential influence on strategic tech corporations",
-            "[Key Metrics] The company also has invested an extraordinary $99 billion of its own capital in recent years into other A.",
-            "[Industry Impact & Outlook] Congressional scrutiny over ethical conflicts and regulatory risks arising from presidential involvement in AI and data center sectors."
-          ],
-          "industry_impact_zh": "此类政商资本交织将显著改变英伟达的外部监管环境，使企业治理架构沦为政治博弈的棋子，后续可能导致美国政府对华半导体出口管制政策在执行层面出现非技术性的利益分配偏差。这种家族信托与战略科技资产的深度捆绑，预示着未来英伟达的市场话语权将不仅取决于技术代际迭代，更取决于其在白宫权力架构中的存续合规能力。",
-          "industry_impact_en": "The convergence of presidential influence and corporate governance signals a shift toward a highly politicized regulatory environment for Nvidia, where technology strategy becomes subservient to political capital. This entanglement risks eroding the objective enforcement of semiconductor export controls and suggests that Nvidia’s long-term market dominance will increasingly hinge on navigating the intersection of executive power and corporate compliance."
-        },
-        {
-          "id": "ffe2fe1604a9b38d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "特朗普家族与英伟达商业关联引发合规质疑",
-          "title_en": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
-          "source": "New York Times",
-          "author": "Eric Lipton",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_0e4baffa23b9db1d.jpg",
-          "image_url": "https://ainewsradar.xyz/images/nyt_0e4baffa23b9db1d.jpg",
-          "published_at": "2026-11-30T22:30:00+00:00",
-          "url": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html?unlocked_article_code=1.UVE.LaGd.LDFWi55JxSS3&smid=nytcore-ios-share",
-          "event_summary_zh": "英伟达CEO黄仁勋复职背景下，其与特朗普家族关联企业Hut 8的紧密商业合作及其个人持股引发利益冲突及国家安全合规质疑",
-          "event_summary_en": "Nvidia CEO Jensen Huang has been reinstated with personal assurance from President Donald Trump following a scandal involving alleged Chinese intelligence ties. Meanwhile, the Trump family's investment in data center firm Hut 8, which is partnering with Nvidia on a major Texas infrastructure project, has raised significant congressional concerns regarding ethical boundaries between presidential policy and personal financial interests.",
-          "core_facts_zh": [
-            "【核心事件】唐纳德·特朗普（美国总统）、黄仁勋（英伟达CEO）、Asher Genoot（Hut 8 CEO）、埃里克·特朗普（特朗普之子）在美国国会审查及德克萨斯州数据中心项目：特朗普家族关联公司Hut 8与英伟达深化合作，且总统本人持有英伟达股份引发利益冲突质疑",
-            "【起因与机理】总统介入英伟达高管任免与国家安全调查，叠加家族在AI及算力基础设施领域的财务关联",
-            "【调查与监管诉求】特朗普总统直接干预英伟达CEO人事任免及安全调查。",
-            "【行业影响与走向】国会针对总统行政决策与家族AI产业投资之间的道德风险展开审查。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Donald Trump (US President), Jensen Huang (Nvidia CEO), Asher Genoot (Hut 8 CEO), Eric Trump (President's son): Deepening commercial ties between Nvidia and Trump-affiliated Hut 8 amid presidential stock holdings",
-            "[Root Cause & Mechanism] Presidential intervention in Nvidia's internal security investigation and subsequent financial conflicts of interest",
-            "[Key Metrics] The company also has invested an extraordinary $99 billion of its own capital in recent years into other A.",
-            "[Key Position & Outlook] Congressional scrutiny over potential ethical conflicts between executive policy and private AI investments."
-          ],
-          "industry_impact_zh": "此事件标志着AI算力基础设施已成为美国政治权力寻租与地缘合规的交叉点。英伟达通过高层人事“背书”换取行政放行，虽短期稳定了市值，但显著增加了公司在出口管制与反垄断监管下的政治风险暴露系数。",
-          "industry_impact_en": "This situation highlights AI compute infrastructure as a flashpoint for political rent-seeking and regulatory exposure. Nvidia's reliance on executive-level political backing to resolve security inquiries creates a precarious dependency that heightens long-term geopolitical and antitrust risks."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 23:35:10 UTC",
+      "updated_at": "2026-11-30 23:50:39 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 23:35:10 UTC",
+      "updated_at": "2026-11-30 23:50:39 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
