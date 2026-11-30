@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-11-30 09:48:03 UTC",
+  "generated_at": "2026-11-30 10:06:25 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-11-30 09:48:03 UTC",
+      "updated_at": "2026-11-30 10:06:25 UTC",
       "headline_item": {
-        "id": "14eac7441b3b919f",
+        "id": "837b2a10275fdcb2",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Neuralink完成13亿美元融资并开启规模化临床",
-        "title_en": "A profile of Neuralink, which raised a reported $1.3B and implanted ~30 people, with 40K pending applications, as it aims to develop general-purpose implants (LIFE Magazine)",
-        "source": "LIFE Magazine",
-        "author": "LIFE Magazine",
-        "cover_image": "https://framerusercontent.com/images/iDHf3FiRLDM3OONHlCM3FVLxcbE.webp?width=2000&height=3000",
-        "image_url": "https://framerusercontent.com/images/iDHf3FiRLDM3OONHlCM3FVLxcbE.webp?width=2000&height=3000",
-        "published_at": "2026-11-30T09:20:31+00:00",
-        "url": "https://new.life.com/stories-details/neuralink-noland-arbaugh-cover-story",
-        "event_summary_zh": "Neuralink累计融资达13亿美元，已完成约30例植入手术，且持有4万份待处理申请，旨在推进通用脑机接口技术",
-        "event_summary_en": "Neuralink, founded by Elon Musk in 2016, has raised a cumulative $1.3 billion for its brain-computer interface (BCI) technology. With approximately 30 implants completed—including the first recipient Noland Arbaugh—and a backlog of 40,000 applications, the company is pivoting toward the development of general-purpose BCI platforms.",
+        "title_zh": "亚马逊AWS拟对外售卖自研Trainium AI芯片",
+        "title_en": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
+        "published_at": "2026-11-30T09:45:01+00:00",
+        "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
+        "event_summary_zh": "亚马逊AI主管Peter DeSantis证实，AWS正计划向第三方企业直接销售Trainium AI芯片以对抗Nvidia市场垄断",
+        "event_summary_en": "AWS AI Chief Peter DeSantis confirmed that Amazon is in discussions to sell its proprietary Trainium AI chips to third-party clients. This strategic move aims to challenge Nvidia's dominance by offering superior price-performance ratios to enterprises and AI firms building their own data centers.",
         "core_facts_zh": [
-          "【核心事件】埃隆·马斯克（创始人），Neuralink（脑机接口开发公司）在美国临床试验与研发总部：完成13亿美元融资，植入约30例患者，拥有4万份临床申请储备",
-          "【起因与机理】利用神经科学与AI加速人类意识与机器的深度整合",
-          "【关键数据与实测】核心主体Neuralink已获13亿美元融资并启动多例临床植入。",
-          "【各方立场与态度】目标是从医疗辅助向通用脑机接口平台转型，面临长期植入安全性与数据处理能力的挑战。"
+          "【核心事件】Peter DeSantis (AWS AI主管), Andy Jassy (亚马逊CEO)在亚马逊云服务（AWS）业务体系：拟向第三方销售Trainium AI芯片，脱离仅在云内托管的模式",
+          "【起因与机理】寻求AI基础设施的多样化，通过性价比差异化撬动Nvidia主导的芯片市场",
+          "【商业与财务细节】AWS拓展商业模式，计划直接向第三方销售Trainium芯片。",
+          "【各方立场与态度】战略重心在于通过极致性价比打破对单一算力平台的依赖。"
         ],
         "core_facts_en": [
-          "[Core Event] Elon Musk (Founder), Neuralink (BCI developer): Raised $1.3B, completed ~30 implants, and managing 40k applications",
-          "[Root Cause & Mechanism] To accelerate the integration of human consciousness with AI via BCI",
-          "[Key Metrics] Neuralink secured $1.3B in funding and has completed ~30 implant procedures.",
-          "[Key Position & Outlook] Strategic focus is shifting toward general-purpose interfaces, facing hurdles in long-term safety and data integration."
+          "[Core Event] Peter DeSantis (AWS AI Chief), Andy Jassy (CEO of Amazon) (AWS cloud infrastructure ecosystem): Plan to sell Trainium AI chips to third-party enterprises",
+          "[Root Cause & Mechanism] To diversify AI infrastructure and disrupt Nvidia's market dominance through price-performance",
+          "[Key Metrics] In April, Amazon said that the chip has produced more than $225 billion in revenue commitments.",
+          "[Key Position & Outlook] Strategy focuses on breaking dependence on single-platform dominance via cost efficiency."
         ],
-        "industry_impact_zh": "Neuralink已从单纯的技术验证阶段进入规模化数据采集与产品迭代周期，其商业护城河取决于如何将高带宽神经数据与大模型深度耦合。面对4万份庞大的临床申请，其产能扩张与术后长期神经稳态维护将是制约其成为通用交互终端的关键瓶颈。",
-        "industry_impact_en": "Neuralink is transitioning from experimental validation to data-driven product iteration, where its competitive moats will rely on coupling high-bandwidth neural data with AI models. Scalability and long-term neuro-stability are the primary technical and operational hurdles in transitioning from specialized medical interventions to general-purpose interfaces."
+        "industry_impact_zh": "亚马逊意图复刻Graviton芯片在CPU市场的成功逻辑，通过自研硬件的垂直整合能力重塑AWS的成本结构。若Trainium成功实现第三方交付，将标志着云服务商从“算力出租者”向“硬件供应商”角色的实质转型，加剧对英伟达CUDA生态系统护城河的侵蚀。",
+        "industry_impact_en": "Amazon aims to replicate the success of its Graviton CPUs by vertically integrating hardware to optimize AWS cost structures. Transitioning to a hardware supplier model directly threatens Nvidia’s CUDA-driven moat and signifies a paradigm shift in cloud-based AI infrastructure delivery."
       },
       "headlines": [
+        {
+          "id": "837b2a10275fdcb2",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "亚马逊AWS拟对外售卖自研Trainium AI芯片",
+          "title_en": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_amazon-s-ai-chip-ambitions-set-it-on-a-c.jpg",
+          "published_at": "2026-11-30T09:45:01+00:00",
+          "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
+          "event_summary_zh": "亚马逊AI主管Peter DeSantis证实，AWS正计划向第三方企业直接销售Trainium AI芯片以对抗Nvidia市场垄断",
+          "event_summary_en": "AWS AI Chief Peter DeSantis confirmed that Amazon is in discussions to sell its proprietary Trainium AI chips to third-party clients. This strategic move aims to challenge Nvidia's dominance by offering superior price-performance ratios to enterprises and AI firms building their own data centers.",
+          "core_facts_zh": [
+            "【核心事件】Peter DeSantis (AWS AI主管), Andy Jassy (亚马逊CEO)在亚马逊云服务（AWS）业务体系：拟向第三方销售Trainium AI芯片，脱离仅在云内托管的模式",
+            "【起因与机理】寻求AI基础设施的多样化，通过性价比差异化撬动Nvidia主导的芯片市场",
+            "【商业与财务细节】AWS拓展商业模式，计划直接向第三方销售Trainium芯片。",
+            "【各方立场与态度】战略重心在于通过极致性价比打破对单一算力平台的依赖。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Peter DeSantis (AWS AI Chief), Andy Jassy (CEO of Amazon) (AWS cloud infrastructure ecosystem): Plan to sell Trainium AI chips to third-party enterprises",
+            "[Root Cause & Mechanism] To diversify AI infrastructure and disrupt Nvidia's market dominance through price-performance",
+            "[Key Metrics] In April, Amazon said that the chip has produced more than $225 billion in revenue commitments.",
+            "[Key Position & Outlook] Strategy focuses on breaking dependence on single-platform dominance via cost efficiency."
+          ],
+          "industry_impact_zh": "亚马逊意图复刻Graviton芯片在CPU市场的成功逻辑，通过自研硬件的垂直整合能力重塑AWS的成本结构。若Trainium成功实现第三方交付，将标志着云服务商从“算力出租者”向“硬件供应商”角色的实质转型，加剧对英伟达CUDA生态系统护城河的侵蚀。",
+          "industry_impact_en": "Amazon aims to replicate the success of its Graviton CPUs by vertically integrating hardware to optimize AWS cost structures. Transitioning to a hardware supplier model directly threatens Nvidia’s CUDA-driven moat and signifies a paradigm shift in cloud-based AI infrastructure delivery."
+        },
         {
           "id": "14eac7441b3b919f",
           "tag_zh": "📰 业界动态",
@@ -92,61 +121,62 @@
           ],
           "industry_impact_zh": "此次安全危机的核心在于日本传统企业软件迭代滞后，导致其在AI自动化扫描与漏洞挖掘面前彻底丧失被动防御优势。此事件不仅是单纯的技术防范问题，更预示着东亚金融与零售业在数字化转型中需面临从合规成本向系统性安全重构的范式转移。",
           "industry_impact_en": "The core of this crisis lies in the legacy software infrastructure of Japanese firms, which renders them helpless against AI-automated vulnerability scanning. This represents a paradigm shift where firms must move beyond basic compliance toward a complete systemic security overhaul to survive the evolving threat landscape."
-        },
-        {
-          "id": "1a8d1b389a352943",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "报告：2026 年上半年，人工智能公司占曼哈顿新办公楼租赁量的 8% 以上，该市办公楼市场有望迎来 2000 年以来最强劲的一年",
-          "title_en": "A.I. Companies Race for Space in New York, a City That Doesn’t Have Much of It",
-          "source": "New York Times",
-          "author": "Jane Margolies",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_16c5409145adb9dd.jpg",
-          "image_url": "https://ainewsradar.xyz/images/nyt_16c5409145adb9dd.jpg",
-          "published_at": "2026-11-30T06:35:25+00:00",
-          "url": "https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html?unlocked_article_code=1",
-          "event_summary_zh": "旧金山人工智能答案引擎 Perplexity 目前在曼哈顿租用了 22,000 平方英尺的办公空间，分布在联合广场附近的两座相邻建筑中。扩张分两步进行。 2025 年 6 月，Perplexity 占据了百老汇 853 号的整个四楼，面积约为 8,000 平方英尺",
-          "event_summary_en": "The artificial intelligence boom is on track to help lift Manhattan's office market to its strongest year since 2000.",
-          "core_facts_zh": [
-            "【核心事件】报告：2026 年上半年，人工智能公司占曼哈顿新办公楼租赁量的 8% 以上，该市办公楼市场有望迎来 2000 年以来最强劲的一年",
-            "【核心事实细节】旧金山人工智能答案引擎 Perplexity 目前在曼哈顿租用了 22,000 平方英尺的办公空间，分布在联合广场附近的两座相邻建筑中。",
-            "【行业研判】然后，在 2026 年 1 月下旬宣布的一项交易中。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Report: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's office market is on track for its strongest year since 2000 (Jane Margolies/New York Times)",
-            "[Context & Motivation] The artificial intelligence boom is on track to help lift Manhattan's office market to its strongest year since 2000..",
-            "[Key Fact] Manhattan is on track to have its strongest year in office leasing since 2000, and artificial intelligence companies are playing a major role in that turnaround."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-11-30 09:48:03 UTC",
-      "author": "dreamina_ai",
-      "author_handle": "@dreamina_ai",
+      "updated_at": "2026-11-30 10:06:25 UTC",
+      "author": "ivnways",
+      "author_handle": "@ivnways",
       "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://unavatar.io/x/dreamina_ai",
-      "url": "https://x.com/dreamina_ai/status/2127302510985744881",
-      "published_at": "2026-11-30T07:23:36+00:00",
-      "quote_zh": "Dreamina Seed Audio 1.5 已上线！\n\n🎬 一体化音频生成上传参考视频并添加文本提示，以一次性生成角色对话、背景音效和与视觉效果相匹配的音乐。\n\n🎙️ 提示引导的音频分离通过提示指定您想要隔离的内容。从音频或视频文件中提取人声、环境音、音乐等音轨以灵活使用。\n\n🌍 30 种语言的视频配音 创建视频的多语言版本，并将您的内容带给更广泛的受众。\n\n🎵 文本转语音模型 | SeedTTS 3.0 也已上线\n使用标签微调情感和语气，通过快速语音克隆加快制作速度，并用多种语言和方言创建画外音。\n\n✨ Dreamina Seed Audio 1.5——讲述超越视觉效果的故事。\n\n🕐限时优惠：\n‣ 限时积分优惠：最高 33% 折扣。\n\n🎁 在本帖子上线后 12 小时内转发和评论。前 200 名完成这两项任务的人每人将获得 1,000 Dreamina 积分。先到先得（每个用户ID限领取一次）\n\n#DreaminaAI #DreaminaSeedAudio1_5",
-      "quote_en": "Dreamina Seed Audio 1.5 is LIVE!\n\n🎬 All-in-one audio generation Upload a reference video and add a text prompt to generate character dialogue, background sound effects, and music that match the visuals—all in one pass.\n\n🎙️ Prompt-guided audio separation Specify what you want to isolate with a prompt. Extract vocals, ambient sounds, music, and other audio tracks from audio or video files for flexible use.\n\n🌍 Video dubbing in 30 languages Create multilingual versions of your videos and bring your content to a wider audience.\n\n🎵 Text-to-Speech Model | SeedTTS 3.0 Is Also Live\nFine-tune emotion and tone with tags, speed up production with rapid voice cloning, and create voiceovers in multiple languages and dialects.\n\n✨ Dreamina Seed Audio 1.5—tell your story beyond the visuals.\n\n🕐 Limited-time offers： \n‣ Limited-time points offer: Up to 33% off.  \n\n🎁 Repost and comment within 12 hours of this post going live. The first 200 people to complete both will receive 1,000 Dreamina credits each. First come, first served(Limited to one claim per user ID)  \n\n#DreaminaAI #DreaminaSeedAudio1_5",
-      "thesis_zh": "深入探讨推理架构与深度思考的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in Reasoning & Deep Search, highlighting system trade-offs and engineering shifts.",
+      "author_avatar": "https://unavatar.io/x/ivnways",
+      "url": "https://x.com/ivnways/status/2127307252491260383",
+      "published_at": "2026-11-30T07:42:27+00:00",
+      "quote_zh": "CapCut Pro 用户，不要错过这个 Dreamina 福利！\n\n登录即可领取最多 10 个免费 Seedance 2.0 视频。\n\n想要更多吗？添加 5 美元即可解锁 7 天无限制访问 Seedance 2.0 系列。\n\n链接中有额外的黑色星期五优惠。\n\n以下是如何获得你的\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
+      "quote_en": "CapCut Pro users, don't miss this Dreamina perk!\n\nSign in to claim up to 10 free Seedance 2.0 video generations.\n\nWant more? Add $5 to unlock 7 days of unlimited access to the Seedance 2.0 lineup.\n\nExtra Black Friday offers in the link.\n\nHere's how to get yours 👇\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
+      "thesis_zh": "深入探讨ivnways 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in ivnways on AI, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "58.5k",
-        "likes": "5.7k",
-        "comments": "99",
-        "retweets": "114",
+        "views": "33.5k",
+        "likes": "3.4k",
+        "comments": "29",
+        "retweets": "73",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "viral_813c9509b8e8c9ae",
+          "name": "ivnways",
+          "handle": "@ivnways",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ivnways",
+          "topic_zh": "ivnways 行业前沿观察",
+          "topic_en": "ivnways on AI",
+          "event_context_zh": "的黑色星期五优惠。\n\n以下是如何获得你的\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
+          "event_context_en": "CapCut Pro users, don't miss this Dreamina perk!\n\nSign in to claim up to 10 free Seedance 2.0 video generations.\n\nWant m",
+          "quote_zh": "CapCut Pro 用户，不要错过这个 Dreamina 福利！\n\n登录即可领取最多 10 个免费 Seedance 2.0 视频。\n\n想要更多吗？添加 5 美元即可解锁 7 天无限制访问 Seedance 2.0 系列。\n\n链接中有额外的黑色星期五优惠。\n\n以下是如何获得你的\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
+          "quote_en": "CapCut Pro users, don't miss this Dreamina perk!\n\nSign in to claim up to 10 free Seedance 2.0 video generations.\n\nWant more? Add $5 to unlock 7 days of unlimited access to the Seedance 2.0 lineup.\n\nExtra Black Friday offers in the link.\n\nHere's how to get yours 👇\n\nhttps://dreamina.capcut.com/ai-tool/home?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=dmccbonus&utm_content=dmccbigsale\n\n#DreaminaPartner",
+          "thesis_zh": "深入探讨ivnways 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in ivnways on AI, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "33.5k",
+            "likes": "3.4k",
+            "comments": "29",
+            "retweets": "73",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-11-30T07:42:27+00:00",
+          "url": "https://x.com/ivnways/status/2127307252491260383"
+        },
         {
           "id": "viral_fbbad0e7874155d1",
           "name": "dreamina_ai",
@@ -258,40 +288,12 @@
           },
           "published_at": "2026-11-30T05:52:03+00:00",
           "url": "https://x.com/ktwu01/status/2127279472462168500"
-        },
-        {
-          "id": "f4321eacb026138b",
-          "name": "@Softtek",
-          "handle": "@Softtek",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/Softtek",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "如果人工智能代理完成了一项任务但从未从结果中学习，那么下一次会发生什么变化？\n\n探索为什么反馈和学习对于下一代 AI 代理很重要 👉 https://tinyurl.com/34d7axtt\n\n#AIAgents #GenAI",
-          "event_context_en": "If an AI agent finishes a task but never learns from the outcome, what changes the next time?\n\nExplore why feedback and ",
-          "quote_zh": "如果人工智能代理完成了一项任务但从未从结果中学习，那么下一次会发生什么变化？\n\n探索为什么反馈和学习对于下一代 AI 代理很重要 👉 https://tinyurl.com/34d7axtt\n\n#AIAgents #GenAI",
-          "quote_en": "If an AI agent finishes a task but never learns from the outcome, what changes the next time?\n\nExplore why feedback and learning matter for the next generation of AI agents 👉 https://tinyurl.com/34d7axtt\n\n#AIAgents #GenAI",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-11-30T05:00:01+00:00",
-          "url": "https://x.com/Softtek/status/2127266375542718696"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-11-30 09:48:03 UTC",
+      "updated_at": "2026-11-30 10:06:25 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
