@@ -1,12 +1,72 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-01 17:21:35Z
+生成时间: 2026-12-01 17:42:07Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### 梅赛德斯-奔驰联手Meta优化车载智能眼镜交互
+- 落地页链接: https://ainewsradar.xyz/zh/news/7bf60131896a8441
+- 原始信源: The Verge (https://www.theverge.com/tech/1048085/meta-mercedes-benz-partnership-ai-glasses-audio-integration)
+- 核心摘要: 奔驰与Meta达成战略合作，通过MB.OS系统实现智能眼镜与车载音频系统的深度协同控制
+- 核验事实清单:
+  * 【核心事件】梅赛德斯-奔驰（汽车制造商）；Meta（科技公司）在MB.OS车载信息娱乐平台：开发音频路由协同技术，支持眼镜与车机系统的无缝切换
+  * 【起因与机理】解决车内共享空间下的隐私交互与多任务音频干扰问题
+  * 【核心事实细节】梅赛德斯-奔驰与Meta达成音频协同战略合作。
+  * 【各方立场与态度】旨在解决车内多人共享环境下的个性化音频隐私交互需求。
+
+### Waymo第六代架构引入AMD芯片与自研ASIC
+- 落地页链接: https://ainewsradar.xyz/zh/news/d444d68bf3084a8d
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/waymo-taps-amd-chips-to-power-its-autonomous-driving-system)
+- 核心摘要: Waymo发布第六代算力架构，引入AMD芯片并采用自研5nm ASIC进行前端传感器数据预处理
+- 核验事实清单:
+  * 【核心事件】Waymo（自动驾驶公司）；AMD（芯片厂商）在Waymo第六代自动驾驶计算平台：部署自研5nm预处理芯片，并接入AMD与Nvidia等供应商的混合算力栈
+  * 【起因与机理】应对自动驾驶规模化扩展中海量数据处理的低延迟与高吞吐需求
+  * 【关键数据与实测】该自研ASIC专门负责前端传感器数据预处理，实现每秒超1000万亿次运算（TOPS），通过分散式供应商策略平衡算力效能与供应链风险。
+  * 【行业影响与走向】构建多供应商异构计算矩阵以分散供应风险。
+
+### Google DeepMind发布药物发现模型CellGemma
+- 落地页链接: https://ainewsradar.xyz/zh/news/6388668e20b9a9da
+- 原始信源: The Deep View (https://www.thedeepview.com/articles/new-google-open-model-speeds-cancer-research)
+- 核心摘要: DeepMind推出基于Gemma 4架构的开源模型CellGemma，用于预测细胞对药物的响应
+- 核验事实清单:
+  * 【核心事件】Google DeepMind（AI实验室）在生物医药研发领域：推出CellGemma模型，支持在单机GPU上进行私有化药物筛选
+  * 【起因与机理】解决药物发现中细胞响应预测的算力门槛与高实验成本问题
+  * 【关键数据与实测】通过训练5.64亿组细胞状态，CellGemma能够辅助科研人员在虚拟环境中进行大规模药物筛选与靶点优先级排序，实测表现可识别显著优于统计平均的生物信号。
+  * 【各方立场与态度】通过预测细胞响应优化药物筛选与肿瘤靶点验证效率。
+
+### 英伟达联合生态合作伙伴构建Nemotron 4模型族
+- 落地页链接: https://ainewsradar.xyz/zh/news/926c48b36ad2bbed
+- 原始信源: THE DECODER (https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/)
+- 核心摘要: 英伟达发布Nemotron 4模型家族，通过“Nemotron联盟”汇集数据，专注代理人任务处理
+- 核验事实清单:
+  * 【核心事件】英伟达（Nvidia）；Nemotron联盟（合作伙伴包含Mistral、Perplexity等）在GTC大会（华盛顿）：发布Nemotron 4模型族，重点优化AI代理的长周期任务处理能力
+  * 【起因与机理】抢占企业级AI代理推理市场，通过联盟模式获取高质量代码与安全数据
+  * 【关键技术规格】发布Nemotron 4系列模型，专注代码与知识任务。
+  * 【各方立场与态度】引入Nemotron 3.5决策模型，优化工具调用与推理概率。
+
+### 亚马逊重启可转债融资支持AI基础设施建设
+- 落地页链接: https://ainewsradar.xyz/zh/news/aed589c39808c36b
+- 原始信源: GeekWire (https://www.geekwire.com/2026/amazon-is-borrowing-like-its-1999-new-13b-convertible-bond-sale-comes-as-ai-spending-outruns-cash/)
+- 核心摘要: 亚马逊宣布发行130亿美元可转债，用以支撑其庞大的AI基础设施资本支出
+- 核验事实清单:
+  * 【核心事件】亚马逊（Amazon）在资本市场：发行130亿至150亿美元可转换票据
+  * 【起因与机理】筹集低成本资金，加速AI基建投入并对冲融资成本压力
+  * 【关键数据与实测】发行130亿美元可转换票据支持AI基建。
+  * 【各方立场与态度】利用可转债低息特征优化长期债务结构。
+
+### Google明确Antigravity工具使用合规条款
+- 落地页链接: https://ainewsradar.xyz/zh/news/b2904e41c584a346
+- 原始信源: 9to5Google (https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/)
+- 核心摘要: 针对开发者账户被封风波，Google更新Antigravity服务条款，明确工具违规不再导致关联账号封禁
+- 核验事实清单:
+  * 【核心事件】Google（Varun Mohan）；Antigravity开发者群体在Antigravity服务合规条款：修订违规处理机制，实行“工具违规与主账号解耦”策略
+  * 【起因与机理】此前由于单一工具违规导致主账号被封的争议事件严重影响开发者生态稳定性
+  * 【调查与监管诉求】Google更新Antigravity服务条款，明确开发者在使用该工具时的违规行为将仅导致Antigravity访问权限受限，而不会引发连锁的Google账号封禁。
+  * 【行业影响与走向】将具体的API/工具违规与平台账号风险进行“防火墙式”的分离，反映了Google试图减少因激进合规治理导致的开发者负面舆情，防止因工具使用条款不透明而引发的研发社区流失，这是其巩固AI代理工具生态链的关键一步。
 
 ### 美众议员斯沃韦尔呼吁弹劾司法部长巴尔
 - 落地页链接: https://ainewsradar.xyz/zh/news/ef00ee7833baad3e
@@ -241,72 +301,6 @@
   * 【关键数据与实测】交易条款：2700万美元融资，包含1536颗H100 GPU使用权。
   * 【行业影响与走向】行业格局：政府深度介入算力调度，建立主权AI生态。
 
-### 英伟达发布Nemotron 4及开源大模型战略
-- 落地页链接: https://ainewsradar.xyz/zh/news/093a1a62d2f30382
-- 原始信源: CNBC (https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html)
-- 核心摘要: 英伟达推出Nemotron 4开源前沿模型，旨在强化AI生态控制力与编码智能体布局
-- 核验事实清单:
-  * 【核心事件】英伟达（NVIDIA），生成式AI软件副总裁Kari Briski在企业产品发布会：发布Nemotron 4前沿模型，强化AI模型与数据贡献
-  * 【起因与机理】作为开源权重模型的长期承诺，以应对闭源模型市场的竞争压力
-  * 【关键技术规格】英伟达发布Nemotron 4作为其前沿开源模型家族的新成员。
-  * 【各方立场与态度】开源战略旨在对抗闭源模型厂商的垄断并获得美方政策支持。
-
-### 亨特·谢弗 (Hunter Schafer) 和杨紫琼 (Michelle Yeoh) 成为科幻界新宠
-- 落地页链接: https://ainewsradar.xyz/zh/news/1a2510ba072affa3
-- 原始信源: Wired AI (https://www.wired.com/story/hunter-schafer-and-michelle-yeoh-blade-runner-2099/)
-- 核心摘要: 科幻小说喜欢充满活力的二人组：穆德和斯卡利、布朗博士和马蒂·麦克弗莱、汉和丘伊。现在我们可以将《银翼杀手》添加到名单中——感谢杨紫琼和亨特·谢弗的精彩搭档。在 Prime Video 的新迷你剧《银翼杀手 2099》中，两人饰演复制人银翼杀手 Olwen（杨紫饰）
-- 核验事实清单:
-  * 【核心事件】安吉拉·沃特卡特：亨特·谢弗 (Hunter Schafer) 和杨紫琼 (Michelle Yeoh) 成为科幻界新宠
-  * 【核心事实细节】科幻小说喜欢充满活力的二人组：穆德和斯卡利、布朗博士和马蒂·麦克弗莱、汉和丘伊。
-  * 【行业研判】在 Prime Video 的全新迷你剧《银翼杀手 2099》中，二人组饰演 Olwen（杨紫饰），一名复制品银翼杀手，正在寻找流氓特工、一名。
-
-### 《银翼杀手 2099》如何重建科幻界最具标志性的世界之一的内幕故事
-- 落地页链接: https://ainewsradar.xyz/zh/news/785d9b01557e8833
-- 原始信源: Wired AI (https://www.wired.com/story/blade-runner-2099-behind-the-scenes/)
-- 核心摘要: 从表面上看，《银翼杀手 2099》听起来像是在人工智能末日实验室中炮制出来的。与前作一样，它改编自菲利普·K·迪克的小说《仿生人会梦见电子羊吗？
-- 核验事实清单:
-  * 【核心事件】安吉拉·沃特卡特：《银翼杀手 2099》如何重建科幻界最具标志性的世界之一的内幕故事
-  * 【起因与机理】端到端低延迟全双工语音架构打破传统级联瓶颈，以极低边际成本加速多模态实时交互在各端侧应用场景的规模化普及。
-  * 【核心事实细节】Angela Watercutter在全球产业与技术前沿一线。
-  * 【行业研判】但与 Ridley Scott 1982 年的电影《银翼杀手》或 Denis Villeneuv 不同。
-
-### 英伟达忽视合规预警，涉及非法芯片转运
-- 落地页链接: https://ainewsradar.xyz/zh/news/19a3fa99c04a4251
-- 原始信源: New York Times (https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share)
-- 核心摘要: 英伟达内部文件显示其在合规禁令下仍与被制裁的新加坡企业存在深度往来
-- 核验事实清单:
-  * 【核心事件】英伟达CEO黄仁勋，新加坡Megaspeed公司，Alice Huang在北京与马来西亚数据中心业务往来：忽视自身封锁名单，涉及超过8亿美元的AI技术非法分流
-  * 【起因与机理】在全球高性能芯片市场竞争中，英伟达内部审查流程存在严重合规疏漏
-  * 【关键数据与实测】超过8亿美元的AI芯片在禁运期间通过代理商渠道持续分流至潜在受限方。
-  * 【各方立场与态度】内部 travel schedule 显示英伟达CEO与Megaspeed负责人存在密切关联。
-
-### 马来西亚要求美国提供 Nvidia 芯片买家名单以实施限制
-- 落地页链接: https://ainewsradar.xyz/zh/news/ce803932868c6a04
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/malaysia-asks-us-for-nvidia-chip-buyer-list-to-aid-enforcement)
-- 核心摘要: 马来西亚已要求美国列出进口英伟达人工智能芯片的公司名单，称这个东南亚国家缺乏执行华盛顿对先进技术运输的更严格限制所需的基本信息。马来西亚政府和海关官员需要有关 Nvidia 数据中心客户的信息
-- 核验事实清单:
-  * 【核心事件】英伟达 (NVIDIA / 黄仁勋)在算力芯片供应链与云端基础设施：马来西亚要求美国提供 Nvidia 芯片买家名单以实施限制
-  * 【核心事实细节】马来西亚要求美国提供 Nvidia 芯片买家名单以实施限制。
-  * 【行业研判】马来西亚政府和海关官员需要有关 Nvidia 数据中心客户的信息以创建公开记录。
-
-### Megaspeed 130 亿美元的人工智能计算交易：内部记录揭示了什么
-- 落地页链接: https://ainewsradar.xyz/zh/news/eef5b82a14cb89fc
-- 原始信源: Reuters (https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/)
-- 核心摘要: 立即注册：将 ST 的新闻通讯发送到您的收件箱
-
-这些记录包括 Megaspeed 新加坡和马来西亚子公司之间价值约 3 亿美元的云服务协议。发布于 2026 年 12 月 1 日 下午 04:50
-
-更新于 2026 年 12 月 1 日，下午 04:50
-
-北京——路透社查看的内部文件详细内容
-- 核验事实清单:
-  * 【核心事件】Megaspeed 130 亿美元的人工智能计算交易：内部记录揭示了什么
-  * 【起因与机理】端到端低延迟全双工语音架构打破传统级联瓶颈，以极低边际成本加速多模态实时交互在各端侧应用场景的规模化普及。
-  * 【关键数据与实测】立即注册：将 ST 的新闻通讯发送到您的收件箱
-
-这些记录包括 Megaspeed 新加坡和马来西亚子公司之间价值约 3 亿美元的云服务协议。
-  * 【各方立场与态度】Megaspeed在全球产业与技术前沿一线。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -315,8 +309,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
 - 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +10,723 Stars，总计 31,248 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +10,723 Stars (总星标 31,248)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +10,723 Stars，总计 31,313 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +10,723 Stars (总星标 31,313)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -324,8 +318,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5765d0dd8c4b61bf
 - 官方/开源地址: https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar
 - 一句话亮点: 用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪
-- 核心概览: ffmpeg-skill 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +2,904 Stars，总计 13,296 Stars）。用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪切、字幕、引用，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,904 Stars (总星标 13,296)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
+- 核心概览: ffmpeg-skill 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +2,904 Stars，总计 13,305 Stars）。用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪切、字幕、引用，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,904 Stars (总星标 13,305)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/kajisho5/ffmpeg-skill.git`
 
@@ -333,8 +327,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/204fecd7e0bc86d7
 - 官方/开源地址: https://github.com/meta/astryx?ref=ainewsradar
 - 一句话亮点: 完全可定制且可供代理使用的开源设计系统
-- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,655 Stars，总计 34,273 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,655 Stars (总星标 34,273)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,655 Stars，总计 34,283 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,655 Stars (总星标 34,283)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/meta/astryx.git`
 
@@ -342,8 +336,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
 - 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - 一句话亮点: AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,887 Stars，总计 78,736 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,887 Stars (总星标 78,736)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,887 Stars，总计 78,761 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,887 Stars (总星标 78,761)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -351,8 +345,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/3924c8f295303f30
 - 官方/开源地址: https://github.com/alibaba/open-code-review?ref=ainewsradar
 - 一句话亮点: 安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释
-- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,889 Stars，总计 57,668 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,889 Stars (总星标 57,668)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
+- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,889 Stars，总计 57,670 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,889 Stars (总星标 57,670)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🧠 知识库与学术研究 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/alibaba/open-code-review.git`
 
@@ -360,8 +354,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/46d8a8c5c5bcc404
 - 官方/开源地址: https://github.com/GoogleChrome/modern-web-guidance-src?ref=ainewsradar
 - 一句话亮点: 让您的编码代理了解最新的网络最佳实践
-- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,547 Stars，总计 12,189 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,547 Stars (总星标 12,189)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,547 Stars，总计 12,194 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,547 Stars (总星标 12,194)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/GoogleChrome/modern-web-guidance-src.git`
 
@@ -369,46 +363,46 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6eabee8f4881846c
 - 官方/开源地址: https://github.com/backnotprop/plannotator?ref=ainewsradar
 - 一句话亮点: 保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席
-- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,258 Stars，总计 16,022 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,258 Stars (总星标 16,022)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,258 Stars，总计 16,027 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,258 Stars (总星标 16,027)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/backnotprop/plannotator.git`
-
-### ego-lite
-- 落地页链接: https://ainewsradar.xyz/zh/tools/d3ee3a1a9d6d1a0d
-- 官方/开源地址: https://lite.ego.app?ref=ainewsradar
-- 一句话亮点: AI 代理运行浏览器自动化速度最快的浏览器，专为与 AI 代理（如 Codex 或 Claude Code）共享登录的浏览器状态而构建
-- 核心概览: ego-lite 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,987 Stars，总计 25,567 Stars）。AI 代理运行浏览器自动化速度最快的浏览器，专为与 AI 代理（如 Codex 或 Claude Code）共享登录的浏览器状态而构建，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,987 Stars (总星标 25,567)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ego-lite.git`
-
-### oh-my-pi
-- 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
-- 官方/开源地址: https://omp.sh?ref=ainewsradar
-- 一句话亮点: ⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。
-- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,254 Stars，总计 40,284 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,254 Stars (总星标 40,284)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/oh-my-pi.git`
 
 ### hermes-agent
 - 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
 - 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
 - 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,391 Stars，总计 267,469 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,391 Stars (总星标 267,469)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,396 Stars，总计 267,478 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,396 Stars (总星标 267,478)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/hermes-agent.git`
+
+### ego-lite
+- 落地页链接: https://ainewsradar.xyz/zh/tools/d3ee3a1a9d6d1a0d
+- 官方/开源地址: https://lite.ego.app?ref=ainewsradar
+- 一句话亮点: AI 代理运行浏览器自动化速度最快的浏览器，专为与 AI 代理（如 Codex 或 Claude Code）共享登录的浏览器状态而构建
+- 核心概览: ego-lite 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,987 Stars，总计 25,574 Stars）。AI 代理运行浏览器自动化速度最快的浏览器，专为与 AI 代理（如 Codex 或 Claude Code）共享登录的浏览器状态而构建，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,987 Stars (总星标 25,574)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/ego-lite.git`
 
 ### opengame
 - 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
 - 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
 - 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
-- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +4,100 Stars，总计 4,457 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,100 Stars (总星标 4,457)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +4,116 Stars，总计 4,474 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,116 Stars (总星标 4,474)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
+
+### oh-my-pi
+- 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
+- 官方/开源地址: https://omp.sh?ref=ainewsradar
+- 一句话亮点: ⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。
+- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,257 Stars，总计 40,289 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,257 Stars (总星标 40,289)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/oh-my-pi.git`
 
 ### clipy
 - 落地页链接: https://ainewsradar.xyz/zh/tools/08b9f0fb62eeba41
