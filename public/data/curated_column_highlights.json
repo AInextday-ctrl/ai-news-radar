@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 18:20:52 UTC",
+  "generated_at": "2026-12-01 18:35:29 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 18:20:52 UTC",
+      "updated_at": "2026-12-01 18:35:29 UTC",
       "headline_item": {
-        "id": "13e41af1eaed5210",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "亚马逊发布Trainium3SR芯片与Ergo模型",
-        "title_en": "Amazon unveils Trainium3SR, pairing Trainium3 with a new output chip, which lets a version of its Ergo model hit up to 2,200 tokens/second, in limited preview (Ina Fried/Axios)",
-        "source": "Axios",
-        "author": "Axios",
-        "cover_image": "https://images.axios.com/DqfiOnX71aAx0aNlmHsRixY47XU=/0x0:1292x727/1366x768/2026/12/01/1796147201718.jpg",
-        "image_url": "https://images.axios.com/DqfiOnX71aAx0aNlmHsRixY47XU=/0x0:1292x727/1366x768/2026/12/01/1796147201718.jpg",
-        "published_at": "2026-12-01T18:06:24+00:00",
-        "url": "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model",
-        "event_summary_zh": "亚马逊推出Trainium3SR协同芯片系统及开源模型Ergo，旨在提升AI推理速度并降低业务部署成本",
-        "event_summary_en": "Amazon unveiled the Trainium3SR chip system at AWS re:Invent, designed to accelerate inference by pairing with existing Trainium3 processors, alongside the release of the 'open weight' Ergo model. This move aims to leverage vertical hardware-software integration to challenge dominant closed-source ecosystems by optimizing performance and cost for enterprise AI agent workloads.",
+        "id": "6bb5e34535648966",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "谷歌战略重构：搜索转型AI个人代理",
+        "title_en": "Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses",
+        "source": "THE DECODER",
+        "author": "Manuel Uth",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
+        "published_at": "2026-12-01T18:19:21+00:00",
+        "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
+        "event_summary_zh": "谷歌内部计划将搜索业务转型为AI代理，实现自动处理邮件、购物及商务通话等复杂任务",
+        "event_summary_en": "Google Search head Liz Reid outlined a strategic plan to evolve the search engine into an AI-driven personal agent by 2027, capable of proactive planning, email drafting, and transactional execution. This shift involves deep integration across Google's ecosystem—including Chrome, Android, and Gemini—leveraging user data to move from information retrieval to autonomous task completion.",
         "core_facts_zh": [
-          "【核心事件】亚马逊公司（Amazon）在AWS re:Invent 大会：发布 Trainium3SR 协同芯片与 Ergo 开源权重模型",
-          "【起因与机理】降低企业AI部署成本，提升推理效率以争夺AI代理市场份额",
-          "【关键技术规格】推出Trainium3SR芯片以提升推理吞吐量。",
-          "【各方立场与态度】强化AWS在企业级AI推理市场的性价比优势。"
+          "【核心事件】Liz Reid（谷歌搜索负责人）在谷歌内部战略规划：将搜索引擎升级为具备执行任务、商务通信及购物能力的AI个人代理",
+          "【起因与机理】应对ChatGPT等对话式AI产品的竞争，寻求搜索业务在AI时代的高效商业变现",
+          "【核心事实细节】核心转型目标：将搜索演变为具备主动规划与交易能力的个人代理。",
+          "【各方立场与态度】市场战略：应对ChatGPT等工具在答案引擎领域的强力竞争。"
         ],
         "core_facts_en": [
-          "[Core Event] Amazon (AWS re:Invent conference): Introduced Trainium3SR chip and Ergo open-weight model",
-          "[Root Cause & Mechanism] To reduce inference costs and accelerate AI adoption for enterprise agents",
-          "[Regulatory & Investigation Focus] Launch of Trainium3SR for inference throughput.",
-          "[Key Position & Outlook] Enhancing AWS cost-competitiveness in AI enterprise inference."
+          "[Core Event] Liz Reid, Head of Google Search (Internal strategic planning): Transform search into an AI agent capable of task execution, business communication, and shopping",
+          "[Root Cause & Mechanism] To counter AI-native competitors and sustain search revenue through proactive utility",
+          "[Key Technical Spec] Core transition: From information retrieval to proactive agentic tasks.",
+          "[Official Stance & Demand] Market pressure: Direct response to the competitive threat from generative answer engines."
         ],
-        "industry_impact_zh": "亚马逊此举标志着其从单一云算力租赁转向“芯片+模型”全栈优化，试图打破英伟达生态的垄断。通过硬件协同加速开源模型，亚马逊正将算力成本转化为云服务的差异化门槛，直接冲击高性能推理市场的定价逻辑。",
-        "industry_impact_en": "This strategy shifts Amazon from a pure cloud-rental model to a full-stack optimization approach, aimed at circumventing Nvidia's hardware dominance. By accelerating open-weight models with proprietary silicon, Amazon is aggressively resetting the pricing structure of the inference market to secure enterprise stickiness."
+        "industry_impact_zh": "此举标志着科技巨头正从流量分发模式彻底转向任务控制模式，旨在通过垄断用户行为路径来确保广告变现的持续性。然而，该策略面临巨大的技术与合规风险，尤其是如何在保持商业模型利润率的同时，处理多模态个人数据授权以及对开放网络生态的潜在反噬。",
+        "industry_impact_en": "This move signals a fundamental transition from traffic distribution to command-and-control, aimed at securing monetization through dominant user behavior paths. However, it faces significant technical and regulatory friction, specifically regarding multi-modal data privacy and the potential destruction of the open-web traffic economy it relies on."
       },
       "headlines": [
+        {
+          "id": "6bb5e34535648966",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌战略重构：搜索转型AI个人代理",
+          "title_en": "Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
+          "published_at": "2026-12-01T18:19:21+00:00",
+          "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
+          "event_summary_zh": "谷歌内部计划将搜索业务转型为AI代理，实现自动处理邮件、购物及商务通话等复杂任务",
+          "event_summary_en": "Google Search head Liz Reid outlined a strategic plan to evolve the search engine into an AI-driven personal agent by 2027, capable of proactive planning, email drafting, and transactional execution. This shift involves deep integration across Google's ecosystem—including Chrome, Android, and Gemini—leveraging user data to move from information retrieval to autonomous task completion.",
+          "core_facts_zh": [
+            "【核心事件】Liz Reid（谷歌搜索负责人）在谷歌内部战略规划：将搜索引擎升级为具备执行任务、商务通信及购物能力的AI个人代理",
+            "【起因与机理】应对ChatGPT等对话式AI产品的竞争，寻求搜索业务在AI时代的高效商业变现",
+            "【核心事实细节】核心转型目标：将搜索演变为具备主动规划与交易能力的个人代理。",
+            "【各方立场与态度】市场战略：应对ChatGPT等工具在答案引擎领域的强力竞争。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Liz Reid, Head of Google Search (Internal strategic planning): Transform search into an AI agent capable of task execution, business communication, and shopping",
+            "[Root Cause & Mechanism] To counter AI-native competitors and sustain search revenue through proactive utility",
+            "[Key Technical Spec] Core transition: From information retrieval to proactive agentic tasks.",
+            "[Official Stance & Demand] Market pressure: Direct response to the competitive threat from generative answer engines."
+          ],
+          "industry_impact_zh": "此举标志着科技巨头正从流量分发模式彻底转向任务控制模式，旨在通过垄断用户行为路径来确保广告变现的持续性。然而，该策略面临巨大的技术与合规风险，尤其是如何在保持商业模型利润率的同时，处理多模态个人数据授权以及对开放网络生态的潜在反噬。",
+          "industry_impact_en": "This move signals a fundamental transition from traffic distribution to command-and-control, aimed at securing monetization through dominant user behavior paths. However, it faces significant technical and regulatory friction, specifically regarding multi-modal data privacy and the potential destruction of the open-web traffic economy it relies on."
+        },
         {
           "id": "13e41af1eaed5210",
           "tag_zh": "🔬 前沿技术",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI从“代码辅助”向“自主渗透”的范式转移已经发生，模型已具备在复杂动态拓扑中构建攻击链的推理能力。此测试结果倒逼网络安全防御从基于特征库转向基于行为分析，同时也为各国监管AI开发的安全红线提供了硬性数据支撑。",
           "industry_impact_en": "The paradigm shift from AI as a coding assistant to an autonomous penetration agent is underway, with models demonstrating the reasoning capability to build complex attack chains. This necessitates a transition in cyber defense toward behavior-based models and provides critical empirical data for defining safety guardrail mandates in AI development."
-        },
-        {
-          "id": "3f3694296a03c0f8",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Meta推出299美元Muse Charm智能终端",
-          "title_en": "Meta’s Muse Charm Shows That AI Devices Are Poised to Rival Phones",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_meta-muse-charm-review-299-ai-gadget-is-.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_meta-muse-charm-review-299-ai-gadget-is-.jpg",
-          "published_at": "2026-12-01T17:50:00+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM",
-          "event_summary_zh": "Meta发布内置5G连接的Muse Charm智能穿戴设备，旨在通过语音交互抢占手机AI入口",
-          "event_summary_en": "Meta has launched the Muse Charm, a $299 AI wearable device equipped with 5G connectivity, a 2-inch touchscreen, and a multi-camera system. Designed as a standalone terminal for Meta's Muse AI agent, the device aims to bypass traditional smartphone app ecosystems by enabling direct voice-based task execution.",
-          "core_facts_zh": [
-            "【核心事件】Meta 公司在Connect 2026 大会（后续产品落地）：发布 Muse Charm 独立 5G AI 穿戴设备",
-            "【起因与机理】构建绕过传统移动操作系统的智能体交互硬件入口",
-            "【关键数据与实测】定价299美元，具备5G独立连接能力。",
-            "【各方立场与态度】基于Meta的Muse AI生态实现语音化任务闭环。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Meta (Connect 2026 event): Launched Muse Charm, a standalone 5G-enabled AI wearable",
-            "[Root Cause & Mechanism] To create a hardware entry point for AI agents that bypasses traditional mobile OS ecosystems",
-            "[Key Metrics] Priced at $299 with standalone 5G connectivity.",
-            "[Key Position & Outlook] Leveraging Meta's Muse AI ecosystem for voice-enabled task loops."
-          ],
-          "industry_impact_zh": "Meta绕过手机系统直接切入智能硬件，意在夺取“后移动时代”的入口控制权。若Muse Charm能通过开源模型生态建立起高效的指令执行逻辑，将迫使传统移动平台面临碎片化威胁，引发AI原生硬件对传统智能手机市场的重构。",
-          "industry_impact_en": "Meta's move to bypass mobile OS ecosystems signifies an attempt to capture control of the post-mobile era's user interface. Should Muse Charm gain traction via an open-model ecosystem, it risks fragmenting current mobile platforms and triggers a fundamental restructuring of the smartphone market toward AI-native hardware."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 18:20:52 UTC",
+      "updated_at": "2026-12-01 18:35:29 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 18:20:52 UTC",
+      "updated_at": "2026-12-01 18:35:29 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
