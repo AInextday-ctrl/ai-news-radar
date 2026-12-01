@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 01:05:00 UTC",
+  "generated_at": "2026-12-01 01:20:07 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 01:05:00 UTC",
+      "updated_at": "2026-12-01 01:20:07 UTC",
       "headline_item": {
-        "id": "9c3a6d3301931188",
+        "id": "a4a0eb85ed1096e0",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI限制模型破解密码学研究",
-        "title_en": "Internal message: OpenAI's Mark Chen told researchers to stop using its AI on math that might break cryptography, as a breakthrough could \"melt the internet\" (The Information)",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-01T00:30:09+00:00",
-        "url": "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
-        "event_summary_zh": "OpenAI首席研究官Mark Chen要求研究人员停止在可能破解加密算法的数学问题上应用模型，以规避网络安全灾难性风险",
-        "event_summary_en": "OpenAI Chief Research Officer Mark Chen has mandated that researchers cease using company AI models for mathematical or algorithmic tasks capable of compromising cryptographic protocols. Concurrently, OpenAI has integrated six Apollo Research evaluators to audit models for subversive behaviors, though restricted access to disclosures has sparked concerns regarding the independence of this oversight.",
+        "title_zh": "苹果指控OpenAI非法窃取其核心商业机密",
+        "title_en": "Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+        "published_at": "2026-12-01T01:15:01+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
+        "event_summary_zh": "苹果向美国加州北部联邦法院申请修订诉状，指控OpenAI通过挖角员工系统性窃取涉及产品策略与硬件设计的481项商业机密",
+        "event_summary_en": "Apple filed a motion to amend its lawsuit on November 30 in the US District Court for the Northern District of California, alleging that OpenAI systematically misappropriated 481 trade secrets, including product strategy, hardware design, and sales data. This dispute marks a transition from collaboration to fierce competition in the hardware space, with OpenAI countersuing, claiming Apple employs restrictive, unfair labor practices.",
         "core_facts_zh": [
-          "【核心事件】OpenAI首席研究官Mark Chen、Apollo Research在OpenAI内部研发流程：限制模型在加密领域应用，引入评估机构",
-          "【起因与机理】防止AI在加密破解方面的能力外溢引发系统性安全风险",
-          "【关键技术规格】核心诉求：防止AI模型因攻破主流加密算法而导致网络空间安全崩溃。",
-          "【涉及范围与推进】行业后续：外部审计机构权限受限，引发业界对其独立性与审计合规有效性的广泛质疑。"
+          "【核心事件】苹果公司（Apple Inc.）、OpenAI公司在美国北加州联邦地区法院圣何塞分部：苹果指控OpenAI非法获取481项商业机密，要求修订诉状；OpenAI提出反诉",
+          "【起因与机理】双方从AI软件深度集成合作伙伴转变为硬件市场竞争对手，人才流动引发机密保护冲突",
+          "【商业与财务细节】苹果指控OpenAI通过挖角非法获取481项产品与硬件研发机密。",
+          "【各方立场与态度】双方目前处于核心诉讼纠纷期，OpenAI已同意在案件审理期间停止使用涉嫌窃取的机密信息。"
         ],
         "core_facts_en": [
-          "[Core Event] Mark Chen (Chief Research Officer at OpenAI), Apollo Research (OpenAI internal R&D environment): Restrict model usage in cryptographic research and engage independent evaluators",
-          "[Root Cause & Mechanism] Mitigate catastrophic security risks associated with AI-driven decryption capabilities",
-          "[Regulatory & Investigation Focus] Core demand: Prevent AI-driven decryption that could destabilize global network security.",
-          "[Industry Impact & Outlook] Impact: Limited disclosure access compromises the credibility and independence of the safety audit."
+          "[Core Event] Apple Inc., OpenAI: Apple seeks to amend lawsuit alleging theft of 481 trade secrets; OpenAI files countersuit.",
+          "[Root Cause & Mechanism] Shift from partners to competitors in the AI-native hardware sector triggering IP and talent disputes.",
+          "[Regulatory & Investigation Focus] Apple alleges systematic theft of 481 trade secrets via talent poaching.",
+          "[Key Position & Outlook] Parties currently in litigation; OpenAI agrees to stay usage of disputed information."
         ],
-        "industry_impact_zh": "此举不仅是出于防止技术滥用的防御性考量，更是OpenAI在模型能力逼近密码学临界点时，为应对即将到来的AI安全监管法案而预设的风险隔离屏障。引入受限的外部评估机构虽能缓和监管压力，但其缺乏审计实质独立性的现状，暴露出闭源AI巨头在‘内部安全自律’与‘外部透明监管’之间难以调和的博弈困境。",
-        "industry_impact_en": "This move signals a strategic shift from pure capability scaling to preemptive risk containment ahead of impending AI safety legislation. While engaging external evaluators mitigates immediate regulatory scrutiny, the restricted access model highlights the inherent conflict between closed-source AI firms' self-regulation and the necessity for truly independent third-party oversight."
+        "industry_impact_zh": "此案标志着大模型厂商从软件层竞争全面转向边缘侧硬件竞争的必然摩擦，商业机密的界限在“人才自由流动”与“研发成果保护”间趋于模糊。该博弈的核心在于OpenAI通过挖角试图快速构建从端侧硬件到软件定义的完整闭环，迫使苹果动用法律武器遏制竞争对手的先发研发优势。",
+        "industry_impact_en": "This litigation signals inevitable friction as LLM providers pivot from pure software to edge-device hardware. The dispute highlights the blurred lines between labor mobility and proprietary R&D protection, as OpenAI attempts to build an end-to-end hardware-software stack, forcing Apple to use legal leverage to stall competitive hardware development."
       },
       "headlines": [
+        {
+          "id": "a4a0eb85ed1096e0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "苹果指控OpenAI非法窃取其核心商业机密",
+          "title_en": "Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+          "published_at": "2026-12-01T01:15:01+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
+          "event_summary_zh": "苹果向美国加州北部联邦法院申请修订诉状，指控OpenAI通过挖角员工系统性窃取涉及产品策略与硬件设计的481项商业机密",
+          "event_summary_en": "Apple filed a motion to amend its lawsuit on November 30 in the US District Court for the Northern District of California, alleging that OpenAI systematically misappropriated 481 trade secrets, including product strategy, hardware design, and sales data. This dispute marks a transition from collaboration to fierce competition in the hardware space, with OpenAI countersuing, claiming Apple employs restrictive, unfair labor practices.",
+          "core_facts_zh": [
+            "【核心事件】苹果公司（Apple Inc.）、OpenAI公司在美国北加州联邦地区法院圣何塞分部：苹果指控OpenAI非法获取481项商业机密，要求修订诉状；OpenAI提出反诉",
+            "【起因与机理】双方从AI软件深度集成合作伙伴转变为硬件市场竞争对手，人才流动引发机密保护冲突",
+            "【商业与财务细节】苹果指控OpenAI通过挖角非法获取481项产品与硬件研发机密。",
+            "【各方立场与态度】双方目前处于核心诉讼纠纷期，OpenAI已同意在案件审理期间停止使用涉嫌窃取的机密信息。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Apple Inc., OpenAI: Apple seeks to amend lawsuit alleging theft of 481 trade secrets; OpenAI files countersuit.",
+            "[Root Cause & Mechanism] Shift from partners to competitors in the AI-native hardware sector triggering IP and talent disputes.",
+            "[Regulatory & Investigation Focus] Apple alleges systematic theft of 481 trade secrets via talent poaching.",
+            "[Key Position & Outlook] Parties currently in litigation; OpenAI agrees to stay usage of disputed information."
+          ],
+          "industry_impact_zh": "此案标志着大模型厂商从软件层竞争全面转向边缘侧硬件竞争的必然摩擦，商业机密的界限在“人才自由流动”与“研发成果保护”间趋于模糊。该博弈的核心在于OpenAI通过挖角试图快速构建从端侧硬件到软件定义的完整闭环，迫使苹果动用法律武器遏制竞争对手的先发研发优势。",
+          "industry_impact_en": "This litigation signals inevitable friction as LLM providers pivot from pure software to edge-device hardware. The dispute highlights the blurred lines between labor mobility and proprietary R&D protection, as OpenAI attempts to build an end-to-end hardware-software stack, forcing Apple to use legal leverage to stall competitive hardware development."
+        },
         {
           "id": "9c3a6d3301931188",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI实验室切入密码分析领域标志着“AI辅助计算攻击”正式进入加密体系防御评估视野，虽然现阶段仅属于渐进式理论探讨，但这种针对代数结构的算法改进能力要求后续密码标准必须加速向更抗干扰的非结构化体系演进。未来密码安全将不再仅是数学界的闭环，而是演变为对计算复杂度与AI算法挖掘效率的动态博弈。",
           "industry_impact_en": "The entry of AI labs into cryptanalysis marks a shift toward AI-assisted adversarial research in cryptographic defense. While the current findings remain theoretical, the capability to exploit algebraic structures necessitates an industry pivot toward more resilient, unstructured lattice systems to mitigate future compute-intensive threats."
-        },
-        {
-          "id": "313aaa0bfcde8a7f",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic量子抗性加密算法研究进展",
-          "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
-          "source": "Scientific American",
-          "author": "Scientific American",
-          "cover_image": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
-          "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
-          "published_at": "2026-11-30T23:40:00+00:00",
-          "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
-          "event_summary_zh": "Anthropic研究团队发现一种能够更快求解模格（Module-Lattice）问题的算法，引发对后量子密码学数学假设的重新评估",
-          "event_summary_en": "Anthropic researchers have developed a new algorithm targeting the Module Learning with Errors (Module-LWE) problem, which serves as a mathematical foundation for post-quantum cryptography (PQC). While demonstrating theoretical speed improvements, the algorithm remains slower than brute force at practical key sizes, posing no immediate threat to current encryption standards.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic研究团队在量子加密与数学假设领域：发现了一种针对模格问题的新型快速求解算法",
-            "【起因与机理】评估当前被美国国家标准与技术研究院（NIST）采纳的量子抗性加密方案的稳健性",
-            "【关键数据与实测】Editor’s Note (1/26): This is a developing story and will be updated.。",
-            "【各方立场与态度】行业意义：该发现提示当前被多国采纳的后量子密码学数学假设需进一步压力测试。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic Research Team: Discovered a faster algorithm to solve module-lattice problems",
-            "[Root Cause & Mechanism] To stress-test the mathematical assumptions underlying NIST-backed post-quantum encryption schemes",
-            "[Key Metrics] Editor’s Note (1/26): This is a developing story and will be updated.",
-            "[Key Position & Outlook] Industry implication: Highlights the need for deeper mathematical stress-testing of NIST-backed encryption standards."
-          ],
-          "industry_impact_zh": "此项研究揭示了AI在数学推演领域的“勘误”能力，通过AI寻找密码学原语的逻辑弱点将成为未来攻防博弈的新常态。尽管当前算法在工程实现上属“银河级”复杂度，但随着AI对高维数学空间解析效率的提升，后量子密码学的参数规模与安全性边界或将面临更严苛的审计要求。",
-          "industry_impact_en": "This development highlights the emerging capability of AI in mathematical derivation, marking a shift where AI is used to audit the logical vulnerabilities of cryptographic primitives. While currently inefficient at practical scales, the evolution of AI-driven high-dimensional analysis necessitates a more rigorous safety margin for future post-quantum cryptographic standards."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 01:05:00 UTC",
+      "updated_at": "2026-12-01 01:20:07 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 01:05:00 UTC",
+      "updated_at": "2026-12-01 01:20:07 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
