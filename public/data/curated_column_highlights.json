@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 05:35:59 UTC",
+  "generated_at": "2026-12-01 05:50:23 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 05:35:59 UTC",
+      "updated_at": "2026-12-01 05:50:24 UTC",
       "headline_item": {
-        "id": "76b6c00af619bb81",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "SpaceX拟在德州部署4.3GW燃料电池数据中心",
-        "title_en": "SpaceX to Use Bloom Energy Systems at Huge Texas Data Center",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
-        "published_at": "2026-12-01T04:25:00+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
-        "event_summary_zh": "SpaceX向德州环境质量委员会提交许可申请，计划利用Bloom Energy的固体氧化物燃料电池构建4.3GW算力中心以支持Starmind AI卫星网络",
-        "event_summary_en": "SpaceX plans to construct a 4.3 GW data center at its Starbase campus in Texas, as evidenced by an air-quality permit application filed with the TCEQ. The facility will utilize Bloom Energy's solid oxide fuel cell technology to train AI models for the 'Starmind' orbital satellite network. This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
+        "id": "3f5e01ab72d51bec",
+        "tag_zh": "💼 商业落地",
+        "tag_en": "💼 Business Cases",
+        "title_zh": "OpenAI融资目标下调至200亿美元",
+        "title_en": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors (Financial Times)",
+        "source": "Financial Times",
+        "author": "Financial Times",
+        "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+        "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+        "published_at": "2026-12-01T05:41:24+00:00",
+        "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+        "event_summary_zh": "OpenAI将最新融资目标由300亿美元降至200亿美元，估值目标下调至1.25万亿美元，显示资本对AI领域巨额资本开支的回报周期愈发谨慎",
+        "event_summary_en": "OpenAI has reduced its fundraising target from $30 billion to approximately $20 billion, with a revised valuation of $1.25 trillion, amid market volatility and investor skepticism regarding AI infrastructure ROI. With current commitments totaling roughly $11 billion, the company is facing increased selectivity from private capital providers ahead of its targeted 2027 IPO.",
         "core_facts_zh": [
-          "【核心事件】SpaceX（航天及算力设施开发者）、Bloom Energy（能源系统供应商）、德州环境质量委员会（TCEQ，监管机构）在美国德克萨斯州布朗斯维尔Starbase园区：拟建4.3GW燃料电池算力中心，用于Starmind AI模型训练及卫星网络支撑",
-          "【起因与机理】满足轨道数据中心卫星群的算力需求，绕开传统电网对大功率算力集群的接入限制",
-          "【关键数据与实测】该项目总投资规模预计达240亿美元，显著超越了目前全球电力基础设施的单体部署量级。",
-          "【行业影响与走向】单体项目能源规模达到Bloom Energy既往全球总量三倍，重塑能源与算力部署模式。"
+          "【核心事件】OpenAI（ChatGPT开发者）在一级股权融资市场：募资额削减33%，估值下调至1.25万亿美元，截止日期延长",
+          "【起因与机理】科技股回调及投资者对AI大规模资本开支转化为财务回报的担忧加剧",
+          "【关键数据与实测】融资目标由300亿美元缩减至200亿美元，估值降至1.25万亿美元。",
+          "【各方立场与态度】资本市场关注点转向AI基础设施建设的高额投入与长期财务回报是否匹配。"
         ],
         "core_facts_en": [
-          "[Core Event] SpaceX, Bloom Energy, Texas Commission on Environmental Quality (TCEQ): Proposed 4.3 GW fuel cell-powered data center for Starmind AI training",
-          "[Root Cause & Mechanism] Infrastructure constraints necessitated on-site utility-scale power generation for orbital satellite AI training.",
-          "[Key Metrics] This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
-          "[Key Position & Outlook] The project exceeds Bloom Energy's total historical global capacity by 3x, fundamentally shifting power strategies."
+          "[Core Event] OpenAI (Private equity fundraising market): Reduced funding target by 33% to $20B; valuation adjusted to $1.25T",
+          "[Root Cause & Mechanism] Market correction and investor concerns over the ROI of massive AI capital expenditures",
+          "[Key Metrics] Fundraising target cut to $20B from $30B, valuation adjusted to $1.25T.",
+          "[Key Position & Outlook] Market focus shifting to the sustainability of massive AI capex vs financial returns."
         ],
-        "industry_impact_zh": "此举标志着算力基础设施向“能源自洽”范式的剧烈转型，SpaceX通过规避传统电网接入瓶颈，将超大规模算力直接与清洁能源生产设施进行物理耦合。这种将数吉瓦级能源从电网解耦并直接供给私有服务器集群的模式，将重塑高能耗AI基础设施的选址战略与成本模型，并对传统电力公用事业公司的供电优先级构成严重挑战。",
-        "industry_impact_en": "This move signals a radical shift toward 'energy autonomy' for compute infrastructure, as SpaceX bypasses grid limitations by physically coupling gigawatt-scale compute with on-site energy generation. Decoupling massive power loads from public utilities to fuel private AI clusters will redefine site-selection strategies and operational cost-parity models for future hyperscale facilities."
+        "industry_impact_zh": "本次融资规模缩水标志着AI一级市场的狂热阶段结束，资本开始从盲目追逐规模转向对算力基础设施资产利用率及商业化盈利能力的严格审视。对于OpenAI而言，持续的高强度现金流消耗与边际效用递减的扩容策略，正在促使其将估值逻辑从“模型先行”向“IPO预备役”的财务稳健性转型。",
+        "industry_impact_en": "The reduction in funding signifies the end of the AI hype-cycle in private markets, shifting focus toward utilization rates of computing assets and demonstrable commercial returns. OpenAI’s valuation pivot reflects the tension between its massive cash-burn requirements and the urgent need to align its financial structure with the performance expectations of pre-IPO public market investors."
       },
       "headlines": [
+        {
+          "id": "3f5e01ab72d51bec",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "OpenAI融资目标下调至200亿美元",
+          "title_en": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors (Financial Times)",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "published_at": "2026-12-01T05:41:24+00:00",
+          "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+          "event_summary_zh": "OpenAI将最新融资目标由300亿美元降至200亿美元，估值目标下调至1.25万亿美元，显示资本对AI领域巨额资本开支的回报周期愈发谨慎",
+          "event_summary_en": "OpenAI has reduced its fundraising target from $30 billion to approximately $20 billion, with a revised valuation of $1.25 trillion, amid market volatility and investor skepticism regarding AI infrastructure ROI. With current commitments totaling roughly $11 billion, the company is facing increased selectivity from private capital providers ahead of its targeted 2027 IPO.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI（ChatGPT开发者）在一级股权融资市场：募资额削减33%，估值下调至1.25万亿美元，截止日期延长",
+            "【起因与机理】科技股回调及投资者对AI大规模资本开支转化为财务回报的担忧加剧",
+            "【关键数据与实测】融资目标由300亿美元缩减至200亿美元，估值降至1.25万亿美元。",
+            "【各方立场与态度】资本市场关注点转向AI基础设施建设的高额投入与长期财务回报是否匹配。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI (Private equity fundraising market): Reduced funding target by 33% to $20B; valuation adjusted to $1.25T",
+            "[Root Cause & Mechanism] Market correction and investor concerns over the ROI of massive AI capital expenditures",
+            "[Key Metrics] Fundraising target cut to $20B from $30B, valuation adjusted to $1.25T.",
+            "[Key Position & Outlook] Market focus shifting to the sustainability of massive AI capex vs financial returns."
+          ],
+          "industry_impact_zh": "本次融资规模缩水标志着AI一级市场的狂热阶段结束，资本开始从盲目追逐规模转向对算力基础设施资产利用率及商业化盈利能力的严格审视。对于OpenAI而言，持续的高强度现金流消耗与边际效用递减的扩容策略，正在促使其将估值逻辑从“模型先行”向“IPO预备役”的财务稳健性转型。",
+          "industry_impact_en": "The reduction in funding signifies the end of the AI hype-cycle in private markets, shifting focus toward utilization rates of computing assets and demonstrable commercial returns. OpenAI’s valuation pivot reflects the tension between its massive cash-burn requirements and the urgent need to align its financial structure with the performance expectations of pre-IPO public market investors."
+        },
         {
           "id": "76b6c00af619bb81",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此事件已从个人私德问题转化为美国AI产业控制权的地缘博弈支点。若国会强行介入，可能通过重审英伟达对华出口合规性，甚至以国家安全为由迫使公司治理架构发生结构性变更，进而重塑全球高端算力供应链的准入机制。",
           "industry_impact_en": "This incident has evolved from a personal scandal into a geopolitical lever affecting U.S. AI dominance. Congressional intervention could force a re-evaluation of Nvidia's export compliance and corporate governance, potentially triggering a restructuring of access to global high-end computing supply chains."
-        },
-        {
-          "id": "70eb2a3121c9b992",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英伟达CEO黄仁勋深陷国家安全审查危机",
-          "title_en": "He Was Jensen Huang’s ‘Pit Bull’ in D.C. Now He’s Playing Defense.",
-          "source": "Wall Street Journal",
-          "author": "Wall Street Journal",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-01T04:15:00+00:00",
-          "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
-          "event_summary_zh": "黄仁勋因被曝与涉嫌中国间谍关联女性有染，面临美国国会多委员会传唤与辞职压力",
-          "event_summary_en": "Senator Kevin Cramer and other members of Congress have demanded the resignation of Nvidia CEO Jensen Huang, citing concerns that his personal conduct creates potential extortion vulnerabilities that threaten U.S. AI national security. House committee chairs Brian Mast, John Moolenaar, and Rick Crawford have issued a formal ultimatum for Huang to testify before Congress by November 18, with the threat of subpoenas if he fails to comply.",
-          "core_facts_zh": [
-            "【核心事件】英伟达（Nvidia）CEO黄仁勋；参议员Kevin Cramer；众议院议员Brian Mast, John Moolenaar, Rick Crawford在美国国会听证会与调查委员会：面临辞职诉求及国会强制传唤警告，要求其说明私生活中的安全合规漏洞",
-            "【起因与机理】因黄仁勋被曝与疑似中国间谍存在私人关系，引发立法机构对技术安全与潜在勒索风险的极度担忧",
-            "【调查与监管诉求】国会多方委员会要求黄仁勋就个人私生活引发的国家安全风险进行说明。",
-            "【涉及范围与推进】若调查持续，英伟达将面临严苛的出口监管政策变动及董事会治理压力。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Nvidia CEO Jensen Huang; Senator Kevin Cramer; Representatives Brian Mast, John Moolenaar, Rick Crawford (U.S. Congressional committees): Facing calls for resignation and potential subpoenas to testify regarding national security vulnerabilities",
-            "[Root Cause & Mechanism] Revelations of a personal relationship with a suspected Chinese spy have raised fears of foreign intelligence influence over critical U.S. AI supply chains",
-            "[Regulatory & Investigation Focus] Congressional committees demand testimony regarding national security risks linked to the CEO's personal conduct.",
-            "[Industry Impact & Outlook] Increased risk of stringent export control adjustments and corporate governance instability for Nvidia."
-          ],
-          "industry_impact_zh": "此事件已从个人私德问题转化为英伟达最高层治理与地缘政治风险的叠加压力测试，极大增加了英伟达在对华芯片出口合规审查中的政治负债。若无法在国会传唤中给出合规性与安全性证据，英伟达的供应链准入资质与行业垄断地位将面临更严厉的行政管制调整。",
-          "industry_impact_en": "This crisis escalates from personal conduct to a corporate governance and geopolitical risk, significantly increasing Nvidia's political liability regarding export compliance. Failure to address Congressional inquiries could lead to more stringent regulatory oversight over Nvidia's access to critical markets and exacerbate risks to its supply chain dominance."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 05:35:59 UTC",
+      "updated_at": "2026-12-01 05:50:24 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 05:35:59 UTC",
+      "updated_at": "2026-12-01 05:50:24 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
