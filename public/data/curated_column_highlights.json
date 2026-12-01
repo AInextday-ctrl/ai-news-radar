@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 00:06:28 UTC",
+  "generated_at": "2026-12-01 00:20:52 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 00:06:28 UTC",
+      "updated_at": "2026-12-01 00:20:52 UTC",
       "headline_item": {
-        "id": "313aaa0bfcde8a7f",
+        "id": "c89ea8182e55689c",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic量子抗性加密算法研究进展",
-        "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
-        "source": "Scientific American",
-        "author": "Scientific American",
-        "cover_image": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
-        "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
-        "published_at": "2026-11-30T23:40:00+00:00",
-        "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
-        "event_summary_zh": "Anthropic研究团队发现一种能够更快求解模格（Module-Lattice）问题的算法，引发对后量子密码学数学假设的重新评估",
-        "event_summary_en": "Anthropic researchers have developed a new algorithm targeting the Module Learning with Errors (Module-LWE) problem, which serves as a mathematical foundation for post-quantum cryptography (PQC). While demonstrating theoretical speed improvements, the algorithm remains slower than brute force at practical key sizes, posing no immediate threat to current encryption standards.",
+        "title_zh": "Anthropic量子算法研究暂未影响NIST抗量子加密标准",
+        "title_en": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives (Cryptography Incident Review Group)",
+        "source": "Cryptography Incident Review Group",
+        "author": "Cryptography Incident Review Group",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-01T00:15:03+00:00",
+        "url": "https://cirg.org/statements/1/",
+        "event_summary_zh": "加密事件审查小组确认Anthropic提出的量子攻击算法虽有理论价值，但远未触及NIST现有抗量子密码标准的实际安全性",
+        "event_summary_en": "The Cryptography Incident Review Group (CIRG) evaluated Anthropic's research on lattice-based cryptography, concluding that the proposed quantum algorithm offers asymptotic improvements for module-lattice problems but remains far from practical feasibility. The findings do not compromise the current NIST ML-KEM and ML-DSA standards, while simultaneously reinforcing the theoretical foundation of unstructured-lattice systems.",
         "core_facts_zh": [
-          "【核心事件】Anthropic研究团队在量子加密与数学假设领域：发现了一种针对模格问题的新型快速求解算法",
-          "【起因与机理】评估当前被美国国家标准与技术研究院（NIST）采纳的量子抗性加密方案的稳健性",
-          "【关键数据与实测】Editor’s Note (1/26): This is a developing story and will be updated.。",
-          "【各方立场与态度】行业意义：该发现提示当前被多国采纳的后量子密码学数学假设需进一步压力测试。"
+          "【核心事件】加密事件审查小组（CIRG）、Anthropic在后量子密码（PQC）学术与工业安全评估领域：对格密码量子攻击算法的安全性影响进行评估，确认为理论改进而非实际威胁",
+          "【起因与机理】验证 frontier AI 实验室对密码学标准抗量子能力的研究结论及其对 NIST 标准的影响",
+          "【关键技术规格】Anthropic提出针对模块格加密的量子攻击算法但计算成本极高。",
+          "【各方立场与态度】研究结果进一步支撑了非结构化格密码的安全性地位。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic Research Team: Discovered a faster algorithm to solve module-lattice problems",
-          "[Root Cause & Mechanism] To stress-test the mathematical assumptions underlying NIST-backed post-quantum encryption schemes",
-          "[Key Metrics] Editor’s Note (1/26): This is a developing story and will be updated.",
-          "[Key Position & Outlook] Industry implication: Highlights the need for deeper mathematical stress-testing of NIST-backed encryption standards."
+          "[Core Event] Cryptography Incident Review Group (CIRG), Anthropic: Assessed the impact of a proposed quantum algorithm on lattice-based crypto standards, finding no practical vulnerability.",
+          "[Root Cause & Mechanism] To validate research on AI-driven cryptographic analysis and its implications for NIST standards.",
+          "[Key Fact Detail] Anthropic proposed a quantum algorithm for module-lattices with prohibitive computational costs.",
+          "[Key Position & Outlook] Research findings bolster the theoretical validity of unstructured-lattice cryptography."
         ],
-        "industry_impact_zh": "此项研究揭示了AI在数学推演领域的“勘误”能力，通过AI寻找密码学原语的逻辑弱点将成为未来攻防博弈的新常态。尽管当前算法在工程实现上属“银河级”复杂度，但随着AI对高维数学空间解析效率的提升，后量子密码学的参数规模与安全性边界或将面临更严苛的审计要求。",
-        "industry_impact_en": "This development highlights the emerging capability of AI in mathematical derivation, marking a shift where AI is used to audit the logical vulnerabilities of cryptographic primitives. While currently inefficient at practical scales, the evolution of AI-driven high-dimensional analysis necessitates a more rigorous safety margin for future post-quantum cryptographic standards."
+        "industry_impact_zh": "AI实验室切入密码分析领域标志着“AI辅助计算攻击”正式进入加密体系防御评估视野，虽然现阶段仅属于渐进式理论探讨，但这种针对代数结构的算法改进能力要求后续密码标准必须加速向更抗干扰的非结构化体系演进。未来密码安全将不再仅是数学界的闭环，而是演变为对计算复杂度与AI算法挖掘效率的动态博弈。",
+        "industry_impact_en": "The entry of AI labs into cryptanalysis marks a shift toward AI-assisted adversarial research in cryptographic defense. While the current findings remain theoretical, the capability to exploit algebraic structures necessitates an industry pivot toward more resilient, unstructured lattice systems to mitigate future compute-intensive threats."
       },
       "headlines": [
+        {
+          "id": "c89ea8182e55689c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic量子算法研究暂未影响NIST抗量子加密标准",
+          "title_en": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives (Cryptography Incident Review Group)",
+          "source": "Cryptography Incident Review Group",
+          "author": "Cryptography Incident Review Group",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-01T00:15:03+00:00",
+          "url": "https://cirg.org/statements/1/",
+          "event_summary_zh": "加密事件审查小组确认Anthropic提出的量子攻击算法虽有理论价值，但远未触及NIST现有抗量子密码标准的实际安全性",
+          "event_summary_en": "The Cryptography Incident Review Group (CIRG) evaluated Anthropic's research on lattice-based cryptography, concluding that the proposed quantum algorithm offers asymptotic improvements for module-lattice problems but remains far from practical feasibility. The findings do not compromise the current NIST ML-KEM and ML-DSA standards, while simultaneously reinforcing the theoretical foundation of unstructured-lattice systems.",
+          "core_facts_zh": [
+            "【核心事件】加密事件审查小组（CIRG）、Anthropic在后量子密码（PQC）学术与工业安全评估领域：对格密码量子攻击算法的安全性影响进行评估，确认为理论改进而非实际威胁",
+            "【起因与机理】验证 frontier AI 实验室对密码学标准抗量子能力的研究结论及其对 NIST 标准的影响",
+            "【关键技术规格】Anthropic提出针对模块格加密的量子攻击算法但计算成本极高。",
+            "【各方立场与态度】研究结果进一步支撑了非结构化格密码的安全性地位。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Cryptography Incident Review Group (CIRG), Anthropic: Assessed the impact of a proposed quantum algorithm on lattice-based crypto standards, finding no practical vulnerability.",
+            "[Root Cause & Mechanism] To validate research on AI-driven cryptographic analysis and its implications for NIST standards.",
+            "[Key Fact Detail] Anthropic proposed a quantum algorithm for module-lattices with prohibitive computational costs.",
+            "[Key Position & Outlook] Research findings bolster the theoretical validity of unstructured-lattice cryptography."
+          ],
+          "industry_impact_zh": "AI实验室切入密码分析领域标志着“AI辅助计算攻击”正式进入加密体系防御评估视野，虽然现阶段仅属于渐进式理论探讨，但这种针对代数结构的算法改进能力要求后续密码标准必须加速向更抗干扰的非结构化体系演进。未来密码安全将不再仅是数学界的闭环，而是演变为对计算复杂度与AI算法挖掘效率的动态博弈。",
+          "industry_impact_en": "The entry of AI labs into cryptanalysis marks a shift toward AI-assisted adversarial research in cryptographic defense. While the current findings remain theoretical, the capability to exploit algebraic structures necessitates an industry pivot toward more resilient, unstructured lattice systems to mitigate future compute-intensive threats."
+        },
         {
           "id": "313aaa0bfcde8a7f",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "Broadcom收购后VMware的激进定价策略正引发广泛的“去虚拟化”潮，企业不再将平台粘性视为不可逾越的护城河。此案例显示，中型企业通过管理外包服务商与Hyper-V等竞争性产品的组合方案，已具备高效剔除高溢价虚拟化技术栈的技术储备与决策路径。",
           "industry_impact_en": "Broadcom’s aggressive pricing strategy for VMware is triggering a widespread 'de-virtualization' trend, as enterprises no longer view platform lock-in as an insurmountable barrier. This case proves that mid-sized firms, leveraging managed services and competitive alternatives like Hyper-V, have developed the technical resilience and strategic pathways to effectively exit over-priced virtualization stacks."
-        },
-        {
-          "id": "626c3fd7b476998d",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "Anthropic加密算法突破引发的安全恐慌",
-          "title_en": "A mystery cybersecurity paper is sowing panic in the AI world",
-          "source": "The Verge AI",
-          "author": "Hayden Field",
-          "cover_image": "https://ainewsradar.xyz/images/verge_b4efd43d1264070b.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_b4efd43d1264070b.jpg",
-          "published_at": "2026-11-30T23:06:28+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-          "event_summary_zh": "Anthropic工程师预告加密研究小组成立，引发学术界对现行RSA加密算法被AI破解的恐慌与猜测",
-          "event_summary_en": "Anthropic software engineer Steve Weis announced the formation of a 'Cryptography Incident Review Group' (CIRG) involving experts from Stanford, MIT, and IBM Research. Speculation is mounting that Anthropic has achieved a significant cryptanalysis breakthrough potentially affecting RSA-2048, though no official research paper has been released, leaving the security community concerned over existing encryption standards.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic软件工程师Steve Weis、斯坦福大学、麻省理工学院（MIT）、IBM Research专家在社交媒体及学术界密码分析讨论环境：宣布成立加密事件审查小组，疑似掌握威胁现有加密协议（如RSA-2048）的技术突破",
-            "【起因与机理】应对AI驱动的密码分析能力提升及后量子密码学的前瞻性安全布局需求",
-            "【关键技术规格】核心动因：AI实验室在复杂密码分析领域取得理论突破引发行业关注。",
-            "【涉及范围与推进】行业后续：需密切关注Anthropic官方关于后量子加密技术的正式发布与技术白皮书。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Steve Weis (Anthropic Software Engineer) and researchers from Stanford, MIT, and IBM Research: Formed a Cryptography Incident Review Group (CIRG) amid rumors of an AI-driven breakthrough in breaking encryption standards like RSA-2048",
-            "[Root Cause & Mechanism] The need for proactive security measures against advancing AI-powered cryptanalysis capabilities",
-            "[Regulatory & Investigation Focus] Motivation: AI-driven theoretical breakthroughs in cryptanalysis triggering industry alarm.",
-            "[Key Position & Outlook] Outlook: Awaiting official announcement and technical documentation from Anthropic."
-          ],
-          "industry_impact_zh": "若AI实验室确认具备高效破解RSA算法的能力，意味着现有基于计算困难性假设的公钥加密体系将面临生存危机，安全防御重心将不可逆地转向后量子密码（PQC）标准。此事件反映出AI作为“双刃剑”已开始向底层数字信任架构发起冲击，商业侧需立即评估核心业务数据加密协议的脆弱性与升级成本。",
-          "industry_impact_en": "If AI laboratories prove capable of efficient RSA decryption, the fundamental assumption of computational difficulty in current public-key infrastructure is invalidated, necessitating an immediate shift toward post-quantum cryptography (PQC). This underscores that AI is now destabilizing the foundational architecture of digital trust, compelling enterprises to reassess the cryptographic resilience of their data infrastructure."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 00:06:28 UTC",
+      "updated_at": "2026-12-01 00:20:52 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -251,10 +251,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
             "platform": "x",
             "verified": true
           },
@@ -279,10 +279,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 00:06:28 UTC",
+      "updated_at": "2026-12-01 00:20:52 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +446,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "30.1k",
+          "stars": "30.2k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
