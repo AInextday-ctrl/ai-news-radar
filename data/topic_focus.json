@@ -1,218 +1,44 @@
 {
-  "updated_at": "2026-12-01T07:21:34.745026+00:00",
+  "updated_at": "2026-12-01T11:49:14.889542+00:00",
   "topics": [
     {
-      "topic_id": "topic_anthropic_cryptography_breakthrough",
+      "topic_id": "topic_nvidia_ceo_espionage_crisis",
       "heat_score": 9.8,
-      "badge_zh": "🔥 24h 领跑爆点",
-      "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "后量子加密与安全危机",
-      "category_tag_en": "Post-Quantum Cryptography & Security Risk",
-      "title_zh": "Anthropic量子算法引爆加密解密安全恐慌",
-      "title_en": "Anthropic's Quantum Algorithm Triggers Global Security Panic",
-      "summary_zh": "Anthropic研发出可加速求解模格问题的新型量子算法，引发关于破解NIST ML-KEM抗量子加密标准的广泛担忧。OpenAI已叫停内部相关高风险数学研究，全球网络安全架构面临重构压力。",
-      "summary_en": "Anthropic has developed a quantum algorithm capable of solving module-lattice problems, raising fears about breaking the NIST ML-KEM post-quantum encryption standard. OpenAI has halted internal high-risk research as the cybersecurity community braces for a potential architecture overhaul.",
-      "perspective_pro": {
-        "role_zh": "🟢 技术演进派",
-        "role_en": "🟢 Research Proponents",
-        "speaker_zh": "Anthropic 顶尖数学研究员",
-        "speaker_en": "Anthropic research team",
-        "point_zh": "认为数学假设的突破是技术必然，通过算力验证理论边界有助于在恶意攻击前发现系统漏洞，从而倒逼加密技术的下一代升级。",
-        "point_en": "Argues that theoretical breakthroughs are inevitable; validating these boundaries is essential for proactive defense, ultimately forcing a necessary upgrade to next-gen cryptographic systems."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 工业理性派",
-        "role_en": "🔴 Industrial Pragmatists",
-        "speaker_zh": "密码事件审查小组 (CIRG)",
-        "speaker_en": "Cryptography Incident Review Group",
-        "point_zh": "指出该算法在真实密钥规模下的计算开销远超理论预期，目前的恐慌属于“数学乐观派”引发的过度反应，实质性威胁尚未达成。",
-        "point_en": "Points out that the algorithm's real-world computation cost far exceeds theoretical projections, labeling the current panic as an overreaction by 'math optimists' without immediate threat."
-      },
-      "linked_news": [
-        {
-          "id": "c89ea8182e55689c",
-          "title_zh": "Anthropic量子算法研究暂未影响NIST抗量子加密标准",
-          "title_en": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives (Cryptography Incident Review Group)",
-          "source": "Cryptography Incident Review Group",
-          "url": "https://cirg.org/statements/1/",
-          "image_url": null,
-          "hot_score": 4,
-          "published_at": "2026-12-01T00:15:03+00:00"
-        },
-        {
-          "id": "313aaa0bfcde8a7f",
-          "title_zh": "Anthropic量子抗性加密算法研究进展",
-          "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
-          "source": "Scientific American",
-          "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
-          "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
-          "hot_score": 5,
-          "published_at": "2026-11-30T23:40:00+00:00"
-        },
-        {
-          "id": "a524a22f33c39622",
-          "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
-          "title_en": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard (The Guardian)",
-          "source": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
-          "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
-          "hot_score": 5,
-          "published_at": "2026-11-30T21:15:00+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "81f1e8425e2e84d4",
-          "author": "@rasbt",
-          "author_handle": "@rasbt",
-          "author_avatar": "https://unavatar.io/x/rasbt",
-          "content_zh": "Anthropic 从公开的研究中受益匪浅：Transformer、缩放定律以及许多培训和培训后的进步。\n\n因此，《我们必须开拓前沿，第二部分》中的“强大的安全性来保护模型权重和算法秘密并打击蒸馏”部分听起来有点像拉上梯子。\n\n许多开放研究也来自中国实验室：",
-          "content_en": "Anthropic has benefited enormously from publicly available research: the Transformer, scaling laws, and many training and post-training advances.\n\nSo the \"strong security to protect model weights and algorithmic secrets and crack down on distillation\" part of \"We Must Pace the Frontier, Part 2\" sounds a bit like pulling up the ladder.\n\nAnd a lot of that open research comes from Chinese labs, too:",
-          "url": "https://x.com/rasbt/status/2127554452055830864",
-          "platform": "x"
-        }
-      ],
-      "linked_tool": {
-        "id": "wf_rag_anti_hallucination_pipeline",
-        "name": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
-        "title_zh": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
-        "title_en": "Enterprise Anti-Hallucination Hybrid RAG & Re-Ranking Pipeline",
-        "desc_zh": "彻底解决企业私有知识库‘答非所问’和‘空穴来风’的问题，采用 BM25 关键词匹配 + 稠密向量混合召回 + BGE-Reranker 双路重排的最佳实战黄金参数组合。",
-        "desc_en": "Solves knowledge-base hallucination via hybrid search (BM25 + Dense Vector) fused with BGE-Reranker cross-encoder scoring and semantic chunking.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Dify / FastGPT / LlamaIndex / LangChain",
-        "config_filename": "rag_pipeline_config.json"
-      },
-      "linked_counts": {
-        "news": 3,
-        "tweets": 1,
-        "has_tool": true
-      },
-      "id": "topic_anthropic_cryptography_breakthrough",
-      "stance_matrix": {
-        "pro_point_zh": "认为数学假设的突破是技术必然，通过算力验证理论边界有助于在恶意攻击前发现系统漏洞，从而倒逼加密技术的下一代升级。",
-        "pro_author": "Anthropic 顶尖数学研究员",
-        "con_point_zh": "指出该算法在真实密钥规模下的计算开销远超理论预期，目前的恐慌属于“数学乐观派”引发的过度反应，实质性威胁尚未达成。",
-        "con_author": "密码事件审查小组 (CIRG)",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Argues that theoretical breakthroughs are inevitable; validating these boundaries is essential for proactive defense, ultimately forcing a necessary upgrade to next-gen cryptographic systems.",
-        "con_point_en": "Points out that the algorithm's real-world computation cost far exceeds theoretical projections, labeling the current panic as an overreaction by 'math optimists' without immediate threat.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
-      }
-    },
-    {
-      "topic_id": "topic_apple_openai_ip_theft",
-      "heat_score": 9.5,
       "badge_zh": "⚡ 商业与算力风暴",
       "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "企业间谍与策略窃取",
-      "category_tag_en": "Corporate Espionage & IP Theft",
-      "title_zh": "苹果指控OpenAI非法盗取481项核心机密",
-      "title_en": "Apple Accuses OpenAI of Stealing 481 Core Trade Secrets",
-      "summary_zh": "苹果在加州法院修订诉状，指控OpenAI通过系统性挖角，非法窃取涉及产品策略与底层硬件设计的481项商业机密，认为此举仅是科技巨头间不正当竞争的冰山一角。",
-      "summary_en": "Apple has amended its lawsuit in California, alleging that OpenAI systematically stole 481 trade secrets related to product strategy and hardware design through targeted poaching, claiming this is only the tip of the iceberg in industrial competition.",
+      "category_tag_zh": "地缘政治与治理风险",
+      "category_tag_en": "Geopolitics & Governance Risk",
+      "title_zh": "黄仁勋陷“间谍交往”丑闻，英伟达国会辞职压力剧增",
+      "title_en": "Jensen Huang Faces Congressional Resignation Calls Over Espionage Ties",
+      "summary_zh": "英伟达CEO黄仁勋被曝与涉嫌中国间谍关联女性有染，该事件叠加公司在合规禁令下仍与被制裁企业往来的多项内部文件曝光，引发美国国会严厉质询与辞职呼声，核心技术护城河正面临前所未有的政治审查危机。",
+      "summary_en": "Nvidia CEO Jensen Huang is facing severe congressional scrutiny and calls for resignation following reports of his ties to a woman allegedly linked to Chinese espionage, compounded by internal leaks showing Nvidia's ongoing transactions with sanctioned firms, jeopardizing the company's regulatory standing.",
       "perspective_pro": {
-        "role_zh": "🟢 创新开放派",
-        "role_en": "🟢 Open Innovation Advocates",
-        "speaker_zh": "OpenAI 人才招聘与研发团队",
-        "speaker_en": "OpenAI talent acquisition",
-        "point_zh": "主张人才流动是科技迭代的核心驱动力，苹果试图通过法律诉讼限制工程师的智力跨企业应用，阻碍了AI行业的人才红利最大化。",
-        "point_en": "Argues that talent mobility is the engine of innovation and that Apple's litigation is a protectionist attempt to limit the cross-pollination of expertise, hindering industry-wide progress."
+        "role_zh": "🟢 行业稳定派",
+        "role_en": "🟢 Industry Stability Advocate",
+        "speaker_zh": "英伟达董事会支持者及华尔街分析师",
+        "speaker_en": "Nvidia Board supporters and Wall Street analysts",
+        "point_zh": "认为黄仁勋作为行业领袖的个人私生活不应干扰全球AI供应链的战略稳定性，且英伟达的技术领先地位对国家安全具有不可替代的资产价值。",
+        "point_en": "Argue that private matters should not jeopardize the strategic stability of the global AI supply chain, emphasizing Nvidia's technical dominance as a critical national security asset."
       },
       "perspective_con": {
-        "role_zh": "🔴 资产合规派",
-        "role_en": "🔴 Asset Compliance Advocates",
-        "speaker_zh": "苹果法务与风控中心",
-        "speaker_en": "Apple Legal & Risk Compliance",
-        "point_zh": "强调企业核心商业机密具有不可侵犯的属性，OpenAI并非单纯挖角，而是有组织的商业窃密，必须通过司法手段重塑行业竞争底线。",
-        "point_en": "Asserts that trade secrets are the bedrock of enterprise value; they view OpenAI's actions as organized industrial espionage that demands judicial intervention to uphold market ethics."
+        "role_zh": "🔴 国家安全审计派",
+        "role_en": "🔴 National Security Skeptic",
+        "speaker_zh": "美国国会两党议员与合规审查委员会",
+        "speaker_en": "US Congressional Oversight Committee members",
+        "point_zh": "指出CEO的深度安全漏洞不仅威胁公司治理，更可能通过个人关联导致核心算力数据与出口管制的合规性崩溃，要求彻底清洗管理层。",
+        "point_en": "Assert that the CEO’s security vulnerabilities threaten corporate governance and could lead to a total breakdown in compliance with export controls, demanding a complete management overhaul."
       },
       "linked_news": [
         {
-          "id": "a4a0eb85ed1096e0",
-          "title_zh": "苹果指控OpenAI非法窃取其核心商业机密",
-          "title_en": "Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg",
-          "source": "Bloomberg",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+          "id": "19a3fa99c04a4251",
+          "title_zh": "英伟达忽视合规预警，涉及非法芯片转运",
+          "title_en": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+          "source": "New York Times",
+          "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
+          "image_url": "https://ainewsradar.xyz/images/nyt_65384ca3745cdfc3.jpg",
           "hot_score": 5,
-          "published_at": "2026-12-01T01:15:01+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "5872b0227940ca03",
-          "author": "Thomas Wolf",
-          "author_handle": "@Thom_Wolf",
-          "author_avatar": "https://unavatar.io/x/Thom_Wolf",
-          "content_zh": "2025 年，我认为人工智能模型是优秀的学生，但还无法提出新问题或构建新框架。\n\n这可能是第一个严重的反例。证明一个猜想就是回答一个我们已经有的问题。提出一种新的张量几何结构类似于提出这样一个问题。\n\n数学中可以提出无数的问题，挑战在于找到富有成效的问题。这里有一个好兆头：有几篇配套论文建议将其用于电路下界和向日葵界。\n\n等待更多数学家的参与，但如果它成立，这将是一件大事。\n\n“人工智能理论构建”的关键悬而未决的问题仍然是这个过程，这个过程在这里相当不透明：有多少来自模型与人类驾驶？\n希望 OpenAI 能够提供更多透明度。",
-          "content_en": "In 2025 I argued AI models are great students but can't yet ask new questions or build new frameworks.\n\nThis could be the first serious counterexample. Proving a conjecture is answering a question we already had. Proposing a new geometry for tensors is akin to formulating one such question.\n\nEndless questions can be formulated in math, the challenge is finding the fruitful ones. A good sign here: several companion papers are proposed to use it for circuit lower bounds and sunflower bounds.\n\nWaiting for more mathematicians to weigh in, but if it holds, this is a big one.\n\nThe key open question for \"AI theory-building\" remains the process, which is quite opaque here: how much came from the model vs. human steering? \nWould love more transparency from OpenAI there.",
-          "url": "https://x.com/Thom_Wolf/status/2127591628366053807",
-          "platform": "x"
-        }
-      ],
-      "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 盲目重构全量文件、使用已弃用 API 或编造虚假第三方依赖包，强制执行防御性编程与自动化单测补全。",
-        "desc_en": "Prevents AI from hallucinating npm packages, breaking documentation, or re-writing entire files. Enforces defensive coding and unit tests.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Cursor / Windsurf / Copilot / VSCode",
-        "config_filename": ".cursorrules"
-      },
-      "linked_counts": {
-        "news": 1,
-        "tweets": 1,
-        "has_tool": true
-      },
-      "id": "topic_apple_openai_ip_theft",
-      "stance_matrix": {
-        "pro_point_zh": "主张人才流动是科技迭代的核心驱动力，苹果试图通过法律诉讼限制工程师的智力跨企业应用，阻碍了AI行业的人才红利最大化。",
-        "pro_author": "OpenAI 人才招聘与研发团队",
-        "con_point_zh": "强调企业核心商业机密具有不可侵犯的属性，OpenAI并非单纯挖角，而是有组织的商业窃密，必须通过司法手段重塑行业竞争底线。",
-        "con_author": "苹果法务与风控中心",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Argues that talent mobility is the engine of innovation and that Apple's litigation is a protectionist attempt to limit the cross-pollination of expertise, hindering industry-wide progress.",
-        "con_point_en": "Asserts that trade secrets are the bedrock of enterprise value; they view OpenAI's actions as organized industrial espionage that demands judicial intervention to uphold market ethics.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
-      }
-    },
-    {
-      "topic_id": "topic_nvidia_huang_scandal",
-      "heat_score": 9.2,
-      "badge_zh": "⚡ 商业与算力风暴",
-      "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "高管道德与地缘安全",
-      "category_tag_en": "Executive Ethics & Geopolitical Security",
-      "title_zh": "黄仁勋卷入华裔间谍丑闻引发退职压力",
-      "title_en": "Nvidia CEO Jensen Huang Faces Resignation Calls Over Scandal",
-      "summary_zh": "英伟达CEO黄仁勋因被曝与涉嫌中国间谍关联的女性交往，引发美国国会针对国家安全风险的激烈质询，叠加其家族企业与英伟达的利益勾连指控，面临空前的辞职压力与合规危机。",
-      "summary_en": "Nvidia CEO Jensen Huang faces intense questioning and calls for resignation following allegations of a relationship with a woman tied to Chinese intelligence, exacerbated by scrutiny over his family's financial entanglements with the company.",
-      "perspective_pro": {
-        "role_zh": "🟢 业务坚定派",
-        "role_en": "🟢 Business Continuity Supporters",
-        "speaker_zh": "英伟达长期机构投资者",
-        "speaker_en": "Long-term institutional investors",
-        "point_zh": "认为黄仁勋作为英伟达灵魂人物的个人生活不应凌驾于公司业务之上，政治化的审查将严重扰乱全球算力供应链的稳定性。",
-        "point_en": "Argues that Huang's role as the architectural genius of Nvidia outweighs personal scrutiny and that politicized attacks threaten the stability of the global compute supply chain."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 国家安全理性派",
-        "role_en": "🔴 National Security Realists",
-        "speaker_zh": "美国国会监管委员会",
-        "speaker_en": "US Congressional Committees",
-        "point_zh": "黄仁勋作为核心算力资产管理者，其私人关联的安全性直接影响美国地缘政治安全，任何利益冲突都必须经过严格的合规清算。",
-        "point_en": "Asserts that as the gatekeeper of critical compute assets, the CEO's personal associations are a matter of national security, requiring strict compliance and accountability."
-      },
-      "linked_news": [
+          "published_at": "2026-12-01T10:50:43+00:00"
+        },
         {
           "id": "f8245482fbf73bfc",
           "title_zh": "黄仁勋陷华裔间谍丑闻引发美国国会辞职呼声",
@@ -232,59 +58,227 @@
           "image_url": null,
           "hot_score": 5,
           "published_at": "2026-12-01T04:15:00+00:00"
-        },
-        {
-          "id": "ffe2fe1604a9b38d",
-          "title_zh": "特朗普家族与英伟达商业关联引发合规质疑",
-          "title_en": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
-          "source": "New York Times",
-          "url": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html?unlocked_article_code=1.UVE.LaGd.LDFWi55JxSS3&smid=nytcore-ios-share",
-          "image_url": "https://ainewsradar.xyz/images/nyt_0e4baffa23b9db1d.jpg",
-          "hot_score": 5,
-          "published_at": "2026-11-30T22:30:00+00:00"
         }
       ],
       "linked_tweets": [
         {
-          "id": "fd76ec0abae7c6b4",
-          "author": "@jaredkushner",
-          "author_handle": "@jaredkushner",
-          "author_avatar": "https://unavatar.io/x/jaredkushner",
-          "content_zh": "托尼·布莱尔爵士、@SEPeaceMissions、@nmladenov 和 @BoardOfPeace 领导团队与我一起向 @realDonaldTrump 通报了我们在加沙的进展情况。\n\n在特朗普总统的领导下，战争结束了，所有活着的人质被释放，遇难者遗体被归还，人道主义物资激增。\n\n我们已经走了很长的路，但仍有很多工作要做。双方必须履行承诺，包括永久且可核查地解除哈马斯的武装。\n\n如果政治领导人做出正确的决定，我们就有绝佳的机会来改变导致如此多苦难的条件，并为加沙人民创造一个根本不同的未来——一个由机会、尊严和繁荣以及以色列的持久安全所定义的未来。\n\n特朗普总统重申全力支持该计划。现在是果断从承诺转向实施的时候了。",
-          "content_en": "Sir Tony Blair, @SEPeaceMissions, @nmladenov and the @BoardOfPeace leadership team joined me in briefing @realDonaldTrump on our progress in Gaza.\n\nUnder President Trump’s leadership, the war was brought to an end, all living hostages were released, the remains of those who lost their lives were returned, and humanitarian supplies have surged.\n\nWe have come a long way, but there is still much work to do. Both sides must fulfill their commitments, including the permanent and verifiable disarmament of Hamas.\n\nIf political leaders make the right decisions, we have an extraordinary opportunity to change the conditions that have led to so much suffering and create a fundamentally different future for the people of Gaza—one defined by opportunity, dignity and prosperity, alongside lasting security for Israel.\n\nPresident Trump reaffirmed his full support for the plan. Now is the time to move decisively from commitments to implementation.",
-          "url": "https://x.com/jaredkushner/status/2127574454431580618",
+          "id": "933a17cda8c3aa9f",
+          "author": "@TeksEdge",
+          "author_handle": "@TeksEdge",
+          "author_avatar": "https://unavatar.io/x/TeksEdge",
+          "content_zh": "🛜 您可以将您家中所有具有 AI 功能的计算机转变为您自己的本地 AI 推理集群！\n\nNVIDIA发布了PAIR 1.1.0，并且支持vLLM。 👈\n\nPAIR = 个人人工智能路由器。\n\n因此，现在您的本地编码工具运行多个代理，但所有这些推理请求不再竞争 1x GPU 上的资源，而是分布在您家中的多台计算机上。\n\n它适用于...\n💻 Windows 电脑\n🐧 Linux 电脑\n🍎 苹果硅 Mac\n🟢DGX Spark\n🟢RTX Spark\n\n支持的推理引擎...\n✅ 奥拉玛\n✅ LM工作室\n✅ 骆驼.cpp\n🔥 vLLM（新）\n\n还记得 NVIDIA 早期运行 Qwen3.6-35B-A3B 的五子代理 Hermes 演示吗？\n🐌 单 RTX Spark 笔记本电脑 → 18m\n🚀 RTX Spark + DGX Spark + RTX 5090 → 8m 48s\n\n任务完成时间减少约 51%。\n\n以下是 PAIR 1.1.0 中的新增功能...\n✅ 在 Linux 和 Apple Silicon 上托管 vLLM\n✅ OpenAI Responses API 路由与兼容引擎\n✅ ModelScope GGUF 下载\n✅ 远程模型下载管理\n✅ 按需加载下载的 vLLM 模型\n🔐 加密的节点间通信\n🌐本地网络发现\n💻 桌面+无头界面\n🔓 阿帕奇 2.0\n\n推理不需要互联网连接。\n\nPAIR 分发独立的推理请求。它不会组合 VRAM 或在计算机之间拆分单个模型。\n\nALT 中的剧本。",
+          "content_en": "🛜 You can turn all those AI-capable computers sitting around your house into your own local AI inference cluster!\n\nNVIDIA released PAIR 1.1.0, and it supports vLLM. 👈\n\nPAIR = Personal AI Router.\n\nSo now your local coding harness running multiple agents, but instead of all those inference requests competing for resources on 1x GPU, they're distributed across the computers in your house.\n\nIt works on ...\n💻 Windows PCs\n🐧 Linux PCs\n🍎 Apple Silicon Macs\n🟢 DGX Spark\n🟢 RTX Spark\n\nSupported inference engines ...\n✅ Ollama\n✅ LM Studio\n✅ llama.cpp\n🔥 vLLM (NEW)\n\nRemember NVIDIA's earlier five-subagent Hermes demonstration running Qwen3.6-35B-A3B?\n🐌 Single RTX Spark laptop → 18m\n🚀 RTX Spark + DGX Spark + RTX 5090 → 8m 48s\n\n~51% reduction in task completion time.\n\nAnd here's what's new in PAIR 1.1.0 ...\n✅ Managed vLLM on Linux and Apple Silicon\n✅ OpenAI Responses API routing w/compatible engines\n✅ ModelScope GGUF downloads\n✅ Remote model download management\n✅ On-demand loading of downloaded vLLM models\n🔐 Encrypted inter-node communications\n🌐 Local network discovery\n💻 Desktop + headless interface\n🔓 Apache 2.0\n\nNo internet connection needed for inference.\n\nPAIR distributes independent inference requests. It doesn't combine VRAM or split a single model across computers.\n\nPlaybook in ALT.",
+          "url": "https://x.com/TeksEdge/status/2127621713445650729",
           "platform": "x"
         }
       ],
       "linked_tool": {
-        "id": "wf_deepseek_r1_ollama_local_sota",
-        "name": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
-        "desc_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
-        "desc_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Ollama / OpenWebUI / vLLM",
-        "config_filename": "Modelfile.deepseek-opt"
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
       },
       "linked_counts": {
         "news": 3,
         "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_nvidia_huang_scandal",
+      "id": "topic_nvidia_ceo_espionage_crisis",
       "stance_matrix": {
-        "pro_point_zh": "认为黄仁勋作为英伟达灵魂人物的个人生活不应凌驾于公司业务之上，政治化的审查将严重扰乱全球算力供应链的稳定性。",
-        "pro_author": "英伟达长期机构投资者",
-        "con_point_zh": "黄仁勋作为核心算力资产管理者，其私人关联的安全性直接影响美国地缘政治安全，任何利益冲突都必须经过严格的合规清算。",
-        "con_author": "美国国会监管委员会",
+        "pro_point_zh": "认为黄仁勋作为行业领袖的个人私生活不应干扰全球AI供应链的战略稳定性，且英伟达的技术领先地位对国家安全具有不可替代的资产价值。",
+        "pro_author": "英伟达董事会支持者及华尔街分析师",
+        "con_point_zh": "指出CEO的深度安全漏洞不仅威胁公司治理，更可能通过个人关联导致核心算力数据与出口管制的合规性崩溃，要求彻底清洗管理层。",
+        "con_author": "美国国会两党议员与合规审查委员会",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Argues that Huang's role as the architectural genius of Nvidia outweighs personal scrutiny and that politicized attacks threaten the stability of the global compute supply chain.",
-        "con_point_en": "Asserts that as the gatekeeper of critical compute assets, the CEO's personal associations are a matter of national security, requiring strict compliance and accountability.",
+        "pro_point_en": "Argue that private matters should not jeopardize the strategic stability of the global AI supply chain, emphasizing Nvidia's technical dominance as a critical national security asset.",
+        "con_point_en": "Assert that the CEO’s security vulnerabilities threaten corporate governance and could lead to a total breakdown in compliance with export controls, demanding a complete management overhaul.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_anthropic_crypto_breakthrough",
+      "heat_score": 9.5,
+      "badge_zh": "🔥 24h 领跑爆点",
+      "badge_en": "🔥 24h Breakthrough",
+      "category_tag_zh": "密码学与安全界限",
+      "category_tag_en": "Cryptography & Security Bounds",
+      "title_zh": "Anthropic破解后量子密码，引发互联网安全界恐慌",
+      "title_en": "Anthropic Model Cracks Post-Quantum Encryption, Sparking Security Alarm",
+      "summary_zh": "Anthropic最新研究显示其模型在特定数学条件下破解了后量子加密标准，引起安全界对基础设施加密失效的极度忧虑。尽管MIT认为该突破处于理论阶段，但业界关于AI是否已触及数学证明边界的辩论迅速激化。",
+      "summary_en": "Anthropic’s recent research showing its AI can identify theoretical weaknesses in post-quantum encryption standards has triggered widespread panic over infrastructure security. While MIT deems the findings theoretical, the debate over whether AI has crossed the threshold into cracking fundamental cryptographic proofs has intensified.",
+      "perspective_pro": {
+        "role_zh": "🟢 技术突破派",
+        "role_en": "🟢 Breakthrough Accelerationists",
+        "speaker_zh": "Anthropic 研发团队与前沿AI学者",
+        "speaker_en": "Anthropic Research Team & Frontier AI scholars",
+        "point_zh": "强调AI发现数学模式的能力已超越人类直觉，该研究不仅是技术上的胜利，更是逼迫行业提前迭代至下一代抗量子防御体系的必要倒逼。",
+        "point_en": "Maintain that AI’s ability to uncover mathematical patterns exceeds human intuition; this is a necessary catalyst for forcing the industry to iterate toward next-gen quantum-resistant defenses."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 工业稳健派",
+        "role_en": "🔴 Security Realists",
+        "speaker_zh": "全球加密学界专家与互联网基础设施运营方",
+        "speaker_en": "Global cryptographers & internet infrastructure operators",
+        "point_zh": "质疑其模型输出的数学严谨性，指出在未经大规模实证前传播“破解”言论会诱发系统性金融恐慌，存在巨大的商业认知泡沫。",
+        "point_en": "Question the mathematical rigor of the output, warning that claiming a 'breakthrough' without large-scale empirical verification creates systemic panic and significant commercial hype-bubbles."
+      },
+      "linked_news": [
+        {
+          "id": "b8ba3777a46590bb",
+          "title_zh": "Anthropic破解密码学标准，引发业界忧虑",
+          "title_en": "OpenAI warns an AI encryption breakthrough could melt the internet as Anthropic's models find a theoretical weakness",
+          "source": "THE DECODER",
+          "url": "https://the-decoder.com/openai-warns-an-ai-encryption-breakthrough-could-melt-the-internet-as-anthropics-models-find-a-theoretical-weakness/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_a709b66004d8bf4a.jpg",
+          "hot_score": 4,
+          "published_at": "2026-12-01T10:37:11+00:00"
+        },
+        {
+          "id": "ff095314ca57911a",
+          "title_zh": "实际上，Anthropic 的密码学突破性突破还不错",
+          "title_en": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+          "source": "MIT Tech Review",
+          "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+          "image_url": "https://ainewsradar.xyz/images/mittr_628583765d739559.jpg",
+          "hot_score": 3,
+          "published_at": "2026-12-01T10:25:16+00:00"
+        }
+      ],
+      "linked_tweets": [
+        {
+          "id": "064c353f0d8b63c4",
+          "author": "@avichal",
+          "author_handle": "@avichal",
+          "author_avatar": "https://unavatar.io/x/avichal",
+          "content_zh": "今天有很多人来询问人类密码学论文\n\n所以我写了一份 4000 字的指南，涵盖了发生的事情、一些密码学基础知识、哪些系统面临风险以及如何准备\n\n希望它有用！ https://x.com/i/article/2127547147046543360",
+          "content_en": "Tons of people reached out today asking about the Anthropic cryptography paper\n\nSo I wrote a 4000-word guide that covers what happened, some cryptography basics, what systems are at risk, and how to prepare\n\nHope it's useful! https://x.com/i/article/2127547147046543360",
+          "url": "https://x.com/avichal/status/2127604788699558099",
+          "platform": "x"
+        }
+      ],
+      "linked_tool": {
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
+      },
+      "linked_counts": {
+        "news": 2,
+        "tweets": 1,
+        "has_tool": true
+      },
+      "id": "topic_anthropic_crypto_breakthrough",
+      "stance_matrix": {
+        "pro_point_zh": "强调AI发现数学模式的能力已超越人类直觉，该研究不仅是技术上的胜利，更是逼迫行业提前迭代至下一代抗量子防御体系的必要倒逼。",
+        "pro_author": "Anthropic 研发团队与前沿AI学者",
+        "con_point_zh": "质疑其模型输出的数学严谨性，指出在未经大规模实证前传播“破解”言论会诱发系统性金融恐慌，存在巨大的商业认知泡沫。",
+        "con_author": "全球加密学界专家与互联网基础设施运营方",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "Maintain that AI’s ability to uncover mathematical patterns exceeds human intuition; this is a necessary catalyst for forcing the industry to iterate toward next-gen quantum-resistant defenses.",
+        "con_point_en": "Question the mathematical rigor of the output, warning that claiming a 'breakthrough' without large-scale empirical verification creates systemic panic and significant commercial hype-bubbles.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_openai_valuation_contraction",
+      "heat_score": 9.2,
+      "badge_zh": "⚡ 商业与算力风暴",
+      "badge_en": "⚡ Compute & Market Storm",
+      "category_tag_zh": "资本与规模效率",
+      "category_tag_en": "Capital & Scale Efficiency",
+      "title_zh": "OpenAI估值下调至1.25万亿，资本对巨额开支失去耐心",
+      "title_en": "OpenAI Valuation Cut to $1.25T as Investors Lose Patience with CapEx",
+      "summary_zh": "OpenAI将最新融资目标由300亿大幅下调至200亿美元，估值锁定1.25万亿美元，反映出市场对AI领域回报周期延长及难以通过模型收入覆盖万亿级算力开支的深刻担忧，AI基建矿业指数近期回撤25%亦印证此趋势。",
+      "summary_en": "OpenAI has lowered its funding target from $30B to $20B, valuing the firm at $1.25T. This signals cooling investor sentiment regarding long return cycles and the inability of model revenue to cover massive CapEx, a trend further reflected by the 25% drop in MSCI mining indices.",
+      "perspective_pro": {
+        "role_zh": "🟢 规模扩张派",
+        "role_en": "🟢 Scaling Law Proponents",
+        "speaker_zh": "OpenAI 管理层及重仓VC",
+        "speaker_en": "OpenAI Management & lead VCs",
+        "point_zh": "坚称 Scaling Law 仍未触顶，现阶段的亏损是为垄断AGI时代的“入场券”，算力基础设施投入具有长期的资本复利效应。",
+        "point_en": "Assert that Scaling Laws remain valid and current losses are a necessary 'entry ticket' for the AGI era, where infrastructure investment will generate long-term compounding returns."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 工业理性派",
+        "role_en": "🔴 Industrial Pragmatists",
+        "speaker_zh": "对冲基金分析师与宏观经济学家",
+        "speaker_en": "Hedge fund analysts & Macro-economists",
+        "point_zh": "批评其商业模型缺乏真实的现金流支撑，认为如果模型推理成本无法实现数量级下降，该领域将面临严重的资产泡沫破裂风险。",
+        "point_en": "Criticize the lack of genuine cash flow, warning that unless inference costs drop by orders of magnitude, the sector faces an imminent and severe asset bubble burst."
+      },
+      "linked_news": [
+        {
+          "id": "cdb4ecaacffcdd9f",
+          "title_zh": "AI基建需求动摇，MSCI金属矿业指数回撤25%",
+          "title_en": "World’s biggest miners suffer $500bn hit as AI boom fades",
+          "source": "Financial Times",
+          "url": "https://www.ft.com/content/88753f9b-75e1-4c0f-8950-257f9863c194",
+          "image_url": "https://ainewsradar.xyz/images/ft_91cab3da831ce7f9.jpg",
+          "hot_score": 4,
+          "published_at": "2026-12-01T08:50:28+00:00"
+        },
+        {
+          "id": "3f5e01ab72d51bec",
+          "title_zh": "OpenAI融资目标下调至200亿美元",
+          "title_en": "OpenAI investor doubts grow over valuation and cash needs",
+          "source": "Financial Times",
+          "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+          "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "hot_score": 5,
+          "published_at": "2026-12-01T05:41:24+00:00"
+        }
+      ],
+      "linked_tweets": [
+        {
+          "id": "3e1bdc578100e436",
+          "author": "@dharmesh",
+          "author_handle": "@dharmesh",
+          "author_avatar": "https://unavatar.io/x/dharmesh",
+          "content_zh": "代理软件的显着崛起\n\n软件不会消亡。它正在转变……再次。\n\n软件已经有很多代了。我在这个星球上呆的时间足够长了，以至于我已经成为其中几个软件的开发者。\n\n我是在大型机时代来到这里的。计算/存储是集中的，我们使用哑终端访问软件应用程序。\n\n我是在客户端/服务器时代来到这里的。我们的办公桌上有功能齐全的 PC（客户端），可以运行强大的软件应用程序，并且它们可以访问服务器上的共享资源。\n\n我来到这里正值 SaaS（软件即服务）时代。该软件再次集中化，并通过智能客户端（网络浏览器）进行访问。\n\n现在，我们再次经历另一个软件转型。我认为这是由人工智能驱动的代理软件时代。\n\n这是这个新时代与之前时代的不同之处：\n\n1) 访问\nSaaS：使用 HTTP 等协议通过 Web 浏览器访问软件。\n代理：通过 AI 代理或使用 MCP 等协议的工具访问软件。\n\n2）定价\nSaaS：主要以订阅方式对软件收费。\nAgentic：按使用量对软件收费。\n\n3）用户\nSaaS：为人类设计软件。\nAgentic：为人类和人工智能代理设计软件。\n\n4）经济学\nSaaS：利用多租户架构来提高经济效益。并非每个客户都需要自己的专用服务器。\nAgentic：利用多模型架构来提高经济效益。并非每个任务都需要使用最强大的前沿模型。\n\n5) 成功指标\nSaaS：通过每日或每周活跃用户等参与度指标来衡量成功。\n代理：通过实际成果或交付的工作来衡量成功。\n\n6) 保留\nSaaS：客户留下来是因为转换成本很高。\n代理：客户留下来是因为学习循环的复合价值。\n\n从我们在软件中看到的每一次重大变革来看，最终的结果是“更多”软件。这是因为我们可以在更高的抽象层次上工作并解决更多类别的问题。\n\n这个时代也不例外，我们将看到*更多*软件。更多企业家。更多公司。更多创新。\n\n一些软件公司会消亡吗？是的。生存没有保障。\n\n但死亡并不是预先注定的。不是全部。\n\n我们只需要构建更好的软件、更好的业务以及更好的解决方案来解决我们现在可以解决的问题。\n\n我个人对这个时代一如既往地感到兴奋。\n\n在此，向建设者们致敬！\n\n附注这是我正在进行的 #HubSpotRefounding 系列的一部分（@HubSpot 是一家正在经历向新时代过渡的软件公司）。\n\n附注如果您想阅读本文或分享它，可以访问agentic .org（是的，我喜欢域名）。",
+          "content_en": "The Remarkable Rise Of Agentic Software\n\nSoftware Is NOT Dying. It's transforming...again.\n\nThere have been many generations of software. I’ve been on the planet long enough that I’ve been a builder of software in several of them.\n\nI was here for the mainframe era. The compute/storage was centralized and we accessed software applications with a dumb terminal.\n\nI was here for the client/server era. We had full-fledged PCs (clients) on our desks that could run robust software applications, and they accessed shared resources on the server.\n\nI was here for the SaaS (Software as a Service) era. The software was once again centralized and accessed from a smart-ish client (a web browser).\n\nAnd now, here we are again going through another another software transition. I think of it as the agentic software era, powered by AI.\n\nHere’s how this new era is different from the prior one:\n\n1) Access\nSaaS: Access software via a web browser using a protocol like HTTP.\nAgentic: Access software via an AI agent or harness using a protocol like MCP.\n\n2) Pricing\nSaaS: Charge for software primarily on a subscription basis.\nAgentic: Charge for software on a consumption basis.\n\n3) Users\nSaaS: Design software for humans.\nAgentic: Design software for humans and AI agents.\n\n4) Economics\nSaaS: Leverage multi-tenant architectures to improve economics. Not every customer needs their own dedicated server.\nAgentic: Leverage multi-model architectures to improve economics. Not every task needs to use the most powerful frontier model.\n\n5) Success Metrics\nSaaS: Measure success by engagement metrics like daily or weekly active users.\nAgentic: Measure success by actual outcomes or work delivered.\n\n6) Retention\nSaaS: Customers stay because switching costs are high.\nAgentic: Customers stay because of the compounding value of learning loops.\n\nFrom every big transformative change we've seen in software, the net result was *more* software. This was because we could work at a higher level of abstraction and solve a larger class of problems.\n\nThis era is no different We will see *more* software. More entrepreneurs. More companies. More innovation.\n\nWill some software companies die? Yes. Survival is not guaranteed.\n\nBut death is not pre-ordained. Not all. \n\nWe just need to build better software, better businesses and better solutions to the problems we can now solve.\n\nI'm personally as excited for this era as I've ever been.\n\nHere's to the builders!\n\np.s. This is part of my ongoing series on the #HubSpotRefounding (@HubSpot is a software company working through this transition to the new era).  \n\np.p.s. If you want to get to this article or share it, you can go to agentic .org (yes, I love domain names).",
+          "url": "https://x.com/dharmesh/status/2127654075080577457",
+          "platform": "x"
+        }
+      ],
+      "linked_tool": {
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
+      },
+      "linked_counts": {
+        "news": 2,
+        "tweets": 1,
+        "has_tool": true
+      },
+      "id": "topic_openai_valuation_contraction",
+      "stance_matrix": {
+        "pro_point_zh": "坚称 Scaling Law 仍未触顶，现阶段的亏损是为垄断AGI时代的“入场券”，算力基础设施投入具有长期的资本复利效应。",
+        "pro_author": "OpenAI 管理层及重仓VC",
+        "con_point_zh": "批评其商业模型缺乏真实的现金流支撑，认为如果模型推理成本无法实现数量级下降，该领域将面临严重的资产泡沫破裂风险。",
+        "con_author": "对冲基金分析师与宏观经济学家",
+        "action_advice_zh": "团队应评估多模型自适应路由与本地小模型蒸馏，分散供应链与成本风险，避免单一云厂商深度绑定。",
+        "pro_point_en": "Assert that Scaling Laws remain valid and current losses are a necessary 'entry ticket' for the AGI era, where infrastructure investment will generate long-term compounding returns.",
+        "con_point_en": "Criticize the lack of genuine cash flow, warning that unless inference costs drop by orders of magnitude, the sector faces an imminent and severe asset bubble burst.",
+        "action_advice_en": "Adopt multi-model adaptive routing and local distillation to diversify supply chain risks and curb cloud vendor lock-in."
       }
     }
   ]
