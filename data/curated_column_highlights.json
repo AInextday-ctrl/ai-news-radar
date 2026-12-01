@@ -1,130 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 20:04:14 UTC",
+  "generated_at": "2026-12-01 20:19:45 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 20:04:14 UTC",
+      "updated_at": "2026-12-01 20:19:45 UTC",
       "headline_item": {
-        "id": "2564de62e66c641d",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "AWS承诺2028年前增配200万颗Nvidia GPU",
-        "title_en": "AWS says it has the \"world's largest fleet of Nvidia GPUs\", plans to add 2M more by the end of 2028, and is installing an AI chip every 14 seconds (Georgia Butler/DatacenterDynamics)",
-        "source": "DatacenterDynamics",
-        "author": "DatacenterDynamics",
-        "cover_image": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
-        "image_url": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
-        "published_at": "2026-12-01T19:35:03+00:00",
-        "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
-        "event_summary_zh": "AWS首席执行官Matt Garman在Re:Invent 2026宣布，公司将持续扩充全球规模最大的Nvidia GPU集群，以应对强劲算力需求",
-        "event_summary_en": "AWS CEO Matt Garman announced a plan to add 2 million Nvidia GPUs by the end of 2028 to address soaring compute demand. The cloud giant is currently deploying AI chips at a rate of one every 14 seconds and has integrated Nvidia's Vera Rubin architecture into its UltraServers and cloud instances.",
+        "id": "124956c21543fc85",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "黄仁勋出席听证会否认泄密并预警出口管制后果",
+        "title_en": "Rubio Says Possible Nvidia Chips Diversion Should Be Probed",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://news-images.dhan.co/nvidia-ceo-denies-spy-ties-warns-chip-curbs-aid-huawei.jpg",
+        "image_url": "https://news-images.dhan.co/nvidia-ceo-denies-spy-ties-warns-chip-curbs-aid-huawei.jpg",
+        "published_at": "2026-12-01T20:00:56+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed",
+        "event_summary_zh": "英伟达CEO黄仁勋出席国会听证，否认泄密指控，并指出对华出口限制正加速华为等竞争对手在本土市场的份额扩张",
+        "event_summary_en": "Nvidia CEO Jensen Huang testified before Congress to deny allegations of sharing confidential information with a suspected Chinese spy, while warning about the unintended consequences of US chip export restrictions. Huang highlighted that such measures have compressed Nvidia's market share in China's AI accelerator sector to 34%, while Huawei's share has climbed to 28% due to a protected domestic market.",
         "core_facts_zh": [
-          "【核心事件】Matt Garman (AWS首席执行官)在AWS Re:Invent 2026大会：承诺至2028年增配200万颗Nvidia GPU，维持全球最大规模集群地位",
-          "【起因与机理】应对客户持续高涨的计算需求及对AWS Nitro与EFA网络性能的依赖",
-          "【关键数据与实测】AWS宣布至2028年底将新增200万颗Nvidia GPU部署。",
-          "【各方立场与态度】通过Nitro系统与EFA网络构建算力壁垒，锁定企业级工作负载。"
+          "【核心事件】英伟达首席执行官黄仁勋、美国参议院民主党领袖舒默、美国国务卿卢比奥在美国国会听证会：否认泄密指控，指出出口管制正重塑中国AI芯片市场格局，并面临关于供应链违规流向调查的压力",
+          "【起因与机理】因涉及与外部人士的私人关系及英伟达高性能芯片通过不明渠道流入中国引发的国家安全担忧",
+          "【关键数据与实测】英伟达在华AI加速器份额降至34%，华为升至28%，暴露出口限制导致的竞争格局恶化。",
+          "【各方立场与态度】美国参议院要求彻查相关内控记录，英伟达面临更严苛的出口合规监察压力。"
         ],
         "core_facts_en": [
-          "[Core Event] Matt Garman, CEO of AWS (AWS Re:Invent 2026): Commitment to add 2 million Nvidia GPUs by 2028 while maintaining the world's largest fleet",
-          "[Root Cause & Mechanism] Sustained high compute demand and customer reliance on AWS Nitro and EFA network performance",
-          "[Regulatory & Investigation Focus] AWS plans to add 2 million Nvidia GPUs by end of 2028.",
-          "[Key Position & Outlook] AWS leverages Nitro and EFA to build high-performance barriers for enterprise workloads."
+          "[Core Event] Jensen Huang (CEO of Nvidia), Chuck Schumer (Senate Democratic Leader), Marco Rubio (US Secretary of State) (US Congressional Hearing): Denied allegations of information leakage; highlighted the unintended market shift in China toward Huawei; facing scrutiny over chip diversion",
+          "[Root Cause & Mechanism] Concerns over national security and potential unauthorized diversion of Blackwell computing systems to China",
+          "[Key Metrics] Nvidia's market share in China fell to 34% as Huawei's grew to 28%, indicating the impact of export controls.",
+          "[Official Stance & Demand] Senate demands internal record audits; Nvidia faces heightened scrutiny on export compliance."
         ],
-        "industry_impact_zh": "AWS通过深度绑定Nitro系统与EFA网络架构，将Nvidia GPU性能实现“平台级差异化”，此举显著抬高了混合多云环境下的迁移门槛。该扩容计划不仅是单纯的资本开支，更是在通过算力密度统治力，进一步锁定大模型训练与推理端的企业级生态系统。",
-        "industry_impact_en": "By binding Nvidia GPUs with proprietary Nitro and EFA network architectures, AWS creates a differentiated 'platform-locked' performance advantage that significantly raises migration barriers. This aggressive expansion is less about raw CAPEX and more about cementing dominance in the LLM training and enterprise inference ecosystem."
+        "industry_impact_zh": "美国对华芯片出口限制已从单纯的技术封锁转化为行业份额竞争的催化剂，导致英伟达在华获利能力与地缘合规成本的结构性对冲。若监管方不能在“精准制裁”与“防止竞争对手国产化替代”之间取得平衡，英伟达在华份额的衰减将成为美方产业政策对自身供应链虹吸效应的负面反噬。",
+        "industry_impact_en": "The US export control regime has transitioned from a technical blockade to a catalyst for domestic substitution, creating a structural hedge between Nvidia's profitability and compliance overhead. Unless regulators balance precise sanctions against the risk of accelerating Chinese competitor localization, Nvidia's eroding market share will serve as a self-inflicted blow to US semiconductor hegemony."
       },
       "headlines": [
         {
-          "id": "2564de62e66c641d",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "AWS承诺2028年前增配200万颗Nvidia GPU",
-          "title_en": "AWS says it has the \"world's largest fleet of Nvidia GPUs\", plans to add 2M more by the end of 2028, and is installing an AI chip every 14 seconds (Georgia Butler/DatacenterDynamics)",
-          "source": "DatacenterDynamics",
-          "author": "DatacenterDynamics",
-          "cover_image": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
-          "image_url": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
-          "published_at": "2026-12-01T19:35:03+00:00",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
-          "event_summary_zh": "AWS首席执行官Matt Garman在Re:Invent 2026宣布，公司将持续扩充全球规模最大的Nvidia GPU集群，以应对强劲算力需求",
-          "event_summary_en": "AWS CEO Matt Garman announced a plan to add 2 million Nvidia GPUs by the end of 2028 to address soaring compute demand. The cloud giant is currently deploying AI chips at a rate of one every 14 seconds and has integrated Nvidia's Vera Rubin architecture into its UltraServers and cloud instances.",
-          "core_facts_zh": [
-            "【核心事件】Matt Garman (AWS首席执行官)在AWS Re:Invent 2026大会：承诺至2028年增配200万颗Nvidia GPU，维持全球最大规模集群地位",
-            "【起因与机理】应对客户持续高涨的计算需求及对AWS Nitro与EFA网络性能的依赖",
-            "【关键数据与实测】AWS宣布至2028年底将新增200万颗Nvidia GPU部署。",
-            "【各方立场与态度】通过Nitro系统与EFA网络构建算力壁垒，锁定企业级工作负载。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Matt Garman, CEO of AWS (AWS Re:Invent 2026): Commitment to add 2 million Nvidia GPUs by 2028 while maintaining the world's largest fleet",
-            "[Root Cause & Mechanism] Sustained high compute demand and customer reliance on AWS Nitro and EFA network performance",
-            "[Regulatory & Investigation Focus] AWS plans to add 2 million Nvidia GPUs by end of 2028.",
-            "[Key Position & Outlook] AWS leverages Nitro and EFA to build high-performance barriers for enterprise workloads."
-          ],
-          "industry_impact_zh": "AWS通过深度绑定Nitro系统与EFA网络架构，将Nvidia GPU性能实现“平台级差异化”，此举显著抬高了混合多云环境下的迁移门槛。该扩容计划不仅是单纯的资本开支，更是在通过算力密度统治力，进一步锁定大模型训练与推理端的企业级生态系统。",
-          "industry_impact_en": "By binding Nvidia GPUs with proprietary Nitro and EFA network architectures, AWS creates a differentiated 'platform-locked' performance advantage that significantly raises migration barriers. This aggressive expansion is less about raw CAPEX and more about cementing dominance in the LLM training and enterprise inference ecosystem."
-        },
-        {
-          "id": "5074cde927e28f7e",
+          "id": "124956c21543fc85",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic加密算法研究披露引发学术界争议",
-          "title_en": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later (Chris Stokel-Walker/Fast Company)",
-          "source": "Fast Company",
-          "author": "Fast Company",
-          "cover_image": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
-          "image_url": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
-          "published_at": "2026-12-01T19:20:02+00:00",
-          "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
-          "event_summary_zh": "Anthropic公司因在未充分沟通前提下发布Claude模型对加密算法的研究草稿，引发密码学界恐慌与程序合规质疑",
-          "event_summary_en": "Anthropic disseminated a draft paper regarding AI-probed cryptographic findings to the academic community shortly before the 'Lattice Frontier' workshop at MIT but failed to provide representatives to explain the research. The opaque dissemination process triggered unwarranted market panic and criticism regarding the company's communication ethics and the actual implications of its MLWE (Module Learning with Errors) research.",
+          "title_zh": "黄仁勋出席听证会否认泄密并预警出口管制后果",
+          "title_en": "Rubio Says Possible Nvidia Chips Diversion Should Be Probed",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://news-images.dhan.co/nvidia-ceo-denies-spy-ties-warns-chip-curbs-aid-huawei.jpg",
+          "image_url": "https://news-images.dhan.co/nvidia-ceo-denies-spy-ties-warns-chip-curbs-aid-huawei.jpg",
+          "published_at": "2026-12-01T20:00:56+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed",
+          "event_summary_zh": "英伟达CEO黄仁勋出席国会听证，否认泄密指控，并指出对华出口限制正加速华为等竞争对手在本土市场的份额扩张",
+          "event_summary_en": "Nvidia CEO Jensen Huang testified before Congress to deny allegations of sharing confidential information with a suspected Chinese spy, while warning about the unintended consequences of US chip export restrictions. Huang highlighted that such measures have compressed Nvidia's market share in China's AI accelerator sector to 34%, while Huawei's share has climbed to 28% due to a protected domestic market.",
           "core_facts_zh": [
-            "【核心事件】Anthropic（人工智能公司）、密码学专家群体在麻省理工学院（MIT）及加密学术研究网络：发布关于后量子密码学MLWE算法的研究草稿，但缺乏官方沟通机制",
-            "【起因与机理】利用AI模型探索密码学数学基础及安全性边界",
-            "【关键技术规格】Anthropic在学术研讨会前夕传播未公开研究草稿，缺乏有效沟通机制。",
-            "【行业影响与走向】行业信誉损失风险，后续需建立更标准化的AI研究发现披露流程。"
+            "【核心事件】英伟达首席执行官黄仁勋、美国参议院民主党领袖舒默、美国国务卿卢比奥在美国国会听证会：否认泄密指控，指出出口管制正重塑中国AI芯片市场格局，并面临关于供应链违规流向调查的压力",
+            "【起因与机理】因涉及与外部人士的私人关系及英伟达高性能芯片通过不明渠道流入中国引发的国家安全担忧",
+            "【关键数据与实测】英伟达在华AI加速器份额降至34%，华为升至28%，暴露出口限制导致的竞争格局恶化。",
+            "【各方立场与态度】美国参议院要求彻查相关内控记录，英伟达面临更严苛的出口合规监察压力。"
           ],
           "core_facts_en": [
-            "[Core Event] Anthropic, cryptographic research community (MIT / Academic circles): Disclosed research on MLWE cryptographic algorithms without formal briefing",
-            "[Root Cause & Mechanism] Testing AI model capabilities on foundational mathematical problems",
-            "[Key Fact Detail] Anthropic disseminated draft research without formal briefing, causing communication breakdown.",
-            "[Industry Impact & Outlook] Risk of reputational damage necessitates more rigorous disclosure protocols for AI-driven security findings."
+            "[Core Event] Jensen Huang (CEO of Nvidia), Chuck Schumer (Senate Democratic Leader), Marco Rubio (US Secretary of State) (US Congressional Hearing): Denied allegations of information leakage; highlighted the unintended market shift in China toward Huawei; facing scrutiny over chip diversion",
+            "[Root Cause & Mechanism] Concerns over national security and potential unauthorized diversion of Blackwell computing systems to China",
+            "[Key Metrics] Nvidia's market share in China fell to 34% as Huawei's grew to 28%, indicating the impact of export controls.",
+            "[Official Stance & Demand] Senate demands internal record audits; Nvidia faces heightened scrutiny on export compliance."
           ],
-          "industry_impact_zh": "此事件揭示了科技巨头在AI安全领域与传统学术评价体系的错位，单纯追求研究发布节奏而忽视协同披露机制，将严重损害企业在关键底层技术治理中的信任度。技术层面分析，该项研究针对的数学维度远超现实算力极限，其本质是一次实验性的边界探测，对当前后量子加密标准构不成实质性安全威胁。",
-          "industry_impact_en": "This incident highlights the misalignment between tech giants' research agendas and traditional academic rigorous governance, where prioritizing output speed over collaborative disclosure erodes credibility. Technically, the findings address mathematical scales far beyond practical computational limits, posing no systemic threat to current PQC standards."
+          "industry_impact_zh": "美国对华芯片出口限制已从单纯的技术封锁转化为行业份额竞争的催化剂，导致英伟达在华获利能力与地缘合规成本的结构性对冲。若监管方不能在“精准制裁”与“防止竞争对手国产化替代”之间取得平衡，英伟达在华份额的衰减将成为美方产业政策对自身供应链虹吸效应的负面反噬。",
+          "industry_impact_en": "The US export control regime has transitioned from a technical blockade to a catalyst for domestic substitution, creating a structural hedge between Nvidia's profitability and compliance overhead. Unless regulators balance precise sanctions against the risk of accelerating Chinese competitor localization, Nvidia's eroding market share will serve as a self-inflicted blow to US semiconductor hegemony."
         },
         {
-          "id": "ca5a6556644d175b",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
-          "title_en": "Forget the hyperbole. Here’s what Anthropic’s encryption paper really means.",
-          "source": "Ars Technica",
-          "author": "Dan Goodin",
-          "cover_image": "https://ainewsradar.xyz/images/ars_9c9db37eb50a0d88.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ars_9c9db37eb50a0d88.jpg",
-          "published_at": "2026-12-01T19:17:08+00:00",
-          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
-          "event_summary_zh": "周末，安全界的大部分人都对一篇描述新加密攻击的人工智能辅助研究论文意味着“这是我们所知的世界末日”的可能性感到兴奋。现在论文已经发表了，我又想起另一首歌：“Is That All There Is?”\n\n毫无根据的恐惧被阻止了",
-          "event_summary_en": "Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It.” Now that the paper has been published, another song comes to mind: “Is That All There Is?”\n\nThe unwarranted fear was stoked by hyperbolic headlines and social media posts that suggested a then-forthcoming paper drafted with the help of Anthropic AI models would reveal a practical method for defeatin",
+          "id": "a0e321c3c8139da5",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "英国AI安全研究所警告现有防护失效",
+          "title_en": "UK AI Security Institute warns AI-driven model development is outpacing safeguards",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_ed887d1edd4df95b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_ed887d1edd4df95b.jpg",
+          "published_at": "2026-12-01T19:57:20+00:00",
+          "url": "https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/",
+          "event_summary_zh": "英国AI安全研究所发布警告，AI辅助开发的加速节奏已超过现有安全防护机制的有效边界",
+          "event_summary_en": "UK AI Security Institute directors Henry de Zoete and Nate Burnikell issued a warning that AI-driven development is accelerating faster than existing safety measures can handle. The report highlights a critical lack of independent verification in AI labs and questions the efficacy of current safeguards for future, more capable models.",
           "core_facts_zh": [
-            "【核心事件】美国证券交易委员会 (SEC)：忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
-            "【核心事实细节】忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
-            "【行业研判】”\n\n夸张的头条新闻激起了这种毫无根据的恐惧。"
+            "【核心事件】英国AI安全研究所董事Henry de Zoete、Nate Burnikell在年度安全研究总结报告：指出AI模型开发自动化导致安全研究滞后，缺乏可靠的验证标准",
+            "【起因与机理】担忧AI自主开发行为引发系统不可控风险的积累",
+            "【核心事实细节】AI自动化开发导致安全边际急剧压缩。",
+            "【各方立场与态度】现有安全框架在面对下一代强模型时极大概率失效。"
           ],
           "core_facts_en": [
-            "[Core Event] Dan Goodin: Forget the hyperbole. Here’s what Anthropic’s encryption paper really means.",
-            "[Root Cause & Mechanism] Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It.” Now that the paper has been published, another song comes to mind: “Is That All There Is?”\n\nThe unwarranted fear was stoked by hyperbolic headlines and social media posts that suggested a then-forthcoming paper drafted with the help of Anthropic AI models would reveal a practical method for defeatin.",
-            "[Key Fact] Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It."
+            "[Core Event] Henry de Zoete and Nate Burnikell, Directors of the UK AISI (Annual Safety Research Briefing): Warning that automated AI development outpaces safety protocols and lacks independent verification",
+            "[Root Cause & Mechanism] Concerns over systemic, uncontrollable risks stemming from accelerated AI self-development",
+            "[Regulatory & Investigation Focus] Safety margins are compressing due to the acceleration of automated AI development.",
+            "[Key Position & Outlook] High uncertainty regarding the viability of current safeguards for future frontier models."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "AI安全正从“参数防御”转入“过程治理”，纯粹的测试基准已无法应对具备自主改代码能力的模型。核心挑战在于监管机构如何打破AI实验室的信息壁垒，实现从被动响应向实时红队对抗治理的模式升级。",
+          "industry_impact_en": "AI safety is shifting from static 'parameter defense' to 'process governance,' as traditional benchmarks fail to contain models with autonomous code-refactoring capabilities. The core challenge is breaking the information silos maintained by AI labs to evolve from reactive assessments to real-time adversarial red-teaming."
+        },
+        {
+          "id": "a3bcec567bb76d24",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "建筑自动化公司TerraFirma获29亿美元估值",
+          "title_en": "TerraFirma, which retrofits construction machines to make them semi-autonomous, raised a $290M Series B at a $2.9B valuation, months after a $100M Series A (Anna Tong/Forbes)",
+          "source": "Forbes",
+          "author": "Forbes",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-01T19:55:01+00:00",
+          "url": "https://www.forbes.com/sites/annatong/2026/12/01/this-startup-turning-gamers-into-bulldozer-operators-raised-290-million/",
+          "event_summary_zh": "建筑重型机械改装公司TerraFirma完成2.9亿美元B轮融资，估值达29亿美元",
+          "event_summary_en": "Construction automation firm TerraFirma has raised $290 million in a Series B round, valuing the company at $2.9 billion just months after a $100 million Series A. Founded by former SpaceX engineers, the company retrofits heavy construction equipment for semi-autonomous operation and utilizes professional gamers to manage remote tasks to address labor shortages and productivity issues.",
+          "core_facts_zh": [
+            "【核心事件】TerraFirma（创始人为前SpaceX工程师）在建筑自动化技术市场：完成2.9亿美元B轮融资，估值29亿美元，核心方案为重型机械半自动化改装",
+            "【起因与机理】利用远程操作与自动化技术解决建筑施工领域高昂人力成本与效率问题",
+            "【关键数据与实测】B轮融资2.9亿美元，估值快速跳涨至29亿美元。",
+            "【各方立场与态度】创始人背景为前SpaceX工程师，专注于工程效率最大化。"
+          ],
+          "core_facts_en": [
+            "[Core Event] TerraFirma (Founded by former SpaceX engineers) (Construction Automation Market): Raised $290M in Series B at a $2.9B valuation; provides semi-autonomous retrofits for heavy machinery",
+            "[Root Cause & Mechanism] To address labor shortages and productivity bottlenecks in the construction industry through remote operation and automation",
+            "[Key Metrics] Raised $290M in Series B, achieving a $2.9B valuation.",
+            "[Key Position & Outlook] Founded by former SpaceX engineers, focusing on operational efficiency."
+          ],
+          "industry_impact_zh": "TerraFirma利用“游戏技能迁移至工业领域”的模式展示了低成本部署自动化方案的可行性，避开了研发昂贵全自动人形机器人的技术陷阱。该路径通过存量硬件的智能化改造，能够迅速渗透重资产、重劳动密集型的基建市场，具备极高的商业可复制性。",
+          "industry_impact_en": "TerraFirma’s model of transferring 'gaming skills to industrial tasks' demonstrates a low-cost deployment path for automation, bypassing the capital-intensive trap of full humanoid robotics development. By retrofitting existing assets, they achieve rapid penetration into labor-intensive infrastructure sectors with high commercial scalability."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 20:04:14 UTC",
+      "updated_at": "2026-12-01 20:19:45 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -176,20 +178,20 @@
           "url": "https://x.com/demishassabis/status/2127511081652568507"
         },
         {
-          "id": "07c1d5f2b9f0afeb",
+          "id": "d2efe9c2295f2917",
           "name": "Claude Developers",
           "handle": "@ClaudeDevs",
           "role_zh": "Anthropic Claude 官方开发者平台",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/anthropic",
-          "topic_zh": "AI 编程范式变革",
-          "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "我们刚刚将 Claude Code Projects 公共测试版扩展到团队和企业。\n\n首先，所有者需要为您的组织启用它。您可以在组织设置 > 项目中找到它并打开项目协调员，或访问 https://claude.ai/admin-settin",
-          "event_context_en": "We've just expanded the Claude Code Projects public beta to Team and Enterprise.\n\nTo get started, an Owner needs to turn",
-          "quote_zh": "我们刚刚将 Claude Code Projects 公共测试版扩展到团队和企业。\n\n首先，所有者需要为您的组织启用它。您可以在组织设置 > 项目中找到它并打开项目协调员，或访问 https://claude.ai/admin-settings/projects",
-          "quote_en": "We've just expanded the Claude Code Projects public beta to Team and Enterprise.\n\nTo get started, an Owner needs to turn it on for your organization. You can find it in Organization settings > Projects and turn on Project coordinator, or go to https://claude.ai/admin-settings/projects",
-          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "topic_zh": "Claude Developer",
+          "topic_en": "Claude Developers on",
+          "event_context_zh": "Claude 作为自动连接的可信颁发者，现已在团队和企业计划中普遍提供。为您的插件添加支持，以便团队在登录 Claude 时可以自动连接到它。开始构建：https://claude.com/docs/connectors/building/e",
+          "event_context_en": "Claude as the trusted issuer for auto-connect is now generally available on Team and Enterprise plans.\n\nAdd support to y",
+          "quote_zh": "Claude 作为自动连接的可信颁发者，现已在团队和企业计划中普遍提供。\n\n为您的插件添加支持，以便团队在登录 Claude 时可以自动连接到它。\n\n开始构建：https://claude.com/docs/connectors/building/enterprise-management-auth",
+          "quote_en": "Claude as the trusted issuer for auto-connect is now generally available on Team and Enterprise plans.\n\nAdd support to your plugin so teams can automatically connect to it when they log in to Claude.\n\nStart building: https://claude.com/docs/connectors/building/enterprise-managed-auth",
+          "thesis_zh": "深入探讨Claude Developer的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Claude Developers on, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -200,8 +202,8 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-30T21:01:40+00:00",
-          "url": "https://x.com/ClaudeDevs/status/2127508383783903626"
+          "published_at": "2026-12-01T18:55:27+00:00",
+          "url": "https://x.com/ClaudeDevs/status/2127839008151736748"
         },
         {
           "id": "50a7e25455cf910d",
@@ -214,7 +216,7 @@
           "topic_en": "Agentic Workflows",
           "event_context_zh": "人工智能代理将很快意识到大多数平台即服务、分析和监控 SaaS 的价格非常非常高，并且通常未被客户充分利用\n\n然后会建议更便宜的替代品或自行构建相同的产品\n\n他们要么必须降低价格，要么提供更多人工智能代理认为物有所值的东西",
           "event_context_en": "AI agents will quickly realize most platforms-as-a-service, analytics and monitoring SaaS are very very overpriced and u",
-          "quote_zh": "人工智能代理将很快意识到大多数平台即服务、分析和监控 SaaS 的价格非常非常高，并且通常未被客户充分利用\n\n然后会建议更便宜的替代品或自行构建相同的产品\n\n他们要么必须降低价格，要么提供更多人工智能代理认为物有所值的东西",
+          "quote_zh": "人工智能代理将很快意识到大多数平台即服务、分析和监控 SaaS 的价格非常非常高，而且通常未被客户充分利用\n\n然后会建议更便宜的替代品或自行构建相同的产品\n\n他们要么必须降低价格，要么提供更多人工智能代理认为物有所值的东西",
           "quote_en": "AI agents will quickly realize most platforms-as-a-service, analytics and monitoring SaaS are very very overpriced and usually very very underutilized by their customers\n\nAnd will then suggest cheaper alternatives or self build the same\n\nEither they have to drop their prices or offer something more that AI agents will agree is worth the price",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -291,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 20:04:14 UTC",
+      "updated_at": "2026-12-01 20:19:45 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
