@@ -1,39 +1,96 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 19:21:36 UTC",
+  "generated_at": "2026-12-01 19:35:50 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 19:21:36 UTC",
+      "updated_at": "2026-12-01 19:35:50 UTC",
       "headline_item": {
-        "id": "40c5d50b0c0a1cc2",
+        "id": "5074cde927e28f7e",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "特朗普表示国会必须让黄仁勋“恢复正常”",
-        "title_en": "Trump Says Congress Must Let Jensen Huang Get ‘Back to Business’",
-        "source": "Bloomberg",
-        "author": "Finance Video",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_trump-urges-congress-to-allow-huang-to-g.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_trump-urges-congress-to-allow-huang-to-g.jpg",
-        "published_at": "2026-12-01T19:15:07+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-01/trump-urges-congress-to-allow-huang-to-get-back-to-business",
-        "event_summary_zh": "CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。雅虎财经不是经纪自营商或投资顾问，不提供证券或加密货币出售或促进交易。 Coinbase 会针对通过此链接产生的某些活动向我们付费",
-        "event_summary_en": "CST NVDA +0.33% Trading disclosure The above button links to Coinbase. Yahoo Finance is not a broker-dealer or investment adviser and does not offer securities or cryptocurrencies for sale or facilitate trading. Coinbase pays us for certain activity generated through this link. Prices displayed are informational.\n\nPresident Donald Trump praises Nvidia (NVDA) CEO Jensen Huang as the \"Babe Ruth of that world\" and expresses understanding for Huang's viewpoint that restricting U.S. chip exports coul",
+        "title_zh": "Anthropic加密算法研究披露引发学术界争议",
+        "title_en": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later (Chris Stokel-Walker/Fast Company)",
+        "source": "Fast Company",
+        "author": "Fast Company",
+        "cover_image": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
+        "image_url": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
+        "published_at": "2026-12-01T19:20:02+00:00",
+        "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+        "event_summary_zh": "Anthropic公司因在未充分沟通前提下发布Claude模型对加密算法的研究草稿，引发密码学界恐慌与程序合规质疑",
+        "event_summary_en": "Anthropic disseminated a draft paper regarding AI-probed cryptographic findings to the academic community shortly before the 'Lattice Frontier' workshop at MIT but failed to provide representatives to explain the research. The opaque dissemination process triggered unwarranted market panic and criticism regarding the company's communication ethics and the actual implications of its MLWE (Module Learning with Errors) research.",
         "core_facts_zh": [
-          "【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：特朗普表示国会必须让黄仁勋“恢复正常",
-          "【关键数据与实测】CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。",
-          "【核心诉求与态度】特朗普表示国会必须让黄仁勋“恢复正常。"
+          "【核心事件】Anthropic（人工智能公司）、密码学专家群体在麻省理工学院（MIT）及加密学术研究网络：发布关于后量子密码学MLWE算法的研究草稿，但缺乏官方沟通机制",
+          "【起因与机理】利用AI模型探索密码学数学基础及安全性边界",
+          "【关键技术规格】Anthropic在学术研讨会前夕传播未公开研究草稿，缺乏有效沟通机制。",
+          "【行业影响与走向】行业信誉损失风险，后续需建立更标准化的AI研究发现披露流程。"
         ],
         "core_facts_en": [
-          "[Core Event] Finance Video: Trump Says Congress Must Let Jensen Huang Get ‘Back to Business",
-          "[Root Cause & Mechanism] President Donald Trump praises Nvidia (NVDA) CEO Jensen Huang as the \"Babe Ruth of that world\" and expresses understanding for Huang's viewpoint that restricting U.S.",
-          "[Key Metrics] CST NVDA +0.33% Trading disclosure The above button links to Coinbase.",
-          "[Industry Analysis] Prices displayed are informational."
+          "[Core Event] Anthropic, cryptographic research community (MIT / Academic circles): Disclosed research on MLWE cryptographic algorithms without formal briefing",
+          "[Root Cause & Mechanism] Testing AI model capabilities on foundational mathematical problems",
+          "[Key Fact Detail] Anthropic disseminated draft research without formal briefing, causing communication breakdown.",
+          "[Industry Impact & Outlook] Risk of reputational damage necessitates more rigorous disclosure protocols for AI-driven security findings."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "此事件揭示了科技巨头在AI安全领域与传统学术评价体系的错位，单纯追求研究发布节奏而忽视协同披露机制，将严重损害企业在关键底层技术治理中的信任度。技术层面分析，该项研究针对的数学维度远超现实算力极限，其本质是一次实验性的边界探测，对当前后量子加密标准构不成实质性安全威胁。",
+        "industry_impact_en": "This incident highlights the misalignment between tech giants' research agendas and traditional academic rigorous governance, where prioritizing output speed over collaborative disclosure erodes credibility. Technically, the findings address mathematical scales far beyond practical computational limits, posing no systemic threat to current PQC standards."
       },
       "headlines": [
+        {
+          "id": "5074cde927e28f7e",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic加密算法研究披露引发学术界争议",
+          "title_en": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later (Chris Stokel-Walker/Fast Company)",
+          "source": "Fast Company",
+          "author": "Fast Company",
+          "cover_image": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
+          "image_url": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
+          "published_at": "2026-12-01T19:20:02+00:00",
+          "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+          "event_summary_zh": "Anthropic公司因在未充分沟通前提下发布Claude模型对加密算法的研究草稿，引发密码学界恐慌与程序合规质疑",
+          "event_summary_en": "Anthropic disseminated a draft paper regarding AI-probed cryptographic findings to the academic community shortly before the 'Lattice Frontier' workshop at MIT but failed to provide representatives to explain the research. The opaque dissemination process triggered unwarranted market panic and criticism regarding the company's communication ethics and the actual implications of its MLWE (Module Learning with Errors) research.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic（人工智能公司）、密码学专家群体在麻省理工学院（MIT）及加密学术研究网络：发布关于后量子密码学MLWE算法的研究草稿，但缺乏官方沟通机制",
+            "【起因与机理】利用AI模型探索密码学数学基础及安全性边界",
+            "【关键技术规格】Anthropic在学术研讨会前夕传播未公开研究草稿，缺乏有效沟通机制。",
+            "【行业影响与走向】行业信誉损失风险，后续需建立更标准化的AI研究发现披露流程。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anthropic, cryptographic research community (MIT / Academic circles): Disclosed research on MLWE cryptographic algorithms without formal briefing",
+            "[Root Cause & Mechanism] Testing AI model capabilities on foundational mathematical problems",
+            "[Key Fact Detail] Anthropic disseminated draft research without formal briefing, causing communication breakdown.",
+            "[Industry Impact & Outlook] Risk of reputational damage necessitates more rigorous disclosure protocols for AI-driven security findings."
+          ],
+          "industry_impact_zh": "此事件揭示了科技巨头在AI安全领域与传统学术评价体系的错位，单纯追求研究发布节奏而忽视协同披露机制，将严重损害企业在关键底层技术治理中的信任度。技术层面分析，该项研究针对的数学维度远超现实算力极限，其本质是一次实验性的边界探测，对当前后量子加密标准构不成实质性安全威胁。",
+          "industry_impact_en": "This incident highlights the misalignment between tech giants' research agendas and traditional academic rigorous governance, where prioritizing output speed over collaborative disclosure erodes credibility. Technically, the findings address mathematical scales far beyond practical computational limits, posing no systemic threat to current PQC standards."
+        },
+        {
+          "id": "ca5a6556644d175b",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
+          "title_en": "Forget the hyperbole. Here’s what Anthropic’s encryption paper really means.",
+          "source": "Ars Technica",
+          "author": "Dan Goodin",
+          "cover_image": "https://ainewsradar.xyz/images/ars_9c9db37eb50a0d88.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ars_9c9db37eb50a0d88.jpg",
+          "published_at": "2026-12-01T19:17:08+00:00",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "event_summary_zh": "周末，安全界的大部分人都对一篇描述新加密攻击的人工智能辅助研究论文意味着“这是我们所知的世界末日”的可能性感到兴奋。现在论文已经发表了，我又想起另一首歌：“Is That All There Is?”\n\n毫无根据的恐惧被阻止了",
+          "event_summary_en": "Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It.” Now that the paper has been published, another song comes to mind: “Is That All There Is?”\n\nThe unwarranted fear was stoked by hyperbolic headlines and social media posts that suggested a then-forthcoming paper drafted with the help of Anthropic AI models would reveal a practical method for defeatin",
+          "core_facts_zh": [
+            "【核心事件】美国证券交易委员会 (SEC)：忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
+            "【核心事实细节】忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
+            "【行业研判】”\n\n夸张的头条新闻激起了这种毫无根据的恐惧。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Dan Goodin: Forget the hyperbole. Here’s what Anthropic’s encryption paper really means.",
+            "[Root Cause & Mechanism] Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It.” Now that the paper has been published, another song comes to mind: “Is That All There Is?”\n\nThe unwarranted fear was stoked by hyperbolic headlines and social media posts that suggested a then-forthcoming paper drafted with the help of Anthropic AI models would reveal a practical method for defeatin.",
+            "[Key Fact] Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “It’s the End of the World as We Know It."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "40c5d50b0c0a1cc2",
           "tag_zh": "📰 业界动态",
@@ -61,70 +118,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "1642b962ca8364e1",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI预计年度亏损飙升至450亿美元",
-          "title_en": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2027; it expects $35B in 2026 revenue, up 16% from projections (The Information)",
-          "source": "The Information",
-          "author": "The Information",
-          "cover_image": "https://tii.imgix.net/production/articles/18313/b8270795-c452-48a0-a139-a90c4f6eafda.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "image_url": "https://tii.imgix.net/production/articles/18313/b8270795-c452-48a0-a139-a90c4f6eafda.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "published_at": "2026-12-01T18:55:02+00:00",
-          "url": "https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
-          "event_summary_zh": "OpenAI内部文件显示其2024年预计亏损达450亿美元，且至2030年面临近2780亿美元的自由现金流缺口",
-          "event_summary_en": "OpenAI's internal projections indicate a cash burn of $45 billion in 2024, an 80% increase from previous estimates, driven by massive infrastructure and inference costs. The company anticipates spending $856 billion on compute through 2030, projecting a $278 billion cumulative free cash flow deficit, which necessitates a new round of financing to sustain operations until at least 2028.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI在企业财务内部测算与融资计划：预计2024年亏损达450亿美元，2026-2030年累计现金流缺口达2780亿美元",
-            "【起因与机理】AI大模型推理成本高企及算力基建投入呈指数级增长",
-            "【关键数据与实测】烧钱规模加速：2024年预计亏损达450亿美元，同比增长80%。",
-            "【涉及范围与推进】融资压力：现有资金预计2028年耗尽，需寻求更高估值融资以覆盖基建开支。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI: Projected $45B burn in 2024 and $278B cumulative cash deficit through 2030",
-            "[Root Cause & Mechanism] Structural high costs of AI inference and massive compute infrastructure demand",
-            "[Key Metrics] Accelerating cash burn: 2024 losses expected at $45 billion, up 80% YoY.",
-            "[Key Position & Outlook] Financing pressure: Current capital runway projected to end by 2028, necessitating further equity rounds."
-          ],
-          "industry_impact_zh": "OpenAI的估值逻辑已从“软件服务”彻底转变为“资源密集型公共事业”，其融资节奏直接受制于摩尔定律失灵后的推理成本函数。这种以数千亿美元计的烧钱模型，实质是在进行一场资本与半导体产能的对赌，若无法在2028年前通过推理边际成本优化实现盈利，现有的万亿级估值泡沫将面临严峻的再融资考验。",
-          "industry_impact_en": "OpenAI’s valuation model has shifted from software services to resource-intensive utility, making its sustainability dependent on the inverse relationship between model scale and inference cost. This capital-intensive strategy constitutes a high-stakes gamble on compute infrastructure, where failure to achieve efficiency gains before 2028 poses a severe risk to its trillion-dollar valuation trajectory."
-        },
-        {
-          "id": "6bb5e34535648966",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌战略重构：搜索转型AI个人代理",
-          "title_en": "Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses",
-          "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_ee1d6c4a5ff34645.jpg",
-          "published_at": "2026-12-01T18:19:21+00:00",
-          "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
-          "event_summary_zh": "谷歌内部计划将搜索业务转型为AI代理，实现自动处理邮件、购物及商务通话等复杂任务",
-          "event_summary_en": "Google Search head Liz Reid outlined a strategic plan to evolve the search engine into an AI-driven personal agent by 2027, capable of proactive planning, email drafting, and transactional execution. This shift involves deep integration across Google's ecosystem—including Chrome, Android, and Gemini—leveraging user data to move from information retrieval to autonomous task completion.",
-          "core_facts_zh": [
-            "【核心事件】Liz Reid（谷歌搜索负责人）在谷歌内部战略规划：将搜索引擎升级为具备执行任务、商务通信及购物能力的AI个人代理",
-            "【起因与机理】应对ChatGPT等对话式AI产品的竞争，寻求搜索业务在AI时代的高效商业变现",
-            "【核心事实细节】核心转型目标：将搜索演变为具备主动规划与交易能力的个人代理。",
-            "【各方立场与态度】市场战略：应对ChatGPT等工具在答案引擎领域的强力竞争。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Liz Reid, Head of Google Search (Internal strategic planning): Transform search into an AI agent capable of task execution, business communication, and shopping",
-            "[Root Cause & Mechanism] To counter AI-native competitors and sustain search revenue through proactive utility",
-            "[Key Technical Spec] Core transition: From information retrieval to proactive agentic tasks.",
-            "[Official Stance & Demand] Market pressure: Direct response to the competitive threat from generative answer engines."
-          ],
-          "industry_impact_zh": "此举标志着科技巨头正从流量分发模式彻底转向任务控制模式，旨在通过垄断用户行为路径来确保广告变现的持续性。然而，该策略面临巨大的技术与合规风险，尤其是如何在保持商业模型利润率的同时，处理多模态个人数据授权以及对开放网络生态的潜在反噬。",
-          "industry_impact_en": "This move signals a fundamental transition from traffic distribution to command-and-control, aimed at securing monetization through dominant user behavior paths. However, it faces significant technical and regulatory friction, specifically regarding multi-modal data privacy and the potential destruction of the open-web traffic economy it relies on."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 19:21:36 UTC",
+      "updated_at": "2026-12-01 19:35:50 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -291,7 +290,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 19:21:36 UTC",
+      "updated_at": "2026-12-01 19:35:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -432,7 +431,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "31.4k",
+          "stars": "31.5k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
