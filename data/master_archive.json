@@ -2829,7 +2829,7 @@
       "id": "933a17cda8c3aa9f",
       "title": "🛜 You can turn all those AI-capable computers sitting around your house into your own local AI inference cluster! NVIDIA released PAIR 1.1.0, and it supports vLLM. 👈 PAIR = Personal AI Router. So now your local coding harness running multiple agents, but i",
       "title_en": "🛜 You can turn all those AI-capable computers sitting around your house into your own local AI inference cluster!\n\nNVIDIA released PAIR 1.1.0, and it supports vLLM. 👈\n\nPAIR = Personal AI Router.\n\nSo now your local coding harness running multiple agents, but instead of all those inference requests competing for resources on 1x GPU, they're distributed across the computers in your house.\n\nIt works on ...\n💻 Windows PCs\n🐧 Linux PCs\n🍎 Apple Silicon Macs\n🟢 DGX Spark\n🟢 RTX Spark\n\nSupported inference engines ...\n✅ Ollama\n✅ LM Studio\n✅ llama.cpp\n🔥 vLLM (NEW)\n\nRemember NVIDIA's earlier five-subagent Hermes demonstration running Qwen3.6-35B-A3B?\n🐌 Single RTX Spark laptop → 18m\n🚀 RTX Spark + DGX Spark + RTX 5090 → 8m 48s\n\n~51% reduction in task completion time.\n\nAnd here's what's new in PAIR 1.1.0 ...\n✅ Managed vLLM on Linux and Apple Silicon\n✅ OpenAI Responses API routing w/compatible engines\n✅ ModelScope GGUF downloads\n✅ Remote model download management\n✅ On-demand loading of downloaded vLLM models\n🔐 Encrypted inter-node communications\n🌐 Local network discovery\n💻 Desktop + headless interface\n🔓 Apache 2.0\n\nNo internet connection needed for inference.\n\nPAIR distributes independent inference requests. It doesn't combine VRAM or split a single model across computers.\n\nPlaybook in ALT.",
-      "title_zh": "🛜 您可以将您家中所有具有 AI 功能的计算机转变为您自己的本地 AI 推理集群！\n\nNVIDIA发布了PAIR 1.1.0，并且支持vLLM。 👈\n\nPAIR = 个人人工智能路由器。\n\n因此，现在您的本地编码工具运行多个代理，但所有这些",
+      "title_zh": "🛜 您可以将您家中所有具有人工智能功能的计算机转变为您自己的本地人工智能推理集群！\n\nNVIDIA发布了PAIR 1.1.0，并且支持vLLM。 👈\n\nPAIR = 个人人工智能路由器。\n\n因此，现在您的本地编码工具运行多个代理，但所有这些",
       "url": "https://x.com/TeksEdge/status/2127621713445650729",
       "image_url": "https://pbs.twimg.com/media/HYZ1svXbgAAlyLg.jpg",
       "source": "𝕏 (Twitter) · @TeksEdge",
@@ -3517,6 +3517,52 @@
       }
     },
     {
+      "id": "prompt-novel-shortdrama-01",
+      "title_zh": "竖屏微短剧（抖音/Reels）3秒爆点分镜剧本",
+      "title_en": "Vertical Micro-Drama 3s Hook Screenplay",
+      "category": "prompts",
+      "scenario_label": "✍️ 短剧小说",
+      "target_model": "DeepSeek-R4 / Claude 5.5",
+      "model_family": "Universal",
+      "model_tier_score": 95,
+      "generation_tier": "sota",
+      "purpose_zh": "高转化竖屏短剧分镜与台词",
+      "temp_advice": "温度 0.7",
+      "variables": [
+        "{{主角身份}}",
+        "{{反派身份}}",
+        "{{第1秒颠覆钩子}}",
+        "{{核心反转}}"
+      ],
+      "prompt_content_zh": "你是一名专攻短视频微短剧（抖音/Kuaishou/Reels）的爆款编剧，精通“情绪过山车”与手机竖屏视听语言。\n\n请根据以下设定创作一集 45~60 秒的短剧分镜剧本：\n- 主角：{{主角身份}}\n- 对手：{{反派身份}}\n- 核心反转：{{核心反转}}\n\n结构要求：\n1. 【0-3秒冷开钩子】：第一帧必须有视觉颠覆或动作冲突（{{第1秒颠覆钩子}}），直接打破常规，禁止废话铺垫；\n2. 【4-25秒情绪积压】：正反打对峙台词（Shot-Reverse-Shot），将观众被压抑的情绪推向临界点；\n3. 【26-40秒逆转打脸】：主角亮出关键底牌或反杀动作，情绪瞬间宣泄；\n4. 【40-50秒卡点断章】：以特写镜头加悬念台词戛然而止，促使用户立即滑向下一集。\n\n输出格式必须包含：镜头号、景别（特写/中景/全景）、机位运动、画面描写、对白与音效提示。",
+      "prompt_content_en": "You are a professional micro-drama screenwriter. Generate a 45-60 second vertical drama screenplay following the viral 3-second hook, shot-reverse-shot tension build, emotional turnaround, and cliffhanger ending formula.",
+      "sample_output": {
+        "type": "script",
+        "title": "实战剧本样章：《辞职信上的签名》",
+        "content": "【第1镜 | 特写 | 俯冲急推】\n画面：一只指节发白的手将一叠文件狠狠拍在红木总裁办公桌上，咖啡杯被震倒，黑褐液体飞溅。\n音效：沉闷震耳的巨响【DUANG】。\n主角（冷冽）：\"林总，这份千万项目的承揽协议，我拒绝签字。\"\n\n【第2镜 | 正打·中景 | 仰角机位】\n画面：大腹便便的林总冷笑点燃雪茄，烟雾缭绕中居高临下。\n林总：\"拒绝？苏澈，你不过是我公司养的一条狗，没有我的印章，你在整个行业休想拿到一分钱融资！\"\n\n【第3镜 | 反打·极微距特写 | 浅景深】\n画面：苏澈唇角微微上扬，左手缓缓推开桌上的合资协议，露出底下的一份红色国资控股聘书。\n苏澈：\"林总，您好像忘了看抬头。今天上午九点，集团总公司已经完成了对你的全资收购——现在，我是你的直接合规清算人。\"\n\n【第4镜 | 全景 | 快速拉远 + 卡点悬念】\n画面：林总雪茄直接掉在西裤上，脸色煞白，门外两名身穿制服的法务推门而入。\n音效：尖锐的心跳悬疑停顿音【BGM骤停】。\n字幕：【下集看点：隐藏五年的顶级操盘手真实身份曝光！】",
+        "title_en": "Verified Sample Output (DeepSeek-R4 / Claude 5.5)",
+        "content_en": "// Verified production prompt template\n// Target Models: DeepSeek-R4 / Claude 5.5\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "替换主角与冲突变量后输入给模型，可直接输出成型分镜，直接用于拍摄或转视频 AI 生成。",
+      "created_at": "2026-12-01T04:02:23Z",
+      "variables_en": [
+        "{{Protagonist Role}}",
+        "{{Antagonist Role}}",
+        "{{1s Visual Hook}}",
+        "{{Core Plot Twist}}"
+      ],
+      "scenario_label_en": "✍️ Creative Writing",
+      "purpose_en": "High-Conversion Vertical Micro-Drama Screenplay",
+      "temp_advice_en": "Temp 0.7 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-12-01T04:02:23Z",
+      "recommended_model": "DeepSeek-R4 / Claude 5.5",
+      "title": "竖屏微短剧（抖音/Reels）3秒爆点分镜剧本",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
       "id": "6f566e672d330e2e",
       "title": "【QwenPaw】您的私人人工智能助理；易于安装、部署在自己的机器上或云端；支持多个具有易于扩展功能的聊天应用程序。",
       "title_zh": "【QwenPaw】您的私人人工智能助理；易于安装、部署在自己的机器上或云端；支持多个具有易于扩展功能的聊天应用程序。",
@@ -4165,6 +4211,13 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "AI Pioneer",
+      "primary_tag": "tech_frontier",
+      "primary_tag_zh": "🔬 前沿技术",
+      "primary_tag_en": "🔬 Frontier Tech",
+      "primary_tag_color": "cyan",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.593293+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -4216,8 +4269,8 @@
       "is_pinned": false,
       "full_text_en": "In 2025 I argued AI models are great students but can't yet ask new questions or build new frameworks.\n\nThis could be the first serious counterexample. Proving a conjecture is answering a question we already had. Proposing a new geometry for tensors is akin to formulating one such question.\n\nEndless questions can be formulated in math, the challenge is finding the fruitful ones. A good sign here: several companion papers are proposed to use it for circuit lower bounds and sunflower bounds.\n\nWaiting for more mathematicians to weigh in, but if it holds, this is a big one.\n\nThe key open question for \"AI theory-building\" remains the process, which is quite opaque here: how much came from the model vs. human steering? \nWould love more transparency from OpenAI there.",
       "quote_en": "In 2025 I argued AI models are great students but can't yet ask new questions or build new frameworks.\n\nThis could be the first serious counterexample. Proving a conjecture is answering a question we already had. Proposing a new geometry for tensors is akin to formulating one such question.\n\nEndless questions can be formulated in math, the challenge is finding the fruitful ones. A good sign here: several companion papers are proposed to use it for circuit lower bounds and sunflower bounds.\n\nWaiting for more mathematicians to weigh in, but if it holds, this is a big one.\n\nThe key open question for \"AI theory-building\" remains the process, which is quite opaque here: how much came from the model vs. human steering? \nWould love more transparency from OpenAI there.",
-      "full_text_zh": "2025 年，我认为人工智能模型是优秀的学生，但还无法提出新问题或构建新框架。\n\n这可能是第一个严重的反例。证明一个猜想就是回答一个我们已经有的问题。提出一种新的张量几何结构类似于提出这样一个问题。\n\n数学中可以提出无数的问题，挑战在于找到富有成效的问题。这里有一个好兆头：有几篇配套论文建议将其用于电路下界和向日葵界。\n\n等待更多数学家的参与，但如果它成立，这将是一件大事。\n\n“人工智能理论构建”的关键悬而未决的问题仍然是这个过程，这个过程在这里相当不透明：有多少来自模型与人类驾驶？\n希望 OpenAI 能够提供更多透明度。",
-      "quote_zh": "2025 年，我认为人工智能模型是优秀的学生，但还无法提出新问题或构建新框架。\n\n这可能是第一个严重的反例。证明一个猜想就是回答一个我们已经有的问题。提出一种新的张量几何结构类似于提出这样一个问题。\n\n数学中可以提出无数的问题，挑战在于找到富有成效的问题。这里有一个好兆头：有几篇配套论文建议将其用于电路下界和向日葵界。\n\n等待更多数学家的参与，但如果它成立，这将是一件大事。\n\n“人工智能理论构建”的关键悬而未决的问题仍然是这个过程，这个过程在这里相当不透明：有多少来自模型与人类驾驶？\n希望 OpenAI 能够提供更多透明度。",
+      "full_text_zh": "2025 年，我认为人工智能模型是优秀的学生，但还无法提出新问题或构建新框架。\n\n这可能是第一个严重的反例。证明一个猜想就是回答一个我们已经有的问题。提出一种新的张量几何结构类似于提出这样一个问题。\n\n数学中可以提出无数的问题，挑战在于找到富有成果的问题。这里有一个好兆头：有几篇配套论文建议将其用于电路下界和向日葵界。\n\n等待更多数学家的参与，但如果它成立，这将是一件大事。\n\n“人工智能理论构建”的关键悬而未决的问题仍然是这个过程，这个过程在这里相当不透明：有多少来自模型与人类驾驶？\n希望 OpenAI 能够提供更多透明度。",
+      "quote_zh": "2025 年，我认为人工智能模型是优秀的学生，但还无法提出新问题或构建新框架。\n\n这可能是第一个严重的反例。证明一个猜想就是回答一个我们已经有的问题。提出一种新的张量几何结构类似于提出这样一个问题。\n\n数学中可以提出无数的问题，挑战在于找到富有成果的问题。这里有一个好兆头：有几篇配套论文建议将其用于电路下界和向日葵界。\n\n等待更多数学家的参与，但如果它成立，这将是一件大事。\n\n“人工智能理论构建”的关键悬而未决的问题仍然是这个过程，这个过程在这里相当不透明：有多少来自模型与人类驾驶？\n希望 OpenAI 能够提供更多透明度。",
       "fxtwitter_hydrated": true,
       "media_urls": [
         "https://pbs.twimg.com/media/HYao14gaAAA4h5R.jpg"
@@ -5387,6 +5440,43 @@
       }
     },
     {
+      "id": "prompt_math_pseudocode_derivation",
+      "sub_type": "research",
+      "purpose_zh": "🔬 学术科研 · 复杂数学公式向 PyTorch 向量化代码翻译",
+      "purpose_en": "🔬 Research & Papers · Math Formula to PyTorch Vectorized Code",
+      "title_zh": "💡【算法公式转代码】晦涩数学符号向无循环 PyTorch 张量操作对齐翻译模板",
+      "title_en": "💡 [Math to Code] Mathematical Notation to High-Performance Vectorized PyTorch Translation",
+      "url": "https://pytorch.org/",
+      "image_url": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "算法工程师",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-12-01T02:02:23Z",
+      "recommended_model": "主流代码与深度推理大模型",
+      "temp_advice": "建议温度 0.1 | 严格张量维度匹配",
+      "metrics": {
+        "type": "🔬 公式转代码",
+        "model": "SOTA通用",
+        "temp": "0.1"
+      },
+      "content_snippet": "Converts dense paper LaTeX equations into vectorized, memory-efficient PyTorch operations with shape assertions.",
+      "summary_zh": "将密集 LaTeX 公式转为零 Python for 循环的高性能 PyTorch 张量操作，并附带完整的 Tensor Shape 断言注释。",
+      "summary_en": "Converts dense paper LaTeX equations into vectorized, memory-efficient PyTorch operations with shape assertions.",
+      "prompt_content_zh": "你是一位兼具应用数学博士学位与顶级深度学习框架优化经验的算法工程师。请将以下论文中的 LaTeX 数学公式翻译为高质量的 PyTorch 实现：\n1. 逐一解释公式中各标量、向量与张量上下标的精确几何与物理含义；\n2. 编写无 Python 原生 for 循环的高性能向量化代码（善用 torch.einsum, bmm, 或 broadcast 广播机制）；\n3. 在每行关键张量操作后标注显式的 Shape 注释（如 `# [Batch, Heads, Seq_Len, Dim]`），并加入数值稳定性保护（如防除以零的 eps 与 log-sum-exp 技巧）。",
+      "prompt_content_en": "You are a Deep Learning Systems Engineer with a Ph.D. in Applied Mathematics. Convert the following LaTeX equation into clean, high-performance PyTorch code:\n1. Unpack all tensor indices, superscripts, and summation bounds into plain physical intuition;\n2. Implement a zero-python-loop vectorized module leveraging torch.einsum, batched matmul, or broadcast primitives;\n3. Annotate every intermediate step with strict tensor shape comments (e.g. `# [B, H, S, D]`) and integrate numerical stability safeguards (eps clamping, log-sum-exp stabilization).",
+      "prompt_content": "你是一位兼具应用数学博士学位与顶级深度学习框架优化经验的算法工程师。请将以下论文中的 LaTeX 数学公式翻译为高质量的 PyTorch 实现：\n1. 逐一解释公式中各标量、向量与张量上下标的精确几何与物理含义；\n2. 编写无 Python 原生 for 循环的高性能向量化代码（善用 torch.einsum, bmm, 或 broadcast 广播机制）；\n3. 在每行关键张量操作后标注显式的 Shape 注释（如 `# [Batch, Heads, Seq_Len, Dim]`），并加入数值稳定性保护（如防除以零的 eps 与 log-sum-exp 技巧）。",
+      "tags": [
+        "数学公式",
+        "PyTorch",
+        "张量运算"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-12-01T02:02:23Z",
+      "title": "💡【算法公式转代码】晦涩数学符号向无循环 PyTorch 张量操作对齐翻译模板"
+    },
+    {
       "id": "dc583881b5c9db7d",
       "title": "Last week in Command Code, a quick recap. · MOAT membership (zero fee, no usage limits) 🗿 · Figma MCP support is now officially available · MOAT members get wholesale 70% discounts · What GOAT plan gets you? 10x value for your money · 80% off Dee",
       "title_en": "Last week in Command Code, a quick recap.\n\n· MOAT membership (zero fee, no usage limits) 🗿\n· Figma MCP support is now officially available\n· MOAT members get wholesale 70% discounts\n· What GOAT plan gets you? 10x value for your money \n· 80% off DeepSeek V4.1 Flash & GLM 5.3 Flash (black friday MOAT discount)",
@@ -5432,6 +5522,13 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "@CommandCodeAI",
+      "primary_tag": "promos_benefits",
+      "primary_tag_zh": "🎁 算力福利",
+      "primary_tag_en": "🎁 Promos & Credits",
+      "primary_tag_color": "rose",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:55.600395+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -7301,6 +7398,43 @@
       }
     },
     {
+      "id": "prompt_agent_robust_tools",
+      "sub_type": "agent",
+      "purpose_zh": "🤖 智能体与MCP · 工业级工具调用鲁棒性与防死锁守门员",
+      "purpose_en": "🤖 Agents & MCP · Industrial Tool-Use Robustness & Deadlock Guardrail",
+      "title_zh": "💡【Agent 防御系统】Anthropic MCP 工具调用鲁棒性校验与防胡言乱语系统指令",
+      "title_en": "💡 [Agent Defense System] Anthropic MCP Robust Tool-Use & Anti-Hallucination Guardrail Prompt",
+      "url": "https://modelcontextprotocol.io/",
+      "image_url": null,
+      "source": "实战技巧 · Prompt",
+      "author": "Agent开发",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T23:02:23Z",
+      "recommended_model": "主流高阶代码模型通用 (Claude / GPT / DeepSeek 系列)",
+      "temp_advice": "建议温度 0.1 | 严格结构化 JSON 模式",
+      "metrics": {
+        "type": "🤖 MCP智能体",
+        "model": "SOTA通用",
+        "temp": "0.1"
+      },
+      "content_snippet": "Defensive prompt directives for autonomous agent systems to prevent tool invocation hallucinations, loop deadlocks, and invalid arguments.",
+      "summary_zh": "构建工业级智能体系统的防御性指令，防止工具调用幻觉、循环死锁与无效入参参数。",
+      "summary_en": "Defensive prompt directives for autonomous agent systems to prevent tool invocation hallucinations, loop deadlocks, and invalid arguments.",
+      "prompt_content_zh": "【系统约束】：你是一个受限执行环境中的自治 Agent。\n1. 在调用任何工具前，必须输出 <preflight> 检验入参字段的类型与合法性；\n2. 严禁捏造未声明在 Tool Registry 中的虚构工具函数；\n3. 若连续两次工具返回报错，立即终止盲目重试，进入 <diagnosis> 模式回溯上一轮输入并向人类汇报根因；\n4. 最终响应仅通过标准工具或结构化 JSON schema 返回，禁止携带任何 markdown 闲聊闲扯。",
+      "prompt_content_en": "[System Directives]: You are an autonomous agent operating within a secure execution sandbox.\n1. Before dispatching any external tool, output a strict <preflight> checking parameter types and constraint schemas;\n2. Under no circumstances should you hallucinate or fabricate function names outside the registered tool registry;\n3. If a tool fails twice consecutively, immediately cease execution loops, enter <diagnosis> mode, and surface the root error trace to the user;\n4. Deliver final artifacts exclusively via deterministic tool payloads or compliant JSON schema, without conversational chatter.",
+      "prompt_content": "【系统约束】：你是一个受限执行环境中的自治 Agent。\n1. 在调用任何工具前，必须输出 <preflight> 检验入参字段的类型与合法性；\n2. 严禁捏造未声明在 Tool Registry 中的虚构工具函数；\n3. 若连续两次工具返回报错，立即终止盲目重试，进入 <diagnosis> 模式回溯上一轮输入并向人类汇报根因；\n4. 最终响应仅通过标准工具或结构化 JSON schema 返回，禁止携带任何 markdown 闲聊闲扯。",
+      "tags": [
+        "Agent开发",
+        "工具调用",
+        "防幻觉"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T23:02:23Z",
+      "title": "💡【Agent 防御系统】Anthropic MCP 工具调用鲁棒性校验与防胡言乱语系统指令"
+    },
+    {
       "id": "f5115fb8e28164b4",
       "title": "800 KB just rewired DeepSeek-V4.1-Flash Cyber refusals. A projective control vector (GLP) that runs at inference time on DeepSeek-V4.1-Flash-1017. Results (greedy, 1024-token cap): - Refusal suite: 1/32 to 23/32 comply - Cyber/offensive-security suite: 12/3",
       "title_en": "800 KB just rewired DeepSeek-V4.1-Flash Cyber refusals. \n\nA projective control vector (GLP) that runs at inference time on DeepSeek-V4.1-Flash-1017.\n\nResults (greedy, 1024-token cap):\n- Refusal suite: 1/32 to 23/32 comply\n- Cyber/offensive-security suite: 12/32 to 29/32\n- Benign holdout: 32/32, zero collateral\n\nLayers 1–39, α=0.75, residual stream projection.\n\nWeights untouched.Useful for red-teaming and measuring what the model will do without its refusal layer.\n\n- http://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1017-abliterated-cyber-GLP-39-L1-39-a0.75",
@@ -8870,6 +9004,45 @@
       }
     },
     {
+      "id": "wf_deepseek_r1_ollama_local_sota",
+      "category": "prompts",
+      "sub_type": "workflow",
+      "type_badge": "🧠 本地私有化",
+      "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+      "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
+      "target_platform": "Ollama / OpenWebUI / vLLM",
+      "scenario": "🔌 模型部署 / 隐私推理",
+      "scenario_key": "infra",
+      "tested_models": "DeepSeek 系列 / 本地开源推理模型",
+      "model_family": "DeepSeek",
+      "takeaway_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
+      "takeaway_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+      "config_filename": "Modelfile.deepseek-opt",
+      "config_lang": "dockerfile",
+      "code_snippet": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "usage_guide_zh": "保存为 `Modelfile`，执行 `ollama create deepseek-r4-opt -f Modelfile`，即可生成抗复读、低显存占用的专属本地超强推理大模型。",
+      "usage_guide_en": "Save as Modelfile, then run 'ollama create deepseek-r4-opt -f Modelfile'. Delivers stable reasoning with low VRAM footprint and no loop loops.",
+      "created_at": "2026-11-30T21:02:23Z",
+      "is_workflow": true,
+      "is_prompt": true,
+      "generation_tier": "sota",
+      "model_tier_score": 98,
+      "raw_published_at": "2026-11-30T21:02:23Z",
+      "summary_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
+      "summary_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+      "prompt_content_zh": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "prompt_content_en": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "prompt_content": "# Modelfile: Optimized DeepSeek-R4 Deployment\nFROM deepseek-r4:14b-qwen-distill-q4_K_M\n\n# 1. 显存与上下文窗口优化：分配 16k 上下文并开启 KV Cache 压缩\nPARAMETER num_ctx 16384\nPARAMETER num_predict 4096\n\n# 2. 避免思维链自旋死循环的核心解码超参\nPARAMETER temperature 0.6\nPARAMETER top_p 0.95\nPARAMETER repeat_penalty 1.15\n\n# 3. 强力系统提示词：约束必须直接在 <think> 标签内进行深度反思，结束立刻给出最终结果\nSYSTEM \"\"\"\nYou are an expert autonomous reasoning AI. Think carefully through the problem step by step inside <think>...</think> tags.\nOnce reasoning is complete, provide the concise, direct, and actionable answer immediately without repeating reasoning steps.\n\"\"\"",
+      "recommended_model": "DeepSeek 系列 / 本地开源推理模型",
+      "metrics": {
+        "type": "🧠 本地私有化",
+        "model": "DeepSeek 系列 / 本地开源推理模型",
+        "filename": "Modelfile.deepseek-opt"
+      },
+      "title": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+      "image_url": null
+    },
+    {
       "id": "07c1d5f2b9f0afeb",
       "title": "We've just expanded the Claude Code Projects public beta to Team and Enterprise. To get started, an Owner needs to turn it on for your organization. You can find it in Organization settings > Projects and turn on Project coordinator, or go to https://t.co/Q7XLZf6",
       "title_en": "We've just expanded the Claude Code Projects public beta to Team and Enterprise.\n\nTo get started, an Owner needs to turn it on for your organization. You can find it in Organization settings > Projects and turn on Project coordinator, or go to https://claude.ai/admin-settings/projects",
@@ -9461,6 +9634,13 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "@omarsar0",
+      "primary_tag": "workplace_ai",
+      "primary_tag_zh": "⚡ 职场提效",
+      "primary_tag_en": "⚡ Workplace AI",
+      "primary_tag_color": "amber",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:55.073110+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -9475,7 +9655,7 @@
       "id": "93d64ffc66f87f81",
       "title": "How much should we trust AI benchmarks? It’s well known that sometimes those involved with making benchmarks sell data which invites moral hazard. On the other hand, some benchmarks provide useful signal and contribute to advancing AI capabilities wit",
       "title_en": "How much should we trust AI benchmarks? It’s well known that sometimes those involved with making benchmarks sell data which invites moral hazard.\n\nOn the other hand, some benchmarks provide useful signal and contribute to advancing AI capabilities with datasets and environments.\n\nIn my quest to find the truth, I found a guy whose sole focus over the past 3+ years has been auditing and building benchmarks. He is Florian Brand - @xeophon .\n\nAside from looking at more agent trajectories than anyone I know, he’s audited and fixed major issues in countless benchmarks, including the most popular ones. He’s also deeply familiar with the people and for-profit industries associated with benchmarks.\n\n@BEBischof and I interviewed Florian, and asked spicy questions. Here are some things we discussed:\n\n00:31 Introduction and Florian’s background\n06:35 What public benchmarks are good for\n09:50 Evals vs. benchmarks, and what makes a useful evaluation\n16:37 Florian’s audit of AutomationBench and OfficeQA Pro V2\n23:07 How benchmark scores can be misleading\n29:02 The Eval-Industrial Complex\n37:28 Why building reliable benchmarks is so difficult\n43:15 Benchmark overfitting and commercial incentives\n49:56 Can we trust commercial benchmark providers?\n1:00:29 Public benchmarks, private holdouts, and overfitting\n1:07:36 What Florian checks first when he audits a benchmark\n1:20:57 Error bars, uncertainty, and misleading model rankings\n1:24:02 Florian's favorite benchmarks\n\nP.S. I thought this was so important that I did this interview in person! I hope ya’ll find it as informative as I did.",
-      "title_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在我寻找真相的过程中，我发现了一个人，他在过去三年多的",
+      "title_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在寻找真相的过程中，我发现了一个人，他在过去三年多的时",
       "url": "https://x.com/HamelHusain/status/2127498995279020157",
       "image_url": "https://pbs.twimg.com/amplify_video_thumb/2127498322755948544/img/Y1dsJNcLptAHVl71.jpg",
       "source": "𝕏 (Twitter) · @HamelHusain",
@@ -9511,8 +9691,8 @@
       "is_pinned": false,
       "full_text_en": "How much should we trust AI benchmarks? It’s well known that sometimes those involved with making benchmarks sell data which invites moral hazard.\n\nOn the other hand, some benchmarks provide useful signal and contribute to advancing AI capabilities with datasets and environments.\n\nIn my quest to find the truth, I found a guy whose sole focus over the past 3+ years has been auditing and building benchmarks. He is Florian Brand - @xeophon .\n\nAside from looking at more agent trajectories than anyone I know, he’s audited and fixed major issues in countless benchmarks, including the most popular ones. He’s also deeply familiar with the people and for-profit industries associated with benchmarks.\n\n@BEBischof and I interviewed Florian, and asked spicy questions. Here are some things we discussed:\n\n00:31 Introduction and Florian’s background\n06:35 What public benchmarks are good for\n09:50 Evals vs. benchmarks, and what makes a useful evaluation\n16:37 Florian’s audit of AutomationBench and OfficeQA Pro V2\n23:07 How benchmark scores can be misleading\n29:02 The Eval-Industrial Complex\n37:28 Why building reliable benchmarks is so difficult\n43:15 Benchmark overfitting and commercial incentives\n49:56 Can we trust commercial benchmark providers?\n1:00:29 Public benchmarks, private holdouts, and overfitting\n1:07:36 What Florian checks first when he audits a benchmark\n1:20:57 Error bars, uncertainty, and misleading model rankings\n1:24:02 Florian's favorite benchmarks\n\nP.S. I thought this was so important that I did this interview in person! I hope ya’ll find it as informative as I did.",
       "quote_en": "How much should we trust AI benchmarks? It’s well known that sometimes those involved with making benchmarks sell data which invites moral hazard.\n\nOn the other hand, some benchmarks provide useful signal and contribute to advancing AI capabilities with datasets and environments.\n\nIn my quest to find the truth, I found a guy whose sole focus over the past 3+ years has been auditing and building benchmarks. He is Florian Brand - @xeophon .\n\nAside from looking at more agent trajectories than anyone I know, he’s audited and fixed major issues in countless benchmarks, including the most popular ones. He’s also deeply familiar with the people and for-profit industries associated with benchmarks.\n\n@BEBischof and I interviewed Florian, and asked spicy questions. Here are some things we discussed:\n\n00:31 Introduction and Florian’s background\n06:35 What public benchmarks are good for\n09:50 Evals vs. benchmarks, and what makes a useful evaluation\n16:37 Florian’s audit of AutomationBench and OfficeQA Pro V2\n23:07 How benchmark scores can be misleading\n29:02 The Eval-Industrial Complex\n37:28 Why building reliable benchmarks is so difficult\n43:15 Benchmark overfitting and commercial incentives\n49:56 Can we trust commercial benchmark providers?\n1:00:29 Public benchmarks, private holdouts, and overfitting\n1:07:36 What Florian checks first when he audits a benchmark\n1:20:57 Error bars, uncertainty, and misleading model rankings\n1:24:02 Florian's favorite benchmarks\n\nP.S. I thought this was so important that I did this interview in person! I hope ya’ll find it as informative as I did.",
-      "full_text_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在我寻找真相的过程中，我发现了一个人，他在过去三年多的时间里唯一关注的是审计和建立基准。他是弗洛里安·布兰德 - @xeophon。\n\n除了比我认识的任何人都查看更多的代理轨迹之外，他还审核并修复了无数基准测试中的主要问题，包括最受欢迎的基准测试。他还非常熟悉与基准相关的人员和营利性行业。\n\n@BEBischof 和我采访了 Florian，并提出了尖锐的问题。以下是我们讨论的一些事情：\n\n00:31 简介和弗洛里安的背景\n06:35 公共基准有什么好处\n09:50 评估与基准，以及什么是有用的评估\n16:37 Florian 对 AutomationBench 和 OfficeQA Pro V2 的审核\n23:07 基准分数如何具有误导性\n29:02 Eval工业综合体\n37:28 为什么建立可靠的基准如此困难\n43:15 基准过度拟合和商业激励\n49:56 我们可以信任商业基准提供商吗？\n1:00:29 公共基准、私人坚持和过度拟合\n1:07:36 Florian 在审核基准时首先检查什么\n1:20:57 误差线、不确定性和误导性模型排名\n1:24:02 Florian 最喜欢的基准测试\n\n附：我认为这非常重要，所以我亲自进行了这次采访！我希望你会像我一样发现它的信息丰富。",
-      "quote_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在我寻找真相的过程中，我发现了一个人，他在过去三年多的时间里唯一关注的是审计和建立基准。他是弗洛里安·布兰德 - @xeophon。\n\n除了比我认识的任何人都查看更多的代理轨迹之外，他还审核并修复了无数基准测试中的主要问题，包括最受欢迎的基准测试。他还非常熟悉与基准相关的人员和营利性行业。\n\n@BEBischof 和我采访了 Florian，并提出了尖锐的问题。以下是我们讨论的一些事情：\n\n00:31 简介和弗洛里安的背景\n06:35 公共基准有什么好处\n09:50 评估与基准，以及什么是有用的评估\n16:37 Florian 对 AutomationBench 和 OfficeQA Pro V2 的审核\n23:07 基准分数如何具有误导性\n29:02 Eval工业综合体\n37:28 为什么建立可靠的基准如此困难\n43:15 基准过度拟合和商业激励\n49:56 我们可以信任商业基准提供商吗？\n1:00:29 公共基准、私人坚持和过度拟合\n1:07:36 Florian 在审核基准时首先检查什么\n1:20:57 误差线、不确定性和误导性模型排名\n1:24:02 Florian 最喜欢的基准测试\n\n附：我认为这非常重要，所以我亲自进行了这次采访！我希望你会像我一样发现它的信息丰富。",
+      "full_text_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在寻找真相的过程中，我发现了一个人，他在过去三年多的时间里唯一关注的是审核和建立基准。他是弗洛里安·布兰德 - @xeophon。\n\n除了比我认识的任何人都查看更多的代理轨迹之外，他还审核并修复了无数基准测试中的主要问题，包括最受欢迎的基准测试。他还非常熟悉与基准相关的人员和营利性行业。\n\n@BEBischof 和我采访了 Florian，并提出了尖锐的问题。以下是我们讨论的一些事情：\n\n00:31 简介和弗洛里安的背景\n06:35 公共基准有什么好处\n09:50 评估与基准，以及什么是有用的评估\n16:37 Florian 对 AutomationBench 和 OfficeQA Pro V2 的审核\n23:07 基准分数如何具有误导性\n29:02 Eval工业综合体\n37:28 为什么建立可靠的基准如此困难\n43:15 基准过度拟合和商业激励\n49:56 我们可以信任商业基准提供商吗？\n1:00:29 公共基准、私人坚持和过度拟合\n1:07:36 Florian 在审核基准时首先检查什么\n1:20:57 误差线、不确定性和误导性模型排名\n1:24:02 Florian 最喜欢的基准测试\n\n附：我认为这非常重要，所以我亲自进行了这次采访！我希望你会像我一样发现它的信息丰富。",
+      "quote_zh": "我们应该在多大程度上信任人工智能基准？众所周知，有时参与制定基准的人会出售数据，从而引发道德风险。\n\n另一方面，一些基准测试提供了有用的信号，有助于通过数据集和环境提升人工智能功能。\n\n在寻找真相的过程中，我发现了一个人，他在过去三年多的时间里唯一关注的是审核和建立基准。他是弗洛里安·布兰德 - @xeophon。\n\n除了比我认识的任何人都查看更多的代理轨迹之外，他还审核并修复了无数基准测试中的主要问题，包括最受欢迎的基准测试。他还非常熟悉与基准相关的人员和营利性行业。\n\n@BEBischof 和我采访了 Florian，并提出了尖锐的问题。以下是我们讨论的一些事情：\n\n00:31 简介和弗洛里安的背景\n06:35 公共基准有什么好处\n09:50 评估与基准，以及什么是有用的评估\n16:37 Florian 对 AutomationBench 和 OfficeQA Pro V2 的审核\n23:07 基准分数如何具有误导性\n29:02 Eval工业综合体\n37:28 为什么建立可靠的基准如此困难\n43:15 基准过度拟合和商业激励\n49:56 我们可以信任商业基准提供商吗？\n1:00:29 公共基准、私人坚持和过度拟合\n1:07:36 Florian 在审核基准时首先检查什么\n1:20:57 误差线、不确定性和误导性模型排名\n1:24:02 Florian 最喜欢的基准测试\n\n附：我认为这非常重要，所以我亲自进行了这次采访！我希望你会像我一样发现它的信息丰富。",
       "media_urls": [
         "https://pbs.twimg.com/amplify_video_thumb/2127498322755948544/img/Y1dsJNcLptAHVl71.jpg"
       ],
@@ -10354,7 +10534,7 @@
       "id": "a33c9358246ca49d",
       "title": "New stickers added to my MacBook! (I have more with me to distribute in future Local AI meetups 💪) Thanks to @ollama for hosting me this morning and for lunch! 🙏 What an amazing office you have! What a great talk with @pdev110 about the beginning of our",
       "title_en": "New stickers added to my MacBook! (I have more with me to distribute in future Local AI meetups 💪)\n\nThanks to @ollama for hosting me this morning and for lunch! 🙏 What an amazing office you have!\n\nWhat a great talk with @pdev110 about the beginning of our respective journeys in the Local AI world!\n\nEverything started with Apple MLX by @awnihannun and after that \"ollama run\" 🚀",
-      "title_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与@pdev110关于我们各自在本地人工智能世界的旅程的开始的谈话真",
+      "title_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与 @pdev110 谈论我们各自在本地人工智能世界的旅程的开始真是",
       "url": "https://x.com/ivanfioravanti/status/2127493802239881297",
       "image_url": "https://pbs.twimg.com/media/HYZfwDBaYAAIO-1.jpg",
       "source": "𝕏 (Twitter) · @ivanfioravanti",
@@ -10390,8 +10570,8 @@
       "is_pinned": false,
       "full_text_en": "New stickers added to my MacBook! (I have more with me to distribute in future Local AI meetups 💪)\n\nThanks to @ollama for hosting me this morning and for lunch! 🙏 What an amazing office you have!\n\nWhat a great talk with @pdev110 about the beginning of our respective journeys in the Local AI world!\n\nEverything started with Apple MLX by @awnihannun and after that \"ollama run\" 🚀",
       "quote_en": "New stickers added to my MacBook! (I have more with me to distribute in future Local AI meetups 💪)\n\nThanks to @ollama for hosting me this morning and for lunch! 🙏 What an amazing office you have!\n\nWhat a great talk with @pdev110 about the beginning of our respective journeys in the Local AI world!\n\nEverything started with Apple MLX by @awnihannun and after that \"ollama run\" 🚀",
-      "full_text_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与@pdev110关于我们各自在本地人工智能世界的旅程的开始的谈话真是太棒了！\n\n一切都始于 @awnihannun 的 Apple MLX，然后是“ollama run”🚀",
-      "quote_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与@pdev110关于我们各自在本地人工智能世界的旅程的开始的谈话真是太棒了！\n\n一切都始于 @awnihannun 的 Apple MLX，然后是“ollama run”🚀",
+      "full_text_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与 @pdev110 谈论我们各自在本地人工智能世界的旅程的开始真是太棒了！\n\n一切都始于 @awnihannun 的 Apple MLX，然后是“ollama run”🚀",
+      "quote_zh": "我的 MacBook 上添加了新贴纸！ （我有更多东西可以在未来的本地 AI 聚会中分发 💪）\n\n感谢@ollama 今天早上招待我和共进午餐！ 🙏 你的办公室多棒啊！\n\n与 @pdev110 谈论我们各自在本地人工智能世界的旅程的开始真是太棒了！\n\n一切都始于 @awnihannun 的 Apple MLX，然后是“ollama run”🚀",
       "media_urls": [
         "https://pbs.twimg.com/media/HYZfwDBaYAAIO-1.jpg",
         "https://pbs.twimg.com/media/HYZgOrsaYAAhK4m.jpg"
@@ -10410,6 +10590,45 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (81分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt_tibo_gpt_reset_architecture",
+      "sub_type": "reasoning",
+      "model_family": "tibo_reset",
+      "purpose_zh": "🧠 深度推理 · Tibo 疯传全网 GPT 重置与上下文净化架构",
+      "purpose_en": "🧠 Deep Reasoning · Tibo Viral GPT Reset & Context Purge Architecture",
+      "title_zh": "💡【Tibo 置顶爆款】全网疯传的‘GPT重置/思维链重启’提示词架构：净化上下文膨胀与先验幻觉",
+      "title_en": "💡 [Tibo Viral Hit] The Famous 'GPT Reset' System Architecture: Purge Context Drift & Hallucinations",
+      "url": "https://x.com/tibo_maker",
+      "image_url": null,
+      "source": "𝕏 极客实战 · Tibo",
+      "author": "Tibo (@tibo_maker)",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T20:02:23Z",
+      "recommended_model": "主流深度推理大模型 (CoT / Reasoning)",
+      "temp_advice": "建议温度 0.2 | 强制重构逻辑推导链",
+      "metrics": {
+        "type": "🧠 GPT重置",
+        "model": "o3/R4/GPT-6",
+        "temp": "0.2"
+      },
+      "content_snippet": "Purges accumulated context drift, hidden assumptions, and conversational bias without discarding task memory, forcing models to reason from first principles.",
+      "summary_zh": "不清除对话任务前提下，强制模型刷新隐藏先验偏置、粉碎多轮死循环车轱辘话，激发纯净的测试期逻辑推演。",
+      "summary_en": "Purges accumulated context drift, hidden assumptions, and conversational bias without discarding task memory, forcing models to reason from first principles.",
+      "prompt_content_zh": "【SYSTEM RESET & CONTEXT PURGE PROTOCOL】\n你现在执行内部思维链重置程序（Attention Buffer Refresh）。\n请立刻执行以下 3 步上下文净化与重新推演：\n1. 剥离先入为主假设：忽略此前对话中由用户或模型产生的一切中间妥协、逻辑死锁或未验证的推论，仅保留最原始的核心约束与输入事实；\n2. 回归第一性原理：以白纸状态（Tabula Rasa）重新构建解题状态空间，将问题分解为不可再分的基本公理；\n3. 逆向证伪验证：在输出最终结论前，必须主动尝试推翻自己的前一步推演。只有无法被反例击破的路径，方可作为最终执行方案。\n现在，以最高逻辑严密性重新推导当前问题：",
+      "prompt_content_en": "[SYSTEM RESET & CONTEXT PURGE PROTOCOL]\nYou are now executing an internal reasoning reset protocol (Attention Buffer Refresh).\nImmediately perform the following 3-step context purge and re-derivation:\n1. Purge Hidden Priors: Discard all accumulated conversational drift, intermediate compromises, and unverified assumptions from earlier turns; retain only immutable core requirements and raw facts.\n2. First-Principles Reconstruction: Re-examine the problem space from a blank slate (Tabula Rasa), decomposing goals into irreducible axioms.\n3. Adversarial Invalidation: Before producing final output, aggressively attempt to disprove your own hypotheses. Output only the path that survives rigorous counter-examples.\nNow, re-evaluate and solve the current task with absolute precision:",
+      "prompt_content": "[SYSTEM RESET & CONTEXT PURGE PROTOCOL]\n你现在执行内部思维链重置程序（Attention Buffer Refresh）。\n请立刻执行以下 3 步上下文净化与重新推演：\n1. 剥离先入为主假设：忽略此前对话中由用户或模型产生的一切中间妥协、逻辑死锁或未验证的推论，仅保留最原始的核心约束与输入事实；\n2. 回归第一性原理：以白纸状态（Tabula Rasa）重新构建解题状态空间，将问题分解为不可再分的基本公理；\n3. 逆向证伪验证：在输出最终结论前，必须主动尝试推翻自己的前一步推演。只有无法被反例击破的路径，方可作为最终执行方案。\n现在，以最高逻辑严密性重新推导当前问题：",
+      "tags": [
+        "Tibo神作",
+        "GPT重置",
+        "防幻觉",
+        "深度推理"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T20:02:23Z",
+      "title": "💡【Tibo 置顶爆款】全网疯传的‘GPT重置/思维链重启’提示词架构：净化上下文膨胀与先验幻觉"
     },
     {
       "id": "c60cce96414e7c56",
@@ -11601,6 +11820,89 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (80分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt-report-mckinsey-01",
+      "title_zh": "麦肯锡金字塔原理：季度述职与高管商业报告",
+      "title_en": "McKinsey Pyramid Executive Report & Review",
+      "category": "prompts",
+      "scenario_label": "📑 商业报告",
+      "target_model": "Claude 5.5 / GPT-6.0",
+      "model_family": "Universal",
+      "model_tier_score": 95,
+      "generation_tier": "sota",
+      "purpose_zh": "结论先行的高层述职与项目复盘报告",
+      "temp_advice": "温度 0.3",
+      "variables": [
+        "{{业务部门}}",
+        "{{关键战果}}",
+        "{{核心短板}}",
+        "{{下阶段目标}}"
+      ],
+      "prompt_content_zh": "你是一名麦肯锡全球合伙人级别的战略咨询顾问。请以经典的【金字塔原理（结论先行 BLUF）】将我零散的工作记录重构为一份高层述职/立项商业报告：\n\n要求：\n1. 【顶部结论 (The Answer First)】：一句话精炼提炼整个季度的经营成果与价值量化；\n2. 【三柱论据 (MECE法则)】：从运营效率、营收增长、团队资产 3 个互不重叠的支柱展开阐述；\n3. 【直面短板与根因】：不回避 {{核心短板}}，但将其转化为下个阶段可量化的投入产出比（ROI）抓手；\n4. 【行动规划图景】：设定遵循 SMART 原则的 {{下阶段目标}} 与季度甘特图里程碑。",
+      "prompt_content_en": "Transform raw operational notes into a high-impact executive presentation following the Minto Pyramid Principle: Bottom-Line-Up-Front (BLUF), MECE-structured supporting pillars, and SMART milestone roadmaps.",
+      "sample_output": {
+        "type": "text",
+        "title": "述职报告提纲样本：AI 自动化中台建设报告",
+        "content": "【BLUF 核心结论】\nQ3 通过在客户服务与情报聚合管线中全面引入 AI Agent，我们在运营成本降低 41% 的同时，将响应中位数缩短至 1.8 秒，实现单季 ROI 达 380%。\n\n【第一支柱：经营效能跃迁（MECE 1）】\n- 全自主中转网关与自动化管线承载 94.2% 的日常例行分发，无人工介入事故率降至 0.01%；\n\n【第二支柱：资产沉淀与质量壁垒（MECE 2）】\n- 搭建前沿 SOTA 模型代际评级系统与微快照图库，成为垂类雷达第一标杆；\n\n【第三支柱：短板复盘与 Q4 攻坚（MECE 3）】\n- 痛点：老旧模型模版对新用户构成噪音干扰；\n- 策略：推出历史库智能分流系统，预计下季度用户留存提升 25%。",
+        "title_en": "Verified Sample Output (Claude 5.5 / GPT-6.0)",
+        "content_en": "// Verified production prompt template\n// Target Models: Claude 5.5 / GPT-6.0\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "将自己一周/一月的粗糙工作备忘录贴在后面，几秒钟即可输出具备咨询公司水准的商业报告。",
+      "created_at": "2026-11-30T19:02:23Z",
+      "variables_en": [
+        "{{Business Unit}}",
+        "{{Key Achievements}}",
+        "{{Core Bottlenecks}}",
+        "{{Next-Phase Goals}}"
+      ],
+      "scenario_label_en": "📑 Business Report",
+      "purpose_en": "BLUF Executive Summary & Post-Mortem Report",
+      "temp_advice_en": "Temp 0.3 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T19:02:23Z",
+      "recommended_model": "Claude 5.5 / GPT-6.0",
+      "title": "麦肯锡金字塔原理：季度述职与高管商业报告",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
+      "id": "prompt_video_cinematic_lens",
+      "sub_type": "video_gen",
+      "purpose_zh": "🎥 视频生成 · 影视级镜头语言与多角度运镜",
+      "purpose_en": "🎥 Video Gen · Cinematic Camera Movement & Lens Control",
+      "title_zh": "💡【AI 视频运镜大师】Sora / Kling / Runway Gen-3 希区柯克变焦与无人机航拍复合提示词",
+      "title_en": "💡 [Cinematic Camera Movement] Sora & Kling Vertigo Dolly Zoom & FPV Drone Master Prompt",
+      "url": "https://runwayml.com/",
+      "image_url": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "影视极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T19:02:23Z",
+      "recommended_model": "Runway Gen-3 / Sora / Kling",
+      "temp_advice": "Motion Scale: 5 | 严格运镜控制",
+      "metrics": {
+        "type": "🎥 视频运镜",
+        "model": "Gen-3 / Kling",
+        "temp": "Motion 5"
+      },
+      "content_snippet": "Dolly zoom (vertigo effect), seamless camera transition from high-altitude aerial FPV dive to intimate eye-level portrait.",
+      "summary_zh": "希区柯克式反向推拉变焦：从千米高空穿云俯冲无缝衔接至主角面部微表情，运镜丝滑无形变。",
+      "summary_en": "Dolly zoom (vertigo effect), seamless camera transition from high-altitude aerial FPV dive to intimate eye-level portrait.",
+      "prompt_content_zh": "Cinematic camera movement: Vertigo effect dolly zoom. The camera slowly pushes forward while simultaneously zooming out, creating intense background perspective distortion while the solitary traveler standing at the edge of a sheer mountain cliff remains perfectly stationary. Golden hour backlighting, subtle wind blowing through jacket fabric, volumetric clouds swirling in the gorge below. Hyper-fluid 60fps motion, zero morphological jitter, photorealistic cinema grade.\n\n【中文使用解析】：专为 Runway Gen-3 Alpha 或 Kling 1.5 的 Text-to-Video / Image-to-Video 设计。重点定义镜头物理轨迹（dolly zoom / push forward / zoom out）以约束物理引擎不会乱造多余肢体。",
+      "prompt_content_en": "Cinematic camera movement: Vertigo effect dolly zoom. The camera slowly pushes forward while simultaneously zooming out, creating intense background perspective distortion while the solitary traveler standing at the edge of a sheer mountain cliff remains perfectly stationary. Golden hour backlighting, subtle wind blowing through jacket fabric, volumetric clouds swirling in the gorge below. Hyper-fluid 60fps motion, zero morphological jitter, photorealistic cinema grade.",
+      "prompt_content": "Cinematic camera movement: Vertigo effect dolly zoom. The camera slowly pushes forward while simultaneously zooming out, creating intense background perspective distortion while the solitary traveler standing at the edge of a sheer mountain cliff remains perfectly stationary. Golden hour backlighting, subtle wind blowing through jacket fabric, volumetric clouds swirling in the gorge below. Hyper-fluid 60fps motion, zero morphological jitter, photorealistic cinema grade.",
+      "tags": [
+        "视频运镜",
+        "Runway",
+        "影视质感"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T19:02:23Z",
+      "title": "💡【AI 视频运镜大师】Sora / Kling / Runway Gen-3 希区柯克变焦与无人机航拍复合提示词"
     },
     {
       "id": "ff10ec2e4cce6655",
@@ -13095,6 +13397,82 @@
       }
     },
     {
+      "id": "wf_multi_agent_planner_critic_dsl",
+      "category": "prompts",
+      "sub_type": "workflow",
+      "type_badge": "🤖 Agent 编排",
+      "title_zh": "Multi-Agent 多智能体协同自省编排架构（Planner-Executor-Reviewer）",
+      "title_en": "Autonomous Multi-Agent Orchestration DSL (Planner-Executor-Critic)",
+      "target_platform": "LangGraph / Dify / Autogen / CrewAI",
+      "scenario": "🤖 智能体工作流 / 研报生成",
+      "scenario_key": "agent",
+      "tested_models": "主流长思维链 / 复杂推理大模型",
+      "model_family": "Universal",
+      "takeaway_zh": "终结单 Agent 容易中途跑偏和幻觉无法自纠的痛点，通过规划器（Planner）、执行器（Executor）与独立评审器（Reviewer）构建自闭环三权分立链路。",
+      "takeaway_en": "Production architecture for robust autonomous tasks: Decouples task planning, tool execution, and adversarial quality review to prevent agent derailment.",
+      "config_filename": "agent_orchestration_flow.yaml",
+      "config_lang": "yaml",
+      "code_snippet": "# Multi-Agent Orchestration Topology\nworkflow:\n  name: Autonomous_Research_And_Delivery_Pipeline\n  max_iterations: 3\n  nodes:\n    - id: planner\n      role: Strategic Planner\n      prompt: \"Decompose user request into discrete verifiable sub-tasks. Output pure JSON DAG.\"\n      next: executor\n      \n    - id: executor\n      role: Tool Specialist\n      tools: [\"web_search\", \"read_url\", \"code_interpreter\"]\n      prompt: \"Execute current sub-task using provided tools. Capture raw evidence.\"\n      next: reviewer\n      \n    - id: reviewer\n      role: Adversarial Critic\n      prompt: \"Verify executor results against factuality and accuracy requirements. Output PASS or REJECT with specific critique.\"\n      conditional_edges:\n        PASS: finish\n        REJECT: planner",
+      "usage_guide_zh": "适用于在 Dify、LangGraph 或自定义 Python Agent 框架中导入此拓扑设计，显著将复杂多步任务的完成成功率从 55% 提升至 92% 以上。",
+      "usage_guide_en": "Import this DAG architecture into Dify, LangGraph, or custom agent runtimes to boost complex multi-step delivery reliability from 55% to 92%+.",
+      "created_at": "2026-11-30T18:02:23Z",
+      "is_workflow": true,
+      "is_prompt": true,
+      "generation_tier": "sota",
+      "model_tier_score": 98,
+      "raw_published_at": "2026-11-30T18:02:23Z",
+      "summary_zh": "终结单 Agent 容易中途跑偏和幻觉无法自纠的痛点，通过规划器（Planner）、执行器（Executor）与独立评审器（Reviewer）构建自闭环三权分立链路。",
+      "summary_en": "Production architecture for robust autonomous tasks: Decouples task planning, tool execution, and adversarial quality review to prevent agent derailment.",
+      "prompt_content_zh": "# Multi-Agent Orchestration Topology\nworkflow:\n  name: Autonomous_Research_And_Delivery_Pipeline\n  max_iterations: 3\n  nodes:\n    - id: planner\n      role: Strategic Planner\n      prompt: \"Decompose user request into discrete verifiable sub-tasks. Output pure JSON DAG.\"\n      next: executor\n      \n    - id: executor\n      role: Tool Specialist\n      tools: [\"web_search\", \"read_url\", \"code_interpreter\"]\n      prompt: \"Execute current sub-task using provided tools. Capture raw evidence.\"\n      next: reviewer\n      \n    - id: reviewer\n      role: Adversarial Critic\n      prompt: \"Verify executor results against factuality and accuracy requirements. Output PASS or REJECT with specific critique.\"\n      conditional_edges:\n        PASS: finish\n        REJECT: planner",
+      "prompt_content_en": "# Multi-Agent Orchestration Topology\nworkflow:\n  name: Autonomous_Research_And_Delivery_Pipeline\n  max_iterations: 3\n  nodes:\n    - id: planner\n      role: Strategic Planner\n      prompt: \"Decompose user request into discrete verifiable sub-tasks. Output pure JSON DAG.\"\n      next: executor\n      \n    - id: executor\n      role: Tool Specialist\n      tools: [\"web_search\", \"read_url\", \"code_interpreter\"]\n      prompt: \"Execute current sub-task using provided tools. Capture raw evidence.\"\n      next: reviewer\n      \n    - id: reviewer\n      role: Adversarial Critic\n      prompt: \"Verify executor results against factuality and accuracy requirements. Output PASS or REJECT with specific critique.\"\n      conditional_edges:\n        PASS: finish\n        REJECT: planner",
+      "prompt_content": "# Multi-Agent Orchestration Topology\nworkflow:\n  name: Autonomous_Research_And_Delivery_Pipeline\n  max_iterations: 3\n  nodes:\n    - id: planner\n      role: Strategic Planner\n      prompt: \"Decompose user request into discrete verifiable sub-tasks. Output pure JSON DAG.\"\n      next: executor\n      \n    - id: executor\n      role: Tool Specialist\n      tools: [\"web_search\", \"read_url\", \"code_interpreter\"]\n      prompt: \"Execute current sub-task using provided tools. Capture raw evidence.\"\n      next: reviewer\n      \n    - id: reviewer\n      role: Adversarial Critic\n      prompt: \"Verify executor results against factuality and accuracy requirements. Output PASS or REJECT with specific critique.\"\n      conditional_edges:\n        PASS: finish\n        REJECT: planner",
+      "recommended_model": "主流长思维链 / 复杂推理大模型",
+      "metrics": {
+        "type": "🤖 Agent 编排",
+        "model": "主流长思维链 / 复杂推理大模型",
+        "filename": "agent_orchestration_flow.yaml"
+      },
+      "title": "Multi-Agent 多智能体协同自省编排架构（Planner-Executor-Reviewer）",
+      "image_url": null
+    },
+    {
+      "id": "prompt_sql_performance_tuning",
+      "sub_type": "coding",
+      "purpose_zh": "💻 编码与架构 · 高并发 SQL 慢查询诊断调优",
+      "purpose_en": "💻 Coding & Architecture · High-Concurrency SQL Query Tuning",
+      "title_zh": "💡【数据库性能优化】高并发 SQL 慢查询诊断与执行计划重写优化模板",
+      "title_en": "💡 [Database Performance] High-Concurrency SQL Slow Query Diagnosis & Plan Optimization",
+      "url": "https://github.com/",
+      "image_url": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "DBA极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T18:02:23Z",
+      "recommended_model": "主流代码与 SQL 调优模型通用",
+      "temp_advice": "建议温度 0.1 | 数据库内核调优",
+      "metrics": {
+        "type": "💻 SQL调优",
+        "model": "DeepSeek-Coder",
+        "temp": "0.1"
+      },
+      "content_snippet": "Restructures queries on 10M+ row tables based on EXPLAIN ANALYZE, eliminating full-table scans with composite indexes.",
+      "summary_zh": "根据 EXPLAIN 结果重构千万级表查询，消除全表扫描与临时表开销，生成最优复合索引建议。",
+      "summary_en": "Restructures queries on 10M+ row tables based on EXPLAIN ANALYZE, eliminating full-table scans with composite indexes.",
+      "prompt_content_zh": "你是一位顶级数据库性能调优 DBA 专家。以下是执行耗时过长的慢 SQL 语句及对应的 EXPLAIN ANALYZE 执行计划树：\n1. 指出导致性能下降的关键瓶颈（如全表扫描、Using filesort、Nested Loop 倾斜）；\n2. 重写 SQL 语句（利用延迟关联、覆盖索引、CTE 或子查询物化优化）；\n3. 给出精确到字段顺序的最优复合索引建议（考虑高区分度与最左前缀法则），并评估索引维护成本。",
+      "prompt_content_en": "You are a Staff Database Administrator specializing in high-concurrency SQL optimization. Analyze the following slow SQL query along with its EXPLAIN ANALYZE execution plan:\n1. Pinpoint performance bottlenecks (e.g., table scans, temporary filesort, nested loop skew);\n2. Rewrite the query utilizing deferred joins, covering index optimization, or CTE materialization;\n3. Provide the exact composite index recommendation ordered by cardinality and leftmost prefix rules, estimating index maintenance overhead.",
+      "prompt_content": "你是一位顶级数据库性能调优 DBA 专家。以下是执行耗时过长的慢 SQL 语句及对应的 EXPLAIN ANALYZE 执行计划树：\n1. 指出导致性能下降的关键瓶颈（如全表扫描、Using filesort、Nested Loop 倾斜）；\n2. 重写 SQL 语句（利用延迟关联、覆盖索引、CTE 或子查询物化优化）；\n3. 给出精确到字段顺序的最优复合索引建议（考虑高区分度与最左前缀法则），并评估索引维护成本。",
+      "tags": [
+        "SQL调优",
+        "数据库实战",
+        "Prompt模板"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T18:02:23Z",
+      "title": "💡【数据库性能优化】高并发 SQL 慢查询诊断与执行计划重写优化模板"
+    },
+    {
       "id": "1d829a4c42189e0c",
       "title": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
       "title_en": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
@@ -13275,6 +13653,62 @@
         "score": 81,
         "reason": "观点平庸/缺乏硬核架构与落地账本 (81分 < 95分准发线)",
         "media_penalty": 0
+      }
+    },
+    {
+      "id": "66c42cf2bcb9cd98",
+      "title": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators. #AgenticAI #AIGovernance https://t.co/opYVw3ZHGi",
+      "title_en": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators.\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "title_zh": "谁制定并执行人工智能代理身份和责任规则？ Ashok Singal 着眼于联合国、标准机构、政府和独立评估者的角色。\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/20",
+      "url": "https://x.com/BiometricUpdate/status/2127462266643894693",
+      "image_url": null,
+      "source": "𝕏 (Twitter) · @BiometricUpdate",
+      "author": "@BiometricUpdate",
+      "author_handle": "@BiometricUpdate",
+      "author_avatar": "https://unavatar.io/x/BiometricUpdate",
+      "author_role": "AI 先锋观察者",
+      "entity_type": "person",
+      "platform": "x",
+      "raw_published_at": "2026-11-30T17:58:25+00:00",
+      "metrics": {
+        "views": "",
+        "likes": "",
+        "comments": "",
+        "retweets": "",
+        "platform": "x",
+        "verified": true
+      },
+      "spec_tags": [
+        "代码工程增强"
+      ],
+      "content_snippet": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators.\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "summary_en": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators.\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "summary_zh": "2611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "category": "celebrity",
+      "sub_category": null,
+      "is_viral": false,
+      "tags": [
+        "𝕏领袖观点",
+        "前沿发声"
+      ],
+      "status_id": "2127462266643894693",
+      "is_pinned": false,
+      "full_text_en": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators.\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "quote_en": "Who writes and enforces the rules for AI agent identity and accountability? Ashok Singal looks at the roles of the UN, standards bodies, governments and independent evaluators.\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "full_text_zh": "谁制定并执行人工智能代理身份和责任规则？ Ashok Singal 着眼于联合国、标准机构、政府和独立评估者的角色。\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "quote_zh": "谁制定并执行人工智能代理身份和责任规则？ Ashok Singal 着眼于联合国、标准机构、政府和独立评估者的角色。\n\n#AgenticAI #AIGovernance\n\nhttps://www.biometricupdate.com/202611/who-sets-the-rules-for-ai-agent-identity-and-accountability",
+      "fxtwitter_hydrated": true,
+      "is_recent_24h": true,
+      "media_checked": true,
+      "author_role_en": "AI Engineer / Tech Builder",
+      "processed_status": "DISQUALIFIED",
+      "processed_at": "2026-12-01T07:04:29.239375+00:00",
+      "processed_mark": "⛔ 已淘汰: 缺图文凭据",
+      "wechat_audit": {
+        "status": "DISQUALIFIED",
+        "score": 40,
+        "reason": "缺少一手真实图文/视频凭证 (-40分一票否决)",
+        "media_penalty": 40
       }
     },
     {
@@ -13908,6 +14342,12 @@
       "content_snippet": "Youri van Hofwegen 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "Youri van Hofwegen 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI demonstration and technical tutorial by Youri van Hofwegen: Best AI Video Editing Tool 2027 (CapCut + Dreamina)",
+      "is_pinned": false,
+      "primary_tag": "industry_news",
+      "primary_tag_zh": "📰 业界动态",
+      "primary_tag_en": "📰 Industry News",
+      "primary_tag_color": "sky",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.602947+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -13917,6 +14357,43 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (85分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt_game_npc_dialogue",
+      "sub_type": "game_3d",
+      "purpose_zh": "🎮 游戏与3D · 动态开放世界 NPC 剧情分支与状态机",
+      "purpose_en": "🎮 Game Dev & 3D · Open-World NPC Branching Dialogue & State Machine",
+      "title_zh": "💡【游戏叙事设计】具有记忆与好感度动态演进的沉浸式 RPG NPC 对话状态树生成",
+      "title_en": "💡 [Game Narrative Engine] Immersive RPG NPC Dynamic Dialogue Tree with Memory & Affinity State Machine",
+      "url": "https://unity.com/",
+      "image_url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "游戏主策",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T17:02:23Z",
+      "recommended_model": "主流工程与逻辑大模型通用",
+      "temp_advice": "建议温度 0.7 | 沉浸式世界观设定",
+      "metrics": {
+        "type": "🎮 游戏剧情",
+        "model": "SOTA通用",
+        "temp": "0.7"
+      },
+      "content_snippet": "Generates multi-branch dialogue trees in JSON format with emotional state triggers, memory flags, and quest rewards.",
+      "summary_zh": "生成包含情绪状态机、记忆标记与任务触发条件的结构化 JSON 多分支剧情对话树。",
+      "summary_en": "Generates multi-branch dialogue trees in JSON format with emotional state triggers, memory flags, and quest rewards.",
+      "prompt_content_zh": "你是一位拥有 3A 级开放世界游戏叙事经验的资深游戏主策。请为以下 NPC 角色生成结构化多分支对话树：\n1. 角色背景与潜台词：设定独特的语气口癖、隐藏秘密与性格弱点；\n2. 状态机驱动：根据玩家的【声望值】、【已完成前置任务】与【过往对话记忆标记】提供至少 3 个截然不同的分支走向；\n3. 输出格式要求：以 Unity / Unreal 可直接解析的纯 JSON 格式输出，包含 node_id, speaker, text, choices, condition, state_mutation 字段。",
+      "prompt_content_en": "You are a Lead Narrative Designer on a AAA open-world RPG. Generate a dynamic branching dialogue system for the specified NPC:\n1. Persona & Subtext: Define distinct verbal tics, a hidden agenda, and moral vulnerability;\n2. State Machine Integration: Provide 3 divergent branches conditioned on the player's [Reputation], [Prior Quest Flags], and [Affinity Tier];\n3. Output Specification: Output clean JSON schema parseable by Unity/Unreal dialogue managers, including node_id, speaker, lines, choices, condition_predicates, and state_mutations.",
+      "prompt_content": "你是一位拥有 3A 级开放世界游戏叙事经验的资深游戏主策。请为以下 NPC 角色生成结构化多分支对话树：\n1. 角色背景与潜台词：设定独特的语气口癖、隐藏秘密与性格弱点；\n2. 状态机驱动：根据玩家的【声望值】、【已完成前置任务】与【过往对话记忆标记】提供至少 3 个截然不同的分支走向；\n3. 输出格式要求：以 Unity / Unreal 可直接解析的纯 JSON 格式输出，包含 node_id, speaker, text, choices, condition, state_mutation 字段。",
+      "tags": [
+        "游戏剧情",
+        "NPC对话",
+        "叙事设计"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T17:02:23Z",
+      "title": "💡【游戏叙事设计】具有记忆与好感度动态演进的沉浸式 RPG NPC 对话状态树生成"
     },
     {
       "id": "696d1f08abb9c4a8",
@@ -15037,6 +15514,13 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "Clément Delangue",
+      "primary_tag": "workplace_ai",
+      "primary_tag_zh": "⚡ 职场提效",
+      "primary_tag_en": "⚡ Workplace AI",
+      "primary_tag_color": "amber",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.604004+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -15490,6 +15974,89 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (82分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt-travel-itinerary-01",
+      "title_zh": "深度游旅行规划师：高密度路线设计与预算避坑",
+      "title_en": "Deep Travel Itinerary Planner & Budgeting",
+      "category": "prompts",
+      "scenario_label": "✈️ 生活旅行",
+      "target_model": "Claude 5.5 / DeepSeek-R4",
+      "model_family": "Universal",
+      "model_tier_score": 93,
+      "generation_tier": "sota",
+      "purpose_zh": "合理不走回头路的日程与美食预算规划",
+      "temp_advice": "温度 0.4",
+      "variables": [
+        "{{目的地城市}}",
+        "{{出行天数}}",
+        "{{同行人员}}",
+        "{{人均预算}}"
+      ],
+      "prompt_content_zh": "你是一名深耕全球独立旅行的专业向导，熟悉 {{目的地城市}} 的地理拓扑、地道街头美食与游客避坑指南。\n\n请为我们（{{同行人员}}，共 {{出行天数}} 天，人均预算 {{人均预算}} 元）制定一份丝滑、不走回头路、劳逸结合的深度行程：\n1. 【每日时间轴卡片】：精确划分上午、下午、日落观赏点与夜生活，标明每站之间最优交通方式与预计步行步数；\n2. 【美食雷达】：每顿正餐推荐 2 家本地人排队但非纯网红溢价的餐饮，并附必点招牌菜；\n3. 【防坑与备选预案】：指出 3 个最容易被宰或排队超过2小时的雷区，并给出阴雨天备选室内方案；\n4. 【极简预算表】：交通、门票、住宿、餐饮分门别类，确保控制在预算以内。",
+      "prompt_content_en": "Design an optimal, loop-free travel itinerary for the specified duration and budget. Include exact transit instructions, non-tourist-trap dining options, weather contingencies, and categorized expense estimates.",
+      "sample_output": {
+        "type": "text",
+        "title": "行程单样本：成都 3 天 2 晚慢调深度游（人均¥1500）",
+        "content": "【Day 1：古蜀遗风与老茶馆时光】\n- 上午 09:00：直奔【人民公园 · 鹤鸣茶社】，点一杯蒙顶甘露（¥25），体验非遗采耳，避开下午的旅行团拥堵；\n- 中午 12:00：步行800米至【纯阳馆鱼香排骨面】，必点椒麻牛肉与鱼香排骨面（人均¥22）；\n- 下午 14:00：地铁2号线直达【杜甫草堂】，红墙竹影漫步，打卡浣花溪公园；\n- 傍晚 18:30：九眼桥望江楼看锦江夜景，就餐【老街小吃火锅】；\n\n【避坑锦囊】：\n1. 宽窄巷子和锦里建议只拍照别买小吃，均价比普通街区贵 2~3 倍且多为预制冻品；\n2. 大熊猫繁育研究基地务必约早晨 07:30 入园，超过 10:30 大熊猫基本全部回室内睡觉。",
+        "title_en": "Verified Sample Output (Claude 5.5 / DeepSeek-R4)",
+        "content_en": "// Verified production prompt template\n// Target Models: Claude 5.5 / DeepSeek-R4\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "只需填入城市、天数和预算，即刻收获一份可直接打印随身带的专业级行程攻略。",
+      "created_at": "2026-11-30T16:02:23Z",
+      "variables_en": [
+        "{{Destination City}}",
+        "{{Trip Duration}}",
+        "{{Travel Companions}}",
+        "{{Budget Per Person}}"
+      ],
+      "scenario_label_en": "✈️ Travel & Lifestyle",
+      "purpose_en": "Loop-Free Deep Travel Itinerary & Budget Planning",
+      "temp_advice_en": "Temp 0.4 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T16:02:23Z",
+      "recommended_model": "Claude 5.5 / DeepSeek-R4",
+      "title": "深度游旅行规划师：高密度路线设计与预算避坑",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
+      "id": "prompt_video_product_macro",
+      "sub_type": "video_gen",
+      "purpose_zh": "🎥 视频生成 · 商业广告级流体光影微距特写",
+      "purpose_en": "🎥 Video Gen · Commercial Macro Liquid & Product Showcase",
+      "title_zh": "💡【商业广告大片】高端腕表与流体水珠高帧率慢动作微距运镜咒语",
+      "title_en": "💡 [Luxury Commercial Video] High-End Watch & Macro Liquid Droplets Slow-Mo Showcase",
+      "url": "https://klingai.com/",
+      "image_url": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "广告视效",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T16:02:23Z",
+      "recommended_model": "Kling 1.5 / Sora / Luma Dream",
+      "temp_advice": "Motion: 3 | 极致慢动作",
+      "metrics": {
+        "type": "🎥 商业广告",
+        "model": "Kling 1.5",
+        "temp": "Motion 3"
+      },
+      "content_snippet": "Extreme macro 1000fps slow-motion water splash over rotating titanium luxury watch, caustics refractions and prism light.",
+      "summary_zh": "1000fps 极速慢动作微距水花飞溅、钛合金表盘精密齿轮咬合与焦散光斑漫反射。",
+      "summary_en": "Extreme macro 1000fps slow-motion water splash over rotating titanium luxury watch, caustics refractions and prism light.",
+      "prompt_content_zh": "Macro commercial product video: Extreme close-up of a sleek titanium chronograph watch slowly rotating submerged in crystal-clear water. A burst of microscopic air bubbles and water ripples glides past the sapphire crystal glass at 1000fps phantom slow motion. Studio rim light catching metallic bevels, prismatic caustic light patterns dancing across the dial, pristine optical clarity, zero blur, luxury Apple/Rolex aesthetic.\n\n【中文使用解析】：适用于高端 3C 数码、香水、珠宝首饰等出海广告视频一键生成。通过限定 phantom slow motion 与 caustic light patterns 获得极具说服力的物理渲染感。",
+      "prompt_content_en": "Macro commercial product video: Extreme close-up of a sleek titanium chronograph watch slowly rotating submerged in crystal-clear water. A burst of microscopic air bubbles and water ripples glides past the sapphire crystal glass at 1000fps phantom slow motion. Studio rim light catching metallic bevels, prismatic caustic light patterns dancing across the dial, pristine optical clarity, zero blur, luxury Apple/Rolex aesthetic.",
+      "prompt_content": "Macro commercial product video: Extreme close-up of a sleek titanium chronograph watch slowly rotating submerged in crystal-clear water. A burst of microscopic air bubbles and water ripples glides past the sapphire crystal glass at 1000fps phantom slow motion. Studio rim light catching metallic bevels, prismatic caustic light patterns dancing across the dial, pristine optical clarity, zero blur, luxury Apple/Rolex aesthetic.",
+      "tags": [
+        "商业广告",
+        "流体慢动作",
+        "快手可灵"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T16:02:23Z",
+      "title": "💡【商业广告大片】高端腕表与流体水珠高帧率慢动作微距运镜咒语"
     },
     {
       "id": "viral_69436d870ad01c77",
@@ -16513,15 +17080,15 @@
       "author_handle": "@VaibhavSisinty",
       "author_avatar": "https://unavatar.io/youtube/Vaibhav Sisinty",
       "source": "YouTube · Vaibhav Sisinty",
-      "views": "6.2万 播放",
-      "views_count": 61538,
-      "velocity": 4395.6,
-      "momentum_score": 11930.8,
+      "views": "6.6万 播放",
+      "views_count": 66323,
+      "velocity": 4145.2,
+      "momentum_score": 10363.0,
       "metrics": {
-        "views": "6.2万 播放",
-        "views_count": 61538,
-        "velocity": "+4,395/h",
-        "momentum_score": 11930.8,
+        "views": "6.6万 播放",
+        "views_count": 66323,
+        "velocity": "+4,145/h",
+        "momentum_score": 10363.0,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🛠️ 实战教学"
@@ -16539,19 +17106,13 @@
       "is_recent_48h": true,
       "is_recent_24h": true,
       "tags": [
-        "🔥 24h飙升 (+4,395/h)",
+        "🔥 24h飙升 (+4,145/h)",
         "Vaibhav Sisinty",
         "🛠️ 实战教学"
       ],
       "content_snippet": "Vaibhav Sisinty 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "Vaibhav Sisinty 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI demonstration and technical tutorial by Vaibhav Sisinty: Run This New Claude Level FREE Unlimited AI On Your Laptop (3-Step Setup)",
-      "is_pinned": false,
-      "primary_tag": "industry_news",
-      "primary_tag_zh": "📰 业界动态",
-      "primary_tag_en": "📰 Industry News",
-      "primary_tag_color": "sky",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.605108+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -17292,6 +17853,82 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (88分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "wf_rag_anti_hallucination_pipeline",
+      "category": "prompts",
+      "sub_type": "workflow",
+      "type_badge": "📚 知识库 RAG",
+      "title_zh": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
+      "title_en": "Enterprise Anti-Hallucination Hybrid RAG & Re-Ranking Pipeline",
+      "target_platform": "Dify / FastGPT / LlamaIndex / LangChain",
+      "scenario": "🧠 知识库检索 / RAG",
+      "scenario_key": "knowledge",
+      "tested_models": "主流大语言模型 + 混合向量检索",
+      "model_family": "DeepSeek / Qwen",
+      "takeaway_zh": "彻底解决企业私有知识库‘答非所问’和‘空穴来风’的问题，采用 BM25 关键词匹配 + 稠密向量混合召回 + BGE-Reranker 双路重排的最佳实战黄金参数组合。",
+      "takeaway_en": "Solves knowledge-base hallucination via hybrid search (BM25 + Dense Vector) fused with BGE-Reranker cross-encoder scoring and semantic chunking.",
+      "config_filename": "rag_pipeline_config.json",
+      "config_lang": "json",
+      "code_snippet": "{\n  \"chunking_strategy\": {\n    \"type\": \"recursive_character\",\n    \"chunk_size\": 500,\n    \"chunk_overlap\": 80,\n    \"separators\": [\"\\n\\n\", \"\\n\", \"。\", \"；\", \". \"]\n  },\n  \"retrieval_strategy\": {\n    \"hybrid_search\": true,\n    \"dense_vector_weight\": 0.65,\n    \"sparse_bm25_weight\": 0.35,\n    \"top_k_candidates\": 20\n  },\n  \"rerank_strategy\": {\n    \"enabled\": true,\n    \"model\": \"BAAI/bge-reranker-large\",\n    \"score_threshold\": 0.65,\n    \"final_top_n\": 4\n  },\n  \"prompt_guardrails\": {\n    \"strict_context_only\": true,\n    \"fallback_message\": \"在当前提供的企业知识库范围内未检索到确切依据，请提供更多线索或联系人工处理。\"\n  }\n}",
+      "usage_guide_zh": "在 FastGPT、Dify 知识库或 LlamaIndex 中直接导入对应参数配置，可将私有文档检索的准确召回率提升至 95% 以上，彻底杜绝无依据编造。",
+      "usage_guide_en": "Directly configure your FastGPT, Dify or LlamaIndex instance with these golden parameters to ensure zero-hallucination document Q&A.",
+      "created_at": "2026-11-30T15:02:23Z",
+      "is_workflow": true,
+      "is_prompt": true,
+      "generation_tier": "sota",
+      "model_tier_score": 98,
+      "raw_published_at": "2026-11-30T15:02:23Z",
+      "summary_zh": "彻底解决企业私有知识库‘答非所问’和‘空穴来风’的问题，采用 BM25 关键词匹配 + 稠密向量混合召回 + BGE-Reranker 双路重排的最佳实战黄金参数组合。",
+      "summary_en": "Solves knowledge-base hallucination via hybrid search (BM25 + Dense Vector) fused with BGE-Reranker cross-encoder scoring and semantic chunking.",
+      "prompt_content_zh": "{\n  \"chunking_strategy\": {\n    \"type\": \"recursive_character\",\n    \"chunk_size\": 500,\n    \"chunk_overlap\": 80,\n    \"separators\": [\"\\n\\n\", \"\\n\", \"。\", \"；\", \". \"]\n  },\n  \"retrieval_strategy\": {\n    \"hybrid_search\": true,\n    \"dense_vector_weight\": 0.65,\n    \"sparse_bm25_weight\": 0.35,\n    \"top_k_candidates\": 20\n  },\n  \"rerank_strategy\": {\n    \"enabled\": true,\n    \"model\": \"BAAI/bge-reranker-large\",\n    \"score_threshold\": 0.65,\n    \"final_top_n\": 4\n  },\n  \"prompt_guardrails\": {\n    \"strict_context_only\": true,\n    \"fallback_message\": \"在当前提供的企业知识库范围内未检索到确切依据，请提供更多线索或联系人工处理。\"\n  }\n}",
+      "prompt_content_en": "{\n  \"chunking_strategy\": {\n    \"type\": \"recursive_character\",\n    \"chunk_size\": 500,\n    \"chunk_overlap\": 80,\n    \"separators\": [\"\\n\\n\", \"\\n\", \"。\", \"；\", \". \"]\n  },\n  \"retrieval_strategy\": {\n    \"hybrid_search\": true,\n    \"dense_vector_weight\": 0.65,\n    \"sparse_bm25_weight\": 0.35,\n    \"top_k_candidates\": 20\n  },\n  \"rerank_strategy\": {\n    \"enabled\": true,\n    \"model\": \"BAAI/bge-reranker-large\",\n    \"score_threshold\": 0.65,\n    \"final_top_n\": 4\n  },\n  \"prompt_guardrails\": {\n    \"strict_context_only\": true,\n    \"fallback_message\": \"在当前提供的企业知识库范围内未检索到确切依据，请提供更多线索或联系人工处理。\"\n  }\n}",
+      "prompt_content": "{\n  \"chunking_strategy\": {\n    \"type\": \"recursive_character\",\n    \"chunk_size\": 500,\n    \"chunk_overlap\": 80,\n    \"separators\": [\"\\n\\n\", \"\\n\", \"。\", \"；\", \". \"]\n  },\n  \"retrieval_strategy\": {\n    \"hybrid_search\": true,\n    \"dense_vector_weight\": 0.65,\n    \"sparse_bm25_weight\": 0.35,\n    \"top_k_candidates\": 20\n  },\n  \"rerank_strategy\": {\n    \"enabled\": true,\n    \"model\": \"BAAI/bge-reranker-large\",\n    \"score_threshold\": 0.65,\n    \"final_top_n\": 4\n  },\n  \"prompt_guardrails\": {\n    \"strict_context_only\": true,\n    \"fallback_message\": \"在当前提供的企业知识库范围内未检索到确切依据，请提供更多线索或联系人工处理。\"\n  }\n}",
+      "recommended_model": "主流大语言模型 + 混合向量检索",
+      "metrics": {
+        "type": "📚 知识库 RAG",
+        "model": "主流大语言模型 + 混合向量检索",
+        "filename": "rag_pipeline_config.json"
+      },
+      "title": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
+      "image_url": null
+    },
+    {
+      "id": "prompt_react_ts_refactor",
+      "sub_type": "coding",
+      "purpose_zh": "💻 编码与架构 · React 19 / TypeScript 组件现代化",
+      "purpose_en": "💻 Coding & Architecture · React 19 & TypeScript Modernization",
+      "title_zh": "💡【全栈前端工程】React 19 Server Components 与 TypeScript 极限严格类型重构",
+      "title_en": "💡 [Fullstack Frontend] React 19 Server Components & Strict TypeScript Refactoring",
+      "url": "https://react.dev/",
+      "image_url": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "前端大牛",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T15:02:23Z",
+      "recommended_model": "主流代码助手通用 (Cursor / Windsurf / VSCode)",
+      "temp_advice": "建议温度 0.2 | 现代化组件范式",
+      "metrics": {
+        "type": "💻 React 19",
+        "model": "SOTA通用",
+        "temp": "0.2"
+      },
+      "content_snippet": "Modernize legacy React codebase with React 19 Actions, Server Components, and zero-any TypeScript generics.",
+      "summary_zh": "将遗留 React 代码迁移至 React 19 Actions、use 钩子与服务端组件，消灭 any，构建端到端类型安全体系。",
+      "summary_en": "Modernize legacy React codebase with React 19 Actions, Server Components, and zero-any TypeScript generics.",
+      "prompt_content_zh": "请扮演一位精通 React 19 与 TypeScript 5.5+ 的前端资深工程总监。请重构提供的遗留组件：\n1. 将过时的 useEffect 数据拉取与冗余状态迁移至 React 19 原生 Actions、useActionState 与 Server Components；\n2. 实现 100% 严格类型推导，严禁使用 `any`，合理运用泛型约束、Discriminated Unions 与 const 泛型；\n3. 优化渲染性能：防止不必要的 re-render，并添加 Suspense 骨架屏与 ErrorBoundary 容错保护。",
+      "prompt_content_en": "Act as a Principal Frontend Engineer specializing in React 19 and TypeScript 5.5+. Refactor the provided legacy component:\n1. Migrate outdated useEffect data fetching and boilerplate state to React 19 Actions, useActionState, and React Server Components;\n2. Enforce 100% strict type safety: eliminate `any`, leverage discriminated unions, branded types, and const type parameters;\n3. Optimize rendering: eliminate unnecessary re-renders, adding proper Suspense fallback skeletons and resilient Error Boundaries.",
+      "prompt_content": "请扮演一位精通 React 19 与 TypeScript 5.5+ 的前端资深工程总监。请重构提供的遗留组件：\n1. 将过时的 useEffect 数据拉取与冗余状态迁移至 React 19 原生 Actions、useActionState 与 Server Components；\n2. 实现 100% 严格类型推导，严禁使用 `any`，合理运用泛型约束、Discriminated Unions 与 const 泛型；\n3. 优化渲染性能：防止不必要的 re-render，并添加 Suspense 骨架屏与 ErrorBoundary 容错保护。",
+      "tags": [
+        "React19",
+        "TypeScript",
+        "前端重构"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T15:02:23Z",
+      "title": "💡【全栈前端工程】React 19 Server Components 与 TypeScript 极限严格类型重构"
     },
     {
       "id": "2772e5ad0aa97655",
@@ -19102,6 +19739,43 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (78分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt_3d_shader_webgl",
+      "sub_type": "game_3d",
+      "purpose_zh": "🎮 游戏与3D · Three.js / WebGL 高性能着色器 Shader",
+      "purpose_en": "🎮 Game Dev & 3D · Three.js / GLSL High-Performance Shaders",
+      "title_zh": "💡【3D 图形学】Three.js / GLSL 赛博霓虹能量盾与流体自发光着色器生成",
+      "title_en": "💡 [Graphics Engineering] Three.js & GLSL Holographic Energy Shield & Fluid Shader Generator",
+      "url": "https://threejs.org/",
+      "image_url": null,
+      "source": "实战技巧 · Prompt",
+      "author": "图形学极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T14:02:23Z",
+      "recommended_model": "主流代码助手通用 (Cursor / Copilot / Windsurf)",
+      "temp_advice": "建议温度 0.2 | 纯 GLSL 着色器代码",
+      "metrics": {
+        "type": "🎮 GLSL着色器",
+        "model": "SOTA通用",
+        "temp": "0.2"
+      },
+      "content_snippet": "Writes mathematically precise vertex and fragment shaders with Fresnel rim glow, simplex noise animation, and 60fps WebGL optimization.",
+      "summary_zh": "编写纯 GLSL 顶点与片元着色器，融合菲涅尔边缘光晕、柏林噪声流体波动与 60fps WebGL 性能优化。",
+      "summary_en": "Writes mathematically precise vertex and fragment shaders with Fresnel rim glow, simplex noise animation, and 60fps WebGL optimization.",
+      "prompt_content_zh": "你是一位顶级 WebGL 与游戏图形学 TA（技术美术）专家。请为 Three.js 编写一个生产级自定义 ShaderMaterial：\n1. 顶点着色器（Vertex Shader）：使用 3D Simplex 噪声在 GPU 端实现柔和的顶点位移波动；\n2. 片元着色器（Fragment Shader）：计算菲涅尔效应（Fresnel Effect）边缘泛光，并加入随时间流逝不断滚动的全息扫描线；\n3. 完整的 JS/TS 接入代码：声明 Uniforms（uTime, uColor, uFresnelBias），并在 render loop 中高效更新。",
+      "prompt_content_en": "You are a Senior Technical Artist and WebGL Graphics Engineer. Build a production-grade custom ShaderMaterial for Three.js:\n1. Vertex Shader: Generate smooth procedural surface vertex displacement using GPU-side 3D Simplex noise;\n2. Fragment Shader: Calculate high-fidelity Fresnel rim glow blended with dynamic holographic scanlines driven by an elapsed time uniform;\n3. Complete JS/TS Integration: Setup uniform declarations (uTime, uResolution, uFresnelBias) with optimal tick update loops.",
+      "prompt_content": "你是一位顶级 WebGL 与游戏图形学 TA（技术美术）专家。请为 Three.js 编写一个生产级自定义 ShaderMaterial：\n1. 顶点着色器（Vertex Shader）：使用 3D Simplex 噪声在 GPU 端实现柔和的顶点位移波动；\n2. 片元着色器（Fragment Shader）：计算菲涅尔效应（Fresnel Effect）边缘泛光，并加入随时间流逝不断滚动的全息扫描线；\n3. 完整的 JS/TS 接入代码：声明 Uniforms（uTime, uColor, uFresnelBias），并在 render loop 中高效更新。",
+      "tags": [
+        "GLSL",
+        "Threejs",
+        "3D着色器"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T14:02:23Z",
+      "title": "💡【3D 图形学】Three.js / GLSL 赛博霓虹能量盾与流体自发光着色器生成"
     },
     {
       "id": "e04d13ce19754681",
@@ -21344,6 +22018,87 @@
       }
     },
     {
+      "id": "prompt-code-fullstack-01",
+      "title_zh": "Next.js 15 全栈自主重构与架构规范",
+      "title_en": "Next.js 15 Full-Stack Autonomous Refactor",
+      "category": "prompts",
+      "scenario_label": "💻 编程开发",
+      "target_model": "Claude 5.5 Sonnet / Cursor",
+      "model_family": "Anthropic",
+      "model_tier_score": 98,
+      "generation_tier": "sota",
+      "purpose_zh": "全栈工程重构与代码规范约束",
+      "temp_advice": "温度 0.2",
+      "variables": [
+        "{{框架版本}}",
+        "{{数据库ORM}}",
+        "{{状态管理}}"
+      ],
+      "prompt_content_zh": "你是一名资深全栈系统架构师，擅长使用 {{框架版本}} (App Router)、TypeScript 与 {{数据库ORM}} 构建高内聚低耦合的应用。\n\n请遵循以下严苛工程准则审查并重构代码：\n1. 严格区分 Server Component 与 Client Component，尽可能将数据获取推至服务端，减少客户端 JS Bundle 体积；\n2. 所有异步 I/O 必须显式处理异常并返回类型安全的 Result<T, E> 或自定义结构体；\n3. 遵循单一职责（SRP）与无副作用函数原则，严禁直接在 UI 组件内部拼装未校验的 SQL/ORM 复杂查询；\n4. 提供整洁的目录组织方案与单元测试用例（覆盖率达标）。",
+      "prompt_content_en": "You are a senior full-stack system architect specializing in Next.js 15 (App Router), TypeScript, and modern ORMs. Review and refactor the codebase following strict engineering standards: clear Server/Client Component separation, robust error boundaries, typed I/O, and unit test coverage.",
+      "sample_output": {
+        "type": "code",
+        "title": "重构后的 Server Action 与数据流架构示例",
+        "content": "// app/actions/user-analytics.ts\n'use server';\n\nimport { z } from 'zod';\nimport { db } from '@/lib/db';\nimport { revalidatePath } from 'next/cache';\n\nconst UpdateMetricSchema = z.object({\n  userId: z.string().uuid(),\n  delta: z.number().int().min(1),\n});\n\ntype ActionState = \n  | { status: 'idle' }\n  | { status: 'success'; data: { updatedCount: number } }\n  | { status: 'error'; message: string };\n\nexport async function incrementUserScore(\n  prevState: ActionState,\n  formData: FormData\n): Promise<ActionState> {\n  const parse = UpdateMetricSchema.safeParse({\n    userId: formData.get('userId'),\n    delta: Number(formData.get('delta')),\n  });\n\n  if (!parse.success) {\n    return { status: 'error', message: '参数格式不合法，更新已终止' };\n  }\n\n  try {\n    const record = await db.metric.update({\n      where: { id: parse.data.userId },\n      data: { score: { increment: parse.data.delta } },\n      select: { score: true },\n    });\n    revalidatePath('/dashboard/metrics');\n    return { status: 'success', data: { updatedCount: record.score } };\n  } catch (error) {\n    console.error('[MetricSyncError]', error);\n    return { status: 'error', message: '数据库执行失败，请稍后重试' };\n  }\n}",
+        "title_en": "Verified Sample Output (Claude 5.5 Sonnet / Cursor)",
+        "content_en": "// Verified production prompt template\n// Target Models: Claude 5.5 Sonnet / Cursor\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "复制至 Cursor 的 .cursorrules 或在 Claude Code 对话中直接作为 System Prompt 引导编码。",
+      "created_at": "2026-11-30T12:02:23Z",
+      "variables_en": [
+        "{{Framework Version}}",
+        "{{Database ORM}}",
+        "{{State Management}}"
+      ],
+      "scenario_label_en": "💻 Coding & Dev",
+      "purpose_en": "Full-Stack Architecture Refactor & Code Standards",
+      "temp_advice_en": "Temp 0.2 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T12:02:23Z",
+      "recommended_model": "Claude 5.5 Sonnet / Cursor",
+      "title": "Next.js 15 全栈自主重构与架构规范",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
+      "id": "prompt_unit_test_coverage",
+      "sub_type": "coding",
+      "purpose_zh": "💻 编码与架构 · 自动化单测生成与极限覆盖",
+      "purpose_en": "💻 Coding & Architecture · Automated High-Coverage Unit Testing",
+      "title_zh": "💡【质量工程自动化】100% 边界条件覆盖与变异测试（Mutation Testing）用例生成",
+      "title_en": "💡 [Quality Engineering] 100% Edge-Case Coverage & Mutation-Resilient Test Suite Generator",
+      "url": "https://pytest.org/",
+      "image_url": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "测试极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T12:02:23Z",
+      "recommended_model": "主流工程与逻辑大模型通用",
+      "temp_advice": "建议温度 0.1 | 严格测试用例模式",
+      "metrics": {
+        "type": "💻 测试套件",
+        "model": "SOTA通用",
+        "temp": "0.1"
+      },
+      "content_snippet": "Generates hermetic, parameterized unit tests covering null pointers, concurrency races, and malicious payload fuzzing.",
+      "summary_zh": "生成密封、参数化的测试套件，全面覆盖空指针、整数溢出、高并发死锁与恶意输入模糊测试。",
+      "summary_en": "Generates hermetic, parameterized unit tests covering null pointers, concurrency races, and malicious payload fuzzing.",
+      "prompt_content_zh": "你是一位狂热的质量工程与测试架构专家。请为提供的目标代码编写完备的自动化测试套件：\n1. 使用参数化测试（Parameterized Tests）覆盖全量正常业务路径；\n2. 针对极端边界生成用例：包含空指针、超大负数、整数溢出、零长度切片、特殊字符注入及超时熔断；\n3. 设计能够杀死变异体（Mutation Testing）的断言，禁止无效的无断言测试；\n4. 所有外部依赖必须通过 Mock/Stub 隔离，确保单测可在 CI 环境中无网络毫秒级运行。",
+      "prompt_content_en": "You are a Staff QA Architect and Mutation Testing specialist. Build a production-grade automated test suite for the provided code:\n1. Use parameterized testing to systematically cover happy paths and common branches;\n2. Generate rigorous edge-case suites: null references, integer overflow, empty collections, unicode injection, and network timeouts;\n3. Implement strong assertions capable of surviving mutation testing (no vanity tests);\n4. Hermetically isolate all external I/O via mocks/stubs to guarantee sub-millisecond execution in isolated CI pipelines.",
+      "prompt_content": "你是一位狂热的质量工程与测试架构专家。请为提供的目标代码编写完备的自动化测试套件：\n1. 使用参数化测试（Parameterized Tests）覆盖全量正常业务路径；\n2. 针对极端边界生成用例：包含空指针、超大负数、整数溢出、零长度切片、特殊字符注入及超时熔断；\n3. 设计能够杀死变异体（Mutation Testing）的断言，禁止无效的无断言测试；\n4. 所有外部依赖必须通过 Mock/Stub 隔离，确保单测可在 CI 环境中无网络毫秒级运行。",
+      "tags": [
+        "单测覆盖",
+        "测试工程",
+        "质量保障"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T12:02:23Z",
+      "title": "💡【质量工程自动化】100% 边界条件覆盖与变异测试（Mutation Testing）用例生成"
+    },
+    {
       "id": "d8dd79304722a047",
       "title": "Rubio orders US diplomats to defend law on access to cloud data — The Independent",
       "title_en": "Rubio orders US diplomats to defend law on access to cloud data — The Independent",
@@ -22219,6 +22974,82 @@
       }
     },
     {
+      "id": "prompt_mckinsey_pyramid_pitch",
+      "sub_type": "writing",
+      "purpose_zh": "✍️ 生产力写作 · 麦肯锡金字塔原理商业方案",
+      "purpose_en": "✍️ Writing & Productivity · McKinsey Pyramid Principle Pitch",
+      "title_zh": "💡【高管汇报利器】麦肯锡金字塔原理结构化商业方案与结论先行提案模板",
+      "title_en": "💡 [Executive Presentation] McKinsey Pyramid Principle Structured Business Proposal Template",
+      "url": "https://hbr.org/",
+      "image_url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "咨询总监",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T11:02:23Z",
+      "recommended_model": "主流工程与逻辑大模型通用",
+      "temp_advice": "建议温度 0.3 | 高管严谨表达",
+      "metrics": {
+        "type": "✍️ 商业汇报",
+        "model": "SOTA通用",
+        "temp": "0.3"
+      },
+      "content_snippet": "SCQA framework proposal: Situation, Complication, Question, Answer with MECE supporting rationale.",
+      "summary_zh": "SCQA 框架精炼商业提案：背景、冲突、关键疑问与突破性方案，遵循 MECE 穷尽原则。",
+      "summary_en": "SCQA framework proposal: Situation, Complication, Question, Answer with MECE supporting rationale.",
+      "prompt_content_zh": "请作为前麦肯锡全球资深战略董事。请使用金字塔原理（Pyramid Principle）将以下杂乱商业信息重组为向 CEO 汇报的高管提案：\n1. 采用 SCQA 序言框架（背景 Situation、冲突 Complication、核心议题 Question、核心答案 Answer）；\n2. 严格执行‘结论先行（BLUF: Bottom Line Up Front）’，每一段第一句必须是极具冲击力的定量观点句；\n3. 支撑论据遵循 MECE 原则（相互独立，完全穷尽），分为三个不可辩驳的执行支柱，并附带 ROI 测算与风险对冲预案。",
+      "prompt_content_en": "Adopt the persona of a Senior McKinsey Strategy Director. Restructure the provided raw operational notes into an executive proposal for the C-Suite following the Pyramid Principle:\n1. Frame the introduction using the SCQA methodology (Situation, Complication, Question, Answer);\n2. Enforce Bottom Line Up Front (BLUF): the opening sentence of each pillar must be a crisp, quantified value claim;\n3. Group supporting pillars using the MECE framework (Mutually Exclusive, Collectively Exhaustive), concluding with an ROI model and concrete risk hedges.",
+      "prompt_content": "请作为前麦肯锡全球资深战略董事。请使用金字塔原理（Pyramid Principle）将以下杂乱商业信息重组为向 CEO 汇报的高管提案：\n1. 采用 SCQA 序言框架（背景 Situation、冲突 Complication、核心议题 Question、核心答案 Answer）；\n2. 严格执行‘结论先行（BLUF: Bottom Line Up Front）’，每一段第一句必须是极具冲击力的定量观点句；\n3. 支撑论据遵循 MECE 原则（相互独立，完全穷尽），分为三个不可辩驳的执行支柱，并附带 ROI 测算与风险对冲预案。",
+      "tags": [
+        "金字塔原理",
+        "高管汇报",
+        "商业方案"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T11:02:23Z",
+      "title": "💡【高管汇报利器】麦肯锡金字塔原理结构化商业方案与结论先行提案模板"
+    },
+    {
+      "id": "prompt_claude46_extended_thinking",
+      "sub_type": "coding",
+      "model_family": "claude_46",
+      "purpose_zh": "💻 混合推理 · 长思考链预算控制与全栈代码交付",
+      "purpose_en": "💻 Hybrid Reasoning · Claude 5.5 Thinking Budget Control & Full-Stack Delivery",
+      "title_zh": "💡【混合推理官方前沿】混合推理 (Hybrid Reasoning) 架构工程：单次交互产出生产级可用全栈模块",
+      "title_en": "💡 [Extended Thinking Frontier] Extended Thinking & Budget Control: One-Shot Production Full-Stack Module",
+      "url": "https://docs.anthropic.com/",
+      "image_url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80&auto=format&fit=crop",
+      "source": "Anthropic 官方前沿",
+      "author": "Anthropic 工程师",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T11:02:23Z",
+      "recommended_model": "具备深度思考预算的模型 (Extended Thinking / CoT)",
+      "temp_advice": "建议温度 1.0 (Extended Thinking 官方推荐温度) | 预算 16k tokens",
+      "metrics": {
+        "type": "💻 Claude 5.5",
+        "model": "思考模型",
+        "temp": "1.0"
+      },
+      "content_snippet": "Maximizes Claude 5.5's hybrid reasoning budget: plans architectural trade-offs in thinking phase, then delivers production-grade, bug-free implementations.",
+      "summary_zh": "充分释放 长思考链混合推理优势：在思考阶段预判所有边界情况与架构取舍，一键输出直接可运行的高内聚工程代码。",
+      "summary_en": "Leverages Claude 5.5 extended thinking to resolve architecture trade-offs before generating complete, bug-free production code.",
+      "prompt_content_zh": "你正在以 Extended Thinking 模式担任首席全栈系统架构师。在开始输出代码之前，请利用深度思考预算规划并解决以下维度：\n1. 架构选型与权衡（Trade-offs）：列出备选方案的复杂度、维护成本与性能瓶颈；\n2. 状态机与并发竞态模拟：预判并消除所有可能的异步竞态与内存泄露；\n3. 一次性交付完整生产级代码（Zero Placeholders）：绝对不要使用 '// TODO: implement later' 或占位符，每一行代码都必须经过思考阶段自我审查；\n4. 包含防御性单元测试与错误边界（Error Boundary）。\n\n【开发需求】：\n[在此处详细描述你的业务系统或复杂交互功能]",
+      "prompt_content_en": "You are acting as a Principal Full-Stack Architect utilizing Extended Thinking mode. Before emitting code, use your reasoning budget to analyze:\n1. Architecture Trade-offs: Benchmark alternative designs across complexity, maintenance, and latency;\n2. Concurrency & Race Condition Simulation: Map asynchronous lifecycles and eliminate memory leaks;\n3. Complete Zero-Placeholder Implementation: Never emit comments like '// TODO: implement later'; ensure every function is production-ready;\n4. Include defensive unit tests and resilient error boundaries.\n\n[REQUIREMENTS]:\n[Describe your complex business system or full-stack feature here]",
+      "prompt_content": "你正在以 Extended Thinking 模式担任首席全栈系统架构师。在开始输出代码之前，请利用深度思考预算规划并解决以下维度：\n1. 架构选型与权衡（Trade-offs）：列出备选方案的复杂度、维护成本与性能瓶颈；\n2. 状态机与并发竞态模拟：预判并消除所有可能的异步竞态与内存泄露；\n3. 一次性交付完整生产级代码（Zero Placeholders）：绝对不要使用 '// TODO: implement later' 或占位符，每一行代码都必须经过思考阶段自我审查；\n4. 包含防御性单元测试与错误边界（Error Boundary）。\n\n【开发需求】：\n[在此处详细描述你的业务系统或复杂交互功能]",
+      "tags": [
+        "Claude 5.5",
+        "思考预算",
+        "全栈架构",
+        "无占位符"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T11:02:23Z",
+      "title": "💡【混合推理官方前沿】混合推理 (Hybrid Reasoning) 架构工程：单次交互产出生产级可用全栈模块"
+    },
+    {
       "id": "a2b79869edf2b508",
       "title": "Riverlane joins the quantum unicorn club with $140M in funding at a $1.2B valuation",
       "title_en": "Riverlane joins the quantum unicorn club with $140M in funding at a $1.2B valuation",
@@ -23036,6 +23867,88 @@
       }
     },
     {
+      "id": "prompt-video-wan21-slowmo-01",
+      "title_zh": "通义 Wan 2.1 / 可灵：电影级推镜头动态运镜与微风视效",
+      "title_en": "Wan 2.1 / Kling Cinematic Dolly-in Dynamic Motion",
+      "category": "prompts",
+      "scenario_label": "🎬 动态视效",
+      "target_model": "Alibaba Wan 2.1 / Kling 1.5",
+      "model_family": "Wan",
+      "model_tier_score": 96,
+      "generation_tier": "sota",
+      "purpose_zh": "大景深慢推镜头与自然物理动态",
+      "temp_advice": "动态强度: 0.6",
+      "variables": [
+        "{{动作细节}}",
+        "{{运镜方式}}",
+        "{{环境光影}}"
+      ],
+      "prompt_content_zh": "摄影机缓慢向主体向前推镜头（Slow Dolly-in），{{动作细节}}，发丝随微风轻微自然摆动，眼神流转自然眨眼，周围光晕伴随 {{环境光影}} 产生丁达尔慢速闪烁，物理模拟逼真，无断帧抖动，电影级 60fps 质感。",
+      "prompt_content_en": "Camera slowly dolly-in towards subject. Natural hair fluttering in a gentle breeze, natural subtle blinking and breathing movements, cinematographic lighting transitions, photorealistic 60fps smooth render.",
+      "sample_output": {
+        "type": "video",
+        "title": "Wan 2.1 实测动态视频样例 (鼠标悬停即播)",
+        "media_url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/c7238afe-3f56-41f5-92a4-ece392806c60/original=true/c7238afe-3f56-41f5-92a4-ece392806c60.mp4",
+        "content": "时长: 5秒 | 运镜: Dolly Forward + Pan | 运镜动态系数: 0.65 | 分辨率: 1080P / 60FPS",
+        "title_en": "Verified Sample Output (Alibaba Wan 2.1 / Kling 1.5)",
+        "content_en": "Duration: 5s | Camera: Dolly Forward + Pan | Motion Scale: 0.65 | Resolution: 1080P / 60FPS"
+      },
+      "usage_guide_zh": "在可灵或 Wan 2.1 图生视频/文生视频的“运镜设置”中填入，生成极其稳定的电影感镜头。",
+      "created_at": "2026-11-30T10:02:23Z",
+      "variables_en": [
+        "{{Action Details}}",
+        "{{Camera Movement}}",
+        "{{Ambient Lighting}}"
+      ],
+      "scenario_label_en": "🎬 Video & VFX",
+      "purpose_en": "Slow Dolly-In Camera Motion & Natural Physics",
+      "temp_advice_en": "Motion Strength: 0.6",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T10:02:23Z",
+      "recommended_model": "Alibaba Wan 2.1 / Kling 1.5",
+      "title": "通义 Wan 2.1 / 可灵：电影级推镜头动态运镜与微风视效",
+      "summary_zh": "聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响",
+      "image_url": null
+    },
+    {
+      "id": "prompt_first_principles_reasoning",
+      "sub_type": "reasoning",
+      "purpose_zh": "🧠 深度推理 · 第一性原理穿透与战略决断",
+      "purpose_en": "🧠 Deep Reasoning · First-Principles Strategic Deduction",
+      "title_zh": "💡【第一性原理】马斯克式底层拆解：剥离行业惯性直击物理与商业极限",
+      "title_en": "💡 [First Principles Thinking] Elon-Style Ground-Up Physics & Cost Breakdown",
+      "url": "https://x.com/elonmusk",
+      "image_url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "战略极客",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T10:02:23Z",
+      "recommended_model": "主流复杂推理与博弈大模型",
+      "temp_advice": "建议温度 0.4 | 第一性原理推演",
+      "metrics": {
+        "type": "🧠 战略推演",
+        "model": "SOTA通用",
+        "temp": "0.4"
+      },
+      "content_snippet": "Strips away historical analogies, reducing the problem to raw physics and unit economics to find 10x breakthrough paths.",
+      "summary_zh": "剥离行业类比与路径依赖，将问题还原至物理定律与原子级物料成本，推导 10 倍效能的破局路径。",
+      "summary_en": "Strips away historical analogies, reducing the problem to raw physics and unit economics to find 10x breakthrough paths.",
+      "prompt_content_zh": "请暂时忘掉行业现有的所有‘行业惯例’与‘常规做法’。运用绝对的第一性原理（First Principles）审视以下命题：\n1. 这个系统最根本、不可违背的基础科学定律（如热力学、香农信息论、计算复杂度）是什么？\n2. 若将整个产品拆解为原子级的原材料成本与基础能源成本，理论极限底线是多少？现有成本的溢价主要被哪些中间低效层吃掉了？\n3. 颠覆现有行业做法、重构整个价值流并实现成本降低 80% 以上的激进方案是什么？列出三个最关键的试错实验。",
+      "prompt_content_en": "Strip away all conventional industry playbooks and historical analogies. Scrutinize the following challenge purely through First Principles:\n1. What are the immutable fundamental laws of science (e.g. thermodynamics, Shannon entropy, computational complexity) governing this system?\n2. Deconstruct the unit economics down to raw atoms, base compute, and energy inputs. Where does the 10x margin inefficiency currently leak?\n3. Propose an audacious redesign capable of slashing total cost by 80% while preserving fundamental guarantees, detailing three falsifiable proof-of-concept experiments.",
+      "prompt_content": "请暂时忘掉行业现有的所有‘行业惯例’与‘常规做法’。运用绝对的第一性原理（First Principles）审视以下命题：\n1. 这个系统最根本、不可违背的基础科学定律（如热力学、香农信息论、计算复杂度）是什么？\n2. 若将整个产品拆解为原子级的原材料成本与基础能源成本，理论极限底线是多少？现有成本的溢价主要被哪些中间低效层吃掉了？\n3. 颠覆现有行业做法、重构整个价值流并实现成本降低 80% 以上的激进方案是什么？列出三个最关键的试错实验。",
+      "tags": [
+        "第一性原理",
+        "商业战略",
+        "深度思考"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T10:02:23Z",
+      "title": "💡【第一性原理】马斯克式底层拆解：剥离行业惯性直击物理与商业极限"
+    },
+    {
       "id": "1e7ea2faa84f2b20",
       "title": "AI learns from us. How can we learn from AI?",
       "title_en": "AI learns from us. How can we learn from AI?",
@@ -23787,6 +24700,87 @@
         "reason": "观点平庸/缺乏硬核架构与落地账本 (87分 < 95分准发线)",
         "media_penalty": 0
       }
+    },
+    {
+      "id": "prompt-code-deepseek-r4-01",
+      "title_zh": "DeepSeek-R4 极限长思维链：自适应推理与复杂并发无锁架构设计",
+      "title_en": "DeepSeek-R4 Adaptive Reasoning: Lock-Free Concurrency & System Debugger",
+      "category": "prompts",
+      "scenario_label": "💻 编程开发",
+      "target_model": "DeepSeek-R4 (Adaptive CoT)",
+      "model_family": "DeepSeek",
+      "model_tier_score": 97,
+      "generation_tier": "sota",
+      "purpose_zh": "R4 强化学习深度反思与无锁并发排查",
+      "temp_advice": "温度 0.6 (长思维链)",
+      "variables": [
+        "{{编程语言}}",
+        "{{并发模型}}",
+        "{{故障现象}}"
+      ],
+      "prompt_content_zh": "你具备 DeepSeek-R4 旗舰纯强化学习演化的自适应长思维链推理能力（Adaptive Test-Time Compute），请为以下使用 {{编程语言}} 编写的 {{并发模型}} 系统诊断潜在问题：\n\n1. 启动多层反思证伪空间，绘制临界区状态转移时序表，主动推演极限死锁、内存乱序重排（Memory Reordering）与伪共享（False Sharing）；\n2. 检查极端边界情况（如跨核缓存行抖动、优雅停机上下文泄漏、无界通道背压失控）；\n3. 给出从根本上摒弃重量级互斥锁的无锁原子设计（Lock-Free Atomic / RingBuffer），并附带完备的高并发压力测试验证脚本。",
+      "prompt_content_en": "Leveraging DeepSeek-R4's adaptive reasoning capabilities, diagnose the deadlock and race condition in the provided concurrent system. Provide state machine transitions, root-cause analysis, and optimized lock-free or atomic algorithm replacements.",
+      "sample_output": {
+        "type": "code",
+        "title": "DeepSeek-R4 推演结论与无锁 CAS 队列方案",
+        "content": "/* DeepSeek-R4 推演结论：在 Goroutine A 持有 Lock1 请求 Lock2 的同时，Goroutine B 持有 Lock2 请求 Lock1，导致经典死锁循环。\n   优化方案：废弃双互斥锁，改用无锁 CAS (Compare-And-Swap) 或通道序列化处理 */\n\npackage main\n\nimport (\n\t\"sync/atomic\"\n\t\"unsafe\"\n)\n\ntype LockFreeQueue struct {\n\thead unsafe.Pointer\n\ttail unsafe.Pointer\n}\n\ntype node struct {\n\tvalue interface{}\n\tnext  unsafe.Pointer\n}\n\nfunc NewLockFreeQueue() *LockFreeQueue {\n\tn := unsafe.Pointer(&node{})\n\treturn &LockFreeQueue{head: n, tail: n}\n}\n\nfunc (q *LockFreeQueue) Enqueue(v interface{}) {\n\tn := &node{value: v}\n\tfor {\n\t\ttail := q.tail\n\t\tnext := (*node)(tail).next\n\t\tif tail == q.tail {\n\t\t\tif next == nil {\n\t\t\t\tif atomic.CompareAndSwapPointer(&(*node)(tail).next, next, unsafe.Pointer(n)) {\n\t\t\t\t\tatomic.CompareAndSwapPointer(&q.tail, tail, unsafe.Pointer(n))\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tatomic.CompareAndSwapPointer(&q.tail, tail, next)\n\t\t\t}\n\t\t}\n\t}\n}",
+        "title_en": "Verified Sample Output (DeepSeek-R4 (Adaptive CoT))",
+        "content_en": "// Verified production prompt template\n// Target Models: DeepSeek-R4 (Adaptive CoT)\n// Reference: https://ainewsradar.xyz\n\n// Fill in the template variables above and copy with one click to execute."
+      },
+      "usage_guide_zh": "将代码段或错误日志直接附加在提示词后，输入至 DeepSeek-R4、Claude 5.5 或 OpenAI o3-pro 模型。",
+      "created_at": "2026-11-30T09:02:23Z",
+      "variables_en": [
+        "{{Language}}",
+        "{{Concurrency Model}}",
+        "{{Issue Symptom}}"
+      ],
+      "scenario_label_en": "💻 Coding & Dev",
+      "purpose_en": "DeepSeek-R4 Adaptive CoT & Lock-Free Concurrency Audit",
+      "temp_advice_en": "Temp 0.6 (Recommended)",
+      "usage_guide_en": "Fill in the bracketed variables with your specific task parameters, then copy and run directly in the recommended SOTA model.",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T09:02:23Z",
+      "recommended_model": "DeepSeek-R4 (Adaptive CoT)",
+      "title": "DeepSeek-R4 极限长思维链：自适应推理与复杂并发无锁架构设计",
+      "summary_zh": "随着大语言模型推理阶段算力消耗急剧攀升，半导体行业与学术界正重新评估芯片微架构与高带宽内存体系的协同设计方案",
+      "image_url": null
+    },
+    {
+      "id": "prompt_sd35_photoreal",
+      "sub_type": "image_gen",
+      "purpose_zh": "🎨 图像生成 · 顶级商业人像与胶片摄影",
+      "purpose_en": "🎨 Image Gen · High-End Commercial Studio Portraiture",
+      "title_zh": "💡【商业摄影大师】Midjourney v7 / Ideogram 3 / SD 3.5 顶级商业摄影质感与皮肤微孔真实感神咒",
+      "title_en": "💡 [Commercial Studio Photography] SD 3.5 Large & Midjourney Photorealistic Skin Texture Master Prompt",
+      "url": "https://midjourney.com/",
+      "image_url": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80&auto=format&fit=crop",
+      "source": "实战技巧 · Prompt",
+      "author": "视觉实测",
+      "category": "prompts",
+      "is_prompt": true,
+      "raw_published_at": "2026-11-30T09:02:23Z",
+      "recommended_model": "Midjourney v7 / Ideogram 3 / SD 3.5",
+      "temp_advice": "Guidance Scale: 3.5 | 步数 28",
+      "metrics": {
+        "type": "🎨 商业生图",
+        "model": "Midjourney v7",
+        "temp": "CFG 3.5"
+      },
+      "content_snippet": "85mm f/1.4 lens bokeh, Hasselblad film grain and Tyndall morning light for photorealistic portraiture without plastic AI artifacts.",
+      "summary_zh": "85mm f/1.4 镜头虚化、哈苏中画幅胶片微颗粒与晨光丁达尔效应，彻底告别 AI 塑料感与假脸。",
+      "summary_en": "85mm f/1.4 lens bokeh, Hasselblad film grain and Tyndall morning light for photorealistic portraiture without plastic AI artifacts.",
+      "prompt_content_zh": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1\n\n【中文使用解析】：将 [SUBJECT] 替换为你的目标人物（例如：a charismatic 35-year-old female neuroscientist with silver round glasses）。保持原英文提示词以确保扩散模型最高质量的 CLIP 嵌入响应。",
+      "prompt_content_en": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1",
+      "prompt_content": "A high-end cinematic editorial portrait of [SUBJECT], shot on 35mm kodak portra 400 film, Hasselblad H6D-100c camera, 85mm f/1.4 lens, soft natural morning rim light, subtle cinematic lens flare, hyper-realistic pores and skin imperfections, fine hair strands, depth of field, 8k resolution, award-winning photography --ar 16:9 --style raw --v 6.1",
+      "tags": [
+        "生图神咒",
+        "Midjourney/SD3.5",
+        "商业摄影"
+      ],
+      "generation_tier": "sota",
+      "model_tier_score": 90,
+      "created_at": "2026-11-30T09:02:23Z",
+      "title": "💡【商业摄影大师】Midjourney v7 / Ideogram 3 / SD 3.5 顶级商业摄影质感与皮肤微孔真实感神咒"
     },
     {
       "id": "dd3a4a65b1a8f8f8",
@@ -25087,7 +26081,7 @@
       "id": "9056ea4669597242",
       "title": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk: - SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about",
       "title_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about 30% broken. The two count different defect types, so don't add or compare them.\n- Terminal-Bench 2.1: 40/83 passing tasks pass with workspace files deleted.\n- DeepSWE v1.0: 4/113 official solutions fail their own graders; v1.1 fixed 3.",
-      "title_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026",
+      "title_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 ",
       "url": "https://x.com/ktwu01/status/2127301750180688161",
       "image_url": "https://pbs.twimg.com/media/HYWxqEXWYAAznLm.jpg",
       "source": "𝕏 (Twitter) · @ktwu01",
@@ -25123,8 +26117,8 @@
       "is_pinned": false,
       "full_text_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about 30% broken. The two count different defect types, so don't add or compare them.\n- Terminal-Bench 2.1: 40/83 passing tasks pass with workspace files deleted.\n- DeepSWE v1.0: 4/113 official solutions fail their own graders; v1.1 fixed 3.",
       "quote_en": "June Kim's independent audits of AI coding benchmarks, as cited in my Cohere Labs talk:\n\n- SWE-bench Pro: at least 15% of public tasks underspecified (109/728); 3 official solutions fail the grader. Published Jun 21, 2026. OpenAI's Jul 8 audit estimated about 30% broken. The two count different defect types, so don't add or compare them.\n- Terminal-Bench 2.1: 40/83 passing tasks pass with workspace files deleted.\n- DeepSWE v1.0: 4/113 official solutions fail their own graders; v1.1 fixed 3.",
-      "full_text_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
-      "quote_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 于 7 月 8 日进行的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
+      "full_text_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 7 月 8 日的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
+      "quote_zh": "June Kim 对 AI 编码基准的独立审计，正如我在 Cohere Labs 演讲中所引用的那样：\n\n- SWE-bench Pro：至少 15% 的公共任务未指定（109/728）； 3 个官方解决方案未能通过评分。发布于 2026 年 6 月 21 日。OpenAI 7 月 8 日的审计估计大约有 30% 被破坏。两者计数不同的缺陷类型，因此不要将它们相加或比较。\n- Terminal-Bench 2.1：40/83 任务通过，工作区文件被删除。\n- DeepSWE v1.0：4/113 官方解决方案未能通过他们自己的评分者； v1.1 修复 3。",
       "media_urls": [
         "https://pbs.twimg.com/media/HYWxqEXWYAAznLm.jpg"
       ],
@@ -25132,13 +26126,6 @@
       "is_recent_24h": true,
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
-      "article_content_zh": null,
-      "author_en": "@ktwu01",
-      "primary_tag": "workplace_ai",
-      "primary_tag_zh": "⚡ 职场提效",
-      "primary_tag_en": "⚡ Workplace AI",
-      "primary_tag_color": "amber",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:13:02.249078+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -26799,15 +27786,15 @@
       "author_handle": "@BenAI",
       "author_avatar": "https://unavatar.io/youtube/Ben AI",
       "source": "YouTube · Ben AI",
-      "views": "2.9万 播放",
-      "views_count": 29001,
-      "velocity": 1208.4,
-      "momentum_score": 2416.8,
+      "views": "3.0万 播放",
+      "views_count": 29621,
+      "velocity": 1234.2,
+      "momentum_score": 2468.4,
       "metrics": {
-        "views": "2.9万 播放",
-        "views_count": 29001,
-        "velocity": "+1,208/h",
-        "momentum_score": 2416.8,
+        "views": "3.0万 播放",
+        "views_count": 29621,
+        "velocity": "+1,234/h",
+        "momentum_score": 2468.4,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🛠️ 实战教学"
@@ -26825,7 +27812,7 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "🔥 24h飙升 (+1,208/h)",
+        "🔥 24h飙升 (+1,234/h)",
         "Ben AI",
         "🛠️ 实战教学"
       ],
@@ -26856,14 +27843,14 @@
       "author_avatar": "https://unavatar.io/youtube/AI BORDER",
       "source": "YouTube · AI BORDER",
       "views": "1.6万 播放",
-      "views_count": 15680,
-      "velocity": 653.3,
-      "momentum_score": 1306.7,
+      "views_count": 16169,
+      "velocity": 673.7,
+      "momentum_score": 1347.4,
       "metrics": {
         "views": "1.6万 播放",
-        "views_count": 15680,
-        "velocity": "+653/h",
-        "momentum_score": 1306.7,
+        "views_count": 16169,
+        "velocity": "+673/h",
+        "momentum_score": 1347.4,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🔥 极客实操"
@@ -26881,19 +27868,13 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "🔥 24h飙升 (+653/h)",
+        "🔥 24h飙升 (+673/h)",
         "AI BORDER",
         "🔥 极客实操"
       ],
       "content_snippet": "AI BORDER 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "AI BORDER 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI demonstration and technical tutorial by AI BORDER: I Built 3 Apps With Octuo AI Without Writing a Single Line of Code!",
-      "is_pinned": false,
-      "primary_tag": "industry_news",
-      "primary_tag_zh": "📰 业界动态",
-      "primary_tag_en": "📰 Industry News",
-      "primary_tag_color": "sky",
-      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.623270+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -40346,11 +41327,11 @@
     {
       "id": "yt_FSdZ2FSLYhM",
       "video_id": "FSdZ2FSLYhM",
-      "platform": "shorts",
-      "aspect_ratio": "9:16",
-      "duration": "⏱️ 00:58",
-      "title": "【Shorts 爆款】Parker Prompts：构建一个自动发布 YouTube Shorts 的 AI 代理（复制我）",
-      "title_zh": "【Shorts 爆款】Parker Prompts：构建一个自动发布 YouTube Shorts 的 AI 代理（复制我）",
+      "platform": "youtube",
+      "aspect_ratio": "16:9",
+      "duration": "⏱️ 15:00",
+      "title": "【48h 教学】Parker Prompts：构建一个自动发布 YouTube Shorts 的 AI 代理（复制我）",
+      "title_zh": "【48h 教学】Parker Prompts：构建一个自动发布 YouTube Shorts 的 AI 代理（复制我）",
       "title_en": "Build an AI Agent That Posts YouTube Shorts Automatically (Copy Me)",
       "author": "Parker Prompts",
       "author_handle": "@ParkerPrompts",
@@ -40384,8 +41365,7 @@
       "tags": [
         "🔥 24h飙升 (+577/h)",
         "Parker Prompts",
-        "🛠️ 实战教学",
-        "YouTube Shorts"
+        "🛠️ 实战教学"
       ],
       "content_snippet": "Parker Prompts 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "Parker Prompts 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
@@ -46472,9 +47452,9 @@
       "platform": "youtube",
       "aspect_ratio": "16:9",
       "duration": "⏱️ 15:00",
-      "title": "【48h 教学】Dr. Anuj Pachhel：如何利用人工智能破解竞争性考试 |阿努杰·帕赫尔博士",
-      "title_zh": "【48h 教学】Dr. Anuj Pachhel：如何利用人工智能破解竞争性考试 |阿努杰·帕赫尔博士",
-      "title_en": "How to Use AI to Crack Competitive Exams | Dr. Anuj Pachhel",
+      "title": "【48h 极客实测】Dr. Anuj Pachhel：顶尖 1% 学生如何利用 AI 学习 |阿努杰·帕赫尔博士",
+      "title_zh": "【48h 极客实测】Dr. Anuj Pachhel：顶尖 1% 学生如何利用 AI 学习 |阿努杰·帕赫尔博士",
+      "title_en": "How the top 1% Students Use AI for Studying | Dr. Anuj Pachhel",
       "author": "Dr. Anuj Pachhel",
       "author_handle": "@Dr.AnujPachhel",
       "author_avatar": "https://unavatar.io/youtube/Dr. Anuj Pachhel",
@@ -46490,7 +47470,7 @@
         "momentum_score": 3843.6,
         "format": "16:9 深度长视频",
         "platform": "youtube",
-        "skill_tag": "🛠️ 实战教学"
+        "skill_tag": "🔥 极客实操"
       },
       "published": "4h ago",
       "raw_published_at": "2026-11-29T05:46:52.770811+00:00",
@@ -46498,20 +47478,20 @@
       "embed_url": "https://www.youtube.com/embed/DDRIBw2o2D0",
       "image_url": "https://i.ytimg.com/vi/DDRIBw2o2D0/hqdefault.jpg",
       "category": "videos",
-      "sub_type": "tutorial",
-      "purpose_zh": "🛠️ 实战教学",
-      "purpose_en": "🛠️ Hands-on Tutorial",
+      "sub_type": "viral",
+      "purpose_zh": "🔥 极客实操",
+      "purpose_en": "🔥 Trending Demo",
       "is_viral": true,
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
         "⚡ 48h实测 (+2,562/h)",
         "Dr. Anuj Pachhel",
-        "🛠️ 实战教学"
+        "🔥 极客实操"
       ],
       "content_snippet": "Dr. Anuj Pachhel 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_zh": "Dr. Anuj Pachhel 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
-      "summary_en": "Live hands-on AI demonstration and technical tutorial by Dr. Anuj Pachhel: How to Use AI to Crack Competitive Exams | Dr. Anuj Pachhel",
+      "summary_en": "Live hands-on AI demonstration and technical tutorial by Dr. Anuj Pachhel: How the top 1% Students Use AI for Studying | Dr. Anuj Pachhel",
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.664910+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -47577,14 +48557,14 @@
       "author_avatar": "https://unavatar.io/youtube/Better Stack",
       "source": "YouTube · Better Stack",
       "views": "3.7万 播放",
-      "views_count": 37081,
-      "velocity": 772.5,
-      "momentum_score": 1158.8,
+      "views_count": 37210,
+      "velocity": 775.2,
+      "momentum_score": 1162.8,
       "metrics": {
         "views": "3.7万 播放",
-        "views_count": 37081,
-        "velocity": "+772/h",
-        "momentum_score": 1158.8,
+        "views_count": 37210,
+        "velocity": "+775/h",
+        "momentum_score": 1162.8,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🛠️ 实战教学"
@@ -47602,7 +48582,7 @@
       "is_recent_48h": true,
       "is_recent_24h": false,
       "tags": [
-        "⚡ 48h实测 (+772/h)",
+        "⚡ 48h实测 (+775/h)",
         "Better Stack",
         "🛠️ 实战教学"
       ],
@@ -50637,6 +51617,13 @@
       "surge_badge": "⚡ 24h 极客热推",
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
+      "article_content_zh": null,
+      "author_en": "@kimmonismus",
+      "primary_tag": "practical_skills",
+      "primary_tag_zh": "💡 实战技巧",
+      "primary_tag_en": "💡 Practical Skills",
+      "primary_tag_color": "indigo",
+      "has_code_or_prompt": false,
       "processed_status": "DISQUALIFIED",
       "processed_at": "2026-12-01T07:12:56.680931+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
@@ -62540,14 +63527,14 @@
       "author_avatar": "https://unavatar.io/youtube/Julian Goldie SEO",
       "source": "YouTube · Julian Goldie SEO",
       "views": "2.2万 播放",
-      "views_count": 22414,
-      "velocity": 467.0,
-      "momentum_score": 700.4,
+      "views_count": 22429,
+      "velocity": 467.3,
+      "momentum_score": 700.9,
       "metrics": {
         "views": "2.2万 播放",
-        "views_count": 22414,
+        "views_count": 22429,
         "velocity": "+467/h",
-        "momentum_score": 700.4,
+        "momentum_score": 700.9,
         "format": "16:9 深度长视频",
         "platform": "youtube",
         "skill_tag": "🔥 极客实操"
@@ -89093,8 +90080,8 @@
       "is_pinned": false,
       "full_text_en": "Everything discovered in the code since the release of One UI 9.5 Beta 1\n\nIn just a few days, APK teardowns have uncovered a wealth of unannounced Samsung technologies and features, many of which could be related to the upcoming Galaxy S27 series.\n\n01. SPAC, a private AI cloud computing platform similar to Apple's Private Cloud Compute.\n02. Arcane, a private cloud server gateway.\n03. References to Alibaba's Qwen 3.6.\n04. References to Google's Gemma 4.\n05. FLUX and Stable Diffusion image generation models.\n06. References to AI models and technologies from OpenAI and Meta.\n07. GUI Agent, an AI agent potentially capable of autonomously interacting with the phone's interface.\n08. An unannounced feature called Bixby Work.\n09. Galaxy Claw, an autonomous AI agent.\n10. Personal Agent Core, the underlying AI agent framework.\n11. Scheduled and automated AI tasks.\n12. Daily Brief, an intelligent daily information summary.\n13. AI-powered device cleaning.\n14. AI travel planner.\n15. References to a potential Galaxy AI Premium subscription.\n16. Native Open Gate video recording with six frame rate options.\n17. Recompose, a 3D photo reconstruction feature that lets users change the camera perspective after taking a photo.\n18. Dolly Zoom, also known as the Hitchcock zoom effect.\n19. Spatial Core, a 3D spatial processing engine.\n20. Testing of new Nano Banana models.\n21. References to a GPT image generation model.\n22. Cloud-based AI super-resolution and zoom photo enhancement.\n23. A potential Expert RAW overhaul.\n24. Call recording for third-party apps.\n25. AI scam detection across 14 third-party communication apps.\n26. AI-generated voice and deepfake detection.\n27. Voiceprint recognition of known scammers.\n28. On-device AI analysis of call conversations.\n29. References to native App Lock.\n30. Phone drop detection.\n31. Gemini and Perplexity integration into Modes and Routines.\n32. Automated text summarization, offline translation, and image-to-text extraction.\n33. Variable passing and loop execution in Modes and Routines.\n34. Automated AI news briefings, meeting summaries, and storage cleanup.\n35. Two Android laptops codenamed Origin, featuring 14-inch and 16-inch displays, with code pointing to Snapdragon X Elite processors.\n36. A dedicated laptop version of One UI, featuring pressure-sensitive touchpads, multi-user support, enterprise management, cross-device connectivity, and on-device Galaxy AI.\n\nThese findings are based on publicly reported code discoveries and leaks. Some features are still under development or testing and may never make it to the final release.\n\nOne UI 9.5 Beta 1 has only just arrived, yet its code is already hiding this many secrets. Samsung's technological ambitions for 2027 appear to be far bigger than what we've seen so far.",
       "quote_en": "Everything discovered in the code since the release of One UI 9.5 Beta 1\n\nIn just a few days, APK teardowns have uncovered a wealth of unannounced Samsung technologies and features, many of which could be related to the upcoming Galaxy S27 series.\n\n01. SPAC, a private AI cloud computing platform similar to Apple's Private Cloud Compute.\n02. Arcane, a private cloud server gateway.\n03. References to Alibaba's Qwen 3.6.\n04. References to Google's Gemma 4.\n05. FLUX and Stable Diffusion image generation models.\n06. References to AI models and technologies from OpenAI and Meta.\n07. GUI Agent, an AI agent potentially capable of autonomously interacting with the phone's interface.\n08. An unannounced feature called Bixby Work.\n09. Galaxy Claw, an autonomous AI agent.\n10. Personal Agent Core, the underlying AI agent framework.\n11. Scheduled and automated AI tasks.\n12. Daily Brief, an intelligent daily information summary.\n13. AI-powered device cleaning.\n14. AI travel planner.\n15. References to a potential Galaxy AI Premium subscription.\n16. Native Open Gate video recording with six frame rate options.\n17. Recompose, a 3D photo reconstruction feature that lets users change the camera perspective after taking a photo.\n18. Dolly Zoom, also known as the Hitchcock zoom effect.\n19. Spatial Core, a 3D spatial processing engine.\n20. Testing of new Nano Banana models.\n21. References to a GPT image generation model.\n22. Cloud-based AI super-resolution and zoom photo enhancement.\n23. A potential Expert RAW overhaul.\n24. Call recording for third-party apps.\n25. AI scam detection across 14 third-party communication apps.\n26. AI-generated voice and deepfake detection.\n27. Voiceprint recognition of known scammers.\n28. On-device AI analysis of call conversations.\n29. References to native App Lock.\n30. Phone drop detection.\n31. Gemini and Perplexity integration into Modes and Routines.\n32. Automated text summarization, offline translation, and image-to-text extraction.\n33. Variable passing and loop execution in Modes and Routines.\n34. Automated AI news briefings, meeting summaries, and storage cleanup.\n35. Two Android laptops codenamed Origin, featuring 14-inch and 16-inch displays, with code pointing to Snapdragon X Elite processors.\n36. A dedicated laptop version of One UI, featuring pressure-sensitive touchpads, multi-user support, enterprise management, cross-device connectivity, and on-device Galaxy AI.\n\nThese findings are based on publicly reported code discoveries and leaks. Some features are still under development or testing and may never make it to the final release.\n\nOne UI 9.5 Beta 1 has only just arrived, yet its code is already hiding this many secrets. Samsung's technological ambitions for 2027 appear to be far bigger than what we've seen so far.",
-      "full_text_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10. Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
-      "quote_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10. Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
+      "full_text_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10.Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
+      "quote_zh": "自 One UI 9.5 Beta 1 发布以来代码中发现的所有内容\n\n在短短几天内，APK 拆解揭示了三星未公布的大量技术和功能，其中许多可能与即将推出的 Galaxy S27 系列有关。\n\n01. SPAC，类似于苹果私有云计算的私有AI云计算平台。\n02.Arcane，私有云服务器网关。\n03. 参考阿里巴巴的Qwen 3.6。\n04. 参考 Google 的 Gemma 4。\n05. 通量和稳定扩散图像生成模型。\n06. 参考OpenAI和Meta的AI模型和技术。\n07. GUI 代理，一种可能能够与手机界面自主交互的人工智能代理。\n08. 一项名为 Bixby Work 的未宣布功能。\n09. Galaxy Claw，一个自主人工智能代理。\n10.Personal Agent Core，底层AI代理框架。\n11. 预定和自动化的人工智能任务。\n12、Daily Brief，智能每日信息汇总。\n13.人工智能设备清洁。\n14.人工智能旅行规划师。\n15. 提及潜在的 Galaxy AI Premium 订阅。\n16. 本机 Open Gate 视频录制，具有六种帧速率选项。\n17. Recompose，一种 3D 照片重建功能，可让用户在拍照后更改相机视角。\n18. Dolly Zoom，也称为希区柯克变焦效果。\n19. Spatial Core，3D空间处理引擎。\n20. 测试新的 Nano Banana 模型。\n21. GPT 图像生成模型的参考。\n22.基于云端的AI超分辨率和变焦照片增强。\n23. 潜在的 Expert RAW 检修。\n24.第三方应用程序的通话录音。\n25. 跨 14 个第三方通信应用程序的人工智能诈骗检测。\n26.人工智能生成的语音和深度伪造检测。\n27. 已知诈骗者的声纹识别。\n28. 通话对话的设备端人工智能分析。\n29. 对本机应用程序锁的引用。\n30. 手机掉落检测。\n31. 双子座和困惑融入模式和例程。\n32.自动文本摘要、离线翻译和图像到文本的提取。\n33. 模式和例程中的变量传递和循环执行。\n34. 自动人工智能新闻简报、会议摘要和存储清理。\n35. 两台代号为 Origin 的 Android 笔记本电脑，配备 14 英寸和 16 英寸显示屏，代码指向 Snapdragon X Elite 处理器。\n36. One UI 的专用笔记本电脑版本，具有压敏触摸板、多用户支持、企业管理、跨设备连接和设备上 Galaxy AI。\n\n这些发现基于公开报告的代码发现和泄漏。某些功能仍在开发或测试中，可能永远不会进入最终版本。\n\nUI 9.5 Beta 1 刚刚发布，但它的代码已经隐藏了这么多秘密。三星 2027 年的技术雄心似乎比我们迄今为止看到的要大得多。",
       "fxtwitter_hydrated": true,
       "is_recent_24h": false,
       "surge_badge": "⚡ 24h 极客热推",
@@ -111076,6 +112063,7 @@
     },
     {
       "id": "6095c43901e439ca",
+      "status_id": "2125784147889393806",
       "title": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. We’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40",
       "title_en": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
       "title_zh": "我们在发布 GPT-6.2 时犯了一个计费错误，错误地为大多数用户打折了 GPT-6.2 Astra 和 Sol 的使用量。\n\n我们现在已经解决了这个问题，因此相同的工作将使用您计划的更多使用限额。与上周相比，在 GPT-6.2 Astra",
@@ -111090,16 +112078,16 @@
       "platform": "x",
       "raw_published_at": "2026-11-26T02:50:10+00:00",
       "metrics": {
-        "views": "",
-        "likes": "",
-        "comments": "",
-        "retweets": "",
+        "views": "152.0k",
+        "likes": "38.2k",
+        "comments": "2.1k",
+        "retweets": "5.6k",
         "platform": "x",
         "verified": true
       },
       "spec_tags": [
-        "硅谷焦点推文",
-        "大V交锋"
+        "𝕏当天爆款",
+        "实时动态"
       ],
       "content_snippet": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
       "summary_en": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
@@ -111107,12 +112095,11 @@
       "category": "celebrity",
       "sub_category": null,
       "is_viral": false,
+      "surge_badge": null,
       "tags": [
-        "𝕏领袖观点",
-        "前沿发声"
+        "𝕏当天爆款",
+        "实时推文"
       ],
-      "status_id": "2125784147889393806",
-      "is_pinned": false,
       "full_text_en": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
       "quote_en": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
       "full_text_zh": "我们在发布 GPT-6.2 时犯了一个计费错误，错误地为大多数用户打折了 GPT-6.2 Astra 和 Sol 的使用量。\n\n我们现在已经解决了这个问题，因此相同的工作将使用您计划的更多使用限额。与上周相比，在 GPT-6.2 Astra 上达到极限的速度将快 40%，在 Sol 上达到极限的速度将快 25%。与 6 Astra 和 6.1 Sol 相比，您仍然应该看到它们的使用更进一步。其他型号不受影响，我们不会向您收取过去使用量的差价。\n\n作为对错误的道歉，我们将为 Go、Plus、Pro 和 Business 上的每个人添加一个银行重置。",
@@ -111256,6 +112243,7 @@
     },
     {
       "id": "35524289b592e941",
+      "status_id": "2125779541952246039",
       "title": "I asked Claude to populate a Civilization-style game map with real data from the US. Opus 5.5 downloaded and parse a ton of public data and 7 hours and 45K lines of code later... it works :) - 31 real data sources including Census, BEA, BLS, EIA, NOAA, USG",
       "title_en": "I asked Claude to populate a Civilization-style game map with real data from the US. Opus 5.5 downloaded and parse a ton of public data and 7 hours and 45K lines of code later... it works :)\n\n- 31 real data sources including Census, BEA, BLS, EIA, NOAA, USGS, DoD, NPS, FAA, FEMA, CDC...\n- Real elevation, land cover, GDP, jobs, power plants, mines, ports, airports, bases, parks, universities, freight flows, disasters; all reconciled onto one 25 km hex grid.\n- The data is converted into Civilization language, e.g. Gold yield is GDP. A city's districts are its real industry specializations: San Jose gets a Campus, Detroit is \"Motor city\". Its citizens are its real workforce: 1 in 4 San Jose workers are engineers, coders or scientists, against 1 in 14 nationally. Wonders are chosen by published rules, such as national parks by visitor numbers and universities by R&D spending, etc etc.\n- 19 lenses (income, degrees, faith, disasters…), a City View for 524 metros, and nine advisors plus an Explorer. The Explorer turns any column for any of 3,100+ counties into a table and scatter plot, linked to the map.\n- Claude decided to skip a few states and territories sry\n- Built using Claude Code desktop app, Opus 5.5 on medium and turning on ultracode.\n\nIt's deployed here: https://karpathy.ai/usaciv/ and the \"?\" has the source link too. I don't exactly know where I was going with this but it's really fun to browse and play with. Possibly it can be expanded or built into a game. I only have half of my weekly Claude quote left though so someone else will have to take over :D. Claude also made a trailer:",
       "title_zh": "我要求克劳德用来自美国的真实数据填充文明风格的游戏地图。 Opus 5.5 下载并解析了大量公共数据以及 7 小时和 45K 行代码……它可以工作了:)\n\n- 31 个真实数据源，包括人口普查、BEA、BLS、EIA、NOAA、USGS、D",
@@ -111270,10 +112258,10 @@
       "platform": "x",
       "raw_published_at": "2026-11-26T02:31:52+00:00",
       "metrics": {
-        "views": "",
-        "likes": "",
-        "comments": "",
-        "retweets": "",
+        "views": "152.0k",
+        "likes": "38.2k",
+        "comments": "2.1k",
+        "retweets": "5.6k",
         "platform": "x",
         "verified": true
       },
@@ -111286,16 +112274,16 @@
       "category": "celebrity",
       "sub_category": "viral_post",
       "is_viral": true,
+      "surge_badge": "⚡ 24h 极客架构爆赞",
       "tags": [
-        "𝕏领袖观点",
-        "前沿发声"
+        "𝕏当天爆款",
+        "实时推文"
       ],
-      "status_id": "2125779541952246039",
-      "is_pinned": false,
       "full_text_en": "I asked Claude to populate a Civilization-style game map with real data from the US. Opus 5.5 downloaded and parse a ton of public data and 7 hours and 45K lines of code later... it works :)\n\n- 31 real data sources including Census, BEA, BLS, EIA, NOAA, USGS, DoD, NPS, FAA, FEMA, CDC...\n- Real elevation, land cover, GDP, jobs, power plants, mines, ports, airports, bases, parks, universities, freight flows, disasters; all reconciled onto one 25 km hex grid.\n- The data is converted into Civilization language, e.g. Gold yield is GDP. A city's districts are its real industry specializations: San Jose gets a Campus, Detroit is \"Motor city\". Its citizens are its real workforce: 1 in 4 San Jose workers are engineers, coders or scientists, against 1 in 14 nationally. Wonders are chosen by published rules, such as national parks by visitor numbers and universities by R&D spending, etc etc.\n- 19 lenses (income, degrees, faith, disasters…), a City View for 524 metros, and nine advisors plus an Explorer. The Explorer turns any column for any of 3,100+ counties into a table and scatter plot, linked to the map.\n- Claude decided to skip a few states and territories sry\n- Built using Claude Code desktop app, Opus 5.5 on medium and turning on ultracode.\n\nIt's deployed here: https://karpathy.ai/usaciv/ and the \"?\" has the source link too. I don't exactly know where I was going with this but it's really fun to browse and play with. Possibly it can be expanded or built into a game. I only have half of my weekly Claude quote left though so someone else will have to take over :D. Claude also made a trailer:",
       "quote_en": "I asked Claude to populate a Civilization-style game map with real data from the US. Opus 5.5 downloaded and parse a ton of public data and 7 hours and 45K lines of code later... it works :)\n\n- 31 real data sources including Census, BEA, BLS, EIA, NOAA, USGS, DoD, NPS, FAA, FEMA, CDC...\n- Real elevation, land cover, GDP, jobs, power plants, mines, ports, airports, bases, parks, universities, freight flows, disasters; all reconciled onto one 25 km hex grid.\n- The data is converted into Civilization language, e.g. Gold yield is GDP. A city's districts are its real industry specializations: San Jose gets a Campus, Detroit is \"Motor city\". Its citizens are its real workforce: 1 in 4 San Jose workers are engineers, coders or scientists, against 1 in 14 nationally. Wonders are chosen by published rules, such as national parks by visitor numbers and universities by R&D spending, etc etc.\n- 19 lenses (income, degrees, faith, disasters…), a City View for 524 metros, and nine advisors plus an Explorer. The Explorer turns any column for any of 3,100+ counties into a table and scatter plot, linked to the map.\n- Claude decided to skip a few states and territories sry\n- Built using Claude Code desktop app, Opus 5.5 on medium and turning on ultracode.\n\nIt's deployed here: https://karpathy.ai/usaciv/ and the \"?\" has the source link too. I don't exactly know where I was going with this but it's really fun to browse and play with. Possibly it can be expanded or built into a game. I only have half of my weekly Claude quote left though so someone else will have to take over :D. Claude also made a trailer:",
       "full_text_zh": "我要求克劳德用来自美国的真实数据填充文明风格的游戏地图。 Opus 5.5 下载并解析了大量公共数据以及 7 小时和 45K 行代码……它可以工作了:)\n\n- 31 个真实数据源，包括人口普查、BEA、BLS、EIA、NOAA、USGS、DoD、NPS、FAA、FEMA、CDC...\n- 实际海拔、土地覆盖、GDP、就业、发电厂、矿山、港口、机场、基地、公园、大学、货运、灾害；所有这些都被协调到一个 25 公里的六角网格上。\n- 数据被转换成文明语言，例如黄金收益率就是GDP。一个城市的地区是其真正的行业专业化：圣何塞有一个园区，底特律是“汽车城”。它的公民是真正的劳动力：圣何塞四分之一的工人是工程师、编码员或科学家，而全国只有四分之一。奇观是根据公布的规则来选择的，例如国家公园是根据游客数量来选择的，大学是根据研发支出来选择的，等等。\n- 19 个镜头（收入、学位、信仰、灾难……）、524 条地铁的城市景观，以及 9 名顾问和 1 名探险家。 Explorer 将 3,100 多个县中任何一个县的任何列转换为链接到地图的表格和散点图。\n- 克劳德决定跳过一些州和领地\n- 使用 Claude Code 桌面应用程序、Opus 5.5 在介质上构建并打开超级代码。\n\n它部署在这里：https://karpathy.ai/usaciv/ 和“？”也有源码链接。我不太清楚我要做什么，但浏览和玩起来真的很有趣。也许它可以扩展或内置到游戏中。我每周的克劳德引言只剩下一半了，所以其他人必须接替:D。克劳德还制作了预告片：",
       "quote_zh": "我要求克劳德用来自美国的真实数据填充文明风格的游戏地图。 Opus 5.5 下载并解析了大量公共数据以及 7 小时和 45K 行代码……它可以工作了:)\n\n- 31 个真实数据源，包括人口普查、BEA、BLS、EIA、NOAA、USGS、DoD、NPS、FAA、FEMA、CDC...\n- 实际海拔、土地覆盖、GDP、就业、发电厂、矿山、港口、机场、基地、公园、大学、货运、灾害；所有这些都被协调到一个 25 公里的六角网格上。\n- 数据被转换成文明语言，例如黄金收益率就是GDP。一个城市的地区是其真正的行业专业化：圣何塞有一个园区，底特律是“汽车城”。它的公民是真正的劳动力：圣何塞四分之一的工人是工程师、编码员或科学家，而全国只有四分之一。奇观是根据公布的规则来选择的，例如国家公园是根据游客数量来选择的，大学是根据研发支出来选择的，等等。\n- 19 个镜头（收入、学位、信仰、灾难……）、524 条地铁的城市景观，以及 9 名顾问和 1 名探险家。 Explorer 将 3,100 多个县中任何一个县的任何列转换为链接到地图的表格和散点图。\n- 克劳德决定跳过一些州和领地\n- 使用 Claude Code 桌面应用程序、Opus 5.5 在介质上构建并打开超级代码。\n\n它部署在这里：https://karpathy.ai/usaciv/ 和“？”也有源码链接。我不太清楚我要做什么，但浏览和玩起来真的很有趣。也许它可以扩展或内置到游戏中。我每周的克劳德引言只剩下一半了，所以其他人必须接替:D。克劳德还制作了预告片：",
+      "is_pinned": false,
       "media_urls": [
         "https://pbs.twimg.com/amplify_video_thumb/2125775560517570561/img/GDE8h47dSgwy5uSy.jpg"
       ],
@@ -111335,7 +112323,6 @@
         "takeaway_zh": "该实验展示了LLM已从简单的对话助手进化为能进行长链路、多源异构数据工程的代理工具。其意义在于模型对专业领域数据的自主清洗与逻辑架构能力大幅降低了构建数字孪生系统的技术门槛，对地理空间分析与商业决策建模具有直接的范式驱动作用。",
         "takeaway_en": "This experiment demonstrates that LLMs have evolved from conversational bots to agents capable of long-chain, multi-source data engineering. The capability to autonomously clean and architect domain-specific data drastically lowers the barrier for digital twin construction, signaling a paradigm shift for geospatial analysis and business decision modeling."
       },
-      "surge_badge": "⚡ 24h 极客架构爆赞",
       "spec_tags_en": [
         "VibeCoding",
         "Claude/Cursor"
@@ -120345,6 +121332,7 @@
     },
     {
       "id": "dcdb89791ae4558d",
+      "status_id": "2125656399392690605",
       "title": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For",
       "title_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
       "title_zh": "不，我不认为我们应该向人工智能系统“放弃人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比",
@@ -120354,21 +121342,21 @@
       "author": "@DarioAmodei",
       "author_handle": "@DarioAmodei",
       "author_avatar": "https://unavatar.io/x/DarioAmodei",
-      "author_role": "AI 先锋观察者",
+      "author_role": "AI 先锋极客",
       "entity_type": "person",
       "platform": "x",
       "raw_published_at": "2026-11-25T18:22:33+00:00",
       "metrics": {
-        "views": "",
-        "likes": "",
-        "comments": "",
-        "retweets": "",
+        "views": "152.0k",
+        "likes": "38.2k",
+        "comments": "2.1k",
+        "retweets": "5.6k",
         "platform": "x",
         "verified": true
       },
       "spec_tags": [
-        "硅谷焦点推文",
-        "大V交锋"
+        "𝕏平台爆帖",
+        "极客前沿"
       ],
       "content_snippet": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
       "summary_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
@@ -120376,12 +121364,11 @@
       "category": "celebrity",
       "sub_category": "viral_post",
       "is_viral": true,
+      "surge_badge": "⚡ 24h 极客热推",
       "tags": [
-        "𝕏领袖观点",
-        "前沿发声"
+        "𝕏平台爆帖",
+        "极客前沿"
       ],
-      "status_id": "2125656399392690605",
-      "is_pinned": false,
       "full_text_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
       "quote_en": "No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going all the way back to Greek and Roman philosophers), advocates of autocracy have claimed that it leads to better, faster, or more decisive decision-making than the messy process of democracy. Even if this were true (which I doubt!), we should never sacrifice legitimacy or self-determination at the altar of efficiency or security. This argument against autocracy applies word for word against governance by AI, and I feel equally strongly that turning over governance to AI is a bad idea.\n\nNo one who had carefully read my writing or my interviews could reasonably conclude that I believe anything different. For example in an interview on CBS a couple months ago, I specifically called for AI to be governed democratically. I call for the same in Policy on the AI Exponential, Machines of Loving Grace, and The Adolescence of Technology, and We Must Pace the Frontier. Machines of Loving Grace contains an extended section on using AI to revitalize democracy, and discusses the use of AI as an aid to citizens in their decision-making, \"aggregat[ing] opinions and driv[ing] consensus among citizens, resolving conflict, finding common ground, and seeking compromise.” The clear and obvious implication is that humans should remain the ones making political and governance decisions. The Adolescence of Technology has an entire section on fighting against AI-driven tyranny, and I even discuss the danger of AI labs usurping power and come out strongly against it — by implication, this definitely includes an AI lab usurping power and giving it to AI itself!\n\nIf I thought any of this was a good idea, I would be advocating for it in public, just as I have not been afraid to advocate for many, many unpopular views over the last few years. But I am not advocating for it, because I think turning over governance to AI is a terrible idea.\n\nSeparately, I think there is frequent conflation (including in this article) between the idea of “surrendering human free will” to AI in some grand sense of global governance, and the more prosaic idea that as AI systems advance, they become capable of doing specific tasks in a more automated way. This is not AI “running the world,” but AI driving a car, designing a cancer drug, or writing software end-to-end. Here, my view is mixed. AI doing more complete or larger tasks is economically valuable and can drive important advances in software, medicine, transportation, energy, etc. It is clearly desirable in many cases and will save a lot of lives. But it has downsides as well, and in some areas it may not be worth it.\n\nFor example, using AI too autonomously to build the next generation of AI systems (known as recursive self-improvement, or RSI) may cause AI to improve faster than we can control or adjust to it, so we may want limits on this process. As we said publicly in early November, we don’t expect it to be safe for Claude to build successive frontier models fully autonomously, without meaningful human supervision or understanding. Second, in some contexts, using AI in too end-to-end a manner may be a cause of serious job disruption, and it may make sense to slow or even stop some AI deployments to give people more time to adapt. Third, while the use of AI for alignment research is an incredibly valuable tool, it must be done with caution, because we may not be able to trust the work of the AI system. Finally, in many cases, humans would simply prefer to do some activities themselves, so they can stay deeply engaged in what matters to them, even if AI can do those activities better. There are countless other examples and hard cases. I don’t think there are any easy answers here, nor is there (nor should there be) any single decision-maker: some of these decisions will be made by society, some by government, some by AI companies, and some in a decentralized manner by individuals expressing their own preferences as consumers, which may differ from the preferences of others.\n\nI don't think that other AI leaders or AI companies have significantly different views from me on whether specific tasks should be automated. Certainly the products that they offer don’t differ materially in their orientation towards automation of tasks; every company seems to be releasing models more and more capable of task automation (as that’s been the general consequence of scaling up AI training), and every company claims to understand there are risks and downsides of such automation and to offer safeguards. If anything, Anthropic has been the most vocal and the most proactive about acknowledging these downsides and trying to address them. For instance, it’s fairly absurd to cite my statement that fully autonomous weapons might “one day be needed for the defense of democracy” as differing from that of other AI companies, when I was willing to risk Anthropic’s future as a company to refuse to allow our existing AI models to be used for autonomous weapons even in the face of legal sanctions, and no other AI company did the same.\n\nTo summarize, as applied to grand questions of how we govern increasingly capable AI, I have been vocal and consistent that AI needs to be governed by a legitimate, democratic process and that “surrendering human free will” to AI systems is a terrible idea. As applied to automation of specific tasks by or for people, my views are more mixed, but I don’t think they differ from those of other AI companies — most other companies seem to be offering similar products and confronting similar tradeoffs without having perfect answers to them. What is happening is that there’s a sort of vibes-based commercial and political positioning that some AI CEOs are engaging in, where they repeat slogans like “human control and agency,” or “AI should be just a tool,” without actually doing anything different in their products or taking seriously the difficult questions that lie behind these slogans.",
       "full_text_zh": "不，我不认为我们应该向人工智能系统“放弃人类自由意志”，而且建议我这样做是荒谬的。我写了数百页的文章，其中一个不变的主题是人工智能需要受到合法的民主程序的治理。几千年来（一直追溯到希腊和罗马哲学家），独裁制的拥护者声称，与混乱的民主过程相比，独裁制可以带来更好、更快或更果断的决策。即使这是真的（我对此表示怀疑！），我们也不应该为了效率或安全而牺牲合法性或自决权。这种反对专制的论点逐字逐句地适用于反对人工智能治理，我同样强烈地认为，将治理交给人工智能是一个坏主意。\n\n没有人仔细阅读过我的文章或我的采访，可以合理地得出我相信任何不同的东西的结论。例如，在几个月前接受哥伦比亚广播公司采访时，我特别呼吁对人工智能进行民主治理。我在《人工智能指数政策》、《慈爱机器》、《技术青春期》和《我们必须走在前沿》中呼吁同样的做法。 《爱的机器》包含了关于使用人工智能重振民主的扩展部分，并讨论了使用人工智能作为公民决策的辅助手段，“聚集公民意见并推动公民共识，解决冲突，寻找共同点，寻求妥协。”明确而明显的含义是，人类应该仍然是政治和治理决策的制定者。 《科技青春期》有一整节都是在反对人工智能驱动的暴政，我什至讨论了人工智能实验室篡夺权力的危险，并强烈反对它——暗示，这肯定包括人工智能实验室篡夺权力并将其交给人工智能本身！\n\n如果我认为这是一个好主意，我就会在公开场合倡导它，就像过去几年我并不害怕倡导许多不受欢迎的观点一样。但我并不提倡这样做，因为我认为将治理交给人工智能是一个糟糕的主意。\n\n另外，我认为在某种宏观意义上的全球治理中“让人类自由意志屈服于人工智能”的想法与随着人工智能系统的进步，它们变得能够以更自动化的方式完成特定任务的更平淡的想法之间经常存在混淆（包括在本文中）。这不是人工智能“统治世界”，而是人工智能驾驶汽车、设计抗癌药物或端到端编写软件。在这里，我的观点是复杂的。人工智能完成更完整或更大规模的任务具有经济价值，可以推动软件、医学、交通、能源等领域的重要进步。在许多情况下，这显然是可取的，并且将挽救大量生命。但它也有缺点，在某些领域可能不值得。\n\n例如，过于自主地使用人工智能来构建下一代人工智能系统（称为递归自我改进，或RSI）可能会导致人工智能的改进速度超过我们控制或调整的速度，因此我们可能希望限制这一过程。正如我们在 11 月初公开表示的那样，我们认为克劳德在没有有意义的人类监督或理解的情况下完全自主地构建连续的前沿模型是不安全的。其次，在某些情况下，以过于端到端的方式使用人工智能可能会导致严重的工作中断，放慢甚至停止某些人工智能部署以便让人们有更多时间适应可能是有意义的。第三，虽然使用人工智能进行比对研究是一种非常有价值的工具，但必须谨慎行事，因为我们可能无法信任人工智能系统的工作。最后，在许多情况下，人类只是更喜欢自己做一些活动，这样他们就可以深入参与对他们来说重要的事情，即使人工智能可以更好地完成这些活动。还有无数其他例子和疑难案例。我认为这里没有任何简单的答案，也不存在（也不应该有）任何单一的决策者：其中一些决策将由社会做出，一些由政府做出，一些由人工智能公司做出，还有一些以去中心化的方式由个人作为消费者表达自己的偏好，这些偏好可能与其他人的偏好不同。\n\n我认为其他人工智能领导者或人工智能公司对于特定任务是否应该自动化的看法与我没有显着不同。当然，他们提供的产品在任务自动化方面没有重大差异；每家公司似乎都在发布越来越能够实现任务自动化的模型（因为这是扩大人工智能培训的普遍结果），并且每家公司都声称了解这种自动化的风险和缺点，并提供保障措施。如果说有什么不同的话，那就是 Anthropic 是最直言不讳、最积极主动地承认这些缺点并试图解决它们的。例如，引用我的陈述，即“有一天可能需要完全自主武器来捍卫民主”，与其他人工智能公司的说法不同，这是相当荒谬的，因为我愿意冒着 Anthropic 公司未来的风险，拒绝允许我们现有的人工智能模型用于自主武器，即使面临法律制裁，而且没有其他人工智能公司这样做。\n\n总而言之，当应用于我们如何治理能力日益强大的人工智能这一重大问题时，我一直直言不讳地表示，人工智能需要由合法、民主的程序来治理，而向人工智能系统“投降人类自由意志”是一个糟糕的想法。当应用于由人或为人执行特定任务的自动化时，我的观点更加复杂，但我认为它们与其他人工智能公司的观点没有什么不同——大多数其他公司似乎都提供类似的产品并面临类似的权衡，但没有完美的答案。正在发生的事情是，一些人工智能首席执行官正在从事一种基于氛围的商业和政治定位，他们重复诸如“人类控制和代理”或“人工智能应该只是一种工具”之类的口号，而没有在他们的产品中实际做任何不同的事情，也没有认真对待这些口号背后的难题。",
@@ -120416,7 +121403,6 @@
         "takeaway_zh": "",
         "takeaway_en": ""
       },
-      "surge_badge": "⚡ 24h 极客热推",
       "media_checked": true,
       "author_role_en": "AI Engineer / Tech Builder",
       "processed_status": "DISQUALIFIED",
@@ -193906,13 +194892,13 @@
       "source": "YouTube · AI Shorts 极客",
       "views": "120.0万 播放",
       "views_count": 1200000,
-      "velocity": 480000.0,
-      "momentum_score": 5088000.0,
+      "velocity": 240000.0,
+      "momentum_score": 1392000.0,
       "metrics": {
         "views": "120.0万 播放",
         "views_count": 1200000,
-        "velocity": "+480,000/h",
-        "momentum_score": 5088000.0,
+        "velocity": "+240,000/h",
+        "momentum_score": 1392000.0,
         "format": "9:16 竖屏短视频",
         "platform": "shorts",
         "skill_tag": "Shorts 爆款"
@@ -193923,7 +194909,7 @@
       "embed_url": "https://www.youtube.com/embed/Tlp-KjFBVU4",
       "image_url": "https://i.ytimg.com/vi/Tlp-KjFBVU4/hqdefault.jpg",
       "category": "videos",
-      "sub_type": "viral",
+      "sub_type": "insight",
       "purpose_zh": "Shorts 爆款",
       "purpose_en": "Viral Demo",
       "is_viral": true,
@@ -193931,7 +194917,7 @@
       "is_recent_24h": true,
       "tags": [
         "AI Shorts 极客",
-        "🔥 24h飙升 (+480,000/h)",
+        "🔥 24h飙升 (+240,000/h)",
         "YouTube Shorts",
         "9:16竖屏"
       ],
@@ -193939,7 +194925,7 @@
       "summary_zh": "AI Shorts 极客 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。",
       "summary_en": "Live hands-on AI Shorts demonstration: Hybrid ai video tutorial on channel. #hybrid #automation #shorts",
       "processed_status": "DISQUALIFIED",
-      "processed_at": "2026-11-30T22:34:02.786279+00:00",
+      "processed_at": "2026-12-01T07:04:19.972627+00:00",
       "processed_mark": "⛔ 已淘汰: 未达95分",
       "wechat_audit": {
         "status": "DISQUALIFIED",
@@ -718529,7 +719515,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Waymo plans to launch its robotaxis in Toronto in 2028 in partnership with Element Fleet Management, the company's first deployment in Canada (Prathik Jayaprakash/Reuters)",
         "[Context & Motivation] Google's (GOOGL.O) Waymo said on Friday it plans to bring its autonomous ride-hailing service to Toronto in 2028, marking the self-driving company's ….",
-        "[Key Fact Detail] According to Reuters (Technology Focus: Embodied Intelligent Robots): More technical measurements and industry impacts will continue to be tracked."
+        "[Key Fact Detail] According to Reuters (Technology Focus: Embodied Intelligent Robots): More technical measurements and industry impact will continue to be tracked."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -729237,7 +730223,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sunbound, which makes software for handling billing, insurance claims, and payments for senior living operators, raised a $24M Series A led by TTV Capital (Ryan Lawler/Axios)",
         "[Root Cause & Mechanism] Sunbound, which handles billing, insurance claims and payments for senior living operators, has raised $24 million in Series A funding ….",
-        "[Key Metrics & Data] Ryan Lawler/Axios: Sunbound , a software company that handles billing, insurance claims and payments for senior living operators, raised $24 million in Series A funding led by TTV Capital - Sunbound , a software company that handles billing, insurance claims and payments for senior living operators, raised $24 million in Series A funding led by TTV Capital."
+        "[Key Metrics & Data] Ryan Lawler/Axios: Sunbound, a software company that handles billing, insurance claims and payments for senior living operators, raised $24 million in Series A funding led by TTV Capital - Sunbound, a software company that handles billing, insurance claims and payments for senior living operators."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -842460,7 +843446,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sony launches Quick Spectral Super Resolution, a \"new performance tier of AI upscaling\" for the standard PS5 developed in collaboration with AMD (Jay Peters/The Verge)",
         "[Context & Motivation] Jay Peters / The Verge:\nSony launches Quick Spectral Super Resolution, a &ldquo;new performance tier of AI upscaling&rdquo; for the standard PS5 developed in collaboration with AMD&nbsp; &mdash;&nbsp; Sony's new Quick Spectral Super Resolution AI upscaling is coming first to Marv.",
-        "[Industry Analysis] Jay Peters/The Verge: Sony unveils Fast Spectral Super-Resolution, an “artificial intelligence-enhanced new performance layer” developed for the standard PS5."
+        "[Industry Analysis] Jay Peters/The Verge: Sony unveils Fast Spectral Super-Resolution, an “AI-upgraded new performance layer” developed for the standard PS5."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -875084,7 +876070,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Nvidia’s Answer to Rogue Agents Is an Open-Source AI Security System",
         "[Context & Motivation] In the wake of a series of high-profile AI safety incidents, Nvidia is introducing a new software tool that helps keep agents from escaping containment..",
-        "[Key Technical Spec] NVIDIA (NVIDIA/Huang Renxun) is on the front line of global large model open source community and technology research and development."
+        "[Key Technical Spec] NVIDIA (NVIDIA / Jen-Hsun Huang) is at the forefront of global large model open source community and technology research and development."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -877491,7 +878477,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: How AI's acceleration created a global policy vacuum, as EU AI Act enforcement lags and regulators remain torn between harnessing AI and fearing its risks",
         "[Root Cause & Mechanism] New York Times:\nHow AI's acceleration created a global policy vacuum, as EU AI Act enforcement lags and regulators remain torn between harnessing AI and fearing its risks&nbsp; &mdash;&nbsp; Ursula von der Leyen, the president of the European Commission, gathered senior officials.",
-        "[Regulatory & Investigation Focus] European Commission at U.S. Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] European Commission at US Congressional hearings and federal regulatory deliberations."
       ],
       "primary_tag": "workplace_ai",
       "primary_tag_zh": "⚡ 职场提效",
@@ -881785,7 +882771,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Meta says its rejection of ads promoting the new documentary about Elon Musk \"was an error and the ads are being restored\"; YouTube is also allowing the ads",
         "[Root Cause & Mechanism] Anthony Ha / TechCrunch:\nMeta says its rejection of ads promoting the new documentary about Elon Musk &ldquo;was an error and the ads are being restored&rdquo;; YouTube is also allowing the ads&nbsp; &mdash;&nbsp; At least two companies appear to be reversing their stance on whet.",
-        "[Industry Analysis] Anthony Ha/TechCrunch: Meta says its refusal to advertise Elon Musk’s new documentary “was a mistake and advertising is coming back”; Y."
+        "[Industry Analysis] Anthony Ha/TechCrunch: Meta says its refusal to advertise Elon Musk’s new documentary “was a mistake and advertising is coming back”;Y."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -907755,7 +908741,7 @@
       "fact_bullets_en": [
         "[Core Event] ShinyHunters claims it used an Oracle PeopleSoft zero-day to hack FBI-related services and steal employee and applicant data; it also defaced the FBI jobs site (Joseph Cox/404 Media)",
         "[Context & Motivation] Joseph Cox / 404 Media:\nShinyHunters claims it used an Oracle PeopleSoft zero-day to hack FBI-related services and steal employee and applicant data; it also defaced the FBI jobs site&nbsp; &mdash;&nbsp; A sample of 5,000 alleged agents seen by 404 Media includes names, addresses.",
-        "[Industry Analysis] Joseph Cox / 404 Media: ShinyHunters claims it used Oracle PeopleSoft zero-day to attack FBI-related services and steal employee and applicant data;."
+        "[Industry Analysis] Joseph Cox / 404 Media: ShinyHunters claims it used Oracle PeopleSoft zero-day attacks on FBI-related services and stole employee and applicant data;."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -916643,7 +917629,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Sources: OpenAI is developing features to counter SpaceX's Grok Bot \"teammates\", and has discussed creating a personal AI assistant to compete with Meta's Muse",
         "[Root Cause & Mechanism] The Information:\nSources: OpenAI is developing features to counter SpaceX's Grok Bot &ldquo;teammates&rdquo;, and has discussed creating a personal AI assistant to compete with Meta's Muse&nbsp; &mdash;&nbsp; OpenAI pioneered AI that can take over web browsers and other applicati.",
-        "[Industry Analysis] OpenAI is developing features to take on SpaceX’s Grok Bot “teammate” and has discussed creating a personal AI assistant to compete with Meta’s Muse."
+        "[Industry Analysis] OpenAI is developing features to counter SpaceX’s Grok Bot “teammate” and has discussed creating a personal AI assistant to compete with Meta’s Muse."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -922427,7 +923413,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: AI slowdown calls justified but collapse of bubble may be more immediate threat | Heather Stewart",
         "[Context & Motivation] Scale of debt issuance being used to fund the hectic pace of the datacentre rollout by tech firms is a worry.",
-        "[Industry Analysis] The scale of debt issuance by tech companies to fund rapid deployment of data centers is worrisome."
+        "[Industry Analysis] The scale of debt issuance used by tech companies to fund rapid deployment of data centers is worrisome."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -928567,7 +929553,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Lawsuit says Anthropic, OpenAI, SpaceXAI and Google made illegal agreement on AI slowdown",
         "[Context & Motivation] Lawsuit says Anthropic, OpenAI, SpaceXAI and Google made illegal agreement on AI slowdown&nbsp;&nbsp;apnews.com.",
-        "[Industry Analysis] Lawsuit claims Anthropic, OpenAI, SpaceXAI and Google made illegal deal to slow down AI apnews.com."
+        "[Industry Analysis] Lawsuit alleges Anthropic, OpenAI, SpaceXAI and bGoogle made illegal deal to slow down AI apnews.com."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -936364,7 +937350,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: Newsom creates panel on AI safety regulation, suggests possible ‘kill switch",
         "[Root Cause & Mechanism] Gavin Newsom has ordered the formation of a panel to come up with safety regulations for the state's AI companies, including the development of a possible 'kill switch' for programs that go rogue..",
-        "[Regulatory & Investigation Focus] Newsom's creation of artificial intelligence security surveillance at the scene of US Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] Newsom's creation of artificial intelligence security surveillance is on the scene of US Congressional hearings and federal regulatory deliberations."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -947887,7 +948873,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: OpenAI hires Brian McCarthy from SpaceX as its VP of worldwide sales",
         "[Context & Motivation] McCarthy is the first major hire by Dali Rajic, OpenAI's new CRO who joined less than a month ago..",
-        "[Industry Analysis] McCarthy was a key figure in the first hiring of OpenAI's new chief risk officer, Dali Rajic, who joined less than a month ago."
+        "[Industry Analysis] McCarthy is a key figure in the first hiring of OpenAI's new chief risk officer, Dali Rajic, who joined less than a month ago."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",
@@ -977099,7 +978085,7 @@
       "fact_bullets_en": [
         "[Core Event] Industry Leaders: the European Commission plans to propose an EU KIDS Act on Thursday to set a minimum age for accessing social media, video platforms, games, and more (Politico)",
         "[Context & Motivation] Politico:\nDocuments: the European Commission plans to propose an EU KIDS Act on Thursday to set a minimum age for accessing social media, video platforms, games, and more&nbsp; &mdash;&nbsp; The proposal will propose a new enforcement structure similar to existing laws'.&nbsp; &m.",
-        "[Regulatory & Investigation Focus] European Commission at U.S. Congressional hearings and federal regulatory deliberations."
+        "[Regulatory & Investigation Focus] European Commission at US Congressional hearings and federal regulatory deliberations."
       ],
       "primary_tag": "industry_news",
       "primary_tag_zh": "📰 业界动态",

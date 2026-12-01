@@ -12,13 +12,13 @@ window.WECHAT_ARTICLES_DATA = {
     "pass_rate_percent": 0.0,
     "disqualified_breakdown": {
       "previously_published": 86,
-      "no_authentic_media": 3201,
+      "no_authentic_media": 3200,
       "outdated_baselines": 21,
       "below_score_threshold": 9014
     },
     "disqualification_reasons_desc": [
       "历史已发条目排除 (防止重复炒冷饭): 86 篇 (打标永久封存，0 Token 跳过)",
-      "缺少一手真实图文/视频凭证: 3201 篇 (按硬门禁扣40分一票否决)",
+      "缺少一手真实图文/视频凭证: 3200 篇 (按硬门禁扣40分一票否决)",
       "引用过时淘汰陈旧基准: 21 篇 (扣20分)",
       "观点平庸/缺乏硬核架构与落地账本 (<95分): 9014 篇"
     ],
