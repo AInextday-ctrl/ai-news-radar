@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 12:33:43 UTC",
+  "generated_at": "2026-12-01 12:50:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 12:33:43 UTC",
+      "updated_at": "2026-12-01 12:50:08 UTC",
       "headline_item": {
-        "id": "7c0caa4abb7c44fe",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "Valve因生成式AI内容激增取消Steam Next Fest",
-        "title_en": "February’s Steam Next Fest is canceled as Valve is swamped by AI slop",
-        "source": "Ars Technica",
-        "author": "Kyle Orland",
-        "cover_image": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
-        "image_url": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
-        "published_at": "2026-12-01T12:15:03+00:00",
-        "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
-        "event_summary_zh": "Valve宣布取消2027年2月Steam Next Fest，以应对AI生成内容导致的审核积压及平台负载问题",
-        "event_summary_en": "Valve has canceled the February 2027 Steam Next Fest due to an unprecedented backlog in its review process caused by a surge in new game submissions. Data indicates that nearly 50% of releases in October 2026 utilized AI-generated content, forcing the company to shift focus from marketing events to process improvement and expanding review capacity.",
+        "id": "3dd9cd9d54874079",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "英伟达推出Kyber Galaxy太空AI平台",
+        "title_en": "Nvidia unveils Kyber Galaxy to put 72 Rubin GPUs on solar-powered SpaceX satellites while lenders balk at orbital collateral",
+        "source": "THE DECODER",
+        "author": "Maximilian Schreiner",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_406c02e00f8d6256.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_406c02e00f8d6256.jpg",
+        "published_at": "2026-12-01T12:31:34+00:00",
+        "url": "https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/",
+        "event_summary_zh": "英伟达发布基于Vera Rubin架构的Kyber Galaxy太空计算平台，拟部署于SpaceX卫星中进行在轨AI推理",
+        "event_summary_en": "Nvidia unveiled the Kyber Galaxy system, integrating 72 Rubin GPUs and 36 Vera CPUs to enable real-time AI inference on SpaceX's 'Starmind' satellite constellations. The hardware features radiation-hardened enclosures and a specialized CUDA stack to facilitate orbital data center operations.",
         "core_facts_zh": [
-          "【核心事件】Valve Corporation（Steam平台运营商）：取消2027年2月活动，计划扩招审核人员并优化自主合规提交流程",
-          "【起因与机理】AI生成内容的规模化涌入导致审核积压，严重影响开发者 onboarding 效率",
-          "【关键数据与实测】2026年10月AI内容披露占比近50%，导致月度发布量激增至3765款。",
-          "【各方立场与态度】Valve计划通过增聘人员及自动化合规工具解决当前的开发商审核瓶颈。"
+          "【核心事件】英伟达（Nvidia）与SpaceX在GTC华盛顿特区会议：发布Kyber Galaxy太空AI计算平台，计划通过SpaceX火箭部署在轨数据中心",
+          "【起因与机理】利用轨道太阳能供应与扩展空间解决地面数据中心功耗与散热瓶颈",
+          "【核心事实细节】英伟达联合SpaceX开发轨道专用AI计算单元。",
+          "【各方立场与态度】面临轨道资产融资与金融机构合规性挑战。"
         ],
         "core_facts_en": [
-          "[Core Event] Valve Corporation (Steam platform): Cancellation of the February 2027 Next Fest; hiring more staff and optimizing submission protocols",
-          "[Root Cause & Mechanism] Massive influx of AI-generated games clogging the review pipeline",
-          "[Key Metrics] AI-disclosure titles reached 50% of new releases in Oct 2026, driving a volume surge.",
-          "[Key Position & Outlook] Valve shifting resources to hiring and self-service compliance tools."
+          "[Core Event] Nvidia and SpaceX (GTC Conference in Washington, D.C.): Launched Kyber Galaxy, an orbital AI computing platform for SpaceX satellites",
+          "[Root Cause & Mechanism] To bypass terrestrial energy and spatial constraints by leveraging unlimited orbital solar power",
+          "[Key Metrics] Musk says SpaceX signed a $40 billion debt deal in October to buy GPUs, with the transaction expected to close in the first half of 2027.",
+          "[Key Position & Outlook] Financial challenges regarding orbital asset collateralization."
         ],
-        "industry_impact_zh": "生成式AI工具已使游戏开发的门槛降至极致，Steam正面临从“精品驱动”向“流量海选”转型的治理危机。Valve的此次叫停反映了平台在自动化审核与垃圾内容过滤技术间的严重脱节，未来平台必须通过部署AI驱动的语义筛选模型来处理海量低质存量，否则将面临品牌资产被垃圾资产吞噬的风险。",
-        "industry_impact_en": "Generative AI has commoditized game production, forcing Steam to confront a transition from curated quality to algorithmic chaos. This operational failure underscores the urgent need for robust, AI-assisted content filtering to preserve platform integrity; otherwise, the proliferation of low-quality, AI-generated assets threatens to diminish the value of the Steam ecosystem."
+        "industry_impact_zh": "此举标志着高性能计算（HPC）边界从地面向太空轨道跨越，意图通过SpaceX的Starship运载能力建立低轨算力网络。核心商业挑战在于太空极端环境下高密度算力模块的运维成本与金融机构对其作为轨道资产抵押价值的极高风控顾虑。",
+        "industry_impact_en": "This initiative represents a pivotal shift of HPC from terrestrial to orbital environments, leveraging Starship's launch capacity to form a low-earth orbit compute mesh. The primary strategic hurdle lies in operational costs within extreme conditions and the significant reluctance of financial institutions to treat orbital hardware as viable collateral."
       },
       "headlines": [
+        {
+          "id": "3dd9cd9d54874079",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "英伟达推出Kyber Galaxy太空AI平台",
+          "title_en": "Nvidia unveils Kyber Galaxy to put 72 Rubin GPUs on solar-powered SpaceX satellites while lenders balk at orbital collateral",
+          "source": "THE DECODER",
+          "author": "Maximilian Schreiner",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_406c02e00f8d6256.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_406c02e00f8d6256.jpg",
+          "published_at": "2026-12-01T12:31:34+00:00",
+          "url": "https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/",
+          "event_summary_zh": "英伟达发布基于Vera Rubin架构的Kyber Galaxy太空计算平台，拟部署于SpaceX卫星中进行在轨AI推理",
+          "event_summary_en": "Nvidia unveiled the Kyber Galaxy system, integrating 72 Rubin GPUs and 36 Vera CPUs to enable real-time AI inference on SpaceX's 'Starmind' satellite constellations. The hardware features radiation-hardened enclosures and a specialized CUDA stack to facilitate orbital data center operations.",
+          "core_facts_zh": [
+            "【核心事件】英伟达（Nvidia）与SpaceX在GTC华盛顿特区会议：发布Kyber Galaxy太空AI计算平台，计划通过SpaceX火箭部署在轨数据中心",
+            "【起因与机理】利用轨道太阳能供应与扩展空间解决地面数据中心功耗与散热瓶颈",
+            "【核心事实细节】英伟达联合SpaceX开发轨道专用AI计算单元。",
+            "【各方立场与态度】面临轨道资产融资与金融机构合规性挑战。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia and SpaceX (GTC Conference in Washington, D.C.): Launched Kyber Galaxy, an orbital AI computing platform for SpaceX satellites",
+            "[Root Cause & Mechanism] To bypass terrestrial energy and spatial constraints by leveraging unlimited orbital solar power",
+            "[Key Metrics] Musk says SpaceX signed a $40 billion debt deal in October to buy GPUs, with the transaction expected to close in the first half of 2027.",
+            "[Key Position & Outlook] Financial challenges regarding orbital asset collateralization."
+          ],
+          "industry_impact_zh": "此举标志着高性能计算（HPC）边界从地面向太空轨道跨越，意图通过SpaceX的Starship运载能力建立低轨算力网络。核心商业挑战在于太空极端环境下高密度算力模块的运维成本与金融机构对其作为轨道资产抵押价值的极高风控顾虑。",
+          "industry_impact_en": "This initiative represents a pivotal shift of HPC from terrestrial to orbital environments, leveraging Starship's launch capacity to form a low-earth orbit compute mesh. The primary strategic hurdle lies in operational costs within extreme conditions and the significant reluctance of financial institutions to treat orbital hardware as viable collateral."
+        },
         {
           "id": "7c0caa4abb7c44fe",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "头部加密交易所的去中心化运营模式在应对全球反洗钱（AML）监管时存在严重的内部治理真空。此类事件表明，尽管支付了巨额罚金，但企业在面临合规红线与关键业绩岗位权衡时，仍缺乏底线思维，这将促使监管机构对其采取更具穿透性的行政惩戒措施。",
           "industry_impact_en": "The decentralized operation of leading crypto exchanges creates governance voids in global AML compliance. This case demonstrates that prioritize revenue-generating personnel over compliance integrity remains a systemic risk, likely triggering more intrusive and punitive regulatory oversight."
-        },
-        {
-          "id": "356d9b4abef50ef2",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "三星重工联手M3开发漂浮数据中心",
-          "title_en": "Samsung Heavy Aims for World’s First Large Floating Data Center",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_samsung-heavy-hopes-to-build-world-s-fir.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_samsung-heavy-hopes-to-build-world-s-fir.jpg",
-          "published_at": "2026-12-01T11:20:50+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/samsung-heavy-hopes-to-build-world-s-first-large-floating-data-center-in-texas",
-          "event_summary_zh": "三星重工与Mousterian Corporation达成合作，拟共同开发全球首个机构级漂浮数据中心项目",
-          "event_summary_en": "Samsung Heavy Industries and Mousterian Corporation (M3) have entered a strategic partnership to develop institutional-grade floating data centers (FDCs). By leveraging shipbuilding capabilities and proximity to existing power generation assets, the project aims to bypass land-based constraints and accelerate the delivery of hyperscale AI compute capacity.",
-          "core_facts_zh": [
-            "【核心事件】三星重工、Mousterian Corporation（M3）在全球数据基础设施市场：合作开发漂浮式数据中心，解决陆地数据中心电力与选址瓶颈",
-            "【起因与机理】利用海洋资产快速部署大规模AI计算设施",
-            "【关键数据与实测】Follow Us 1M followers 305K followers 238K followers 185K followers 73K followers 25.8K followers。",
-            "【行业影响与走向】商业影响：意图打造 gigawatt-scale 数据交付的新商业模式。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Samsung Heavy Industries, Mousterian Corporation (M3): Joint development of floating data centers to overcome land-based power/siting constraints",
-            "[Root Cause & Mechanism] To rapidly scale AI compute capacity via maritime engineering",
-            "[Key Metrics] Follow Us 1M followers 305K followers 238K followers 185K followers 73K followers 25.",
-            "[Industry Impact & Outlook] Business impact: Creating a new model for gigawatt-scale compute delivery."
-          ],
-          "industry_impact_zh": "此合作标志着算力基础设施向“海洋空间”外溢的战略转型，本质是利用造船业的模块化产能解决AI数据中心的电力供给瓶颈。在全球能源结构受限的情况下，漂浮数据中心有望作为一种高可扩展的“移动基础设施”，改变 hyperscale 计算中心的重资产部署路径。",
-          "industry_impact_en": "This partnership signals a strategic shift of compute infrastructure into maritime spaces, utilizing modular shipbuilding capacity to mitigate power grid bottlenecks. Floating data centers represent a scalable 'mobile infrastructure' solution that could fundamentally alter the heavy-asset deployment model of hyperscale compute sites."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 12:33:43 UTC",
+      "updated_at": "2026-12-01 12:50:08 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 12:33:43 UTC",
+      "updated_at": "2026-12-01 12:50:08 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -446,7 +446,7 @@
         {
           "name": "Claude-BugHunter",
           "icon": "💻",
-          "stars": "30.9k",
+          "stars": "31k",
           "growth_badge_zh": "本周暴增 +12,581 ★",
           "growth_badge_en": "+12,581 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
