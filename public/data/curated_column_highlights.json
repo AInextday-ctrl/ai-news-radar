@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 03:35:53 UTC",
+  "generated_at": "2026-12-01 03:50:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 03:35:53 UTC",
+      "updated_at": "2026-12-01 03:50:08 UTC",
       "headline_item": {
-        "id": "5b21eea12d3995f3",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "Core Scientific获11.25亿美元桥接贷款",
-        "title_en": "Core Scientific Gets $1.1 Billion Bridge Loan for Data Centers",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_core-scientific-gets-1-1-billion-bridge-.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_core-scientific-gets-1-1-billion-bridge-.jpg",
-        "published_at": "2026-12-01T03:05:03+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-11-30/core-scientific-gets-1-1-billion-bridge-loan-for-data-centers",
-        "event_summary_zh": "Core Scientific签署11.25亿美元桥接信贷协议，用于扩建高密度数据中心以支持AI算力需求",
-        "event_summary_en": "Core Scientific has secured a $1.125 billion delayed-draw bridge credit facility, with $925 million drawn as of November 23, 2026. The capital is earmarked for land acquisition, power deposits, and equipment procurement to expand high-density data centers, serving as a transitional financial instrument ahead of a planned project bond offering in early 2027.",
+        "id": "7a662d583d3bb436",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "Kepler获4.3亿美元融资，扩充轨道中继网络",
+        "title_en": "Satellite developer Kepler raises $430M in funding",
+        "source": "SiliconANGLE",
+        "author": "Maria Deutscher",
+        "cover_image": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
+        "image_url": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
+        "published_at": "2026-12-01T03:35:12+00:00",
+        "url": "https://siliconangle.com/2026/11/30/satellite-developer-kepler-raises-430m-in-funding/",
+        "event_summary_zh": "卫星开发商Kepler Communications完成4.3亿美元融资，将用于强化轨道数据中继网络与边缘AI计算能力",
+        "event_summary_en": "Kepler Communications, a Toronto-based satellite developer, has secured $430 million in a funding round led by Georgian, with participation from the Canada Infrastructure Bank and General Catalyst. The capital will fund the expansion of its orbital relay constellation, which utilizes optical communication and onboard GPU-accelerated AI to process and compress satellite imagery at the edge, effectively mitigating ground-to-satellite bandwidth bottlenecks.",
         "core_facts_zh": [
-          "【核心事件】Core Scientific公司及CEO Adam Sullivan在数据中心基础设施建设领域：完成11.25亿美元桥接贷款融资，用于高密度算力中心开发",
-          "【起因与机理】满足AI与高性能计算需求，弥补长期债券发行前的资金缺口",
-          "【关键数据与实测】核心融资：11.25亿美元桥接贷款（已提取9.25亿）。",
-          "【涉及范围与推进】后续节点：预计2027年初完成项目债券融资。"
+          "【核心事件】Kepler Communications（卫星开发商）、Georgian（领投方）、加拿大基础设施银行（CIB）在多伦多，全球商业航天市场：完成4.3亿美元融资，计划2028年部署具备AI算力与托管能力的下一代中继卫星",
+          "【起因与机理】突破传统卫星通信受限于地面天线覆盖范围导致的长时间数据传输瓶颈",
+          "【关键数据与实测】Kepler获4.3亿美元注资，总融资超6.5亿美元。",
+          "【各方立场与态度】计划2028年部署升级版星座，支持第三方传感器托管。"
         ],
         "core_facts_en": [
-          "[Core Event] Core Scientific, CEO Adam Sullivan (Data center infrastructure sector): Secured $1.125 billion bridge loan for high-density data center development",
-          "[Root Cause & Mechanism] To support AI/HPC capacity expansion pending long-term project bond issuance",
-          "[Key Metrics] Financing: $1.125 billion bridge loan ($925 million utilized).",
-          "[Key Position & Outlook] Timeline: Targeted project bond financing in early 2027."
+          "[Core Event] Kepler Communications, Georgian, Canada Infrastructure Bank: Raised $430M to scale its orbital relay network and deploy next-gen satellites by 2028",
+          "[Root Cause & Mechanism] Addressing data transmission latency and bandwidth constraints caused by limited ground station visibility",
+          "[Key Metrics] Kepler secured $430M, totaling over $650M in funding.",
+          "[Key Position & Outlook] 2028 launch to introduce modular payload hosting for third-party sensors."
         ],
-        "industry_impact_zh": "此轮融资标志着加密矿企加速向AI算力基础设施服务商转型，通过高杠杆介入能源密集型基建。以SOFR+350个基点的利率水平，反映出资本市场对AI算力基建长期资产价值的认可，但随着电力资源获取竞争加剧，此类高负债扩张模式对后续长期融资能力的依赖性极高。",
-        "industry_impact_en": "This financing signals the pivot of crypto-miners into AI infrastructure providers, leveraging capital for power-intensive assets. The SOFR+350bps rate reflects market confidence in AI-driven data center valuations, yet this high-leverage expansion model creates critical dependency on successfully securing long-term project bond financing to mitigate interest rate risks."
+        "industry_impact_zh": "Kepler将计算架构上移至轨道，实质上是在构建基于分布式边缘计算的太空网络枢纽。这种模式不仅缩短了从原始数据获取到决策生成的全链路时间，还通过星载AI处理降低了下行带宽成本，正成为商业卫星从“纯数据采集器”转型为“空间数据处理中心”的关键路径。",
+        "industry_impact_en": "Kepler's transition to orbital edge computing marks a shift from mere data acquisition to space-based data processing centers. By shifting computation to LEO, the company bypasses traditional downlink bottlenecks and optimizes data throughput, signaling a maturation of the commercial space industry toward intelligent, low-latency, and autonomous orbital networks."
       },
       "headlines": [
+        {
+          "id": "7a662d583d3bb436",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Kepler获4.3亿美元融资，扩充轨道中继网络",
+          "title_en": "Satellite developer Kepler raises $430M in funding",
+          "source": "SiliconANGLE",
+          "author": "Maria Deutscher",
+          "cover_image": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
+          "image_url": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
+          "published_at": "2026-12-01T03:35:12+00:00",
+          "url": "https://siliconangle.com/2026/11/30/satellite-developer-kepler-raises-430m-in-funding/",
+          "event_summary_zh": "卫星开发商Kepler Communications完成4.3亿美元融资，将用于强化轨道数据中继网络与边缘AI计算能力",
+          "event_summary_en": "Kepler Communications, a Toronto-based satellite developer, has secured $430 million in a funding round led by Georgian, with participation from the Canada Infrastructure Bank and General Catalyst. The capital will fund the expansion of its orbital relay constellation, which utilizes optical communication and onboard GPU-accelerated AI to process and compress satellite imagery at the edge, effectively mitigating ground-to-satellite bandwidth bottlenecks.",
+          "core_facts_zh": [
+            "【核心事件】Kepler Communications（卫星开发商）、Georgian（领投方）、加拿大基础设施银行（CIB）在多伦多，全球商业航天市场：完成4.3亿美元融资，计划2028年部署具备AI算力与托管能力的下一代中继卫星",
+            "【起因与机理】突破传统卫星通信受限于地面天线覆盖范围导致的长时间数据传输瓶颈",
+            "【关键数据与实测】Kepler获4.3亿美元注资，总融资超6.5亿美元。",
+            "【各方立场与态度】计划2028年部署升级版星座，支持第三方传感器托管。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Kepler Communications, Georgian, Canada Infrastructure Bank: Raised $430M to scale its orbital relay network and deploy next-gen satellites by 2028",
+            "[Root Cause & Mechanism] Addressing data transmission latency and bandwidth constraints caused by limited ground station visibility",
+            "[Key Metrics] Kepler secured $430M, totaling over $650M in funding.",
+            "[Key Position & Outlook] 2028 launch to introduce modular payload hosting for third-party sensors."
+          ],
+          "industry_impact_zh": "Kepler将计算架构上移至轨道，实质上是在构建基于分布式边缘计算的太空网络枢纽。这种模式不仅缩短了从原始数据获取到决策生成的全链路时间，还通过星载AI处理降低了下行带宽成本，正成为商业卫星从“纯数据采集器”转型为“空间数据处理中心”的关键路径。",
+          "industry_impact_en": "Kepler's transition to orbital edge computing marks a shift from mere data acquisition to space-based data processing centers. By shifting computation to LEO, the company bypasses traditional downlink bottlenecks and optimizes data throughput, signaling a maturation of the commercial space industry toward intelligent, low-latency, and autonomous orbital networks."
+        },
         {
           "id": "5b21eea12d3995f3",
           "tag_zh": "💼 商业落地",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此举标志着美联邦执法机构在网络安全领域的战略重心全面转向对抗AI算力带来的非对称作战优势。通过将防御体系下沉至中小企业及地方机构，FBI试图构建“预警前置”的防御韧性，这可能促使未来各行业在合规审查中引入针对AI安全威胁的量化评估标准。",
           "industry_impact_en": "This initiative marks a shift toward addressing the asymmetric warfare advantages granted by AI-driven cyber operations. By standardizing proactive defenses for private and public sector entities, the FBI is laying the groundwork for mandatory AI-security compliance in critical infrastructure supply chains."
-        },
-        {
-          "id": "a4a0eb85ed1096e0",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "苹果指控OpenAI非法窃取其核心商业机密",
-          "title_en": "Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
-          "published_at": "2026-12-01T01:15:01+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
-          "event_summary_zh": "苹果向美国加州北部联邦法院申请修订诉状，指控OpenAI通过挖角员工系统性窃取涉及产品策略与硬件设计的481项商业机密",
-          "event_summary_en": "Apple filed a motion to amend its lawsuit on November 30 in the US District Court for the Northern District of California, alleging that OpenAI systematically misappropriated 481 trade secrets, including product strategy, hardware design, and sales data. This dispute marks a transition from collaboration to fierce competition in the hardware space, with OpenAI countersuing, claiming Apple employs restrictive, unfair labor practices.",
-          "core_facts_zh": [
-            "【核心事件】苹果公司（Apple Inc.）、OpenAI公司在美国北加州联邦地区法院圣何塞分部：苹果指控OpenAI非法获取481项商业机密，要求修订诉状；OpenAI提出反诉",
-            "【起因与机理】双方从AI软件深度集成合作伙伴转变为硬件市场竞争对手，人才流动引发机密保护冲突",
-            "【商业与财务细节】苹果指控OpenAI通过挖角非法获取481项产品与硬件研发机密。",
-            "【各方立场与态度】双方目前处于核心诉讼纠纷期，OpenAI已同意在案件审理期间停止使用涉嫌窃取的机密信息。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Apple Inc., OpenAI: Apple seeks to amend lawsuit alleging theft of 481 trade secrets; OpenAI files countersuit.",
-            "[Root Cause & Mechanism] Shift from partners to competitors in the AI-native hardware sector triggering IP and talent disputes.",
-            "[Regulatory & Investigation Focus] Apple alleges systematic theft of 481 trade secrets via talent poaching.",
-            "[Key Position & Outlook] Parties currently in litigation; OpenAI agrees to stay usage of disputed information."
-          ],
-          "industry_impact_zh": "此案标志着大模型厂商从软件层竞争全面转向边缘侧硬件竞争的必然摩擦，商业机密的界限在“人才自由流动”与“研发成果保护”间趋于模糊。该博弈的核心在于OpenAI通过挖角试图快速构建从端侧硬件到软件定义的完整闭环，迫使苹果动用法律武器遏制竞争对手的先发研发优势。",
-          "industry_impact_en": "This litigation signals inevitable friction as LLM providers pivot from pure software to edge-device hardware. The dispute highlights the blurred lines between labor mobility and proprietary R&D protection, as OpenAI attempts to build an end-to-end hardware-software stack, forcing Apple to use legal leverage to stall competitive hardware development."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 03:35:53 UTC",
+      "updated_at": "2026-12-01 03:50:09 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 03:35:53 UTC",
+      "updated_at": "2026-12-01 03:50:09 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
