@@ -1,34 +1,54 @@
 {
-  "updated_at": "2026-11-30T23:04:09.405957+00:00",
+  "updated_at": "2026-12-01T03:18:13.523853+00:00",
   "topics": [
     {
-      "topic_id": "topic_anthropic_encryption_vulnerability",
+      "topic_id": "topic_anthropic_cryptography_breakthrough",
       "heat_score": 9.8,
       "badge_zh": "🔥 24h 领跑爆点",
       "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "加密防线与数学博弈",
-      "category_tag_en": "Encryption Defense & Math Game",
-      "title_zh": "Anthropic利用Claude发现致命量子加密漏洞引发安全恐慌",
-      "title_en": "Anthropic's Claude Discovers Critical Vulnerability in Post-Quantum Encryption",
-      "summary_zh": "Anthropic研发出新型量子算法，被曝能破解NIST颁布的ML-KEM后量子加密标准，该成果完全由Claude提示驱动，引发全球数据安全架构可能重构的极度担忧。",
-      "summary_en": "Anthropic has developed a quantum algorithm capable of breaking NIST's ML-KEM post-quantum encryption standard. Reportedly driven entirely by Claude's prompts, the discovery has sparked widespread alarm regarding the viability of global data security architectures.",
+      "category_tag_zh": "后量子加密危机",
+      "category_tag_en": "Post-Quantum Security Crisis",
+      "title_zh": "Anthropic量子算法引争议：威胁NIST加密标准安全性",
+      "title_en": "Anthropic's New Quantum Algorithm Threatens NIST Security Standards",
+      "summary_zh": "Anthropic研发出可求解模格问题的量子算法，引发全球对NIST后量子加密标准（如ML-KEM）有效性的恐慌。尽管加密审查小组认为当前尚需极高计算量，但该研究已引发关于AI重构加密底层假设的激烈争辩。",
+      "summary_en": "Anthropic developed a quantum algorithm capable of solving module-lattice problems, sparking global alarm over the validity of NIST's post-quantum encryption standards like ML-KEM. While experts suggest existing standards remain resilient due to computation barriers, the breakthrough forces an urgent re-evaluation of current cryptographic assumptions.",
       "perspective_pro": {
-        "role_zh": "🟢 技术先锋派",
-        "role_en": "🟢 Technological Pioneers",
-        "speaker_zh": "Anthropic 研究团队",
+        "role_zh": "🟢 演进派研究者",
+        "role_en": "🟢 Pro-Innovation Researchers",
+        "speaker_zh": "Anthropic安全研究团队",
         "speaker_en": "Anthropic Research Team",
-        "point_zh": "通过自动化密码分析提前发现脆弱性是主动防御的核心，只有依靠超智能模型才能在量子威胁来临前完成防御重构。",
-        "point_en": "Proactive vulnerability identification is essential for defense. Only by leveraging super-intelligent models can we reconfigure our defenses before quantum threats become reality."
+        "point_zh": "通过AI主动发掘加密漏洞，是防范未来量子计算机攻击、提前构建更坚固防御体系的必要前瞻性防御手段。",
+        "point_en": "Proactively identifying cryptographic flaws using AI is a vital foresight for hardening defensive systems against future quantum threats before they manifest."
       },
       "perspective_con": {
         "role_zh": "🔴 工业理性派",
-        "role_en": "🔴 Industrial Realists",
-        "speaker_zh": "密码学研究员 Nadim Kobeissi 等",
-        "speaker_en": "Cryptographers such as Nadim Kobeissi",
-        "point_zh": "这种突破可能只是针对特定格型密码学的局部缺陷，盲目夸大其对主流加密标准的毁灭性影响，只会加剧不必要的市场恐慌。",
-        "point_en": "The breakthrough likely targets specific lattice-based cryptography flaws. Overstating its impact on mainstream standards only fuels unnecessary market panic."
+        "role_en": "🔴 Industrial Rationalists",
+        "speaker_zh": "加密事件审查小组 (CIRG)",
+        "speaker_en": "Cryptography Incident Review Group",
+        "point_zh": "该算法在真实世界密钥规模下的运行效率远逊于暴力破解，过度渲染安全风险易引发不必要的社会恐慌与架构混乱。",
+        "point_en": "The algorithm is significantly slower than brute force at real-world scales; sensationalizing this risk creates unnecessary panic and systemic instability."
       },
       "linked_news": [
+        {
+          "id": "c89ea8182e55689c",
+          "title_zh": "Anthropic量子算法研究暂未影响NIST抗量子加密标准",
+          "title_en": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives (Cryptography Incident Review Group)",
+          "source": "Cryptography Incident Review Group",
+          "url": "https://cirg.org/statements/1/",
+          "image_url": null,
+          "hot_score": 4,
+          "published_at": "2026-12-01T00:15:03+00:00"
+        },
+        {
+          "id": "313aaa0bfcde8a7f",
+          "title_zh": "Anthropic量子抗性加密算法研究进展",
+          "title_en": "Anthropic's breakthrough involves an algorithm that solves certain module-lattice problems faster in theory, but slower than brute force at real-world key sizes (Peter Hall/Scientific American)",
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/",
+          "image_url": "https://static.scientificamerican.com/dam/asset/1c14b443-daf4-4530-836c-575145a3a168/ladder-climbs-over-maze-new-cryptography-attack.jpg?m=1796079990.934&w=1200",
+          "hot_score": 5,
+          "published_at": "2026-11-30T23:40:00+00:00"
+        },
         {
           "id": "a524a22f33c39622",
           "title_zh": "Anthropic发现新型量子算法，或破解NIST后量子加密标准",
@@ -38,97 +58,154 @@
           "image_url": "https://i.guim.co.uk/img/media/3486cb82d2c381d9c49126061ec15341b15336de/21_0_3606_2885/master/3606.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3ea3e8daeabc960488189d4ddd0913a0",
           "hot_score": 5,
           "published_at": "2026-11-30T21:15:00+00:00"
-        },
-        {
-          "id": "ab8a494ff5e2c747",
-          "title_zh": "Anthropic 使用 Claude 来发现加密中的潜在缺陷，以抵御未来的量子计算机",
-          "title_en": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
-          "source": "THE DECODER",
-          "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_9312a7ff81d67efa.jpg",
-          "hot_score": 3,
-          "published_at": "2026-11-30T19:10:31+00:00"
-        },
-        {
-          "id": "1d829a4c42189e0c",
-          "title_zh": "Anthropic破解加密研究深度研判",
-          "title_en": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
-          "source": "Wired AI",
-          "url": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
-          "image_url": "https://ainewsradar.xyz/images/wired_1da13163c202f760.jpg",
-          "hot_score": 3,
-          "published_at": "2026-11-30T18:02:03+00:00"
         }
       ],
       "linked_tweets": [
         {
-          "id": "038fc2a8d2bd67f8",
-          "author": "@KobeissiLetter",
-          "author_handle": "@KobeissiLetter",
-          "author_avatar": "https://unavatar.io/x/KobeissiLetter",
-          "content_zh": "Anthropic 即将宣布，它已经发现了一种“破解”高级加密的方法，该加密旨在抵御量子计算机的攻击。\n\n这一突破威胁到银行、政府、云提供商和消息平台广泛使用的加密标准。\n\n出于安全考虑，Anthropic 已将其下一个 AI 模型的训练推迟了至少 6 周。",
-          "content_en": "BREAKING: Anthropic is set to announce that it has discovered a way to \"break\" advanced encryption designed to withstand attacks from quantum computers, per The Guardian.\n\nThe breakthrough threatens encryption standards widely used by banks, governments, cloud providers, and messaging platforms.\n\nAnthropic has delayed training its next AI model by at least 6 weeks over safety and security concerns.",
-          "url": "https://x.com/KobeissiLetter/status/2127480633559543849",
+          "id": "bd9ce6a7d19d2e74",
+          "author": "Anthropic 官方",
+          "author_handle": "@AnthropicAI",
+          "author_avatar": "https://unavatar.io/anthropic",
+          "content_zh": "今天，我们发布了一系列关于晶格密码学的理论论文，这是一种通过极其复杂的加密来保护数据的方法，所使用的数学问题被认为即使是量子计算机也无法解决。这是我们正在进行的评估模型和使加密安全更难以攻击的工作的一部分。\n\n结果对当今的安全系统没有实际的、现实的影响。一篇论文的主要成果是一种算法，理论上可以比以前已知的方法渐近更快地解决量子计算机上两个“后量子”标准（ML-KEM 和 ML-DSA）背后的一些数学问题。但它仅适用于非常大的密钥大小（比实际使用的大得多；密钥大小是保护或验证信息时使用的数据字符串的长度）。\n\n对于现实世界的密钥大小，该方法仍然比现有的方法慢得多。我们测试了它是否可以扩展以对广泛部署的安全方案构成实际威胁——但它不能。我们仍然相信 ML-KEM 和 ML-DSA 是可用的两种最强大的公钥算法。然而，这些结果确实降低了我们对两种方案所依赖的结构化网格的长期信心。我们认为结果是一个有限的信号，表明未来可能会发现结构化网格的弱点。但值得注意的是，我们今天发布的其他三篇论文增强了我们对非结构化晶格的整体信心。\n\n我们以草案形式与一组外部密码学家和美国政府分享了使用未发布的克劳德模型发现的这些结果。该组织的声明可通过以下链接查看。我们现在正在发布最具影响力的完整论文和证明，以便其他人可以测试这项工作，找到其局限性，并用它来指导更严格的标准。我们建议继续向后量子密码学过渡，使用混合设置和敏捷系统，如果在任何给定方法中发现缺陷，可以快速切换。\n\n该声明可以在这里找到：https://cirg.org/statements/1/\n\n所有四篇论文都可以在这里找到：https://github.com/anthropics/formal-math/tree/main/lattices",
+          "content_en": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\n\nThe results do not have practical, real-world consequences for today’s security systems. The main result from one paper is an algorithm that, in theory, solves some of the math problems behind two “post-quantum” standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods. But it does so only for very large key sizes (much larger than are used in reality; key size is the length of the data string used when protecting or verifying information).\n\nFor real-world key sizes, the method is still dramatically slower than the methods that already exist. We tested whether it could be extended to pose a practical threat to widely-deployed security schemes—it could not. We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available. These results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future. Notably, though, the other three papers we’re releasing today raise our overall confidence in unstructured lattices.\n\nWe shared these results, which were found using unreleased Claude models, in draft form with a group of outside cryptographers and the US government. The group’s statement is available at the link below. We are now publishing the most impactful full papers and proofs so that others can test the work, find its limits, and use it to guide stronger standards. We recommend continuing the transition to post-quantum cryptography, using hybrid setups and agile systems that can be switched quickly if flaws are found in any given method.\n\nThe statement can be found here: https://cirg.org/statements/1/\n\nAll four papers are available here: https://github.com/anthropics/formal-math/tree/main/lattices",
+          "url": "https://x.com/anthropicai/status/2127538548119339339",
           "platform": "x"
         }
       ],
       "linked_tool": {
-        "id": "wf_claude_desktop_mcp_core4",
-        "name": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
-        "title_zh": "Claude Desktop / Cline 核心四件套 MCP 服务配置清单",
-        "title_en": "Claude Desktop & Cline Core 4 MCP Server Production Config",
-        "desc_zh": "一次性为本地 Claude 桌面端打通：本地文件操作、Brave 实时联网搜索、SQLite 数据库即时直连与 GitHub 代码协作四大杀手级 MCP 扩展能力。",
-        "desc_en": "Equips local Claude Desktop with 4 essential superpowers via MCP: Filesystem read/write, Brave web search, SQLite query, and GitHub API integration.",
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Claude Desktop / Cline / Roo Code",
-        "config_filename": "claude_desktop_config.json"
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
       },
       "linked_counts": {
         "news": 3,
         "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_anthropic_encryption_vulnerability",
+      "id": "topic_anthropic_cryptography_breakthrough",
       "stance_matrix": {
-        "pro_point_zh": "通过自动化密码分析提前发现脆弱性是主动防御的核心，只有依靠超智能模型才能在量子威胁来临前完成防御重构。",
-        "pro_author": "Anthropic 研究团队",
-        "con_point_zh": "这种突破可能只是针对特定格型密码学的局部缺陷，盲目夸大其对主流加密标准的毁灭性影响，只会加剧不必要的市场恐慌。",
-        "con_author": "密码学研究员 Nadim Kobeissi 等",
+        "pro_point_zh": "通过AI主动发掘加密漏洞，是防范未来量子计算机攻击、提前构建更坚固防御体系的必要前瞻性防御手段。",
+        "pro_author": "Anthropic安全研究团队",
+        "con_point_zh": "该算法在真实世界密钥规模下的运行效率远逊于暴力破解，过度渲染安全风险易引发不必要的社会恐慌与架构混乱。",
+        "con_author": "加密事件审查小组 (CIRG)",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "Proactive vulnerability identification is essential for defense. Only by leveraging super-intelligent models can we reconfigure our defenses before quantum threats become reality.",
-        "con_point_en": "The breakthrough likely targets specific lattice-based cryptography flaws. Overstating its impact on mainstream standards only fuels unnecessary market panic.",
+        "pro_point_en": "Proactively identifying cryptographic flaws using AI is a vital foresight for hardening defensive systems against future quantum threats before they manifest.",
+        "con_point_en": "The algorithm is significantly slower than brute force at real-world scales; sensationalizing this risk creates unnecessary panic and systemic instability.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     },
     {
-      "topic_id": "topic_spacexsi_cursor_rebranding",
+      "topic_id": "topic_openai_apple_ip_war",
       "heat_score": 9.5,
       "badge_zh": "⚡ 商业与算力风暴",
       "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "研发工具链整合风暴",
-      "category_tag_en": "Dev-Tool Chain Integration Storm",
-      "title_zh": "SpaceXSI强行退役Cursor品牌整合进Grok Build引发用户抵制",
-      "title_en": "SpaceXSI Retires Cursor Brand into Grok Build Amid User Backlash",
-      "summary_zh": "SpaceXSI在收购Cursor三个月后，正式宣布将Cursor品牌退役并入Grok Build平台。此举强行整合了原Cursor代码库，引发开发者社区对产品独立性与闭源风险的强烈不满。",
-      "summary_en": "Three months after its $60 billion acquisition, SpaceXSI has officially retired the Cursor brand, folding it into the Grok Build platform. This forced integration of the widely-used codebase has sparked developer outcry regarding tool autonomy and closed-source risks.",
+      "category_tag_zh": "商业机密窃取战",
+      "category_tag_en": "Intellectual Property Warfare",
+      "title_zh": "苹果反击OpenAI：指控481项核心商业机密被窃",
+      "title_en": "Apple Countersues OpenAI Alleging Theft of 481 Trade Secrets",
+      "summary_zh": "苹果向联邦法院提交修订诉状，指控OpenAI通过针对性挖角系统性窃取涉及硬件与产品策略的481项核心机密。OpenAI随后发起反诉，指责苹果阻碍行业竞争并干扰技术人才流动，双方矛盾全面升级。",
+      "summary_en": "Apple filed a revised lawsuit alleging OpenAI systematically stole 481 trade secrets related to hardware and strategy through targeted poaching. OpenAI countersued, accusing Apple of engaging in anti-competitive behavior and obstructing the fair movement of technical talent, signaling an escalating legal conflict.",
       "perspective_pro": {
-        "role_zh": "🟢 平台生态派",
-        "role_en": "🟢 Platform Ecosystem Advocates",
-        "speaker_zh": "SpaceXSI 产品整合团队",
-        "speaker_en": "SpaceXSI Integration Team",
-        "point_zh": "统一的Grok Build品牌能最大化调用多模态Agents资源，实现从编码到终端部署的闭环体验，是工业化AI协作的必经之路。",
-        "point_en": "A unified Grok Build brand maximizes multi-modal agent resource utilization, creating an end-to-end experience from coding to deployment."
+        "role_zh": "🟢 市场效率派",
+        "role_en": "🟢 Market Efficiency Advocates",
+        "speaker_zh": "OpenAI法务与人才团队",
+        "speaker_en": "OpenAI Legal & Talent Teams",
+        "point_zh": "强调技术流动是AI产业发展的基石，苹果试图通过商业机密诉讼构建“围墙花园”，本质是在打压创新人才自由选择。",
+        "point_en": "Technical mobility is the cornerstone of AI development; Apple's use of IP litigation to build a 'walled garden' is a thinly veiled attempt to suppress open innovation."
       },
       "perspective_con": {
-        "role_zh": "🔴 极客自由派",
-        "role_en": "🔴 Developer Freedom Advocates",
-        "speaker_zh": "开源社区与 Cursor 忠实用户",
-        "speaker_en": "Open Source Community & Cursor Users",
-        "point_zh": "强行抹杀成功的独立工具品牌，将其降级为大型AI帝国的一颗棋子，不仅破坏了现有的开发者工作流，更扼杀了产品灵活性。",
-        "point_en": "Forcibly erasing a successful, independent tool brand to make it a cog in an AI empire disrupts workflows and kills product agility."
+        "role_zh": "🔴 知识产权保护派",
+        "role_en": "🔴 IP Protection Advocates",
+        "speaker_zh": "苹果公司法务部",
+        "speaker_en": "Apple Legal Department",
+        "point_zh": "企业核心硬件战略与研发结晶非公共资源，必须通过法律手段遏制系统性窃取行为，维护行业基本的游戏规则。",
+        "point_en": "Core hardware strategies and R&D breakthroughs are not public resources; legal intervention is strictly necessary to curb systematic theft and protect foundational industry ethics."
+      },
+      "linked_news": [
+        {
+          "id": "a4a0eb85ed1096e0",
+          "title_zh": "苹果指控OpenAI非法窃取其核心商业机密",
+          "title_en": "Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg",
+          "source": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_apple-alleges-481-secrets-stolen-by-open.jpg",
+          "hot_score": 5,
+          "published_at": "2026-12-01T01:15:01+00:00"
+        },
+        {
+          "id": "8b6d0c936fbfff32",
+          "title_zh": "OpenAI 反诉苹果涉嫌窃取商业机密",
+          "title_en": "OpenAI countersues Apple for allegedly stealing trade secrets",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+          "image_url": "https://ainewsradar.xyz/images/verge_0927d120ba82b717.jpg",
+          "hot_score": 3,
+          "published_at": "2026-11-30T19:14:07+00:00"
+        }
+      ],
+      "linked_tweets": [],
+      "linked_tool": {
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
+      },
+      "linked_counts": {
+        "news": 2,
+        "tweets": 0,
+        "has_tool": true
+      },
+      "id": "topic_openai_apple_ip_war",
+      "stance_matrix": {
+        "pro_point_zh": "强调技术流动是AI产业发展的基石，苹果试图通过商业机密诉讼构建“围墙花园”，本质是在打压创新人才自由选择。",
+        "pro_author": "OpenAI法务与人才团队",
+        "con_point_zh": "企业核心硬件战略与研发结晶非公共资源，必须通过法律手段遏制系统性窃取行为，维护行业基本的游戏规则。",
+        "con_author": "苹果公司法务部",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "Technical mobility is the cornerstone of AI development; Apple's use of IP litigation to build a 'walled garden' is a thinly veiled attempt to suppress open innovation.",
+        "con_point_en": "Core hardware strategies and R&D breakthroughs are not public resources; legal intervention is strictly necessary to curb systematic theft and protect foundational industry ethics.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_spacexsi_grok_build_merger",
+      "heat_score": 9.2,
+      "badge_zh": "💡 开源与落地潮",
+      "badge_en": "💡 Open Source Wave",
+      "category_tag_zh": "开发生态整合",
+      "category_tag_en": "Developer Ecosystem Consolidation",
+      "title_zh": "SpaceXSI吞并Cursor：600亿美元品牌归入Grok",
+      "title_en": "SpaceXSI Absorbs Cursor into Grok Build, Retiring $60B Brand",
+      "summary_zh": "SpaceXSI完成对Cursor的整合，正式将其并入Grok Build产品矩阵。此次变动引发市场震动，在于其强行退役了8月份以600亿美元收购的Cursor品牌，旨在将AI Agent代码流完全锁定在Grok生态。",
+      "summary_en": "SpaceXSI has completed the integration of Cursor into its Grok Build product matrix. The move caused market shock as it effectively retired the Cursor brand, acquired for $60 billion in August, aiming to force all AI agent-based coding workflows into the proprietary Grok ecosystem.",
+      "perspective_pro": {
+        "role_zh": "🟢 平台垂直派",
+        "role_en": "🟢 Vertical Platform Advocates",
+        "speaker_zh": "SpaceXSI产品战略官",
+        "speaker_en": "SpaceXSI Product Strategist",
+        "point_zh": "通过统一底层终端与Agent harness，能最大化开发闭环的效率，消除品牌碎片化带来的工程冗余成本。",
+        "point_en": "Consolidating terminals and agent harnesses under one brand maximizes the efficiency of the development lifecycle and eliminates the overhead costs of brand fragmentation."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 用户生态维护派",
+        "role_en": "🔴 Ecosystem Custodians",
+        "speaker_zh": "开发者社群领袖",
+        "speaker_en": "Developer Community Leaders",
+        "point_zh": "Cursor原有的独立生态与极简开发体验是其核心价值，强制并入Grok意味着开发者将被锁定在单一算力供应路径下。",
+        "point_en": "Cursor's primary value was its independent and seamless experience; forcing it into Grok traps developers into a single, restrictive compute path."
       },
       "linked_news": [
         {
@@ -154,23 +231,13 @@
       ],
       "linked_tweets": [
         {
-          "id": "4a3d2d0bfdced30c",
-          "author": "@GergelyOrosz",
-          "author_handle": "@GergelyOrosz",
-          "author_avatar": "https://unavatar.io/x/GergelyOrosz",
-          "content_zh": "完成了：SpaceX 已正式抛弃 Cursor 品牌这始终是一个时间问题 - 仍然不知道他们为什么这样做，因为 Grok 的开发品牌比 Cursor 负面得多",
-          "content_en": "It’s done: SpaceX has officially thrown away the Cursor brand It was always a matter of time - still don’t know why they did it, given Grok a much more negative dev brand than Cursor",
-          "url": "https://x.com/GergelyOrosz/status/2127483428991914294",
-          "platform": "x"
-        },
-        {
-          "id": "610f3ffeaed3e493",
-          "author": "@mattyp",
-          "author_handle": "@mattyp",
-          "author_avatar": "https://unavatar.io/x/mattyp",
-          "content_zh": "今天，Cursor 变成了 Grok @Build\n\n早在加入 SpaceXSI 之前我就是 Cursor 用户，所以我知道这个名字对于那些从早期就加入 SpaceXSI 的人来说意味着什么。\n\n首先，非常感谢您的支持。\n\n接下来，我们的名字正在改变，但我们的精神却没有改变。\n\n我们正在将 Cursor 原则与 SpaceXSI 使命结合起来，为您带来最好的代理编码工具 - 这是您可以选择模型的任何实验室的唯一工具。 Grok Build 并不意味着只有 Grok！\n\n让我们来看看新内容：\n\n1. 代理窗口重写\n\n我们从头开始重写了 Grok Build 内的代理窗口。它启动速度更快，占用内存更少，响应速度提高了 3 倍，并且可以让您即时切换聊天。\n\n另外，我们将继续添加新功能 - 即将推出，远程 SSH 会话在您关闭笔记本电脑后仍将继续运行（！）\n\n2. 网页重写\n\n我们在网络上重写了 Grok Build，以匹配重建的代理窗口。它更快、更可靠。它实际上改变了我使用该产品的方式，这一点不容低估！\n\n3.途易改进\n\nGrok Build TUI 是最漂亮、最高性能的编码界面之一 - 如今它获得了 Cursor 工具和第三方模型支持。\n\n我们还添加了远程控制、代码模式和工作流程、动态内存、代理间消息传递、代理仪表板、/goal 和 /btw - 以及 /import-claude、/resume-claude 和 /resume-codex，以从其他 CLI 引入设置和会话。\n\n4. 移动端改进\n\niOS 上正在推出更快的聊天和项目加载。 Grok Build Android 是一款新应用程序，即将进行内测！\n\n5.其他改进\n\n- 多人项目和任务让您可以在 Grok Build 内与您的团队共享项目，并共享任务、文档、上下文和内存。\n\n- 通过应用程序，您可以要求云代理构建和部署具有可共享 URL 的托管 Web 应用程序。\n\n- Agent SDK 允许您在支持 Grok Build 的同一个工具上构建、测试和部署您自己的自定义代理。\n\n- 计算机可以在本地和云端使用。\n\n很多事情都发生了变化，但我们这样做的原因却没有改变：我们希望为您打造最好的工具。\n\n感谢您成为 Cursor 和 SpaceXSI 社区的一员。我们都来得太早了——从这里才到。\n\n如果您有任何反馈，我会随时为您提供帮助，并且会在回复中提供。",
-          "content_en": "Today, Cursor becomes Grok @Build\n\nI was a Cursor user long before I joined SpaceXSI, so I know what the name means to those of you who've been here since the early days.\n\nFirst, thank you so much for your support.\n\nNext, our name is changing, but our ethos is not.\n\nWe're aligning Cursor principles with the SpaceXSI mission to bring you the best possible agentic coding tool - the only tool of any lab where you have your choice of model. Grok Build does not mean Grok only!\n\nLet's walk through what's new:\n\n1. Agents Window rewrite\n\nWe rewrote the Agents Window inside Grok Build from scratch. It boots faster, uses less memory, feels 3x more responsive, and gives you instant chat switching.\n\nPlus, we're continuing to add new features - coming soon, remote SSH sessions keep running after you close your laptop (!!!)\n\n2. Web rewrite\n\nWe rewrote Grok Build on the web to match the rebuilt Agents Window. It's substantially faster and more reliable. It's actually changed how I use the product and not to be understated!\n\n3. TUI improvements\n\nThe Grok Build TUI is one of the most beautiful, performant coding interfaces - today it gains the Cursor harness and third-party model support.\n\nWe've also added remote control, code mode and workflows, dynamic memory, agent-to-agent messaging, an Agent Dashboard, /goal, and /btw - plus /import-claude, /resume-claude, and /resume-codex to bring over settings and sessions from other CLIs.\n\n4. Mobile improvements\n\nFaster chat and Project loading is rolling out on iOS. Grok Build Android is a new app coming to closed beta soon!\n\n5. Other improvements\n\n- Multiplayer Projects and Tasks let you share a project with your team right inside Grok Build, with shared tasks, docs, context, and memory.\n\n- Apps let you ask a cloud agent to build and deploy a hosted web app with a shareable URL.\n\n- The Agent SDK lets you build, test, and deploy your own custom agents on the same harness that powers Grok Build.\n\n- Computer use is available both locally and in the cloud.\n\nLots has changed, but what hasn't is why we do this: we want to build the best tools we can for you.\n\nThank you for being part of the Cursor and SpaceXSI communities. We're all so early - it's only up from here.\n\nIf you have any feedback, I'm here to help and I'll be in the replies.",
-          "url": "https://x.com/mattyp/status/2127471211676611049",
+          "id": "07c1d5f2b9f0afeb",
+          "author": "Claude Developers",
+          "author_handle": "@ClaudeDevs",
+          "author_avatar": "https://unavatar.io/anthropic",
+          "content_zh": "我们刚刚将 Claude Code Projects 公共测试版扩展到团队和企业。\n\n首先，所有者需要为您的组织启用它。您可以在组织设置 > 项目中找到它并打开项目协调员，或访问 https://claude.ai/admin-settings/projects",
+          "content_en": "We've just expanded the Claude Code Projects public beta to Team and Enterprise.\n\nTo get started, an Owner needs to turn it on for your organization. You can find it in Organization settings > Projects and turn on Project coordinator, or go to https://claude.ai/admin-settings/projects",
+          "url": "https://x.com/ClaudeDevs/status/2127508383783903626",
           "platform": "x"
         }
       ],
@@ -190,109 +257,19 @@
       },
       "linked_counts": {
         "news": 2,
-        "tweets": 2,
-        "has_tool": true
-      },
-      "id": "topic_spacexsi_cursor_rebranding",
-      "stance_matrix": {
-        "pro_point_zh": "统一的Grok Build品牌能最大化调用多模态Agents资源，实现从编码到终端部署的闭环体验，是工业化AI协作的必经之路。",
-        "pro_author": "SpaceXSI 产品整合团队",
-        "con_point_zh": "强行抹杀成功的独立工具品牌，将其降级为大型AI帝国的一颗棋子，不仅破坏了现有的开发者工作流，更扼杀了产品灵活性。",
-        "con_author": "开源社区与 Cursor 忠实用户",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "A unified Grok Build brand maximizes multi-modal agent resource utilization, creating an end-to-end experience from coding to deployment.",
-        "con_point_en": "Forcibly erasing a successful, independent tool brand to make it a cog in an AI empire disrupts workflows and kills product agility.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
-      }
-    },
-    {
-      "topic_id": "topic_crux_ai_tpu_financing",
-      "heat_score": 9.2,
-      "badge_zh": "⚡ 商业与算力风暴",
-      "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "算力金融与杠杆泡沫",
-      "category_tag_en": "Compute Finance & Leverage Bubble",
-      "title_zh": "黑石支持Crux AI激进扩容至290亿美元贷款豪赌TPU集群",
-      "title_en": "Blackstone-Backed Crux AI Leverages $29B Debt for Aggressive TPU Scaling",
-      "summary_zh": "Crux AI拟将债务规模提升至290亿美元，通过极高杠杆集中采购谷歌TPU算力集群。在英伟达GPU租金下滑20%的市场背景下，其激进的算力扩张路径引发了严重的商业泡沫担忧。",
-      "summary_en": "Crux AI aims to raise its loan facility to $29 billion, utilizing massive leverage to aggressively procure Google TPU clusters. Amid a 20% decline in Nvidia GPU rental rates, this high-stakes infrastructure bet raises severe concerns regarding potential commercial bubbles.",
-      "perspective_pro": {
-        "role_zh": "🟢 基础设施激进派",
-        "role_en": "🟢 Infrastructure Aggressors",
-        "speaker_zh": "Crux AI 融资方与战略投资者",
-        "speaker_en": "Crux AI Backers & Strategic Investors",
-        "point_zh": "通过TPU集群实现差异化算力供应是抗衡英伟达垄断的唯一路径，大规模债务是确保在AI基础设施竞赛中保持领先的必要成本。",
-        "point_en": "Scaling via TPU clusters is the only way to challenge Nvidia's monopoly; massive debt is a necessary cost to secure a lead in the infrastructure race."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 市场理性派",
-        "role_en": "🔴 Market Rationalists",
-        "speaker_zh": "金融分析师与算力市场观察家",
-        "speaker_en": "Financial Analysts & Compute Market Watchers",
-        "point_zh": "在GPU租金大幅跳水的市场环境下，这种通过债务杠杆驱动的资产密集型扩张极其危险，任何需求放缓都可能引发债务违约潮。",
-        "point_en": "In a market where GPU rental rates are plunging, this debt-leveraged asset expansion is highly dangerous; any demand slowdown could trigger a default crisis."
-      },
-      "linked_news": [
-        {
-          "id": "de853b679ea56ed5",
-          "title_zh": "黑石支持的Crux AI拟扩容贷款至290亿美元",
-          "title_en": "Blackstone-Backed Crux AI Aims to Boost Chip Loan to $29 Billion",
-          "source": "Bloomberg",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-30/blackstone-backed-crux-ai-aims-to-boost-chip-loan-to-29-billion",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_blackstone-backed-crux-ai-aims-to-boost-.jpg",
-          "hot_score": 4,
-          "published_at": "2026-11-30T20:55:08+00:00"
-        },
-        {
-          "id": "c87a5a36dbac262b",
-          "title_zh": "英伟达GPU租赁市场供需失衡，租金下滑20%",
-          "title_en": "Sources: GPU server sellers offer faster delivery and discounts, and some multiyear Nvidia GPU rental rates fell 20%+, amid US curbs on Chinese remote access (The Information)",
-          "source": "The Information",
-          "url": "https://www.theinformation.com/articles/nvidias-next-test-servers-pile-up-rental-rates-slide",
-          "image_url": "https://tii.imgix.net/production/articles/18302/dcd35939-f66b-4228-9f18-0d4c52b067b0.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "hot_score": 4,
-          "published_at": "2026-11-30T20:40:00+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "697b08a06912055a",
-          "author": "@tobi",
-          "author_handle": "@tobi",
-          "author_avatar": "https://unavatar.io/x/tobi",
-          "content_zh": "使用这个和 neon 为我的 DGX Station 制作了一个纯 Rust 推理服务器。 Deepseek 4.1-flash 现在为 425 TPS，比 Nvidia 优化的 vllm 设置提高了 90 TPS。",
-          "content_en": "Used this and neon to make a pure rust inference server for my DGX Station. Deepseek 4.1-flash at 425 TPS now, 90 TPS up from Nvidia optimized vllm setup.",
-          "url": "https://x.com/tobi/status/2127474727698448777",
-          "platform": "x"
-        }
-      ],
-      "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
-      },
-      "linked_counts": {
-        "news": 2,
         "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_crux_ai_tpu_financing",
+      "id": "topic_spacexsi_grok_build_merger",
       "stance_matrix": {
-        "pro_point_zh": "通过TPU集群实现差异化算力供应是抗衡英伟达垄断的唯一路径，大规模债务是确保在AI基础设施竞赛中保持领先的必要成本。",
-        "pro_author": "Crux AI 融资方与战略投资者",
-        "con_point_zh": "在GPU租金大幅跳水的市场环境下，这种通过债务杠杆驱动的资产密集型扩张极其危险，任何需求放缓都可能引发债务违约潮。",
-        "con_author": "金融分析师与算力市场观察家",
-        "action_advice_zh": "团队应评估多模型自适应路由与本地小模型蒸馏，分散供应链与成本风险，避免单一云厂商深度绑定。",
-        "pro_point_en": "Scaling via TPU clusters is the only way to challenge Nvidia's monopoly; massive debt is a necessary cost to secure a lead in the infrastructure race.",
-        "con_point_en": "In a market where GPU rental rates are plunging, this debt-leveraged asset expansion is highly dangerous; any demand slowdown could trigger a default crisis.",
-        "action_advice_en": "Adopt multi-model adaptive routing and local distillation to diversify supply chain risks and curb cloud vendor lock-in."
+        "pro_point_zh": "通过统一底层终端与Agent harness，能最大化开发闭环的效率，消除品牌碎片化带来的工程冗余成本。",
+        "pro_author": "SpaceXSI产品战略官",
+        "con_point_zh": "Cursor原有的独立生态与极简开发体验是其核心价值，强制并入Grok意味着开发者将被锁定在单一算力供应路径下。",
+        "con_author": "开发者社群领袖",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "Consolidating terminals and agent harnesses under one brand maximizes the efficiency of the development lifecycle and eliminates the overhead costs of brand fragmentation.",
+        "con_point_en": "Cursor's primary value was its independent and seamless experience; forcing it into Grok traps developers into a single, restrictive compute path.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     }
   ]
