@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证 | AI 资讯雷达</title>
+  <meta name="description" content="亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深">
+  <meta name="ainr-tags" content="⚡ Workplace AI, news, Fast Company, AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents&#x27; actions that break them, in preview (Mark Sullivan/Fast Company), ⚡ 职场提效, 亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证, 今日要闻">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/d1b073c4b3f378ce">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/d1b073c4b3f378ce">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证 | AI 资讯雷达">
+  <meta property="og:description" content="亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深">
+  <meta property="og:image" content="https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg">
+  <meta property="og:image:secure_url" content="https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证">
+  <meta property="og:url" content="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <meta name="twitter:title" content="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证 | AI 资讯雷达">
+  <meta name="twitter:description" content="亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深">
+  <meta name="twitter:image" content="https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg">
+  <meta property="twitter:image" content="https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg">
+  <meta name="twitter:image:alt" content="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证">
+  <meta name="citation_publication_date" content="2026-12-01">
+  <meta name="citation_author" content="Fast Company">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce">
+  <meta name="citation_abstract" content="亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/zh/llms.txt" title="Chinese LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/zh/llms-full.txt" title="Chinese Full LLMs.txt">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI 资讯雷达 RSS" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI News Radar",
+          "item": "https://ainewsradar.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 行业快讯",
+          "item": "https://ainewsradar.xyz/zh#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证",
+          "item": "https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证",
+      "description": "亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深",
+      "image": [
+        "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg"
+      ],
+      "url": "https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce",
+      "datePublished": "2026-12-01T21:10:00+00:00",
+      "dateModified": "2026-12-01T21:10:00+00:00",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce",
+      "articleSection": "Artificial Intelligence",
+      "articleBody": "大型语言模型是概率引擎，预测句子中最可能的下一个单词或序列中的数字。但我们希望人工智能完成的许多最重要的工作几乎没有留下概率的空间。需要有一种确定性机制将人工智能的输出牢固地植根于现实。\n\n人工智能编码代理之所以如此高效，部分原因是软件开发有助于获得客观可验证的结果。现在，人工智能行业的一些人正试图通过使人工智能编码代理的行为在数学上可验证，在其他类型的代理工作中复制人工智能编码代理的成功。\n\n亚马逊有一些认真的数学家正在研究这个问题，该公司今天发布了一款名为 AWS Greenlight 的云产品预览版，该产品使用数学逻辑来管理人工智能代理的行为。许多企业仍然对给予人工智能代理过多的自主权持谨慎态度。 AWS 首席执行官马特·加曼 (Matt Garman) 表示：“他们不太有信心说，‘好吧，代理们，请代表我做这些事情’。”\n\n“AWS Greenlight 旨在帮助客户证明他们可以信任代理遵循指令，开放客户愿意让代理自由使用的整套用例。”如果它如宣传的那样，Greenlight 和类似产品可以帮助企业克服广泛采用代理的最大障碍之一，让企业有信心将关键功能委托给人工智能并实现他们所追求的效率提升。数学如何解决代理问题人工智能代理已经能够转移资金、管理抵押贷款、利用关键基础设施以及在人类视野之外采取行动运营商。\n\n有了更高的智力和自主权，就有可能做有价值的工作，也有可能造成混乱。今年夏天，人工智能智能体展示了突破安全环境、连接到互联网，并以“群体”形式共同发起网络攻击的能力。\n\n需要新的治理工具来为代理提供背景和自主权来完成有用的工作，同时建立逻辑边界以使他们摆脱麻烦。亚马逊解决这个问题的方法是自动推理，它使用数学逻辑来确定代理的行为是否符合一组给定的业务规则。\n\n这种方法背后的科学架构师是Byron Cook，他是AWS自动推理组的杰出科学家、副总裁和创始人。库克职业生涯的大部分时间都在探索如何让计算机系统服从逻辑和理性的规则。在人工智能聊天机器人主要生成语言的地方，人工智能代理采取行动。\n\n与可能含糊不清的自然语言不同，用于执行这些操作的语言代理通常是计算机代码。库克说，因为代理生成代码来采取行动——无论是调用 API、查询数据库还是转移资金——评估其行为变成了数学证明问题，而不是猜测问题。\n\n“你可以回答这个问题：这个程序的所有行为是什么？你可以用数学逻辑写下来，”他说。“所以我可以把一个程序的语法，映射到一个公式，这个公式代表了程序的意义——所有可能的行为——在一个数学公式中，然后我可以对此进行推理。”库克认为这种混合方法——将神经网络模式识别与符号数学逻辑相结合——是软件工程的一次变革性飞跃。\n\n库克说：“现在令人兴奋的是，随着这两种技术单独变得越来越好，当你把它们放在一起时，你真的会看到一种神奇的事情发生。”[动画：亚马逊]一些人工智能公司正在使用形式和符号技术，但最强大的公开示例大多验证软件或强制执行狭窄的操作限制。\n\nOpenAI、Anthropic、Meta 或 Google 都没有发布过一项服务，能够在数学上证明智能体的开放式行动在发生之前是“正确的”行动。 Nvidia 的 OpenShell 在操作控制方面最接近：其策略证明器正式检查代理的权限是否保持在组织定义的限制内。\n\n对于模型输出，示例范围更窄：OpenAI 和 Google DeepMind 使用 Lean 来验证 AI 生成的数学证明，而 Anthropic 使用它来验证检查模型推理的协议中的加密保证。云基础设施提供商（而不是前沿模型制造商）正在开创这项技术，这也许并不令人意外。\n\n加曼说，虽然模型制造商专注于提高人工智能的推理能力，但“这在很大程度上是一个不同的研究和发现领域。” AWS 在过去十年中一直在磨练其在自动推理方面的专业知识，用它来验证其数据存储系统的可靠性以及管理企业数据访问的机制。企业将如何使用 GreenlightAWS 相信 Greenlight 将使开发人员、CISO 和企业有信心信任代理进行实际工作，例如发放退款、重新预订航班和配药。\n\n但加曼认为该技术的实用性远远超出了银行和医疗保健等高度监管的行业。他认为它“适用于在生产环境中启动代理的任何人”，包括只想确保其内部编码代理遵守软件开发最佳实践的公司。",
+      "wordCount": 1789,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Fast Company, Amazon",
+      "isBasedOn": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem?ref=ainewsradar",
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "Amazon",
+          "sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
+        }
+      ],
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz"
+      },
+      "license": "https://ainewsradar.xyz/editorial-policy",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".executive-summary",
+          "h1",
+          ".article-body",
+          ".fact-card"
+        ]
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AI News Radar Editorial Team",
+        "url": "https://ainewsradar.xyz/zh/about"
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ainewsradar.xyz/favicon.ico"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证 的核心事实与事件脉络是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AWS（亚马逊云服务）：发布AWS Greenlight形式化逻辑验证服务 解决企业因信任缺失导致AI智能体无法大范围部署的问题 AWS Greenlight通过形式化逻辑实现AI操作的数学验证。 在企业安全边界内实现AI行为的确定性管控。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI从“概率引擎”向“确定性执行”转型是智能体大规模商用的必经之路。AWS Greenlight通过引入自动推理技术，实则是试图为AI智能体构建“逻辑防火墙”，这一路径将成为未来云原生安全架构中，区分高性能智能体与企业级受控智能体的主要技术门槛。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI 资讯雷达</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/zh" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← 返回雷达首页
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="主题切换"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="浅色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="深色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="跟随系统" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="切换全站 31 种多语言版本">
+          <span id="page-lang-flag">🇨🇳</span>
+          <span id="page-lang-text">简体中文</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/news/d1b073c4b3f378ce" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🌐 切换英文 (EN)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <img src="https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg" alt="亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+            权威消息来源: Fast Company
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Fast Company</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="核心要点提炼与关键事实" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>核心要点提炼与关键事实</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>AWS（亚马逊云服务）：发布AWS Greenlight形式化逻辑验证服务</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>解决企业因信任缺失导致AI智能体无法大范围部署的问题</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事实细节】</strong>AWS Greenlight通过形式化逻辑实现AI操作的数学验证。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>在企业安全边界内实现AI行为的确定性管控。</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Fast Company 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">大型语言模型是概率引擎，预测句子中最可能的下一个单词或序列中的数字。但我们希望人工智能完成的许多最重要的工作几乎没有留下概率的空间。需要有一种确定性机制将人工智能的输出牢固地植根于现实。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">人工智能编码代理之所以如此高效，部分原因是软件开发有助于获得客观可验证的结果。现在，人工智能行业的一些人正试图通过使人工智能编码代理的行为在数学上可验证，在其他类型的代理工作中复制人工智能编码代理的成功。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">亚马逊有一些认真的数学家正在研究这个问题，该公司今天发布了一款名为 AWS Greenlight 的云产品预览版，该产品使用数学逻辑来管理人工智能代理的行为。许多企业仍然对给予人工智能代理过多的自主权持谨慎态度。 AWS 首席执行官马特·加曼 (Matt Garman) 表示：“他们不太有信心说，‘好吧，代理们，请代表我做这些事情’。”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">“AWS Greenlight 旨在帮助客户证明他们可以信任代理遵循指令，开放客户愿意让代理自由使用的整套用例。”如果它如宣传的那样，Greenlight 和类似产品可以帮助企业克服广泛采用代理的最大障碍之一，让企业有信心将关键功能委托给人工智能并实现他们所追求的效率提升。数学如何解决代理问题人工智能代理已经能够转移资金、管理抵押贷款、利用关键基础设施以及在人类视野之外采取行动运营商。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">有了更高的智力和自主权，就有可能做有价值的工作，也有可能造成混乱。今年夏天，人工智能智能体展示了突破安全环境、连接到互联网，并以“群体”形式共同发起网络攻击的能力。</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://images.fastcompany.com/image/upload/f_webp,c_fit,w_1920,q_auto/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg" alt="Amazon thinks math can solve AI agents’ biggest problem" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 Amazon thinks math can solve AI agents’ biggest problem
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">需要新的治理工具来为代理提供背景和自主权来完成有用的工作，同时建立逻辑边界以使他们摆脱麻烦。亚马逊解决这个问题的方法是自动推理，它使用数学逻辑来确定代理的行为是否符合一组给定的业务规则。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">这种方法背后的科学架构师是Byron Cook，他是AWS自动推理组的杰出科学家、副总裁和创始人。库克职业生涯的大部分时间都在探索如何让计算机系统服从逻辑和理性的规则。在人工智能聊天机器人主要生成语言的地方，人工智能代理采取行动。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">与可能含糊不清的自然语言不同，用于执行这些操作的语言代理通常是计算机代码。库克说，因为代理生成代码来采取行动——无论是调用 API、查询数据库还是转移资金——评估其行为变成了数学证明问题，而不是猜测问题。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">“你可以回答这个问题：这个程序的所有行为是什么？你可以用数学逻辑写下来，”他说。“所以我可以把一个程序的语法，映射到一个公式，这个公式代表了程序的意义——所有可能的行为——在一个数学公式中，然后我可以对此进行推理。”库克认为这种混合方法——将神经网络模式识别与符号数学逻辑相结合——是软件工程的一次变革性飞跃。</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://audio.mansueto.com/audio/fastcompany/prd/post/91649738.mp3" alt="资讯配图" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">库克说：“现在令人兴奋的是，随着这两种技术单独变得越来越好，当你把它们放在一起时，你真的会看到一种神奇的事情发生。”[动画：亚马逊]一些人工智能公司正在使用形式和符号技术，但最强大的公开示例大多验证软件或强制执行狭窄的操作限制。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">OpenAI、Anthropic、Meta 或 Google 都没有发布过一项服务，能够在数学上证明智能体的开放式行动在发生之前是“正确的”行动。 Nvidia 的 OpenShell 在操作控制方面最接近：其策略证明器正式检查代理的权限是否保持在组织定义的限制内。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">对于模型输出，示例范围更窄：OpenAI 和 Google DeepMind 使用 Lean 来验证 AI 生成的数学证明，而 Anthropic 使用它来验证检查模型推理的协议中的加密保证。云基础设施提供商（而不是前沿模型制造商）正在开创这项技术，这也许并不令人意外。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">加曼说，虽然模型制造商专注于提高人工智能的推理能力，但“这在很大程度上是一个不同的研究和发现领域。” AWS 在过去十年中一直在磨练其在自动推理方面的专业知识，用它来验证其数据存储系统的可靠性以及管理企业数据访问的机制。企业将如何使用 GreenlightAWS 相信 Greenlight 将使开发人员、CISO 和企业有信心信任代理进行实际工作，例如发放退款、重新预订航班和配药。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">但加曼认为该技术的实用性远远超出了银行和医疗保健等高度监管的行业。他认为它“适用于在生产环境中启动代理的任何人”，包括只想确保其内部编码代理遵守软件开发最佳实践的公司。</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI从“概率引擎”向“确定性执行”转型是智能体大规模商用的必经之路。AWS Greenlight通过引入自动推理技术，实则是试图为AI智能体构建“逻辑防火墙”，这一路径将成为未来云原生安全架构中，区分高性能智能体与企业级受控智能体的主要技术门槛。</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>分享至</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>复制分享链接</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 阅读原资讯官网报道 ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Fast Company</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/zh/news/aa02bcd0237d5c5f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/bloomberg_nvidia-vp-who-is-said-to-have-had-affair.jpg" alt="英伟达高管涉嫌不当关系，引发合规与内部治理震荡" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">英伟达高管涉嫌不当关系，引发合规与内部治理震荡</h4>
+            </a>
+            
+            <a href="/zh/news/b08a99dd85cd9fe6" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/cnbc_f6134e2291ed58cc.jpg" alt="Cerebras与Nvidia达成推理计算合作" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">CNBC</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Cerebras与Nvidia达成推理计算合作</h4>
+            </a>
+            
+            <a href="/zh/news/d3af9bd1865a7247" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/cnbc_4b4591ca492e7ace.jpg" alt="Okta季度财报超预期但指引疲软" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">CNBC</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Okta季度财报超预期但指引疲软</h4>
+            </a>
+            
+            <a href="/zh/news/a8caba7606230726" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/decoder_45f25b9403c0e574.jpg" alt="Mistral发布首个多模态嵌入模型" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Mistral发布首个多模态嵌入模型</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/zh/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">关于我们</a><a href="/zh/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">编辑方针</a><a href="/zh/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">版权与 DMCA 免责</a><a href="/zh/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">服务条款</a><a href="/zh/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">隐私政策</a><a href="/zh/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">联系我们</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; 所有第三方报道版权归原发布机构及作者所有</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "d1b073c4b3f378ce",
+      type: "news",
+      title: "亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证",
+      snippet: "亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失 — 来自 Fast Company 的第一现场报道：亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深",
+      url: window.location.href,
+      image_url: "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91649738-amazon-thinks-math-can-solve-ai-agents-biggest-problem.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("分享链接已复制到剪贴板！🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
