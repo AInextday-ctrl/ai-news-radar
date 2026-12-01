@@ -1,12 +1,31 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-01 10:08:25Z
+生成时间: 2026-12-01 10:22:18Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### 英伟达推太空专用AI计算系统，明年搭乘SpaceX升空
+- 落地页链接: https://ainewsradar.xyz/zh/news/3d8c8f7010022e9f
+- 原始信源: CNBC (https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html)
+- 核心摘要: 英伟达推出包含72颗Rubin GPU与32颗Vera CPU的Kyber Galaxy太空计算系统，专为轨道环境优化，将于明年由SpaceX发射
+- 核验事实清单:
+  * 【核心事件】英伟达（Nvidia）超大规模计算副总裁 Ian Buck；SpaceX在近地轨道/数据中心产业：发布Kyber Galaxy太空计算系统，包含72颗Rubin GPU与32颗Vera CPU
+  * 【起因与机理】利用轨道环境的能源优势缓解地球端算力供应压力
+  * 【核心事实细节】核心举措：发布专为轨道环境设计的Kyber Galaxy计算集群。
+  * 【行业影响与走向】后续影响：SpaceX不仅作为发射商，亦通过算力租赁深化双方技术捆绑。
+
+### 英伟达将在华盛顿博览会上推销美国生产的太空计算机
+- 落地页链接: https://ainewsradar.xyz/zh/news/78a0ea196a1eaaac
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo)
+- 核心摘要: 英伟达公司(Nvidia Corp.)将推出一系列人工智能先进技术，包括专为外太空设计的数据中心计算机，以期在丑闻数周后将焦点重新转移到技术上
+- 核验事实清单:
+  * 【核心事件】英伟达 (NVIDIA / 黄仁勋)：英伟达将在华盛顿博览会上推销美国生产的太空计算机
+  * 【核心事实细节】英伟达将在华盛顿博览会上推销美国生产的太空计算机。
+  * 【行业研判】英伟达公司(Nvidia Corp.)将推出一系列人工智能先进技术，包括专为外太空设计的数据中心计算机，以期在丑闻数周后将焦点重新转移到技术上。
 
 ### 德国AI能源软件商Reonic获4000万欧元融资
 - 落地页链接: https://ainewsradar.xyz/zh/news/8aefd96c15746f77
@@ -288,26 +307,6 @@
   * 【关键数据与实测】多年度GPU租金出现20%以上降幅，交付提速。
   * 【各方立场与态度】AI基础设施投资进入理性回归窗口期。
 
-### 美国大学理事会遭AI辅助网络攻击
-- 落地页链接: https://ainewsradar.xyz/zh/news/64d591502d207ea1
-- 原始信源: The Verge AI (https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach)
-- 核心摘要: 美国大学理事会系统遭遇安全漏洞，黑客利用AI工具发动定向攻击，导致学生账户与财务援助信息面临风险
-- 核验事实清单:
-  * 【核心事件】美国大学理事会（College Board）在SAT与AP测试用户数据库及财务援助系统：泄露用户基本信息，紧急关停财务援助账户访问权限
-  * 【起因与机理】黑客利用开源AI平台ARTEX实施自动化快速入侵
-  * 【核心事实细节】AI自动化攻击显著提升黑客入侵效率。
-  * 【行业影响与走向】FBI与安全机构警示ARTEX等工具导致的攻击周期缩短风险。
-
-### SpaceXSI整合Cursor推出Grok Build开发平台
-- 落地页链接: https://ainewsradar.xyz/zh/news/bbf924bc35c5e481
-- 原始信源: Grok (https://grok.com/news/cursor-is-now-grok-build)
-- 核心摘要: SpaceXSI完成对Cursor收购后，正式将产品线整合为Grok Build，并发布重构后的Agents Window及终端工具
-- 核验事实清单:
-  * 【核心事件】SpaceXSI（SpaceX旗下部门）在企业内部开发生态与产品线整合：发布Grok Build，重构代理窗口并集成多模型开发能力
-  * 【起因与机理】通过整合产品与机器学习团队，加速AI驱动的软件工程规模化落地
-  * 【核心事实细节】品牌整合：SpaceXSI与Cursor合并为Grok Build。
-  * 【各方立场与态度】互操作性：支持MCP协议及Claude Code配置一键迁移。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -316,8 +315,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
 - 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +10,723 Stars，总计 30,783 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +10,723 Stars (总星标 30,783)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +10,723 Stars，总计 30,804 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +10,723 Stars (总星标 30,804)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -325,8 +324,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5765d0dd8c4b61bf
 - 官方/开源地址: https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar
 - 一句话亮点: 用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪
-- 核心概览: ffmpeg-skill 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +2,904 Stars，总计 13,204 Stars）。用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪切、字幕、引用，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,904 Stars (总星标 13,204)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
+- 核心概览: ffmpeg-skill 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +2,904 Stars，总计 13,208 Stars）。用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪切、字幕、引用，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,904 Stars (总星标 13,208)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/kajisho5/ffmpeg-skill.git`
 
@@ -334,8 +333,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/204fecd7e0bc86d7
 - 官方/开源地址: https://github.com/meta/astryx?ref=ainewsradar
 - 一句话亮点: 完全可定制且可供代理使用的开源设计系统
-- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,655 Stars，总计 34,205 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,655 Stars (总星标 34,205)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,655 Stars，总计 34,206 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,655 Stars (总星标 34,206)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/meta/astryx.git`
 
@@ -343,8 +342,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
 - 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - 一句话亮点: AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,887 Stars，总计 78,543 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,887 Stars (总星标 78,543)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,887 Stars，总计 78,547 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,887 Stars (总星标 78,547)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -352,8 +351,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/3924c8f295303f30
 - 官方/开源地址: https://github.com/alibaba/open-code-review?ref=ainewsradar
 - 一句话亮点: 安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释
-- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,889 Stars，总计 57,607 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,889 Stars (总星标 57,607)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
+- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,889 Stars，总计 57,608 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,889 Stars (总星标 57,608)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🧠 知识库与学术研究 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/alibaba/open-code-review.git`
 
@@ -361,8 +360,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/46d8a8c5c5bcc404
 - 官方/开源地址: https://github.com/GoogleChrome/modern-web-guidance-src?ref=ainewsradar
 - 一句话亮点: 让您的编码代理了解最新的网络最佳实践
-- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,547 Stars，总计 12,138 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,547 Stars (总星标 12,138)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,547 Stars，总计 12,140 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,547 Stars (总星标 12,140)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/GoogleChrome/modern-web-guidance-src.git`
 
@@ -370,37 +369,55 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6eabee8f4881846c
 - 官方/开源地址: https://github.com/backnotprop/plannotator?ref=ainewsradar
 - 一句话亮点: 保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席
-- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,258 Stars，总计 15,966 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,258 Stars (总星标 15,966)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,258 Stars，总计 15,968 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,258 Stars (总星标 15,968)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/backnotprop/plannotator.git`
-
-### opengame
-- 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
-- 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
-- 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
-- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +3,987 Stars，总计 4,334 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,987 Stars (总星标 4,334)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
 
 ### hermes-agent
 - 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
 - 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
 - 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,352 Stars，总计 267,391 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,352 Stars (总星标 267,391)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,354 Stars，总计 267,396 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,354 Stars (总星标 267,396)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/hermes-agent.git`
+
+### opengame
+- 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
+- 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
+- 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
+- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +3,996 Stars，总计 4,343 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,996 Stars (总星标 4,343)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
+
+### clipy
+- 落地页链接: https://ainewsradar.xyz/zh/tools/08b9f0fb62eeba41
+- 官方/开源地址: https://clipy.online?ref=ainewsradar
+- 一句话亮点: AI 原生屏幕录像机。录制您的屏幕并讲话；你与之分享的人和你的人工智能代理都会得到它。
+- 核心概览: clipy 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,409 Stars，总计 1,763 Stars）。AI 原生屏幕录像机。录制您的屏幕并讲话；你与之分享的人和你的人工智能代理都会得到它。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,409 Stars (总星标 1,763)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/clipy.git`
 
 ### Vibe-Trading
 - 落地页链接: https://ainewsradar.xyz/zh/tools/7a3170ba6d51d19e
 - 官方/开源地址: https://vibetrading.wiki/?ref=ainewsradar
 - 一句话亮点: “Vibe-Trading：您的个人交易代理”
-- 核心概览: Vibe-Trading 是一款专注于 💼 金融看盘·求职与生活 的开源 AI 工具（本周新增 +1,846 Stars，总计 39,416 Stars）。“Vibe-Trading：您的个人交易代理”，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,846 Stars (总星标 39,416)', '🎯 针对 💼 金融看盘·求职与生活 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: Vibe-Trading 是一款专注于 💼 金融看盘·求职与生活 的开源 AI 工具（本周新增 +1,847 Stars，总计 39,417 Stars）。“Vibe-Trading：您的个人交易代理”，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,847 Stars (总星标 39,417)', '🎯 针对 💼 金融看盘·求职与生活 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💼 金融看盘·求职与生活 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Vibe-Trading.git`
+
+### agy-fast
+- 落地页链接: https://ainewsradar.xyz/zh/tools/a82633ecd0b222b0
+- 官方/开源地址: https://github.com/INK-Q/agy-fast?ref=ainewsradar
+- 一句话亮点: 适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和
+- 核心概览: agy-fast 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,734 Stars，总计 3,027 Stars）。适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和上传流量 (-40%)，而不受影响，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,734 Stars (总星标 3,027)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/INK-Q/agy-fast.git`
 
 ### yogurt
 - 落地页链接: https://ainewsradar.xyz/zh/tools/a3cea48fa89b965a
@@ -437,15 +454,6 @@
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,276 Stars (总星标 38,360)', '🎯 针对 💬 AI 桌面助手与客户端 场景深度调优与工程封装', '⚡ 支持 💻 跨平台桌面端，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💬 AI 桌面助手与客户端 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/QwenPaw.git`
-
-### agy-fast
-- 落地页链接: https://ainewsradar.xyz/zh/tools/a82633ecd0b222b0
-- 官方/开源地址: https://github.com/INK-Q/agy-fast?ref=ainewsradar
-- 一句话亮点: 适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和
-- 核心概览: agy-fast 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,725 Stars，总计 2,975 Stars）。适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和上传流量 (-40%)，而不受影响，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,725 Stars (总星标 2,975)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/INK-Q/agy-fast.git`
 
 ### ppt-master
 - 落地页链接: https://ainewsradar.xyz/zh/tools/bb9ac6458e9aef22
@@ -527,15 +535,6 @@
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +236 Stars (总星标 41,261)', '🎯 针对 🔌 模型 API 与本地部署 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🔌 模型 API 与本地部署 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/PostHog/posthog.git`
-
-### PyRIT
-- 落地页链接: https://ainewsradar.xyz/zh/tools/97b6a2f9f5d7d2ab
-- 官方/开源地址: https://github.com/microsoft/PyRIT?ref=ainewsradar
-- 一句话亮点: Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。
-- 核心概览: PyRIT 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +170 Stars，总计 5,215 Stars）。Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +170 Stars (总星标 5,215)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/microsoft/PyRIT.git`
 
 ---
 
