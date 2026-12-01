@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 12:05:43 UTC",
+  "generated_at": "2026-12-01 12:19:18 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 12:05:43 UTC",
+      "updated_at": "2026-12-01 12:19:18 UTC",
       "headline_item": {
-        "id": "31e944ab0b3b3d42",
+        "id": "7c0caa4abb7c44fe",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "币安拉美高管涉嫌洗钱及非法交易",
-        "title_en": "Binance Executive Moved Money Tied to Drug Traffickers, Internal Records Show",
-        "source": "New York Times",
-        "author": "Michael Forsythe and David Yaffe-Bellany",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_478089dc2beed180.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_478089dc2beed180.jpg",
-        "published_at": "2026-12-01T11:35:48+00:00",
-        "url": "https://www.nytimes.com/2026/12/01/us/binance-drug-traffickers-iran-north-korea.html?unlocked_article_code=1.UlE.GGOp.SdhYEEEqQcm7&smid=url-share",
-        "event_summary_zh": "币安拉美地区高管José David Roa Santana涉嫌与毒贩进行大额非法资金往来，虽被发现但公司解雇程序滞后",
-        "event_summary_en": "Binance internal investigator Tim Molcsan-Spidel discovered that LATAM executive José David Roa Santana engaged in frequent transactions with entities linked to drug trafficking and money laundering. Despite Binance's awareness and disclosure to U.S. authorities, the executive remained employed until August due to his perceived operational importance, highlighting significant lapses in compliance-driven internal governance.",
+        "title_zh": "Valve因生成式AI内容激增取消Steam Next Fest",
+        "title_en": "February’s Steam Next Fest is canceled as Valve is swamped by AI slop",
+        "source": "Ars Technica",
+        "author": "Kyle Orland",
+        "cover_image": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
+        "image_url": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
+        "published_at": "2026-12-01T12:15:03+00:00",
+        "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+        "event_summary_zh": "Valve宣布取消2027年2月Steam Next Fest，以应对AI生成内容导致的审核积压及平台负载问题",
+        "event_summary_en": "Valve has canceled the February 2027 Steam Next Fest due to an unprecedented backlog in its review process caused by a surge in new game submissions. Data indicates that nearly 50% of releases in October 2026 utilized AI-generated content, forcing the company to shift focus from marketing events to process improvement and expanding review capacity.",
         "core_facts_zh": [
-          "【核心事件】José David Roa Santana（币安拉美高管）、Tim Molcsan-Spidel（币安内部调查员）在币安内部合规审计与拉美业务部门：高管违规参与毒贩资金往来，公司解雇流程被延宕",
-          "【起因与机理】对关键区域业务负责人合规边界把控失效",
-          "【调查与监管诉求】核心涉案与合规细节：拉美高管涉及跨国犯罪组织资金流转。",
-          "【行业影响与走向】后续监管风险：公司首席法务官承认人员合规处理机制存在严重缺陷。"
+          "【核心事件】Valve Corporation（Steam平台运营商）：取消2027年2月活动，计划扩招审核人员并优化自主合规提交流程",
+          "【起因与机理】AI生成内容的规模化涌入导致审核积压，严重影响开发者 onboarding 效率",
+          "【关键数据与实测】2026年10月AI内容披露占比近50%，导致月度发布量激增至3765款。",
+          "【各方立场与态度】Valve计划通过增聘人员及自动化合规工具解决当前的开发商审核瓶颈。"
         ],
         "core_facts_en": [
-          "[Core Event] José David Roa Santana (Binance LATAM Exec), Tim Molcsan-Spidel (Investigator): Executive implicated in illicit transactions with traffickers; delayed termination",
-          "[Root Cause & Mechanism] Failure to prioritize compliance over operational continuity",
-          "[Key Metrics] Soon it reached $1 billion in profits, according to Mr.",
-          "[Key Position & Outlook] Outlook: CLO admits to significant gaps in compliance escalation protocols."
+          "[Core Event] Valve Corporation (Steam platform): Cancellation of the February 2027 Next Fest; hiring more staff and optimizing submission protocols",
+          "[Root Cause & Mechanism] Massive influx of AI-generated games clogging the review pipeline",
+          "[Key Metrics] AI-disclosure titles reached 50% of new releases in Oct 2026, driving a volume surge.",
+          "[Key Position & Outlook] Valve shifting resources to hiring and self-service compliance tools."
         ],
-        "industry_impact_zh": "头部加密交易所的去中心化运营模式在应对全球反洗钱（AML）监管时存在严重的内部治理真空。此类事件表明，尽管支付了巨额罚金，但企业在面临合规红线与关键业绩岗位权衡时，仍缺乏底线思维，这将促使监管机构对其采取更具穿透性的行政惩戒措施。",
-        "industry_impact_en": "The decentralized operation of leading crypto exchanges creates governance voids in global AML compliance. This case demonstrates that prioritize revenue-generating personnel over compliance integrity remains a systemic risk, likely triggering more intrusive and punitive regulatory oversight."
+        "industry_impact_zh": "生成式AI工具已使游戏开发的门槛降至极致，Steam正面临从“精品驱动”向“流量海选”转型的治理危机。Valve的此次叫停反映了平台在自动化审核与垃圾内容过滤技术间的严重脱节，未来平台必须通过部署AI驱动的语义筛选模型来处理海量低质存量，否则将面临品牌资产被垃圾资产吞噬的风险。",
+        "industry_impact_en": "Generative AI has commoditized game production, forcing Steam to confront a transition from curated quality to algorithmic chaos. This operational failure underscores the urgent need for robust, AI-assisted content filtering to preserve platform integrity; otherwise, the proliferation of low-quality, AI-generated assets threatens to diminish the value of the Steam ecosystem."
       },
       "headlines": [
+        {
+          "id": "7c0caa4abb7c44fe",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Valve因生成式AI内容激增取消Steam Next Fest",
+          "title_en": "February’s Steam Next Fest is canceled as Valve is swamped by AI slop",
+          "source": "Ars Technica",
+          "author": "Kyle Orland",
+          "cover_image": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ars_ef6aa5a7e79ffdca.jpg",
+          "published_at": "2026-12-01T12:15:03+00:00",
+          "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+          "event_summary_zh": "Valve宣布取消2027年2月Steam Next Fest，以应对AI生成内容导致的审核积压及平台负载问题",
+          "event_summary_en": "Valve has canceled the February 2027 Steam Next Fest due to an unprecedented backlog in its review process caused by a surge in new game submissions. Data indicates that nearly 50% of releases in October 2026 utilized AI-generated content, forcing the company to shift focus from marketing events to process improvement and expanding review capacity.",
+          "core_facts_zh": [
+            "【核心事件】Valve Corporation（Steam平台运营商）：取消2027年2月活动，计划扩招审核人员并优化自主合规提交流程",
+            "【起因与机理】AI生成内容的规模化涌入导致审核积压，严重影响开发者 onboarding 效率",
+            "【关键数据与实测】2026年10月AI内容披露占比近50%，导致月度发布量激增至3765款。",
+            "【各方立场与态度】Valve计划通过增聘人员及自动化合规工具解决当前的开发商审核瓶颈。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Valve Corporation (Steam platform): Cancellation of the February 2027 Next Fest; hiring more staff and optimizing submission protocols",
+            "[Root Cause & Mechanism] Massive influx of AI-generated games clogging the review pipeline",
+            "[Key Metrics] AI-disclosure titles reached 50% of new releases in Oct 2026, driving a volume surge.",
+            "[Key Position & Outlook] Valve shifting resources to hiring and self-service compliance tools."
+          ],
+          "industry_impact_zh": "生成式AI工具已使游戏开发的门槛降至极致，Steam正面临从“精品驱动”向“流量海选”转型的治理危机。Valve的此次叫停反映了平台在自动化审核与垃圾内容过滤技术间的严重脱节，未来平台必须通过部署AI驱动的语义筛选模型来处理海量低质存量，否则将面临品牌资产被垃圾资产吞噬的风险。",
+          "industry_impact_en": "Generative AI has commoditized game production, forcing Steam to confront a transition from curated quality to algorithmic chaos. This operational failure underscores the urgent need for robust, AI-assisted content filtering to preserve platform integrity; otherwise, the proliferation of low-quality, AI-generated assets threatens to diminish the value of the Steam ecosystem."
+        },
         {
           "id": "31e944ab0b3b3d42",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此合作标志着算力基础设施向“海洋空间”外溢的战略转型，本质是利用造船业的模块化产能解决AI数据中心的电力供给瓶颈。在全球能源结构受限的情况下，漂浮数据中心有望作为一种高可扩展的“移动基础设施”，改变 hyperscale 计算中心的重资产部署路径。",
           "industry_impact_en": "This partnership signals a strategic shift of compute infrastructure into maritime spaces, utilizing modular shipbuilding capacity to mitigate power grid bottlenecks. Floating data centers represent a scalable 'mobile infrastructure' solution that could fundamentally alter the heavy-asset deployment model of hyperscale compute sites."
-        },
-        {
-          "id": "344892c2bfbfe487",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "印度政府领投AI初创Soket 2700万美元",
-          "title_en": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
-          "source": "TechCrunch",
-          "author": "Jagmeet Singh",
-          "cover_image": "https://ainewsradar.xyz/images/tc_1342041236f86666.jpg",
-          "image_url": "https://ainewsradar.xyz/images/tc_1342041236f86666.jpg",
-          "published_at": "2026-12-01T11:05:43+00:00",
-          "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
-          "event_summary_zh": "印度通过IndiaAI Mission领投Soket AI 2700万美元融资，旨在支持本土自主AI模型研发",
-          "event_summary_en": "The Indian government, through the IndiaAI Mission, led a $27 million financing round for Soket AI (comprising $21M in compute resources and $6M in cash). This funding, focused on providing 1,536 Nvidia H100 GPUs, aims to bolster sovereign AI capabilities and reduce reliance on international tech stacks, representing a shift toward state-subsidized compute infrastructure.",
-          "core_facts_zh": [
-            "【核心事件】印度政府（IndiaAI Mission）、Soket AI在印度班加罗尔：2700万美元融资，包含大量Nvidia H100算力资源配置",
-            "【起因与机理】推动主权AI模型开发，减少对国际技术巨头依赖",
-            "【关键数据与实测】交易条款：2700万美元融资，包含1536颗H100 GPU使用权。",
-            "【行业影响与走向】行业格局：政府深度介入算力调度，建立主权AI生态。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Indian Government (IndiaAI Mission), Soket AI (Bengaluru, India): $27 million funding round including 1,536 Nvidia H100 GPUs",
-            "[Root Cause & Mechanism] Advancing sovereign AI development to reduce reliance on global tech giants",
-            "[Key Metrics] Deal terms: $27M round including access to 1,536 H100 GPUs.",
-            "[Industry Impact & Outlook] Industry impact: Government-led compute allocation to build sovereign AI ecosystem."
-          ],
-          "industry_impact_zh": "印度正在尝试一种区别于硅谷市场的“资源置换型”产业政策。通过政府直供昂贵的H100算力而非单纯发放货币，政府实质性掌控了AI模型的基座研发路径，这反映出地缘战略中对“AI主权”的高度焦虑与强干预倾向。",
-          "industry_impact_en": "India is pivoting toward a 'resource-swapping' industrial policy distinct from Silicon Valley's model. By supplying expensive H100 compute directly rather than purely cash, the government effectively dictates the foundational R&D path, reflecting heightened geopolitical anxiety regarding AI sovereignty and a clear preference for state intervention."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 12:05:43 UTC",
+      "updated_at": "2026-12-01 12:19:18 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 12:05:43 UTC",
+      "updated_at": "2026-12-01 12:19:18 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
