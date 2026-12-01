@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 00:20:52 UTC",
+  "generated_at": "2026-12-01 00:35:12 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 00:20:52 UTC",
+      "updated_at": "2026-12-01 00:35:12 UTC",
       "headline_item": {
-        "id": "c89ea8182e55689c",
+        "id": "9c3a6d3301931188",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic量子算法研究暂未影响NIST抗量子加密标准",
-        "title_en": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives (Cryptography Incident Review Group)",
-        "source": "Cryptography Incident Review Group",
-        "author": "Cryptography Incident Review Group",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-01T00:15:03+00:00",
-        "url": "https://cirg.org/statements/1/",
-        "event_summary_zh": "加密事件审查小组确认Anthropic提出的量子攻击算法虽有理论价值，但远未触及NIST现有抗量子密码标准的实际安全性",
-        "event_summary_en": "The Cryptography Incident Review Group (CIRG) evaluated Anthropic's research on lattice-based cryptography, concluding that the proposed quantum algorithm offers asymptotic improvements for module-lattice problems but remains far from practical feasibility. The findings do not compromise the current NIST ML-KEM and ML-DSA standards, while simultaneously reinforcing the theoretical foundation of unstructured-lattice systems.",
+        "title_zh": "OpenAI限制模型破解密码学研究",
+        "title_en": "Internal message: OpenAI's Mark Chen told researchers to stop using its AI on math that might break cryptography, as a breakthrough could \"melt the internet\" (The Information)",
+        "source": "The Information",
+        "author": "The Information",
+        "cover_image": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
+        "image_url": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
+        "published_at": "2026-12-01T00:30:09+00:00",
+        "url": "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
+        "event_summary_zh": "OpenAI首席研究官Mark Chen要求研究人员停止在可能破解加密算法的数学问题上应用模型，以规避网络安全灾难性风险",
+        "event_summary_en": "OpenAI Chief Research Officer Mark Chen has mandated that researchers cease using company AI models for mathematical or algorithmic tasks capable of compromising cryptographic protocols. Concurrently, OpenAI has integrated six Apollo Research evaluators to audit models for subversive behaviors, though restricted access to disclosures has sparked concerns regarding the independence of this oversight.",
         "core_facts_zh": [
-          "【核心事件】加密事件审查小组（CIRG）、Anthropic在后量子密码（PQC）学术与工业安全评估领域：对格密码量子攻击算法的安全性影响进行评估，确认为理论改进而非实际威胁",
-          "【起因与机理】验证 frontier AI 实验室对密码学标准抗量子能力的研究结论及其对 NIST 标准的影响",
-          "【关键技术规格】Anthropic提出针对模块格加密的量子攻击算法但计算成本极高。",
-          "【各方立场与态度】研究结果进一步支撑了非结构化格密码的安全性地位。"
+          "【核心事件】OpenAI首席研究官Mark Chen、Apollo Research在OpenAI内部研发流程：限制模型在加密领域应用，引入评估机构",
+          "【起因与机理】防止AI在加密破解方面的能力外溢引发系统性安全风险",
+          "【关键技术规格】核心诉求：防止AI模型因攻破主流加密算法而导致网络空间安全崩溃。",
+          "【涉及范围与推进】行业后续：外部审计机构权限受限，引发业界对其独立性与审计合规有效性的广泛质疑。"
         ],
         "core_facts_en": [
-          "[Core Event] Cryptography Incident Review Group (CIRG), Anthropic: Assessed the impact of a proposed quantum algorithm on lattice-based crypto standards, finding no practical vulnerability.",
-          "[Root Cause & Mechanism] To validate research on AI-driven cryptographic analysis and its implications for NIST standards.",
-          "[Key Fact Detail] Anthropic proposed a quantum algorithm for module-lattices with prohibitive computational costs.",
-          "[Key Position & Outlook] Research findings bolster the theoretical validity of unstructured-lattice cryptography."
+          "[Core Event] Mark Chen (Chief Research Officer at OpenAI), Apollo Research (OpenAI internal R&D environment): Restrict model usage in cryptographic research and engage independent evaluators",
+          "[Root Cause & Mechanism] Mitigate catastrophic security risks associated with AI-driven decryption capabilities",
+          "[Regulatory & Investigation Focus] Core demand: Prevent AI-driven decryption that could destabilize global network security.",
+          "[Industry Impact & Outlook] Impact: Limited disclosure access compromises the credibility and independence of the safety audit."
         ],
-        "industry_impact_zh": "AI实验室切入密码分析领域标志着“AI辅助计算攻击”正式进入加密体系防御评估视野，虽然现阶段仅属于渐进式理论探讨，但这种针对代数结构的算法改进能力要求后续密码标准必须加速向更抗干扰的非结构化体系演进。未来密码安全将不再仅是数学界的闭环，而是演变为对计算复杂度与AI算法挖掘效率的动态博弈。",
-        "industry_impact_en": "The entry of AI labs into cryptanalysis marks a shift toward AI-assisted adversarial research in cryptographic defense. While the current findings remain theoretical, the capability to exploit algebraic structures necessitates an industry pivot toward more resilient, unstructured lattice systems to mitigate future compute-intensive threats."
+        "industry_impact_zh": "此举不仅是出于防止技术滥用的防御性考量，更是OpenAI在模型能力逼近密码学临界点时，为应对即将到来的AI安全监管法案而预设的风险隔离屏障。引入受限的外部评估机构虽能缓和监管压力，但其缺乏审计实质独立性的现状，暴露出闭源AI巨头在‘内部安全自律’与‘外部透明监管’之间难以调和的博弈困境。",
+        "industry_impact_en": "This move signals a strategic shift from pure capability scaling to preemptive risk containment ahead of impending AI safety legislation. While engaging external evaluators mitigates immediate regulatory scrutiny, the restricted access model highlights the inherent conflict between closed-source AI firms' self-regulation and the necessity for truly independent third-party oversight."
       },
       "headlines": [
+        {
+          "id": "9c3a6d3301931188",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "OpenAI限制模型破解密码学研究",
+          "title_en": "Internal message: OpenAI's Mark Chen told researchers to stop using its AI on math that might break cryptography, as a breakthrough could \"melt the internet\" (The Information)",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "image_url": "https://tii.imgix.net/production/articles/18308/687a6af0-0a5f-48b9-a914-4d20726ba873.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "published_at": "2026-12-01T00:30:09+00:00",
+          "url": "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
+          "event_summary_zh": "OpenAI首席研究官Mark Chen要求研究人员停止在可能破解加密算法的数学问题上应用模型，以规避网络安全灾难性风险",
+          "event_summary_en": "OpenAI Chief Research Officer Mark Chen has mandated that researchers cease using company AI models for mathematical or algorithmic tasks capable of compromising cryptographic protocols. Concurrently, OpenAI has integrated six Apollo Research evaluators to audit models for subversive behaviors, though restricted access to disclosures has sparked concerns regarding the independence of this oversight.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI首席研究官Mark Chen、Apollo Research在OpenAI内部研发流程：限制模型在加密领域应用，引入评估机构",
+            "【起因与机理】防止AI在加密破解方面的能力外溢引发系统性安全风险",
+            "【关键技术规格】核心诉求：防止AI模型因攻破主流加密算法而导致网络空间安全崩溃。",
+            "【涉及范围与推进】行业后续：外部审计机构权限受限，引发业界对其独立性与审计合规有效性的广泛质疑。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Mark Chen (Chief Research Officer at OpenAI), Apollo Research (OpenAI internal R&D environment): Restrict model usage in cryptographic research and engage independent evaluators",
+            "[Root Cause & Mechanism] Mitigate catastrophic security risks associated with AI-driven decryption capabilities",
+            "[Regulatory & Investigation Focus] Core demand: Prevent AI-driven decryption that could destabilize global network security.",
+            "[Industry Impact & Outlook] Impact: Limited disclosure access compromises the credibility and independence of the safety audit."
+          ],
+          "industry_impact_zh": "此举不仅是出于防止技术滥用的防御性考量，更是OpenAI在模型能力逼近密码学临界点时，为应对即将到来的AI安全监管法案而预设的风险隔离屏障。引入受限的外部评估机构虽能缓和监管压力，但其缺乏审计实质独立性的现状，暴露出闭源AI巨头在‘内部安全自律’与‘外部透明监管’之间难以调和的博弈困境。",
+          "industry_impact_en": "This move signals a strategic shift from pure capability scaling to preemptive risk containment ahead of impending AI safety legislation. While engaging external evaluators mitigates immediate regulatory scrutiny, the restricted access model highlights the inherent conflict between closed-source AI firms' self-regulation and the necessity for truly independent third-party oversight."
+        },
         {
           "id": "c89ea8182e55689c",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此项研究揭示了AI在数学推演领域的“勘误”能力，通过AI寻找密码学原语的逻辑弱点将成为未来攻防博弈的新常态。尽管当前算法在工程实现上属“银河级”复杂度，但随着AI对高维数学空间解析效率的提升，后量子密码学的参数规模与安全性边界或将面临更严苛的审计要求。",
           "industry_impact_en": "This development highlights the emerging capability of AI in mathematical derivation, marking a shift where AI is used to audit the logical vulnerabilities of cryptographic primitives. While currently inefficient at practical scales, the evolution of AI-driven high-dimensional analysis necessitates a more rigorous safety margin for future post-quantum cryptographic standards."
-        },
-        {
-          "id": "849fdd3b916fde70",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
-          "title_en": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
-          "source": "Ars Technica",
-          "author": "Scharon Harding",
-          "cover_image": "https://ainewsradar.xyz/images/ars_032476b7bd0c86f2.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ars_032476b7bd0c86f2.jpg",
-          "published_at": "2026-11-30T23:29:26+00:00",
-          "url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
-          "event_summary_zh": "公司在从 VMware 虚拟化平台迁移时面临的一项主要挑战是放弃他们多年来依赖的技术和流程。这涉及学习新技术、培训员工以及确定完成可能依赖 vSphere 内置功能的任务的替代方法",
-          "event_summary_en": "Curtis Hanible, Senior IT Manager at Romanoff Renovations, confirmed that following a threefold increase in renewal quotes for VMware’s virtualization platform, the company migrated its hybrid cloud infrastructure (65 VMs) to Microsoft Hyper-V. With support from Summit, the company successfully transitioned within six weeks, achieving a 40% reduction in IT operational costs.",
-          "core_facts_zh": [
-            "【核心事件】Romanoff Renovations（信息技术高级经理 Curtis Hanible）与服务商 Summit在企业混合云IT基础设施管理：从VMware vSphere迁移至Microsoft Hyper-V",
-            "【起因与机理】应对Broadcom收购后VMware授权费用的大幅上涨",
-            "【关键数据与实测】成本动因：VMware续费报价溢价约300%，驱动中小企业寻求替代方案。",
-            "【各方立场与态度】量化收益：通过技术栈切换实现IT总拥有成本（TCO）降低40%。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Romanoff Renovations (Senior IT Manager Curtis Hanible) and infrastructure partner Summit: Migrated from VMware vSphere to Microsoft Hyper-V",
-            "[Root Cause & Mechanism] To counter the significant price hikes in VMware licensing following its acquisition",
-            "[Key Metrics] Cost driver: VMware renewal quotes surged ~300%, forcing enterprise alternatives.",
-            "[Industry Impact & Outlook] Financial impact: Achieved a 40% reduction in total IT operational costs."
-          ],
-          "industry_impact_zh": "Broadcom收购后VMware的激进定价策略正引发广泛的“去虚拟化”潮，企业不再将平台粘性视为不可逾越的护城河。此案例显示，中型企业通过管理外包服务商与Hyper-V等竞争性产品的组合方案，已具备高效剔除高溢价虚拟化技术栈的技术储备与决策路径。",
-          "industry_impact_en": "Broadcom’s aggressive pricing strategy for VMware is triggering a widespread 'de-virtualization' trend, as enterprises no longer view platform lock-in as an insurmountable barrier. This case proves that mid-sized firms, leveraging managed services and competitive alternatives like Hyper-V, have developed the technical resilience and strategic pathways to effectively exit over-priced virtualization stacks."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 00:20:52 UTC",
+      "updated_at": "2026-12-01 00:35:12 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 00:20:52 UTC",
+      "updated_at": "2026-12-01 00:35:12 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
