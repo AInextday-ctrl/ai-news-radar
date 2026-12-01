@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 19:35:50 UTC",
+  "generated_at": "2026-12-01 19:53:34 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 19:35:50 UTC",
+      "updated_at": "2026-12-01 19:53:34 UTC",
       "headline_item": {
-        "id": "5074cde927e28f7e",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic加密算法研究披露引发学术界争议",
-        "title_en": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later (Chris Stokel-Walker/Fast Company)",
-        "source": "Fast Company",
-        "author": "Fast Company",
-        "cover_image": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
-        "image_url": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91650570-how-the-world-is-preparing-for-the-day-ai-breaks-encryption.jpg",
-        "published_at": "2026-12-01T19:20:02+00:00",
-        "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
-        "event_summary_zh": "Anthropic公司因在未充分沟通前提下发布Claude模型对加密算法的研究草稿，引发密码学界恐慌与程序合规质疑",
-        "event_summary_en": "Anthropic disseminated a draft paper regarding AI-probed cryptographic findings to the academic community shortly before the 'Lattice Frontier' workshop at MIT but failed to provide representatives to explain the research. The opaque dissemination process triggered unwarranted market panic and criticism regarding the company's communication ethics and the actual implications of its MLWE (Module Learning with Errors) research.",
+        "id": "2564de62e66c641d",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "AWS承诺2028年前增配200万颗Nvidia GPU",
+        "title_en": "AWS says it has the \"world's largest fleet of Nvidia GPUs\", plans to add 2M more by the end of 2028, and is installing an AI chip every 14 seconds (Georgia Butler/DatacenterDynamics)",
+        "source": "DatacenterDynamics",
+        "author": "DatacenterDynamics",
+        "cover_image": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
+        "image_url": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
+        "published_at": "2026-12-01T19:35:03+00:00",
+        "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
+        "event_summary_zh": "AWS首席执行官Matt Garman在Re:Invent 2026宣布，公司将持续扩充全球规模最大的Nvidia GPU集群，以应对强劲算力需求",
+        "event_summary_en": "AWS CEO Matt Garman announced a plan to add 2 million Nvidia GPUs by the end of 2028 to address soaring compute demand. The cloud giant is currently deploying AI chips at a rate of one every 14 seconds and has integrated Nvidia's Vera Rubin architecture into its UltraServers and cloud instances.",
         "core_facts_zh": [
-          "【核心事件】Anthropic（人工智能公司）、密码学专家群体在麻省理工学院（MIT）及加密学术研究网络：发布关于后量子密码学MLWE算法的研究草稿，但缺乏官方沟通机制",
-          "【起因与机理】利用AI模型探索密码学数学基础及安全性边界",
-          "【关键技术规格】Anthropic在学术研讨会前夕传播未公开研究草稿，缺乏有效沟通机制。",
-          "【行业影响与走向】行业信誉损失风险，后续需建立更标准化的AI研究发现披露流程。"
+          "【核心事件】Matt Garman (AWS首席执行官)在AWS Re:Invent 2026大会：承诺至2028年增配200万颗Nvidia GPU，维持全球最大规模集群地位",
+          "【起因与机理】应对客户持续高涨的计算需求及对AWS Nitro与EFA网络性能的依赖",
+          "【关键数据与实测】AWS宣布至2028年底将新增200万颗Nvidia GPU部署。",
+          "【各方立场与态度】通过Nitro系统与EFA网络构建算力壁垒，锁定企业级工作负载。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic, cryptographic research community (MIT / Academic circles): Disclosed research on MLWE cryptographic algorithms without formal briefing",
-          "[Root Cause & Mechanism] Testing AI model capabilities on foundational mathematical problems",
-          "[Key Fact Detail] Anthropic disseminated draft research without formal briefing, causing communication breakdown.",
-          "[Industry Impact & Outlook] Risk of reputational damage necessitates more rigorous disclosure protocols for AI-driven security findings."
+          "[Core Event] Matt Garman, CEO of AWS (AWS Re:Invent 2026): Commitment to add 2 million Nvidia GPUs by 2028 while maintaining the world's largest fleet",
+          "[Root Cause & Mechanism] Sustained high compute demand and customer reliance on AWS Nitro and EFA network performance",
+          "[Regulatory & Investigation Focus] AWS plans to add 2 million Nvidia GPUs by end of 2028.",
+          "[Key Position & Outlook] AWS leverages Nitro and EFA to build high-performance barriers for enterprise workloads."
         ],
-        "industry_impact_zh": "此事件揭示了科技巨头在AI安全领域与传统学术评价体系的错位，单纯追求研究发布节奏而忽视协同披露机制，将严重损害企业在关键底层技术治理中的信任度。技术层面分析，该项研究针对的数学维度远超现实算力极限，其本质是一次实验性的边界探测，对当前后量子加密标准构不成实质性安全威胁。",
-        "industry_impact_en": "This incident highlights the misalignment between tech giants' research agendas and traditional academic rigorous governance, where prioritizing output speed over collaborative disclosure erodes credibility. Technically, the findings address mathematical scales far beyond practical computational limits, posing no systemic threat to current PQC standards."
+        "industry_impact_zh": "AWS通过深度绑定Nitro系统与EFA网络架构，将Nvidia GPU性能实现“平台级差异化”，此举显著抬高了混合多云环境下的迁移门槛。该扩容计划不仅是单纯的资本开支，更是在通过算力密度统治力，进一步锁定大模型训练与推理端的企业级生态系统。",
+        "industry_impact_en": "By binding Nvidia GPUs with proprietary Nitro and EFA network architectures, AWS creates a differentiated 'platform-locked' performance advantage that significantly raises migration barriers. This aggressive expansion is less about raw CAPEX and more about cementing dominance in the LLM training and enterprise inference ecosystem."
       },
       "headlines": [
+        {
+          "id": "2564de62e66c641d",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "AWS承诺2028年前增配200万颗Nvidia GPU",
+          "title_en": "AWS says it has the \"world's largest fleet of Nvidia GPUs\", plans to add 2M more by the end of 2028, and is installing an AI chip every 14 seconds (Georgia Butler/DatacenterDynamics)",
+          "source": "DatacenterDynamics",
+          "author": "DatacenterDynamics",
+          "cover_image": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
+          "image_url": "https://media.datacenterdynamics.com/media/images/MG_AWS.2e16d0ba.fill-1200x630.png",
+          "published_at": "2026-12-01T19:35:03+00:00",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
+          "event_summary_zh": "AWS首席执行官Matt Garman在Re:Invent 2026宣布，公司将持续扩充全球规模最大的Nvidia GPU集群，以应对强劲算力需求",
+          "event_summary_en": "AWS CEO Matt Garman announced a plan to add 2 million Nvidia GPUs by the end of 2028 to address soaring compute demand. The cloud giant is currently deploying AI chips at a rate of one every 14 seconds and has integrated Nvidia's Vera Rubin architecture into its UltraServers and cloud instances.",
+          "core_facts_zh": [
+            "【核心事件】Matt Garman (AWS首席执行官)在AWS Re:Invent 2026大会：承诺至2028年增配200万颗Nvidia GPU，维持全球最大规模集群地位",
+            "【起因与机理】应对客户持续高涨的计算需求及对AWS Nitro与EFA网络性能的依赖",
+            "【关键数据与实测】AWS宣布至2028年底将新增200万颗Nvidia GPU部署。",
+            "【各方立场与态度】通过Nitro系统与EFA网络构建算力壁垒，锁定企业级工作负载。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Matt Garman, CEO of AWS (AWS Re:Invent 2026): Commitment to add 2 million Nvidia GPUs by 2028 while maintaining the world's largest fleet",
+            "[Root Cause & Mechanism] Sustained high compute demand and customer reliance on AWS Nitro and EFA network performance",
+            "[Regulatory & Investigation Focus] AWS plans to add 2 million Nvidia GPUs by end of 2028.",
+            "[Key Position & Outlook] AWS leverages Nitro and EFA to build high-performance barriers for enterprise workloads."
+          ],
+          "industry_impact_zh": "AWS通过深度绑定Nitro系统与EFA网络架构，将Nvidia GPU性能实现“平台级差异化”，此举显著抬高了混合多云环境下的迁移门槛。该扩容计划不仅是单纯的资本开支，更是在通过算力密度统治力，进一步锁定大模型训练与推理端的企业级生态系统。",
+          "industry_impact_en": "By binding Nvidia GPUs with proprietary Nitro and EFA network architectures, AWS creates a differentiated 'platform-locked' performance advantage that significantly raises migration barriers. This aggressive expansion is less about raw CAPEX and more about cementing dominance in the LLM training and enterprise inference ecosystem."
+        },
         {
           "id": "5074cde927e28f7e",
           "tag_zh": "📰 业界动态",
@@ -90,40 +119,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "40c5d50b0c0a1cc2",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "特朗普表示国会必须让黄仁勋“恢复正常”",
-          "title_en": "Trump Says Congress Must Let Jensen Huang Get ‘Back to Business’",
-          "source": "Bloomberg",
-          "author": "Finance Video",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_trump-urges-congress-to-allow-huang-to-g.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_trump-urges-congress-to-allow-huang-to-g.jpg",
-          "published_at": "2026-12-01T19:15:07+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-01/trump-urges-congress-to-allow-huang-to-get-back-to-business",
-          "event_summary_zh": "CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。雅虎财经不是经纪自营商或投资顾问，不提供证券或加密货币出售或促进交易。 Coinbase 会针对通过此链接产生的某些活动向我们付费",
-          "event_summary_en": "CST NVDA +0.33% Trading disclosure The above button links to Coinbase. Yahoo Finance is not a broker-dealer or investment adviser and does not offer securities or cryptocurrencies for sale or facilitate trading. Coinbase pays us for certain activity generated through this link. Prices displayed are informational.\n\nPresident Donald Trump praises Nvidia (NVDA) CEO Jensen Huang as the \"Babe Ruth of that world\" and expresses understanding for Huang's viewpoint that restricting U.S. chip exports coul",
-          "core_facts_zh": [
-            "【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：特朗普表示国会必须让黄仁勋“恢复正常",
-            "【关键数据与实测】CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。",
-            "【核心诉求与态度】特朗普表示国会必须让黄仁勋“恢复正常。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Finance Video: Trump Says Congress Must Let Jensen Huang Get ‘Back to Business",
-            "[Root Cause & Mechanism] President Donald Trump praises Nvidia (NVDA) CEO Jensen Huang as the \"Babe Ruth of that world\" and expresses understanding for Huang's viewpoint that restricting U.S.",
-            "[Key Metrics] CST NVDA +0.33% Trading disclosure The above button links to Coinbase.",
-            "[Industry Analysis] Prices displayed are informational."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 19:35:50 UTC",
+      "updated_at": "2026-12-01 19:53:34 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -259,20 +260,20 @@
           "url": "https://x.com/thsottiaux/status/2127647342405054646"
         },
         {
-          "id": "a33a490d14f04858",
+          "id": "b401f0ed392430ff",
           "name": "@omarsar0",
           "handle": "@omarsar0",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/x/omarsar0",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "论。\n\n这项工作建议，您不应该扩大一个大型代理团队的规模，而应该将相同的预算分成具有验证者的小团队。该验证者是代理群的主力之一。\n\n这项工作找到了一个不错的选择。将预算分成许多小团队，并行运行，并保留最佳团队的验证结果。\n\n利用 27B 模型和 100 个智能体，十个十人团队在 12 项长期任务中的 10 项上击败了 100 名独立智能体，其中包括 GPU 内核、形式证明和漏洞开发。\n\n他们还在所有四项任务中击败了 100 人的团队。在相同的美元成本下，他们在一半的任务上击败了前沿模型。\n\n他们表明，一个简单的统计模型可以解释为什么这是有效的。独立代理的平均得分较低，而且一个大团队会产生单一结果，没有可供利用的差异。许多小球队将高平均水平与许多平局相结合。\n\n论文：https://arxiv.org/abs/2611.09798\n\n与 Paper 聊天：https://academy.dair.ai/papers/test-time-compute-scales-better-with-parallel-agent-teams-2611.09798",
-          "event_context_en": "If you are looking to understand how you can better scale with agent swarms, I think this is a great paper on the topic.",
-          "quote_zh": "如果您想了解如何更好地利用代理群进行扩展，我认为这是关于该主题的一篇很棒的论文。\n\n它认为，测试时计算可以通过并行代理更好地扩展，但在我看来，这在很大程度上仍未得到充分探索。\n\n关于是运行多个独立代理还是运行一个大型合作代理团队也存在很多争论。\n\n这项工作建议，您不应该扩大一个大型代理团队的规模，而应该将相同的预算分成具有验证者的小团队。该验证者是代理群的主力之一。\n\n这项工作找到了一个不错的选择。将预算分成许多小团队，并行运行，并保留最佳团队的验证结果。\n\n利用 27B 模型和 100 个智能体，十个十人团队在 12 项长期任务中的 10 项上击败了 100 名独立智能体，其中包括 GPU 内核、形式证明和漏洞开发。\n\n他们还在所有四项任务中击败了 100 人的团队。在相同的美元成本下，他们在一半的任务上击败了前沿模型。\n\n他们表明，一个简单的统计模型可以解释为什么这是有效的。独立代理的平均得分较低，而且一个大团队会产生单一结果，没有可供利用的差异。许多小球队将高平均水平与许多平局相结合。\n\n论文：https://arxiv.org/abs/2611.09798\n\n与 Paper 聊天：https://academy.dair.ai/papers/test-time-compute-scales-better-with-parallel-agent-teams-2611.09798",
-          "quote_en": "If you are looking to understand how you can better scale with agent swarms, I think this is a great paper on the topic. \n\nIt argues that test-time compute scales better with parallel agents, which, imo, is still largely underexplored.\n\nThere is also a lot of debate about whether to run many independent agents or one large team of collaborating agents.\n\nThis work suggests that instead of scaling up one big agent team, you should split the same budget into small teams with a verifier. This verifier is one of the workhorses of agent swarms. \n\nThis work finds a good option. Split the budget into many small teams, run them in parallel, and keep the best team's verified result.\n\nWith a 27B model and 100 agents, ten teams of ten beat 100 independent agents on 10 of 12 long-horizon tasks, including GPU kernels, formal proofs, and exploit development. \n\nThey also beat a single team of 100 on all four tasks where it was run. At equal dollar cost, they beat a frontier model on half the tasks.\n\nThey show that a simple statistical model explains why this works. Independent agents have a low average score, and one big team produces a single result with no variance to exploit. Many small teams combine a high average with many draws.\n\nPaper: https://arxiv.org/abs/2611.09798\n\nChat with Paper: https://academy.dair.ai/papers/test-time-compute-scales-better-with-parallel-agent-teams-2611.09798",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "topic_zh": "开源模型与权重生态",
+          "topic_en": "Open Weights Ecosystem",
+          "event_context_zh": "施加的影响会产生下游影响。\n\n所有的希望都寄托在少数实验室对人工智能的未来保持乐观，不断推动开放权重和技术报告，并了解开放科学对我们行业的重要性。开放模型和研究不仅仅是为了研究，而是为了解决它们所强调的一系列问题。\n\n总的来说，我仍然非常看好开放权重模型和开源人工智能。我们继续。",
+          "event_context_en": "I got the same vibes reading it. Why do people think we will easily forget the history of our field and how we got here ",
+          "quote_zh": "我读到它也有同样的感觉。为什么人们认为我们很容易忘记我们领域的历史以及我们是如何通过开放研究走到今天的？\n\n我一点也不在乎所有的政治滑稽动作。\n\n但我可以向你保证，当没有人再公开分享研究成果时，这将是悲伤的一天，因为这些人如此努力地向每个人施加的影响会产生下游影响。\n\n所有的希望都寄托在少数实验室对人工智能的未来保持乐观，不断推动开放权重和技术报告，并了解开放科学对我们行业的重要性。开放模型和研究不仅仅是为了研究，而是为了解决它们所强调的一系列问题。\n\n总的来说，我仍然非常看好开放权重模型和开源人工智能。我们继续。",
+          "quote_en": "I got the same vibes reading it. Why do people think we will easily forget the history of our field and how we got here through open research? \n\nI couldn't care less about all the political antics. \n\nBut I can assure you that it will be a sad day when no one openly shares research anymore because of the downstream effects of what these people are trying so hard to push on everyone. \n\nAll hope rests on the small number of labs that remain optimistic about AI's future, keep pushing open weights and technical reports, and understand the importance of open science for our industry. Open models and research not just for the sake of research, but to address the very set of issues they highlight.\n\nI remain extremely bullish on open-weight models and open-source AI in general. We carry on.",
+          "thesis_zh": "深入探讨开源模型与权重生态的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Open Weights Ecosystem, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -283,14 +284,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-11-30T20:29:33+00:00",
-          "url": "https://x.com/omarsar0/status/2127500300059824341"
+          "published_at": "2026-12-01T01:27:24+00:00",
+          "url": "https://x.com/omarsar0/status/2127575258395725898"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 19:35:50 UTC",
+      "updated_at": "2026-12-01 19:53:34 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
