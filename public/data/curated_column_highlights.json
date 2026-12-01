@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-01 04:20:49 UTC",
+  "generated_at": "2026-12-01 04:35:32 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-01 04:20:49 UTC",
+      "updated_at": "2026-12-01 04:35:33 UTC",
       "headline_item": {
-        "id": "f8245482fbf73bfc",
+        "id": "76b6c00af619bb81",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "黄仁勋陷华裔间谍丑闻引发美国国会辞职呼声",
-        "title_en": "He Was Jensen Huang’s ‘Pit Bull’ in D.C. Now He’s Playing Defense.",
-        "source": "Wall Street Journal",
-        "author": "Wall Street Journal",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-01T04:15:00+00:00",
-        "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366",
-        "event_summary_zh": "英伟达CEO黄仁勋承认与被指为中国间谍的女性交往，引发美国国会对其国家安全风险的严厉质询与辞职要求",
-        "event_summary_en": "Nvidia CEO Jensen Huang admitted to an affair with a woman identified by U.S. intelligence as a Chinese spy, prompting intense scrutiny from Congress. Lawmakers, led by Senator Kevin Cramer and House committee chairs Brian Mast, John Moolenaar, and Rick Crawford, are demanding his resignation and threatening subpoenas to investigate potential national security risks and blackmail vulnerabilities.",
+        "title_zh": "SpaceX拟在德州部署4.3GW燃料电池数据中心",
+        "title_en": "SpaceX to Use Bloom Energy Systems at Huge Texas Data Center",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
+        "published_at": "2026-12-01T04:25:00+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+        "event_summary_zh": "SpaceX向德州环境质量委员会提交许可申请，计划利用Bloom Energy的固体氧化物燃料电池构建4.3GW算力中心以支持Starmind AI卫星网络",
+        "event_summary_en": "SpaceX plans to construct a 4.3 GW data center at its Starbase campus in Texas, as evidenced by an air-quality permit application filed with the TCEQ. The facility will utilize Bloom Energy's solid oxide fuel cell technology to train AI models for the 'Starmind' orbital satellite network. This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
         "core_facts_zh": [
-          "【核心事件】英伟达CEO黄仁勋、美国参议员Kevin Cramer、众议院外交委员会主席Brian Mast等在美国国会听证会与外交审查机构：国会要求黄仁勋辞职并赴会作证，否则将启动传票程序",
-          "【起因与机理】因私生活暴露导致英伟达可能面临被外国势力勒索的严重国家安全风险",
-          "【调查与监管诉求】国会多名核心议员以国家安全风险为由要求黄仁勋辞职。",
-          "【各方立场与态度】事件核心指向黄仁勋与疑似间谍关系可能导致的英伟达技术与数据机密外泄。"
+          "【核心事件】SpaceX（航天及算力设施开发者）、Bloom Energy（能源系统供应商）、德州环境质量委员会（TCEQ，监管机构）在美国德克萨斯州布朗斯维尔Starbase园区：拟建4.3GW燃料电池算力中心，用于Starmind AI模型训练及卫星网络支撑",
+          "【起因与机理】满足轨道数据中心卫星群的算力需求，绕开传统电网对大功率算力集群的接入限制",
+          "【关键数据与实测】该项目总投资规模预计达240亿美元，显著超越了目前全球电力基础设施的单体部署量级。",
+          "【行业影响与走向】单体项目能源规模达到Bloom Energy既往全球总量三倍，重塑能源与算力部署模式。"
         ],
         "core_facts_en": [
-          "[Core Event] Nvidia CEO Jensen Huang, Senator Kevin Cramer, Rep. Brian Mast: Demands for resignation and testimonies under threat of subpoena",
-          "[Root Cause & Mechanism] National security concerns over potential blackmail and compromising intelligence",
-          "[Regulatory & Investigation Focus] Lawmakers demand resignation citing national security risks.",
-          "[Key Position & Outlook] Focus on potential leaks of technical and data secrets due to compromise."
+          "[Core Event] SpaceX, Bloom Energy, Texas Commission on Environmental Quality (TCEQ): Proposed 4.3 GW fuel cell-powered data center for Starmind AI training",
+          "[Root Cause & Mechanism] Infrastructure constraints necessitated on-site utility-scale power generation for orbital satellite AI training.",
+          "[Key Metrics] This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
+          "[Key Position & Outlook] The project exceeds Bloom Energy's total historical global capacity by 3x, fundamentally shifting power strategies."
         ],
-        "industry_impact_zh": "此事件已从个人私德问题转化为美国AI产业控制权的地缘博弈支点。若国会强行介入，可能通过重审英伟达对华出口合规性，甚至以国家安全为由迫使公司治理架构发生结构性变更，进而重塑全球高端算力供应链的准入机制。",
-        "industry_impact_en": "This incident has evolved from a personal scandal into a geopolitical lever affecting U.S. AI dominance. Congressional intervention could force a re-evaluation of Nvidia's export compliance and corporate governance, potentially triggering a restructuring of access to global high-end computing supply chains."
+        "industry_impact_zh": "此举标志着算力基础设施向“能源自洽”范式的剧烈转型，SpaceX通过规避传统电网接入瓶颈，将超大规模算力直接与清洁能源生产设施进行物理耦合。这种将数吉瓦级能源从电网解耦并直接供给私有服务器集群的模式，将重塑高能耗AI基础设施的选址战略与成本模型，并对传统电力公用事业公司的供电优先级构成严重挑战。",
+        "industry_impact_en": "This move signals a radical shift toward 'energy autonomy' for compute infrastructure, as SpaceX bypasses grid limitations by physically coupling gigawatt-scale compute with on-site energy generation. Decoupling massive power loads from public utilities to fuel private AI clusters will redefine site-selection strategies and operational cost-parity models for future hyperscale facilities."
       },
       "headlines": [
+        {
+          "id": "76b6c00af619bb81",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "SpaceX拟在德州部署4.3GW燃料电池数据中心",
+          "title_en": "SpaceX to Use Bloom Energy Systems at Huge Texas Data Center",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_spacex-to-use-bloom-energy-systems-at-ma.jpg",
+          "published_at": "2026-12-01T04:25:00+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+          "event_summary_zh": "SpaceX向德州环境质量委员会提交许可申请，计划利用Bloom Energy的固体氧化物燃料电池构建4.3GW算力中心以支持Starmind AI卫星网络",
+          "event_summary_en": "SpaceX plans to construct a 4.3 GW data center at its Starbase campus in Texas, as evidenced by an air-quality permit application filed with the TCEQ. The facility will utilize Bloom Energy's solid oxide fuel cell technology to train AI models for the 'Starmind' orbital satellite network. This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
+          "core_facts_zh": [
+            "【核心事件】SpaceX（航天及算力设施开发者）、Bloom Energy（能源系统供应商）、德州环境质量委员会（TCEQ，监管机构）在美国德克萨斯州布朗斯维尔Starbase园区：拟建4.3GW燃料电池算力中心，用于Starmind AI模型训练及卫星网络支撑",
+            "【起因与机理】满足轨道数据中心卫星群的算力需求，绕开传统电网对大功率算力集群的接入限制",
+            "【关键数据与实测】该项目总投资规模预计达240亿美元，显著超越了目前全球电力基础设施的单体部署量级。",
+            "【行业影响与走向】单体项目能源规模达到Bloom Energy既往全球总量三倍，重塑能源与算力部署模式。"
+          ],
+          "core_facts_en": [
+            "[Core Event] SpaceX, Bloom Energy, Texas Commission on Environmental Quality (TCEQ): Proposed 4.3 GW fuel cell-powered data center for Starmind AI training",
+            "[Root Cause & Mechanism] Infrastructure constraints necessitated on-site utility-scale power generation for orbital satellite AI training.",
+            "[Key Metrics] This $24 billion project represents an unprecedented utility-scale deployment of fuel cell technology for a single computing infrastructure.",
+            "[Key Position & Outlook] The project exceeds Bloom Energy's total historical global capacity by 3x, fundamentally shifting power strategies."
+          ],
+          "industry_impact_zh": "此举标志着算力基础设施向“能源自洽”范式的剧烈转型，SpaceX通过规避传统电网接入瓶颈，将超大规模算力直接与清洁能源生产设施进行物理耦合。这种将数吉瓦级能源从电网解耦并直接供给私有服务器集群的模式，将重塑高能耗AI基础设施的选址战略与成本模型，并对传统电力公用事业公司的供电优先级构成严重挑战。",
+          "industry_impact_en": "This move signals a radical shift toward 'energy autonomy' for compute infrastructure, as SpaceX bypasses grid limitations by physically coupling gigawatt-scale compute with on-site energy generation. Decoupling massive power loads from public utilities to fuel private AI clusters will redefine site-selection strategies and operational cost-parity models for future hyperscale facilities."
+        },
         {
           "id": "f8245482fbf73bfc",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此类事件标志着网络攻防进入“AI对垒AI”的极速时代。防御方依赖传统补丁发布机制已无法应对自动化智能扫描产生的实时威胁，未来云安全架构必须向基于实时行为分析的“零信任自适应防御”转型，而非单纯依赖事后的离线修复。",
           "industry_impact_en": "This shift indicates the arrival of the 'AI vs. AI' cybersecurity era. Traditional patch-based defense is failing against rapid automated exploitation, necessitating a structural shift toward zero-trust adaptive architectures powered by real-time behavioral analysis."
-        },
-        {
-          "id": "7a662d583d3bb436",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Kepler获4.3亿美元融资，扩充轨道中继网络",
-          "title_en": "Satellite developer Kepler raises $430M in funding",
-          "source": "SiliconANGLE",
-          "author": "Maria Deutscher",
-          "cover_image": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
-          "image_url": "https://ainewsradar.xyz/images/sa_0b5e774378aa2328.jpg",
-          "published_at": "2026-12-01T03:35:12+00:00",
-          "url": "https://siliconangle.com/2026/11/30/satellite-developer-kepler-raises-430m-in-funding/",
-          "event_summary_zh": "卫星开发商Kepler Communications完成4.3亿美元融资，将用于强化轨道数据中继网络与边缘AI计算能力",
-          "event_summary_en": "Kepler Communications, a Toronto-based satellite developer, has secured $430 million in a funding round led by Georgian, with participation from the Canada Infrastructure Bank and General Catalyst. The capital will fund the expansion of its orbital relay constellation, which utilizes optical communication and onboard GPU-accelerated AI to process and compress satellite imagery at the edge, effectively mitigating ground-to-satellite bandwidth bottlenecks.",
-          "core_facts_zh": [
-            "【核心事件】Kepler Communications（卫星开发商）、Georgian（领投方）、加拿大基础设施银行（CIB）在多伦多，全球商业航天市场：完成4.3亿美元融资，计划2028年部署具备AI算力与托管能力的下一代中继卫星",
-            "【起因与机理】突破传统卫星通信受限于地面天线覆盖范围导致的长时间数据传输瓶颈",
-            "【关键数据与实测】Kepler获4.3亿美元注资，总融资超6.5亿美元。",
-            "【各方立场与态度】计划2028年部署升级版星座，支持第三方传感器托管。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Kepler Communications, Georgian, Canada Infrastructure Bank: Raised $430M to scale its orbital relay network and deploy next-gen satellites by 2028",
-            "[Root Cause & Mechanism] Addressing data transmission latency and bandwidth constraints caused by limited ground station visibility",
-            "[Key Metrics] Kepler secured $430M, totaling over $650M in funding.",
-            "[Key Position & Outlook] 2028 launch to introduce modular payload hosting for third-party sensors."
-          ],
-          "industry_impact_zh": "Kepler将计算架构上移至轨道，实质上是在构建基于分布式边缘计算的太空网络枢纽。这种模式不仅缩短了从原始数据获取到决策生成的全链路时间，还通过星载AI处理降低了下行带宽成本，正成为商业卫星从“纯数据采集器”转型为“空间数据处理中心”的关键路径。",
-          "industry_impact_en": "Kepler's transition to orbital edge computing marks a shift from mere data acquisition to space-based data processing centers. By shifting computation to LEO, the company bypasses traditional downlink bottlenecks and optimizes data throughput, signaling a maturation of the commercial space industry toward intelligent, low-latency, and autonomous orbital networks."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-01 04:20:49 UTC",
+      "updated_at": "2026-12-01 04:35:33 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -195,10 +195,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -209,7 +209,7 @@
           "id": "2fb570128d766815",
           "name": "@DarioAmodei",
           "handle": "@DarioAmodei",
-          "role_zh": "AI 先锋极客",
+          "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/x/DarioAmodei",
           "topic_zh": "模型安全与对齐",
@@ -223,10 +223,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -251,10 +251,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-01 04:20:49 UTC",
+      "updated_at": "2026-12-01 04:35:33 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
