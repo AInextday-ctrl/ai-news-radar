@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-02 15:50:31 UTC",
+  "generated_at": "2026-12-02 16:34:26 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-02 15:50:31 UTC",
+      "updated_at": "2026-12-02 16:34:26 UTC",
       "headline_item": {
         "id": "83159c55b009de07",
         "tag_zh": "📰 业界动态",
@@ -125,7 +125,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-02 15:50:31 UTC",
+      "updated_at": "2026-12-02 16:34:26 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -205,34 +205,6 @@
           "url": "https://x.com/ClaudeDevs/status/2127839008151736748"
         },
         {
-          "id": "43af50639040a584",
-          "name": "@levelsio",
-          "handle": "@levelsio",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/levelsio",
-          "topic_zh": "@levelsio 行业前沿观察",
-          "topic_en": "@levelsio on AI",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：接下来是人工智能实验室从等式中消除人的因素（这是我们的提示）在某些时候，当 AGI 可以想出无穷无尽的想法来构建和完美地构建它而无需我们的反馈时，甚至没有理由让我们这样做，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "What's next is that the AI labs remove the human element from the equation (which is us prompting) At some point there's",
-          "quote_zh": "接下来是人工智能实验室从等式中消除人的因素（这是我们的提示）在某些时候，当通用人工智能可以想出无穷无尽的想法来解决问题时，甚至没有理由让我们这样做。",
-          "quote_en": "What's next is that the AI labs remove the human element from the equation (which is us prompting) At some point there's no reason to even have us do it when the AGI can come up with endless ideas to",
-          "thesis_zh": "深入探讨@levelsio 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @levelsio on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-01T15:53:33+00:00",
-          "url": "https://x.com/levelsio/status/2127793229303288304"
-        },
-        {
           "id": "2561d7f3140664f8",
           "name": "@dhinchcliffe",
           "handle": "@dhinchcliffe",
@@ -287,12 +259,40 @@
           },
           "published_at": "2026-12-01T19:32:36+00:00",
           "url": "https://x.com/ajassy/status/2127848356768837910"
+        },
+        {
+          "id": "97120a21591fea90",
+          "name": "vLLM Project",
+          "handle": "@vllm_project",
+          "role_zh": "高通量、低内存显存极速推理架构",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/vllm_project",
+          "topic_zh": "vLLM Project 行业前",
+          "topic_en": "vLLM Project on AI",
+          "event_context_zh": "DSpark， vLLM在批处理大小为1时实现了301.9 tok/s/user。\n\n我们还通过SkyRL和Megatron-Bridge将Day-0 LoRA RL支持引入vLLM。\n\n更多集成细节和性能结果。",
+          "event_context_en": "🎉 Day-0 support for Amazon’s Ergo in vLLM!\n\nErgo is a 1.1T sparse MoE with 55B active parameters per token and a 1M-toke",
+          "quote_zh": "🎉 vLLM 中 Amazon Ergo 的 Day-0 支持！\n\nErgo 是一个 1.1T 稀疏 MoE，每个令牌有 55B 个活动参数和 1M 令牌上下文窗口。我们验证了在 NVIDIA GB300、GB200、B300 和 H200 上的服务。\n\n⚡ 在 GB300 上使用 DSpark，vLLM 在批量大小为 1 时达到 301.9 tok/s/用户。\n\n我们还通过 SkyRL 和 Megatron-Bridge 将 Day-0 LoRA RL 支持引入 vLLM。\n\n更多集成细节和性能结果。",
+          "quote_en": "🎉 Day-0 support for Amazon’s Ergo in vLLM!\n\nErgo is a 1.1T sparse MoE with 55B active parameters per token and a 1M-token context window. We verified serving on NVIDIA GB300, GB200, B300, and H200.\n\n⚡ with DSpark on GB300, vLLM achieves 301.9 tok/s/user at batch size 1.\n\nWe also bring Day-0 LoRA RL support into vLLM with SkyRL and Megatron-Bridge.\n\nMore integration details and performance results. 🧵",
+          "thesis_zh": "深入探讨vLLM Project 行业前的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in vLLM Project on AI, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-01T19:29:41+00:00",
+          "url": "https://x.com/vllm_project/status/2127847623948439921"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-02 15:50:31 UTC",
+      "updated_at": "2026-12-02 16:34:26 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
