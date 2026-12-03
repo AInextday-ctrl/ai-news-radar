@@ -12,6 +12,7 @@ and Curated Baseline libraries through 3 complementary fingerprints:
 
 Performs intelligent attribute fusion (best-of-both-worlds) rather than naive dropping.
 """
+from __future__ import annotations
 
 import re
 import urllib.parse
@@ -479,16 +480,15 @@ def ensure_organic_tool_metrics(it: Dict[str, Any]) -> None:
 
 def rank_radar_stream(fused_tools: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Ranks the vetted tools according to the User's explicit rule:
-    '应该按照筛选时间排序，通过筛选的应该放入栏目里面，不是将所有的删除掉'
-    1. Primary key: Screening / Discovery time descending (newest screened tools at the very top!).
-    2. Secondary key: Weekly stars growth velocity (breakout tools within the same screening window get spotlight).
-    3. Tertiary key: Utility score & total stars.
+    Ranks the vetted tools according to discovery time and multi-source diversity:
+    1. Primary key: Screening / Discovery time descending within each origin.
+    2. Top-25 Multi-Origin Diversity Interleaving: prevents GitHub pushed_at timestamps
+       from crowding out Product Hunt launches and Hugging Face live Spaces on page 1.
     """
     for it in fused_tools:
         ensure_organic_tool_metrics(it)
 
-    return sorted(
+    ranked_all = sorted(
         fused_tools,
         key=lambda x: (
             parse_tool_timestamp(x),
@@ -498,4 +498,42 @@ def rank_radar_stream(fused_tools: List[Dict[str, Any]]) -> List[Dict[str, Any]]
         ),
         reverse=True
     )
+
+    gh_bucket = [x for x in ranked_all if x.get("tool_origin") == "github"]
+    hf_bucket = [x for x in ranked_all if x.get("tool_origin") == "huggingface"]
+    web_bucket = [x for x in ranked_all if x.get("tool_origin") not in ("github", "huggingface")]
+
+    if not hf_bucket and not web_bucket:
+        return ranked_all
+
+    # 首页 Top 25 实施 3:1:1 多源协同排布（GitHub 开源爆款 + Product Hunt 新品 + Hugging Face 在线试玩），消除单源霸屏
+    diverse_top: List[Dict[str, Any]] = []
+    seen_ids: Set[int] = set()
+
+    def _pop_next(bucket: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        while bucket:
+            cand = bucket.pop(0)
+            if id(cand) not in seen_ids:
+                seen_ids.add(id(cand))
+                return cand
+        return None
+
+    while len(diverse_top) < 25 and (gh_bucket or web_bucket or hf_bucket):
+        for _ in range(3):
+            if len(diverse_top) >= 25:
+                break
+            g = _pop_next(gh_bucket)
+            if g:
+                diverse_top.append(g)
+        if len(diverse_top) < 25:
+            w = _pop_next(web_bucket)
+            if w:
+                diverse_top.append(w)
+        if len(diverse_top) < 25:
+            h = _pop_next(hf_bucket)
+            if h:
+                diverse_top.append(h)
+
+    remainder = [x for x in ranked_all if id(x) not in seen_ids]
+    return diverse_top + remainder
 

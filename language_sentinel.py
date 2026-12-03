@@ -7,6 +7,8 @@ Language Sentinel & Consistency Engine (语言规范与质检自愈哨兵)
 4. 作为抓取整理管道与 CI/CD 的不可逾越门禁。
 """
 
+from __future__ import annotations
+
 import re
 import sys
 import os
@@ -535,16 +537,26 @@ if __name__ == "__main__":
                             c['paragraphs'] = c['paragraphs'][:12]
                     return c
 
-                category_caps = {"news": 30, "celebrity": 30, "tools": 25, "videos": 15, "prompts": 15, "viral_posts": 15}
+                category_caps = {"news": 30, "celebrity": 30, "tools": 25, "videos": 24, "prompts": 15, "viral_posts": 15}
                 for strip_k in ["items", "celebrity", "leader_opinions"]:
                     d.pop(strip_k, None)
                 if "grouped" in d and isinstance(d["grouped"], dict):
                     for cat_k, cat_list in d["grouped"].items():
                         if isinstance(cat_list, list):
                             limit = category_caps.get(cat_k, len(cat_list))
+                            if cat_k == "videos":
+                                verts = [x for x in cat_list if isinstance(x, dict) and (x.get("aspect_ratio") == "9:16" or x.get("platform") in ("shorts", "tiktok"))]
+                                horizs = [x for x in cat_list if x not in verts]
+                                selected = horizs[:16] + verts[:8]
+                                if len(selected) < limit:
+                                    rem = [x for x in cat_list if x not in selected]
+                                    selected.extend(rem[:limit - len(selected)])
+                                target_slice = selected[:limit]
+                            else:
+                                target_slice = cat_list[:limit]
                             d["grouped"][cat_k] = [
                                 _strip_pub(cleaned_by_id.get(it.get("id") or it.get("url"), it), cat_k)
-                                for it in cat_list[:limit]
+                                for it in target_slice
                             ]
                 if "viral_ticker_tweets" in d and isinstance(d["viral_ticker_tweets"], list):
                     d["viral_ticker_tweets"] = [

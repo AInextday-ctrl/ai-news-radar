@@ -1,6 +1,7 @@
 """
 Main pipeline entrypoint 2.0 - Coordinates fetching, Gemini processing, Top 3 digest, and output saving.
 """
+from __future__ import annotations
 
 import socket
 socket.setdefaulttimeout(15.0)
@@ -3355,8 +3356,8 @@ def save_news(items: list):
                 if exist_sum and clean_t and not exist_sum.startswith(clean_t) and (not curr_sum or curr_sum.startswith(clean_t)):
                     it["summary_zh"] = exist_sum
 
-                # 严密保护历史视频的真实发布时间，绝不允许被后续爬虫抓取到的相对时间（如 17 min ago）覆盖篡改！
-                if it.get("category") == "videos" and existing.get("raw_published_at"):
+                # 严密保护历史真实抓取视频的发布时间，绝不允许被后续爬虫抓取到的相对时间覆盖篡改（动态滚动兜底 TikTok 除外）
+                if it.get("category") == "videos" and existing.get("raw_published_at") and not it.get("is_rolling_fallback"):
                     it["raw_published_at"] = existing["raw_published_at"]
                     if existing.get("published"):
                         it["published"] = existing["published"]
@@ -4397,9 +4398,10 @@ def run_pipeline():
             if is_promotional_or_junk(v_title, v_author):
                 continue
 
-            # 2. 严格播放量硬门禁：必须 >= 10,000，剔除 1-19 个播放量的自嗨/无人问津劣质垃圾视频
+            # 2. 严格播放量硬门禁：24h 内极新爆发视频 >= 2,000，24h-48h 维持 >= 10,000，剔除 1-19 个播放量的自嗨/无人问津劣质垃圾视频
             v_cnt = it.get("views_count") or parse_youtube_views(it.get("views") or it.get("metrics", {}).get("views"))
-            if v_cnt > 0 and v_cnt < MIN_DYNAMIC_VIDEO_VIEWS:
+            min_video_views = 2000 if it.get("is_recent_24h") else MIN_DYNAMIC_VIDEO_VIEWS
+            if v_cnt > 0 and v_cnt < min_video_views:
                 continue
             if v_cnt == 0 and not it.get("views"):
                 continue

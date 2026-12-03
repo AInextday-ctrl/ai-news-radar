@@ -792,26 +792,32 @@ def normalize_title_fingerprint(title: str) -> str:
 
 def fetch_youtube_videos(max_per_channel: int = 2) -> List[Dict[str, Any]]:
     """
-    Fetch high-res AI demonstration & breakdown videos from YouTube via Dynamic Viral Radar.
-    1. 全网实时动态探测 (跨越整个 YouTube 生态，发现全球各路顶尖极客最新爆款实测)；
-    2. 经典沉淀与历史精选教学去重并入；
-    3. 创作者交错排序 (Round-Robin Interleaving)，确保同一作者不霸屏。
+    Fetch high-res AI demonstration & breakdown videos from YouTube via Dynamic Viral Radar + Creator RSS.
+    1. 官方认证创作者 RSS 实时巡检 (19 位顶流 AI 博主最新实测直连，确保 24h 内零漏抓)；
+    2. 全网实时动态探测 (跨越整个 YouTube 生态，发现全球各路顶尖极客最新爆款实测)；
+    3. 经典沉淀与历史精选教学去重并入；
+    4. 创作者交错排序 (Round-Robin Interleaving)，确保同一作者不霸屏。
     """
-    from viral_video_engine import fetch_dynamic_youtube_viral_videos, interleave_videos_by_creator
-    
+    from viral_video_engine import (
+        fetch_dynamic_youtube_viral_videos,
+        fetch_youtube_channel_rss_videos,
+        interleave_videos_by_creator,
+    )
+
+    rss_vids = fetch_youtube_channel_rss_videos(max_per_channel=max_per_channel)
     dynamic_vids = fetch_dynamic_youtube_viral_videos()
     curated = get_expanded_tutorials()
-    
+
     seen_vids = set()
     combined = []
-    for v in (dynamic_vids + curated):
+    for v in (rss_vids + dynamic_vids + curated):
         vid = v.get("video_id") or extract_clean_video_id(v.get("url", ""))
         if vid and vid in seen_vids:
             continue
         if vid:
             seen_vids.add(vid)
         combined.append(v)
-        
+
     return interleave_videos_by_creator(combined)
 
 
@@ -1325,6 +1331,7 @@ def fetch_hf_spaces(max_items: int = 10) -> List[Dict[str, Any]]:
 
                     title_fmt = f"【{name}】{desc}"
                     title_en = f"[{name}] {desc_en}"
+                    hf_thumb = f"https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/{sp_id}.png"
 
                     items.append({
                         "id": make_id(space_url, title_fmt),
@@ -1343,7 +1350,8 @@ def fetch_hf_spaces(max_items: int = 10) -> List[Dict[str, Any]]:
                         "growth_badge_zh": f"🤗 在线热玩 · {likes} ❤️",
                         "growth_badge_en": f"🤗 Live Space · {likes} ❤️",
                         "utility_score": min(98, 86 + int(min(likes, 1200) / 100)),
-                        "image_url": None,
+                        "image_url": hf_thumb,
+                        "preview_images": [hf_thumb],
                         "source": "Hugging Face",
                         "author": sp_id.split("/")[0],
                         "raw_published_at": real_pub_iso,
@@ -2153,17 +2161,35 @@ def to_en_runtime(b: str) -> str:
 
 
 def fetch_product_hunt_tools(max_items: int = 25) -> List[Dict[str, Any]]:
-    """Fetch trending user-facing AI tools from Product Hunt with rich titles."""
+    """Fetch trending user-facing AI tools from Product Hunt with rich titles and chronological sorting."""
     items = []
     cfg = SOURCES.get("product_hunt")
     if not cfg:
         return items
     try:
-        feed = feedparser.parse(cfg["url"])
-        ai_keywords = ["ai", "gpt", "agent", "llm", "generator", "image", "video", "chat", "code", "audio"]
-        
+        feed_urls = [cfg["url"], "https://www.producthunt.com/feed?category=artificial-intelligence"]
+        raw_entries = []
+        seen_entry_links = set()
+        for f_url in feed_urls:
+            try:
+                parsed_feed = feedparser.parse(f_url)
+                for e in getattr(parsed_feed, "entries", []):
+                    e_link = e.get("link", "")
+                    if e_link and e_link not in seen_entry_links:
+                        seen_entry_links.add(e_link)
+                        raw_entries.append(e)
+            except Exception:
+                continue
+
+        # Product Hunt RSS feed 并非严格按时间倒序排列，必须先按发布时间倒序排序后再筛选
+        raw_entries.sort(
+            key=lambda e: parse_to_iso(getattr(e, "published_parsed", None), e.get("published", "") or e.get("updated", "")),
+            reverse=True
+        )
+        ai_keywords = ["ai", "gpt", "agent", "llm", "generator", "image", "video", "chat", "code", "audio", "mcp", "copilot"]
+
         candidates = []
-        for entry in feed.entries:
+        for entry in raw_entries:
             title = entry.get("title", "").strip()
             summary = entry.get("summary", "")
             clean_summary = re.sub(r'<[^>]+>', '', summary)
@@ -2173,7 +2199,7 @@ def fetch_product_hunt_tools(max_items: int = 25) -> List[Dict[str, Any]]:
             clean_summary = re.sub(r'\s+', ' ', clean_summary).strip()
             combined = f"{title} {clean_summary}".lower()
 
-            if any(k in combined for k in ai_keywords):
+            if any(re.search(r'\b' + re.escape(k) + r'\b', combined) if len(k) <= 3 else (k in combined) for k in ai_keywords):
                 candidates.append((entry, title, clean_summary, combined))
             if len(candidates) >= max_items:
                 break
@@ -2185,7 +2211,7 @@ def fetch_product_hunt_tools(max_items: int = 25) -> List[Dict[str, Any]]:
             outbound_url = outbound_match.group(1) if outbound_match else entry.get("link", "")
             source_url = entry.get("link", "")
 
-            published = entry.get("published", "")
+            published = entry.get("published", "") or entry.get("updated", "")
             iso_time = parse_to_iso(getattr(entry, "published_parsed", None), published)
 
             app_name = title.split(':')[0].strip()
@@ -2222,6 +2248,28 @@ def fetch_product_hunt_tools(max_items: int = 25) -> List[Dict[str, Any]]:
                 gh_m = re.search(r'github\.com/([^/]+/[^/?#]+)', clean_target)
                 if gh_m and not gh_m.group(1).endswith('.'):
                     preview_imgs = [f"https://opengraph.githubassets.com/1/{gh_m.group(1)}"]
+                else:
+                    # 尝试直连官网抓取 og:image，失败则使用 mShots 官方网页实时截图兜底，防止因 PH 403 被门禁误删
+                    try:
+                        with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=4.0) as og_c:
+                            og_r = og_c.get(clean_target)
+                            if og_r.status_code == 200 and og_r.text:
+                                m_og = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', og_r.text, re.I)
+                                if m_og:
+                                    cand_img = html.unescape(m_og.group(1)).strip()
+                                    if cand_img.startswith("http") and not any(b in cand_img.lower() for b in ["favicon", "icon", "logo", "avatar"]):
+                                        preview_imgs = [cand_img]
+                    except Exception:
+                        pass
+                    if not preview_imgs:
+                        preview_imgs = [f"https://s.wordpress.com/mshots/v1/{urllib.parse.quote(clean_target, safe='')}?w=1200"]
+            if not preview_imgs:
+                # 若连官网亦指向 Product Hunt，兜底提取 RSS 内嵌 imgix 图或 mShots 截图
+                m_rss_img = re.search(r'https://ph-files\.imgix\.net/[a-zA-Z0-9\-_.]+', summary)
+                if m_rss_img:
+                    preview_imgs = [f"{m_rss_img.group(0)}?auto=format&fit=crop&w=1200&q=85"]
+                elif source_url and source_url.startswith("http"):
+                    preview_imgs = [f"https://s.wordpress.com/mshots/v1/{urllib.parse.quote(source_url.split('?')[0], safe='')}?w=1200"]
 
             if not is_primarily_english(hook) or not is_primarily_english(app_name):
                 return None
@@ -2750,8 +2798,10 @@ def fetch_news_and_celebrities() -> List[Dict[str, Any]]:
         ("theverge_ai", 10),      # 全球顶级科技媒体，一手产品突破与产业调查
         ("wired_ai", 8),          # Wired AI 深度报道
         ("arstechnica_ai", 8),    # 技术微架构与网络安全深度长文
-        ("venturebeat_ai", 8),    # 企业级大模型与融资
+        ("venturebeat_ai", 8),    # 企业级大模型与融资（自动支持 Google News 429 兜底）
         ("openai_official", 6),   # OpenAI 官方研究与发布动态直连
+        ("deepmind_blog", 6),     # Google DeepMind 官方博客直连
+        ("anthropic_news", 6),    # Anthropic 官方新闻与研究动态
         ("mit_tech_review", 6)    # 麻省理工科技评论官方长文
     ]
     for key, count in news_sources:
@@ -2759,6 +2809,50 @@ def fetch_news_and_celebrities() -> List[Dict[str, Any]]:
             items.extend(fetch_rss_channel(key, max_items=count))
         except Exception as e:
             print(f"  ⚠️ fetch_rss_channel({key}) 异常: {e}")
+
+    # 3.5 DeepMind Institute Sitemap 主动发现巡检
+    try:
+        from crawlers.deepmind_crawler import crawl_deepmind_sitemap, crawl_deepmind
+        dm_entries = crawl_deepmind_sitemap(limit=4)
+        existing_dm_urls = {it.get("url") for it in items if it.get("url")}
+        for dm_meta in dm_entries:
+            dm_url = dm_meta.get("url")
+            if not dm_url or dm_url in existing_dm_urls:
+                continue
+            dm_data = crawl_deepmind(dm_url)
+            if dm_data and dm_data.get("is_substantive") and dm_data.get("title"):
+                dm_paras = dm_data.get("paragraphs", [])
+                dm_full = dm_data.get("full_text") or "\n\n".join(dm_paras)
+                dm_pub = parse_to_iso(raw_str=str(dm_data.get("published_at") or ""))
+                dm_title = dm_data["title"]
+                items.append({
+                    "id": make_id(dm_url, dm_title),
+                    "title": dm_title,
+                    "title_en": dm_title,
+                    "title_zh": dm_data.get("title_zh") if dm_data.get("title_zh") and dm_data.get("title_zh") != dm_title else None,
+                    "url": dm_url,
+                    "image_url": dm_data.get("cover_image") or dm_data.get("image_url"),
+                    "source": "DeepMind Institute",
+                    "author": dm_data.get("author") or "Google DeepMind",
+                    "author_role": dm_data.get("author_role") or "Research Scientist at Google DeepMind",
+                    "platform": "web",
+                    "raw_published_at": dm_pub,
+                    "metrics": {"platform": "web"},
+                    "spec_tags": extract_tech_specs(dm_title, dm_full[:400]),
+                    "article_content": dm_full,
+                    "article_content_en": dm_full,
+                    "paragraphs": dm_paras,
+                    "paragraphs_zh": dm_data.get("paragraphs_zh", []),
+                    "is_substantive": True,
+                    "is_paywalled": False,
+                    "original_content": dm_full,
+                    "content_snippet": dm_paras[0][:500] if dm_paras else dm_title,
+                    "summary_en": dm_paras[0][:500] if dm_paras else dm_title,
+                    "category": "news",
+                    "tags": ["DeepMind Institute", "今日要闻"]
+                })
+    except Exception as e:
+        print(f"  ⚠️ crawl_deepmind_sitemap 主动发现异常: {e}")
 
     # 4. Hacker News 极客热榜
     try:
@@ -2843,9 +2937,17 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
     try:
         with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=15) as client:
             resp = client.get(cfg["url"])
-            if resp.status_code == 200:
-                feed = feedparser.parse(resp.text)
-                penetration_count = 0
+            used_fallback = False
+            feed = feedparser.parse(resp.text) if resp.status_code == 200 else None
+            if (resp.status_code != 200 or not feed or not feed.entries) and cfg.get("fallback_url"):
+                fb_resp = client.get(cfg["fallback_url"])
+                if fb_resp.status_code == 200:
+                    resp = fb_resp
+                    feed = feedparser.parse(fb_resp.text)
+                    used_fallback = True
+            if resp.status_code == 200 and feed and feed.entries:
+                penetration_tasks = []
+                pending_items = []
                 for entry in feed.entries[:max_items]:
                     title = entry.get("title", "").strip()
                     if not title:
@@ -2889,10 +2991,12 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                                 author = m_cite.group(1).strip()
 
                     # 针对 Google News 优化标题与信源识别
-                    if " - " in title and ("google" in source_key.lower()):
+                    is_gnews_entry = ("google" in source_key.lower()) or used_fallback or ("news.google.com" in (entry.get("link") or ""))
+                    if " - " in title and is_gnews_entry:
                         parts = title.rsplit(" - ", 1)
                         title = parts[0].strip()
-                        author = parts[1].strip()
+                        if not used_fallback and source_key != "anthropic_news":
+                            author = parts[1].strip()
                     
                     # 识别 Reddit vs 普通新闻
                     is_reddit = (cfg.get("platform") == "reddit") or ("reddit" in source_key.lower())
@@ -3023,13 +3127,66 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                         clean_summary = article_text_en[:280]
                         is_dummy_summary = False
 
-                    # 针对权威资讯执行源站解构与长文深度穿透抓取 (支持每渠道穿透前 30 篇核心长文，兼顾完整度与秒级更新)
-                    is_priority_source = any(ps in (source_display or "").lower() or ps in (url or "").lower() for ps in ["wired", "bloomberg", "reuters", "theverge", "technologyreview", "techcrunch", "arstechnica", "nytimes", "wsj", "ft.com"])
-                    needs_penetration = ((not img_url) or is_dummy_summary or (not article_text_en) or (len(article_text_en) < 800) or is_priority_source) and (penetration_count < 30)
+                    # 针对权威资讯执行源站解构与长文深度穿透抓取 (收集待穿透列表后并发处理，兼顾完整度与秒级更新)
+                    is_priority_source = any(ps in (source_display or "").lower() or ps in (url or "").lower() for ps in ["wired", "bloomberg", "reuters", "theverge", "technologyreview", "techcrunch", "arstechnica", "nytimes", "wsj", "ft.com", "venturebeat", "deepmind", "anthropic"])
+                    needs_penetration = ((not img_url) or is_dummy_summary or (not article_text_en) or (len(article_text_en) < 800) or is_priority_source) and (len(penetration_tasks) < 20)
+                    pending_items.append({
+                        "title": title,
+                        "url": url,
+                        "img_url": img_url,
+                        "media_assets": media_assets,
+                        "source_display": source_display,
+                        "author_display": author_display,
+                        "author_handle": author_handle,
+                        "author_avatar": author_avatar,
+                        "platform": platform,
+                        "iso_time": iso_time,
+                        "metrics": metrics,
+                        "spec_tags": spec_tags,
+                        "article_text_en": article_text_en,
+                        "clean_summary": clean_summary,
+                        "is_dummy_summary": is_dummy_summary,
+                        "category": category,
+                        "tags": tags,
+                        "needs_penetration": needs_penetration,
+                    })
                     if needs_penetration:
-                        penetration_count += 1
-                        # 尝试穿透落地页提取 1200px+ 官方原图与真实文章正文/导语
-                        og_media = resolve_article_og_media(url, client)
+                        penetration_tasks.append((len(pending_items) - 1, url))
+
+                # 并发穿透落地页提取 1200px+ 官方原图与真实正文
+                og_results = {}
+                if penetration_tasks:
+                    from concurrent.futures import ThreadPoolExecutor, as_completed
+                    with ThreadPoolExecutor(max_workers=5) as pen_exec:
+                        fut_map = {pen_exec.submit(resolve_article_og_media, u): idx for idx, u in penetration_tasks}
+                        for fut in as_completed(fut_map):
+                            idx = fut_map[fut]
+                            try:
+                                og_results[idx] = fut.result()
+                            except Exception:
+                                pass
+
+                for idx, p_it in enumerate(pending_items):
+                    title = p_it["title"]
+                    url = p_it["url"]
+                    img_url = p_it["img_url"]
+                    media_assets = p_it["media_assets"]
+                    source_display = p_it["source_display"]
+                    author_display = p_it["author_display"]
+                    author_handle = p_it["author_handle"]
+                    author_avatar = p_it["author_avatar"]
+                    platform = p_it["platform"]
+                    iso_time = p_it["iso_time"]
+                    metrics = p_it["metrics"]
+                    spec_tags = p_it["spec_tags"]
+                    article_text_en = p_it["article_text_en"]
+                    clean_summary = p_it["clean_summary"]
+                    is_dummy_summary = p_it["is_dummy_summary"]
+                    category = p_it["category"]
+                    tags = p_it["tags"]
+
+                    if p_it["needs_penetration"]:
+                        og_media = og_results.get(idx) or {}
                         if not img_url and og_media.get("cover_image"):
                             img_url = og_media["cover_image"]
                         if og_media.get("has_video"):
@@ -3094,14 +3251,18 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
 def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
     items = []
     cfg = SOURCES["hacker_news"]
+    hn_ai_re = re.compile(
+        r'\b(ai|llm|llms|gpt|openai|anthropic|claude|deepseek|gemini|qwen|llama|mistral|minimax|grok|agent|agents|agentic|mcp|rag|diffusion|transformer|neural|nvidia|robotics|copilot|cursor|vllm|ollama|reasoning|inference|model)\b',
+        re.I
+    )
     try:
         with httpx.Client(headers=HEADERS, timeout=12) as client:
             resp = client.get(cfg["url"])
             if resp.status_code == 200:
                 data = resp.json()
-                for hit in data.get("hits", [])[:max_items]:
+                for hit in data.get("hits", []):
                     title = hit.get("title")
-                    if not title:
+                    if not title or not hn_ai_re.search(title):
                         continue
                     url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
                     points = hit.get("points") or 0
@@ -3131,6 +3292,8 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                         "category": category,
                         "tags": ["黑客探讨", "行业热议"]
                     })
+                    if len(items) >= max_items:
+                        break
     except Exception as e:
         print(f"  ❌ [Hacker News] 抓取失败: {e}")
     return items

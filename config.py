@@ -1,6 +1,9 @@
 """
 AI Radar 2.0 Config - Data Sources and Category Definitions
 """
+from __future__ import annotations
+
+from typing import Dict, List, Any
 
 # 分栏定义 (中英双语)
 CATEGORIES = {
@@ -540,6 +543,19 @@ SOURCES = {
     "venturebeat_ai": {
         "name": "VentureBeat AI",
         "url": "https://venturebeat.com/category/ai/feed/",
+        "fallback_url": "https://news.google.com/rss/search?q=site:venturebeat.com+(AI+OR+LLM+OR+OpenAI+OR+Anthropic+OR+Nvidia)+when:2d&hl=en-US&gl=US&ceid=US:en",
+        "default_category": "news",
+        "type": "rss"
+    },
+    "deepmind_blog": {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "default_category": "news",
+        "type": "rss"
+    },
+    "anthropic_news": {
+        "name": "Anthropic 官方动态",
+        "url": "https://news.google.com/rss/search?q=site:anthropic.com/news+when:14d&hl=en-US&gl=US&ceid=US:en",
         "default_category": "news",
         "type": "rss"
     },
@@ -569,7 +585,7 @@ SOURCES = {
     },
     "hacker_news": {
         "name": "Hacker News",
-        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI+OR+LLM+OR+OpenAI+OR+Claude+OR+DeepSeek&hitsPerPage=15",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI+LLM+OpenAI+Claude+DeepSeek+Agent+Gemini&optionalWords=AI,LLM,OpenAI,Claude,DeepSeek,Agent,Gemini&numericFilters=points>=5&hitsPerPage=20",
         "default_category": "news",
         "type": "hn_api"
     },

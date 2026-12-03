@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-11-28 02:14:54 UTC` | **代码文件**: `124` 个 | **索引符号**: `1448` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-03 18:07:48 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -63,12 +63,12 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (252.3 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (252.5 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (119.2 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
-- [`fetcher.py`](../fetcher.py) (198.7 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
+- [`fetcher.py`](../fetcher.py) (208.1 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (56.4 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (41.9 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
-- [`config.py`](../config.py) (109.9 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
+- [`config.py`](../config.py) (111.4 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
 - [`knowledge_base.py`](../knowledge_base.py) (20.1 KB): `DynamicKnowledgeStore`
 - [`translate_fast.py`](../translate_fast.py) (4.6 KB): `is_valid_chinese_content, translate_single_item, ensure_articles_translated, sync_all_json_files`
 
@@ -76,10 +76,10 @@
 *Top 3 今日突破、大V思辨矩阵、5W1H 事实提炼、工具融合与中英语言纯度哨兵。*
 
 - [`curator_engine.py`](../curator_engine.py) (54.1 KB): `parse_item_pub_time, curate_news_column, curate_celebrity_column, is_blacklisted_tool, detect_tool_domain...`
-- [`topic_cluster.py`](../topic_cluster.py) (68.7 KB): `get_gemini_client, generate_24h_topic_focus, build_topic_focus_html, load_latest_topic_focus`
-- [`language_sentinel.py`](../language_sentinel.py) (29.8 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, sanitize_item_language...`
+- [`topic_cluster.py`](../topic_cluster.py) (68.8 KB): `get_gemini_client, generate_24h_topic_focus, build_topic_focus_html, load_latest_topic_focus`
+- [`language_sentinel.py`](../language_sentinel.py) (30.6 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, sanitize_item_language...`
 - [`tweet_classifier.py`](../tweet_classifier.py) (13.9 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
-- [`tool_fusion.py`](../tool_fusion.py) (21.0 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
+- [`tool_fusion.py`](../tool_fusion.py) (22.8 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
 
 ### 静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)
 *单篇静态落地页编译、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。*
@@ -95,7 +95,7 @@
 ### 短视频与多模态实战层 (Video & Multimodal Engine)
 *YouTube / Bilibili / TikTok 实战视频发现、24-48h 时效切片与提示词库。*
 
-- [`viral_video_engine.py`](../viral_video_engine.py) (116.7 KB): `VideoTimeTuple, get_dynamic_news_hotspots, parse_youtube_views, is_promotional_or_junk, calculate_video_momentum...`
+- [`viral_video_engine.py`](../viral_video_engine.py) (127.4 KB): `VideoTimeTuple, get_dynamic_news_hotspots, parse_youtube_views, is_promotional_or_junk, calculate_video_momentum...`
 - [`prompts_and_videos.py`](../prompts_and_videos.py) (131.5 KB): `get_curated_actionable_prompts, get_curated_tutorials`
 
 ### 前端客户端与单页交互 (Frontend SPA, Theme & Monetization)
@@ -133,7 +133,7 @@
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
 - [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (7.0 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
 - [`scripts/push_indexnow.py`](../scripts/push_indexnow.py) (4.0 KB): `extract_urls_from_sitemap, submit_indexnow, main`
-- [`scripts/rebuild_public_data.py`](../scripts/rebuild_public_data.py) (7.2 KB): `clean_archive_item, clean_public_item, parse_time, rebuild`
+- [`scripts/rebuild_public_data.py`](../scripts/rebuild_public_data.py) (7.8 KB): `clean_archive_item, clean_public_item, parse_time, rebuild`
 - [`scripts/purify_language_data.py`](../scripts/purify_language_data.py) (14.7 KB): `translate_en_string, purify_item, process_file, main`
 - [`scripts/sync_curated_tools.py`](../scripts/sync_curated_tools.py) (3.0 KB): `main`
 - [`scripts/enrich_github_tools.py`](../scripts/enrich_github_tools.py) (13.3 KB): `clean_url, get_mshots_url, extract_gh_owner_repo, fetch_readme, extract_website_from_readme...`
@@ -180,22 +180,22 @@
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
 - **`data/apify_crawler_state.json`** (`385.3 KB`)
-- **`data/archive_celebrity.json`** (`27.62 MB`)
-- **`data/archive_news.json`** (`66.24 MB`)
-- **`data/curated_column_highlights.json`** (`36.9 KB`)
+- **`data/archive_celebrity.json`** (`31.15 MB`)
+- **`data/archive_news.json`** (`72.97 MB`)
+- **`data/curated_column_highlights.json`** (`43.0 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
-- **`data/github_stars_history.json`** (`102.4 KB`)
-- **`data/indexnow_ledger.json`** (`302.9 KB`)
-- **`data/knowledge_graph.json`** (`69.6 KB`)
-- **`data/latest_news.json`** (`24.66 MB`)
-- **`data/latest_wechat.json`** (`29.3 KB`)
-- **`data/master_archive.json`** (`90.43 MB`)
-- **`data/processed_news_ledger.json`** (`9.82 MB`)
-- **`data/sota_model_registry.json`** (`9.5 KB`)
-- **`data/topic_focus.json`** (`18.6 KB`)
-- **`public/data/latest_news.json`** (`613.7 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `27` 个文件，合计 `16.52 MB`（anthropic, arstechnica, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`data/github_stars_history.json`** (`106.4 KB`)
+- **`data/indexnow_ledger.json`** (`340.1 KB`)
+- **`data/knowledge_graph.json`** (`75.7 KB`)
+- **`data/latest_news.json`** (`28.25 MB`)
+- **`data/latest_wechat.json`** (`29.9 KB`)
+- **`data/master_archive.json`** (`100.96 MB`)
+- **`data/processed_news_ledger.json`** (`10.62 MB`)
+- **`data/sota_model_registry.json`** (`9.7 KB`)
+- **`data/topic_focus.json`** (`32.7 KB`)
+- **`public/data/latest_news.json`** (`618.1 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `28` 个文件，合计 `21.12 MB`（anthropic, arstechnica, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 

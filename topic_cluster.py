@@ -84,6 +84,8 @@ def get_gemini_client():
     """获取 Gemini API 客户端，支持多 Key 自动适配与主备容灾"""
     for candidate_key in [
         os.getenv("GEMINI_API_KEY_TOPICS", "").strip(),
+        os.getenv("GEMINI_API_KEY_TOPIC", "").strip(),
+        os.getenv("GEMINI_API_KEY_2", "").strip(),
         os.getenv("GEMINI_API_KEY", "").strip(),
         os.getenv("GEMINI_API_KEY_NEWS", "").strip(),
     ]:

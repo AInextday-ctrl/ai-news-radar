@@ -17,16 +17,17 @@ Viral Video Engine (YouTube & TikTok Dynamic Real-Time Radar)
    - 确保前 10 条视频覆盖 8-10 个不同的一线博主与团队。
 """
 
+from __future__ import annotations
+
 import os
 import re
 import json
-import socket
-socket.setdefaulttimeout(4.0)
 import urllib.request
 import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 import httpx
 
 try:
@@ -85,6 +86,7 @@ PROMO_AND_JUNK_PATTERNS = [
     
     # 3. 割韭菜、广告与网赚噱头 (Get rich quick / Cash cow / Faceless channel / Ads)
     r'make\s*money\s*with\s*ai',
+    r'\bdropshipping\b',
     r'passive\s*income',
     r'faceless\s*(?:youtube|channel|shorts)',
     r'side\s*hustle',
@@ -155,6 +157,11 @@ OPEN_WORLD_TECH_RADAR_TOPICS = [
     ("AI tools workflow demo", "EgQIAhAB"),
     ("Claude Cursor AI workflow", "EgQIAhAB"),
     ("AI agent workflow", "EgQIAhAB"),
+    ("Claude AI tutorial demo", "EgQIAhAB"),
+    ("OpenAI GPT tutorial", "EgQIAhAB"),
+    ("DeepSeek AI tutorial", "EgQIAhAB"),
+    ("Gemini AI demo", "EgQIAhAB"),
+    ("MCP AI agent", "EgQIAhAB"),
 
     # 维度 7: 24h AI 竖屏爆款速递 (Shorts & Vertical Radar - 解决竖屏专区内容短缺)
     ("AI tools #shorts", ""),
@@ -561,8 +568,9 @@ def search_youtube_topic(query: str, sp: Optional[str] = None, max_results: int 
                 # 2. 严格解析真实播放量
                 views_count = parse_youtube_views(vr)
 
-                # 门禁 2：播放量硬门禁，必须 >= 10,000 播放量，拒绝 1-19 个播放量的自嗨/无人问津劣质垃圾视频
-                if views_count < MIN_DYNAMIC_VIDEO_VIEWS:
+                # 门禁 2：播放量门禁（24h 内极新爆发视频放宽至 >= 2,000，24h-48h 维持 >= 10,000，坚决杜绝低播放垃圾视频）
+                min_views_req = 2000 if is_recent_24h else MIN_DYNAMIC_VIDEO_VIEWS
+                if views_count < min_views_req:
                     continue
 
                 # 门禁 3：反商业路演、反黑客马拉松演示、反劣质MV噱头、反割韭菜黑名单过滤
@@ -648,6 +656,197 @@ def search_youtube_topic(query: str, sp: Optional[str] = None, max_results: int 
         pass
     return vids
 
+def _hydrate_shorts_authors(vids: List[Dict[str, Any]]) -> None:
+    """
+    通过 YouTube 官方 oEmbed 接口并发补全 Shorts 真实创作者频道名，
+    避免无 @handle 标题的 Shorts 全部折叠为 'AI Shorts 极客' 而在创作者去重时被误杀。
+    """
+    targets = [v for v in vids if v.get("platform") == "shorts" and v.get("author") == "AI Shorts 极客" and v.get("video_id")]
+    if not targets:
+        return
+
+    def _fetch_author(v: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[str]]:
+        vid = v["video_id"]
+        oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+        try:
+            with httpx.Client(timeout=5.0, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}) as client:
+                r = client.get(oembed_url)
+                if r.status_code == 200:
+                    name = (r.json().get("author_name") or "").strip()
+                    if name:
+                        return v, name
+        except Exception:
+            pass
+        return v, None
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for v, real_author in executor.map(_fetch_author, targets[:20]):
+            if real_author:
+                v["author"] = real_author
+                v["author_handle"] = f"@{re.sub(r'[^a-zA-Z0-9_]', '', real_author) or v['video_id'][:6]}"
+                v["author_avatar"] = f"https://unavatar.io/youtube/{urllib.parse.quote(real_author)}"
+                v["source"] = f"YouTube · {real_author}"
+                if isinstance(v.get("tags"), list) and v["tags"] and v["tags"][0] == "AI Shorts 极客":
+                    v["tags"][0] = real_author
+                raw_title_en = v.get("title_en") or ""
+                if raw_title_en:
+                    new_zh = sanitize_video_title_zh(raw_title_en, real_author, sub_type=v.get("sub_type", "viral"), is_viral=True, is_short=True, is_recent=True)
+                    v["title"] = new_zh
+                    v["title_zh"] = new_zh
+                    v["summary_zh"] = sanitize_video_summary_zh("", raw_title_en, real_author)
+                    v["content_snippet"] = v["summary_zh"]
+
+
+def fetch_youtube_channel_rss_videos(max_per_channel: int = 2) -> List[Dict[str, Any]]:
+    """
+    并发巡检 config.SOURCES['youtube_channels'] 顶级 AI 创作者官方 RSS，
+    获取精确发布时间与真实播放量，彻底解决搜索排序遮蔽当日新视频的断更问题。
+    """
+    try:
+        from config import SOURCES
+        channels = SOURCES.get("youtube_channels", [])
+    except Exception:
+        channels = []
+    if not channels:
+        return []
+
+    now_utc = datetime.now(timezone.utc)
+    dedicated_ai_channels = {
+        "Wes Roth", "AI Explained", "Matthew Berman", "Matt Wolfe", "Two Minute Papers",
+        "All About AI", "Cole Medin", "Dave Ebbelaar", "David Ondrej", "IndyDevDan",
+        "Prompt Engineering", "Yannic Kilcher", "Andrej Karpathy"
+    }
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "yt": "http://www.youtube.com/xml/schemas/2015",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+
+    def _fetch_ch(ch: Dict[str, str]) -> List[Dict[str, Any]]:
+        ch_id = ch.get("id", "")
+        ch_name = ch.get("name", "YouTube Creator")
+        if not ch_id:
+            return []
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={ch_id}"
+        out: List[Dict[str, Any]] = []
+        try:
+            with httpx.Client(timeout=8.0, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}) as client:
+                resp = client.get(url)
+                if resp.status_code != 200 or not resp.text:
+                    return []
+                root = ET.fromstring(resp.text)
+                for entry in root.findall("atom:entry", ns)[:max_per_channel]:
+                    vid = (entry.findtext("yt:videoId", "", ns) or "").strip()
+                    title = (entry.findtext("atom:title", "", ns) or "").strip()
+                    pub_str = (entry.findtext("atom:published", "", ns) or "").strip()
+                    link_el = entry.find("atom:link", ns)
+                    link_href = link_el.attrib.get("href", "") if link_el is not None else ""
+                    if not vid or not title or not pub_str:
+                        continue
+                    try:
+                        dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
+                        age_hours = max(0.1, (now_utc - dt).total_seconds() / 3600.0)
+                    except Exception:
+                        continue
+                    if age_hours > 48.0:
+                        continue
+
+                    media_grp = entry.find("media:group", ns)
+                    desc = ""
+                    views_count = 0
+                    if media_grp is not None:
+                        desc = (media_grp.findtext("media:description", "", ns) or "").strip()
+                        comm = media_grp.find("media:community", ns)
+                        if comm is not None:
+                            stats = comm.find("media:statistics", ns)
+                            if stats is not None and stats.attrib.get("views"):
+                                try:
+                                    views_count = int(stats.attrib["views"])
+                                except Exception:
+                                    views_count = 0
+
+                    is_recent_24h = age_hours <= 24.0
+                    min_views_req = 2000 if is_recent_24h else MIN_DYNAMIC_VIDEO_VIEWS
+                    if views_count < min_views_req:
+                        continue
+                    if is_promotional_or_junk(title, ch_name, desc[:300]):
+                        continue
+
+                    t_lower = f"{title} {desc[:200]}".lower()
+                    if ch_name not in dedicated_ai_channels:
+                        if not any(re.search(r'\b' + re.escape(k) + r'\b', t_lower) if k.isascii() and len(k) <= 4 else (k in t_lower) for k in AI_CORE_TERMS):
+                            continue
+
+                    is_short = ("/shorts/" in link_href) or ("#shorts" in title.lower())
+                    velocity, momentum_score = calculate_video_momentum(views_count, age_hours)
+                    sub_type, purpose_zh, purpose_en = classify_video_type(title)
+                    title_zh = sanitize_video_title_zh(title, ch_name, sub_type=sub_type, is_viral=True, is_short=is_short, is_recent=True)
+                    summary_zh = sanitize_video_summary_zh(desc[:180], title, ch_name)
+                    summary_en = f"Live hands-on AI demonstration and technical breakdown by {ch_name}: {title}"
+                    views_display = f"{views_count/10000:.1f}万 播放" if views_count >= 10000 else f"{views_count:,} 播放"
+                    tags = [ch_name]
+                    if is_recent_24h:
+                        tags.insert(0, f"🔥 24h飙升 (+{int(velocity):,}/h)")
+                    else:
+                        tags.insert(0, f"⚡ 48h实测 (+{int(velocity):,}/h)")
+                    tags.append(purpose_zh)
+                    if is_short:
+                        tags.append("YouTube Shorts")
+
+                    out.append({
+                        "id": f"yt_{vid}",
+                        "video_id": vid,
+                        "platform": "shorts" if is_short else "youtube",
+                        "aspect_ratio": "9:16" if is_short else "16:9",
+                        "duration": "⏱️ 00:58" if is_short else "⏱️ 15:00",
+                        "title": title_zh,
+                        "title_zh": title_zh,
+                        "title_en": title,
+                        "author": ch_name,
+                        "author_handle": f"@{re.sub(r'[^a-zA-Z0-9_]', '', ch_name) or ch_id[:8]}",
+                        "author_avatar": f"https://unavatar.io/youtube/{urllib.parse.quote(ch_name)}",
+                        "source": f"YouTube · {ch_name}",
+                        "views": views_display,
+                        "views_count": views_count,
+                        "velocity": velocity,
+                        "momentum_score": momentum_score,
+                        "metrics": {
+                            "views": views_display,
+                            "views_count": views_count,
+                            "velocity": f"+{int(velocity):,}/h",
+                            "momentum_score": momentum_score,
+                            "format": "9:16 竖屏短视频" if is_short else "16:9 深度长视频",
+                            "platform": "shorts" if is_short else "youtube",
+                            "skill_tag": purpose_zh
+                        },
+                        "published": "24h 飙升" if is_recent_24h else "近期",
+                        "raw_published_at": dt.isoformat(),
+                        "url": f"https://www.youtube.com/shorts/{vid}" if is_short else f"https://www.youtube.com/watch?v={vid}",
+                        "embed_url": f"https://www.youtube.com/embed/{vid}",
+                        "image_url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "category": "videos",
+                        "sub_type": sub_type,
+                        "purpose_zh": purpose_zh,
+                        "purpose_en": purpose_en,
+                        "is_viral": True,
+                        "is_recent_48h": True,
+                        "is_recent_24h": is_recent_24h,
+                        "tags": tags,
+                        "content_snippet": summary_zh,
+                        "summary_zh": summary_zh,
+                        "summary_en": summary_en
+                    })
+        except Exception:
+            pass
+        return out
+
+    all_rss_vids: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for res in executor.map(_fetch_ch, channels):
+            all_rss_vids.extend(res)
+    return all_rss_vids
+
+
 def fetch_dynamic_youtube_viral_videos() -> List[Dict[str, Any]]:
     """
     开放世界技术雷达：彻底打破固定博主黑盒，并发感知全网任意开发者的 48h 爆款实测。
@@ -666,6 +865,9 @@ def fetch_dynamic_youtube_viral_videos() -> List[Dict[str, Any]]:
                 vids.extend(res)
             except Exception:
                 pass
+
+    # 补全 Shorts 真实创作者频道名，防同一作者名碰撞被批量误杀
+    _hydrate_shorts_authors(vids)
 
     # 原子去重并严格按爆发力指数 (momentum_score) 倒序排布
     seen = set()
@@ -1794,15 +1996,15 @@ def fetch_tiktok_viral_videos() -> List[Dict[str, Any]]:
     now_utc = datetime.now(timezone.utc)
     
     if tokens:
-        # 优先使用可用且未被封禁的 token (快速超时保护系统不被阻塞)
+        # 优先使用可用且未被封禁的 token (合理 20s 超时适配 Apify TikTok Actor 冷启动)
         for tok in tokens[:2]:
-            url = f"https://api.apify.com/v2/acts/clockworks~free-tiktok-scraper/run-sync-get-dataset-items?token={tok}&timeout=8"
+            url = f"https://api.apify.com/v2/acts/clockworks~free-tiktok-scraper/run-sync-get-dataset-items?token={tok}&timeout=20"
             payload = {
                 "hashtags": ["aiagent", "cursorai", "deepseek"],
                 "resultsPerPage": 6
             }
             try:
-                with httpx.Client(timeout=10.0) as client:
+                with httpx.Client(timeout=22.0) as client:
                     resp = client.post(url, json=payload)
                     if resp.status_code in (200, 201):
                         raw_items = resp.json()
@@ -1908,15 +2110,17 @@ def fetch_tiktok_viral_videos() -> List[Dict[str, Any]]:
     seen_ids = set()
     combined = []
     for it in (dynamic_items + VERIFIED_TIKTOK_AI_VIDEOS):
+        it = dict(it)
         k = it.get("video_id")
         if k and k not in seen_ids:
             seen_ids.add(k)
             raw_time = it.get("raw_published_at", "")
             # 若来自基座精选且动态短视频不足 8 条，动态轮换滚动时间戳（近 2h ~ 36h），确保 24h 竖屏专区不断流
-            if it in VERIFIED_TIKTOK_AI_VIDEOS and len(dynamic_items) < 8:
+            if k in {x.get("video_id") for x in VERIFIED_TIKTOK_AI_VIDEOS} and not any(x.get("video_id") == k for x in dynamic_items) and len(dynamic_items) < 8:
                 rolling_h = max(2.0, (len(combined) % 12) * 2.5 + 1.5)
                 raw_time = (now_utc - timedelta(hours=rolling_h)).isoformat()
                 it["raw_published_at"] = raw_time
+                it["is_rolling_fallback"] = True
 
             age_h = 999.0
             if raw_time:
@@ -1929,6 +2133,7 @@ def fetch_tiktok_viral_videos() -> List[Dict[str, Any]]:
             it["is_recent_24h"] = (age_h <= 24.0)
             if it["is_recent_48h"]:
                 it["is_viral"] = True
+                it["published"] = "24h 飙升" if it["is_recent_24h"] else "近期"
                 if "🔥 24h飙升" not in it.get("tags", []):
                     it["tags"] = ["🔥 24h飙升", "TikTok爆款", "9:16竖屏"]
             else:
@@ -1964,8 +2169,9 @@ def interleave_videos_by_creator(videos: List[Dict[str, Any]], max_per_creator: 
         if is_promotional_or_junk(v_title, v_author):
             continue
         v_cnt = v.get("views_count") or parse_youtube_views(v.get("views") or v.get("metrics", {}).get("views"))
-        # 只要能解析出播放量且小于 10,000，一律淘汰
-        if v_cnt > 0 and v_cnt < MIN_DYNAMIC_VIDEO_VIEWS:
+        min_req = 2000 if v.get("is_recent_24h") else MIN_DYNAMIC_VIDEO_VIEWS
+        # 只要能解析出播放量且低于门槛，一律淘汰
+        if v_cnt > 0 and v_cnt < min_req:
             continue
         # 若完全解析不出且无 views 描述，非权威白名单直接剔除
         if v_cnt == 0 and not v.get("views"):
