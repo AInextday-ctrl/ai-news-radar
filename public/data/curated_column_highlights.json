@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-03 05:48:29 UTC",
+  "generated_at": "2026-12-03 07:04:25 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-03 05:48:29 UTC",
+      "updated_at": "2026-12-03 07:04:25 UTC",
       "headline_item": {
         "id": "83159c55b009de07",
         "tag_zh": "📰 业界动态",
@@ -125,7 +125,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-03 05:48:29 UTC",
+      "updated_at": "2026-12-03 07:04:25 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -233,34 +233,6 @@
           "url": "https://x.com/levelsio/status/2127793229303288304"
         },
         {
-          "id": "f42b02441d07eddf",
-          "name": "Thibault Sottiaux (Tibo)",
-          "handle": "@thsottiaux",
-          "role_zh": "OpenAI Codex 负责人 / 前沿模型产品主管",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/thsottiaux",
-          "topic_zh": "Thibault Sottiau",
-          "topic_en": "Thibault Sottiaux (T",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：太平洋标准时间明天下午 4 点左右进行全球重置。我们就这么回来了，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "Global reset tomorrow around 4pm PST. We're so back",
-          "quote_zh": "太平洋标准时间明天下午 4 点左右进行全球重置。我们就这么回来了",
-          "quote_en": "Global reset tomorrow around 4pm PST. We're so back",
-          "thesis_zh": "深入探讨Thibault Sottiau的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Thibault Sottiaux (T, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-01T06:13:50+00:00",
-          "url": "https://x.com/thsottiaux/status/2127647342405054646"
-        },
-        {
           "id": "2561d7f3140664f8",
           "name": "@dhinchcliffe",
           "handle": "@dhinchcliffe",
@@ -287,12 +259,40 @@
           },
           "published_at": "2026-12-01T20:51:08+00:00",
           "url": "https://x.com/dhinchcliffe/status/2127868120052416964"
+        },
+        {
+          "id": "09fd80f0b9c7fca7",
+          "name": "@ajassy",
+          "handle": "@ajassy",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ajassy",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "式权重模型相当。\n\n通常，对于高度智能的模型，它们相对较慢且昂贵。因此两者都不是。与其他领先的前沿模型相比，它的速度明显更快，而且成本更低。\n\n在软件工程任务上，它平均每项任务需要 14.3 分钟，费用为 1.41 美元，比 Kimi K3.1 Pro 快约 1.5 倍，成本低约 10%，比 Opus 5.5 快约 3.5 倍，成本约为 Opus 5.5 的十分之一。\n\n而且，它是开放重量。长期以来，世界需要一种非常高性能的美国开放模式。 Ergo 很高兴能够实现这一点。\n\n还有其他一些令人兴奋的公告，但我会标记更多。\n\n对于客户来说，推理速度越来越重要。 Ergo 经过优化，可以在 Trainium 上以每秒超过 400 个输出令牌的速度运行（至少是其他领先模型的两倍），这是模型和芯片方面共同创新如何为客户带来强大影响力的另一个例子。\n\n我们构建的新 Trainium3SR 芯片将推理预填充部分的 Trainium3 与推理解码部分的 SRAM 芯片相结合，将以每秒 2,200 个输出令牌的速度运行 Ergo。这很不寻常，也很引人注目。\n\n今天还分享的一点是，Trainium4 已经超出了我们去年宣布时设定的性能目标，目前有望实现 Trainium3 的计算能力提高 10 倍、内存带宽提高 5 倍、内存容量提高两倍。\n\n推理仍然太昂贵，而为了让客户按照自己的意愿广泛使用人工智能，它必须变得更便宜。芯片是其中非常重要的一部分，因此人们非常高兴能够在 2027 年下半年获得 Trainium4。\n\n在 CPU 方面，我们排名前 1,000 名的 EC2 客户中有超过 98% 使用 Graviton，这是有原因的：它的性价比比替代品高出 30-40%，并且自 2018 年推出以来为客户节省了约 11.8B 美元。\n\n我们的新 Graviton5 实例比以往任何时候都更快、更具成本效益，随着人工智能的发展，这一点更加重要，因为后期训练、强化学习和代理工具的使用大多在 CPU 上完成。\n\n我们的 Ergo 团队致力于快速迭代，因此预计我们在接下来的几个月中会做出更多贡献，并且您也可以期待我们在芯片方面继续进行发明。 https://www.aboutamazon.com/amazon-ergo",
+          "event_context_en": "Excited about some of the launches announced during Matt's AWS re:Invent keynote today.\n\nLet’s start with Ergo.\n\nAmazon ",
+          "quote_zh": "对今天 Matt 的 AWS re:Invent 主题演讲期间宣布的一些产品发布感到兴奋。\n\n让我们从尔格开始。\n\nAmazon Ergo 是一个专门为编码和代理而构建的推理模型。在智能方面，它比任何其他开放权重模型都更强，并且与领先的封闭式权重模型相当。\n\n通常，对于高度智能的模型，它们相对较慢且昂贵。因此两者都不是。与其他领先的前沿模型相比，它的速度明显更快，而且成本更低。\n\n在软件工程任务上，它平均每项任务需要 14.3 分钟，费用为 1.41 美元，比 Kimi K3.1 Pro 快约 1.5 倍，成本低约 10%，比 Opus 5.5 快约 3.5 倍，成本约为 Opus 5.5 的十分之一。\n\n而且，它是开放重量。长期以来，世界需要一种非常高性能的美国开放模式。 Ergo 很高兴能够实现这一点。\n\n还有其他一些令人兴奋的公告，但我会标记更多。\n\n对于客户来说，推理速度越来越重要。 Ergo 经过优化，可以在 Trainium 上以每秒超过 400 个输出令牌的速度运行（至少是其他领先模型的两倍），这是模型和芯片方面共同创新如何为客户带来强大力量的另一个例子。\n\n我们构建的新 Trainium3SR 芯片将推理预填充部分的 Trainium3 与推理解码部分的 SRAM 芯片相结合，将以每秒 2,200 个输出令牌的速度运行 Ergo。这很不寻常，也很引人注目。\n\n今天还分享的一点是，Trainium4 已经超出了我们去年宣布时设定的性能目标，目前有望实现 Trainium3 的计算能力提高 10 倍、内存带宽提高 5 倍、内存容量提高两倍。\n\n推理仍然太昂贵，而为了让客户按照自己的意愿广泛使用人工智能，它必须变得更便宜。芯片是其中非常重要的一部分，因此人们非常高兴能够在 2027 年下半年获得 Trainium4。\n\n在 CPU 方面，我们排名前 1,000 名的 EC2 客户中有超过 98% 使用 Graviton，这是有原因的：它的性价比比替代品高出 30-40%，并且自 2018 年推出以来为客户节省了约 11.8B 美元。\n\n我们的新 Graviton5 实例比以往更快、更具成本效益，随着人工智能的发展，这一点变得更加重要，因为后期训练、强化学习和代理工具的使用主要在 CPU 上完成。\n\n我们的 Ergo 团队致力于快速迭代，因此预计我们在接下来的几个月中会做出更多贡献，并且您也可以期待我们在芯片方面继续进行发明。 https://www.aboutamazon.com/amazon-ergo",
+          "quote_en": "Excited about some of the launches announced during Matt's AWS re:Invent keynote today.\n\nLet’s start with Ergo.\n\nAmazon Ergo is a reasoning model built from the ground-up for coding and agents. Intelligence-wise, it’s stronger than any of the other open weights models and in the ballpark of the leading closed ones.\n\nTypically, with highly intelligent models, they’re relatively slow and expensive. Ergo is neither. It’s meaningfully faster and less expensive than other leading frontier models. \n\nOn software engineering tasks, it averages 14.3 minutes and $1.41 per task, about 1.5 times as fast as Kimi K3.1 Pro at about 10% lower cost, and about 3.5 times faster than Opus 5.5 at about a tenth of the cost.\n\nAnd, it’s open weights. For a long time, the world has needed a very high performance, US open model. Ergo is pleased to deliver that.\n\nThere were several other exciting announcements, but I’ll flag a few more. \n\nIncreasingly, inference speed is paramount for customers. Ergo has been optimized to run at over 400 output tokens per second on Trainium (at least twice as fast as other leading models), another example of how innovating on the model and chip side together is powerful for customers.\n\nThe new Trainium3SR chip we’ve built, which combines Trainium3 on the prefill part of inference with an SRAM chip on the decode part of inference, will run Ergo at 2,200 output tokens per second. That’s quite unusual, and compelling.\n\nAlso shared today is that Trainium4 is already exceeding the performance goals we set when we announced it last year, and is now on track for 10x the compute, 5x the memory bandwidth, and twice the memory capacity of Trainium3. \n\nInference is still much too expensive, and for customers to use AI as expansively as they want, it has to get much cheaper. Chips are a really big part of that, so very excited for folks to get their hands on Trainium4 in the second half of 2027.\n\nOn the CPU side, there's a reason more than 98% of our top 1,000 EC2 customers use Graviton: it offers up to 30-40% better price-performance than alternatives and has saved customers about $11.8B since we launched it in 2018. \n\nOur new Graviton5 instances are faster and more cost-effective than ever, which matters even more as AI grows, since post-training, reinforcement learning, and agent tool use are mostly done on CPUs.\n\nOur Ergo team is set up to iterate quickly, so expect more coming from us in the next few months, and you can expect us to keep inventing on the chips side as well. https://www.aboutamazon.com/amazon-ergo",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-01T19:32:36+00:00",
+          "url": "https://x.com/ajassy/status/2127848356768837910"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-03 05:48:29 UTC",
+      "updated_at": "2026-12-03 07:04:25 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
