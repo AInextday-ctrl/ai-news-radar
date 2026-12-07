@@ -3410,7 +3410,22 @@ def save_news(items: list):
             master_dict[k] = it
 
     all_master_items = list(master_dict.values())
+    _now_save_ts = datetime.now(timezone.utc).timestamp()
+
+    def _is_recent_save_item(item_obj: Dict[str, Any], max_age_s: float = 259200.0) -> bool:
+        raw_p = str(item_obj.get("raw_published_at") or "").strip()
+        if not raw_p:
+            return True
+        try:
+            dt_p = datetime.fromisoformat(raw_p.replace("Z", "+00:00"))
+            if dt_p.tzinfo is None:
+                dt_p = dt_p.replace(tzinfo=timezone.utc)
+            return (_now_save_ts - dt_p.timestamp()) <= max_age_s
+        except Exception:
+            return True
+
     for it in all_master_items:
+        _is_rec = _is_recent_save_item(it, 259200.0)
         # 1. 彻底剔除假图、占位图、垃圾图章与抽象渐变色壁纸，无真实原图时保留 None，以纯文字排版优雅呈现
         img_val = str(it.get("image_url") or "").strip()
         if (not img_val) or any(bad in img_val.lower() for bad in [
@@ -3446,9 +3461,9 @@ def save_news(items: list):
                 common = sum(1 for c in s if c in title_zh)
                 if len(s) >= 12 and zh_chars >= 8 and s != title_zh and (title_zh not in s) and (common / max(len(s), 1) < 0.65):
                     it["summary_zh"] = s
-                else:
+                elif _is_rec:
                     it["summary_zh"] = generate_smart_fallback_summary(it, title_zh)
-            elif title_zh:
+            elif title_zh and _is_rec:
                 it["summary_zh"] = generate_smart_fallback_summary(it, title_zh)
 
         # 2.5 深度净化 ai_analysis 简报与点评 (彻底清除聚合器元废话与对不上的假模版套话)
@@ -3598,6 +3613,7 @@ def save_news(items: list):
     # 4. 【核心内容质量门禁与跨版块降级隐藏机制】：坚决剔除任何无法展现具体事实的空壳或伪造内容
     valid_master_items = []
     for it in all_master_items:
+        _is_rec = _is_recent_save_item(it, 259200.0)
         cat = it.get("category", "news")
         title = str(it.get("title_zh") or it.get("title") or "").strip()
         if not title or len(title) < 4:
@@ -3614,16 +3630,25 @@ def save_news(items: list):
             overlap = compute_title_summary_overlap(it["title_zh"], sum_zh)
             is_dup_title = (sum_zh.rstrip('。') == it["title_zh"].rstrip('。'))
             
-            if (not sum_zh or len(sum_zh) < 12 or 
+            if _is_rec and (not sum_zh or len(sum_zh) < 12 or 
                 (len(snip) >= 60 and (is_dup_title or overlap >= 0.65)) or
                 any(k in sum_zh for k in ["全面的最新新闻报道", "Google 新闻", "聚焦该事件", "查尔斯国王在苏格兰", "相关动态引发全球产业界广泛讨论与技术跟踪"])):
                 sum_zh = generate_smart_fallback_summary(it, it["title_zh"])
-            it["summary_zh"] = sum_zh
+            it["summary_zh"] = sum_zh or it.get("summary_zh") or ""
 
-            # 结构化增量事实提取 (Fact Bullets)
-            f_zh, f_en = extract_fact_bullets(it, it["title_zh"])
-            it["fact_bullets_zh"] = f_zh
-            it["fact_bullets_en"] = f_en
+            # 结构化增量事实提取 (Fact Bullets) —— 超 72h 归档历史条目若已完备则直接复用，避免重算阻塞
+            existing_fz = it.get("fact_bullets_zh")
+            existing_fe = it.get("fact_bullets_en")
+            if (
+                not _is_rec
+                and isinstance(existing_fz, list) and len(existing_fz) >= 2
+                and isinstance(existing_fe, list) and len(existing_fe) >= 2
+            ):
+                pass
+            else:
+                f_zh, f_en = extract_fact_bullets(it, it["title_zh"])
+                it["fact_bullets_zh"] = f_zh
+                it["fact_bullets_en"] = f_en
 
             # 资讯门禁 2: 占位图、假图与垃圾图彻底清除为 None，坚决不展示虚假图片
             img = str(it.get("image_url") or "").strip()
@@ -4399,7 +4424,7 @@ def run_pipeline():
                 continue
 
             # 2. 严格播放量硬门禁：24h 内极新爆发视频 >= 2,000，24h-48h 维持 >= 10,000，剔除 1-19 个播放量的自嗨/无人问津劣质垃圾视频
-            v_cnt = it.get("views_count") or parse_youtube_views(it.get("views") or it.get("metrics", {}).get("views"))
+            v_cnt = it.get("views_count") or parse_youtube_views(it.get("views") or (it.get("metrics") or {}).get("views"))
             min_video_views = 2000 if it.get("is_recent_24h") else MIN_DYNAMIC_VIDEO_VIEWS
             if v_cnt > 0 and v_cnt < min_video_views:
                 continue

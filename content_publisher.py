@@ -197,7 +197,7 @@ def format_static_arxiv_card(it: dict, is_zh: bool) -> str:
     title = safe_text(raw_t, 90)
 
     arxiv_id = safe_text(it.get("arxiv_id") or "2410.xxxxx", 20)
-    date_val = safe_text((it.get("date_zh") if is_zh else it.get("date_en")) or it.get("date", "2026-10"), 12)
+    date_val = safe_text((it.get("date_zh") if is_zh else it.get("date_en")) or it.get("date", "2026-10"), 24)
     spec = safe_text((it.get("spec_zh") if is_zh else it.get("spec_en")) or it.get("spec", "AI Breakthrough"), 30)
     if not is_zh and re.search(r'[一-鿿]', spec):
         spec = "AI Breakthrough"

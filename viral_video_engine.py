@@ -658,29 +658,92 @@ def search_youtube_topic(query: str, sp: Optional[str] = None, max_results: int 
 
 def _hydrate_shorts_authors(vids: List[Dict[str, Any]]) -> None:
     """
-    通过 YouTube 官方 oEmbed 接口并发补全 Shorts 真实创作者频道名，
-    避免无 @handle 标题的 Shorts 全部折叠为 'AI Shorts 极客' 而在创作者去重时被误杀。
+    通过 YouTube Watch 页面与 oEmbed 接口并发校对 Shorts 的真实发布时间与创作者频道名：
+    1) 纠正 shortsLockupViewModel 缺失发布日期导致的虚假 24h 飙升标记；
+    2) 剔除超过 7 天的陈旧 Shorts，避免历史老视频伪装成今日爆款；
+    3) 补全真实作者名，避免无 @handle 的 Shorts 全部折叠为 'AI Shorts 极客' 而误杀。
     """
-    targets = [v for v in vids if v.get("platform") == "shorts" and v.get("author") == "AI Shorts 极客" and v.get("video_id")]
+    targets = [v for v in vids if v.get("platform") == "shorts" and v.get("video_id")]
     if not targets:
         return
 
-    def _fetch_author(v: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[str]]:
+    now_utc = datetime.now(timezone.utc)
+
+    def _inspect_short(v: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[str], Optional[datetime]]:
         vid = v["video_id"]
-        oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+        real_author: Optional[str] = None
+        real_dt: Optional[datetime] = None
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "en-US,en;q=0.9"}
         try:
-            with httpx.Client(timeout=5.0, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}) as client:
-                r = client.get(oembed_url)
-                if r.status_code == 200:
-                    name = (r.json().get("author_name") or "").strip()
-                    if name:
-                        return v, name
+            with httpx.Client(timeout=6.0, follow_redirects=True, headers=headers) as client:
+                r = client.get(f"https://www.youtube.com/watch?v={vid}")
+                if r.status_code == 200 and r.text:
+                    html = r.text
+                    dm = (
+                        re.search(r'<meta\s+itemprop=["\'](?:uploadDate|datePublished)["\']\s+content=["\']([^"\']+)["\']', html)
+                        or re.search(r'"(?:publishDate|uploadDate)"\s*:\s*"([^"]+)"', html)
+                    )
+                    if dm:
+                        raw_d = dm.group(1).strip()
+                        try:
+                            if len(raw_d) == 10 and re.match(r"^\d{4}-\d{2}-\d{2}$", raw_d):
+                                real_dt = datetime.fromisoformat(raw_d + "T00:00:00+00:00")
+                            else:
+                                real_dt = datetime.fromisoformat(raw_d.replace("Z", "+00:00"))
+                            if real_dt.tzinfo is None:
+                                real_dt = real_dt.replace(tzinfo=timezone.utc)
+                        except Exception:
+                            real_dt = None
+                    if v.get("author") == "AI Shorts 极客":
+                        am = (
+                            re.search(r'"ownerChannelName"\s*:\s*"([^"\\]+)"', html)
+                            or re.search(r'<link\s+itemprop=["\']name["\']\s+content=["\']([^"\']+)["\']', html)
+                        )
+                        if am:
+                            real_author = am.group(1).strip()
+                if not real_author and v.get("author") == "AI Shorts 极客":
+                    ro = client.get(f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json")
+                    if ro.status_code == 200:
+                        name = (ro.json().get("author_name") or "").strip()
+                        if name:
+                            real_author = name
         except Exception:
             pass
-        return v, None
+        return v, real_author, real_dt
 
     with ThreadPoolExecutor(max_workers=8) as executor:
-        for v, real_author in executor.map(_fetch_author, targets[:20]):
+        for v, real_author, real_dt in executor.map(_inspect_short, targets[:20]):
+            if real_dt is not None:
+                age_hours = max(0.5, (now_utc - real_dt).total_seconds() / 3600.0)
+                views_count = int(v.get("views_count") or 0)
+                velocity, momentum_score = calculate_video_momentum(views_count, age_hours)
+                is_24h = age_hours <= 24.0
+                is_48h = age_hours <= 48.0
+                v["raw_published_at"] = real_dt.isoformat()
+                v["velocity"] = velocity
+                v["momentum_score"] = momentum_score
+                v["is_recent_24h"] = is_24h
+                v["is_recent_48h"] = is_48h
+                v["is_viral"] = age_hours <= 168.0
+                if isinstance(v.get("metrics"), dict):
+                    v["metrics"]["velocity"] = f"+{int(velocity):,}/h"
+                    v["metrics"]["momentum_score"] = momentum_score
+                if age_hours > 168.0:
+                    v["_stale_short"] = True
+                    v["published"] = real_dt.strftime("%Y-%m-%d")
+                elif is_24h:
+                    v["published"] = "24h 飙升"
+                elif is_48h:
+                    v["published"] = "48h 实测"
+                else:
+                    v["published"] = f"{max(2, int(age_hours // 24))}天前"
+                if isinstance(v.get("tags"), list):
+                    v["tags"] = [t for t in v["tags"] if "24h飙升" not in str(t) and "48h实测" not in str(t)]
+                    if is_24h:
+                        v["tags"].insert(1 if len(v["tags"]) > 1 else 0, f"🔥 24h飙升 (+{int(velocity):,}/h)")
+                    elif is_48h:
+                        v["tags"].insert(1 if len(v["tags"]) > 1 else 0, f"⚡ 48h实测 (+{int(velocity):,}/h)")
+
             if real_author:
                 v["author"] = real_author
                 v["author_handle"] = f"@{re.sub(r'[^a-zA-Z0-9_]', '', real_author) or v['video_id'][:6]}"
@@ -690,7 +753,14 @@ def _hydrate_shorts_authors(vids: List[Dict[str, Any]]) -> None:
                     v["tags"][0] = real_author
                 raw_title_en = v.get("title_en") or ""
                 if raw_title_en:
-                    new_zh = sanitize_video_title_zh(raw_title_en, real_author, sub_type=v.get("sub_type", "viral"), is_viral=True, is_short=True, is_recent=True)
+                    new_zh = sanitize_video_title_zh(
+                        raw_title_en,
+                        real_author,
+                        sub_type=v.get("sub_type", "viral"),
+                        is_viral=bool(v.get("is_viral", True)),
+                        is_short=True,
+                        is_recent=bool(v.get("is_recent_48h", False)),
+                    )
                     v["title"] = new_zh
                     v["title_zh"] = new_zh
                     v["summary_zh"] = sanitize_video_summary_zh("", raw_title_en, real_author)
@@ -866,8 +936,9 @@ def fetch_dynamic_youtube_viral_videos() -> List[Dict[str, Any]]:
             except Exception:
                 pass
 
-    # 补全 Shorts 真实创作者频道名，防同一作者名碰撞被批量误杀
+    # 补全 Shorts 真实发布时间与创作者频道名，剔除超期老视频并防作者名碰撞误杀
     _hydrate_shorts_authors(vids)
+    vids = [v for v in vids if not v.get("_stale_short")]
 
     # 原子去重并严格按爆发力指数 (momentum_score) 倒序排布
     seen = set()

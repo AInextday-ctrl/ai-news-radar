@@ -542,9 +542,10 @@ SOURCES = {
     },
     "venturebeat_ai": {
         "name": "VentureBeat AI",
-        "url": "https://venturebeat.com/category/ai/feed/",
+        "url": "https://venturebeat.com/feed/",
         "fallback_url": "https://news.google.com/rss/search?q=site:venturebeat.com+(AI+OR+LLM+OR+OpenAI+OR+Anthropic+OR+Nvidia)+when:2d&hl=en-US&gl=US&ceid=US:en",
         "default_category": "news",
+        "ai_filter": True,
         "type": "rss"
     },
     "deepmind_blog": {

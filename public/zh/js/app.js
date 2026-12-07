@@ -7819,7 +7819,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
           return getToolTime(b) - getToolTime(a);
         });
       } else {
-        // 'new' (今日最新入库): 严格按照筛选入库时间倒序排在首位
+        // 'new' (今日最新入库): 先按时间/周增星倒序，再执行多生态位首页首屏代表性抽样 (GitHub + Web/PH + HuggingFace)
         list.sort((a, b) => {
           const tB = getToolTime(b);
           const tA = getToolTime(a);
@@ -7829,6 +7829,24 @@ AI资讯雷达=رادار الذكاء الاصطناعي
           if (wkB !== wkA) return wkB - wkA;
           return (Number(b.utility_score) || 80) - (Number(a.utility_score) || 80);
         });
+        const picked = [];
+        const usedIds = new Set();
+        for (const orig of ['github', 'web', 'huggingface']) {
+          const found = list.find(it => getToolOrigin(it) === orig && !usedIds.has(it.id || it.url));
+          if (found) {
+            picked.push(found);
+            usedIds.add(found.id || found.url);
+          }
+        }
+        for (const it of list) {
+          if (picked.length >= 3) break;
+          const k = it.id || it.url;
+          if (!usedIds.has(k)) {
+            picked.push(it);
+            usedIds.add(k);
+          }
+        }
+        if (picked.length > 0) list = picked;
       }
 
       const displayTools = list.slice(0, 3);

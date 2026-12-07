@@ -10,6 +10,8 @@ AI Radar 2.0 - 统一动态知识图谱与自适应标签学习引擎 (Unified A
 4. 动态检索生成器 (Query Generator): 根据当前活跃 SOTA 实体与飙升标签，自适应生成 𝕏 / Apify 深度搜索式，彻底取代死板的静态字符串。
 """
 
+from __future__ import annotations
+
 import os
 import re
 import json
@@ -75,12 +77,23 @@ class DynamicKnowledgeStore:
 
         # 结合当前天梯榜最新顶尖代表 (SOTA 系列，严格过滤过时废弃版本如 Claude 3.7)
         sota_presets = [
-            "Claude Fable 5.1", "Claude Opus 5.5", "Claude Sonnet 5.5",
-            "GPT 6 Astra", "GPT 6 Sol", "GPT 5.6 Sol", "GPT 6 Luna",
+            "Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5",
+            "Gemini 4 Carbon", "Gemini 4 Argon", "GPT 6 Astra", "GPT 6.1 Sol",
             "DeepSeek-V4.1", "DeepSeek-V4", "GLM 5.3 Flash", "Step 5",
-            "Gemini 2.5", "Grok 3.5", "FLUX.2", "Kling 3.0", "Wan 2.5"
+            "FLUX.2", "Kling 3.0", "Wan 2.5", "Seedance 2.5"
         ]
-        combined = list(dict.fromkeys(active_list + sota_presets))
+        # 过滤出合理的学习版本号 (<= 15.0 且排除 typo/噪声实体)
+        clean_active = []
+        for m in active_list:
+            low_m = m.lower()
+            if "seadance" in low_m or "deepseek r 1.0" in low_m:
+                continue
+            nums = re.findall(r'\d+(?:\.\d+)?', m)
+            if nums and float(nums[-1]) > 15.0:
+                continue
+            clean_active.append(m)
+
+        combined = list(dict.fromkeys(sota_presets + clean_active))
         # 严格过滤掉已废弃的历史旧代模型 (如 Claude 3.7, Claude 3.5, GPT-4 等)
         deprecated_tokens = ["3.7", "3.5", "gpt-4", "gpt 4", "midjourney v5"]
         final_models = [m for m in combined if not any(dep in m.lower() for dep in deprecated_tokens)]
@@ -209,7 +222,13 @@ class DynamicKnowledgeStore:
             m = re.findall(r'\d+(?:\.\d+)?', str(s))
             return float(m[0]) if m else 0.0
 
-        if parse_v(new_version) > parse_v(cur_v_str):
+        new_v = parse_v(new_version)
+        cur_v = parse_v(cur_v_str)
+        # 严防年份(2026)、参数/倍数(100/500/777)或无关数字污染模型版本号
+        if new_v <= 0.0 or new_v > 15.0 or (cur_v > 0.0 and (new_v - cur_v) > 3.5):
+            return
+
+        if new_v > cur_v:
             today_date = datetime.now().strftime("%Y-%m-%d")
             for ver_obj in entity.get("versions", []):
                 if ver_obj.get("lifecycle_status") == "ACTIVE_SOTA":
@@ -314,18 +333,19 @@ class DynamicKnowledgeStore:
                 cls.ingest_version_update(e_id, v_str, text)
 
         potential_entities = [
-            ("seadance", "SeaDance 动作视频生成模型", [r'\b(seadance|sea\s*dance)\b']),
-            ("figure", "Figure 具身智能机器人", [r'\b(figure\s*0[1-9]|figure\s*robot)\b']),
-            ("alphafold", "AlphaFold 蛋白质结构大模型", [r'\b(alphafold\s*[1-9]?)\b']),
-            ("animateanyone", "AnimateAnyone 人物动作驱动模型", [r'\b(animateanyone)\b']),
-            ("groq_lpu", "Groq LPU 极速推理芯片", [r'\b(groq\s*lpu|groq)\b']),
+            ("seedance", "Seedance 动作视频生成模型", [r'\b(?:seedance|seadance|sea\s*dance)\b']),
+            ("figure", "Figure 具身智能机器人", [r'\b(?:figure\s*0[1-9]|figure\s*robot)\b']),
+            ("alphafold", "AlphaFold 蛋白质结构大模型", [r'\b(?:alphafold\s*[1-9]?)\b']),
+            ("animateanyone", "AnimateAnyone 人物动作驱动模型", [r'\b(?:animateanyone)\b']),
+            ("groq_lpu", "Groq LPU 极速推理芯片", [r'\b(?:groq\s*lpu|groq)\b']),
         ]
         for ent_id, ent_name, patterns in potential_entities:
             for pat in patterns:
                 m_match = re.search(pat, lower)
                 if m_match:
                     m_v = re.findall(rf'{pat}\s*(?:v)?(\d+(?:\.\d+)?)', lower)
-                    v = m_v[0] if m_v else "1.0"
+                    raw_v = m_v[0] if m_v else "1.0"
+                    v = raw_v[-1] if isinstance(raw_v, tuple) else str(raw_v)
                     cls.get_or_learn_entity(ent_id, ent_name, text, detected_version=v)
 
     @classmethod

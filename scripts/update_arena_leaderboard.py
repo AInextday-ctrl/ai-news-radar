@@ -210,7 +210,7 @@ def sync_arena_leaderboard(trigger_render: bool = True) -> bool:
                     d = json.load(f)
                 d["chatbot_arena"] = models
                 with open(ln_path, "w", encoding="utf-8") as f:
-                    json.dump(d, f, ensure_ascii=False, indent=2)
+                    json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
                 print(f"  ✓ 已同步更新: {ln_path} 中的 chatbot_arena")
             except Exception as e:
                 print(f"  ❌ 写入 {ln_path} 失败: {e}")

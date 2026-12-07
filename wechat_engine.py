@@ -32,7 +32,7 @@ except ImportError:
     pass
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -49,7 +49,8 @@ def get_gemini_client():
         return None
     try:
         from google import genai
-        return genai.Client(api_key=GEMINI_API_KEY)
+        from google.genai import types
+        return genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=30000))
     except Exception as e:
         print(f"[WeChat Engine] 提示: 未初始化 Gemini 客户端: {e}")
         return None

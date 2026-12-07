@@ -28,6 +28,7 @@ import re
 import hashlib
 import time
 import subprocess
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import shutil
 import urllib.parse
 import urllib.request
@@ -2435,9 +2436,11 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
     except Exception as e:
         print(f"  ❌ [𝕏 实时爆款] Techmeme 抓取失败: {e}")
 
-    # 2. 从 Google News site:x.com 检索当天高热推文，动态自适应覆盖模型突破、领袖发声与社区高热标签
+    # 2. 从 Google News site:x.com 检索当天高热推文（并发核验存活与富媒体，跳过已缓存重复探测）
     if len(items) < max_items:
         search_queries = build_dynamic_x_queries()
+        seen_urls_live = {it.get("url") for it in items if it.get("url")}
+        newly_added_x: List[Dict[str, Any]] = []
         for gnews_url in search_queries:
             if len(items) >= max_items:
                 break
@@ -2459,24 +2462,26 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                         raw_links = [e.get("link", "") for e, _ in entries_to_check if e.get("link")]
                         decoded_map = decode_gnews_urls_parallel(raw_links, max_workers=6)
 
+                        candidates = []
                         for entry, cleaned_title in entries_to_check:
                             raw_link = entry.get("link", "")
                             real_url = decoded_map.get(raw_link)
                             if not real_url:
                                 continue
-
-                            # 必须是真实的 tweet status 深度直链，严禁个人主页或重定向中间页
                             m = re.search(r'https?://(?:twitter|x)\.com/([^/]+)/status/(\d+)', real_url)
                             if not m:
                                 continue
-
                             u_user, s_id = m.groups()
                             canonical_url = f"https://x.com/{u_user}/status/{s_id}"
-                            if any(it["url"] == canonical_url for it in items):
+                            if canonical_url in seen_urls_live:
                                 continue
-                            if not is_tweet_live(canonical_url):
-                                continue
+                            seen_urls_live.add(canonical_url)
+                            candidates.append((entry, cleaned_title, canonical_url, u_user, s_id))
 
+                        live_map = check_tweets_live_parallel([c[2] for c in candidates], max_workers=10)
+                        for entry, cleaned_title, canonical_url, u_user, s_id in candidates:
+                            if not live_map.get(canonical_url, True):
+                                continue
                             profile = match_celebrity_profile(u_user)
                             author_name = profile["name"] if profile else f"@{u_user}"
                             author_handle = profile["handle"] if profile else f"@{u_user}"
@@ -2520,12 +2525,14 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                                 "surge_badge": "⚡ 24h 极客热推" if is_viral else None,
                                 "tags": ["𝕏当天爆款", "实时推文"] if is_leader else (["𝕏快讯", "行业动态"] if is_news_org else ["𝕏平台爆帖", "极客前沿"])
                             }
-                            enrich_tweet_media(tweet_item)
+                            newly_added_x.append(tweet_item)
                             items.append(tweet_item)
                             if len(items) >= max_items:
                                 break
             except Exception as e:
                 print(f"  ❌ [𝕏 实时爆款] Google News 抓取异常 ({gnews_url[:60]}...): {e}")
+        if newly_added_x:
+            enrich_tweets_media_parallel(newly_added_x, max_workers=10)
 
     for it in items:
         evaluate_dynamic_pinned_status(it)
@@ -2939,7 +2946,20 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
             resp = client.get(cfg["url"])
             used_fallback = False
             feed = feedparser.parse(resp.text) if resp.status_code == 200 else None
-            if (resp.status_code != 200 or not feed or not feed.entries) and cfg.get("fallback_url"):
+            is_feed_stale = False
+            if feed and feed.entries:
+                try:
+                    newest_ts = 0.0
+                    for _e in feed.entries[:5]:
+                        _iso = parse_to_iso(getattr(_e, "published_parsed", None), _e.get("published", "") or _e.get("updated", ""))
+                        _ts = datetime.fromisoformat(_iso.replace("Z", "+00:00")).timestamp()
+                        if _ts > newest_ts:
+                            newest_ts = _ts
+                    if newest_ts > 0 and (time.time() - newest_ts) > 14 * 86400:
+                        is_feed_stale = True
+                except Exception:
+                    pass
+            if (resp.status_code != 200 or not feed or not feed.entries or is_feed_stale) and cfg.get("fallback_url"):
                 fb_resp = client.get(cfg["fallback_url"])
                 if fb_resp.status_code == 200:
                     resp = fb_resp
@@ -2948,6 +2968,10 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
             if resp.status_code == 200 and feed and feed.entries:
                 penetration_tasks = []
                 pending_items = []
+                _ai_filter_re = re.compile(
+                    r'\b(ai|llm|llms|gpt|claude|gemini|openai|anthropic|deepseek|nvidia|agent|agents|agentic|model|models|neural|machine learning|chip|gpu|compute|copilot|robot|robotics|rag|inference)\b',
+                    re.I
+                )
                 for entry in feed.entries[:max_items]:
                     title = entry.get("title", "").strip()
                     if not title:
@@ -2962,6 +2986,9 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                         continue
                     # 2. 严格过滤体育、博彩、足彩等非 AI 噪音
                     if any(k in combined_check for k in NOISE_DISCARD_KEYWORDS):
+                        continue
+                    # 3. 通用频道开启 ai_filter 时过滤非 AI 泛商业/游戏条目
+                    if cfg.get("ai_filter") and not _ai_filter_re.search(combined_check):
                         continue
 
                     url = entry.get("link", "")
@@ -3299,11 +3326,209 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
     return items
 
 
-def fetch_daily_github_prompts(max_items: int = 4) -> List[Dict[str, Any]]:
+def fetch_daily_github_prompts(max_items: int = 6) -> List[Dict[str, Any]]:
     """
-    Disabled fake GitHub prompt shell generator (`prompt_gh_*`).
-    All Prompt Bank entries must come from verified, full-featured industrial templates in `get_curated_actionable_prompts()`.
+    真实每日开源 Prompt / Agent 规范与 Skill 抓取器（替换历史占位符空壳）:
+    从 GitHub Search API 动态检索近 24-72 小时内活跃更新的高星 AI 工程仓库
+    (`.cursorrules` / `CLAUDE.md` / `AGENTS.md` / `SKILL.md` / `.github/copilot-instructions.md`),
+    并发拉取原始工程规则正文并构建双语工作流卡片 (`live_wf_*`)，带 6h 本地缓存防频控。
     """
+    cache_file = os.path.join(os.path.dirname(__file__), "data", "live_prompts_cache.json")
+    now_utc = datetime.now(timezone.utc)
+    if os.path.exists(cache_file):
+        try:
+            with open(cache_file, "r", encoding="utf-8") as cf:
+                cd = json.load(cf)
+            cached_at = cd.get("cached_at", "")
+            cached_items = cd.get("items", [])
+            if cached_at and isinstance(cached_items, list) and len(cached_items) >= min(2, max_items):
+                dt_c = datetime.fromisoformat(cached_at.replace("Z", "+00:00"))
+                if dt_c.tzinfo is None:
+                    dt_c = dt_c.replace(tzinfo=timezone.utc)
+                if (now_utc - dt_c).total_seconds() < 6 * 3600:
+                    return cached_items[:max_items]
+        except Exception:
+            pass
+
+    gh_headers = {
+        "User-Agent": HEADERS.get("User-Agent", "Mozilla/5.0"),
+        "Accept": "application/vnd.github+json",
+    }
+    gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if gh_token:
+        gh_headers["Authorization"] = f"Bearer {gh_token}"
+
+    spam_re = re.compile(
+        r"vpn|proxy|fanqiang|v2ray|clash|trojan|bypass|crack|keygen|free.?account|airdrop|torrent",
+        re.I,
+    )
+    queries = [
+        "(.cursorrules+OR+CLAUDE.md+OR+cursorrules+OR+claude-code-skills)+stars:>200",
+        "(system-prompts+OR+agent-rules+OR+awesome-cursorrules+OR+mcp-servers)+stars:>200",
+    ]
+    candidates: List[Dict[str, Any]] = []
+    seen_repos: set = set()
+
+    try:
+        with httpx.Client(headers=gh_headers, timeout=10.0, follow_redirects=True) as client:
+            for q in queries:
+                try:
+                    resp = client.get(
+                        f"https://api.github.com/search/repositories?q={q}&sort=updated&order=desc&per_page=12"
+                    )
+                    if resp.status_code != 200:
+                        continue
+                    for repo in resp.json().get("items", []):
+                        full_name = str(repo.get("full_name") or "").strip()
+                        desc = str(repo.get("description") or "").strip()
+                        if not full_name or full_name in seen_repos:
+                            continue
+                        if spam_re.search(f"{full_name} {desc}"):
+                            continue
+                        seen_repos.add(full_name)
+                        candidates.append(repo)
+                except Exception:
+                    continue
+    except Exception:
+        pass
+
+    target_files = [
+        (".cursorrules", "🛠️ Cursor Rules", "Cursor / Windsurf / Antigravity", "code", "💻 编程研发 / Agent规范"),
+        ("CLAUDE.md", "⚡ Claude Code 规范", "Claude Code / CLI / Terminal", "code", "💻 编程研发 / Agent规范"),
+        ("SKILL.md", "🔌 Agent Skill", "Antigravity / Claude Code / MCP", "agent", "🤖 智能体 / Skill 编排"),
+        ("AGENTS.md", "🤖 Agent 架构准则", "Codex / Claude Code / Antigravity", "code", "💻 编程研发 / Agent架构"),
+        (".github/copilot-instructions.md", "🛠️ Copilot 工程准则", "GitHub Copilot / VSCode", "code", "💻 编程研发 / IDE规范"),
+    ]
+
+    def _fetch_repo_prompt(repo: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        full_name = str(repo.get("full_name") or "")
+        short_name = full_name.split("/")[-1] if "/" in full_name else full_name
+        branch = str(repo.get("default_branch") or "main")
+        html_url = str(repo.get("html_url") or f"https://github.com/{full_name}")
+        desc = re.sub(r"\s+", " ", str(repo.get("description") or "")).strip()
+        stars = int(repo.get("stargazers_count") or 0)
+        pushed_iso = parse_to_iso(raw_str=str(repo.get("pushed_at") or "")) or now_utc.isoformat()
+
+        with httpx.Client(headers=gh_headers, timeout=8.0, follow_redirects=True) as c:
+            for fname, badge, platform, skey, s_label in target_files:
+                body = ""
+                for candidate_url, req_headers in [
+                    (f"https://cdn.jsdelivr.net/gh/{full_name}@{branch}/{fname}", {"User-Agent": HEADERS.get("User-Agent", "Mozilla/5.0")}),
+                    (f"https://raw.githubusercontent.com/{full_name}/{branch}/{fname}", {"User-Agent": HEADERS.get("User-Agent", "Mozilla/5.0")}),
+                    (f"https://api.github.com/repos/{full_name}/contents/{fname}", {**gh_headers, "Accept": "application/vnd.github.raw+json"}),
+                ]:
+                    try:
+                        rr = c.get(candidate_url, headers=req_headers)
+                        if rr.status_code == 200 and len(rr.text.strip()) >= 250:
+                            body = rr.text.strip()
+                            break
+                        if rr.status_code == 404:
+                            break
+                    except Exception:
+                        continue
+                if not body:
+                    continue
+                try:
+                    if len(body) < 250 or spam_re.search(body[:600]) or "{{核心任务目标}}" in body:
+                        continue
+                    if not re.search(r"[A-Za-z]{4,}", body[:400]):
+                        continue
+                    # 去除冗余 HTML 徽章块并裁剪到完整换行边界
+                    lines = [ln for ln in body.splitlines() if not re.match(r"^\s*<(div|p|img|a|!/--)\b", ln.strip(), re.I)]
+                    clean_body = "\n".join(lines).strip()
+                    if len(clean_body) < 220:
+                        continue
+                    if len(clean_body) > 1600:
+                        cut = clean_body[:1600].rfind("\n")
+                        clean_body = clean_body[: (cut if cut > 400 else 1600)].rstrip() + "\n..."
+
+                    desc_en = re.sub(r"[\u4e00-\u9fff]+", "", desc).strip(" -|.,")
+                    if len(desc_en) < 12:
+                        desc_en = f"Production {fname} agent instructions and coding workflow rules from {full_name} ({stars:,} GitHub stars)."
+                    title_en = f"{short_name} ({fname}) — Production AI Agent Workflow Rules"
+                    summary_en = f"Live open-source {fname} engineering rules from {full_name} ({stars:,} ★): {desc_en[:180]}"
+                    takeaway_en = f"Drop-in {fname} system rules from {full_name} enforcing structured context, tool usage, and coding guardrails."
+                    usage_en = f"Save as `{fname}` in your project root (source: {html_url}) so AI coding agents automatically follow these project rules."
+
+                    try:
+                        from processor import free_translate_zh, clean_news_text
+                        desc_zh_raw = clean_news_text(free_translate_zh(desc_en[:180]))
+                        desc_zh = desc_zh_raw if any("\u4e00" <= ch <= "\u9fff" for ch in desc_zh_raw) else ""
+                    except Exception:
+                        desc_zh = ""
+                    title_zh = f"【GitHub 实战规范】{short_name} ({fname}) 开源智能体工作流准则"
+                    summary_zh = f"来自 GitHub 高星项目 {full_name}（{stars:,} ★）的一线 {fname} 实战规范：{desc_zh or '直接定义智能体编码边界、工具调用安全与工程质量门禁。'}"
+                    takeaway_zh = f"开箱即用的 {fname} 工程提示词与约束规则（{stars:,} ★），帮助 AI 编程智能体遵守架构纪律、减少幻觉与越界修改。"
+                    usage_zh = f"将以上 {fname} 内容保存到项目根目录（来源：{html_url}），Cursor、Claude Code 与 Antigravity 等编程助手将自动加载执行。"
+
+                    return {
+                        "id": f"live_wf_{make_id(html_url, fname)}",
+                        "category": "prompts",
+                        "sub_type": "workflow",
+                        "is_workflow": True,
+                        "is_prompt": True,
+                        "is_live_prompt": True,
+                        "type_badge": badge,
+                        "title": title_zh,
+                        "title_zh": title_zh,
+                        "title_en": title_en,
+                        "target_platform": platform,
+                        "scenario": s_label,
+                        "scenario_key": skey,
+                        "tested_models": "主流编程大模型通用 (Claude / GPT / DeepSeek 系列)",
+                        "tested_models_en": "Universal LLMs (Claude / GPT / DeepSeek)",
+                        "model_family": "Claude / DeepSeek / GPT",
+                        "generation_tier": "sota",
+                        "model_tier_score": 96,
+                        "stars": stars,
+                        "source": f"GitHub · {full_name}",
+                        "summary_zh": summary_zh,
+                        "summary_en": summary_en,
+                        "takeaway_zh": takeaway_zh,
+                        "takeaway_en": takeaway_en,
+                        "config_filename": fname,
+                        "config_lang": "markdown",
+                        "code_snippet": clean_body,
+                        "prompt_content": clean_body,
+                        "prompt_content_en": clean_body,
+                        "prompt_content_zh": f"# 来源: {html_url} ({stars:,} ★)\n{clean_body}",
+                        "usage_guide_zh": usage_zh,
+                        "usage_guide_en": usage_en,
+                        "raw_published_at": pushed_iso,
+                        "created_at": pushed_iso,
+                        "url": html_url,
+                    }
+                except Exception:
+                    continue
+        return None
+
+    live_items: List[Dict[str, Any]] = []
+    if candidates:
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            for item in executor.map(_fetch_repo_prompt, candidates[:14]):
+                if item:
+                    live_items.append(item)
+                    if len(live_items) >= max_items:
+                        break
+
+    if live_items:
+        try:
+            os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+            with open(cache_file, "w", encoding="utf-8") as cf:
+                json.dump({"cached_at": now_utc.isoformat(), "items": live_items}, cf, ensure_ascii=False, separators=(",", ":"))
+        except Exception:
+            pass
+        return live_items[:max_items]
+
+    # 若 GitHub 暂时限流且存在过期缓存，降级读取过期缓存避免空白
+    if os.path.exists(cache_file):
+        try:
+            with open(cache_file, "r", encoding="utf-8") as cf:
+                cd = json.load(cf)
+            if isinstance(cd.get("items"), list) and cd["items"]:
+                return cd["items"][:max_items]
+        except Exception:
+            pass
     return []
 
 
@@ -3502,20 +3727,109 @@ def get_chatbot_arena_top5() -> List[Dict[str, Any]]:
 
 
 def get_arxiv_curated_papers() -> List[Dict[str, Any]]:
-    """Returns curated groundbreaking AI papers from arXiv with dynamic live daily fetching."""
+    """Returns curated groundbreaking AI papers from arXiv & HuggingFace Daily Papers with real dates and bilingual summaries."""
     import urllib.request
     import xml.etree.ElementTree as ET
     import re
     from datetime import datetime, timezone, timedelta
 
     live_papers: List[Dict[str, Any]] = []
-    # 使用 arXiv 官方 export API 查询最新提交的 cs.AI / cs.CL / cs.LG 论文
+    seen_ids = set()
+    keywords = ['language model', 'llm', 'reasoning', 'agent', 'reinforcement learning', 'rl', 'multimodal', 'transformer', 'prompt', 'benchmark', 'scaling', 'synthetic', 'world model', 'context', 'diffusion', 'video', 'vision']
+    spec_map = {
+        'language model': ('LLM · 基础模型范式', 'LLM · Foundation Paradigm'),
+        'reasoning': ('推理增强 · 复杂逻辑思维', 'Reasoning · Complex Logic'),
+        'agent': ('AI Agent · 自主智能体工程', 'AI Agent · Autonomous Engineering'),
+        'reinforcement learning': ('RL · 强化学习与后训练', 'RL · Post-Training & Alignment'),
+        'rl': ('RL · 强化对齐与自博弈', 'RL · Self-Play Alignment'),
+        'multimodal': ('多模态 · 全模态融合', 'Multimodal · Unified Fusion'),
+        'world model': ('世界模型 · 物理交互感知', 'World Model · Physical Dynamics'),
+        'scaling': ('Scaling Laws · 算力扩展定律', 'Scaling Laws · Compute Scaling'),
+        'synthetic': ('合成数据 · 自我进化蒸馏', 'Synthetic Data · Self-Evolution'),
+        'context': ('长上下文 · 记忆与注意力净化', 'Long Context · Memory & Attention'),
+        'diffusion': ('扩散模型 · 生成与加速', 'Diffusion · Generation & Speed'),
+        'video': ('视频生成 · 时空建模', 'Video Gen · Spatiotemporal Modeling'),
+        'vision': ('视觉理解 · 空间感知', 'Vision · Spatial Perception'),
+    }
+
+    cache_file = os.path.join(DATA_DIR, "arxiv_cache.json")
+    arxiv_cache: Dict[str, Dict[str, str]] = {}
+    if os.path.exists(cache_file):
+        try:
+            with open(cache_file, "r", encoding="utf-8") as cf:
+                loaded_c = json.load(cf)
+                if isinstance(loaded_c, dict):
+                    arxiv_cache = loaded_c
+        except Exception:
+            pass
+
+    def _build_paper_entry(arxiv_id: str, clean_title: str, raw_summary: str, published_iso: str, source_tag: str = "arXiv") -> Dict[str, Any]:
+        text_to_check = (clean_title + ' ' + raw_summary).lower()
+        matched_kw = [k for k in keywords if k in text_to_check]
+        kw = matched_kw[0] if matched_kw else 'ai'
+        spec_zh, spec_en = spec_map.get(kw, (f"{kw.upper()} · 前沿突破", f"{kw.upper()} · SOTA Breakthrough"))
+        summary_snippet = raw_summary[:220] + ('...' if len(raw_summary) > 220 else '')
+        date_short = published_iso[:10] if len(published_iso) >= 10 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        date_mmdd = date_short[5:] if len(date_short) == 10 else date_short
+
+        cached = arxiv_cache.get(arxiv_id, {})
+        title_zh = cached.get("title_zh")
+        summary_zh = cached.get("summary_zh")
+        if not title_zh or not summary_zh:
+            try:
+                from processor import free_translate_zh, clean_news_text
+                if not title_zh:
+                    tz = clean_news_text(free_translate_zh(clean_title))
+                    title_zh = tz if any('\u4e00' <= c <= '\u9fff' for c in tz) else clean_title
+                if not summary_zh:
+                    sz = clean_news_text(free_translate_zh(summary_snippet))
+                    summary_zh = sz if any('\u4e00' <= c <= '\u9fff' for c in sz) else summary_snippet
+                arxiv_cache[arxiv_id] = {"title_zh": title_zh, "summary_zh": summary_zh}
+            except Exception:
+                title_zh = title_zh or clean_title
+                summary_zh = summary_zh or summary_snippet
+
+        return {
+            "id": f"arxiv_{arxiv_id.replace('.', '_')}",
+            "arxiv_id": arxiv_id,
+            "title": clean_title,
+            "title_en": clean_title,
+            "title_zh": title_zh,
+            "url": f"https://arxiv.org/abs/{arxiv_id}",
+            "date": f"{date_mmdd} · {source_tag}",
+            "date_zh": f"{date_mmdd} · {source_tag}",
+            "date_en": f"{date_short} · {source_tag}",
+            "raw_published_at": published_iso,
+            "spec": spec_zh,
+            "spec_zh": spec_zh,
+            "spec_en": spec_en,
+            "summary_zh": summary_zh,
+            "summary_en": summary_snippet
+        }
+
+    # 1. Hugging Face Daily Papers (社区每日精选，实时同步当天新收录论文)
+    try:
+        with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=10) as client:
+            hf_resp = client.get("https://huggingface.co/api/daily_papers?limit=15")
+            if hf_resp.status_code == 200:
+                for entry in hf_resp.json():
+                    pap = entry.get("paper") or {}
+                    arxiv_id = str(pap.get("id") or "").strip()
+                    raw_title = str(pap.get("title") or entry.get("title") or "").strip().replace("\n", " ")
+                    raw_summary = str(pap.get("ai_summary") or pap.get("summary") or entry.get("summary") or "").strip().replace("\n", " ")
+                    pub_str = str(pap.get("submittedOnDailyAt") or pap.get("publishedAt") or entry.get("publishedAt") or "").strip()
+                    if not arxiv_id or not raw_title or arxiv_id in seen_ids:
+                        continue
+                    seen_ids.add(arxiv_id)
+                    clean_title = re.sub(r'\(arXiv:.*?\)', '', raw_title).strip()
+                    pub_iso = parse_to_iso(raw_str=pub_str) if pub_str else datetime.now(timezone.utc).isoformat()
+                    live_papers.append(_build_paper_entry(arxiv_id, clean_title, raw_summary, pub_iso, source_tag="HF Daily"))
+    except Exception as e:
+        print(f"  ⚠️ [HF Daily Papers] 抓取异常，将继续拉取 arXiv API: {e}")
+
+    # 2. arXiv 官方 export API 查询最新提交的 cs.AI / cs.CL / cs.LG 论文
     api_url = 'http://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=15'
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'}
-    seen_ids = set()
-
-    keywords = ['language model', 'llm', 'reasoning', 'agent', 'reinforcement learning', 'rl', 'multimodal', 'transformer', 'prompt', 'benchmark', 'scaling', 'synthetic', 'world model', 'context']
-
     try:
         req = urllib.request.Request(api_url, headers=headers)
         with urllib.request.urlopen(req, timeout=8) as resp:
@@ -3527,58 +3841,33 @@ def get_arxiv_curated_papers() -> List[Dict[str, Any]]:
             raw_summary = (entry.findtext('atom:summary', '', ns) or '').strip().replace('\n', ' ')
             raw_id = (entry.findtext('atom:id', '', ns) or '').strip()
             published = (entry.findtext('atom:published', '', ns) or '').strip()
-            
+
             arxiv_id = raw_id.split('/')[-1].split('v')[0] if raw_id else ''
             if not arxiv_id or arxiv_id in seen_ids:
                 continue
-            seen_ids.add(arxiv_id)
 
             text_to_check = (raw_title + ' ' + raw_summary).lower()
-            matched_kw = [k for k in keywords if k in text_to_check]
-            if not matched_kw:
+            if not any(k in text_to_check for k in keywords):
                 continue
 
+            seen_ids.add(arxiv_id)
             clean_title = re.sub(r'\(arXiv:.*?\)', '', raw_title).strip()
-            summary_snippet = raw_summary[:220] + ('...' if len(raw_summary) > 220 else '')
-
-            spec_map = {
-                'language model': 'LLM · 基础模型范式',
-                'reasoning': '推理增强 · 复杂逻辑思维',
-                'agent': 'AI Agent · 自主智能体工程',
-                'reinforcement learning': 'RL · 强化学习与后训练',
-                'rl': 'RL · 强化对齐与自博弈',
-                'multimodal': '多模态 · 全模态融合',
-                'world model': '世界模型 · 物理交互感知',
-                'scaling': 'Scaling Laws · 算力扩展定律',
-                'synthetic': '合成数据 · 自我进化蒸馏',
-                'context': '长上下文 · 记忆与注意力净化'
-            }
-            kw = matched_kw[0]
-            spec_label = spec_map.get(kw, f"{kw.upper()} · 前沿突破")
-
-            live_papers.append({
-                "id": f"arxiv_{arxiv_id.replace('.', '_')}",
-                "arxiv_id": arxiv_id,
-                "title": clean_title,
-                "title_en": clean_title,
-                "title_zh": clean_title,
-                "url": f"https://arxiv.org/abs/{arxiv_id}",
-                "date": "今日实时突破 · 48h首发",
-                "date_en": "Today Live · 48h SOTA",
-                "raw_published_at": published or datetime.now(timezone.utc).isoformat(),
-                "spec": spec_label,
-                "spec_en": f"{kw.upper()} · SOTA Breakthrough",
-                "summary_zh": summary_snippet,
-                "summary_en": summary_snippet
-            })
-            if len(live_papers) >= 6:
-                break
+            pub_iso = published or datetime.now(timezone.utc).isoformat()
+            live_papers.append(_build_paper_entry(arxiv_id, clean_title, raw_summary, pub_iso, source_tag="arXiv"))
     except Exception as e:
-        print(f"  ⚠️ [arXiv] 实时抓取网络超时或异常，平滑切换预置前沿 SOTA 论文: {e}")
-        logger.warning(f"Failed to fetch live arXiv API: {e}")
+        print(f"  ⚠️ [arXiv] 实时抓取网络超时或异常: {e}")
+
+    if arxiv_cache:
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(cache_file, "w", encoding="utf-8") as cf:
+                json.dump(arxiv_cache, cf, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
 
     if len(live_papers) >= 4:
-        return live_papers
+        live_papers.sort(key=lambda p: p.get("raw_published_at") or "", reverse=True)
+        return live_papers[:6]
 
     # 兜底：严格使用当前 10 月最新 24~48 小时内的真实 SOTA 前沿论文（绝不显示过期历史论文）
     now_utc = datetime.now(timezone.utc)
@@ -3718,7 +4007,7 @@ def fetch_all_sources() -> List[Dict[str, Any]]:
     # 4. 精选实用 Prompt (结合前沿沉淀库 + 每日 GitHub 动态抓取)
     try:
         curated_prompts = get_curated_actionable_prompts()
-        daily_prompts = fetch_daily_github_prompts(max_items=4)
+        daily_prompts = fetch_daily_github_prompts(max_items=6)
         all_prompts = daily_prompts + curated_prompts
         print(f"  ✓ 提示词库: 获取到 {len(daily_prompts)} 条 GitHub 今日动态提示词 + {len(curated_prompts)} 条前沿模版")
         all_items.extend(all_prompts)

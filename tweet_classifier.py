@@ -255,7 +255,7 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
             class BatchClassificationResponse(BaseModel):
                 results: List[TweetClassification]
 
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20000))
 
             # Process in chunks of 15
             chunk_size = 15
@@ -266,24 +266,31 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
                     for item in chunk
                 ]
                 
-                resp = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=(
-                        "You are a premier AI tech editor. Classify each tweet into exactly one category:\n"
-                        "- tech_frontier: Research papers, model architectures, benchmark runs, weights release, context window innovations.\n"
-                        "- practical_skills: Specific AI tool guides, Claude Code / Cursor tricks, prompts, tutorials, developer workflows.\n"
-                        "- workplace_ai: Automating jobs, replacing repetitive workplace tasks, AI productivity impact, agent task execution.\n"
-                        "- business_cases: Commercial revenue, company deployment ROI, profit margins, monetization, enterprise AI.\n"
-                        "- promos_benefits: Free quotas, reset credits, grants, hackathon prizes, discount coupons, giveaways.\n"
-                        "- industry_news: Executive moves, ecosystem drama, general tech commentary, partnerships, regulations.\n\n"
-                        f"Tweets:\n{json.dumps(prompt_input, ensure_ascii=False)}"
-                    ),
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        response_schema=BatchClassificationResponse,
-                        temperature=0.1
-                    )
-                )
+                resp = None
+                for model_cand in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.6-flash"):
+                    try:
+                        resp = client.models.generate_content(
+                            model=model_cand,
+                            contents=(
+                                "You are a premier AI tech editor. Classify each tweet into exactly one category:\n"
+                                "- tech_frontier: Research papers, model architectures, benchmark runs, weights release, context window innovations.\n"
+                                "- practical_skills: Specific AI tool guides, Claude Code / Cursor tricks, prompts, tutorials, developer workflows.\n"
+                                "- workplace_ai: Automating jobs, replacing repetitive workplace tasks, AI productivity impact, agent task execution.\n"
+                                "- business_cases: Commercial revenue, company deployment ROI, profit margins, monetization, enterprise AI.\n"
+                                "- promos_benefits: Free quotas, reset credits, grants, hackathon prizes, discount coupons, giveaways.\n"
+                                "- industry_news: Executive moves, ecosystem drama, general tech commentary, partnerships, regulations.\n\n"
+                                f"Tweets:\n{json.dumps(prompt_input, ensure_ascii=False)}"
+                            ),
+                            config=types.GenerateContentConfig(
+                                response_mime_type="application/json",
+                                response_schema=BatchClassificationResponse,
+                                temperature=0.1
+                            )
+                        )
+                        if resp and resp.text:
+                            break
+                    except Exception:
+                        continue
 
                 if resp.text:
                     parsed = json.loads(resp.text)

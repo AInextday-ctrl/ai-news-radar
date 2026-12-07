@@ -92,7 +92,8 @@ def get_gemini_client():
         if candidate_key and candidate_key != "your_gemini_api_key_here":
             try:
                 from google import genai
-                return genai.Client(api_key=candidate_key)
+                from google.genai import types
+                return genai.Client(api_key=candidate_key, http_options=types.HttpOptions(timeout=20000))
             except Exception as e:
                 print(f"⚠️ [topic_cluster] 候选 Key 初始化异常: {e}")
                 continue
@@ -302,10 +303,11 @@ def _cluster_topics_with_gemini(
 """
 
     models_to_try = [
-        "gemini-3.8-flash",
-        "gemini-flash-latest",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
-        "gemini-3.7-flash"
+        "gemini-3.7-flash",
+        "gemini-3.8-flash"
     ]
 
     for model_name in models_to_try:
@@ -546,11 +548,21 @@ def _cluster_topics_algorithmically(
         # 提炼具体的事件标题与摘要：以该群中热度最高的实际新闻为准！
         lead_news = top_news[0] if top_news else {}
         title_zh = lead_news.get("title_zh") or lead_news.get("title") or "24h 核心 AI 事件突破与争议透视"
-        title_en = lead_news.get("title_en") or lead_news.get("title") or "24h AI Core Breakthrough & Industry Debate"
-        
-        # 摘要：采用 lead_news 的详细简报
+        raw_title_en = lead_news.get("title_en") or lead_news.get("title") or "24h AI Core Breakthrough & Industry Debate"
+        title_en = re.sub(r'\s*\([^)]{2,45}/[^)]{2,30}\)\s*$', '', str(raw_title_en)).strip()
+
+        # 摘要：采用 lead_news 的详细简报，并按完整句/词边界截断，避免半截单词
         summary_zh = lead_news.get("summary_zh") or lead_news.get("content_snippet") or "本事件涉及多方核心技术演进与商业路线博弈，引发学界与工程界广泛讨论。"
-        summary_en = lead_news.get("summary_en") or lead_news.get("content_snippet") or "This incident reflects critical technical developments and intense industry debates."
+        raw_sum_en = str(lead_news.get("summary_en") or lead_news.get("content_snippet") or "This incident reflects critical technical developments and intense industry debates.").strip()
+        if len(raw_sum_en) >= 480 and not raw_sum_en.endswith((".", "!", "?")):
+            last_sent = max(raw_sum_en.rfind(". "), raw_sum_en.rfind("! "), raw_sum_en.rfind("? "))
+            if last_sent >= 120:
+                raw_sum_en = raw_sum_en[:last_sent + 1].strip()
+            else:
+                last_space = raw_sum_en.rfind(" ")
+                if last_space >= 120:
+                    raw_sum_en = raw_sum_en[:last_space].rstrip(" ,;:-") + "."
+        summary_en = raw_sum_en
 
         # 清洗快讯
         clean_news = []

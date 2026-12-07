@@ -19,8 +19,11 @@ except Exception:
 import os
 import re
 import json
+import logging
 from typing import List, Dict, Any, Optional, Tuple
 import httpx
+
+logger = logging.getLogger(__name__)
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -33,7 +36,7 @@ GEMINI_API_KEY = (
     or os.getenv("GEMINI_API_KEY", "").strip()
     or os.getenv("GEMINI_API_KEY_2", "").strip()
 )
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 
 # 翻译内存缓存与自适应恢复计数器，避免单次超时导致全局永久熔断
 _TRANSLATION_CACHE = {}
@@ -1500,7 +1503,7 @@ def fetch_cross_grounding_facts(item: Dict[str, Any]) -> Optional[str]:
                 print(f"  ✓ 聚合 {len(snippets)} 条跨信源事实要点 ({len(enriched)} 字)")
                 return enriched
     except Exception as e:
-        logger.warning(f"Bing News cross-grounding error: {e}")
+        print(f"  ⚠️ Bing News cross-grounding error: {e}")
 
     return None
 
@@ -1633,7 +1636,8 @@ def sanitize_bilingual_item(item: Dict[str, Any]) -> Dict[str, Any]:
         is_tfn = "techfundingnews.com" in item_url.lower()
         is_ign = ("://ign.com/" in item_url.lower()) or (".ign.com/" in item_url.lower())
         is_ant = ("anthropic.com" in item_url.lower()) or ("claude.com" in item_url.lower())
-        needs_art_refresh = (len(raw_art_en) < 600) or raw_art_en.startswith("STORY:") or is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant
+        needs_art_refresh = (not item.get("_art_extracted")) and (len(raw_art_en) < 600 or raw_art_en.startswith("STORY:") or is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant)
+        item.pop("_art_extracted", None)
         if needs_art_refresh and item_url.startswith("http"):
             try:
                 from article_extractor import ArticleExtractor
@@ -1800,14 +1804,14 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
     print("🤖 正在调用 Google Gemini 进行批量智能翻译、深度分析与分类...")
 
     results = []
-    models_to_try = [
+    models_to_try = list(dict.fromkeys([
         MODEL_NAME,
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
-        "gemini-flash-latest",
         "gemini-3.7-flash",
-        "gemini-flash-lite-latest",
-        "gemini-3.8-flash"
-    ]
+        "gemini-3.8-flash",
+    ]))
 
     gemini_circuit_broken = False
     for i in range(0, len(need_ai_items), batch_size):
@@ -1865,6 +1869,7 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
             needs_full_text = (len(curr_content) < 600) or curr_content.startswith("STORY:") or is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant
             if it.get("category") == "news" and needs_full_text and item_url.startswith("http"):
                 try:
+                    it["_art_extracted"] = True
                     from article_extractor import ArticleExtractor
                     ext = ArticleExtractor.extract_article(item_url)
                     if ext.get("is_filtered_out"):
@@ -1908,14 +1913,17 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
                 except Exception:
                     pass
 
-            # 2. 若依然残缺，通过 Bing 即时新闻与外电网络跨信源提取长文实录
-            if not it.get("article_content") or len(str(it.get("article_content")).strip()) < 220:
-                enriched_facts = fetch_cross_grounding_facts(it)
-                if enriched_facts:
-                    it["article_content"] = enriched_facts
-                    it["article_content_en"] = enriched_facts
-                    it["is_cross_grounded"] = True
-                    it["is_paywalled"] = True
+            # 2. 仅对 news 类别且依然残缺的资讯，通过 Bing 即时新闻与外电网络跨信源提取长文实录（绝不误查推文/工具）
+            if (it.get("category") == "news") and (not it.get("article_content") or len(str(it.get("article_content")).strip()) < 220):
+                try:
+                    enriched_facts = fetch_cross_grounding_facts(it)
+                    if enriched_facts:
+                        it["article_content"] = enriched_facts
+                        it["article_content_en"] = enriched_facts
+                        it["is_cross_grounded"] = True
+                        it["is_paywalled"] = True
+                except Exception:
+                    pass
 
         simplified_chunk = [
             {
@@ -2107,7 +2115,11 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
             import concurrent.futures
             with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(chunk))) as executor:
                 results.extend(list(executor.map(_quick_fallback, chunk)))
-    all_final = [sanitize_bilingual_item(it) for it in (direct_items + results) if not it.get("is_filtered_out")]
+    from concurrent.futures import ThreadPoolExecutor
+    pending_sanitize = [it for it in (direct_items + results) if not it.get("is_filtered_out")]
+    with ThreadPoolExecutor(max_workers=8) as _san_exec:
+        all_final = list(_san_exec.map(sanitize_bilingual_item, pending_sanitize))
+    all_final = [it for it in all_final if not it.get("is_filtered_out")]
     # 🛡️ 强制执行语言质检与自愈哨兵流水线：对所有产出资讯进行双语对称性与纯净度门禁审查
     try:
         from language_sentinel import run_pipeline_language_audit
