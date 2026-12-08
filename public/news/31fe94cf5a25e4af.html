@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joint statement on transition to post-quantum… | AI News Radar</title>
-  <meta name="description" content="Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt">
+  <meta name="description" content="Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,">
   <meta name="ainr-tags" content="news, Anthropic , Joint statement on transition to post-quantum cryptography,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Joint statement on transition to post-quantum… | AI News Radar">
-  <meta property="og:description" content="Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt">
+  <meta property="og:description" content="Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/31fe94cf5a25e4af">
   <meta name="twitter:title" content="Joint statement on transition to post-quantum… | AI News Radar">
-  <meta name="twitter:description" content="Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt">
+  <meta name="twitter:description" content="Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="Joint statement on transition to post-quantum cryptography">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="Anthropic">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/31fe94cf5a25e4af">
-  <meta name="citation_abstract" content="Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt">
+  <meta name="citation_abstract" content="Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Joint statement on transition to post-quantum cryptography",
-"description": "Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt",
+"description": "Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -121,9 +121,9 @@
 "inLanguage": "en",
 "mainEntityOfPage": "https://ainewsradar.xyz/news/31fe94cf5a25e4af",
 "articleSection": "Artificial Intelligence",
-"articleBody": "\"It seems AI has broken RSA encryption\"—some of you in accounting and IT may have seen such rumors since the start of December. In a position responsible for numbers and confidential data, you cannot simply ignore such talk. I was curious myself, so I traced everything back to the primary sources to verify.\n\nTo give you the conclusion first: RSA has not been broken. However, the advisory issued by the NSA on December 2, \"Immediately Accelerate Transition to Post-Quantum Cryptography,\" is something companies with accounting data that must be stored for long periods should not ignore.\n\nNovember 30, 2026: Anthropic published four papers on lattice-based cryptography.These are considered results discovered by their internal Claude research model, and the proofs have been formally verified using Lean 4. The subject is lattice problems (such as Module-LWE), not RSA integer factorization.\n\nInitial assessment by the expert group CIRG (November 30, 2026).Evaluations by cryptography researchers conclude that this attack is theoretical, not practical against the parameters of currently used NIST standards (ML-KEM, ML-DSA), and requires more computation than the best conventional attacks. Anthropic's own repository also states, \"The results are asymptotic and not practical for the parameter sets of ML-KEM and ML-DSA.\"\n\nDecember 2, 2026: The NSA issued an advisory and a joint statement.\n\nThe NSA advised owners, operators, and vendors of National Security Systems (NSS) to \"immediately accelerate\" the transition to post-quantum cryptography (PQC) and issued advisory document PP-26-4956.\n\nThe joint statement by the ONCD, NSA, and CISA on the same day clearly states that while the disclosure by the frontier AI company is a \"discovery that impacts the security of some cryptographic systems,\" it is currently assessed as \"not an imminent, widespread threat to cryptography currently in use.\"\n\nNo new deadline has been set. What has changed is the \"urgency.\"\n\nIn other words, \"encryption has been broken\" is false; \"official pressure to hurry the transition has been notched up\" is the accurate picture.\n\nThe direct recipients of the NSA advisory are those involved with U.S. National Security Systems, and no legal obligation has been imposed on general Japanese companies. However, of the six actions in the advisory, the first one applies directly to every company.\n\nInventory where cryptography is used in your company (NSA Action 1).This involves identifying which algorithms are used for key exchange, digital signatures, and certificates. The remaining five (transitioning to TLS 1.3 + approved profiles, establishing PQC certificate authorities, replacing certificates/PKI/code signing, updating software/firmware, and isolating systems that cannot be updated) are implementation instructions for NSS, so general companies can treat them as confirmation items to be handled by vendors.\n\nWhat is particularly relevant from an accounting perspective is the concept of \"Harvest Now, Decrypt Later,\" which the NSA also warns about.\n\nAccounting data has a long retention period. Books and vouchers are required to be kept for 7 years (10 years if there are tax losses) under the Corporate Tax Act and similar laws, and more companies are using electronic storage under the Electronic Book Preservation Act.\n\nAgainst attacks that \"collect encrypted data now, even if it cannot be decrypted yet, and solve it with future computing power,\" data with long retention periods must be protected first.\n\nTherefore, the order of priority is not \"make everything PQC now,\" but rather \"inventory data that remains for a long time\" as the realistic solution.\n\nCheck the encryption methods of your accounting cloud, payroll, and bank integration services.Check the \"TLS version\" and \"policy for responding to post-quantum cryptography\" on the vendor's security page or support site. Even if you do not get an answer, the act of keeping a record of the \"date checked and the response\" itself serves as evidence for internal controls.\n\nCreate a list of your company's long-term storage data.Identify data that remains for 7 years or more, such as books, vouchers, payroll ledgers, and contracts, and record where it is stored (company server/cloud/outsourced) and whether it is encrypted. This is the accounting version of what the NSA calls \"cryptographic inventory.\"\n\nJust remember the names of the transition targets. The standards for the transition targets have already been decided. They are FIPS 203 (ML-KEM: Key Encapsulation Mechanism), FIPS 204 (ML-DSA: Digital Signature Algorithm), and FIPS 205 (SLH-DSA: Stateless Hash-Based Digital Signature Algorithm), which NIST made effective on August 14, 2024. When asking vendors, if you ask by the specific names, 'Do you have plans for ML-KEM support?', the conversation will proceed more quickly.\n\nThe claim that 'AI has broken RSA' is incorrect. Anthropic's paper is a theoretical achievement in lattice problems and is not a practical attack on current standards (CIRG assessment and Anthropic's own description).\n\nOn December 2, the NSA recommended an 'immediate acceleration' of the PQC transition. However, the joint statement also clearly states that it is 'not an imminent, widespread threat.' There is no new deadline set.\n\nWhat general corporate accounting and IT departments should do now is not a full-scale transition like panic buying, but rather an inventory of long-term storage data and locations where encryption is used.\n\nThe transition targets are finalized as FIPS 203/204/205. Confirm with vendors using these specific names.\n\nWithout being swept away by the momentum of rumors, if you trace the primary sources, the tasks were surprisingly modest and concrete. The inventory can also be used as-is for audit documentation. First, try listing the locations of your company's 'data that must be kept for 7 years or more'.",
-"wordCount": 900,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Anthropic",
+"articleBody": "Anthropic has expanded its cybersecurity safeguards to prevent its Claude artificial intelligence models from developing methods to break widely used encryption systems, including emerging post-quantum cryptography designed to protect digital assets such as Bitcoin.\n\nThe company announced the policy change on Tuesday, December 8, citing advances in the mathematical capabilities of AI models. The updated Usage Policy prohibits users from employing Claude to develop new or improved methods for breaking widely used cryptographic systems or solving the mathematical problems that underpin their security.\n\nThe restrictions apply to Anthropic’s Claude Opus 5.5, Fable 5.2 and Mythos 5.2 models. Anthropic said the safeguards cover research into attacks against standard encryption algorithms, post-quantum replacements and secure communication protocols.\n\nThe announcement follows a joint disclosure from Anthropic and OpenAI, in which both companies acknowledged that their AI models had identified weaknesses in cryptographic systems that protect internet infrastructure. The companies said their findings did not pose an immediate threat to the public, but the disclosure raised concerns among cybersecurity researchers.\n\n“AI’s capabilities in math and cryptography are improving rapidly, and our safeguards need to keep pace,” Anthropic chief architect Sam McCandlish wrote on X.\n\nThe policy has particular significance for the transition to post-quantum cryptography. These encryption systems aim to protect sensitive information against future quantum computers, which could undermine some of the mathematical foundations used by current encryption standards.\n\nAnthropic published theoretical research on lattice cryptography late last month, examining mathematical approaches associated with post-quantum security. The company stressed that its findings had no practical consequences for existing security systems.\n\nHowever, the National Security Agency and the Cybersecurity and Infrastructure Security Agency issued a joint statement urging organizations to accelerate their transition to post-quantum cryptography. The agencies warned that advances in AI, combined with the development of quantum computing, pose risks to systems that protect sensitive information.\n\nAnthropic said the restrictions will not prevent users from adding encryption to applications, fixing security flaws or replacing outdated cipher suites. Developers can also continue updating code to meet existing security standards.\n\nThe company acknowledged that the safeguards could block legitimate work, including research into new cryptographic designs, number theory and computational complexity. Anthropic said it would refine the system to reduce false positives.\n\nThe restrictions apply to all customers, including participants in its Cyber Verification Program. Anthropic estimates that the safeguards will affect fewer than 0.006% of Claude Opus sessions.",
+"wordCount": 395,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Anthropic, TSMC, Claude, Large Language Model",
 "isBasedOn": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpVDM3YUpPdzNMNnQxZEFFZUh6TDN4X254UGZuQUYwLWFiZk9SRUgwTHkxczJKeTh6ZnpKRkhNNmNvWk9xTWdsb0UxTjFNNTVjVVNMcVZnempLR1JiN1JLRzY1M3JtR3VIOUVMZE1ScngwLUpJWEpFOHZuNEY?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -163,9 +163,24 @@
 },
 "mentions": [
 {
+"@type": "Organization",
+"name": "TSMC",
+"sameAs": "https://en.wikipedia.org/wiki/TSMC"
+},
+{
+"@type": "Product",
+"name": "Claude",
+"sameAs": "https://en.wikipedia.org/wiki/Claude_(language_model)"
+},
+{
 "@type": "Thing",
 "name": "Artificial Intelligence",
 "sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+},
+{
+"@type": "Thing",
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
 }
 ]
 },
@@ -177,7 +192,7 @@
 "name": "What are the key facts regarding Joint statement on transition to post-quantum cryptography?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "NSA, ONCD, CISA, and AI firm Anthropic: Clarified RSA remains unbroken, issued an advisory, and urged immediate asset inventory and acceleration of post-quantum cryptography transition To proactively mitigate long-term quantum security risks driven by AI breakthroughs in lattice-based cryptography The transition targets are finalized as FIPS 203/204/205. Enterprise compliance impact: While lacking direct legal mandates for general firms, organizations must immediately initiate cryptographic asset inventories and migration planning."
+"text": "Anthropic (Chief Architect Sam McCandlish and safety team): Updated usage policy banning users from utilizing Claude Opus 5.5, Fable 5.2, and Mythos 5.2 to break encryption and PQC algorithms To counter the rapid rise in AI mathematical capabilities and prevent malicious exploitation against digital security protocols Anthropic updates usage policy to restrict Claude models in cryptanalysis research. Aims to prevent AI capabilities from undermining digital security protocols like PQC."
 }
 },
 {
@@ -185,7 +200,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "This event marks a critical turning point where frontier AI models begin stress-testing the security boundaries of fundamental mathematical and cryptographic theories. Although current standards remain resilient, geopolitical regulators are leveraging this milestone to forcibly accelerate industry-wide crypto-agility compliance. Enterprises handling long-term sensitive data must elevate post-quantum cryptography migration from long-term strategy to immediate operational readiness against 'harvest now, decrypt later' threats."
+"text": "As foundation models achieve breakthroughs in mathematical reasoning and cryptography, AI governance has expanded from general content moderation to export controls on dual-use mathematical capabilities. Anthropic's proactive red-lining at the policy level marks the establishment of self-regulatory defense mechanisms by leading labs against model-driven cryptographic attacks."
 }
 }
 ]
@@ -251,7 +266,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encryption. On December 2, 2026, the NSA, ONCD, and CISA clarified in a joint statement that while the AI-driven discovery impacts certain cryptographic security assumptions, it poses no immediate widespread threat to current NIST standards like ML-KEM and ML-DSA. Nevertheless, the NSA issued advisory PP-26-4956 urging National Security Systems to immediately accelerate the transition to post-quantum cryptography.
+            Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2, and Mythos 5.2) to develop methods for breaking widely used encryption systems, post-quantum cryptography, or secure communication protocols. The safeguard aims to prevent the misuse of rapidly advancing AI mathematical capabilities against digital asset security.
           </p>
         </div>
 
@@ -261,7 +276,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> NSA, ONCD, CISA, and AI firm Anthropic: Clarified RSA remains unbroken, issued an advisory, and urged immediate asset inventory and acceleration of post-quantum cryptography transition</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To proactively mitigate long-term quantum security risks driven by AI breakthroughs in lattice-based cryptography</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> The transition targets are finalized as FIPS 203/204/205.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Enterprise compliance impact: While lacking direct legal mandates for general firms, organizations must immediately initiate cryptographic asset inventories and migration planning.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Anthropic (Chief Architect Sam McCandlish and safety team): Updated usage policy banning users from utilizing Claude Opus 5.5, Fable 5.2, and Mythos 5.2 to break encryption and PQC algorithms</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To counter the rapid rise in AI mathematical capabilities and prevent malicious exploitation against digital security protocols</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Anthropic updates usage policy to restrict Claude models in cryptanalysis research.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Aims to prevent AI capabilities from undermining digital security protocols like PQC.</li>
           </ul>
         </section>
         
@@ -278,53 +293,29 @@
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Anthropic Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
-            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">&quot;It seems AI has broken RSA encryption&quot;—some of you in accounting and IT may have seen such rumors since the start of December. In a position responsible for numbers and confidential data, you cannot simply ignore such talk. I was curious myself, so I traced everything back to the primary sources to verify.</p>
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Anthropic has expanded its cybersecurity safeguards to prevent its Claude artificial intelligence models from developing methods to break widely used encryption systems, including emerging post-quantum cryptography designed to protect digital assets such as Bitcoin.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To give you the conclusion first: RSA has not been broken. However, the advisory issued by the NSA on December 2, &quot;Immediately Accelerate Transition to Post-Quantum Cryptography,&quot; is something companies with accounting data that must be stored for long periods should not ignore.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The company announced the policy change on Tuesday, December 8, citing advances in the mathematical capabilities of AI models. The updated Usage Policy prohibits users from employing Claude to develop new or improved methods for breaking widely used cryptographic systems or solving the mathematical problems that underpin their security.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">November 30, 2026: Anthropic published four papers on lattice-based cryptography.These are considered results discovered by their internal Claude research model, and the proofs have been formally verified using Lean 4. The subject is lattice problems (such as Module-LWE), not RSA integer factorization.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The restrictions apply to Anthropic’s Claude Opus 5.5, Fable 5.2 and Mythos 5.2 models. Anthropic said the safeguards cover research into attacks against standard encryption algorithms, post-quantum replacements and secure communication protocols.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Initial assessment by the expert group CIRG (November 30, 2026).Evaluations by cryptography researchers conclude that this attack is theoretical, not practical against the parameters of currently used NIST standards (ML-KEM, ML-DSA), and requires more computation than the best conventional attacks. Anthropic&#x27;s own repository also states, &quot;The results are asymptotic and not practical for the parameter sets of ML-KEM and ML-DSA.&quot;</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The announcement follows a joint disclosure from Anthropic and OpenAI, in which both companies acknowledged that their AI models had identified weaknesses in cryptographic systems that protect internet infrastructure. The companies said their findings did not pose an immediate threat to the public, but the disclosure raised concerns among cybersecurity researchers.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">December 2, 2026: The NSA issued an advisory and a joint statement.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The NSA advised owners, operators, and vendors of National Security Systems (NSS) to &quot;immediately accelerate&quot; the transition to post-quantum cryptography (PQC) and issued advisory document PP-26-4956.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The joint statement by the ONCD, NSA, and CISA on the same day clearly states that while the disclosure by the frontier AI company is a &quot;discovery that impacts the security of some cryptographic systems,&quot; it is currently assessed as &quot;not an imminent, widespread threat to cryptography currently in use.&quot;</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">No new deadline has been set. What has changed is the &quot;urgency.&quot;</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">“AI’s capabilities in math and cryptography are improving rapidly, and our safeguards need to keep pace,” Anthropic chief architect Sam McCandlish wrote on X.</p>
 
 <aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In other words, &quot;encryption has been broken&quot; is false; &quot;official pressure to hurry the transition has been notched up&quot; is the accurate picture.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The policy has particular significance for the transition to post-quantum cryptography. These encryption systems aim to protect sensitive information against future quantum computers, which could undermine some of the mathematical foundations used by current encryption standards.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The direct recipients of the NSA advisory are those involved with U.S. National Security Systems, and no legal obligation has been imposed on general Japanese companies. However, of the six actions in the advisory, the first one applies directly to every company.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Anthropic published theoretical research on lattice cryptography late last month, examining mathematical approaches associated with post-quantum security. The company stressed that its findings had no practical consequences for existing security systems.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Inventory where cryptography is used in your company (NSA Action 1).This involves identifying which algorithms are used for key exchange, digital signatures, and certificates. The remaining five (transitioning to TLS 1.3 + approved profiles, establishing PQC certificate authorities, replacing certificates/PKI/code signing, updating software/firmware, and isolating systems that cannot be updated) are implementation instructions for NSS, so general companies can treat them as confirmation items to be handled by vendors.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">However, the National Security Agency and the Cybersecurity and Infrastructure Security Agency issued a joint statement urging organizations to accelerate their transition to post-quantum cryptography. The agencies warned that advances in AI, combined with the development of quantum computing, pose risks to systems that protect sensitive information.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What is particularly relevant from an accounting perspective is the concept of &quot;Harvest Now, Decrypt Later,&quot; which the NSA also warns about.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Anthropic said the restrictions will not prevent users from adding encryption to applications, fixing security flaws or replacing outdated cipher suites. Developers can also continue updating code to meet existing security standards.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Accounting data has a long retention period. Books and vouchers are required to be kept for 7 years (10 years if there are tax losses) under the Corporate Tax Act and similar laws, and more companies are using electronic storage under the Electronic Book Preservation Act.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The company acknowledged that the safeguards could block legitimate work, including research into new cryptographic designs, number theory and computational complexity. Anthropic said it would refine the system to reduce false positives.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Against attacks that &quot;collect encrypted data now, even if it cannot be decrypted yet, and solve it with future computing power,&quot; data with long retention periods must be protected first.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Therefore, the order of priority is not &quot;make everything PQC now,&quot; but rather &quot;inventory data that remains for a long time&quot; as the realistic solution.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Check the encryption methods of your accounting cloud, payroll, and bank integration services.Check the &quot;TLS version&quot; and &quot;policy for responding to post-quantum cryptography&quot; on the vendor&#x27;s security page or support site. Even if you do not get an answer, the act of keeping a record of the &quot;date checked and the response&quot; itself serves as evidence for internal controls.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Create a list of your company&#x27;s long-term storage data.Identify data that remains for 7 years or more, such as books, vouchers, payroll ledgers, and contracts, and record where it is stored (company server/cloud/outsourced) and whether it is encrypted. This is the accounting version of what the NSA calls &quot;cryptographic inventory.&quot;</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Just remember the names of the transition targets. The standards for the transition targets have already been decided. They are FIPS 203 (ML-KEM: Key Encapsulation Mechanism), FIPS 204 (ML-DSA: Digital Signature Algorithm), and FIPS 205 (SLH-DSA: Stateless Hash-Based Digital Signature Algorithm), which NIST made effective on August 14, 2024. When asking vendors, if you ask by the specific names, &#x27;Do you have plans for ML-KEM support?&#x27;, the conversation will proceed more quickly.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The claim that &#x27;AI has broken RSA&#x27; is incorrect. Anthropic&#x27;s paper is a theoretical achievement in lattice problems and is not a practical attack on current standards (CIRG assessment and Anthropic&#x27;s own description).</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On December 2, the NSA recommended an &#x27;immediate acceleration&#x27; of the PQC transition. However, the joint statement also clearly states that it is &#x27;not an imminent, widespread threat.&#x27; There is no new deadline set.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What general corporate accounting and IT departments should do now is not a full-scale transition like panic buying, but rather an inventory of long-term storage data and locations where encryption is used.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The transition targets are finalized as FIPS 203/204/205. Confirm with vendors using these specific names.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Without being swept away by the momentum of rumors, if you trace the primary sources, the tasks were surprisingly modest and concrete. The inventory can also be used as-is for audit documentation. First, try listing the locations of your company&#x27;s &#x27;data that must be kept for 7 years or more&#x27;.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The restrictions apply to all customers, including participants in its Cyber Verification Program. Anthropic estimates that the safeguards will affect fewer than 0.006% of Claude Opus sessions.</p>
           </div>
           
           <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
@@ -340,7 +331,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This event marks a critical turning point where frontier AI models begin stress-testing the security boundaries of fundamental mathematical and cryptographic theories. Although current standards remain resilient, geopolitical regulators are leveraging this milestone to forcibly accelerate industry-wide crypto-agility compliance. Enterprises handling long-term sensitive data must elevate post-quantum cryptography migration from long-term strategy to immediate operational readiness against &#x27;harvest now, decrypt later&#x27; threats.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">As foundation models achieve breakthroughs in mathematical reasoning and cryptography, AI governance has expanded from general content moderation to export controls on dual-use mathematical capabilities. Anthropic&#x27;s proactive red-lining at the policy level marks the establishment of self-regulatory defense mechanisms by leading labs against model-driven cryptographic attacks.</p>
         </div>
         
 
@@ -386,6 +377,22 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/6c181cc29025baaf" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/verge_24af69f8e8e7c099.jpg" alt="DOJ links Megaspeed to alleged Nvidia chip smuggling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge AI</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">DOJ links Megaspeed to alleged Nvidia chip smuggling</h4>
+            </a>
+            
+            <a href="/news/869d2d8fadba989c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/tc_2d0f3b6ab7e20dbf.jpg" alt="Uber backs Brazil’s newest unicorn Mottu in $125M deal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">TechCrunch</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Uber backs Brazil’s newest unicorn Mottu in $125M deal</h4>
+            </a>
+            
             <a href="/news/4a99a8a4dffb5f9e" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://variety.com/wp-content/uploads/2026/12/GettyImages-2275514660.jpg?w=1000&amp;h=563&amp;crop=1" alt="YouTube CEO Neal Mohan urges lawmakers to extend a proposed federal film and TV tax credit to creator-led studios, make &quot;creator&quot; an official job category, more (Neal Mohan/Variety)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -400,22 +407,6 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Google takes aim at Photoshop with its new Nano Banana 3 image model</h4>
-            </a>
-            
-            <a href="/news/78437ebb5b940486" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/og-default.png" alt="The Department of Labor finalizes a rule allowing crypto to be added among other new alternative investments to existing employer-provided 401(k) options (Jesse Hamilton/CoinDesk)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">CoinDesk</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The Department of Labor finalizes a rule allowing crypto to be added among other new alternative investments to existing employer-provided 401(k) options (Jesse Hamilton/CoinDesk)</h4>
-            </a>
-            
-            <a href="/news/261f076ef7874f47" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/cnbc_83d00d790297979d.jpg" alt="Anthropic restricts Claude AI models from being used to break cryptography" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic restricts Claude AI models from being used to break cryptography</h4>
             </a>
             
               </div>
@@ -438,7 +429,7 @@
       id: "31fe94cf5a25e4af",
       type: "news",
       title: "Joint statement on transition to post-quantum cryptography",
-      snippet: "Following Anthropic&#x27;s publication of lattice-based cryptography research papers in late 2026, market rumors emerged claiming AI had broken RSA encrypt",
+      snippet: "Anthropic announced an update to its usage policy explicitly prohibiting users from employing its Claude models (including Claude Opus 5.5, Fable 5.2,",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
