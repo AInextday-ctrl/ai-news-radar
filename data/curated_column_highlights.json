@@ -1,131 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-08 11:45:55 UTC",
+  "generated_at": "2026-12-08 12:16:12 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-08 11:45:55 UTC",
+      "updated_at": "2026-12-08 12:16:13 UTC",
       "headline_item": {
-        "id": "ee6d2faf8eaa8483",
+        "id": "b2121e22a9658d60",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "比特币开发者拟引入后量子密码升级方案",
-        "title_en": "Bitcoin developers propose a new post-quantum output type utilizing a Merkle tree of Tapscript-like Scripts, as the crypto industry responds to NSA warnings (Timmy Shen/The Block)",
-        "source": "The Block",
-        "author": "The Block",
-        "cover_image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/bitcoin-computing-unsplash-crop-scaled.jpg",
-        "image_url": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/bitcoin-computing-unsplash-crop-scaled.jpg",
-        "published_at": "2026-12-08T11:20:53+00:00",
-        "url": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186",
-        "event_summary_zh": "比特币开发者提出基于默克尔树与Tapscript的后量子加密方案，以应对AI与量子计算带来的安全威胁",
-        "event_summary_en": "Bitcoin developers proposed a new output type utilizing a Merkle tree of Tapscript-like scripts, integrating the SHRINCS hash-based signature scheme and P-521 elliptic curve to build a quantum-resistant foundation. This initiative, supported by the Bitcoin Security Consortium including BlackRock and Coinbase, aims to address emerging threats from AI-driven cryptanalysis.",
+        "title_zh": "中国的政策声音希望欧洲将美国的人工智能主导地位视为真正的威胁，而不是中国的产能过剩",
+        "title_en": "A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat",
+        "source": "THE DECODER",
+        "author": "Maximilian Schreiner",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_82430cea5390005b.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_82430cea5390005b.jpg",
+        "published_at": "2026-12-08T12:00:06+00:00",
+        "url": "https://the-decoder.com/a-chinese-policy-voice-wants-europe-to-see-american-ai-dominance-not-chinese-overcapacity-as-the-real-threat/",
+        "event_summary_zh": "高维克认为开源人工智能是对抗美国主导地位的关键。这位中国著名分析师在接受采访时还尖锐批评了德国的能源政策。高维克告诉记者雅各布·沃德，美国发展人工智能只是为了实现全球主导地位，中国永远不会让这种情况发生",
+        "event_summary_en": "Victor Gao sees open-source AI as the key to countering US dominance. In an interview, the prominent Chinese analyst also sharply criticized Germany's energy policy.\n\nVictor Gao told journalist Jacob Ward that the United States is developing AI solely to achieve global dominance and that China will never let that happen. That's how he sees the contest between East and West over technology. Gao chairs the China Energy Security Institute and serves as vice president of the Center for China and Glo",
         "core_facts_zh": [
-          "【核心事件】比特币开发者团队（含Matt Corallo、Pieter Wuille等）及比特币安全联盟在比特币协议改进提案（BIP）框架：引入SHRINCS签名方案与P-521椭圆曲线，构建后量子签名层",
-          "【起因与机理】应对AI与量子计算对secp256k1椭圆曲线加密算法的潜在破解威胁",
-          "【关键技术规格】核心诉求：防御量子计算对现有椭圆曲线加密算法的破解威胁。",
-          "【涉及范围与推进】后续节点：推动相关协议代码研发及正式BIP审批流程。"
+          "【核心事件】美国证券交易委员会 (SEC)：中国的政策声音希望欧洲将美国的人工智能主导地位视为真正的威胁，而不是中国的产能过剩",
+          "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+          "【调查与监管诉求】美国证券交易委员会 (SEC)在全球产业与技术前沿一线。",
+          "【行业研判】高维克告诉记者雅各布·沃德，美国发展人工智能只是为了实现全球主导地位，中国永远不会让这种情况发生。"
         ],
         "core_facts_en": [
-          "[Core Event] Bitcoin developers (Matt Corallo, Pieter Wuille, et al.) and the Bitcoin Security Consortium: Integration of SHRINCS signature scheme and P-521 curve for post-quantum security",
-          "[Root Cause & Mechanism] Addressing potential cryptanalysis threats from AI and quantum computing to secp256k1",
-          "[Key Metrics] Bitcoin (BTC) plunged to around $41,300 on Saturday before recovering to $46,802 as of 10:20 p.",
-          "[Key Position & Outlook] Outlook: Development of BIPS and formal code implementation."
+          "[Core Event] Maximilian Schreiner: A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat",
+          "[Root Cause & Mechanism] Victor Gao sees open-source AI as the key to countering US dominance.",
+          "[Key Fact Detail] In an interview, the prominent Chinese analyst also sharply criticized Germany's energy policy.",
+          "[Industry Analysis] Gao chairs the China Energy Security Institute and serves as vice president of the Center for China and Glo."
         ],
-        "industry_impact_zh": "该方案标志着比特币正式启动向后量子时代的安全性迁移，通过冗余设计平衡了标准兼容性与长效抗攻击能力。此举实质是对比特币核心经济模型底座的风险对冲，通过建立可禁用路径（Tripwire）规避单点失效，以此锁定机构投资者的长期信心。",
-        "industry_impact_en": "This move signals Bitcoin's formal migration to a post-quantum security paradigm, balancing backward compatibility with long-term resilience. It essentially acts as a hedge on the protocol's economic foundation, utilizing a 'Tripwire' mechanism to mitigate systemic risk and preserve institutional investor confidence."
+        "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
         {
-          "id": "ee6d2faf8eaa8483",
+          "id": "b2121e22a9658d60",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "比特币开发者拟引入后量子密码升级方案",
-          "title_en": "Bitcoin developers propose a new post-quantum output type utilizing a Merkle tree of Tapscript-like Scripts, as the crypto industry responds to NSA warnings (Timmy Shen/The Block)",
-          "source": "The Block",
-          "author": "The Block",
-          "cover_image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/bitcoin-computing-unsplash-crop-scaled.jpg",
-          "image_url": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/bitcoin-computing-unsplash-crop-scaled.jpg",
-          "published_at": "2026-12-08T11:20:53+00:00",
-          "url": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186",
-          "event_summary_zh": "比特币开发者提出基于默克尔树与Tapscript的后量子加密方案，以应对AI与量子计算带来的安全威胁",
-          "event_summary_en": "Bitcoin developers proposed a new output type utilizing a Merkle tree of Tapscript-like scripts, integrating the SHRINCS hash-based signature scheme and P-521 elliptic curve to build a quantum-resistant foundation. This initiative, supported by the Bitcoin Security Consortium including BlackRock and Coinbase, aims to address emerging threats from AI-driven cryptanalysis.",
+          "title_zh": "中国的政策声音希望欧洲将美国的人工智能主导地位视为真正的威胁，而不是中国的产能过剩",
+          "title_en": "A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat",
+          "source": "THE DECODER",
+          "author": "Maximilian Schreiner",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_82430cea5390005b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_82430cea5390005b.jpg",
+          "published_at": "2026-12-08T12:00:06+00:00",
+          "url": "https://the-decoder.com/a-chinese-policy-voice-wants-europe-to-see-american-ai-dominance-not-chinese-overcapacity-as-the-real-threat/",
+          "event_summary_zh": "高维克认为开源人工智能是对抗美国主导地位的关键。这位中国著名分析师在接受采访时还尖锐批评了德国的能源政策。高维克告诉记者雅各布·沃德，美国发展人工智能只是为了实现全球主导地位，中国永远不会让这种情况发生",
+          "event_summary_en": "Victor Gao sees open-source AI as the key to countering US dominance. In an interview, the prominent Chinese analyst also sharply criticized Germany's energy policy.\n\nVictor Gao told journalist Jacob Ward that the United States is developing AI solely to achieve global dominance and that China will never let that happen. That's how he sees the contest between East and West over technology. Gao chairs the China Energy Security Institute and serves as vice president of the Center for China and Glo",
           "core_facts_zh": [
-            "【核心事件】比特币开发者团队（含Matt Corallo、Pieter Wuille等）及比特币安全联盟在比特币协议改进提案（BIP）框架：引入SHRINCS签名方案与P-521椭圆曲线，构建后量子签名层",
-            "【起因与机理】应对AI与量子计算对secp256k1椭圆曲线加密算法的潜在破解威胁",
-            "【关键技术规格】核心诉求：防御量子计算对现有椭圆曲线加密算法的破解威胁。",
-            "【涉及范围与推进】后续节点：推动相关协议代码研发及正式BIP审批流程。"
+            "【核心事件】美国证券交易委员会 (SEC)：中国的政策声音希望欧洲将美国的人工智能主导地位视为真正的威胁，而不是中国的产能过剩",
+            "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+            "【调查与监管诉求】美国证券交易委员会 (SEC)在全球产业与技术前沿一线。",
+            "【行业研判】高维克告诉记者雅各布·沃德，美国发展人工智能只是为了实现全球主导地位，中国永远不会让这种情况发生。"
           ],
           "core_facts_en": [
-            "[Core Event] Bitcoin developers (Matt Corallo, Pieter Wuille, et al.) and the Bitcoin Security Consortium: Integration of SHRINCS signature scheme and P-521 curve for post-quantum security",
-            "[Root Cause & Mechanism] Addressing potential cryptanalysis threats from AI and quantum computing to secp256k1",
-            "[Key Metrics] Bitcoin (BTC) plunged to around $41,300 on Saturday before recovering to $46,802 as of 10:20 p.",
-            "[Key Position & Outlook] Outlook: Development of BIPS and formal code implementation."
+            "[Core Event] Maximilian Schreiner: A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat",
+            "[Root Cause & Mechanism] Victor Gao sees open-source AI as the key to countering US dominance.",
+            "[Key Fact Detail] In an interview, the prominent Chinese analyst also sharply criticized Germany's energy policy.",
+            "[Industry Analysis] Gao chairs the China Energy Security Institute and serves as vice president of the Center for China and Glo."
           ],
-          "industry_impact_zh": "该方案标志着比特币正式启动向后量子时代的安全性迁移，通过冗余设计平衡了标准兼容性与长效抗攻击能力。此举实质是对比特币核心经济模型底座的风险对冲，通过建立可禁用路径（Tripwire）规避单点失效，以此锁定机构投资者的长期信心。",
-          "industry_impact_en": "This move signals Bitcoin's formal migration to a post-quantum security paradigm, balancing backward compatibility with long-term resilience. It essentially acts as a hedge on the protocol's economic foundation, utilizing a 'Tripwire' mechanism to mitigate systemic risk and preserve institutional investor confidence."
+          "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         },
         {
-          "id": "d99908a1fffa4e3c",
+          "id": "067042e69f32096d",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "调查：15% 的美国人表示至少有时会从人工智能聊天机器人获取新闻，这一比例高于 2025 年的 9%；只有 1% 的人认为聊天机器人是他们首选的新闻来源",
-          "title_en": "Survey: 15% of Americans report getting news from AI chatbots at least sometimes, up from 9% in 2025; only 1% identify chatbots as their preferred news source (Joanne Haner/Pew Research Center)",
-          "source": "Pew Research Center",
-          "author": "Pew Research Center",
-          "cover_image": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/SR_26.12.07_ai-chatbot_featured.png?w=1200&h=628&crop=1",
-          "image_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/SR_26.12.07_ai-chatbot_featured.png?w=1200&h=628&crop=1",
-          "published_at": "2026-12-08T11:06:05+00:00",
-          "url": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/",
-          "event_summary_zh": "皮尤研究中心最近的一项调查显示，美国人使用人工智能 (AI) 聊天机器人的可能性越来越大，并且自称通过这种方式获取新闻的比例在过去一年中也有所上升。截至 2026 年 8 月，15% 的美国成年人表示，他们至少有时会从 ChatGPT 或 Gemini 等人工智能聊天机器人获取新闻",
-          "event_summary_en": "Americans have become more likely to use artificial intelligence (AI) chatbots, and the share who say they get news this way has also risen in the past year, according to a recent Pew Research Center survey.\n\nAs of August 2026, 15% of U.S. adults say they get news from AI chatbots like ChatGPT or Gemini at least sometimes, up from 9% in 2025.\n\nStill, AI chatbots remain a relatively uncommon source of news for Americans. A majority of U.S. adults (65%) never get news from AI chatbots. And just 1%",
+          "title_zh": "随着人工智能数据中心吸收供应，汽车制造商准备迎接另一次芯片短缺",
+          "title_en": "Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply",
+          "source": "Wall Street Journal",
+          "author": "Sharon Terlep and John Keilman",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_44dc3ddaecad4986.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_44dc3ddaecad4986.jpg",
+          "published_at": "2026-12-08T11:35:52+00:00",
+          "url": "https://www.wsj.com/business/autos/carmakers-brace-for-another-chip-shortage-as-ai-data-centers-soak-up-supply-444f4dee?st=FeZtV7&reflink=desktopwebshare_permalink",
+          "event_summary_zh": "全球汽车制造商正在竞相避免再次出现半导体短缺。由于人工智能繁荣时期数据中心的快速扩张引发了存储芯片的代际短缺，依赖半导体的零部件供应商正在目睹自己的库存萎缩",
+          "event_summary_en": "The world’s carmakers are racing to avoid another semiconductor shortage.\n\nParts suppliers that rely on semiconductors are watching their stockpiles shrink as rapid data-center expansion for the artificial-intelligence boom triggers a generational shortage of memory chips.",
           "core_facts_zh": [
-            "【核心事件】调查：15% 的美国人表示至少有时会从人工智能聊天机器人获取新闻，这一比例高于 2025 年的 9%；只有 1% 的人认为聊天机器人是他们首选的新闻来源",
-            "【关键数据与实测】截至 2026 年 8 月，15% 的美国成年人表示，他们至少有时会从 ChatGPT 或 Gemini 等人工智能聊天机器人获取新闻，这一比例高于 2025 年的 9%。",
-            "【行业研判】皮尤研究中心最近的一项调查显示，美国人使用人工智能 (AI) 聊天机器人的可能性越来越大，并且自称通过这种方式获取新闻的比例在过去一年中也有所上升。"
+            "【核心事件】莎朗·特尔普和约翰·凯尔曼在智能网联汽车座舱与车载操作系统生态：随着人工智能数据中心吸收供应，汽车制造商准备迎接另一次芯片短缺",
+            "【起因与机理】调查反映出AI高耗能算力设施在地方落地时正面临严峻的电力供应、土地资源及公众环境关切阻力，AI基建扩张正在从单纯的技术投资转变为敏感的公共与政治议题。",
+            "【核心事实细节】Sharon Terlep and John Keilman在智能网联汽车座舱与车载操作系统生态。",
+            "【各方立场与态度】随着人工智能数据中心吸收供应，汽车制造商准备迎接另一次芯片短缺。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Survey: 15% of Americans report getting news from AI chatbots at least sometimes, up from 9% in 2025; only 1% identify chatbots as their preferred news source (Joanne Haner/Pew Research Center)",
-            "[Root Cause & Mechanism] Americans have become more likely to use artificial intelligence (AI) chatbots, and the share who say they get news this way has also risen in the past year, according to a recent Pew Research Center survey.",
-            "[Key Metrics] As of August 2026, 15% of U.S.",
-            "[Industry Analysis] adults (65%) never get news from AI chatbots."
+            "[Core Event] Sharon Terlep and John Keilman: Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply",
+            "[Root Cause & Mechanism] Parts suppliers that rely on semiconductors are watching their stockpiles shrink as rapid data-center expansion for the artificial-intelligence boom triggers a generational shortage of memory chips..",
+            "[Key Fact Detail] Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply.",
+            "[Industry Analysis] The world’s carmakers are racing to avoid another semiconductor shortage."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "调查反映出AI高耗能算力设施在地方落地时正面临严峻的电力供应、土地资源及公众环境关切阻力，AI基建扩张正在从单纯的技术投资转变为敏感的公共与政治议题。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         },
         {
-          "id": "dfe01010b7c70d81",
+          "id": "54887b2e1a9e565e",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "欧盟拟将亚马逊微软云纳入数字市场法",
-          "title_en": "Microsoft, Amazon Cloud Units Hit by EU’s Big Tech Rules",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://www.qatar-tribune.com/watanqatartribune/uploads/images/2026/06/26/371617.jpg",
-          "image_url": "https://www.qatar-tribune.com/watanqatartribune/uploads/images/2026/06/26/371617.jpg",
-          "published_at": "2026-12-08T10:35:51+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-08/microsoft-amazon-cloud-units-hit-by-eu-s-big-tech-rules",
-          "event_summary_zh": "欧盟反垄断机构初步认定亚马逊与微软的云服务具有市场主导地位，拟对其适用数字市场法（DMA）",
-          "event_summary_en": "EU antitrust commissioner Teresa Ribera announced that AWS and Microsoft Azure, despite not meeting quantitative thresholds, possess significant market influence and entrenched positions, warranting their classification under the Digital Markets Act (DMA). If finalized, this will mandate platform interoperability and strict regulatory audits, potentially creating friction with US trade interests.",
+          "title_zh": "《纽约时报》起诉埃隆·马斯克 (Elon Musk) 的 SpaceX 侵犯 Grok 版权",
+          "title_en": "New York Times sues Elon Musk’s SpaceX over Grok copyright infringement",
+          "source": "The Verge AI",
+          "author": "Robert Hart",
+          "cover_image": "https://ainewsradar.xyz/images/verge_4200d939acec96e4.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_4200d939acec96e4.jpg",
+          "published_at": "2026-12-08T11:35:34+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+          "event_summary_zh": "纽约时报》正在起诉埃隆·马斯克 (Elon Musk) 的 SpaceX 侵犯版权，声称该公司非法使用其新闻文章来训练和运行其人工智能聊天机器人 Grok。该诉讼于周一向旧金山联邦法院提起，称 SpaceX 将 Grok 宣传为新闻来源，并声称该聊天机器人会反胃或“闭嘴”",
+          "event_summary_en": "The New York Times is suing Elon Musk’s SpaceX for copyright infringement, claiming the company unlawfully used its news articles to train and run its AI chatbot Grok.\n\nThe lawsuit, filed in a San Francisco federal court on Monday, says SpaceX promotes Grok as a source of news and claims the chatbot regurgitates or “closely paraphrase[s]” Times content. It includes examples of Grok producing verbatim extracts from Times articles, which it says diverts web traffic from the Times and reduces deman",
           "core_facts_zh": [
-            "【核心事件】欧盟反垄断专员Teresa Ribera、亚马逊AWS、微软Azure在欧盟数字市场法（DMA）管辖框架：拟将AWS与Azure定义为需受限的云服务“守门人",
-            "【起因与机理】基于企业在欧盟云市场的显著市场地位及缺乏充分竞争的顾虑",
-            "【调查与监管诉求】核心诉求：强化欧盟对云基础设施的市场竞争监管。",
-            "【涉及范围与推进】后续节点：企业抗辩期结束后，预计年内发布最终裁定。"
+            "【核心事件】埃隆·马斯克 (Elon Musk)：《纽约时报》起诉埃隆·马斯克 (Elon Musk) 的 SpaceX 侵犯 Grok 版权",
+            "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+            "【调查与监管诉求】埃隆·马斯克 (Elon Musk)在美国国会听证会与联邦监管审议现场。",
+            "【各方立场与态度】《纽约时报》起诉埃隆·马斯克 (Elon Musk) 的 SpaceX 侵犯 Grok 版权。"
           ],
           "core_facts_en": [
-            "[Core Event] EU Antitrust Commissioner Teresa Ribera, AWS, Microsoft Azure: Proposal to classify AWS and Azure as cloud 'gatekeepers",
-            "[Root Cause & Mechanism] Significant market entrenchment and concerns over competition",
-            "[Market & Financial Detail] Core demand: Strengthening market competition oversight for cloud infrastructure in the EU.",
-            "[Official Stance & Demand] Outlook: Final decision expected later this year following the response period."
+            "[Core Event] Robert Hart: New York Times sues Elon Musk’s SpaceX over Grok copyright infringement",
+            "[Root Cause & Mechanism] The lawsuit, filed in a San Francisco federal court on Monday, says SpaceX promotes Grok as a source of news and claims the chatbot regurgitates or “closely paraphrase[s]” Times content.",
+            "[Key Metrics] Most cases are ongoing, though Anthropic agreed to pay out $1.",
+            "[Industry Analysis] It includes examples of Grok producing verbatim extracts from Times articles, which it says diverts web traffic from the Times and reduces deman."
           ],
-          "industry_impact_zh": "欧盟此举意在通过DMA的长臂管辖权将监管重心从操作系统向云端基础设施转移，试图打破美资云厂商在AI算力分发环节的排他性壁垒。这是欧盟对冲美国科技霸权、扶持欧洲本土数字生态的关键博弈点，预示着云基础设施的互操作性标准将成为下一阶段监管冲突的焦点。",
-          "industry_impact_en": "The EU aims to extend DMA oversight from OS platforms to cloud infrastructure, targeting the exclusionary power of US-based cloud providers in AI compute distribution. This reflects a strategic effort to foster European digital autonomy, signaling that cloud interoperability standards will be the next major theater of regulatory conflict."
+          "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-08 11:45:55 UTC",
+      "updated_at": "2026-12-08 12:16:13 UTC",
       "author": "Swyx (Shawn Wang)",
       "author_handle": "@swyx",
       "author_role_zh": "AI Engineer Foundation / Latent Space 主理人",
@@ -292,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-08 11:45:55 UTC",
+      "updated_at": "2026-12-08 12:16:13 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -360,7 +361,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "165.2k",
+          "stars": "165.3k",
           "weekly_growth_zh": "本周暴增 +15,894 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,894 ★ this week · 24H Trending Breakout",
           "license": "MIT",

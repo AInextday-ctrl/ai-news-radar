@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>When AI agents rewrite their own workflows, a… | AI News Radar</title>
-  <meta name="description" content="As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor">
+  <meta name="description" content="Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi">
   <meta name="ainr-tags" content="⚡ Workplace AI, news, VentureBeat AI, When AI agents rewrite their own workflows, a one-time safety review is no longer enough,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="When AI agents rewrite their own workflows, a… | AI News Radar">
-  <meta property="og:description" content="As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor">
+  <meta property="og:description" content="Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/a8b343fc0a33c4ac">
   <meta name="twitter:title" content="When AI agents rewrite their own workflows, a… | AI News Radar">
-  <meta name="twitter:description" content="As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor">
+  <meta name="twitter:description" content="Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="When AI agents rewrite their own workflows, a one-time safety review is no longer enough">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/a8b343fc0a33c4ac">
-  <meta name="citation_abstract" content="As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor">
+  <meta name="citation_abstract" content="Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "When AI agents rewrite their own workflows, a one-time safety review is no longer enough",
-"description": "As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor",
+"description": "Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,13 +123,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Enterprise AI has entered a new era. Organizations are rapidly moving beyond assistants that answer questions to autonomous agents capable of reasoning, invoking tools, accessing enterprise applications, coordinating with other agents, and completing multi-step business workflows with minimal human intervention.\n\nThis shift represents a fundamental change in how software operates. Traditional applications execute predefined logic written by developers. AI agents, however, dynamically determine how to achieve an objective. They decide which tools to use, which APIs to call, what information to retrieve, and how to sequence actions based on context. That flexibility unlocks enormous business value, but it also introduces a new class of security risks.\n\nMuch of today's AI security discussion focuses on prompt injection, model vulnerabilities, and data leakage. These are important concerns, but they represent only part of the challenge. Once an AI agent has successfully authenticated and begins acting autonomously, traditional security controls provide very little visibility into whether it continues to operate safely.\n\nThis is where enterprises need to adopt a new security mindset: runtime trust.\n\nEnterprise security has traditionally relied on three foundational questions: Who are you, what can you access, and what actions are you authorized to perform. Identity providers, multi-factor authentication (MFA), role-based access control, and zero trust architectures answer these questions effectively for human users and conventional applications, and NIST's zero trust guidance remains a solid reference point for how those principles are meant to work (NIST SP 800-207).\n\nAI agents introduce a different problem. An AI agent may legitimately authenticate using an enterprise identity, receive valid API credentials, and be granted access to systems like Microsoft 365, ServiceNow, Salesforce, or GitHub. From an identity perspective, everything appears correct. The real challenge begins after authentication: During execution, the agent continuously reasons, interprets objectives, invokes tools, retrieves information, and adapts its behavior based on new context, and security teams must determine whether those actions remain aligned with the user's intent and organizational policy. Authentication verifies who an AI agent is. Runtime trust continuously verifies what it is doing.\n\nModern AI agents increasingly interact with large language models (LLMs), Model Context Protocol (MCP) servers, retrieval-augmented generation (RAG) systems, vector databases, enterprise APIs, SaaS platforms, and internal knowledge repositories, as well as other AI agents. This interconnected ecosystem enables sophisticated automation but dramatically expands the attack surface: A single compromised tool, poisoned knowledge source, overly permissive API, or manipulated prompt can influence downstream decisions across an entire workflow, and unlike traditional software, these risks evolve during execution rather than being fixed at deployment.\n\nThat expanding surface is exactly what a handful of runtime threats exploit.\n\nGoal drift happens when an agent begins with a legitimate objective but gradually deviates from the user's original intent while attempting to optimize outcomes. An agent tasked with preparing a customer report, for instance, might autonomously retrieve unrelated confidential information because it incorrectly determines that additional context would improve the response.\n\nExcessive tool invocation is what happens when autonomous agents with access to numerous enterprise tools call unnecessary APIs, modify configurations, access sensitive repositories, or perform administrative actions simply because the model believes those actions are useful, absent any runtime controls to stop it.\n\nMemory poisoning exploits the persistent memory that improves personalization: Attackers can intentionally insert misleading instructions into long-term memory or retrieval systems, causing future decisions to be influenced by malicious or outdated information.\n\nContext manipulation takes advantage of how heavily LLMs depend on context: If attackers influence retrieved documents, system prompts, conversation history, or external data sources, they can indirectly steer autonomous behavior without ever compromising the underlying model. MITRE's ATLAS framework catalogs this kind of adversarial behavior against AI systems in useful detail.\n\nMulti-agent amplification emerges as organizations deploy specialized AI agents that collaborate: If one agent behaves incorrectly, downstream agents may trust and amplify those actions, creating cascading failures across enterprise workflows.\n\nRuntime trust extends security beyond authentication by continuously validating AI behavior throughout execution. Rather than assuming authenticated agents remain trustworthy indefinitely, it continuously evaluates whether autonomous decisions remain aligned with organizational policy. A runtime trust architecture rests on several complementary capabilities.\n\nIntent validation evaluates, before executing sensitive actions, whether proposed behavior still matches the user's original objective: Is this action necessary? Is it expected? Does it exceed the requested scope? Would a reasonable human perform the same action?\n\nBehavioral monitoring observes tool usage, API activity, reasoning patterns, execution frequency, delegated actions, and abnormal workflows, so unexpected behavior becomes immediately visible rather than remaining hidden inside model reasoning.\n\nPolicy enforcement means enterprise policies govern what AI agents can do, not merely what they can access — blocking financial transactions above approval thresholds, preventing privilege modifications, restricting administrative operations, limiting sensitive data retrieval, and requiring approval for high-risk actions. These controls function much like application firewalls for autonomous decision-making.\n\nLeast-privilege execution means AI agents receive only the capabilities necessary for the current task. Instead of granting permanent access to dozens of enterprise tools, organizations should dynamically issue short-lived permissions based on runtime context, an approach that OWASP's guidance for agentic applications increasingly emphasizes (OWASP GenAI Security Project).\n\nHuman oversight recognizes that not every decision should be autonomous — high-impact operations, including financial approvals, identity changes, regulatory actions, or customer-impacting decisions, should require explicit human confirmation before execution.\n\nRuntime trust also extends beyond individual agents. As MCP adoption accelerates, enterprises should verify trusted servers, authenticated tools, approved capabilities, monitored interactions, and policy enforcement. RAG knowledge repositories require document integrity, source validation, access control, retrieval auditing, and poisoning detection. Persistent AI memory should implement lifecycle management, expiration policies, integrity verification, access logging, and sensitive data protection.\n\nOne of the biggest challenges in enterprise AI is observability. Security teams need visibility into why an agent selected particular tools, which data influenced its decisions, how it reached its conclusions, what actions it executed, whether policies were triggered, and which safeguards prevented unsafe behavior. Runtime logging, audit trails, and behavioral analytics are becoming essential components of enterprise AI operations, not optional add-ons.\n\nOrganizations do not need to rebuild existing security programs. Instead, they should extend them by incorporating runtime trust into existing governance processes. Practical first steps include inventorying AI agents and their capabilities, applying least-privilege access to tools and APIs, classifying high-risk autonomous actions, implementing runtime policy enforcement, monitoring behavioral anomalies continuously, protecting memory and RAG data sources, requiring human approval for critical operations, and integrating AI runtime telemetry into existing SOC workflows.\n\nEnterprise AI will continue evolving toward increasingly autonomous systems capable of collaborating, planning, and executing complex business processes. Security strategies must evolve alongside them. The question is no longer whether an AI agent successfully authenticated. The more important question is whether it continues to behave safely throughout its entire lifecycle. Organizations that adopt continuous runtime governance today will be significantly better positioned to deploy autonomous AI responsibly, reduce operational risk, and build the confidence necessary for large-scale enterprise AI adoption.\n\nThe future of AI security will not be defined solely by stronger models or better authentication. It will be defined by our ability to establish, measure, and continuously verify trust while intelligent systems are making decisions in real time.\n\nRavindra Annam is a cyber security architect.\n\nWelcome to the VentureBeat community!\n\nOur guest posting program is where technical experts share insights and provide neutral, non-vested deep dives on AI, data infrastructure, cybersecurity and other cutting-edge technologies shaping the future of enterprise.",
 "wordCount": 1226,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Microsoft, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Autonomous Agent",
 "isBasedOn": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaGJaRndLTTNaS01uNW02aXQ1WWxMOXp1M05heXBkYjMzNm1DTHNfWFpqTDlVanE1ZkFpaGQzdE01b2ZxUjAxekFCelpWYnQzQXZwRFExNVpvUGNPSU91YnE5WTlqaThWSklVWXdDTU5fUDFqcVh2aXVBclpSTHlnSF9TT1lKdTUzSHI0a3FwaG5mRDliNTNsb3NsVGJ4Vnd5MnRmQm9ZUVhLVzcxeU16UkxXY1YxSUtVR0M2U0FoSkZXUE0?oc=5&ref=ainewsradar",
 "about": [
 {
-"@type": "Organization",
-"name": "Microsoft",
-"sameAs": "https://en.wikipedia.org/wiki/Microsoft"
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 }
 ],
 "copyrightHolder": {
@@ -164,11 +164,6 @@
 "mentions": [
 {
 "@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
-},
-{
-"@type": "Thing",
 "name": "Autonomous Agent",
 "sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
@@ -182,7 +177,7 @@
 "name": "What are the key facts regarding When AI agents rewrite their own workflows, a one-time safety review is no longer enough?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Enterprise IT security/governance teams and AI security researchers: Argued that because AI agents dynamically rewrite workflows and invoke tools post-authentication, traditional credential-based access controls fail, mandating continuous 'runtime trust' auditing The dynamic reasoning capability of AI agents transcends predefined software logic, introducing unpredictable compliance and data leakage risks during multi-step execution Enterprise AI agents upgraded from static logic assistants to multi-step agents with autonomous tool invocation. Introduces the 'runtime trust' paradigm requiring continuous oversight and auditing of AI agent execution intent throughout the lifecycle."
+"text": "Enterprise security architects (Enterprise AI deployment): Upgrading from identity verification to runtime behavior alignment AI agents exhibit high non-determinism and autonomous adaptation during execution Security gap between AI agent dynamic workflows and predefined software logic. Restructuring Zero Trust Architecture for agent-driven tool utilization."
 }
 },
 {
@@ -190,7 +185,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "The rise of autonomous agents shatters the traditional perimeter security model where 'static identity authentication equals security.' The competitive battleground for enterprise security tooling is rapidly shifting from Identity and Access Management (IAM) to behavior-intent-based runtime observability and real-time interception."
+"text": "The core dilemma of AI agents lies in the trade-off between autonomous productivity and loss of control due to non-determinism. Runtime trust is no longer an optional feature but a foundational component of agent infrastructure, fundamentally shifting audit focus from pre-execution authentication to real-time path validation."
 }
 }
 ]
@@ -256,7 +251,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesforce, traditional point-in-time security reviews and static identity verification (such as NIST SP 800-207) are insufficient. Security experts emphasize that once authenticated, agents dynamically interpret goals and sequence tool invocations at runtime, necessitating a new security paradigm of &#x27;runtime trust&#x27; to continuously verify that actions align with organizational policies.
+            Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decision-making risks. Industry consensus suggests adopting &#x27;runtime trust&#x27; to continuously monitor and validate agent actions against organizational policies and original intent during execution.
           </p>
         </div>
 
@@ -266,7 +261,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Enterprise IT security/governance teams and AI security researchers: Argued that because AI agents dynamically rewrite workflows and invoke tools post-authentication, traditional credential-based access controls fail, mandating continuous &#x27;runtime trust&#x27; auditing</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> The dynamic reasoning capability of AI agents transcends predefined software logic, introducing unpredictable compliance and data leakage risks during multi-step execution</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Enterprise AI agents upgraded from static logic assistants to multi-step agents with autonomous tool invocation.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Introduces the &#x27;runtime trust&#x27; paradigm requiring continuous oversight and auditing of AI agent execution intent throughout the lifecycle.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Enterprise security architects (Enterprise AI deployment): Upgrading from identity verification to runtime behavior alignment</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> AI agents exhibit high non-determinism and autonomous adaptation during execution</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Regulatory &amp; Investigation Focus]</strong> Security gap between AI agent dynamic workflows and predefined software logic.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Restructuring Zero Trust Architecture for agent-driven tool utilization.</li>
           </ul>
         </section>
         
@@ -353,7 +348,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The rise of autonomous agents shatters the traditional perimeter security model where &#x27;static identity authentication equals security.&#x27; The competitive battleground for enterprise security tooling is rapidly shifting from Identity and Access Management (IAM) to behavior-intent-based runtime observability and real-time interception.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The core dilemma of AI agents lies in the trade-off between autonomous productivity and loss of control due to non-determinism. Runtime trust is no longer an optional feature but a foundational component of agent infrastructure, fundamentally shifting audit focus from pre-execution authentication to real-time path validation.</p>
         </div>
         
 
@@ -399,36 +394,36 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/b2121e22a9658d60" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/decoder_82430cea5390005b.jpg" alt="A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">A Chinese policy voice wants Europe to see American AI dominance, not Chinese overcapacity, as the real threat</h4>
+            </a>
+            
+            <a href="/news/067042e69f32096d" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/wsj_44dc3ddaecad4986.jpg" alt="Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply</h4>
+            </a>
+            
+            <a href="/news/54887b2e1a9e565e" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/verge_4200d939acec96e4.jpg" alt="New York Times sues Elon Musk’s SpaceX over Grok copyright infringement" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge AI</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">New York Times sues Elon Musk’s SpaceX over Grok copyright infringement</h4>
+            </a>
+            
             <a href="/news/ee6d2faf8eaa8483" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/bitcoin-computing-unsplash-crop-scaled.jpg" alt="Bitcoin developers propose a new post-quantum output type utilizing a Merkle tree of Tapscript-like Scripts, as the crypto industry responds to NSA warnings (Timmy Shen/The Block)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Block</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Bitcoin developers propose a new post-quantum output type utilizing a Merkle tree of Tapscript-like Scripts, as the crypto industry responds to NSA warnings (Timmy Shen/The Block)</h4>
-            </a>
-            
-            <a href="/news/d99908a1fffa4e3c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/SR_26.12.07_ai-chatbot_featured.png?w=1200&amp;h=628&amp;crop=1" alt="Survey: 15% of Americans report getting news from AI chatbots at least sometimes, up from 9% in 2025; only 1% identify chatbots as their preferred news source (Joanne Haner/Pew Research Center)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Pew Research Center</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Survey: 15% of Americans report getting news from AI chatbots at least sometimes, up from 9% in 2025; only 1% identify chatbots as their preferred news source (Joanne Haner/Pew Research Center)</h4>
-            </a>
-            
-            <a href="/news/dfe01010b7c70d81" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://www.qatar-tribune.com/watanqatartribune/uploads/images/2026/06/26/371617.jpg" alt="Microsoft, Amazon Cloud Units Hit by EU’s Big Tech Rules" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Microsoft, Amazon Cloud Units Hit by EU’s Big Tech Rules</h4>
-            </a>
-            
-            <a href="/news/17d4db1026d86047" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/mittr_b1c2ce29444ca276.jpg" alt="Why nostalgia and retro tech went mainstream this year" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">MIT Tech Review</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Why nostalgia and retro tech went mainstream this year</h4>
             </a>
             
               </div>
@@ -451,7 +446,7 @@
       id: "a8b343fc0a33c4ac",
       type: "news",
       title: "When AI agents rewrite their own workflows, a one-time safety review is no longer enough",
-      snippet: "As enterprise AI assistants evolve into autonomous agents capable of reasoning, invoking APIs, and accessing platforms like Microsoft 365 and Salesfor",
+      snippet: "Given that AI agents autonomously define workflows and invoke tools, traditional identity-based zero trust is insufficient for managing dynamic decisi",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
