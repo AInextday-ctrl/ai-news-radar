@@ -1,541 +1,537 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-07 04:24:52Z
+生成时间: 2026-12-08 12:06:53Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
 
-### 谷歌升级内容分发策略以应对流量流失
-- 落地页链接: https://ainewsradar.xyz/zh/news/83159c55b009de07
-- 原始信源: TechCrunch (https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/)
-- 核心摘要: 谷歌将搜索工具“Preferred Sources”更名为“Favorites”，旨在通过个性化设置留住出版商流量，试图缓解AI摘要导致的平台访问量下降问题
+### AI数据中心大肆吞噬产能 汽车芯片面临断供风险
+- 落地页链接: https://ainewsradar.xyz/zh/news/067042e69f32096d
+- 原始信源: Wall Street Journal (https://www.wsj.com/business/autos/carmakers-brace-for-another-chip-shortage-as-ai-data-centers-soak-up-supply-444f4dee?st=FeZtV7&reflink=desktopwebshare_permalink)
+- 核心摘要: 全球汽车制造商与零部件供应商正面临新一轮半导体短缺危机，AI数据中心的高速扩张正大量挤占存储芯片产能
 - 核验事实清单:
-  * 【核心事件】Google (谷歌公司)在Google搜索与内容生态平台：将Preferred Sources更名为Favorites并扩大应用范围，增加出版商分析工具
-  * 【起因与机理】应对AI搜索功能导致的出版商流量大幅下滑及自身搜索广告收入流失
-  * 【核心事实细节】谷歌推出Favorites功能以应对AI导致的搜索流量下滑。
-  * 【各方立场与态度】面对搜索广告收入下降，谷歌试图通过增加广告位与优化流量留存平衡财务指标。
+  * 【核心事件】全球汽车制造商与零部件供应商在全球半导体供应链与汽车制造工业：半导体库存急剧缩减，面临新一轮芯片短缺与产能挤压
+  * 【起因与机理】AI数据中心建设爆发式增长，引发全球范围内的存储芯片供需失衡
+  * 【核心事实细节】汽车零部件供应商库存因AI数据中心爆发而急剧萎缩。
+  * 【各方立场与态度】汽车工业面临供应链断裂与生产成本上升的双重威胁。
 
-### AWS 计划在收购 DuckDB 开发商 DuckLabs 三个月后，将其分析产品组合转移到开源数据库 DuckDB 上，从 Amazon Athena 开始
-- 落地页链接: https://ainewsradar.xyz/zh/news/fd3c28ade0b7d4e0
-- 原始信源: The New Stack (https://thenewstack.io/aws-duckdb-athena-redshift-emr/)
-- 核心摘要: 更多技术实测与行业影响持续跟踪
+### 比特币开发者推后量子升级方案 应对潜在计算威胁
+- 落地页链接: https://ainewsradar.xyz/zh/news/ee6d2faf8eaa8483
+- 原始信源: The Block (https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186)
+- 核心摘要: 比特币核心开发者提出基于Merkle树与SHRINCS签名的后量子加密升级方案，以应对AI与量子计算带来的安全威胁
 - 核验事实清单:
-  * 【核心事件】AWS 计划在收购 DuckDB 开发商 DuckLabs 三个月后，将其分析产品组合转移到开源数据库 DuckDB 上，从 Amazon Athena 开始
-  * 【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。
-  * 【商业与财务细节】AWS在全球大模型开源社区与技术研发一线。
-  * 【行业研判】保罗·索沃斯/新堆栈：
-在收购 DuckDB 开发商 DuckLabs 三个月后，AWS 计划将其分析产品组合转移到开源数据库 DuckDB 上，从 Amazon Athena 开始 - 亚马逊的云计算子公司宣布对 i。
+  * 【核心事件】比特币核心开发者（Matt Corallo, Pieter Wuille等）及比特币安全联盟（含BlackRock、Fidelity等机构）：提出基于Merkle树、SHRINCS签名与P-521椭圆曲线的后量子加密输出类型升级提案
+  * 【起因与机理】NSA警告及AI与量子计算突破对现有secp256k1等椭圆曲线加密假设构成的严重潜在威胁
+  * 【关键技术规格】开发者提出基于Merkle树和SHRINCS哈希签名的后量子升级架构。
+  * 【各方立场与态度】BlackRock与Fidelity等机构组成的比特币安全联盟承诺提供全面支持。
 
-### 谷歌更新隐私设置：用户可阻止AI训练且保留搜索记录
-- 落地页链接: https://ainewsradar.xyz/zh/news/88860c7142aa5b6b
-- 原始信源: The Verge AI (https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history)
-- 核心摘要: 谷歌推出新设置，允许用户在不关闭搜索历史的情况下，单独阻止其个人活动被用于谷歌AI模型的训练
+### 皮尤研究：美过半AI新闻受众面临信息失真困扰
+- 落地页链接: https://ainewsradar.xyz/zh/news/d99908a1fffa4e3c
+- 原始信源: Pew Research Center (https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/)
+- 核心摘要: 皮尤研究中心最新调查显示，15%的美国成年人偶尔通过AI聊天机器人获取新闻，但多数人担忧其准确性
 - 核验事实清单:
-  * 【核心事件】Google (谷歌公司)在谷歌搜索服务历史设置页面：允许用户在保留搜索历史的同时禁用AI模型训练
-  * 【起因与机理】应对用户对数据隐私及AI数据获取方式的合规性担忧
-  * 【调查与监管诉求】核心调整：实现AI训练与搜索个性化历史的解耦。
-  * 【行业影响与走向】后续影响：缓解隐私合规压力，为用户提供更高程度的自主权。
+  * 【核心事件】皮尤研究中心（Pew Research Center）与5166名美国成年受访者在美国数字媒体与生成式AI信息消费市场：发布关于美国民众通过AI聊天机器人获取新闻比例上升及伴随虚假信息担忧的民意调查报告
+  * 【起因与机理】数字时代AI工具普及率提升，引发公众对大模型幻觉与新闻真实性验证难题的审视
+  * 【关键数据与实测】美成年人通过AI聊天机器人获取新闻的比例从9%升至15%。
+  * 【各方立场与态度】绝大多数美国成年人仍不将AI作为首选或偏好新闻来源。
 
-### 美满电子Q3营收增长52%但预测未达高预期
-- 落地页链接: https://ainewsradar.xyz/zh/news/610589a6a8a53486
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/marvell-gives-sales-forecast-that-fails-to-hit-high-expectations)
-- 核心摘要: Marvell Technology发布第三财季财报，营收同比增长52%至31.6亿美元，但其四季度业绩指引未及市场最高预期
+### 欧盟拟将亚马逊与微软云服务纳入数字市场法监管
+- 落地页链接: https://ainewsradar.xyz/zh/news/dfe01010b7c70d81
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-08/microsoft-amazon-cloud-units-hit-by-eu-s-big-tech-rules)
+- 核心摘要: 欧盟反垄断机构初步裁定亚马逊AWS与微软Azure在欧洲云市场占据主导地位，拟将其纳入严苛的《数字市场法》（DMA）监管范围
 - 核验事实清单:
-  * 【核心事件】Marvell Technology (美满电子)在第三财季财报发布会：Q3营收31.6亿美元，四季度营收指引未达最高预期
-  * 【起因与机理】AI芯片市场的高增长预期与供应链交付现实之间的博弈
-  * 【关键数据与实测】财务表现：Q3营收31.6亿美元，同比增长52%。
-  * 【行业影响与走向】行业格局：AI基础设施投资需求与资本市场高估值的博弈。
+  * 【核心事件】欧盟反垄断专员特蕾莎·里韦拉（Teresa Ribera）及亚马逊AWS、微软Azure在欧盟反垄断监管机构与欧洲云计算市场：欧盟初步裁定将亚马逊AWS和微软Azure纳入《数字市场法》（DMA）监管范围，要求其遵循反垄断与开放互通规则
+  * 【起因与机理】美资云服务商占据欧洲云市场三分之二份额，欧盟旨在防止科技巨头滥用把关人地位阻碍市场竞争
+  * 【调查与监管诉求】欧盟初步裁定将亚马逊AWS与微软Azure纳入《数字市场法》（DMA）。
+  * 【涉及范围与推进】亚马逊与微软对裁定提出抗辩，面临后续最终决策及美国政府贸易关切。
 
-### 英伟达高管涉嫌不当关系，引发合规与内部治理震荡
-- 落地页链接: https://ainewsradar.xyz/zh/news/aa02bcd0237d5c5f
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/nvidia-vp-who-is-said-to-have-had-affair-with-huang-is-on-leave)
-- 核心摘要: 英伟达CEO黄仁勋被曝与医疗部门副总裁金伯利·鲍威尔存在私密关系，引发公司内部治理与安全合规危机
+### 复古科技与怀旧硬件消费逆势走红成为主流浪潮
+- 落地页链接: https://ainewsradar.xyz/zh/news/17d4db1026d86047
+- 原始信源: MIT Tech Review (https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream/)
+- 核心摘要: 从胶片设备、实体光盘到电子宠物，复古科技与怀旧硬件在屏幕疲劳与Z世代追捧下成为主流消费新时尚
 - 核验事实清单:
-  * 【核心事件】黄仁勋（英伟达CEO）、金伯利·鲍威尔（英伟达医疗部门副总裁）在企业内部管理与财报发布前夕：涉及高层违规关系及潜在信息安全泄露指控
-  * 【起因与机理】公司内部治理失控风险与敏感地缘背景下的安全担忧
-  * 【调查与监管诉求】黄仁勋与下属高管涉及违反职业操守的亲密关系。
-  * 【各方立场与态度】财报发布前的治理危机引发市场对英伟达决策稳健性的重估。
+  * 【核心事件】以Youtuber卡里·劳尔（Kari Lawler）为代表的年轻复古科技创作者及全球“大孩子”消费者群体在全球数码消费市场与青年流行文化圈层：复古计算机、实体音视频媒介、怀旧电子宠物及功能机销量强势回暖，复古科技成为大众生活方式
+  * 【起因与机理】现代智能设备黑盒化加剧公众对底层技术理解的失控感，加之Z世代对数字过载与屏幕疲劳的逆反心理
+  * 【核心事实细节】复古计算机、实体光盘与功能机等怀旧硬件迎来销量爆发。
+  * 【各方立场与态度】怀旧数码产品从极客小众成功破圈，演变为跨代际的文化及消费符号。
 
-### Cerebras与Nvidia达成推理计算合作
-- 落地页链接: https://ainewsradar.xyz/zh/news/b08a99dd85cd9fe6
-- 原始信源: CNBC (https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html)
-- 核心摘要: Cerebras Systems宣布与Nvidia达成多年期合作，将Nvidia的推理基础设施与自身芯片集成，共同优化AI智能体响应速度
+### AI影视公司Utopai Studios完成1亿美元估值融资
+- 落地页链接: https://ainewsradar.xyz/zh/news/bcde8ba8b614733b
+- 原始信源: Variety (https://variety.com/2026/biz/news/utopai-studios-inside-billion-dollar-studio-betting-on-more-movies-more-hollywood-jobs-1236963668/)
+- 核心摘要: AI原生影视制作公司Utopai Studios近期完成6000万美元融资，估值达10亿美元，致力于通过Utopai X大模型与人类创作者深度结合打造商业电影
 - 核验事实清单:
-  * 【核心事件】Cerebras Systems (首席技术官 Sean Lie) 与 Nvidia (首席执行官 黄仁勋)在Nvidia GTC DC大会：合作开发AI推理加速工作流，实现计算架构深度集成
-  * 【起因与机理】应对AI智能体对长上下文与低延迟推理任务的爆发性需求
-  * 【关键技术规格】双方构建跨架构推理工作流，由Nvidia处理提示词，Cerebras执行token生成。
-  * 【各方立场与态度】旨在降低智能体部署门槛，直接对标企业级复杂推理需求。
+  * 【核心事件】Utopai Studios创始人兼首席执行官Cecilia Shen及公司核心创意团队：完成6000万美元融资，估值达10亿美元，打造结合Utopai X视频生成大模型与人类创作者的商业影视矩阵
+  * 【起因与机理】生成式AI视频技术成熟，资本市场看好AI重构影视工业流与内容变现的广阔商业前景
+  * 【关键数据与实测】Utopai Studios完成6000万美元融资，估值达10亿美元。
+  * 【各方立场与态度】全球业务横跨美欧亚多地，首部动画长片已定档2027年夏上映。
 
-### Okta季度财报超预期但指引疲软
-- 落地页链接: https://ainewsradar.xyz/zh/news/d3af9bd1865a7247
-- 原始信源: CNBC (https://www.cnbc.com/2026/12/01/okta-okta-earnings-q3-2027-.html)
-- 核心摘要: 身份安全平台Okta公布第三财季营收利润双双超预期，但第四季度业绩指引未达华尔街预期，股价下跌10%
+### 一位前人类研究人员希望修复人工智能的安全测试缺陷
+- 落地页链接: https://ainewsradar.xyz/zh/news/cd74d04842f04481
+- 原始信源: Wired AI (https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/)
+- 核心摘要: 2024 年末，Anthropic 独立安全研究员 Denis Shilov 感到无聊。在他的 X 帖子详细介绍之后，该公司邀请他寻找用户可能能够操纵 Anthropic 模型的方法，以帮助他们进行网络攻击或降低化学、生物、放射性或核威胁的障碍
 - 核验事实清单:
-  * 【核心事件】Okta (首席执行官 Todd McKinnon)在美国资本市场财报发布：三季度超预期，但四季度业绩指引疲软，导致股价单日跌幅达10%
-  * 【起因与机理】AI代理时代对身份安全基础设施的高标准预期与当前获客转化速度的博弈
-  * 【关键数据与实测】Q3每股收益1.04美元超预期，营收8.34亿美元超预期。
-  * 【各方立场与态度】AI相关客户数量季度内实现翻倍增长。
-
-### Mistral发布首个多模态嵌入模型
-- 落地页链接: https://ainewsradar.xyz/zh/news/a8caba7606230726
-- 原始信源: THE DECODER (https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/)
-- 核心摘要: Mistral推出开源多模态嵌入模型Clipstral，支持图片、视频与文本的共享向量空间映射，可运行于单张H100/H200显卡
-- 核验事实清单:
-  * 【核心事件】Mistral AI在模型开放生态：发布1.24亿参数多模态嵌入模型Clipstral，并开源其权重与代码
-  * 【起因与机理】通过低部署门槛的开源方案扩大生态影响力，填补行业多模态检索工具的空白
-  * 【关键数据与实测】模型具备12.4亿参数，支持图片、视频与文本跨格式检索。
-  * 【各方立场与态度】在多项检索任务中展现出超越同等规模模型的技术效能。
-
-### 亚马逊发布AWS Greenlight，实现AI智能体行为逻辑验证
-- 落地页链接: https://ainewsradar.xyz/zh/news/d1b073c4b3f378ce
-- 原始信源: Fast Company (https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem)
-- 核心摘要: 亚马逊推出AWS Greenlight预览版，通过形式化逻辑验证AI智能体操作，解决企业对智能体自主权限的信任缺失
-- 核验事实清单:
-  * 【核心事件】AWS（亚马逊云服务）：发布AWS Greenlight形式化逻辑验证服务
-  * 【起因与机理】解决企业因信任缺失导致AI智能体无法大范围部署的问题
-  * 【核心事实细节】AWS Greenlight通过形式化逻辑实现AI操作的数学验证。
-  * 【各方立场与态度】在企业安全边界内实现AI行为的确定性管控。
-
-### Anthropic 似乎准备结束隐私——然后它的研究就放弃了
-- 落地页链接: https://ainewsradar.xyz/zh/news/164da0a257bd0a04
-- 原始信源: The Verge AI (https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped)
-- 核心摘要: 连日来，人工智能世界的谣言甚嚣尘上——不是关于所谓的中国间谍或大规模IPO，而是关于我们所知的互联网加密的终结。备受瞩目的评论员担心内部 Anthropic AI 模型已经破解了 2048 位 RSA，这是一种对互联网平台、金融基础设施至关重要的加密标准
-- 核验事实清单:
-  * 【核心事件】Anthropic (Claude 研发团队)：Anthropic 似乎准备结束隐私——然后它的研究就放弃了
-  * 【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。
+  * 【核心事件】Anthropic (Claude 研发团队)：一位前人类研究人员希望修复人工智能的安全测试缺陷
+  * 【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。
   * 【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。
-  * 【各方立场与态度】Anthropic 似乎准备结束隐私——然后它的研究就放弃了。
+  * 【各方立场与态度】一位前人类研究人员希望修复人工智能的安全测试缺陷。
 
-### 独家：人工智能浏览器初创公司 Kernel 融资 6000 万美元
-- 落地页链接: https://ainewsradar.xyz/zh/news/8fe597952531d35c
-- 原始信源: Semafor (https://www.semafor.com/article/11/30/2026/ai-browser-startup-kernel-raises-60m)
-- 核心摘要: 人工智能初创公司 Kernel 告诉 Semafor，该公司为人工智能代理提供基于云的浏览器来导航网站和完成任务，该公司已获得 6000 万美元的 B 轮融资。此轮融资由 Lightspeed Venture Partners 领投，这家总部位于旧金山的公司估值为 6 亿美元；它是在内核发布大约一年后出现的
+### Suno推AI音乐透明度工具以应对版权合规压力
+- 落地页链接: https://ainewsradar.xyz/zh/news/26226c68d47bdf0e
+- 原始信源: THE DECODER (https://the-decoder.com/suno-wants-to-label-ai-music-by-human-effort-but-wont-explain-how-it-measures-creativity/)
+- 核心摘要: 音乐生成AI平台Suno推出“Liner Notes”功能标注人类创作投入，旨在回应流媒体平台对AI生成内容的封禁压力
 - 核验事实清单:
-  * 【核心事件】美国证券交易委员会 (SEC)：独家：人工智能浏览器初创公司 Kernel 融资 6000 万美元
-  * 【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。
-  * 【关键数据与实测】独家：人工智能浏览器初创公司 Kernel 融资 6000 万美元。
-  * 【各方立场与态度】美国证券交易委员会 (SEC)在全球产业与技术前沿一线。
+  * 【核心事件】Suno (AI音乐平台)在流媒体合规监管环境：推出透明度标注工具以展示人类贡献占比
+  * 【起因与机理】应对流媒体平台禁令及版权侵权诉讼压力
+  * 【调查与监管诉求】Suno通过上线“Liner Notes”及“人类原创”标识回应平台对AI生成内容的清退压力。
+  * 【各方立场与态度】公司在德国正面临GEMA发起的严重版权侵权诉讼。
 
-### 谷歌计划利用人工智能“从根本上改变”搜索
-- 落地页链接: https://ainewsradar.xyz/zh/news/2962150d7d1c3cf6
-- 原始信源: The Verge AI (https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report)
-- 核心摘要: 谷歌计划将搜索变成一个“个人知识代理”，它了解你的兴趣并可以代表你采取行动。据报道，谷歌搜索主管 Liz Reid 在一份概述 2027 年及以后计划的内部路线图中表示，她希望“从根本上改变人们对搜索引擎的看法”
+### 谷歌Gemini API价格翻倍引发开发成本担忧
+- 落地页链接: https://ainewsradar.xyz/zh/news/2f71fe26adfded72
+- 原始信源: Hacker News (https://aistudio.google.com/docs/pricing)
+- 核心摘要: 谷歌取消Gemini API入门折扣，导致标准定价翻倍，引发开发者对其作为AI代码辅助工具运营成本失控的顾虑
 - 核验事实清单:
-  * 【核心事件】谷歌 (Google / DeepMind)：谷歌计划利用人工智能“从根本上改变”搜索
-  * 【核心事实细节】谷歌计划利用人工智能“从根本上改变”搜索。
-  * 【行业研判】据报道，谷歌搜索负责人 Liz Reid 在一份概述 2027 年及以后计划的内部路线图中表示，她希望“从根本上改变人们对谷歌搜索的看法。
+  * 【核心事件】谷歌（DeepMind）在开发者API定价市场：Gemini模型API价格翻倍至标准费率
+  * 【起因与机理】入门期促销结束，按Token计费模式面临成本压力测试
+  * 【关键数据与实测】Gemini 4 Carbon/Argon API定价翻倍，输入费率涨至4美元/百万Token。
+  * 【各方立场与态度】开发者需通过上下文缓存等手段进行成本防御。
 
-### 埃隆·马斯克 (Elon Musk) 的 Neuralink 扩大了在大脑植入竞赛中的领先优势
-- 落地页链接: https://ainewsradar.xyz/zh/news/f5b6e2fde160dc43
-- 原始信源: Wired AI (https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/)
-- 核心摘要: 埃隆·马斯克 (Elon Musk) 的 Neuralink 距离其大脑植入物的商业化又近了一步。美国食品和药物管理局已批准这家总部位于德克萨斯州奥斯汀的公司推进一项针对因肌萎缩侧索硬化症（ALS）严重瘫痪的成年人进行脑植入的关键试验
+### 要求编码人员记录工作时出现的问题，他们什么也没记录
+- 落地页链接: https://ainewsradar.xyz/zh/news/b5009b1ac68d84e3
+- 原始信源: Hacker News (https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/)
+- 核心摘要: 了解我们、我们的领导力、发展方向，以及为什么我们称自己为应用人工智能专家。查看我们的空缺职位，加入应用人工智能革命！凭借跨行业的经验，我们在这些关键领域交付有影响力的项目
 - 核验事实清单:
-  * 【核心事件】埃隆·马斯克 (Elon Musk) 的 Neuralink 扩大了在大脑植入竞赛中的领先优势
-  * 【起因与机理】据 Neuralink 报道，美国食品和药物管理局已批准这家总部位于德克萨斯州奥斯汀的公司推进一项针对因肌萎缩侧索硬化症 (ALS) 导致严重瘫痪的成年人的大脑植入物的关键试验。
-  * 【商业与财务细节】埃隆·马斯克 (Elon Musk) 的 Neuralink 距离其大脑植入物的商业化又近了一步。
+  * 【核心事件】nvmdbljstm：要求编码人员记录工作时出现的问题，他们什么也没记录
+  * 【调查与监管诉求】要求编码人员记录工作时出现的问题，他们什么也没记录。
+  * 【行业研判】这是 Harness Engine 背后的核心转变。
 
-### 谷歌终于向网站所有者展示了人工智能驱动的搜索实际上给他们带来了多少流量
-- 落地页链接: https://ainewsradar.xyz/zh/news/9ef8847d5c575e36
-- 原始信源: THE DECODER (https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/)
-- 核心摘要: 谷歌正在向 Search Console 添加四项功能，用于人工智能搜索和品牌概览。网站所有者现在可以在搜索（AI 概述和 AI 模式）和发现中查看 AI 功能的点击次数和平均点击率以及展示次数。谷歌表示，Insights 报告中的一张新卡片也对类似的人工智能搜索进行了分组
+### 黄仁勋和蒂姆·泰特的国会证词注释
+- 落地页链接: https://ainewsradar.xyz/zh/news/18b280a601e215ca
+- 原始信源: Bloomberg (https://www.bloomberg.com/graphics/2026-jensen-huang-tim-teter-annotated-testimony/?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjcxMDE1NiwiZXhwIjoxNzk3MzE0OTU2LCJhcnRpY2xlSWQiOiJUUFBOOEdLSVVQU0owMCIsImJjb25uZWN0SWQiOiIwNEFGQkMxQkYyMTA0NUVEODg3MzQxQkQwQzIyNzRBMCJ9.nPw5EOH_1y9j6dxWGzQkyn6l7vJD-FDi4Zbrq7STcYs)
+- 核心摘要: Nvidia 总法律顾问蒂姆·泰特 (Tim Teter) 上周在国会作证时反驳了首席执行官黄仁勋 (Jensen Huang) 的说法，黄仁勋在 2025 年 10 月首次获悉该公司阻止向 Megaspeed 销售其半导体芯片时的说法。“我直到后来才知道，事实上是很久以后，”黄仁勋对两位众议院通讯委员会的领导人表示
 - 核验事实清单:
-  * 【核心事件】谷歌 (Google / DeepMind)：谷歌终于向网站所有者展示了人工智能驱动的搜索实际上给他们带来了多少流量
-  * 【核心事实细节】谷歌终于向网站所有者展示了人工智能驱动的搜索实际上给他们带来了多少流量。
-  * 【行业研判】谷歌表示，洞察报告中的一张新卡片也对类似的人工智能搜索查询进行了分组，并显示了网站的份额。
+  * 【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：黄仁勋和蒂姆·泰特的国会证词注释
+  * 【关键数据与实测】But a few weeks later, the company "decided to make a second, $20 million payment,"Blumenthal wrote.。
+  * 【各方立场与态度】黄仁勋和蒂姆·泰特的国会证词注释。
 
-### 亚马逊推出开放重量模型 Ergo 对抗中国顶级人工智能，但限制经销商超过 2000 万美元
-- 落地页链接: https://ainewsradar.xyz/zh/news/7fd28d6986cf9499
-- 原始信源: THE DECODER (https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/)
-- 核心摘要: 亚马逊正在将 Ergo 定位为中国顶级模型的开放美国替代品，但其许可证对大型人工智能提供商施加了限制。该人工智能模型专为软件开发和自主代理而构建，拥有 1.1 万亿个参数，每个令牌激活 550 亿个参数，并提供 100 万个令牌上下文窗口
+### 美国领先的数据中心开发商越来越多地转向“仪表后面”电源，需要复杂的谈判来创造利润丰厚的法律工作
+- 落地页链接: https://ainewsradar.xyz/zh/news/27a2844ca136c2a0
+- 原始信源: Financial Times (https://www.ft.com/content/4065e1bf-9a55-4370-a3b1-74a0191481a9)
+- 核心摘要: 模块化的用户侧发电解决方案正在受到希望绕过监管和互连障碍的数据中心开发商的青睐。 22 致客户、分析师的说明
 - 核验事实清单:
-  * 【核心事件】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线：亚马逊推出开放重量模型 Ergo 对抗中国顶级人工智能，但限制经销商超过 2000 万美元
-  * 【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。
-  * 【关键数据与实测】亚马逊推出开放重量模型 Ergo 对抗中国顶级人工智能，但限制经销商超过 2000 万美元。
-  * 【各方立场与态度】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线。
+  * 【核心事件】美国证券交易委员会 (SEC)在算力芯片供应链与云端基础设施：美国领先的数据中心开发商越来越多地转向“仪表后面”电源，需要复杂的谈判来创造利润丰厚的法律工作
+  * 【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。
+  * 【调查与监管诉求】美国证券交易委员会 (SEC)在算力芯片供应链与云端基础设施。
+  * 【各方立场与态度】美国领先的数据中心开发商越来越多地转向“仪表后面”电源，需要复杂的谈判来创造利润丰厚的法律工作。
 
-### 黄仁勋出席听证会否认泄密并预警出口管制后果
-- 落地页链接: https://ainewsradar.xyz/zh/news/124956c21543fc85
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed)
-- 核心摘要: 英伟达CEO黄仁勋出席国会听证，否认泄密指控，并指出对华出口限制正加速华为等竞争对手在本土市场的份额扩张
+### 亚马逊表示，它正在奥斯汀测试来自 Rivr 的爬楼梯四轮送货机器人，Ri​​vr 是亚马逊 3 月份收购的一家总部位于苏黎世的自主机器人初创公司
+- 落地页链接: https://ainewsradar.xyz/zh/news/420778faa6a556f7
+- 原始信源: GeekWire (https://www.geekwire.com/2026/amazon-confirms-its-testing-rolling-delivery-robots-that-climb-stairs-after-sightings-in-austin/)
+- 核心摘要: 亚马逊最新的送货助手有四条腿、轮子，目前还配备了一名人类监护人。在 GeekWire 询问了网上发布的显示机器爬进爬出其货车的视频后，该公司周一下午证实，正在奥斯汀测试新的送货机器人。它的博客文章将这一努力与其获取联系起来
 - 核验事实清单:
-  * 【核心事件】英伟达首席执行官黄仁勋、美国参议院民主党领袖舒默、美国国务卿卢比奥在美国国会听证会：否认泄密指控，指出出口管制正重塑中国AI芯片市场格局，并面临关于供应链违规流向调查的压力
-  * 【起因与机理】因涉及与外部人士的私人关系及英伟达高性能芯片通过不明渠道流入中国引发的国家安全担忧
-  * 【关键数据与实测】英伟达在华AI加速器份额降至34%，华为升至28%，暴露出口限制导致的竞争格局恶化。
-  * 【各方立场与态度】美国参议院要求彻查相关内控记录，英伟达面临更严苛的出口合规监察压力。
+  * 【核心事件】亚马逊表示，它正在奥斯汀测试来自 Rivr 的爬楼梯四轮送货机器人，Ri​​vr 是亚马逊 3 月份收购的一家总部位于苏黎世的自主机器人初创公司
+  * 【起因与机理】生成式数字人与虚拟演员渗透演艺工业引发行业伦理与从业者权益博弈，算法在敏感议题上的回避机制暴露出防御性对齐的技术短板。
+  * 【关键数据与实测】Digit’ maker Agility Robotics to go public in $2.5B deal — here’s what the filings say about its finances。
+  * 【核心诉求与态度】亚马逊表示在全球产业与技术前沿一线。
 
-### 英国AI安全研究所警告现有防护失效
-- 落地页链接: https://ainewsradar.xyz/zh/news/a0e321c3c8139da5
-- 原始信源: THE DECODER (https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/)
-- 核心摘要: 英国AI安全研究所发布警告，AI辅助开发的加速节奏已超过现有安全防护机制的有效边界
+### 纽约时报起诉SpaceX AI部门侵权
+- 落地页链接: https://ainewsradar.xyz/zh/news/620f36b07f6e2c0b
+- 原始信源: New York Times (https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share)
+- 核心摘要: 纽约时报起诉SpaceX旗下AI部门，指控其未经授权爬取数百万版权文章用于训练Grok模型并构成竞争
 - 核验事实清单:
-  * 【核心事件】英国AI安全研究所董事Henry de Zoete、Nate Burnikell在年度安全研究总结报告：指出AI模型开发自动化导致安全研究滞后，缺乏可靠的验证标准
-  * 【起因与机理】担忧AI自主开发行为引发系统不可控风险的积累
-  * 【核心事实细节】AI自动化开发导致安全边际急剧压缩。
-  * 【各方立场与态度】现有安全框架在面对下一代强模型时极大概率失效。
+  * 【核心事件】《纽约时报》与SpaceX人工智能部门（SpaceX Super Intelligence / SpaceXSI）在美国加利福尼亚州北区联邦地区法院：指控SpaceXSI未经授权大规模抓取数百万篇版权文章训练Grok，要求承担版权侵权责任并停止商业替代行为
+  * 【起因与机理】保护新闻出版业的原创投资，防止AI公司无偿复制内容并构建直接竞争的替代产品
+  * 【调查与监管诉求】纽约时报正式起诉SpaceX AI部门非法抓取版权内容。
+  * 【各方立场与态度】延续了此前针对OpenAI和微软的版权维权诉讼逻辑。
 
-### 建筑自动化公司TerraFirma获29亿美元估值
-- 落地页链接: https://ainewsradar.xyz/zh/news/a3bcec567bb76d24
-- 原始信源: Forbes (https://www.forbes.com/sites/annatong/2026/12/01/this-startup-turning-gamers-into-bulldozer-operators-raised-290-million/)
-- 核心摘要: 建筑重型机械改装公司TerraFirma完成2.9亿美元B轮融资，估值达29亿美元
+### 中国走私者通过欧洲路线规避AI芯片禁令
+- 落地页链接: https://ainewsradar.xyz/zh/news/35236cb901ecdad2
+- 原始信源: Financial Times (https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902)
+- 核心摘要: 由于东南亚走私通道收紧，中国走私者转向通过欧洲购买Nvidia等高性能AI芯片并经香港转运入境
 - 核验事实清单:
-  * 【核心事件】TerraFirma（创始人为前SpaceX工程师）在建筑自动化技术市场：完成2.9亿美元B轮融资，估值29亿美元，核心方案为重型机械半自动化改装
-  * 【起因与机理】利用远程操作与自动化技术解决建筑施工领域高昂人力成本与效率问题
-  * 【关键数据与实测】B轮融资2.9亿美元，估值快速跳涨至29亿美元。
-  * 【各方立场与态度】创始人背景为前SpaceX工程师，专注于工程效率最大化。
+  * 【核心事件】中国走私网络、英伟达（Nvidia）及美欧相关监管执法机构在英国、法国、德国、丹麦及中国香港/内地：通过欧洲采购并经香港转运高性能Nvidia AI芯片以规避美国出口管制，导致国内禁售芯片价格暴涨150%
+  * 【起因与机理】美国对东南亚走私通道的严厉打击迫使中间商寻找监管洼地与替代供应链
+  * 【关键数据与实测】东南亚走私通道因丑闻与严查而收紧，RTX 5090等禁售芯片价格飙升150%。
+  * 【各方立场与态度】跨国采购可能触犯欧洲当地的海关欺诈与双用途技术无证出口法律。
 
-### AWS承诺2028年前增配200万颗Nvidia GPU
-- 落地页链接: https://ainewsradar.xyz/zh/news/2564de62e66c641d
-- 原始信源: DatacenterDynamics (https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/)
-- 核心摘要: AWS首席执行官Matt Garman在Re:Invent 2026宣布，公司将持续扩充全球规模最大的Nvidia GPU集群，以应对强劲算力需求
+### 加拿大不列颠哥伦比亚省起诉OpenAI
+- 落地页链接: https://ainewsradar.xyz/zh/news/8203ed85b398f87b
+- 原始信源: Wall Street Journal (https://www.wsj.com/tech/ai/openai-mass-school-shooting-tumbler-ridge-chatgpt-1410b91f?st=o7Trmh&reflink=desktopwebshare_permalink)
+- 核心摘要: 不列颠哥伦比亚省起诉OpenAI，指控其未能在校园枪击案发生前向执法部门举报嫌疑人的危险对话
 - 核验事实清单:
-  * 【核心事件】Matt Garman (AWS首席执行官)在AWS Re:Invent 2026大会：承诺至2028年增配200万颗Nvidia GPU，维持全球最大规模集群地位
-  * 【起因与机理】应对客户持续高涨的计算需求及对AWS Nitro与EFA网络性能的依赖
-  * 【关键数据与实测】AWS宣布至2028年底将新增200万颗Nvidia GPU部署。
-  * 【各方立场与态度】通过Nitro系统与EFA网络构建算力壁垒，锁定企业级工作负载。
+  * 【核心事件】加拿大不列颠哥伦比亚省政府（总检察长Niki Sharma）、OpenAI及CEO萨姆·奥特曼：指控OpenAI未能履行安全警示义务，在掌握枪击嫌疑人暴力聊天记录后未向警方通报
+  * 【起因与机理】嫌疑人在使用ChatGPT期间长期讨论谋杀计划，而OpenAI因用户隐私考量和误判导致错失干预时机
+  * 【调查与监管诉求】加拿大不列颠哥伦比亚省正式在美国法院起诉OpenAI。
+  * 【各方立场与态度】CEO萨姆·奥特曼此前已就未履行警示义务公开致歉。
 
-### Anthropic加密算法研究披露引发学术界争议
-- 落地页链接: https://ainewsradar.xyz/zh/news/5074cde927e28f7e
-- 原始信源: Fast Company (https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough)
-- 核心摘要: Anthropic公司因在未充分沟通前提下发布Claude模型对加密算法的研究草稿，引发密码学界恐慌与程序合规质疑
+### 英伟达法务总监被指与芯片走私调查保持距离
+- 落地页链接: https://ainewsradar.xyz/zh/news/fc248ebdf47fcc9b
+- 原始信源: Financial Times (https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af)
+- 核心摘要: 商务部官员被指频繁与英伟达法务总监沟通并阻挠对芯片走私的调查，引发国会与参议院关注
 - 核验事实清单:
-  * 【核心事件】Anthropic（人工智能公司）、密码学专家群体在麻省理工学院（MIT）及加密学术研究网络：发布关于后量子密码学MLWE算法的研究草稿，但缺乏官方沟通机制
-  * 【起因与机理】利用AI模型探索密码学数学基础及安全性边界
-  * 【关键技术规格】Anthropic在学术研讨会前夕传播未公开研究草稿，缺乏有效沟通机制。
-  * 【行业影响与走向】行业信誉损失风险，后续需建立更标准化的AI研究发现披露流程。
+  * 【核心事件】美国商务部官员杰弗里·凯斯勒、英伟达首席法律顾问蒂姆·泰特及BIS执法调查员：商务部高级官员被指频繁与英伟达法务总监串联并搁置多起芯片走私调查，参议院要求保留相关证据
+  * 【起因与机理】由于涉及巨额商业利益和供应链合规漏洞，监管层高层涉嫌人为干预正常的出口执法程序
+  * 【调查与监管诉求】商务部官员被指频繁与英伟达首席法律顾问沟通并搁置走私调查。
+  * 【各方立场与态度】参议院要求英伟达保存相关记录以配合即将到来的国会听证会。
 
-### 忘记夸张吧。这就是 Anthropic 加密论文的真正含义。
-- 落地页链接: https://ainewsradar.xyz/zh/news/ca5a6556644d175b
-- 原始信源: Ars Technica (https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/)
-- 核心摘要: 周末，安全界的大部分人都对一篇描述新加密攻击的人工智能辅助研究论文意味着“这是我们所知的世界末日”的可能性感到兴奋。现在论文已经发表了，我又想起另一首歌：“Is That All There Is?”
-
-毫无根据的恐惧被阻止了
+### 美国务院关闭全球使馆使用的支付系统SHIFTS
+- 落地页链接: https://ainewsradar.xyz/zh/news/18315bd1d2945a2c
+- 原始信源: NBC News (https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305)
+- 核心摘要: 美国国务院在遭遇黑客攻击两周后，紧急关闭了用于全球使馆资金处理的非机密支付系统SHIFTS
 - 核验事实清单:
-  * 【核心事件】美国证券交易委员会 (SEC)：忘记夸张吧。这就是 Anthropic 加密论文的真正含义。
-  * 【核心事实细节】忘记夸张吧。这就是 Anthropic 加密论文的真正含义。
-  * 【行业研判】”
+  * 【核心事件】美国国务院及依赖SHIFTS系统的其他联邦机构在美国华盛顿特区 / 全球美国使领馆：因两周前的严重网络攻击，美国务院紧急关闭全球非机密支付工具SHIFTS
+  * 【起因与机理】防范黑客利用系统漏洞进一步渗透联邦财务网络并造成大范围资金安全失控
+  * 【核心事实细节】美国务院遭遇网络攻击后被迫关闭全球使馆使用的支付系统SHIFTS。
+  * 【各方立场与态度】凸显出美国政府关键行政与财务IT基础设施面临严峻的网络安全威胁。
 
-夸张的头条新闻激起了这种毫无根据的恐惧。
-
-### 特朗普表示国会必须让黄仁勋“恢复正常”
-- 落地页链接: https://ainewsradar.xyz/zh/news/40c5d50b0c0a1cc2
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/trump-urges-congress-to-allow-huang-to-get-back-to-business)
-- 核心摘要: CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。雅虎财经不是经纪自营商或投资顾问，不提供证券或加密货币出售或促进交易。 Coinbase 会针对通过此链接产生的某些活动向我们付费
+### 美国NSA警告AI技术对密码学构成重大威胁
+- 落地页链接: https://ainewsradar.xyz/zh/news/f8b3d9ad1d21ab56
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/features/2026-12-08/ai-quantum-computing-discoveries-presents-threats-to-world-s-secrets)
+- 核心摘要: 美国国家安全局（NSA）敦促各机构升级至后量子密码学，以防范AI与量子计算破解敏感加密数据
 - 核验事实清单:
-  * 【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：特朗普表示国会必须让黄仁勋“恢复正常
-  * 【关键数据与实测】CST NVDA +0.33% 交易披露 上面的按钮链接到 Coinbase。
-  * 【核心诉求与态度】特朗普表示国会必须让黄仁勋“恢复正常。
+  * 【核心事件】美国国家安全局（NSA）、网络安全与基础设施安全局（CISA）及亚马逊、谷歌、OpenAI等科技巨头：发布安全预警并敦促各机构全面升级至后量子密码学（PQC），以应对AI攻破传统加密体系的潜在风险
+  * 【起因与机理】AI模型在攻克百年数学难题和算力跃升方面展现出爆发式能力，威胁到敏感数据及密码学安全性
+  * 【核心事实细节】NSA警告前沿AI与量子计算进展对现代密码学体系构成显著威胁。
+  * 【各方立场与态度】安全警报引发市场对数字资产加密安全性的担忧，导致比特币大跌。
 
-### OpenAI预计年度亏损飙升至450亿美元
-- 落地页链接: https://ainewsradar.xyz/zh/news/1642b962ca8364e1
-- 原始信源: The Information (https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts)
-- 核心摘要: OpenAI内部文件显示其2024年预计亏损达450亿美元，且至2030年面临近2780亿美元的自由现金流缺口
+### Quantized.uk推出基于真实运行校准的LLM显存计算器
+- 落地页链接: https://ainewsradar.xyz/zh/news/073dd44071548b2f
+- 原始信源: Hacker News (https://quantized.uk/tools/vram-calc/)
+- 核心摘要: Quantized.uk发布了一款在浏览器本地解析、基于真实运行测量的开源大语言模型显存需求计算工具
 - 核验事实清单:
-  * 【核心事件】OpenAI在企业财务内部测算与融资计划：预计2024年亏损达450亿美元，2026-2030年累计现金流缺口达2780亿美元
-  * 【起因与机理】AI大模型推理成本高企及算力基建投入呈指数级增长
-  * 【关键数据与实测】烧钱规模加速：2024年预计亏损达450亿美元，同比增长80%。
-  * 【涉及范围与推进】融资压力：现有资金预计2028年耗尽，需寻求更高估值融资以覆盖基建开支。
+  * 【核心事件】Quantized.uk 开发团队与开源大模型开发者：发布基于真实运行校准、支持100%本地解析的大语言模型显存/内存需求计算工具
+  * 【起因与机理】解决传统显存计算公式与模型实际部署开销不符的痛点，帮助开发者精确评估硬件匹配度
+  * 【关键技术规格】Quantized.uk推出基于真实运行校准的LLM显存与内存计算器。
+  * 【各方立场与态度】精准计算模型权重、KV缓存及激活缓冲区占用，优化本地部署评估。
 
-### 谷歌战略重构：搜索转型AI个人代理
-- 落地页链接: https://ainewsradar.xyz/zh/news/6bb5e34535648966
-- 原始信源: THE DECODER (https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/)
-- 核心摘要: 谷歌内部计划将搜索业务转型为AI代理，实现自动处理邮件、购物及商务通话等复杂任务
+### Pangram CEO承认AI检测工具存在局限性
+- 落地页链接: https://ainewsradar.xyz/zh/news/e0da93acc2a40944
+- 原始信源: Hacker News (https://fullanalysis.substack.com/p/pangrams-ceo-admits-ai-detectors-just-dont-work)
+- 核心摘要: AI检测初创公司Pangram的CEO坦言AI文本检测器并非绝对可靠，其输出结果仅为概率估计
 - 核验事实清单:
-  * 【核心事件】Liz Reid（谷歌搜索负责人）在谷歌内部战略规划：将搜索引擎升级为具备执行任务、商务通信及购物能力的AI个人代理
-  * 【起因与机理】应对ChatGPT等对话式AI产品的竞争，寻求搜索业务在AI时代的高效商业变现
-  * 【核心事实细节】核心转型目标：将搜索演变为具备主动规划与交易能力的个人代理。
-  * 【各方立场与态度】市场战略：应对ChatGPT等工具在答案引擎领域的强力竞争。
+  * 【核心事件】Pangram CEO 马克斯·斯佩罗（Max Spero）及依赖AI检测的教育/出版/企业雇主：公开承认AI文本检测器并非绝对可靠，其检测分数仅为概率估计且无法消除误报与漏报
+  * 【起因与机理】AI检测依赖的统计学特征（如困惑度、句式结构）同样广泛存在于人类日常写作与多语言表达中
+  * 【核心事实细节】Pangram CEO坦言AI检测工具本质是概率估计，并非绝对可靠。
+  * 【各方立场与态度】对过度依赖AI检测软件的教育、出版与招聘行业敲响警钟。
 
-### 亚马逊发布Trainium3SR芯片与Ergo模型
-- 落地页链接: https://ainewsradar.xyz/zh/news/13e41af1eaed5210
-- 原始信源: Axios (https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model)
-- 核心摘要: 亚马逊推出Trainium3SR协同芯片系统及开源模型Ergo，旨在提升AI推理速度并降低业务部署成本
+### Alpöge 声称 Claude 帮助证明了 Abc 猜想：声称与已验证
+- 落地页链接: https://ainewsradar.xyz/zh/news/b357961b1094c357
+- 原始信源: Hacker News (https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026)
+- 核心摘要: Anthropic数学家Levent Alpöge宣称大量使用Claude取得了数论领域的重大进展，目前处于未验证阶段
 - 核验事实清单:
-  * 【核心事件】亚马逊公司（Amazon）在AWS re:Invent 大会：发布 Trainium3SR 协同芯片与 Ergo 开源权重模型
-  * 【起因与机理】降低企业AI部署成本，提升推理效率以争夺AI代理市场份额
-  * 【关键技术规格】推出Trainium3SR芯片以提升推理吞吐量。
-  * 【各方立场与态度】强化AWS在企业级AI推理市场的性价比优势。
+  * 【核心事件】莱文特·阿尔珀格（Levent Alpöge，Anthropic数学家）在社交平台与学术开源社区：宣称在Claude深度协助下取得abc猜想等数论核心定理，目前仅发布Lean定理陈述框架
+  * 【起因与机理】探索大语言模型在解决人类顶级数学难题与自动化形式化证明中的极限
+  * 【核心事实细节】莱文特·阿尔珀格宣布借助Claude取得abc猜想及莫德尔猜想进展。
+  * 【各方立场与态度】业界正密切关注其能否复刻此前广义黎曼猜想的社区认证路径。
 
-### GPT-6 Astra破解AISI最高难度网络攻防
-- 落地页链接: https://ainewsradar.xyz/zh/news/cd24c0a3b5f82b03
-- 原始信源: AI Security Institute (https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date)
-- 核心摘要: 英国人工智能安全研究所 (AISI) 报告称，GPT-6 Astra 和 GPT-6.2 Astra 模型成功破坏了该研究所最具挑战性的网络范围“零能量”。与之前的环境不同，这次模拟缺乏刻意植入的攻击路径
+### 特斯拉暴跌 10%，英伟达和其他人工智能股票拖累华尔街走低
+- 落地页链接: https://ainewsradar.xyz/zh/news/5fbb0763cbab4d08
+- 原始信源: Hacker News (https://apnews.com/article/stocks-markets-nvidia-ai-oil-795ecad8f6e3515f40aa5e31b46a5fb4)
+- 核心摘要: 受英伟达延迟财报及特斯拉终止SpaceX并购传闻影响，华尔街股市周一集体收跌
 - 核验事实清单:
-  * 【核心事件】人工智能安全研究所（AISI）在零能量”（Zero Energy）网络仿真环境：GPT-6 Astra 系列模型在无预设漏洞情况下成功实现网络渗透
-  * 【起因与机理】评估前沿AI模型在自主网络攻击领域的潜在风险与技术演进
-  * 【核心事实细节】GPT-6 Astra在无辅助下攻破最高难度网络靶场。
-  * 【核心诉求与态度】AISI强调该测试反映了2026年后AI在网络攻防领域的技术跃迁。
+  * 【核心事件】英伟达（Nvidia）、特斯拉（Tesla）及华尔街主要指数机构在美国纽约证券交易所与纳斯达克金融市场：标普500与纳指大幅收跌；英伟达因延迟财报跌5.7%，特斯拉因终止并购谈判暴跌10.4%
+  * 【起因与机理】财报延迟披露、地缘合规审查叠加资本市场对AI基础设施变现周期的投资回报焦虑
+  * 【关键数据与实测】英伟达因延迟提交季度报告及地缘合规审查股价下跌5.7%。
+  * 【各方立场与态度】特斯拉因终止与SpaceX合并谈判暴跌10.4%。
 
-### Meta推出299美元Muse Charm智能终端
-- 落地页链接: https://ainewsradar.xyz/zh/news/3f3694296a03c0f8
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM)
-- 核心摘要: Meta发布内置5G连接的Muse Charm智能穿戴设备，旨在通过语音交互抢占手机AI入口
+### VB Intelligence - 企业人工智能买家数据，每月
+- 落地页链接: https://ainewsradar.xyz/zh/news/95269b0a796b92f4
+- 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMiUEFVX3lxTE1PcFFoOU11VUhxM2lvRzJSU1JBWjdkNFdMNkRucUwyYVhfSGdKNUFwMloySHhLSGQwSXdyb2ZncWVDdTlBc2xiZmVkTjJCd29m?oc=5)
+- 核心摘要: Informa TechTarget 推出 MCP 服务器，将“买家情报”引入人工智能工作流程 Business Wire 2026 年 9 月 29 日 4 分钟阅读 TTGT 0.00% 交易披露 上述按钮链接至 Coinbase。雅虎财经不是经纪自营商或投资顾问，不提供证券或加密货币出售或出售
 - 核验事实清单:
-  * 【核心事件】Meta 公司在Connect 2026 大会（后续产品落地）：发布 Muse Charm 独立 5G AI 穿戴设备
-  * 【起因与机理】构建绕过传统移动操作系统的智能体交互硬件入口
-  * 【关键数据与实测】定价299美元，具备5G独立连接能力。
-  * 【各方立场与态度】基于Meta的Muse AI生态实现语音化任务闭环。
+  * 【核心事件】VB Intelligence - 企业人工智能买家数据，每月
+  * 【关键数据与实测】Informa TechTarget 推出 MCP 服务器，将“买家情报”引入人工智能工作流程 Business Wire 2026 年 9 月 29 日 4 分钟阅读 TTGT 0.00% 交易披露 上述按钮链接至 Coinbase。
+  * 【行业研判】雅虎财经不是经纪自营商或投资顾问，不提供证券或加密货币出售或促进交易。
 
-### 亚马逊发布开源模型Ergo挑战闭源模型
-- 落地页链接: https://ainewsradar.xyz/zh/news/a6df6ec4be07e966
-- 原始信源: Wired AI (https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/)
-- 核心摘要: 亚马逊在Re:Invent大会推出开源权重模型Ergo，旨在提升复杂编程与智能体任务处理能力
+### Sans AI 字体将抓取的网页文本变成 AI 机器人的乱码
+- 落地页链接: https://ainewsradar.xyz/zh/news/ce9561b83eac7d69
+- 原始信源: THE DECODER (https://the-decoder.com/sans-ai-font-turns-scraped-web-text-into-gibberish-for-ai-bots/)
+- 核心摘要: 澳大利亚皇家墨尔本理工大学设计的 Sans AI 是为了让文本保持人们可读性，同时让人工智能爬虫更难提取。根据 RMIT 的说法，Sans AI 用随机的隐藏代码替换每个字符。只有为该文档创建的字体文件才能将这些代码显示为预期的字母
 - 核验事实清单:
-  * 【核心事件】亚马逊AI业务执行负责人Peter DeSantis在拉斯维加斯Re:Invent年度大会：发布开源权重模型Ergo，主打代理式编程与任务执行，运行于亚马逊自研芯片
-  * 【起因与机理】降低企业对单一闭源厂商的依赖并提供更高的模型控制权
-  * 【关键技术规格】推出主打代理式编码能力的开源权重模型Ergo。
-  * 【各方立场与态度】旨在降低企业对闭源模型锁定，强化市场竞争优势。
+  * 【核心事件】Manuel Uth：Sans AI 字体将抓取的网页文本变成 AI 机器人的乱码
+  * 【核心事实细节】Sans AI 字体将抓取的网页文本变成 AI 机器人的乱码。
+  * 【行业研判】复制或刮掉底层文本，你就得到了。
 
-### Meta推出Muse Charm智能穿戴设备
-- 落地页链接: https://ainewsradar.xyz/zh/news/e6de67205b5bf9b9
-- 原始信源: The Verge AI (https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date)
-- 核心摘要: Meta发布售价299美元的AI智能设备Muse Charm，具备5G联网与多模态交互功能
+### 尽管经济状况仍然是首要驱动因素，但越来越多的美国公司将裁员归咎于人工智能
+- 落地页链接: https://ainewsradar.xyz/zh/news/2cbb426901de6a2a
+- 原始信源: THE DECODER (https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/)
+- 核心摘要: 美国公司将人工智能视为 2026 年 11 月裁员人数远多于 10 月的原因。 Challenger、Grey & Christmas 的数据显示，11 月份美国雇主将 20,992 名计划裁员归因于人工智能，高于 10 月份的 1,265 人。 11 月份雇主计划裁员 75,321 人中，人工智能占 28%
 - 核验事实清单:
-  * 【核心事件】Meta在Meta官方渠道及零售店：发布定价299美元的Muse Charm AI智能穿戴终端
-  * 【起因与机理】拓展AI智能体触达场景，提供脱离手机后的独立端侧交互方式
-  * 【关键数据与实测】定价299美元，支持跨平台连接。
-  * 【各方立场与态度】作为Muse AI智能体的独立硬件入口。
+  * 【核心事件】马蒂亚斯·巴斯蒂安：尽管经济状况仍然是首要驱动因素，但越来越多的美国公司将裁员归咎于人工智能
+  * 【起因与机理】美国公司将人工智能视为 2026 年 11 月裁员人数远多于 10 月的原因。
+  * 【关键数据与实测】Challenger、Grey & Christmas 的数据显示，11 月份美国雇主将 20,992 名计划裁员归因于人工智能，高于 10 月份的 1,265 人。
+  * 【行业研判】Challenger 统计了 142,393 个工作岗位。
 
-### 梅赛德斯-奔驰联手Meta优化车载智能眼镜交互
-- 落地页链接: https://ainewsradar.xyz/zh/news/7bf60131896a8441
-- 原始信源: The Verge (https://www.theverge.com/tech/1048085/meta-mercedes-benz-partnership-ai-glasses-audio-integration)
-- 核心摘要: 奔驰与Meta达成战略合作，通过MB.OS系统实现智能眼镜与车载音频系统的深度协同控制
+### Cohere 的 Transcribe 2 在开放权重语音识别基准测试中名列前茅
+- 落地页链接: https://ainewsradar.xyz/zh/news/6c9179dd019b847a
+- 原始信源: THE DECODER (https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/)
+- 核心摘要: Cohere 发布了 Transcribe 2 和 Transcribe 2 Nano，这是两个用于自动语音识别 (ASR) 的开放权重模型。根据 Cohere 的数据，20 亿参数的 Transcribe 2 在 Hugging Face 的开放 ASR 排行榜上在英语和多语言赛道上均排名开放模型第一，单词错误率为 4.3
 - 核验事实清单:
-  * 【核心事件】梅赛德斯-奔驰（汽车制造商）；Meta（科技公司）在MB.OS车载信息娱乐平台：开发音频路由协同技术，支持眼镜与车机系统的无缝切换
-  * 【起因与机理】解决车内共享空间下的隐私交互与多任务音频干扰问题
-  * 【核心事实细节】梅赛德斯-奔驰与Meta达成音频协同战略合作。
-  * 【各方立场与态度】旨在解决车内多人共享环境下的个性化音频隐私交互需求。
+  * 【核心事件】乔纳森·肯珀在全球大模型开源社区与技术研发一线：Cohere 的 Transcribe 2 在开放权重语音识别基准测试中名列前茅
+  * 【起因与机理】端到端低延迟全双工语音架构打破传统级联瓶颈，以极低边际成本加速多模态实时交互在各端侧应用场景的规模化普及。
+  * 【关键数据与实测】根据 Cohere 的数据，20 亿参数的 Transcribe 2 在 Hugging Face 的开放 ASR 排行榜上，在英语和多语言赛道上均排名开放模型第一，英语数据上的​​单词错误率为 4.39%。
+  * 【各方立场与态度】Cohere 的 Transcribe 2 在开放权重语音识别基准测试中名列前茅。
+
+### AI破译密码虚惊一场：美密闭会议引发恐慌与合规反思
+- 落地页链接: https://ainewsradar.xyz/zh/news/ea17b9340dc1ac60
+- 原始信源: MIT Tech Review (https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/)
+- 核心摘要: 麻省理工学院闭门会议后因 Anthropic 实验性研究引发 AI 破解密码的舆论恐慌，凸显业界与政府在应对重大技术安全时的沟通机制缺陷
+- 核验事实清单:
+  * 【核心事件】麻省理工学院教授维诺德·维库恩纳坦、Anthropic 研究员史蒂夫·韦斯及美国国家安全局在美国麻省理工学院闭门会议及社交媒体平台：Anthropic 演示了 Claude 理论破解基于格密码学的研究成果，引发社交媒体恐慌，促使美国网络安全机构发布抗量子加密过渡警示
+  * 【起因与机理】前沿人工智能实验室在披露涉及国家安全与核心基础设施的潜在突破时，缺乏成熟的公众与监管沟通机制，导致恐慌蔓延
+  * 【调查与监管诉求】Anthropic 借 Claude 演示理论级密码破解引发舆论恐慌。
+  * 【行业影响与走向】美国国家安全局呼吁企业加速转向抗量子加密合规标准。
+
+### 科技巨头联手推进AI代理互联互通标准
+- 落地页链接: https://ainewsradar.xyz/zh/news/f4a8e6dd67826cf6
+- 原始信源: The Verge AI (https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect)
+- 核心摘要: 英伟达、微软、OpenAI与Notion共同支持一项新倡议，旨在打通跨平台的AI代理上下文标准，实现技能与指令共享
+- 核验事实清单:
+  * 【核心事件】英伟达、微软、OpenAI与Notion在全球人工智能产业生态及多平台环境：承诺采用统一的“互操作上下文”标准，实现跨平台AI代理的技能、插件与指令共享
+  * 【起因与机理】克服当前各家AI代理生态封闭的痛点，降低企业与个人用户的迁移和重训成本
+  * 【核心事实细节】英伟达、微软、OpenAI与Notion联合推动AI代理互联。
+  * 【各方立场与态度】旨在消除生态孤岛，降低企业级多代理部署门槛。
+
+### Anthropic首席执行官披露遭遇投资者黑手党式威胁
+- 落地页链接: https://ainewsradar.xyz/zh/news/2ae56771cbfe2cff
+- 原始信源: THE DECODER (https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/)
+- 核心摘要: Anthropic CEO Dario Amodei称有投资者以激进手段施压其反对加州SB 1047号法案，反映出AI监管博弈的极度撕裂
+- 核验事实清单:
+  * 【核心事件】Dario Amodei (Anthropic首席执行官)在美国加利福尼亚州立法环境/社会舆论场：揭露投资者违规施压，重申在内部评估、审计及安全防御机制上的务实监管立场
+  * 【起因与机理】针对SB 1047法案引发的行业监管路线分歧及政治对抗
+  * 【商业与财务细节】投资者采取不正当竞争手段干预AI安全立法。
+  * 【各方立场与态度】监管博弈导致的政策碎片化与行业政治对抗加剧。
 
 ---
 
 ## 第二部分：开发者落地工具全量评测
 
-### Claude-BugHunter
-- 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
-- 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
-- 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +10,723 Stars，总计 31,660 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +10,723 Stars (总星标 31,660)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
-
-### ffmpeg-skill
-- 落地页链接: https://ainewsradar.xyz/zh/tools/5765d0dd8c4b61bf
-- 官方/开源地址: https://github.com/kajisho5/ffmpeg-skill?ref=ainewsradar
-- 一句话亮点: 用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪
-- 核心概览: ffmpeg-skill 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +2,904 Stars，总计 13,361 Stars）。用于编码代理的本地视频编辑器：42 个 FFmpeg 工具，带有机器可读合约和 MCP 服务器，适用于 Claude Code、Cursor 和 Codex。剪切、字幕、引用，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,904 Stars (总星标 13,361)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/kajisho5/ffmpeg-skill.git`
-
-### astryx
-- 落地页链接: https://ainewsradar.xyz/zh/tools/204fecd7e0bc86d7
-- 官方/开源地址: https://github.com/meta/astryx?ref=ainewsradar
-- 一句话亮点: 完全可定制且可供代理使用的开源设计系统
-- 核心概览: astryx 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,655 Stars，总计 34,301 Stars）。完全可定制且可供代理使用的开源设计系统，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,655 Stars (总星标 34,301)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/meta/astryx.git`
-
-### last30days-skill
-- 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
-- 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
-- 一句话亮点: AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,887 Stars，总计 78,901 Stars）。AI 代理技能可研究 Reddit、X、YouTube、HN、Polymarket 和网络上的任何主题，然后综合得出有根据的摘要，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,887 Stars (总星标 78,901)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
-
-### open-code-review
-- 落地页链接: https://ainewsradar.xyz/zh/tools/3924c8f295303f30
-- 官方/开源地址: https://github.com/alibaba/open-code-review?ref=ainewsradar
-- 一句话亮点: 安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释
-- 核心概览: open-code-review 是一款专注于 🧠 知识库与学术研究 的开源 AI 工具（本周新增 +1,889 Stars，总计 57,696 Stars）。安全、快速、高效，经过阿里巴巴规模的实战考验。混合架构代码审查工具：确定性管道+LLM Agent，精确的行级注释，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,889 Stars (总星标 57,696)', '🎯 针对 🧠 知识库与学术研究 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🧠 知识库与学术研究 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/alibaba/open-code-review.git`
-
-### modern-web-guidance-src
-- 落地页链接: https://ainewsradar.xyz/zh/tools/46d8a8c5c5bcc404
-- 官方/开源地址: https://github.com/GoogleChrome/modern-web-guidance-src?ref=ainewsradar
-- 一句话亮点: 让您的编码代理了解最新的网络最佳实践
-- 核心概览: modern-web-guidance-src 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,547 Stars，总计 12,240 Stars）。让您的编码代理了解最新的网络最佳实践，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,547 Stars (总星标 12,240)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/GoogleChrome/modern-web-guidance-src.git`
-
-### plannotator
-- 落地页链接: https://ainewsradar.xyz/zh/tools/6eabee8f4881846c
-- 官方/开源地址: https://github.com/backnotprop/plannotator?ref=ainewsradar
-- 一句话亮点: 保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席
-- 核心概览: plannotator 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,258 Stars，总计 16,052 Stars）。保持在循环中并在座席之上的工作区 - 塑造、决定、计划、注释、审查代码、与团队共享以及通过一个 c 将所有反馈发送给座席，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,258 Stars (总星标 16,052)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/backnotprop/plannotator.git`
-
-### hermes-agent
-- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
-- 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
-- 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,416 Stars，总计 267,520 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,416 Stars (总星标 267,520)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/hermes-agent.git`
-
-### yogurt
-- 落地页链接: https://ainewsradar.xyz/zh/tools/a3cea48fa89b965a
-- 官方/开源地址: https://yogurt.so?ref=ainewsradar
-- 一句话亮点: 私人人工智能会议记录保留在您的计算机上。没有会议机器人。适用于 Mac、Windows 和 Linux 的免费开源软件。格兰诺拉麦片、水獭麦片和 Firef 麦
-- 核心概览: yogurt 是一款专注于 📊 办公文档与 PPT 的开源 AI 工具（本周新增 +1,329 Stars，总计 4,010 Stars）。私人人工智能会议记录保留在您的计算机上。没有会议机器人。适用于 Mac、Windows 和 Linux 的免费开源软件。格兰诺拉麦片、水獭麦片和 Firef 麦片的替代品，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,329 Stars (总星标 4,010)', '🎯 针对 📊 办公文档与 PPT 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 📊 办公文档与 PPT 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/yogurt.git`
-
-### oh-my-pi
-- 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
-- 官方/开源地址: https://omp.sh?ref=ainewsradar
-- 一句话亮点: ⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。
-- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,268 Stars，总计 40,310 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,268 Stars (总星标 40,310)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/oh-my-pi.git`
-
-### agent-browser
-- 落地页链接: https://ainewsradar.xyz/zh/tools/adbd0d0908f7dd83
-- 官方/开源地址: https://github.com/vercel-labs/agent-browser?ref=ainewsradar
-- 一句话亮点: 用于 AI 代理的浏览器自动化 CLI
-- 核心概览: agent-browser 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,238 Stars，总计 54,972 Stars）。用于 AI 代理的浏览器自动化 CLI，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,238 Stars (总星标 54,972)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/vercel-labs/agent-browser.git`
-
-### design.md
-- 落地页链接: https://ainewsradar.xyz/zh/tools/9cd3d57e39d17d18
-- 官方/开源地址: https://github.com/google-labs-code/design.md?ref=ainewsradar
-- 一句话亮点: 用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。
-- 核心概览: design.md 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +185 Stars，总计 29,264 Stars）。用于向编码代理描述视觉标识的格式规范。 DESIGN.md 使代理能够对设计系统有持久的、结构化的理解。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +185 Stars (总星标 29,264)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/google-labs-code/design.md.git`
-
-### OpenBot
-- 落地页链接: https://ainewsradar.xyz/zh/tools/62a8982796e5111f
-- 官方/开源地址: https://github.com/CopilotKit/OpenBot?ref=ainewsradar
-- 一句话亮点: 封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。
-- 核心概览: OpenBot 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +824 Stars，总计 14,361 Stars）。封闭式人工智能机器人的开放、自托管替代方案。生产就绪、完全可定制，并可插入每个堆栈：任何代理、任何模型、任何工具。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +824 Stars (总星标 14,361)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/CopilotKit/OpenBot.git`
-
-### lobehub
-- 落地页链接: https://ainewsradar.xyz/zh/tools/dadf770f64fb5aff
-- 官方/开源地址: https://github.com/lobehub/lobehub?ref=ainewsradar
-- 一句话亮点: 🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。
-- 核心概览: lobehub 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +299 Stars，总计 86,336 Stars）。🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +299 Stars (总星标 86,336)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/lobehub/lobehub.git`
-
-### codex-security
-- 落地页链接: https://ainewsradar.xyz/zh/tools/a9682d2a9aa41848
-- 官方/开源地址: https://github.com/openai/codex-security?ref=ainewsradar
-- 一句话亮点: OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npm
-- 核心概览: codex-security 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +203 Stars，总计 14,517 Stars）。OpenAI 的 Codex Security CLI 和 TypeScript SDK 用于查找、验证和修复安全漏洞。 npm：https://www.npmjs.com/package/@openai/codex-se，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +203 Stars (总星标 14,517)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/openai/codex-security.git`
-
-### ardia
-- 落地页链接: https://ainewsradar.xyz/zh/tools/4d8cf7d41550149d
-- 官方/开源地址: https://github.com/ardia-browser/ardia?ref=ainewsradar
-- 一句话亮点: 免费、开源的 Chromium 浏览器，带有 Arc 的侧边栏、Dia 的 Polish、uBlock Origin 以及供您自己的代理使用的 CLI。 Mac
-- 核心概览: ardia 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +522 Stars，总计 3,498 Stars）。免费、开源的 Chromium 浏览器，带有 Arc 的侧边栏、Dia 的 Polish、uBlock Origin 以及供您自己的代理使用的 CLI。 Mac、Windows、Linux、iOS 和 Android。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +522 Stars (总星标 3,498)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ardia-browser/ardia.git`
-
-### qwen-code
-- 落地页链接: https://ainewsradar.xyz/zh/tools/03ee96d1f7317517
-- 官方/开源地址: https://qwenlm.github.io/qwen-code-docs/en/users/overview?ref=ainewsradar
-- 一句话亮点: 位于您终端中的开源人工智能编码代理。
-- 核心概览: qwen-code 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +711 Stars，总计 28,454 Stars）。面向AI 编程与开发场景的实用 AI 工具，支持终端命令行交互与自动化脚本执行，赋能全流程代码编写、审查与工程构建，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +711 Stars (总星标 28,454)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/qwen-code.git`
-
-### posthog
-- 落地页链接: https://ainewsradar.xyz/zh/tools/1f2b7790c96f827c
-- 官方/开源地址: https://github.com/PostHog/posthog?ref=ainewsradar
-- 一句话亮点: 🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观测性、分析、会话重播、标志、实验、错误
-- 核心概览: posthog 是一款专注于 🔌 模型 API 与本地部署 的开源 AI 工具（本周新增 +236 Stars，总计 41,285 Stars）。🦔 PostHog 是构建自动驾驶产品的领先平台。我们的开发工具 – AI 可观测性、分析、会话重播、标志、实验、错误，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +236 Stars (总星标 41,285)', '🎯 针对 🔌 模型 API 与本地部署 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🔌 模型 API 与本地部署 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/PostHog/posthog.git`
-
-### PyRIT
-- 落地页链接: https://ainewsradar.xyz/zh/tools/97b6a2f9f5d7d2ab
-- 官方/开源地址: https://github.com/microsoft/PyRIT?ref=ainewsradar
-- 一句话亮点: Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。
-- 核心概览: PyRIT 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +170 Stars，总计 5,234 Stars）。Microsoft 的开源 AI 红队工具包。使用自动扫描、自适应多轮攻击和 Web UI 测试生成式 AI 系统。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +170 Stars (总星标 5,234)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/microsoft/PyRIT.git`
-
-### claude-code-templates
-- 落地页链接: https://ainewsradar.xyz/zh/tools/6d6dd5c1f1dfdf98
-- 官方/开源地址: https://github.com/davila7/claude-code-templates?ref=ainewsradar
-- 一句话亮点: Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod
-- 核心概览: claude-code-templates 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +361 Stars，总计 34,645 Stars）。Claude Code 组件的开源注册表和 CLI：代理、命令、技能、挂钩、MCP、设置和 mod，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +361 Stars (总星标 34,645)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/davila7/claude-code-templates.git`
-
-### univer
-- 落地页链接: https://ainewsradar.xyz/zh/tools/f689ccec41c0119a
-- 官方/开源地址: https://github.com/dream-num/univer?ref=ainewsradar
-- 一句话亮点: 使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔
-- 核心概览: univer 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +975 Stars，总计 32,323 Stars）。使用 Univer Office SDK 构建您自己的 AI 办公室。将编辑、计算、协作和文件处理引入您的产品中，供人员和 AI 代理使用。布尔，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +975 Stars (总星标 32,323)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/dream-num/univer.git`
-
-### ag-ui
-- 落地页链接: https://ainewsradar.xyz/zh/tools/10af45cace9eba68
-- 官方/开源地址: https://github.com/ag-ui-protocol/ag-ui?ref=ainewsradar
-- 一句话亮点: AG-UI：代理-用户交互协议。将代理引入前端应用程序。
-- 核心概览: ag-ui 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,753 Stars，总计 21,709 Stars）。AG-UI: the Agent-User Interaction Protocol.将代理引入前端应用程序。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,753 Stars (总星标 21,709)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/ag-ui-protocol/ag-ui.git`
-
 ### chrome-devtools-mcp
 - 落地页链接: https://ainewsradar.xyz/zh/tools/1c5edee7c934959a
 - 官方/开源地址: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
 - 一句话亮点: 用于编码代理的 Chrome DevTools
-- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,006 Stars，总计 60,081 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,006 Stars (总星标 60,081)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,989 Stars，总计 61,984 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,989 Stars (总星标 61,984)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
-### fast-anything
-- 落地页链接: https://ainewsradar.xyz/zh/tools/2d15445bd97f9287
-- 官方/开源地址: https://www.npmjs.com/package/@el4cteo/fast-anything?ref=ainewsradar
-- 一句话亮点: 不要用 Rust 重写它。重写缓慢的 5%：分析您的应用程序，使用编码代理移植热门功能，证明它们的行为相同。 Python、JS/TS
-- 核心概览: fast-anything 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,620 Stars，总计 5,303 Stars）。不要用 Rust 重写它。重写缓慢的 5%：分析您的应用程序，使用编码代理移植热门功能，证明它们的行为相同。 Python、JS/TS，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,620 Stars (总星标 5,303)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+### ohmygame
+- 落地页链接: https://ainewsradar.xyz/zh/tools/25e7ca57721c3b5d
+- 官方/开源地址: https://github.com/WhiteTowerAI/ohmygame?ref=ainewsradar
+- 一句话亮点: 使用人工智能制作游戏的开源工作室。您自己的单人游戏工作室。使用 AI 制作游戏所需的一切尽在一个应用程序中。游戏画布。带上你的
+- 核心概览: ohmygame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,790 Stars，总计 5,856 Stars）。使用人工智能制作游戏的开源工作室。您自己的单人游戏工作室。使用 AI 制作游戏所需的一切尽在一个应用程序中。游戏画布。带上你的，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,790 Stars (总星标 5,856)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/WhiteTowerAI/ohmygame.git`
+
+### Decepticon
+- 落地页链接: https://ainewsradar.xyz/zh/tools/512e025f705d6a7c
+- 官方/开源地址: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
+- 一句话亮点: 红队自主黑客代理
+- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,309 Stars，总计 8,897 Stars）。红队自主黑客代理，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,309 Stars (总星标 8,897)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/BitterSecurity/Decepticon.git`
+
+### icm-architect
+- 落地页链接: https://ainewsradar.xyz/zh/tools/e7d9a48b7933dce7
+- 官方/开源地址: https://github.com/RinDig/icm-architect?ref=ainewsradar
+- 一句话亮点: 代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个
+- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,720 Stars，总计 9,565 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,720 Stars (总星标 9,565)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/RinDig/icm-architect.git`
+
+### Claude-BugHunter
+- 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
+- 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
+- 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +6,959 Stars，总计 36,562 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,959 Stars (总星标 36,562)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/fast-anything.git`
+- 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
+
+### i-have-adhd
+- 落地页链接: https://ainewsradar.xyz/zh/tools/d38b826ea5ce4d81
+- 官方/开源地址: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
+- 一句话亮点: 阻止编码代理隐藏答案的技能。多动症友好的输出。
+- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,113 Stars，总计 65,409 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,113 Stars (总星标 65,409)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/ayghri/i-have-adhd.git`
+
+### infisical
+- 落地页链接: https://ainewsradar.xyz/zh/tools/948a2caf4d75b6b9
+- 官方/开源地址: https://github.com/Infisical/infisical?ref=ainewsradar
+- 一句话亮点: Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。
+- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,977 Stars，总计 33,287 Stars）。Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,977 Stars (总星标 33,287)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/Infisical/infisical.git`
+
+### last30days-skill
+- 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
+- 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
+- 一句话亮点: 排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,959 Stars，总计 82,177 Stars）。排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,959 Stars (总星标 82,177)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
+
+### magnitude
+- 落地页链接: https://ainewsradar.xyz/zh/tools/dfc8bd812481c2fd
+- 官方/开源地址: https://github.com/magnitudedev/magnitude?ref=ainewsradar
+- 一句话亮点: 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、A
+- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,079 Stars，总计 12,386 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,079 Stars (总星标 12,386)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/magnitudedev/magnitude.git`
+
+### orca
+- 落地页链接: https://ainewsradar.xyz/zh/tools/6c89713cdc5e36bb
+- 官方/开源地址: https://github.com/stablyai/orca?ref=ainewsradar
+- 一句话亮点: Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。
+- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +15,894 Stars，总计 165,286 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +15,894 Stars (总星标 165,286)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/stablyai/orca.git`
 
 ### opengame
 - 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
 - 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
 - 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
-- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +4,139 Stars，总计 4,499 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,139 Stars (总星标 4,499)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,684 Stars，总计 6,186 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,684 Stars (总星标 6,186)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
+
+### hermes-agent
+- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
+- 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
+- 一句话亮点: 与您共同成长的代理商
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,234 Stars，总计 269,154 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,234 Stars (总星标 269,154)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/hermes-agent.git`
+
+### oh-my-pi
+- 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
+- 官方/开源地址: https://omp.sh?ref=ainewsradar
+- 一句话亮点: ⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。
+- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,480 Stars，总计 40,736 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,480 Stars (总星标 40,736)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/oh-my-pi.git`
+
+### QwenPaw
+- 落地页链接: https://ainewsradar.xyz/zh/tools/6f566e672d330e2e
+- 官方/开源地址: http://qwenpaw.agentscope.io/?ref=ainewsradar
+- 一句话亮点: 您的私人人工智能助理；易于安装、部署在自己的机器上或云端；支持多个具有易于扩展功能的聊天应用程序。
+- 核心概览: QwenPaw 是一款专注于 💬 AI 桌面助手与客户端 的开源 AI 工具（本周新增 +1,388 Stars，总计 38,582 Stars）。您的私人人工智能助理；易于安装、部署在自己的机器上或云端；支持多个具有易于扩展功能的聊天应用程序。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,388 Stars (总星标 38,582)', '🎯 针对 💬 AI 桌面助手与客户端 场景深度调优与工程封装', '⚡ 支持 💻 跨平台桌面端，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💬 AI 桌面助手与客户端 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/QwenPaw.git`
+
+### sculta
+- 落地页链接: https://ainewsradar.xyz/zh/tools/2fdff8805d90c55d
+- 官方/开源地址: https://github.com/wrong-nebula/sculta?ref=ainewsradar
+- 一句话亮点: 为 AI 代理构建的无头 Blender 的 1.2 MB 纯 Rust 重写 — 3D B-rep 建模引擎、CLI 和 MCP 服务器
+- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +12,316 Stars，总计 13,387 Stars）。为 AI 代理构建的无头 Blender 的 1.2 MB 纯 Rust 重写 — 3D B-rep 建模引擎、CLI 和 MCP 服务器，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +12,316 Stars (总星标 13,387)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/wrong-nebula/sculta.git`
+
+### agy-fast
+- 落地页链接: https://ainewsradar.xyz/zh/tools/a82633ecd0b222b0
+- 官方/开源地址: https://github.com/INK-Q/agy-fast?ref=ainewsradar
+- 一句话亮点: 适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和
+- 核心概览: agy-fast 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,019 Stars，总计 4,797 Stars）。适用于 Google Antigravity（CLI/桌面/IDE）的非侵入式 MCP 加速器插件：减少 LLM 轮数 (-34%)、代币配额 (-31%) 和上传流量 (-40%)，而不受影响，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,019 Stars (总星标 4,797)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/INK-Q/agy-fast.git`
+
+### Chord
+- 落地页链接: https://ainewsradar.xyz/zh/tools/37c36fa025acf602
+- 官方/开源地址: https://www.producthunt.com/products/chord-26f2cf60-82ea-4d50-84eb-b9223cceef36?ref=ainewsradar
+- 一句话亮点: 从您的手机中使用 Codex、Claude 和 Antigravity，我
+- 核心概览: Chord 是一款专注于 💻 AI 编程与开发 的创新 AI 神器。从您的手机中使用 Codex、Claude 和 Antigravity，我，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 💻 AI 编程与开发 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Exaflop by Luminal
+- 落地页链接: https://ainewsradar.xyz/zh/tools/5e1c3e527276ab14
+- 官方/开源地址: https://www.producthunt.com/products/exaflop-by-luminal?ref=ainewsradar
+- 一句话亮点: 启动一群编码代理来检查他们的 w
+- 核心概览: Exaflop by Luminal 是一款专注于 💻 AI 编程与开发 的创新 AI 神器。启动一群编码代理来检查他们的 w，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 💻 AI 编程与开发 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Reflex Workflows
+- 落地页链接: https://ainewsradar.xyz/zh/tools/a795f19934defbf4
+- 官方/开源地址: https://www.producthunt.com/products/reflex-5?ref=ainewsradar
+- 一句话亮点: 将人工智能工作流程构建到运行您的软件中
+- 核心概览: Reflex Workflows 是一款专注于 🤖 智能体工作流编排 的创新 AI 神器。将人工智能工作流程构建到运行您的软件中，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 🤖 智能体工作流编排 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Loopback Inbox
+- 落地页链接: https://ainewsradar.xyz/zh/tools/80f1d02893e04518
+- 官方/开源地址: https://www.producthunt.com/products/loopback-inbox?ref=ainewsradar
+- 一句话亮点: 您运行的每个代理都有一个收件箱
+- 核心概览: Loopback Inbox 是一款专注于 🤖 智能体工作流编排 的创新 AI 神器。您运行的每个代理都有一个收件箱，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 🤖 智能体工作流编排 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Trigger.dev
+- 落地页链接: https://ainewsradar.xyz/zh/tools/c3bdf4aeadb29566
+- 官方/开源地址: https://www.producthunt.com/products/trigger-dev?ref=ainewsradar
+- 一句话亮点: 代理可观察性
+- 核心概览: Trigger.dev 是一款专注于 🔌 模型 API 与本地部署 的创新 AI 神器。代理可观察性，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 🔌 模型 API 与本地部署 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Callhome by Casco
+- 落地页链接: https://ainewsradar.xyz/zh/tools/cd99f1429dcee629
+- 官方/开源地址: https://www.producthunt.com/products/callhome-by-casco?ref=ainewsradar
+- 一句话亮点: 无需离开编码代理即可测试 Webhook
+- 核心概览: Callhome by Casco 是一款专注于 💻 AI 编程与开发 的创新 AI 神器。无需离开编码代理即可测试 Webhook，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 💻 AI 编程与开发 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Supermux Applets
+- 落地页链接: https://ainewsradar.xyz/zh/tools/ea844e8552dd0d6c
+- 官方/开源地址: https://www.producthunt.com/products/supermux-the-mobile-first-ade?ref=ainewsradar
+- 一句话亮点: 向您的代理人索要一个小应用程序。它在你的所有
+- 核心概览: Supermux Applets 是一款专注于 🤖 智能体工作流编排 的创新 AI 神器。向您的代理人索要一个小应用程序。它在你的所有，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 🤖 智能体工作流编排 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### HappyWan
+- 落地页链接: https://ainewsradar.xyz/zh/tools/d616ce1cd3c046f1
+- 官方/开源地址: https://www.producthunt.com/products/happywan-4?ref=ainewsradar
+- 一句话亮点: 阿里巴巴下一代视频模型
+- 核心概览: HappyWan 是一款专注于 🎬 视频剪辑与生成 的创新 AI 神器。阿里巴巴下一代视频模型，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
+
+### Weave Code Max
+- 落地页链接: https://ainewsradar.xyz/zh/tools/fca4564638968e95
+- 官方/开源地址: https://www.producthunt.com/products/weave?ref=ainewsradar
+- 一句话亮点: 高品质编码代理工作无疆界公关
+- 核心概览: Weave Code Max 是一款专注于 💻 AI 编程与开发 的创新 AI 神器。高品质编码代理工作无疆界公关，旨在通过生成式 AI 大幅提升工作与创作流转效率。
+- 功能矩阵: ['针对 💻 AI 编程与开发 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
+- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
+- 快速启动指令: `免安装 · 点击官网直接在线运行`
 
 ---
 
