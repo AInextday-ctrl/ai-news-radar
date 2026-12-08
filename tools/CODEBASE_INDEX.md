@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-08 14:14:09 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-08 15:14:30 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,15 +9,15 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `14,416 B` | `60.1%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `16,041 B` | `66.8%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `6,509 B` | `27.1%` | `OK` |
-| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `5,796 B` | `24.1%` | `OK` |
+| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,125 B` | `25.5%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `3,922 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `3,225 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `6,500 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `9,131 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
 
 ---
 
@@ -180,22 +180,22 @@
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
 - **`data/apify_crawler_state.json`** (`385.3 KB`)
-- **`data/archive_celebrity.json`** (`14.30 MB`)
-- **`data/archive_news.json`** (`57.69 MB`)
-- **`data/curated_column_highlights.json`** (`59.9 KB`)
+- **`data/archive_celebrity.json`** (`14.38 MB`)
+- **`data/archive_news.json`** (`57.87 MB`)
+- **`data/curated_column_highlights.json`** (`83.2 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
-- **`data/github_stars_history.json`** (`112.0 KB`)
-- **`data/indexnow_ledger.json`** (`350.0 KB`)
-- **`data/knowledge_graph.json`** (`69.7 KB`)
+- **`data/github_stars_history.json`** (`112.3 KB`)
+- **`data/indexnow_ledger.json`** (`351.3 KB`)
+- **`data/knowledge_graph.json`** (`70.2 KB`)
 - **`data/latest_news.json`** (`23.11 MB`)
 - **`data/latest_wechat.json`** (`41.8 KB`)
-- **`data/master_archive.json`** (`76.13 MB`)
-- **`data/processed_news_ledger.json`** (`10.82 MB`)
+- **`data/master_archive.json`** (`76.40 MB`)
+- **`data/processed_news_ledger.json`** (`10.85 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`24.5 KB`)
-- **`public/data/latest_news.json`** (`682.9 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `31` 个文件，合计 `24.94 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`682.1 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `31` 个文件，合计 `24.96 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 

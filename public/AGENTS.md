@@ -27,6 +27,7 @@
 6. **双语入口与 `localStorage` 状态同构**：
    - `public/index.html` 与 `public/js/app.js` 须与移动端（`public/m/index.html`、`mobile.js`）及静态详情页（`page_language.js`）保持一致：当 `localStorage.ai_radar_user_site_lang` 为 `chinese_simplified` 或 `chinese_traditional` 且访问非 `/zh` 路径时，须立即跳转 `/zh`（保留 `search` 与 `hash`），严禁在英文 `/` 页面将 `#site-lang-select` 设为中文从而阻塞下拉框 `onchange` 并屏蔽语言建议气泡；`/zh` 路径下严禁让 `currentSiteLang` 回落为 `english`。
    - `initTranslateEngine()` 必须在 `typeof translate === 'undefined'` 早退之前完成 `#site-lang-select` 同步、`/zh` 语言基线矫正及 `chinese_traditional` 的 `ensureChineseConverter` 繁中转换，防止 SSR 命中跳过 `renderUI()` 时语言状态失效。
+7. **首页工具多生态首屏同构**：`renderHomeTools()` 默认 `'new'` 页签排序后须执行 `github` / `web` / `huggingface` 三源首屏代表性抽样（各取最新 1 款，不足再按时间补齐 3 张），与后端 `tool_fusion.py` 保持一致，避免 GitHub `pushed_at` 单源时间戳挤压其他来源。
 
 ---
 

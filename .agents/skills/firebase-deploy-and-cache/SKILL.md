@@ -63,3 +63,25 @@ Even with `retainedReleaseCount` configured, frequent 24x7 deploys can leave orp
 - **Instant invalidation when replacing assets or UI behavior**:
   - Bump query cache-busters (`PHOTO_VER` in `public/js/monetization.js` and `?v=<N>` query params on `monetization.js` / `page_theme.js` in static publishers and HTML).
   - For `public/js/app-v746.min.js` (matched by `**/js/*-v*.min.js` `immutable` 1-year rule, and filename-locked by CI Assertion 22), keep the filename intact and bump `/js/app-v746.min.js?v=<N>` in `public/index.html` and `public/zh/index.html`.
+
+## 4. Cloud CI Diagnostics, `[crawl]` Handoff & Multi-Account Git Auth
+
+1. **Diagnosing CI `cancelled` / `startup_failure` & Silent Stale-Data Loops**:
+   - **Check `Step 11` push health via `git log origin/main`**: If `Step 12` deploys fresh timestamps to Firebase Hosting yet `origin/main` receives zero `github-actions[bot]` commits, inspect `data/master_archive.json` and `data/archive_news.json` sizes—crossing **100 MiB** triggers GitHub `GH001` push rejections that may be masked by concurrent-push fallback handlers, forcing subsequent runs to re-crawl stale history for 19–30 min and collide with 15-min `workflow_dispatch` schedules (`cancelled` / `startup_failure`).
+   - **Keep runs well under the 15-min trigger interval**: Ensure `save_news()` never re-translates historical (>72h) archive entries over HTTP and cap `master_archive.json` `<= 85 MB` compact JSON.
+   - **Disable unused GitHub Pages artifact noise**: Keep `Setup/Upload/Deploy GitHub Pages` gated behind `if: success() && vars.ENABLE_GITHUB_PAGES == 'true'` when serving via Firebase Hosting (`Pages API: 404`).
+
+2. **Cloud-First `[crawl]` Handoff**:
+   - Do not run slow multi-minute full-network crawls locally behind a proxy when cloud CI is healthy. Verify modified Python modules locally via imports + `content_publisher.py` + `tools/verify_code_integrity.py` + `tests/test_data_quality_gate.py`, restore `data/` and `public/` if only testing locally (`git checkout -- data/ public/`), commit with `[crawl]`, push via `python tools/safe_sync.py`, and monitor the triggered Actions run until `Step 12` completes and both live domains return HTTP 200.
+
+3. **Multi-Account GitHub Coexistence (`AInextday-ctrl` + `vinsonYim102`)**:
+   - Never delete global/other-project credentials (`vinsonYim102`) in Windows Credential Manager (`cmdkey`).
+   - Isolate repository auth cleanly via per-repo Git config:
+     ```powershell
+     git remote set-url origin https://AInextday-ctrl@github.com/AInextday-ctrl/ai-news-radar.git
+     git config --local credential.https://github.com.username AInextday-ctrl
+     ```
+   - Because agent background shells lack an attached Windows desktop/TTY (`CONOUT$`), `git credential-manager github login --browser` / `--device` prompts cannot surface interactively from agent tools. Ask the user to run the one-line auth + sync command in a normal desktop PowerShell/IDE terminal:
+     ```powershell
+     $env:HTTP_PROXY='http://127.0.0.1:7890'; $env:HTTPS_PROXY='http://127.0.0.1:7890'; git credential-manager github login --username AInextday-ctrl --browser; python tools/safe_sync.py
+     ```

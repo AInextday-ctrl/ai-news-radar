@@ -65,8 +65,12 @@
    3. `python tools/verify_code_integrity.py` & `python tests/test_data_quality_gate.py`（双门禁全绿）。
 3. **CI 入口顶级自愈护盾**：CI 核心脚本（`main.py`、`content_publisher.py`、`tool_news_publisher.py`、`curator_engine.py`）的 `__main__` 须具备顶层 `try...except BaseException` 护盾，输出完整堆栈并降级自愈。
 4. **紧凑序列化守恒**：`latest_news.json` 等核心数据文件保持 `separators=(',', ':')` 紧凑格式，严禁无故切换缩进制造海量无意义 diff。
-5. **禁慢扫描海量 JSON**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；代码检索优先 `rg` 并排除 `data/*.json`。
-6. **极速索引优先与自动同步**：定位函数、类、信源爬虫或前端逻辑前，**必须优先使用 `python tools/fast_index.py`**（`symbol` / `source` / `search` / `data` / `rules` / `tier`）或查阅 `tools/CODEBASE_INDEX.md`；索引通过 `tools/verify_code_integrity.py` 及 `.git/hooks/pre-commit` 自动同步，严禁过期漂移。
+5. **Git 100 MiB 单文件红线与 72h 增量性能守恒**：
+   - `master_archive.json` 与 `archive_*.json` 落盘必须使用 `separators=(',', ':')`，写入前剥除原始草稿大字段（`original_content`、`full_raw_text`、`raw_payload`、`wechat_*`）并按品类滚动封顶、强制执行 `<= 85 MB` 自动修剪护盾，严禁突破 GitHub 100 MiB 推送上限导致 CI 静默回滚。
+   - `save_news()` 对超过 72h 的已完备历史归档条目优先本地复用 `full_text_zh` / `summary_zh` / `fact_bullets_*`，严禁反复对数千条历史数据发起阻塞式同步 HTTP 重译；`processor.py` 严禁引用未定义的 `logger`，`fetch_cross_grounding_facts()` 仅限 `category == "news"`，已标记 `_art_extracted` 的条目严禁在 `sanitize_bilingual_item()` 中单线程重复重爬。
+   - 所有 Gemini `genai.Client` 必须显式设置 `http_options=types.HttpOptions(timeout=...)`；RSS 采集须检测陈旧停更 Feed 并切换 `fallback_url`；GitHub 原生规则拉取优先 `cdn.jsdelivr.net` 并兼容 `raw.githubusercontent.com`。
+6. **禁慢扫描海量 JSON**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；代码检索优先 `rg` 并排除 `data/*.json`。
+7. **极速索引优先与自动同步**：定位函数、类、信源爬虫或前端逻辑前，**必须优先使用 `python tools/fast_index.py`**（`symbol` / `source` / `search` / `data` / `rules` / `tier`）或查阅 `tools/CODEBASE_INDEX.md`；索引通过 `tools/verify_code_integrity.py` 及 `.git/hooks/pre-commit` 自动同步，严禁过期漂移。
 
 ---
 
@@ -93,6 +97,7 @@
 ## 9. 线上即时交付、纯现金变现与资产防回退 (Deployment, Cash & Asset Guard)
 
 1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁停留在工作区，必须立即同步推送 `origin main` 触发生产部署，以“生产环境已生效”为完成标准。
+   - **重度抓包云端优先交付**：完整全网采集与 Gemini 总结优先交给 GitHub Actions（`.github/workflows/update_and_deploy.yml`）在云端无代理环境执行，避免本地代理通道 SSL EOF 与 Cloudflare 403 拖慢或阻断；本地修改代码后先跑导包校验 + `tool_news_publisher.py` / `content_publisher.py` + 双门禁（`verify_code_integrity.py` & `test_data_quality_gate.py`），再仅提交干净代码并以 `[crawl]` 提交配合 `python tools/safe_sync.py` 触发云端采集上线与验真。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
 4. **免锁本地置顶同步 (`tools/safe_sync.py`)**：严禁依赖易死锁的手动 git 拉推命令，统一由 `python tools/safe_sync.py` 执行——自动清除 `.git/*.lock` / `shallow.lock` / `maintenance.lock`，绑定本地代理 `127.0.0.1:7890`；采用 `git pull --rebase -X theirs origin main`（注：`git rebase` 语义下 `-X theirs` 保留本地提交、`-X ours` 才是上游分支），非 rebase 合并兜底再使用 `--no-rebase -X ours`。关键数据同步推送后，须立即以 `git show HEAD:public/data/latest_news.json` 复核目标字段未在冲突中被远端覆盖。
