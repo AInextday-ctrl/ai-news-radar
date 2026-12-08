@@ -89,6 +89,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ public/ .nojekyll
+          ls -lh data/master_archive.json data/archive_news.json public/data/latest_news.json || true
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "🤖 自动同步最新 AI 资讯与静态 SEO 索引 [skip ci]"
             if ! git pull --rebase -X theirs origin main; then
@@ -96,7 +97,11 @@ jobs:
               git rebase --abort || true
               git pull --no-rebase -X ours origin main --no-edit || true
             fi
-            git push origin main || (git pull --rebase -X theirs origin main && git push origin main) || echo "⚠️ Git push 遇并发提交占用，主动让步由后续周期同步。"
+            if ! git push origin main; then
+              echo "⚠️ 首次 git push 遇阻，尝试 rebase 重试一次..."
+              git pull --rebase -X theirs origin main || true
+              git push origin main || echo "⚠️ Git push 仍未能完成（请检查文件大小或并发占用），继续执行 Firebase 部署。"
+            fi
           fi
 
       - name: Deploy to Firebase Hosting
@@ -157,19 +162,19 @@ jobs:
           fi
 
       - name: Setup GitHub Pages
-        if: always()
+        if: success() && vars.ENABLE_GITHUB_PAGES == 'true'
         uses: actions/configure-pages@v5
         continue-on-error: true
 
       - name: Upload Pages Artifact
-        if: always()
+        if: success() && vars.ENABLE_GITHUB_PAGES == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'public'
         continue-on-error: true
 
       - name: Deploy to GitHub Pages
-        if: always()
+        if: success() && vars.ENABLE_GITHUB_PAGES == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true

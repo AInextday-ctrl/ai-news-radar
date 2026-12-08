@@ -3830,13 +3830,63 @@ def save_news(items: list):
     all_master_items = valid_master_items
     all_master_items.sort(key=parse_time_for_sort, reverse=True)
 
-    # 滚动保留 1 年（最多 25,000 条高质量前沿深度资讯），杜绝存储无限膨胀
-    if len(all_master_items) > 25000:
-        all_master_items = all_master_items[:25000]
+    # 分品类滚动保留并剥除爬虫原始冗余大字段，严防 master_archive.json 突破 GitHub 100 MiB 单文件推送红线
+    _STRIP_MASTER_KEYS = {
+        "original_content", "full_raw_text", "raw_payload", "raw_content",
+        "wechat_audit", "wechat_article_draft", "wechat_published_draft",
+    }
+    _cat_caps = {"celebrity": 3000, "news": 4000, "videos": 1500, "tools": 2000, "prompts": 500}
+    _cat_counts: Dict[str, int] = {}
+    _retained_master: List[Dict[str, Any]] = []
+    for _m_it in all_master_items:
+        _cat_m = _m_it.get("category") or "news"
+        _cap = _cat_caps.get(_cat_m, 4000)
+        _cnt = _cat_counts.get(_cat_m, 0)
+        if _cnt >= _cap and not _m_it.get("is_pinned"):
+            continue
+        _cat_counts[_cat_m] = _cnt + 1
+        _cleaned_m = {k: v for k, v in _m_it.items() if k not in _STRIP_MASTER_KEYS and v is not None}
+        if _cleaned_m.get("article_content") and _cleaned_m.get("article_content_en") == _cleaned_m.get("article_content"):
+            _cleaned_m.pop("article_content_en", None)
+        _retained_master.append(_cleaned_m)
 
-    # 保存全量主库 (永久持久化存储)
+    all_master_items = _retained_master
+
+    # 体积安全兜底：确保紧凑序列化后严格 <= 85 MB（远低于 GitHub 100 MiB 硬上限）
+    _master_payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "total_count": len(all_master_items),
+        "items": all_master_items,
+    }
+    _master_raw = json.dumps(_master_payload, ensure_ascii=False, separators=(",", ":"))
+    while len(_master_raw.encode("utf-8")) > 85 * 1024 * 1024 and len(all_master_items) > 4000:
+        # 优先淘汰最旧的非置顶 celebrity / news 条目
+        _drop_idx = None
+        for _idx in range(len(all_master_items) - 1, -1, -1):
+            if not all_master_items[_idx].get("is_pinned") and all_master_items[_idx].get("category") in ("celebrity", "news"):
+                _drop_idx = _idx
+                break
+        if _drop_idx is None:
+            all_master_items = all_master_items[: max(4000, int(len(all_master_items) * 0.9))]
+        else:
+            all_master_items.pop(_drop_idx)
+            # 批量再修剪尾部 200 条避免多次全量 dumps
+            for _ in range(200):
+                _removed = False
+                for _j in range(len(all_master_items) - 1, -1, -1):
+                    if not all_master_items[_j].get("is_pinned") and all_master_items[_j].get("category") in ("celebrity", "news"):
+                        all_master_items.pop(_j)
+                        _removed = True
+                        break
+                if not _removed or len(all_master_items) <= 4000:
+                    break
+        _master_payload["total_count"] = len(all_master_items)
+        _master_payload["items"] = all_master_items
+        _master_raw = json.dumps(_master_payload, ensure_ascii=False, separators=(",", ":"))
+
+    # 保存全量主库 (紧凑格式持久化存储，兼顾体积与防 Git Push 阻断)
     with open(MASTER_ARCHIVE_FILE, "w", encoding="utf-8") as f:
-        json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "total_count": len(all_master_items), "items": all_master_items}, f, ensure_ascii=False, indent=2)
+        f.write(_master_raw)
 
     # 2. 严格按 24 小时门禁分级分离：24 小时热数据看板 vs 超出 24 小时的历史归档库
     # 2. 严格按 48 小时极速门禁分级分离：48 小时首页热看板 (优先 24 小时) vs 超出 48 小时的历史归档库

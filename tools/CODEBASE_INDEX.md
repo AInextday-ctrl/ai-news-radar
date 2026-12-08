@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-07 04:16:52 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-08 10:46:18 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -63,13 +63,13 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (253.7 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (256.3 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (119.8 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
 - [`fetcher.py`](../fetcher.py) (224.9 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (56.4 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (41.9 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
 - [`config.py`](../config.py) (111.5 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
-- [`knowledge_base.py`](../knowledge_base.py) (20.9 KB): `DynamicKnowledgeStore`
+- [`knowledge_base.py`](../knowledge_base.py) (21.3 KB): `DynamicKnowledgeStore`
 - [`translate_fast.py`](../translate_fast.py) (4.6 KB): `is_valid_chinese_content, translate_single_item, ensure_articles_translated, sync_all_json_files`
 
 ### 研判精选与头条矩阵 (Curator & Intelligence Highlights)
@@ -78,7 +78,7 @@
 - [`curator_engine.py`](../curator_engine.py) (54.1 KB): `parse_item_pub_time, curate_news_column, curate_celebrity_column, is_blacklisted_tool, detect_tool_domain...`
 - [`topic_cluster.py`](../topic_cluster.py) (69.6 KB): `get_gemini_client, generate_24h_topic_focus, build_topic_focus_html, load_latest_topic_focus`
 - [`language_sentinel.py`](../language_sentinel.py) (30.6 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, sanitize_item_language...`
-- [`tweet_classifier.py`](../tweet_classifier.py) (14.4 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
+- [`tweet_classifier.py`](../tweet_classifier.py) (14.7 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
 - [`tool_fusion.py`](../tool_fusion.py) (22.8 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
 
 ### 静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)
@@ -129,7 +129,7 @@
 ### 流水线核心辅助脚本 (Active Pipeline Scripts)
 *CI/CD 与日常数据同步调用的榜单更新、工具配图本地化、分卷导出与 IndexNow 推送脚本。*
 
-- [`scripts/update_arena_leaderboard.py`](../scripts/update_arena_leaderboard.py) (12.0 KB): `sync_arena_leaderboard, run_daily_scheduler`
+- [`scripts/update_arena_leaderboard.py`](../scripts/update_arena_leaderboard.py) (12.2 KB): `sync_arena_leaderboard, run_daily_scheduler`
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
 - [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (7.0 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
 - [`scripts/push_indexnow.py`](../scripts/push_indexnow.py) (4.0 KB): `extract_urls_from_sitemap, submit_indexnow, main`
@@ -188,14 +188,14 @@
 - **`data/github_stars_history.json`** (`110.7 KB`)
 - **`data/indexnow_ledger.json`** (`340.1 KB`)
 - **`data/knowledge_graph.json`** (`68.8 KB`)
-- **`data/latest_news.json`** (`28.25 MB`)
+- **`data/latest_news.json`** (`28.22 MB`)
 - **`data/latest_wechat.json`** (`29.9 KB`)
-- **`data/master_archive.json`** (`100.96 MB`)
+- **`data/master_archive.json`** (`66.19 MB`)
 - **`data/processed_news_ledger.json`** (`10.62 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`29.6 KB`)
-- **`public/data/latest_news.json`** (`618.1 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `30` 个文件，合计 `24.41 MB`（anthropic, arstechnica, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`613.2 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `30` 个文件，合计 `24.45 MB`（anthropic, arstechnica, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 
