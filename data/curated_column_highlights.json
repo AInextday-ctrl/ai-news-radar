@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-08 18:06:43 UTC",
+  "generated_at": "2026-12-08 18:21:51 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-08 18:06:43 UTC",
+      "updated_at": "2026-12-08 18:21:52 UTC",
       "headline_item": {
-        "id": "fa14fac000c06fed",
+        "id": "e283351732aa2328",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美国国家安全局警示中国AI企业蒸馏美方模型",
-        "title_en": "NSA says foreign actors are ‘actively targeting’ leading US AI companies",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
-        "image_url": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
-        "published_at": "2026-12-08T17:55:04+00:00",
-        "url": "https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df",
-        "event_summary_zh": "美国国家安全局联合多部门发文指责中国AI企业通过知识蒸馏技术批量提取美方模型能力",
-        "event_summary_en": "The US NSA, CISA, and FBI issued a joint advisory accusing six Chinese AI firms—including DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI—of extracting billions of tokens from leading US models like Claude, GPT, Gemini, and Grok via knowledge distillation starting in late 2024. US intelligence warned that foreign actors are actively targeting US AI models, research, and personnel, urging enhanced usage pattern monitoring and public-private intelligence sharing.",
+        "title_zh": "Canva推出全新Cora平台级AI代理",
+        "title_en": "Canva’s new AI agent can design across its entire platform",
+        "source": "The Verge AI",
+        "author": "Emma Roth",
+        "cover_image": "https://ainewsradar.xyz/images/verge_d3020ab772104bb2.png",
+        "image_url": "https://ainewsradar.xyz/images/verge_d3020ab772104bb2.png",
+        "published_at": "2026-12-08T18:00:00+00:00",
+        "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+        "event_summary_zh": "Canva发布统一的AI代理Cora，替代旧版AI助手，支持跨平台全能创作且运行成本大幅下降",
+        "event_summary_en": "Canva has launched Cora, a new unified AI agent replacing its previous AI assistant to streamline cross-platform design. Led by co-founder and CPO Cameron Adams, Cora directly manipulates brand assets, templates, and multimedia across documents, presentations, and websites while reducing operating costs by over 90% compared to previous iterations.",
         "core_facts_zh": [
-          "【核心事件】美国国家安全局（NSA）、网络安全和基础设施安全局（CISA）、联邦调查局（FBI）：联合发布安全公告指控六家中国AI企业利用知识蒸馏技术提取美方前沿大模型能力，并呼吁加强监控",
-          "【起因与机理】防范境外情报机构与企业对美国本土关键AI资产、研究成果及核心人才的技术窃取与能力复刻",
-          "【关键技术规格】美情报与安全机构联合指控六家中国AI企业涉嫌知识蒸馏提取美模型。",
-          "【各方立场与态度】美方建议强化推理调用监控并推动政企情报共享以应对所谓供应链威胁。"
+          "【核心事件】Canva公司（联合创始人兼首席产品官Cameron Adams）：发布全新统一AI代理Cora，支持跨多格式全平台自主设计与元素操控",
+          "【起因与机理】解决此前多子代理效率低下及服务器高昂成本问题，全面升级工作流",
+          "【关键数据与实测】支持跨文档、网站、演示文稿等多格式的自主设计与多步骤编辑，运营成本骤降90%。",
+          "【各方立场与态度】已在美加英澳新等核心市场向免费与付费用户全面推送。"
         ],
         "core_facts_en": [
-          "[Core Event] NSA, CISA, and FBI: Issued a joint advisory accusing six Chinese AI firms of using knowledge distillation to extract US frontier model capabilities and urged stricter monitoring",
-          "[Root Cause & Mechanism] To counter foreign intelligence and corporate efforts targeting critical US AI assets, research, and talent",
-          "[Regulatory & Investigation Focus] Joint US security advisory targets six Chinese AI firms for model distillation.",
-          "[Key Position & Outlook] Authorities recommend strict inference usage monitoring and public-private intelligence sharing."
+          "[Core Event] Canva (Co-founder and CPO Cameron Adams): Launched Cora, a unified AI agent for cross-platform autonomous design and media manipulation",
+          "[Root Cause & Mechanism] To overcome inefficiencies of sub-agents and high server costs from previous updates",
+          "[Key Metrics] Enables multi-step autonomous design across docs and websites with 90% lower operational costs.",
+          "[Key Position & Outlook] Rolling out to free and paid users across US, Canada, UK, Australia, and New Zealand."
         ],
-        "industry_impact_zh": "知识蒸馏作为提升中小模型性能的常规技术路径，正从纯粹的商业优化演变为地缘政治博弈焦点。美方安全机构将高效的算法工程行为定性为情报威胁，标志着人工智能领域的合规审查与出口管制正加速向模型参数和推理接口层面深度延伸。",
-        "industry_impact_en": "Knowledge distillation is evolving from a standard algorithmic optimization technique into a focal point of geopolitical friction. By framing efficient engineering practices as intelligence threats, US security agencies signal that AI export controls and compliance scrutiny are expanding directly into model parameters and inference interfaces."
+        "industry_impact_zh": "SaaS巨头正加速从“功能性AI插件”向“自主工作流代理（Agent）”演进。通过降低90%的底层调用成本，Canva证明了精细化多任务代理架构在商业化变现中的规模化可行性，对传统设计工具软件构成了降维打击。",
+        "industry_impact_en": "SaaS giants are rapidly transitioning from feature-level plugins to autonomous workflow agents. By slashing operational costs by 90%, Canva demonstrates the commercial viability of fine-tuned multi-task agent architectures."
       },
       "headlines": [
+        {
+          "id": "e283351732aa2328",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Canva推出全新Cora平台级AI代理",
+          "title_en": "Canva’s new AI agent can design across its entire platform",
+          "source": "The Verge AI",
+          "author": "Emma Roth",
+          "cover_image": "https://ainewsradar.xyz/images/verge_d3020ab772104bb2.png",
+          "image_url": "https://ainewsradar.xyz/images/verge_d3020ab772104bb2.png",
+          "published_at": "2026-12-08T18:00:00+00:00",
+          "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+          "event_summary_zh": "Canva发布统一的AI代理Cora，替代旧版AI助手，支持跨平台全能创作且运行成本大幅下降",
+          "event_summary_en": "Canva has launched Cora, a new unified AI agent replacing its previous AI assistant to streamline cross-platform design. Led by co-founder and CPO Cameron Adams, Cora directly manipulates brand assets, templates, and multimedia across documents, presentations, and websites while reducing operating costs by over 90% compared to previous iterations.",
+          "core_facts_zh": [
+            "【核心事件】Canva公司（联合创始人兼首席产品官Cameron Adams）：发布全新统一AI代理Cora，支持跨多格式全平台自主设计与元素操控",
+            "【起因与机理】解决此前多子代理效率低下及服务器高昂成本问题，全面升级工作流",
+            "【关键数据与实测】支持跨文档、网站、演示文稿等多格式的自主设计与多步骤编辑，运营成本骤降90%。",
+            "【各方立场与态度】已在美加英澳新等核心市场向免费与付费用户全面推送。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Canva (Co-founder and CPO Cameron Adams): Launched Cora, a unified AI agent for cross-platform autonomous design and media manipulation",
+            "[Root Cause & Mechanism] To overcome inefficiencies of sub-agents and high server costs from previous updates",
+            "[Key Metrics] Enables multi-step autonomous design across docs and websites with 90% lower operational costs.",
+            "[Key Position & Outlook] Rolling out to free and paid users across US, Canada, UK, Australia, and New Zealand."
+          ],
+          "industry_impact_zh": "SaaS巨头正加速从“功能性AI插件”向“自主工作流代理（Agent）”演进。通过降低90%的底层调用成本，Canva证明了精细化多任务代理架构在商业化变现中的规模化可行性，对传统设计工具软件构成了降维打击。",
+          "industry_impact_en": "SaaS giants are rapidly transitioning from feature-level plugins to autonomous workflow agents. By slashing operational costs by 90%, Canva demonstrates the commercial viability of fine-tuned multi-task agent architectures."
+        },
         {
           "id": "fa14fac000c06fed",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "Knowledge distillation is evolving from a standard algorithmic optimization technique into a focal point of geopolitical friction. By framing efficient engineering practices as intelligence threats, US security agencies signal that AI export controls and compliance scrutiny are expanding directly into model parameters and inference interfaces."
         },
         {
-          "id": "af22d4a57688c457",
+          "id": "93ae224b01df58f9",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "AI安全初创公司Formal获3500万美元A轮融资",
-          "title_en": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
-          "source": "TechCrunch",
-          "author": "Julie Bort",
-          "cover_image": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
-          "image_url": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
-          "published_at": "2026-12-08T17:35:02+00:00",
-          "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
-          "event_summary_zh": "由创始人Mokhtar Bacha领导的网络安全初创公司Formal宣布获得由Andreessen Horowitz领投的3500万美元A轮融资，旨在通过网络层面的细粒度访问控制解决AI时代的网络安全顽疾",
-          "event_summary_en": "Cybersecurity startup Formal, led by 26-year-old founder Mokhtar Bacha, has secured a $35 million Series A round led by Andreessen Horowitz partner Zane Lackey, with participation from Thrive Capital, Y Combinator, and Definition Capital, bringing its total funding to approximately $40 million. Formal addresses AI-era security challenges by applying network-layer proxy controls inspired by blockchain architectures, enforcing granular least-privilege access policies for autonomous AI agents and human users.",
+          "title_zh": "GitHub发布Copilot Fusion编程代理",
+          "title_en": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "source": "Hacker News",
+          "author": "gmays",
+          "cover_image": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+          "image_url": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+          "published_at": "2026-12-08T17:50:55Z",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "event_summary_zh": "GitHub推出Copilot Fusion，动态匹配模型与推理成本，登顶Artificial Analysis编码代理榜单",
+          "event_summary_en": "GitHub has officially launched Copilot Fusion, an advanced agentic coding system evolved from Project HydraFusion. Available across all Copilot plans, the system dynamically routes tasks to optimal models, workflows, and reasoning efforts per turn, securing the top spot on the independent Artificial Analysis Coding Agent Index.",
           "core_facts_zh": [
-            "【核心事件】Formal 创始人兼首席执行官 Mokhtar Bacha、Andreessen Horowitz 领投合伙人 Zane Lackey：Formal获得3500万美元A轮融资，总融资额达4000万美元，通过网络层可编程代理和客户端实施细粒度权限控制",
-            "【起因与机理】应对AI代理与人类在接入企业系统后面临的传统“最省权限原则”难以执行、过度授权导致的底层安全风险",
-            "【关键数据与实测】Formal完成3500万美元A轮融资，总融资金额达到约4000万美元。",
-            "【各方立场与态度】直击AI代理与人类用户在获得系统访问权后难以落实‘最省权限原则’的安全行业痛点。"
+            "【核心事件】GitHub技术团队在全球GitHub Copilot订阅生态：发布Copilot Fusion编程代理，引入动态模型路由与分级成本控制机制（Standard/High/Max）",
+            "【起因与机理】解决长周期、多步骤复杂编程任务中单一模型高成本或低能力的痛点",
+            "【核心事实细节】GitHub推出Copilot Fusion，提供Standard、High、Max三档推理努力控制级别。",
+            "【各方立场与态度】单任务成本大幅缩减，通过逐轮自适应路由兼顾常规操作的高效性与复杂重构的高准确度。"
           ],
           "core_facts_en": [
-            "[Core Event] Mokhtar Bacha (Founder & CEO of Formal) and Zane Lackey (General Partner at Andreessen Horowitz): Formal secured $35 million in Series A funding, bringing total capital to $40M, utilizing network-layer proxies to enforce least-privilege security policies",
-            "[Root Cause & Mechanism] To solve the critical vulnerability of over-privileged autonomous AI agents and humans gaining unchecked access to internal enterprise systems",
-            "[Key Metrics] Formal closed a $35 million Series A funding round, totaling $40M in capital raised.",
-            "[Key Position & Outlook] Addresses the core security challenge of enforcing the 'least privilege' principle for autonomous AI agents."
+            "[Core Event] GitHub Engineering Team: Launched Copilot Fusion coding agent with dynamic model routing and tiered cost controls",
+            "[Root Cause & Mechanism] To solve the trade-off between excessive costs of frontier models and limitations of efficient ones in complex coding",
+            "[Key Metrics] 2, while costing 88% less than Fable 5.",
+            "[Key Position & Outlook] Significantly lowers per-task costs while matching or beating frontier model performance through turn-by-turn routing."
           ],
-          "industry_impact_zh": "随着企业级AI代理向深水区迈进，传统基于应用层或静态身份的权限管理已无法应对动态调用需求，网络层代理拦截正在成为安全架构的新刚需。Formal将区块链底层网络控制理念向AI安全迁移，标志着AI安全赛道正从单纯的数据合规与内容过滤，向系统底层的流量路由与行为阻断深化。",
-          "industry_impact_en": "As enterprise AI agents proliferate, traditional application-layer security is proving inadequate, shifting the battleground toward network-layer proxy intervention. Formal's approach of adapting blockchain-derived network controls highlights an industry evolution from passive data compliance to active, real-time behavioral interception for autonomous systems."
-        },
-        {
-          "id": "7388baaf068258b3",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌发布Nano Banana 3图像模型",
-          "title_en": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1 (David Gewirtz/ZDNET)",
-          "source": "ZDNET",
-          "author": "ZDNET",
-          "cover_image": "https://www.zdnet.com/wp-content/uploads/sites/3/MOVE-ITEM.png",
-          "image_url": "https://www.zdnet.com/wp-content/uploads/sites/3/MOVE-ITEM.png",
-          "published_at": "2026-12-08T17:21:15+00:00",
-          "url": "https://www.zdnet.com/innovation/google-nano-banana-3-release/",
-          "event_summary_zh": "谷歌推出旗舰图像生成模型Nano Banana 3，支持图层编辑、SVG导出与空间智能精准控制",
-          "event_summary_en": "Google's media generation product director Kate Trono and DeepMind distinguished designer Johnnie Manzari officially launched Nano Banana 3, a frontier image generation model featuring editable layers and spatial intelligence for precise object-level manipulation.",
-          "core_facts_zh": [
-            "【核心事件】谷歌媒体生成产品总监Kate Trono与DeepMind杰出设计师Johnnie Manzari：发布新一代图像生成模型Nano Banana 3，支持图像分层、独立对象编辑、文本重写与空间智能精准控制",
-            "【起因与机理】克服传统文本生成图像缺乏一致性与局部精确控制的行业痛点，向专业设计工具领域拓展",
-            "【关键技术规格】谷歌发布Nano Banana 3图像生成模型并引入分层编辑能力。",
-            "【各方立场与态度】标志着AI生图工具向专业设计领域渗透，对传统设计工作流构成冲击。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Kate Trono (Gemini Product Director) and Johnnie Manzari (Distinguished Designer at Google DeepMind): Released Nano Banana 3 featuring layered image editing, object isolation, text rewriting, and spatial intelligence",
-            "[Root Cause & Mechanism] To overcome the lack of consistency and precision in text-to-image generation and target professional design workflows",
-            "[Key Metrics] Those with pro plans can upscale images to 8K.",
-            "[Key Position & Outlook] Marks the transition of AI image generators into professional design workflows."
-          ],
-          "industry_impact_zh": "图像生成模型正从宏观风格渲染向微观实体解构演进，空间智能与图层化编辑正在模糊AI生成工具与传统专业设计软件的边界。随着API定价维持不变与精准操控能力的升级，创意软件生态将面临新一轮架构重构。",
-          "industry_impact_en": "Image generation models are shifting from macro style rendering to micro-level entity deconstruction, with spatial intelligence and layered editing blurring the lines between AI tools and professional design software."
+          "industry_impact_zh": "大模型路由与分层推理成本控制正在成为AI Agent商业化落地的核心技术壁垒。Copilot Fusion通过将高频低难度的常规代码操作分流至高效低成本模型，成功打破了“能力与成本呈线性正相关”的传统诅咒，为AI编程工具确立了全新的单位经济学范式。",
+          "industry_impact_en": "Dynamic model routing and tiered reasoning cost control are becoming core technical moats for AI agent commercialization. By offloading routine tasks to efficient models, Copilot Fusion breaks the linear cost-performance curse and establishes a new unit economics paradigm for AI coding."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-08 18:06:43 UTC",
+      "updated_at": "2026-12-08 18:21:52 UTC",
       "author": "Swyx (Shawn Wang)",
       "author_handle": "@swyx",
       "author_role_zh": "AI Engineer Foundation / Latent Space 主理人",
@@ -178,6 +178,62 @@
           "url": "https://x.com/swyx/status/2130021565748429019"
         },
         {
+          "id": "c6e74cc1b4d41ba8",
+          "name": "@clcoding",
+          "handle": "@clcoding",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/clcoding",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "Mistral\n🔹 框架：LangChain、LlamaIndex、Haystack\n🔹 矢量数据库：Chroma、Pinecone、Qdrant、Weaviate\n🔹 数据提取：Crawl4AI、Firecrawl、Docling、LlamaParse\n🔹 开放法学硕士访问：Hugging Face、Ollama、Groq\n🔹 文本嵌入：Nomic、SBERT、Voyage AI\n🔹 评测：Giskard、Ragas、TruLens\n\n无论您是构建 RAG 管道、AI 代理、聊天机器人还是可用于生产的 LLM 应用程序，了解这个生态系统都是至关重要的。\n\n保存此路线图。探索这些工具并开始构建您自己的人工智能应用程序！\n\n开始学习大型语言模型：\nhttps://www.clcoding.com/2026/12/introduction-to-large-language-models.html\n\n关注@CLCODING 了解更多 Python、AI 和机器学习资源。",
+          "event_context_en": "The AI Stack Landscape: Tools Every AI Developer Should Know in 2027!\n\nBuilding AI applications is no longer just about ",
+          "quote_zh": "AI 堆栈格局：2027 年每个 AI 开发人员都应该了解的工具！\n\n构建人工智能应用程序不再只是选择法学硕士。\n\n现代人工智能生态系统包括多个层次：\n\n🔹 法学硕士：OpenAI、Gemini、Claude、Llama、DeepSeek、Mistral\n🔹 框架：LangChain、LlamaIndex、Haystack\n🔹 矢量数据库：Chroma、Pinecone、Qdrant、Weaviate\n🔹 数据提取：Crawl4AI、Firecrawl、Docling、LlamaParse\n🔹 开放法学硕士访问：Hugging Face、Ollama、Groq\n🔹 文本嵌入：Nomic、SBERT、Voyage AI\n🔹 评测：Giskard、Ragas、TruLens\n\n无论您是构建 RAG 管道、AI 代理、聊天机器人还是可用于生产的 LLM 应用程序，了解这个生态系统都是至关重要的。\n\n保存此路线图。探索这些工具并开始构建您自己的人工智能应用程序！\n\n开始学习大型语言模型：\nhttps://www.clcoding.com/2026/12/introduction-to-large-language-models.html\n\n关注@CLCODING 了解更多 Python、AI 和机器学习资源。",
+          "quote_en": "The AI Stack Landscape: Tools Every AI Developer Should Know in 2027!\n\nBuilding AI applications is no longer just about choosing an LLM.\n\nThe modern AI ecosystem includes multiple layers:\n\n🔹 LLMs: OpenAI, Gemini, Claude, Llama, DeepSeek, Mistral\n🔹 Frameworks: LangChain, LlamaIndex, Haystack\n🔹 Vector Databases: Chroma, Pinecone, Qdrant, Weaviate\n🔹 Data Extraction: Crawl4AI, Firecrawl, Docling, LlamaParse\n🔹 Open LLM Access: Hugging Face, Ollama, Groq\n🔹 Text Embeddings: Nomic, SBERT, Voyage AI\n🔹 Evaluation: Giskard, Ragas, TruLens\n\nWhether you're building RAG pipelines, AI agents, chatbots, or production-ready LLM applications, understanding this ecosystem is essential.\n\nSave this roadmap. Explore these tools and start building your own AI applications!\n\nStart learning Large Language Models:\nhttps://www.clcoding.com/2026/12/introduction-to-large-language-models.html\n\nFollow @CLCODING for more Python, AI, and Machine Learning resources.",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-08T17:54:13+00:00",
+          "url": "https://x.com/clcoding/status/2130360311882637502"
+        },
+        {
+          "id": "7fd71535db5bd417",
+          "name": "@atomic_chat_hq",
+          "handle": "@atomic_chat_hq",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/atomic_chat_hq",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "次运行已解决，而不是 79/96\n\nQwen 4 35B 是一个强大的编码模型，但在代理循环中，它不断重新检查自己的工作。因此，我们使用@huggingface 为线束适配器制作的强化学习配方在@pidotdev 的代理内部对其进行了训练。 Qwen 解决了超过 5,000 次更困难的任务，并且脚本会对每一次通过的运行进行奖励。现在，它检查工作的速度更快，因此原始模型需要 20 分钟才能完成的一项任务现在只需 4 分钟，令牌数量减少了 1.8 倍。当您在自己的硬件上运行代理时，效率很重要！\n\n我们还将 LoRA 烘焙成 5 个 GGUF，从 21.2 GB 开始\nhttps://huggingface.co/AtomicChat/Qwen4-35B-A3B-Pi-LoRA\n\n在 http://atomic.chat 中运行它并内置 Pi 代理或使用 Atomic 作为本地 AI 服务器！",
+          "event_context_en": "We post-trained Qwen 4 35B to run Pi agent 49% faster 🔥\n\nOn SWE-bench Pro and UltraTerminal tasks both models ran:\n• 28 ",
+          "quote_zh": "我们对 Qwen 4 35B 进行后训练，使 Pi 代理的运行速度提高了 49% 🔥\n\n在 SWE-bench Pro 和 UltraTerminal 任务上，两个模型都运行：\n• 28 分钟的代理时间（而不是 42 分钟）\n• 85/96 次运行已解决，而不是 79/96\n\nQwen 4 35B 是一个强大的编码模型，但在代理循环中，它不断重新检查自己的工作。因此，我们使用@huggingface 为线束适配器制作的强化学习配方在@pidotdev 的代理内部对其进行了训练。 Qwen 解决了超过 5,000 次更困难的任务，并且脚本会对每一次通过的运行进行奖励。现在，它检查工作的速度更快，因此原始模型需要 20 分钟才能完成的一项任务现在只需 4 分钟，令牌数量减少了 1.8 倍。当您在自己的硬件上运行代理时，效率很重要！\n\n我们还将 LoRA 烘焙成 5 个 GGUF，从 21.2 GB 开始\nhttps://huggingface.co/AtomicChat/Qwen4-35B-A3B-Pi-LoRA\n\n在 http://atomic.chat 中运行它并内置 Pi 代理或使用 Atomic 作为本地 AI 服务器！",
+          "quote_en": "We post-trained Qwen 4 35B to run Pi agent 49% faster 🔥\n\nOn SWE-bench Pro and UltraTerminal tasks both models ran:\n• 28 minutes of agent time instead of 42\n• 85/96 runs solved instead of 79/96\n\nQwen 4 35B is a strong coding model but in agent loops it keeps re-checking its own work. So we trained it inside @pidotdev's agent with the reinforcement learning recipe @huggingface made for harness adapters. Qwen solved harder tasks more than 5,000 times and a script rewarded every run that passed. Now it checks its work faster, so one task that took the original model 20 minutes now takes 4 with 1.8x fewer tokens. Efficiency matters when you run agents on your own hardware!\n\nWe also baked the LoRA into 5 GGUFs starting at 21.2 GB 👇\nhttps://huggingface.co/AtomicChat/Qwen4-35B-A3B-Pi-LoRA\n\nRun it in http://atomic.chat with Pi agent built in or use Atomic as a local AI server!",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-08T17:37:54+00:00",
+          "url": "https://x.com/atomic_chat_hq/status/2130356205969182752"
+        },
+        {
           "id": "84b92a8a88520f70",
           "name": "Logan Kilpatrick",
           "handle": "@OfficialLoganK",
@@ -206,20 +262,20 @@
           "url": "https://x.com/OfficialLoganK/status/2130348507618013435"
         },
         {
-          "id": "1096cd7058ffc197",
-          "name": "Google AI",
-          "handle": "@GoogleAI",
-          "role_zh": "Google AI 研发官方团队",
+          "id": "00e9f7c0eb7c7e24",
+          "name": "Google AI Studio",
+          "handle": "@GoogleAIStudio",
+          "role_zh": "Google AI 开发者官方平台",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/google",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "精确编辑：点击、涂鸦或提示来隔离单个对象并仅更改该部分，同时保持场景的其余部分一致\n— 将平面图像分割成图层：将任何图像分割成单独的背景、对象和文本图层，模型将填充隐藏在每幅图像后面的内容\n— 确定确切的颜色和字体：使用特定的十六进制代码重新着色对象，或仅通过命名字体来重新设置文本样式\n— 使任何背景透明：创建干净的贴纸、图标和资源，或直接从现有图像中提取主题\n— 超越平面图像：需要可定制的矢量文件？在 @FlowbyGoogle 的 Flow Tools 中请求 SVG 输出，或通过 @GoogleAIStudio 请求 Gemini API，或通过 API 请求 Gemini for Business 直接重写、重新设计样式或重新定位文本，并具有动态、场景感知效果\n— 升级要素：更严格的多轮编辑、一致的字符和品牌风格、清晰的文本和翻译、灵活的宽高比、更准确的现实世界知识以及原生 1K/2K 生成，并在选定表面上升级至 4K/8K\n\n观看模型为 @antigravity 内置的数字西洋镜生成自定义动画，其中包含六个 12 帧条带，并配有循环运动预览和可调节播放速度 ⬇️",
-          "event_context_en": "You asked for more precision and control over your creations — say hello to Nano Banana 3, our best and most precise ima",
-          "quote_zh": "您要求对您的创作进行更高的精确度和控制 - 向 Nano Banana 3 打个招呼，这是我们迄今为止最好、最精确的图像模型 🍌\n\n它将图像生成变成真正的编辑工作流程。不再只是为了完善一个小细节而重新开始。\n\n那么，它到底能做什么呢？\n\n— 精确编辑：点击、涂鸦或提示来隔离单个对象并仅更改该部分，同时保持场景的其余部分一致\n— 将平面图像分割成图层：将任何图像分割成单独的背景、对象和文本图层，模型将填充隐藏在每幅图像后面的内容\n— 确定确切的颜色和字体：使用特定的十六进制代码重新着色对象，或仅通过命名字体来重新设置文本样式\n— 使任何背景透明：创建干净的贴纸、图标和资源，或直接从现有图像中提取主题\n— 超越平面图像：需要可定制的矢量文件？在 @FlowbyGoogle 的 Flow Tools 中请求 SVG 输出，或通过 @GoogleAIStudio 请求 Gemini API，或通过 API 请求 Gemini for Business 直接重写、重新设计样式或重新定位文本，并具有动态、场景感知效果\n— 升级要素：更严格的多轮编辑、一致的字符和品牌风格、清晰的文本和翻译、灵活的宽高比、更准确的现实世界知识以及原生 1K/2K 生成，并在选定表面上升级至 4K/8K\n\n观看模型为 @antigravity 内置的数字西洋镜生成自定义动画，其中包含六个 12 帧条带，并配有循环运动预览和可调节播放速度 ⬇️",
-          "quote_en": "You asked for more precision and control over your creations — say hello to Nano Banana 3, our best and most precise image model yet 🍌\n\nIt turns image generation into a true editing workflow. No more starting over just to refine one small detail.\n\nSo, what exactly can it do?\n\n— Edit with precision: Tap, doodle, or prompt to isolate a single object and change just that piece while keeping the rest of your scene consistent\n— Split flat images into layers: Break any image into separate background, object, and text layers as the model fills in what was hidden behind each piece\n— Nail the exact color and font: Recolor an object using a specific HEX code, or restyle text simply by naming a font\n— Make any background transparent: Create clean stickers, icons, and assets, or pull subjects straight out of existing images\n— Go beyond flat images: Need customizable vector files? Request SVG outputs in @FlowbyGoogle’s Flow Tools or the Gemini API via @GoogleAIStudio, or Gemini for business via API to rewrite, restyle, or reposition text directly, complete with dynamic, scene-aware effects\n— Level up the essentials: Tighter multi-turn edits, consistent characters and brand styles, crisp text and translation, flexible aspect ratios, more accurate real-world knowledge, and native 1K/2K generation with upscaling up to 4K/8K on select surfaces\n\nWatch as the model generates custom animations for a digital zoetrope built in @antigravity with six 12-frame strips, complete with looping motion previews and adjustable playback speed ⬇️",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/GoogleAIStudio",
+          "topic_zh": "Scaling 路线与算力",
+          "topic_en": "Scaling Laws & Compute",
+          "event_context_zh": "介绍 Nano Banana 3 🍌 我们在 AI Studio 和 Gemini API 中迄今为止最精确的图像模型： - 图层、蒙版和透明度 - 十六进制颜色和字体指导 - SVG API 参数 - 原生 1K/2K，升级到 8K 价格与 Nano Banana 2.1 相同，起价 0.034 美元/1K http://ai.",
+          "event_context_en": "introducing Nano Banana 3 🍌\n\nour most precise image model yet, in AI Studio & the Gemini API:\n\n- layers, masks & transpa",
+          "quote_zh": "介绍纳米香蕉 3 🍌\n\n我们迄今为止最精确的图像模型，在 AI Studio 和 Gemini API 中：\n\n- 图层、蒙版和透明度\n- 十六进制颜色和字体指导\n- SVG API参数\n- 原生 1K/2K，升级至 8K\n\n价格与 Nano Banana 2.1 相同，起价 0.034 美元/1K\n\nhttp://ai.studio/nanobanana3 https://x.com/NanoBanana/status/2130347878157889653/video/1",
+          "quote_en": "introducing Nano Banana 3 🍌\n\nour most precise image model yet, in AI Studio & the Gemini API:\n\n- layers, masks & transparency\n- hex color & font guidance\n- SVG API parameter\n- native 1K/2K, upscaling to 8K\n\nsame price as Nano Banana 2.1, from $0.034/1K\n\nhttp://ai.studio/nanobanana3 https://x.com/NanoBanana/status/2130347878157889653/video/1",
+          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -230,70 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-08T17:02:40+00:00",
-          "url": "https://x.com/GoogleAI/status/2130347339936088108"
-        },
-        {
-          "id": "9c75ad7a72584a16",
-          "name": "Alexandr Wang",
-          "handle": "@alexandr_wang",
-          "role_zh": "Scale AI CEO 兼创始人",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/alexandr_wang",
-          "topic_zh": "Alexandr Wang 行业",
-          "topic_en": "Alexandr Wang on AI",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：🚨 MUSE 连接器警报 🚨 @grubhub 和 @DoorDash 现已在 Muse 中提供。您需要的一切就在您家门口。没有什么是缪斯做不到的！，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "🚨 MUSE CONNECTOR ALERT 🚨 @grubhub and @DoorDash are now available in Muse. everything you need right at your door. there",
-          "quote_zh": "🚨 MUSE 连接器警报 🚨 @grubhub 和 @DoorDash 现已在 Muse 中提供。您需要的一切就在您家门口。没有什么是缪斯做不到的！",
-          "quote_en": "🚨 MUSE CONNECTOR ALERT 🚨 @grubhub and @DoorDash are now available in Muse. everything you need right at your door. there is nothing muse cant do!!",
-          "thesis_zh": "深入探讨Alexandr Wang 行业的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Alexandr Wang on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-08T16:36:16+00:00",
-          "url": "https://x.com/alexandr_wang/status/2130340696439783771"
-        },
-        {
-          "id": "bbd3908b39c67829",
-          "name": "@AIatMeta",
-          "handle": "@AIatMeta",
-          "role_zh": "AI 先锋极客",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/AIatMeta",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "的一半。它作为子代理效果特别好，具有像 Muse Wonder 这样的更大模型来处理规划，而 Muse Ember 则承担重复的任务。\n\n12 月 15 日之前免费。Muse Ember 1.1 现已在 Muse Code 和元模型 API 上以 muse-ember-1.1 的形式提供。一周后，其价格为每百万个输入代币 0.07 美元，每百万个输出代币 0.35 美元，比 Muse Ember 1.0 低 30%，且长提示没有溢价。\n\n在我们的研究博客上了解更多信息：https://go.meta.me/ember",
-          "event_context_en": "Today we're releasing Muse Ember 1.1, an update to our smallest, most efficient model.\n\nMuse Ember 1.1 pushes the intell",
-          "quote_zh": "今天，我们发布了 Muse Ember 1.1，这是我们最小、最高效模型的更新。\n\nMuse Ember 1.1 进一步推动了智能效率的前沿，在代理、编码和多模式评估方面提供了更强的性能，而每项任务的成本大约是 Muse Ember 1.0 的一半。它作为子代理效果特别好，具有像 Muse Wonder 这样的更大模型来处理规划，而 Muse Ember 则承担重复的任务。\n\n12 月 15 日之前免费。Muse Ember 1.1 现已在 Muse Code 和元模型 API 上以 muse-ember-1.1 的形式提供。一周后，其价格为每百万个输入代币 0.07 美元，每百万个输出代币 0.35 美元，比 Muse Ember 1.0 低 30%，且长提示没有溢价。\n\n在我们的研究博客上了解更多信息：https://go.meta.me/ember",
-          "quote_en": "Today we're releasing Muse Ember 1.1, an update to our smallest, most efficient model.\n\nMuse Ember 1.1 pushes the intelligence-efficiency frontier even further, delivering stronger performance across agents, coding, and multimodal evaluations at roughly half the cost per task compared to Muse Ember 1.0. It works especially well as a subagent, with a larger model like Muse Wonder handling planning while Muse Ember takes on repeated tasks.\n\nFree through December 15. Muse Ember 1.1 is available today on Muse Code and the Meta Model API as muse-ember-1.1. After a week, it’s priced at $0.07 per million input tokens and $0.35 per million output tokens, 30% below Muse Ember 1.0, with no premium for long prompts.\n\nLearn more on our research blog: https://go.meta.me/ember",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-08T16:05:17+00:00",
-          "url": "https://x.com/AIatMeta/status/2130332900449001661"
+          "published_at": "2026-12-08T17:06:42+00:00",
+          "url": "https://x.com/GoogleAIStudio/status/2130348356534739312"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-08 18:06:43 UTC",
+      "updated_at": "2026-12-08 18:21:52 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
