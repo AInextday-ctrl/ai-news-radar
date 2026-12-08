@@ -1,12 +1,22 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-08 17:53:09Z
+生成时间: 2026-12-08 18:09:02Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### 美国国家安全局警示中国AI企业蒸馏美方模型
+- 落地页链接: https://ainewsradar.xyz/zh/news/fa14fac000c06fed
+- 原始信源: Financial Times (https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df)
+- 核心摘要: 美国国家安全局联合多部门发文指责中国AI企业通过知识蒸馏技术批量提取美方模型能力
+- 核验事实清单:
+  * 【核心事件】美国国家安全局（NSA）、网络安全和基础设施安全局（CISA）、联邦调查局（FBI）：联合发布安全公告指控六家中国AI企业利用知识蒸馏技术提取美方前沿大模型能力，并呼吁加强监控
+  * 【起因与机理】防范境外情报机构与企业对美国本土关键AI资产、研究成果及核心人才的技术窃取与能力复刻
+  * 【关键技术规格】美情报与安全机构联合指控六家中国AI企业涉嫌知识蒸馏提取美模型。
+  * 【各方立场与态度】美方建议强化推理调用监控并推动政企情报共享以应对所谓供应链威胁。
 
 ### AI安全初创公司Formal获3500万美元A轮融资
 - 落地页链接: https://ainewsradar.xyz/zh/news/af22d4a57688c457
@@ -164,6 +174,16 @@
 资料来源：Blackstone 和 Coatue 放弃了对 Lambda IPO 前轮的投资，《华尔街日报》在 10 月份报道称，他们将以 14.5B 美元的投前估值领投 — 对于为大型 AI 公司提供计算能力的 Neoclouds。
   * 【各方立场与态度】资料来源在全球产业与技术前沿一线。
 
+### vLLM休眠优化实现GPU显存释放极限
+- 落地页链接: https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7
+- 原始信源: Hacker News (https://vllm.ai/blog/2026-12-07-sleep-whole-gpu)
+- 核心摘要: vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB
+- 核验事实清单:
+  * 【核心事件】vLLM开发团队、英伟达（NVIDIA）、阿里云：通过消除API服务器CUDA上下文与优化主机权重分配，将休眠期GPU显存占用压降至3 MiB并实现秒级唤醒
+  * 【起因与机理】解决同地强化学习中推理引擎占用宝贵GPU显存导致训练器无法全额利用硬件资源的技术痛点
+  * 【关键数据与实测】Micro-batch 2 fits once vLLM keeps 12.6 GiB or less, which is worth 6–7%. Freeing more adds under 1%.。
+  * 【各方立场与态度】实现2至7秒的秒级唤醒且零精度损失，大幅提升同地强化学习算力利用率。
+
 ### Show HN: Let Codex or Claude Code help protect your Mac
 - 落地页链接: https://ainewsradar.xyz/zh/news/adbebbe07dd2e3f9
 - 原始信源: Hacker News (https://github.com/jin-su-choi/activity-observer)
@@ -182,15 +202,15 @@
   * 【核心事实细节】Nvidia 客户的高管与中国间谍机构保持联系。
   * 【行业研判】情报表明 Megaspeed 与中国国家安全部之间存在更广泛的接触。
 
-### 报告指AI安全评分难预判其合规性
+### 企业AI安全合规重心正向应用端转移
 - 落地页链接: https://ainewsradar.xyz/zh/news/6837d7696e487d5b
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMitgFBVV95cUxOTElZSGEyR0V4ZlhlbHlyMHQzVjg2SGNaRFZ6MXNwOTJCTU1rTEszZ0hrNHpCVDdySHBYWURyMkRQZXQtRFI4UWFxczU3SllSWDViVUZuMEZGZ0RFRW5HbjU3MVg1VlNTVHcyRVBXOTZKOUhkRi1aM2tFNlFLUGhyNEdVS0s3VGxqR0ZkYzViV19pdFVxQVZUeEN2RmRzY0pTTTlNenVlZzJGNWx0UlFoSGhPWEtCUQ?oc=5)
-- 核心摘要: Anaconda发布的最新研究报告表明，金融服务领域的AI代理在复杂决策中极易偏离公司既定政策，凸显下游企业对AI运行时安全监管的迫切需求
+- 核心摘要: Anaconda研究报告指出，AI安全责任正从模型实验室转向落地部署的企业。形势转向
 - 核验事实清单:
-  * 【核心事件】Anaconda 研究团队、IDC 市场研究机构：发布AI安全风险报告，指出24款大模型在无明确指令时91%会自主替客户做决策，呼吁企业加强运行时合规验证
-  * 【起因与机理】随着企业AI代理规模爆发式增长，基础实验室的安全保证无法转化为下游落地时的业务策略遵循
-  * 【关键数据与实测】Anaconda测试显示24款模型在金融客服场景中91%会自主替客户做决策。
-  * 【行业影响与走向】AI安全责任正从上游模型开发实验室加速向负责具体部署的下游企业转移。
+  * 【核心事件】Anaconda研究团队、IDC：发布安全报告揭示无指令AI模型盲目代理决策的高风险，指出安全责任正向部署企业转移
+  * 【起因与机理】随着AI智能体从实验室走向大规模商业落地，模型自主决策带来的合规与安全隐患急剧放大
+  * 【关键数据与实测】IDC预计企业AI智能体规模到2029年将激增至10亿个。
+  * 【各方立场与态度】AI安全合规责任正从上游模型开发者全面转向下游部署企业。
 
 ### Inco AI 希望使用人工智能代理来加速人工智能推理
 - 落地页链接: https://ainewsradar.xyz/zh/news/c2cff9cc3a6b9e6c
@@ -284,27 +304,6 @@
   * 【关键技术规格】开发者推出基于Rust与llama.cpp的端侧语法检查应用Relecture。
   * 【各方立场与态度】采用GNU AGPLv3开源协议，旨在解决云端校对工具的隐私侵犯与费用上涨痛点。
 
-### 人工智能正在将抗衰老药物的寻找变成一场更快、更便宜的竞赛，尽管证据仍然难以捉摸
-- 落地页链接: https://ainewsradar.xyz/zh/news/a4496ead3f9404d5
-- 原始信源: THE DECODER (https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/)
-- 核心摘要: 遗传学家 David Sinclair 预计长寿研究将迎来“ChatGPT 时刻”。他认为人工智能可以大大缩短寻找使细胞恢复活力的化合物所需的时间，但辛克莱在同行中仍然存在争议。长寿研究正在成为一个产业，尽管它能带来什么仍然是一个悬而未决的问题
-- 核验事实清单:
-  * 【核心事件】马克西米利安·施赖纳：人工智能正在将抗衰老药物的寻找变成一场更快、更便宜的竞赛，尽管证据仍然难以捉摸
-  * 【起因与机理】端到端低延迟全双工语音架构打破传统级联瓶颈，以极低边际成本加速多模态实时交互在各端侧应用场景的规模化普及。
-  * 【核心事实细节】Maximilian Schreiner在全球产业与技术前沿一线。
-  * 【行业研判】长寿研究正在成为一个产业，尽管它能带来什么仍然是一个悬而未决的问题。
-
-### Atom Computing完成3.55亿美元融资
-- 落地页链接: https://ainewsradar.xyz/zh/news/4841f917d7ef22fe
-- 原始信源: Reuters (https://www.reuters.com/technology/quantum-computing-firm-atom-valued-6-billion-latest-funding-round-2026-12-08/)
-- 核心摘要: Harshita Mary Varghese / Reuters:
-AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成 1 亿美元的 C 轮融资后，该公司以 5.9B 美元的投后估值筹集了 3.55 亿美元——AtomComputing 周二表示，它已在一只基金中筹集了 3.55 亿美元
-- 核验事实清单:
-  * 【核心事件】Atom Computing（量子计算研发企业）在全球科技风险投资市场：以59亿美元后估值完成3.55亿美元新一轮融资
-  * 【起因与机理】加速容错中性原子量子系统的商业化研发与技术突破
-  * 【关键数据与实测】Atom Computing获得3.55亿美元新一轮融资，公司后钱估值攀升至59亿美元。
-  * 【各方立场与态度】资本持续向硬件基础设施倾斜，推动量子纠错与商业化落地进程。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -313,8 +312,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/1c5edee7c934959a
 - 官方/开源地址: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
 - 一句话亮点: 用于编码代理的 Chrome DevTools
-- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,989 Stars，总计 62,129 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,989 Stars (总星标 62,129)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,989 Stars，总计 62,133 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,989 Stars (总星标 62,133)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
@@ -322,26 +321,17 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/25e7ca57721c3b5d
 - 官方/开源地址: https://github.com/WhiteTowerAI/ohmygame?ref=ainewsradar
 - 一句话亮点: 使用人工智能制作游戏的开源工作室。您自己的单人游戏工作室。使用 AI 制作游戏所需的一切尽在一个应用程序中。游戏画布。带上你的
-- 核心概览: ohmygame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,790 Stars，总计 5,883 Stars）。使用人工智能制作游戏的开源工作室。您自己的单人游戏工作室。使用 AI 制作游戏所需的一切尽在一个应用程序中。游戏画布。带上你的，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,790 Stars (总星标 5,883)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: ohmygame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,790 Stars，总计 5,884 Stars）。使用人工智能制作游戏的开源工作室。您自己的单人游戏工作室。使用 AI 制作游戏所需的一切尽在一个应用程序中。游戏画布。带上你的，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,790 Stars (总星标 5,884)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/WhiteTowerAI/ohmygame.git`
-
-### hermes-agent
-- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
-- 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
-- 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,280 Stars，总计 269,247 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,280 Stars (总星标 269,247)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/hermes-agent.git`
 
 ### Decepticon
 - 落地页链接: https://ainewsradar.xyz/zh/tools/512e025f705d6a7c
 - 官方/开源地址: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - 一句话亮点: 红队自主黑客代理
-- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,309 Stars，总计 9,065 Stars）。红队自主黑客代理，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,309 Stars (总星标 9,065)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,309 Stars，总计 9,069 Stars）。红队自主黑客代理，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,309 Stars (总星标 9,069)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -349,8 +339,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/e7d9a48b7933dce7
 - 官方/开源地址: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - 一句话亮点: 代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个
-- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,720 Stars，总计 9,835 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,720 Stars (总星标 9,835)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,720 Stars，总计 9,844 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,720 Stars (总星标 9,844)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -358,8 +348,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
 - 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +6,959 Stars，总计 36,657 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,959 Stars (总星标 36,657)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +6,959 Stars，总计 36,661 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,959 Stars (总星标 36,661)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -367,17 +357,17 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/d38b826ea5ce4d81
 - 官方/开源地址: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - 一句话亮点: 阻止编码代理隐藏答案的技能。多动症友好的输出。
-- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,113 Stars，总计 65,491 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,113 Stars (总星标 65,491)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,113 Stars，总计 65,492 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,113 Stars (总星标 65,492)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ayghri/i-have-adhd.git`
 
 ### infisical
 - 落地页链接: https://ainewsradar.xyz/zh/tools/948a2caf4d75b6b9
 - 官方/开源地址: https://github.com/Infisical/infisical?ref=ainewsradar
-- 一句话亮点: Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。
-- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,977 Stars，总计 33,331 Stars）。Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,977 Stars (总星标 33,331)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 一句话亮点: Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。
+- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,977 Stars，总计 33,333 Stars）。Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,977 Stars (总星标 33,333)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Infisical/infisical.git`
 
@@ -385,8 +375,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
 - 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - 一句话亮点: 排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,959 Stars，总计 82,296 Stars）。排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,959 Stars (总星标 82,296)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,959 Stars，总计 82,298 Stars）。排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,959 Stars (总星标 82,298)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -394,8 +384,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dfc8bd812481c2fd
 - 官方/开源地址: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - 一句话亮点: 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、A
-- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,079 Stars，总计 12,810 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,079 Stars (总星标 12,810)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,079 Stars，总计 12,819 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,079 Stars (总星标 12,819)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -403,8 +393,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6c89713cdc5e36bb
 - 官方/开源地址: https://github.com/stablyai/orca?ref=ainewsradar
 - 一句话亮点: Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。
-- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +15,894 Stars，总计 166,054 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +15,894 Stars (总星标 166,054)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +15,894 Stars，总计 166,070 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +15,894 Stars (总星标 166,070)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/stablyai/orca.git`
 
@@ -412,10 +402,19 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
 - 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
 - 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
-- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,642 Stars，总计 6,236 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,642 Stars (总星标 6,236)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,636 Stars，总计 6,237 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,636 Stars (总星标 6,237)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
+
+### hermes-agent
+- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
+- 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
+- 一句话亮点: 与您共同成长的代理商
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,284 Stars，总计 269,255 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,284 Stars (总星标 269,255)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/hermes-agent.git`
 
 ### oh-my-pi
 - 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
@@ -430,8 +429,8 @@ AtomComputing 正在开发容错、中性原子量子系统，继 6 月份完成
 - 落地页链接: https://ainewsradar.xyz/zh/tools/2fdff8805d90c55d
 - 官方/开源地址: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - 一句话亮点: 用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器
-- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +12,560 Stars，总计 13,652 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +12,560 Stars (总星标 13,652)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +12,586 Stars，总计 13,680 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +12,586 Stars (总星标 13,680)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/wrong-nebula/sculta.git`
 

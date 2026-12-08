@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-08 17:50:52 UTC",
+  "generated_at": "2026-12-08 18:06:43 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-08 17:50:53 UTC",
+      "updated_at": "2026-12-08 18:06:43 UTC",
       "headline_item": {
-        "id": "af22d4a57688c457",
+        "id": "fa14fac000c06fed",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI安全初创公司Formal获3500万美元A轮融资",
-        "title_en": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
-        "source": "TechCrunch",
-        "author": "Julie Bort",
-        "cover_image": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
-        "image_url": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
-        "published_at": "2026-12-08T17:35:02+00:00",
-        "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
-        "event_summary_zh": "由创始人Mokhtar Bacha领导的网络安全初创公司Formal宣布获得由Andreessen Horowitz领投的3500万美元A轮融资，旨在通过网络层面的细粒度访问控制解决AI时代的网络安全顽疾",
-        "event_summary_en": "Cybersecurity startup Formal, led by 26-year-old founder Mokhtar Bacha, has secured a $35 million Series A round led by Andreessen Horowitz partner Zane Lackey, with participation from Thrive Capital, Y Combinator, and Definition Capital, bringing its total funding to approximately $40 million. Formal addresses AI-era security challenges by applying network-layer proxy controls inspired by blockchain architectures, enforcing granular least-privilege access policies for autonomous AI agents and human users.",
+        "title_zh": "美国国家安全局警示中国AI企业蒸馏美方模型",
+        "title_en": "NSA says foreign actors are ‘actively targeting’ leading US AI companies",
+        "source": "Financial Times",
+        "author": "Financial Times",
+        "cover_image": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
+        "image_url": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
+        "published_at": "2026-12-08T17:55:04+00:00",
+        "url": "https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df",
+        "event_summary_zh": "美国国家安全局联合多部门发文指责中国AI企业通过知识蒸馏技术批量提取美方模型能力",
+        "event_summary_en": "The US NSA, CISA, and FBI issued a joint advisory accusing six Chinese AI firms—including DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI—of extracting billions of tokens from leading US models like Claude, GPT, Gemini, and Grok via knowledge distillation starting in late 2024. US intelligence warned that foreign actors are actively targeting US AI models, research, and personnel, urging enhanced usage pattern monitoring and public-private intelligence sharing.",
         "core_facts_zh": [
-          "【核心事件】Formal 创始人兼首席执行官 Mokhtar Bacha、Andreessen Horowitz 领投合伙人 Zane Lackey：Formal获得3500万美元A轮融资，总融资额达4000万美元，通过网络层可编程代理和客户端实施细粒度权限控制",
-          "【起因与机理】应对AI代理与人类在接入企业系统后面临的传统“最省权限原则”难以执行、过度授权导致的底层安全风险",
-          "【关键数据与实测】Formal完成3500万美元A轮融资，总融资金额达到约4000万美元。",
-          "【各方立场与态度】直击AI代理与人类用户在获得系统访问权后难以落实‘最省权限原则’的安全行业痛点。"
+          "【核心事件】美国国家安全局（NSA）、网络安全和基础设施安全局（CISA）、联邦调查局（FBI）：联合发布安全公告指控六家中国AI企业利用知识蒸馏技术提取美方前沿大模型能力，并呼吁加强监控",
+          "【起因与机理】防范境外情报机构与企业对美国本土关键AI资产、研究成果及核心人才的技术窃取与能力复刻",
+          "【关键技术规格】美情报与安全机构联合指控六家中国AI企业涉嫌知识蒸馏提取美模型。",
+          "【各方立场与态度】美方建议强化推理调用监控并推动政企情报共享以应对所谓供应链威胁。"
         ],
         "core_facts_en": [
-          "[Core Event] Mokhtar Bacha (Founder & CEO of Formal) and Zane Lackey (General Partner at Andreessen Horowitz): Formal secured $35 million in Series A funding, bringing total capital to $40M, utilizing network-layer proxies to enforce least-privilege security policies",
-          "[Root Cause & Mechanism] To solve the critical vulnerability of over-privileged autonomous AI agents and humans gaining unchecked access to internal enterprise systems",
-          "[Key Metrics] Formal closed a $35 million Series A funding round, totaling $40M in capital raised.",
-          "[Key Position & Outlook] Addresses the core security challenge of enforcing the 'least privilege' principle for autonomous AI agents."
+          "[Core Event] NSA, CISA, and FBI: Issued a joint advisory accusing six Chinese AI firms of using knowledge distillation to extract US frontier model capabilities and urged stricter monitoring",
+          "[Root Cause & Mechanism] To counter foreign intelligence and corporate efforts targeting critical US AI assets, research, and talent",
+          "[Regulatory & Investigation Focus] Joint US security advisory targets six Chinese AI firms for model distillation.",
+          "[Key Position & Outlook] Authorities recommend strict inference usage monitoring and public-private intelligence sharing."
         ],
-        "industry_impact_zh": "随着企业级AI代理向深水区迈进，传统基于应用层或静态身份的权限管理已无法应对动态调用需求，网络层代理拦截正在成为安全架构的新刚需。Formal将区块链底层网络控制理念向AI安全迁移，标志着AI安全赛道正从单纯的数据合规与内容过滤，向系统底层的流量路由与行为阻断深化。",
-        "industry_impact_en": "As enterprise AI agents proliferate, traditional application-layer security is proving inadequate, shifting the battleground toward network-layer proxy intervention. Formal's approach of adapting blockchain-derived network controls highlights an industry evolution from passive data compliance to active, real-time behavioral interception for autonomous systems."
+        "industry_impact_zh": "知识蒸馏作为提升中小模型性能的常规技术路径，正从纯粹的商业优化演变为地缘政治博弈焦点。美方安全机构将高效的算法工程行为定性为情报威胁，标志着人工智能领域的合规审查与出口管制正加速向模型参数和推理接口层面深度延伸。",
+        "industry_impact_en": "Knowledge distillation is evolving from a standard algorithmic optimization technique into a focal point of geopolitical friction. By framing efficient engineering practices as intelligence threats, US security agencies signal that AI export controls and compliance scrutiny are expanding directly into model parameters and inference interfaces."
       },
       "headlines": [
+        {
+          "id": "fa14fac000c06fed",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国国家安全局警示中国AI企业蒸馏美方模型",
+          "title_en": "NSA says foreign actors are ‘actively targeting’ leading US AI companies",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg",
+          "published_at": "2026-12-08T17:55:04+00:00",
+          "url": "https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df",
+          "event_summary_zh": "美国国家安全局联合多部门发文指责中国AI企业通过知识蒸馏技术批量提取美方模型能力",
+          "event_summary_en": "The US NSA, CISA, and FBI issued a joint advisory accusing six Chinese AI firms—including DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI—of extracting billions of tokens from leading US models like Claude, GPT, Gemini, and Grok via knowledge distillation starting in late 2024. US intelligence warned that foreign actors are actively targeting US AI models, research, and personnel, urging enhanced usage pattern monitoring and public-private intelligence sharing.",
+          "core_facts_zh": [
+            "【核心事件】美国国家安全局（NSA）、网络安全和基础设施安全局（CISA）、联邦调查局（FBI）：联合发布安全公告指控六家中国AI企业利用知识蒸馏技术提取美方前沿大模型能力，并呼吁加强监控",
+            "【起因与机理】防范境外情报机构与企业对美国本土关键AI资产、研究成果及核心人才的技术窃取与能力复刻",
+            "【关键技术规格】美情报与安全机构联合指控六家中国AI企业涉嫌知识蒸馏提取美模型。",
+            "【各方立场与态度】美方建议强化推理调用监控并推动政企情报共享以应对所谓供应链威胁。"
+          ],
+          "core_facts_en": [
+            "[Core Event] NSA, CISA, and FBI: Issued a joint advisory accusing six Chinese AI firms of using knowledge distillation to extract US frontier model capabilities and urged stricter monitoring",
+            "[Root Cause & Mechanism] To counter foreign intelligence and corporate efforts targeting critical US AI assets, research, and talent",
+            "[Regulatory & Investigation Focus] Joint US security advisory targets six Chinese AI firms for model distillation.",
+            "[Key Position & Outlook] Authorities recommend strict inference usage monitoring and public-private intelligence sharing."
+          ],
+          "industry_impact_zh": "知识蒸馏作为提升中小模型性能的常规技术路径，正从纯粹的商业优化演变为地缘政治博弈焦点。美方安全机构将高效的算法工程行为定性为情报威胁，标志着人工智能领域的合规审查与出口管制正加速向模型参数和推理接口层面深度延伸。",
+          "industry_impact_en": "Knowledge distillation is evolving from a standard algorithmic optimization technique into a focal point of geopolitical friction. By framing efficient engineering practices as intelligence threats, US security agencies signal that AI export controls and compliance scrutiny are expanding directly into model parameters and inference interfaces."
+        },
         {
           "id": "af22d4a57688c457",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "图像生成模型正从宏观风格渲染向微观实体解构演进，空间智能与图层化编辑正在模糊AI生成工具与传统专业设计软件的边界。随着API定价维持不变与精准操控能力的升级，创意软件生态将面临新一轮架构重构。",
           "industry_impact_en": "Image generation models are shifting from macro style rendering to micro-level entity deconstruction, with spatial intelligence and layered editing blurring the lines between AI tools and professional design software."
-        },
-        {
-          "id": "7198d33d1bd499bc",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英国 AISI 表示 Kimi K3.1 Pro 在三个新的网络靶场上可与 Claude Mythos 5 相媲美，这是开放重量模型首次达到这种攻击能力水平（AI 安全研究所）",
-          "title_en": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)",
-          "source": "AI Security Institute",
-          "author": "AI Security Institute",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-08T17:15:02+00:00",
-          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-          "event_summary_zh": "AISI 跟踪最有能力的开放权重模型（发布权重的模型，以便任何人都可以下载、运行和修改它们）在进攻性网络任务中落后于封闭权重边界的程度。 7 月份，我们估计这一差距为 4-7 个月，从 2025 年大部分时间的 6-10 个月下降。开放权重模型带来了",
-          "event_summary_en": "AISI tracks how far the most capable open weight models (models whose weights are published so anyone can download, run and modify them) trail the closed weight frontier on offensive cyber tasks. In July, we estimated that this gap was 4–7 months, down from 6–10 months through most of 2025.\n\nOpen weight models bring real benefits, including private hosting, tailoring to specific tasks, open collaboration and various kinds of AI safety research1. But once a model is released, its safeguards can b",
-          "core_facts_zh": [
-            "【核心事件】英国 AISI 表示 Kimi K3.1 Pro 在三个新的网络靶场上可与 Claude Mythos 5 相媲美，这是开放重量模型首次达到这种攻击能力水平（AI 安全研究所）",
-            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
-            "【关键数据与实测】7 月份，我们估计这一差距为 4-7 个月，低于 2025 年大部分时间的 6-10 个月。",
-            "【各方立场与态度】英国在全球大模型开源社区与技术研发一线。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)",
-            "[Root Cause & Mechanism] In July, we estimated that this gap was 4–7 months, down from 6–10 months through most of 2025.",
-            "[Key Metrics] 1 Pro completed Doing Life end-to-end in 3/10 attempts, and Claude Mythos 5 in 2/10 attempts.",
-            "[Industry Analysis] But once a model is released, its safeguards can b."
-          ],
-          "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-08 17:50:53 UTC",
+      "updated_at": "2026-12-08 18:06:43 UTC",
       "author": "Swyx (Shawn Wang)",
       "author_handle": "@swyx",
       "author_role_zh": "AI Engineer Foundation / Latent Space 主理人",
@@ -206,6 +206,34 @@
           "url": "https://x.com/OfficialLoganK/status/2130348507618013435"
         },
         {
+          "id": "1096cd7058ffc197",
+          "name": "Google AI",
+          "handle": "@GoogleAI",
+          "role_zh": "Google AI 研发官方团队",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/google",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "精确编辑：点击、涂鸦或提示来隔离单个对象并仅更改该部分，同时保持场景的其余部分一致\n— 将平面图像分割成图层：将任何图像分割成单独的背景、对象和文本图层，模型将填充隐藏在每幅图像后面的内容\n— 确定确切的颜色和字体：使用特定的十六进制代码重新着色对象，或仅通过命名字体来重新设置文本样式\n— 使任何背景透明：创建干净的贴纸、图标和资源，或直接从现有图像中提取主题\n— 超越平面图像：需要可定制的矢量文件？在 @FlowbyGoogle 的 Flow Tools 中请求 SVG 输出，或通过 @GoogleAIStudio 请求 Gemini API，或通过 API 请求 Gemini for Business 直接重写、重新设计样式或重新定位文本，并具有动态、场景感知效果\n— 升级要素：更严格的多轮编辑、一致的字符和品牌风格、清晰的文本和翻译、灵活的宽高比、更准确的现实世界知识以及原生 1K/2K 生成，并在选定表面上升级至 4K/8K\n\n观看模型为 @antigravity 内置的数字西洋镜生成自定义动画，其中包含六个 12 帧条带，并配有循环运动预览和可调节播放速度 ⬇️",
+          "event_context_en": "You asked for more precision and control over your creations — say hello to Nano Banana 3, our best and most precise ima",
+          "quote_zh": "您要求对您的创作进行更高的精确度和控制 - 向 Nano Banana 3 打个招呼，这是我们迄今为止最好、最精确的图像模型 🍌\n\n它将图像生成变成真正的编辑工作流程。不再只是为了完善一个小细节而重新开始。\n\n那么，它到底能做什么呢？\n\n— 精确编辑：点击、涂鸦或提示来隔离单个对象并仅更改该部分，同时保持场景的其余部分一致\n— 将平面图像分割成图层：将任何图像分割成单独的背景、对象和文本图层，模型将填充隐藏在每幅图像后面的内容\n— 确定确切的颜色和字体：使用特定的十六进制代码重新着色对象，或仅通过命名字体来重新设置文本样式\n— 使任何背景透明：创建干净的贴纸、图标和资源，或直接从现有图像中提取主题\n— 超越平面图像：需要可定制的矢量文件？在 @FlowbyGoogle 的 Flow Tools 中请求 SVG 输出，或通过 @GoogleAIStudio 请求 Gemini API，或通过 API 请求 Gemini for Business 直接重写、重新设计样式或重新定位文本，并具有动态、场景感知效果\n— 升级要素：更严格的多轮编辑、一致的字符和品牌风格、清晰的文本和翻译、灵活的宽高比、更准确的现实世界知识以及原生 1K/2K 生成，并在选定表面上升级至 4K/8K\n\n观看模型为 @antigravity 内置的数字西洋镜生成自定义动画，其中包含六个 12 帧条带，并配有循环运动预览和可调节播放速度 ⬇️",
+          "quote_en": "You asked for more precision and control over your creations — say hello to Nano Banana 3, our best and most precise image model yet 🍌\n\nIt turns image generation into a true editing workflow. No more starting over just to refine one small detail.\n\nSo, what exactly can it do?\n\n— Edit with precision: Tap, doodle, or prompt to isolate a single object and change just that piece while keeping the rest of your scene consistent\n— Split flat images into layers: Break any image into separate background, object, and text layers as the model fills in what was hidden behind each piece\n— Nail the exact color and font: Recolor an object using a specific HEX code, or restyle text simply by naming a font\n— Make any background transparent: Create clean stickers, icons, and assets, or pull subjects straight out of existing images\n— Go beyond flat images: Need customizable vector files? Request SVG outputs in @FlowbyGoogle’s Flow Tools or the Gemini API via @GoogleAIStudio, or Gemini for business via API to rewrite, restyle, or reposition text directly, complete with dynamic, scene-aware effects\n— Level up the essentials: Tighter multi-turn edits, consistent characters and brand styles, crisp text and translation, flexible aspect ratios, more accurate real-world knowledge, and native 1K/2K generation with upscaling up to 4K/8K on select surfaces\n\nWatch as the model generates custom animations for a digital zoetrope built in @antigravity with six 12-frame strips, complete with looping motion previews and adjustable playback speed ⬇️",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-08T17:02:40+00:00",
+          "url": "https://x.com/GoogleAI/status/2130347339936088108"
+        },
+        {
           "id": "9c75ad7a72584a16",
           "name": "Alexandr Wang",
           "handle": "@alexandr_wang",
@@ -260,40 +288,12 @@
           },
           "published_at": "2026-12-08T16:05:17+00:00",
           "url": "https://x.com/AIatMeta/status/2130332900449001661"
-        },
-        {
-          "id": "67dcccdde94b7b12",
-          "name": "@testingcatalog",
-          "handle": "@testingcatalog",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/testingcatalog",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "META 🔥：Muse Ember 1.1 正在 Meta API 平台上推出！ > “Muse Ember 是 Meta 的小型、注重效率的多模态推理模型，旨在执行 AI 代理工作流程中的重复任务。”相比之下，其AA智力指数得分为41",
-          "event_context_en": "META 🔥: Muse Ember 1.1 is rolling out on Meta API Platform! \n\n> “Muse Ember is Meta’s small, efficiency-focused multimod",
-          "quote_zh": "META 🔥：Muse Ember 1.1 正在 Meta API 平台上推出！\n\n> “Muse Ember 是 Meta 的小型、注重效率的多模态推理模型，旨在执行 AI 代理工作流程中的重复任务。”\n\n它的 AA 智力指数得分为 41，而 Muse Ember 1.0 的得分为 36。",
-          "quote_en": "META 🔥: Muse Ember 1.1 is rolling out on Meta API Platform! \n\n> “Muse Ember is Meta’s small, efficiency-focused multimodal reasoning model, designed to perform the repetitive tasks inside AI-agent workflows.”\n\nIt scores 41 on the AA intelligence index in comparison to 36 for Muse Ember 1.0.",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-08T16:01:07+00:00",
-          "url": "https://x.com/testingcatalog/status/2130331848635031768"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-08 17:50:53 UTC",
+      "updated_at": "2026-12-08 18:06:43 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {

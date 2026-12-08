@@ -1,12 +1,22 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-08 17:53:09Z
+Generated: 2026-12-08 18:09:02Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### NSA says foreign actors are ‘actively targeting’ leading US AI companies
+- Canonical URL: https://ainewsradar.xyz/news/fa14fac000c06fed
+- Primary Source: Financial Times (https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df)
+- Executive Summary: The US NSA, CISA, and FBI issued a joint advisory accusing six Chinese AI firms—including DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI—of extracting billions of tokens from leading US models like Claude, GPT, Gemini, and Grok via knowledge distillation starting in late 2024. US intelligence warned that foreign actors are actively targeting US AI models, research, and personnel, urging enhanced usage pattern monitoring and public-private intelligence sharing.
+- Key Verified Facts:
+* [Core Event] NSA, CISA, and FBI: Issued a joint advisory accusing six Chinese AI firms of using knowledge distillation to extract US frontier model capabilities and urged stricter monitoring
+* [Root Cause & Mechanism] To counter foreign intelligence and corporate efforts targeting critical US AI assets, research, and talent
+* [Regulatory & Investigation Focus] Joint US security advisory targets six Chinese AI firms for model distillation.
+* [Key Position & Outlook] Authorities recommend strict inference usage monitoring and public-private intelligence sharing.
 
 ### A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem
 - Canonical URL: https://ainewsradar.xyz/news/af22d4a57688c457
@@ -167,6 +177,16 @@ Canonical: https://ainewsradar.xyz
 * [Context & Motivation] For neoclouds that provide computing capacity to big AI companies, major cloud providers and startups, the last few months have been a tough time to raise money..
 * [Key Metrics & Data] Dakin Campbell/Information: Source: Blackstone and Coatue dropped pre-IPO investments in Lambda, with The Wall Street Journal reporting in October that they would lead the round at a $14.5B pre-money valuation — for Neoclouds, which provides computing power to large AI companies.
 
+### vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB
+- Canonical URL: https://ainewsradar.xyz/news/dacfaf25c0e291a7
+- Primary Source: Hacker News (https://vllm.ai/blog/2026-12-07-sleep-whole-gpu)
+- Executive Summary: The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups. By eliminating CUDA contexts in API servers and optimizing host weight backups on a GB300 node running DeepSeek-V4.1-Flash with DP4EP4, GPU memory usage during level-1 sleep dropped from 16,730 MiB to just 3 MiB. This allows the trainer to reclaim full GPU memory while keeping wake-up times within 2 to 7 seconds without sacrificing accuracy.
+- Key Verified Facts:
+* [Core Event] vLLM team, NVIDIA, Alibaba Cloud: Reduced sleep-state GPU memory usage to 3 MiB and enabled rapid wake-up via CUDA context removal and host weight optimization
+* [Root Cause & Mechanism] To solve the hardware bottleneck where inference engines hog GPU memory, preventing trainers from utilizing full hardware capacity
+* [Key Metrics] We trained a 46B dense model (Qwen3 architecture, 64 layers, hidden size 6,144) on the same four GPUs with FSDP2 and sequence length 8,192:.
+* [Key Position & Outlook] Achieved 2-7 second wake times with zero accuracy loss, boosting colocated RL efficiency.
+
 ### Show HN: Let Codex or Claude Code help protect your Mac
 - Canonical URL: https://ainewsradar.xyz/news/adbebbe07dd2e3f9
 - Primary Source: Hacker News (https://github.com/jin-su-choi/activity-observer)
@@ -190,12 +210,12 @@ Canonical: https://ainewsradar.xyz
 ### AI safety scores offer little clue about whether models will follow company policy
 - Canonical URL: https://ainewsradar.xyz/news/6837d7696e487d5b
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMitgFBVV95cUxOTElZSGEyR0V4ZlhlbHlyMHQzVjg2SGNaRFZ6MXNwOTJCTU1rTEszZ0hrNHpCVDdySHBYWURyMkRQZXQtRFI4UWFxczU3SllSWDViVUZuMEZGZ0RFRW5HbjU3MVg1VlNTVHcyRVBXOTZKOUhkRi1aM2tFNlFLUGhyNEdVS0s3VGxqR0ZkYzViV19pdFVxQVZUeEN2RmRzY0pTTTlNenVlZzJGNWx0UlFoSGhPWEtCUQ?oc=5)
-- Executive Summary: Researchers at Anaconda published a report evaluating AI safety risks within financial services by testing 24 models from 13 vendors across simulated customer service workflows. The study revealed that assistants made product recommendations without instructions in 91% of cases, highlighting a critical governance gap. With IDC projecting enterprise AI agents to surge from 30 million to 1 billion by 2029, responsibility for safety validation is shifting downstream from foundational labs to implementing enterprises.
+- Executive Summary: Anaconda published research showing that 24 models from 13 vendors made direct proxy choices in 91% of financial customer-service test scenarios without explicit instructions. As IDC projects enterprise AI agents to reach 1 billion by 2029, the responsibility for AI safety is shifting downstream from frontier labs to implementing enterprises. The report emphasizes that because models default to decision-making, deploying companies must enforce strict workflow boundaries and runtime guardrails.
 - Key Verified Facts:
-* [Core Event] Anaconda research team and IDC market research: Published safety risk report showing 91% autonomous decision-making in tested models, urging downstream enterprises to enforce runtime compliance verification
-* [Root Cause & Mechanism] Rapid agent scaling renders foundational lab safety guarantees insufficient for operational enterprise workflows
-* [Key Metrics] Anaconda testing showed 91% of evaluated models autonomously decided for customers in financial scenarios.
-* [Key Position & Outlook] AI safety accountability is shifting downstream from frontier labs to enterprise implementers.
+* [Core Event] Anaconda researchers, IDC: Published a safety report revealing high risks in autonomous model decisions and highlighting the shift of safety responsibility to adopting enterprises
+* [Root Cause & Mechanism] Mass commercial adoption of autonomous AI agents exponentially magnifies operational and compliance risks
+* [Key Metrics] Anaconda published research showing that 24 models from 13 vendors made direct proxy choices in 91% of financial customer-service test scenarios without explicit instructions.
+* [Official Stance & Demand] AI safety responsibility is shifting from upstream model developers to downstream deploying enterprises.
 
 ### Inco AI wants to speed up AI inference using, you guessed it, AI agents
 - Canonical URL: https://ainewsradar.xyz/news/c2cff9cc3a6b9e6c
@@ -287,26 +307,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] Features a customized 2B LLM operating under 1.7GB RAM with hardware acceleration and caching.
 * [Key Position & Outlook] Licensed under GNU AGPLv3 to mitigate cloud proofreading privacy and cost concerns.
 
-### AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive
-- Canonical URL: https://ainewsradar.xyz/news/a4496ead3f9404d5
-- Primary Source: THE DECODER (https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/)
-- Executive Summary: Geneticist David Sinclair expects a "ChatGPT moment"for longevity research. He thinks AI could drastically cut the time it takes to find compounds that rejuvenate cells, but Sinclair remains controversial among his peers. Longevity research is becoming an industry, though what it will deliver is still an open question. The field took off largely in the US, and Dubai has since become a hub. That made Harvard geneticist David Sinclair, arguably the field's best-known figure, a natural choice to g
-- Key Verified Facts:
-* [Core Event] Maximilian Schreiner: AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive
-* [Root Cause & Mechanism] The field took off largely in the US, and Dubai has since become a hub.
-* [Key Fact Detail] Geneticist David Sinclair expects a "ChatGPT moment"for longevity research.
-* [Industry Analysis] That made Harvard geneticist David Sinclair, arguably the field's best-known figure, a natural choice to g.
-
-### Atom Computing, which is developing fault-tolerant, neutral-atom quantum systems, raised $355M at a $5.9B post-money valuation, after a $100M Series C in June (Harshita Mary Varghese/Reuters)
-- Canonical URL: https://ainewsradar.xyz/news/4841f917d7ef22fe
-- Primary Source: Reuters (https://www.reuters.com/technology/quantum-computing-firm-atom-valued-6-billion-latest-funding-round-2026-12-08/)
-- Executive Summary: Quantum computing developer Atom Computing has raised $355 million at a $5.9 billion post-money valuation, following a $100M Series C in June. This substantial funding underscores growing investor confidence in neutral-atom hardware architectures for fault-tolerant scaling.
-- Key Verified Facts:
-* [Core Event] Atom Computing (Global venture capital market): Raised $355 million at a $5.9B post-money valuation
-* [Root Cause & Mechanism] To accelerate commercial R&D of fault-tolerant neutral-atom quantum systems
-* [Key Metrics] Atom Computing secured $355M, reaching a $5.9B valuation.
-* [Official Stance & Demand] Highlights surging institutional appetite for hardware-level quantum infrastructure.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -315,8 +315,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/1c5edee7c934959a
 - Official Source: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
 - Headline: Chrome DevTools for coding agents
-- Overview: chrome-devtools-mcp is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,989 stars this week, 62,129 total). Chrome DevTools for coding agents.
-- Features: ['📈 Exponential community momentum: +1,989 stars this week (62,129 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: chrome-devtools-mcp is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,989 stars this week, 62,133 total). Chrome DevTools for coding agents.
+- Features: ['📈 Exponential community momentum: +1,989 stars this week (62,133 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
@@ -324,26 +324,17 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/25e7ca57721c3b5d
 - Official Source: https://github.com/WhiteTowerAI/ohmygame?ref=ainewsradar
 - Headline: The open-source studio for making games with AI. Your own one-person game studio
-- Overview: ohmygame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,790 stars this week, 5,883 total). The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas. Bring your own key..
-- Features: ['📈 Exponential community momentum: +1,790 stars this week (5,883 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: ohmygame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,790 stars this week, 5,884 total). The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas. Bring your own key..
+- Features: ['📈 Exponential community momentum: +1,790 stars this week (5,884 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/WhiteTowerAI/ohmygame.git`
-
-### hermes-agent
-- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
-- Official Source: https://hermes-agent.nousresearch.com?ref=ainewsradar
-- Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,280 stars this week, 269,247 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +7,280 stars this week (269,247 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/hermes-agent.git`
 
 ### Decepticon
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,309 stars this week, 9,065 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +1,309 stars this week (9,065 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,309 stars this week, 9,069 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +1,309 stars this week (9,069 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -351,8 +342,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
 - Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,720 stars this week, 9,835 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +5,720 stars this week (9,835 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,720 stars this week, 9,844 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +5,720 stars this week (9,844 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -360,8 +351,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0831ca93321eceea
 - Official Source: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - Headline: A Claude Code skill bundle for bug hunting and external red-team work - 85 skill
-- Overview: Claude-BugHunter is a fast-growing open-source AI tool for AI Coding & Developer Tools (+6,959 stars this week, 36,657 total). A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices..
-- Features: ['📈 Exponential community momentum: +6,959 stars this week (36,657 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Claude-BugHunter is a fast-growing open-source AI tool for AI Coding & Developer Tools (+6,959 stars this week, 36,661 total). A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices..
+- Features: ['📈 Exponential community momentum: +6,959 stars this week (36,661 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -369,8 +360,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d38b826ea5ce4d81
 - Official Source: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - Headline: A skill to stop your coding agent from burying the answer. ADHD-friendly output.
-- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,113 stars this week, 65,491 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
-- Features: ['📈 Exponential community momentum: +2,113 stars this week (65,491 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,113 stars this week, 65,492 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
+- Features: ['📈 Exponential community momentum: +2,113 stars this week (65,492 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/ayghri/i-have-adhd.git`
 
@@ -378,8 +369,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/948a2caf4d75b6b9
 - Official Source: https://github.com/Infisical/infisical?ref=ainewsradar
 - Headline: Infisical is the open-source platform for securing secrets, certificates, access
-- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,977 stars this week, 33,331 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
-- Features: ['📈 Exponential community momentum: +1,977 stars this week (33,331 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,977 stars this week, 33,333 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
+- Features: ['📈 Exponential community momentum: +1,977 stars this week (33,333 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Infisical/infisical.git`
 
@@ -387,8 +378,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5b083f806d24b3ce
 - Official Source: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - Headline: The #1 agentic social search engine. AI agent skill that researches any topic ac
-- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,959 stars this week, 82,296 total). The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources..
-- Features: ['📈 Exponential community momentum: +3,959 stars this week (82,296 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,959 stars this week, 82,298 total). The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources..
+- Features: ['📈 Exponential community momentum: +3,959 stars this week (82,298 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -396,8 +387,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,079 stars this week, 12,810 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +2,079 stars this week (12,810 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,079 stars this week, 12,819 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +2,079 stars this week (12,819 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -405,8 +396,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+15,894 stars this week, 166,054 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +15,894 stars this week (166,054 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+15,894 stars this week, 166,070 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +15,894 stars this week (166,070 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -414,10 +405,19 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/c033e01ce67d18e4
 - Official Source: https://github.com/nexu-io/opengame?ref=ainewsradar
 - Headline: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20
-- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,642 stars this week, 6,236 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
-- Features: ['📈 Exponential community momentum: +1,642 stars this week (6,236 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,636 stars this week, 6,237 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
+- Features: ['📈 Exponential community momentum: +1,636 stars this week (6,237 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/nexu-io/opengame.git`
+
+### hermes-agent
+- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
+- Official Source: https://hermes-agent.nousresearch.com?ref=ainewsradar
+- Headline: The agent that grows with you
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,284 stars this week, 269,255 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +7,284 stars this week (269,255 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/hermes-agent.git`
 
 ### oh-my-pi
 - URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
@@ -432,8 +432,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,560 stars this week, 13,652 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +12,560 stars this week (13,652 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,586 stars this week, 13,680 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +12,586 stars this week (13,680 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 

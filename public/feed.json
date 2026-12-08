@@ -8,6 +8,18 @@
   "favicon": "https://ainewsradar.xyz/favicon.ico",
   "items": [
     {
+      "id": "https://ainewsradar.xyz/news/fa14fac000c06fed",
+      "url": "https://ainewsradar.xyz/news/fa14fac000c06fed",
+      "external_url": "https://www.ft.com/content/fee70276-92d9-4a2d-a028-aa1a07c632df",
+      "title": "NSA says foreign actors are ‘actively targeting’ leading US AI companies",
+      "content_text": "The US NSA, CISA, and FBI issued a joint advisory accusing six Chinese AI firms—including DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI—of extracting billions of tokens from leading US models like Claude, GPT, Gemini, and Grok via knowledge distillation starting in late 2024. US intelligence warned that foreign actors are actively targeting US AI models, research, and personnel, urging enhanced usage pattern monitoring and public-private intelligence sharing.",
+      "date_published": "2026-12-08T17:55:04+00:00",
+      "tags": [
+        "AI News",
+        "Frontier LLM"
+      ]
+    },
+    {
       "id": "https://ainewsradar.xyz/news/af22d4a57688c457",
       "url": "https://ainewsradar.xyz/news/af22d4a57688c457",
       "external_url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
@@ -200,6 +212,18 @@
       ]
     },
     {
+      "id": "https://ainewsradar.xyz/news/dacfaf25c0e291a7",
+      "url": "https://ainewsradar.xyz/news/dacfaf25c0e291a7",
+      "external_url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+      "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+      "content_text": "The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups. By eliminating CUDA contexts in API servers and optimizing host weight backups on a GB300 node running DeepSeek-V4.1-Flash with DP4EP4, GPU memory usage during level-1 sleep dropped from 16,730 MiB to just 3 MiB. This allows the trainer to reclaim full GPU memory while keeping wake-up times within 2 to 7 seconds without sacrificing accuracy.",
+      "date_published": "2026-12-08T15:36:00Z",
+      "tags": [
+        "AI News",
+        "Frontier LLM"
+      ]
+    },
+    {
       "id": "https://ainewsradar.xyz/news/adbebbe07dd2e3f9",
       "url": "https://ainewsradar.xyz/news/adbebbe07dd2e3f9",
       "external_url": "https://github.com/jin-su-choi/activity-observer",
@@ -228,7 +252,7 @@
       "url": "https://ainewsradar.xyz/news/6837d7696e487d5b",
       "external_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTElZSGEyR0V4ZlhlbHlyMHQzVjg2SGNaRFZ6MXNwOTJCTU1rTEszZ0hrNHpCVDdySHBYWURyMkRQZXQtRFI4UWFxczU3SllSWDViVUZuMEZGZ0RFRW5HbjU3MVg1VlNTVHcyRVBXOTZKOUhkRi1aM2tFNlFLUGhyNEdVS0s3VGxqR0ZkYzViV19pdFVxQVZUeEN2RmRzY0pTTTlNenVlZzJGNWx0UlFoSGhPWEtCUQ?oc=5",
       "title": "AI safety scores offer little clue about whether models will follow company policy",
-      "content_text": "Researchers at Anaconda published a report evaluating AI safety risks within financial services by testing 24 models from 13 vendors across simulated customer service workflows. The study revealed that assistants made product recommendations without instructions in 91% of cases, highlighting a critical governance gap. With IDC projecting enterprise AI agents to surge from 30 million to 1 billion by 2029, responsibility for safety validation is shifting downstream from foundational labs to implementing enterprises.",
+      "content_text": "Anaconda published research showing that 24 models from 13 vendors made direct proxy choices in 91% of financial customer-service test scenarios without explicit instructions. As IDC projects enterprise AI agents to reach 1 billion by 2029, the responsibility for AI safety is shifting downstream from frontier labs to implementing enterprises. The report emphasizes that because models default to decision-making, deploying companies must enforce strict workflow boundaries and runtime guardrails.",
       "date_published": "2026-12-08T15:00:00+00:00",
       "tags": [
         "AI News",
@@ -338,30 +362,6 @@
       "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
       "content_text": "An independent developer released Relecture, an open-source, on-device multilingual grammar checking application built with Rust and llama.cpp, running a custom 2B LLM under 1.7GB of RAM with sentence-level caching.",
       "date_published": "2026-12-08T13:09:46Z",
-      "tags": [
-        "AI News",
-        "Frontier LLM"
-      ]
-    },
-    {
-      "id": "https://ainewsradar.xyz/news/a4496ead3f9404d5",
-      "url": "https://ainewsradar.xyz/news/a4496ead3f9404d5",
-      "external_url": "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/",
-      "title": "AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive",
-      "content_text": "Geneticist David Sinclair expects a \"ChatGPT moment\"for longevity research. He thinks AI could drastically cut the time it takes to find compounds that rejuvenate cells, but Sinclair remains controversial among his peers. Longevity research is becoming an industry, though what it will deliver is still an open question. The field took off largely in the US, and Dubai has since become a hub. That made Harvard geneticist David Sinclair, arguably the field's best-known figure, a natural choice to g",
-      "date_published": "2026-12-08T12:59:58+00:00",
-      "tags": [
-        "AI News",
-        "Frontier LLM"
-      ]
-    },
-    {
-      "id": "https://ainewsradar.xyz/news/4841f917d7ef22fe",
-      "url": "https://ainewsradar.xyz/news/4841f917d7ef22fe",
-      "external_url": "https://www.reuters.com/technology/quantum-computing-firm-atom-valued-6-billion-latest-funding-round-2026-12-08/",
-      "title": "Atom Computing, which is developing fault-tolerant, neutral-atom quantum systems, raised $355M at a $5.9B post-money valuation, after a $100M Series C in June (Harshita Mary Varghese/Reuters)",
-      "content_text": "Quantum computing developer Atom Computing has raised $355 million at a $5.9 billion post-money valuation, following a $100M Series C in June. This substantial funding underscores growing investor confidence in neutral-atom hardware architectures for fault-tolerant scaling.",
-      "date_published": "2026-12-08T12:45:01+00:00",
       "tags": [
         "AI News",
         "Frontier LLM"

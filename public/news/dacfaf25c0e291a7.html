@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vLLM Sleep Now Gives the Trainer the Whole GPU… | AI News Radar</title>
+  <meta name="description" content="The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB, /, ,">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="vLLM Sleep Now Gives the Trainer the Whole GPU… | AI News Radar">
+  <meta property="og:description" content="The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.">
+  <meta property="og:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
+  <meta property="og:image:secure_url" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <meta name="twitter:title" content="vLLM Sleep Now Gives the Trainer the Whole GPU… | AI News Radar">
+  <meta name="twitter:description" content="The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.">
+  <meta name="twitter:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
+  <meta property="twitter:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
+  <meta name="twitter:image:alt" content="vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB">
+  <meta name="citation_publication_date" content="2026-12-08">
+  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/dacfaf25c0e291a7">
+  <meta name="citation_abstract" content="The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+"item": "https://ainewsradar.xyz/news/dacfaf25c0e291a7"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+"description": "The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.",
+"image": [
+"https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png"
+],
+"url": "https://ainewsradar.xyz/news/dacfaf25c0e291a7",
+"datePublished": "2026-12-08T15:36:00Z",
+"dateModified": "2026-12-08T15:36:00Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/dacfaf25c0e291a7",
+"articleSection": "Artificial Intelligence",
+"articleBody": "In colocated RL, vLLM sleeps between rollouts so the trainer can use the GPUs. Anything vLLM leaves on a GPU while asleep is memory the trainer doesn't get. Together with NVIDIA and Alibaba Cloud, we took one setup, DeepSeek-V4.1-Flash with DP4EP4 on a GB300 node (driver 610), from 16,730 MiB on the busiest GPU during a level-1 sleep (level 1 keeps the weights in host memory and drops the KV cache) down to 3 MiB. After the first cycle, sleep takes 3–6 s and wake 4–7 s, and accuracy doesn't change.\n\nFigure 1: GPU memory per GPU while asleep, DeepSeek-V4.1-Flash DP4EP4. Each row builds on the row above.\n\nWhat is in vLLM today. Merged on main: no CUDA contexts in API servers (vllm#67756), cudaHostAlloc backups (vllm#72037), the graph pool release (vllm#59909), NCCL suspend (--enable-nccl-comm-suspend) and CUDACheckpointExecutor for single-node TP (vllm#64186). Still open in vLLM: locking the backups and worker memory (vllm#72093, vllm#67898), pinned staging (vllm#67899) and NUMA binding for the executor (vllm#67900). Checkpoint with DP + EP, which the DeepSeek runs below use, and the other setups in Step 4 need patches from our fork (aoshen02/vllm) and NCCL PRs that are still open. Try it shows what runs on main.\n\nThe trainer gets every byte back. We trained a 46B dense model (Qwen3 architecture, 64 layers, hidden size 6,144) on the same four GPUs with FSDP2 and sequence length 8,192:\n\nMicro-batch 2 fits once vLLM keeps 12.6 GiB or less, which is worth 6–7%. Freeing more adds under 1%.\n\nWaking is also much faster than restarting. A restart loads the weights again (135–175 s) and recaptures 118 CUDA graphs (79–118 s, 9 GiB per GPU). After the first cycle, a wake takes 2–7 s in the tables below and keeps the graphs; the first wake with checkpoint took up to 17.1 s.\n\nWe also ran whole colocated RL steps on a smaller model: Qwen3-8B on vLLM TP4 and a 4-rank PyTorch trainer on the same GPUs. Sleep took 1.7 s, wake 2.2–3.0 s, and vLLM's log-probabilities after each weight sync matched the trainer's.\n\nTwo vLLM fixes free the first 3,779 MiB on the busiest GPU, 3,410 MiB of it CUDA contexts that sat on GPU0 only: API servers no longer create CUDA contexts (vllm#67756), and the host weight backups are allocated with cudaHostAlloc and locked (vllm#72037, vllm#72093). Level-1 sleep already discards the workspace and moves the runtime state to host, so three things still sit on each GPU. Figure 2 goes through them one by one. The last one, 4,887 MiB of CUDA context, graph executables and driver state, can only be freed by a checkpoint or a restart.\n\nFigure 2: One GPU while asleep, by component.\n\nThe weights stay backed up on the host. Level 2 would drop them too, and the trainer would send them back on every wake.\n\nThe CUDA driver can checkpoint a process: it copies the process's remaining GPU memory to host RAM and later puts it back at the same addresses, so captured graphs keep working. vLLM's CUDACheckpointExecutor does this for every worker after a normal level-1 sleep. @AlanFokCo (Alibaba Cloud) built it (vllm#64186) on our single-GPU prototype (vllm#56373).\n\nThere is one catch. A checkpoint can't contain anything that points into another process, GPU or NIC, such as memory imported from another GPU or buffers registered with a NIC. We call these links. The merged executor avoids them by turning off custom all-reduce, NVLS and symmetric memory. We keep custom all-reduce and NVLS: we release the links before Checkpoint, keep their addresses reserved, and rebuild them after Restore (Figure 3). Cross-node NCCL symmetric memory still has to stay off (Limits).\n\nFigure 3: Checkpoint and restore of one worker.\n\nEach GPU then shows 3 MiB in nvidia-smi, but no process owns it. The workers hold no GPU memory. The 3 MiB (2.5 MiB measured) is the state that UVM, the part of NVIDIA's driver that manages memory shared between CPU and GPU, keeps for that GPU, and it is there as long as any process on the host has initialized CUDA, here vLLM's checkpoint helper. An idle GPU reads 0. Many GPUs showed about 128 MiB more (24 of 28 in our first runs); Step 3 removes it.\n\nThe extra 128 MiB belongs to NVIDIA's UVM driver. It appears when the GPU keeps reading the same pageable (not pinned) host memory. Why some GPUs keep 128 MiB explains the mechanism. Three changes remove it:\n\nThe merged executor covers single-node TP with custom all-reduce off. We also needed DP+EP, cross-node IB and RoCE, MNNVL (NVLink across the nodes of an NVL72 rack), NVLS (NVLink SHARP collectives), custom all-reduce and driver 580. Each broke checkpoint in its own way. We cut every failure down to a small CUDA driver program, worked through them with NVIDIA's CUDA and NCCL engineers, and fixed most by releasing and rebuilding the resource in the library that owns it.\n\nNCCL now handles its part itself. Its dev branch adds ncclCommSuspend(comm, NCCL_SUSPEND_GPU) (commit), which releases peer mappings before Checkpoint and rebuilds them at the same addresses afterwards. NVIDIA ran DeepSeek-V4 TP4 with it. NVLS, MNNVL with FABRIC handles and GIN (GPU-initiated networking) aren't covered yet.\n\nFigure 4: Where each fix lives and its status.\n\nPatches, all open. On our vLLM fork: aoshen02/vllm#216 (DP + EP, cross-node IB), aoshen02/vllm#215 (copy-stage deadline that fits large models), aoshen02/vllm#220 (custom all-reduce), aoshen02/vllm#239 (NVLink multicast buffers, fused all-reduce/mHC), aoshen02/vllm#221 (driver 580) and aoshen02/vllm#222 (Engram all-to-all with DP). In NCCL: NVIDIA/nccl#2530 (IB/GDR), NVIDIA/nccl#2533–#2536 (MNNVL, peer imports, driver 580) and NVIDIA/nccl#2537 (NVLS), some of which NCCL_SUSPEND_GPU may replace. On driver 610, MNNVL also needs the IMEX shim above.\n\nDeepEP, NVSHMEM, PyTorch SymmetricMemory and KV connectors that register memory with NICs need the same release-and-rebuild hooks. Driver error codes are vague, so this table only lists what we saw:\n\nDeepSeek-V4.1-Flash, DP4EP4 on one GB300 node, three sleep/wake cycles per run, gsm8k (1,319 questions) before the first sleep and after every wake. Sleep and wake times are per cycle (first / second / third, or first / later for the multi-run rows). --numa-bind is vLLM's flag for strict NUMA binding of the workers. These runs predate locking worker memory at startup (vllm#67898), so their first wakes show the slow-first-wake problem it addresses. Software: the vLLM nightly image vllm/vllm-openai:nightly-153dc046 with our changes from aoshen02/vllm:blog-validation-fin9 (143e7db7d), NVIDIA driver 610.43.02, Linux 6.14.0-1013-nvidia-64k (64 KiB pages).\n\nFor the nightly we show the memory and times of the first cycle only. Its 145 s wake is the slow first wake at its worst: the nightly keeps the host weight backups in pageable memory registered with cudaHostRegister, nothing locks them, and after reclaim has aged them, copying the 80 GiB of weights back to the GPU is slow. The locked cudaHostAlloc backups of Step 1 remove this. The --numa-bind runs that kept 129 MiB ran on the two nodes with the most host memory pressure.\n\nOn two more nodes, with little host memory pressure, we alternated three NUMA policies run by run (gsm8k on 200 questions). Strict (--numa-bind) takes memory only from the worker's own node; soft, vLLM's automatic binding, prefers that node but can spill over.\n\nOn the full 1,319 questions, gsm8k moves by about ±0.01–0.02 between runs of the same engine, with or without sleep (one standard error is 0.008). The 200-question runs vary by about ±0.04, with or without a NUMA policy. We read all of these as unchanged.\n\nSpeed. Turning off custom all-reduce, as the merged executor requires, makes TP4 decode 41% slower at concurrency 1 (6.02 vs 4.26 ms per token). aoshen02/vllm#220 brings custom all-reduce back (5.03 ms), and aoshen02/vllm#239 keeps the fused all-reduce/mHC kernel too, matching the default (4.20 ms).\n\nWe also ran the merged executor on a second model: MiniMax-M3.1-Flash with TP4 on one GB300 node (driver 610.43.02), using the vLLM nightly 3d7020db with three changes. --disable-custom-all-reduce now also turns off MiniMax's fused MoE-finalize kernel, whose NVLink multicast buffer otherwise makes Checkpoint hang (vllm#71959, merged). We added the locked cudaHostAlloc backups from Step 1 (vllm#72037, merged after that nightly, and vllm#72093). A fix in the sparse-attention warmup stops every worker from opening a CUDA context on GPU 0 (vllm-project/MSA#54, open). We used a BF16 KV cache instead of NVFP4, whose prefill needs a newer CUDA toolkit than that image ships.\n\nEach row is five sleep/wake cycles with requests arriving at 0.5 per second. A normal start took 270–350 s on these nodes. After every wake, eight prompts gave the same tokens, chosen-token log-probabilities and top-5 tokens as before the first sleep, and KV cache capacity did not change. Every Checkpoint and Restore finished in 0.9–2.0 s per worker, well inside main's 30 s deadline. Turning off the fused finalize kernel costs 5.8–6.1% output throughput at concurrency 1, 8 and 32, on top of custom all-reduce being off. On main, a client that disconnects while the engine is asleep stops the engine, and vllm#71958 fixes that.\n\nThe first sleep takes 5–12 s longer because it allocates and locks the host backups (86 GB, or 80 GiB, per GPU). Restore spends most of its time revisiting, page by page, the host memory the worker registered with the GPU (cudaHostRegister/cudaHostAlloc), so it grows with how much host memory is registered, not with how much it copies. With NUMA binding, the weight copies take 0.4–0.5 s each way instead of 0.5–1.3 s.\n\nThe first wake is sometimes slow: up to 17.1 s in the tables above, against 4.4–6.8 s for later wakes with checkpoint. Slow first wake explains why.\n\nOn Grace, the GPU reads host memory through the CPU's own page tables. The kernel changes those entries all the time: NUMA balancing briefly makes them inaccessible to see who touches a page, and reclaim clears their access flag to find pages nobody uses, which is called aging. No data moves, but the GPU side has to catch up. Both remaining problems, the 128 MiB residue and the slow first wake, come from this, and every fix keeps the kernel away from the workers' memory.\n\nWhen the GPU touches an entry that NUMA balancing or aging has just changed, it faults. The UVM driver treats this like any fault on pageable memory and may move the page into GPU memory. For that it takes 128 MiB of GPU memory at once (64 × 2 MiB) and keeps it until the process exits. A NUMA memory policy removes the NUMA-balancing trigger, because the kernel skips NUMA balancing for any process that has one; under heavy host memory pressure, aging can still trigger it. Driver 580 never shows the residue: it always puts faulting pages in CPU memory.\n\nThe first sleep allocates hundreds of GB of host memory. On a node that is short on memory, reclaim then ages the worker's registered host memory. On wake, Restore walks all of it. For every aged page the kernel sets the access flag again and flushes the TLB (the cache of page-table entries). On Grace each flush also waits for an invalidation in the SMMU, which translates the GPU's accesses to host memory, and in the GPU. In a test program, aging 16 GiB of registered memory took Restore from 0.41 s to 2.43 s.\n\nFor 3 MiB on every GPU and a fast first wake, apply vllm#72093, vllm#67898, vllm#67899 and vllm#67900, plus the patches for your setup from Step 4. Set VLLM_WORKER_MULTIPROC_METHOD=spawn so vLLM binds the workers to their NUMA node, and in Docker add --cap-add SYS_NICE and --ulimit memlock=-1. The log should show numactl --cpunodebind=N --preferred=N. If the host has swap, also run the container without it (--memory X --memory-swap X). Under heavy host memory pressure, load nvidia_uvm with uvm_disable_sam_migration=1 as well.\n\nWhat runs on main today is single-node TP without expert parallelism, on driver 610. Large models may hit main's 30 s Restore deadline (see aoshen02/vllm#215). The executor checks the NCCL and all-reduce settings below at startup and names any that are missing; NVLS stays off until NVIDIA/nccl#2537 lands:\n\nexport VLLM_SERVER_DEV_MODE=1 NCCL_IB_DISABLE=1 NCCL_NVLS_ENABLE=0 \\ NCCL_CUMEM_ENABLE=1 NCCL_CUMEM_HOST_ENABLE=0 VLLM_USE_NCCL_SYMM_MEM=0 \\ VLLM_ALLREDUCE_USE_SYMM_MEM=0 VLLM_ALLREDUCE_USE_FLASHINFER=0 \\ VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=0 VLLM_FLASHINFER_ALLREDUCE_BACKEND=trtllm vllm serve deepseek-ai/DeepSeek-V4.1-Flash --tensor-parallel-size 4 \\ --enable-sleep-mode --enable-nccl-comm-suspend --disable-custom-all-reduce \\ --distributed-executor-backend vllm.v1.executor.cuda_checkpoint_executor.CUDACheckpointExecutor Then, from another shell once the server is up:\n\ncurl -X POST 'localhost:8000/sleep?level=1' curl -X POST 'localhost:8000/wake_up' Limits and next steps Driver limits. After Restore, a process can't import the same FABRIC memory from another node again (error 400), and FABRIC memory mapped with peer access fails to restore, so cross-node NCCL symmetric memory has to stay off. Scope. This is an in-place sleep on the same host, not migration. NCCL plans support for CRIU (Checkpoint/Restore In Userspace) and resuming on another node. Residue without the driver setting. Under heavy host memory pressure, a NUMA policy alone can still leave 128 MiB on a GPU. Rare slow first wake. With worker memory locked at startup, 2 of 32 runs on four nodes still had a slow first wake, and we haven't found which pages aged first. Running without swap avoids aging altogether. Next. Land the vLLM PRs, move the NCCL side to NCCL_SUSPEND_GPU and run DP8EP8 over IB on driver 580. Acknowledgments Thanks to @penguin-wwy (Wizard Intelligence Learning Lab, WILL) for opening the original issue (vllm#59055) and to the vLLM maintainers for reviews.\n\nRuntime state. It stays offloaded (438 MiB host per GPU) because it mixes scratch buffers with constants built at startup. Of it, 168 MiB never changes and 247 MiB are per-step index buffers that padded CUDA-graph rows read, so dropping them would need zeroing on wake and a change in every attention backend, for at most 247 MiB of host memory.\n\nWhere the 128 MiB residue comes from. We found the loader copies by intercepting cudaMemcpyAsync: routed-expert shards that copy_ stages and the MXFP8 scale loader's repeat_interleave built pageable CPU temporaries that the allocator handed back at the same address for every layer. After pinned staging, the rest came from small pageable tensors in the worker's malloc heap: each worker took about 7,700 GPU faults on pageable memory during startup, and on the GPUs with the residue one of them took the 128 MiB. The exact amount, 125–129 MiB, is the 2.5 MiB of driver state plus 2 MiB for each unused chunk of the batch. Clearing the access bit on a test buffer (madvise(MADV_COLD)) reproduces it on 24 of 24 GPUs; moving its pages to the other NUMA node does not (0 of 24). Locking memory from process start does not help (2 of 8 GPUs), because NUMA balancing also scans locked memory. On two other heavily pressured nodes (630–670 GB of page cache), unbound workers left it on 5 of 24 GPUs, strict binding on 0 of 24 and soft binding on 1 of 24. With uvm_disable_sam_migration=1, a test program left it on 0 of 16 GPUs against 15 of 16, and the full setup was at 3 MiB in all 33 sleeps on two nodes, with no change in gsm8k or timing.\n\nWhy driver 580 has no residue. Both drivers run Grace memory in CDMM mode, where the driver manages GPU memory instead of giving it to Linux as a NUMA node. In driver 580, UVM's fault path always picks the nearest CPU node for a faulting page (uvm_ats_faults.c); driver 610 can pick GPU memory.\n\nSlow first wake, measured. Without locking either the host backups or worker memory, the first wake took 18–24 s with checkpoint and 145 s on the nightly. Sampling the driver's checkpoint threads with bpftrace at 499 Hz, two slow runs (16.9 and 15.9 s) spent about 10 s on the CPU, 66 % of the extra samples in the flag-reset and TLB-flush path (none in fast runs). In the 16 GiB test, invalidations went from 17.8 thousand to 280 thousand, about one per 64 KiB page. The same aging pass with swappiness 0, which is how the kernel behaves with full swap, left Restore at 0.42 s. The never-slow node had its 8 GB of swap full; the slow node had 7.6 GB free; no worker page was ever swapped out. Locking first and aging second gave 0.40 s; aging first and locking second gave 2.45 s. The first version of vllm#67898 locked at the first sleep and left 3 of 28 first wakes slow; locking at startup (mlockall(MCL_CURRENT | MCL_FUTURE | MCL_ONFAULT), which also covers the checkpoint image) gave 4 of 4 fast runs on the slow node. Strict binding kept numa_miss near 0, so all reclaim happened on one node.\n\nWhere Restore's time goes. Each restore takes about 9 million minor page faults per worker (107.2 million per run of four workers and three restores, within 0.1 % across six traced runs), each re-establishing the page-table state of a page that is already present, at under 1 µs. 69 % fall in the two tables of DeepSeek-V4.1's Engram memory module, kept in host memory in /dev/shm (94 GiB, registered with cudaHostRegister) and 30 % in cudaHostAlloc buffers such as the weight backups.\n\nDecode speed with checkpoint. Time per output token (TPOT) at concurrency 1, driver 610, checkpoint vs default: 4.20 vs 4.26 ms for TP4 with custom all-reduce and fused all-reduce/mHC (aoshen02/vllm#239); prototypes: 5.60 vs 5.60 ms for TP4 with NVLS, and 7.15 vs 7.13 ms for DP4EP4 with Engram's peer exchange kept on (a separate prototype; aoshen02/vllm#222 turns it off). With custom all-reduce off, TP4 takes 6.02 ms.\n\nAutomatic NUMA binding. It did not engage at first for three reasons: Docker's default seccomp profile blocks get_mempolicy and set_mempolicy (--cap-add SYS_NICE allows them), it needs the spawn start method, and it only accepted the mp and uni executor names, which vllm#67900 extends to their subclasses. Otherwise vLLM logs \"Automatic NUMA binding unavailable on this host\" and starts unbound. Without vllm#67900, --numa-bind gives the same 3 MiB with strict binding, with more slow first wakes when host memory is tight.\n\nvLLM supports Amazon Ergo (1.1T MoE, 55B active, 1M context) on day 0 across GB300, GB200, B300, and H200 with DeepGEMM MegaMoE, selective FP8 KV cache, DSpark speculative decoding, and Day-0 LoRA RL.\n\nOn one NVIDIA Vera Rubin NVL72 rack, vLLM serves DeepSeek-V4.1-Flash on SemiAnalysis AgentX at 1.7M tokens/s per GPU at a P90 of 387 tokens/s per user, 58x GB300 NVL72 at the same interactivity.\n\nCo-designing RL for a Qwen3-0.6B dense policy on Google Cloud TPU v7 across vLLM, Tunix, MaxText, and Pallas, with a 107x end-to-end speedup from ~100 minutes to ~56 seconds per true-8K RL cycle.",
+"wordCount": 3069,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, NVIDIA, DeepSeek, Tesla, Large Language Model, Semiconductor",
+"isBasedOn": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "NVIDIA",
+"sameAs": "https://en.wikipedia.org/wiki/Nvidia"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "DeepSeek",
+"sameAs": "https://www.deepseek.com/"
+},
+{
+"@type": "Organization",
+"name": "Tesla",
+"sameAs": "https://en.wikipedia.org/wiki/Tesla,_Inc."
+},
+{
+"@type": "Thing",
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+},
+{
+"@type": "Thing",
+"name": "Semiconductor",
+"sameAs": "https://en.wikipedia.org/wiki/Semiconductor"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "vLLM team, NVIDIA, Alibaba Cloud: Reduced sleep-state GPU memory usage to 3 MiB and enabled rapid wake-up via CUDA context removal and host weight optimization To solve the hardware bottleneck where inference engines hog GPU memory, preventing trainers from utilizing full hardware capacity We trained a 46B dense model (Qwen3 architecture, 64 layers, hidden size 6,144) on the same four GPUs with FSDP2 and sequence length 8,192:. Achieved 2-7 second wake times with zero accuracy loss, boosting colocated RL efficiency."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "In large-scale cluster training where compute resources are severely constrained, memory contention between inference and training has long been a systems engineering bottleneck. By driving sleep-state GPU memory usage down to near-zero, vLLM significantly enhances compute reuse efficiency in reinforcement learning loops, delivering substantial engineering value for lowering cluster operational costs."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <img src="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png" alt="vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+            Primary Source: Hacker News
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By gmays</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups. By eliminating CUDA contexts in API servers and optimizing host weight backups on a GB300 node running DeepSeek-V4.1-Flash with DP4EP4, GPU memory usage during level-1 sleep dropped from 16,730 MiB to just 3 MiB. This allows the trainer to reclaim full GPU memory while keeping wake-up times within 2 to 7 seconds without sacrificing accuracy.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> vLLM team, NVIDIA, Alibaba Cloud: Reduced sleep-state GPU memory usage to 3 MiB and enabled rapid wake-up via CUDA context removal and host weight optimization</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To solve the hardware bottleneck where inference engines hog GPU memory, preventing trainers from utilizing full hardware capacity</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> We trained a 46B dense model (Qwen3 architecture, 64 layers, hidden size 6,144) on the same four GPUs with FSDP2 and sequence length 8,192:.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Achieved 2-7 second wake times with zero accuracy loss, boosting colocated RL efficiency.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">In colocated RL, vLLM sleeps between rollouts so the trainer can use the GPUs. Anything vLLM leaves on a GPU while asleep is memory the trainer doesn&#x27;t get. Together with NVIDIA and Alibaba Cloud, we took one setup, DeepSeek-V4.1-Flash with DP4EP4 on a GB300 node (driver 610), from 16,730 MiB on the busiest GPU during a level-1 sleep (level 1 keeps the weights in host memory and drops the KV cache) down to 3 MiB. After the first cycle, sleep takes 3–6 s and wake 4–7 s, and accuracy doesn&#x27;t change.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Figure 1: GPU memory per GPU while asleep, DeepSeek-V4.1-Flash DP4EP4. Each row builds on the row above.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What is in vLLM today. Merged on main: no CUDA contexts in API servers (vllm#67756), cudaHostAlloc backups (vllm#72037), the graph pool release (vllm#59909), NCCL suspend (--enable-nccl-comm-suspend) and CUDACheckpointExecutor for single-node TP (vllm#64186). Still open in vLLM: locking the backups and worker memory (vllm#72093, vllm#67898), pinned staging (vllm#67899) and NUMA binding for the executor (vllm#67900). Checkpoint with DP + EP, which the DeepSeek runs below use, and the other setups in Step 4 need patches from our fork (aoshen02/vllm) and NCCL PRs that are still open. Try it shows what runs on main.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The trainer gets every byte back. We trained a 46B dense model (Qwen3 architecture, 64 layers, hidden size 6,144) on the same four GPUs with FSDP2 and sequence length 8,192:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Micro-batch 2 fits once vLLM keeps 12.6 GiB or less, which is worth 6–7%. Freeing more adds under 1%.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Waking is also much faster than restarting. A restart loads the weights again (135–175 s) and recaptures 118 CUDA graphs (79–118 s, 9 GiB per GPU). After the first cycle, a wake takes 2–7 s in the tables below and keeps the graphs; the first wake with checkpoint took up to 17.1 s.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We also ran whole colocated RL steps on a smaller model: Qwen3-8B on vLLM TP4 and a 4-rank PyTorch trainer on the same GPUs. Sleep took 1.7 s, wake 2.2–3.0 s, and vLLM&#x27;s log-probabilities after each weight sync matched the trainer&#x27;s.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Two vLLM fixes free the first 3,779 MiB on the busiest GPU, 3,410 MiB of it CUDA contexts that sat on GPU0 only: API servers no longer create CUDA contexts (vllm#67756), and the host weight backups are allocated with cudaHostAlloc and locked (vllm#72037, vllm#72093). Level-1 sleep already discards the workspace and moves the runtime state to host, so three things still sit on each GPU. Figure 2 goes through them one by one. The last one, 4,887 MiB of CUDA context, graph executables and driver state, can only be freed by a checkpoint or a restart.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Figure 2: One GPU while asleep, by component.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The weights stay backed up on the host. Level 2 would drop them too, and the trainer would send them back on every wake.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The CUDA driver can checkpoint a process: it copies the process&#x27;s remaining GPU memory to host RAM and later puts it back at the same addresses, so captured graphs keep working. vLLM&#x27;s CUDACheckpointExecutor does this for every worker after a normal level-1 sleep. @AlanFokCo (Alibaba Cloud) built it (vllm#64186) on our single-GPU prototype (vllm#56373).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">There is one catch. A checkpoint can&#x27;t contain anything that points into another process, GPU or NIC, such as memory imported from another GPU or buffers registered with a NIC. We call these links. The merged executor avoids them by turning off custom all-reduce, NVLS and symmetric memory. We keep custom all-reduce and NVLS: we release the links before Checkpoint, keep their addresses reserved, and rebuild them after Restore (Figure 3). Cross-node NCCL symmetric memory still has to stay off (Limits).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Figure 3: Checkpoint and restore of one worker.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Each GPU then shows 3 MiB in nvidia-smi, but no process owns it. The workers hold no GPU memory. The 3 MiB (2.5 MiB measured) is the state that UVM, the part of NVIDIA&#x27;s driver that manages memory shared between CPU and GPU, keeps for that GPU, and it is there as long as any process on the host has initialized CUDA, here vLLM&#x27;s checkpoint helper. An idle GPU reads 0. Many GPUs showed about 128 MiB more (24 of 28 in our first runs); Step 3 removes it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The extra 128 MiB belongs to NVIDIA&#x27;s UVM driver. It appears when the GPU keeps reading the same pageable (not pinned) host memory. Why some GPUs keep 128 MiB explains the mechanism. Three changes remove it:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The merged executor covers single-node TP with custom all-reduce off. We also needed DP+EP, cross-node IB and RoCE, MNNVL (NVLink across the nodes of an NVL72 rack), NVLS (NVLink SHARP collectives), custom all-reduce and driver 580. Each broke checkpoint in its own way. We cut every failure down to a small CUDA driver program, worked through them with NVIDIA&#x27;s CUDA and NCCL engineers, and fixed most by releasing and rebuilding the resource in the library that owns it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NCCL now handles its part itself. Its dev branch adds ncclCommSuspend(comm, NCCL_SUSPEND_GPU) (commit), which releases peer mappings before Checkpoint and rebuilds them at the same addresses afterwards. NVIDIA ran DeepSeek-V4 TP4 with it. NVLS, MNNVL with FABRIC handles and GIN (GPU-initiated networking) aren&#x27;t covered yet.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Figure 4: Where each fix lives and its status.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Patches, all open. On our vLLM fork: aoshen02/vllm#216 (DP + EP, cross-node IB), aoshen02/vllm#215 (copy-stage deadline that fits large models), aoshen02/vllm#220 (custom all-reduce), aoshen02/vllm#239 (NVLink multicast buffers, fused all-reduce/mHC), aoshen02/vllm#221 (driver 580) and aoshen02/vllm#222 (Engram all-to-all with DP). In NCCL: NVIDIA/nccl#2530 (IB/GDR), NVIDIA/nccl#2533–#2536 (MNNVL, peer imports, driver 580) and NVIDIA/nccl#2537 (NVLS), some of which NCCL_SUSPEND_GPU may replace. On driver 610, MNNVL also needs the IMEX shim above.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">DeepEP, NVSHMEM, PyTorch SymmetricMemory and KV connectors that register memory with NICs need the same release-and-rebuild hooks. Driver error codes are vague, so this table only lists what we saw:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">DeepSeek-V4.1-Flash, DP4EP4 on one GB300 node, three sleep/wake cycles per run, gsm8k (1,319 questions) before the first sleep and after every wake. Sleep and wake times are per cycle (first / second / third, or first / later for the multi-run rows). --numa-bind is vLLM&#x27;s flag for strict NUMA binding of the workers. These runs predate locking worker memory at startup (vllm#67898), so their first wakes show the slow-first-wake problem it addresses. Software: the vLLM nightly image vllm/vllm-openai:nightly-153dc046 with our changes from aoshen02/vllm:blog-validation-fin9 (143e7db7d), NVIDIA driver 610.43.02, Linux 6.14.0-1013-nvidia-64k (64 KiB pages).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For the nightly we show the memory and times of the first cycle only. Its 145 s wake is the slow first wake at its worst: the nightly keeps the host weight backups in pageable memory registered with cudaHostRegister, nothing locks them, and after reclaim has aged them, copying the 80 GiB of weights back to the GPU is slow. The locked cudaHostAlloc backups of Step 1 remove this. The --numa-bind runs that kept 129 MiB ran on the two nodes with the most host memory pressure.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On two more nodes, with little host memory pressure, we alternated three NUMA policies run by run (gsm8k on 200 questions). Strict (--numa-bind) takes memory only from the worker&#x27;s own node; soft, vLLM&#x27;s automatic binding, prefers that node but can spill over.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On the full 1,319 questions, gsm8k moves by about ±0.01–0.02 between runs of the same engine, with or without sleep (one standard error is 0.008). The 200-question runs vary by about ±0.04, with or without a NUMA policy. We read all of these as unchanged.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Speed. Turning off custom all-reduce, as the merged executor requires, makes TP4 decode 41% slower at concurrency 1 (6.02 vs 4.26 ms per token). aoshen02/vllm#220 brings custom all-reduce back (5.03 ms), and aoshen02/vllm#239 keeps the fused all-reduce/mHC kernel too, matching the default (4.20 ms).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We also ran the merged executor on a second model: MiniMax-M3.1-Flash with TP4 on one GB300 node (driver 610.43.02), using the vLLM nightly 3d7020db with three changes. --disable-custom-all-reduce now also turns off MiniMax&#x27;s fused MoE-finalize kernel, whose NVLink multicast buffer otherwise makes Checkpoint hang (vllm#71959, merged). We added the locked cudaHostAlloc backups from Step 1 (vllm#72037, merged after that nightly, and vllm#72093). A fix in the sparse-attention warmup stops every worker from opening a CUDA context on GPU 0 (vllm-project/MSA#54, open). We used a BF16 KV cache instead of NVFP4, whose prefill needs a newer CUDA toolkit than that image ships.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Each row is five sleep/wake cycles with requests arriving at 0.5 per second. A normal start took 270–350 s on these nodes. After every wake, eight prompts gave the same tokens, chosen-token log-probabilities and top-5 tokens as before the first sleep, and KV cache capacity did not change. Every Checkpoint and Restore finished in 0.9–2.0 s per worker, well inside main&#x27;s 30 s deadline. Turning off the fused finalize kernel costs 5.8–6.1% output throughput at concurrency 1, 8 and 32, on top of custom all-reduce being off. On main, a client that disconnects while the engine is asleep stops the engine, and vllm#71958 fixes that.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The first sleep takes 5–12 s longer because it allocates and locks the host backups (86 GB, or 80 GiB, per GPU). Restore spends most of its time revisiting, page by page, the host memory the worker registered with the GPU (cudaHostRegister/cudaHostAlloc), so it grows with how much host memory is registered, not with how much it copies. With NUMA binding, the weight copies take 0.4–0.5 s each way instead of 0.5–1.3 s.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The first wake is sometimes slow: up to 17.1 s in the tables above, against 4.4–6.8 s for later wakes with checkpoint. Slow first wake explains why.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On Grace, the GPU reads host memory through the CPU&#x27;s own page tables. The kernel changes those entries all the time: NUMA balancing briefly makes them inaccessible to see who touches a page, and reclaim clears their access flag to find pages nobody uses, which is called aging. No data moves, but the GPU side has to catch up. Both remaining problems, the 128 MiB residue and the slow first wake, come from this, and every fix keeps the kernel away from the workers&#x27; memory.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">When the GPU touches an entry that NUMA balancing or aging has just changed, it faults. The UVM driver treats this like any fault on pageable memory and may move the page into GPU memory. For that it takes 128 MiB of GPU memory at once (64 × 2 MiB) and keeps it until the process exits. A NUMA memory policy removes the NUMA-balancing trigger, because the kernel skips NUMA balancing for any process that has one; under heavy host memory pressure, aging can still trigger it. Driver 580 never shows the residue: it always puts faulting pages in CPU memory.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The first sleep allocates hundreds of GB of host memory. On a node that is short on memory, reclaim then ages the worker&#x27;s registered host memory. On wake, Restore walks all of it. For every aged page the kernel sets the access flag again and flushes the TLB (the cache of page-table entries). On Grace each flush also waits for an invalidation in the SMMU, which translates the GPU&#x27;s accesses to host memory, and in the GPU. In a test program, aging 16 GiB of registered memory took Restore from 0.41 s to 2.43 s.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For 3 MiB on every GPU and a fast first wake, apply vllm#72093, vllm#67898, vllm#67899 and vllm#67900, plus the patches for your setup from Step 4. Set VLLM_WORKER_MULTIPROC_METHOD=spawn so vLLM binds the workers to their NUMA node, and in Docker add --cap-add SYS_NICE and --ulimit memlock=-1. The log should show numactl --cpunodebind=N --preferred=N. If the host has swap, also run the container without it (--memory X --memory-swap X). Under heavy host memory pressure, load nvidia_uvm with uvm_disable_sam_migration=1 as well.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What runs on main today is single-node TP without expert parallelism, on driver 610. Large models may hit main&#x27;s 30 s Restore deadline (see aoshen02/vllm#215). The executor checks the NCCL and all-reduce settings below at startup and names any that are missing; NVLS stays off until NVIDIA/nccl#2537 lands:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">export VLLM_SERVER_DEV_MODE=1 NCCL_IB_DISABLE=1 NCCL_NVLS_ENABLE=0 \ NCCL_CUMEM_ENABLE=1 NCCL_CUMEM_HOST_ENABLE=0 VLLM_USE_NCCL_SYMM_MEM=0 \ VLLM_ALLREDUCE_USE_SYMM_MEM=0 VLLM_ALLREDUCE_USE_FLASHINFER=0 \ VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=0 VLLM_FLASHINFER_ALLREDUCE_BACKEND=trtllm vllm serve deepseek-ai/DeepSeek-V4.1-Flash --tensor-parallel-size 4 \ --enable-sleep-mode --enable-nccl-comm-suspend --disable-custom-all-reduce \ --distributed-executor-backend vllm.v1.executor.cuda_checkpoint_executor.CUDACheckpointExecutor Then, from another shell once the server is up:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">curl -X POST &#x27;localhost:8000/sleep?level=1&#x27; curl -X POST &#x27;localhost:8000/wake_up&#x27; Limits and next steps Driver limits. After Restore, a process can&#x27;t import the same FABRIC memory from another node again (error 400), and FABRIC memory mapped with peer access fails to restore, so cross-node NCCL symmetric memory has to stay off. Scope. This is an in-place sleep on the same host, not migration. NCCL plans support for CRIU (Checkpoint/Restore In Userspace) and resuming on another node. Residue without the driver setting. Under heavy host memory pressure, a NUMA policy alone can still leave 128 MiB on a GPU. Rare slow first wake. With worker memory locked at startup, 2 of 32 runs on four nodes still had a slow first wake, and we haven&#x27;t found which pages aged first. Running without swap avoids aging altogether. Next. Land the vLLM PRs, move the NCCL side to NCCL_SUSPEND_GPU and run DP8EP8 over IB on driver 580. Acknowledgments Thanks to @penguin-wwy (Wizard Intelligence Learning Lab, WILL) for opening the original issue (vllm#59055) and to the vLLM maintainers for reviews.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Runtime state. It stays offloaded (438 MiB host per GPU) because it mixes scratch buffers with constants built at startup. Of it, 168 MiB never changes and 247 MiB are per-step index buffers that padded CUDA-graph rows read, so dropping them would need zeroing on wake and a change in every attention backend, for at most 247 MiB of host memory.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Where the 128 MiB residue comes from. We found the loader copies by intercepting cudaMemcpyAsync: routed-expert shards that copy_ stages and the MXFP8 scale loader&#x27;s repeat_interleave built pageable CPU temporaries that the allocator handed back at the same address for every layer. After pinned staging, the rest came from small pageable tensors in the worker&#x27;s malloc heap: each worker took about 7,700 GPU faults on pageable memory during startup, and on the GPUs with the residue one of them took the 128 MiB. The exact amount, 125–129 MiB, is the 2.5 MiB of driver state plus 2 MiB for each unused chunk of the batch. Clearing the access bit on a test buffer (madvise(MADV_COLD)) reproduces it on 24 of 24 GPUs; moving its pages to the other NUMA node does not (0 of 24). Locking memory from process start does not help (2 of 8 GPUs), because NUMA balancing also scans locked memory. On two other heavily pressured nodes (630–670 GB of page cache), unbound workers left it on 5 of 24 GPUs, strict binding on 0 of 24 and soft binding on 1 of 24. With uvm_disable_sam_migration=1, a test program left it on 0 of 16 GPUs against 15 of 16, and the full setup was at 3 MiB in all 33 sleeps on two nodes, with no change in gsm8k or timing.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Why driver 580 has no residue. Both drivers run Grace memory in CDMM mode, where the driver manages GPU memory instead of giving it to Linux as a NUMA node. In driver 580, UVM&#x27;s fault path always picks the nearest CPU node for a faulting page (uvm_ats_faults.c); driver 610 can pick GPU memory.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Slow first wake, measured. Without locking either the host backups or worker memory, the first wake took 18–24 s with checkpoint and 145 s on the nightly. Sampling the driver&#x27;s checkpoint threads with bpftrace at 499 Hz, two slow runs (16.9 and 15.9 s) spent about 10 s on the CPU, 66 % of the extra samples in the flag-reset and TLB-flush path (none in fast runs). In the 16 GiB test, invalidations went from 17.8 thousand to 280 thousand, about one per 64 KiB page. The same aging pass with swappiness 0, which is how the kernel behaves with full swap, left Restore at 0.42 s. The never-slow node had its 8 GB of swap full; the slow node had 7.6 GB free; no worker page was ever swapped out. Locking first and aging second gave 0.40 s; aging first and locking second gave 2.45 s. The first version of vllm#67898 locked at the first sleep and left 3 of 28 first wakes slow; locking at startup (mlockall(MCL_CURRENT | MCL_FUTURE | MCL_ONFAULT), which also covers the checkpoint image) gave 4 of 4 fast runs on the slow node. Strict binding kept numa_miss near 0, so all reclaim happened on one node.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Where Restore&#x27;s time goes. Each restore takes about 9 million minor page faults per worker (107.2 million per run of four workers and three restores, within 0.1 % across six traced runs), each re-establishing the page-table state of a page that is already present, at under 1 µs. 69 % fall in the two tables of DeepSeek-V4.1&#x27;s Engram memory module, kept in host memory in /dev/shm (94 GiB, registered with cudaHostRegister) and 30 % in cudaHostAlloc buffers such as the weight backups.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Decode speed with checkpoint. Time per output token (TPOT) at concurrency 1, driver 610, checkpoint vs default: 4.20 vs 4.26 ms for TP4 with custom all-reduce and fused all-reduce/mHC (aoshen02/vllm#239); prototypes: 5.60 vs 5.60 ms for TP4 with NVLS, and 7.15 vs 7.13 ms for DP4EP4 with Engram&#x27;s peer exchange kept on (a separate prototype; aoshen02/vllm#222 turns it off). With custom all-reduce off, TP4 takes 6.02 ms.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Automatic NUMA binding. It did not engage at first for three reasons: Docker&#x27;s default seccomp profile blocks get_mempolicy and set_mempolicy (--cap-add SYS_NICE allows them), it needs the spawn start method, and it only accepted the mp and uni executor names, which vllm#67900 extends to their subclasses. Otherwise vLLM logs &quot;Automatic NUMA binding unavailable on this host&quot; and starts unbound. Without vllm#67900, --numa-bind gives the same 3 MiB with strict binding, with more slow first wakes when host memory is tight.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">vLLM supports Amazon Ergo (1.1T MoE, 55B active, 1M context) on day 0 across GB300, GB200, B300, and H200 with DeepGEMM MegaMoE, selective FP8 KV cache, DSpark speculative decoding, and Day-0 LoRA RL.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On one NVIDIA Vera Rubin NVL72 rack, vLLM serves DeepSeek-V4.1-Flash on SemiAnalysis AgentX at 1.7M tokens/s per GPU at a P90 of 387 tokens/s per user, 58x GB300 NVL72 at the same interactivity.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Co-designing RL for a Qwen3-0.6B dense policy on Google Cloud TPU v7 across vLLM, Tunix, MaxText, and Pallas, with a 107x end-to-end speedup from ~100 minutes to ~56 seconds per true-8K RL cycle.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">In large-scale cluster training where compute resources are severely constrained, memory contention between inference and training has long been a systems engineering bottleneck. By driving sleep-state GPU memory usage down to near-zero, vLLM significantly enhances compute reuse efficiency in reinforcement learning loops, delivering substantial engineering value for lowering cluster operational costs.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/fa14fac000c06fed" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/ft_e7201a9ae82e6c48.jpg" alt="NSA says foreign actors are ‘actively targeting’ leading US AI companies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">NSA says foreign actors are ‘actively targeting’ leading US AI companies</h4>
+            </a>
+            
+            <a href="/news/af22d4a57688c457" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg" alt="A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">TechCrunch</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem</h4>
+            </a>
+            
+            <a href="/news/7388baaf068258b3" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://www.zdnet.com/wp-content/uploads/sites/3/MOVE-ITEM.png" alt="Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1 (David Gewirtz/ZDNET)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">ZDNET</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1 (David Gewirtz/ZDNET)</h4>
+            </a>
+            
+            <a href="/news/7198d33d1bd499bc" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">AI Security Institute</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "dacfaf25c0e291a7",
+      type: "news",
+      title: "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+      snippet: "The vLLM development team, in collaboration with NVIDIA and Alibaba Cloud, optimized the sleep mechanism for colocated reinforcement learning setups.",
+      url: window.location.href,
+      image_url: "https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
