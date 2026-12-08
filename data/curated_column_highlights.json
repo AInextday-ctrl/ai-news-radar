@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-08 21:36:36 UTC",
+  "generated_at": "2026-12-08 21:51:23 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-08 21:36:36 UTC",
+      "updated_at": "2026-12-08 21:51:23 UTC",
       "headline_item": {
         "id": "0d62104a3a2b5f20",
         "tag_zh": "📰 业界动态",
@@ -76,20 +76,22 @@
           "image_url": "",
           "published_at": "2026-12-08T21:13:31+00:00",
           "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZlNNV0tFcmFhRmJBVTg2UnlqQ09faTlRcTk3bFE0b0VEZFE5NUY0M2RHZjdMRjV5bHFWU0VUcDVrR1RDckhTOGgtVDdmVFZYM1AwSXR5b1gyN2t6ZFFYeFltQzFTRXk1clBTLXEzNE5jZVNZa0lQOHNfcVdrbzRQNFhTSDdmMFU1OEJZRlA4dkFscXVBa0U0ajNnNTNBeTVKdkd5dld5cnZ1TmNxNDdYNDdZeGc3aWNFVUxlQmFMb1pQazhtZ2h5WXZUTjRUTFc4MHM0T3VMV2Z6MGNoVU9paVJKa0VqVDdWbUE?oc=5",
-          "event_summary_zh": "更多技术实测与行业影响持续跟踪",
-          "event_summary_en": "AI attacks: When can CISOs delay a patch? VentureBeat",
+          "event_summary_zh": "面对AI辅助自动漏洞利用的威胁，Cobalt与Bedrock Data等企业的首席信息安全官正重新评估漏洞修复时效与自动化边界",
+          "event_summary_en": "Cobalt CISO Andrew Obadiaru and Bedrock Data CSO George Gerchow are reevaluating vulnerability patching timelines in response to accelerated AI-assisted cyberattacks. Recent disclosures from Google and CrowdStrike indicate that attackers are leveraging automated AI frameworks to weaponize newly released patches, forcing security teams to balance rapid automated remediation with rigorous human-in-the-loop checkpoints.",
           "core_facts_zh": [
-            "【核心事件】AI 攻击：CISO 何时可以推迟补丁发布？",
-            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
-            "【核心事实细节】AI在全球产业与技术前沿一线。"
+            "【核心事件】Cobalt首席信息安全官Andrew Obadiaru、Bedrock Data首席安全官George Gerchow：重新评估漏洞修补时效，在追求自动化快速修复与保留关键人工审核检查点之间寻求平衡",
+            "【起因与机理】Google与CrowdStrike发现攻击者正利用AI框架将新发布的应用漏洞快速转化为免人工的漏洞利用程序",
+            "【核心事实细节】企业安全高管面临AI辅助漏洞利用加速的威胁挑战。",
+            "【行业影响与走向】高风险特权操作仍严禁交由自主代理全权处理以防范连锁中断。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: AI attacks: When can CISOs delay a patch?",
-            "[Context & Motivation] AI attacks: When can CISOs delay a patch.",
-            "[Key Fact Detail] AI attacks: When can CISOs delay a patch?."
+            "[Core Event] Andrew Obadiaru (CISO at Cobalt) and George Gerchow (CSO at Bedrock Data): Reassessing patch deployment urgency and defining boundaries for automated remediation versus human checkpoints",
+            "[Root Cause & Mechanism] Google and CrowdStrike reported that attackers are using AI frameworks to rapidly weaponize disclosed software flaws into exploits",
+            "[Regulatory & Investigation Focus] Security executives face heightened threats from AI-accelerated vulnerability exploitation.",
+            "[Industry Impact & Outlook] High-risk privilege operations remain strictly restricted from full autonomous agent execution."
           ],
-          "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+          "industry_impact_zh": "AI辅助攻击工具的泛滥正在打破传统基于工单的漏洞修复周期，逼迫企业将安全运营从异步审查升级为实时阻断。然而，将特权吊销等高风险动作完全委任给自主代理仍面临极高的业务中断成本，这促使中高端企业转向‘自动化发现、人工把关修复’的混合架构。",
+          "industry_impact_en": "The proliferation of AI-assisted exploit tools is breaking traditional ticket-based patching cycles, forcing enterprises to shift from asynchronous reviews to real-time containment. However, delegating high-risk actions like privilege revocation to autonomous agents carries prohibitive business disruption costs, driving organizations toward a hybrid architecture of automated detection with human-governed remediation."
         },
         {
           "id": "5cf6b0df41955194",
@@ -124,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-08 21:36:36 UTC",
+      "updated_at": "2026-12-08 21:51:23 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -174,6 +176,34 @@
           },
           "published_at": "2026-12-08T18:38:52+00:00",
           "url": "https://x.com/demishassabis/status/2130371548532167164"
+        },
+        {
+          "id": "8fdbb30c20ce6a53",
+          "name": "Yann LeCun",
+          "handle": "@ylecun",
+          "role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ylecun",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "推理时的搜索来解决，幸运的是，大多数现代基于法学硕士的人工智能助手都会这样做。没有它就没有好的数学和编码。\n2.离散标记空间中的搜索/推理。这对于数学和编码来说非常有效，因为仅仅对符号序列的操作就构成了一种推理形式。但对于大多数其他领域，推理/规划大多数发生在抽象表示空间（最好是连续的）中。\n3. 生成预测：GPT 风格的生成生成非常适合离散标记序列。它根本不适用于来自现实世界的高维、连续、噪声信号。\n4. 没有世界模型，没有规划：为了可靠并处理新情况，代理系统必须能够预测其行为的后果。这就是世界模型。有了它，代理系统可以（通过搜索/优化）规划完成任务的一系列操作。基于法学硕士的系统没有世界模型。\n\n我很高兴看到现在主流的法学硕士都在使用搜索。但这个想法已经很老了。 FAIR-Paris 的 Genesis 团队在 2022 年使用法学硕士和树搜索来做数学。顺便说一句，这个项目后来变成了 Llama。\n\n自然，树搜索是大多数棋盘游戏玩家的基础，AlphaZero、AlphaGo、DeepBlue、Belle，一直追溯到 Samuel 1964 年的西洋跳棋玩家。\n\n搜索/优化也是图模型中推理的基础，也是“经典”人工智能、机器人和最优控制中规划的基础。",
+          "event_context_en": "What they call \"test-time compute\" which I've called \"inference by search and optimization\" (a feature of \"energy-based ",
+          "quote_zh": "他们所谓的“测试时计算”，我称之为“通过搜索和优化进行推理”（我 20 多年来一直倡导的“基于能量的模型”的一个功能）是我一直倡导的事情之一。\n我反对自回归预测。\n\n纯LLM（ChatGPT风格）有几个主要限制：\n1.自回归预测。这可以通过推理时的搜索来解决，幸运的是，大多数现代基于法学硕士的人工智能助手都会这样做。没有它就没有好的数学和编码。\n2.离散标记空间中的搜索/推理。这对于数学和编码来说非常有效，因为仅仅对符号序列的操作就构成了一种推理形式。但对于大多数其他领域，推理/规划大多数发生在抽象表示空间（最好是连续的）中。\n3. 生成预测：GPT 风格的生成生成非常适合离散标记序列。它根本不适用于来自现实世界的高维、连续、噪声信号。\n4. 没有世界模型，没有规划：为了可靠并处理新情况，代理系统必须能够预测其行为的后果。这就是世界模型。有了它，代理系统可以（通过搜索/优化）规划完成任务的一系列操作。基于法学硕士的系统没有世界模型。\n\n我很高兴看到现在主流的法学硕士都在使用搜索。但这个想法已经很老了。 FAIR-Paris 的 Genesis 团队在 2022 年使用法学硕士和树搜索来做数学。顺便说一句，这个项目后来变成了 Llama。\n\n自然，树搜索是大多数棋盘游戏玩家的基础，AlphaZero、AlphaGo、DeepBlue、Belle，一直追溯到 Samuel 1964 年的西洋跳棋玩家。\n\n搜索/优化也是图模型中推理的基础，也是“经典”人工智能、机器人和最优控制中规划的基础。",
+          "quote_en": "What they call \"test-time compute\" which I've called \"inference by search and optimization\" (a feature of \"energy-based models\" which I've been advocating for over 20 years) is one of the things I've been advocating for.\nI opposed it to auto-regressive prediction.\n\nThere are several main limitations of pure LLMs (ChatGPT style):\n1. Auto-regressive prediction. This can be fixed by search at inference time, which most modern LLM-based AI assistants do, thankfully. No good math and coding without it.\n2. Search/reasoning in discrete token space. This works well for math and coding, because the mere manipulation of symbol sequences constitutes a form a reasoning. But for most other domains, reasoning/planning most take place in abstract representation space (preferably continuous).\n3. Generative prediction: GPT-style generative production works well with sequences of discrete tokens. It simply does not work well for high-dimensional, continuous, noisy signals from the real world.\n4. No world models, no planning: to be reliable, and to handle new situations, an agentic system must be able to predict the consequences of its actions. That's a world model. With it, an agentic system can plan (by search/optimization) a sequence of actions that accomplish a task. LLM-based systems don't have world models.\n\nI'm glad to see that mainstream LLMs are using search nowadays. But the idea is old. The Genesis team at FAIR-Paris was using LLMs with tree search to do mathematics in 2022. That project became Llama, BTW.\n\nNaturally, tree search is the basis of most board game players, AlphaZero, AlphaGo, DeepBlue, Belle, all the way back to Samuel's 1964 checkers player.\n\nSearch/optimization is also the basis of inference in graphical models, and the basis of planning in \"classical\" AI, robotics, and optimal control.",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-08T14:29:35+00:00",
+          "url": "https://x.com/ylecun/status/2130308815035789454"
         },
         {
           "id": "1321a8022da62864",
@@ -258,40 +288,12 @@
           },
           "published_at": "2026-12-08T20:51:30+00:00",
           "url": "https://x.com/thisiskp_/status/2130404925964218418"
-        },
-        {
-          "id": "2732e31591ddc7f9",
-          "name": "@TWiT",
-          "handle": "@TWiT",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/TWiT",
-          "topic_zh": "推理架构与深度思考",
-          "topic_en": "Reasoning & Deep Search",
-          "event_context_zh": "您的本地人工智能可能会很慢，因为它进行的推理超出了您的需要。 Mikah Sargent 演示了 Ollama 设置，该设置可以缩短更简单问题的等待时间，而无需升级您的 Mac。在 Hands-On AI 上尝试一下：https://twit.tv/shows/hands-on-ai/epis",
-          "event_context_en": "Your local AI might be slow because it's doing more reasoning than you need.\n\nMikah Sargent demonstrates an Ollama setti",
-          "quote_zh": "您的本地人工智能可能会很慢，因为它进行的推理超出了您的需要。\n\nMikah Sargent 演示了 Ollama 设置，该设置可以缩短更简单问题的等待时间，而无需升级您的 Mac。\n\n在 Hands-On AI 上尝试一下：\nhttps://twit.tv/shows/hands-on-ai/episodes/9",
-          "quote_en": "Your local AI might be slow because it's doing more reasoning than you need.\n\nMikah Sargent demonstrates an Ollama setting that can shorten the wait for simpler questions, without upgrading your Mac.\n\nTry it on Hands-On AI:\nhttps://twit.tv/shows/hands-on-ai/episodes/9",
-          "thesis_zh": "深入探讨推理架构与深度思考的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Reasoning & Deep Search, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-08T20:17:02+00:00",
-          "url": "https://x.com/TWiT/status/2130396255029223487"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-08 21:36:36 UTC",
+      "updated_at": "2026-12-08 21:51:23 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
