@@ -1,12 +1,32 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-08 20:53:25Z
+生成时间: 2026-12-08 21:08:10Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### ClickHouse拟以250亿美元估值新一轮融资
+- 落地页链接: https://ainewsradar.xyz/zh/news/a65cf42250a6081d
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-08/clickhouse-in-talks-for-25-billion-value-with-goldman-led-round)
+- 核心摘要: 开源数据库厂商ClickHouse正洽谈由高盛领投5亿美元融资，估值较年初跃升至250亿美元
+- 核验事实清单:
+  * 【核心事件】ClickHouse Inc.（数据库公司）、高盛（投资机构）在一级市场股权融资：洽谈5亿美元融资，目标估值250亿美元
+  * 【起因与机理】AI工作负载激增带来对高性能数据分析处理的强劲需求
+  * 【关键数据与实测】核心交易：洽谈5亿美元融资，估值目标250亿美元。
+  * 【行业影响与走向】后续影响：强化与Snowflake及Databricks在AI数据处理领域的竞争格局。
+
+### Concept获1800万美元融资研发AI代理
+- 落地页链接: https://ainewsradar.xyz/zh/news/81381cec14cdd722
+- 原始信源: TechCrunch (https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/)
+- 核心摘要: Concept完成1800万美元种子轮融资，旨在开发具备职场协作意识的AI代理工具Operator
+- 核验事实清单:
+  * 【核心事件】Concept（初创公司）、Andreessen Horowitz（领投机构）在企业级AI代理市场：完成1800万美元种子轮融资，推出Operator代理工具
+  * 【起因与机理】当前AI代理缺乏职场语境与协作能力，导致企业落地效果不佳
+  * 【关键数据与实测】融资详情：1800万美元种子轮融资。
+  * 【各方立场与态度】商业愿景：解决企业AI代理在复杂组织协作中的能力缺失。
 
 ### 苹果2027年产品计划：折叠屏iPhone与AI穿戴设备
 - 落地页链接: https://ainewsradar.xyz/zh/news/b932bbb26cf5de41
@@ -28,15 +48,15 @@
   * 【关键数据与实测】案件关联Supermicro前联合创始人Wally Liaw，涉案金额高达25亿美元。
   * 【各方立场与态度】反映美方对第三国转口与离岸数据中心规避出口管制行为的打击力度全面升级。
 
-### Google发布Nano Banana 3，对标专业图形设计软件
+### 谷歌发布Nano Banana 3图像模型
 - 落地页链接: https://ainewsradar.xyz/zh/news/1a2f6f35516015f0
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMi1gFBVV95cUxOclpIbGNvM2R2YllDUFlzemxad1RxT2psRHpTM0JnaExQZGZzVW1KLWV0RGFaRlJ2Tk5RRDVTNXVLeWlReVQ0TFdWM1lYd04ya2xKcmZJcWx6WnllaklRdzJSUEZHa1NEQVVzWjdhN3pub09LQmRUTjFjVlljb2tvUlN5OHYxTTdWX2xvTWVoLTZ3LUdMalk0cXFwMlQ4SnczRmZOWE1nMVVvVDZueWNYMFZ3SHFGZG9NNWxoYkVSNUExRUVhQ1JjRW13elNKQ3pFNDBIbU5n?oc=5)
-- 核心摘要: Google DeepMind推出支持原生场景解构与矢量导出的Nano Banana 3，挑战Adobe市场份额
+- 核心摘要: Google DeepMind发布图像模型Nano Banana 3，支持图像层级分解与8K输出，直指Adobe市场
 - 核验事实清单:
-  * 【核心事件】谷歌深度思维在专业图形创作市场：发布Nano Banana 3，支持分层编辑与矢量导出
-  * 【起因与机理】将AI能力从消费级图生图扩展至企业级生产力设计工作流
-  * 【关键数据与实测】1K (1024×1024px): 1,120 tokens — $0.0336 Standard / $0.0168 Batch。
-  * 【各方立场与态度】通过API深度介入专业创作软件生态。
+  * 【核心事件】谷歌深度思维在生成式AI影像生产市场：发布Nano Banana 3，具备图像分解编辑、SVG导出及8K能力
+  * 【起因与机理】将单一生成工具向专业影像创作工作流演进，抢占Adobe生态份额
+  * 【关键数据与实测】技术规格：支持场景分解、8K upscale、HEX色值/字体控制及SVG导出。
+  * 【行业影响与走向】行业影响：将繁琐的图片处理工作流压缩为单一API/对话式交互。
 
 ### 微软总裁布拉德·史密斯发出AI安全警告
 - 落地页链接: https://ainewsradar.xyz/zh/news/90db88c48cc76294
@@ -155,15 +175,15 @@
   * 【关键数据与实测】Would I write 20k lines of code to make my home stereo slightly more usable。
   * 【行业研判】我刚刚在我的地下室用一个 20 年前的接收器构建了一个定制的多区域 945 W 智能放大器，这给我带来了很多乐趣，而这个接收器从来没有被设计用来连接任何东西。
 
-### Meta更新Muse Ember 1.1，大幅降低代理任务成本
+### Meta更新Muse Ember模型降低成本
 - 落地页链接: https://ainewsradar.xyz/zh/news/1d75faa54af8193a
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMixAFBVV95cUxNelR5dlZIOFJDV3VUSFZGRE9FbFZhc1ViQzhxTXBtSmVCeS12ZkRsMEcxeWZ5UDlnZXhVc3VOZ2IwR0ZHU3ZwT2NPNEoxWWFVZUVNU055SzNQMWdXTEE5bGVualF0NWNFVldtRHo0ajZxdHBDQUxVUkVVNkpnTHlxUkw4MUtoYS03cWNEbTYzNUY4ZlJQdHplRERfcFBka2o1Z2xBa1kyUFdHRy1NRk5Qd1pVUkhKWjQxX09jZHlpbGd2RURQ?oc=5)
-- 核心摘要: Meta推出轻量级模型Muse Ember 1.1，通过重构架构将任务成本降低50%
+- 核心摘要: Meta发布Muse Ember 1.1，通过重构架构大幅降低长上下文提示的调用成本
 - 核验事实清单:
-  * 【核心事件】Meta在企业级AI计算市场：发布Muse Ember 1.1并重构计算架构以降低成本
-  * 【起因与机理】针对AI代理频繁执行工具调用的高昂成本痛点进行防御性定价
-  * 【关键数据与实测】任务推理成本降低约50%。
-  * 【各方立场与态度】针对AI代理的高频工具调用场景进行定向优化。
+  * 【核心事件】Meta在企业级AI模型服务市场：发布Muse Ember 1.1，大幅降低长Prompt处理成本及缓存价格
+  * 【起因与机理】针对AI代理任务中重复调用导致的成本攀升，提升在推理市场的定价优势
+  * 【关键数据与实测】定价优势：取消长Prompt（>200k tokens）3倍附加费，缓存读取费用降至0.002美元/百万token。
+  * 【各方立场与态度】战略重心：通过极致的成本效率捕获企业高频AI代理任务市场。
 
 ### Vevo运营调整：环球与索尼音乐接管业务
 - 落地页链接: https://ainewsradar.xyz/zh/news/b4680c87581666ff
@@ -284,24 +304,6 @@
   * 【关键数据与实测】7 月份，我们估计这一差距为 4-7 个月，低于 2025 年大部分时间的 6-10 个月。
   * 【各方立场与态度】英国在全球大模型开源社区与技术研发一线。
 
-### 谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）
-- 落地页链接: https://ainewsradar.xyz/zh/news/61b4e45419a257f4
-- 原始信源: Google (https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/)
-- 核心摘要: Nano Banana 3 解锁了 Gemini 中所有新的图像生成和编辑功能。我们还通过新的图库和自定义样式重新设计了创建和编辑图像的方式。您的浏览器不支持音频元素
-- 核验事实清单:
-  * 【核心事件】谷歌 (Google / DeepMind)：谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）
-  * 【核心事实细节】谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）。
-  * 【行业研判】我们将推出最新的图像模型 Nano Banana 3，以及 Gemini 中更新的创建和编辑工具。
-
-### 双子座纳米香蕉3
-- 落地页链接: https://ainewsradar.xyz/zh/news/47a0958a9a11b4a4
-- 原始信源: Hacker News (https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
-- 核心摘要: Nano Banana 3 是我们迄今为止最好、最精确的图像模型。挑选图像中的任何对象并对其进行编辑，同时场景的其余部分保持不变。它还带来了透明的背景、更一致的角色以及可以持续多次的编辑
-- 核验事实清单:
-  * 【核心事件】leumon：双子座纳米香蕉3
-  * 【关键技术规格】Nano Banana 3 是我们迄今为止最好、最精确的图像模型。
-  * 【行业研判】我们正在推出 Nano Banana 3，我们最新的 i。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -310,8 +312,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/1c5edee7c934959a
 - 官方/开源地址: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
 - 一句话亮点: 用于编码代理的 Chrome DevTools
-- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,989 Stars，总计 62,181 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,989 Stars (总星标 62,181)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: chrome-devtools-mcp 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,989 Stars，总计 62,184 Stars）。用于编码代理的 Chrome DevTools，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,989 Stars (总星标 62,184)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
@@ -328,8 +330,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/512e025f705d6a7c
 - 官方/开源地址: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - 一句话亮点: 红队自主黑客代理
-- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,309 Stars，总计 9,122 Stars）。红队自主黑客代理，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,309 Stars (总星标 9,122)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,309 Stars，总计 9,127 Stars）。红队自主黑客代理，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,309 Stars (总星标 9,127)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -337,8 +339,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/e7d9a48b7933dce7
 - 官方/开源地址: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - 一句话亮点: 代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个
-- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,720 Stars，总计 9,917 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,720 Stars (总星标 9,917)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,720 Stars，总计 9,928 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,720 Stars (总星标 9,928)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -346,8 +348,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0831ca93321eceea
 - 官方/开源地址: https://github.com/elementalsouls/Claude-BugHunter?ref=ainewsradar
 - 一句话亮点: 用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式
-- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +6,959 Stars，总计 36,692 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,959 Stars (总星标 36,692)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Claude-BugHunter 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +6,959 Stars，总计 36,696 Stars）。用于 bug 搜寻和外部红队工作的 Claude Code 技能包 - 85 项技能、16 个斜杠命令、跨 24 个核心漏洞策划的 681 个披露报告模式，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,959 Stars (总星标 36,696)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/elementalsouls/Claude-BugHunter.git`
 
@@ -355,17 +357,17 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/d38b826ea5ce4d81
 - 官方/开源地址: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - 一句话亮点: 阻止编码代理隐藏答案的技能。多动症友好的输出。
-- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,113 Stars，总计 65,516 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,113 Stars (总星标 65,516)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,113 Stars，总计 65,522 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,113 Stars (总星标 65,522)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ayghri/i-have-adhd.git`
 
 ### infisical
 - 落地页链接: https://ainewsradar.xyz/zh/tools/948a2caf4d75b6b9
 - 官方/开源地址: https://github.com/Infisical/infisical?ref=ainewsradar
-- 一句话亮点: Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。
-- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,977 Stars，总计 33,350 Stars）。Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,977 Stars (总星标 33,350)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 一句话亮点: Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。
+- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,977 Stars，总计 33,351 Stars）。Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,977 Stars (总星标 33,351)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Infisical/infisical.git`
 
@@ -373,8 +375,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b083f806d24b3ce
 - 官方/开源地址: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - 一句话亮点: 排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。
-- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,959 Stars，总计 82,344 Stars）。排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,959 Stars (总星标 82,344)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: last30days-skill 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,959 Stars，总计 82,345 Stars）。排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,959 Stars (总星标 82,345)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -382,8 +384,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dfc8bd812481c2fd
 - 官方/开源地址: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - 一句话亮点: 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、A
-- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,079 Stars，总计 12,914 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,079 Stars (总星标 12,914)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,079 Stars，总计 12,924 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,079 Stars (总星标 12,924)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -391,28 +393,28 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6c89713cdc5e36bb
 - 官方/开源地址: https://github.com/stablyai/orca?ref=ainewsradar
 - 一句话亮点: Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。
-- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +15,894 Stars，总计 166,227 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +15,894 Stars (总星标 166,227)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +15,894 Stars，总计 166,235 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +15,894 Stars (总星标 166,235)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/stablyai/orca.git`
-
-### opengame
-- 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
-- 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
-- 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
-- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,559 Stars，总计 6,245 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,559 Stars (总星标 6,245)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
 
 ### hermes-agent
 - 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
 - 官方/开源地址: https://hermes-agent.nousresearch.com?ref=ainewsradar
 - 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,298 Stars，总计 269,284 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,298 Stars (总星标 269,284)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,302 Stars，总计 269,290 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,302 Stars (总星标 269,290)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/hermes-agent.git`
+
+### opengame
+- 落地页链接: https://ainewsradar.xyz/zh/tools/c033e01ce67d18e4
+- 官方/开源地址: https://github.com/nexu-io/opengame?ref=ainewsradar
+- 一句话亮点: 超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex
+- 核心概览: opengame 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,549 Stars，总计 6,245 Stars）。超级游戏代理 — 推出您的第一款价值 10 万美元的 AI 游戏。 Unity 和 Unreal 适用于 20 多个编码代理（Claude Code、Codex、DeepSeek）以及 100 多个病毒游戏可供重新混合。磷，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,549 Stars (总星标 6,245)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/nexu-io/opengame.git`
 
 ### sculta
 - 落地页链接: https://ainewsradar.xyz/zh/tools/2fdff8805d90c55d
