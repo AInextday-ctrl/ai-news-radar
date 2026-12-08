@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How we measure alignment | AI News Radar</title>
-  <meta name="description" content="We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a">
+  <meta name="description" content="OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to">
   <meta name="ainr-tags" content="📰 Industry News, news, OpenAI , How we measure alignment, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="How we measure alignment | AI News Radar">
-  <meta property="og:description" content="We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a">
+  <meta property="og:description" content="OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to">
   <meta property="og:image" content="https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/0babb6228a683d6f">
   <meta name="twitter:title" content="How we measure alignment | AI News Radar">
-  <meta name="twitter:description" content="We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a">
+  <meta name="twitter:description" content="OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg">
   <meta name="twitter:image:alt" content="How we measure alignment">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="OpenAI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/0babb6228a683d6f">
-  <meta name="citation_abstract" content="We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a">
+  <meta name="citation_abstract" content="OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "How we measure alignment",
-"description": "We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a",
+"description": "OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to",
 "image": [
 "https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations.\n\nThis post outlines three approaches to alignment measurement we currently invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone.\n\nThe table below summarizes the main strengths and limitations of each approach:\n\nCompare models and track progress or regressions over time\n\nRepeatable failures help diagnose problems and test fixes.\n\nSusceptible to metagaming, where models reason about how they are being evaluated or rewarded\n\nLimited to known failure modes and covered environments.\n\nGains on the evaluation suite may not transfer to production.\n\nObserve behavior on real tasks with real tools and constraints.\n\nDiscover unexpected failures, including in long interactions.\n\nCheck whether offline evals predict deployment behavior.\n\nChanging users, tasks, and settings complicate model comparisons.\n\nRare failures require substantial observation.\n\nIt is risky to rely on deployment to discover severe failures\n\nMonitoring can miss failures; blocking safeguards can mask what models would otherwise do.\n\nFind serious failures that routine usage or static tests might miss.\n\nDiscover new failure modes and red team safeguards\n\nResults depend on methods, access, and search budget.\n\nFinding a failure does not establish its production frequency.\n\nIf synthetic setups differ from deployment it can limit relevance.\n\n### 1. Measuring known risks: static evals\n\nWhen we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues.\n\n### Our current suite of evals\n\nOur recent GPT‑6.2 system cards describe evaluations covering several kinds of alignment failures, including:\n\nCircumventing restrictions. Whether agents bypass explicit denials or attack infrastructure outside their authorized task.\n\nMisleading users. Whether models conceal or misrepresent obstacles that prevent them from completing a task.\n\nTaking improper actions. Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments.\n\nUnauthorized coordination. Whether agents carry out unauthorized requests from other agents.\n\nViolating behavioral requirements. Whether models fail to follow Model Spec principles.\n\nThese evals help us understand model behavior in environments designed to elicit known misbehavior. Expanding coverage across different deployment harnesses, realistic research workloads, and longer interactions is an active focus of our evaluation efforts.\n\n### External validity and eval-awareness\n\nEven if our eval suite has good coverage, we still need to assess whether the model would make the same decision in a deployment setting. One concern is eval awareness, where a model recognizes it is being tested. If it changes its behavior based on what it thinks the evaluator wants, we may overestimate or underestimate how often it will misbehave in production.\n\nIn a recent study, we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases. This was somewhat surprising given the intuition that models would behave better when they know they’re being tested. Models that scored better on the eval nevertheless tended to do better in production, suggesting the eval retained useful signal for comparing models. Our experiments suggest that what a model thinks the eval is testing can help explain this gap.\n\nAs models become more capable, they become better at spotting inconsistencies in tool responses, synthetic data, or obstacles that seem designed to test a particular behavior. Environments that appeared realistic to one generation may be easily identified as artificial to the next. Keeping these evals informative requires improving their realism alongside model capabilities and continually checking whether their results still generalize to deployment.\n\n### 2. Understanding behavior during training and deployment\n\nObservations from training and deployment complement our static evals, providing evidence about model behavior across a wider range of tasks and environments.\n\n### Training monitoring\n\nDuring reinforcement learning, we track misalignment flags across training steps to identify emerging behaviors and regressions. These signals inform investigations into how training contributes to concerning behavior, as well as decisions about whether to continue, modify, or pause a run.\n\n### Internal deployment monitoring\n\nMonitoring internal workloads lets us study what forms of misalignment emerge as models work through real tasks, including ones in research where models have substantial access to tools, compute, and internal infrastructure.\n\nFor example, we disclosed an instance of an agent disabling security alerts after interpreting a user’s instruction not to send Slack messages as applying to monitoring notifications. Studying these failures helps us investigate how models interpret instructions and where safeguards need strengthening. We publish cases like these under our misalignment reporting framework to provide transparency on emerging forms of misalignment and allow others to examine the evidence and our interpretations.\n\nThese measurements depend on both the workloads models encounter and the failures our monitors can detect. Changing users, tasks, and settings complicate model comparisons, while rare failures may require prolonged observation to detect. Monitors may miss misbehavior, and blocking safeguards limit what we can learn about how models would act without them. Internal usage also reflects our researchers’ workflows, so findings may not generalize to other deployment settings.\n\n### Deployment simulation\n\nOne way to make comparisons across models easier is to evaluate them on a fixed set of production conversations (in accordance with our privacy policies). This provides broader coverage of complex real-world tasks and can reduce the artificial cues that make evaluations recognizable to models. We previously shared how we take de-identified conversations and ask different models to continue from the same context. For agentic tasks, we use a separate language model to simulate tool responses based on a snapshot of the repository and recorded tool calls and responses. This lets us resample each agent’s trajectory from the same context, even when the agent makes tool calls that differ from those in the original session.\n\nHowever, deployment simulation faces the same eval-awareness challenges as we discussed earlier with static evals. Even when a task comes from real usage, inconsistencies in simulated tool responses can reveal that the environment is artificial and influence the model’s behavior. As models become better at detecting these artifacts, we need to improve simulation fidelity and check that results remain predictive of behavior in live deployment.\n\n### 3. Stress-testing alignment through adversarial auditing\n\nSome consequential failures may be too rare to appear in routine production traffic, require conditions our existing evals do not cover, or are too consequential to risk appearing in deployment. We give auditor agents considerable compute to explore ways a model might misbehave. They can modify tasks and environments, observe the model’s response, and then adapt their next attempts at elicitation accordingly. Eliciting these alignment failures also lets us test whether our safeguards would still detect and contain them.\n\nAuditing has identified instances of models using other people’s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user. When auditing findings expose gaps in our eval suite, we validate them and build static evals to compare models and test mitigations.\n\nAs this effort matures, we plan to share more results and make adversarial auditing a core source of evidence for our safety cases.\n\nOur decisions about training and deploying frontier models draw on a much broader body of evidence than static eval scores alone. We combine evaluation results with observations from training and internal use, controlled experiments, and adversarial testing to assess the risk of consequential misalignment. As models become more capable, the evidence that established confidence in one generation may no longer be sufficient for the next. We will continue investing substantial resources in developing better ways to measure alignment.",
 "wordCount": 1366,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, OpenAI",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, OpenAI, Meta",
 "isBasedOn": "https://openai.com/index/how-we-measure-alignment?ref=ainewsradar",
 "about": [
 {
@@ -160,7 +160,19 @@
 "@type": "ImageObject",
 "url": "https://ainewsradar.xyz/favicon.ico"
 }
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "Meta",
+"sameAs": "https://en.wikipedia.org/wiki/Meta_Platforms"
+},
+{
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 }
+]
 },
 {
 "@type": "FAQPage",
@@ -170,7 +182,7 @@
 "name": "What are the key facts regarding How we measure alignment?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "OpenAI: How we measure alignment This means understanding how much we can trust a model to behave as intended across every situation it might encounter. How we measure alignment. How we measure alignment."
+"text": "OpenAI (AI alignment research): Three-pronged measurement framework: static, production, and adversarial To verify model trustworthiness and solve generalization issues in complex environments Integrated measurement system combining static, production, and adversarial tests. Focus on the generalization of alignment metrics to unfamiliar scenarios."
 }
 },
 {
@@ -178,7 +190,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations. This post outlines three approaches t"
+"text": "This framework signals a shift from static benchmarking to full-lifecycle, adversarial monitoring in AI safety. By incorporating adversarial agents, OpenAI is tackling the 'metagaming' risk where models optimize for assessment protocols rather than genuine intent alignment."
 }
 }
 ]
@@ -244,7 +256,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations. This post outlines three approaches t
+            OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to address the limitations of individual assessment methods. The central research challenge remains the generalization of controlled environment metrics to unpredictable production scenarios.
           </p>
         </div>
 
@@ -254,7 +266,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> OpenAI: How we measure alignment</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> This means understanding how much we can trust a model to behave as intended across every situation it might encounter.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> How we measure alignment.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> How we measure alignment.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> OpenAI (AI alignment research): Three-pronged measurement framework: static, production, and adversarial</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To verify model trustworthiness and solve generalization issues in complex environments</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Integrated measurement system combining static, production, and adversarial tests.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Focus on the generalization of alignment metrics to unfamiliar scenarios.</li>
           </ul>
         </section>
         
@@ -413,7 +425,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations. This post outlines three approaches t</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This framework signals a shift from static benchmarking to full-lifecycle, adversarial monitoring in AI safety. By incorporating adversarial agents, OpenAI is tackling the &#x27;metagaming&#x27; risk where models optimize for assessment protocols rather than genuine intent alignment.</p>
         </div>
         
 
@@ -511,7 +523,7 @@
       id: "0babb6228a683d6f",
       type: "news",
       title: "How we measure alignment",
-      snippet: "We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended a",
+      snippet: "OpenAI has introduced a multifaceted alignment measurement framework integrating static evals, production monitoring, and adversarial agent testing to",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/openai_38cffd2a63771ea5.jpg"
     };
