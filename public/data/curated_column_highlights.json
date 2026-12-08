@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-08 17:36:08 UTC",
+  "generated_at": "2026-12-08 17:50:52 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-08 17:36:09 UTC",
+      "updated_at": "2026-12-08 17:50:53 UTC",
       "headline_item": {
-        "id": "7388baaf068258b3",
+        "id": "af22d4a57688c457",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "谷歌发布Nano Banana 3图像模型",
-        "title_en": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1 (David Gewirtz/ZDNET)",
-        "source": "ZDNET",
-        "author": "ZDNET",
-        "cover_image": "https://www.zdnet.com/wp-content/uploads/sites/3/MOVE-ITEM.png",
-        "image_url": "https://www.zdnet.com/wp-content/uploads/sites/3/MOVE-ITEM.png",
-        "published_at": "2026-12-08T17:21:15+00:00",
-        "url": "https://www.zdnet.com/innovation/google-nano-banana-3-release/",
-        "event_summary_zh": "谷歌推出旗舰图像生成模型Nano Banana 3，支持图层编辑、SVG导出与空间智能精准控制",
-        "event_summary_en": "Google's media generation product director Kate Trono and DeepMind distinguished designer Johnnie Manzari officially launched Nano Banana 3, a frontier image generation model featuring editable layers and spatial intelligence for precise object-level manipulation.",
+        "title_zh": "AI安全初创公司Formal获3500万美元A轮融资",
+        "title_en": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
+        "source": "TechCrunch",
+        "author": "Julie Bort",
+        "cover_image": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
+        "image_url": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
+        "published_at": "2026-12-08T17:35:02+00:00",
+        "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+        "event_summary_zh": "由创始人Mokhtar Bacha领导的网络安全初创公司Formal宣布获得由Andreessen Horowitz领投的3500万美元A轮融资，旨在通过网络层面的细粒度访问控制解决AI时代的网络安全顽疾",
+        "event_summary_en": "Cybersecurity startup Formal, led by 26-year-old founder Mokhtar Bacha, has secured a $35 million Series A round led by Andreessen Horowitz partner Zane Lackey, with participation from Thrive Capital, Y Combinator, and Definition Capital, bringing its total funding to approximately $40 million. Formal addresses AI-era security challenges by applying network-layer proxy controls inspired by blockchain architectures, enforcing granular least-privilege access policies for autonomous AI agents and human users.",
         "core_facts_zh": [
-          "【核心事件】谷歌媒体生成产品总监Kate Trono与DeepMind杰出设计师Johnnie Manzari：发布新一代图像生成模型Nano Banana 3，支持图像分层、独立对象编辑、文本重写与空间智能精准控制",
-          "【起因与机理】克服传统文本生成图像缺乏一致性与局部精确控制的行业痛点，向专业设计工具领域拓展",
-          "【关键技术规格】谷歌发布Nano Banana 3图像生成模型并引入分层编辑能力。",
-          "【各方立场与态度】标志着AI生图工具向专业设计领域渗透，对传统设计工作流构成冲击。"
+          "【核心事件】Formal 创始人兼首席执行官 Mokhtar Bacha、Andreessen Horowitz 领投合伙人 Zane Lackey：Formal获得3500万美元A轮融资，总融资额达4000万美元，通过网络层可编程代理和客户端实施细粒度权限控制",
+          "【起因与机理】应对AI代理与人类在接入企业系统后面临的传统“最省权限原则”难以执行、过度授权导致的底层安全风险",
+          "【关键数据与实测】Formal完成3500万美元A轮融资，总融资金额达到约4000万美元。",
+          "【各方立场与态度】直击AI代理与人类用户在获得系统访问权后难以落实‘最省权限原则’的安全行业痛点。"
         ],
         "core_facts_en": [
-          "[Core Event] Kate Trono (Gemini Product Director) and Johnnie Manzari (Distinguished Designer at Google DeepMind): Released Nano Banana 3 featuring layered image editing, object isolation, text rewriting, and spatial intelligence",
-          "[Root Cause & Mechanism] To overcome the lack of consistency and precision in text-to-image generation and target professional design workflows",
-          "[Key Metrics] Those with pro plans can upscale images to 8K.",
-          "[Key Position & Outlook] Marks the transition of AI image generators into professional design workflows."
+          "[Core Event] Mokhtar Bacha (Founder & CEO of Formal) and Zane Lackey (General Partner at Andreessen Horowitz): Formal secured $35 million in Series A funding, bringing total capital to $40M, utilizing network-layer proxies to enforce least-privilege security policies",
+          "[Root Cause & Mechanism] To solve the critical vulnerability of over-privileged autonomous AI agents and humans gaining unchecked access to internal enterprise systems",
+          "[Key Metrics] Formal closed a $35 million Series A funding round, totaling $40M in capital raised.",
+          "[Key Position & Outlook] Addresses the core security challenge of enforcing the 'least privilege' principle for autonomous AI agents."
         ],
-        "industry_impact_zh": "图像生成模型正从宏观风格渲染向微观实体解构演进，空间智能与图层化编辑正在模糊AI生成工具与传统专业设计软件的边界。随着API定价维持不变与精准操控能力的升级，创意软件生态将面临新一轮架构重构。",
-        "industry_impact_en": "Image generation models are shifting from macro style rendering to micro-level entity deconstruction, with spatial intelligence and layered editing blurring the lines between AI tools and professional design software."
+        "industry_impact_zh": "随着企业级AI代理向深水区迈进，传统基于应用层或静态身份的权限管理已无法应对动态调用需求，网络层代理拦截正在成为安全架构的新刚需。Formal将区块链底层网络控制理念向AI安全迁移，标志着AI安全赛道正从单纯的数据合规与内容过滤，向系统底层的流量路由与行为阻断深化。",
+        "industry_impact_en": "As enterprise AI agents proliferate, traditional application-layer security is proving inadequate, shifting the battleground toward network-layer proxy intervention. Formal's approach of adapting blockchain-derived network controls highlights an industry evolution from passive data compliance to active, real-time behavioral interception for autonomous systems."
       },
       "headlines": [
+        {
+          "id": "af22d4a57688c457",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI安全初创公司Formal获3500万美元A轮融资",
+          "title_en": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
+          "source": "TechCrunch",
+          "author": "Julie Bort",
+          "cover_image": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
+          "image_url": "https://ainewsradar.xyz/images/tc_cb9f320747bbbdc0.jpg",
+          "published_at": "2026-12-08T17:35:02+00:00",
+          "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+          "event_summary_zh": "由创始人Mokhtar Bacha领导的网络安全初创公司Formal宣布获得由Andreessen Horowitz领投的3500万美元A轮融资，旨在通过网络层面的细粒度访问控制解决AI时代的网络安全顽疾",
+          "event_summary_en": "Cybersecurity startup Formal, led by 26-year-old founder Mokhtar Bacha, has secured a $35 million Series A round led by Andreessen Horowitz partner Zane Lackey, with participation from Thrive Capital, Y Combinator, and Definition Capital, bringing its total funding to approximately $40 million. Formal addresses AI-era security challenges by applying network-layer proxy controls inspired by blockchain architectures, enforcing granular least-privilege access policies for autonomous AI agents and human users.",
+          "core_facts_zh": [
+            "【核心事件】Formal 创始人兼首席执行官 Mokhtar Bacha、Andreessen Horowitz 领投合伙人 Zane Lackey：Formal获得3500万美元A轮融资，总融资额达4000万美元，通过网络层可编程代理和客户端实施细粒度权限控制",
+            "【起因与机理】应对AI代理与人类在接入企业系统后面临的传统“最省权限原则”难以执行、过度授权导致的底层安全风险",
+            "【关键数据与实测】Formal完成3500万美元A轮融资，总融资金额达到约4000万美元。",
+            "【各方立场与态度】直击AI代理与人类用户在获得系统访问权后难以落实‘最省权限原则’的安全行业痛点。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Mokhtar Bacha (Founder & CEO of Formal) and Zane Lackey (General Partner at Andreessen Horowitz): Formal secured $35 million in Series A funding, bringing total capital to $40M, utilizing network-layer proxies to enforce least-privilege security policies",
+            "[Root Cause & Mechanism] To solve the critical vulnerability of over-privileged autonomous AI agents and humans gaining unchecked access to internal enterprise systems",
+            "[Key Metrics] Formal closed a $35 million Series A funding round, totaling $40M in capital raised.",
+            "[Key Position & Outlook] Addresses the core security challenge of enforcing the 'least privilege' principle for autonomous AI agents."
+          ],
+          "industry_impact_zh": "随着企业级AI代理向深水区迈进，传统基于应用层或静态身份的权限管理已无法应对动态调用需求，网络层代理拦截正在成为安全架构的新刚需。Formal将区块链底层网络控制理念向AI安全迁移，标志着AI安全赛道正从单纯的数据合规与内容过滤，向系统底层的流量路由与行为阻断深化。",
+          "industry_impact_en": "As enterprise AI agents proliferate, traditional application-layer security is proving inadequate, shifting the battleground toward network-layer proxy intervention. Formal's approach of adapting blockchain-derived network controls highlights an industry evolution from passive data compliance to active, real-time behavioral interception for autonomous systems."
+        },
         {
           "id": "7388baaf068258b3",
           "tag_zh": "📰 业界动态",
@@ -92,40 +121,12 @@
           ],
           "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "61b4e45419a257f4",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）",
-          "title_en": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once (Google)",
-          "source": "Google",
-          "author": "Google",
-          "cover_image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/yt_thumbnail_blur3.width-1300.png",
-          "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/yt_thumbnail_blur3.width-1300.png",
-          "published_at": "2026-12-08T17:07:32+00:00",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-          "event_summary_zh": "Nano Banana 3 解锁了 Gemini 中所有新的图像生成和编辑功能。我们还通过新的图库和自定义样式重新设计了创建和编辑图像的方式。您的浏览器不支持音频元素",
-          "event_summary_en": "Nano Banana 3 unlocks all new image generation and editing capabilities in Gemini. We also reimagined how you create and edit images, with a new gallery and custom styles.\n\nYour browser does not support the audio element.\n\nWe're launching Nano Banana 3, our newest image model, along with updated creation and editing tools in Gemini. You can now generate images from custom styles, make precise edits to specific objects, and choose templates from our new gallery. Open Gemini today to test Nano Ban",
-          "core_facts_zh": [
-            "【核心事件】谷歌 (Google / DeepMind)：谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）",
-            "【核心事实细节】谷歌推出 Nano Banana 3，提供精确的对象级编辑和增强的排版控制，能够一次生成多达四张图像（谷歌）。",
-            "【行业研判】我们将推出最新的图像模型 Nano Banana 3，以及 Gemini 中更新的创建和编辑工具。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once (Google)",
-            "[Context & Motivation] Nano Banana 3 unlocks all new image generation and editing capabilities in Gemini.",
-            "[Key Fact Detail] We also reimagined how you create and edit images, with a new gallery and custom styles.",
-            "[Industry Analysis] Open Gemini today to test Nano Ban."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-08 17:36:09 UTC",
+      "updated_at": "2026-12-08 17:50:53 UTC",
       "author": "Swyx (Shawn Wang)",
       "author_handle": "@swyx",
       "author_role_zh": "AI Engineer Foundation / Latent Space 主理人",
@@ -177,7 +178,7 @@
           "url": "https://x.com/swyx/status/2130021565748429019"
         },
         {
-          "id": "8c066fcd10a9e097",
+          "id": "84b92a8a88520f70",
           "name": "Logan Kilpatrick",
           "handle": "@OfficialLoganK",
           "role_zh": "Google AI Studio 负责人 / 前 OpenAI 开发者布道主管",
@@ -185,10 +186,10 @@
           "avatar": "https://unavatar.io/x/OfficialLoganK",
           "topic_zh": "Logan Kilpatrick",
           "topic_en": "Logan Kilpatrick on ",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：隆重推出 Nano Banana 3 🍌，我们的新前沿图像模型具有： - 可编辑图层（通过 SVG） - 透明背景支持 - 多轮编辑一致性 - 颜色和字体控制 - 自适应场景效果 等等！纳米香蕉回来了:)，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "Introducing Nano Banana 3 🍌, our new frontier image model featuring: - editable layers (via SVG) - transparent backgroun",
-          "quote_zh": "隆重推出 Nano Banana 3 🍌，我们的新前沿图像模型具有： - 可编辑图层（通过 SVG） - 透明背景支持 - 多轮编辑一致性 - 颜色和字体控制 - 自适应场景",
-          "quote_en": "Introducing Nano Banana 3 🍌, our new frontier image model featuring: - editable layers (via SVG) - transparent background support - multi-turn edit consistency - color and font control - adaptive scen",
+          "event_context_zh": "支持高达 8K 代（1K 和 2K 原生）、提高宽高比、更好的人体一致性等等，而价格与 Nano Banana 2.1 相同！了解更多：https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "event_context_en": "Support for up to 8K generation (1K and 2K native), improve aspect ratios, better human consistency, and more, all at th",
+          "quote_zh": "支持高达 8K 代（1K 和 2K 原生）、提高宽高比、更好的人体一致性等等，而价格与 Nano Banana 2.1 相同！\n\n了解更多：https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote_en": "Support for up to 8K generation (1K and 2K native), improve aspect ratios, better human consistency, and more, all at the same price as Nano Banana 2.1! \n\nRead more: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
           "thesis_zh": "深入探讨Logan Kilpatrick的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Logan Kilpatrick on , highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
@@ -201,8 +202,8 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-08T17:05:43+00:00",
-          "url": "https://x.com/OfficialLoganK/status/2130348107565293715"
+          "published_at": "2026-12-08T17:07:18+00:00",
+          "url": "https://x.com/OfficialLoganK/status/2130348507618013435"
         },
         {
           "id": "9c75ad7a72584a16",
@@ -292,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-08 17:36:09 UTC",
+      "updated_at": "2026-12-08 17:50:53 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -360,7 +361,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "166k",
+          "stars": "166.1k",
           "weekly_growth_zh": "本周暴增 +15,894 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,894 ★ this week · 24H Trending Breakout",
           "license": "MIT",
