@@ -3502,61 +3502,75 @@ def save_news(items: list):
 
         # 3. 确保所有 celebrity 领袖观点条目均具备纯正独立的 quote 与 full_text 双语字段
         if it.get("category") == "celebrity":
-            # 保证英文引用与全文 0 中文
+            # 保证英文引用与全文 0 中文（超 72h 历史归档不发阻塞联网翻译，优先复用已有字段）
             if not it.get("full_text_en") or any('\u4e00' <= c <= '\u9fff' for c in str(it.get("full_text_en", ""))):
-                t_cand = str(it.get("content_snippet") or it.get("title_en") or it.get("title") or "")
+                t_cand = str(it.get("content_snippet") or it.get("quote_en") or it.get("summary_en") or it.get("title_en") or it.get("title") or "")
                 if t_cand and not any('\u4e00' <= c <= '\u9fff' for c in t_cand):
                     it["full_text_en"] = t_cand
-                elif t_cand:
+                elif t_cand and _is_rec:
                     try:
                         it["full_text_en"] = free_translate_en(t_cand)
                     except Exception:
                         it["full_text_en"] = t_cand
+                elif t_cand:
+                    it["full_text_en"] = t_cand
 
             if not it.get("quote_en") or any('\u4e00' <= c <= '\u9fff' for c in str(it.get("quote_en", ""))):
-                t_cand = str(it.get("title_en") or it.get("title") or "")
+                t_cand = str(it.get("full_text_en") or it.get("title_en") or it.get("title") or "")
                 if t_cand and not any('\u4e00' <= c <= '\u9fff' for c in t_cand):
                     it["quote_en"] = t_cand
-                elif t_cand:
+                elif t_cand and _is_rec:
                     try:
                         it["quote_en"] = free_translate_en(t_cand)
                     except Exception:
                         it["quote_en"] = t_cand
+                elif t_cand:
+                    it["quote_en"] = t_cand
 
             if it.get("author_role_en") and any('\u4e00' <= c <= '\u9fff' for c in str(it["author_role_en"])):
                 it["author_role_en"] = "AI Engineer / Tech Builder"
             elif not it.get("author_role_en"):
                 it["author_role_en"] = "AI Engineer / Tech Builder"
 
-            # 保证中文引用与全文 100% 为地道中文，绝不裸露英文原文，绝不截断折叠内容
+            # 保证中文引用与全文 100% 为地道中文，优先复用已存在的多语字段，杜绝 2,700+ 条历史推文反复发起同步 HTTP 重译
             src_full_en = str(it.get("full_text_en") or it.get("content_snippet") or it.get("quote_en") or it.get("title_en") or it.get("title") or "").strip()
             cur_full_zh = str(it.get("full_text_zh") or "").strip()
             needs_full_trans = (
-                not cur_full_zh 
+                not cur_full_zh
                 or not any('\u4e00' <= c <= '\u9fff' for c in cur_full_zh)
                 or (len(src_full_en) > 180 and len(cur_full_zh) < len(src_full_en) * 0.25)
             )
             if needs_full_trans and src_full_en:
-                try:
-                    it["full_text_zh"] = clean_news_text(free_translate_zh(src_full_en), preserve_paragraphs=True)
-                except Exception:
-                    if it.get("summary_zh") and any('\u4e00' <= c <= '\u9fff' for c in str(it["summary_zh"])):
-                        it["full_text_zh"] = clean_news_text(str(it["summary_zh"]))
-                    else:
-                        it["full_text_zh"] = "前沿 AI 技术与行业领袖深度发声。"
+                if _is_rec:
+                    try:
+                        it["full_text_zh"] = clean_news_text(free_translate_zh(src_full_en), preserve_paragraphs=True)
+                    except Exception:
+                        if it.get("summary_zh") and any('\u4e00' <= c <= '\u9fff' for c in str(it["summary_zh"])):
+                            it["full_text_zh"] = clean_news_text(str(it["summary_zh"]))
+                        else:
+                            it["full_text_zh"] = "前沿 AI 技术与行业领袖深度发声。"
+                elif cur_full_zh and any('\u4e00' <= c <= '\u9fff' for c in cur_full_zh):
+                    it["full_text_zh"] = clean_news_text(cur_full_zh, preserve_paragraphs=True)
+                elif it.get("summary_zh") and any('\u4e00' <= c <= '\u9fff' for c in str(it["summary_zh"])):
+                    it["full_text_zh"] = clean_news_text(str(it["summary_zh"]), preserve_paragraphs=True)
+                else:
+                    it["full_text_zh"] = clean_news_text(str(it.get("title_zh") or "前沿 AI 技术与行业领袖深度发声。"))
             elif cur_full_zh:
                 it["full_text_zh"] = clean_news_text(cur_full_zh, preserve_paragraphs=True)
 
             src_q_en = str(it.get("quote_en") or (src_full_en[:200] if src_full_en else "") or it.get("title_en") or it.get("title") or "").strip()
             cur_q_zh = str(it.get("quote_zh") or "").strip()
             if not cur_q_zh or not any('\u4e00' <= c <= '\u9fff' for c in cur_q_zh):
-                if src_q_en:
+                local_zh = str(it.get("full_text_zh") or it.get("summary_zh") or "").strip()
+                if local_zh and any('\u4e00' <= c <= '\u9fff' for c in local_zh):
+                    it["quote_zh"] = clean_news_text(local_zh, preserve_paragraphs=True)
+                elif src_q_en and _is_rec:
                     try:
                         it["quote_zh"] = clean_news_text(free_translate_zh(src_q_en), preserve_paragraphs=True)
                     except Exception:
-                        it["quote_zh"] = clean_news_text(str(it.get("summary_zh") or it.get("title_zh") or "前沿观点深度解析与行业研判。"))
-                elif it.get("summary_zh"):
-                    it["quote_zh"] = clean_news_text(str(it["summary_zh"]))
+                        it["quote_zh"] = clean_news_text(str(it.get("title_zh") or "前沿观点深度解析与行业研判。"))
+                else:
+                    it["quote_zh"] = clean_news_text(str(it.get("title_zh") or "前沿观点深度解析与行业研判。"))
             else:
                 it["quote_zh"] = clean_news_text(cur_q_zh, preserve_paragraphs=True)
 

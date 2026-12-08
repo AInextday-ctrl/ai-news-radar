@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-08 10:46:18 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-08 14:14:09 UTC` | **代码文件**: `124` 个 | **索引符号**: `1450` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -63,7 +63,7 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (256.3 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (257.5 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (119.8 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
 - [`fetcher.py`](../fetcher.py) (224.9 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (56.4 KB): `ArticleExtractor, extract_article_substantive`
@@ -95,7 +95,7 @@
 ### 短视频与多模态实战层 (Video & Multimodal Engine)
 *YouTube / Bilibili / TikTok 实战视频发现、24-48h 时效切片与提示词库。*
 
-- [`viral_video_engine.py`](../viral_video_engine.py) (131.4 KB): `VideoTimeTuple, get_dynamic_news_hotspots, parse_youtube_views, is_promotional_or_junk, calculate_video_momentum...`
+- [`viral_video_engine.py`](../viral_video_engine.py) (131.7 KB): `VideoTimeTuple, get_dynamic_news_hotspots, parse_youtube_views, is_promotional_or_junk, calculate_video_momentum...`
 - [`prompts_and_videos.py`](../prompts_and_videos.py) (131.5 KB): `get_curated_actionable_prompts, get_curated_tutorials`
 
 ### 前端客户端与单页交互 (Frontend SPA, Theme & Monetization)
@@ -180,22 +180,22 @@
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
 - **`data/apify_crawler_state.json`** (`385.3 KB`)
-- **`data/archive_celebrity.json`** (`31.15 MB`)
-- **`data/archive_news.json`** (`72.97 MB`)
-- **`data/curated_column_highlights.json`** (`36.5 KB`)
+- **`data/archive_celebrity.json`** (`14.30 MB`)
+- **`data/archive_news.json`** (`57.69 MB`)
+- **`data/curated_column_highlights.json`** (`59.9 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
-- **`data/github_stars_history.json`** (`110.7 KB`)
-- **`data/indexnow_ledger.json`** (`340.1 KB`)
-- **`data/knowledge_graph.json`** (`68.8 KB`)
-- **`data/latest_news.json`** (`28.22 MB`)
-- **`data/latest_wechat.json`** (`29.9 KB`)
-- **`data/master_archive.json`** (`66.19 MB`)
-- **`data/processed_news_ledger.json`** (`10.62 MB`)
+- **`data/github_stars_history.json`** (`112.0 KB`)
+- **`data/indexnow_ledger.json`** (`350.0 KB`)
+- **`data/knowledge_graph.json`** (`69.7 KB`)
+- **`data/latest_news.json`** (`23.11 MB`)
+- **`data/latest_wechat.json`** (`41.8 KB`)
+- **`data/master_archive.json`** (`76.13 MB`)
+- **`data/processed_news_ledger.json`** (`10.82 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
-- **`data/topic_focus.json`** (`29.6 KB`)
-- **`public/data/latest_news.json`** (`613.2 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `30` 个文件，合计 `24.45 MB`（anthropic, arstechnica, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`data/topic_focus.json`** (`24.5 KB`)
+- **`public/data/latest_news.json`** (`682.9 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `31` 个文件，合计 `24.94 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 

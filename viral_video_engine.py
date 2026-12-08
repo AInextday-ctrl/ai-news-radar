@@ -388,7 +388,9 @@ def sanitize_video_title_zh(title: str, author: str, sub_type: str = None, is_vi
         res = f"【{skill}】{author}：{trans}"
 
     if has_chinglish_seams(res):
-        res = f"【{skill}】{author} 深入拆解前沿 AI 模型架构与生产级工作流实战"
+        short_author = re.sub(r'\s+', ' ', re.split(r'\s+(?:on|and|with|for|from|-|\|)\s+', str(author or '').strip(), maxsplit=1, flags=re.I)[0]).strip()[:20]
+        cand = f"【{skill}】{short_author or '极客博主'} 深入拆解前沿 AI 模型架构与生产级工作流实战"
+        res = cand if not has_chinglish_seams(cand) else f"【{skill}】前沿极客深入拆解 AI 模型架构与生产级工作流实战"
     return res
 
 def sanitize_video_summary_zh(summary: str, title: str, author: str) -> str:
