@@ -58,7 +58,7 @@
           "china_impact": 13,
           "structure_adaptation": 6,
           "headline_hook": 10,
-          "visual_adaptation": 2,
+          "visual_adaptation": 5,
           "social_share": 5
         },
         "total_score": 88,
@@ -85,38 +85,24 @@
         "verdict": "本地合规词库扫描 100% 通过，未检出任何涉政、翻墙、违规金融及恐慌敏感词。"
       },
       "evidence_table": {
-        "archetype": "developer_workflow",
-        "title": "⚡ 极客极速实操流水线与架构拓扑",
-        "subtitle": "无需被昂贵原厂绑架 · 终端 Agent 反向代理与平替低成本模型配置指南",
-        "steps": [
+        "archetype": "industry_insight",
+        "title": "🧭 关键技术与工程演进逻辑剖析",
+        "subtitle": "立足开源生态与实机评测 · 解码底层范式跃迁与架构选型",
+        "drivers": [
           {
-            "num": "01",
-            "name": "客户端就绪与代理劫持",
-            "desc": "在本地终端安装 Claude Code CLI 运行时，定位其底层网络请求管道，准备注入自定义请求基地址。"
+            "title": "维度 1：架构与计算能效",
+            "desc": "在算法结构与工程调优双轮驱动下，高吞吐、低延迟的端到端算力利用率是评估方案可行性的第一准绳。"
           },
           {
-            "num": "02",
-            "name": "路由中转与协议转换",
-            "desc": "将环境变量 ANTHROPIC_BASE_URL 劫持指向 OpenRouter 或自建 One-API / New-API 网关，完成鉴权转发。"
+            "title": "维度 2：开源生态与开发者心智",
+            "desc": "开放标准与敏捷工具链正在重塑工程协作流，具备高度可扩展性与透明接口的方案更容易形成正向网络效应。"
           },
           {
-            "num": "03",
-            "name": "模型平替与极限降本",
-            "desc": "动态绑定至 DeepSeek-V3 或 Qwen 2.5 Coder，体验 100% 丝滑 Agent 执行能力，算力支出断崖式暴降 93%！"
+            "title": "维度 3：业务场景闭环验证",
+            "desc": "脱离具体应用场景的技术指标难以持久，真正能够降低运维门槛、提升实际生产力的技术才能穿透周期。"
           }
         ],
-        "terminal": {
-          "label": "💻 极客终端环境变量配置范例 (Bash / Zsh)",
-          "code": "# 1. 注入自定义网关，避开原厂高昂扣费陷阱\nexport ANTHROPIC_BASE_URL=\"https://openrouter.ai/api/v1\"\n\n# 2. 绑定路由网关凭证 (兼容任何第三方中转服务)\nexport ANTHROPIC_API_KEY=\"sk-or-v1-xxxxxxxxxxxx\"\n\n# 3. 启动终端全自动编程智能体 (直接调度低成本模型)\nclaude --model deepseek/deepseek-chat"
-        },
-        "roi": {
-          "title": "💰 开发者极限降本真实账本核算",
-          "val_left": "原厂 Sonnet: ¥3,880/月",
-          "val_right": "平替 DeepSeek: ¥259/月",
-          "saving_badge": "🔥 净省 93.3% 算力费",
-          "highlight": "以重度开发者日均消耗 2000 万 Tokens 测算：原厂每月需近 4000 元人民币，转接国产高性价比模型后月支出仅需 259 元，一年为每位极客真金白银省下超 4 万元现金！"
-        },
-        "conclusion": "💡 <strong>核心实操结论</strong>：天下苦大厂昂贵的'API过路税'久矣。通过反向代理与模型路由，不仅保护了核心业务隐私，更能以不到一折的成本跑满全套智能体流程，是中小团队与独立极客对抗海外算力垄断的最优解。"
+        "conclusion": "💡 <strong>核心实操建议</strong>：技术选型应始终以业务真实吞吐与可维护性为核心指标，结合具体测试环境充分验证后再行规模化推广。"
       },
       "article_data": {
         "headline_candidates": [
