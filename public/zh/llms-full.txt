@@ -28,15 +28,15 @@
   * 【调查与监管诉求】SEC拟为非证券类加密资产设立专属客户保护规则。
   * 【各方立场与态度】推动实现SEC与CFTC监管范围内的金融“超级应用”合规化。
 
-### Anthropic 阻止克劳德参与可能破解加密的网络安全研究
+### Anthropic因数学能力跃升封禁Claude密码学漏洞研究
 - 落地页链接: https://ainewsradar.xyz/zh/news/53ca7e54ce2ee79d
 - 原始信源: The Verge AI (https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research)
-- 核心摘要: Anthropic 更新了 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 等模型的使用政策，禁止用户研究打破主流密码学和后量子算法的新方法。这一政策转变是由最近的内部测试引发的
+- 核心摘要: Anthropic更新Claude使用政策，禁止用户利用模型研究破解主流及后量子密码学的新方法，以防范日益加速的数学攻防风险
 - 核验事实清单:
-  * 【核心事件】Anthropic安全与研发团队：更新Claude系列使用政策，封禁针对传统加密及后量子加密算法破译的AI辅助研究
-  * 【起因与机理】应对大模型日益强大的数学对抗与密码破译能力带来的潜在系统性安全风险
-  * 【关键技术规格】Anthropic全面禁止Claude用于破译主流及后量子加密算法的研究。
-  * 【行业影响与走向】旨在防范大模型在密码学逆向分析领域的失控风险，同时保留合法代码修复权限。
+  * 【核心事件】人工智能企业 Anthropic 公司：更新安全策略，全面禁止利用 Claude Opus 5.5、Fable 5.2 等模型进行密码学破解与攻击方法研究
+  * 【起因与机理】应对近期前沿AI模型展现出的加速密码学分析能力及其引发的加密基础设施安全隐患
+  * 【关键技术规格】Anthropic更新Claude系列模型（Opus 5.5等）的安全使用政策。
+  * 【行业影响与走向】旨在应对模型数学能力突进带来的加密基础设施与金融系统安全风险。
 
 ### Obin完成2800万美元A轮融资
 - 落地页链接: https://ainewsradar.xyz/zh/news/0d62104a3a2b5f20
@@ -48,15 +48,15 @@
   * 【关键数据与实测】Obin获得Peak XV领投的2800万美元A轮融资。
   * 【各方立场与态度】聚焦金融机构技术栈与AI代理的深度集成。
 
-### 亚马逊阻止我的人工智能代理购物。沃尔玛让它结账
+### 亚马逊屏蔽Meta AI购物代理，沃尔玛深度接入
 - 落地页链接: https://ainewsradar.xyz/zh/news/6fa27d7fc88ad12d
 - 原始信源: Hacker News (https://staynalive.com/blog/2026/12/meta-is-moving-from-ads-to-a-cut-of-everything-you-buy-through-its-ai.html)
-- 核心摘要: Meta通过其AI购物助手Muse打通零售商支付闭环，而亚马逊则采取拒绝云浏览器及手机端AI代理访问的策略以防守其生态
+- 核心摘要: Meta AI代理Muse通过接入沃尔玛等零售商获取购物佣金，而亚马逊则采取技术手段封锁外部AI代理以保护其电商主导权
 - 核验事实清单:
-  * 【核心事件】Meta、亚马逊与沃尔玛等电商及AI巨头：Meta将Muse全面转向AI电商购物并抽成，亚马逊则通过封禁外部AI代理访问来捍卫其零售生态
-  * 【起因与机理】抢夺AI入口时代的电商流量终局主导权与用户支付心智
-  * 【核心事实细节】Meta将AI助手Muse重心全面转向购物并嵌入Walmart目录实现直接结算。
-  * 【各方立场与态度】亚马逊全面封禁外部AI代理访问，强力防范AI助手解构其零售生态主权。
+  * 【核心事件】Meta、亚马逊（Amazon）、沃尔玛（Walmart）：沃尔玛允许Muse免跳链直接结算并嵌入生态，而亚马逊则封锁外部AI代理以防止流量与交易主导权丧失
+  * 【起因与机理】抢夺AI时代电商购物闭环的佣金分成与用户流量入口主导权
+  * 【核心事实细节】Meta将AI助手Muse重心转向电商购物，通过与沃尔玛合作实现内嵌结算与抽成。
+  * 【各方立场与态度】亚马逊采取技术封锁拒绝外部AI代理访问，极力捍卫自身电商平台与AI入口主导权。
 
 ### 安全专家评估AI辅助攻击下的补丁部署策略
 - 落地页链接: https://ainewsradar.xyz/zh/news/2ba47c05ca7e5a03
@@ -410,8 +410,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/2fdff8805d90c55d
 - 官方/开源地址: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - 一句话亮点: 用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器
-- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +12,770 Stars，总计 13,880 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +12,770 Stars (总星标 13,880)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +12,774 Stars，总计 13,885 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +12,774 Stars (总星标 13,885)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/wrong-nebula/sculta.git`
 
