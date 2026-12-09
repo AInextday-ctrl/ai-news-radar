@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meta launches updated small proprietary model… | AI News Radar</title>
-  <meta name="description" content="Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r">
+  <meta name="description" content="Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Meta launches updated small proprietary model… | AI News Radar">
-  <meta property="og:description" content="Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r">
+  <meta property="og:description" content="Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat">
   <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/1d75faa54af8193a">
   <meta name="twitter:title" content="Meta launches updated small proprietary model… | AI News Radar">
-  <meta name="twitter:description" content="Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r">
+  <meta name="twitter:description" content="Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/1d75faa54af8193a">
-  <meta name="citation_abstract" content="Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r">
+  <meta name="citation_abstract" content="Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half",
-"description": "Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r",
+"description": "Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat",
 "image": [
 "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
@@ -123,13 +123,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Meta, the giant social networking parent company of Facebook, Instagram, and WhatsApp, among others, today released Muse Ember 1.1, its updated lightweight multimodal AI model — boasting improved coding, agentic, and document-reading scores while cutting estimated benchmark costs per task roughly in half.\n\nThe model will be available for free for the first week through Meta's cloud-based application programming interface (API), after which point prices will revert to $0.07/$0.35 per million uncached input/output tokens (down 30% from Muse Ember's $0.10/$0.50).\n\nCached input reads get an even bigger price cut, down 50% to $0.002 per million tokens and Meta is eliminating its previous 3× surcharge on prompts exceeding 200,000 tokens. According to Meta's materials, that makes Muse Ember 1.1 among the most efficient and cost-effective models on the market, outperforming its predecessor Muse Ember 1.0 as well as proprietary rivals OpenAI's GPT-6 Luna and Anthropic's Claude Haiku 5.5 on a \"Pareto\" style cost-to-intelligence comparison plot.\n\nThe update lands at a pivotal moment in enterprise AI deployment, where the biggest line item is no longer a single frontier prompt but the hundreds of repetitive tool calls, file lookups, and test runs an agent fires off behind the scenes.\n\nBy making a 256,000-token prompt cost roughly the same per generated token as a 48,000-token prompt did a month ago, Meta is directly targeting the hidden pricing cliffs that quietly blow up production bills on rival platforms.\n\nFor enterprise leaders and developers, the release points to three immediate moves—detailed at the end of this analysis: exploiting the free API window through December 15 to benchmark bounded subagent workflows, auditing long-prompt routing rules where competitors still impose steep surcharges, and deciding whether Meta’s aggressive hosted rates outweigh the data-sovereignty advantages of Apache 2.0 and MIT open-weight alternatives.\n\nRather than stretching Muse Ember’s spec sheet—the model retains the same native text, image, audio, video, and PDF inputs as its predecessor—Meta rebuilt the underlying serving architecture so that long prompts no longer cause compute costs to spike as context grows.\n\nThink of an AI agent’s context window like a desk covered in reference binders. On most transformer architectures, every time you add another binder to the desk, the model spends disproportionately more energy scanning the entire pile before writing the next word.\n\nOn Muse Ember 1.0, scaling from a 32K-token baseline (1.0× relative cost per token) to 1M tokens pushed relative prefill cost to 11.9× and relative decode cost to 13.1×.\n\nOn Muse Ember 1.1, Meta’s measured GPU serving throughput cuts that 1M-token prefill cost to 1.9× and decode cost to 3.5×, while holding decode latency at up to 15 milliseconds per token.\n\n\"We have a huge jump in a efficiency: a more efficient architecture means long context scales much better (256K tokens of context now costs about what 48K did on muse ember 1.0, per generated token),\" Meta Chief AI Officer Alexandr Wang wrote in his launch thread on X.\n\nThose serving gains arrive alongside broad accuracy jumps across Meta’s evaluation suite, which measures Muse Ember 1.1 at maximum reasoning effort against Muse Ember 1.0, Anthropic’s Claude Haiku 5.5, and OpenAI’s GPT-6 Luna:\n\nGeneral intelligence: On the Artificial Analysis Intelligence Index v5.0.2, Muse Ember 1.1 scores 40.8 (rounded to 41) at an estimated $0.077 per task, up from 36.1 at $0.136 per task for Muse Ember 1.0, while beating Claude Haiku 5.5 (36.5 at $0.411 per task) and GPT-6 Luna (27.9 at $0.152 per task). On the Vals Index, Ember 1.1 rises to 61.7 from 58.1.\n\nAgentic workflows: On AutomationBench-AA, which tests end-to-end execution across simulated business software, Ember 1.1 climbs to 42.2 from 37.8—more than double GPT-6 Luna (20.2) and triple Claude Haiku 5.5 (13.9). It also leads on Agents’ Last Exam (66.4), the Personal Superintelligence Index (50.6), and the Agent Arena Index (1,125).\n\nCoding: Ember 1.1 posts its steepest jump on Terminal-Bench 4.1-AA, leaping from 41.9 to 54.0 (compared to 33.3 for Haiku 5.5 and 12.6 for Luna), while reaching 46 on the Coding Agent Index-AA and 1,690 Elo on Arena-3D. One notable exception remains: Claude Haiku 5.5 still holds the lead on FrontierCode 2.0.1-AA at 34.9 versus Ember 1.1’s 29.7.\n\nMultimodal and desktop use: Ember 1.1 improves to 27.4 on GDP.pdf-AA (up from 22.8) and reaches 75.7 partial credit / 39.1 binary pass rate on OSWorld 2.1, up from 69.5 / 33.8 on Ember 1.0.\n\nMeta positions Muse Ember 1.1 explicitly as a worker model inside multi-agent stacks rather than a solo frontier brain. \"It works especially well as a subagent, with a larger model like Muse Wonder handling planning while Muse Ember takes on repeated tasks,\" the official AI at Meta account posted on X.\n\nMeta CEO Mark Zuckerberg framed the release in economic terms, stating on X that \"Muse Ember 1.1 is now available and is pushing the Pareto frontier. Free for the next week on the Meta Model API\".\n\nDevelopers can access muse-ember-1.1 immediately through the Meta Model API and Meta’s terminal coding environment, Muse Code (installable via curl -fsSL dev.meta.ai/install.sh | bash), as well as partner platforms including Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel, and Box.\n\nThe model is free to use through December 15, 2026 (ending at 11:59 p.m. Pacific time, according to Meta’s pricing documentation reported by The Defiant).\n\nOnce that promotional week expires, billing shifts to the new flat rate card across the entire 1-million-token window—removing the 200,000-token cliff that previously tripled a request’s total cost (to $0.30 input, $1.50 output, and $0.012 cached input per million tokens) as soon as conversation history crossed the threshold.\n\nOn safety, Meta states that Muse Ember 1.1 underwent evaluation under the Meta Superintelligence Scaling Framework across chemical and biological, cybersecurity, and loss-of-control risks, falling below high-risk thresholds in all three categories after mitigation and running with the same core safety training and API guardrails as Meta’s flagship models.\n\nBecause Meta keeps Muse Ember’s parameter count and weights private, the most meaningful way to evaluate it is by workload class, API cost, long-context behavior, speed, and deployment flexibility. Against both proprietary small models and recent open-weight contenders, Muse Ember 1.1 reshapes the sub-$0.10 per-task tier:\n\n≤15 ms/tok decode floor (Ember 1.0: 324 tok/s)\n\n2× in / 1.5× out above 272K ($0.20 / $0.75)\n\n$0.15 / $0.60 off-peak ($0.30 / $1.20 peak); $0.003–$0.006 cache\n\nOn list price alone, Ember 1.1 undercuts both Anthropic’s Claude Haiku 5.5 and OpenAI’s GPT-6 Luna by 30% on base tokens and 80% on cached input reads.\n\nThe gap widens sharply on real agent transcripts. As OrcaRouter’s pricing analysis notes, Haiku 5.5 triggers a 5× rate jump to $0.50 input and $2.50 output the moment a prompt crosses 100,000 tokens, while GPT-6 Luna steps up to $0.20 and $0.75 above 272,000 tokens.\n\nEmber 1.1 carries no such penalty. Meanwhile, Google’s Gemini 4 Hydrogen offers a flat 1M-token rate and substantially higher general intelligence (51 at high effort, 54 at xhigh, running at 172 tokens per second), but at $1.50/$7.50 per million tokens and $1.87 per task at high effort, it occupies a mid-tier budget bracket roughly 24× pricier per task than Ember 1.1.\n\nIf per-task API efficiency is the primary constraint, Ember 1.1 handily outperforms current open-weight budget models on the Artificial Analysis Intelligence Index.\n\nAlibaba’s Apache 2.0-licensed Qwen4-35B-A3B matches Ember 1.1’s rough per-token API pricing (~$0.06/$0.36 on OpenRouter) and runs offline on a 24GB MacBook Air, yet it scores 25 at $0.55 per task.\n\nDeepSeek-V4.1-Flash-1017 (MIT license) reaches 33 at ~$0.60 per task, and Xiaomi’s MiMo-V2.6-Flash (MIT license) scores 27 at ~$0.13 per task.\n\nNote that independent verification of Ember 1.1’s speed and scores is still pending; as OrcaRouter observed on launch day, Artificial Analysis’s public card had not yet refreshed beyond Muse Ember 1.0’s 324 output tokens per second and $0.14 per task figures.\n\nMuse Ember 1.1 — free through Dec. 15, 2026\n\nMuse Ember 1.1 — starting Dec. 16, 2026\n\nClaude Haiku 5.5 — ≤100K prompt tokens\n\nDeepSeek-V4.1-Flash-1017 — off-peak\n\nLongCat-2.5 — discounted rate via Vercel\n\nDeepSeek-V4.1-Flash-1017 — peak hours\n\nClaude Haiku 5.5 — >100K prompt tokens\n\nAmazon Ergo-1.0 — US-only inference\n\nGPT-6.2 Sol — Standard, ≤272K input\n\nGrok 4.7 Fast (Cursor) — ≤256K input\n\nGPT-6.2 Sol — Standard, >272K input\n\nGrok 4.7 Fast (Cursor) — >256K input, up to 500K\n\nClaude Fable 5.2 / Claude Mythos 5.2\n\nGPT-6.2 Astra — Standard, ≤272K input\n\nClaude Fable 5.1 / Claude Mythos 5.1\n\nGPT-6.2 Astra — Standard, >272K input\n\nEven after its free launch period ends, Muse Ember 1.1 ties Xiaomi's MiMo-V2.6-Flash as the cheapest standard-priced model in our comparison, undercutting GPT-6 Luna and Claude Haiku 5.5 by 30% at their baseline rates, and DeepSeek-V4.1-Flash's off-peak rate and MiniMax-M3.1-Flash by 44%. Unlike Meta's even cheaper Muse Spark Contributor tier, Ember 1.1 does not require customers to grant Meta permission to train on their content.\n\nPerhaps more significant for enterprise developers is the elimination of the long-context surcharge. Compared with its predecessor, Ember 1.1 reduces combined token pricing by 30% for requests up to 200K input tokens and 76.7% for requests exceeding that threshold.\n\nMuse Ember 1.1 is strictly a proprietary, API-delivered model; Meta has not released downloadable weights or an open-source license for the Ember line.\n\nIn practical terms, enterprises cannot inspect the model weights, fine-tune them privately on-premises, or deploy them inside air-gapped networks—capabilities guaranteed by permissive licenses like Apache 2.0 (used by Qwen4-35B-A3B and Meta’s own 30B Muse Glimmer) or MIT (used by DeepSeek-V4.1-Flash and MiMo-V2.6-Flash), which allow commercial modification and redistribution without revenue caps or acceptable-use gatekeeping.\n\nFor teams willing to use a hosted API, Meta’s commercial terms address standard enterprise privacy concerns: Meta’s API documentation states that Standard-mode API content is excluded from model training, and Meta offers separate zero-data-retention terms for enabled accounts.\n\nStill, organizations bound by strict data residency rules must weigh Ember 1.1’s rock-bottom hosted cost against the hardware and operations expense of self-hosting an Apache 2.0 or MIT model—or stepping up to Meta’s 816-billion-parameter Muse Spark Open, which carries the custom Muse Model License and an acceptable use policy.\n\nMuse Ember 1.1 is the latest milestone in a sweeping strategic overhaul of Meta’s AI organization during 2026.\n\nAfter years of defining itself as Silicon Valley’s champion of open-weight AI through the Llama family, Meta established Meta Superintelligence Labs (MSL)—recruiting former Scale AI co-founder and CEO Alexandr Wang as Chief AI Officer—and committed between $115 billion and $135 billion in 2026 capital expenditure to compete directly at the proprietary frontier.\n\nApril–July 2026: Meta debuted Muse Spark as a proprietary model inside Meta AI and a private API, opening a public API preview with Spark 1.1 in July.\n\nAugust 2026: Meta entered the developer tooling race with Spark 1.2 and Muse Code, a terminal coding agent with persistent asynchronous background jobs, followed five days later by a partial return to open weights via the Apache 2.0-licensed 30B Muse Glimmer.\n\nSeptember–October 2026: Spark 1.3 sharpened multi-step workflows before Meta introduced its flagship Muse Wonder and Wonder Full tiers, alongside Muse Spark Open for self-hosted multimodal deployments.\n\nNovember–December 2026: Meta launched Muse Ember 1.0 on November 9 as the first compact model trained using Wonder Full, establishing a hybrid strategy—proprietary models at the high-margin API frontier and ultra-cheap subagent tier, flanked by selective open-weight releases. Ember 1.1 arrives less than a month later as what Wang called \"a little holiday stocking stuffer,\" signaling that Meta intends to iterate on inference economics as aggressively as raw intelligence.\n\nBecause the announcement landed just hours ago, third-party developer reactions were not yet captured in Meta’s launch screenshots.\n\nEarly chatter is already surfacing across developer forums, however: users on Reddit’s r/opencode community quickly connected the release to a stealth testing endpoint, noting that \"Tinsel Alpha\" had been revealed as Muse Ember 1.1, while members of r/SillyTavernAI flagged the one-week free API window as an immediate opportunity to test the model at zero cost.\n\nFull third-party benchmarks—particularly independent latency and token-verbosity checks from Artificial Analysis—will clarify whether real-world production bills match Meta’s launch claims.\n\nUse the December 8–15 free window for shadow A/B tests on verifiable subagent tasks: Do not swap Muse Ember 1.1 into production blindly. Route a slice of high-volume, easily graded steps—such as investigating a single failing CI test, classifying support tickets, or extracting fields from scanned PDFs—through muse-ember-1.1 alongside your current model, and measure cost per accepted output (including retries and escalations).\n\nAudit your long-context routing cliffs immediately: If your retrieval augmented generation (RAG) pipelines, coding agents, or document workflows routinely cross 100,000 tokens (triggering Claude Haiku 5.5’s 5× rate jump) or 200,000–272,000 tokens (where Ember 1.0 and GPT-6 Luna impose higher tiers), migrating those calls to Ember 1.1’s flat-rate pricing can slash unit costs without forcing engineers to aggressively truncate context.\n\nKeep hard engineering merges and unattended GUI actions behind verification gates: Ember 1.1’s 54.0 on Terminal-Bench 4.1-AA makes it a formidable coding worker, but Haiku 5.5 still leads on merge-ready code (FrontierCode 2.0.1-AA: 34.9 vs. 29.7), and Ember 1.1’s OSWorld 2.1 score drops from 75.7 partial credit to 39.1 on strict binary pass/fail grading. Pair Ember 1.1 as the execution subagent underneath a frontier planner—such as Muse Wonder, Claude Opus 5.5, or Gemini 4 Carbon—and require automated tests or human approvals before committing changes.",
 "wordCount": 2194,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Meta, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Google, Meta",
 "isBasedOn": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNelR5dlZIOFJDV3VUSFZGRE9FbFZhc1ViQzhxTXBtSmVCeS12ZkRsMEcxeWZ5UDlnZXhVc3VOZ2IwR0ZHU3ZwT2NPNEoxWWFVZUVNU055SzNQMWdXTEE5bGVualF0NWNFVldtRHo0ajZxdHBDQUxVUkVVNkpnTHlxUkw4MUtoYS03cWNEbTYzNUY4ZlJQdHplRERfcFBka2o1Z2xBa1kyUFdHRy1NRk5Qd1pVUkhKWjQxX09jZHlpbGd2RURQ?oc=5&ref=ainewsradar",
 "about": [
 {
 "@type": "Organization",
-"name": "Meta",
-"sameAs": "https://en.wikipedia.org/wiki/Meta_Platforms"
+"name": "Google",
+"sameAs": "https://en.wikipedia.org/wiki/Google"
 }
 ],
 "copyrightHolder": {
@@ -163,14 +163,9 @@
 },
 "mentions": [
 {
-"@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
-},
-{
-"@type": "Thing",
-"name": "Autonomous Agent",
-"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+"@type": "Organization",
+"name": "Meta",
+"sameAs": "https://en.wikipedia.org/wiki/Meta_Platforms"
 }
 ]
 },
@@ -182,7 +177,7 @@
 "name": "What are the key facts regarding Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Meta AI product and engineering teams: Released Muse Ember 1.1, significantly slashing API pricing and eliminating long-prompt penalty surcharges Targeting hidden cost cliffs in enterprise AI agent workflows involving repetitive tool calls and long-context retrieval to capture developer mindshare Pricing strategy: Free for week one, 30% cut on standard tokens, 50% cut on cached reads, with surcharges eliminated. Enterprise impact: Alleviates financial friction for enterprises running multi-turn tool calls and heavy long-context workloads."
+"text": "Industry Leaders: Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat. 35 per million uncached input/output tokens (down 30% from Muse Ember's $0)."
 }
 },
 {
@@ -190,7 +185,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Meta's aggressive pricing precisely targets the biggest pain point in enterprise AI deployment: the hidden cost cliffs triggered by long contexts during agentic tool calls. By slashing long-prompt and cached-read expenses, Meta is accelerating the industry shift from single-turn chat monetization to democratized high-frequency agentic execution."
+"text": "Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat"
 }
 }
 ]
@@ -256,7 +251,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while roughly halving estimated benchmark costs per task. The model launches with a one-week free API window, followed by a 30% price cut on standard tokens, a 50% cut on cached inputs, and the elimination of the previous 3x surcharge on prompts exceeding 200,000 tokens.
+            Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat
           </p>
         </div>
 
@@ -266,7 +261,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Meta AI product and engineering teams: Released Muse Ember 1.1, significantly slashing API pricing and eliminating long-prompt penalty surcharges</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Targeting hidden cost cliffs in enterprise AI agent workflows involving repetitive tool calls and long-context retrieval to capture developer mindshare</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Pricing strategy: Free for week one, 30% cut on standard tokens, 50% cut on cached reads, with surcharges eliminated.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Enterprise impact: Alleviates financial friction for enterprises running multi-turn tool calls and heavy long-context workloads.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Industry Leaders: Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Context &amp; Motivation]</strong> Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> 35 per million uncached input/output tokens (down 30% from Muse Ember&#x27;s $0).</li>
           </ul>
         </section>
         
@@ -433,7 +428,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Meta&#x27;s aggressive pricing precisely targets the biggest pain point in enterprise AI deployment: the hidden cost cliffs triggered by long contexts during agentic tool calls. By slashing long-prompt and cached-read expenses, Meta is accelerating the industry shift from single-turn chat monetization to democratized high-frequency agentic execution.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat</p>
         </div>
         
 
@@ -531,7 +526,7 @@
       id: "1d75faa54af8193a",
       type: "news",
       title: "Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half",
-      snippet: "Meta released its updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading performance while r",
+      snippet: "Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half VentureBeat",
       url: window.location.href,
       image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };
