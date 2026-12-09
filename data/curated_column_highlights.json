@@ -1,40 +1,97 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-09 06:50:51 UTC",
+  "generated_at": "2026-12-09 07:06:33 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-09 06:50:51 UTC",
+      "updated_at": "2026-12-09 07:06:33 UTC",
       "headline_item": {
-        "id": "6d45f2338482ea36",
+        "id": "8f5599e8c23392f5",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "杰米·戴蒙 (Jamie Dimon) 和大卫·所罗门 (David Solomon) 将出席白宫人工智能安全会议",
-        "title_en": "Jamie Dimon, David Solomon to attend White House AI security meeting",
-        "source": "CNBC",
-        "author": "Shikhar Gupta",
-        "cover_image": "https://ainewsradar.xyz/images/cnbc_c87a01e2ab498c8a.jpg",
-        "image_url": "https://ainewsradar.xyz/images/cnbc_c87a01e2ab498c8a.jpg",
-        "published_at": "2026-12-09T06:40:01+00:00",
-        "url": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
-        "event_summary_zh": "Meta推出轻量级多模态模型Muse Ember 1.1，编程与文档能力提升，单任务成本降低近一半",
-        "event_summary_en": "Meta released an updated lightweight multimodal AI model, Muse Ember 1.1, boasting improved coding, agentic, and document-reading capabilities while roughly halving per-task benchmark costs. Available free for the first week via Meta's cloud API, subsequent pricing drops to $0.07/$0.35 per million uncached input/output tokens, with cached inputs slashed 50% to $0.002 while eliminating long-prompt surcharges. By rearchitecting its serving infrastructure, Meta mitigated compute cost spikes for long context windows, targeting hidden pricing cliffs in enterprise agent workflows.",
+        "title_zh": "私募信贷施压新云初创企业剥离中国客户",
+        "title_en": "Private Lenders Push Neocloud to Drop Chinese Client Xiaohongshu",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_private-lenders-push-neocloud-to-drop-ch.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_private-lenders-push-neocloud-to-drop-ch.jpg",
+        "published_at": "2026-12-09T07:01:05+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/private-lenders-push-neocloud-to-drop-chinese-client-xiaohongshu",
+        "event_summary_zh": "PaleBlueDot AI的贷款机构正施压其将亚洲设施中的中国客户替换为非中国客户，以规避美芯片出口管制引发的合规风险",
+        "event_summary_en": "Private lenders including Brookfield Asset Management and Tor Investment Management are pressuring neocloud startup PaleBlueDot AI to replace Chinese lifestyle social platform Xiaohongshu and other Chinese clients at its South Korea and Japan facilities with non-Chinese customers. The demand arises as lenders seek to mitigate regulatory and repayment uncertainties stemming from tightening US chip export controls on Asia's AI debt financing market. PaleBlueDot is actively seeking non-Chinese offtakers for the advanced Nvidia chips deployed at its regional sites.",
         "core_facts_zh": [
-          "【核心事件】Meta、企业开发者、API用户：发布Muse Ember 1.1多模态模型，大幅下调API调用与长提示词缓存费用",
-          "【起因与机理】降低企业AI代理在频繁工具调用与长文本处理中的隐藏成本，抢占市场份额",
-          "【关键数据与实测】API价格大幅下调，缓存输入减半至0.002美元/百万Token并取消长提示词溢价。",
-          "【各方立场与态度】重构底层推理架构，消除长上下文算力暴涨痛点，直击企业级代理调用成本。"
+          "【核心事件】PaleBlueDot AI、Brookfield Asset Management、Tor Investment Management及小红书（Xiaohongshu）在新加坡、韩国与日本数据中心设施及美国资本市场：贷款机构施压PaleBlueDot剥离中国客户，改由非中国企业接手算力资产，以规避美芯片禁令引发的债务风险",
+          "【起因与机理】美国不断收紧的芯片出口管制使亚洲AI债务融资市场面临合规与债务违约风险",
+          "【关键数据与实测】In July, PaleBlueDot said it closed a US$255 million private loan with Brookfield and Tor.。",
+          "【各方立场与态度】PaleBlueDot正被迫为其海外站点的先进芯片算力重新物色非中国买家。"
         ],
         "core_facts_en": [
-          "[Core Event] Meta, enterprise developers, API users: Released Muse Ember 1.1 multimodal model with sharply reduced API and long-context caching costs",
-          "[Root Cause & Mechanism] Eliminate hidden pricing cliffs in multi-step agent workflows and capture market share",
-          "[Key Metrics] API pricing cut aggressively, with cached input slashed to $0.002/M and no long-prompt surcharges.",
-          "[Key Position & Outlook] Rearchitected serving stack eliminates long-context cost spikes for enterprise agents."
+          "[Core Event] PaleBlueDot AI, Brookfield Asset Management, Tor Investment Management, and Xiaohongshu: Lenders are pressuring PaleBlueDot to replace Chinese offtakers with non-Chinese clients to mitigate chip-ban compliance risks",
+          "[Root Cause & Mechanism] Tightening US chip export curbs threaten compliance and solvency in Asia's AI debt financing market",
+          "[Key Metrics] The company was in talks for a US$600 million financing to purchase chips for Xiaohongshu at a Korean facility, people familiar said in September.",
+          "[Key Position & Outlook] PaleBlueDot is forced to source non-Chinese buyers for advanced chips abroad."
         ],
-        "industry_impact_zh": "大模型商业化的竞争焦点已从单纯的“盲目参数军备竞赛”转向“长上下文推理的边际成本压榨”。Meta通过重构服务端架构与激进的缓存降价，精准打击了企业级AI代理在多轮工具调用中的财务痛点，迫使竞争对手在API定价策略上跟进挤压利润空间。",
-        "industry_impact_en": "The commercial battleground for foundation models has shifted from a blind parameter race to the ruthless compression of marginal costs in long-context inference. By rearchitecting server serving stacks and slashing caching fees, Meta targets the financial pain points of multi-turn enterprise agent calls, forcing competitors to compress margins."
+        "industry_impact_zh": "随着美国对华芯片出口管制不断向资本与债务端传导，传统跨境AI基建融资正面临合规重构。金融机构正将地缘政治风险直接嵌入信贷条款，逼迫算力初创企业在资金流动性与客户属地化之间进行残酷切割，这标志着资本正加速从含有中国合规风险的AI算力项目中撤离。",
+        "industry_impact_en": "As US chip export controls extend into capital and debt markets, cross-border AI infrastructure financing is undergoing a compliance restructuring. Financial institutions are directly embedding geopolitical risks into credit terms, forcing compute startups to choose between capital liquidity and client localization, signaling an accelerated capital retreat from AI compute projects exposed to Chinese regulatory risks."
       },
       "headlines": [
+        {
+          "id": "8f5599e8c23392f5",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "私募信贷施压新云初创企业剥离中国客户",
+          "title_en": "Private Lenders Push Neocloud to Drop Chinese Client Xiaohongshu",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_private-lenders-push-neocloud-to-drop-ch.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_private-lenders-push-neocloud-to-drop-ch.jpg",
+          "published_at": "2026-12-09T07:01:05+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-09/private-lenders-push-neocloud-to-drop-chinese-client-xiaohongshu",
+          "event_summary_zh": "PaleBlueDot AI的贷款机构正施压其将亚洲设施中的中国客户替换为非中国客户，以规避美芯片出口管制引发的合规风险",
+          "event_summary_en": "Private lenders including Brookfield Asset Management and Tor Investment Management are pressuring neocloud startup PaleBlueDot AI to replace Chinese lifestyle social platform Xiaohongshu and other Chinese clients at its South Korea and Japan facilities with non-Chinese customers. The demand arises as lenders seek to mitigate regulatory and repayment uncertainties stemming from tightening US chip export controls on Asia's AI debt financing market. PaleBlueDot is actively seeking non-Chinese offtakers for the advanced Nvidia chips deployed at its regional sites.",
+          "core_facts_zh": [
+            "【核心事件】PaleBlueDot AI、Brookfield Asset Management、Tor Investment Management及小红书（Xiaohongshu）在新加坡、韩国与日本数据中心设施及美国资本市场：贷款机构施压PaleBlueDot剥离中国客户，改由非中国企业接手算力资产，以规避美芯片禁令引发的债务风险",
+            "【起因与机理】美国不断收紧的芯片出口管制使亚洲AI债务融资市场面临合规与债务违约风险",
+            "【关键数据与实测】In July, PaleBlueDot said it closed a US$255 million private loan with Brookfield and Tor.。",
+            "【各方立场与态度】PaleBlueDot正被迫为其海外站点的先进芯片算力重新物色非中国买家。"
+          ],
+          "core_facts_en": [
+            "[Core Event] PaleBlueDot AI, Brookfield Asset Management, Tor Investment Management, and Xiaohongshu: Lenders are pressuring PaleBlueDot to replace Chinese offtakers with non-Chinese clients to mitigate chip-ban compliance risks",
+            "[Root Cause & Mechanism] Tightening US chip export curbs threaten compliance and solvency in Asia's AI debt financing market",
+            "[Key Metrics] The company was in talks for a US$600 million financing to purchase chips for Xiaohongshu at a Korean facility, people familiar said in September.",
+            "[Key Position & Outlook] PaleBlueDot is forced to source non-Chinese buyers for advanced chips abroad."
+          ],
+          "industry_impact_zh": "随着美国对华芯片出口管制不断向资本与债务端传导，传统跨境AI基建融资正面临合规重构。金融机构正将地缘政治风险直接嵌入信贷条款，逼迫算力初创企业在资金流动性与客户属地化之间进行残酷切割，这标志着资本正加速从含有中国合规风险的AI算力项目中撤离。",
+          "industry_impact_en": "As US chip export controls extend into capital and debt markets, cross-border AI infrastructure financing is undergoing a compliance restructuring. Financial institutions are directly embedding geopolitical risks into credit terms, forcing compute startups to choose between capital liquidity and client localization, signaling an accelerated capital retreat from AI compute projects exposed to Chinese regulatory risks."
+        },
+        {
+          "id": "478056ca0c6d2cfc",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "一颗新的矮行星，隐藏在公共数据中",
+          "title_en": "A new dwarf planet, hidden in public data",
+          "source": "Anthropic",
+          "author": "Science",
+          "cover_image": "https://ainewsradar.xyz/images/anthropic_342ec1068f2c983c.jpg",
+          "image_url": "https://ainewsradar.xyz/images/anthropic_342ec1068f2c983c.jpg",
+          "published_at": "2026-12-09T06:55:02+00:00",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "event_summary_zh": "“天文学家已经在其他恒星周围发现了数千颗行星，但在海王星以外的太阳系中，只发现了几十颗尺寸超过 500 公里的天体。今年 11 月，一个新的候选者出现在公共望远镜档案中。它是由麻省理工学院和美国麻省理工学院的一组科学家同时发现的",
+          "event_summary_en": "“Astronomers have found thousands of planets around other stars, but only a few dozen bodies with a size greater than 500 kilometers have been discovered in our solar system beyond Neptune. This November, a new candidate turned up in public telescope archives. It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies. Until recently, Koblischke had never searched for a dwarf planet.”\n\nOver the",
+          "core_facts_zh": [
+            "【核心事件】Science：一颗新的矮行星，隐藏在公共数据中",
+            "【核心事实细节】一颗新的矮行星，隐藏在公共数据中。",
+            "【行业研判】它是由麻省理工学院的一组科学家和博士生诺兰·科布利施克 (Nolan Koblischke) 同时发现的。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Science: A new dwarf planet, hidden in public data",
+            "[Root Cause & Mechanism] It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies.",
+            "[Key Fact Detail] A new dwarf planet, hidden in public data.",
+            "[Industry Analysis] Until recently, Koblischke had never searched for a dwarf planet.”\n\nOver the."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "6d45f2338482ea36",
           "tag_zh": "📰 业界动态",
@@ -63,70 +120,12 @@
           ],
           "industry_impact_zh": "大模型商业化的竞争焦点已从单纯的“盲目参数军备竞赛”转向“长上下文推理的边际成本压榨”。Meta通过重构服务端架构与激进的缓存降价，精准打击了企业级AI代理在多轮工具调用中的财务痛点，迫使竞争对手在API定价策略上跟进挤压利润空间。",
           "industry_impact_en": "The commercial battleground for foundation models has shifted from a blind parameter race to the ruthless compression of marginal costs in long-context inference. By rearchitecting server serving stacks and slashing caching fees, Meta targets the financial pain points of multi-turn enterprise agent calls, forcing competitors to compress margins."
-        },
-        {
-          "id": "58753156a0311428",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "特朗普媒体集团债务与比特币",
-          "title_en": "Trump media group’s $2.5bn bitcoin bet unravels as crypto prices plummet",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_15515238e79a9a8e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_15515238e79a9a8e.jpg",
-          "published_at": "2026-12-09T06:35:00+00:00",
-          "url": "https://www.ft.com/content/16d2bb74-57a5-4391-8149-ed98c8385c58",
-          "event_summary_zh": "特朗普媒体与科技集团动用比特币支持的融资与现金清偿全部8.835亿美元可转换高级担保票据",
-          "event_summary_en": "Trump Media & Technology Group (DJT) wiped out its entire $883.5 million stack of convertible senior secured notes due in 2028 by utilizing Bitcoin-backed financing and cash, drastically reshaping its capital structure. The balance sheet pivot occurs amid significant share price volatility and weak year-to-date performance, tying the company's valuation tightly to its digital asset exposure.",
-          "core_facts_zh": [
-            "【核心事件】特朗普媒体与科技集团（DJT）：动用比特币支撑融资与现金清偿8.835亿美元可转债，完成资产负债表重大重组",
-            "【起因与机理】优化即将到期的债务结构，对冲股价波动并深度押注数字资产战略",
-            "【关键数据与实测】DJT动用比特币支持融资与现金彻底清偿8.835亿美元可转换票据。",
-            "【各方立场与态度】面临加密货币价格下行与核心业务盈利能力的双重市场审视。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Trump Media & Technology Group (DJT): Cleared $883.5M in convertible notes using Bitcoin-backed financing and cash for balance sheet restructuring",
-            "[Root Cause & Mechanism] Optimize near-term debt maturities, hedge equity volatility, and pivot toward digital asset exposure",
-            "[Key Metrics] DJT eliminates $883.5M notes via Bitcoin-backed financing and cash.",
-            "[Key Position & Outlook] Faces market scrutiny amid declining crypto prices and core profitability pressures."
-          ],
-          "industry_impact_zh": "将企业平衡表与高波动加密资产进行深度捆绑，实质上是将上市公司股票转化为高杠杆的加密ETF替代品。在加密价格剧烈回调周期中，这种资本运作模式极易引发由于资产减值导致的连锁股权挤兑与流动性危机。",
-          "industry_impact_en": "Deeply binding a corporate balance sheet to volatile crypto assets essentially transforms the public equity into a leveraged cryptocurrency ETF substitute. During market downturns, this financing model risks triggering cascading equity dilution and liquidity crunches driven by underlying asset impairment."
-        },
-        {
-          "id": "7ba1ed6253fc73e3",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "印度金融科技公司Navi获1亿美元B轮融资",
-          "title_en": "Flipkart founder Sachin Bansal's Bengaluru-based fintech Navi raised a $100M Series B led by Elevation Capital and Prosus; it raised $100M from Prosus in August (Harsh Upadhyay/Entrackr)",
-          "source": "Entrackr",
-          "author": "Entrackr",
-          "cover_image": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/03/09/navi-2026-03-09-16-25-38.png",
-          "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/03/09/navi-2026-03-09-16-25-38.png",
-          "published_at": "2026-12-09T05:50:01+00:00",
-          "url": "https://entrackr.com/news/navi-raises-additional-100-mn-from-elevation-capital-and-prosus-12876014",
-          "event_summary_zh": "Flipkart创始人Sachin Bansal旗下的印度金融科技公司Navi完成由Elevation Capital和Prosus领投的1亿美元B轮融资",
-          "event_summary_en": "Navi Limited, the fintech firm founded by Flipkart founder Sachin Bansal, has raised a $100 million Series B funding round led by Elevation Capital and Prosus. The capital will fuel expansion across its lending, insurance, mutual funds, and UPI payment verticals, backed by surging profitability in its core lending arm, Navi Finserv, during Q2 FY27.",
-          "core_facts_zh": [
-            "【核心事件】印度金融科技公司Navi Limited（创始人兼执行董事长为Sachin Bansal），领投方为Elevation Capital与Prosus。在印度班加罗尔：完成1亿美元B轮融资，用于扩展信贷、保险及UPI支付业务，巩固其作为印度第四大UPI应用程序的市场地位。",
-            "【起因与机理】依托其信贷资产管理规模（AUM）突破230亿卢比及核心借贷业务净利润数倍爆发的强劲商业基本面。",
-            "【关键数据与实测】Navi完成由Elevation Capital和Prosus领投的1亿美元B轮融资。",
-            "【各方立场与态度】UPI支付业务月交易量突破110亿次，巩固印度第四大UPI应用地位。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Navi Limited (founded by Sachin Bansal), backed by lead investors Elevation Capital and Prosus. (Bengaluru, India): Raised $100 million in Series B financing to scale lending, insurance, and UPI payment services, cementing its position as India's fourth-largest UPI app.",
-            "[Root Cause & Mechanism] Capitalizing on explosive profit growth in its core lending arm, Navi Finserv, and a total group AUM exceeding Rs 23,000 crore.",
-            "[Key Metrics] Navi secured a $100M Series B led by Elevation Capital and Prosus.",
-            "[Key Position & Outlook] UPI payment volume exceeded 1.1 billion monthly transactions, solidifying its market rank."
-          ],
-          "industry_impact_zh": "Navi通过高频的UPI支付引流并交叉销售高毛利的消费信贷，成功跑通了印度数字金融的盈利闭环。此轮由主流机构加码，表明资本正加速向印度具备合规持牌与规模化变现能力的头部超级应用集中。",
-          "industry_impact_en": "By leveraging high-frequency UPI transactions to cross-sell high-margin consumer credit, Navi has successfully cracked the profitability code in India's digital finance ecosystem. This institutional backing underscores a broader capital flight toward top-tier super apps with licensed lending operations and proven unit economics."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-09 06:50:51 UTC",
+      "updated_at": "2026-12-09 07:06:33 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -216,7 +215,7 @@
           "topic_en": "Scaling Laws & Compute",
           "event_context_zh": "但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章《我们必须在前沿发展，第二部分》中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能让人工智能公司免于承担责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
           "event_context_en": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress st",
-          "quote_zh": "本周我们将开始看到各州的人工智能安全法案，我预计我们将从下个月开始在国会看到认真努力的进展。 Anthropic很高兴看到这些努力。昨天，加州宣布了多项法案，包括《保证法案》、《保持人类对人工智能的控制法案》等。我们对它们采取立场还为时过早，但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章《我们必须在前沿发展，第二部分》中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能免除人工智能公司的责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
+          "quote_zh": "本周我们将开始看到各州的人工智能安全法案，我预计我们将从下个月开始在国会看到认真努力的进展。 Anthropic很高兴看到这些努力。昨天，加州宣布了多项法案，包括《保证法案》、《保持人类对人工智能的控制法案》等。我们对它们采取立场还为时过早，但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章“我们必须在前沿发展，第 2 部分”中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能让人工智能公司免于承担责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
           "quote_en": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’.\n\nSome elements we see as positive in these bills on a first read:\n\n• Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered.\n• Some of the bills include embedded evaluators (principle 3 in my essay), an important measure.\n• One bill strengthens whistleblower protections, which we are supportive of.\n• The bills don’t shield AI companies from liability — we agree with this.\n• One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support.\n• Multiple bills include the ability to block the release of models (principle 2 in my essay) and a requirement for public redacted risk reports (principle 1 in my essay), including for internal models. We broadly agree these are the right concepts.\n\nThe above is not a complete list of the positive elements (there are several bills and they are quite detailed). There are also various areas where we have concerns or questions — mainly around the potential for perverse incentives or where our operational experience doesn’t match the assumptions of a given provision.\n\nWe’ll be engaging with legislators directly over the coming weeks, but I mainly wanted to say we are engaged with these bills and broadly happy to see them.",
           "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
@@ -293,14 +292,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-09 06:50:51 UTC",
+      "updated_at": "2026-12-09 07:06:33 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Browser Agent",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "167.4k",
+        "stars": "167.5k",
         "weekly_growth_zh": "本周暴增 +17,137 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+17,137 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +330,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "167.4k",
+          "stars": "167.5k",
           "weekly_growth_zh": "本周暴增 +17,137 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+17,137 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -447,8 +446,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "14.3k",
-          "growth_badge_zh": "本周暴增 +13,174 ★",
-          "growth_badge_en": "+13,174 ★ this week",
+          "growth_badge_zh": "本周暴增 +13,196 ★",
+          "growth_badge_en": "+13,196 ★ this week",
           "category_zh": "🎨 视觉设计与3D生成",
           "category_en": "🎨 Visual Design & 3D Gen",
           "one_liner_zh": "用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器",
