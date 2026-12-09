@@ -1,7 +1,7 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-09 15:38:53Z
+Generated: 2026-12-09 15:55:20Z
 Canonical: https://ainewsradar.xyz
 
 ---
@@ -18,24 +18,55 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] Specifically, the share of 18-to-29-year-olds predicting negative environmental impacts from AI has surged from 27% to 74% since 2024.
 * [Key Position & Outlook] Public skepticism regarding AI's role in elections and news remains persistently high.
 
+### What Can We Learn About Post-Training from OpenAI's Loss Curve?
+- Canonical URL: https://ainewsradar.xyz/news/cd55238a2d5f0075
+- Primary Source: Hacker News (https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html)
+- Executive Summary: The study correlates pre-training loss with the Artificial Analysis Progress Index to evaluate post-training performance gains. Findings indicate that models like o1-preview exhibit significant performance jumps in benchmarks despite stagnant pre-training code loss, underscoring the efficacy of post-training phases.
+- Key Verified Facts:
+* [Core Event] OpenAI and AI researchers (LLM performance evaluation context): Using pre-training loss as a proxy to analyze post-training contribution
+* [Root Cause & Mechanism] To decouple the impact of pre-training and post-training on overall model intelligence
+* [Key Technical Spec] Pre-training loss is no longer the sole indicator for model intelligence limits.
+* [Key Position & Outlook] The o1-preview model demonstrates nonlinear performance growth despite steady pre-training loss.
+
 ### Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees
 - Canonical URL: https://ainewsradar.xyz/news/d7738b3540c0860c
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRzFCZ2E4WkNsc3lKbFpXbFJOUFU5X3lqa2RweFhmQWRhajB5cVJUOExKS2VRR0tXZ1BGUUZxcnBPN19nYlJBb3VsRFJnWHA3SG9ObHZzYlRITUxCZUxsUjdDa1FKSWFUaVl3QnlDSGlnT1c5QzNueVhfUjRLZlJjdmF1ZTctQlYtNEdVdDRnTXhpbWlSbnBSRTN4RlAtYUVRX3lCejBQYTkzdkNvc0FuVGVBWDRmVmFrV3lGVjhDZGhXbEFvUXZHRGExMXBxOVJ2U1cxdUlZS2Y5SkUtOHdqZHIxT0RBZ294d0FQRG5B?oc=5)
-- Executive Summary: Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees VentureBeat
+- Executive Summary: Google has launched the Gemini Agent for Workspace, incorporating support for Anthropic and OpenAI models within its ecosystem. The update also introduces 'Minis' for individual employees, aiming to enhance productivity through a multi-model, open-agent architecture.
 - Key Verified Facts:
-* [Core Event] Industry Leaders: Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees
-* [Context & Motivation] Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees VentureBeat.
-* [Key Fact] Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees&nbsp;&nbsp;VentureBeat.
+* [Core Event] Google (Workspace productivity platform): Launch of Gemini Agent with support for third-party models
+* [Root Cause & Mechanism] To consolidate enterprise productivity tool dominance via a multi-model ecosystem
+* [Key Technical Spec] Integration of Gemini Agent with third-party model support in Workspace.
+* [Key Position & Outlook] Strategic shift toward orchestration platforms over single-model delivery.
 
 ### The retrieval architecture that gets AI to production
 - Canonical URL: https://ainewsradar.xyz/news/e1c228f132ce1fae
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMilwFBVV95cUxNNWJmOE9yWnJBQlpON1ZLQlZic1lqVGNjLTVSZHlRbkFhOWFwU0FCNlZwMkZsNlBxTk9nbmcyaGRpU0Rya3Y5ZUgzZ3JGR2pILWRNZlVHUzJHdzl2OWRlMjVqVllFeGpwS0JZVjNwQlpwMzBESUQ4T2Y4U3dyRnZsMmxsUWpaTU8xTU1Dc1NFUWwyV240WnFj?oc=5)
-- Executive Summary: Enterprise AI applications often fail in production due to retrieval systems struggling with real-world data messiness and traffic volatility. A production-grade retrieval architecture requires tight synchronization across indexing, query understanding, embedding models, and ranking infrastructure, moving beyond simple prototype setups.
+- Executive Summary: Enterprise AI applications often fail in production despite successful demos due to inadequate retrieval architectures. Experts emphasize that robust systems require continuous synchronization of indexing, query understanding, embedding models, and ranking infrastructure as data scales.
 - Key Verified Facts:
-* [Core Event] Elastic (General Manager of Elasticsearch and Platform) (Enterprise AI deployment): Identifying retrieval architecture failure modes during production transitions
-* [Root Cause & Mechanism] Gap between small, clean prototype datasets and complex enterprise data realities
-* [Key Technical Spec] Production failure stems from retrieval layers, not just LLMs.
-* [Key Position & Outlook] Prototype test environments fail to simulate real enterprise data complexity.
+* [Core Event] Enterprise AI development teams and architects: Analyzing the architectural gap between prototyping and production
+* [Root Cause & Mechanism] Data scaling and query complexity causing retrieval component failure
+* [Key Technical Spec] Demo-scale retrieval architectures fail under real-world production volumes.
+* [Key Position & Outlook] Enterprise data governance is a prerequisite for reliable model inference.
+
+### Theta. The first foundation model of neural networks
+- Canonical URL: https://ainewsradar.xyz/news/6bdfa5e0d0022c46
+- Primary Source: Hacker News (https://weightspacelabs.ai/theta/)
+- Executive Summary: Researchers have introduced Theta, the first 3B-parameter foundation model for neural network weights. Trained on 50,000 open-weight models from Hugging Face, Theta compresses networks into a latent space, enabling the reading, optimization, editing, and synthesis of neural architectures directly.
+- Key Verified Facts:
+* [Core Event] Theta development team (Machine learning algorithms): Release of Theta, the first foundation model for neural network weights
+* [Root Cause & Mechanism] To overcome token constraints and lack of specialized tools in traditional weight-space programming
+* [Key Metrics] Researchers have introduced Theta, the first 3B-parameter foundation model for neural network weights.
+* [Official Stance & Demand] By turning weights into programmable and generative objects, the AI development paradigm shifts from 'training' to 'architecture search and weight synthesis,' drastically lowering barriers for customized neural networks and accelerating edge-side dynamic adaptation.
+
+### Sans AI reads fine to AI. It doesn't read at all to me
+- Canonical URL: https://ainewsradar.xyz/news/db808cd9a95e6264
+- Primary Source: Hacker News (https://xogium.me/sans-ai-reads-fine-to-ai)
+- Executive Summary: The 'Sans AI' font, developed by RMIT University, uses character randomization to block AI scrapers but inadvertently renders text unreadable by screen readers. By converting text into non-extractable character images, it violates WCAG standards and hinders accessibility for visually impaired users.
+- Key Verified Facts:
+* [Core Event] RMIT School of Media and Communication: Development of an anti-AI font triggering accessibility controversies
+* [Root Cause & Mechanism] Conflicts between anti-scraping measures and digital inclusivity
+* [Key Fact Detail] The 'Sans AI' font, developed by RMIT University, uses character randomization to block AI scrapers but inadvertently renders text unreadable by screen readers.
+* [Industry Impact & Outlook] As AI OCR capabilities advance, such 'anti-scraping fonts' become technologically futile and pose severe compliance and reputational risks by sacrificing accessibility.
 
 ### Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks (Ina Fried/Axios)
 - Canonical URL: https://ainewsradar.xyz/news/5aa89f7243539db2
@@ -100,12 +131,12 @@ Canonical: https://ainewsradar.xyz
 ### punctua launches to put Claude to work inside the world’s largest enterprises
 - Canonical URL: https://ainewsradar.xyz/news/8fd1c54cead79e3a
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMirgFBVV95cUxOZmxmTGdaTGVnTTEtM3VOTGJqUHFOS1FVN0ZERjFZTHdhWnR1S3FPTzQyY0lTSmdFdUREQXI5cVFNX3licVMyN2l0UnZvUUp2SzMxdkRaeHp2NWk4bWNhUWtWTEdsVjZ3ejNOb0FDbjY3X1NPampxNXcxN2hkZzJXWXk0cFplRXYwU1hDUDd3RWktbjExRHRIbWtMeERSSlZSbGxuV1pVWjdXejRQU1E?oc=5)
-- Executive Summary: Punctua, led by CEO Alex Holt, has officially launched with funding led by Lightspeed and participation from Anthropic. The company deploys specialized engineering squads to integrate Claude into large enterprises, transforming it into a secure, production-grade operating system designed to meet rigorous enterprise ROI benchmarks.
+- Executive Summary: punctua has launched with funding led by Lightspeed, with participation from Anthropic. The company focuses on deploying Claude within large enterprises by deploying dedicated engineering squads to integrate AI capabilities directly into production workflows.
 - Key Verified Facts:
-* [Core Event] Punctua (Founder/CEO Alex Holt) (Enterprise AI production space): Secured funding from Lightspeed and Anthropic to focus on internal enterprise AI deployment
-* [Root Cause & Mechanism] Lack of engineering capacity within large organizations to effectively deploy LLMs
-* [Regulatory & Investigation Focus] Punctua utilizes elite engineering squads to provide secure and rapid AI deployment.
-* [Key Position & Outlook] The core business focuses on deep workflow integration rather than simple API access.
+* [Core Event] punctua (CEO Alex Holt), Lightspeed, Anthropic: Official launch and funding to embed Claude into enterprise workflows
+* [Root Cause & Mechanism] To bridge the gap between large enterprise access to frontier AI and the engineering capacity required for production deployment.
+* [Market & Financial Detail] punctua has launched with funding led by Lightspeed, with participation from Anthropic.
+* [Key Position & Outlook] The emergence of punctua signals a transition in enterprise AI from 'general API access' to 'verticalized implementation.' Marginal utility from generic model usage is plateauing, making proprietary business logic integration the key to ROI—the fundamental logic behind Anthropic's strategic investment in such implementers.
 
 ### Amazon’s $100 AI Notetaker Snaps Onto Your Phone But Has a Big Flaw
 - Canonical URL: https://ainewsradar.xyz/news/82aa81cfd45f3dfa
@@ -160,12 +191,12 @@ Canonical: https://ainewsradar.xyz
 ### Calyx Raises $10 Million Series B to Scale AI Operating Intelligence for the Global Poultry Industry
 - Canonical URL: https://ainewsradar.xyz/news/05c9ca2d689b4c89
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMizAFBVV95cUxPSWxOMjhUeUJaa1JTZ0N3Ymk2UFBITEJ6LUNDZ3pKMTB4Tk52ZW02MVNuUTFTclhmWFJZLWg1b3QyU3dJMW4wWG4xcXoyM3B4SkdWSF9vWENZWC1MNVM4SXFCVEdQMTlhdW5BemtSd01hWGY0UmVQZV9yNzQzVHk0RDNrUmN2TDhBVDFRTUNRMVRvcWZyVFY1ZXBwWWVnMXFvRmE2YUpIajYzcW1yWjVZNU5JRHZWUkJPckcySnl3RnRUZmRMZEJTaFJBdTc?oc=5)
-- Executive Summary: Poultry-focused AI firm Calyx has raised $10 million in Series B funding, co-led by WI Harper Group and PIDC. The company replaces manual flock sampling with proprietary AI cameras and environmental sensors, enabling data-driven harvest planning and optimized supply chain intelligence for the global poultry industry.
+- Executive Summary: Calyx has secured $10 million in Series B funding to scale its AI operating layer for the poultry industry. By integrating AI vision cameras, environmental sensing, and supply planning models, the platform replaces manual sampling with real-time data to optimize harvest planning.
 - Key Verified Facts:
-* [Core Event] Calyx (CEO Ray Chiu): Raised $10 million Series B to deploy AI-powered farming observation systems
-* [Root Cause & Mechanism] To solve data gaps and supply chain uncertainties caused by traditional manual sampling
-* [Key Metrics] Poultry-focused AI firm Calyx has raised $10 million in Series B funding, co-led by WI Harper Group and PIDC.
-* [Industry Impact & Outlook] Series B proceeds will accelerate global logistics and customer support expansion.
+* [Core Event] Calyx (CEO Ray Chiu): Closed $10M Series B funding to expand AI vision and production scheduling solutions
+* [Root Cause & Mechanism] To solve supply planning inefficiencies caused by reliance on manual flock sampling in poultry operations.
+* [Key Metrics] Calyx has secured $10 million in Series B funding to scale its AI operating layer for the poultry industry.
+* [Key Position & Outlook] By building an end-to-end perception layer, the firm translates unstructured AI data into precise business decisions, setting a benchmark for 'AI-powered asset management' that shows high potential for vertical industry replication.
 
 ### The Malware Iran Used to Hack US Water Utilities Was Disruptive, Simple, and Likely AI-Coded
 - Canonical URL: https://ainewsradar.xyz/news/52da6f506d7288d2
@@ -275,35 +306,6 @@ Canonical: https://ainewsradar.xyz
 * [Regulatory & Investigation Focus] Over the past several months, I have turned into the friend that every friend group secretly hates: the one who can’t stop talking about their ex.
 * [Industry Analysis] Any opportunity I found.
 
-### Ask HN: How would you verify a developer's skills in the age of AI?
-- Canonical URL: https://ainewsradar.xyz/news/35ca0712c0d95a4a
-- Primary Source: Hacker News (https://news.ycombinator.com/item?id=50821360)
-- Executive Summary: Hacker News discussion: 5 points, 3 comments.
-- Key Verified Facts:
-* [Core Event] josephzhang0602: Ask HN: How would you verify a developer's skills in the age of AI?
-* [Context & Motivation] Hacker News discussion: 5 points, 3 comments..
-* [Key Fact Detail] Hacker News discussion: 5 points, 3 comments.
-
-### TikTok first company to be fined under Australia's social media ban
-- Canonical URL: https://ainewsradar.xyz/news/5d95ff27ed8374fe
-- Primary Source: BBC (https://www.bbc.com/news/articles/c64gn0jqnp09o)
-- Executive Summary: TikTok has become the first company to be fined for alleged offences linked to Australia's social media ban for under-16s. The country's online safety watchdog, eSafety, accused TikTok of failing to hand over documents which were demanded as part of an investigation into whether the company was doing enough to keep children off its platform. The Chinese-owned firm was issued a fine of A$364,000 (£184,122; $239,814), which Prime Minister Anthony Albanese said was the first time a new Australian
-- Key Verified Facts:
-* [Core Event] Simon Atkinson: TikTok first company to be fined under Australia's social media ban
-* [Root Cause & Mechanism] TikTok has become the first company to be fined for alleged offences linked to Australia's social media ban for under-16s.
-* [Key Metrics] The Chinese-owned firm was issued a fine of A$364,000 (£184,122; $239,814), which Prime Minister Anthony Albanese said was the first time a new Australian.
-* [Industry Analysis] The country's online safety watchdog, eSafety, accused TikTok of failing to hand over documents which were demanded as part of an investigation into whether the company was doing enough to keep children off its platform.
-
-### Meta Loses EU Court Fight Over Facebook, Instagram Ad Data
-- Canonical URL: https://ainewsradar.xyz/news/caa50125e26f1535
-- Primary Source: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-09/meta-loses-eu-court-fight-over-facebook-instagram-ad-data)
-- Executive Summary: The EU General Court rejected Meta’s appeal against an EDPB order restricting the use of personal data for behavioral advertising on Facebook and Instagram. The court ruled that personalized ads are not objectively indispensable for service delivery and confirmed that the company failed to demonstrate that its objectives could be achieved through less intrusive means.
-- Key Verified Facts:
-* [Core Event] Meta Platforms Ireland; European Data Protection Board (EDPB): Upheld the ban on processing user data for behavioral advertising, affirming the regulator's urgent intervention powers.
-* [Root Cause & Mechanism] Meta's data processing violated GDPR; the court deemed it non-compliant and rejected 'legitimate interest' claims.
-* [Key Metrics] The case is T-8/24, Meta Platforms Ireland v European Data Protection Board.
-* [Official Stance & Demand] The ruling cements the authority of EU regulators to intervene urgently in cross-border data violations.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -312,8 +314,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/1c5edee7c934959a
 - Official Source: https://github.com/ChromeDevTools/chrome-devtools-mcp?ref=ainewsradar
 - Headline: Chrome DevTools for coding agents
-- Overview: chrome-devtools-mcp is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,125 stars this week, 62,743 total). Chrome DevTools for coding agents.
-- Features: ['📈 Exponential community momentum: +2,125 stars this week (62,743 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: chrome-devtools-mcp is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,125 stars this week, 62,754 total). Chrome DevTools for coding agents.
+- Features: ['📈 Exponential community momentum: +2,125 stars this week (62,754 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/ChromeDevTools/chrome-devtools-mcp.git`
 
@@ -330,8 +332,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
 - Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,394 stars this week, 10,439 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +7,394 stars this week (10,439 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,394 stars this week, 10,441 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +7,394 stars this week (10,441 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -339,8 +341,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,043 stars this week, 9,623 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +2,043 stars this week (9,623 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,043 stars this week, 9,640 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +2,043 stars this week (9,640 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -348,8 +350,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d38b826ea5ce4d81
 - Official Source: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - Headline: A skill to stop your coding agent from burying the answer. ADHD-friendly output.
-- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,245 stars this week, 65,713 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
-- Features: ['📈 Exponential community momentum: +2,245 stars this week (65,713 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,245 stars this week, 65,715 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
+- Features: ['📈 Exponential community momentum: +2,245 stars this week (65,715 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/ayghri/i-have-adhd.git`
 
@@ -357,8 +359,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5b083f806d24b3ce
 - Official Source: https://github.com/mvanhorn/last30days-skill?ref=ainewsradar
 - Headline: The #1 agentic social search engine. AI agent skill that researches any topic ac
-- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,692 stars this week, 82,682 total). The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources..
-- Features: ['📈 Exponential community momentum: +3,692 stars this week (82,682 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: last30days-skill is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,692 stars this week, 82,692 total). The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources..
+- Features: ['📈 Exponential community momentum: +3,692 stars this week (82,692 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/mvanhorn/last30days-skill.git`
 
@@ -366,8 +368,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2f0cdb2317e48191
 - Official Source: https://github.com/tt-a1i/archify?ref=ainewsradar
 - Headline: Turn any idea, plan, or codebase into an interactive diagram or one-page answer:
-- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+4,283 stars this week, 106,692 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
-- Features: ['📈 Exponential community momentum: +4,283 stars this week (106,692 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+4,283 stars this week, 106,698 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
+- Features: ['📈 Exponential community momentum: +4,283 stars this week (106,698 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/tt-a1i/archify.git`
 
@@ -384,8 +386,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+17,137 stars this week, 168,808 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +17,137 stars this week (168,808 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+17,137 stars this week, 168,831 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +17,137 stars this week (168,831 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -393,8 +395,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/8b9f09b4a71d6731
 - Official Source: https://github.com/Niko1221/Strata?ref=ainewsradar
 - Headline: Big AI models on any consumer hardware: one-click install for Windows / Linux /
-- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,036 stars this week, 58,568 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
-- Features: ['📈 Exponential community momentum: +8,036 stars this week (58,568 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,036 stars this week, 58,587 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
+- Features: ['📈 Exponential community momentum: +8,036 stars this week (58,587 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Niko1221/Strata.git`
 
@@ -402,8 +404,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,172 stars this week, 14,289 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +3,172 stars this week (14,289 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,172 stars this week, 14,314 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +3,172 stars this week (14,314 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -411,17 +413,35 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/c033e01ce67d18e4
 - Official Source: https://github.com/nexu-io/opengame?ref=ainewsradar
 - Headline: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20
-- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,615 stars this week, 6,439 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
-- Features: ['📈 Exponential community momentum: +1,615 stars this week (6,439 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+1,611 stars this week, 6,440 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
+- Features: ['📈 Exponential community momentum: +1,611 stars this week (6,440 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/nexu-io/opengame.git`
+
+### oh-my-pi
+- URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
+- Official Source: https://omp.sh?ref=ainewsradar
+- Headline: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
+- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,522 stars this week, 40,820 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
+- Features: ['📈 Exponential community momentum: +2,522 stars this week (40,820 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/oh-my-pi.git`
+
+### hermes-agent
+- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
+- Official Source: https://hermesagent.com?ref=ainewsradar
+- Headline: The agent that grows with you
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,441 stars this week, 269,569 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +7,441 stars this week (269,569 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/hermes-agent.git`
 
 ### Vibe-Trading
 - URL: https://ainewsradar.xyz/tools/7a3170ba6d51d19e
 - Official Source: https://vibetrading.wiki/?ref=ainewsradar
 - Headline: "Vibe-Trading: Your Personal Trading Agent"
-- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,078 stars this week, 39,880 total). "Vibe-Trading: Your Personal Trading Agent".
-- Features: ['📈 Exponential community momentum: +2,078 stars this week (39,880 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,079 stars this week, 39,881 total). "Vibe-Trading: Your Personal Trading Agent".
+- Features: ['📈 Exponential community momentum: +2,079 stars this week (39,881 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/Vibe-Trading.git`
 
@@ -433,24 +453,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +13,806 stars this week (15,006 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
-
-### hermes-agent
-- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
-- Official Source: https://hermesagent.com?ref=ainewsradar
-- Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,434 stars this week, 269,555 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +7,434 stars this week (269,555 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/hermes-agent.git`
-
-### oh-my-pi
-- URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
-- Official Source: https://omp.sh?ref=ainewsradar
-- Headline: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
-- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,521 stars this week, 40,817 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
-- Features: ['📈 Exponential community momentum: +2,521 stars this week (40,817 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/oh-my-pi.git`
 
 ### agy-fast
 - URL: https://ainewsradar.xyz/tools/a82633ecd0b222b0

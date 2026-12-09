@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-09 15:36:24 UTC",
+  "generated_at": "2026-12-09 15:52:44 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-09 15:36:24 UTC",
+      "updated_at": "2026-12-09 15:52:44 UTC",
       "headline_item": {
         "id": "e66a2bdc728f7dc8",
         "tag_zh": "📰 业界动态",
@@ -65,10 +65,39 @@
           "industry_impact_en": "The AI industry has shifted from performance-driven development to a critical juncture of socio-regulatory pressure, where public anxiety over environmental and educational impacts will mandate stricter energy and compliance audits. Firms must integrate ESG metrics into the AI lifecycle to bridge the widening social trust gap."
         },
         {
+          "id": "cd55238a2d5f0075",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "OpenAI模型进展的评估范式演进",
+          "title_en": "What Can We Learn About Post-Training from OpenAI's Loss Curve?",
+          "source": "Hacker News",
+          "author": "ModelForge",
+          "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "published_at": "2026-12-09T15:27:32Z",
+          "url": "https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html",
+          "event_summary_zh": "通过对比预训练损失曲线与基准测试指数，揭示了后训练环节在提升模型性能中的关键作用",
+          "event_summary_en": "The study correlates pre-training loss with the Artificial Analysis Progress Index to evaluate post-training performance gains. Findings indicate that models like o1-preview exhibit significant performance jumps in benchmarks despite stagnant pre-training code loss, underscoring the efficacy of post-training phases.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI及研究人员：利用损失函数评估后训练阶段贡献度",
+            "【起因与机理】探索预训练与后训练对模型最终智能表现的影响权重",
+            "【关键技术规格】预训练损失曲线不再是衡量模型智能极限的单一指标。",
+            "【各方立场与态度】o1-preview模型在预训练数据未明显变动下展现出性能非线性增长。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI and AI researchers (LLM performance evaluation context): Using pre-training loss as a proxy to analyze post-training contribution",
+            "[Root Cause & Mechanism] To decouple the impact of pre-training and post-training on overall model intelligence",
+            "[Key Technical Spec] Pre-training loss is no longer the sole indicator for model intelligence limits.",
+            "[Key Position & Outlook] The o1-preview model demonstrates nonlinear performance growth despite steady pre-training loss."
+          ],
+          "industry_impact_zh": "当前大模型性能的提升路径已发生结构性转移，从单纯依赖预训练算力规模转向深度的后训练优化与推理逻辑构建。这预示着未来技术竞争焦点将从“预训练数据堆叠”转向“推理链质量与策略调整”，企业需重新评估后训练算法在全生命周期成本中的占比。",
+          "industry_impact_en": "The performance scaling trajectory has shifted from raw pre-training compute dependency to sophisticated post-training refinement and reasoning strategy optimization. This suggests a strategic pivot towards reasoning-chain quality, necessitating a revaluation of post-training algorithmic investments in the model development lifecycle."
+        },
+        {
           "id": "d7738b3540c0860c",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees",
+          "title_zh": "谷歌Workspace集成多源AI Agent",
           "title_en": "Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees",
           "source": "VentureBeat AI",
           "author": "VentureBeat AI",
@@ -76,55 +105,28 @@
           "image_url": "",
           "published_at": "2026-12-09T15:01:49+00:00",
           "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRzFCZ2E4WkNsc3lKbFpXbFJOUFU5X3lqa2RweFhmQWRhajB5cVJUOExKS2VRR0tXZ1BGUUZxcnBPN19nYlJBb3VsRFJnWHA3SG9ObHZzYlRITUxCZUxsUjdDa1FKSWFUaVl3QnlDSGlnT1c5QzNueVhfUjRLZlJjdmF1ZTctQlYtNEdVdDRnTXhpbWlSbnBSRTN4RlAtYUVRX3lCejBQYTkzdkNvc0FuVGVBWDRmVmFrV3lGVjhDZGhXbEFvUXZHRGExMXBxOVJ2U1cxdUlZS2Y5SkUtOHdqZHIxT0RBZ294d0FQRG5B?oc=5",
-          "event_summary_zh": "Google推出适用于Workspace的Gemini Agent，支持Anthropic、OpenAI和面向个人员工的新“Minis”，更多技术实测与行业影响持续跟踪",
-          "event_summary_en": "Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees VentureBeat",
+          "event_summary_zh": "谷歌在其办公套件Workspace中引入Gemini Agent，并开放对Anthropic与OpenAI模型的支持",
+          "event_summary_en": "Google has launched the Gemini Agent for Workspace, incorporating support for Anthropic and OpenAI models within its ecosystem. The update also introduces 'Minis' for individual employees, aiming to enhance productivity through a multi-model, open-agent architecture.",
           "core_facts_zh": [
-            "【核心事件】OpenAI 官方团队：Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employ",
-            "【关键技术规格】Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees。",
-            "【核心事实细节】Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees&nbsp;&nbsp;VentureBeat。"
+            "【核心事件】Google在Workspace办公协同平台：推出Gemini Agent并支持第三方大模型",
+            "【起因与机理】通过多模型生态构筑企业级生产力工具护城河",
+            "【关键技术规格】Workspace引入Gemini Agent并兼容第三方大模型。",
+            "【各方立场与态度】战略重心转向平台化编排而非单一技术交付。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees",
-            "[Context & Motivation] Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees VentureBeat.",
-            "[Key Fact] Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees&nbsp;&nbsp;VentureBeat."
+            "[Core Event] Google (Workspace productivity platform): Launch of Gemini Agent with support for third-party models",
+            "[Root Cause & Mechanism] To consolidate enterprise productivity tool dominance via a multi-model ecosystem",
+            "[Key Technical Spec] Integration of Gemini Agent with third-party model support in Workspace.",
+            "[Key Position & Outlook] Strategic shift toward orchestration platforms over single-model delivery."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "e1c228f132ce1fae",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "AI生产环境落地失效的核心瓶颈分析",
-          "title_en": "The retrieval architecture that gets AI to production",
-          "source": "VentureBeat AI",
-          "author": "VentureBeat AI",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-09T15:00:00+00:00",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNWJmOE9yWnJBQlpON1ZLQlZic1lqVGNjLTVSZHlRbkFhOWFwU0FCNlZwMkZsNlBxTk9nbmcyaGRpU0Rya3Y5ZUgzZ3JGR2pILWRNZlVHUzJHdzl2OWRlMjVqVllFeGpwS0JZVjNwQlpwMzBESUQ4T2Y4U3dyRnZsMmxsUWpaTU8xTU1Dc1NFUWwyV240WnFj?oc=5",
-          "event_summary_zh": "企业级AI应用从Demo转向生产环境时，检索架构的性能与扩展性不足往往成为系统崩溃的主要诱因",
-          "event_summary_en": "Enterprise AI applications often fail in production due to retrieval systems struggling with real-world data messiness and traffic volatility. A production-grade retrieval architecture requires tight synchronization across indexing, query understanding, embedding models, and ranking infrastructure, moving beyond simple prototype setups.",
-          "core_facts_zh": [
-            "【核心事件】Elastic公司（Elasticsearch与平台部门）在企业级AI应用开发环境：揭示AI应用从原型到生产转化过程中的检索架构失配问题",
-            "【起因与机理】原型测试环境的数据量级、查询复杂性与真实生产环境存在巨大鸿沟",
-            "【关键技术规格】AI应用生产环境失效多源于检索层而非模型层。",
-            "【各方立场与态度】原型测试的干净数据集无法模拟生产环境的复杂性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Elastic (General Manager of Elasticsearch and Platform) (Enterprise AI deployment): Identifying retrieval architecture failure modes during production transitions",
-            "[Root Cause & Mechanism] Gap between small, clean prototype datasets and complex enterprise data realities",
-            "[Key Technical Spec] Production failure stems from retrieval layers, not just LLMs.",
-            "[Key Position & Outlook] Prototype test environments fail to simulate real enterprise data complexity."
-          ],
-          "industry_impact_zh": "AI应用性能的边界由检索精度决定，简单的LLM推理往往被视为系统上限，实则数据寻址能力的缺失是最大隐形短板。企业需重构以模型为中心的检索链路，建立动态治理的索引体系，以应对高维数据环境下的实时响应需求。",
-          "industry_impact_en": "The performance boundary of AI applications is defined by retrieval precision, not just model inference. Businesses must transition to model-centric retrieval pipelines with dynamic indexing to bridge the gap between static evaluation and volatile production data environments."
+          "industry_impact_zh": "谷歌此举标志着企业级AI市场从“单一模型供应商”博弈转向“模型中台化”竞争。通过在Workspace中兼容Anthropic与OpenAI，谷歌旨在弱化单一模型的性能依赖，转而通过统一的Agent编排框架锁定办公流量入口。",
+          "industry_impact_en": "This move signals a shift in the enterprise AI market from vendor lock-in to 'model-agnostic platform' competition. By integrating Anthropic and OpenAI into Workspace, Google is de-risking single-model dependency while securing control over the enterprise workflow orchestration layer."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-09 15:36:24 UTC",
+      "updated_at": "2026-12-09 15:52:44 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -214,7 +216,7 @@
           "topic_en": "Scaling Laws & Compute",
           "event_context_zh": "但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章《我们必须在前沿发展，第二部分》中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能让人工智能公司免于承担责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
           "event_context_en": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress st",
-          "quote_zh": "本周我们将开始看到各州的人工智能安全法案，我预计我们将从下个月开始在国会看到认真努力的进展。 Anthropic很高兴看到这些努力。昨天，加州宣布了多项法案，包括《保证法案》、《保持人类对人工智能的控制法案》等。我们对它们采取立场还为时过早，但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章“我们必须在前沿发展，第 2 部分”中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能让人工智能公司免于承担责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
+          "quote_zh": "本周我们将开始看到各州的人工智能安全法案，我预计我们将从下个月开始在国会看到认真努力的进展。 Anthropic很高兴看到这些努力。昨天，加州宣布了多项法案，包括《保证法案》、《保持人类对人工智能的控制法案》等。我们对它们采取立场还为时过早，但我可以提供一些初步的想法。一般来说，我们的观点将旨在与我的文章《我们必须在前沿发展，第二部分》中提出的五项原则保持一致。\n\n初读时，我们认为这些法案中的一些内容是积极的：\n\n• 多项法案将前沿模型的计算阈值从 10^26 降低到 10^25，弥补了 Opus 5.5 等不受监管的重要漏洞。由于这与支出或收入门槛（其中一项法案每年 10 亿美元）相结合，因此大多数初创公司将继续获得豁免，而 Anthropic 和其他大型企业将受到覆盖。\n• 一些法案包括嵌入式评估员（我文章中的原则3），这是一项重要措施。\n• 我们支持一项加强举报人保护的法案。\n• 这些法案并不能让人工智能公司免于承担责任——我们同意这一点。\n• 一项法案包括使用人工智能改进未来人工智能的等待期（我文章中的原则 4），这是我们支持的概念。\n• 多项法案包括阻止模型发布的能力（我文章中的原则2）和公开编辑风险报告的要求（我文章中的原则1），包括内部模型。我们普遍同意这些是正确的概念。\n\n以上并不是积极因素的完整列表（有几项法案，而且相当详细）。我们还对许多领域存在担忧或疑问，主要是关于不当激励措施的可能性，或者我们的运营经验与给定条款的假设不符的情况。\n\n我们将在未来几周内直接与立法者接触，但我主要想说的是，我们正在参与这些法案，并且很高兴看到它们。",
           "quote_en": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’.\n\nSome elements we see as positive in these bills on a first read:\n\n• Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered.\n• Some of the bills include embedded evaluators (principle 3 in my essay), an important measure.\n• One bill strengthens whistleblower protections, which we are supportive of.\n• The bills don’t shield AI companies from liability — we agree with this.\n• One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support.\n• Multiple bills include the ability to block the release of models (principle 2 in my essay) and a requirement for public redacted risk reports (principle 1 in my essay), including for internal models. We broadly agree these are the right concepts.\n\nThe above is not a complete list of the positive elements (there are several bills and they are quite detailed). There are also various areas where we have concerns or questions — mainly around the potential for perverse incentives or where our operational experience doesn’t match the assumptions of a given provision.\n\nWe’ll be engaging with legislators directly over the coming weeks, but I mainly wanted to say we are engaged with these bills and broadly happy to see them.",
           "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
@@ -291,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-09 15:36:24 UTC",
+      "updated_at": "2026-12-09 15:52:44 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Browser Agent",
       "tool_item": {
@@ -445,8 +447,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "15.1k",
-          "growth_badge_zh": "本周暴增 +13,857 ★",
-          "growth_badge_en": "+13,857 ★ this week",
+          "growth_badge_zh": "本周暴增 +13,884 ★",
+          "growth_badge_en": "+13,884 ★ this week",
           "category_zh": "🎨 视觉设计与3D生成",
           "category_en": "🎨 Visual Design & 3D Gen",
           "one_liner_zh": "用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器",
