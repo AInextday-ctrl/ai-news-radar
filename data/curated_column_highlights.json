@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-09 21:37:28 UTC",
+  "generated_at": "2026-12-09 21:53:10 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-09 21:37:28 UTC",
+      "updated_at": "2026-12-09 21:53:10 UTC",
       "headline_item": {
         "id": "fcc446bbd80a85ec",
         "tag_zh": "📰 业界动态",
@@ -65,6 +65,34 @@
           "industry_impact_en": "The mobile traffic landscape has shifted from passive social network consumption to active generative AI interaction. This transition marks a critical inflection point for mobile app economics, compelling social giants to integrate Agent capabilities to mitigate user disengagement."
         },
         {
+          "id": "c7ff387324a38417",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI用了多少水和电？",
+          "title_en": "How much water and electricity does AI use?",
+          "source": "Hacker News",
+          "author": "OpenAI",
+          "cover_image": "https://ainewsradar.xyz/images/openai_976fe30ef0c85078.jpg",
+          "image_url": "https://ainewsradar.xyz/images/openai_976fe30ef0c85078.jpg",
+          "published_at": "2026-12-09T21:02:22Z",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "event_summary_zh": "自从我们四年前推出 ChatGPT 以来，人们一直想知道人工智能需要多少水和电力才能回答问题。早期，一些估计表明，生成一封 100 字的电子邮件相当于一瓶水，或者创建一个 5 秒的人工智能视频所用的电量与运行一台机器所用的电量相当",
+          "event_summary_en": "Hacker News discussion: 35 points, 27 comments.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI：AI用了多少水和电？",
+            "【核心事实细节】自从我们四年前推出 ChatGPT 以来，人们一直想知道人工智能需要多少水和电力才能回答问题。",
+            "【行业研判】早期，一些估计表明，生成一封 100 字的电子邮件相当于一瓶水，或者创建一个 5 秒的人工智能视频所用的电量相当于运行微波炉一个多小时的电量。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI: How much water and electricity does AI use?",
+            "[Context & Motivation] Hacker News discussion: 35 points, 27 comments..",
+            "[Key Metrics] A hypothetical one billion queries, with the same mix as our study, would use less than 3% of the electricity that TVs in U.",
+            "[Industry Analysis] Hacker News discussion: 35 points, 27 comments."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
+        {
           "id": "f54f18d3a0195ecd",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
@@ -92,41 +120,12 @@
           ],
           "industry_impact_zh": "大模型在自动化代码审计与密码学攻击维度的能力跃升，正在对全球数字信任根基构成实质性结构威胁。传统依赖数学复杂度的非对称加密体系在AGI前夜遭遇降维打击，迫使后量子密码学（PQC）的产业化部署从长期规划沦为生死攸关的合规与防御底线。",
           "industry_impact_en": "The capability leap of frontier LLMs in automated code auditing and cryptographic attacks poses a structural threat to digital trust. As legacy asymmetric encryption faces acute risks on the eve of AGI, the migration to post-quantum cryptography must shift from a long-term roadmap to an urgent defensive baseline."
-        },
-        {
-          "id": "12b451f2653d3db2",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI文本水印技术测试显示编辑后识别率大降",
-          "title_en": "OpenAI's ChatGPT text watermark is too unreliable for everyday use",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_4d2f6cb57c1e8f3d.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_4d2f6cb57c1e8f3d.jpg",
-          "published_at": "2026-12-09T20:27:00+00:00",
-          "url": "https://the-decoder.com/openais-chatgpt-text-watermark-is-too-unreliable-for-everyday-use/",
-          "event_summary_zh": "研究显示OpenAI的textGrain水印在遭遇词语随机删除或替换时识别率骤降，反映出实用性与合规约束的博弈",
-          "event_summary_en": "OpenAI's textGrain watermark achieves about 90% detection on unedited GPT-5.4 texts, but detection drops to 47.26% when 20% of words are randomly deleted. While open-sourced on GitHub, the technology highlights the fundamental trade-off between reliable regulatory traceability and the preservation of model output quality.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI：开源textGrain水印代码，但测试表明其在遭遇文本编辑时识别率显著下降",
-            "【起因与机理】平衡监管机构对AI内容追踪的诉求与用户对生成文本多样性及自然度的需求",
-            "【关键数据与实测】根据一项最新扩大研究，OpenAI的textGrain水印在未编辑的GPT-5.4文本中可实现约90%的识别率，但当随机删除20%词语时，识别率骤降至47.26%。",
-            "【各方立场与态度】权衡模型输出质量与强追踪约束之间的矛盾制约了水印的实际应用效果。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI: Open-sourced textGrain watermark, though tests show poor detection rates on edited text",
-            "[Root Cause & Mechanism] Balancing regulatory traceability with output quality and user retention",
-            "[Key Metrics] OpenAI's textGrain watermark achieves about 90% detection on unedited GPT-5.4 texts, but detection drops to 47.26% when 20% of words are randomly deleted.",
-            "[Key Position & Outlook] Trade-offs between output quality and rigid tracing constraints limit everyday utility."
-          ],
-          "industry_impact_zh": "文本水印在工程落地中长期面临鲁棒性不足的痛点，任何过度牺牲生成质量的强制追踪机制都会直接削弱产品在C端的竞争力。OpenAI在合规压力下采取有限部署与开源策略，本质上是将监管合规的外部成本部分转移给开发者生态，同时避免因自身产品约束过严而导致用户流失。",
-          "industry_impact_en": "Text watermarking faces persistent robustness bottlenecks in production, as over-constraining token selection compromises output quality and drives user churn. OpenAI's measured deployment strategy reflects a calculated effort to satisfy regional regulatory mandates while shifting compliance friction away from core commercial products."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-09 21:37:28 UTC",
+      "updated_at": "2026-12-09 21:53:10 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -216,7 +215,7 @@
           "topic_en": "@levelsio on AI",
           "event_context_zh": "Nano Banana 3没有那个噪音，很明显\n\n我唯一能看到的人工智能就是略带橡胶感的塑料皮肤",
           "event_context_en": "As a purveyor of AI photos of people\nfrom the start in 2022\n\nI can say Nano Banana 3 is a big leap ahead\n\nGPT especially",
-          "quote_zh": "作为人工智能人物照片的提供者\n从2022年开始\n\n我可以说 Nano Banana 3 是一个巨大的飞跃\n\n特别是 GPT，但 AI 图像模型一般都有这种奇怪的噪音，如果你看到足够多的 AI 照片，你就会开始识别它，就像不是一张清晰的照片\n\nNano Banana 3没有那个噪音，很清楚\n\n我唯一能看到的人工智能就是略带橡胶感的塑料皮肤",
+          "quote_zh": "作为人工智能人物照片的提供者\n从2022年开始\n\n我可以说 Nano Banana 3 是一个巨大的飞跃\n\n特别是 GPT，但 AI 图像模型一般都有这种奇怪的噪音，如果你看到足够多的 AI 照片，你就会开始识别它，就像不是一张清晰的照片\n\nNano Banana 3没有那个噪音，很明显\n\n我唯一能看到的人工智能就是略带橡胶感的塑料皮肤",
           "quote_en": "As a purveyor of AI photos of people\nfrom the start in 2022\n\nI can say Nano Banana 3 is a big leap ahead\n\nGPT especially but AI image models in general have this weird noise about them, if you see AI photos enough you start recognizing it, it's like not a clear photo\n\nNano Banana 3 doesn't have that noise, it's clear\n\nThe only thing I still see that's AI is slightly rubbery plastic skin",
           "thesis_zh": "深入探讨@levelsio 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in @levelsio on AI, highlighting system trade-offs and engineering shifts.",
@@ -293,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-09 21:37:28 UTC",
+      "updated_at": "2026-12-09 21:53:10 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -392,8 +391,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "15.7k",
-          "weekly_growth_zh": "本周暴增 +14,429 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,429 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,454 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,454 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +401,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,429 Stars (总星标 15,684)",
+            "📈 社区热度指数级飙升：本周新增 +14,454 Stars (总星标 15,711)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,429 stars this week (15,684 total)",
+            "📈 Exponential community momentum: +14,454 stars this week (15,711 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
