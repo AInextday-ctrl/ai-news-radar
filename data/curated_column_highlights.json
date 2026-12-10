@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 04:51:53 UTC",
+  "generated_at": "2026-12-10 05:06:16 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 04:51:53 UTC",
+      "updated_at": "2026-12-10 05:06:16 UTC",
       "headline_item": {
-        "id": "a0d65af9a828a504",
+        "id": "0a13f0872744e079",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI时代网络安全：CISO如何应对补丁延迟抉择",
-        "title_en": "Researchers say attackers are exploiting NemesIIS, a critical Microsoft IIS flaw disclosed Tuesday; Huntress: 1,500+ servers at 1,400+ orgs have been impacted (David Jones/Cybersecurity Dive)",
-        "source": "Cybersecurity Dive",
-        "author": "Cybersecurity Dive",
-        "cover_image": "https://imgproxy.divecdn.com/TdkWLzuvSB73h9Jv5F_OjkCQ5UlMG_5OYasDVUHZY_A/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDIxMDMwODAzLmpwZw==.webp",
-        "image_url": "https://imgproxy.divecdn.com/TdkWLzuvSB73h9Jv5F_OjkCQ5UlMG_5OYasDVUHZY_A/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDIxMDMwODAzLmpwZw==.webp",
-        "published_at": "2026-12-10T04:40:04+00:00",
-        "url": "https://www.cybersecuritydive.com/news/attackers-critical-microsoft-vulnerability-hours-disclosure/876837/",
-        "event_summary_zh": "面对AI辅助生成的自动化漏洞利用威胁，企业CISO正重新评估补丁部署时效与自动化安全边界",
-        "event_summary_en": "As Google and CrowdStrike report threat actors using AI to automatically weaponize patches and exploit un-CVE'd flaws, CISOs like Cobalt's Andrew Obadiaru and Bedrock Data's George Gerchow are accelerating automated patching while mandating human approval for high-risk access revocations.",
+        "title_zh": "美泰澄清并无AI玩具在研",
+        "title_en": "Mattel says it has no AI toys in development, amid safety concerns; Mattel announced a collaboration with OpenAI in June 2025 to create AI-powered products (Jared Perlo/NBC News)",
+        "source": "NBC News",
+        "author": "NBC News",
+        "cover_image": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261209-mattel-mn-1307-705279.jpg",
+        "image_url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261209-mattel-mn-1307-705279.jpg",
+        "published_at": "2026-12-10T04:55:04+00:00",
+        "url": "https://www.nbcnews.com/tech/tech-news/ai-toys-mattel-openai-sale-buy-rcna613479",
+        "event_summary_zh": "玩具巨头美泰澄清目前并无AI玩具在研，此前曾宣布与OpenAI合作开发AI消费品",
+        "event_summary_en": "Toymaker Mattel stated that it currently has no AI-backed toys in development, 18 months after announcing a collaboration with OpenAI to create AI-powered consumer products.",
         "core_facts_zh": [
-          "【核心事件】Cobalt CISO Andrew Obadiaru、Bedrock Data CISO George Gerchow及各大安全情报机构：评估AI辅助攻击背景下的补丁滞后风险，权衡自动化修补效率与人工审核权限控制的最佳实践",
-          "【起因与机理】攻击者利用AI加速将披露补丁转化为漏洞利用，传统30天Jira工单排期已无法满足现代安全防线需求",
-          "【关键数据与实测】安全领袖达成共识：面对批判性漏洞，修补速度必须赶上发现速度，传统30天Jira工单排期已被淘汰。",
-          "【各方立场与态度】行业普遍对AI赋予完全自主撤销访问权限保持警惕，坚持将人工复核按钮置于所有高危修复前端。"
+          "【核心事件】玩具制造商美泰（Mattel）：澄清公司目前并无任何AI玩具在研，尽管此前曾与OpenAI达成产品开发合作",
+          "【起因与机理】在安全担忧与市场审慎评估背景下，回应此前与OpenAI合作项目的实际推进状态",
+          "【关键数据与实测】这一表态距离其在2025年6月高调宣布与OpenAI建立合作、共同开发AI驱动的消费级产品已过去约18个月。",
+          "【各方立场与态度】凸显传统实体硬件厂商在儿童AI应用上的合规与安全顾虑。"
         ],
         "core_facts_en": [
-          "[Core Event] Cobalt CISO Andrew Obadiaru, Bedrock Data CISO George Gerchow, and security research firms: Assessing patch deferral risks under AI-assisted attack vectors, balancing automated patching velocity with human-in-the-loop governance",
-          "[Root Cause & Mechanism] Attackers leverage AI to weaponize patches rapidly, rendering traditional 30-day Jira patching windows dangerously obsolete",
-          "[Key Fact Detail] Google and CrowdStrike observed attackers using AI frameworks to automate patch weaponization without human intervention.",
-          "[Industry Impact & Outlook] Industry leaders maintain strict human oversight for high-risk access revocations while automating routine patching pipelines."
+          "[Core Event] Toymaker Mattel: Clarified that no AI toys are in development despite a previous collaboration agreement with OpenAI",
+          "[Root Cause & Mechanism] Addressing the actual status of AI product development amid market and safety considerations",
+          "[Key Fact Detail] Mattel clarifies no AI toys are currently in development.",
+          "[Key Position & Outlook] Highlights hardware maker caution regarding child safety and compliance."
         ],
-        "industry_impact_zh": "AI攻防战的本质是机器对机器的速度竞赛。当攻击者利用生成式AI实现“见补即破”的自动化时，安全团队若继续依赖人工审批的传统工单流转无异于公开裸奔。企业必须将可信范围内的自动化安全修补推向极致，同时在特权吊销等高危环节死守人工最后关口。",
-        "industry_impact_en": "The AI cybersecurity arms race is a machine-speed velocity game. When attackers use generative AI to weaponize patches instantly, relying on manual Jira ticket approvals is fatal; organizations must automate safe remediation while strictly preserving human-in-the-loop gates for high-risk access controls."
+        "industry_impact_zh": "传统玩具巨头在面对生成式AI融入儿童实体硬件时表现出高度审慎，数据隐私与未成年人安全监管红线迫使企业在概念炒作与量产落地之间踩下刹车。",
+        "industry_impact_en": "Traditional toy giants are exercising extreme caution when integrating generative AI into children's physical hardware, as strict data privacy and child safety regulations force a retreat from aggressive hype."
       },
       "headlines": [
+        {
+          "id": "0a13f0872744e079",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美泰澄清并无AI玩具在研",
+          "title_en": "Mattel says it has no AI toys in development, amid safety concerns; Mattel announced a collaboration with OpenAI in June 2025 to create AI-powered products (Jared Perlo/NBC News)",
+          "source": "NBC News",
+          "author": "NBC News",
+          "cover_image": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261209-mattel-mn-1307-705279.jpg",
+          "image_url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261209-mattel-mn-1307-705279.jpg",
+          "published_at": "2026-12-10T04:55:04+00:00",
+          "url": "https://www.nbcnews.com/tech/tech-news/ai-toys-mattel-openai-sale-buy-rcna613479",
+          "event_summary_zh": "玩具巨头美泰澄清目前并无AI玩具在研，此前曾宣布与OpenAI合作开发AI消费品",
+          "event_summary_en": "Toymaker Mattel stated that it currently has no AI-backed toys in development, 18 months after announcing a collaboration with OpenAI to create AI-powered consumer products.",
+          "core_facts_zh": [
+            "【核心事件】玩具制造商美泰（Mattel）：澄清公司目前并无任何AI玩具在研，尽管此前曾与OpenAI达成产品开发合作",
+            "【起因与机理】在安全担忧与市场审慎评估背景下，回应此前与OpenAI合作项目的实际推进状态",
+            "【关键数据与实测】这一表态距离其在2025年6月高调宣布与OpenAI建立合作、共同开发AI驱动的消费级产品已过去约18个月。",
+            "【各方立场与态度】凸显传统实体硬件厂商在儿童AI应用上的合规与安全顾虑。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Toymaker Mattel: Clarified that no AI toys are in development despite a previous collaboration agreement with OpenAI",
+            "[Root Cause & Mechanism] Addressing the actual status of AI product development amid market and safety considerations",
+            "[Key Fact Detail] Mattel clarifies no AI toys are currently in development.",
+            "[Key Position & Outlook] Highlights hardware maker caution regarding child safety and compliance."
+          ],
+          "industry_impact_zh": "传统玩具巨头在面对生成式AI融入儿童实体硬件时表现出高度审慎，数据隐私与未成年人安全监管红线迫使企业在概念炒作与量产落地之间踩下刹车。",
+          "industry_impact_en": "Traditional toy giants are exercising extreme caution when integrating generative AI into children's physical hardware, as strict data privacy and child safety regulations force a retreat from aggressive hype."
+        },
         {
           "id": "a0d65af9a828a504",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "算力基础设施的稀缺性正推动地产资本与数字地产巨头展开激进的控制权博弈。场外扫货与衍生品协议的组合拳折射出传统不动产资本跨界布局AI算力底座的焦灼感，核心资产的估值逻辑已从单纯的租金回报转向对稀缺电力与机房土地资源的绝对封锁。",
           "industry_impact_en": "The extreme scarcity of AI-ready compute infrastructure is driving aggressive consolidation maneuvers by property and digital real estate giants. The use of after-market share raids and equity swaps highlights traditional real estate capital's aggressive pivot into digital infrastructure, shifting valuation paradigms toward absolute control of scarce power and land assets."
-        },
-        {
-          "id": "7ea6b5c824d65520",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "美参议院拟推新法案收紧开源AI模型监管",
-          "title_en": "US draft law that could restrict publication of open weights AI models [pdf]",
-          "source": "Hacker News",
-          "author": "freakynit",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-10T04:24:35Z",
-          "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-          "event_summary_zh": "美国正酝酿一项全新草案法律，拟对开源权重AI模型的公开发布与流通实施严格的法律限制",
-          "event_summary_en": "US lawmakers are drafting a bill that could potentially restrict the public publication of open weights AI models. If enacted, this legislation would introduce severe regulatory and compliance hurdles to the global open-source artificial intelligence ecosystem.",
-          "core_facts_zh": [
-            "【核心事件】美国联邦立法机构与政策制定者：起草并审议可能限制开源AI权重模型公开发布的草案法律",
-            "【起因与机理】应对开源模型在国家安全、技术外溢及双重用途技术监管方面的潜在战略风险",
-            "【调查与监管诉求】美国国会拟定草案重点评估开源AI模型权重发布对国家安全构成的潜在合规挑战。",
-            "【各方立场与态度】产业界担忧过度监管将迫使开源技术创新中心向海外转移，割裂全球AI研究生态。"
-          ],
-          "core_facts_en": [
-            "[Core Event] US federal lawmakers and policymakers: Drafting legislation that could restrict the open publication of AI weight models",
-            "[Root Cause & Mechanism] Addressing national security and technology spillover risks associated with dual-use open AI systems",
-            "[Regulatory & Investigation Focus] US lawmakers draft legislation evaluating national security implications of open weights AI release.",
-            "[Industry Impact & Outlook] Industry stakeholders warn overregulation risks fragmenting global open research and driving innovation offshore."
-          ],
-          "industry_impact_zh": "针对开源AI权重的立法尝试标志着地缘政治对基础研究自由度的进一步收紧。此类监管极易引发核心技术人才流失与开源阵营的离岸规避，最终可能削弱美国本土科技产业在全球开发者生态中的长期控制力。",
-          "industry_impact_en": "Legislative efforts targeting open AI weights signal tightening geopolitical control over foundational research freedoms. Such regulations risk driving top engineering talent and open-source ecosystems offshore, ultimately eroding domestic technological influence."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 04:51:54 UTC",
+      "updated_at": "2026-12-10 05:06:16 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -188,7 +188,7 @@
           "topic_en": "Agentic Workflows",
           "event_context_zh": "获取结果，因此它知道是否运行调用。",
           "event_context_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve eac",
-          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天，我们推出了对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
+          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天我们将推出对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
           "quote_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve each one.\n\nToday we're launching auto mode support for custom tools. Your app gets the result in `evaluated_permission`, so it knows whether to run the call.",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 04:51:54 UTC",
+      "updated_at": "2026-12-10 05:06:16 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "170.1k",
+        "stars": "170.2k",
         "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "170.1k",
+          "stars": "170.2k",
           "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "16.2k",
-          "weekly_growth_zh": "本周暴增 +14,879 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,879 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,895 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,895 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,879 Stars (总星标 16,173)",
+            "📈 社区热度指数级飙升：本周新增 +14,895 Stars (总星标 16,190)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,879 stars this week (16,173 total)",
+            "📈 Exponential community momentum: +14,895 stars this week (16,190 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
