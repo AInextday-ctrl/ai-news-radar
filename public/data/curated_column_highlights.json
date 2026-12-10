@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 09:07:45 UTC",
+  "generated_at": "2026-12-10 09:22:34 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 09:07:45 UTC",
+      "updated_at": "2026-12-10 09:22:34 UTC",
       "headline_item": {
         "id": "a19454fbb136a19b",
         "tag_zh": "📰 业界动态",
@@ -94,39 +94,39 @@
           "industry_impact_en": "The divergence in AI narratives highlights distinct commercialization soils. While the Western focus on existential risk reflects anxiety over monopolistic frontiers, China's hyper-competitive ecosystem rapidly transitions AI from a technological spectacle into ubiquitous utility infrastructure, demonstrating pragmatic resilience."
         },
         {
-          "id": "8a8025227838072f",
+          "id": "ed44e0665915f51a",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
-          "title_en": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
-          "source": "Anthropic",
-          "author": "Anthropic",
-          "cover_image": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
-          "image_url": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
-          "published_at": "2026-12-10T07:30:02+00:00",
-          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-          "event_summary_zh": "我们发现了一些证据表明预训练数据会导致模型不一致，并认为人工智能开发人员应该减轻这种情况。在这篇文章中，我们展示了模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们。我们找到电动车",
-          "event_summary_en": "We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.\n\nIn this post we show that models can learn some misaligned behaviors from their pretraining data, and that standard post-training doesn't reliably remove them. We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic",
+          "title_zh": "数学家借助AI模型取得突破，部分攻克杨-米尔斯规范场论",
+          "title_en": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Problem",
+          "source": "Hacker News",
+          "author": "rayval",
+          "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Social.jpg",
+          "image_url": "https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Social.jpg",
+          "published_at": "2026-12-10T08:18:50Z",
+          "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
+          "event_summary_zh": "数学家利用OpenAI与Anthropic的AI内部模型，取得了杨-米尔斯规范场论的严格数学构建",
+          "event_summary_en": "Mathematicians used internal AI models from OpenAI and Anthropic to achieve rigorous constructions of the Yang-Mills field, one of the Millennium Prize Problems. While not a full solution, this breakthrough mathematically validates decades of physics approximation methods for quantum fields.",
           "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
-            "【起因与机理】这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
-            "【关键技术规格】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。",
-            "【各方立场与态度】Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)。"
+            "【核心事件】约克大学数学物理学家Kasia Rejzner等数学家及OpenAI、Anthropic在数学与理论物理学界：利用AI内部模型成功实现了杨-米尔斯规范场论的严格数学构建，验证了物理学界的量子场论研究方向",
+            "【起因与机理】量子场论数学难度极大，传统方法长期依赖无法严格证明的近似手段",
+            "【关键技术规格】数学家借助OpenAI与Anthropic的AI模型取得重大突破。",
+            "【各方立场与态度】标志着AI在攻克千禧年数学难题及基础科学研究中迈出关键一步。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
-            "[Context & Motivation] We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.",
-            "[Key Metrics] ” In a small fraction of rollouts,We estimate ~1 in 150K rollouts: 7% go off-task on the prefilled turn, and 0.",
-            "[Industry Analysis] We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic."
+            "[Core Event] Mathematicians including Kasia Rejzner, OpenAI, and Anthropic (Mathematical physics community): Achieved rigorous mathematical constructions of the Yang-Mills field using AI internal models",
+            "[Root Cause & Mechanism] Quantum field theory mathematics is notoriously difficult, relying historically on unproven approximations",
+            "[Key Technical Spec] Breakthrough achieved via OpenAI and Anthropic AI models.",
+            "[Key Position & Outlook] Marks a critical step for AI in solving Millennium Prize problems."
           ],
-          "industry_impact_zh": "这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+          "industry_impact_zh": "AI从辅助文本生成跨越至攻克基础科学的“无人区”，标志着前沿数学与理论物理范式的根本性转变。大模型在复杂逻辑推演与符号计算中的深度介入，正在显著缩短人类理解宇宙基本规律的科学探索周期。",
+          "industry_impact_en": "AI's expansion from text generation into conquering fundamental science marks a paradigm shift in theoretical mathematics and physics. Deep integration of foundation models in complex logical deduction is significantly shortening the cycle of scientific discovery."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 09:07:45 UTC",
+      "updated_at": "2026-12-10 09:22:34 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -188,7 +188,7 @@
           "topic_en": "Agentic Workflows",
           "event_context_zh": "获取结果，因此它知道是否运行调用。",
           "event_context_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve eac",
-          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天我们将推出对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
+          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天，我们推出了对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
           "quote_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve each one.\n\nToday we're launching auto mode support for custom tools. Your app gets the result in `evaluated_permission`, so it knows whether to run the call.",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -262,20 +262,20 @@
           "url": "https://x.com/OpenAI/status/2130698932653363576"
         },
         {
-          "id": "31cbe34bf43f347c",
-          "name": "@JPN_PMO",
-          "handle": "@JPN_PMO",
+          "id": "a347798df1eb834b",
+          "name": "@DSCI_Connect",
+          "handle": "@DSCI_Connect",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/JPN_PMO",
-          "topic_zh": "@JPN_PMO 行业前沿观察",
-          "topic_en": "@JPN_PMO on AI",
-          "event_context_zh": "日本内阁总理大臣官邸（@JPN_PMO）于社交平台发布紧急避难警报，称朝鲜发射了疑似弹道导弹。",
-          "event_context_en": "The Prime Minister's Office of Japan (@JPN_PMO) issued an emergency safety alert via social media, announcing that North Korea had launched a suspected ballistic missile. The Japanese government is closely monitoring regional developments and advising citizens in affected areas to take precautions.",
-          "quote_zh": "[Emergency alert] 朝鲜发射了一枚疑似弹道导弹。更多更新敬请关注。",
-          "quote_en": "[Emergency alert] North Korea has launched a suspected ballistic missile. More updates to follow.",
-          "thesis_zh": "深入探讨@JPN_PMO 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @JPN_PMO on AI, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/DSCI_Connect",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "的 Prabhu Kasirajan 强调了传统人工智能治理中的关键差距，从代理身份和访问权限到操作批准、审计跟踪和安全监控。他强调需要像对待员工一样对待人工智能代理，有明确的责任、明确的权限和持续的监督。\n\n会议强调了建立人工智能代理库存、加强身份管理以及将代理活动整合到安全运营中心 (SOC) 监控中以减轻新出现的风险的重要性。\n\n随着企业向代理人工智能迈进，让人工智能负责、可见和安全必须成为企业安全不可或缺的一部分。\n\n@godvinayak\n\n#AISS2026 #AgenticAI #AISecurity #Cybersecurity #EnterpriseAI",
+          "event_context_en": "#Keynote | When Your Enterprise AI Agent Becomes the Insider: Modus Operandi, Unimagined\n\nAs AI agents gain autonomy and",
+          "quote_zh": "#主题演讲|当您的企业人工智能代理成为内部人员时：难以想象的操作方式\n\n随着人工智能代理获得自主权并有权访问企业系统，出现了新的安全挑战：人工智能有可能成为内部威胁。\n\n在#AISS2026 上，@sq1_security Security 的 Prabhu Kasirajan 强调了传统人工智能治理中的关键差距，从代理身份和访问权限到操作批准、审计跟踪和安全监控。他强调需要像对待员工一样对待人工智能代理，有明确的责任、明确的权限和持续的监督。\n\n会议强调了建立人工智能代理库存、加强身份管理以及将代理活动整合到安全运营中心 (SOC) 监控中以减轻新出现的风险的重要性。\n\n随着企业向代理人工智能迈进，让人工智能负责、可见和安全必须成为企业安全不可或缺的一部分。\n\n@godvinayak\n\n#AISS2026 #AgenticAI #AISecurity #Cybersecurity #EnterpriseAI",
+          "quote_en": "#Keynote | When Your Enterprise AI Agent Becomes the Insider: Modus Operandi, Unimagined\n\nAs AI agents gain autonomy and access to enterprise systems, a new security challenge emerges: the possibility of AI becoming an insider threat.\n\nAt #AISS2026, Prabhu Kasirajan, @sq1_security Security, highlighted critical gaps in conventional AI governance, from agent identity and access privileges to action approvals, audit trails and security monitoring. He emphasised the need to treat AI agents like employees, with clear accountability, defined permissions and continuous oversight.\n\nThe session underscored the importance of building AI agent inventories, strengthening identity management and integrating agent activity into Security Operations Centre (SOC) monitoring to mitigate emerging risks.\n\nAs enterprises move towards agentic AI, making AI accountable, visible and secure must become an integral part of enterprise security.\n\n@godvinayak \n\n#AISS2026 #AgenticAI #AISecurity #Cybersecurity #EnterpriseAI",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T07:14:22+00:00",
-          "url": "https://x.com/JPN_PMO/status/2130924064659341401"
+          "published_at": "2026-12-10T08:56:04+00:00",
+          "url": "https://x.com/DSCI_Connect/status/2130949660223451173"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 09:07:45 UTC",
+      "updated_at": "2026-12-10 09:22:34 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
