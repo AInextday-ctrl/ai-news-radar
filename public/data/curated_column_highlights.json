@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 20:51:42 UTC",
+  "generated_at": "2026-12-10 21:06:50 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 20:51:42 UTC",
+      "updated_at": "2026-12-10 21:06:50 UTC",
       "headline_item": {
-        "id": "de328d2c3635f619",
+        "id": "d5b05f65811b1e93",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "纳斯达克与Cboe加速推进证券代币化",
-        "title_en": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
-        "source": "CNBC",
-        "author": "Tanaya Macheel",
-        "cover_image": "https://ainewsradar.xyz/images/cnbc_46af8d8b62db4e0e.jpg",
-        "image_url": "https://ainewsradar.xyz/images/cnbc_46af8d8b62db4e0e.jpg",
-        "published_at": "2026-12-10T20:45:01+00:00",
-        "url": "https://www.cnbc.com/2026/12/10/nasdaq-cboe-tokenized-securities.html",
-        "event_summary_zh": "纳斯达克与Cboe Global Markets宣布推出区块链证券代币化交易平台，旨在通过发行人主导模式抢占24/7全天候链上金融市场",
-        "event_summary_en": "Nasdaq plans to launch Latitude ATS in Q2 2027 to support Nasdaq Equity Tokens, while Cboe Global Markets collaborates with Ondo Finance to explore on-chain ETFs and stocks. Both exchanges are adopting issuer-led models to retain corporate control over tokenized shares, capitalizing on the growing demand for 24/7 trading and blockchain-based financial infrastructure.",
+        "title_zh": "谷歌发布Gemini Transcribe 1语音模型",
+        "title_en": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
+        "published_at": "2026-12-10T20:55:33+00:00",
+        "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/",
+        "event_summary_zh": "谷歌推出Gemini Transcribe 1与Live 1语音识别模型，实现降价并提升准确率",
+        "event_summary_en": "Google has released Gemini Transcribe 1 and Gemini Transcribe Live 1 to replace its previous 3.5 iteration, offering higher accuracy and lower API costs. The Live model reduces word error rates to 2.58% and supports up to eight simultaneous speakers, now available to developers and enterprises via the Gemini API and Google AI Studio.",
         "core_facts_zh": [
-          "【核心事件】纳斯达克资本形成负责人Scott Bacigalupo、Cboe Global Markets与Ondo Finance：宣布建立Latitude ATS及探索链上ETF交易，采用发行人主导模式推进证券代币化",
-          "【起因与机理】满足市场对24/7全天候交易、更快结算及提高资本效率的迫切需求",
-          "【关键数据与实测】采用发行人主导模式以保障企业对代币化资产的控制权并满足24/7交易需求。",
-          "【各方立场与态度】Cboe携手Ondo Finance探索美股及ETF链上交易与合规场地。"
+          "【核心事件】谷歌公司 (Google)：发布Gemini Transcribe 1及Live 1语音识别模型，降低字错率与API费率",
+          "【起因与机理】优化语音转录性能并增强在开发者与企业市场的竞争力",
+          "【关键数据与实测】Live版本字错率降至2.58%，标准版支持单次区分多达8个说话人。",
+          "【各方立场与态度】模型已全面上线Gemini API、Google AI Studio及YouTube自动字幕系统。"
         ],
         "core_facts_en": [
-          "[Core Event] Scott Bacigalupo (Nasdaq), Cboe Global Markets, and Ondo Finance: Announced Latitude ATS and on-chain ETF explorations utilizing issuer-led tokenization models",
-          "[Root Cause & Mechanism] Driven by market demand for 24/7 trading, fractional ownership, and faster settlements",
-          "[Key Metrics] Adoption of issuer-led tokenization models to ensure corporate governance and 24/7 market access.",
-          "[Key Position & Outlook] Cboe partners with Ondo Finance to explore on-chain ETF trading."
+          "[Core Event] Google (Gemini API and Google AI Studio): Released Gemini Transcribe 1 and Live 1 speech recognition models with reduced word error rates and lower pricing",
+          "[Root Cause & Mechanism] To improve transcription performance and expand market share among developers and enterprises",
+          "[Key Metrics] Google launched Gemini Transcribe 1 and Live 1, reducing word error rates and cutting API prices by nearly 30%.",
+          "[Key Position & Outlook] Both models are deployed across the Gemini API, Google AI Studio, and YouTube automated captioning systems."
         ],
-        "industry_impact_zh": "传统交易所正通过发行人主导的代币化模式争夺链上资产控制权，这与早期去中心化平台的强行上链形成鲜明对照。此举标志着华尔街正试图在拥抱区块链基础设施的同时，牢牢把控合规发行与企业治理的主导权。",
-        "industry_impact_en": "Traditional exchanges are adopting issuer-led tokenization models to assert control over on-chain corporate assets, contrasting with decentralized or hostile tokenization attempts. This strategy allows legacy financial institutions to capture 24/7 liquidity while safeguarding issuer governance and regulatory compliance."
+        "industry_impact_zh": "语音识别正在从单纯的听写工具演变为多说话人实时交互的基础设施，谷歌通过大幅下调API单价并开放多说话人区分能力，意在加速挤压垂直语音API厂商的生存空间。这种以高性价比争夺开发者生态的策略，标志着多模态AI基础设施正进入价格战与精细化服务并存的阶段。",
+        "industry_impact_en": "Speech recognition is evolving into core infrastructure for real-time multi-speaker interactions, with Google driving down API costs to squeeze vertical competitors. This aggressive pricing strategy signals that multimodal AI infrastructure has entered a phase of margin compression and ecosystem lock-in."
       },
       "headlines": [
+        {
+          "id": "d5b05f65811b1e93",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌发布Gemini Transcribe 1语音模型",
+          "title_en": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
+          "published_at": "2026-12-10T20:55:33+00:00",
+          "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/",
+          "event_summary_zh": "谷歌推出Gemini Transcribe 1与Live 1语音识别模型，实现降价并提升准确率",
+          "event_summary_en": "Google has released Gemini Transcribe 1 and Gemini Transcribe Live 1 to replace its previous 3.5 iteration, offering higher accuracy and lower API costs. The Live model reduces word error rates to 2.58% and supports up to eight simultaneous speakers, now available to developers and enterprises via the Gemini API and Google AI Studio.",
+          "core_facts_zh": [
+            "【核心事件】谷歌公司 (Google)：发布Gemini Transcribe 1及Live 1语音识别模型，降低字错率与API费率",
+            "【起因与机理】优化语音转录性能并增强在开发者与企业市场的竞争力",
+            "【关键数据与实测】Live版本字错率降至2.58%，标准版支持单次区分多达8个说话人。",
+            "【各方立场与态度】模型已全面上线Gemini API、Google AI Studio及YouTube自动字幕系统。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google (Gemini API and Google AI Studio): Released Gemini Transcribe 1 and Live 1 speech recognition models with reduced word error rates and lower pricing",
+            "[Root Cause & Mechanism] To improve transcription performance and expand market share among developers and enterprises",
+            "[Key Metrics] Google launched Gemini Transcribe 1 and Live 1, reducing word error rates and cutting API prices by nearly 30%.",
+            "[Key Position & Outlook] Both models are deployed across the Gemini API, Google AI Studio, and YouTube automated captioning systems."
+          ],
+          "industry_impact_zh": "语音识别正在从单纯的听写工具演变为多说话人实时交互的基础设施，谷歌通过大幅下调API单价并开放多说话人区分能力，意在加速挤压垂直语音API厂商的生存空间。这种以高性价比争夺开发者生态的策略，标志着多模态AI基础设施正进入价格战与精细化服务并存的阶段。",
+          "industry_impact_en": "Speech recognition is evolving into core infrastructure for real-time multi-speaker interactions, with Google driving down API costs to squeeze vertical competitors. This aggressive pricing strategy signals that multimodal AI infrastructure has entered a phase of margin compression and ecosystem lock-in."
+        },
+        {
+          "id": "69c95362524f3b64",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI初创Instinct接入安卓谷歌信息",
+          "title_en": "Popular AI Agent Instinct Expands from iMessage to Android and Own App",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_popular-ai-agent-instinct-expands-from-i.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_popular-ai-agent-instinct-expands-from-i.jpg",
+          "published_at": "2026-12-10T20:55:04+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app",
+          "event_summary_zh": "AI初创公司Instinct将其智能代理集成至谷歌安卓信息应用，全面支持RCS标准",
+          "event_summary_en": "Valued at $10 billion, AI startup Instinct has integrated its AI agent into Google Messages, adding full support for the RCS standard. This expansion allows Instinct to operate natively across both iOS and Android default messaging apps, with phased rollouts beginning in the US to capture mass-market consumer traffic.",
+          "core_facts_zh": [
+            "【核心事件】AI初创公司 Instinct 及创始人兼CEO Noah Shinn、谷歌 (Google)：将AI智能代理集成至Google Messages并支持RCS通信标准",
+            "【起因与机理】通过无缝融入用户日常高频通信环境来拓展个人AI助手的分发渠道",
+            "【关键数据与实测】估值达100亿美元的AI初创公司Instinct宣布将其AI智能代理集成至谷歌安卓默认信息应用（Google Messages），并全面支持RCS富通信服务标准。",
+            "【各方立场与态度】面临谷歌、OpenAI及Meta等巨头在个人AI助手领域的强力竞争。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI startup Instinct, founder Noah Shinn, and Google: Integrated its AI agent into Google Messages with RCS support",
+            "[Root Cause & Mechanism] To expand distribution channels for personal AI assistants by blending into high-frequency messaging environments",
+            "[Key Metrics] Valued at $10 billion, AI startup Instinct has integrated its AI agent into Google Messages, adding full support for the RCS standard.",
+            "[Key Position & Outlook] Faces intense competition in the personal AI assistant market from tech giants like Google, OpenAI, and Meta."
+          ],
+          "industry_impact_zh": "个人AI助手的竞争已从模型参数规模转向操作系统与高频流量入口的控制权争夺。Instinct绕开独立APP模式、直接嵌入iOS与Android默认通信管道的分发策略，精准切中了消费者对低门槛交互的需求，但也直接对谷歌Gemini、OpenAI及Meta等巨头的原生助手构成了合规与生态层面的卡位压力。",
+          "industry_impact_en": "Competition in personal AI assistants has shifted from model parameters to the control of operating systems and high-frequency traffic gateways. Instinct's strategy of bypassing standalone apps to embed directly into iOS and Android messaging channels targets low-friction adoption, posing a direct ecosystem challenge to tech giants like Google, OpenAI, and Meta."
+        },
         {
           "id": "de328d2c3635f619",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "传统交易所正通过发行人主导的代币化模式争夺链上资产控制权，这与早期去中心化平台的强行上链形成鲜明对照。此举标志着华尔街正试图在拥抱区块链基础设施的同时，牢牢把控合规发行与企业治理的主导权。",
           "industry_impact_en": "Traditional exchanges are adopting issuer-led tokenization models to assert control over on-chain corporate assets, contrasting with decentralized or hostile tokenization attempts. This strategy allows legacy financial institutions to capture 24/7 liquidity while safeguarding issuer governance and regulatory compliance."
-        },
-        {
-          "id": "e6608df43cf60c59",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "具身智能传感器初创ZaiNar获1.9亿美元A2轮融资",
-          "title_en": "ZaiNar, which turns wireless networks into 3D spatial sensors for robots, raised a $190M Series A2 at a $3.5B post-money valuation, up from $1B+ in February (Chris Metinko/Axios)",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/ea3r_Dvx2rrZD8lkpL_UxZDq8dg=/0x0:1920x1080/1366x768/2025/10/29/1761777028106.jpeg",
-          "image_url": "https://images.axios.com/ea3r_Dvx2rrZD8lkpL_UxZDq8dg=/0x0:1920x1080/1366x768/2025/10/29/1761777028106.jpeg",
-          "published_at": "2026-12-10T20:25:02+00:00",
-          "url": "https://www.axios.com/pro/enterprise-software-deals/2026/12/10/zainar-physical-ai-funding",
-          "event_summary_zh": "将无线网络转化为3D空间传感器的ZaiNar完成1.9亿美元A2轮融资，估值达35亿美元",
-          "event_summary_en": "ZaiNar, a physical AI startup that converts wireless networks into 3D spatial sensors for robots, has raised a $190 million Series A2 at a $3.5 billion post-money valuation, as announced by CEO Daniel Jacker. This capital injection highlights surging venture investment in underlying infrastructure for industrial automation and robotics.",
-          "core_facts_zh": [
-            "【核心事件】ZaiNar 首席执行官 Daniel Jacker：完成1.9亿美元A2轮融资，投后估值达35亿美元",
-            "【起因与机理】物理AI、工业自动化与机器人技术的快速爆发带动了对新型空间传感基础设施的强劲需求",
-            "【关键数据与实测】ZaiNar完成1.9亿美元A2轮融资，估值攀升至35亿美元。",
-            "【行业影响与走向】反映出资本正加速押注物理AI与工业自动化底层硬件基础设施。"
-          ],
-          "core_facts_en": [
-            "[Core Event] CEO Daniel Jacker of ZaiNar: Raised $190M Series A2 at a $3.5B post-money valuation",
-            "[Root Cause & Mechanism] Surging advancements in physical AI and robotics drive massive demand for novel spatial sensing infrastructure",
-            "[Key Metrics] ZaiNar secured $190M in Series A2 funding, valuing the company at $3.5B.",
-            "[Industry Impact & Outlook] Reflects accelerated capital deployment into physical AI and industrial automation infrastructure."
-          ],
-          "industry_impact_zh": "物理AI的商业化瓶颈正从算法端向空间感知等高精度物理交互端转移。ZaiNar绕过昂贵的定制硬件、利用现有无线网络构建3D传感网的路径，大幅降低了具身智能在复杂工业场景中的部署门槛，其高估值反映出资本正加速抢占具身智能的“全景感知”基础设施红利。",
-          "industry_impact_en": "The commercialization bottleneck of physical AI is shifting from algorithms to precise spatial perception. ZaiNar's approach of leveraging existing wireless infrastructure to build 3D sensing networks significantly lowers deployment barriers for embodied intelligence in complex industrial environments."
-        },
-        {
-          "id": "34ce6a07fb0c94b0",
-          "tag_zh": "🎁 算力福利",
-          "tag_en": "🎁 Promos & Credits",
-          "title_zh": "算力独角兽Nscale拟售旗舰数据中心以解资金之困",
-          "title_en": "Sources: Nscale is holding talks on urgently raising capital, including the option of selling its flagship West Virginia site, as its $35B IPO is delayed (Financial Times)",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fc9fbdf3d-baf2-449f-976e-75a76290ec1c.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-          "image_url": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fc9fbdf3d-baf2-449f-976e-75a76290ec1c.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-          "published_at": "2026-12-10T19:50:01+00:00",
-          "url": "https://www.ft.com/content/96aabc48-589f-44c3-8452-8213f2cddba3",
-          "event_summary_zh": "受IPO延迟与市场动荡影响，新云服务商Nscale正考虑出售其位于西弗吉尼亚州的旗舰数据中心以筹集紧急资金",
-          "event_summary_en": "Nscale's board is discussing emergency capital-raising options, including selling its flagship 2,250-acre Monarch Compute Campus in West Virginia, as market turbulence delays its $35bn IPO. The neocloud start-up faces mounting financial uncertainty and must secure full funding by February or risk contract termination from its key client Anthropic.",
-          "core_facts_zh": [
-            "【核心事件】英国算力初创公司 Nscale 董事会（含前Meta高管 Sheryl Sandberg 与前英国副首相 Sir Nick Clegg 等成员）在英国与美国西弗吉尼亚州：考虑出售其旗舰数据中心及寻求桥梁融资、Nvidia信贷支持等方案，以应对IPO延期与项目资金缺口",
-            "【起因与机理】AI板块市场动荡导致350亿美元IPO延迟，面临2月份交付大限及Anthropic高达450亿美元大单的履约压力",
-            "【关键数据与实测】面临2月前必须落实的巨额项目融资及Anthropic高达450亿美元大单的履约大限。",
-            "【各方立场与态度】暴露了AI基建赛道重资产、高杠杆模式在公开市场受阻时的脆弱性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Nscale Board of Directors including Sheryl Sandberg and Sir Nick Clegg (UK and West Virginia, US): Weighing the sale of its flagship data center and exploring bridge financing or credit backstops amid delayed IPO",
-            "[Root Cause & Mechanism] AI market sell-off delaying public market entry, facing tight February funding deadlines and Anthropic contract delivery pressures",
-            "[Key Metrics] Nscale's board is discussing emergency capital-raising options, including selling its flagship 2,250-acre Monarch Compute Campus in West Virginia, as market turbulence delays its $35bn IPO.",
-            "[Key Position & Outlook] Exposes systemic vulnerabilities of asset-heavy neocloud financing models."
-          ],
-          "industry_impact_zh": "此事件凸显了当前“新云”（Neocloud）基础设施赛道极高的资本密集度与脆弱的现金流结构。在重资产投入高度依赖一级市场流动性与芯片巨头隐性担保的背景下，IPO窗口期的关闭正迅速传导至上游基建与履约端，暴露出AI军备竞赛中基础层过度杠杆化的系统性风险。",
-          "industry_impact_en": "This situation highlights the extreme capital intensity and fragile cash flow structures within the neocloud infrastructure sector. The closure of the IPO window exposes systemic over-leveraging risks as heavy asset investments rely heavily on primary market liquidity and vendor financing."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 20:51:42 UTC",
+      "updated_at": "2026-12-10 21:06:51 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -262,20 +262,20 @@
           "url": "https://x.com/levelsio/status/2131046128653390260"
         },
         {
-          "id": "a8090f16a3002022",
-          "name": "@sharjah24",
-          "handle": "@sharjah24",
+          "id": "35930f08956d2061",
+          "name": "@bcherny",
+          "handle": "@bcherny",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/sharjah24",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "#Meta expands Muse AI agent to Messenger chats #Sharjah24 https://cm.sharjah24.ae/en/Articles/2026/12/10/Meta-expands-Muse-AI-agent-to-Messenger-chats。",
-          "event_context_en": "#Meta expands Muse AI agent to Messenger chats\n#Sharjah24 https://cm.sharjah24.ae/en/Articles/2026/12/10/Meta-expands-Mu",
-          "quote_zh": "#Meta expands Muse AI agent to Messenger chats #Sharjah24 https://cm.sharjah24.ae/en/Articles/2026/12/10/Meta-expands-Muse-AI-agent-to-Messenger-chats。",
-          "quote_en": "#Meta expands Muse AI agent to Messenger chats\n#Sharjah24 https://cm.sharjah24.ae/en/Articles/2026/12/10/Meta-expands-Muse-AI-agent-to-Messenger-chats",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/bcherny",
+          "topic_zh": "Scaling 路线与算力",
+          "topic_en": "Scaling Laws & Compute",
+          "event_context_zh": "它已经不再是研究预览版，而且今天已经出现在更多地方。 Pro、Max、Ultra 和 Team 套餐（如有）无需等候。尝试一下并告诉我你会改变什么。",
+          "event_context_en": "I talk through my to-do list with Duet on walks, and by the time I’m back Claude either has a working PR or the code is ",
+          "quote_zh": "我在散步时与 Duet 讨论我的待办事项清单，当我回来时，克劳德要么已经有了有效的 PR，要么代码已经落地并可供我使用。从同一个线程，我可以启动一个项目或 Claude Code 会话，或者检查我的计算机上正在运行的项目。\n\n非常兴奋的是，它已经不再是研究预览版，而且今天已经出现在更多地方。 Pro、Max、Ultra 和 Team 套餐（如有）无需等候。尝试一下并告诉我你会改变什么。",
+          "quote_en": "I talk through my to-do list with Duet on walks, and by the time I’m back Claude either has a working PR or the code is already landed and ready for me to use. From the same thread, I can start a Project or a Claude Code session, or check on one that’s running on my computer.\n\nReally excited that it’s out of research preview and in many more places today. No waitlist on Pro, Max, Ultra and Team plans where it’s available. Try it and tell me what you’d change.",
+          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T18:32:14+00:00",
-          "url": "https://x.com/sharjah24/status/2131094657564295511"
+          "published_at": "2026-12-10T19:15:19+00:00",
+          "url": "https://x.com/bcherny/status/2131105499487887415"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 20:51:42 UTC",
+      "updated_at": "2026-12-10 21:06:51 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {

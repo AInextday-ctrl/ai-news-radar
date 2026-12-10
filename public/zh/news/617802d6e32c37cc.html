@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用人工智能重建分子结构 | AI 资讯雷达</title>
+  <meta name="description" content="OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="ainr-tags" content="📰 Industry News, news, OpenAI 官方动态, Reconstructing molecular structures with AI, 📰 业界动态, 用人工智能重建分子结构, 今日要闻">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/617802d6e32c37cc">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/617802d6e32c37cc">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="用人工智能重建分子结构 | AI 资讯雷达">
+  <meta property="og:description" content="OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta property="og:image" content="https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg">
+  <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="用人工智能重建分子结构">
+  <meta property="og:url" content="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <meta name="twitter:title" content="用人工智能重建分子结构 | AI 资讯雷达">
+  <meta name="twitter:description" content="OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="twitter:image" content="https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg">
+  <meta property="twitter:image" content="https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg">
+  <meta name="twitter:image:alt" content="用人工智能重建分子结构">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="用人工智能重建分子结构">
+  <meta name="citation_publication_date" content="2026-12-10">
+  <meta name="citation_author" content="OpenAI 官方动态">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/617802d6e32c37cc">
+  <meta name="citation_abstract" content="OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/zh/llms.txt" title="Chinese LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/zh/llms-full.txt" title="Chinese Full LLMs.txt">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI 资讯雷达 RSS" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI News Radar",
+          "item": "https://ainewsradar.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 行业快讯",
+          "item": "https://ainewsradar.xyz/zh#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "用人工智能重建分子结构",
+          "item": "https://ainewsradar.xyz/zh/news/617802d6e32c37cc"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "用人工智能重建分子结构",
+      "description": "OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      "image": [
+        "https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg"
+      ],
+      "url": "https://ainewsradar.xyz/zh/news/617802d6e32c37cc",
+      "datePublished": "2026-12-10T08:00:00+00:00",
+      "dateModified": "2026-12-10T08:00:00+00:00",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/617802d6e32c37cc",
+      "articleSection": "Artificial Intelligence",
+      "articleBody": "Benchmark 表明 GPT-6.2 Astra 可以根据实验冷冻电子显微镜数据重建分子结构，证明结果与专家的结果相当。\n\n加速生命科学领域的突破将是通用人工智能的决定性影响。如果有效开发和部署，人工智能有潜力扩大科学家的工作，并帮助更快地为患者带来新药。\n\n基准对于了解人工智能可以在哪些方面做出贡献以及哪些方面需要进一步改进至关重要。\n\n我们正在推出 CryoAnalysisBench，重点是了解 GPT-6.2 Astra 如何为分子结构研究做出贡献，这项工作是整个行业药物发现工作的基础。该研究专门研究了基于这些前沿模型构建的人工智能代理在哪些方面具有实际用途。\n\n了解生物过程和疾病取决于了解支撑它们的分子结构。科学家使用冷冻电子显微镜（cryo-EM）在接近自然的条件下观察生物复合物的大分子结构。将显微镜数据转化为结构需要大量计算和专家判断。分析冷冻电镜数据可能需要数周时间，这限制了科学家将实验数据转化为生物学理解的速度。\n\n在这篇博客中，我们将展示人工智能代理独立进行大部分冷冻电镜分析的能力。 GPT-6.2 Astra 可以根据原始显微镜影片重建密度图，并根据提供的图和蛋白质序列构建原子模型。 GPT-6.2 Astra 在不依赖 RELION 或 Coot 等专门软件的情况下接近或匹配了专家的表现，这表明 GPT-6.2 系列模型对原始冷冻电镜数据具有内在的推理能力。\n\nAstra 没有依赖现有的冷冻电镜软件，而是开发了自己的计算方法，编写代码并使用中间结果来指导其分析。它处理了数千部原始电影，进行了运动校正，挑选和分类粒子，并完善了密度和原子模型。在某些数据集上，它在短短几个小时内就完成了分析。\n\n为了系统地评估这些能力，我们与 Ligo Biosciences 一起构建了 CryoAnalysisBench：涵盖图谱重建、原子模型构建和局部分辨率改进的 100 项任务的基准。 CryoAnalysisBench 根据专家制作的各种分子复合物的结构来评估代理的输出。\n\n### 使用 GPT‑6.2 Astra 进行代理冷冻电镜分析\n\n冷冻电镜使科学家能够通过对薄冰层中的粒子进行成像来确定分子结构。显微镜记录不同方向的颗粒的嘈杂的二维图像。为了重建密度图，科学家必须从数 TB 的噪声图像中恢复分子的结构。他们反复检查中间结果并调整分析，决定保留哪些粒子、应用哪些对称性以及进一步细化是否改进了贴图。一旦地图足够详细，科学家就可以建立适合密度的原子模型，描述分子复合物中单个原子的位置。这些步骤需要大量的计算和专家判断，并且可能需要数周的时间。\n\n我们要求 GPT-6.2 Astra 从原始显微镜影片中自主重建密度图，并根据提供的图和蛋白质序列构建原子模型。我们探索了人工智能代理如何使用和不使用专门的冷冻电镜软件来分析数据，从而使我们能够测试他们使用现有工具的能力以及他们自己开发处理软件的能力。\n\nAstra 使用中间结果来指导分析，做出有关粒子选择、对称性和细化的决策。在没有 RELION 等专门冷冻电镜软件包的运行中，它编写了运动校正、分类和重建所需的软件。在某些数据集上，它生成了与专家报告的分辨率相匹配的地图，包括上面显示的示例。给定密度图和蛋白质序列，Astra 还构建了原子模型，将蛋白质链放入密度中并检查其几何形状。\n\n这些结果表明 GPT 模型可以直接对原始冷冻电镜数据进行推理。随着人工智能代理在冷冻电镜处理方面的不断改进，它们可以为研究人员承担大部分耗时的分析，从实施处理方法到解释中间结果。",
+      "wordCount": 1484,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, OpenAI 官方动态, OpenAI, Autonomous Agent",
+      "isBasedOn": "https://openai.com/index/reconstructing-molecular-structures-with-ai?ref=ainewsradar",
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "OpenAI",
+          "sameAs": "https://en.wikipedia.org/wiki/OpenAI"
+        }
+      ],
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz"
+      },
+      "license": "https://ainewsradar.xyz/editorial-policy",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".executive-summary",
+          "h1",
+          ".article-body",
+          ".fact-card"
+        ]
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AI News Radar Editorial Team",
+        "url": "https://ainewsradar.xyz/zh/about"
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ainewsradar.xyz/favicon.ico"
+        }
+      },
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Autonomous Agent",
+          "sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "用人工智能重建分子结构 的核心事实与事件脉络是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI 与合作方 Ligo Biosciences在生命科学与AI药物研发前沿领域：推出CryoAnalysisBench基准测试，并验证GPT-6.2 Astra独立进行冷冻电镜（cryo-EM）分子结构重构的能力 加速生命科学领域的突破，探索前沿大模型在复杂科学数据解析中的实际应用价值 推出包含100项任务的CryoAnalysisBench基准以评估AI在结构生物学中的实用性。 显著缩短分析周期，加速AI技术在药物发现与生命科学底层的渗透。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大模型在生物分子结构解析上的能力跃迁，正在从文本辅助跃升至直接对原始实验数据（如冷冻电镜密度图）进行独立计算和代码生成。这种绕过传统专业软件（如RELION）的端到端工作流，预示着AI Agent将深度重构传统CRO与新药发现的技术栈，推动生命科学基础设施向原生智能化演进。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI 资讯雷达</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/zh" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← 返回雷达首页
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="主题切换"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="浅色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="深色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="跟随系统" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="切换全站 31 种多语言版本">
+          <span id="page-lang-flag">🇨🇳</span>
+          <span id="page-lang-text">简体中文</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/news/617802d6e32c37cc" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🌐 切换英文 (EN)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <img src="https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg" alt="用人工智能重建分子结构" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+            权威消息来源: OpenAI 官方动态
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          用人工智能重建分子结构
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: OpenAI</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="核心要点提炼与关键事实" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>核心要点提炼与关键事实</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>OpenAI 与合作方 Ligo Biosciences在生命科学与AI药物研发前沿领域：推出CryoAnalysisBench基准测试，并验证GPT-6.2 Astra独立进行冷冻电镜（cryo-EM）分子结构重构的能力</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>加速生命科学领域的突破，探索前沿大模型在复杂科学数据解析中的实际应用价值</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事实细节】</strong>推出包含100项任务的CryoAnalysisBench基准以评估AI在结构生物学中的实用性。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【行业影响与走向】</strong>显著缩短分析周期，加速AI技术在药物发现与生命科学底层的渗透。</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">OpenAI 官方动态 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Benchmark 表明 GPT-6.2 Astra 可以根据实验冷冻电子显微镜数据重建分子结构，证明结果与专家的结果相当。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">加速生命科学领域的突破将是通用人工智能的决定性影响。如果有效开发和部署，人工智能有潜力扩大科学家的工作，并帮助更快地为患者带来新药。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">基准对于了解人工智能可以在哪些方面做出贡献以及哪些方面需要进一步改进至关重要。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们正在推出 CryoAnalysisBench，重点是了解 GPT-6.2 Astra 如何为分子结构研究做出贡献，这项工作是整个行业药物发现工作的基础。该研究专门研究了基于这些前沿模型构建的人工智能代理在哪些方面具有实际用途。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">了解生物过程和疾病取决于了解支撑它们的分子结构。科学家使用冷冻电子显微镜（cryo-EM）在接近自然的条件下观察生物复合物的大分子结构。将显微镜数据转化为结构需要大量计算和专家判断。分析冷冻电镜数据可能需要数周时间，这限制了科学家将实验数据转化为生物学理解的速度。</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://images.ctfassets.net/kftzwdyauwt9/4I8M94UEHzVfttYAZ7ncyc/97431cc80bc7eda188d03ecb86101621/cryo-em-proteasome-workflow-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="One of GPT‑6.2 Astra’s trajectories, from raw microscope movies of the 20S proteasome to a 2.2 Å map that matches the experts’ resolution. Astra completes an end-to-end map reconstruction in hours, writing its own code for each step." class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 One of GPT‑6.2 Astra’s trajectories, from raw microscope movies of the 20S proteasome to a 2.2 Å map that matches the experts’ resolution. Astra completes an end-to-end map reconstruction in hours, writing its own code for each step.
+                </figcaption>
+            </figure>
+
+<figure class="my-8 mx-auto w-full w-full">
+          <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
+            <iframe src="https://player.vimeo.com/video/1253419410?h=d978840af3" class="w-full h-full border-0 block" loading="lazy" scrolling="no" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="20S proteasome: Astra’s density map beside the deposited map."></iframe>
+          </div>
+          <figcaption class="mt-2.5 flex items-center justify-between gap-3 px-1 text-xs text-slate-500 dark:text-slate-400">
+            <span class="truncate font-medium">🎬 20S proteasome: Astra’s density map beside the deposited map.</span>
+            <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">原站观看 ↗</a>
+          </figcaption>
+        </figure>
+
+<figure class="my-8 mx-auto w-full w-full">
+          <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
+            <iframe src="https://player.vimeo.com/video/1253419425?h=e8e987ee1f" class="w-full h-full border-0 block" loading="lazy" scrolling="no" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Apoferritin: Astra’s density map beside the deposited map."></iframe>
+          </div>
+          <figcaption class="mt-2.5 flex items-center justify-between gap-3 px-1 text-xs text-slate-500 dark:text-slate-400">
+            <span class="truncate font-medium">🎬 Apoferritin: Astra’s density map beside the deposited map.</span>
+            <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">原站观看 ↗</a>
+          </figcaption>
+        </figure>
+
+<figure class="my-8 mx-auto w-full w-full">
+          <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
+            <iframe src="https://player.vimeo.com/video/1253419488?h=cd7e86b68d" class="w-full h-full border-0 block" loading="lazy" scrolling="no" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Beta-galactosidase: Astra’s density map beside the deposited map."></iframe>
+          </div>
+          <figcaption class="mt-2.5 flex items-center justify-between gap-3 px-1 text-xs text-slate-500 dark:text-slate-400">
+            <span class="truncate font-medium">🎬 Beta-galactosidase: Astra’s density map beside the deposited map.</span>
+            <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">原站观看 ↗</a>
+          </figcaption>
+        </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在这篇博客中，我们将展示人工智能代理独立进行大部分冷冻电镜分析的能力。 GPT-6.2 Astra 可以根据原始显微镜影片重建密度图，并根据提供的图和蛋白质序列构建原子模型。 GPT-6.2 Astra 在不依赖 RELION 或 Coot 等专门软件的情况下接近或匹配了专家的表现，这表明 GPT-6.2 系列模型对原始冷冻电镜数据具有内在的推理能力。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Astra 没有依赖现有的冷冻电镜软件，而是开发了自己的计算方法，编写代码并使用中间结果来指导其分析。它处理了数千部原始电影，进行了运动校正，挑选和分类粒子，并完善了密度和原子模型。在某些数据集上，它在短短几个小时内就完成了分析。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">为了系统地评估这些能力，我们与 Ligo Biosciences 一起构建了 CryoAnalysisBench：涵盖图谱重建、原子模型构建和局部分辨率改进的 100 项任务的基准。 CryoAnalysisBench 根据专家制作的各种分子复合物的结构来评估代理的输出。</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://images.ctfassets.net/kftzwdyauwt9/74cm604xJCSoDMXA7r4oYH/747b0adc063114a4210ad11d4701326a/cryoanalysisbench-composition-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="The three charts group the same 100 tasks by workflow, symmetry, and type of complex. Fifty tasks test map reconstruction, 30 test model building from a density map, 10 cover the full workflow from raw movies to an atomic model, and 10 test" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 The three charts group the same 100 tasks by workflow, symmetry, and type of complex. Fifty tasks test map reconstruction, 30 test model building from a density map, 10 cover the full workflow from raw movies to an atomic model, and 10 test
+                </figcaption>
+            </figure>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>使用 GPT‑6.2 Astra 进行代理冷冻电镜分析</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">冷冻电镜使科学家能够通过对薄冰层中的粒子进行成像来确定分子结构。显微镜记录不同方向的颗粒的嘈杂的二维图像。为了重建密度图，科学家必须从数 TB 的噪声图像中恢复分子的结构。他们反复检查中间结果并调整分析，决定保留哪些粒子、应用哪些对称性以及进一步细化是否改进了贴图。一旦地图足够详细，科学家就可以建立适合密度的原子模型，描述分子复合物中单个原子的位置。这些步骤需要大量的计算和专家判断，并且可能需要数周的时间。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们要求 GPT-6.2 Astra 从原始显微镜影片中自主重建密度图，并根据提供的图和蛋白质序列构建原子模型。我们探索了人工智能代理如何使用和不使用专门的冷冻电镜软件来分析数据，从而使我们能够测试他们使用现有工具的能力以及他们自己开发处理软件的能力。</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://images.ctfassets.net/kftzwdyauwt9/2ZB4TBs3P595VGDCOqGcqJ/c1f70d67e00b5c2b20e8c399d5f0a252/cryo-em-astra-deposited-maps-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="Six of GPT‑6.2 Astra’s maps (blue) and the deposited maps (violet), drawn to one scale; each pair is shown from the same view, as in Figure 1. Each panel shows the reward, Astra’s corrected half-map resolution at FSC 0.143, and the deposite" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 Six of GPT‑6.2 Astra’s maps (blue) and the deposited maps (violet), drawn to one scale; each pair is shown from the same view, as in Figure 1. Each panel shows the reward, Astra’s corrected half-map resolution at FSC 0.143, and the deposite
+                </figcaption>
+            </figure>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://images.ctfassets.net/kftzwdyauwt9/75kP6Y6ctX0WZWuiOG3ULt/a1d38891b45786b707f6c91d57535d1b/cryo-em-resolution-matched-type-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="The half-map resolution of GPT‑6.2 Astra’s and GPT‑6.2 Sol’s maps in Codex without RELION against the experts’ resolution on each map task." class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 The half-map resolution of GPT‑6.2 Astra’s and GPT‑6.2 Sol’s maps in Codex without RELION against the experts’ resolution on each map task.
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Astra 使用中间结果来指导分析，做出有关粒子选择、对称性和细化的决策。在没有 RELION 等专门冷冻电镜软件包的运行中，它编写了运动校正、分类和重建所需的软件。在某些数据集上，它生成了与专家报告的分辨率相匹配的地图，包括上面显示的示例。给定密度图和蛋白质序列，Astra 还构建了原子模型，将蛋白质链放入密度中并检查其几何形状。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">这些结果表明 GPT 模型可以直接对原始冷冻电镜数据进行推理。随着人工智能代理在冷冻电镜处理方面的不断改进，它们可以为研究人员承担大部分耗时的分析，从实施处理方法到解释中间结果。</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">大模型在生物分子结构解析上的能力跃迁，正在从文本辅助跃升至直接对原始实验数据（如冷冻电镜密度图）进行独立计算和代码生成。这种绕过传统专业软件（如RELION）的端到端工作流，预示着AI Agent将深度重构传统CRO与新药发现的技术栈，推动生命科学基础设施向原生智能化演进。</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>分享至</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>复制分享链接</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 阅读原资讯官网报道 ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">OpenAI 官方动态</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/zh/news/d5b05f65811b1e93" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg" alt="谷歌发布Gemini Transcribe 1语音模型" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">谷歌发布Gemini Transcribe 1语音模型</h4>
+            </a>
+            
+            <a href="/zh/news/69c95362524f3b64" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/bloomberg_popular-ai-agent-instinct-expands-from-i.jpg" alt="AI初创Instinct接入安卓谷歌信息" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI初创Instinct接入安卓谷歌信息</h4>
+            </a>
+            
+            <a href="/zh/news/de328d2c3635f619" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/cnbc_46af8d8b62db4e0e.jpg" alt="纳斯达克与Cboe加速推进证券代币化" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">CNBC</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">纳斯达克与Cboe加速推进证券代币化</h4>
+            </a>
+            
+            <a href="/zh/news/52d2078837ff82cb" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/n95m_f79100450d36423d.jpg" alt="HomeView 27.3更新引入ChatGPT与Claude等AI应用" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">9to5Mac</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">HomeView 27.3更新引入ChatGPT与Claude等AI应用</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/zh/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">关于我们</a><a href="/zh/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">编辑方针</a><a href="/zh/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">版权与 DMCA 免责</a><a href="/zh/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">服务条款</a><a href="/zh/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">隐私政策</a><a href="/zh/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">联系我们</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; 所有第三方报道版权归原发布机构及作者所有</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "617802d6e32c37cc",
+      type: "news",
+      title: "用人工智能重建分子结构",
+      snippet: "OpenAI推出CryoAnalysisBench基准，展示GPT-6.2 Astra独立解析冷冻电镜数据及构建分子结构的能力 — 来自 OpenAI 官方动态 的第一现场报道：用人工智能重建分子结构。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      url: window.location.href,
+      image_url: "https://ainewsradar.xyz/images/openai_40a5d37f159a3b44.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "用人工智能重建分子结构";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("分享链接已复制到剪贴板！🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
