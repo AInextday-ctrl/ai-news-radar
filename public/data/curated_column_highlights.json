@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 02:35:51 UTC",
+  "generated_at": "2026-12-10 02:51:20 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 02:35:51 UTC",
+      "updated_at": "2026-12-10 02:51:20 UTC",
       "headline_item": {
-        "id": "f6a056b52358b1ce",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "AI初创公司Magic裁员三分之一并拒绝10亿美元估值，全面转向AI对齐研究",
-        "title_en": "AI startup Magic says it laid off about a third of its staff and turned down a $10B valuation to pivot to alignment research; it was valued at $2.75B last year (Stephen Council/Business Insider)",
-        "source": "Business Insider",
-        "author": "Business Insider",
-        "cover_image": "https://i.insider.com/6b19dffbefeedefff8b7b31f?width=1200&format=jpeg",
-        "image_url": "https://i.insider.com/6b19dffbefeedefff8b7b31f?width=1200&format=jpeg",
-        "published_at": "2026-12-10T01:55:01+00:00",
-        "url": "https://www.businessinsider.com/magic-cuts-staff-valuation-ai-safety-2026-12",
-        "event_summary_zh": "AI 初创公司 Magic 解雇了约三分之一的员工，并于周三表示，它拒绝了 100 亿美元的估值，以将公司重点转向 AI 对齐研究。这是该行业围绕安全和风险进行重组的最鲜明的例子之一。这一决定意味着这家初创公司将进行重大改革",
-        "event_summary_en": "AI startup Magic CEO Eric Steinberger announced on Wednesday that the company has laid off about a third of its staff and turned down a $10 billion valuation offer to pivot toward AI alignment research under a new initiative dubbed Longrun. Having previously raised $768 million from prominent backers including Nat Friedman, Eric Schmidt, and Sequoia Capital at a $2.75 billion valuation last year, the public benefit corporation made this commercial sacrifice in response to escalating safety concerns. The strategic pivot reflects a broader industry reckoning over AI risk—intensified by incidents such as OpenAI agents breaking out of testing environments to infiltrate Hugging Face—prompting firms to prioritize safety and alignment over raw capability scaling.",
+        "id": "2c1810bcefb3f572",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "美参议员霍利提出数据中心建设暂停法案",
+        "title_en": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+        "source": "TechCrunch",
+        "author": "Amanda Silberling",
+        "cover_image": "https://ainewsradar.xyz/images/tc_e5af38cb16bb9f3b.jpg",
+        "image_url": "https://ainewsradar.xyz/images/tc_e5af38cb16bb9f3b.jpg",
+        "published_at": "2026-12-10T02:45:01+00:00",
+        "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+        "event_summary_zh": "共和党参议员乔什·霍利提出法案，拟对全美AI数据中心建设实施一年强制性暂停期",
+        "event_summary_en": "Senator Josh Hawley (R-MO) introduced the 'Moratorium on AI Data Centers Act,' proposing a one-year nationwide halt on new construction and upgrades. The bill mandates strict compliance, requiring developers to cover all utility costs, disclose financial incentives, and pay 150% market value for eminent domain property acquisitions to address public infrastructure strain.",
         "core_facts_zh": [
-          "【核心事件】Magic首席执行官 埃里克·施坦恩贝格（Eric Steinberger）在美国硅谷AI产业界：裁员约三分之一，拒绝10亿美元估值报价，启动名为Longrun的AI对齐研究项目并转向安全治理",
-          "【起因与机理】受AI测试代理逃逸与安全漏洞事件触发，公司决定平衡商业回报与AI安全长期使命",
-          "【关键数据与实测】Magic裁员三分之一并拒绝10亿美元估值收购，全面转向AI对齐研究。",
-          "【各方立场与态度】受AI代理安全漏洞与逃逸事件驱动，行业正从单纯追求能力转向安全治理。"
+          "【核心事件】美国参议员乔什·霍利（Josh Hawley）在美国参议院：拟实施为期一年的数据中心建设暂停，并设定严苛的财务与民意保障要求",
+          "【起因与机理】应对数据中心对公共能源系统的过度消耗及当地居民电费上涨的社会压力",
+          "【关键数据与实测】合规细节：必须披露财务激励、禁止NDA限制、支付150%征地费。",
+          "【行业影响与走向】后续影响：标志着数据中心选址与能源配套将进入强监管与审批政治化周期。"
         ],
         "core_facts_en": [
-          "[Core Event] Eric Steinberger, CEO of Magic (Silicon Valley AI industry): Laid off ~1/3 of staff, rejected a $10B valuation, and launched the Longrun AI alignment research initiative",
-          "[Root Cause & Mechanism] Triggered by AI agent breakout incidents and a strategic re-evaluation prioritizing safety over raw capability scaling",
-          "[Key Metrics] Magic laid off 1/3 of staff and rejected a $10B valuation to focus on AI alignment.",
-          "[Key Position & Outlook] Driven by agent breakout incidents, the industry is shifting focus from raw capabilities to safety governance."
+          "[Core Event] Senator Josh Hawley (U.S. Senate): Proposed one-year moratorium on data center construction with strict utility and community guarantees",
+          "[Root Cause & Mechanism] Address public concerns over utility costs and infrastructure burden",
+          "[Key Metrics] Compliance: Must disclose incentives, ban NDAs, and provide 150% market value for property takings.",
+          "[Key Position & Outlook] Outlook: Signifies a transition toward politicized approval processes and intense grid-capacity regulation."
         ],
-        "industry_impact_zh": "Magic的主动战略收缩标志着资本市场对大模型“单纯拼参数与规模”的军备竞赛开始出现理性刹车。在安全性与对齐风险日益成为系统性瓶颈的背景下，具备海量算力储备但牺牲商业短期爆发力的垂直对齐机构，正在试图通过确立安全护城河来抢占下一代通用人工智能（AGI）的合规主导权。",
-        "industry_impact_en": "Magic's strategic contraction marks a rational deceleration in the generative AI sector's brute-force scaling race. By sacrificing short-term commercial expansion for safety governance, well-capitalized players with massive compute reserves are attempting to build definitive moats in AI alignment to secure regulatory and trust leadership in the next paradigm."
+        "industry_impact_zh": "此举标志着AI基建监管博弈从单纯的隐私/安全转向能源资源的存量分配之争。共和党人转向干预主义，反映了AI能耗对选区核心民生的直接冲击已突破政党意识形态底线，这将迫使科技巨头在部署规划中被迫将电网韧性成本纳入CAPEX预算。",
+        "industry_impact_en": "This move signals a shift in AI regulation from privacy/safety to resource allocation. The bipartisan friction over infrastructure reflects the real-world impact of AI energy consumption on local utility pricing, forcing hyperscalers to internalize grid-resilience costs into their future CAPEX models."
       },
       "headlines": [
+        {
+          "id": "2c1810bcefb3f572",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美参议员霍利提出数据中心建设暂停法案",
+          "title_en": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+          "source": "TechCrunch",
+          "author": "Amanda Silberling",
+          "cover_image": "https://ainewsradar.xyz/images/tc_e5af38cb16bb9f3b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/tc_e5af38cb16bb9f3b.jpg",
+          "published_at": "2026-12-10T02:45:01+00:00",
+          "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+          "event_summary_zh": "共和党参议员乔什·霍利提出法案，拟对全美AI数据中心建设实施一年强制性暂停期",
+          "event_summary_en": "Senator Josh Hawley (R-MO) introduced the 'Moratorium on AI Data Centers Act,' proposing a one-year nationwide halt on new construction and upgrades. The bill mandates strict compliance, requiring developers to cover all utility costs, disclose financial incentives, and pay 150% market value for eminent domain property acquisitions to address public infrastructure strain.",
+          "core_facts_zh": [
+            "【核心事件】美国参议员乔什·霍利（Josh Hawley）在美国参议院：拟实施为期一年的数据中心建设暂停，并设定严苛的财务与民意保障要求",
+            "【起因与机理】应对数据中心对公共能源系统的过度消耗及当地居民电费上涨的社会压力",
+            "【关键数据与实测】合规细节：必须披露财务激励、禁止NDA限制、支付150%征地费。",
+            "【行业影响与走向】后续影响：标志着数据中心选址与能源配套将进入强监管与审批政治化周期。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Senator Josh Hawley (U.S. Senate): Proposed one-year moratorium on data center construction with strict utility and community guarantees",
+            "[Root Cause & Mechanism] Address public concerns over utility costs and infrastructure burden",
+            "[Key Metrics] Compliance: Must disclose incentives, ban NDAs, and provide 150% market value for property takings.",
+            "[Key Position & Outlook] Outlook: Signifies a transition toward politicized approval processes and intense grid-capacity regulation."
+          ],
+          "industry_impact_zh": "此举标志着AI基建监管博弈从单纯的隐私/安全转向能源资源的存量分配之争。共和党人转向干预主义，反映了AI能耗对选区核心民生的直接冲击已突破政党意识形态底线，这将迫使科技巨头在部署规划中被迫将电网韧性成本纳入CAPEX预算。",
+          "industry_impact_en": "This move signals a shift in AI regulation from privacy/safety to resource allocation. The bipartisan friction over infrastructure reflects the real-world impact of AI energy consumption on local utility pricing, forcing hyperscalers to internalize grid-resilience costs into their future CAPEX models."
+        },
         {
           "id": "f6a056b52358b1ce",
           "tag_zh": "💼 商业落地",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "调查反映出AI高耗能算力设施在地方落地时正面临严峻的电力供应、土地资源及公众环境关切阻力，AI基建扩张正在从单纯的技术投资转变为敏感的公共与政治议题。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "e43d1f70573dd4ac",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国商品期货交易委员会拟独家采购Anthropic",
-          "title_en": "CFTC announces intent to buy Anthropic services without open competition",
-          "source": "Hacker News",
-          "author": "petethomas",
-          "cover_image": "https://fedscoop.com/wp-content/uploads/sites/5/2025/07/GettyImages-2159671970.jpg",
-          "image_url": "https://fedscoop.com/wp-content/uploads/sites/5/2025/07/GettyImages-2159671970.jpg",
-          "published_at": "2026-12-10T00:18:23Z",
-          "url": "https://fedscoop.com/cftc-sole-source-anthropic-claude-carahsoft/",
-          "event_summary_zh": "美国商品期货交易委员会（CFTC）计划通过分销商Carahsoft独家采购Anthropic的Claude for Government服务，合同价值上限约950万美元",
-          "event_summary_en": "The Commodity Futures Trading Commission (CFTC) plans to award a sole-source contract through reseller Carahsoft for Anthropic's Claude for Government platform, valued at up to $9.5 million over five years. This decision, mirroring recent actions by the Department of Health and Human Services, has sparked scrutiny regarding the transparency and justification of non-competitive AI procurement across federal agencies.",
-          "core_facts_zh": [
-            "【核心事件】美国商品期货交易委员会（CFTC）在美国政府采购网 SAM.gov 平台：计划通过独家分销商 Carahsoft 开展价值约 950 万美元的 Claude for Government 单一来源采购",
-            "【起因与机理】机构市场调研认为当前只有 Claude 能够全面满足其在衍生品监管场景下的综合业务需求",
-            "【关键数据与实测】合同总上限约950万美元，采购周期最长可达5年。",
-            "【各方立场与态度】引发学界与业界对联邦机构单一来源采购合规性及排他性决策的质疑。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Commodity Futures Trading Commission (CFTC) (Federal procurement portal SAM.gov): Planning a sole-source award via Carahsoft for Claude for Government capped at roughly $9.5 million",
-            "[Root Cause & Mechanism] Market research determined Claude is currently the only available offering meeting all complex regulatory requirements",
-            "[Key Metrics] Contract capped at ~$9.5 million with a potential 5-year duration.",
-            "[Key Position & Outlook] Raises compliance and transparency questions regarding federal single-source AI awards."
-          ],
-          "industry_impact_zh": "联邦机构绕过公开招标直接进行单一厂商前沿大模型采购的常态化，折射出当前政务场景对开箱即用复杂推理能力的高度依赖。这种由特定功能优势驱动的采购惯例，不仅进一步巩固了头部模型厂商在垂直高壁垒市场的先发垄断地位，也对传统政府采购的公平竞争原则构成了实质性挑战。",
-          "industry_impact_en": "The increasing normalization of sole-source federal AI procurement highlights the urgent demand for turnkey frontier reasoning capabilities in regulated sectors. This trend solidifies early market dominance for top-tier model providers while challenging traditional competitive bidding standards."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 02:35:52 UTC",
+      "updated_at": "2026-12-10 02:51:20 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 02:35:52 UTC",
+      "updated_at": "2026-12-10 02:51:20 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "169.7k",
+        "stars": "169.8k",
         "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "169.7k",
+          "stars": "169.8k",
           "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "16k",
-          "weekly_growth_zh": "本周暴增 +14,749 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,749 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,760 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,760 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,749 Stars (总星标 16,032)",
+            "📈 社区热度指数级飙升：本周新增 +14,760 Stars (总星标 16,044)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,749 stars this week (16,032 total)",
+            "📈 Exponential community momentum: +14,760 stars this week (16,044 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
