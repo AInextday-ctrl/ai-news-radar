@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 18:37:03 UTC",
+  "generated_at": "2026-12-10 18:51:47 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 18:37:03 UTC",
+      "updated_at": "2026-12-10 18:51:47 UTC",
       "headline_item": {
         "id": "4da0508aa515cff6",
         "tag_zh": "💼 商业落地",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 18:37:03 UTC",
+      "updated_at": "2026-12-10 18:51:47 UTC",
       "author": "ClaudeDevs",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -262,20 +262,20 @@
           "url": "https://x.com/aakashgupta/status/2131083273476649250"
         },
         {
-          "id": "a8a069ea6bd37b5c",
-          "name": "vLLM Project",
-          "handle": "@vllm_project",
-          "role_zh": "高通量、低内存显存极速推理架构",
+          "id": "1d2f73689b691e27",
+          "name": "@gregisenberg",
+          "handle": "@gregisenberg",
+          "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/vllm_project",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "由马尔可夫起草头链接。没有通过只有草稿。\n\n在 Zyphra 的代理和推理提示下，单前向解码平均每次前向传递提交 3.2 个令牌，在任何温度下无损。吞吐量与自回归：GB300 上为 2.2x / 1.7x（1 / 128 个请求），GB200 上为 2.1x / 1.6x，MI355X 上高达 1.8x。\n\n一个标志将其打开： --speculative-config '{\"method\": \"single_forward\"}'\n\n感谢 Zyphra 开源该模型并通过 Inferact 构建其 vLLM 支持，并感谢 NVIDIA 提供的 Blackwell 解码路径。\n\n博客：https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\n食谱：https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
-          "event_context_en": "2/2 How single-forward decoding works: every decode step brings 8 causal verify rows and 16 bidirectional mask rows per ",
-          "quote_zh": "2/2 单前向解码的工作原理：每个解码步骤为每个请求带来 8 个因果验证行和 16 个双向掩码行。验证行根据模型自己的 LM 头检查当前 7 个草稿。掩码行跳过这些草稿，因此它们的预测保留任何验证决定：新提交的令牌之后的 7 成为下一个草稿，由马尔可夫起草头链接。没有通过只有草稿。\n\n在 Zyphra 的代理和推理提示下，单前向解码平均每次前向传递提交 3.2 个令牌，在任何温度下无损。吞吐量与自回归：GB300 上为 2.2x / 1.7x（1 / 128 个请求），GB200 上为 2.1x / 1.6x，MI355X 上高达 1.8x。\n\n一个标志将其打开： --speculative-config '{\"method\": \"single_forward\"}'\n\n感谢 Zyphra 开源该模型并通过 Inferact 构建其 vLLM 支持，并感谢 NVIDIA 提供的 Blackwell 解码路径。\n\n博客：https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\n食谱：https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
-          "quote_en": "2/2 How single-forward decoding works: every decode step brings 8 causal verify rows and 16 bidirectional mask rows per request. The verify rows check the current 7 drafts against the model's own LM head. The mask rows skip those drafts, so their predictions hold whatever verification decides: the 7 right after the newly committed token become the next drafts, chained by a Markov drafting head. No pass only drafts.\n\nOn Zyphra's agentic and reasoning prompts, single-forward decoding commits 3.2 tokens per forward pass on average, lossless at any temperature. Throughput vs. autoregressive: 2.2x / 1.7x on GB300 (1 / 128 requests), 2.1x / 1.6x on GB200, up to 1.8x on MI355X.\n\nOne flag turns it on: --speculative-config '{\"method\": \"single_forward\"}'\n\nThanks to Zyphra for open-sourcing the model and building its vLLM support with Inferact, and to NVIDIA for the Blackwell decode path.\n\nBlog: https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\nRecipe: https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/gregisenberg",
+          "topic_zh": "AI 编程范式变革",
+          "topic_en": "AI Coding & Engineering",
+          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：代码工程增强）：通常，您在查看应用程序几秒钟之内就可以看出它是用人工智能设计的。我发现 Claude Code、Google Antigravity 或 Codex 的一项名为 Unslop 的免费技能可以解决这个问题，并且只需从 GitHub 安装一个命令即可。这是一台不倾斜的机器！，更多技术实测与行业影响持续跟踪。",
+          "event_context_en": "You can usually tell an app was designed with AI within a couple seconds of looking at it. I found this free skill for C",
+          "quote_zh": "通常，您在查看应用程序几秒钟之内就可以看出它是用人工智能设计的。我发现 Claude Code、Google Antigravity 或 Codex 的一项名为 Unslop 的免费技能可以解决这个问题，并且只需从 GitHub 安装一个命令即可。这是一台不倾斜的机器！",
+          "quote_en": "You can usually tell an app was designed with AI within a couple seconds of looking at it. I found this free skill for Claude Code, Google Antigravity or Codex called Unslop that fixes that, and it's one command to install from GitHub. It's an unslop machine!",
+          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T17:34:00+00:00",
-          "url": "https://x.com/vllm_project/status/2131080003244945626"
+          "published_at": "2026-12-10T17:44:58+00:00",
+          "url": "https://x.com/gregisenberg/status/2131082761897119926"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 18:37:03 UTC",
+      "updated_at": "2026-12-10 18:51:47 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,7 +391,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "17.1k",
+          "stars": "17.2k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
