@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 21:06:50 UTC",
+  "generated_at": "2026-12-10 21:21:49 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 21:06:50 UTC",
+      "updated_at": "2026-12-10 21:21:49 UTC",
       "headline_item": {
-        "id": "d5b05f65811b1e93",
+        "id": "0b318780ed5d4323",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "谷歌发布Gemini Transcribe 1语音模型",
-        "title_en": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
-        "published_at": "2026-12-10T20:55:33+00:00",
-        "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/",
-        "event_summary_zh": "谷歌推出Gemini Transcribe 1与Live 1语音识别模型，实现降价并提升准确率",
-        "event_summary_en": "Google has released Gemini Transcribe 1 and Gemini Transcribe Live 1 to replace its previous 3.5 iteration, offering higher accuracy and lower API costs. The Live model reduces word error rates to 2.58% and supports up to eight simultaneous speakers, now available to developers and enterprises via the Gemini API and Google AI Studio.",
+        "title_zh": "微软IIS爆高危漏洞正遭全球攻击",
+        "title_en": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+        "source": "Ars Technica",
+        "author": "Dan Goodin",
+        "cover_image": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
+        "image_url": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
+        "published_at": "2026-12-10T21:02:53+00:00",
+        "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+        "event_summary_zh": "微软IIS ASP.NET爆出编号CVE-2026-142748的高危逻辑漏洞，正遭黑客利用AI框架实施大规模供应链攻击",
+        "event_summary_en": "Microsoft has patched a critical logic vulnerability tracked as CVE-2026-142748 (codenamed NemesIIS) with a severity score of 9.8, affecting Microsoft IIS ASP.NET. Within hours of the patch release, threat actors leveraged agentic AI offensive frameworks like Artex to execute automated mass exploitation, compromising unpatched cloud infrastructure and deploying ransomware. Security analysts warn that any unpatched server should be considered fully compromised given the public availability of reliable exploit code.",
         "core_facts_zh": [
-          "【核心事件】谷歌公司 (Google)：发布Gemini Transcribe 1及Live 1语音识别模型，降低字错率与API费率",
-          "【起因与机理】优化语音转录性能并增强在开发者与企业市场的竞争力",
-          "【关键数据与实测】Live版本字错率降至2.58%，标准版支持单次区分多达8个说话人。",
-          "【各方立场与态度】模型已全面上线Gemini API、Google AI Studio及YouTube自动字幕系统。"
+          "【核心事件】微软公司与安全研究机构Searchlight Security在微软月度更新与全球企业云基础设施：修复编号CVE-2026-142748的ASP.NET高危逻辑漏洞，该漏洞正遭黑客利用AI框架进行大规模勒索及凭据窃取攻击",
+          "【起因与机理】ASP.NET框架存在严重逻辑缺陷，允许攻击者注入恶意Visual Basic代码并劫持工作进程",
+          "【关键数据与实测】安全专家警告称，所有未及时打补丁的ASP.NET服务器均面临100%可靠的漏洞利用风险，未修补系统应视为已被完全入侵。",
+          "【行业影响与走向】未打补丁服务器面临云凭据窃取与勒索软件部署风险，安全界敦促视同沦陷。"
         ],
         "core_facts_en": [
-          "[Core Event] Google (Gemini API and Google AI Studio): Released Gemini Transcribe 1 and Live 1 speech recognition models with reduced word error rates and lower pricing",
-          "[Root Cause & Mechanism] To improve transcription performance and expand market share among developers and enterprises",
-          "[Key Metrics] Google launched Gemini Transcribe 1 and Live 1, reducing word error rates and cutting API prices by nearly 30%.",
-          "[Key Position & Outlook] Both models are deployed across the Gemini API, Google AI Studio, and YouTube automated captioning systems."
+          "[Core Event] Microsoft and security firm Searchlight Security: Patched critical vulnerability CVE-2026-142748 in ASP.NET, which is currently exploited by hackers using AI frameworks for ransomware and credential theft",
+          "[Root Cause & Mechanism] Logic flaws in ASP.NET enabled adversaries to inject malicious code into generated source code and hijack worker processes",
+          "[Key Fact Detail] Microsoft patches critical severity 9.8 logic flaw CVE-2026-142748 in IIS ASP.NET.",
+          "[Industry Impact & Outlook] Unpatched servers face credential theft and ransomware risks, with experts urging immediate isolation."
         ],
-        "industry_impact_zh": "语音识别正在从单纯的听写工具演变为多说话人实时交互的基础设施，谷歌通过大幅下调API单价并开放多说话人区分能力，意在加速挤压垂直语音API厂商的生存空间。这种以高性价比争夺开发者生态的策略，标志着多模态AI基础设施正进入价格战与精细化服务并存的阶段。",
-        "industry_impact_en": "Speech recognition is evolving into core infrastructure for real-time multi-speaker interactions, with Google driving down API costs to squeeze vertical competitors. This aggressive pricing strategy signals that multimodal AI infrastructure has entered a phase of margin compression and ecosystem lock-in."
+        "industry_impact_zh": "该事件标志着攻击自动化正式跨入大模型代理（Agentic AI）阶段，攻击者利用AI将漏洞披露到全网武器化的时间窗口压缩至数小时以内。这彻底打破了传统“补丁发布即防御”的安全周期，逼迫企业必须将云基础设施的安全防御升级为基于内存完整性与实时行为的零信任体系。",
+        "industry_impact_en": "This incident marks the formal entry of automated exploitation into the agentic AI era, where adversaries compress the window from vulnerability disclosure to full weaponization down to mere hours. It shatters the traditional patch-and-pray security paradigm, forcing enterprises to upgrade cloud infrastructure defenses to memory-integrity and real-time behavioral zero-trust architectures."
       },
       "headlines": [
+        {
+          "id": "0b318780ed5d4323",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "微软IIS爆高危漏洞正遭全球攻击",
+          "title_en": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+          "source": "Ars Technica",
+          "author": "Dan Goodin",
+          "cover_image": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
+          "published_at": "2026-12-10T21:02:53+00:00",
+          "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+          "event_summary_zh": "微软IIS ASP.NET爆出编号CVE-2026-142748的高危逻辑漏洞，正遭黑客利用AI框架实施大规模供应链攻击",
+          "event_summary_en": "Microsoft has patched a critical logic vulnerability tracked as CVE-2026-142748 (codenamed NemesIIS) with a severity score of 9.8, affecting Microsoft IIS ASP.NET. Within hours of the patch release, threat actors leveraged agentic AI offensive frameworks like Artex to execute automated mass exploitation, compromising unpatched cloud infrastructure and deploying ransomware. Security analysts warn that any unpatched server should be considered fully compromised given the public availability of reliable exploit code.",
+          "core_facts_zh": [
+            "【核心事件】微软公司与安全研究机构Searchlight Security在微软月度更新与全球企业云基础设施：修复编号CVE-2026-142748的ASP.NET高危逻辑漏洞，该漏洞正遭黑客利用AI框架进行大规模勒索及凭据窃取攻击",
+            "【起因与机理】ASP.NET框架存在严重逻辑缺陷，允许攻击者注入恶意Visual Basic代码并劫持工作进程",
+            "【关键数据与实测】安全专家警告称，所有未及时打补丁的ASP.NET服务器均面临100%可靠的漏洞利用风险，未修补系统应视为已被完全入侵。",
+            "【行业影响与走向】未打补丁服务器面临云凭据窃取与勒索软件部署风险，安全界敦促视同沦陷。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Microsoft and security firm Searchlight Security: Patched critical vulnerability CVE-2026-142748 in ASP.NET, which is currently exploited by hackers using AI frameworks for ransomware and credential theft",
+            "[Root Cause & Mechanism] Logic flaws in ASP.NET enabled adversaries to inject malicious code into generated source code and hijack worker processes",
+            "[Key Fact Detail] Microsoft patches critical severity 9.8 logic flaw CVE-2026-142748 in IIS ASP.NET.",
+            "[Industry Impact & Outlook] Unpatched servers face credential theft and ransomware risks, with experts urging immediate isolation."
+          ],
+          "industry_impact_zh": "该事件标志着攻击自动化正式跨入大模型代理（Agentic AI）阶段，攻击者利用AI将漏洞披露到全网武器化的时间窗口压缩至数小时以内。这彻底打破了传统“补丁发布即防御”的安全周期，逼迫企业必须将云基础设施的安全防御升级为基于内存完整性与实时行为的零信任体系。",
+          "industry_impact_en": "This incident marks the formal entry of automated exploitation into the agentic AI era, where adversaries compress the window from vulnerability disclosure to full weaponization down to mere hours. It shatters the traditional patch-and-pray security paradigm, forcing enterprises to upgrade cloud infrastructure defenses to memory-integrity and real-time behavioral zero-trust architectures."
+        },
         {
           "id": "d5b05f65811b1e93",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "个人AI助手的竞争已从模型参数规模转向操作系统与高频流量入口的控制权争夺。Instinct绕开独立APP模式、直接嵌入iOS与Android默认通信管道的分发策略，精准切中了消费者对低门槛交互的需求，但也直接对谷歌Gemini、OpenAI及Meta等巨头的原生助手构成了合规与生态层面的卡位压力。",
           "industry_impact_en": "Competition in personal AI assistants has shifted from model parameters to the control of operating systems and high-frequency traffic gateways. Instinct's strategy of bypassing standalone apps to embed directly into iOS and Android messaging channels targets low-friction adoption, posing a direct ecosystem challenge to tech giants like Google, OpenAI, and Meta."
-        },
-        {
-          "id": "de328d2c3635f619",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "纳斯达克与Cboe加速推进证券代币化",
-          "title_en": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
-          "source": "CNBC",
-          "author": "Tanaya Macheel",
-          "cover_image": "https://ainewsradar.xyz/images/cnbc_46af8d8b62db4e0e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/cnbc_46af8d8b62db4e0e.jpg",
-          "published_at": "2026-12-10T20:45:01+00:00",
-          "url": "https://www.cnbc.com/2026/12/10/nasdaq-cboe-tokenized-securities.html",
-          "event_summary_zh": "纳斯达克与Cboe Global Markets宣布推出区块链证券代币化交易平台，旨在通过发行人主导模式抢占24/7全天候链上金融市场",
-          "event_summary_en": "Nasdaq plans to launch Latitude ATS in Q2 2027 to support Nasdaq Equity Tokens, while Cboe Global Markets collaborates with Ondo Finance to explore on-chain ETFs and stocks. Both exchanges are adopting issuer-led models to retain corporate control over tokenized shares, capitalizing on the growing demand for 24/7 trading and blockchain-based financial infrastructure.",
-          "core_facts_zh": [
-            "【核心事件】纳斯达克资本形成负责人Scott Bacigalupo、Cboe Global Markets与Ondo Finance：宣布建立Latitude ATS及探索链上ETF交易，采用发行人主导模式推进证券代币化",
-            "【起因与机理】满足市场对24/7全天候交易、更快结算及提高资本效率的迫切需求",
-            "【关键数据与实测】采用发行人主导模式以保障企业对代币化资产的控制权并满足24/7交易需求。",
-            "【各方立场与态度】Cboe携手Ondo Finance探索美股及ETF链上交易与合规场地。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Scott Bacigalupo (Nasdaq), Cboe Global Markets, and Ondo Finance: Announced Latitude ATS and on-chain ETF explorations utilizing issuer-led tokenization models",
-            "[Root Cause & Mechanism] Driven by market demand for 24/7 trading, fractional ownership, and faster settlements",
-            "[Key Metrics] Adoption of issuer-led tokenization models to ensure corporate governance and 24/7 market access.",
-            "[Key Position & Outlook] Cboe partners with Ondo Finance to explore on-chain ETF trading."
-          ],
-          "industry_impact_zh": "传统交易所正通过发行人主导的代币化模式争夺链上资产控制权，这与早期去中心化平台的强行上链形成鲜明对照。此举标志着华尔街正试图在拥抱区块链基础设施的同时，牢牢把控合规发行与企业治理的主导权。",
-          "industry_impact_en": "Traditional exchanges are adopting issuer-led tokenization models to assert control over on-chain corporate assets, contrasting with decentralized or hostile tokenization attempts. This strategy allows legacy financial institutions to capture 24/7 liquidity while safeguarding issuer governance and regulatory compliance."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 21:06:51 UTC",
+      "updated_at": "2026-12-10 21:21:49 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -134,7 +134,7 @@
       "author_avatar": "https://unavatar.io/x/demishassabis",
       "url": "https://x.com/demishassabis/status/2131052223035810213",
       "published_at": "2026-12-10T15:43:37+00:00",
-      "quote_zh": "自豪地分享 AlphaFold Kinome！它以 AlphaFold 3 为基础，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
+      "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
       "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
       "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
       "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
@@ -160,7 +160,7 @@
           "topic_en": "Demis Hassabis on AI",
           "event_context_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
           "event_context_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us clos",
-          "quote_zh": "自豪地分享 AlphaFold Kinome！它以 AlphaFold 3 为基础，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
+          "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
           "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
           "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 21:06:51 UTC",
+      "updated_at": "2026-12-10 21:21:49 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
