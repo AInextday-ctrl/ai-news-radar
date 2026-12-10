@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI attacks: When can CISOs delay a patch? | AI News Radar</title>
-  <meta name="description" content="As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc">
+  <meta name="description" content="Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, AI attacks: When can CISOs delay a patch?,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="AI attacks: When can CISOs delay a patch? | AI News Radar">
-  <meta property="og:description" content="As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc">
+  <meta property="og:description" content="Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/2ba47c05ca7e5a03">
   <meta name="twitter:title" content="AI attacks: When can CISOs delay a patch? | AI News Radar">
-  <meta name="twitter:description" content="As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc">
+  <meta name="twitter:description" content="Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="AI attacks: When can CISOs delay a patch?">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/2ba47c05ca7e5a03">
-  <meta name="citation_abstract" content="As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc">
+  <meta name="citation_abstract" content="Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "AI attacks: When can CISOs delay a patch?",
-"description": "As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc",
+"description": "Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "As Microsoft’s December Patch Tuesday updates land, Cobalt CISO Andrew Obadiaru is reassessing how long his team can afford to wait before deploying security patches in response to AI-assisted attacks. His team already automates patching wherever it is safe to do so.\n\nGoogle reported Nov. 16 that attackers had built an AI framework designed to turn newly released patches for web applications into exploits without human intervention. Google did not report how long that process took.\n\nCrowdStrike reported Monday that it had observed AI-assisted intrusions at three companies that use Apereo CAS for single sign-on. The likely entry point was a flaw Apereo fixed Sept. 8, 26 days before the first intrusion CrowdStrike observed. Without a CVE identifier, CrowdStrike said, the flaw was harder for patch management tools to prioritize.\n\nCobalt still ranks vulnerabilities by severity. Obadiaru has not yet shortened his patching deadlines.\n\n“Our default position is to accelerate patch deployment and automate wherever it is safe to do so, rather than allow manual approval processes to create unnecessary windows of exposure,” Obadiaru said in an email to VentureBeat.\n\nHe also outlined the circumstances under which Cobalt will defer a patch. “We generally do not defer patching unless the affected component is demonstrably unused or sufficiently isolated from our environment, or there is evidence that the patch itself introduces new vulnerabilities,” he said.\n\nGeorge Gerchow, Bedrock Data’s chief security officer, told VentureBeat in an interview last month: “But now with critical vulnerabilities, we’ve got to make the fix as fast as the find. It can’t sit around in a Jira ticket for 30 days anymore.”\n\nIn written answers to VentureBeat in September, Gerchow described how his security agent pulls together the finding and the identity data that show who can reach the exposed resource. His human approval requirement applies to all remediation, not just patching. “The checkpoint sits directly in front of the fix. Every remediation is a button a human presses,” he told VentureBeat.\n\nGerchow won’t give the agent authority to revoke access. “An agent that is wrong about a finding costs me an hour. An agent that is wrong while revoking access costs an engineer their day and their team’s with it,” he said.\n\nThese checks draw on Microsoft’s, CISA’s and CrowdStrike’s guidance and on the practices above.\n\nMove exploited flaws to the front of the queue. Check Microsoft’s Security Update Guide for evidence of active exploitation. In November, Microsoft marked an Outlook spoofing flaw as exploited even though its CVSS base score was 6.5 out of 10. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Nov. 10. This month, Microsoft confirmed attacks on Exchange Server SE flaw CVE-2026-145693, and CISA added it to the catalog on Monday with a Thursday deadline for federal civilian agencies. Microsoft has shipped a mitigation, but its December security updates do not include a permanent fix for the flaw. Apply and verify the mitigation while the fix is pending.\n\nWrite down when a patch is allowed to wait and what evidence counts. Document which systems are unused or isolated, what evidence would justify delaying a patch and who can approve an exception. Microsoft posts known issues with its updates on its Windows release health page.\n\nMonitor vulnerability disclosures even when they lack a CVE. For Apereo CAS, CrowdStrike recommends upgrading to 7.3.8.3 or later and watching for unexpected processes launched by the CAS Java process. Monitor the project’s own advisories so a missing CVE number does not keep a fix off the list.",
 "wordCount": 585,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Google, Amazon",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Google",
 "isBasedOn": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZlNNV0tFcmFhRmJBVTg2UnlqQ09faTlRcTk3bFE0b0VEZFE5NUY0M2RHZjdMRjV5bHFWU0VUcDVrR1RDckhTOGgtVDdmVFZYM1AwSXR5b1gyN2t6ZFFYeFltQzFTRXk1clBTLXEzNE5jZVNZa0lQOHNfcVdrbzRQNFhTSDdmMFU1OEJZRlA4dkFscXVBa0U0ajNnNTNBeTVKdkd5dld5cnZ1TmNxNDdYNDdZeGc3aWNFVUxlQmFMb1pQazhtZ2h5WXZUTjRUTFc4MHM0T3VMV2Z6MGNoVU9paVJKa0VqVDdWbUE?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -163,11 +163,6 @@
 },
 "mentions": [
 {
-"@type": "Organization",
-"name": "Amazon",
-"sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
-},
-{
 "@type": "Thing",
 "name": "Artificial Intelligence",
 "sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
@@ -182,7 +177,7 @@
 "name": "What are the key facts regarding AI attacks: When can CISOs delay a patch??",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Cobalt CISO Andrew Obadiaru, Bedrock Data CISO George Gerchow, and security teams: Reevaluating patch automation timelines and enforcing human approval checkpoints amidst AI-assisted exploit generation Attackers are using AI frameworks to rapidly turn patches into exploits, shrinking traditional vulnerability response windows Google and CrowdStrike observed attackers using AI to automatically turn patches into exploits. Industry consensus dictates that high-risk actions like access revocations require human approval."
+"text": "Google, CrowdStrike, Cobalt CISO Andrew Obadiaru: Rise of AI-assisted automated exploits necessitating accelerated patch cycles Exploitation windows are collapsing, rendering manual approval processes obsolete AI enables automated exploit creation, severely shrinking defensive windows. Recommendations to integrate identity data for risk-prioritized remediation."
 }
 },
 {
@@ -190,7 +185,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "AI-driven automated exploitation significantly compresses the tactical window from disclosure to attack, forcing enterprises to abandon multi-week ticketing remediation cycles. Security teams must dynamically balance accelerated automated patching against human-in-the-loop checkpoints to prevent catastrophic access revocations."
+"text": "AI is shifting the security paradigm from discovery speed to the throughput of validated patch deployments. Defensive strategies must evolve into AI-native architectures, as manual workflows are no longer viable against automated, closed-loop exploit generation."
 }
 }
 ]
@@ -256,7 +251,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedrock Data&#x27;s George Gerchow are reevaluating patching timelines and automation boundaries, maintaining strict human checkpoints for high-risk remediations.
+            Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing defensive windows. Security leaders are now prioritizing the automation of patch deployment and bypassing manual approvals to mitigate exposure.
           </p>
         </div>
 
@@ -266,7 +261,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Cobalt CISO Andrew Obadiaru, Bedrock Data CISO George Gerchow, and security teams: Reevaluating patch automation timelines and enforcing human approval checkpoints amidst AI-assisted exploit generation</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Attackers are using AI frameworks to rapidly turn patches into exploits, shrinking traditional vulnerability response windows</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Google and CrowdStrike observed attackers using AI to automatically turn patches into exploits.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Industry consensus dictates that high-risk actions like access revocations require human approval.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Google, CrowdStrike, Cobalt CISO Andrew Obadiaru: Rise of AI-assisted automated exploits necessitating accelerated patch cycles</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Exploitation windows are collapsing, rendering manual approval processes obsolete</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> AI enables automated exploit creation, severely shrinking defensive windows.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Recommendations to integrate identity data for risk-prioritized remediation.</li>
           </ul>
         </section>
         
@@ -325,7 +320,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI-driven automated exploitation significantly compresses the tactical window from disclosure to attack, forcing enterprises to abandon multi-week ticketing remediation cycles. Security teams must dynamically balance accelerated automated patching against human-in-the-loop checkpoints to prevent catastrophic access revocations.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI is shifting the security paradigm from discovery speed to the throughput of validated patch deployments. Defensive strategies must evolve into AI-native architectures, as manual workflows are no longer viable against automated, closed-loop exploit generation.</p>
         </div>
         
 
@@ -371,6 +366,14 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/4da0508aa515cff6" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://poetic.com/writing/unhobbling-ai/og.jpg" alt="Missing Technology for Unhobbling AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Missing Technology for Unhobbling AI</h4>
+            </a>
+            
             <a href="/news/570d27f1fcd546f8" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -387,20 +390,12 @@
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Agents write code faster than we can review it</h4>
             </a>
             
-            <a href="/news/27a72e39a485c69c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+            <a href="/news/4011f2b311e96989" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://images.axios.com/Z2W0CuK2XsnWAklk01FUYUx_c4I=/1366x768/smart/2024/03/08/172124-1709918484404.jpg" alt="Trump appears to confirm that the US will get a ~$10B fee from TikTok&#x27;s US investors for the US&#x27; role in brokering a deal; sources: only $2.5B was paid so far (Dan Primack/Axios)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://www.withbeaker.ai/blog/do-you-really-need-rl/opengraph-image-10xd2i?881bee20ce995cdf" alt="Does your agent need RL?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Axios</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Trump appears to confirm that the US will get a ~$10B fee from TikTok&#x27;s US investors for the US&#x27; role in brokering a deal; sources: only $2.5B was paid so far (Dan Primack/Axios)</h4>
-            </a>
-            
-            <a href="/news/c4c48456727bbdff" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/verge_9bbc1ad5fe74014b.png" alt="Cryptography for normies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge AI</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Cryptography for normies</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Does your agent need RL?</h4>
             </a>
             
               </div>
@@ -423,7 +418,7 @@
       id: "2ba47c05ca7e5a03",
       type: "news",
       title: "AI attacks: When can CISOs delay a patch?",
-      snippet: "As Google and CrowdStrike report attackers leveraging AI frameworks to weaponize patches into exploits, CISOs like Cobalt&#x27;s Andrew Obadiaru and Bedroc",
+      snippet: "Google, CrowdStrike, and industry CISOs report that hackers are using AI frameworks to automate the transformation of patches into exploits, narrowing",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
