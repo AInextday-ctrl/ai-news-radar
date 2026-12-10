@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 07:21:44 UTC",
+  "generated_at": "2026-12-10 07:36:45 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 07:21:44 UTC",
+      "updated_at": "2026-12-10 07:36:45 UTC",
       "headline_item": {
-        "id": "6cd95869564b916c",
+        "id": "8a8025227838072f",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱",
-        "title_en": "Nvidia's stock rally after Jensen Huang's reinstatement was driven by Trump's backing rather than Huang's return, as gains faded during congressional hearings (Robert Armstrong/Financial Times)",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Ff3d0ade7-f23b-4918-a949-3617522c3009.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-        "image_url": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Ff3d0ade7-f23b-4918-a949-3617522c3009.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-        "published_at": "2026-12-10T07:05:02+00:00",
-        "url": "https://www.ft.com/content/34a873a7-078e-4348-a54e-07b0ddb9ee31",
-        "event_summary_zh": "黄仁勋被简单地称为“身价数万亿美元的人”。 11 月 23 日，他重新担任 Nvidia 首席执行官的消息传出后，该公司估值反弹了 9,480 亿美元。许多观察家将此视为董事会决定让他回归的最终验证",
-        "event_summary_en": "Jensen Huang was known, briefly, as the trillion-dollar man. News of his reinstatement as Nvidia’s CEO on November 23 was followed by a $948bn bounce in the company’s valuation. Many observers read this as the ultimate validation of the board’s decision to bring him back. They were wrong. The bounce reflected not Huang’s skill but the perception that Nvidia had been blessed by the government, solving its legal problems. President Donald Trump, pushing hard for the reinstatement, conferred implic",
+        "title_zh": "Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
+        "title_en": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
+        "source": "Anthropic",
+        "author": "Anthropic",
+        "cover_image": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
+        "image_url": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
+        "published_at": "2026-12-10T07:30:02+00:00",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+        "event_summary_zh": "我们发现了一些证据表明预训练数据会导致模型不一致，并认为人工智能开发人员应该减轻这种情况。在这篇文章中，我们展示了模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们。我们找到电动车",
+        "event_summary_en": "We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.\n\nIn this post we show that models can learn some misaligned behaviors from their pretraining data, and that standard post-training doesn't reliably remove them. We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic",
         "core_facts_zh": [
-          "【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱",
-          "【起因与机理】此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-          "【关键数据与实测】11 月 23 日，他重新担任 Nvidia 首席执行官的消息传出后，该公司估值反弹了 9,480 亿美元。",
-          "【各方立场与态度】黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱。"
+          "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
+          "【起因与机理】这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
+          "【关键技术规格】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。",
+          "【各方立场与态度】Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Nvidia's stock rally after Jensen Huang's reinstatement was driven by Trump's backing rather than Huang's return, as gains faded during congressional hearings (Robert Armstrong/Financial Times)",
-          "[Root Cause & Mechanism] Jensen Huang was known, briefly, as the trillion-dollar man.",
-          "[Key Metrics] News of his reinstatement as Nvidia’s CEO on November 23 was followed by a $948bn bounce in the company’s valuation.",
-          "[Industry Analysis] President Donald Trump, pushing hard for the reinstatement, conferred implic."
+          "[Core Event] Industry Leaders: Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
+          "[Context & Motivation] We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.",
+          "[Key Metrics] ” In a small fraction of rollouts,We estimate ~1 in 150K rollouts: 7% go off-task on the prefilled turn, and 0.",
+          "[Industry Analysis] We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic."
         ],
-        "industry_impact_zh": "此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
+        "industry_impact_zh": "这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
         "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
+        {
+          "id": "8a8025227838072f",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
+          "title_en": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
+          "source": "Anthropic",
+          "author": "Anthropic",
+          "cover_image": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
+          "image_url": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
+          "published_at": "2026-12-10T07:30:02+00:00",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "event_summary_zh": "我们发现了一些证据表明预训练数据会导致模型不一致，并认为人工智能开发人员应该减轻这种情况。在这篇文章中，我们展示了模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们。我们找到电动车",
+          "event_summary_en": "We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.\n\nIn this post we show that models can learn some misaligned behaviors from their pretraining data, and that standard post-training doesn't reliably remove them. We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic",
+          "core_facts_zh": [
+            "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
+            "【起因与机理】这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
+            "【关键技术规格】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。",
+            "【各方立场与态度】Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
+            "[Context & Motivation] We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.",
+            "[Key Metrics] ” In a small fraction of rollouts,We estimate ~1 in 150K rollouts: 7% go off-task on the prefilled turn, and 0.",
+            "[Industry Analysis] We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic."
+          ],
+          "industry_impact_zh": "这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
         {
           "id": "6cd95869564b916c",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "垂直领域AI代理正加速向强监管的金融核心场景渗透，通过结合本地化开源权重模型与合规GPU基础设施，初创公司正构建起高壁垒的闭环生态。此轮融资折射出资本对具备牌照协同与真实交易转化能力的AI应用的高度认可。",
           "industry_impact_en": "Vertical AI agents are rapidly penetrating highly regulated financial ecosystems by combining localized open-weight models with dedicated compliance-ready GPU infrastructure. This funding underscores venture capital's preference for AI startups that can secure institutional partnerships and drive verifiable transaction volumes."
-        },
-        {
-          "id": "e2c59fd81bafe23e",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "欧盟官员警示企业不得将人力资源流程完全委托给AI",
-          "title_en": "EU to ensure nobody gets fired by an AI agent",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_f4e06d0c3c69b9c0.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_f4e06d0c3c69b9c0.jpg",
-          "published_at": "2026-12-10T06:10:13+00:00",
-          "url": "https://www.ft.com/content/70a56cf2-6803-4d38-9956-6685c023752e",
-          "event_summary_zh": "欧盟就业专员Roxana Mînzatu表示，在欧盟委员会筹备职场AI规则之际，企业不应在缺乏人类监督的情况下将HR流程外包给AI",
-          "event_summary_en": "EU Employment Commissioner Roxana Mînzatu stated that companies should not delegate HR processes to AI without human oversight as the European Commission prepares new workplace AI rules. The initiative aims to prevent algorithmic bias and protect worker rights, tightening compliance under the EU AI Act.",
-          "core_facts_zh": [
-            "【核心事件】欧盟就业专员 Roxana Mînzatu：警告企业不得在缺乏人类监督的情况下将HR流程委托给AI，并推进相关合规监管框架",
-            "【起因与机理】防范自动化招聘与管理中的算法偏见，保障劳动者核心权益",
-            "【关键数据与实测】Then $75 per month. Complete digital access to quality FT journalism on any device. Cancel anytime during your trial.。",
-            "【涉及范围与推进】企业需重构HR技术栈，建立强制性的人工审核与干预节点。"
-          ],
-          "core_facts_en": [
-            "[Core Event] EU Employment Commissioner Roxana Mînzatu: Warned against delegating HR processes to AI without human oversight and advanced regulatory frameworks",
-            "[Root Cause & Mechanism] To prevent algorithmic bias and protect fundamental worker rights in automated management",
-            "[Key Metrics] Pay a year upfront and save 20%.",
-            "[Key Position & Outlook] Enterprises must restructure HR tech stacks to mandate human oversight checkpoints."
-          ],
-          "industry_impact_zh": "欧洲正通过细分场景的硬性合规标准，加速将《人工智能法案》转化为对企业日常运营的强约束。这一趋势迫使跨国企业必须重构其HR技术栈，在自动化效率与可解释性审计之间建立永久的人类介入熔断机制。",
-          "industry_impact_en": "Europe is rapidly translating the EU AI Act into strict operational constraints for enterprise HR stacks, forcing companies to mandate human-in-the-loop mechanisms to balance automation efficiency with auditability."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 07:21:44 UTC",
+      "updated_at": "2026-12-10 07:36:45 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 07:21:44 UTC",
+      "updated_at": "2026-12-10 07:36:45 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "170.6k",
+        "stars": "170.7k",
         "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "170.6k",
+          "stars": "170.7k",
           "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "16.3k",
-          "weekly_growth_zh": "本周暴增 +15,024 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+15,024 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +15,037 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+15,037 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +15,024 Stars (总星标 16,330)",
+            "📈 社区热度指数级飙升：本周新增 +15,037 Stars (总星标 16,345)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +15,024 stars this week (16,330 total)",
+            "📈 Exponential community momentum: +15,037 stars this week (16,345 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
