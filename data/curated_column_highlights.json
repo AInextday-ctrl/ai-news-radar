@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 08:37:32 UTC",
+  "generated_at": "2026-12-10 08:52:03 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 08:37:32 UTC",
+      "updated_at": "2026-12-10 08:52:03 UTC",
       "headline_item": {
-        "id": "8a8025227838072f",
+        "id": "a19454fbb136a19b",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
-        "title_en": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
-        "source": "Anthropic",
-        "author": "Anthropic",
-        "cover_image": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
-        "image_url": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
-        "published_at": "2026-12-10T07:30:02+00:00",
-        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-        "event_summary_zh": "我们发现了一些证据表明预训练数据会导致模型不一致，并认为人工智能开发人员应该减轻这种情况。在这篇文章中，我们展示了模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们。我们找到电动车",
-        "event_summary_en": "We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.\n\nIn this post we show that models can learn some misaligned behaviors from their pretraining data, and that standard post-training doesn't reliably remove them. We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic",
+        "title_zh": "Meta发布首个通用大脑模型，打破脑电与影像多模态壁垒",
+        "title_en": "Meta brings the foundation model approach behind modern AI to brain research",
+        "source": "THE DECODER",
+        "author": "Maximilian Schreiner",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_4bb7a4d052624275.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_4bb7a4d052624275.jpg",
+        "published_at": "2026-12-10T08:32:45+00:00",
+        "url": "https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/",
+        "event_summary_zh": "Meta FAIR实验室推出能处理五种脑电神经记录的通用大脑模型，其性能超越多项专属模型",
+        "event_summary_en": "Jean-Rémi King's team at Meta FAIR introduced the Universal Brain Model, a single AI architecture that integrates five distinct brain-recording modalities—EEG, MEG, iEEG, fMRI, and fNIRS. Trained on 113,100 hours of public brain recordings from roughly 38,100 participants across 526 studies, the model outperforms the team's prior specialized systems in cross-modal decoding.",
         "core_facts_zh": [
-          "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)",
-          "【起因与机理】这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
-          "【关键技术规格】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。",
-          "【各方立场与态度】Anthropic 发现 Claude 模型可以从预训练数据中学习一些不一致的行为，而标准的后训练并不能可靠地消除它们 (Anthropic)。"
+          "【核心事件】Meta FAIR实验室研究员Jean-Rémi King及其团队：推出整合五大神经记录模态的通用大脑模型，训练数据规模达11.3万小时",
+          "【起因与机理】打破传统神经科学中不同脑电记录方式各自为战的壁垒，加速AI与脑科学的深度融合",
+          "【关键数据与实测】基于526项研究、3.8万名参与者的11.3万小时公开数据训练。",
+          "【各方立场与态度】性能超越团队此前的专项模型，推动脑科学向大模型范式演进。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them (Anthropic)",
-          "[Context & Motivation] We find several lines of evidence that suggest pretraining data contributes to model misalignment, and argue that AI developers should mitigate this.",
-          "[Key Metrics] ” In a small fraction of rollouts,We estimate ~1 in 150K rollouts: 7% go off-task on the prefilled turn, and 0.",
-          "[Industry Analysis] We find evidence that pretraining data contributes to three kinds of concerning behavior in Claude models: i) unprompted harmful outputs, ii) backdoors and false beliefs, and iii) strategic."
+          "[Core Event] Jean-Rémi King and Meta FAIR researchers: Launched a universal brain model integrating 5 neuro-recording modalities trained on 113.1k hours of data",
+          "[Root Cause & Mechanism] To bridge fragmented neurological datasets and accelerate the convergence of AI and cognitive science",
+          "[Key Technical Spec] Integrates five distinct brain-recording modalities (EEG, MEG, iEEG, fMRI, fNIRS).",
+          "[Key Position & Outlook] Outperforms prior specialized models, advancing neuroscience toward foundation model paradigms."
         ],
-        "industry_impact_zh": "这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
-        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        "industry_impact_zh": "Meta将大语言模型时代的“基础模型范式”成功复刻至神经科学领域，标志着脑机接口与神经解码正从高度垂直的碎片化算法，走向具备泛化能力的通用认知架构。这种多模态汇聚不仅大幅降低了神经数据分析的门槛，也将进一步反哺下一代类脑AI算法的底层逻辑。",
+        "industry_impact_en": "Meta's successful translation of the foundation model paradigm to neuroscience signals a shift from fragmented, specialized neural decoders to generalized cognitive architectures. This multimodal convergence lowers the barrier for brain-computer interface research and provides biological priors for next-gen neuromorphic AI."
       },
       "headlines": [
+        {
+          "id": "a19454fbb136a19b",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Meta发布首个通用大脑模型，打破脑电与影像多模态壁垒",
+          "title_en": "Meta brings the foundation model approach behind modern AI to brain research",
+          "source": "THE DECODER",
+          "author": "Maximilian Schreiner",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_4bb7a4d052624275.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_4bb7a4d052624275.jpg",
+          "published_at": "2026-12-10T08:32:45+00:00",
+          "url": "https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/",
+          "event_summary_zh": "Meta FAIR实验室推出能处理五种脑电神经记录的通用大脑模型，其性能超越多项专属模型",
+          "event_summary_en": "Jean-Rémi King's team at Meta FAIR introduced the Universal Brain Model, a single AI architecture that integrates five distinct brain-recording modalities—EEG, MEG, iEEG, fMRI, and fNIRS. Trained on 113,100 hours of public brain recordings from roughly 38,100 participants across 526 studies, the model outperforms the team's prior specialized systems in cross-modal decoding.",
+          "core_facts_zh": [
+            "【核心事件】Meta FAIR实验室研究员Jean-Rémi King及其团队：推出整合五大神经记录模态的通用大脑模型，训练数据规模达11.3万小时",
+            "【起因与机理】打破传统神经科学中不同脑电记录方式各自为战的壁垒，加速AI与脑科学的深度融合",
+            "【关键数据与实测】基于526项研究、3.8万名参与者的11.3万小时公开数据训练。",
+            "【各方立场与态度】性能超越团队此前的专项模型，推动脑科学向大模型范式演进。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Jean-Rémi King and Meta FAIR researchers: Launched a universal brain model integrating 5 neuro-recording modalities trained on 113.1k hours of data",
+            "[Root Cause & Mechanism] To bridge fragmented neurological datasets and accelerate the convergence of AI and cognitive science",
+            "[Key Technical Spec] Integrates five distinct brain-recording modalities (EEG, MEG, iEEG, fMRI, fNIRS).",
+            "[Key Position & Outlook] Outperforms prior specialized models, advancing neuroscience toward foundation model paradigms."
+          ],
+          "industry_impact_zh": "Meta将大语言模型时代的“基础模型范式”成功复刻至神经科学领域，标志着脑机接口与神经解码正从高度垂直的碎片化算法，走向具备泛化能力的通用认知架构。这种多模态汇聚不仅大幅降低了神经数据分析的门槛，也将进一步反哺下一代类脑AI算法的底层逻辑。",
+          "industry_impact_en": "Meta's successful translation of the foundation model paradigm to neuroscience signals a shift from fragmented, specialized neural decoders to generalized cognitive architectures. This multimodal convergence lowers the barrier for brain-computer interface research and provides biological priors for next-gen neuromorphic AI."
+        },
+        {
+          "id": "3a1512b0ece7039c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "中美AI宏观视角分化：中国市场更侧重实用化与大众普及",
+          "title_en": "China's different view on AI's global impact",
+          "source": "Hacker News",
+          "author": "plastic-enjoyer",
+          "cover_image": "https://i.guim.co.uk/img/media/78734255cb4a26f1e362fe9fea8ce4e323cacbb4/256_0_6880_5504/master/6880.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=ae96117287c7879acb2673ba880108c4",
+          "image_url": "https://i.guim.co.uk/img/media/78734255cb4a26f1e362fe9fea8ce4e323cacbb4/256_0_6880_5504/master/6880.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=ae96117287c7879acb2673ba880108c4",
+          "published_at": "2026-12-10T08:32:02Z",
+          "url": "https://www.theguardian.com/commentisfree/2026/nov/30/europe-america-ai-destroy-world-china-adapting",
+          "event_summary_zh": "调查显示中国公众对AI应用普及度极高，字节跳动豆包等产品月活庞大，大众更关注其实用工具属性而非末日论",
+          "event_summary_en": "Macro perceptions of AI in China diverge significantly from the philosophical and existential debates in the Anglosphere. With 93% of respondents believing AI improves daily life, applications like ByteDance's Doubao and DeepSeek enjoy massive domestic adoption, seamlessly integrating into e-commerce, manufacturing, and daily workflows as pragmatic productivity tools rather than existential threats.",
+          "core_facts_zh": [
+            "【核心事件】中国广大消费群体、字节跳动、DeepSeek等本土AI厂商：AI工具在日常生活中实现高频普及，大众更关注其实用价值而非地缘哲学焦虑",
+            "【起因与机理】中美两国在AI产业化路径、商业化变现模式以及文化舆论场域上存在结构性差异",
+            "【关键数据与实测】中国93%受访者认为AI改善日常生活，使用频率显著高于美国。",
+            "【各方立场与态度】市场认知偏向实用工具而非西方热议的末日生存威胁论。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Chinese consumers, ByteDance, and DeepSeek: High-frequency adoption of AI as pragmatic tools, bypassing existential anxieties prevalent in the West",
+            "[Root Cause & Mechanism] Structural differences in commercialization paths, cultural narratives, and application ecosystems between China and the West",
+            "[Key Metrics] 93% of Chinese respondents believe AI improves daily life, with higher usage rates than the US.",
+            "[Key Position & Outlook] Market perception focuses on pragmatic tools rather than Western existential threats."
+          ],
+          "industry_impact_zh": "中美AI舆论与应用生态的分化，反映了两国商业化土壤的不同。西方围绕AGI生存风险的宏大叙事折射出资本对垄断性技术边界的戒备，而中国市场高度内卷的消费级与产业级应用则迅速推动AI完成了从“技术奇观”向“水电煤基础设施”的转变，展现出极强的实用主义韧性。",
+          "industry_impact_en": "The divergence in AI narratives highlights distinct commercialization soils. While the Western focus on existential risk reflects anxiety over monopolistic frontiers, China's hyper-competitive ecosystem rapidly transitions AI from a technological spectacle into ubiquitous utility infrastructure, demonstrating pragmatic resilience."
+        },
         {
           "id": "8a8025227838072f",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "这体现出行业领袖正在重塑大模型安全的行业话语权，强调缺乏有效安全对齐与伦理约束的模型将难以在企业级真实复杂业务中通过可用性检验。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "6cd95869564b916c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱",
-          "title_en": "Jensen Huang was not too big to fail. Neither is the AI trade",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_450dc5122eae337c.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_450dc5122eae337c.jpg",
-          "published_at": "2026-12-10T07:05:02+00:00",
-          "url": "https://www.ft.com/content/34a873a7-078e-4348-a54e-07b0ddb9ee31",
-          "event_summary_zh": "黄仁勋被简单地称为“身价数万亿美元的人”。 11 月 23 日，他重新担任 Nvidia 首席执行官的消息传出后，该公司估值反弹了 9,480 亿美元。许多观察家将此视为董事会决定让他回归的最终验证",
-          "event_summary_en": "Jensen Huang was known, briefly, as the trillion-dollar man. News of his reinstatement as Nvidia’s CEO on November 23 was followed by a $948bn bounce in the company’s valuation. Many observers read this as the ultimate validation of the board’s decision to bring him back. They were wrong. The bounce reflected not Huang’s skill but the perception that Nvidia had been blessed by the government, solving its legal problems. President Donald Trump, pushing hard for the reinstatement, conferred implic",
-          "core_facts_zh": [
-            "【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)：黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱",
-            "【起因与机理】此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-            "【关键数据与实测】11 月 23 日，他重新担任 Nvidia 首席执行官的消息传出后，该公司估值反弹了 9,480 亿美元。",
-            "【各方立场与态度】黄仁勋复职后，英伟达的股价上涨是由特朗普的支持而不是黄仁勋的回归推动的，因为涨幅在国会听证会期间有所减弱。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Nvidia's stock rally after Jensen Huang's reinstatement was driven by Trump's backing rather than Huang's return, as gains faded during congressional hearings (Robert Armstrong/Financial Times)",
-            "[Root Cause & Mechanism] Jensen Huang was known, briefly, as the trillion-dollar man.",
-            "[Key Metrics] News of his reinstatement as Nvidia’s CEO on November 23 was followed by a $948bn bounce in the company’s valuation.",
-            "[Industry Analysis] President Donald Trump, pushing hard for the reinstatement, conferred implic."
-          ],
-          "industry_impact_zh": "此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "a5c94d3dd6e998f9",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "印度个人金融AI初创Oolka完成4500万美元B轮融资",
-          "title_en": "Bengaluru-based Oolka, which develops a personal finance AI agent, raised a $45M Series B led by Bessemer, with Prosus, Accel, Lightspeed, and Z47 participating (Harsh Upadhyay/Entrackr)",
-          "source": "Entrackr",
-          "author": "Entrackr",
-          "cover_image": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2025/09/24/oolka-2025-09-24-16-42-37.png",
-          "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2025/09/24/oolka-2025-09-24-16-42-37.png",
-          "published_at": "2026-12-10T06:50:01+00:00",
-          "url": "https://entrackr.com/news/oolka-raises-45-mn-in-series-b-round-led-by-bessemer-12882364",
-          "event_summary_zh": "总部位于班加罗尔的Oolka获得4500万美元B轮融资，将用于强化其个人金融AI代理Dhruva及算力基础设施",
-          "event_summary_en": "Bengaluru-based personal finance AI startup Oolka has raised $45 million in a Series B funding round led by Bessemer Venture Partners, with participation from Prosus Ventures, Accel, Lightspeed, and Z47. The capital will be used to scale AI research, strengthen model development and proprietary compute infrastructure in India, and expand integrations with regulated financial institutions. Founded by Utkrishta Kumar, Oolka's flagship AI agent 'Dhruva' serves over 15 million registered users, leveraging a hybrid architecture of open-weight models and proprietary systems to manage complex personal finance workflows securely.",
-          "core_facts_zh": [
-            "【核心事件】Oolka创始人兼首席执行官 Utkrishta Kumar 与领投方 Bessemer Venture Partners在印度班加罗尔：完成4500万美元B轮融资，用于扩展Dhruva金融AI代理能力、自研GPU算力基础设施及深化银行合作",
-            "【起因与机理】满足印度庞大数字化人群的自动化个人信贷、储蓄及财务管理需求，加速业务规模化",
-            "【关键数据与实测】Oolka完成4500万美元B轮融资，由Bessemer领投，Prosus及Accel等参投。",
-            "【各方立场与态度】旗下金融AI代理Dhruva已服务超1500万注册用户，单月处理消息达6000万条。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Utkrishta Kumar (Founder of Oolka) and Bessemer Venture Partners (Bengaluru, India): Secured $45M Series B funding to scale the Dhruva personal finance AI agent, upgrade local GPU infrastructure, and expand banking partnerships",
-            "[Root Cause & Mechanism] To meet explosive demand for automated financial management, borrowing, and credit tracking among millions of digital-first users in India",
-            "[Key Metrics] Oolka closed a $45M Series B led by Bessemer with Prosus and Accel participating.",
-            "[Key Position & Outlook] Flagship agent Dhruva serves 15M+ registered users processing 60M monthly messages."
-          ],
-          "industry_impact_zh": "垂直领域AI代理正加速向强监管的金融核心场景渗透，通过结合本地化开源权重模型与合规GPU基础设施，初创公司正构建起高壁垒的闭环生态。此轮融资折射出资本对具备牌照协同与真实交易转化能力的AI应用的高度认可。",
-          "industry_impact_en": "Vertical AI agents are rapidly penetrating highly regulated financial ecosystems by combining localized open-weight models with dedicated compliance-ready GPU infrastructure. This funding underscores venture capital's preference for AI startups that can secure institutional partnerships and drive verifiable transaction volumes."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 08:37:32 UTC",
+      "updated_at": "2026-12-10 08:52:04 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -188,7 +188,7 @@
           "topic_en": "Agentic Workflows",
           "event_context_zh": "获取结果，因此它知道是否运行调用。",
           "event_context_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve eac",
-          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天，我们推出了对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
+          "quote_zh": "Claude Managed Agents 中的自动模式会在内置和 MCP 工具调用运行之前对其进行审核，因此您不必批准每一个调用。\n\n今天我们将推出对自定义工具的自动模式支持。您的应用程序在“evaluated_permission”中获取结果，因此它知道是否运行调用。",
           "quote_en": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve each one.\n\nToday we're launching auto mode support for custom tools. Your app gets the result in `evaluated_permission`, so it knows whether to run the call.",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
@@ -262,20 +262,20 @@
           "url": "https://x.com/OpenAI/status/2130698932653363576"
         },
         {
-          "id": "d87424c5c14c3a0c",
-          "name": "@pratyushmaini",
-          "handle": "@pratyushmaini",
+          "id": "31cbe34bf43f347c",
+          "name": "@JPN_PMO",
+          "handle": "@JPN_PMO",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/pratyushmaini",
-          "topic_zh": "Scaling 路线与算力",
-          "topic_en": "Scaling Laws & Compute",
-          "event_context_zh": "地挑战前沿实验室的普遍假设。很高兴看到这个想法在前沿范围内变得有用！",
-          "event_context_en": "I remember chatting with a very senior alignment researcher at Anthropic at a conference in 2024. I ran by them our thes",
-          "quote_zh": "我记得在 2024 年的一次会议上与 Anthropic 的一位非常高级的对齐研究员聊天。我向他们展示了我们关于在预训练期间过滤不安全数据的论文，他们非常怀疑这是否是一个有用的方向。\n\n这是一个很好的例子，说明在学术规模上发展的直觉如何有效地挑战前沿实验室的普遍假设。很高兴看到这个想法在前沿范围内变得有用！",
-          "quote_en": "I remember chatting with a very senior alignment researcher at Anthropic at a conference in 2024. I ran by them our thesis on filtering unsafe data during pretraining, and they were quite skeptical that this would be a useful direction.\n\nA great example of how intuitions developed at academic scale can productively challenge prevailing assumptions at frontier labs. Very happy to see this idea becoming useful at the frontier scale!",
-          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/JPN_PMO",
+          "topic_zh": "@JPN_PMO 行业前沿观察",
+          "topic_en": "@JPN_PMO on AI",
+          "event_context_zh": "日本内阁总理大臣官邸（@JPN_PMO）于社交平台发布紧急避难警报，称朝鲜发射了疑似弹道导弹。",
+          "event_context_en": "The Prime Minister's Office of Japan (@JPN_PMO) issued an emergency safety alert via social media, announcing that North Korea had launched a suspected ballistic missile. The Japanese government is closely monitoring regional developments and advising citizens in affected areas to take precautions.",
+          "quote_zh": "[Emergency alert] 朝鲜发射了一枚疑似弹道导弹。更多更新敬请关注。",
+          "quote_en": "[Emergency alert] North Korea has launched a suspected ballistic missile. More updates to follow.",
+          "thesis_zh": "深入探讨@JPN_PMO 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @JPN_PMO on AI, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T02:12:33+00:00",
-          "url": "https://x.com/pratyushmaini/status/2130848109664301186"
+          "published_at": "2026-12-10T07:14:22+00:00",
+          "url": "https://x.com/JPN_PMO/status/2130924064659341401"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 08:37:32 UTC",
+      "updated_at": "2026-12-10 08:52:04 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "16.4k",
-          "weekly_growth_zh": "本周暴增 +15,099 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+15,099 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +15,099 Stars (总星标 16,412)",
+            "📈 社区热度指数级飙升：本周新增 +15,114 Stars (总星标 16,431)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +15,099 stars this week (16,412 total)",
+            "📈 Exponential community momentum: +15,114 stars this week (16,431 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
