@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 17:52:20 UTC",
+  "generated_at": "2026-12-10 18:07:40 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 17:52:20 UTC",
+      "updated_at": "2026-12-10 18:07:40 UTC",
       "headline_item": {
         "id": "27a72e39a485c69c",
         "tag_zh": "📰 业界动态",
@@ -65,6 +65,35 @@
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         },
         {
+          "id": "c4c48456727bbdff",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "规范的密码学",
+          "title_en": "Cryptography for normies",
+          "source": "The Verge AI",
+          "author": "Yael Grauer",
+          "cover_image": "https://ainewsradar.xyz/images/verge_9bbc1ad5fe74014b.png",
+          "image_url": "https://ainewsradar.xyz/images/verge_9bbc1ad5fe74014b.png",
+          "published_at": "2026-12-10T17:37:01+00:00",
+          "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+          "event_summary_zh": "联邦政府警告AI发现互联网加密漏洞，本文梳理了对称与非对称密码学的基本原理及抗量子攻击能力",
+          "event_summary_en": "Following federal warnings that AI has uncovered weaknesses in internet cryptography, experts reviewed the fundamentals of symmetric and asymmetric cryptography. Analysis indicates that concerns primarily target asymmetric algorithms, while symmetric standards like AES remain relatively resilient against quantum threats, highlighting the urgency of post-quantum cryptographic migration.",
+          "core_facts_zh": [
+            "【核心事件】联邦政府与密码学界：梳理对称与非对称加密算法的技术边界及抗量子攻击能力",
+            "【起因与机理】应对AI技术发现互联网加密机制潜在漏洞所带来的地缘与安全焦虑",
+            "【核心事实细节】联邦政府警示AI发现互联网加密机制存在潜在漏洞。",
+            "【核心诉求与态度】强调底层密码基础设施向后量子标准过渡的紧迫性。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Federal government and cryptographers: Analyze technical boundaries of symmetric and asymmetric cryptography against quantum threats",
+            "[Root Cause & Mechanism] Address security anxieties triggered by AI-discovered vulnerabilities in internet encryption",
+            "[Key Fact Detail] Federal warning on AI discovering vulnerabilities in internet encryption.",
+            "[Official Stance & Demand] Emphasis on the urgency of transitioning to post-quantum cryptographic standards."
+          ],
+          "industry_impact_zh": "AI在密码分析领域的渗透正在从理论研究转向工程验证，这直接威胁到现行互联网信任根基。随着后量子密码学（PQC）标准落地，供应链企业必须提前重构底层加密协议，否则将在未来面临严重的数据安全敞口。",
+          "industry_impact_en": "AI's penetration into cryptanalysis is shifting from theoretical research to engineering validation, directly threatening current internet trust roots. As Post-Quantum Cryptography standards roll out, supply chain entities must proactively refactor foundational encryption protocols to avert severe future data security exposures."
+        },
+        {
           "id": "deb663ee12021f7b",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
@@ -76,7 +105,7 @@
           "image_url": "",
           "published_at": "2026-12-10T17:20:03+00:00",
           "url": "https://appleinsider.com/articles/26/12/07/new-managed-financing-can-shut-down-your-iphone-if-you-dont-pay",
-          "event_summary_zh": "苹果在 iOS 27 Beta 版中神秘的限制模式终于有了解释，它涉及到在南非为 iPhone 提供融资。",
+          "event_summary_zh": "苹果在 iOS 27 Beta 版中神秘的限制模式终于有了解释，它涉及到在南非为 iPhone 提供融资",
           "event_summary_en": "Apple's mysterious Restricted Mode from the iOS 27 beta finally has an explanation, and it involves financing iPhones in South Africa.",
           "core_facts_zh": [
             "【核心事件】苹果公司 (Apple Inc.)：Apple 从南非开始通过管理融资推出 iPhone 购买服务，其中包括一种限制模式，如果用户错过付款，该模式会阻止大多数应用程序",
@@ -90,40 +119,12 @@
           ],
           "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "3d6ccca98a8ef89a",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "双子座转录1",
-          "title_en": "Gemini Transcribe 1",
-          "source": "Hacker News",
-          "author": "acossta",
-          "cover_image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
-          "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
-          "published_at": "2026-12-10T17:17:34Z",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-          "event_summary_zh": "Gemini Transcribe Live 1 和 Gemini Transcribe 1 为实时语音代理、长格式音频和日常 Google 产品带来了更高精度的语音转文本功能。我们即将推出 Gemini Transcribe Live 1 和 Gemini Transcribe 1，这是我们最新的语音转文本模型，专为实时流媒体和长格式批量音频而构建。两个都",
-          "event_summary_en": "Hacker News discussion: 18 points, 2 comments.",
-          "core_facts_zh": [
-            "【核心事件】acossta：双子座转录1",
-            "【核心事实细节】Gemini Transcribe Live 1 和 Gemini Transcribe 1 为实时语音代理、长格式音频和日常 Google 产品带来了更高精度的语音转文本功能。",
-            "【行业研判】我们即将推出 Gemini Transcribe Live 1 和 Gemini Transcribe 1，这是我们最新的语音转文本模型，专为实时流媒体和长格式批量音频而构建。"
-          ],
-          "core_facts_en": [
-            "[Core Event] acossta: Gemini Transcribe 1",
-            "[Context & Motivation] Hacker News discussion: 18 points, 2 comments..",
-            "[Key Metrics] 6% streaming WER (#3 overall) and Gemini Transcribe 1 achieves 2.",
-            "[Key Position & Outlook] Gemini Transcribe 1."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 17:52:20 UTC",
+      "updated_at": "2026-12-10 18:07:40 UTC",
       "author": "ClaudeDevs",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -231,18 +232,18 @@
           "url": "https://x.com/levelsio/status/2131046128653390260"
         },
         {
-          "id": "3f261dfa670cd69b",
-          "name": "Google DeepMind",
-          "handle": "@GoogleDeepMind",
-          "role_zh": "Google DeepMind 官方团队",
+          "id": "1a73276295fd6cbb",
+          "name": "@aakashgupta",
+          "handle": "@aakashgupta",
+          "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/GoogleDeepMind",
+          "avatar": "https://unavatar.io/x/aakashgupta",
           "topic_zh": "智能体架构与协同",
           "topic_en": "Agentic Workflows",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：官方发布）：我们发布了两种新的语音转文本模型：Gemini Transcribe 1 和 Transcribe Live 1。它们专为语音代理和长格式录音而构建，可帮助开发人员和企业更准确地捕获通话和会议。，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "We’re releasing two new speech-to-text models, Gemini Transcribe 1 and Transcribe Live 1. Built for voice agents and lon",
-          "quote_zh": "我们发布了两种新的语音转文本模型：Gemini Transcribe 1 和 Transcribe Live 1。它们专为语音代理和长格式录音而构建，可帮助开发人员和企业更准确地捕获通话和会议。",
-          "quote_en": "We’re releasing two new speech-to-text models, Gemini Transcribe 1 and Transcribe Live 1. Built for voice agents and long-form recordings, they help developers and enterprises capture calls and meetings with higher accuracy.",
+          "event_context_zh": "人。特工没有这种本能。它读取旧页面，准确构建其内容，然后将工作移交，就像没有任何问题一样。\n\n在我工作过的每个产品团队中，文档都是最后一张关闭的票。该功能于周二发布，如果有人记得的话，该页面会在三周后更新。我们侥幸逃脱了惩罚，因为人们可以闻到旧页面的味道。\n\n当 20,000 多家公司文档的主要读者是软件时，这种习惯就会变得昂贵。所以我最喜欢@mintlify V2 的一点是时机。 Autopilot 在代码发布时起草文档 PR，保留它直到功能上线，然后将其交给 Slack 中的正确审阅者。仍然会有人审查和合并每个更改，顶级用户会合并 90% 以上的草稿内容。\n\n弃用是一种偷偷摸摸的做法。您的代码永远不会说明旧端点何时消失，因为该日期位于线性票证中。 Autopilot 会读取两者，起草通知和迁移指南，并保留 PR 直到新端点上线。\n\n代理现在整天阅读您的文档，这使得该页面成为您产品的前门。",
+          "event_context_en": "Somewhere right now an AI agent is reading an instruction page that's three weeks out of date, and it believes every wor",
+          "quote_zh": "现在某个地方，人工智能代理正在阅读已经过时三周的说明页面，并且它相信每一个字。一年前，代理占 Mintlify 上托管文档流量的 12%。如今，这一比例已超过 80%。\n\n想想你用一套糟糕的指令做了什么。图片不符，一步失败，你开始怀疑，去问人。特工没有这种本能。它读取旧页面，准确构建其内容，然后将工作移交，就像没有任何问题一样。\n\n在我工作过的每个产品团队中，文档都是最后一张关闭的票。该功能于周二发布，如果有人记得的话，该页面会在三周后更新。我们侥幸逃脱了惩罚，因为人们可以闻到旧页面的味道。\n\n当 20,000 多家公司文档的主要读者是软件时，这种习惯就会变得昂贵。所以我最喜欢@mintlify V2 的一点是时机。 Autopilot 在代码发布时起草文档 PR，保留它直到功能上线，然后将其交给 Slack 中的正确审阅者。仍然会有人审查和合并每个更改，顶级用户会合并 90% 以上的草稿内容。\n\n弃用是一种偷偷摸摸的做法。您的代码永远不会说明旧端点何时消失，因为该日期位于线性票证中。 Autopilot 会读取两者，起草通知和迁移指南，并保留 PR 直到新端点上线。\n\n代理现在整天阅读您的文档，这使得该页面成为您产品的前门。",
+          "quote_en": "Somewhere right now an AI agent is reading an instruction page that's three weeks out of date, and it believes every word. A year ago agents were 12% of the traffic to docs hosted on Mintlify. Today they're more than 80%.\n\nThink about what you do with a bad set of instructions. The picture doesn't match, a step fails, you get suspicious and go ask somebody. An agent has none of that instinct. It reads the old page, builds exactly what it says, and hands the work over like nothing's wrong.\n\nOn every product team I worked on, docs were the last ticket to close. The feature shipped Tuesday and the page caught up three weeks later, if somebody remembered. We got away with it because people can smell an old page.\n\nThat habit gets expensive when the main reader across 20,000+ companies' docs is software. So what I like most in @mintlify's V2 is the timing. Autopilot drafts the docs PR when the code ships, holds it until the feature is live, then takes it to the right reviewer in Slack. A person still reviews and merges every change, and the top users are merging more than 90% of what it drafts.\n\nDeprecations are the sneaky one. Your code never says when the old endpoint goes away, because that date is sitting in a Linear ticket. Autopilot reads both, drafts the notice and the migration guide, and holds the PR until the new endpoint is live.\n\nAgents read your docs all day now, which makes that page the front door to your product.",
           "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
@@ -255,24 +256,24 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T17:10:56+00:00",
-          "url": "https://x.com/GoogleDeepMind/status/2131074195765227562"
+          "published_at": "2026-12-10T17:47:00+00:00",
+          "url": "https://x.com/aakashgupta/status/2131083273476649250"
         },
         {
-          "id": "f3c920905519d2e0",
-          "name": "@ZyphraAI",
-          "handle": "@ZyphraAI",
-          "role_zh": "AI 先锋观察者",
+          "id": "a8a069ea6bd37b5c",
+          "name": "vLLM Project",
+          "handle": "@vllm_project",
+          "role_zh": "高通量、低内存显存极速推理架构",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/ZyphraAI",
-          "topic_zh": "AI 编程范式变革",
-          "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "在一台 B200 上，它对每个请求每秒解码约 1,200 个令牌，最高可达自回归模式的 2.1 倍，且没有质量损失",
-          "event_context_en": "Introducing ZAYA1.5-8B-Diffusion, an 8.8B self-speculative diffusion LLM. It scores 61.1% on SWE-bench Verified, ahead o",
-          "quote_zh": "介绍 ZAYA1.5-8B-Diffusion，一个 8.8B 自推测扩散法学硕士。它在 SWE-bench Verified 上得分为 61.1%，领先于 Nemotron 3.5 Lightning (30B) 和 Qwen3.5-4B。\n\n在一台 B200 上，它对每个请求每秒解码约 1,200 个令牌，最高可达自回归模式的 2.1 倍，且没有质量损失",
-          "quote_en": "Introducing ZAYA1.5-8B-Diffusion, an 8.8B self-speculative diffusion LLM. It scores 61.1% on SWE-bench Verified, ahead of Nemotron 3.5 Lightning (30B) and Qwen3.5-4B.\n\nOn one B200 it decodes ~1,200 tokens/s per request, up to 2.1x its autoregressive mode, with no quality loss 🧵",
-          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/vllm_project",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "由马尔可夫起草头链接。没有通过只有草稿。\n\n在 Zyphra 的代理和推理提示下，单前向解码平均每次前向传递提交 3.2 个令牌，在任何温度下无损。吞吐量与自回归：GB300 上为 2.2x / 1.7x（1 / 128 个请求），GB200 上为 2.1x / 1.6x，MI355X 上高达 1.8x。\n\n一个标志将其打开： --speculative-config '{\"method\": \"single_forward\"}'\n\n感谢 Zyphra 开源该模型并通过 Inferact 构建其 vLLM 支持，并感谢 NVIDIA 提供的 Blackwell 解码路径。\n\n博客：https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\n食谱：https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
+          "event_context_en": "2/2 How single-forward decoding works: every decode step brings 8 causal verify rows and 16 bidirectional mask rows per ",
+          "quote_zh": "2/2 单前向解码的工作原理：每个解码步骤为每个请求带来 8 个因果验证行和 16 个双向掩码行。验证行根据模型自己的 LM 头检查当前 7 个草稿。掩码行跳过这些草稿，因此它们的预测保留任何验证决定：新提交的令牌之后的 7 成为下一个草稿，由马尔可夫起草头链接。没有通过只有草稿。\n\n在 Zyphra 的代理和推理提示下，单前向解码平均每次前向传递提交 3.2 个令牌，在任何温度下无损。吞吐量与自回归：GB300 上为 2.2x / 1.7x（1 / 128 个请求），GB200 上为 2.1x / 1.6x，MI355X 上高达 1.8x。\n\n一个标志将其打开： --speculative-config '{\"method\": \"single_forward\"}'\n\n感谢 Zyphra 开源该模型并通过 Inferact 构建其 vLLM 支持，并感谢 NVIDIA 提供的 Blackwell 解码路径。\n\n博客：https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\n食谱：https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
+          "quote_en": "2/2 How single-forward decoding works: every decode step brings 8 causal verify rows and 16 bidirectional mask rows per request. The verify rows check the current 7 drafts against the model's own LM head. The mask rows skip those drafts, so their predictions hold whatever verification decides: the 7 right after the newly committed token become the next drafts, chained by a Markov drafting head. No pass only drafts.\n\nOn Zyphra's agentic and reasoning prompts, single-forward decoding commits 3.2 tokens per forward pass on average, lossless at any temperature. Throughput vs. autoregressive: 2.2x / 1.7x on GB300 (1 / 128 requests), 2.1x / 1.6x on GB200, up to 1.8x on MI355X.\n\nOne flag turns it on: --speculative-config '{\"method\": \"single_forward\"}'\n\nThanks to Zyphra for open-sourcing the model and building its vLLM support with Inferact, and to NVIDIA for the Blackwell decode path.\n\nBlog: https://vllm.ai/blog/2026-12-09-zaya1.5-8b-diffusion\nRecipe: https://recipes.vllm.ai/Zyphra/ZAYA1.5-8B-Diffusion",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -283,14 +284,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T17:00:04+00:00",
-          "url": "https://x.com/ZyphraAI/status/2131071461012234471"
+          "published_at": "2026-12-10T17:34:00+00:00",
+          "url": "https://x.com/vllm_project/status/2131080003244945626"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 17:52:20 UTC",
+      "updated_at": "2026-12-10 18:07:40 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
