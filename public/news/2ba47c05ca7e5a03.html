@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI attacks: When can CISOs delay a patch? | AI News Radar</title>
-  <meta name="description" content="Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval">
+  <meta name="description" content="As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, AI attacks: When can CISOs delay a patch?,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="AI attacks: When can CISOs delay a patch? | AI News Radar">
-  <meta property="og:description" content="Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval">
+  <meta property="og:description" content="As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/2ba47c05ca7e5a03">
   <meta name="twitter:title" content="AI attacks: When can CISOs delay a patch? | AI News Radar">
-  <meta name="twitter:description" content="Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval">
+  <meta name="twitter:description" content="As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="AI attacks: When can CISOs delay a patch?">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/2ba47c05ca7e5a03">
-  <meta name="citation_abstract" content="Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval">
+  <meta name="citation_abstract" content="As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "AI attacks: When can CISOs delay a patch?",
-"description": "Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval",
+"description": "As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -121,15 +121,15 @@
 "inLanguage": "en",
 "mainEntityOfPage": "https://ainewsradar.xyz/news/2ba47c05ca7e5a03",
 "articleSection": "Artificial Intelligence",
-"articleBody": "As Microsoft’s December Patch Tuesday updates land, Cobalt CISO Andrew Obadiaru is reassessing how long his team can afford to wait before deploying security patches in response to AI-assisted attacks. His team already automates patching wherever it is safe to do so.\n\nGoogle reported Nov. 16 that attackers had built an AI framework designed to turn newly released patches for web applications into exploits without human intervention. Google did not report how long that process took.\n\nCrowdStrike reported Monday that it had observed AI-assisted intrusions at three companies that use Apereo CAS for single sign-on. The likely entry point was a flaw Apereo fixed Sept. 8, 26 days before the first intrusion CrowdStrike observed. Without a CVE identifier, CrowdStrike said, the flaw was harder for patch management tools to prioritize.\n\nCobalt still ranks vulnerabilities by severity. Obadiaru has not yet shortened his patching deadlines.\n\n“Our default position is to accelerate patch deployment and automate wherever it is safe to do so, rather than allow manual approval processes to create unnecessary windows of exposure,” Obadiaru said in an email to VentureBeat.\n\nHe also outlined the circumstances under which Cobalt will defer a patch. “We generally do not defer patching unless the affected component is demonstrably unused or sufficiently isolated from our environment, or there is evidence that the patch itself introduces new vulnerabilities,” he said.\n\nGeorge Gerchow, Bedrock Data’s chief security officer, told VentureBeat in an interview last month: “But now with critical vulnerabilities, we’ve got to make the fix as fast as the find. It can’t sit around in a Jira ticket for 30 days anymore.”\n\nIn written answers to VentureBeat in September, Gerchow described how his security agent pulls together the finding and the identity data that show who can reach the exposed resource. His human approval requirement applies to all remediation, not just patching. “The checkpoint sits directly in front of the fix. Every remediation is a button a human presses,” he told VentureBeat.\n\nGerchow won’t give the agent authority to revoke access. “An agent that is wrong about a finding costs me an hour. An agent that is wrong while revoking access costs an engineer their day and their team’s with it,” he said.\n\nThese checks draw on Microsoft’s, CISA’s and CrowdStrike’s guidance and on the practices above.\n\nMove exploited flaws to the front of the queue. Check Microsoft’s Security Update Guide for evidence of active exploitation. In November, Microsoft marked an Outlook spoofing flaw as exploited even though its CVSS base score was 6.5 out of 10. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Nov. 10. This month, Microsoft confirmed attacks on Exchange Server SE flaw CVE-2026-145693, and CISA added it to the catalog on Monday with a Thursday deadline for federal civilian agencies. Microsoft has shipped a mitigation, but its December security updates do not include a permanent fix for the flaw. Apply and verify the mitigation while the fix is pending.\n\nWrite down when a patch is allowed to wait and what evidence counts. Document which systems are unused or isolated, what evidence would justify delaying a patch and who can approve an exception. Microsoft posts known issues with its updates on its Windows release health page.\n\nMonitor vulnerability disclosures even when they lack a CVE. For Apereo CAS, CrowdStrike recommends upgrading to 7.3.8.3 or later and watching for unexpected processes launched by the CAS Java process. Monitor the project’s own advisories so a missing CVE number does not keep a fix off the list.",
-"wordCount": 585,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Google, Microsoft, Amazon",
+"articleBody": "As Microsoft’s December Patch Tuesday updates land, Cobalt CISO Andrew Obadiaru is reassessing how long his team can afford to wait before deploying security patches in response to AI-assisted attacks. His team already automates patching wherever it is safe to do so.\n\nGoogle reported Nov. 16 that attackers had built an AI framework designed to turn newly released patches for web applications into exploits without human intervention. Google did not report how long that process took.\n\nCrowdStrike reported Monday that it had observed AI-assisted intrusions at three companies that use Apereo CAS for single sign-on. The likely entry point was a flaw Apereo fixed Sept. 8, 26 days before the first intrusion CrowdStrike observed. Without a CVE identifier, CrowdStrike said, the flaw was harder for patch management tools to prioritize.\n\nCobalt still ranks vulnerabilities by severity. Obadiaru has not yet shortened his patching deadlines.\n\n“Our default position is to accelerate patch deployment and automate wherever it is safe to do so, rather than allow manual approval processes to create unnecessary windows of exposure,” Obadiaru said in an email to VentureBeat.\n\nHe also outlined the circumstances under which Cobalt will defer a patch. “We generally do not defer patching unless the affected component is demonstrably unused or sufficiently isolated from our environment, or there is evidence that the patch itself introduces new vulnerabilities,” he said.\n\nGeorge Gerchow, Bedrock Data’s chief security officer, told VentureBeat in an interview last month: “But now with critical vulnerabilities, we’ve got to make the fix as fast as the find. It can’t sit around in a Jira ticket for 30 days anymore.”\n\nIn written answers to VentureBeat in September, Gerchow described how his security agent pulls together the finding and the identity data that show who can reach the exposed resource. His human approval requirement applies to all remediation, not just patching. “The checkpoint sits directly in front of the fix. Every remediation is a button a human presses,” he told VentureBeat.\n\nGerchow won’t give the agent authority to revoke access. “An agent that is wrong about a finding costs me an hour. An agent that is wrong while revoking access costs an engineer their day and their team’s with it,” he said.\n\nThese checks draw on Microsoft’s, CISA’s and CrowdStrike’s guidance and on the practices above.\n\nMove exploited flaws to the front of the queue. Check Microsoft’s Security Update Guide for evidence of active exploitation. In November, Microsoft marked an Outlook spoofing flaw as exploited even though its CVSS base score was 6.5 out of 10. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Nov. 10. This month, Microsoft confirmed attacks on Exchange Server SE flaw CVE-2026-145693, and CISA added it to the catalog on Monday with a Thursday deadline for federal civilian agencies. Microsoft has shipped a mitigation, but its December security updates do not include a permanent fix for the flaw. Apply and verify the mitigation while the fix is pending.\n\nWrite down when a patch is allowed to wait and what evidence counts. Document which systems are unused or isolated, what evidence would justify delaying a patch and who can approve an exception. Microsoft posts known issues with its updates on its Windows release health page.\n\nMonitor vulnerability disclosures even when they lack a CVE. For Apereo CAS, CrowdStrike recommends upgrading to 7.3.8.3 or later and watching for unexpected processes launched by the CAS Java process. Monitor the project’s own advisories so a missing CVE number does not keep a fix off the list.\n\nPick one critical fix still awaiting approval. How long has it been waiting? Name the person who can release it and the person who can halt deployment if the patch breaks something.",
+"wordCount": 617,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Intel",
 "isBasedOn": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZlNNV0tFcmFhRmJBVTg2UnlqQ09faTlRcTk3bFE0b0VEZFE5NUY0M2RHZjdMRjV5bHFWU0VUcDVrR1RDckhTOGgtVDdmVFZYM1AwSXR5b1gyN2t6ZFFYeFltQzFTRXk1clBTLXEzNE5jZVNZa0lQOHNfcVdrbzRQNFhTSDdmMFU1OEJZRlA4dkFscXVBa0U0ajNnNTNBeTVKdkd5dld5cnZ1TmNxNDdYNDdZeGc3aWNFVUxlQmFMb1pQazhtZ2h5WXZUTjRUTFc4MHM0T3VMV2Z6MGNoVU9paVJKa0VqVDdWbUE?oc=5&ref=ainewsradar",
 "about": [
 {
 "@type": "Organization",
-"name": "Google",
-"sameAs": "https://en.wikipedia.org/wiki/Google"
+"name": "Intel",
+"sameAs": "https://en.wikipedia.org/wiki/Intel"
 }
 ],
 "copyrightHolder": {
@@ -163,16 +163,6 @@
 },
 "mentions": [
 {
-"@type": "Organization",
-"name": "Microsoft",
-"sameAs": "https://en.wikipedia.org/wiki/Microsoft"
-},
-{
-"@type": "Organization",
-"name": "Amazon",
-"sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
-},
-{
 "@type": "Thing",
 "name": "Artificial Intelligence",
 "sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
@@ -187,7 +177,7 @@
 "name": "What are the key facts regarding AI attacks: When can CISOs delay a patch??",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Cobalt CISO Andrew Obadiaru, Bedrock Data CISO George Gerchow, and security researchers at Google and CrowdStrike: Reassessing patch deployment timelines and balancing automated vulnerability patching with strict human checkpoints Attackers are weaponizing AI frameworks to automatically turn software patches into exploits without human intervention Google and CrowdStrike reported attackers utilizing AI frameworks to automatically weaponize web patches into exploits. Emerging industry consensus mandates instant patching while strictly retaining human approval checkpoints for high-risk access revocations."
+"text": "Chief Information Security Officers (CISOs) and security teams: Evaluate AI attack threats and establish risk frameworks for delaying patch deployment Legacy patch management struggles with operational disruption and lag against high-frequency AI attacks Frequent enterprise AI attacks expose limitations of legacy patch management. Shifts security governance from mechanical patching to risk-tolerance-based strategy."
 }
 },
 {
@@ -195,7 +185,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "The weaponization of AI by threat actors to automatically convert patches into active exploits has shattered traditional 30-day vulnerability remediation windows. In this high-stakes arms race, CISO strategies must carefully balance automated patch acceleration with mandatory human oversight on high-risk remediation actions to prevent automated AI misconfigurations from causing catastrophic operational downtime."
+"text": "Under the normalization of AI-driven automated attacks, blindly chasing patch schedules is unsustainable. The core of CISO decision-making is shifting toward dynamic risk-tolerance management based on asset observability and zero-trust architectures, rather than simple patch timelines."
 }
 }
 ]
@@ -261,7 +251,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reevaluating patch management timelines in response to AI-assisted cyberattacks. Following Google&#x27;s disclosure that attackers have deployed AI frameworks to automatically weaponize web application patches into exploits, and CrowdStrike&#x27;s observations of automated intrusions, CISOs are accelerating patch automation while maintaining strict human-in-the-loop oversight on high-risk remediation steps like access revocation.
+            As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business continuity. Industry discussions focus on the specific architectural and threat-intelligence criteria under which security teams can rationally delay patch deployment.
           </p>
         </div>
 
@@ -271,18 +261,18 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Cobalt CISO Andrew Obadiaru, Bedrock Data CISO George Gerchow, and security researchers at Google and CrowdStrike: Reassessing patch deployment timelines and balancing automated vulnerability patching with strict human checkpoints</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Attackers are weaponizing AI frameworks to automatically turn software patches into exploits without human intervention</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Google and CrowdStrike reported attackers utilizing AI frameworks to automatically weaponize web patches into exploits.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Emerging industry consensus mandates instant patching while strictly retaining human approval checkpoints for high-risk access revocations.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Chief Information Security Officers (CISOs) and security teams: Evaluate AI attack threats and establish risk frameworks for delaying patch deployment</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Legacy patch management struggles with operational disruption and lag against high-frequency AI attacks</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Frequent enterprise AI attacks expose limitations of legacy patch management.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Shifts security governance from mechanical patching to risk-tolerance-based strategy.</li>
           </ul>
         </section>
         
         
         
-        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 In-Depth Coverage (Excerpt)">
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
           <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
             <div class="flex items-center gap-2.5">
               <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
               <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-                📰 In-Depth Coverage (Excerpt)
+                📰 Full In-Depth Coverage
               </h2>
             </div>
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">VentureBeat AI Full Report</span>
@@ -300,9 +290,9 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">He also outlined the circumstances under which Cobalt will defer a patch. “We generally do not defer patching unless the affected component is demonstrably unused or sufficiently isolated from our environment, or there is evidence that the patch itself introduces new vulnerabilities,” he said.</p>
 
-<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
-
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">George Gerchow, Bedrock Data’s chief security officer, told VentureBeat in an interview last month: “But now with critical vulnerabilities, we’ve got to make the fix as fast as the find. It can’t sit around in a Jira ticket for 30 days anymore.”</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In written answers to VentureBeat in September, Gerchow described how his security agent pulls together the finding and the identity data that show who can reach the exposed resource. His human approval requirement applies to all remediation, not just patching. “The checkpoint sits directly in front of the fix. Every remediation is a button a human presses,” he told VentureBeat.</p>
 
@@ -315,13 +305,10 @@
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Write down when a patch is allowed to wait and what evidence counts. Document which systems are unused or isolated, what evidence would justify delaying a patch and who can approve an exception. Microsoft posts known issues with its updates on its Windows release health page.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Monitor vulnerability disclosures even when they lack a CVE. For Apereo CAS, CrowdStrike recommends upgrading to 7.3.8.3 or later and watching for unexpected processes launched by the CAS Java process. Monitor the project’s own advisories so a missing CVE number does not keep a fix off the list.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Pick one critical fix still awaiting approval. How long has it been waiting? Name the person who can release it and the person who can halt deployment if the patch breaks something.</p>
           </div>
           
-          <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
-            <span class="text-base shrink-0 leading-none">🔒</span>
-            <div class="leading-relaxed font-medium">Exclusive coverage from VentureBeat AI (paywall-protected; key intelligence record extracted above). Click 'Read Original Source Report' below for the full story on official site.</div>
-          </div>
-            
           <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
         </section>
         
@@ -330,7 +317,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The weaponization of AI by threat actors to automatically convert patches into active exploits has shattered traditional 30-day vulnerability remediation windows. In this high-stakes arms race, CISO strategies must carefully balance automated patch acceleration with mandatory human oversight on high-risk remediation actions to prevent automated AI misconfigurations from causing catastrophic operational downtime.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Under the normalization of AI-driven automated attacks, blindly chasing patch schedules is unsustainable. The core of CISO decision-making is shifting toward dynamic risk-tolerance management based on asset observability and zero-trust architectures, rather than simple patch timelines.</p>
         </div>
         
 
@@ -376,6 +363,22 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/47cc51c31d5d107a" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://static.time.com/v3/assets/bltea6093859af6183b/blt81d7d37670e2a07c/6b1a9b97d0ef4363fe4ed7eb/social-main.jpg?branch=production&amp;width=2133&amp;quality=75&amp;auto=webp&amp;crop=16:9" alt="Time names Dario Amodei as its Person of the Year, citing Anthropic&#x27;s role in AI and $1.5T IPO, and calls him a &quot;perplexing paradox&quot; and &quot;reluctant businessman&quot; (Billy Perrigo/Time)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Time</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Time names Dario Amodei as its Person of the Year, citing Anthropic&#x27;s role in AI and $1.5T IPO, and calls him a &quot;perplexing paradox&quot; and &quot;reluctant businessman&quot; (Billy Perrigo/Time)</h4>
+            </a>
+            
+            <a href="/news/7a3b71d5475ef668" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/wired_303f1be2cac57b2b.jpg" alt="An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wired</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing</h4>
+            </a>
+            
             <a href="/news/af8cb2cb4c7119e8" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/tc_b0c7d1d942dd310e.jpg" alt="Palantir alums hit $1.35B valuation betting on what AI coding tools miss" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -390,22 +393,6 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">How a Swiss startup turned 50,000 neural networks into training data for a single AI model</h4>
-            </a>
-            
-            <a href="/news/704c1695dc989cd3" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/fortune_4be80d10a7360731.jpg" alt="Exclusive: Tacit Labs lands $48 million Series A, led by a16z and Sequoia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Fortune</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Exclusive: Tacit Labs lands $48 million Series A, led by a16z and Sequoia</h4>
-            </a>
-            
-            <a href="/news/2a25bb5afc6cfba7" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/wsj_37dd14806ceb3e6f.jpg" alt="After Fueling a Rent Surge, AI Giants Put $200 Million Toward San Francisco Housing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">After Fueling a Rent Surge, AI Giants Put $200 Million Toward San Francisco Housing</h4>
             </a>
             
               </div>
@@ -428,7 +415,7 @@
       id: "2ba47c05ca7e5a03",
       type: "news",
       title: "AI attacks: When can CISOs delay a patch?",
-      snippet: "Amid Microsoft’s December Patch Tuesday rollouts, security leaders such as Cobalt CISO Andrew Obadiaru and Bedrock Data CISO George Gerchow are reeval",
+      snippet: "As enterprise AI-driven attacks evolve, Chief Information Security Officers (CISOs) face complex trade-offs regarding system patches and business cont",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
