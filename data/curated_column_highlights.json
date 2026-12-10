@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 21:21:49 UTC",
+  "generated_at": "2026-12-10 21:37:31 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 21:21:49 UTC",
+      "updated_at": "2026-12-10 21:37:31 UTC",
       "headline_item": {
-        "id": "0b318780ed5d4323",
+        "id": "85fe8e8d4f15edba",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "微软IIS爆高危漏洞正遭全球攻击",
-        "title_en": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
-        "source": "Ars Technica",
-        "author": "Dan Goodin",
-        "cover_image": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
-        "image_url": "https://ainewsradar.xyz/images/ars_6ed769eedef2702d.jpg",
-        "published_at": "2026-12-10T21:02:53+00:00",
-        "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
-        "event_summary_zh": "微软IIS ASP.NET爆出编号CVE-2026-142748的高危逻辑漏洞，正遭黑客利用AI框架实施大规模供应链攻击",
-        "event_summary_en": "Microsoft has patched a critical logic vulnerability tracked as CVE-2026-142748 (codenamed NemesIIS) with a severity score of 9.8, affecting Microsoft IIS ASP.NET. Within hours of the patch release, threat actors leveraged agentic AI offensive frameworks like Artex to execute automated mass exploitation, compromising unpatched cloud infrastructure and deploying ransomware. Security analysts warn that any unpatched server should be considered fully compromised given the public availability of reliable exploit code.",
+        "title_zh": "黄仁勋表示，英伟达将“保留人工智能云系统的所有权”，以打击芯片走私",
+        "title_en": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+        "source": "The Verge AI",
+        "author": "Emma Roth",
+        "cover_image": "https://ainewsradar.xyz/images/verge_a6a7cf0b69cc48ec.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_a6a7cf0b69cc48ec.jpg",
+        "published_at": "2026-12-10T21:28:16+00:00",
+        "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+        "event_summary_zh": "英伟达CEO黄仁勋宣布将对区域云服务商采取“保留计算系统所有权”的新合规框架，旨在从物理根源上彻底堵塞高端AI芯片经由第三方转运走私至中国等受控地区的漏洞",
+        "event_summary_en": "Nvidia CEO Jensen Huang announced in prepared remarks for a closed-door US House Intelligence Committee hearing that the company will retain ownership of computer systems supplied to regional cloud providers. This new compliance framework aims to prevent chip diversion and smuggling schemes by stripping buyers of resale rights and introducing mandatory physical equipment inspections.",
         "core_facts_zh": [
-          "【核心事件】微软公司与安全研究机构Searchlight Security在微软月度更新与全球企业云基础设施：修复编号CVE-2026-142748的ASP.NET高危逻辑漏洞，该漏洞正遭黑客利用AI框架进行大规模勒索及凭据窃取攻击",
-          "【起因与机理】ASP.NET框架存在严重逻辑缺陷，允许攻击者注入恶意Visual Basic代码并劫持工作进程",
-          "【关键数据与实测】安全专家警告称，所有未及时打补丁的ASP.NET服务器均面临100%可靠的漏洞利用风险，未修补系统应视为已被完全入侵。",
-          "【行业影响与走向】未打补丁服务器面临云凭据窃取与勒索软件部署风险，安全界敦促视同沦陷。"
+          "【核心事件】英伟达首席执行官黄仁勋与美国众议院情报委员会：宣布实施保留AI计算系统所有权的新合规框架，配合物理检查以杜绝芯片转运",
+          "【起因与机理】应对近期曝出的芯片走私违规事件以及美国国家安全层面的出口管制压力",
+          "【核心事实细节】核心主体与举措：英伟达将保留向区域云厂商供应的AI系统所有权并进行物理查验。",
+          "【行业影响与走向】供应链后续影响：新规将对未来 Vera Rubin 等旗舰芯片的海外合规部署施加极为严格的资产管控。"
         ],
         "core_facts_en": [
-          "[Core Event] Microsoft and security firm Searchlight Security: Patched critical vulnerability CVE-2026-142748 in ASP.NET, which is currently exploited by hackers using AI frameworks for ransomware and credential theft",
-          "[Root Cause & Mechanism] Logic flaws in ASP.NET enabled adversaries to inject malicious code into generated source code and hijack worker processes",
-          "[Key Fact Detail] Microsoft patches critical severity 9.8 logic flaw CVE-2026-142748 in IIS ASP.NET.",
-          "[Industry Impact & Outlook] Unpatched servers face credential theft and ransomware risks, with experts urging immediate isolation."
+          "[Core Event] Nvidia CEO Jensen Huang and US House Intelligence Committee: Announced a new framework retaining ownership of AI cloud systems and implementing physical audits",
+          "[Root Cause & Mechanism] To combat chip smuggling and address national security concerns over unauthorized tech diversion",
+          "[Key Fact Detail] Core action: Nvidia to retain ownership of deployed AI systems and mandate physical audits.",
+          "[Industry Impact & Outlook] Supply chain impact: Imposes stringent asset control on upcoming flagship chips like Vera Rubin for regional clouds."
         ],
-        "industry_impact_zh": "该事件标志着攻击自动化正式跨入大模型代理（Agentic AI）阶段，攻击者利用AI将漏洞披露到全网武器化的时间窗口压缩至数小时以内。这彻底打破了传统“补丁发布即防御”的安全周期，逼迫企业必须将云基础设施的安全防御升级为基于内存完整性与实时行为的零信任体系。",
-        "industry_impact_en": "This incident marks the formal entry of automated exploitation into the agentic AI era, where adversaries compress the window from vulnerability disclosure to full weaponization down to mere hours. It shatters the traditional patch-and-pray security paradigm, forcing enterprises to upgrade cloud infrastructure defenses to memory-integrity and real-time behavioral zero-trust architectures."
+        "industry_impact_zh": "芯片制造商对最终计算资产物理所有权的回收，反映出地缘出口管制正在从单纯的“软件/法律协议限制”演变为严苛的“硬件资产运维绑定”。这种合规模式极大地推高了区域云服务商的资本开销与运营门槛，迫使中小云厂商面临被头部巨头挤出供应链的系统性风险。",
+        "industry_impact_en": "The shift toward retaining physical ownership of AI systems transforms export compliance from legal declarations into strict hardware lifecycle bondage, significantly raising capital barriers and squeezing smaller regional cloud providers out of the advanced GPU supply chain."
       },
       "headlines": [
+        {
+          "id": "85fe8e8d4f15edba",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "黄仁勋表示，英伟达将“保留人工智能云系统的所有权”，以打击芯片走私",
+          "title_en": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+          "source": "The Verge AI",
+          "author": "Emma Roth",
+          "cover_image": "https://ainewsradar.xyz/images/verge_a6a7cf0b69cc48ec.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_a6a7cf0b69cc48ec.jpg",
+          "published_at": "2026-12-10T21:28:16+00:00",
+          "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+          "event_summary_zh": "英伟达CEO黄仁勋宣布将对区域云服务商采取“保留计算系统所有权”的新合规框架，旨在从物理根源上彻底堵塞高端AI芯片经由第三方转运走私至中国等受控地区的漏洞",
+          "event_summary_en": "Nvidia CEO Jensen Huang announced in prepared remarks for a closed-door US House Intelligence Committee hearing that the company will retain ownership of computer systems supplied to regional cloud providers. This new compliance framework aims to prevent chip diversion and smuggling schemes by stripping buyers of resale rights and introducing mandatory physical equipment inspections.",
+          "core_facts_zh": [
+            "【核心事件】英伟达首席执行官黄仁勋与美国众议院情报委员会：宣布实施保留AI计算系统所有权的新合规框架，配合物理检查以杜绝芯片转运",
+            "【起因与机理】应对近期曝出的芯片走私违规事件以及美国国家安全层面的出口管制压力",
+            "【核心事实细节】核心主体与举措：英伟达将保留向区域云厂商供应的AI系统所有权并进行物理查验。",
+            "【行业影响与走向】供应链后续影响：新规将对未来 Vera Rubin 等旗舰芯片的海外合规部署施加极为严格的资产管控。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia CEO Jensen Huang and US House Intelligence Committee: Announced a new framework retaining ownership of AI cloud systems and implementing physical audits",
+            "[Root Cause & Mechanism] To combat chip smuggling and address national security concerns over unauthorized tech diversion",
+            "[Key Fact Detail] Core action: Nvidia to retain ownership of deployed AI systems and mandate physical audits.",
+            "[Industry Impact & Outlook] Supply chain impact: Imposes stringent asset control on upcoming flagship chips like Vera Rubin for regional clouds."
+          ],
+          "industry_impact_zh": "芯片制造商对最终计算资产物理所有权的回收，反映出地缘出口管制正在从单纯的“软件/法律协议限制”演变为严苛的“硬件资产运维绑定”。这种合规模式极大地推高了区域云服务商的资本开销与运营门槛，迫使中小云厂商面临被头部巨头挤出供应链的系统性风险。",
+          "industry_impact_en": "The shift toward retaining physical ownership of AI systems transforms export compliance from legal declarations into strict hardware lifecycle bondage, significantly raising capital barriers and squeezing smaller regional cloud providers out of the advanced GPU supply chain."
+        },
+        {
+          "id": "a0553fbef77d16f0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "为代理提供一台真正的计算机",
+          "title_en": "Giving Agents a Real Computer",
+          "source": "Hacker News",
+          "author": "zek",
+          "cover_image": "https://hubspot.engineering/blog/giving-agents-a-real-computer/og.png",
+          "image_url": "https://hubspot.engineering/blog/giving-agents-a-real-computer/og.png",
+          "published_at": "2026-12-10T21:22:46Z",
+          "url": "https://hubspot.engineering/blog/giving-agents-a-real-computer/",
+          "event_summary_zh": "HubSpot为应对编码智能体测试复杂软件栈的需求，放弃轻量级WASM及本地开发模式，转而搭建运行在Cloud Hypervisor虚拟机上的云开发容器",
+          "event_summary_en": "HubSpot engineering teams developed cloud dev containers running on Cloud Hypervisor VMs to enable coding agents to build and test complex enterprise tech stacks. By keeping the agent harness outside the sandbox and utilizing secure credential proxies, the architecture safely allows agents to spin up full developer environments for automated testing.",
+          "core_facts_zh": [
+            "【核心事件】HubSpot工程研发团队：构建基于Cloud Hypervisor虚拟机的云开发容器，实现智能体外部管控与真机环境解耦",
+            "【起因与机理】轻量级WASM沙箱及本地开发模式无法支撑编译大型软件栈与运行真实浏览器的测试需求",
+            "【关键技术规格】核心诉求：解决编码智能体在测试复杂业务代码栈时缺乏真实运行环境的痛点。",
+            "【行业影响与走向】行业影响：确立了企业级AI智能体开发环境中“不可信沙箱隔离与真机环境复刻”的标准架构参考。"
+          ],
+          "core_facts_en": [
+            "[Core Event] HubSpot engineering team: Built cloud dev containers on Cloud Hypervisor VMs with external agent harness architecture",
+            "[Root Cause & Mechanism] Lightweight WASM sandboxes failed to compile and test full enterprise codebases and browsers locally",
+            "[Key Technical Spec] Core need: Providing real execution environments for coding agents to test complex enterprise software stacks.",
+            "[Industry Impact & Outlook] Industry impact: Establishes a standard architectural paradigm for secure and capable enterprise AI agent sandboxes."
+          ],
+          "industry_impact_zh": "随着AI智能体从简单的脚本生成演进为具备独立执行能力的复杂工程实体，其底层基础设施正在从应用层沙箱加速向“全功能云端虚拟机（VM）”演进。将管控层（Harness）与不可信执行环境彻底剥离，是兼顾大模型工具调用安全性与复杂遗留软件栈兼容性的两全之策。",
+          "industry_impact_en": "As autonomous agents evolve from script runners into software engineers, their infrastructure demands full cloud VMs rather than lightweight sandboxes. Decoupling the control harness from untrusted execution environments is essential to balance tool-call safety with legacy enterprise codebase compatibility."
+        },
         {
           "id": "0b318780ed5d4323",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "该事件标志着攻击自动化正式跨入大模型代理（Agentic AI）阶段，攻击者利用AI将漏洞披露到全网武器化的时间窗口压缩至数小时以内。这彻底打破了传统“补丁发布即防御”的安全周期，逼迫企业必须将云基础设施的安全防御升级为基于内存完整性与实时行为的零信任体系。",
           "industry_impact_en": "This incident marks the formal entry of automated exploitation into the agentic AI era, where adversaries compress the window from vulnerability disclosure to full weaponization down to mere hours. It shatters the traditional patch-and-pray security paradigm, forcing enterprises to upgrade cloud infrastructure defenses to memory-integrity and real-time behavioral zero-trust architectures."
-        },
-        {
-          "id": "d5b05f65811b1e93",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌发布Gemini Transcribe 1语音模型",
-          "title_en": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_0a0a55e5b54dda12.jpg",
-          "published_at": "2026-12-10T20:55:33+00:00",
-          "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/",
-          "event_summary_zh": "谷歌推出Gemini Transcribe 1与Live 1语音识别模型，实现降价并提升准确率",
-          "event_summary_en": "Google has released Gemini Transcribe 1 and Gemini Transcribe Live 1 to replace its previous 3.5 iteration, offering higher accuracy and lower API costs. The Live model reduces word error rates to 2.58% and supports up to eight simultaneous speakers, now available to developers and enterprises via the Gemini API and Google AI Studio.",
-          "core_facts_zh": [
-            "【核心事件】谷歌公司 (Google)：发布Gemini Transcribe 1及Live 1语音识别模型，降低字错率与API费率",
-            "【起因与机理】优化语音转录性能并增强在开发者与企业市场的竞争力",
-            "【关键数据与实测】Live版本字错率降至2.58%，标准版支持单次区分多达8个说话人。",
-            "【各方立场与态度】模型已全面上线Gemini API、Google AI Studio及YouTube自动字幕系统。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google (Gemini API and Google AI Studio): Released Gemini Transcribe 1 and Live 1 speech recognition models with reduced word error rates and lower pricing",
-            "[Root Cause & Mechanism] To improve transcription performance and expand market share among developers and enterprises",
-            "[Key Metrics] Google launched Gemini Transcribe 1 and Live 1, reducing word error rates and cutting API prices by nearly 30%.",
-            "[Key Position & Outlook] Both models are deployed across the Gemini API, Google AI Studio, and YouTube automated captioning systems."
-          ],
-          "industry_impact_zh": "语音识别正在从单纯的听写工具演变为多说话人实时交互的基础设施，谷歌通过大幅下调API单价并开放多说话人区分能力，意在加速挤压垂直语音API厂商的生存空间。这种以高性价比争夺开发者生态的策略，标志着多模态AI基础设施正进入价格战与精细化服务并存的阶段。",
-          "industry_impact_en": "Speech recognition is evolving into core infrastructure for real-time multi-speaker interactions, with Google driving down API costs to squeeze vertical competitors. This aggressive pricing strategy signals that multimodal AI infrastructure has entered a phase of margin compression and ecosystem lock-in."
-        },
-        {
-          "id": "69c95362524f3b64",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "AI初创Instinct接入安卓谷歌信息",
-          "title_en": "Popular AI Agent Instinct Expands from iMessage to Android and Own App",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_popular-ai-agent-instinct-expands-from-i.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_popular-ai-agent-instinct-expands-from-i.jpg",
-          "published_at": "2026-12-10T20:55:04+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app",
-          "event_summary_zh": "AI初创公司Instinct将其智能代理集成至谷歌安卓信息应用，全面支持RCS标准",
-          "event_summary_en": "Valued at $10 billion, AI startup Instinct has integrated its AI agent into Google Messages, adding full support for the RCS standard. This expansion allows Instinct to operate natively across both iOS and Android default messaging apps, with phased rollouts beginning in the US to capture mass-market consumer traffic.",
-          "core_facts_zh": [
-            "【核心事件】AI初创公司 Instinct 及创始人兼CEO Noah Shinn、谷歌 (Google)：将AI智能代理集成至Google Messages并支持RCS通信标准",
-            "【起因与机理】通过无缝融入用户日常高频通信环境来拓展个人AI助手的分发渠道",
-            "【关键数据与实测】估值达100亿美元的AI初创公司Instinct宣布将其AI智能代理集成至谷歌安卓默认信息应用（Google Messages），并全面支持RCS富通信服务标准。",
-            "【各方立场与态度】面临谷歌、OpenAI及Meta等巨头在个人AI助手领域的强力竞争。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI startup Instinct, founder Noah Shinn, and Google: Integrated its AI agent into Google Messages with RCS support",
-            "[Root Cause & Mechanism] To expand distribution channels for personal AI assistants by blending into high-frequency messaging environments",
-            "[Key Metrics] Valued at $10 billion, AI startup Instinct has integrated its AI agent into Google Messages, adding full support for the RCS standard.",
-            "[Key Position & Outlook] Faces intense competition in the personal AI assistant market from tech giants like Google, OpenAI, and Meta."
-          ],
-          "industry_impact_zh": "个人AI助手的竞争已从模型参数规模转向操作系统与高频流量入口的控制权争夺。Instinct绕开独立APP模式、直接嵌入iOS与Android默认通信管道的分发策略，精准切中了消费者对低门槛交互的需求，但也直接对谷歌Gemini、OpenAI及Meta等巨头的原生助手构成了合规与生态层面的卡位压力。",
-          "industry_impact_en": "Competition in personal AI assistants has shifted from model parameters to the control of operating systems and high-frequency traffic gateways. Instinct's strategy of bypassing standalone apps to embed directly into iOS and Android messaging channels targets low-friction adoption, posing a direct ecosystem challenge to tech giants like Google, OpenAI, and Meta."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 21:21:49 UTC",
+      "updated_at": "2026-12-10 21:37:31 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -262,20 +262,20 @@
           "url": "https://x.com/levelsio/status/2131046128653390260"
         },
         {
-          "id": "35930f08956d2061",
-          "name": "@bcherny",
-          "handle": "@bcherny",
+          "id": "972a32a2f3b1e145",
+          "name": "@rowlsmanthorpe",
+          "handle": "@rowlsmanthorpe",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/bcherny",
-          "topic_zh": "Scaling 路线与算力",
-          "topic_en": "Scaling Laws & Compute",
-          "event_context_zh": "它已经不再是研究预览版，而且今天已经出现在更多地方。 Pro、Max、Ultra 和 Team 套餐（如有）无需等候。尝试一下并告诉我你会改变什么。",
-          "event_context_en": "I talk through my to-do list with Duet on walks, and by the time I’m back Claude either has a working PR or the code is ",
-          "quote_zh": "我在散步时与 Duet 讨论我的待办事项清单，当我回来时，克劳德要么已经有了有效的 PR，要么代码已经落地并可供我使用。从同一个线程，我可以启动一个项目或 Claude Code 会话，或者检查我的计算机上正在运行的项目。\n\n非常兴奋的是，它已经不再是研究预览版，而且今天已经出现在更多地方。 Pro、Max、Ultra 和 Team 套餐（如有）无需等候。尝试一下并告诉我你会改变什么。",
-          "quote_en": "I talk through my to-do list with Duet on walks, and by the time I’m back Claude either has a working PR or the code is already landed and ready for me to use. From the same thread, I can start a Project or a Claude Code session, or check on one that’s running on my computer.\n\nReally excited that it’s out of research preview and in many more places today. No waitlist on Pro, Max, Ultra and Team plans where it’s available. Try it and tell me what you’d change.",
-          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/rowlsmanthorpe",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "太慢了，我希望我们能够在允许使用人工智能代理自动执行日常管理任务之前完成恢复和更新”",
+          "event_context_en": "SCOOP: MPs will not be able to use AI agents on parliamentary work after they were banned by the Parliament's Digital Se",
+          "quote_zh": "SCOOP：议会数字服务禁止后，议员们将无法使用人工智能代理进行议会工作\n\nMuse、Dots 和 Claude Cowork 被明确禁止使用设备和帐户\n\n允许使用聊天机器人......只要它是副驾驶\n\n一位沮丧的议员表示：“议会的数字服务太慢了，我希望我们能够在允许使用人工智能代理自动执行日常管理任务之前完成恢复和更新”",
+          "quote_en": "SCOOP: MPs will not be able to use AI agents on parliamentary work after they were banned by the Parliament's Digital Service\n\nMuse, Dots and Claude Cowork are explicitly barred from devices and accounts \n\nChatbots are allowed... as long as it's Copilot\n\nOne frustrated MP said: \"Parliament's Digital Service are so slow that I expect we'll have completed Restoration and Renewal before we're allowed to use AI agents to automate routine administrative tasks\"",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-10T19:15:19+00:00",
-          "url": "https://x.com/bcherny/status/2131105499487887415"
+          "published_at": "2026-12-10T20:23:35+00:00",
+          "url": "https://x.com/rowlsmanthorpe/status/2131122677578678441"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 21:21:49 UTC",
+      "updated_at": "2026-12-10 21:37:32 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
