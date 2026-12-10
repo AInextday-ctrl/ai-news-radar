@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-10 18:51:47 UTC",
+  "generated_at": "2026-12-10 19:05:59 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-10 18:51:47 UTC",
+      "updated_at": "2026-12-10 19:05:59 UTC",
       "headline_item": {
-        "id": "4da0508aa515cff6",
+        "id": "5e3c1307d01a5a24",
         "tag_zh": "💼 商业落地",
         "tag_en": "💼 Business Cases",
-        "title_zh": "企业级AI部署面临架构性缺失",
-        "title_en": "Missing Technology for Unhobbling AI",
-        "source": "Hacker News",
-        "author": "normanvalentine",
-        "cover_image": "https://poetic.com/writing/unhobbling-ai/og.jpg",
-        "image_url": "https://poetic.com/writing/unhobbling-ai/og.jpg",
-        "published_at": "2026-12-10T18:22:28Z",
-        "url": "https://poetic.com/writing/unhobbling-ai",
-        "event_summary_zh": "当前企业AI应用多局限于生产力工具，缺乏基础性自主系统以平衡单元经济效益、生产安全性与跨部门扩展需求",
-        "event_summary_en": "Enterprise AI ROI challenges stem from the lack of foundational system-level abstractions, leaving current deployments as isolated, high-maintenance one-offs. Organizations require a new system layer to standardize autonomous logic, ensuring economic efficiency, operational security, and cross-departmental scalability.",
+        "title_zh": "消息人士称，美国空军在发现中国代码后限制软件交付平台",
+        "title_en": "US Air Force restricts software delivery platform after discovering Chinese code, sources say",
+        "source": "Reuters",
+        "author": "Raphael Satter and Mike Stone",
+        "cover_image": "https://ainewsradar.xyz/images/reuters_81c64ff506fd8257.jpg",
+        "image_url": "https://ainewsradar.xyz/images/reuters_81c64ff506fd8257.jpg",
+        "published_at": "2026-12-10T18:50:01+00:00",
+        "url": "https://www.reuters.com/technology/air-force-locks-down-software-delivery-platform-after-discovery-of-chinese-code-2026-12-10/",
+        "event_summary_zh": "美国空军在旗下的旗舰软件交付平台Platform One中发现中国制造代码后，已紧急限制该平台的访问权限",
+        "event_summary_en": "The US Air Force restricted access to its flagship software delivery platform, Platform One, after national security AI firm American Intelligence discovered Chinese-made code within its programs. This marks the second time in two months that the Air Force has restricted a major IT program due to cybersecurity concerns, following a breach in its Cloud One cloud computing platform. The Pentagon stated it is performing planned network upgrades and that temporary downtimes do not impact critical mission capabilities.",
         "core_facts_zh": [
-          "【核心事件】企业执行层与AI工程团队在企业级生产环境：推动从个人生产力工具向具备标准编程抽象的自主系统转型",
-          "【起因与机理】解决当前部署方案ROI不明、安全隔离缺失及计算资源利用率低下的核心技术瓶颈",
-          "【关键技术规格】企业AI ROI增长停滞源于缺乏可复用的系统级抽象框架。",
-          "【各方立场与态度】未来趋势将转向构建类比编程语言的AI平台级运行系统。"
+          "【核心事件】美国空军、国家安全AI企业American Intelligence在美国国防部信息网络与软件交付环境：美军限制旗舰软件交付平台Platform One的访问权限",
+          "【起因与机理】安全机构在排查中发现系统代码包含中国制造组件，引发供应链安全审查",
+          "【关键技术规格】美军旗舰软件平台Platform One因发现中国制造代码被限制访问。",
+          "【涉及范围与推进】五角大楼回应正推进网络升级，未直接证实限制访问的具体原因。"
         ],
         "core_facts_en": [
-          "[Core Event] Enterprise executives and AI engineering teams (Corporate production environments): Transitioning from individual productivity tools to standardized autonomous systems",
-          "[Root Cause & Mechanism] Addressing poor ROI, security gaps, and inefficient resource allocation in current deployments",
-          "[Key Fact Detail] ROI stagnation driven by lack of reusable system-level abstractions.",
-          "[Key Position & Outlook] Future focus shifting toward platform-level runtime systems for AI agents."
+          "[Core Event] US Air Force and AI firm American Intelligence: Restricted access to the flagship software delivery platform Platform One",
+          "[Root Cause & Mechanism] Discovery of Chinese-made code triggered supply chain security reviews",
+          "[Key Technical Spec] US Air Force restricts Platform One after discovering Chinese code.",
+          "[Official Stance & Demand] Pentagon claims ongoing network upgrades without confirming specific restriction causes."
         ],
-        "industry_impact_zh": "AI应用脱离原型阶段进入生产线的核心卡点在于缺乏类似于CUDA或SQL的标准化计算抽象层。单纯堆叠模型调用量无法带来业务增量，构建安全、低开销的自主运行平台将成为未来企业级AI架构的主战场。",
-        "industry_impact_en": "The bottleneck for production-grade AI lies in the absence of standardized computing abstractions akin to CUDA or SQL. Shifting focus from model invocation volume to building secure, cost-optimized agentic runtime platforms will define the next phase of enterprise AI infrastructure."
+        "industry_impact_zh": "该事件暴露出国防软件供应链在开源组件和全球化代码库引入上面临的极高合规与安全漏洞风险。随着美国防务系统对软件溯源及代码成分分析（SCA）的审查趋严，军工供应链的“去中国化”与自主可控压力将进一步向底层代码和第三方开发商传导。",
+        "industry_impact_en": "This incident exposes severe vulnerability risks in defense software supply chains regarding open-source components and global codebases. As the US military tightens scrutiny on software traceability and Bill of Materials (SOMA), compliance pressures will increasingly penalize non-vetted third-party software vendors."
       },
       "headlines": [
+        {
+          "id": "5e3c1307d01a5a24",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "消息人士称，美国空军在发现中国代码后限制软件交付平台",
+          "title_en": "US Air Force restricts software delivery platform after discovering Chinese code, sources say",
+          "source": "Reuters",
+          "author": "Raphael Satter and Mike Stone",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_81c64ff506fd8257.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_81c64ff506fd8257.jpg",
+          "published_at": "2026-12-10T18:50:01+00:00",
+          "url": "https://www.reuters.com/technology/air-force-locks-down-software-delivery-platform-after-discovery-of-chinese-code-2026-12-10/",
+          "event_summary_zh": "美国空军在旗下的旗舰软件交付平台Platform One中发现中国制造代码后，已紧急限制该平台的访问权限",
+          "event_summary_en": "The US Air Force restricted access to its flagship software delivery platform, Platform One, after national security AI firm American Intelligence discovered Chinese-made code within its programs. This marks the second time in two months that the Air Force has restricted a major IT program due to cybersecurity concerns, following a breach in its Cloud One cloud computing platform. The Pentagon stated it is performing planned network upgrades and that temporary downtimes do not impact critical mission capabilities.",
+          "core_facts_zh": [
+            "【核心事件】美国空军、国家安全AI企业American Intelligence在美国国防部信息网络与软件交付环境：美军限制旗舰软件交付平台Platform One的访问权限",
+            "【起因与机理】安全机构在排查中发现系统代码包含中国制造组件，引发供应链安全审查",
+            "【关键技术规格】美军旗舰软件平台Platform One因发现中国制造代码被限制访问。",
+            "【涉及范围与推进】五角大楼回应正推进网络升级，未直接证实限制访问的具体原因。"
+          ],
+          "core_facts_en": [
+            "[Core Event] US Air Force and AI firm American Intelligence: Restricted access to the flagship software delivery platform Platform One",
+            "[Root Cause & Mechanism] Discovery of Chinese-made code triggered supply chain security reviews",
+            "[Key Technical Spec] US Air Force restricts Platform One after discovering Chinese code.",
+            "[Official Stance & Demand] Pentagon claims ongoing network upgrades without confirming specific restriction causes."
+          ],
+          "industry_impact_zh": "该事件暴露出国防软件供应链在开源组件和全球化代码库引入上面临的极高合规与安全漏洞风险。随着美国防务系统对软件溯源及代码成分分析（SCA）的审查趋严，军工供应链的“去中国化”与自主可控压力将进一步向底层代码和第三方开发商传导。",
+          "industry_impact_en": "This incident exposes severe vulnerability risks in defense software supply chains regarding open-source components and global codebases. As the US military tightens scrutiny on software traceability and Bill of Materials (SOMA), compliance pressures will increasingly penalize non-vetted third-party software vendors."
+        },
         {
           "id": "4da0508aa515cff6",
           "tag_zh": "💼 商业落地",
@@ -65,68 +94,37 @@
           "industry_impact_en": "The bottleneck for production-grade AI lies in the absence of standardized computing abstractions akin to CUDA or SQL. Shifting focus from model invocation volume to building secure, cost-optimized agentic runtime platforms will define the next phase of enterprise AI infrastructure."
         },
         {
-          "id": "27a72e39a485c69c",
+          "id": "570d27f1fcd546f8",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "特朗普似乎确认，美国将因美国在促成交易中的角色而从 TikTok 的美国投资者那里获得约 100 亿美元的费用；来源：到目前为止仅支付了 $2.5B",
-          "title_en": "Trump appears to confirm that the US will get a ~$10B fee from TikTok's US investors for the US' role in brokering a deal; sources: only $2.5B was paid so far (Dan Primack/Axios)",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/Z2W0CuK2XsnWAklk01FUYUx_c4I=/1366x768/smart/2024/03/08/172124-1709918484404.jpg",
-          "image_url": "https://images.axios.com/Z2W0CuK2XsnWAklk01FUYUx_c4I=/1366x768/smart/2024/03/08/172124-1709918484404.jpg",
-          "published_at": "2026-12-10T17:46:05+00:00",
-          "url": "https://www.axios.com/2026/12/10/tiktok-trump-oracle-silver-lake",
-          "event_summary_zh": "周一，特朗​​普总统被问及有关白宫使用 TikTok 儿童隐私和解协议中的 3 亿美元资助华盛顿特区建设项目的报道。特朗普将 TikTok 流向联邦政府的两笔不同资金混为一谈。但并非所有 100 亿美元都实际",
-          "event_summary_en": "President Trump on Monday was asked about reports that the White House was using $300 million from TikTok's child privacy settlement to fund construction projects in Washington, D.C.\n\nTrump was conflating two different pots of TikTok money that flowed to the federal government.\n\nBut not all of the $10 billion has actually been paid, multiple sources tell Axios.\n\nThere is still no information on what the money has been, or will be, used for. But Trump's comments certainly raise new questions.\n\nTh",
+          "title_zh": "就像萨宾·霍森菲尔德（Sabine Hossenfelder）一样，有人向我提供金钱来告诉你人工智能会杀死我们",
+          "title_en": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+          "source": "Hacker News",
+          "author": "Betelbuddy",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-10T18:03:56Z",
+          "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
+          "event_summary_zh": "更多技术实测与行业影响持续跟踪",
+          "event_summary_en": "Hacker News discussion: 6 points, 0 comments.",
           "core_facts_zh": [
-            "【核心事件】美国总统 特朗普 (Donald Trump)在印度移动金融与大额数字支付市场：特朗普似乎确认，美国将因美国在促成交易中的角色而从 TikTok 的美国投资者那里获得约 100 亿美元的费用；来源：到目前为止仅支付了 $2.5B",
-            "【起因与机理】特朗普似乎确认，美国将因美国在促成交易中的角色而从 TikTok 的美国投资者那里获得约 100 亿美元的费用；来源：到目前为止仅支付了 $2.5B。",
-            "【关键数据与实测】周一，特朗普总统被问及有关白宫使用 TikTok 儿童隐私和解协议中的 3 亿美元资助华盛顿特区建设项目的报道。",
-            "【行业研判】但多方消息显示，这 100 亿美元实际上并未全部支付。"
+            "【核心事件】Betelbuddy：就像萨宾·霍森菲尔德（Sabine Hossenfelder）一样，有人向我提供金钱来告诉你人工智能会杀死我们",
+            "【核心事实细节】HN 极客热议: 6 点赞, 0 讨论。",
+            "【行业研判】HN 极客热议: 6 点赞, 0 讨论。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Trump appears to confirm that the US will get a ~$10B fee from TikTok's US investors for the US' role in brokering a deal; sources: only $2.5B was paid so far (Dan Primack/Axios)",
-            "[Root Cause & Mechanism] President Trump on Monday was asked about reports that the White House was using $300 million from TikTok's child privacy settlement to fund construction projects in Washington, D.C.",
-            "[Key Metrics] But not all of the $10 billion has actually been paid, multiple sources tell Axios.",
-            "[Industry Analysis] But Trump's comments certainly raise new questions."
+            "[Core Event] Betelbuddy: Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+            "[Context & Motivation] Hacker News discussion: 6 points, 0 comments..",
+            "[Key Fact Detail] Hacker News discussion: 6 points, 0 comments."
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "c4c48456727bbdff",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "规范的密码学",
-          "title_en": "Cryptography for normies",
-          "source": "The Verge AI",
-          "author": "Yael Grauer",
-          "cover_image": "https://ainewsradar.xyz/images/verge_9bbc1ad5fe74014b.png",
-          "image_url": "https://ainewsradar.xyz/images/verge_9bbc1ad5fe74014b.png",
-          "published_at": "2026-12-10T17:37:01+00:00",
-          "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
-          "event_summary_zh": "联邦政府警告AI发现互联网加密漏洞，本文梳理了对称与非对称密码学的基本原理及抗量子攻击能力",
-          "event_summary_en": "Following federal warnings that AI has uncovered weaknesses in internet cryptography, experts reviewed the fundamentals of symmetric and asymmetric cryptography. Analysis indicates that concerns primarily target asymmetric algorithms, while symmetric standards like AES remain relatively resilient against quantum threats, highlighting the urgency of post-quantum cryptographic migration.",
-          "core_facts_zh": [
-            "【核心事件】联邦政府与密码学界：梳理对称与非对称加密算法的技术边界及抗量子攻击能力",
-            "【起因与机理】应对AI技术发现互联网加密机制潜在漏洞所带来的地缘与安全焦虑",
-            "【核心事实细节】联邦政府警示AI发现互联网加密机制存在潜在漏洞。",
-            "【核心诉求与态度】强调底层密码基础设施向后量子标准过渡的紧迫性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Federal government and cryptographers: Analyze technical boundaries of symmetric and asymmetric cryptography against quantum threats",
-            "[Root Cause & Mechanism] Address security anxieties triggered by AI-discovered vulnerabilities in internet encryption",
-            "[Key Fact Detail] Federal warning on AI discovering vulnerabilities in internet encryption.",
-            "[Official Stance & Demand] Emphasis on the urgency of transitioning to post-quantum cryptographic standards."
-          ],
-          "industry_impact_zh": "AI在密码分析领域的渗透正在从理论研究转向工程验证，这直接威胁到现行互联网信任根基。随着后量子密码学（PQC）标准落地，供应链企业必须提前重构底层加密协议，否则将在未来面临严重的数据安全敞口。",
-          "industry_impact_en": "AI's penetration into cryptanalysis is shifting from theoretical research to engineering validation, directly threatening current internet trust roots. As Post-Quantum Cryptography standards roll out, supply chain entities must proactively refactor foundational encryption protocols to avert severe future data security exposures."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-10 18:51:47 UTC",
+      "updated_at": "2026-12-10 19:05:59 UTC",
       "author": "ClaudeDevs",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -234,6 +232,34 @@
           "url": "https://x.com/levelsio/status/2131046128653390260"
         },
         {
+          "id": "d58580fc787decc6",
+          "name": "Google AI Studio",
+          "handle": "@GoogleAIStudio",
+          "role_zh": "Google AI 开发者官方平台",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/GoogleAIStudio",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "Gemini Transcribe Live 1 和 Gemini Transcribe 1 为实时语音代理、长格式音频和日常 Google 产品带来了更高精度的语音转文本功能。 https://x.com/i/article/213107",
+          "event_context_en": "Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-fo",
+          "quote_zh": "Gemini Transcribe Live 1 和 Gemini Transcribe 1 为实时语音代理、长格式音频和日常 Google 产品带来了更高精度的语音转文本功能。 https://x.com/i/article/2131076173941624832",
+          "quote_en": "Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products. https://x.com/i/article/2131076173941624832",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-10T18:01:47+00:00",
+          "url": "https://x.com/GoogleAIStudio/status/2131086992570011924"
+        },
+        {
           "id": "1a73276295fd6cbb",
           "name": "@aakashgupta",
           "handle": "@aakashgupta",
@@ -260,47 +286,19 @@
           },
           "published_at": "2026-12-10T17:47:00+00:00",
           "url": "https://x.com/aakashgupta/status/2131083273476649250"
-        },
-        {
-          "id": "1d2f73689b691e27",
-          "name": "@gregisenberg",
-          "handle": "@gregisenberg",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/gregisenberg",
-          "topic_zh": "AI 编程范式变革",
-          "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：代码工程增强）：通常，您在查看应用程序几秒钟之内就可以看出它是用人工智能设计的。我发现 Claude Code、Google Antigravity 或 Codex 的一项名为 Unslop 的免费技能可以解决这个问题，并且只需从 GitHub 安装一个命令即可。这是一台不倾斜的机器！，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "You can usually tell an app was designed with AI within a couple seconds of looking at it. I found this free skill for C",
-          "quote_zh": "通常，您在查看应用程序几秒钟之内就可以看出它是用人工智能设计的。我发现 Claude Code、Google Antigravity 或 Codex 的一项名为 Unslop 的免费技能可以解决这个问题，并且只需从 GitHub 安装一个命令即可。这是一台不倾斜的机器！",
-          "quote_en": "You can usually tell an app was designed with AI within a couple seconds of looking at it. I found this free skill for Claude Code, Google Antigravity or Codex called Unslop that fixes that, and it's one command to install from GitHub. It's an unslop machine!",
-          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-10T17:44:58+00:00",
-          "url": "https://x.com/gregisenberg/status/2131082761897119926"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-10 18:51:47 UTC",
+      "updated_at": "2026-12-10 19:05:59 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "172.3k",
+        "stars": "172.4k",
         "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +329,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "172.3k",
+          "stars": "172.4k",
           "weekly_growth_zh": "本周暴增 +17,969 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+17,969 ★ this week · 24H Trending Breakout",
           "license": "MIT",
