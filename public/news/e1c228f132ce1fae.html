@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The retrieval architecture that gets AI to… | AI News Radar</title>
-  <meta name="description" content="Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie">
+  <meta name="description" content="The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.">
   <meta name="ainr-tags" content="💼 Business Cases, news, VentureBeat AI, The retrieval architecture that gets AI to production, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="The retrieval architecture that gets AI to… | AI News Radar">
-  <meta property="og:description" content="Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie">
+  <meta property="og:description" content="The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/e1c228f132ce1fae">
   <meta name="twitter:title" content="The retrieval architecture that gets AI to… | AI News Radar">
-  <meta name="twitter:description" content="Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie">
+  <meta name="twitter:description" content="The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="The retrieval architecture that gets AI to production">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/e1c228f132ce1fae">
-  <meta name="citation_abstract" content="Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie">
+  <meta name="citation_abstract" content="The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "The retrieval architecture that gets AI to production",
-"description": "Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie",
+"description": "The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "As organizations build their own AI applications and agents, the same failure mode keeps showing up: applications that handle a flawless demo are falling apart in production. The surprising part? It’s usually not the model’s fault, but rather, the conditions underneath it. More often than not, the culprit is retrieval, or the process of finding and pulling the most relevant pieces of information or documents from data in response to a query.\n\nAt prototype scale, teams work with limited datasets and relatively predictable queries and traffic. Three things change once an application ships: data volumes grow, demand turns unpredictable, and latency requirements arrive alongside cost constraints.\n\nThe retrieval architecture that gets an AI application through a successful demo may not be the one that can carry it through production. Part of the problem is that a demo rarely tests what it looks like it’s testing.\n\n“A demo is a shallow test of the solution to a deep problem,” says Ajay Nair, general manager of Elasticsearch and Platform at Elastic. “It’s built around a small, clean dataset with a handful of well-chosen queries. That’s not what the application will actually face once it’s handling the real depth and messiness of enterprise data.”\n\nMoving from demo to production isn’t just a matter of more traffic. The shift changes what the system needs to be. The configuration that works for a demo environment rarely holds as data grows; each stage of growth can require rearchitecting rather than just adding capacity. This data sits in proprietary business systems, in documents that change while the application runs, and in records tied to one customer or account. The model combines what comes back from those systems and applies judgment to it, but its reasoning is bounded by what retrieval surfaces. Anything search misses is effectively invisible to the model, so the model doesn’t even know it’s missing something.\n\nA production retrieval system has four pieces that need to stay in sync: indexing, query understanding, the embedding models used across both, and the ranking and retrieval infrastructure that brings the results together.\n\nLLMs work differently from conventional search. Rather than explicitly matching indexed documents against a query, they use learned representations to interpret a question and generate a response. Retrieval has to evolve alongside that: an embedding model extracts signals from the documents and the incoming query, and the retrieval and ranking layer determines what comes back. When those pieces operate independently, relevance breaks down**, yielding** bad outcomes, Nair says.\n\n“If the systems responsible for understanding queries and retrieving documents aren’t working together, your relevance is going to suffer,” he explains. “A mismatch anywhere in that chain disproportionately affects the quality of results you get.”\n\nIndex and query vectors have to come from the same embedding model**; otherwise,** the similarity scores between them stop meaning much. If the relevance layer also falls out of sync with the rest of the retrieval stack, result quality can degrade even when the underlying corpus has the right answer.\n\nKeeping all these pieces together reduces the integration, access control, and relevance-tuning work the application team has to manage.\n\n“Nobody wants to build an entire retrieval system,” Nair says. “They want to be able to set up an LLM, point it at their documents, and get the right answer back. It shouldn’t require you to have a PhD to get accurate results out of your business system.”\n\nNair explains how this looks in practice. “FRAIM, which builds knowledge search for AI applications, consolidated its text and vector search onto Elasticsearch rather than running them as separate systems. This cut its overall search platform costs by more than half and shortened the time it took to build RAG and agent features on top.”\n\nSearch itself has changed. Users used to type keywords into a box; now they ask natural-language questions right alongside keyword search, often in the same session, often to the same system. Whether that system is a search box or an AI agent, it has to handle both. Vector search finds documents that resemble a question even when they share no keywords with it. For instance, it works out that a question about cold coffee can be well served by an iced latte. But in production, targeted retrieval comes into play.\n\n“You need a part number, the name of a user, the name of a customer and incident IDs. Vectors do not do well at that,” Nair says. “That’s where conventional semantic search comes in, because they’re able to do fact-based retrieval on the information. You need both.”\n\nNair is making the case for the importance of hybrid retrieval, a search method that combines vector search and keyword search. Vectors are built to understand intent, so they’ll return something semantically close rather than the specific record asked for. Keyword search is built for precision, so it needs the query to share the document’s own words to find it. Each is doing exactly what it’s designed to do, but the gap only shows up at production scale, once real users start asking real questions in their own words while still expecting exact answers for exact things, which is more than a demo built around a handful of well-chosen test queries tends to reveal.\n\nProduction RAG systems converged on hybrid retrieval because teams discovered they needed both halves, and Nair says he rarely sees an enterprise application sustain past the prototype stage running on vectors alone.\n\n“Costs balloon when you ask the model to do more than it needs to,” Nair says. “The mistake you can make with a new technology is asking it to do everything, when you should really be asking it to do the thing it’s good at. Models are good at judgment. You don’t need them to figure out how to connect to a data store and retrieve and determine what records to go evaluate. That’s what we’re here to handle.”\n\nOne way to manage that cost is to narrow the information before it reaches the model. A query planner can filter records at the data layer; passing a broad set of candidates to an LLM and asking it to make that selection means paying to process those candidates as tokens. The data store can push down queries, precompute what it can, and shape the context the model receives, leaving the model to reason over the relevant information.\n\nThe retrieval layer has its own costs, too. Storing the source documents is only part of the footprint: vector representations and search indexes add storage requirements, while keeping retrieval fast can increase memory demands. As the corpus grows, teams need to consider what they store, what they keep in memory, and how compression affects the system’s ability to find relevant results.\n\nThe goal is to reduce unnecessary processing and storage while preserving answer quality. That makes retrieval design part of the application’s economics, alongside the choice of model.\n\nElasticsearch Vector Database addresses these challenges by running vector and keyword search together on a single index, with storage, indexing, and quantization settings tuned together for accuracy, performance, and cost.\n\nFor example, Elastic’s Better Binary Quantization compresses vector memory by up to 32x while maintaining high recall. Auto-calibration tunes quantization to the data and adjusts as workloads scale. These capabilities address a practical production tradeoff: reducing memory requirements without losing the relevant information the application needs.\n\nTeams can also bring their own embedding models or use Elastic’s native Jina AI embedding and reranking models through the Elastic Inference Service. Bringing these functions together reduces the number of components teams need to integrate and maintain.\n\n“Elastic Vector Database takes all of that learning and expertise in Elasticsearch and makes it a default, as opposed to a task for the user,” Nair says. “Elastic handles the infrastructure complexity, so developers can focus on building applications, not the infrastructure beneath them.”\n\nThe security, access controls, and recovery capabilities teams expect from Elasticsearch are built in, alongside the retrieval infrastructure.\n\nFor teams moving an AI application from prototype to production, there are three architectural choices worth making early. First, plan for hybrid retrieval from the start, rather than designing around vectors alone.\n\nSecond, keep the system model-agnostic, because the models that deliver the best relevance will continue to change and locking into one provider limits the ability to adapt.\n\nThird, enforce strict access controls before connecting an LLM to proprietary data, limiting what the model can access, auditing that access, and tightly controlling write permissions. The IDC study Elastic published in August found that 11 enterprise customers across financial services, healthcare, retail, and government got to minimum viable AI products 40% faster on Elasticsearch.\n\n“In the end, the quality of your application will depend more on your data than on your choice of model,” Nair says. “In production, we see that how your data connects to the model is what matters most. Accuracy, cost, and simplicity are the three dials you have to be obsessed with, and it’s on providers like us to make those easier for developers.”",
 "wordCount": 1501,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI",
 "isBasedOn": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNWJmOE9yWnJBQlpON1ZLQlZic1lqVGNjLTVSZHlRbkFhOWFwU0FCNlZwMkZsNlBxTk9nbmcyaGRpU0Rya3Y5ZUgzZ3JGR2pILWRNZlVHUzJHdzl2OWRlMjVqVllFeGpwS0JZVjNwQlpwMzBESUQ4T2Y4U3dyRnZsMmxsUWpaTU8xTU1Dc1NFUWwyV240WnFj?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -160,14 +160,7 @@
 "@type": "ImageObject",
 "url": "https://ainewsradar.xyz/favicon.ico"
 }
-},
-"mentions": [
-{
-"@type": "Thing",
-"name": "Autonomous Agent",
-"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
-]
 },
 {
 "@type": "FAQPage",
@@ -177,7 +170,7 @@
 "name": "What are the key facts regarding The retrieval architecture that gets AI to production?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Anaconda researchers: Published a report showing safety scores do not predict policy adherence, with models making autonomous choices in 91% of test cases Models operate on reward systems with a default bias toward deciding, creating policy compliance risks if left unconstrained downstream Models made direct choices for customers in 91% of unconstrained scenarios. Responsibility for AI safety is shifting decisively from frontier labs to implementing enterprises."
+"text": "Industry Leaders: The retrieval architecture that gets AI to production The retrieval architecture that gets AI to production VentureBeat. The retrieval architecture that gets AI to production."
 }
 },
 {
@@ -185,7 +178,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "The disconnect between public model safety ratings and adherence to custom enterprise policies exposes a critical blind spot in AI governance. As IDC projects enterprise AI agents to hit 1 billion by 2029, establishing downstream real-time behavioral guardrails and decision-boundary auditing is a matter of corporate survival."
+"text": "The retrieval architecture that gets AI to production VentureBeat"
 }
 }
 ]
@@ -251,7 +244,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policies in production. Testing 24 models across 13 vendors in simulated financial firm contexts, researchers found that models made the final choice for customers in 91% of answers without instructions, shifting the burden of safety enforcement from frontier labs to implementing enterprises.
+            The retrieval architecture that gets AI to production VentureBeat
           </p>
         </div>
 
@@ -261,7 +254,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Anaconda researchers: Published a report showing safety scores do not predict policy adherence, with models making autonomous choices in 91% of test cases</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Models operate on reward systems with a default bias toward deciding, creating policy compliance risks if left unconstrained downstream</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Models made direct choices for customers in 91% of unconstrained scenarios.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Responsibility for AI safety is shifting decisively from frontier labs to implementing enterprises.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Industry Leaders: The retrieval architecture that gets AI to production</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Context &amp; Motivation]</strong> The retrieval architecture that gets AI to production VentureBeat.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> The retrieval architecture that gets AI to production.</li>
           </ul>
         </section>
         
@@ -352,7 +345,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The disconnect between public model safety ratings and adherence to custom enterprise policies exposes a critical blind spot in AI governance. As IDC projects enterprise AI agents to hit 1 billion by 2029, establishing downstream real-time behavioral guardrails and decision-boundary auditing is a matter of corporate survival.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The retrieval architecture that gets AI to production VentureBeat</p>
         </div>
         
 
@@ -450,7 +443,7 @@
       id: "e1c228f132ce1fae",
       type: "news",
       title: "The retrieval architecture that gets AI to production",
-      snippet: "Anaconda researchers published a report revealing weak correlation between general AI safety scores and whether models strictly follow company policie",
+      snippet: "The retrieval architecture that gets AI to production VentureBeat — Reported by VentureBeat AI: The retrieval architecture that gets AI to production.",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
