@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The retrieval architecture that gets AI to… | AI News Radar</title>
-  <meta name="description" content="As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not">
+  <meta name="description" content="Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo">
   <meta name="ainr-tags" content="💼 Business Cases, news, VentureBeat AI, The retrieval architecture that gets AI to production, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="The retrieval architecture that gets AI to… | AI News Radar">
-  <meta property="og:description" content="As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not">
+  <meta property="og:description" content="Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/e1c228f132ce1fae">
   <meta name="twitter:title" content="The retrieval architecture that gets AI to… | AI News Radar">
-  <meta name="twitter:description" content="As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not">
+  <meta name="twitter:description" content="Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="The retrieval architecture that gets AI to production">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/e1c228f132ce1fae">
-  <meta name="citation_abstract" content="As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not">
+  <meta name="citation_abstract" content="Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "The retrieval architecture that gets AI to production",
-"description": "As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not",
+"description": "Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "As organizations build their own AI applications and agents, the same failure mode keeps showing up: applications that handle a flawless demo are falling apart in production. The surprising part? It’s usually not the model’s fault, but rather, the conditions underneath it. More often than not, the culprit is retrieval, or the process of finding and pulling the most relevant pieces of information or documents from data in response to a query.\n\nAt prototype scale, teams work with limited datasets and relatively predictable queries and traffic. Three things change once an application ships: data volumes grow, demand turns unpredictable, and latency requirements arrive alongside cost constraints.\n\nThe retrieval architecture that gets an AI application through a successful demo may not be the one that can carry it through production. Part of the problem is that a demo rarely tests what it looks like it’s testing.\n\n“A demo is a shallow test of the solution to a deep problem,” says Ajay Nair, general manager of Elasticsearch and Platform at Elastic. “It’s built around a small, clean dataset with a handful of well-chosen queries. That’s not what the application will actually face once it’s handling the real depth and messiness of enterprise data.”\n\nMoving from demo to production isn’t just a matter of more traffic. The shift changes what the system needs to be. The configuration that works for a demo environment rarely holds as data grows; each stage of growth can require rearchitecting rather than just adding capacity. This data sits in proprietary business systems, in documents that change while the application runs, and in records tied to one customer or account. The model combines what comes back from those systems and applies judgment to it, but its reasoning is bounded by what retrieval surfaces. Anything search misses is effectively invisible to the model, so the model doesn’t even know it’s missing something.\n\nA production retrieval system has four pieces that need to stay in sync: indexing, query understanding, the embedding models used across both, and the ranking and retrieval infrastructure that brings the results together.\n\nLLMs work differently from conventional search. Rather than explicitly matching indexed documents against a query, they use learned representations to interpret a question and generate a response. Retrieval has to evolve alongside that: an embedding model extracts signals from the documents and the incoming query, and the retrieval and ranking layer determines what comes back. When those pieces operate independently, relevance breaks down**, yielding** bad outcomes, Nair says.\n\n“If the systems responsible for understanding queries and retrieving documents aren’t working together, your relevance is going to suffer,” he explains. “A mismatch anywhere in that chain disproportionately affects the quality of results you get.”\n\nIndex and query vectors have to come from the same embedding model**; otherwise,** the similarity scores between them stop meaning much. If the relevance layer also falls out of sync with the rest of the retrieval stack, result quality can degrade even when the underlying corpus has the right answer.\n\nKeeping all these pieces together reduces the integration, access control, and relevance-tuning work the application team has to manage.\n\n“Nobody wants to build an entire retrieval system,” Nair says. “They want to be able to set up an LLM, point it at their documents, and get the right answer back. It shouldn’t require you to have a PhD to get accurate results out of your business system.”\n\nNair explains how this looks in practice. “FRAIM, which builds knowledge search for AI applications, consolidated its text and vector search onto Elasticsearch rather than running them as separate systems. This cut its overall search platform costs by more than half and shortened the time it took to build RAG and agent features on top.”\n\nSearch itself has changed. Users used to type keywords into a box; now they ask natural-language questions right alongside keyword search, often in the same session, often to the same system. Whether that system is a search box or an AI agent, it has to handle both. Vector search finds documents that resemble a question even when they share no keywords with it. For instance, it works out that a question about cold coffee can be well served by an iced latte. But in production, targeted retrieval comes into play.\n\n“You need a part number, the name of a user, the name of a customer and incident IDs. Vectors do not do well at that,” Nair says. “That’s where conventional semantic search comes in, because they’re able to do fact-based retrieval on the information. You need both.”\n\nNair is making the case for the importance of hybrid retrieval, a search method that combines vector search and keyword search. Vectors are built to understand intent, so they’ll return something semantically close rather than the specific record asked for. Keyword search is built for precision, so it needs the query to share the document’s own words to find it. Each is doing exactly what it’s designed to do, but the gap only shows up at production scale, once real users start asking real questions in their own words while still expecting exact answers for exact things, which is more than a demo built around a handful of well-chosen test queries tends to reveal.\n\nProduction RAG systems converged on hybrid retrieval because teams discovered they needed both halves, and Nair says he rarely sees an enterprise application sustain past the prototype stage running on vectors alone.\n\n“Costs balloon when you ask the model to do more than it needs to,” Nair says. “The mistake you can make with a new technology is asking it to do everything, when you should really be asking it to do the thing it’s good at. Models are good at judgment. You don’t need them to figure out how to connect to a data store and retrieve and determine what records to go evaluate. That’s what we’re here to handle.”\n\nOne way to manage that cost is to narrow the information before it reaches the model. A query planner can filter records at the data layer; passing a broad set of candidates to an LLM and asking it to make that selection means paying to process those candidates as tokens. The data store can push down queries, precompute what it can, and shape the context the model receives, leaving the model to reason over the relevant information.\n\nThe retrieval layer has its own costs, too. Storing the source documents is only part of the footprint: vector representations and search indexes add storage requirements, while keeping retrieval fast can increase memory demands. As the corpus grows, teams need to consider what they store, what they keep in memory, and how compression affects the system’s ability to find relevant results.\n\nThe goal is to reduce unnecessary processing and storage while preserving answer quality. That makes retrieval design part of the application’s economics, alongside the choice of model.\n\nElasticsearch Vector Database addresses these challenges by running vector and keyword search together on a single index, with storage, indexing, and quantization settings tuned together for accuracy, performance, and cost.\n\nFor example, Elastic’s Better Binary Quantization compresses vector memory by up to 32x while maintaining high recall. Auto-calibration tunes quantization to the data and adjusts as workloads scale. These capabilities address a practical production tradeoff: reducing memory requirements without losing the relevant information the application needs.\n\nTeams can also bring their own embedding models or use Elastic’s native Jina AI embedding and reranking models through the Elastic Inference Service. Bringing these functions together reduces the number of components teams need to integrate and maintain.\n\n“Elastic Vector Database takes all of that learning and expertise in Elasticsearch and makes it a default, as opposed to a task for the user,” Nair says. “Elastic handles the infrastructure complexity, so developers can focus on building applications, not the infrastructure beneath them.”\n\nThe security, access controls, and recovery capabilities teams expect from Elasticsearch are built in, alongside the retrieval infrastructure.\n\nFor teams moving an AI application from prototype to production, there are three architectural choices worth making early. First, plan for hybrid retrieval from the start, rather than designing around vectors alone.\n\nSecond, keep the system model-agnostic, because the models that deliver the best relevance will continue to change and locking into one provider limits the ability to adapt.\n\nThird, enforce strict access controls before connecting an LLM to proprietary data, limiting what the model can access, auditing that access, and tightly controlling write permissions. The IDC study Elastic published in August found that 11 enterprise customers across financial services, healthcare, retail, and government got to minimum viable AI products 40% faster on Elasticsearch.\n\n“In the end, the quality of your application will depend more on your data than on your choice of model,” Nair says. “In production, we see that how your data connects to the model is what matters most. Accuracy, cost, and simplicity are the three dials you have to be obsessed with, and it’s on providers like us to make those easier for developers.”",
 "wordCount": 1501,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Amazon, Large Language Model, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Amazon, Large Language Model",
 "isBasedOn": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNWJmOE9yWnJBQlpON1ZLQlZic1lqVGNjLTVSZHlRbkFhOWFwU0FCNlZwMkZsNlBxTk9nbmcyaGRpU0Rya3Y5ZUgzZ3JGR2pILWRNZlVHUzJHdzl2OWRlMjVqVllFeGpwS0JZVjNwQlpwMzBESUQ4T2Y4U3dyRnZsMmxsUWpaTU8xTU1Dc1NFUWwyV240WnFj?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -171,11 +171,6 @@
 "@type": "Thing",
 "name": "Large Language Model",
 "sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
-},
-{
-"@type": "Thing",
-"name": "Autonomous Agent",
-"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
 ]
 },
@@ -187,7 +182,7 @@
 "name": "What are the key facts regarding The retrieval architecture that gets AI to production?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Ajay Nair (GM of Elasticsearch and Platform at Elastic), enterprise AI engineering teams: Analyzed why AI demos fail in production due to retrieval bottlenecks and outlined the four interdependent components of robust production-grade retrieval systems Demos rely on small, clean static datasets, whereas production environments expose systems to messy, dynamic, and siloed enterprise data that standard search misses AI applications fail in production not because of LLM reasoning limitations, but due to flawed underlying retrieval mechanisms. Production retrieval requires synchronized orchestration across four pillars: indexing, query parsing, embedding models, and ranking infrastructure."
+"text": "Ajay Nair, General Manager of Elasticsearch and Platform at Elastic: Analyzed why AI prototypes fail in production, emphasizing the need to re-architect retrieval, indexing, and ranking pipelines Exploding data volumes, unpredictable queries, and strict latency/cost limits expose the flaws of shallow demo testing Shallow demo testing fails to expose architectural fragilities caused by exploding enterprise data and dynamic traffic. Production-grade retrieval requires synchronizing indexing, query understanding, embedding, and ranking infrastructure."
 }
 },
 {
@@ -195,7 +190,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "An LLM's reasoning ceiling is strictly bounded by the recall precision of its underlying retrieval architecture. In the RAG era, missing context means the model is operating in a blind spot. As enterprise AI agents evolve toward multi-step autonomous execution, deep hybrid search architectures combining vector embeddings and traditional lexical retrieval have transitioned from optional tweaks to core production lifelines."
+"text": "An LLM's reasoning is strictly bounded by the quality of data surfaced by its retrieval engine. The true bottleneck in enterprise AI deployment is no longer raw model scale, but the engineering of high-throughput, low-latency, semantically aligned RAG retrieval architectures."
 }
 }
 ]
@@ -261,7 +256,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not due to foundation model flaws, but inadequate underlying retrieval architectures. Ajay Nair, general manager of Elasticsearch and Platform at Elastic, emphasizes that production-grade retrieval requires synchronizing four complex components: indexing, query understanding, dual-sided embedding models, and ranking infrastructure to handle messy enterprise data.
+            Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Moving beyond shallow demos requires synchronizing indexing, query understanding, embedding models, and ranking infrastructure for massive enterprise data.
           </p>
         </div>
 
@@ -271,7 +266,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Ajay Nair (GM of Elasticsearch and Platform at Elastic), enterprise AI engineering teams: Analyzed why AI demos fail in production due to retrieval bottlenecks and outlined the four interdependent components of robust production-grade retrieval systems</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Demos rely on small, clean static datasets, whereas production environments expose systems to messy, dynamic, and siloed enterprise data that standard search misses</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> AI applications fail in production not because of LLM reasoning limitations, but due to flawed underlying retrieval mechanisms.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Production retrieval requires synchronized orchestration across four pillars: indexing, query parsing, embedding models, and ranking infrastructure.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Ajay Nair, General Manager of Elasticsearch and Platform at Elastic: Analyzed why AI prototypes fail in production, emphasizing the need to re-architect retrieval, indexing, and ranking pipelines</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Exploding data volumes, unpredictable queries, and strict latency/cost limits expose the flaws of shallow demo testing</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Shallow demo testing fails to expose architectural fragilities caused by exploding enterprise data and dynamic traffic.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Production-grade retrieval requires synchronizing indexing, query understanding, embedding, and ranking infrastructure.</li>
           </ul>
         </section>
         
@@ -362,7 +357,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">An LLM&#x27;s reasoning ceiling is strictly bounded by the recall precision of its underlying retrieval architecture. In the RAG era, missing context means the model is operating in a blind spot. As enterprise AI agents evolve toward multi-step autonomous execution, deep hybrid search architectures combining vector embeddings and traditional lexical retrieval have transitioned from optional tweaks to core production lifelines.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">An LLM&#x27;s reasoning is strictly bounded by the quality of data surfaced by its retrieval engine. The true bottleneck in enterprise AI deployment is no longer raw model scale, but the engineering of high-throughput, low-latency, semantically aligned RAG retrieval architectures.</p>
         </div>
         
 
@@ -408,6 +403,14 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/a0d65af9a828a504" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://imgproxy.divecdn.com/TdkWLzuvSB73h9Jv5F_OjkCQ5UlMG_5OYasDVUHZY_A/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDIxMDMwODAzLmpwZw==.webp" alt="Researchers say attackers are exploiting NemesIIS, a critical Microsoft IIS flaw disclosed Tuesday; Huntress: 1,500+ servers at 1,400+ orgs have been impacted (David Jones/Cybersecurity Dive)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Cybersecurity Dive</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Researchers say attackers are exploiting NemesIIS, a critical Microsoft IIS flaw disclosed Tuesday; Huntress: 1,500+ servers at 1,400+ orgs have been impacted (David Jones/Cybersecurity Dive)</h4>
+            </a>
+            
             <a href="/news/aa01d39b602771ec" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/bloomberg_nextdc-in-talks-with-potential-suitors-a.jpg" alt="Nextdc In Talks With Potential Suitors, Goodman Raises Stake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -416,28 +419,20 @@
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Nextdc In Talks With Potential Suitors, Goodman Raises Stake</h4>
             </a>
             
+            <a href="/news/7ea6b5c824d65520" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="US draft law that could restrict publication of open weights AI models [pdf]" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">US draft law that could restrict publication of open weights AI models [pdf]</h4>
+            </a>
+            
             <a href="/news/059f8b8b4c8d2d41" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/tc_bfae554725195f3e.jpg" alt="World Mechanics launches with $30 million to peer inside the AI that powers robots" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">TechCrunch</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">World Mechanics launches with $30 million to peer inside the AI that powers robots</h4>
-            </a>
-            
-            <a href="/news/db0fd189d2db6838" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://images.axios.com/gAdeXutwg6bg4mj8SdyC0Rui6_A=/0x0:1920x1080/1366x768/2025/10/15/1760548750978.jpeg" alt="Xage, which provides identity security in critical environments, raised a $65M Series C led by GI Partners with participation from Piva, SAIC, Aramco, and more (Chris Metinko/Axios)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Axios</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Xage, which provides identity security in critical environments, raised a $65M Series C led by GI Partners with participation from Piva, SAIC, Aramco, and more (Chris Metinko/Axios)</h4>
-            </a>
-            
-            <a href="/news/5f2d3f99584a4b8f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261208-nvidia-supermicro-vl-1034a-c2f3a2.jpg" alt="Lawsuit: a former Supermicro employee says he was fired in 2023 after raising concerns about the sale of Nvidia chip-equipped equipment to a Chinese university (Gretchen Morgenson/NBC News)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">NBC News</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Lawsuit: a former Supermicro employee says he was fired in 2023 after raising concerns about the sale of Nvidia chip-equipped equipment to a Chinese university (Gretchen Morgenson/NBC News)</h4>
             </a>
             
               </div>
@@ -460,7 +455,7 @@
       id: "e1c228f132ce1fae",
       type: "news",
       title: "The retrieval architecture that gets AI to production",
-      snippet: "As organizations scale AI applications and autonomous agents from prototypes to production, a recurring failure mode emerges where systems crumble not",
+      snippet: "Ajay Nair, GM of Elasticsearch and Platform at Elastic, highlights that AI prototypes fail in production due to inadequate retrieval architectures. Mo",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
