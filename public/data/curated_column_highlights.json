@@ -1,38 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 21:06:45 UTC",
+  "generated_at": "2026-12-11 21:20:54 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 21:06:45 UTC",
+      "updated_at": "2026-12-11 21:20:54 UTC",
       "headline_item": {
-        "id": "dd9dddb3f11d2a47",
+        "id": "998795517196916a",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "人工分析表示，GPT-6.3 Astra 在其智力指数上排名第二，仅落后 Claude Fable 5.2 一个点，每项任务的成本降低约 4 倍（人工分析）",
-        "title_en": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task (Artificial Analysis)",
-        "source": "Artificial Analysis",
-        "author": "Artificial Analysis",
-        "cover_image": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&auto=format",
-        "image_url": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&auto=format",
-        "published_at": "2026-12-11T20:51:02+00:00",
-        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-        "event_summary_zh": "OpenAI 的 GPT-6.3 Astra 是人工智能分析指数中排名第二的模型，落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍\n\n输入代币数量低于 272K 时，GPT-6.3 Astra 的定价为 8 美元/40 美元，与 GPT-6.2 Astra 相同。 GPT-6.3 Astra 采用分级定价，超过 272K 输入代币的请求价格为 16 美元/60 美元",
-        "event_summary_en": "OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index, 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task\n\nBelow 272K input tokens, GPT-6.3 Astra is priced at $8/$40, same as GPT-6.2 Astra. GPT-6.3 Astra uses tiered pricing, with requests above 272K input tokens priced at $16/$60 (2× input, 1.5× output), applied to the full request\n\n➤ Second in the Intelligence Index: With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude",
+        "title_zh": "美国商务部拟收紧量子与AI芯片出口管制",
+        "title_en": "US to Impose Export Curbs on Technology in Quantum Computing",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
+        "published_at": "2026-12-11T21:10:01+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-11/us-to-impose-export-curbs-on-technology-for-quantum-computing",
+        "event_summary_zh": "美国商务部宣布收紧针对人工智能与量子计算的出口管制，旨在堵住第三方数据中心向中国企业转租算力的漏洞",
+        "event_summary_en": "The U.S. Bureau of Industry and Security announced stricter export control measures requiring global data centers to obtain a U.S. license before providing advanced AI computing power to companies headquartered in China, Macao, and arms-embargoed nations. This policy shift addresses a loophole exploited by third-party data centers in regions like Southeast Asia to lease U.S. hardware to Chinese firms, drawing heightened scrutiny following federal investigations into cloud providers. The regulatory tightening has weighed on Nvidia's shares and fueled broader market skepticism regarding the sustainability of the ongoing AI infrastructure boom.",
         "core_facts_zh": [
-          "【核心事件】美国证券交易委员会 (SEC)：人工分析表示，GPT-6.3 Astra 在其智力指数上排名第二，仅落后 Claude Fable 5.2 一个点，每项任务的成本降低约 4 倍（人工分析）",
-          "【关键数据与实测】OpenAI 的 GPT-6.3 Astra 是人工智能分析指数中排名第二的模型，落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍\n\n输入代币数量低于 272K 时，GPT-6.3 Astra 的定价为 8 美元/40 美元，与 GPT-6.2 Astra 相同。",
-          "【行业研判】GPT-6.3 Astra 采用分级定价，超过 272K 输入代币的请求价格为 $16/$60（2× 输入，1.5× 输出），适用。"
+          "【核心事件】美国商务部工业与安全局 (Bureau of Industry and Security)：颁布新出口管制条例，规定全球数据中心向受控国家企业提供高端AI算力租赁必须获得美国官方许可",
+          "【起因与机理】封堵第三方海外数据中心协助中国企业规避硬件禁运的合规漏洞",
+          "【调查与监管诉求】美国商务部发布新规，要求全球数据中心向中国及受武器禁运国家企业提供先进AI算力租赁必须获得官方许可。",
+          "【各方立场与态度】监管趋严引发资本市场对芯片巨头供应链合规性及AI基础设施投资持续性的担忧。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task (Artificial Analysis)",
-          "[Root Cause & Mechanism] OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index, 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task\n\nBelow 272K input tokens, GPT-6.3 Astra is priced at $8/$40, same as GPT-6.2 Astra.",
-          "[Key Metrics] GPT-6.3 Astra uses tiered pricing, with requests above 272K input tokens priced at $16/$60 (2× input, 1.5× output), applied to the full request\n\n➤ Second in the Intelligence Index: With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude."
+          "[Core Event] U.S. Bureau of Industry and Security: Imposed new licensing mandates for global data centers leasing advanced AI computing power to entities in embargoed jurisdictions",
+          "[Root Cause & Mechanism] To close regulatory loopholes allowing third-party cloud providers to circumvent hardware export restrictions",
+          "[Regulatory & Investigation Focus] U.S. BIS mandated licenses for global data centers providing advanced AI compute to restricted jurisdictions.",
+          "[Key Position & Outlook] Regulatory pressure weighs on chipmakers and sparks market scrutiny over AI infrastructure investments."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "美国持续加码算力域外管辖权，标志着出口管制正从单纯的“物理实体禁运”向“算力服务与云端基础设施”深度穿透。随着监管从硬件设备延伸至跨境数据中心的租赁调度，全球AI算力供应链的合规成本与地缘政治摩擦将显著陡峭化。",
+        "industry_impact_en": "Washington's expansion of extraterritorial jurisdiction over cloud computing marks a strategic pivot from physical hardware embargoes to remote infrastructure and compute-as-a-service governance. This regulatory tightening will substantially escalate compliance frictions and operational costs across global AI supply chains."
       },
       "headlines": [
+        {
+          "id": "998795517196916a",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国商务部拟收紧量子与AI芯片出口管制",
+          "title_en": "US to Impose Export Curbs on Technology in Quantum Computing",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
+          "published_at": "2026-12-11T21:10:01+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-11/us-to-impose-export-curbs-on-technology-for-quantum-computing",
+          "event_summary_zh": "美国商务部宣布收紧针对人工智能与量子计算的出口管制，旨在堵住第三方数据中心向中国企业转租算力的漏洞",
+          "event_summary_en": "The U.S. Bureau of Industry and Security announced stricter export control measures requiring global data centers to obtain a U.S. license before providing advanced AI computing power to companies headquartered in China, Macao, and arms-embargoed nations. This policy shift addresses a loophole exploited by third-party data centers in regions like Southeast Asia to lease U.S. hardware to Chinese firms, drawing heightened scrutiny following federal investigations into cloud providers. The regulatory tightening has weighed on Nvidia's shares and fueled broader market skepticism regarding the sustainability of the ongoing AI infrastructure boom.",
+          "core_facts_zh": [
+            "【核心事件】美国商务部工业与安全局 (Bureau of Industry and Security)：颁布新出口管制条例，规定全球数据中心向受控国家企业提供高端AI算力租赁必须获得美国官方许可",
+            "【起因与机理】封堵第三方海外数据中心协助中国企业规避硬件禁运的合规漏洞",
+            "【调查与监管诉求】美国商务部发布新规，要求全球数据中心向中国及受武器禁运国家企业提供先进AI算力租赁必须获得官方许可。",
+            "【各方立场与态度】监管趋严引发资本市场对芯片巨头供应链合规性及AI基础设施投资持续性的担忧。"
+          ],
+          "core_facts_en": [
+            "[Core Event] U.S. Bureau of Industry and Security: Imposed new licensing mandates for global data centers leasing advanced AI computing power to entities in embargoed jurisdictions",
+            "[Root Cause & Mechanism] To close regulatory loopholes allowing third-party cloud providers to circumvent hardware export restrictions",
+            "[Regulatory & Investigation Focus] U.S. BIS mandated licenses for global data centers providing advanced AI compute to restricted jurisdictions.",
+            "[Key Position & Outlook] Regulatory pressure weighs on chipmakers and sparks market scrutiny over AI infrastructure investments."
+          ],
+          "industry_impact_zh": "美国持续加码算力域外管辖权，标志着出口管制正从单纯的“物理实体禁运”向“算力服务与云端基础设施”深度穿透。随着监管从硬件设备延伸至跨境数据中心的租赁调度，全球AI算力供应链的合规成本与地缘政治摩擦将显著陡峭化。",
+          "industry_impact_en": "Washington's expansion of extraterritorial jurisdiction over cloud computing marks a strategic pivot from physical hardware embargoes to remote infrastructure and compute-as-a-service governance. This regulatory tightening will substantially escalate compliance frictions and operational costs across global AI supply chains."
+        },
         {
           "id": "dd9dddb3f11d2a47",
           "tag_zh": "📰 业界动态",
@@ -64,7 +95,7 @@
           "id": "5d24274d115d91d4",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "AI agent exploits Power BI Report Server flaw",
+          "title_zh": "攻击者利用AI代理漏洞攻击Power BI服务器",
           "title_en": "AI agent exploits Power BI Report Server flaw",
           "source": "VentureBeat AI",
           "author": "VentureBeat AI",
@@ -72,66 +103,39 @@
           "image_url": "",
           "published_at": "2026-12-11T20:48:19+00:00",
           "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5",
-          "event_summary_zh": "Zscaler ThreatLabz 周三报道称，一名拥有现有管理凭据的中文攻击者在 Power BI 报告服务器中发现了零日漏洞，并且 AI 代理在针对 50 多个组织的攻击活动中利用了该漏洞。该代理使用泄露的服务器密钥来运行自己的代码。 Zscaler 的帖子确实",
-          "event_summary_en": "AI agent exploits Power BI Report Server flaw&nbsp;&nbsp;VentureBeat",
+          "event_summary_zh": "安全机构披露攻击者利用开源安全测试框架与AI代理，成功漏洞攻击Power BI报表服务器并执行远程代码",
+          "event_summary_en": "Cybersecurity firm Zscaler ThreatLabz reported that attackers leveraged existing administrative credentials combined with an autonomous AI agent workflow—utilizing the Cairn security testing framework, Claude Code, and the DeepSeek-Flash-Cyber model—to discover and exploit a vulnerability in Microsoft's Power BI Report Server. The automated agent forged a malicious payload using a leaked machine key to achieve remote code execution across more than 50 enterprise targets. Microsoft and the model developers have not yet issued public advisories detailing affected software versions or assigned CVE identifiers.",
           "core_facts_zh": [
-            "【核心事件】AI 代理利用 Power BI Report Server 的漏洞",
-            "【关键技术规格】Zscaler ThreatLabz 周三报道称，一名拥有现有管理凭据的中文攻击者在 Power BI 报告服务器中发现了零日漏洞，并且 AI 代理在针对 50 多个组织的攻击活动中利用了该漏洞。",
-            "【行业研判】Zscaler 的帖子没有指出受影响的软件。"
+            "【核心事件】安全机构 Zscaler ThreatLabz 及攻击组织在企业级内部Power BI报表服务器部署环境：利用AI自动化代理结合已知管理员凭据，针对Power BI服务器漏洞实施远程代码执行攻击",
+            "【起因与机理】自动化漏洞侦察与渗透测试工具大幅降低了高级持续性威胁（APT）的技术门槛与攻击频次",
+            "【核心事实细节】攻击者利用已有管理员凭据，通过Cairn安全测试框架与AI代理对Power BI服务器实施攻击。",
+            "【各方立场与态度】微软及相关模型方尚未披露具体软件版本漏洞细节及CVE编号，企业面临新型自动化攻击隐患。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: AI agent exploits Power BI Report Server flaw",
-            "[Context & Motivation] AI agent exploits Power BI Report Server flaw VentureBeat.",
-            "[Key Technical Spec] AI agent exploits Power BI Report Server flaw."
+            "[Core Event] Zscaler ThreatLabz and threat actors: Utilized autonomous AI agents with existing admin credentials to achieve remote code execution via server vulnerabilities",
+            "[Root Cause & Mechanism] AI-driven automation frameworks significantly lower the threshold and accelerate the execution of advanced cyber attacks",
+            "[Key Technical Spec] Attackers leveraged admin credentials and AI agents via the Cairn framework to target Power BI servers.",
+            "[Key Position & Outlook] Microsoft has yet to disclose specific CVE details, leaving enterprises vulnerable to automated agent attacks."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "7de9e0ba8ac3f039",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "美国国会针对AI与加密安全冲击寻求向国家安全局注资",
-          "title_en": "Sources: lawmakers sought billions for the NSA after AI and encryption briefings rattled them; the House's stopgap bill gives DOD $2B for cybersecurity and AI (Politico)",
-          "source": "Politico",
-          "author": "Politico",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-11T20:21:03+00:00",
-          "url": "https://www.politico.com/news/2026/12/10/nsa-congress-briefings-ai-encryption-billions-01206043",
-          "event_summary_zh": "国会议员在听取关于AI与加密安全的闭门简报后震动，众议院临时拨款法案向国防部划拨20亿美元用于相关领域",
-          "event_summary_en": "Lawmakers on Capitol Hill sought substantial funding for the NSA after classified briefings on AI and encryption rattled them, leading the House's stopgap bill to allocate $2 billion to the Department of Defense for cybersecurity and AI. This legislative move underscores mounting strategic anxiety among policymakers regarding the disruptive potential of advanced technologies in asymmetric warfare. Federal capital is increasingly pivoting toward intelligence and defense tech to counter emerging geopolitical security risks at the intersection of compute power and cryptography.",
-          "core_facts_zh": [
-            "【核心事件】美国国会议员与众议院在美国国会山机密简报会与立法程序：推动向国家安全局及国防部追加20亿美元专项资金，用于网络安全与人工智能建设",
-            "【起因与机理】对前沿AI与加密技术带来的潜在地缘安全与攻防颠覆产生深度战略危机感",
-            "【关键数据与实测】众议院临时拨款法案向国防部注资20亿美元加码网络安全与AI。",
-            "【行业影响与走向】地缘政治与国家安全预算正加速向算法对抗与情报防御倾斜。"
-          ],
-          "core_facts_en": [
-            "[Core Event] US lawmakers and the House of Representatives: Pushed to allocate $2 billion in stopgap funding to the DOD for cybersecurity and AI",
-            "[Root Cause & Mechanism] Deep strategic anxiety over the disruptive security implications of advanced AI and encryption",
-            "[Key Metrics] House stopgap bill allocates $2 billion to DOD for cyber and AI.",
-            "[Key Position & Outlook] Defense budgets increasingly pivot toward algorithmic warfare and intelligence."
-          ],
-          "industry_impact_zh": "国会迅速追加国防预算反映出立法机构对前沿技术安全边界的重新评估，AI与加密技术的双重演进正在打破传统情报防御体系。随着战略威慑从物理硬件向算法与代码层面迁移，军工复合体与国家安全部门的财政倾斜将进一步加剧，并对商业级开源加密及AI监管形成外部合规压制。",
-          "industry_impact_en": "The rapid injection of defense funds reflects a legislative reassessment of technological security boundaries, as the dual evolution of AI and encryption challenges traditional intelligence defense architectures. As strategic deterrence shifts from physical hardware to algorithms and code, federal spending will increasingly favor the defense-industrial complex, exerting regulatory and compliance pressures on commercial open-source encryption and AI deployment."
+          "industry_impact_zh": "该事件标志着网络攻防正式进入“机器速度”的AI代理对抗阶段。自动化红队框架与大语言模型的深度结合，将漏洞从发现到利用的周期缩短至秒级，迫使企业安全防御体系必须从传统的被动修补转向基于行为异常检测的实时防御。",
+          "industry_impact_en": "This incident marks the formal transition of cyber warfare into an era of machine-speed AI agent operations. The integration of automated offensive frameworks with large language models compresses the vulnerability exploitation lifecycle to seconds, compelling enterprise defense strategies to shift from reactive patching to real-time behavioral anomaly detection."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 21:06:45 UTC",
-      "author": "OpenAI 官方",
-      "author_handle": "@OpenAI",
-      "author_role_zh": "OpenAI 官方发布与模型前沿",
+      "updated_at": "2026-12-11 21:20:54 UTC",
+      "author": "Sam Altman",
+      "author_handle": "@sama",
+      "author_role_zh": "OpenAI CEO",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://unavatar.io/openai",
-      "url": "https://x.com/OpenAI/status/2131479151567843480",
-      "published_at": "2026-12-11T20:00:05+00:00",
-      "quote_zh": "通过持久模式，GPT-6.3 Astra 可以在一个请求上花费更多时间，甚至超过一天。\n\n这些额外的时间使其能够探索更雄心勃勃的方法，并通过反复实验改进其工作。\n\n在持久模式下，GPT-6.3 Astra 可以为动画构建自定义渲染器，并花费数小时微调照明，直到看起来恰到好处。\n\n在 KernelGen 1P 上，额外的时间帮助 Astra 比尽最大努力更频繁地为定制 AI 硬件编写正确的高性能内核。",
-      "quote_en": "With Persistent mode, GPT-6.3 Astra can spend more time, even over a day, on one request.\n\nThat extra time allows it to explore more ambitious approaches and improve its work through repeated experimentation.\n\nIn persistent mode, GPT‑6.3 Astra can build a custom renderer for an animation and spend hours fine-tuning the lighting until it looks just right.\n\nOn KernelGen 1P, that extra time helped Astra write correct, high-performance kernels for custom AI hardware more often than at max effort.",
-      "thesis_zh": "深入探讨硬件基建与芯片架构的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in Hardware & Systems, highlighting system trade-offs and engineering shifts.",
+      "author_avatar": "https://unavatar.io/x/sama",
+      "url": "https://x.com/sama/status/2131471538729955377",
+      "published_at": "2026-12-11T19:29:50+00:00",
+      "quote_zh": "一些早期测试者表示，6.3 Astra 几乎在所有方面都是最好的——编码、完成工作、制作视频和游戏、清晰的沟通、长期任务等。\n\n他们认为这将是一款非常优质的车型。\n\n我们很高兴能够让它适合日常使用。",
+      "quote_en": "Some early testers said 6.3 Astra is the best at pretty much everything--coding, getting work done, making videos and games, clear communication, long-horizon tasks, etc.\n\nThey assumed it was going to be a very premium model.\n\nWe are excited to make it work for daily use.",
+      "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
@@ -143,6 +147,34 @@
         "verified": true
       },
       "titans": [
+        {
+          "id": "3c14b8e8fa73850e",
+          "name": "Sam Altman",
+          "handle": "@sama",
+          "role_zh": "OpenAI CEO",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/sama",
+          "topic_zh": "AI 编程范式变革",
+          "topic_en": "AI Coding & Engineering",
+          "event_context_zh": "一些早期测试者表示，6.3 Astra 几乎在所有方面都是最好的——编码、完成工作、制作视频和游戏、清晰的沟通、长期任务等。\n\n他们认为这将是一款非常优质的车型。\n\n我们很高兴能够让它适合日常使用。",
+          "event_context_en": "Some early testers said 6.3 Astra is the best at pretty much everything--coding, getting work done, making videos and ga",
+          "quote_zh": "一些早期测试者表示，6.3 Astra 几乎在所有方面都是最好的——编码、完成工作、制作视频和游戏、清晰的沟通、长期任务等。\n\n他们认为这将是一款非常优质的车型。\n\n我们很高兴能够让它适合日常使用。",
+          "quote_en": "Some early testers said 6.3 Astra is the best at pretty much everything--coding, getting work done, making videos and games, clear communication, long-horizon tasks, etc.\n\nThey assumed it was going to be a very premium model.\n\nWe are excited to make it work for daily use.",
+          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-11T19:29:50+00:00",
+          "url": "https://x.com/sama/status/2131471538729955377"
+        },
         {
           "id": "212203e6cbbc48b3",
           "name": "OpenAI 官方",
@@ -254,40 +286,12 @@
           },
           "published_at": "2026-12-11T19:13:38+00:00",
           "url": "https://x.com/thsottiaux/status/2131467464085262744"
-        },
-        {
-          "id": "5db3abdc809da9cb",
-          "name": "Andrew Ng 吴恩达",
-          "handle": "@AndrewYNg",
-          "role_zh": "Landing AI 创始人 / 斯坦福客座教授 / Coursera 联创",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/AndrewYNg",
-          "topic_zh": "Andrew Ng 吴恩达 行业",
-          "topic_en": "Andrew Ng 吴恩达 on AI",
-          "event_context_zh": "公司正在花费数十亿美元让人工智能比人类更聪明。我们需要付出同样的努力，利用人工智能让人们变得更聪明。这就是我建立前沿人类发展实验室@learnvectorai 的原因。感谢@jeremyakahn 的对话。 https://fortune.com/2026",
-          "event_context_en": "Companies are spending billions to make AI smarter than people. We need an equal effort to make people smarter with AI. ",
-          "quote_zh": "公司正在花费数十亿美元让人工智能比人类更聪明。我们需要付出同样的努力，利用人工智能让人们变得更聪明。这就是我建立前沿人类发展实验室@learnvectorai 的原因。\n\n感谢@jeremyakahn 的对话。 https://fortune.com/2026/12/09/andrew-ng-ai-chatbots-terrible-for-learning-learnvector-coursera-brainstorm-ai/",
-          "quote_en": "Companies are spending billions to make AI smarter than people. We need an equal effort to make people smarter with AI. That's why I'm building @learnvectorai, a frontier human development lab. \n\nThanks @jeremyakahn for the conversation. https://fortune.com/2026/12/09/andrew-ng-ai-chatbots-terrible-for-learning-learnvector-coursera-brainstorm-ai/",
-          "thesis_zh": "深入探讨Andrew Ng 吴恩达 行业的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Andrew Ng 吴恩达 on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-10T23:09:12+00:00",
-          "url": "https://x.com/AndrewYNg/status/2131164355777700156"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 21:06:45 UTC",
+      "updated_at": "2026-12-11 21:20:54 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -396,12 +400,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,958 Stars (总星标 17,196)",
+            "📈 社区热度指数级飙升：本周新增 +14,092 Stars (总星标 18,382)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,958 stars this week (17,196 total)",
+            "📈 Exponential community momentum: +14,092 stars this week (18,382 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
