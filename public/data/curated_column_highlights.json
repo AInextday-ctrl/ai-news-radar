@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 16:21:20 UTC",
+  "generated_at": "2026-12-11 16:38:00 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 16:21:20 UTC",
+      "updated_at": "2026-12-11 16:38:00 UTC",
       "headline_item": {
-        "id": "d7efda14029d4117",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "谷歌将TensorFlow降级维护，全面转向PyTorch与JAX生态",
-        "title_en": "Google puts TensorFlow into maintenance mode with version 2.22 and recommends Keras 3, JAX, or TorchTPU, which runs PyTorch on TPUs, for new generative AI work (Joab Jackson/The Register)",
-        "source": "The Register",
-        "author": "The Register",
-        "cover_image": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-        "image_url": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-        "published_at": "2026-12-11T16:00:14+00:00",
-        "url": "https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937",
-        "event_summary_zh": "谷歌发布TensorFlow 2.22版本并宣布该数学库正式进入维护模式，未来仅修复关键漏洞与更新依赖，标志着历时十年的AI深度学习框架之争尘埃落定",
-        "event_summary_en": "Google Product Solutions Engineer Rodney Witcher announced in the TensorFlow 2.22 release notes that the math library will enter maintenance mode, focusing exclusively on bug fixes and dependency updates. This decision concludes feature development for the 2015-born framework originally created by Martín Abadi, Jeff Dean, and colleagues, marking PyTorch's definitive victory in the AI framework wars as Google pivots resources toward Keras 3, JAX, and TorchTPU.",
+        "id": "de106421abb7d9dd",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "OpenAI首次披露AI推理能耗与水耗详情",
+        "title_en": "OpenAI's first usage figures show that a tiny slice of heavy users is driving AI's real resource load",
+        "source": "THE DECODER",
+        "author": "Manuel Uth",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
+        "published_at": "2026-12-11T16:19:10+00:00",
+        "url": "https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/",
+        "event_summary_zh": "OpenAI发布数据显示，少数高强度用户驱动了大部分推理算力负载，单次任务能耗与资源消耗存在巨大差异",
+        "event_summary_en": "OpenAI released its first detailed analysis of resource usage for ChatGPT and Codex, utilizing data from July 2026. The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
         "core_facts_zh": [
-          "【核心事件】谷歌产品解决方案工程师罗德尼·维奇尔（Rodney Witcher）、谷歌公司：宣布TensorFlow进入维护模式，停止新功能开发，推荐迁移至Keras 3、JAX或使用TorchTPU运行PyTorch",
-          "【起因与机理】长达十年的AI深度学习框架竞争中PyTorch胜出，生成式AI时代技术路线全面迭代",
-          "【关键数据与实测】Buyers spent $227.6B in Q3, with GPU-accelerated systems accounting for 57%。",
-          "【各方立场与态度】标志着自2015年马丁·阿巴迪和杰夫·迪恩推出TensorFlow以来的一个时代的结束。"
+          "【核心事件】OpenAI在AI数据中心运行环境：披露推理任务能耗、间接水耗及碳排放的统计分位数差异",
+          "【起因与机理】阐明AI算力真实负载结构与高强度用户对基础设施的压力",
+          "【关键数据与实测】高强度任务的单次用水量较中位数高出500倍。",
+          "【各方立场与态度】数据中心间接水耗（电力生产侧）远高于现场直连水耗。"
         ],
         "core_facts_en": [
-          "[Core Event] Google Product Solutions Engineer Rodney Witcher and Google: Transition TensorFlow to maintenance mode, ending feature development and recommending Keras 3, JAX, or PyTorch on TPUs",
-          "[Root Cause & Mechanism] PyTorch's decade-long dominance in AI development and the paradigm shift toward generative AI",
-          "[Key Metrics] 6B in Q3, with GPU-accelerated systems accounting for 57%.",
-          "[Key Position & Outlook] Marks the end of an era for the framework introduced in 2015 by Martín Abadi and Jeff Dean."
+          "[Core Event] OpenAI (Data center operating environment): Disclosed statistical distribution of power, indirect water, and carbon consumption for inference tasks",
+          "[Root Cause & Mechanism] To clarify the real-world workload distribution and infrastructure strain caused by power users",
+          "[Key Metrics] The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
+          "[Key Position & Outlook] Indirect water consumption (via electricity generation) exceeds on-site usage."
         ],
-        "industry_impact_zh": "TensorFlow的退潮折射出深度学习基础设施从静态图计算向动态组合式架构的彻底转型。在生成式AI与大模型爆发的推动下，PyTorch凭借极高的灵活性与学术生态垄断了整个研发链条，谷歌此举是通过官方定调来减少内部技术栈分裂，将计算资源集中于JAX和硬件多元化适配上。",
-        "industry_impact_en": "TensorFlow's transition to maintenance mode reflects the structural shift in AI infrastructure from static graph compilation to dynamic, composable architectures. Driven by generative AI and large language models, PyTorch has consolidated the research and production pipelines through unmatched flexibility, prompting Google to officially realign its resources behind JAX and hardware diversification."
+        "industry_impact_zh": "AI推理成本并非线性增长，高价值的长序列推理请求已成为数据中心能耗管理的瓶颈。未来算力定价模型将不可避免地从“token计费”转向“算力负荷与能耗加权计费”，以遏制极端高负载任务对系统稳定性的冲击。",
+        "industry_impact_en": "Inference costs do not scale linearly, and complex long-sequence tasks have become the bottleneck for data center power management. Future pricing models will likely shift from simple token-based billing to resource-intensive weighted pricing to mitigate the systemic impact of extreme-load tasks."
       },
       "headlines": [
+        {
+          "id": "de106421abb7d9dd",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "OpenAI首次披露AI推理能耗与水耗详情",
+          "title_en": "OpenAI's first usage figures show that a tiny slice of heavy users is driving AI's real resource load",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
+          "published_at": "2026-12-11T16:19:10+00:00",
+          "url": "https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/",
+          "event_summary_zh": "OpenAI发布数据显示，少数高强度用户驱动了大部分推理算力负载，单次任务能耗与资源消耗存在巨大差异",
+          "event_summary_en": "OpenAI released its first detailed analysis of resource usage for ChatGPT and Codex, utilizing data from July 2026. The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI在AI数据中心运行环境：披露推理任务能耗、间接水耗及碳排放的统计分位数差异",
+            "【起因与机理】阐明AI算力真实负载结构与高强度用户对基础设施的压力",
+            "【关键数据与实测】高强度任务的单次用水量较中位数高出500倍。",
+            "【各方立场与态度】数据中心间接水耗（电力生产侧）远高于现场直连水耗。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI (Data center operating environment): Disclosed statistical distribution of power, indirect water, and carbon consumption for inference tasks",
+            "[Root Cause & Mechanism] To clarify the real-world workload distribution and infrastructure strain caused by power users",
+            "[Key Metrics] The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
+            "[Key Position & Outlook] Indirect water consumption (via electricity generation) exceeds on-site usage."
+          ],
+          "industry_impact_zh": "AI推理成本并非线性增长，高价值的长序列推理请求已成为数据中心能耗管理的瓶颈。未来算力定价模型将不可避免地从“token计费”转向“算力负荷与能耗加权计费”，以遏制极端高负载任务对系统稳定性的冲击。",
+          "industry_impact_en": "Inference costs do not scale linearly, and complex long-sequence tasks have become the bottleneck for data center power management. Future pricing models will likely shift from simple token-based billing to resource-intensive weighted pricing to mitigate the systemic impact of extreme-load tasks."
+        },
         {
           "id": "d7efda14029d4117",
           "tag_zh": "📰 业界动态",
@@ -91,41 +120,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "d32b3ee5dedfff4a",
-          "tag_zh": "🎁 算力福利",
-          "tag_en": "🎁 Promos & Credits",
-          "title_zh": "伦敦东部现微型算力合作社：众筹GPU运行开源大模型",
-          "title_en": "Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?",
-          "source": "Hacker News",
-          "author": "deepthings",
-          "cover_image": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
-          "image_url": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
-          "published_at": "2026-12-11T15:09:04Z",
-          "url": "https://www.opendemocracy.net/bedroom-datacentres-chinese-models-can-co-ops-save-ai-from-our-tech-overlords/",
-          "event_summary_zh": "伦敦东部GPU合作社（ELGC）通过众筹4张GPU组装微型数据中心，供本地居民运行开源大模型",
-          "event_summary_en": "The East London GPU Co-op (ELGC), co-founded by Nick Botti, has established a micro data centre using four pooled GPUs to provide local residents with access to the Chinese open-source large language model GLM 5.3. This grassroots initiative seeks to bypass Big Tech's extractive data centre monopolies by sharing hardware and maintenance costs among community members. By democratising access to frontier AI capabilities locally, the project offers a viable template for bolstering community data sovereignty and sustainable computing.",
-          "core_facts_zh": [
-            "【核心事件】东部GPU合作社（ELGC）联合创始人尼克·博蒂（Nick Botti）及社区成员在英国伦敦东部社区级微型数据中心：通过众筹4张图形处理器（GPU）组建微型算力池，运行中国开源大语言模型GLM 5.3供本地20余名用户免费使用",
-            "【起因与机理】旨在对抗大型科技公司对AI算力的垄断，降低前沿AI使用门槛，提升社区数据主权并探索去中心化AI路径",
-            "【关键技术规格】ELGC通过众筹4张GPU组建社区微型算力池运行开源大模型。",
-            "【各方立场与态度】为抵抗巨头算力垄断、增强基层社区AI数据主权提供了实践范本。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Nick Botti, co-founder of the East London GPU Co-op (ELGC), and local members: Pooled four GPUs to run the open-source Chinese LLM GLM 5.3, providing free access to over 20 local users",
-            "[Root Cause & Mechanism] To counter Big Tech's monopoly on AI infrastructure, lower the barrier to frontier AI, and promote community data sovereignty",
-            "[Key Technical Spec] ELGC pools four GPUs to establish a community-level computing cluster for open-source LLMs.",
-            "[Key Position & Outlook] Provides a practical blueprint for resisting Big Tech monopolies and ensuring community data sovereignty."
-          ],
-          "industry_impact_zh": "微型算力合作社的兴起表明，在巨头垄断高昂算力基础设施的背景下，边缘去中心化正成为开源生态对抗资本溢价的有效防线。这种社群众筹模式虽然无法直接匹敌超大规模数据中心的算力吞吐，但它开辟了一条兼顾数据主权、低能耗与抗审查的分布式AI应用新范式。",
-          "industry_impact_en": "The rise of grassroots GPU co-operatives highlights a decentralized counter-movement against Big Tech's infrastructural dominance in AI. While unable to match hyperscale computational throughput, this community-pooled model establishes a viable paradigm for preserving data sovereignty, local energy efficiency, and censorship-resistant access."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 16:21:20 UTC",
+      "updated_at": "2026-12-11 16:38:00 UTC",
       "author": "Anthropic 官方",
       "author_handle": "@AnthropicAI",
       "author_role_zh": "Claude 研发官方团队",
@@ -292,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 16:21:20 UTC",
+      "updated_at": "2026-12-11 16:38:00 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
