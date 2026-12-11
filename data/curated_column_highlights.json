@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 16:38:00 UTC",
+  "generated_at": "2026-12-11 16:51:47 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 16:38:00 UTC",
+      "updated_at": "2026-12-11 16:51:47 UTC",
       "headline_item": {
-        "id": "de106421abb7d9dd",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "OpenAI首次披露AI推理能耗与水耗详情",
-        "title_en": "OpenAI's first usage figures show that a tiny slice of heavy users is driving AI's real resource load",
-        "source": "THE DECODER",
-        "author": "Manuel Uth",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
-        "published_at": "2026-12-11T16:19:10+00:00",
-        "url": "https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/",
-        "event_summary_zh": "OpenAI发布数据显示，少数高强度用户驱动了大部分推理算力负载，单次任务能耗与资源消耗存在巨大差异",
-        "event_summary_en": "OpenAI released its first detailed analysis of resource usage for ChatGPT and Codex, utilizing data from July 2026. The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
+        "id": "d7fccaa3cbe14406",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "IBM子公司HashiCorp遭未授权访问暂停云服务",
+        "title_en": "HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security)",
+        "source": "Help Net Security",
+        "author": "Help Net Security",
+        "cover_image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
+        "image_url": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
+        "published_at": "2026-12-11T16:35:51+00:00",
+        "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+        "event_summary_zh": "IBM旗下HashiCorp因内部遭未授权访问宣布暂停HCP Terraform云服务，此前其构建系统曾出现恶意活动迹象",
+        "event_summary_en": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud service following unauthorized internal access, days after disclosing malicious activity within its build systems. While self-hosted products remain unaffected, the company has not yet provided a timeline for service restoration or specific attribution.",
         "core_facts_zh": [
-          "【核心事件】OpenAI在AI数据中心运行环境：披露推理任务能耗、间接水耗及碳排放的统计分位数差异",
-          "【起因与机理】阐明AI算力真实负载结构与高强度用户对基础设施的压力",
-          "【关键数据与实测】高强度任务的单次用水量较中位数高出500倍。",
-          "【各方立场与态度】数据中心间接水耗（电力生产侧）远高于现场直连水耗。"
+          "【核心事件】基础设施软件公司 HashiCorp（IBM子公司）在HCP Terraform 云服务平台与构建系统：因检测到未授权访问暂停HCP Terraform云服务，排查构建系统潜在恶意活动",
+          "【起因与机理】防范供应链及代码签名凭证遭窃风险，开展安全事件应急响应",
+          "【核心事实细节】HashiCorp因未授权访问紧急暂停HCP Terraform云服务。",
+          "【行业影响与走向】自托管产品及已发布版本的代码签名完整性经核查暂未受影响。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI (Data center operating environment): Disclosed statistical distribution of power, indirect water, and carbon consumption for inference tasks",
-          "[Root Cause & Mechanism] To clarify the real-world workload distribution and infrastructure strain caused by power users",
-          "[Key Metrics] The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
-          "[Key Position & Outlook] Indirect water consumption (via electricity generation) exceeds on-site usage."
+          "[Core Event] HashiCorp (IBM subsidiary): Suspended HCP Terraform and investigated unauthorized access following CI build pipeline security anomalies",
+          "[Root Cause & Mechanism] To contain potential credential compromise and secure software supply chain integrity",
+          "[Key Fact Detail] HashiCorp suspended HCP Terraform due to unauthorized access.",
+          "[Key Position & Outlook] Self-hosted products and signed releases verified as uncompromised so far."
         ],
-        "industry_impact_zh": "AI推理成本并非线性增长，高价值的长序列推理请求已成为数据中心能耗管理的瓶颈。未来算力定价模型将不可避免地从“token计费”转向“算力负荷与能耗加权计费”，以遏制极端高负载任务对系统稳定性的冲击。",
-        "industry_impact_en": "Inference costs do not scale linearly, and complex long-sequence tasks have become the bottleneck for data center power management. Future pricing models will likely shift from simple token-based billing to resource-intensive weighted pricing to mitigate the systemic impact of extreme-load tasks."
+        "industry_impact_zh": "此次事件凸显了现代云基础设施及DevOps自动化流水线中软件供应链安全的高脆弱性。当CI/CD管道成为核心攻击向量时，企业不仅面临云端服务中断的商业风险，更对下游数以万计依赖基础设施即代码（IaC）的客户构成了系统性安全威胁。",
+        "industry_impact_en": "This incident underscores the acute vulnerability of software supply chains within DevOps automation pipelines. As CI/CD vectors become prime targets, security breaches ripple downstream, posing systemic risks to enterprises reliant on infrastructure-as-code tooling."
       },
       "headlines": [
+        {
+          "id": "d7fccaa3cbe14406",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "IBM子公司HashiCorp遭未授权访问暂停云服务",
+          "title_en": "HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security)",
+          "source": "Help Net Security",
+          "author": "Help Net Security",
+          "cover_image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
+          "image_url": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
+          "published_at": "2026-12-11T16:35:51+00:00",
+          "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+          "event_summary_zh": "IBM旗下HashiCorp因内部遭未授权访问宣布暂停HCP Terraform云服务，此前其构建系统曾出现恶意活动迹象",
+          "event_summary_en": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud service following unauthorized internal access, days after disclosing malicious activity within its build systems. While self-hosted products remain unaffected, the company has not yet provided a timeline for service restoration or specific attribution.",
+          "core_facts_zh": [
+            "【核心事件】基础设施软件公司 HashiCorp（IBM子公司）在HCP Terraform 云服务平台与构建系统：因检测到未授权访问暂停HCP Terraform云服务，排查构建系统潜在恶意活动",
+            "【起因与机理】防范供应链及代码签名凭证遭窃风险，开展安全事件应急响应",
+            "【核心事实细节】HashiCorp因未授权访问紧急暂停HCP Terraform云服务。",
+            "【行业影响与走向】自托管产品及已发布版本的代码签名完整性经核查暂未受影响。"
+          ],
+          "core_facts_en": [
+            "[Core Event] HashiCorp (IBM subsidiary): Suspended HCP Terraform and investigated unauthorized access following CI build pipeline security anomalies",
+            "[Root Cause & Mechanism] To contain potential credential compromise and secure software supply chain integrity",
+            "[Key Fact Detail] HashiCorp suspended HCP Terraform due to unauthorized access.",
+            "[Key Position & Outlook] Self-hosted products and signed releases verified as uncompromised so far."
+          ],
+          "industry_impact_zh": "此次事件凸显了现代云基础设施及DevOps自动化流水线中软件供应链安全的高脆弱性。当CI/CD管道成为核心攻击向量时，企业不仅面临云端服务中断的商业风险，更对下游数以万计依赖基础设施即代码（IaC）的客户构成了系统性安全威胁。",
+          "industry_impact_en": "This incident underscores the acute vulnerability of software supply chains within DevOps automation pipelines. As CI/CD vectors become prime targets, security breaches ripple downstream, posing systemic risks to enterprises reliant on infrastructure-as-code tooling."
+        },
         {
           "id": "de106421abb7d9dd",
           "tag_zh": "🔬 前沿技术",
@@ -92,62 +121,62 @@
           ],
           "industry_impact_zh": "TensorFlow的退潮折射出深度学习基础设施从静态图计算向动态组合式架构的彻底转型。在生成式AI与大模型爆发的推动下，PyTorch凭借极高的灵活性与学术生态垄断了整个研发链条，谷歌此举是通过官方定调来减少内部技术栈分裂，将计算资源集中于JAX和硬件多元化适配上。",
           "industry_impact_en": "TensorFlow's transition to maintenance mode reflects the structural shift in AI infrastructure from static graph compilation to dynamic, composable architectures. Driven by generative AI and large language models, PyTorch has consolidated the research and production pipelines through unmatched flexibility, prompting Google to officially realign its resources behind JAX and hardware diversification."
-        },
-        {
-          "id": "fa37e0bc00d608ae",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "问 HN：学习 AI 的技术书籍？",
-          "title_en": "Ask HN: Technical Books for Learning AI?",
-          "source": "Hacker News",
-          "author": "Hack3r1729",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-11T15:57:15Z",
-          "url": "https://news.ycombinator.com/item?id=50854831",
-          "event_summary_zh": "更多技术实测与行业影响持续跟踪",
-          "event_summary_en": "Hacker News discussion: 6 points, 1 comments.",
-          "core_facts_zh": [
-            "【核心事件】Hack3r1729：问 HN：学习 AI 的技术书籍？",
-            "【核心事实细节】问 HN：学习 AI 的技术书籍？。",
-            "【各方立场与态度】问 HN：学习 AI 的技术书籍？。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Hack3r1729: Ask HN: Technical Books for Learning AI?",
-            "[Context & Motivation] Hacker News discussion: 6 points, 1 comments..",
-            "[Key Fact Detail] Ask HN: Technical Books for Learning AI?.",
-            "[Industry Analysis] Hacker News discussion: 6 points, 1 comments."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 16:38:00 UTC",
-      "author": "Anthropic 官方",
-      "author_handle": "@AnthropicAI",
-      "author_role_zh": "Claude 研发官方团队",
+      "updated_at": "2026-12-11 16:51:47 UTC",
+      "author": "Claude Developers",
+      "author_handle": "@ClaudeDevs",
+      "author_role_zh": "Anthropic Claude 官方开发者平台",
       "author_role_en": "AI Engineer / Tech Builder",
       "author_avatar": "https://unavatar.io/anthropic",
-      "url": "https://x.com/AnthropicAI/status/2131186019987063040",
-      "published_at": "2026-12-11T00:35:17+00:00",
-      "quote_zh": "我们将发布 2026 年 8 月风险报告的两项更新。这些更新反映了我们最新的内部模型如何改变了我们对两种风险的评估：自动化人工智能研究和失调。\n\n在这篇文章中，我们总结了这些更新，并描述了我们降低这些风险的方法：https://www.anthropic.com/news/risk-report-updates",
-      "quote_en": "We’re publishing two updates to our August 2026 Risk Report. These updates reflect how our latest internal models have changed our assessment of two risks: automated AI research and misalignment.\n\nIn this post, we summarize these updates, and describe our approach to reducing these risks: https://www.anthropic.com/news/risk-report-updates",
-      "thesis_zh": "深入探讨模型安全与对齐的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in Model Safety & Alignment, highlighting system trade-offs and engineering shifts.",
+      "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
+      "published_at": "2026-12-11T16:27:55+00:00",
+      "quote_zh": "我们正在推出一种在克劳德状态页面上共享数据的新方法。现在它基于成功请求的比例，而不是我们发布的事件。您可以在 https://status.claude.com/ 上看到它",
+      "quote_en": "We're rolling out a new way of sharing the data on the Claude status page. It's now based on the share of requests that succeed, rather than the incidents we post. You can see it on https://status.claude.com/",
+      "thesis_zh": "深入探讨Claude Developer的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in Claude Developers on, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "152.0k",
-        "likes": "38.2k",
-        "comments": "2.1k",
-        "retweets": "5.6k",
+        "views": "",
+        "likes": "",
+        "comments": "",
+        "retweets": "",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "19bf299c13b959d6",
+          "name": "Claude Developers",
+          "handle": "@ClaudeDevs",
+          "role_zh": "Anthropic Claude 官方开发者平台",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/anthropic",
+          "topic_zh": "Claude Developer",
+          "topic_en": "Claude Developers on",
+          "event_context_zh": "我们正在推出一种在克劳德状态页面上共享数据的新方法。现在它基于成功请求的比例，而不是我们发布的事件。您可以在 https://status.claude.com/ 上看到它",
+          "event_context_en": "We're rolling out a new way of sharing the data on the Claude status page. It's now based on the share of requests that ",
+          "quote_zh": "我们正在推出一种在克劳德状态页面上共享数据的新方法。现在它基于成功请求的比例，而不是我们发布的事件。您可以在 https://status.claude.com/ 上看到它",
+          "quote_en": "We're rolling out a new way of sharing the data on the Claude status page. It's now based on the share of requests that succeed, rather than the incidents we post. You can see it on https://status.claude.com/",
+          "thesis_zh": "深入探讨Claude Developer的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Claude Developers on, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-11T16:27:55+00:00",
+          "url": "https://x.com/ClaudeDevs/status/2131425756920304017"
+        },
         {
           "id": "7c9b6dfee7a44b08",
           "name": "Anthropic 官方",
@@ -259,40 +288,12 @@
           },
           "published_at": "2026-12-10T22:38:46+00:00",
           "url": "https://x.com/thsottiaux/status/2131156698006159392"
-        },
-        {
-          "id": "5bce8013eadaa5c1",
-          "name": "@omaakatugba",
-          "handle": "@omaakatugba",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/omaakatugba",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：我 10 岁的儿子正在构建自己的人工智能代理。，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "My son , 10 building his own AI agent.",
-          "quote_zh": "我 10 岁的儿子正在构建自己的人工智能代理。",
-          "quote_en": "My son , 10 building his own AI agent.",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-11T15:33:58+00:00",
-          "url": "https://x.com/omaakatugba/status/2131412182453600466"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 16:38:00 UTC",
+      "updated_at": "2026-12-11 16:51:47 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
