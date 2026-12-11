@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 21:20:54 UTC",
+  "generated_at": "2026-12-11 21:36:44 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 21:20:54 UTC",
+      "updated_at": "2026-12-11 21:36:44 UTC",
       "headline_item": {
-        "id": "998795517196916a",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "美国商务部拟收紧量子与AI芯片出口管制",
-        "title_en": "US to Impose Export Curbs on Technology in Quantum Computing",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_us-to-impose-export-curbs-on-technology-.jpg",
-        "published_at": "2026-12-11T21:10:01+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-11/us-to-impose-export-curbs-on-technology-for-quantum-computing",
-        "event_summary_zh": "美国商务部宣布收紧针对人工智能与量子计算的出口管制，旨在堵住第三方数据中心向中国企业转租算力的漏洞",
-        "event_summary_en": "The U.S. Bureau of Industry and Security announced stricter export control measures requiring global data centers to obtain a U.S. license before providing advanced AI computing power to companies headquartered in China, Macao, and arms-embargoed nations. This policy shift addresses a loophole exploited by third-party data centers in regions like Southeast Asia to lease U.S. hardware to Chinese firms, drawing heightened scrutiny following federal investigations into cloud providers. The regulatory tightening has weighed on Nvidia's shares and fueled broader market skepticism regarding the sustainability of the ongoing AI infrastructure boom.",
+        "id": "915474092c7a7cc4",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "OpenAI发布GPT-6.3 Astra：支持原生多模态与24小时持续模式",
+        "title_en": "In potential boon for AI firms, funding bill would give Trump control over US Copyright Office",
+        "source": "Reuters",
+        "author": "Raphael Satter, Courtney Rozen and Blake Brittain",
+        "cover_image": "https://ainewsradar.xyz/images/reuters_b6846a5c529eaf9f.jpg",
+        "image_url": "https://ainewsradar.xyz/images/reuters_b6846a5c529eaf9f.jpg",
+        "published_at": "2026-12-11T21:25:03+00:00",
+        "url": "https://www.reuters.com/legal/litigation/potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-2026-12-11/",
+        "event_summary_zh": "OpenAI正式推出GPT-6.3 Astra，具备原生音视频感知及长达24小时的持续运行模式，API定价保持不变",
+        "event_summary_en": "OpenAI launched GPT-6.3 Astra, featuring native audio-video understanding and a 24-hour 'persistent mode' for single requests. Astra processes sound directly as tokens and compresses video frames to optimize token usage, achieving 67.3% on Terminal-Bench 4.1 and 78.5% on complex math research tasks. API pricing remains at $8 per million input tokens and $40 per million output, with cached input at $0.40. OpenAI classifies Astra as Critical for cybersecurity and High for biological/chemical risks and self-improvement.",
         "core_facts_zh": [
-          "【核心事件】美国商务部工业与安全局 (Bureau of Industry and Security)：颁布新出口管制条例，规定全球数据中心向受控国家企业提供高端AI算力租赁必须获得美国官方许可",
-          "【起因与机理】封堵第三方海外数据中心协助中国企业规避硬件禁运的合规漏洞",
-          "【调查与监管诉求】美国商务部发布新规，要求全球数据中心向中国及受武器禁运国家企业提供先进AI算力租赁必须获得官方许可。",
-          "【各方立场与态度】监管趋严引发资本市场对芯片巨头供应链合规性及AI基础设施投资持续性的担忧。"
+          "【核心事件】OpenAI公司研发团队在全球发布会与开发者API平台：发布GPT-6.3 Astra模型，具备原生音视频感知、24小时持续模式及高阶智能体处理能力",
+          "【起因与机理】满足开发者对长周期任务执行、高效率多模态处理以及复杂研究代理的性能需求",
+          "【关键数据与实测】在基准测试中，Astra在Terminal-Bench 4.1上达到67.3%的准确率，持续模式在数学研究难题上得分78.5%。",
+          "【行业影响与走向】安全评级显示其在网络安全方面达Critical级别，生物化学生命风险为High。"
         ],
         "core_facts_en": [
-          "[Core Event] U.S. Bureau of Industry and Security: Imposed new licensing mandates for global data centers leasing advanced AI computing power to entities in embargoed jurisdictions",
-          "[Root Cause & Mechanism] To close regulatory loopholes allowing third-party cloud providers to circumvent hardware export restrictions",
-          "[Regulatory & Investigation Focus] U.S. BIS mandated licenses for global data centers providing advanced AI compute to restricted jurisdictions.",
-          "[Key Position & Outlook] Regulatory pressure weighs on chipmakers and sparks market scrutiny over AI infrastructure investments."
+          "[Core Event] OpenAI research and development team: Released GPT-6.3 Astra featuring native audio-video perception, 24-hour persistent mode, and advanced agent capabilities",
+          "[Root Cause & Mechanism] To address developer demands for long-horizon task execution, efficient multimodal processing, and complex research agents",
+          "[Key Metrics] Astra processes sound directly as tokens and compresses video frames to optimize token usage, achieving 67.3% on Terminal-Bench 4.1 and 78.5% on complex math research tasks.",
+          "[Industry Impact & Outlook] Safety evaluation rates cybersecurity capability as Critical and bio-chemical risks as High."
         ],
-        "industry_impact_zh": "美国持续加码算力域外管辖权，标志着出口管制正从单纯的“物理实体禁运”向“算力服务与云端基础设施”深度穿透。随着监管从硬件设备延伸至跨境数据中心的租赁调度，全球AI算力供应链的合规成本与地缘政治摩擦将显著陡峭化。",
-        "industry_impact_en": "Washington's expansion of extraterritorial jurisdiction over cloud computing marks a strategic pivot from physical hardware embargoes to remote infrastructure and compute-as-a-service governance. This regulatory tightening will substantially escalate compliance frictions and operational costs across global AI supply chains."
+        "industry_impact_zh": "GPT-6.3 Astra的推出标志着大模型竞争正式从静态单轮问答转向“超长持久运行（Long-Horizon Agents）”的新范式。24小时持续模式与原生音视频Token化的结合，使AI能够深度嵌入复杂的研发、代码审计与系统运维流水线中。然而，其网络安全风险被评定为“Critical（关键）”，也对现有全球AI安全红线与出口管制框架构成了严峻的治理挑战。",
+        "industry_impact_en": "The launch of GPT-6.3 Astra signals a paradigm shift from static single-turn QA to long-horizon agent execution. The combination of 24-hour persistent mode and native audio-video tokenization embeds AI embeds AI deeply into software engineering and systems maintenance, though its 'Critical' cybersecurity rating poses severe governance challenges for global safety red lines."
       },
       "headlines": [
+        {
+          "id": "915474092c7a7cc4",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "OpenAI发布GPT-6.3 Astra：支持原生多模态与24小时持续模式",
+          "title_en": "In potential boon for AI firms, funding bill would give Trump control over US Copyright Office",
+          "source": "Reuters",
+          "author": "Raphael Satter, Courtney Rozen and Blake Brittain",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_b6846a5c529eaf9f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_b6846a5c529eaf9f.jpg",
+          "published_at": "2026-12-11T21:25:03+00:00",
+          "url": "https://www.reuters.com/legal/litigation/potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-2026-12-11/",
+          "event_summary_zh": "OpenAI正式推出GPT-6.3 Astra，具备原生音视频感知及长达24小时的持续运行模式，API定价保持不变",
+          "event_summary_en": "OpenAI launched GPT-6.3 Astra, featuring native audio-video understanding and a 24-hour 'persistent mode' for single requests. Astra processes sound directly as tokens and compresses video frames to optimize token usage, achieving 67.3% on Terminal-Bench 4.1 and 78.5% on complex math research tasks. API pricing remains at $8 per million input tokens and $40 per million output, with cached input at $0.40. OpenAI classifies Astra as Critical for cybersecurity and High for biological/chemical risks and self-improvement.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI公司研发团队在全球发布会与开发者API平台：发布GPT-6.3 Astra模型，具备原生音视频感知、24小时持续模式及高阶智能体处理能力",
+            "【起因与机理】满足开发者对长周期任务执行、高效率多模态处理以及复杂研究代理的性能需求",
+            "【关键数据与实测】在基准测试中，Astra在Terminal-Bench 4.1上达到67.3%的准确率，持续模式在数学研究难题上得分78.5%。",
+            "【行业影响与走向】安全评级显示其在网络安全方面达Critical级别，生物化学生命风险为High。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI research and development team: Released GPT-6.3 Astra featuring native audio-video perception, 24-hour persistent mode, and advanced agent capabilities",
+            "[Root Cause & Mechanism] To address developer demands for long-horizon task execution, efficient multimodal processing, and complex research agents",
+            "[Key Metrics] Astra processes sound directly as tokens and compresses video frames to optimize token usage, achieving 67.3% on Terminal-Bench 4.1 and 78.5% on complex math research tasks.",
+            "[Industry Impact & Outlook] Safety evaluation rates cybersecurity capability as Critical and bio-chemical risks as High."
+          ],
+          "industry_impact_zh": "GPT-6.3 Astra的推出标志着大模型竞争正式从静态单轮问答转向“超长持久运行（Long-Horizon Agents）”的新范式。24小时持续模式与原生音视频Token化的结合，使AI能够深度嵌入复杂的研发、代码审计与系统运维流水线中。然而，其网络安全风险被评定为“Critical（关键）”，也对现有全球AI安全红线与出口管制框架构成了严峻的治理挑战。",
+          "industry_impact_en": "The launch of GPT-6.3 Astra signals a paradigm shift from static single-turn QA to long-horizon agent execution. The combination of 24-hour persistent mode and native audio-video tokenization embeds AI embeds AI deeply into software engineering and systems maintenance, though its 'Critical' cybersecurity rating poses severe governance challenges for global safety red lines."
+        },
+        {
+          "id": "8799b0ae1182b43f",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "博通收紧VMware知识库访问权限引发争议",
+          "title_en": "VMware now requires “entitlement-verified logins” to access support articles var abtest_2186018 = new ABTest(2186018, 'click');",
+          "source": "Ars Technica",
+          "author": "Scharon Harding",
+          "cover_image": "https://ainewsradar.xyz/images/ars_845d581c987b69b2.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ars_845d581c987b69b2.jpg",
+          "published_at": "2026-12-11T21:21:37+00:00",
+          "url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
+          "event_summary_zh": "博通开始限制访问VMware知识库文章，仅允许通过企业账户验证的活跃订阅用户查看",
+          "event_summary_en": "Broadcom has restricted access to VMware Knowledge Base (KB) articles, now requiring authenticated, entitlement-verified logins linked to enterprise user profiles. While Broadcom claims this security measure protects proprietary information against AI-accelerated threats, the move has drawn severe criticism from IT professionals for complicating troubleshooting and increasing reliance on paid support.",
+          "core_facts_zh": [
+            "【核心事件】博通公司（Broadcom）与VMware技术用户群体在VMware全球支持门户与知识库：取消知识库文章的公开访问权限，强制实施基于企业订阅权益的身份验证登录机制",
+            "【起因与机理】为应对AI时代的平台安全风险并保护专有技术文档，同时整合企业软件变现策略",
+            "【核心事实细节】博通正式限制VMware知识库访问，强制实行企业订阅权益验证登录。",
+            "【各方立场与态度】行业用户批评该策略人为抬高了故障排查门槛并加剧了企业技术依赖。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Broadcom and VMware IT user community: Revoke public access to KB articles and mandate entitlement-verified enterprise logins",
+            "[Root Cause & Mechanism] To mitigate AI-era security risks, protect proprietary technical documentation, and drive support revenue",
+            "[Key Fact Detail] Broadcom restricts VMware KB access, mandating enterprise subscription verification.",
+            "[Key Position & Outlook] Users criticize the move for raising troubleshooting barriers and increasing support dependency."
+          ],
+          "industry_impact_zh": "博通收购VMware后的商业化闭环正从许可证收费向全链条技术支持变现延伸。封锁公共知识库虽然有效防范了公开技术文档被恶意AI爬虫利用或无授权白嫖，但也严重恶化了开源和IT社区的开发者体验，进一步加剧了企业客户对供应商锁定（Vendor Lock-in）的财务焦虑。",
+          "industry_impact_en": "Broadcom's monetization strategy for VMware is extending from license fees to full-stack support monetization. While restricting public KB access curtails unauthorized data harvesting by AI scrapers, it severely damages developer experience in the IT community and intensifies enterprise anxiety over vendor lock-in."
+        },
         {
           "id": "998795517196916a",
           "tag_zh": "📰 业界动态",
@@ -63,68 +121,12 @@
           ],
           "industry_impact_zh": "美国持续加码算力域外管辖权，标志着出口管制正从单纯的“物理实体禁运”向“算力服务与云端基础设施”深度穿透。随着监管从硬件设备延伸至跨境数据中心的租赁调度，全球AI算力供应链的合规成本与地缘政治摩擦将显著陡峭化。",
           "industry_impact_en": "Washington's expansion of extraterritorial jurisdiction over cloud computing marks a strategic pivot from physical hardware embargoes to remote infrastructure and compute-as-a-service governance. This regulatory tightening will substantially escalate compliance frictions and operational costs across global AI supply chains."
-        },
-        {
-          "id": "dd9dddb3f11d2a47",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "人工分析表示，GPT-6.3 Astra 在其智力指数上排名第二，仅落后 Claude Fable 5.2 一个点，每项任务的成本降低约 4 倍（人工分析）",
-          "title_en": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task (Artificial Analysis)",
-          "source": "Artificial Analysis",
-          "author": "Artificial Analysis",
-          "cover_image": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&auto=format",
-          "image_url": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&auto=format",
-          "published_at": "2026-12-11T20:51:02+00:00",
-          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-          "event_summary_zh": "OpenAI 的 GPT-6.3 Astra 是人工智能分析指数中排名第二的模型，落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍\n\n输入代币数量低于 272K 时，GPT-6.3 Astra 的定价为 8 美元/40 美元，与 GPT-6.2 Astra 相同。 GPT-6.3 Astra 采用分级定价，超过 272K 输入代币的请求价格为 16 美元/60 美元",
-          "event_summary_en": "OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index, 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task\n\nBelow 272K input tokens, GPT-6.3 Astra is priced at $8/$40, same as GPT-6.2 Astra. GPT-6.3 Astra uses tiered pricing, with requests above 272K input tokens priced at $16/$60 (2× input, 1.5× output), applied to the full request\n\n➤ Second in the Intelligence Index: With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude",
-          "core_facts_zh": [
-            "【核心事件】美国证券交易委员会 (SEC)：人工分析表示，GPT-6.3 Astra 在其智力指数上排名第二，仅落后 Claude Fable 5.2 一个点，每项任务的成本降低约 4 倍（人工分析）",
-            "【关键数据与实测】OpenAI 的 GPT-6.3 Astra 是人工智能分析指数中排名第二的模型，落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍\n\n输入代币数量低于 272K 时，GPT-6.3 Astra 的定价为 8 美元/40 美元，与 GPT-6.2 Astra 相同。",
-            "【行业研判】GPT-6.3 Astra 采用分级定价，超过 272K 输入代币的请求价格为 $16/$60（2× 输入，1.5× 输出），适用。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task (Artificial Analysis)",
-            "[Root Cause & Mechanism] OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index, 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task\n\nBelow 272K input tokens, GPT-6.3 Astra is priced at $8/$40, same as GPT-6.2 Astra.",
-            "[Key Metrics] GPT-6.3 Astra uses tiered pricing, with requests above 272K input tokens priced at $16/$60 (2× input, 1.5× output), applied to the full request\n\n➤ Second in the Intelligence Index: With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "5d24274d115d91d4",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "攻击者利用AI代理漏洞攻击Power BI服务器",
-          "title_en": "AI agent exploits Power BI Report Server flaw",
-          "source": "VentureBeat AI",
-          "author": "VentureBeat AI",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-11T20:48:19+00:00",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5",
-          "event_summary_zh": "安全机构披露攻击者利用开源安全测试框架与AI代理，成功漏洞攻击Power BI报表服务器并执行远程代码",
-          "event_summary_en": "Cybersecurity firm Zscaler ThreatLabz reported that attackers leveraged existing administrative credentials combined with an autonomous AI agent workflow—utilizing the Cairn security testing framework, Claude Code, and the DeepSeek-Flash-Cyber model—to discover and exploit a vulnerability in Microsoft's Power BI Report Server. The automated agent forged a malicious payload using a leaked machine key to achieve remote code execution across more than 50 enterprise targets. Microsoft and the model developers have not yet issued public advisories detailing affected software versions or assigned CVE identifiers.",
-          "core_facts_zh": [
-            "【核心事件】安全机构 Zscaler ThreatLabz 及攻击组织在企业级内部Power BI报表服务器部署环境：利用AI自动化代理结合已知管理员凭据，针对Power BI服务器漏洞实施远程代码执行攻击",
-            "【起因与机理】自动化漏洞侦察与渗透测试工具大幅降低了高级持续性威胁（APT）的技术门槛与攻击频次",
-            "【核心事实细节】攻击者利用已有管理员凭据，通过Cairn安全测试框架与AI代理对Power BI服务器实施攻击。",
-            "【各方立场与态度】微软及相关模型方尚未披露具体软件版本漏洞细节及CVE编号，企业面临新型自动化攻击隐患。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Zscaler ThreatLabz and threat actors: Utilized autonomous AI agents with existing admin credentials to achieve remote code execution via server vulnerabilities",
-            "[Root Cause & Mechanism] AI-driven automation frameworks significantly lower the threshold and accelerate the execution of advanced cyber attacks",
-            "[Key Technical Spec] Attackers leveraged admin credentials and AI agents via the Cairn framework to target Power BI servers.",
-            "[Key Position & Outlook] Microsoft has yet to disclose specific CVE details, leaving enterprises vulnerable to automated agent attacks."
-          ],
-          "industry_impact_zh": "该事件标志着网络攻防正式进入“机器速度”的AI代理对抗阶段。自动化红队框架与大语言模型的深度结合，将漏洞从发现到利用的周期缩短至秒级，迫使企业安全防御体系必须从传统的被动修补转向基于行为异常检测的实时防御。",
-          "industry_impact_en": "This incident marks the formal transition of cyber warfare into an era of machine-speed AI agent operations. The integration of automated offensive frameworks with large language models compresses the vulnerability exploitation lifecycle to seconds, compelling enterprise defense strategies to shift from reactive patching to real-time behavioral anomaly detection."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 21:20:54 UTC",
+      "updated_at": "2026-12-11 21:36:44 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -291,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 21:20:54 UTC",
+      "updated_at": "2026-12-11 21:36:44 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -400,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,092 Stars (总星标 18,382)",
+            "📈 社区热度指数级飙升：本周新增 +14,084 Stars (总星标 18,392)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,092 stars this week (18,382 total)",
+            "📈 Exponential community momentum: +14,084 stars this week (18,392 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
