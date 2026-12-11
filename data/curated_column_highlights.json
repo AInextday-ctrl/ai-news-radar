@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 17:06:33 UTC",
+  "generated_at": "2026-12-11 17:20:36 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 17:06:33 UTC",
+      "updated_at": "2026-12-11 17:20:36 UTC",
       "headline_item": {
-        "id": "d7fccaa3cbe14406",
+        "id": "c1b5b4f13bd500e1",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "IBM子公司HashiCorp遭未授权访问暂停云服务",
-        "title_en": "HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security)",
-        "source": "Help Net Security",
-        "author": "Help Net Security",
-        "cover_image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
-        "image_url": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp",
-        "published_at": "2026-12-11T16:35:51+00:00",
-        "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
-        "event_summary_zh": "IBM旗下HashiCorp因内部遭未授权访问宣布暂停HCP Terraform云服务，此前其构建系统曾出现恶意活动迹象",
-        "event_summary_en": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud service following unauthorized internal access, days after disclosing malicious activity within its build systems. While self-hosted products remain unaffected, the company has not yet provided a timeline for service restoration or specific attribution.",
+        "title_zh": "AI实时购物视频应用Perfect获7000万美元种子轮融资",
+        "title_en": "Perfect, which lets users scroll personalized AI shopping videos generated in real time, faces backlash; it raised a $70M seed from Index, Sequoia, and others (Business Insider)",
+        "source": "Business Insider",
+        "author": "Business Insider",
+        "cover_image": "https://i.insider.com/6b1b1623cc2b68f64e732759?width=1200&format=jpeg",
+        "image_url": "https://i.insider.com/6b1b1623cc2b68f64e732759?width=1200&format=jpeg",
+        "published_at": "2026-12-11T17:10:02+00:00",
+        "url": "https://www.businessinsider.com/ai-shopping-app-perfect-sparks-online-hate-tech-investors-defend-2026-12",
+        "event_summary_zh": "初创公司Perfect推出结合算法流与电视购物的AI视频购物应用，并获得7000万美元种子轮融资，引发行业争议",
+        "event_summary_en": "Startup Perfect has launched an AI-powered video shopping app that generates personalized shopping streams in real time, securing a $70 million seed round led by Sequoia Capital and Index Ventures. The app merges home-shopping formats with algorithmic social feeds, triggering a polarized industry debate over behavioral manipulation versus technological innovation.",
         "core_facts_zh": [
-          "【核心事件】基础设施软件公司 HashiCorp（IBM子公司）在HCP Terraform 云服务平台与构建系统：因检测到未授权访问暂停HCP Terraform云服务，排查构建系统潜在恶意活动",
-          "【起因与机理】防范供应链及代码签名凭证遭窃风险，开展安全事件应急响应",
-          "【核心事实细节】HashiCorp因未授权访问紧急暂停HCP Terraform云服务。",
-          "【行业影响与走向】自托管产品及已发布版本的代码签名完整性经核查暂未受影响。"
+          "【核心事件】初创公司 Perfect 联合创始人 Ben Rapport、红杉资本与 Index Ventures在Apple App Store 及科技社交平台：推出AI实时视频购物应用，并完成70 million美元种子轮融资",
+          "【起因与机理】探索基于生成式AI的下一代电商交互形态，但引发了关于消费成瘾与行为操纵的伦理争议",
+          "【关键数据与实测】获得红杉资本与Index Ventures领投的7000万美元种子轮融资。",
+          "【各方立场与态度】引发科技界强烈伦理争议，被部分评论人士指责涉嫌行为操纵与引发消费成瘾。"
         ],
         "core_facts_en": [
-          "[Core Event] HashiCorp (IBM subsidiary): Suspended HCP Terraform and investigated unauthorized access following CI build pipeline security anomalies",
-          "[Root Cause & Mechanism] To contain potential credential compromise and secure software supply chain integrity",
-          "[Key Fact Detail] HashiCorp suspended HCP Terraform due to unauthorized access.",
-          "[Key Position & Outlook] Self-hosted products and signed releases verified as uncompromised so far."
+          "[Core Event] Startup Perfect co-founder Ben Rapport, Sequoia Capital, Index Ventures: Launched an AI-generated video shopping app and raised a $70M seed round",
+          "[Root Cause & Mechanism] To pioneer generative AI-driven commerce, though it sparked severe ethical debates over addiction and behavioral manipulation",
+          "[Key Metrics] Secured a $70 million seed round led by Sequoia Capital and Index Ventures.",
+          "[Key Position & Outlook] Triggered intense industry backlash and ethical concerns over consumer addiction and behavioral manipulation."
         ],
-        "industry_impact_zh": "此次事件凸显了现代云基础设施及DevOps自动化流水线中软件供应链安全的高脆弱性。当CI/CD管道成为核心攻击向量时，企业不仅面临云端服务中断的商业风险，更对下游数以万计依赖基础设施即代码（IaC）的客户构成了系统性安全威胁。",
-        "industry_impact_en": "This incident underscores the acute vulnerability of software supply chains within DevOps automation pipelines. As CI/CD vectors become prime targets, security breaches ripple downstream, posing systemic risks to enterprises reliant on infrastructure-as-code tooling."
+        "industry_impact_zh": "该应用将生成式AI与高强度的算法推荐流深度绑定，其资本热捧反映了VC对AI寻找高变现闭环场景的迫切焦虑。然而，这种强刺激、低门槛的即时消费模式不仅面临严峻的伦理审视，也可能在应用商店审核及数据合规层面遭遇持续的监管阻力。",
+        "industry_impact_en": "The substantial funding underscores venture capital's aggressive push to monetize generative AI through high-engagement consumer loops like e-commerce. However, weaponizing real-time video generation for frictionless impulse buying triggers severe regulatory and ethical pushback regarding behavioral addiction."
       },
       "headlines": [
+        {
+          "id": "c1b5b4f13bd500e1",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI实时购物视频应用Perfect获7000万美元种子轮融资",
+          "title_en": "Perfect, which lets users scroll personalized AI shopping videos generated in real time, faces backlash; it raised a $70M seed from Index, Sequoia, and others (Business Insider)",
+          "source": "Business Insider",
+          "author": "Business Insider",
+          "cover_image": "https://i.insider.com/6b1b1623cc2b68f64e732759?width=1200&format=jpeg",
+          "image_url": "https://i.insider.com/6b1b1623cc2b68f64e732759?width=1200&format=jpeg",
+          "published_at": "2026-12-11T17:10:02+00:00",
+          "url": "https://www.businessinsider.com/ai-shopping-app-perfect-sparks-online-hate-tech-investors-defend-2026-12",
+          "event_summary_zh": "初创公司Perfect推出结合算法流与电视购物的AI视频购物应用，并获得7000万美元种子轮融资，引发行业争议",
+          "event_summary_en": "Startup Perfect has launched an AI-powered video shopping app that generates personalized shopping streams in real time, securing a $70 million seed round led by Sequoia Capital and Index Ventures. The app merges home-shopping formats with algorithmic social feeds, triggering a polarized industry debate over behavioral manipulation versus technological innovation.",
+          "core_facts_zh": [
+            "【核心事件】初创公司 Perfect 联合创始人 Ben Rapport、红杉资本与 Index Ventures在Apple App Store 及科技社交平台：推出AI实时视频购物应用，并完成70 million美元种子轮融资",
+            "【起因与机理】探索基于生成式AI的下一代电商交互形态，但引发了关于消费成瘾与行为操纵的伦理争议",
+            "【关键数据与实测】获得红杉资本与Index Ventures领投的7000万美元种子轮融资。",
+            "【各方立场与态度】引发科技界强烈伦理争议，被部分评论人士指责涉嫌行为操纵与引发消费成瘾。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Startup Perfect co-founder Ben Rapport, Sequoia Capital, Index Ventures: Launched an AI-generated video shopping app and raised a $70M seed round",
+            "[Root Cause & Mechanism] To pioneer generative AI-driven commerce, though it sparked severe ethical debates over addiction and behavioral manipulation",
+            "[Key Metrics] Secured a $70 million seed round led by Sequoia Capital and Index Ventures.",
+            "[Key Position & Outlook] Triggered intense industry backlash and ethical concerns over consumer addiction and behavioral manipulation."
+          ],
+          "industry_impact_zh": "该应用将生成式AI与高强度的算法推荐流深度绑定，其资本热捧反映了VC对AI寻找高变现闭环场景的迫切焦虑。然而，这种强刺激、低门槛的即时消费模式不仅面临严峻的伦理审视，也可能在应用商店审核及数据合规层面遭遇持续的监管阻力。",
+          "industry_impact_en": "The substantial funding underscores venture capital's aggressive push to monetize generative AI through high-engagement consumer loops like e-commerce. However, weaponizing real-time video generation for frictionless impulse buying triggers severe regulatory and ethical pushback regarding behavioral addiction."
+        },
+        {
+          "id": "792ead73b49a4157",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "开发者利用AI代理通过自然语言自动化构建Kubernetes集群",
+          "title_en": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
+          "source": "Hacker News",
+          "author": "mooreds",
+          "cover_image": "https://nginxblog-8de1046ff5a84f2c-endpoint.azureedge.net/blobnginxbloga72cde487e/wp-content/uploads/2026/11/agent-kubernetes-cluster-byline-bottom-wordpress.png",
+          "image_url": "https://nginxblog-8de1046ff5a84f2c-endpoint.azureedge.net/blobnginxbloga72cde487e/wp-content/uploads/2026/11/agent-kubernetes-cluster-byline-bottom-wordpress.png",
+          "published_at": "2026-12-11T17:03:34Z",
+          "url": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
+          "event_summary_zh": "开发者通过极简自然语言提示词驱动AI代理，在Proxmox私有实验室中成功自主构建了完整的Kubernetes集群",
+          "event_summary_en": "A developer successfully deployed a functional Kubernetes cluster with NGINX Gateway Fabric in a Proxmox virtualized lab using minimal natural language prompts via a local AI agent. The agent autonomously handled IPAM, DNS configuration, subnet collision avoidance, and topology visualization, highlighting the escalating utility of autonomous agents in low-level infrastructure orchestration.",
+          "core_facts_zh": [
+            "【核心事件】独立开发者与本地私有AI代理（nanoclaw）在Proxmox 本地虚拟化与容器实验室环境：通过极简自然语言提示词自动构建Kubernetes集群并生成实时状态监控页",
+            "【起因与机理】探索AI代理在底层系统架构编排与复杂DevOps自动化流程中的落地极限",
+            "【核心事实细节】通过数行自然语言提示词在Proxmox环境中自动化部署Kubernetes集群。",
+            "【各方立场与态度】展示了本地私有AI代理在底层基础设施运维与实时状态页生成方面的强大能力。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Independent developer and local private AI agent (nanoclaw): Autonomously built a Kubernetes cluster and generated a live status page from simple text prompts",
+            "[Root Cause & Mechanism] To evaluate the limits of AI agents in low-level system architecture orchestration and complex DevOps workflows",
+            "[Key Technical Spec] Automated Kubernetes cluster deployment in a Proxmox lab using minimal text prompts.",
+            "[Official Stance & Demand] Demonstrated the robust capabilities of local AI agents in low-level infrastructure operations and live status generation."
+          ],
+          "industry_impact_zh": "这一实践标志着AI代理的应用场景正从浅层的代码补全迅速向系统级的DevOps基础设施编排演进。当大模型具备直接调用底层API、处理网络拓扑与IPAM规划的能力时，传统基础设施即代码（IaC）的交互范式正在被声明式自然语言驱动的自主代理深刻重塑。",
+          "industry_impact_en": "This deployment marks a structural shift for AI agents from superficial code completion to system-level DevOps infrastructure orchestration. As frontier models gain direct API access and logic for low-level networking, traditional Infrastructure-as-Code paradigms are rapidly giving way to declarative, agent-driven automation."
+        },
         {
           "id": "d7fccaa3cbe14406",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "此次事件凸显了现代云基础设施及DevOps自动化流水线中软件供应链安全的高脆弱性。当CI/CD管道成为核心攻击向量时，企业不仅面临云端服务中断的商业风险，更对下游数以万计依赖基础设施即代码（IaC）的客户构成了系统性安全威胁。",
           "industry_impact_en": "This incident underscores the acute vulnerability of software supply chains within DevOps automation pipelines. As CI/CD vectors become prime targets, security breaches ripple downstream, posing systemic risks to enterprises reliant on infrastructure-as-code tooling."
-        },
-        {
-          "id": "de106421abb7d9dd",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "OpenAI首次披露AI推理能耗与水耗详情",
-          "title_en": "OpenAI's first usage figures show that a tiny slice of heavy users is driving AI's real resource load",
-          "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_78f6eb6b25eb26a0.jpg",
-          "published_at": "2026-12-11T16:19:10+00:00",
-          "url": "https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/",
-          "event_summary_zh": "OpenAI发布数据显示，少数高强度用户驱动了大部分推理算力负载，单次任务能耗与资源消耗存在巨大差异",
-          "event_summary_en": "OpenAI released its first detailed analysis of resource usage for ChatGPT and Codex, utilizing data from July 2026. The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI在AI数据中心运行环境：披露推理任务能耗、间接水耗及碳排放的统计分位数差异",
-            "【起因与机理】阐明AI算力真实负载结构与高强度用户对基础设施的压力",
-            "【关键数据与实测】高强度任务的单次用水量较中位数高出500倍。",
-            "【各方立场与态度】数据中心间接水耗（电力生产侧）远高于现场直连水耗。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI (Data center operating environment): Disclosed statistical distribution of power, indirect water, and carbon consumption for inference tasks",
-            "[Root Cause & Mechanism] To clarify the real-world workload distribution and infrastructure strain caused by power users",
-            "[Key Metrics] The findings reveal a heavily skewed distribution where the top 10% of compute-intensive tasks, such as complex codebase refactoring, consume up to 500 times more resources than median requests.",
-            "[Key Position & Outlook] Indirect water consumption (via electricity generation) exceeds on-site usage."
-          ],
-          "industry_impact_zh": "AI推理成本并非线性增长，高价值的长序列推理请求已成为数据中心能耗管理的瓶颈。未来算力定价模型将不可避免地从“token计费”转向“算力负荷与能耗加权计费”，以遏制极端高负载任务对系统稳定性的冲击。",
-          "industry_impact_en": "Inference costs do not scale linearly, and complex long-sequence tasks have become the bottleneck for data center power management. Future pricing models will likely shift from simple token-based billing to resource-intensive weighted pricing to mitigate the systemic impact of extreme-load tasks."
-        },
-        {
-          "id": "d7efda14029d4117",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌将TensorFlow降级维护，全面转向PyTorch与JAX生态",
-          "title_en": "Google puts TensorFlow into maintenance mode with version 2.22 and recommends Keras 3, JAX, or TorchTPU, which runs PyTorch on TPUs, for new generative AI work (Joab Jackson/The Register)",
-          "source": "The Register",
-          "author": "The Register",
-          "cover_image": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "image_url": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "published_at": "2026-12-11T16:00:14+00:00",
-          "url": "https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937",
-          "event_summary_zh": "谷歌发布TensorFlow 2.22版本并宣布该数学库正式进入维护模式，未来仅修复关键漏洞与更新依赖，标志着历时十年的AI深度学习框架之争尘埃落定",
-          "event_summary_en": "Google Product Solutions Engineer Rodney Witcher announced in the TensorFlow 2.22 release notes that the math library will enter maintenance mode, focusing exclusively on bug fixes and dependency updates. This decision concludes feature development for the 2015-born framework originally created by Martín Abadi, Jeff Dean, and colleagues, marking PyTorch's definitive victory in the AI framework wars as Google pivots resources toward Keras 3, JAX, and TorchTPU.",
-          "core_facts_zh": [
-            "【核心事件】谷歌产品解决方案工程师罗德尼·维奇尔（Rodney Witcher）、谷歌公司：宣布TensorFlow进入维护模式，停止新功能开发，推荐迁移至Keras 3、JAX或使用TorchTPU运行PyTorch",
-            "【起因与机理】长达十年的AI深度学习框架竞争中PyTorch胜出，生成式AI时代技术路线全面迭代",
-            "【关键数据与实测】Buyers spent $227.6B in Q3, with GPU-accelerated systems accounting for 57%。",
-            "【各方立场与态度】标志着自2015年马丁·阿巴迪和杰夫·迪恩推出TensorFlow以来的一个时代的结束。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google Product Solutions Engineer Rodney Witcher and Google: Transition TensorFlow to maintenance mode, ending feature development and recommending Keras 3, JAX, or PyTorch on TPUs",
-            "[Root Cause & Mechanism] PyTorch's decade-long dominance in AI development and the paradigm shift toward generative AI",
-            "[Key Metrics] 6B in Q3, with GPU-accelerated systems accounting for 57%.",
-            "[Key Position & Outlook] Marks the end of an era for the framework introduced in 2015 by Martín Abadi and Jeff Dean."
-          ],
-          "industry_impact_zh": "TensorFlow的退潮折射出深度学习基础设施从静态图计算向动态组合式架构的彻底转型。在生成式AI与大模型爆发的推动下，PyTorch凭借极高的灵活性与学术生态垄断了整个研发链条，谷歌此举是通过官方定调来减少内部技术栈分裂，将计算资源集中于JAX和硬件多元化适配上。",
-          "industry_impact_en": "TensorFlow's transition to maintenance mode reflects the structural shift in AI infrastructure from static graph compilation to dynamic, composable architectures. Driven by generative AI and large language models, PyTorch has consolidated the research and production pipelines through unmatched flexibility, prompting Google to officially realign its resources behind JAX and hardware diversification."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 17:06:33 UTC",
+      "updated_at": "2026-12-11 17:20:36 UTC",
       "author": "Claude Developers",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "Anthropic Claude 官方开发者平台",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 17:06:33 UTC",
+      "updated_at": "2026-12-11 17:20:36 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "175.3k",
+        "stars": "175.4k",
         "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "175.3k",
+          "stars": "175.4k",
           "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
           "license": "MIT",
