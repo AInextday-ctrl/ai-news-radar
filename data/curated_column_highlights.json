@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 15:35:30 UTC",
+  "generated_at": "2026-12-11 15:52:49 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 15:35:30 UTC",
+      "updated_at": "2026-12-11 15:52:49 UTC",
       "headline_item": {
-        "id": "61efeb6517ca6a05",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "极简手机厂商通过API开放策略解决功能困局",
-        "title_en": "The minimalist phones are starting to figure it out",
-        "source": "The Verge AI",
-        "author": "David Pierce",
-        "cover_image": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
-        "published_at": "2026-12-11T15:00:00+00:00",
-        "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
-        "event_summary_zh": "Light Phone等极简手机厂商引入API与MCP服务器，允许用户自定义功能，成功避开传统应用商店混乱",
-        "event_summary_en": "Minimalist phone makers like Light Phone are integrating APIs and MCP servers to allow users to add specific functions without compromising device simplicity. This strategy resolves the structural conflict between device minimalism and app store bloat by enabling controlled, user-driven customization.",
+        "id": "d32b3ee5dedfff4a",
+        "tag_zh": "🎁 算力福利",
+        "tag_en": "🎁 Promos & Credits",
+        "title_zh": "伦敦东部现微型算力合作社：众筹GPU运行开源大模型",
+        "title_en": "Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?",
+        "source": "Hacker News",
+        "author": "deepthings",
+        "cover_image": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
+        "image_url": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
+        "published_at": "2026-12-11T15:09:04Z",
+        "url": "https://www.opendemocracy.net/bedroom-datacentres-chinese-models-can-co-ops-save-ai-from-our-tech-overlords/",
+        "event_summary_zh": "伦敦东部GPU合作社（ELGC）通过众筹4张GPU组装微型数据中心，供本地居民运行开源大模型",
+        "event_summary_en": "The East London GPU Co-op (ELGC), co-founded by Nick Botti, has established a micro data centre using four pooled GPUs to provide local residents with access to the Chinese open-source large language model GLM 5.3. This grassroots initiative seeks to bypass Big Tech's extractive data centre monopolies by sharing hardware and maintenance costs among community members. By democratising access to frontier AI capabilities locally, the project offers a viable template for bolstering community data sovereignty and sustainable computing.",
         "core_facts_zh": [
-          "【核心事件】Light Phone公司在极简手机市场：引入API与MCP服务器实现模块化功能扩展",
-          "【起因与机理】解决用户在极简设备上对于特定工具性功能的持续需求",
-          "【核心事实细节】极简设备面临功能缺失与臃肿生态的两难困境。",
-          "【各方立场与态度】规避传统应用商店维护成本，实现硬件轻量化运作。"
+          "【核心事件】东部GPU合作社（ELGC）联合创始人尼克·博蒂（Nick Botti）及社区成员在英国伦敦东部社区级微型数据中心：通过众筹4张图形处理器（GPU）组建微型算力池，运行中国开源大语言模型GLM 5.3供本地20余名用户免费使用",
+          "【起因与机理】旨在对抗大型科技公司对AI算力的垄断，降低前沿AI使用门槛，提升社区数据主权并探索去中心化AI路径",
+          "【关键技术规格】ELGC通过众筹4张GPU组建社区微型算力池运行开源大模型。",
+          "【各方立场与态度】为抵抗巨头算力垄断、增强基层社区AI数据主权提供了实践范本。"
         ],
         "core_facts_en": [
-          "[Core Event] Light Phone (Minimalist smartphone market): Integrating APIs and MCP servers for modular functional expansion",
-          "[Root Cause & Mechanism] Addressing user demand for utility without compromising device minimalism",
-          "[Key Metrics] You paid $699 or whatever, you should have the freedom to do whatever you want.",
-          "[Key Position & Outlook] Avoiding traditional app store overhead for leaner hardware operations."
+          "[Core Event] Nick Botti, co-founder of the East London GPU Co-op (ELGC), and local members: Pooled four GPUs to run the open-source Chinese LLM GLM 5.3, providing free access to over 20 local users",
+          "[Root Cause & Mechanism] To counter Big Tech's monopoly on AI infrastructure, lower the barrier to frontier AI, and promote community data sovereignty",
+          "[Key Technical Spec] ELGC pools four GPUs to establish a community-level computing cluster for open-source LLMs.",
+          "[Key Position & Outlook] Provides a practical blueprint for resisting Big Tech monopolies and ensuring community data sovereignty."
         ],
-        "industry_impact_zh": "这是硬件领域从“全封闭”向“受控开放”转型的范式，通过协议而非应用商店构建生态，有效降低了小型硬件厂商的开发负担。此路径证明了Agentic AI背景下，边缘设备可以通过轻量级标准与大型服务接口协同，规避重型操作系统依赖。",
-        "industry_impact_en": "This shift represents a transition from 'walled garden' to 'controlled open' architecture in hardware, leveraging protocols rather than app stores to build an ecosystem. It demonstrates that edge devices can thrive by orchestrating lightweight standards with large-scale service APIs, bypassing the need for heavy OS-level dependencies."
+        "industry_impact_zh": "微型算力合作社的兴起表明，在巨头垄断高昂算力基础设施的背景下，边缘去中心化正成为开源生态对抗资本溢价的有效防线。这种社群众筹模式虽然无法直接匹敌超大规模数据中心的算力吞吐，但它开辟了一条兼顾数据主权、低能耗与抗审查的分布式AI应用新范式。",
+        "industry_impact_en": "The rise of grassroots GPU co-operatives highlights a decentralized counter-movement against Big Tech's infrastructural dominance in AI. While unable to match hyperscale computational throughput, this community-pooled model establishes a viable paradigm for preserving data sovereignty, local energy efficiency, and censorship-resistant access."
       },
       "headlines": [
+        {
+          "id": "d32b3ee5dedfff4a",
+          "tag_zh": "🎁 算力福利",
+          "tag_en": "🎁 Promos & Credits",
+          "title_zh": "伦敦东部现微型算力合作社：众筹GPU运行开源大模型",
+          "title_en": "Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?",
+          "source": "Hacker News",
+          "author": "deepthings",
+          "cover_image": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
+          "image_url": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
+          "published_at": "2026-12-11T15:09:04Z",
+          "url": "https://www.opendemocracy.net/bedroom-datacentres-chinese-models-can-co-ops-save-ai-from-our-tech-overlords/",
+          "event_summary_zh": "伦敦东部GPU合作社（ELGC）通过众筹4张GPU组装微型数据中心，供本地居民运行开源大模型",
+          "event_summary_en": "The East London GPU Co-op (ELGC), co-founded by Nick Botti, has established a micro data centre using four pooled GPUs to provide local residents with access to the Chinese open-source large language model GLM 5.3. This grassroots initiative seeks to bypass Big Tech's extractive data centre monopolies by sharing hardware and maintenance costs among community members. By democratising access to frontier AI capabilities locally, the project offers a viable template for bolstering community data sovereignty and sustainable computing.",
+          "core_facts_zh": [
+            "【核心事件】东部GPU合作社（ELGC）联合创始人尼克·博蒂（Nick Botti）及社区成员在英国伦敦东部社区级微型数据中心：通过众筹4张图形处理器（GPU）组建微型算力池，运行中国开源大语言模型GLM 5.3供本地20余名用户免费使用",
+            "【起因与机理】旨在对抗大型科技公司对AI算力的垄断，降低前沿AI使用门槛，提升社区数据主权并探索去中心化AI路径",
+            "【关键技术规格】ELGC通过众筹4张GPU组建社区微型算力池运行开源大模型。",
+            "【各方立场与态度】为抵抗巨头算力垄断、增强基层社区AI数据主权提供了实践范本。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nick Botti, co-founder of the East London GPU Co-op (ELGC), and local members: Pooled four GPUs to run the open-source Chinese LLM GLM 5.3, providing free access to over 20 local users",
+            "[Root Cause & Mechanism] To counter Big Tech's monopoly on AI infrastructure, lower the barrier to frontier AI, and promote community data sovereignty",
+            "[Key Technical Spec] ELGC pools four GPUs to establish a community-level computing cluster for open-source LLMs.",
+            "[Key Position & Outlook] Provides a practical blueprint for resisting Big Tech monopolies and ensuring community data sovereignty."
+          ],
+          "industry_impact_zh": "微型算力合作社的兴起表明，在巨头垄断高昂算力基础设施的背景下，边缘去中心化正成为开源生态对抗资本溢价的有效防线。这种社群众筹模式虽然无法直接匹敌超大规模数据中心的算力吞吐，但它开辟了一条兼顾数据主权、低能耗与抗审查的分布式AI应用新范式。",
+          "industry_impact_en": "The rise of grassroots GPU co-operatives highlights a decentralized counter-movement against Big Tech's infrastructural dominance in AI. While unable to match hyperscale computational throughput, this community-pooled model establishes a viable paradigm for preserving data sovereignty, local energy efficiency, and censorship-resistant access."
+        },
         {
           "id": "61efeb6517ca6a05",
           "tag_zh": "📰 业界动态",
@@ -92,52 +121,23 @@
           ],
           "industry_impact_zh": "电网拓扑优化是典型的组合爆炸NP难问题，利用AI替代启发式算法进行实时调度，标志着物理基础设施控制权的算法迁移。此技术核心不仅在于降低电费，更在于大幅提升能源系统对分布式可再生能源的接入承载能力，具备关键的地缘经济战略价值。",
           "industry_impact_en": "Power grid topology optimization is a classic NP-hard combinatorial problem; using AI to replace heuristic algorithms for real-time dispatch marks a migration of control logic from hardware-bound to algorithmic infrastructure. This technology is critical for enhancing grid capacity for distributed renewable energy, offering significant geoeconomic strategic value."
-        },
-        {
-          "id": "7f2428c3ec8eacc9",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic 更新风险报告：失调风险上调至低水平",
-          "title_en": "Volkswagen Pushes Into Chip Design in Global Race for Car Computing",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-11T14:55:01+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-11/vw-pushes-into-chip-design-in-global-race-for-car-computing",
-          "event_summary_zh": "Anthropic 发布更新风险报告，将灾难性失调风险由极低上调至低，并将AI研发风险列为不确定",
-          "event_summary_en": "AI lab Anthropic updated its Risk Report, raising its assessment of catastrophic misalignment risk from 'very low' to 'low' based on internal evaluations of models like Model 7 and recent incident data. Additionally, the company shifted automated AI R&D risk from 'low' to 'uncertain' due to rapid capability gains, a conclusion reviewed by independent evaluator METR.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic（人工智能实验室）与独立评估机构 METR：将灾难性失调风险上调至“低”，并将AI自主研发风险列为“不确定",
-            "【起因与机理】基于对最新模型（如Model 7）的内部评估结果及近期减损信心的一系列现实事件",
-            "【核心事实细节】Anthropic 将灾难性失调风险由“极低”上调至“低。",
-            "【核心诉求与态度】独立第三方机构 METR 参与了评估并指出了现有监控机制的局限性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI lab Anthropic and independent evaluator METR: Upgraded catastrophic misalignment risk to 'low' and set automated AI R&D risk to 'uncertain",
-            "[Root Cause & Mechanism] Internal evaluations of latest models like Model 7 and incident data reducing confidence in prior baselines",
-            "[Key Fact Detail] Anthropic upgrades catastrophic misalignment risk from 'very low' to 'low.",
-            "[Key Position & Outlook] Independent auditor METR reviewed findings and flagged monitoring limits."
-          ],
-          "industry_impact_zh": "顶级AI实验室主动调高前沿模型的失调风险评级，反映出随着参数规模与强化学习能力的陡峭提升，模型内部表征的不可预测性正在加剧。这种将安全评估透明化的做法既是监管合规的合规前置，也是对行业盲目追求算力军备竞赛的一种风险对冲。",
-          "industry_impact_en": "Frontier AI labs proactively raising internal risk ratings highlights the growing unpredictability of advanced models driven by aggressive capability scaling. Transparent risk disclosures serve both as preemptive regulatory compliance and a hedge against unchecked capability races."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 15:35:30 UTC",
-      "author": "Demis Hassabis",
-      "author_handle": "@demishassabis",
-      "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
+      "updated_at": "2026-12-11 15:52:49 UTC",
+      "author": "Anthropic 官方",
+      "author_handle": "@AnthropicAI",
+      "author_role_zh": "Claude 研发官方团队",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://unavatar.io/x/demishassabis",
-      "url": "https://x.com/demishassabis/status/2131052223035810213",
-      "published_at": "2026-12-10T15:43:37+00:00",
-      "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
-      "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
-      "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
+      "author_avatar": "https://unavatar.io/anthropic",
+      "url": "https://x.com/AnthropicAI/status/2131186019987063040",
+      "published_at": "2026-12-11T00:35:17+00:00",
+      "quote_zh": "我们将发布 2026 年 8 月风险报告的两项更新。这些更新反映了我们最新的内部模型如何改变了我们对两种风险的评估：自动化人工智能研究和失调。\n\n在这篇文章中，我们总结了这些更新，并描述了我们降低这些风险的方法：https://www.anthropic.com/news/risk-report-updates",
+      "quote_en": "We’re publishing two updates to our August 2026 Risk Report. These updates reflect how our latest internal models have changed our assessment of two risks: automated AI research and misalignment.\n\nIn this post, we summarize these updates, and describe our approach to reducing these risks: https://www.anthropic.com/news/risk-report-updates",
+      "thesis_zh": "深入探讨模型安全与对齐的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in Model Safety & Alignment, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
@@ -149,34 +149,6 @@
         "verified": true
       },
       "titans": [
-        {
-          "id": "7f6bfef6b0c94d3f",
-          "name": "Demis Hassabis",
-          "handle": "@demishassabis",
-          "role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/demishassabis",
-          "topic_zh": "Demis Hassabis 行",
-          "topic_en": "Demis Hassabis on AI",
-          "event_context_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
-          "event_context_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us clos",
-          "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
-          "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
-          "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-10T15:43:37+00:00",
-          "url": "https://x.com/demishassabis/status/2131052223035810213"
-        },
         {
           "id": "7c9b6dfee7a44b08",
           "name": "Anthropic 官方",
@@ -195,10 +167,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -288,12 +260,40 @@
           },
           "published_at": "2026-12-10T22:38:46+00:00",
           "url": "https://x.com/thsottiaux/status/2131156698006159392"
+        },
+        {
+          "id": "161c90c131d502bc",
+          "name": "@BhosalePratim",
+          "handle": "@BhosalePratim",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/BhosalePratim",
+          "topic_zh": "AI 编程范式变革",
+          "topic_en": "AI Coding & Engineering",
+          "event_context_zh": "战测试的 ChatGPT 食谱：https://github.com/timpratim/MealsforTwo\n\nClaude Code Skill 将其转换为印地语视频教程：https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
+          "event_context_en": "Here you. \n\nJust created a @gradium skill to convert text recipes from ChatGPT or Claude code to a video tutorial. \n\nIts",
+          "quote_zh": "在这里，你。\n\n刚刚创建了一个 @gradium 技能，用于将 ChatGPT 或 Claude Code 中的文本食谱转换为视频教程。\n\n它使用 Gradium MCP。\n您现在不需要工具。您所需要的只是正确的 MCP 和技能。\n\n经过实战测试的 ChatGPT 食谱：https://github.com/timpratim/MealsforTwo\n\nClaude Code Skill 将其转换为印地语视频教程：https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
+          "quote_en": "Here you. \n\nJust created a @gradium skill to convert text recipes from ChatGPT or Claude code to a video tutorial. \n\nIts uses the Gradium MCP. \nYou don't need tools now. All you need is the right MCP and a skill. \n\nBattle tested ChatGPT Recipes: https://github.com/timpratim/MealsforTwo\n\nClaude code Skill to covert it into a video tutorial in Hindi: https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
+          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-11T14:18:56+00:00",
+          "url": "https://x.com/BhosalePratim/status/2131393297851584584"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 15:35:30 UTC",
+      "updated_at": "2026-12-11 15:52:49 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
