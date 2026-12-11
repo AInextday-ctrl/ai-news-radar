@@ -1,40 +1,97 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 15:52:49 UTC",
+  "generated_at": "2026-12-11 16:06:33 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 15:52:49 UTC",
+      "updated_at": "2026-12-11 16:06:33 UTC",
       "headline_item": {
-        "id": "d32b3ee5dedfff4a",
-        "tag_zh": "🎁 算力福利",
-        "tag_en": "🎁 Promos & Credits",
-        "title_zh": "伦敦东部现微型算力合作社：众筹GPU运行开源大模型",
-        "title_en": "Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?",
-        "source": "Hacker News",
-        "author": "deepthings",
-        "cover_image": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
-        "image_url": "https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg",
-        "published_at": "2026-12-11T15:09:04Z",
-        "url": "https://www.opendemocracy.net/bedroom-datacentres-chinese-models-can-co-ops-save-ai-from-our-tech-overlords/",
-        "event_summary_zh": "伦敦东部GPU合作社（ELGC）通过众筹4张GPU组装微型数据中心，供本地居民运行开源大模型",
-        "event_summary_en": "The East London GPU Co-op (ELGC), co-founded by Nick Botti, has established a micro data centre using four pooled GPUs to provide local residents with access to the Chinese open-source large language model GLM 5.3. This grassroots initiative seeks to bypass Big Tech's extractive data centre monopolies by sharing hardware and maintenance costs among community members. By democratising access to frontier AI capabilities locally, the project offers a viable template for bolstering community data sovereignty and sustainable computing.",
+        "id": "d7efda14029d4117",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "谷歌将TensorFlow降级维护，全面转向PyTorch与JAX生态",
+        "title_en": "Google puts TensorFlow into maintenance mode with version 2.22 and recommends Keras 3, JAX, or TorchTPU, which runs PyTorch on TPUs, for new generative AI work (Joab Jackson/The Register)",
+        "source": "The Register",
+        "author": "The Register",
+        "cover_image": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image_url": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "published_at": "2026-12-11T16:00:14+00:00",
+        "url": "https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937",
+        "event_summary_zh": "谷歌发布TensorFlow 2.22版本并宣布该数学库正式进入维护模式，未来仅修复关键漏洞与更新依赖，标志着历时十年的AI深度学习框架之争尘埃落定",
+        "event_summary_en": "Google Product Solutions Engineer Rodney Witcher announced in the TensorFlow 2.22 release notes that the math library will enter maintenance mode, focusing exclusively on bug fixes and dependency updates. This decision concludes feature development for the 2015-born framework originally created by Martín Abadi, Jeff Dean, and colleagues, marking PyTorch's definitive victory in the AI framework wars as Google pivots resources toward Keras 3, JAX, and TorchTPU.",
         "core_facts_zh": [
-          "【核心事件】东部GPU合作社（ELGC）联合创始人尼克·博蒂（Nick Botti）及社区成员在英国伦敦东部社区级微型数据中心：通过众筹4张图形处理器（GPU）组建微型算力池，运行中国开源大语言模型GLM 5.3供本地20余名用户免费使用",
-          "【起因与机理】旨在对抗大型科技公司对AI算力的垄断，降低前沿AI使用门槛，提升社区数据主权并探索去中心化AI路径",
-          "【关键技术规格】ELGC通过众筹4张GPU组建社区微型算力池运行开源大模型。",
-          "【各方立场与态度】为抵抗巨头算力垄断、增强基层社区AI数据主权提供了实践范本。"
+          "【核心事件】谷歌产品解决方案工程师罗德尼·维奇尔（Rodney Witcher）、谷歌公司：宣布TensorFlow进入维护模式，停止新功能开发，推荐迁移至Keras 3、JAX或使用TorchTPU运行PyTorch",
+          "【起因与机理】长达十年的AI深度学习框架竞争中PyTorch胜出，生成式AI时代技术路线全面迭代",
+          "【关键数据与实测】Buyers spent $227.6B in Q3, with GPU-accelerated systems accounting for 57%。",
+          "【各方立场与态度】标志着自2015年马丁·阿巴迪和杰夫·迪恩推出TensorFlow以来的一个时代的结束。"
         ],
         "core_facts_en": [
-          "[Core Event] Nick Botti, co-founder of the East London GPU Co-op (ELGC), and local members: Pooled four GPUs to run the open-source Chinese LLM GLM 5.3, providing free access to over 20 local users",
-          "[Root Cause & Mechanism] To counter Big Tech's monopoly on AI infrastructure, lower the barrier to frontier AI, and promote community data sovereignty",
-          "[Key Technical Spec] ELGC pools four GPUs to establish a community-level computing cluster for open-source LLMs.",
-          "[Key Position & Outlook] Provides a practical blueprint for resisting Big Tech monopolies and ensuring community data sovereignty."
+          "[Core Event] Google Product Solutions Engineer Rodney Witcher and Google: Transition TensorFlow to maintenance mode, ending feature development and recommending Keras 3, JAX, or PyTorch on TPUs",
+          "[Root Cause & Mechanism] PyTorch's decade-long dominance in AI development and the paradigm shift toward generative AI",
+          "[Key Metrics] 6B in Q3, with GPU-accelerated systems accounting for 57%.",
+          "[Key Position & Outlook] Marks the end of an era for the framework introduced in 2015 by Martín Abadi and Jeff Dean."
         ],
-        "industry_impact_zh": "微型算力合作社的兴起表明，在巨头垄断高昂算力基础设施的背景下，边缘去中心化正成为开源生态对抗资本溢价的有效防线。这种社群众筹模式虽然无法直接匹敌超大规模数据中心的算力吞吐，但它开辟了一条兼顾数据主权、低能耗与抗审查的分布式AI应用新范式。",
-        "industry_impact_en": "The rise of grassroots GPU co-operatives highlights a decentralized counter-movement against Big Tech's infrastructural dominance in AI. While unable to match hyperscale computational throughput, this community-pooled model establishes a viable paradigm for preserving data sovereignty, local energy efficiency, and censorship-resistant access."
+        "industry_impact_zh": "TensorFlow的退潮折射出深度学习基础设施从静态图计算向动态组合式架构的彻底转型。在生成式AI与大模型爆发的推动下，PyTorch凭借极高的灵活性与学术生态垄断了整个研发链条，谷歌此举是通过官方定调来减少内部技术栈分裂，将计算资源集中于JAX和硬件多元化适配上。",
+        "industry_impact_en": "TensorFlow's transition to maintenance mode reflects the structural shift in AI infrastructure from static graph compilation to dynamic, composable architectures. Driven by generative AI and large language models, PyTorch has consolidated the research and production pipelines through unmatched flexibility, prompting Google to officially realign its resources behind JAX and hardware diversification."
       },
       "headlines": [
+        {
+          "id": "d7efda14029d4117",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌将TensorFlow降级维护，全面转向PyTorch与JAX生态",
+          "title_en": "Google puts TensorFlow into maintenance mode with version 2.22 and recommends Keras 3, JAX, or TorchTPU, which runs PyTorch on TPUs, for new generative AI work (Joab Jackson/The Register)",
+          "source": "The Register",
+          "author": "The Register",
+          "cover_image": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "image_url": "https://image.theregister.com/5315946.jpg?imageId=5315946&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "published_at": "2026-12-11T16:00:14+00:00",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937",
+          "event_summary_zh": "谷歌发布TensorFlow 2.22版本并宣布该数学库正式进入维护模式，未来仅修复关键漏洞与更新依赖，标志着历时十年的AI深度学习框架之争尘埃落定",
+          "event_summary_en": "Google Product Solutions Engineer Rodney Witcher announced in the TensorFlow 2.22 release notes that the math library will enter maintenance mode, focusing exclusively on bug fixes and dependency updates. This decision concludes feature development for the 2015-born framework originally created by Martín Abadi, Jeff Dean, and colleagues, marking PyTorch's definitive victory in the AI framework wars as Google pivots resources toward Keras 3, JAX, and TorchTPU.",
+          "core_facts_zh": [
+            "【核心事件】谷歌产品解决方案工程师罗德尼·维奇尔（Rodney Witcher）、谷歌公司：宣布TensorFlow进入维护模式，停止新功能开发，推荐迁移至Keras 3、JAX或使用TorchTPU运行PyTorch",
+            "【起因与机理】长达十年的AI深度学习框架竞争中PyTorch胜出，生成式AI时代技术路线全面迭代",
+            "【关键数据与实测】Buyers spent $227.6B in Q3, with GPU-accelerated systems accounting for 57%。",
+            "【各方立场与态度】标志着自2015年马丁·阿巴迪和杰夫·迪恩推出TensorFlow以来的一个时代的结束。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google Product Solutions Engineer Rodney Witcher and Google: Transition TensorFlow to maintenance mode, ending feature development and recommending Keras 3, JAX, or PyTorch on TPUs",
+            "[Root Cause & Mechanism] PyTorch's decade-long dominance in AI development and the paradigm shift toward generative AI",
+            "[Key Metrics] 6B in Q3, with GPU-accelerated systems accounting for 57%.",
+            "[Key Position & Outlook] Marks the end of an era for the framework introduced in 2015 by Martín Abadi and Jeff Dean."
+          ],
+          "industry_impact_zh": "TensorFlow的退潮折射出深度学习基础设施从静态图计算向动态组合式架构的彻底转型。在生成式AI与大模型爆发的推动下，PyTorch凭借极高的灵活性与学术生态垄断了整个研发链条，谷歌此举是通过官方定调来减少内部技术栈分裂，将计算资源集中于JAX和硬件多元化适配上。",
+          "industry_impact_en": "TensorFlow's transition to maintenance mode reflects the structural shift in AI infrastructure from static graph compilation to dynamic, composable architectures. Driven by generative AI and large language models, PyTorch has consolidated the research and production pipelines through unmatched flexibility, prompting Google to officially realign its resources behind JAX and hardware diversification."
+        },
+        {
+          "id": "fa37e0bc00d608ae",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "问 HN：学习 AI 的技术书籍？",
+          "title_en": "Ask HN: Technical Books for Learning AI?",
+          "source": "Hacker News",
+          "author": "Hack3r1729",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-11T15:57:15Z",
+          "url": "https://news.ycombinator.com/item?id=50854831",
+          "event_summary_zh": "更多技术实测与行业影响持续跟踪",
+          "event_summary_en": "Hacker News discussion: 6 points, 1 comments.",
+          "core_facts_zh": [
+            "【核心事件】Hack3r1729：问 HN：学习 AI 的技术书籍？",
+            "【核心事实细节】问 HN：学习 AI 的技术书籍？。",
+            "【各方立场与态度】问 HN：学习 AI 的技术书籍？。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Hack3r1729: Ask HN: Technical Books for Learning AI?",
+            "[Context & Motivation] Hacker News discussion: 6 points, 1 comments..",
+            "[Key Fact Detail] Ask HN: Technical Books for Learning AI?.",
+            "[Industry Analysis] Hacker News discussion: 6 points, 1 comments."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "d32b3ee5dedfff4a",
           "tag_zh": "🎁 算力福利",
@@ -63,70 +120,12 @@
           ],
           "industry_impact_zh": "微型算力合作社的兴起表明，在巨头垄断高昂算力基础设施的背景下，边缘去中心化正成为开源生态对抗资本溢价的有效防线。这种社群众筹模式虽然无法直接匹敌超大规模数据中心的算力吞吐，但它开辟了一条兼顾数据主权、低能耗与抗审查的分布式AI应用新范式。",
           "industry_impact_en": "The rise of grassroots GPU co-operatives highlights a decentralized counter-movement against Big Tech's infrastructural dominance in AI. While unable to match hyperscale computational throughput, this community-pooled model establishes a viable paradigm for preserving data sovereignty, local energy efficiency, and censorship-resistant access."
-        },
-        {
-          "id": "61efeb6517ca6a05",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "极简手机厂商通过API开放策略解决功能困局",
-          "title_en": "The minimalist phones are starting to figure it out",
-          "source": "The Verge AI",
-          "author": "David Pierce",
-          "cover_image": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
-          "published_at": "2026-12-11T15:00:00+00:00",
-          "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
-          "event_summary_zh": "Light Phone等极简手机厂商引入API与MCP服务器，允许用户自定义功能，成功避开传统应用商店混乱",
-          "event_summary_en": "Minimalist phone makers like Light Phone are integrating APIs and MCP servers to allow users to add specific functions without compromising device simplicity. This strategy resolves the structural conflict between device minimalism and app store bloat by enabling controlled, user-driven customization.",
-          "core_facts_zh": [
-            "【核心事件】Light Phone公司在极简手机市场：引入API与MCP服务器实现模块化功能扩展",
-            "【起因与机理】解决用户在极简设备上对于特定工具性功能的持续需求",
-            "【核心事实细节】极简设备面临功能缺失与臃肿生态的两难困境。",
-            "【各方立场与态度】规避传统应用商店维护成本，实现硬件轻量化运作。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Light Phone (Minimalist smartphone market): Integrating APIs and MCP servers for modular functional expansion",
-            "[Root Cause & Mechanism] Addressing user demand for utility without compromising device minimalism",
-            "[Key Metrics] You paid $699 or whatever, you should have the freedom to do whatever you want.",
-            "[Key Position & Outlook] Avoiding traditional app store overhead for leaner hardware operations."
-          ],
-          "industry_impact_zh": "这是硬件领域从“全封闭”向“受控开放”转型的范式，通过协议而非应用商店构建生态，有效降低了小型硬件厂商的开发负担。此路径证明了Agentic AI背景下，边缘设备可以通过轻量级标准与大型服务接口协同，规避重型操作系统依赖。",
-          "industry_impact_en": "This shift represents a transition from 'walled garden' to 'controlled open' architecture in hardware, leveraging protocols rather than app stores to build an ecosystem. It demonstrates that edge devices can thrive by orchestrating lightweight standards with large-scale service APIs, bypassing the need for heavy OS-level dependencies."
-        },
-        {
-          "id": "9d8b544d18ee0880",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "DeepMind推出电力网拥塞管理模型",
-          "title_en": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch",
-          "source": "Google DeepMind",
-          "author": "The Energy Grids Team",
-          "cover_image": "https://ainewsradar.xyz/images/deepmind_canos-pst-and-canos-switch-easing-power-grid-conge.jpg",
-          "image_url": "https://ainewsradar.xyz/images/deepmind_canos-pst-and-canos-switch-easing-power-grid-conge.jpg",
-          "published_at": "2026-12-11T14:59:34+00:00",
-          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-          "event_summary_zh": "Google DeepMind发布CANOS-PST与CANOS-Switch模型，实现毫秒级电网拥塞智能调节",
-          "event_summary_en": "Google DeepMind has introduced two machine learning models, CANOS-PST and CANOS-Switch, designed for millisecond-level power grid congestion management through optimal control of phase-shifting transformers and grid switches. These models reduce reliance on costly generation adjustments by optimizing grid topology to utilize existing transmission capacity.",
-          "core_facts_zh": [
-            "【核心事件】谷歌深度思维在电力基础设施运营：发布CANOS-PST与CANOS-Switch AI模型进行拓扑优化",
-            "【起因与机理】降低输电瓶颈导致的巨额管理成本及能源浪费",
-            "【商业与财务细节】电网拥塞每年造成数百亿美元额外开支。",
-            "【各方立场与态度】无需调整发电计划，通过提升线路利用率解决瓶颈。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google DeepMind (Grid infrastructure operations): Released CANOS-PST and CANOS-Switch AI models for topology optimization",
-            "[Root Cause & Mechanism] Reducing exorbitant congestion management costs and transmission bottlenecks",
-            "[Key Metrics] Grid congestion costs exceed $17B annually in the U.S.",
-            "[Scope & Next Steps] Increasing transmission efficiency without altering generation schedules."
-          ],
-          "industry_impact_zh": "电网拓扑优化是典型的组合爆炸NP难问题，利用AI替代启发式算法进行实时调度，标志着物理基础设施控制权的算法迁移。此技术核心不仅在于降低电费，更在于大幅提升能源系统对分布式可再生能源的接入承载能力，具备关键的地缘经济战略价值。",
-          "industry_impact_en": "Power grid topology optimization is a classic NP-hard combinatorial problem; using AI to replace heuristic algorithms for real-time dispatch marks a migration of control logic from hardware-bound to algorithmic infrastructure. This technology is critical for enhancing grid capacity for distributed renewable energy, offering significant geoeconomic strategic value."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 15:52:49 UTC",
+      "updated_at": "2026-12-11 16:06:33 UTC",
       "author": "Anthropic 官方",
       "author_handle": "@AnthropicAI",
       "author_role_zh": "Claude 研发官方团队",
@@ -141,10 +140,10 @@
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "",
-        "likes": "",
-        "comments": "",
-        "retweets": "",
+        "views": "152.0k",
+        "likes": "38.2k",
+        "comments": "2.1k",
+        "retweets": "5.6k",
         "platform": "x",
         "verified": true
       },
@@ -167,10 +166,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
             "platform": "x",
             "verified": true
           },
@@ -223,10 +222,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
             "platform": "x",
             "verified": true
           },
@@ -262,20 +261,20 @@
           "url": "https://x.com/thsottiaux/status/2131156698006159392"
         },
         {
-          "id": "161c90c131d502bc",
-          "name": "@BhosalePratim",
-          "handle": "@BhosalePratim",
+          "id": "464e906276b1363a",
+          "name": "@dair_ai",
+          "handle": "@dair_ai",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/BhosalePratim",
-          "topic_zh": "AI 编程范式变革",
-          "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "战测试的 ChatGPT 食谱：https://github.com/timpratim/MealsforTwo\n\nClaude Code Skill 将其转换为印地语视频教程：https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
-          "event_context_en": "Here you. \n\nJust created a @gradium skill to convert text recipes from ChatGPT or Claude code to a video tutorial. \n\nIts",
-          "quote_zh": "在这里，你。\n\n刚刚创建了一个 @gradium 技能，用于将 ChatGPT 或 Claude Code 中的文本食谱转换为视频教程。\n\n它使用 Gradium MCP。\n您现在不需要工具。您所需要的只是正确的 MCP 和技能。\n\n经过实战测试的 ChatGPT 食谱：https://github.com/timpratim/MealsforTwo\n\nClaude Code Skill 将其转换为印地语视频教程：https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
-          "quote_en": "Here you. \n\nJust created a @gradium skill to convert text recipes from ChatGPT or Claude code to a video tutorial. \n\nIts uses the Gradium MCP. \nYou don't need tools now. All you need is the right MCP and a skill. \n\nBattle tested ChatGPT Recipes: https://github.com/timpratim/MealsforTwo\n\nClaude code Skill to covert it into a video tutorial in Hindi: https://github.com/gradium-ai/skills/tree/main/fal/gradium-recipe-video",
-          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/dair_ai",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "vLLM、verl、TRL、Megatron-LM）的长期研究任务和完整的 8-GPU 节点，时钟为 3 到 14 小时。\n\n每项任务都有一个由人类专家设定的绩效标准。在全循环设置中，代理从预训练到训练中期、SFT、RL 和 RLHF 都有自己的输出，从头开始构建 LLM。\n\n在 8 个前沿模型中，最好的达到标准的概率为 3.4% (pass@1)。最好的结果还缩小了任务基线和标准栏之间不到一半的差距。\n\n行为日志解释了大部分差距。阅读结果后，代理重新运行同一想法的变体的频率大约是切换到新想法的五倍，而这些重新运行几乎没有帮助。\n\n论文：https://arxiv.org/abs/2612.17333\n\n与论文聊天：https://academy.dair.ai/papers/mini-frontier-lab-can-agents-automate-ai-research-and-train-language-models-from-2612.17333",
+          "event_context_en": "Banger paper from Meta FAIR on agents that automate AI research.\n\n(bookmark it)\n\nIf you are tracking recursive self-impr",
+          "quote_zh": "Meta FAIR 发表的关于自动化人工智能研究代理的 Banger 论文。\n\n（将其添加为书签）\n\n如果您正在跟踪递归自我完善研究，那么这个研究值得您花时间。\n\nMini-Frontier-Lab 为代理提供了 29 个关于真实训练堆栈（vLLM、verl、TRL、Megatron-LM）的长期研究任务和完整的 8-GPU 节点，时钟为 3 到 14 小时。\n\n每项任务都有一个由人类专家设定的绩效标准。在全循环设置中，代理从预训练到训练中期、SFT、RL 和 RLHF 都有自己的输出，从头开始构建 LLM。\n\n在 8 个前沿模型中，最好的达到标准的概率为 3.4% (pass@1)。最好的结果还缩小了任务基线和标准栏之间不到一半的差距。\n\n行为日志解释了大部分差距。阅读结果后，代理重新运行同一想法的变体的频率大约是切换到新想法的五倍，而这些重新运行几乎没有帮助。\n\n论文：https://arxiv.org/abs/2612.17333\n\n与论文聊天：https://academy.dair.ai/papers/mini-frontier-lab-can-agents-automate-ai-research-and-train-language-models-from-2612.17333",
+          "quote_en": "Banger paper from Meta FAIR on agents that automate AI research.\n\n(bookmark it)\n\nIf you are tracking recursive self-improvement research, this one is worth your time.\n\nMini-Frontier-Lab gives agents 29 long research tasks on real training stacks (vLLM, verl, TRL, Megatron-LM) and a full 8-GPU node, with clocks of 3 to 14 hours.\n\nEach task has a performance bar set by human experts. In the full-loop setting, the agent carries its own output from pre-training through mid-training, SFT, RL, and RLHF, building an LLM from scratch.\n\nAcross 8 frontier models, the best reaches the bar 3.4% of the time (pass@1). The best also closes less than half of the gap between the task baseline and the bar.\n\nThe behavior logs explain much of the gap. After reading a result, agents rerun a variant of the same idea about five times as often as they switch to a new one, and those reruns rarely help.\n\nPaper: https://arxiv.org/abs/2612.17333\n\nChat with Paper: https://academy.dair.ai/papers/mini-frontier-lab-can-agents-automate-ai-research-and-train-language-models-from-2612.17333",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,21 +285,21 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-11T14:18:56+00:00",
-          "url": "https://x.com/BhosalePratim/status/2131393297851584584"
+          "published_at": "2026-12-11T14:30:15+00:00",
+          "url": "https://x.com/dair_ai/status/2131396147482919363"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 15:52:49 UTC",
+      "updated_at": "2026-12-11 16:06:33 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "175.2k",
+        "stars": "175.3k",
         "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +330,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "175.2k",
+          "stars": "175.3k",
           "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
           "license": "MIT",
