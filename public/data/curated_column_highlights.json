@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 19:21:09 UTC",
+  "generated_at": "2026-12-11 19:36:41 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 19:21:09 UTC",
+      "updated_at": "2026-12-11 19:36:41 UTC",
       "headline_item": {
-        "id": "f0ee80a618a2862e",
+        "id": "9ebf421dd2d2bf52",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI 发布 GPT-6.3 Astra，称其满足网络安全能力的关键阈值和人工智能自我改进的高阈值 (OpenAI)",
-        "title_en": "OpenAI releases GPT-6.3 Astra, which it says meets the Critical threshold for Cybersecurity capabilities and the High threshold for AI Self-Improvement (OpenAI)",
-        "source": "OpenAI",
-        "author": "OpenAI",
-        "cover_image": "https://deploymentsafety.openai.com/assets/deploymentsafety-social.png",
-        "image_url": "https://deploymentsafety.openai.com/assets/deploymentsafety-social.png",
-        "published_at": "2026-12-11T19:11:20+00:00",
-        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
-        "event_summary_zh": "OpenAI推出全新旗舰推理模型GPT-6.3 Astra，其网络安全能力触及预备框架临界阈值，生物化学与自迭代能力达到高风险级别",
-        "event_summary_en": "OpenAI has officially released GPT-6.3 Astra, its latest flagship reasoning model. Under its Preparedness Framework, the model reaches the Critical threshold for cybersecurity capabilities and High thresholds for biological/chemical risks and AI self-improvement. In recent Chrome vulnerability exploit tests, Astra achieved a 90% success rate in arbitrary code execution, prompting stricter default restrictions on high-risk cybersecurity assistance.",
+        "title_zh": "GPT-6.3 Astra 与 6.2 Astra 的 API 费率相匹配，输入代币为 8/100 万美元，输出代币为 40/10 万美元，速度提升 25%，Plus、Pro 和 Business 用户的使用率提高 3 倍",
+        "title_en": "GPT-6.3 Astra matches 6.2 Astra's API rates at $8/1M input and $40/1M output tokens, with a 25% speed boost and 3x the usage for Plus, Pro, and Business users (Carl Franzen/VentureBeat)",
+        "source": "VentureBeat",
+        "author": "VentureBeat",
+        "cover_image": "https://images.ctfassets.net/jdtwqhzvc2n1/15KzHgEpg5K6OdWZsUIQZ3/9646a5fd7d2a3bb62e710e2d405c7f17/Emerald_Command_Bridge_Under_Stellar_Watch.png?w=800&q=75",
+        "image_url": "https://images.ctfassets.net/jdtwqhzvc2n1/15KzHgEpg5K6OdWZsUIQZ3/9646a5fd7d2a3bb62e710e2d405c7f17/Emerald_Command_Bridge_Under_Stellar_Watch.png?w=800&q=75",
+        "published_at": "2026-12-11T19:30:01+00:00",
+        "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode",
+        "event_summary_zh": "OpenAI发布GPT-6.3 Astra旗舰模型，引入原生视听感知与24小时持久运行模式，全面升级API与生态服务",
+        "event_summary_en": "OpenAI CEO Sam Altman and research leaders officially released the flagship GPT-6.3 Astra model across ChatGPT, Codex, and APIs, maintaining pricing while boosting speed by 25% and usage quotas threefold. The model introduces native audio-video perception and a Persistent mode for autonomous multi-hour execution, securing top spots on professional benchmarks.",
         "core_facts_zh": [
-          "【核心事件】OpenAI研究团队：发布旗舰推理模型GPT-6.3 Astra，其网络安全能力突破预备框架临界阈值，显著提升自动化漏洞利用与代码执行成功率",
-          "【起因与机理】模型在多步推理、自主探索及代码漏洞转化上的原生能力大幅跃升，触发了公司内部最高等级的安全预警机制",
-          "【关键数据与实测】具体漏洞实测表现：在Chrome漏洞测试中，自动化任意代码执行成功率高达90%，远超前代模型。",
-          "【行业影响与走向】行业安全合规影响：官方因应其实际攻击能力提升，部署了更严格的高风险网络安全协助默认限制。"
+          "【核心事件】OpenAI首席执行官萨姆·奥特曼（Sam Altman）与研究副总裁米娅·格雷斯（Mia Glaese）在OpenAI官方发布会与API平台：发布旗舰大模型GPT-6.3 Astra，推出原生视听感知、24小时Persistent持久模式及API额度扩容",
+          "【起因与机理】回应开发者与企业用户对前代GPT-6.2模型交互体验与意图理解不足的批评，加速复杂企业自动化场景落地",
+          "【关键数据与实测】OpenAI发布旗舰模型GPT-6.3 Astra，保持API费率不变并提供25%的速度提升与3倍订阅额度。",
+          "【各方立场与态度】在Vals Index v2.3和Terminal-Bench 4.1等基准测试中表现优异，确立了面向企业自动化的技术领先地位。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI Research Team: Released GPT-6.3 Astra, whose cybersecurity capability hit the Critical threshold under its Preparedness Framework with significantly enhanced automated exploit generation",
-          "[Root Cause & Mechanism] Massive leaps in multi-step reasoning, autonomous exploration, and vulnerability conversion capabilities triggered top-tier internal safety alert thresholds",
-          "[Key Metrics] Empirical exploit metrics: Achieved 90% arbitrary code execution success in Chrome vulnerability tests.",
-          "[Industry Impact & Outlook] Regulatory and compliance response: OpenAI deployed stricter default restrictions on high-risk security assistance."
+          "[Core Event] OpenAI CEO Sam Altman and VP of Research Mia Glaese: Released GPT-6.3 Astra with native audio-video perception, 24-hour Persistent mode, and expanded API quotas",
+          "[Root Cause & Mechanism] To address enterprise and developer feedback on predecessor GPT-6.2 and accelerate complex automation",
+          "[Key Metrics] OpenAI launched GPT-6.3 Astra with unchanged API pricing, 25% faster speeds, and 3x subscriber usage quotas.",
+          "[Key Position & Outlook] Achieved top performance on Vals Index v2.3 and Terminal-Bench 4.1, cementing enterprise automation leadership."
         ],
-        "industry_impact_zh": "GPT-6.3 Astra在自动化漏洞挖掘（如Chrome漏洞利用率达90%）上的跃升，标志着前沿AI模型正正式跨入“进攻型网络安全武器化”的临界点。这种将攻防能力内置于推理核心的技术演进，不仅彻底打破了传统软件供应链的安全假设，也对各国即将出台的AI安全红线监管和出口管制提出了严峻的合规挑战。",
-        "industry_impact_en": "The surge in automated exploit capabilities marks a critical threshold where frontier reasoning models cross into offensive cybersecurity weaponization. This evolution shatters traditional software supply chain security assumptions and poses profound compliance challenges for upcoming AI safety regulations and export controls."
+        "industry_impact_zh": "OpenAI通过高频迭代迅速修复前代产品的市场信任危机，其大模型商业化正从单轮对话加速向具备持久自主执行力的“软件工厂”演进。原生视听多模态与超长推理模式的结合，正在极大地压缩视频分析与复杂代码编写的边缘计算成本，对传统云服务与SaaS生态构成实质性挤压。",
+        "industry_impact_en": "OpenAI's rapid iteration highlights its strategic pivot from chat interfaces to autonomous, long-running software execution agents. The integration of native audio-video perception and persistent execution drastically lowers enterprise automation costs, posing a structural challenge to traditional SaaS business models."
       },
       "headlines": [
+        {
+          "id": "9ebf421dd2d2bf52",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "GPT-6.3 Astra 与 6.2 Astra 的 API 费率相匹配，输入代币为 8/100 万美元，输出代币为 40/10 万美元，速度提升 25%，Plus、Pro 和 Business 用户的使用率提高 3 倍",
+          "title_en": "GPT-6.3 Astra matches 6.2 Astra's API rates at $8/1M input and $40/1M output tokens, with a 25% speed boost and 3x the usage for Plus, Pro, and Business users (Carl Franzen/VentureBeat)",
+          "source": "VentureBeat",
+          "author": "VentureBeat",
+          "cover_image": "https://images.ctfassets.net/jdtwqhzvc2n1/15KzHgEpg5K6OdWZsUIQZ3/9646a5fd7d2a3bb62e710e2d405c7f17/Emerald_Command_Bridge_Under_Stellar_Watch.png?w=800&q=75",
+          "image_url": "https://images.ctfassets.net/jdtwqhzvc2n1/15KzHgEpg5K6OdWZsUIQZ3/9646a5fd7d2a3bb62e710e2d405c7f17/Emerald_Command_Bridge_Under_Stellar_Watch.png?w=800&q=75",
+          "published_at": "2026-12-11T19:30:01+00:00",
+          "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode",
+          "event_summary_zh": "OpenAI发布GPT-6.3 Astra旗舰模型，引入原生视听感知与24小时持久运行模式，全面升级API与生态服务",
+          "event_summary_en": "OpenAI CEO Sam Altman and research leaders officially released the flagship GPT-6.3 Astra model across ChatGPT, Codex, and APIs, maintaining pricing while boosting speed by 25% and usage quotas threefold. The model introduces native audio-video perception and a Persistent mode for autonomous multi-hour execution, securing top spots on professional benchmarks.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI首席执行官萨姆·奥特曼（Sam Altman）与研究副总裁米娅·格雷斯（Mia Glaese）在OpenAI官方发布会与API平台：发布旗舰大模型GPT-6.3 Astra，推出原生视听感知、24小时Persistent持久模式及API额度扩容",
+            "【起因与机理】回应开发者与企业用户对前代GPT-6.2模型交互体验与意图理解不足的批评，加速复杂企业自动化场景落地",
+            "【关键数据与实测】OpenAI发布旗舰模型GPT-6.3 Astra，保持API费率不变并提供25%的速度提升与3倍订阅额度。",
+            "【各方立场与态度】在Vals Index v2.3和Terminal-Bench 4.1等基准测试中表现优异，确立了面向企业自动化的技术领先地位。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI CEO Sam Altman and VP of Research Mia Glaese: Released GPT-6.3 Astra with native audio-video perception, 24-hour Persistent mode, and expanded API quotas",
+            "[Root Cause & Mechanism] To address enterprise and developer feedback on predecessor GPT-6.2 and accelerate complex automation",
+            "[Key Metrics] OpenAI launched GPT-6.3 Astra with unchanged API pricing, 25% faster speeds, and 3x subscriber usage quotas.",
+            "[Key Position & Outlook] Achieved top performance on Vals Index v2.3 and Terminal-Bench 4.1, cementing enterprise automation leadership."
+          ],
+          "industry_impact_zh": "OpenAI通过高频迭代迅速修复前代产品的市场信任危机，其大模型商业化正从单轮对话加速向具备持久自主执行力的“软件工厂”演进。原生视听多模态与超长推理模式的结合，正在极大地压缩视频分析与复杂代码编写的边缘计算成本，对传统云服务与SaaS生态构成实质性挤压。",
+          "industry_impact_en": "OpenAI's rapid iteration highlights its strategic pivot from chat interfaces to autonomous, long-running software execution agents. The integration of native audio-video perception and persistent execution drastically lowers enterprise automation costs, posing a structural challenge to traditional SaaS business models."
+        },
         {
           "id": "f0ee80a618a2862e",
           "tag_zh": "📰 业界动态",
@@ -76,57 +105,26 @@
           "image_url": "",
           "published_at": "2026-12-11T19:04:15+00:00",
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5",
-          "event_summary_zh": "OpenAI 正在推出 GPT-6.3 Astra，这是其新的、更高效的旗舰 AI 模型，该公司表示该模型首次可以本地感知音频和视频。现在，GPT-6.3 Astra 可以直接处理这些信息，而不是首先使用将运动和声音分解为静态图像和文本记录的工具。那里",
-          "event_summary_en": "OpenAI has launched GPT-6.3 Astra, introducing native audio-video perception that bypasses traditional frame-to-text segmentation. The model features a new persistent mode enabling independent execution of complex tasks for over 24 hours in Codex and Responses API. According to OpenAI, Astra outperforms competing frontier models on Terminal-Bench 4.1 while reducing token overhead in video processing and engineering tasks.",
+          "event_summary_zh": "OpenAI 今天宣布发布 GPT-6.3 Astra，在其前身受到开发人员和企业高级用户异常严厉的批评后仅三周，就在 ChatGPT、Codex 和 OpenAI 应用程序编程接口 (API) 上推出了重大旗舰升级。匹配 GPT-6.2 Astra 的 API 评级为",
+          "event_summary_en": "OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode VentureBeat",
           "core_facts_zh": [
-            "【核心事件】OpenAI研究副总裁Mia Glaese与技术团队成员Thibault Sottiaux在OpenAI全球产品发布会与技术媒体简报会：发布具备原生音视频感知、24小时持久运行模式及突破性Agent性能的GPT-6.3 Astra模型",
-            "【起因与机理】为了彻底消除传统多模态分步处理带来的信息损失与高额计算开销，实现真正长周期的自主代理工程落地",
-            "【关键技术规格】核心架构与多模态创新：实现音视频原生跨模态感知，大幅降低视频解析的Token开销。",
-            "【各方立场与态度】部署特性与持久模式：推出支持24小时以上独立自主运行的持久模式，强化复杂工程闭环能力。"
+            "【核心事件】OpenAI 官方团队：OpenAI推出具有原生音视频感知和24小时持久模式的GPT-6.3 Astra",
+            "【关键数据与实测】匹配 GPT-6.2 Astra 的 API 费率为每百万输入代币 8 美元。",
+            "【行业研判】OpenAI 今天宣布发布 GPT-6.3 Astra，在其前身受到开发人员和企业高级用户异常严厉的批评后仅三周，就在 ChatGPT、Codex 和 OpenAI 应用程序编程接口 (API) 上推出了重大旗舰升级。"
           ],
           "core_facts_en": [
-            "[Core Event] Mia Glaese, VP of Research, and Thibault Sottiaux, Technical Staff at OpenAI: Launched GPT-6.3 Astra with native AV perception, 24-hour persistent mode, and breakthrough agentic capabilities",
-            "[Root Cause & Mechanism] To eliminate information loss and high computational overhead from fragmented multi-modal processing, enabling long-horizon autonomous agents",
-            "[Key Technical Spec] Core architecture & multi-modal innovation: Native audio-video perception reducing token costs for video frames.",
-            "[Key Position & Outlook] Deployment features & persistence: Introduces 24-hour persistent mode for autonomous complex engineering loops."
+            "[Core Event] Industry Leaders: OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode",
+            "[Context & Motivation] OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode VentureBeat.",
+            "[Key Metrics] On LVBench, that design slashed the estimated cost of hour-long video analysis by nearly 95%, from $5."
           ],
-          "industry_impact_zh": "原生多模态与24小时持久运行模式的结合，标志着大模型从“单次问答工具”向“长期自主数字劳动力”的决定性跃迁。这种架构升级将显著压低复杂工程代理的运行成本，对传统软件外包及企业级Workflow自动化软件生态构成降维打击。",
-          "industry_impact_en": "The integration of native multi-modality and 24-hour persistence marks a decisive shift from single-turn querying to long-horizon autonomous digital labor. This architectural upgrade will drastically drive down complex engineering agent costs, posing a disruptive threat to traditional software outsourcing and enterprise workflow automation ecosystems."
-        },
-        {
-          "id": "029eb7468cb8bf3b",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频",
-          "title_en": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-          "source": "The Verge AI",
-          "author": "Emma Roth",
-          "cover_image": "https://ainewsradar.xyz/images/verge_cb6f5cba8658c36e.png",
-          "image_url": "https://ainewsradar.xyz/images/verge_cb6f5cba8658c36e.png",
-          "published_at": "2026-12-11T19:00:00+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-          "event_summary_zh": "OpenAI推出全新旗舰大模型GPT-6.3 Astra，首次实现原生音视频理解，并在多步智能体、编程与推理任务中全面超越竞品",
-          "event_summary_en": "OpenAI VP of research Mia Glaese and technical staff Thibault Sottiaux officially introduced the flagship model GPT-6.3 Astra, which natively understands audio and video, supports continuous multi-step tasks over 24 hours, and outperforms competitors on agentic benchmarks like Terminal-Bench 4.1.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI研究副总裁Mia Glaese与技术人员Thibault Sottiaux在全球技术发布会与API平台：发布旗舰大模型GPT-6.3 Astra，支持原生音视频理解、长周期持久化任务运行（Codex/Responses API）并提升API服务速度25%",
-            "【起因与机理】突破传统多模态模型将视听切分为图像和文本转录的效率瓶颈，满足复杂工程与专业任务的端到端自动化需求",
-            "【关键数据与实测】市场影响：API服务速度提升25%，多项专业基准测试实现单位任务成本的大幅优化。",
-            "【各方立场与态度】关键性能：在Terminal-Bench 4.1等多步智能体基准测试中超越Gemini 4 Neon与Claude Fable 5.2。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Mia Glaese (VP of Research) and Thibault Sottiaux (Technical Staff) at OpenAI: Released GPT-6.3 Astra featuring native audio/video perception, 24+ hour persistent task execution, and 25% faster API serving speeds",
-            "[Root Cause & Mechanism] To overcome efficiency bottlenecks of traditional fragmented multi-modal processing and meet end-to-end automation demands for complex engineering tasks",
-            "[Key Metrics] Market Impact: Increased API speed by 25% with significant cost-per-task reductions across professional benchmarks.",
-            "[Key Position & Outlook] Key Performance: Outperformed Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 and agentic benchmarks."
-          ],
-          "industry_impact_zh": "GPT-6.3 Astra通过原生视听一体化架构与24小时长周期持久化代理模式，标志着大模型竞争正从单一的参数规模竞赛全面转向高吞吐、低成本的复杂工作流自动化（Agentic Workflow）。其在大幅拉低单任务计算成本的同时，通过更深层的自主实验能力向“暗厂化”软件工程迈出关键一步。",
-          "industry_impact_en": "GPT-6.3 Astra's native audio-visual architecture and 24-hour persistent agentic mode mark a strategic shift from parameter-scaling to high-throughput, low-cost workflow automation. By drastically cutting per-task compute costs while enhancing autonomous experimentation, it paves the way for lights-out software engineering."
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 19:21:09 UTC",
+      "updated_at": "2026-12-11 19:36:41 UTC",
       "author": "Claude Developers",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "Anthropic Claude 官方开发者平台",
@@ -293,7 +291,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 19:21:09 UTC",
+      "updated_at": "2026-12-11 19:36:41 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
