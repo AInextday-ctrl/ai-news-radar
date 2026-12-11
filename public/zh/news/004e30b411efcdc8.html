@@ -122,8 +122,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/004e30b411efcdc8",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "Long-term memory for you and your coding agents. shmem saves every session in Claude Code, Codex, and your other agents, and answers questions about that past work with answers grounded in, and citing, what was actually said.\n\n$ shmem ask \"why did we switch the API from sessions to JWTs?\" The API has to stay stateless so it can scale horizontally behind the load balancer, and server-side sessions would have needed a shared store. You chose JWTs with short expiry and a refresh token instead [1], and moved the refresh token into an httpOnly cookie after the XSS review [2]. Sources [1] Auth decision: JWT over sessions, API must stay stateless Feb 12 14:10 · api · github.com/acme/api [2] Refresh token moved to httpOnly cookie Mar 3 09:42 · api · github.com/acme/api Your agents use the same memory through their own tools, so a new session already knows what earlier ones decided.\n\nOn LongMemEval's long-haystack set (longmemeval_s: 500 questions, each buried in about 48 sessions of distractors, so shmem has to find the evidence before a model can read it), shmem answers 97.4% correctly with Claude Fable 5.2, 94.8% with Claude Sonnet 5.5, and 91.6% with Claude Haiku 5.5, judged by Claude Sonnet 5 (as of 2026-12-01).\n\nThe benchmarks page is the source for these numbers. It has the full leaderboard of more than twenty models, the oracle-corpus results that measure the answering model alone, per-question-type breakdowns, accuracy-versus-cost and latency frontiers, and LoCoMo.\n\n# macOS / Linux / WSL curl -fsSL https://shmem.secondmoment.ai/docs/install.sh | sh That installs shmem and shmem-mcp and runs shmem install, which sets everything up without asking questions. It connects every agent it finds (Claude Code, Codex, Antigravity, OpenCode) with hooks that save each session, imports the sessions they already have, and picks an LLM to answer with: an API key in your environment, a local Ollama model, or your signed-in Claude Code or Codex.\n\nAlready installed? shmem upgrade updates in place.\n\nFrom a release archive (to pin a version, or on a machine without network access at install time): download your platform's archive from Releases. The binaries are at the top level of the archive:\n\n# VERSION: the release to pin. PLATFORM: darwin_arm64, darwin_amd64, linux_amd64, or linux_arm64 VERSION=0.3.47 PLATFORM=darwin_arm64 mkdir shmem-dl && cd shmem-dl curl -fsSLO \"https://github.com/second-moment-ai/shmem/releases/download/v${VERSION}/shmem_${VERSION}_${PLATFORM}.tar.gz\" tar xzf \"shmem_${VERSION}_${PLATFORM}.tar.gz\" mkdir -p ~/.local/bin install -m 0755 shmem shmem-mcp ~/.local/bin/ # or anywhere on your PATH shmem install On macOS, download with curl as above: an archive downloaded in a browser is quarantined, and macOS then refuses to run the binaries. Windows archives are .zip. Each release also carries checksums.txt, and its archives can be checked with gh attestation verify <archive> --repo second-moment-ai/shmem.\n\ngit clone https://github.com/second-moment-ai/shmem && cd shmem make install # installs to $GOPATH/bin shmem install Getting started There is nothing else to set up. Work as you normally do: each session in a connected agent is saved as it happens, wherever it runs.\n\nAsk your agent about past work in plain language (\"what did we decide about retries last week?\", \"pick up where we left off on the importer\"). The note shmem install added to its instructions tells it when to check memory. Or ask from the shell:\n\nshmem ask \"what was I working on last week?\" shmem query --since 7d \"migration\" # the matching facts themselves, no LLM shmem dashboard --open # browse, search, and ask in a browser Your imported history is there from the first question.\n\nshmem login Memory is organized into projects. Imported history is tagged by the repo or workspace it came from, and shmem ask searches all of it. To give a repo its own project, so you can scope questions or share that repo's memory, see Projects.\n\nMore: Get started, things to try, choosing a model, and keeping secrets out of memory.\n\nshmem ask \"what did we decide about caching?\" # grounded answer with sources shmem ask --here \"...\" # only this repo's project shmem query caching -n 5 # search facts shmem query --since 7d --source user \"deploy\" # filter by time and source shmem add \"We pin Postgres to 17 until the upgrade\" # save a fact by hand shmem query --ids \"old mistake\" | shmem delete --stdin shmem import --from chatgpt # a ChatGPT export in ~/Downloads shmem admin status # setup check, counts, model shmem config show # resolved configuration shmem login # sync across machines shmem upgrade # self-update The CLI reference covers every command.\n\nshmem install already registers shmem-mcp with the agents it connects. For other MCP clients, such as Claude Desktop or Cursor, add:\n\n{ \"mcpServers\": { \"shmem\": { \"command\": \"shmem-mcp\", \"env\": { \"SHMEM_CALLER_AGENT\": \"claude-desktop\" } } } } The core tools are ask_memory (grounded answer), recall_memory (search facts), add_memory, and delete_memory; the rest cover projects, groups, and sharing. API keys belong in ~/.shmem/.env, not in the client's config.\n\nshmem-mcp also runs as a shared HTTP server for a team (--transport streamable-http), with bearer tokens or per-user OIDC login. See MCP server, transports, and team setup.\n\nshmem install writes its choices to ~/.shmem/.env, which both binaries read; edit that file or set the variables in your shell. Most setups need at most these:\n\nThe environment variable reference is the complete list, including per-role models, retrieval tuning, server authentication, and telemetry.\n\nEvery turn of every session is stored as an immutable fact: its text, when it was said, who said it (you, the agent, or a tool), and which project and repository it came from. Facts live in a single SQLite database.\n\nRetrieval fuses three rankings: keyword (SQLite FTS5 with BM25), recency, and dense embeddings from POTION potion-retrieval-32M, a static embedding model that runs in-process. Its files (~125 MB) download once, in the background, the first time they're needed; until then recall is keyword and recency only, and nothing waits on the download.\n\nAnswering (shmem ask, ask_memory) classifies the question (temporal, knowledge update, multi-session, and so on), retrieves a budget of facts for that type, reranks them without a model call, trims each to its most relevant part, and has the LLM answer from those facts alone, citing the ones it used.\n\nHow it works goes through each stage and its settings.\n\nmake build # bin/shmem and bin/shmem-mcp make test # all tests make install # install to $GOPATH/bin Building needs a C compiler (cgo), because SQLite is the C library; the Makefile sets -tags sqlite_fts5, which the keyword index needs. See CONTRIBUTING.md and GOVERNANCE.md.\n\nCopyright 2026 Second Moment AI, Inc.\n\nLicensed under the Apache License, Version 2.0. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0, or see LICENSE and NOTICE.\n\nThird-party dependencies are all permissive (Apache-2.0, MIT, BSD-3-Clause); the full inventory is in licenses.csv.\n\nFor licensing inquiries: legal@secondmoment.ai",
-      "wordCount": 7174,
+      "articleBody": "您和您的编码代理的长期记忆。 shmem 保存 Claude Code、Codex 和其他代理中的每个会话，并回答有关过去工作的问题，答案基于并引用实际所说的内容。 $ shmem 问“为什么我们将 API 从会话切换到 JWT？” API 必须保持无状态\n\netrain在全球大模型开源社区与技术研发一线：Show HN：Shmem – 用于编码代理的开源内存，可与您的团队共享 降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。 etrain在全球大模型开源社区与技术研发一线。 Show HN：Shmem – 用于编码代理的开源内存，可与您的团队共享。\n\nShow HN：Shmem – 用于编码代理的开源内存，可与您的团队共享。 您和您的编码代理的长期记忆。 shmem 保存 Claude Code、Codex 和其他代理中的每个会话，并回答有关过去工作的问题，答案基于并引用实际所说的内容。\n\n$ shmem 问“为什么我们将 API 从会话切换到 JWT？” API 必须保持无状态，以便可以水平扩展。",
+      "wordCount": 472,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Anthropic",
       "isBasedOn": "https://github.com/second-moment-ai/shmem?ref=ainewsradar",
       "about": [
@@ -261,79 +261,6 @@
         
         
         
-        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
-          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-                📰 深度报道原文实录
-              </h2>
-            </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
-          </div>
-          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
-            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Long-term memory for you and your coding agents. shmem saves every session in Claude Code, Codex, and your other agents, and answers questions about that past work with answers grounded in, and citing, what was actually said.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">$ shmem ask &quot;why did we switch the API from sessions to JWTs?&quot; The API has to stay stateless so it can scale horizontally behind the load balancer, and server-side sessions would have needed a shared store. You chose JWTs with short expiry and a refresh token instead [1], and moved the refresh token into an httpOnly cookie after the XSS review [2]. Sources [1] Auth decision: JWT over sessions, API must stay stateless Feb 12 14:10 · api · github.com/acme/api [2] Refresh token moved to httpOnly cookie Mar 3 09:42 · api · github.com/acme/api Your agents use the same memory through their own tools, so a new session already knows what earlier ones decided.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On LongMemEval&#x27;s long-haystack set (longmemeval_s: 500 questions, each buried in about 48 sessions of distractors, so shmem has to find the evidence before a model can read it), shmem answers 97.4% correctly with Claude Fable 5.2, 94.8% with Claude Sonnet 5.5, and 91.6% with Claude Haiku 5.5, judged by Claude Sonnet 5 (as of 2026-12-01).</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The benchmarks page is the source for these numbers. It has the full leaderboard of more than twenty models, the oracle-corpus results that measure the answering model alone, per-question-type breakdowns, accuracy-versus-cost and latency frontiers, and LoCoMo.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal"># macOS / Linux / WSL curl -fsSL https://shmem.secondmoment.ai/docs/install.sh | sh That installs shmem and shmem-mcp and runs shmem install, which sets everything up without asking questions. It connects every agent it finds (Claude Code, Codex, Antigravity, OpenCode) with hooks that save each session, imports the sessions they already have, and picks an LLM to answer with: an API key in your environment, a local Ollama model, or your signed-in Claude Code or Codex.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Already installed? shmem upgrade updates in place.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">From a release archive (to pin a version, or on a machine without network access at install time): download your platform&#x27;s archive from Releases. The binaries are at the top level of the archive:</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal"># VERSION: the release to pin. PLATFORM: darwin_arm64, darwin_amd64, linux_amd64, or linux_arm64 VERSION=0.3.47 PLATFORM=darwin_arm64 mkdir shmem-dl &amp;&amp; cd shmem-dl curl -fsSLO &quot;https://github.com/second-moment-ai/shmem/releases/download/v${VERSION}/shmem_${VERSION}_${PLATFORM}.tar.gz&quot; tar xzf &quot;shmem_${VERSION}_${PLATFORM}.tar.gz&quot; mkdir -p ~/.local/bin install -m 0755 shmem shmem-mcp ~/.local/bin/ # or anywhere on your PATH shmem install On macOS, download with curl as above: an archive downloaded in a browser is quarantined, and macOS then refuses to run the binaries. Windows archives are .zip. Each release also carries checksums.txt, and its archives can be checked with gh attestation verify &lt;archive&gt; --repo second-moment-ai/shmem.</p>
-
-<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">git clone https://github.com/second-moment-ai/shmem &amp;&amp; cd shmem make install # installs to $GOPATH/bin shmem install Getting started There is nothing else to set up. Work as you normally do: each session in a connected agent is saved as it happens, wherever it runs.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Ask your agent about past work in plain language (&quot;what did we decide about retries last week?&quot;, &quot;pick up where we left off on the importer&quot;). The note shmem install added to its instructions tells it when to check memory. Or ask from the shell:</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem ask &quot;what was I working on last week?&quot; shmem query --since 7d &quot;migration&quot; # the matching facts themselves, no LLM shmem dashboard --open # browse, search, and ask in a browser Your imported history is there from the first question.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem login Memory is organized into projects. Imported history is tagged by the repo or workspace it came from, and shmem ask searches all of it. To give a repo its own project, so you can scope questions or share that repo&#x27;s memory, see Projects.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">More: Get started, things to try, choosing a model, and keeping secrets out of memory.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem ask &quot;what did we decide about caching?&quot; # grounded answer with sources shmem ask --here &quot;...&quot; # only this repo&#x27;s project shmem query caching -n 5 # search facts shmem query --since 7d --source user &quot;deploy&quot; # filter by time and source shmem add &quot;We pin Postgres to 17 until the upgrade&quot; # save a fact by hand shmem query --ids &quot;old mistake&quot; | shmem delete --stdin shmem import --from chatgpt # a ChatGPT export in ~/Downloads shmem admin status # setup check, counts, model shmem config show # resolved configuration shmem login # sync across machines shmem upgrade # self-update The CLI reference covers every command.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem install already registers shmem-mcp with the agents it connects. For other MCP clients, such as Claude Desktop or Cursor, add:</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">{ &quot;mcpServers&quot;: { &quot;shmem&quot;: { &quot;command&quot;: &quot;shmem-mcp&quot;, &quot;env&quot;: { &quot;SHMEM_CALLER_AGENT&quot;: &quot;claude-desktop&quot; } } } } The core tools are ask_memory (grounded answer), recall_memory (search facts), add_memory, and delete_memory; the rest cover projects, groups, and sharing. API keys belong in ~/.shmem/.env, not in the client&#x27;s config.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem-mcp also runs as a shared HTTP server for a team (--transport streamable-http), with bearer tokens or per-user OIDC login. See MCP server, transports, and team setup.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">shmem install writes its choices to ~/.shmem/.env, which both binaries read; edit that file or set the variables in your shell. Most setups need at most these:</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The environment variable reference is the complete list, including per-role models, retrieval tuning, server authentication, and telemetry.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Every turn of every session is stored as an immutable fact: its text, when it was said, who said it (you, the agent, or a tool), and which project and repository it came from. Facts live in a single SQLite database.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Retrieval fuses three rankings: keyword (SQLite FTS5 with BM25), recency, and dense embeddings from POTION potion-retrieval-32M, a static embedding model that runs in-process. Its files (~125 MB) download once, in the background, the first time they&#x27;re needed; until then recall is keyword and recency only, and nothing waits on the download.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Answering (shmem ask, ask_memory) classifies the question (temporal, knowledge update, multi-session, and so on), retrieves a budget of facts for that type, reranks them without a model call, trims each to its most relevant part, and has the LLM answer from those facts alone, citing the ones it used.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">How it works goes through each stage and its settings.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">make build # bin/shmem and bin/shmem-mcp make test # all tests make install # install to $GOPATH/bin Building needs a C compiler (cgo), because SQLite is the C library; the Makefile sets -tags sqlite_fts5, which the keyword index needs. See CONTRIBUTING.md and GOVERNANCE.md.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Copyright 2026 Second Moment AI, Inc.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0, or see LICENSE and NOTICE.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Third-party dependencies are all permissive (Apache-2.0, MIT, BSD-3-Clause); the full inventory is in licenses.csv.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For licensing inquiries: legal@secondmoment.ai</p>
-          </div>
-          
-          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
-        </section>
-        
         
         <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
@@ -387,6 +314,22 @@ $ shmem 问“为什么我们将 API 从会话切换到 JWT？” API 必须保�
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/zh/news/a5f33c14b4de6966" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="加文·纽瑟姆 (Gavin Newsom) 在卸任时签署了今年的第五份 AI EO，命令紧急 AI 关闭指导、RSI 监控指标和更强的加密 (Politico)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Politico</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">加文·纽瑟姆 (Gavin Newsom) 在卸任时签署了今年的第五份 AI EO，命令紧急 AI 关闭指导、RSI 监控指标和更强的加密 (Politico)</h4>
+            </a>
+            
+            <a href="/zh/news/97b319e08cde40af" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Show HN：从代理轨迹中学习的本地代理内存，用 Rust 编写" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Show HN：从代理轨迹中学习的本地代理内存，用 Rust 编写</h4>
+            </a>
+            
             <a href="/zh/news/d9150901f5757d4f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/nypost_919c7f13298b6de1.jpg" alt="Netflix出资数十亿美元斩获世界杯转播权" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -401,22 +344,6 @@ $ shmem 问“为什么我们将 API 从会话切换到 JWT？” API 必须保�
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat AI</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">迄今为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切</h4>
-            </a>
-            
-            <a href="/zh/news/f1a47b252f5eb45c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/decoder_ba585ea5cc33366a.jpg" alt="阿里巴巴的 Qwen 团队推出 Qwen-SVG，这是一种以代码形式生成图像、动画、文本和声音的 AI 模型" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">阿里巴巴的 Qwen 团队推出 Qwen-SVG，这是一种以代码形式生成图像、动画、文本和声音的 AI 模型</h4>
-            </a>
-            
-            <a href="/zh/news/79e6a802d79acfb4" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/ft_79d1a59dfea9ec04.jpg" alt="巴西立法征收大型科技企业数字服务税" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">巴西立法征收大型科技企业数字服务税</h4>
             </a>
             
               </div>
