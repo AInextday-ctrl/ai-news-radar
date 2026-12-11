@@ -1,38 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 23:05:37 UTC",
+  "generated_at": "2026-12-11 23:21:13 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 23:05:37 UTC",
+      "updated_at": "2026-12-11 23:21:13 UTC",
       "headline_item": {
-        "id": "7dfd9fb9cfa58148",
+        "id": "bb74d36089de73c2",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "资料来源：白宫正在审查一项科技公司计划，资助一家独立机构，该机构将制定人工智能安全标准并评估公司实践",
-        "title_en": "Source: the White House is reviewing a plan for tech companies to fund an independent institute that would set AI safety standards and assess company practices (John Hewitt Jones/Politico)",
-        "source": "Politico",
-        "author": "Politico",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-11T23:00:44+00:00",
-        "url": "https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240",
-        "event_summary_zh": "约翰休伊特琼斯/政治：\n资料来源：白宫正在审查一项让科技公司资助一个独立机构的计划，该机构将制定人工智能安全标准并评估公司的做法——白宫正在审查一项让科技公司资助一个独立机构的计划。",
-        "event_summary_en": "The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards …",
+        "title_zh": "谷歌SynthID检测器全面支持C2PA凭证",
+        "title_en": "Google’s SynthID Detector is checking for C2PA metadata now",
+        "source": "The Verge AI",
+        "author": "Stevie Bonifield",
+        "cover_image": "https://ainewsradar.xyz/images/verge_b95cf340273cb15b.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_b95cf340273cb15b.jpg",
+        "published_at": "2026-12-11T23:13:05+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+        "event_summary_zh": "谷歌SynthID检测器及Cloud平台新增C2PA元数据识别功能，并引入HeyGen等合作伙伴，全面强化AI生成媒体的内容溯源",
+        "event_summary_en": "Google has updated its SynthID Detector and Google Cloud Verify AI API to support C2PA content credentials, enabling precise detection of AI-generated media and edit history. Additionally, AI video platform HeyGen announced the adoption of SynthID, strengthening cross-industry trust and provenance ecosystems.",
         "core_facts_zh": [
-          "【核心事件】美国白宫决策机构：资料来源：白宫正在审查一项科技公司计划，资助一家独立机构，该机构将制定人工智能安全标准并评估公司实践",
-          "【调查与监管诉求】约翰休伊特琼斯/政治：\n资料来源：白宫正在审查一项让科技公司资助一个独立机构的计划，该机构将制定人工智能安全标准并评估公司的做法 - 白宫正在审查一项让科技公司资助一个独立机构的计划。",
-          "【核心事实细节】John Hewitt Jones / Politico:。"
+          "【核心事件】谷歌公司（Google）与视频平台HeyGen在Google Cloud及AI媒体生成生态：SynthID检测器与Verify AI API正式集成C2PA元数据检测，HeyGen宣布引入SynthID水印",
+          "【起因与机理】应对虚假AI内容泛滥，建立跨平台、行业标准化的数字媒体内容溯源与身份认证体系",
+          "【核心事实细节】谷歌SynthID与Verify AI API全面接入C2PA标准。",
+          "【各方立场与态度】HeyGen等行业伙伴加入SynthID应用生态。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Source: the White House is reviewing a plan for tech companies to fund an independent institute that would set AI safety standards and assess company practices (John Hewitt Jones/Politico)",
-          "[Context & Motivation] The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards ….",
-          "[Key Fact] John Hewitt Jones / Politico:."
+          "[Core Event] Google and HeyGen: Integrated C2PA metadata detection into SynthID and Verify AI API, with HeyGen adopting SynthID watermarking",
+          "[Root Cause & Mechanism] To combat the proliferation of synthetic media and establish a cross-industry standard for content provenance",
+          "[Key Fact Detail] Google integrates C2PA into SynthID and Verify AI API.",
+          "[Key Position & Outlook] HeyGen and industry partners adopt SynthID ecosystem."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "各大巨头正加速将底层AI水印（如SynthID）与开放标准（如C2PA）进行异构融合，标志着AI内容治理正从单一模型防护转向多维密码学凭证生态。这种软硬件层面的互认机制，将成为未来数字媒体合规与打击深度伪造（Deepfake）的基础设施。",
+        "industry_impact_en": "The convergence of proprietary watermarking and open C2PA standards signals a shift toward multi-layered cryptographic provenance in AI media governance. This cross-ecosystem interoperability will form the foundational infrastructure for digital compliance and anti-deepfake verification."
       },
       "headlines": [
+        {
+          "id": "bb74d36089de73c2",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌SynthID检测器全面支持C2PA凭证",
+          "title_en": "Google’s SynthID Detector is checking for C2PA metadata now",
+          "source": "The Verge AI",
+          "author": "Stevie Bonifield",
+          "cover_image": "https://ainewsradar.xyz/images/verge_b95cf340273cb15b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_b95cf340273cb15b.jpg",
+          "published_at": "2026-12-11T23:13:05+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "event_summary_zh": "谷歌SynthID检测器及Cloud平台新增C2PA元数据识别功能，并引入HeyGen等合作伙伴，全面强化AI生成媒体的内容溯源",
+          "event_summary_en": "Google has updated its SynthID Detector and Google Cloud Verify AI API to support C2PA content credentials, enabling precise detection of AI-generated media and edit history. Additionally, AI video platform HeyGen announced the adoption of SynthID, strengthening cross-industry trust and provenance ecosystems.",
+          "core_facts_zh": [
+            "【核心事件】谷歌公司（Google）与视频平台HeyGen在Google Cloud及AI媒体生成生态：SynthID检测器与Verify AI API正式集成C2PA元数据检测，HeyGen宣布引入SynthID水印",
+            "【起因与机理】应对虚假AI内容泛滥，建立跨平台、行业标准化的数字媒体内容溯源与身份认证体系",
+            "【核心事实细节】谷歌SynthID与Verify AI API全面接入C2PA标准。",
+            "【各方立场与态度】HeyGen等行业伙伴加入SynthID应用生态。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google and HeyGen: Integrated C2PA metadata detection into SynthID and Verify AI API, with HeyGen adopting SynthID watermarking",
+            "[Root Cause & Mechanism] To combat the proliferation of synthetic media and establish a cross-industry standard for content provenance",
+            "[Key Fact Detail] Google integrates C2PA into SynthID and Verify AI API.",
+            "[Key Position & Outlook] HeyGen and industry partners adopt SynthID ecosystem."
+          ],
+          "industry_impact_zh": "各大巨头正加速将底层AI水印（如SynthID）与开放标准（如C2PA）进行异构融合，标志着AI内容治理正从单一模型防护转向多维密码学凭证生态。这种软硬件层面的互认机制，将成为未来数字媒体合规与打击深度伪造（Deepfake）的基础设施。",
+          "industry_impact_en": "The convergence of proprietary watermarking and open C2PA standards signals a shift toward multi-layered cryptographic provenance in AI media governance. This cross-ecosystem interoperability will form the foundational infrastructure for digital compliance and anti-deepfake verification."
+        },
         {
           "id": "7dfd9fb9cfa58148",
           "tag_zh": "📰 业界动态",
@@ -45,17 +76,17 @@
           "image_url": "",
           "published_at": "2026-12-11T23:00:44+00:00",
           "url": "https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240",
-          "event_summary_zh": "约翰休伊特琼斯/政治：\n资料来源：白宫正在审查一项让科技公司资助一个独立机构的计划，该机构将制定人工智能安全标准并评估公司的做法——白宫正在审查一项让科技公司资助一个独立机构的计划。",
+          "event_summary_zh": "资料来源：白宫正在审查一项科技公司计划，资助一家独立机构，该机构将制定人工智能安全标准并评估公司实践，更多技术实测与行业影响持续跟踪。",
           "event_summary_en": "The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards …",
           "core_facts_zh": [
             "【核心事件】美国白宫决策机构：资料来源：白宫正在审查一项科技公司计划，资助一家独立机构，该机构将制定人工智能安全标准并评估公司实践",
             "【调查与监管诉求】约翰休伊特琼斯/政治：\n资料来源：白宫正在审查一项让科技公司资助一个独立机构的计划，该机构将制定人工智能安全标准并评估公司的做法 - 白宫正在审查一项让科技公司资助一个独立机构的计划。",
-            "【核心事实细节】John Hewitt Jones / Politico:。"
+            "【核心事实细节】The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards …。"
           ],
           "core_facts_en": [
             "[Core Event] Industry Leaders: Source: the White House is reviewing a plan for tech companies to fund an independent institute that would set AI safety standards and assess company practices (John Hewitt Jones/Politico)",
             "[Context & Motivation] The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards ….",
-            "[Key Fact] John Hewitt Jones / Politico:."
+            "[Key Fact Detail] The White House is reviewing a plan for technology companies to fund an independent institute that would set safety standards …."
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
@@ -88,41 +119,12 @@
           ],
           "industry_impact_zh": "这起多州失业救济系统遭AI驱动攻击事件标志着网络攻防战已全面进入大模型自动化时代。攻击者正利用生成式与智能体工具实现高频侦察与漏洞利用，迫使公共服务部门必须从传统的被动防御转向具备机器处理速度的实时免疫架构。",
           "industry_impact_en": "The multi-state cyberattacks driven by AI against unemployment systems signal a structural shift toward machine-speed offensive operations. Public-sector infrastructure must urgently transition from reactive defense to automated, real-time resilience as threat actors weaponize agentic systems."
-        },
-        {
-          "id": "1e45d12404a4bc5f",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "下周英伟达听证会前，卢特尼克猛烈抨击参议员的反对",
-          "title_en": "Lutnick Slams Bessent to Senators Ahead of Nvidia Hearing Next Week",
-          "source": "Wall Street Journal",
-          "author": "Brian Schwartz and Reese Gorman and and Amrith Ramkumar",
-          "cover_image": "https://ainewsradar.xyz/images/wsj_3f0377b914eb0946.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wsj_3f0377b914eb0946.jpg",
-          "published_at": "2026-12-11T22:25:02+00:00",
-          "url": "https://www.wsj.com/politics/national-security/lutnick-slams-bessent-to-senators-ahead-of-nvidia-hearing-next-week-6d0a52cc?st=71S93R",
-          "event_summary_zh": "华盛顿——商务部长霍华德·卢特尼克(Howard Lutnick)正准备就他在英伟达(Nvidia)先进芯片被转移到中国的事件中所扮演的角色与参议院议员展开斗争，并试图将责任归咎于长期竞争对手：财政部长斯科特·贝森特(Scott Bessent)。在下周参议院银行委员会举行的大型听证会之前",
-          "event_summary_en": "WASHINGTON—Commerce Secretary Howard Lutnick is preparing for battle with Senate lawmakers over his role in Nvidia’s advanced chips being diverted to China, and he’s seeking to shift the blame to a longtime rival: Treasury Secretary Scott Bessent.\n\nAhead of his marquee hearing next week before the Senate Banking Committee, Lutnick privately told senators on the panel that they should scrutinize Bessent and said they should blame the Treasury secretary for oversight lapses that allowed Nvidia’s c",
-          "core_facts_zh": [
-            "【核心事件】财政部长斯科特·贝森特 (Scott Bessent)：下周英伟达听证会前，卢特尼克猛烈抨击参议员的反对",
-            "【起因与机理】此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-            "【调查与监管诉求】财政部长斯科特·贝森特 (Scott Bessent)在美国国会听证会与联邦监管审议现场。",
-            "【各方立场与态度】下周英伟达听证会前，卢特尼克猛烈抨击参议员的反对。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Brian Schwartz and Reese Gorman and and Amrith Ramkumar: Lutnick Slams Bessent to Senators Ahead of Nvidia Hearing Next Week",
-            "[Context & Motivation] WASHINGTON—Commerce Secretary Howard Lutnick is preparing for battle with Senate lawmakers over his role in Nvidia’s advanced chips being diverted to China, and he’s seeking to shift the blame to a longtime rival: Treasury Secretary Scott Bessent.",
-            "[Regulatory & Investigation Focus] Lutnick Slams Bessent to Senators Ahead of Nvidia Hearing Next Week.",
-            "[Key Position & Outlook] Lutnick Slams Bessent to Senators Ahead of Nvidia Hearing Next Week."
-          ],
-          "industry_impact_zh": "此举深层背景在于防范前沿AI系统引发法律追责真空与安全失控风险，同时通过划定合规红线与扶持开源生态，防止闭源科技巨头形成行业事实垄断。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 23:05:38 UTC",
+      "updated_at": "2026-12-11 23:21:13 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -289,7 +291,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 23:05:38 UTC",
+      "updated_at": "2026-12-11 23:21:13 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
