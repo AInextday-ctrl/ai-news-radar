@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI needs an architecture that keeps its options… | AI News Radar</title>
-  <meta name="description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo">
+  <meta name="description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo">
   <meta name="ainr-tags" content="🔬 Frontier Tech, news, VentureBeat AI, AI needs an architecture that keeps its options open,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="AI needs an architecture that keeps its options… | AI News Radar">
-  <meta property="og:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo">
+  <meta property="og:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/74afa3023e7b7db2">
   <meta name="twitter:title" content="AI needs an architecture that keeps its options… | AI News Radar">
-  <meta name="twitter:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo">
+  <meta name="twitter:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="AI needs an architecture that keeps its options open">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/74afa3023e7b7db2">
-  <meta name="citation_abstract" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo">
+  <meta name="citation_abstract" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "AI needs an architecture that keeps its options open",
-"description": "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo",
+"description": "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "An agentic AI application can be due for a rewrite before it ships. When it’s built around a single model, GPU configuration, or cloud, a new model release or infrastructure update can send engineers back into the code while the application is still in pilot.\n\n“It’s important for us as AI users to continuously look at the results and not get bound up within a single vendor or a single system or model,” says Oscar Wahlberg, senior director of product management for agentic AI at Nutanix. “You need to be able to adjust to what’s happening in the space.”\n\nThat flexibility also matters when an agent needs to run somewhere else. Operations teams need to be able to move workloads among public clouds, managed services, and their own data centers while enforcing consistent security controls at scale.\n\nBottom line: The goal is to keep infrastructure choices flexible while giving developers one consistent way to reach models and tools, wherever they run.\n\nRunning several models, CPU and GPU configurations, storage systems, and deployment environments side by side produces a compatibility matrix that grows with each new entry. Every combination needs drivers, firmware, Kubernetes versions, and inference settings that work together, and an upgrade to any one of them can break the others. When the developers building agents also have to keep those combinations working, infrastructure tickets take hours away that could have been spent on building the application.\n\nValidated configurations can take some of that testing off developers’ plates. The next question is what the application depends on. If it calls a model through a proprietary interface, switching models or moving inference to another environment can still mean changing application code.\n\n“From a customer or organizational perspective, the goal is to integrate with open standards, or at least with de facto industry standards,” Wahlberg says. “The deeper you go into a vendor’s integrated stack using proprietary APIs or tools, the harder it is to move away from it.”\n\nFor an agentic AI application, that means looking at the interfaces it actually calls for models and inference.\n\nTo keep the application from depending on a specific model, teams can put an agent gateway between the application and the inference service. The application calls one stable endpoint, and operators can switch compatible models behind the gateway without editing application code. They can also integrate new services and connect Model Context Protocol (MCP) servers through the gateway.\n\n“From a developer perspective you don’t even need to know what model you’re using on the back end,” Wahlberg says. “I can send your request to a frontier model, or I could send it to an open-weight model that I’m running internally.”\n\nWith a stable endpoint, teams can compare how different models perform on the same workflow before deciding whether to switch. That makes it easier to keep evaluating the model as new versions become available.\n\n“Sometimes you get very locked in on a specific model and you don’t think and evaluate the outcome as much,” Wahlberg says.\n\nA team building an agent may also need notebooks, a vector database, a retrieval-augmented generation (RAG) pipeline, or an agent framework. A self-service catalog offers those tools as tested packages that developers can request on demand, so teams spend less time assembling the components by hand. A catalog can also give operations teams a consistent way to maintain and upgrade those tools after deployment.\n\nFor requests that pass through the gateway, it can enforce policy without requiring developers to build those controls into the agent. It authenticates the caller, applies role-based access controls (RBAC) and token-based rate limits, and routes the request according to what the caller can access.\n\nThose controls can also govern what an agent does inside business systems. An agent that needs to read Salesforce data can be given read-only access through a Salesforce MCP server. Developers can then connect the agent to a system of record while restricting its ability to edit records.\n\nTeams can build those controls in before they have any plans to move a workload.\n\n“Even if you’re running your AI application in a public cloud, I’d put a gateway between the application and whatever model you’re using, and integrate it with your authentication and role-based access controls,” Wahlberg says. “That lets you change your routing and point to a different model in the future.”\n\nWith Nutanix, If a workload moves to another environment, teams can verify that the same controls apply wherever the agent’s requests are handled.\n\nNutanix works with its hardware partnersto test and certify configurations, from the servers to the open-weight models it publishes in its catalog. It also fine-tunes selected models for specific workloads and appropriately sizes the GPUs they’ll run on. That gives customers a tested starting point and helps reducethe integration work they need to do themselves, Wahlberg says.\n\n“It’s actually really simple to take an open-weight model and stand it up, but to get the best performance out of it, you have to tweak hundreds of different parameters,” he says.\n\nNutanix AI Inference provides a pre-validated catalog of AI models, including Hugging Face models and NVIDIA NIM microservices. Through Nutanix Agent Gateway, applications access models through standardized gateway APIs, including OpenAI-compatible interfaces.\n\nCatalogs on the Nutanix Kubernetes Platform (NKP), which uses upstream Kubernetes, give developers self-service access to notebooks, vector databases, RAG pipelines, and agent frameworks. The agent gateway centralizes authentication, role-based access control, rate limiting, token observability, and policy enforcement for model and tool requests routed through it.\n\nA pilot shows whether an agent works with the versions the team installed when it launched. The next model release, Kubernetes upgrade, or GPU generation can bring another round of testing.\n\n“You really need to think aboutwhat happens the next time a new model is released? Is that going to be certified on this stack? Is somebody going to test it and optimize it?” Wahlberg says.\n\nHardware needs the same qualification work each time a new accelerator generation ships. And unless a company has the internal manpower and know-how to do this as a customer, that’s where organizations should lean on their vendors, Wahlberg says.\n\n“This space is moving very fast,” he says. “You need a vendor that understands that, has a track record of making things like upgrades easy, and works with you to create a supportable solution over time.”",
 "wordCount": 1055,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Autonomous Agent, Semiconductor",
 "isBasedOn": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ3hyYnhnWk1oOTFyZVBvRU0wY2ZwWUc5aVlBcW5JQ3F4LWNGR2EyTXNBcjY0a2JlMGIzc2IydHlxaHZtazZIOVlWVnBJNk1NT3UzTUQ2UnRTX1BrN2VQRTFJZ01xdU5BN0N0S0Fkbm5kXzBhRDNqWTN3VVktSHZqb05VTHZUVFJhdWVQUXJoVXREdmJ1Mnc?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -166,6 +166,11 @@
 "@type": "Thing",
 "name": "Autonomous Agent",
 "sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+},
+{
+"@type": "Thing",
+"name": "Semiconductor",
+"sameAs": "https://en.wikipedia.org/wiki/Semiconductor"
 }
 ]
 },
@@ -177,7 +182,7 @@
 "name": "What are the key facts regarding AI needs an architecture that keeps its options open?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Oscar Wahlberg, Senior Director of Product Management for Agentic AI at Nutanix: Advocates decoupling AI apps from specific models and proprietary APIs via agent gateways and open standards To prevent engineering overhead and friction caused by single-vendor lock-in and rapid model iterations Single-vendor and model lock-in imposes heavy refactoring and maintenance overhead. Adopting open standards reduces migration barriers associated with proprietary APIs."
+"text": "Oscar Wahlberg, Senior Director of Product Management for Agentic AI at Nutanix: Advocated for open standards and agent gateways to prevent high refactoring costs caused by deep vendor lock-in Rapid model iteration and heterogeneous infrastructure compatibility matrices impose heavy maintenance burdens on engineering teams Nutanix executive highlights frequent rewrites in agentic apps and warns against vendor lock-in. Enables enterprises to migrate workloads across multi-cloud and on-prem environments with unified security."
 }
 },
 {
@@ -185,7 +190,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "As agentic AI enters production, infrastructure fragmentation shifts compatibility costs onto developers. Standardized agent gateways and multi-model hosting allow enterprises to hedge against rapid hardware-software iteration risks and lower migration barriers."
+"text": "The rapid proliferation of agentic AI applications is bringing the pain points of heterogeneous infrastructure compatibility to the forefront. Implementing hot-swappable model inference layers via agent gateways and standardized interfaces has become a key architectural strategy for enterprises to avoid vendor lock-in and reduce system refactoring friction."
 }
 }
 ]
@@ -251,7 +256,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors forces constant application rewrites. Organizations should deploy agent gateways and adopt open standards to ensure infrastructure flexibility across multi-cloud and on-premise environments.
+            Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avoid locking into a single model, GPU configuration, or cloud provider. As foundational models and infrastructure rapidly iterate, application architectures should decouple underlying dependencies through open standards and agent gateways, enabling seamless workload migration and consistent security across multi-cloud environments.
           </p>
         </div>
 
@@ -261,7 +266,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Oscar Wahlberg, Senior Director of Product Management for Agentic AI at Nutanix: Advocates decoupling AI apps from specific models and proprietary APIs via agent gateways and open standards</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To prevent engineering overhead and friction caused by single-vendor lock-in and rapid model iterations</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Single-vendor and model lock-in imposes heavy refactoring and maintenance overhead.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Adopting open standards reduces migration barriers associated with proprietary APIs.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Oscar Wahlberg, Senior Director of Product Management for Agentic AI at Nutanix: Advocated for open standards and agent gateways to prevent high refactoring costs caused by deep vendor lock-in</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Rapid model iteration and heterogeneous infrastructure compatibility matrices impose heavy maintenance burdens on engineering teams</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Nutanix executive highlights frequent rewrites in agentic apps and warns against vendor lock-in.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Enables enterprises to migrate workloads across multi-cloud and on-prem environments with unified security.</li>
           </ul>
         </section>
         
@@ -346,7 +351,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">As agentic AI enters production, infrastructure fragmentation shifts compatibility costs onto developers. Standardized agent gateways and multi-model hosting allow enterprises to hedge against rapid hardware-software iteration risks and lower migration barriers.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The rapid proliferation of agentic AI applications is bringing the pain points of heterogeneous infrastructure compatibility to the forefront. Implementing hot-swappable model inference layers via agent gateways and standardized interfaces has become a key architectural strategy for enterprises to avoid vendor lock-in and reduce system refactoring friction.</p>
         </div>
         
 
@@ -392,36 +397,36 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/b30aff14682b1392" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://images.axios.com/EaXuMS3Wr9tAu48i_eDhcOKlae0=/0x0:1920x1080/1366x768/2026/10/26/1793038045621.jpeg" alt="Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their personal Anthropic shares to ~20M US children via Trump Accounts (Axios)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Axios</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their personal Anthropic shares to ~20M US children via Trump Accounts (Axios)</h4>
+            </a>
+            
+            <a href="/news/0bd25e75825ac7e5" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/decoder_4ed84e9d3ad17d8e.jpg" alt="Midjourney is back with a major V9 update to its AI image generator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Midjourney is back with a major V9 update to its AI image generator</h4>
+            </a>
+            
+            <a href="/news/2ca7d110b4955dc9" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/anthropic_23d1d4517bbd14e2.jpg" alt="Understanding the acceleration in AI capabilities" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Anthropic</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Understanding the acceleration in AI capabilities</h4>
+            </a>
+            
             <a href="/news/9ebf421dd2d2bf52" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://images.ctfassets.net/jdtwqhzvc2n1/15KzHgEpg5K6OdWZsUIQZ3/9646a5fd7d2a3bb62e710e2d405c7f17/Emerald_Command_Bridge_Under_Stellar_Watch.png?w=800&amp;q=75" alt="GPT-6.3 Astra matches 6.2 Astra&#x27;s API rates at $8/1M input and $40/1M output tokens, with a 25% speed boost and 3x the usage for Plus, Pro, and Business users (Carl Franzen/VentureBeat)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">GPT-6.3 Astra matches 6.2 Astra&#x27;s API rates at $8/1M input and $40/1M output tokens, with a 25% speed boost and 3x the usage for Plus, Pro, and Business users (Carl Franzen/VentureBeat)</h4>
-            </a>
-            
-            <a href="/news/2da046731b9b9e92" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/n95m_37505587d20e82da.jpg" alt="OpenAI updates ChatGPT with Astra GPT-6.3 model, here’s what’s new" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">9to5Mac</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI updates ChatGPT with Astra GPT-6.3 model, here’s what’s new</h4>
-            </a>
-            
-            <a href="/news/f0ee80a618a2862e" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://deploymentsafety.openai.com/assets/deploymentsafety-social.png" alt="OpenAI releases GPT-6.3 Astra, which it says meets the Critical threshold for Cybersecurity capabilities and the High threshold for AI Self-Improvement (OpenAI)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">OpenAI</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI releases GPT-6.3 Astra, which it says meets the Critical threshold for Cybersecurity capabilities and the High threshold for AI Self-Improvement (OpenAI)</h4>
-            </a>
-            
-            <a href="/news/9e2f218db4afe6bc" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/og-default.png" alt="OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat AI</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode</h4>
             </a>
             
               </div>
@@ -444,7 +449,7 @@
       id: "74afa3023e7b7db2",
       type: "news",
       title: "AI needs an architecture that keeps its options open",
-      snippet: "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that tight coupling with single models or cloud vendors fo",
+      snippet: "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasized that enterprises building agentic AI applications must avo",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
