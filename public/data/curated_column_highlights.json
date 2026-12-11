@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 20:06:13 UTC",
+  "generated_at": "2026-12-11 20:21:16 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 20:06:13 UTC",
+      "updated_at": "2026-12-11 20:21:16 UTC",
       "headline_item": {
-        "id": "fd95e87604f88de0",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "GitHub 证实黑客在 5 月份的一次泄露中获取了有限的企业客户数据，并表示他们复制了约 4,300 个内部存储库，比首次报告的数量多了约 500 个",
-        "title_en": "GitHub confirms hackers took limited enterprise customer data in a May breach and says they copied ~4,300 internal repos, ~500 more than first reported (Eduard Kovacs/SecurityWeek)",
-        "source": "SecurityWeek",
-        "author": "SecurityWeek",
-        "cover_image": "https://www.securityweek.com/wp-content/uploads/2024/03/GitHub.jpeg",
-        "image_url": "https://www.securityweek.com/wp-content/uploads/2024/03/GitHub.jpeg",
-        "published_at": "2026-12-11T19:55:02+00:00",
-        "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
-        "event_summary_zh": "订阅 SecurityWeek 电子邮件简报，了解最新的网络安全威胁、趋势和专家见解。订阅 SecurityWeek 电子邮件简报，随时了解最新的威胁、趋势和技术，以及行业专家的富有洞察力的专栏。 SecurityWeek 的网络人工智能与自动化峰会",
-        "event_summary_en": "GitHub confirmed that hackers copied approximately 4,300 internal repositories during a May security breach, about 500 more than initially reported, affecting limited enterprise customer data.",
+        "id": "19a308338b34ad9c",
+        "tag_zh": "💼 商业落地",
+        "tag_en": "💼 Business Cases",
+        "title_zh": "某保险巨头AI支出飙升，软件节支反超两倍",
+        "title_en": "One insurer spends 2x its SaaS savings on AI",
+        "source": "VentureBeat AI",
+        "author": "VentureBeat AI",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-11T20:13:18+00:00",
+        "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNZWNHRDE5Tm9zVmNjS0djb09IaVRSWkJJREgwMFgzRl91LVgweVpQY1hiWmtZSXBOc1pOaVdSZFpFWGUzbkVoVk9NTFJyaElzZFJFR1ZrMkZ2V3RzSHF6bjB6cmdoOWRQS2J1NVU5Q05vcE5WMjBYTFUzcElZU2o3WFphUjJDRWY3QkJIQlhneUdsX2VydkdzS3VQaFNSZnFUclpjSmRaOTFWeHZXTzZTUi04QS1Ec1Z1MElsYU1nWlpyYS16eDBoekItZE5fSmUyMmlKcHJnMkRkVG9vcjVlVlRkQUlRVjlSaXR0cVBCM0NydHh6UkhpUWY0R0RqQXhrcHdtVWI5YmpUVU5yOElHVXlFZVN5cEhyNzZ4SmtkSkVrQ0hJalZWSXlyWGhlVksxUzN1ZA?oc=5",
+        "event_summary_zh": "某大型保险公司在AI工具上的持续投入已达到其通过传统SaaS软件削减成本的两倍之多",
+        "event_summary_en": "Financial data from a major insurance firm reveals that capital expenditures on frontier AI deployments have reached twice the savings achieved by cutting traditional SaaS subscriptions, highlighting high transition costs.",
         "core_facts_zh": [
-          "【核心事件】GitHub安全团队与攻击者在GitHub企业级云端基础设施与代码托管平台：确认五月数据泄露实际受影响范围，涉及约4300个内部代码库及部分企业客户数据",
-          "【起因与机理】平台面临持续的安全威胁与漏洞利用，需对供应链攻击事件进行公开透明的深度披露",
-          "【关键数据与实测】事件涉及企业客户敏感数据及约4300个内部代码库的非法复制。",
-          "【各方立场与态度】凸显软件供应链基础设施面临的高级威胁与安全审计升级需求。"
+          "【核心事件】某大型保险企业：AI系统部署与运维支出达到传统SaaS节支的两倍",
+          "【起因与机理】企业全面加速智能化转型过程中伴随的高额增量技术改造成本",
+          "【核心事实细节】企业AI实际部署支出超过传统SaaS节支规模。",
+          "【各方立场与态度】真实总拥有成本（TCO）重构企业IT投资回报周期。"
         ],
         "core_facts_en": [
-          "[Core Event] GitHub and unknown threat actors (GitHub enterprise infrastructure): Confirmed the breach scope involving ~4,300 internal repositories and enterprise customer data",
-          "[Root Cause & Mechanism] Ongoing vulnerability exploits and supply chain security auditing requirements",
-          "[Regulatory & Investigation Focus] Updated scope of the May security breach by GitHub.",
-          "[Industry Impact & Outlook] Heightened focus on software supply chain security and zero-trust adoption."
+          "[Core Event] A major insurance company: AI deployment and operational expenses reached twice the traditional SaaS savings",
+          "[Root Cause & Mechanism] Substantial incremental technology and restructuring costs incurred during AI transformation",
+          "[Key Fact Detail] Actual enterprise AI deployment expenses exceed SaaS savings.",
+          "[Industry Impact & Outlook] Total cost of ownership (TCO) reshapes corporate IT ROI cycles."
         ],
-        "industry_impact_zh": "代码托管平台作为软件供应链的根基，其内部代码库泄露可能引发连锁性的下游供应链安全危机。企业必须加速推行零信任架构与代码签名验证，以防范凭证窃取与横向移动攻击。",
-        "industry_impact_en": "As foundational nodes of the software supply chain, code hosting platforms face cascading risks from internal repository breaches, accelerating the enterprise imperative for zero-trust architectures."
+        "industry_impact_zh": "当前企业级AI应用的真实总拥有成本（TCO）往往被早期乐观的SaaS替代预期所掩盖。算力消耗、微调及合规治理带来的边际成本飙升，正在重构企业的IT投资回报周期。",
+        "industry_impact_en": "The total cost of ownership (TCO) for enterprise AI is frequently underestimated by optimistic SaaS-replacement projections. Surging marginal costs in compute, fine-tuning, and compliance are reshaping corporate IT ROI cycles."
       },
       "headlines": [
+        {
+          "id": "19a308338b34ad9c",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "某保险巨头AI支出飙升，软件节支反超两倍",
+          "title_en": "One insurer spends 2x its SaaS savings on AI",
+          "source": "VentureBeat AI",
+          "author": "VentureBeat AI",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-11T20:13:18+00:00",
+          "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNZWNHRDE5Tm9zVmNjS0djb09IaVRSWkJJREgwMFgzRl91LVgweVpQY1hiWmtZSXBOc1pOaVdSZFpFWGUzbkVoVk9NTFJyaElzZFJFR1ZrMkZ2V3RzSHF6bjB6cmdoOWRQS2J1NVU5Q05vcE5WMjBYTFUzcElZU2o3WFphUjJDRWY3QkJIQlhneUdsX2VydkdzS3VQaFNSZnFUclpjSmRaOTFWeHZXTzZTUi04QS1Ec1Z1MElsYU1nWlpyYS16eDBoekItZE5fSmUyMmlKcHJnMkRkVG9vcjVlVlRkQUlRVjlSaXR0cVBCM0NydHh6UkhpUWY0R0RqQXhrcHdtVWI5YmpUVU5yOElHVXlFZVN5cEhyNzZ4SmtkSkVrQ0hJalZWSXlyWGhlVksxUzN1ZA?oc=5",
+          "event_summary_zh": "某大型保险公司在AI工具上的持续投入已达到其通过传统SaaS软件削减成本的两倍之多",
+          "event_summary_en": "Financial data from a major insurance firm reveals that capital expenditures on frontier AI deployments have reached twice the savings achieved by cutting traditional SaaS subscriptions, highlighting high transition costs.",
+          "core_facts_zh": [
+            "【核心事件】某大型保险企业：AI系统部署与运维支出达到传统SaaS节支的两倍",
+            "【起因与机理】企业全面加速智能化转型过程中伴随的高额增量技术改造成本",
+            "【核心事实细节】企业AI实际部署支出超过传统SaaS节支规模。",
+            "【各方立场与态度】真实总拥有成本（TCO）重构企业IT投资回报周期。"
+          ],
+          "core_facts_en": [
+            "[Core Event] A major insurance company: AI deployment and operational expenses reached twice the traditional SaaS savings",
+            "[Root Cause & Mechanism] Substantial incremental technology and restructuring costs incurred during AI transformation",
+            "[Key Fact Detail] Actual enterprise AI deployment expenses exceed SaaS savings.",
+            "[Industry Impact & Outlook] Total cost of ownership (TCO) reshapes corporate IT ROI cycles."
+          ],
+          "industry_impact_zh": "当前企业级AI应用的真实总拥有成本（TCO）往往被早期乐观的SaaS替代预期所掩盖。算力消耗、微调及合规治理带来的边际成本飙升，正在重构企业的IT投资回报周期。",
+          "industry_impact_en": "The total cost of ownership (TCO) for enterprise AI is frequently underestimated by optimistic SaaS-replacement projections. Surging marginal costs in compute, fine-tuning, and compliance are reshaping corporate IT ROI cycles."
+        },
         {
           "id": "fd95e87604f88de0",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "头部AI企业核心高管通过股权捐赠绑定国家级儿童储蓄计划，反映出硅谷正试图通过普惠叙事来对冲外界对其财富高度集中的监管与舆论审视。这种将私人股权与公共福利深度捆绑的资本运作，实质上构建了一种新型的科技地缘政治公关护城河。",
           "industry_impact_en": "Top AI executives anchoring personal equity to state-backed children's savings plans reflects Silicon Valley's effort to hedge against intensifying regulatory and public scrutiny over wealth concentration. This mechanism builds a novel sociopolitical moat by aligning private tech wealth with public welfare narratives."
-        },
-        {
-          "id": "0bd25e75825ac7e5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Midjourney V9图像模型重磅发布",
-          "title_en": "Midjourney is back with a major V9 update to its AI image generator",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_4ed84e9d3ad17d8e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_4ed84e9d3ad17d8e.jpg",
-          "published_at": "2026-12-11T19:43:33+00:00",
-          "url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/",
-          "event_summary_zh": "Midjourney推出V9图像生成模型及改版网站，强化长复杂提示词处理、文本渲染及跨场景角色一致性",
-          "event_summary_en": "Midjourney has officially launched its V9 image generation model alongside a redesigned web interface. The V9 model introduces enhanced support for complex prompts, native text and paragraph rendering, a Thinking mode for demanding tasks, and a dedicated editing model for character consistency across scenes.",
-          "core_facts_zh": [
-            "【核心事件】Midjourney开发团队在Midjourney全平台与改版网页端：发布V9图像模型，支持长提示词、复杂文本渲染、Thinking模式及4K超分升级",
-            "【起因与机理】应对多模态生成在商业落地中对精准排版、角色一致性及复杂逻辑的长效需求",
-            "【关键技术规格】V9模型大幅增强长提示词处理、文本段落渲染与图表生成能力。",
-            "【各方立场与态度】推出带有实时预览、文件夹共享与协作功能的重构版Web界面。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Midjourney development team: Rolled out the V9 image model featuring complex prompt handling, native typography rendering, Thinking mode, and a 4K upscaler",
-            "[Root Cause & Mechanism] To address commercial demands for precise typography, character consistency, and complex logic handling in generative media",
-            "[Key Metrics] A 4K upscaler replaces the 2K version, producing more detail while staying closer to the low-resolution original.",
-            "[Key Position & Outlook] Deploys a redesigned web interface with live preview and collaborative workspace folders."
-          ],
-          "industry_impact_zh": "Midjourney V9通过引入“Thinking模式”与精准排版渲染，标志着AI图像生成正从单纯的视觉美学拟真加速向具备结构化排版和逻辑承载能力的生产力工具演进。这种技术迭代正在挤压传统平面设计与排版软件的生存空间。",
-          "industry_impact_en": "The introduction of a 'Thinking mode' and precise typography rendering in Midjourney V9 signals a transition from aesthetic-focused image generation to structured, productivity-grade visual tools. This technological leap compresses the value space of traditional graphic design software."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 20:06:13 UTC",
+      "updated_at": "2026-12-11 20:21:16 UTC",
       "author": "Claude Developers",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "Anthropic Claude 官方开发者平台",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 20:06:13 UTC",
+      "updated_at": "2026-12-11 20:21:16 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,7 +391,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "18.3k",
+          "stars": "18.4k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
