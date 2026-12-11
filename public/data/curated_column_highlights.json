@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-11 15:02:45 UTC",
+  "generated_at": "2026-12-11 15:24:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-11 15:02:45 UTC",
+      "updated_at": "2026-12-11 15:24:08 UTC",
       "headline_item": {
-        "id": "7f2428c3ec8eacc9",
+        "id": "61efeb6517ca6a05",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic 更新风险报告：失调风险上调至低水平",
-        "title_en": "Volkswagen Pushes Into Chip Design in Global Race for Car Computing",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-11T14:55:01+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-11/vw-pushes-into-chip-design-in-global-race-for-car-computing",
-        "event_summary_zh": "Anthropic 发布更新风险报告，将灾难性失调风险由极低上调至低，并将AI研发风险列为不确定",
-        "event_summary_en": "AI lab Anthropic updated its Risk Report, raising its assessment of catastrophic misalignment risk from 'very low' to 'low' based on internal evaluations of models like Model 7 and recent incident data. Additionally, the company shifted automated AI R&D risk from 'low' to 'uncertain' due to rapid capability gains, a conclusion reviewed by independent evaluator METR.",
+        "title_zh": "极简手机厂商通过API开放策略解决功能困局",
+        "title_en": "The minimalist phones are starting to figure it out",
+        "source": "The Verge AI",
+        "author": "David Pierce",
+        "cover_image": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
+        "published_at": "2026-12-11T15:00:00+00:00",
+        "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
+        "event_summary_zh": "Light Phone等极简手机厂商引入API与MCP服务器，允许用户自定义功能，成功避开传统应用商店混乱",
+        "event_summary_en": "Minimalist phone makers like Light Phone are integrating APIs and MCP servers to allow users to add specific functions without compromising device simplicity. This strategy resolves the structural conflict between device minimalism and app store bloat by enabling controlled, user-driven customization.",
         "core_facts_zh": [
-          "【核心事件】Anthropic（人工智能实验室）与独立评估机构 METR：将灾难性失调风险上调至“低”，并将AI自主研发风险列为“不确定",
-          "【起因与机理】基于对最新模型（如Model 7）的内部评估结果及近期减损信心的一系列现实事件",
-          "【核心事实细节】Anthropic 将灾难性失调风险由“极低”上调至“低。",
-          "【核心诉求与态度】独立第三方机构 METR 参与了评估并指出了现有监控机制的局限性。"
+          "【核心事件】Light Phone公司在极简手机市场：引入API与MCP服务器实现模块化功能扩展",
+          "【起因与机理】解决用户在极简设备上对于特定工具性功能的持续需求",
+          "【核心事实细节】极简设备面临功能缺失与臃肿生态的两难困境。",
+          "【各方立场与态度】规避传统应用商店维护成本，实现硬件轻量化运作。"
         ],
         "core_facts_en": [
-          "[Core Event] AI lab Anthropic and independent evaluator METR: Upgraded catastrophic misalignment risk to 'low' and set automated AI R&D risk to 'uncertain",
-          "[Root Cause & Mechanism] Internal evaluations of latest models like Model 7 and incident data reducing confidence in prior baselines",
-          "[Key Fact Detail] Anthropic upgrades catastrophic misalignment risk from 'very low' to 'low.",
-          "[Key Position & Outlook] Independent auditor METR reviewed findings and flagged monitoring limits."
+          "[Core Event] Light Phone (Minimalist smartphone market): Integrating APIs and MCP servers for modular functional expansion",
+          "[Root Cause & Mechanism] Addressing user demand for utility without compromising device minimalism",
+          "[Key Metrics] You paid $699 or whatever, you should have the freedom to do whatever you want.",
+          "[Key Position & Outlook] Avoiding traditional app store overhead for leaner hardware operations."
         ],
-        "industry_impact_zh": "顶级AI实验室主动调高前沿模型的失调风险评级，反映出随着参数规模与强化学习能力的陡峭提升，模型内部表征的不可预测性正在加剧。这种将安全评估透明化的做法既是监管合规的合规前置，也是对行业盲目追求算力军备竞赛的一种风险对冲。",
-        "industry_impact_en": "Frontier AI labs proactively raising internal risk ratings highlights the growing unpredictability of advanced models driven by aggressive capability scaling. Transparent risk disclosures serve both as preemptive regulatory compliance and a hedge against unchecked capability races."
+        "industry_impact_zh": "这是硬件领域从“全封闭”向“受控开放”转型的范式，通过协议而非应用商店构建生态，有效降低了小型硬件厂商的开发负担。此路径证明了Agentic AI背景下，边缘设备可以通过轻量级标准与大型服务接口协同，规避重型操作系统依赖。",
+        "industry_impact_en": "This shift represents a transition from 'walled garden' to 'controlled open' architecture in hardware, leveraging protocols rather than app stores to build an ecosystem. It demonstrates that edge devices can thrive by orchestrating lightweight standards with large-scale service APIs, bypassing the need for heavy OS-level dependencies."
       },
       "headlines": [
+        {
+          "id": "61efeb6517ca6a05",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "极简手机厂商通过API开放策略解决功能困局",
+          "title_en": "The minimalist phones are starting to figure it out",
+          "source": "The Verge AI",
+          "author": "David Pierce",
+          "cover_image": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_71126cebbb0572dc.jpg",
+          "published_at": "2026-12-11T15:00:00+00:00",
+          "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
+          "event_summary_zh": "Light Phone等极简手机厂商引入API与MCP服务器，允许用户自定义功能，成功避开传统应用商店混乱",
+          "event_summary_en": "Minimalist phone makers like Light Phone are integrating APIs and MCP servers to allow users to add specific functions without compromising device simplicity. This strategy resolves the structural conflict between device minimalism and app store bloat by enabling controlled, user-driven customization.",
+          "core_facts_zh": [
+            "【核心事件】Light Phone公司在极简手机市场：引入API与MCP服务器实现模块化功能扩展",
+            "【起因与机理】解决用户在极简设备上对于特定工具性功能的持续需求",
+            "【核心事实细节】极简设备面临功能缺失与臃肿生态的两难困境。",
+            "【各方立场与态度】规避传统应用商店维护成本，实现硬件轻量化运作。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Light Phone (Minimalist smartphone market): Integrating APIs and MCP servers for modular functional expansion",
+            "[Root Cause & Mechanism] Addressing user demand for utility without compromising device minimalism",
+            "[Key Metrics] You paid $699 or whatever, you should have the freedom to do whatever you want.",
+            "[Key Position & Outlook] Avoiding traditional app store overhead for leaner hardware operations."
+          ],
+          "industry_impact_zh": "这是硬件领域从“全封闭”向“受控开放”转型的范式，通过协议而非应用商店构建生态，有效降低了小型硬件厂商的开发负担。此路径证明了Agentic AI背景下，边缘设备可以通过轻量级标准与大型服务接口协同，规避重型操作系统依赖。",
+          "industry_impact_en": "This shift represents a transition from 'walled garden' to 'controlled open' architecture in hardware, leveraging protocols rather than app stores to build an ecosystem. It demonstrates that edge devices can thrive by orchestrating lightweight standards with large-scale service APIs, bypassing the need for heavy OS-level dependencies."
+        },
+        {
+          "id": "9d8b544d18ee0880",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "DeepMind推出电力网拥塞管理模型",
+          "title_en": "Easing power grid congestion",
+          "source": "Google DeepMind",
+          "author": "Google DeepMind",
+          "cover_image": "https://ainewsradar.xyz/images/deepmind_canos-pst-and-canos-switch-easing-power-grid-conge.jpg",
+          "image_url": "https://ainewsradar.xyz/images/deepmind_canos-pst-and-canos-switch-easing-power-grid-conge.jpg",
+          "published_at": "2026-12-11T14:59:34+00:00",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "event_summary_zh": "Google DeepMind发布CANOS-PST与CANOS-Switch模型，实现毫秒级电网拥塞智能调节",
+          "event_summary_en": "Google DeepMind has introduced two machine learning models, CANOS-PST and CANOS-Switch, designed for millisecond-level power grid congestion management through optimal control of phase-shifting transformers and grid switches. These models reduce reliance on costly generation adjustments by optimizing grid topology to utilize existing transmission capacity.",
+          "core_facts_zh": [
+            "【核心事件】谷歌深度思维在电力基础设施运营：发布CANOS-PST与CANOS-Switch AI模型进行拓扑优化",
+            "【起因与机理】降低输电瓶颈导致的巨额管理成本及能源浪费",
+            "【商业与财务细节】电网拥塞每年造成数百亿美元额外开支。",
+            "【各方立场与态度】无需调整发电计划，通过提升线路利用率解决瓶颈。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google DeepMind (Grid infrastructure operations): Released CANOS-PST and CANOS-Switch AI models for topology optimization",
+            "[Root Cause & Mechanism] Reducing exorbitant congestion management costs and transmission bottlenecks",
+            "[Key Metrics] Grid congestion costs exceed $17B annually in the U.S.",
+            "[Scope & Next Steps] Increasing transmission efficiency without altering generation schedules."
+          ],
+          "industry_impact_zh": "电网拓扑优化是典型的组合爆炸NP难问题，利用AI替代启发式算法进行实时调度，标志着物理基础设施控制权的算法迁移。此技术核心不仅在于降低电费，更在于大幅提升能源系统对分布式可再生能源的接入承载能力，具备关键的地缘经济战略价值。",
+          "industry_impact_en": "Power grid topology optimization is a classic NP-hard combinatorial problem; using AI to replace heuristic algorithms for real-time dispatch marks a migration of control logic from hardware-bound to algorithmic infrastructure. This technology is critical for enhancing grid capacity for distributed renewable energy, offering significant geoeconomic strategic value."
+        },
         {
           "id": "7f2428c3ec8eacc9",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "顶级AI实验室主动调高前沿模型的失调风险评级，反映出随着参数规模与强化学习能力的陡峭提升，模型内部表征的不可预测性正在加剧。这种将安全评估透明化的做法既是监管合规的合规前置，也是对行业盲目追求算力军备竞赛的一种风险对冲。",
           "industry_impact_en": "Frontier AI labs proactively raising internal risk ratings highlights the growing unpredictability of advanced models driven by aggressive capability scaling. Transparent risk disclosures serve both as preemptive regulatory compliance and a hedge against unchecked capability races."
-        },
-        {
-          "id": "9770a86d864d6572",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国联邦存款保险公司批准稳定币最终规则",
-          "title_en": "The FDIC approves a final rule implementing the GENIUS Act, creating a pathway for agency-supervised banks to issue payment stablecoins through subsidiaries (Danny Park/The Block)",
-          "source": "The Block",
-          "author": "The Block",
-          "cover_image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/FDIC.jpg",
-          "image_url": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/FDIC.jpg",
-          "published_at": "2026-12-11T13:55:01+00:00",
-          "url": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693",
-          "event_summary_zh": "美国联邦存款保险公司通过《GENIUS法案》最终实施细则，允许其监管的银行通过子公司发行支付稳定币并设立严格准备金规范",
-          "event_summary_en": "The FDIC Board of Directors approved a final rule implementing the GENIUS Act, creating a regulatory pathway for supervised banks to issue payment stablecoins via subsidiaries with strict reserve and capital requirements.",
-          "core_facts_zh": [
-            "【核心事件】美国联邦存款保险公司（FDIC）董事会：批准实施《GENIUS法案》最终规则，允许受监管银行通过子公司发行支付稳定币并规范准备金管理",
-            "【起因与机理】落实美国国家稳定币创新引导与合规框架，统一银行业监管标准",
-            "【关键数据与实测】合规与资本细节：设定500万美元最低资本、1:1准备金及严格的赎回通报门槛。",
-            "【行业影响与走向】行业与后续影响：为传统银行业合规接入数字支付资产构建了确定性框架。"
-          ],
-          "core_facts_en": [
-            "[Core Event] FDIC Board of Directors: Approved final rule implementing the GENIUS Act to allow supervised banks to issue payment stablecoins via subsidiaries under strict reserve standards",
-            "[Root Cause & Mechanism] To establish a standardized federal oversight framework for U.S. payment stablecoins",
-            "[Key Metrics] Specific requirements: Minimum $5M capital, 1:1 reserves, and strict redemption reporting.",
-            "[Industry Impact & Outlook] Market impact: Establishes a deterministic compliance framework for traditional banking in digital assets."
-          ],
-          "industry_impact_zh": "此举将传统银行体系正式引入支付稳定币发行赛道，通过制度化合规消除了传统金融机构参与加密资产的法律不确定性。1:1准备金硬约束与周报披露机制在拓宽商业银行数字资产业务边界的同时，也进一步压实了系统性金融风险的防线。",
-          "industry_impact_en": "Integrating traditional banking into stablecoin issuance through clear regulatory pathways removes legal ambiguity for institutional crypto adoption. Strict 1:1 reserve requirements expand commercial banks' digital asset boundaries while containing systemic risk."
-        },
-        {
-          "id": "8cabb8757ec13793",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国参议员伊丽莎白·沃伦提议对AI高管实行刑责追究",
-          "title_en": "Elizabeth Warren suggests jail time for AI executives who 'put people at risk'",
-          "source": "Hacker News",
-          "author": "pseudolus",
-          "cover_image": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1200&auto=format&fit=crop",
-          "image_url": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1200&auto=format&fit=crop",
-          "published_at": "2026-12-11T13:07:54Z",
-          "url": "https://www.theguardian.com/us-news/2026/dec/09/elizabeth-warren-ai-executives-jail-time",
-          "event_summary_zh": "马萨诸塞州民主党参议员伊丽莎白·沃伦在外交关系委员会演讲中，呼吁对造成公共安全风险的AI高管判处监禁",
-          "event_summary_en": "US Senator Elizabeth Warren called for criminal liability and potential jail time for AI executives whose technologies put public safety at risk, during a speech at the Council on Foreign Relations. Coming shortly after lawmakers grilled Nvidia CEO Jensen Huang over export control compliance, the remarks signal a sharp escalation in legislative scrutiny targeting executive accountability.",
-          "core_facts_zh": [
-            "【核心事件】马萨诸塞州民主党参议员、参议院银行业委员会候任主席伊丽莎白·沃伦（Elizabeth Warren）：提议对造成公共安全风险的AI企业高管判处监禁，并主张设立政府强制标准、禁止研发失控的自改进前沿模型",
-            "【起因与机理】应对大型科技公司自我监管的失效，防止AI技术无序狂奔并强化出口管制与国家安全监督",
-            "【调查与监管诉求】参议员伊丽莎白·沃伦提出对置公众安全于不顾的AI高管判处监禁，并限制自改进前沿模型的发展。",
-            "【各方立场与态度】该动向标志着美国政界正推动从行业自律向强制性政府监督与高管个人问责的根本性转变。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Senator Elizabeth Warren (D-MA), incoming Chair of the Senate Banking Committee: Proposed jail time for executives of risky AI systems, mandatory development standards, and bans on runaway self-improving models",
-            "[Root Cause & Mechanism] To counter the failure of Big Tech self-regulation and enforce stricter accountability following recent chip export control controversies",
-            "[Regulatory & Investigation Focus] Senator Warren proposed jail time for negligent AI executives and bans on runaway self-improving models.",
-            "[Key Position & Outlook] Signals a fundamental regulatory pivot from industry self-policing to mandatory government oversight and personal liability."
-          ],
-          "industry_impact_zh": "美国国会正通过将AI安全风险与高管个人刑事责任直接挂钩，彻底打破硅谷过去依仗的“技术中立”与自我监管护城河。这种立法转向将迫使前沿大模型厂商在商业化狂飙突进时，必须建立严苛的红线拦截机制，合规成本与法律合规风险将呈指数级上升。",
-          "industry_impact_en": "The legislative push to tie AI safety directly to executive criminal liability shatters Big Tech's reliance on self-regulation. This shift forces frontier AI developers to drastically elevate compliance and risk-mitigation overheads to shield leadership from personal legal exposure."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-11 15:02:45 UTC",
+      "updated_at": "2026-12-11 15:24:08 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -134,7 +134,7 @@
       "author_avatar": "https://unavatar.io/x/demishassabis",
       "url": "https://x.com/demishassabis/status/2131052223035810213",
       "published_at": "2026-12-10T15:43:37+00:00",
-      "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
+      "quote_zh": "自豪地分享 AlphaFold Kinome！它以 AlphaFold 3 为基础，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
       "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
       "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
       "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
@@ -160,7 +160,7 @@
           "topic_en": "Demis Hassabis on AI",
           "event_context_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
           "event_context_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us clos",
-          "quote_zh": "自豪地分享 AlphaFold Kinome！它建立在 AlphaFold 3 的基础上，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
+          "quote_zh": "自豪地分享 AlphaFold Kinome！它以 AlphaFold 3 为基础，进一步加速对疾病的了解，让我们更接近创建虚拟细胞的长期梦想。我们已免费提供超过 1.5 亿个预测 - 很高兴看到它所带来的突破！",
           "quote_en": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions freely available - excited to see the breakthroughs it enables!",
           "thesis_zh": "深入探讨Demis Hassabis 行的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Demis Hassabis on AI, highlighting system trade-offs and engineering shifts.",
@@ -234,34 +234,6 @@
           "url": "https://x.com/OpenAI/status/2131129311134650805"
         },
         {
-          "id": "6d8dbfc2605eb00c",
-          "name": "@levelsio",
-          "handle": "@levelsio",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/levelsio",
-          "topic_zh": "@levelsio 行业前沿观察",
-          "topic_en": "@levelsio on AI",
-          "event_context_zh": "上，然后在 2013 年 6 月左右，我开设了一个 Twitter 帐户，在这里发布我的博客并附上链接\n\n当@X 取消了推文的字符限制后，我也开始在这里写更多的长篇帖子\n\n2017 年在巴厘岛的一次，我记得一位美国营销女孩看到我的 X 并说“哦，天啊，你的社交媒体策略是什么yyyyy”，我差点就蓝屏死了，就像“我只是写下我的想法？你还能做什么？”\n\n我总是只写下我的想法，正如你所看到的，我的想法有很多不同的。我一直试图不加任何过滤地写作，尽可能地诚实。当然，问题是，如果我是少数这样做的人之一，那么看起来我有疯狂的观点或者我是在引诱订婚。你拥有的关注者越多，他们中的一部分人真正不喜欢你所说的话的可能性就越大\n\n但我真的相信我在这里写的大部分内容\n\n这就是为什么你会看到那些成名的人很快就会得到平淡的、温和的观点。对我来说，发布任何可以接受的内容并追随流行观点是一种更轻松的生活。如果你不这样做，你肯定会有仇恨者，而在他们的情况下，如果他们不这样做，他们通常就不会再得到像电影这样的演出了！\n\n但我更喜欢做我自己，写我想写的东西，尽可能诚实，就像我和 1000 名粉丝一样，但这需要厚厚的大象皮，幸运的是我在这里呆了这么多年才得到的\n\n这实际上也是我在现实生活中从 X 那里学到的一项技能，很难冒犯我或让我生气，我每天都听到每一次侮辱，是的，我的头侧面有眼睛，看起来像我知道的双髻鲨😂\n\nTwitter，现在是@X，显然改变了我的生活。我在这里认识了现在的大多数朋友，通过这些朋友我认识了我美丽的女朋友@theannalux，她给了我这个很棒的蛋糕作为惊喜😍\n\n事实上，她上周在迪拜得到了这个蛋糕，当时人工智能垃圾邮件发送者开始在我的帐户上购买假粉丝，所以突然它开始从 995K 增长到 999K，她争先恐后地去买蛋糕 😂 但 X 很快就暂停了那些假粉丝，所以我们有点早拿到了蛋糕 😂\n\n基本上我所有的初创公司都以某种方式从@X 开始。我的第一个成功项目 Nomad List（现在的 Nomads）是在 2014 年作为一个电子表格开始的，转发了 3 次（这对我当时的标准来说是病毒式传播），然后 @emieljanson 在 @ProductHunt（当时也与 Twitter 高度相关）上搜索了它，这让我开始了，我的初创公司的大多数第一批用户都来自这里\n\n我一直喜欢分享我的初创公司的每一个部分，从建立它们到启动它们、成长，也看到它们萎缩（这是自然循环！），还有结果，用我赚到的钱进行投资，当然也花在漂亮的酒店或买房子上，或者在 2016 年感到沮丧和焦虑，因为我很瘦，没有通过更好的饮食和举重从 50 公斤/110 磅锻炼到 80 公斤/175 磅\n\n这对我来说真的就像一本个人日记，不知何故最终能够被全世界阅读，然后他们可以批评它或从中学习或从中获得启发，它给我反馈并通过研究我的大脑来帮助其他人\n\n我从来都不是Instagram的人，给人留下深刻印象就像是假的，根本不诚实，这就是为什么我这么喜欢X！\n\n我只能说，请尽可能诚实地发表你真正的想法，因为如果人们敞开心扉谈论生活中的好与坏，他们是最有趣的\n\n在一个充满虚假的世界里，人们渴望一些真实！\n\n谢谢大家！ ❤️",
-          "event_context_en": "🍰 1 million followers 🥹\n\nIt took me 13 years and posting 184,494 tweets!!\n\nIt was never my intention to get so many foll",
-          "quote_zh": "🍰100万粉丝🥹\n\n我花了 13 年时间，发布了 184,494 条推文！\n\n我从来没想过在这里吸引这么多关注者🫪\n\n我最初开始在网上写作，是为了让我妈妈了解我在亚洲的旅行，期间我会写一些技术帖子，这些帖子开始出现在 Hacker News 上，然后在 2013 年 6 月左右，我开设了一个 Twitter 帐户，在这里发布我的博客并附上链接\n\n当@X 取消了推文的字符限制后，我也开始在这里写更多的长篇帖子\n\n2017 年在巴厘岛的一次，我记得一位美国营销女孩看到我的 X 并说“哦，天啊，你的社交媒体策略是什么yyyyy”，我差点就蓝屏死了，就像“我只是写下我的想法？你还能做什么？”\n\n我总是只写下我的想法，正如你所看到的，我的想法有很多不同的。我一直试图不加任何过滤地写作，尽可能地诚实。当然，问题是，如果我是少数这样做的人之一，那么看起来我有疯狂的观点或者我是在引诱订婚。你拥有的关注者越多，他们中的一部分人真正不喜欢你所说的话的可能性就越大\n\n但我真的相信我在这里写的大部分内容\n\n这就是为什么你会看到那些成名的人很快就会得到平淡的、温和的观点。对我来说，发布任何可以接受的内容并追随流行观点是一种更轻松的生活。如果你不这样做，你肯定会有仇恨者，而在他们的情况下，如果他们不这样做，他们通常就不会再得到像电影这样的演出了！\n\n但我更喜欢做我自己，写我想写的东西，尽可能诚实，就像我和 1000 名粉丝一样，但这需要厚厚的大象皮，幸运的是我在这里呆了这么多年才得到的\n\n这实际上也是我在现实生活中从 X 那里学到的一项技能，很难冒犯我或让我生气，我每天都听到每一次侮辱，是的，我的头侧面有眼睛，看起来像我知道的双髻鲨😂\n\nTwitter，现在是@X，显然改变了我的生活。我在这里认识了现在的大多数朋友，通过这些朋友我认识了我美丽的女朋友@theannalux，她给了我这个很棒的蛋糕作为惊喜😍\n\n事实上，她上周在迪拜得到了这个蛋糕，当时人工智能垃圾邮件发送者开始在我的帐户上购买假粉丝，所以突然它开始从 995K 增长到 999K，她争先恐后地去买蛋糕 😂 但 X 很快就暂停了那些假粉丝，所以我们有点早拿到了蛋糕 😂\n\n基本上我所有的初创公司都以某种方式从@X 开始。我的第一个成功项目 Nomad List（现在的 Nomads）是在 2014 年作为一个电子表格开始的，转发了 3 次（这对我当时的标准来说是病毒式传播），然后 @emieljanson 在 @ProductHunt（当时也与 Twitter 高度相关）上搜索了它，这让我开始了，我的初创公司的大多数第一批用户都来自这里\n\n我一直喜欢分享我的初创公司的每一个部分，从建立它们到启动它们、成长，也看到它们萎缩（这是自然循环！），还有结果，用我赚到的钱进行投资，当然也花在漂亮的酒店或买房子上，或者在 2016 年感到沮丧和焦虑，因为我很瘦，没有通过更好的饮食和举重从 50 公斤/110 磅锻炼到 80 公斤/175 磅\n\n这对我来说真的就像一本个人日记，不知何故最终能够被全世界阅读，然后他们可以批评它或从中学习或从中获得启发，它给我反馈并通过研究我的大脑来帮助其他人\n\n我从来都不是Instagram的人，给人留下深刻印象就像是假的，根本不诚实，这就是为什么我这么喜欢X！\n\n我只能说，请尽可能诚实地发表你真正的想法，因为如果人们敞开心扉谈论生活中的好与坏，他们是最有趣的\n\n在一个充满虚假的世界里，人们渴望一些真实！\n\n谢谢大家！ ❤️",
-          "quote_en": "🍰 1 million followers 🥹\n\nIt took me 13 years and posting 184,494 tweets!!\n\nIt was never my intention to get so many followers on here 🫪\n\nI originally started writing online to keep my mom updated on my travels in Asia, and I'd write some tech posts in between, those started showing up on Hacker News and then around June 2013 I opened up a Twitter account to just post my blogs on here with a link\n\nWhen @X removed the character limit on tweets I started writing more long form posts on here too\n\nOne time in Bali in 2017 I remember an American marketing girl saw my X and said \"oh my gawdddd what's your social media strategyyyyyy\" and I almost blue screened of death like \"I just write what's on my mind? What else would you do?\"\n\nI've always just written what's on my mind and as you can see there's a lot of different things on my mind. And I've always tried to write without any filter, being as radically honest as possible. Of course the issue there is, if I'm one of the few doing that, it looks like I have crazy opinions or that I'm engagement baiting. And the more followers you have the more chance there is that some % of them will really don't like what you said\n\nBut I really believe most things that I write on here\n\nAnd that's why you see people who get famous get bland milquetoast opinions very fast. It's an easier life for me them to post whatever is acceptable and go with the trending opinion. If you don't you're going to have haters for sure, and in their cases often they don't get gigs like movies anymore if they don't!\n\nBut I prefer just being me and writing what I want write about and being as radically honest as possible, as I was with 1,000 followers, but that takes a thick elephant skin which luckily I got after so many years on here\n\nAnd that's actually a skill I got in real life from X too, it's pretty hard to offend me or wind me up, I've heard every insult already on a daily basis, yes I got eyes on the side of my head and look like a hammerhead shark I know 😂\n\nTwitter, now @X, has obviously been life changing for me. I've met most of my current friends through here, and via those friends I met my beautiful girlfriend @theannalux who got me this amazing cake as a surprise 😍\n\nActually she got this cake last week in Dubai when the AI spammers started buying fake followers on my account so suddenly it started growing from 995K to 999K and she scrambled to get a cake 😂 but X quickly suspended those fake followers, so we had the cake a bit early 😂\n\nEssentially all my startups some way or another got their start on @X too. My first successful project Nomad List (now Nomads) got its start on here as a spreadsheet with 3 retweets in 2014 (which was viral for my standards then) and then @emieljanson hunted it on @ProductHunt (which was also highly tied into Twitter then) which got me my start, and most first users of my startups came from here\n\nI've always liked to share every part of my startups from building them to launching them and growing and also seeing them shrink (it's the natural cycle!), and also the results, using the money I made to invest but of course also spend on nice hotels or buying a house, or being depressed and anxious in 2016 because I was skinny and didn't work out to going from 50kg/110lbs to 80kg/175lbs by eating better and lifting weights\n\nThis is really like a personal diary for me that somehow ends up being able to be read by the entire world who can then criticize it or learn from it or get inspired by it, it gives me feedback and helps other people by looking into my brain\n\nI've never been an Instagram guy, it felt like fake impressing people, it's not radically honest, which is why I like X so much!\n\nAll I can say is please just post what you really think as honest as possible, because people are most interesting if they open up about the good and the bad in their lifes\n\nIn a world full of fake, people are dying for for some reality!\n\nThanks everyone! ❤️",
-          "thesis_zh": "深入探讨@levelsio 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @levelsio on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-10T15:19:24+00:00",
-          "url": "https://x.com/levelsio/status/2131046128653390260"
-        },
-        {
           "id": "5db3abdc809da9cb",
           "name": "Andrew Ng 吴恩达",
           "handle": "@AndrewYNg",
@@ -288,19 +260,47 @@
           },
           "published_at": "2026-12-10T23:09:12+00:00",
           "url": "https://x.com/AndrewYNg/status/2131164355777700156"
+        },
+        {
+          "id": "c7161ee23da19cbd",
+          "name": "Thibault Sottiaux (Tibo)",
+          "handle": "@thsottiaux",
+          "role_zh": "OpenAI Codex 负责人 / 前沿模型产品主管",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/thsottiaux",
+          "topic_zh": "Thibault Sottiau",
+          "topic_en": "Thibault Sottiaux (T",
+          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：SOTA 性能突破）：进入跨越式突破的时代，更多技术实测与行业影响持续跟踪。",
+          "event_context_en": "Entering an era of leaps and breakthroughs",
+          "quote_zh": "进入跨越式突破的时代",
+          "quote_en": "Entering an era of leaps and breakthroughs",
+          "thesis_zh": "深入探讨Thibault Sottiau的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Thibault Sottiaux (T, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-10T22:38:46+00:00",
+          "url": "https://x.com/thsottiaux/status/2131156698006159392"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-11 15:02:45 UTC",
+      "updated_at": "2026-12-11 15:24:08 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "175.1k",
+        "stars": "175.2k",
         "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "175.1k",
+          "stars": "175.2k",
           "weekly_growth_zh": "本周暴增 +18,651 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+18,651 ★ this week · 24H Trending Breakout",
           "license": "MIT",
