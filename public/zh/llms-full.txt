@@ -1,12 +1,22 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-11 21:55:27Z
+生成时间: 2026-12-11 22:10:50Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### 密码学研究人员敦促 Anthropic 和 OpenAI 在防止滥用的狭隘保障措施下为密码学界提供访问高级模型的机会
+- 落地页链接: https://ainewsradar.xyz/zh/news/974223720687f355
+- 原始信源: Scientific American (https://www.scientificamerican.com/article/scientists-call-out-anthropic-openai-saying-preventing-ai-from-codebreaking-is-riskier-in-the-long-term/)
+- 核心摘要: 多国密码学专家批评AI企业过度限制模型破解研究，呼吁在狭窄防护下开放访问以保障网络安全
+- 核验事实清单:
+  * 【核心事件】哈佛大学与多伦多大学研究员布鲁斯·施奈尔及全球数十位密码学专家：联名致信Anthropic与OpenAI，抗议其对前沿模型施加的过度防黑客限制，要求为密码学研究人员提供特定防护下的访问权限
+  * 【起因与机理】AI模型在破解传统加密算法方面的能力凸显了安全隐患，但过度封锁导致防御者无法利用AI提前发现并修复关键系统漏洞
+  * 【关键数据与实测】Editor’s Note (12/1: This is a developing news story and may be updated.)。
+  * 【行业影响与走向】专家警告此举将削弱防御端发现系统漏洞的能力，长远看反而加剧网络安全风险。
 
 ### OpenAI发布GPT-6.3 Astra：支持原生多模态与24小时持续模式
 - 落地页链接: https://ainewsradar.xyz/zh/news/915474092c7a7cc4
@@ -54,12 +64,12 @@
 ### AI代理利用Power BI报表服务器缺陷
 - 落地页链接: https://ainewsradar.xyz/zh/news/5d24274d115d91d4
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5)
-- 核心摘要: 网络安全公司Zscaler报告称，黑客利用AI代理与零日漏洞入侵超过50家机构的Power BI报告服务器
+- 核心摘要: 攻击者利用已知管理凭证和AI代理，通过Power BI服务器零日漏洞执行代码，波及超50家机构
 - 核验事实清单:
-  * 【核心事件】网络安全公司Zscaler ThreatLabz与匿名中文攻击团伙：利用AI代理结合零日漏洞泄漏ASP.NET机器密钥，伪造__VIEWSTATE负载实现远程代码执行，影响超50家组织
-  * 【起因与机理】攻击者借助开源攻防测试框架Cairn与前沿大模型能力，实现了以机器速度自动执行侦察、凭证滥用及漏洞利用
-  * 【关键技术规格】攻击背景：攻击者利用已有管理员凭证，借助开源渗透框架Cairn及Claude Code、DeepSeek模型驱动AI代理。
-  * 【行业影响与走向】影响范围：全球超过50家组织受到攻击波及，微软及相关大模型厂商尚未发布针对性全面漏洞通告。
+  * 【核心事件】安全威胁情报机构Zscaler ThreatLabz 与中文攻击者：攻击者利用AI代理自动化发现并利用零日漏洞，通过泄露的服务器密钥执行远程代码攻击
+  * 【起因与机理】攻击者拥有前期获取的管理凭证，借助自动化AI代理大幅提升了漏洞侦察与渗透的执行效率
+  * 【关键技术规格】攻击者结合已有管理凭证与AI代理自动化发起零日漏洞攻击。
+  * 【各方立场与态度】攻击采用Cairn框架并调用Claude Code与DeepSeek模型实现远程代码执行。
 
 ### OpenAI 推出具有直接音视频处理和全天持续模式的 GPT-6.3 Astra
 - 落地页链接: https://ainewsradar.xyz/zh/news/ec4980109b61deb5
@@ -81,15 +91,15 @@
   * 【关键数据与实测】众议院临时拨款法案向国防部注资20亿美元加码网络安全与AI。
   * 【行业影响与走向】地缘政治与国家安全预算正加速向算法对抗与情报防御倾斜。
 
-### 一家保险公司将 SaaS 成本的两倍用于人工智能
+### 一家保险公司在人工智能上的支出是其SaaS节省成本的两倍
 - 落地页链接: https://ainewsradar.xyz/zh/news/19a308338b34ad9c
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMitAJBVV95cUxNZWNHRDE5Tm9zVmNjS0djb09IaVRSWkJJREgwMFgzRl91LVgweVpQY1hiWmtZSXBOc1pOaVdSZFpFWGUzbkVoVk9NTFJyaElzZFJFR1ZrMkZ2V3RzSHF6bjB6cmdoOWRQS2J1NVU5Q05vcE5WMjBYTFUzcElZU2o3WFphUjJDRWY3QkJIQlhneUdsX2VydkdzS3VQaFNSZnFUclpjSmRaOTFWeHZXTzZTUi04QS1Ec1Z1MElsYU1nWlpyYS16eDBoekItZE5fSmUyMmlKcHJnMkRkVG9vcjVlVlRkQUlRVjlSaXR0cVBCM0NydHh6UkhpUWY0R0RqQXhrcHdtVWI5YmpUVU5yOElHVXlFZVN5cEhyNzZ4SmtkSkVrQ0hJalZWSXlyWGhlVksxUzN1ZA?oc=5)
-- 核心摘要: 研究表明引入AI编程代理后代码行数暴增2450%，但产业界亟需转向注重质量的“昏暗软件工厂”模式
+- 核心摘要: 行业分析显示，企业在部署AI大模型应用时的实际支出大幅超越了通过优化SaaS获得的财务节约
 - 核验事实清单:
-  * 【核心事件】麻省理工学院技术评论（MIT Tech Review）与国家经济研究局（NBER）：揭示AI编码代理导致代码量激增2450%而发布量仅增30%的效率失衡现象，倡导向“昏暗软件工厂”质量驱动模式转型
-  * 【起因与机理】警示行业当前陷入“事后修复与盲目堆砌代码”的粗放增长泥潭，亟需建立兼顾速度与可靠性的端到端自动化治理体系
-  * 【关键数据与实测】效能失衡现状：NBER研究显示AI编程代理使代码行数暴增2450%，而实际发布量仅提升30%。
-  * 【核心诉求与态度】未来演进方向：呼吁构建注重零返工与可靠交付的“昏暗软件工厂（Dim software factories）”自动化模式。
+  * 【核心事件】某大型保险企业与企业IT采购决策层：AI相关支出达到其传统SaaS软件精简节约额的两倍
+  * 【起因与机理】企业大规模引入生成式AI及代理工作流带来的算力和集成成本远超预期软件瘦身收益
+  * 【核心事实细节】某保险企业AI相关支出达到SaaS成本节约额的两倍。
+  * 【各方立场与态度】反映出大模型部署和推理的高昂成本对企业短期财务回报的挤压。
 
 ### GitHub 证实黑客在 5 月份的一次泄露中获取了有限的企业客户数据，并表示他们复制了约 4,300 个内部存储库，比首次报告的数量多了约 500 个
 - 落地页链接: https://ainewsradar.xyz/zh/news/fd95e87604f88de0
@@ -191,15 +201,15 @@
   * 【关键数据与实测】具体漏洞实测表现：在Chrome漏洞测试中，自动化任意代码执行成功率高达90%，远超前代模型。
   * 【行业影响与走向】行业安全合规影响：官方因应其实际攻击能力提升，部署了更严格的高风险网络安全协助默认限制。
 
-### OpenAI推出具有原生音视频感知和24小时持久模式的GPT-6.3 Astra
+### OpenAI推出GPT-6.3 Astra，具备原生音视频感知能力和24小时持久模式
 - 落地页链接: https://ainewsradar.xyz/zh/news/9e2f218db4afe6bc
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5)
-- 核心摘要: 行业洞察显示，部分保险企业在人工智能领域的实际开支已达到其传统SaaS软件成本节省额的两倍
+- 核心摘要: OpenAI 今天宣布发布 GPT-6.3 Astra，在其前身受到开发人员和企业高级用户异常严厉的批评后仅三周，就在 ChatGPT、Codex 和 OpenAI 应用程序编程接口 (API) 上推出了重大旗舰升级。匹配 GPT-6.2 Astra 的 API 评级为
 - 核验事实清单:
-  * 【核心事件】传统保险行业企业与IT决策机构：保险公司在人工智能上的总支出达到其传统SaaS订阅节省额的两倍
-  * 【起因与机理】AI模型调用、定制化算力基础设施及高昂的集成实施成本在短期内严重吞噬了SaaS减量带来的财务结余
-  * 【关键数据与实测】财务支出格局：部分保险企业在AI上的总体资本与运营开支达到SaaS削减节省额的2倍。
-  * 【各方立场与态度】行业战略启示：企业级AI落地呈现前期“重投入、慢回报”特征，IT预算面临深度结构性调整。
+  * 【核心事件】OpenAI首席执行官萨姆·阿尔特曼及研究副总裁米娅·格莱斯等高管团队：发布GPT-6.3 Astra旗舰模型，引入原生音视频、24小时持久自主运行模式并优化API性能
+  * 【起因与机理】针对前代GPT-6.2市场反馈中暴露出的意图理解与交互痛点进行快速迭代，抢占企业级复杂自动化市场
+  * 【关键数据与实测】发布GPT-6.3 Astra旗舰模型，API定价维持上一代水平并实现25%速度提升。
+  * 【各方立场与态度】推出支持长达24小时自主运行的Persistent模式，发力复杂企业自动化。
 
 ### OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频
 - 落地页链接: https://ainewsradar.xyz/zh/news/029eb7468cb8bf3b
@@ -282,15 +292,15 @@
   * 【关键数据与实测】Netflix以37.5亿至40亿美元拿下未来两届FIFA世界杯转播权。
   * 【各方立场与态度】流媒体平台持续抢滩顶级体育直播版权，面临基础设施及服务质量的严峻审视。
 
-### 到目前为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切
+### 迄今为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切
 - 落地页链接: https://ainewsradar.xyz/zh/news/4ceb861190196fd6
 - 原始信源: VentureBeat AI (https://news.google.com/rss/articles/CBMiowFBVV95cUxPa2p6dklaT2ZvdHlSN2R6cldSc3RYZ3lOZmJWanBmY0pqVnN2UTVVT2p5N1Zoc2JiaVR3eVVMYmpRNzZZOUNyLUZnUl9TTV9wRV9sbmtSdy1tZ185d0pKaFd0bk83NVkwbEhKb195VVhjVnJxWnZyYS1iT1dGMG4tNzdpQ3pJMXlKSVVKS0JPMVpqUkhpbG5oNHJKMFI5SVdVVm0w?oc=5)
-- 核心摘要: 到目前为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切，更多技术实测与行业影响持续跟踪。
+- 核心摘要: 业内聚焦Anthropic内部代号“Model 7”的前沿大模型，其能力突破引发了公司对AI对齐与研发风险的重新评估
 - 核验事实清单:
-  * 【核心事件】Anthropic (Claude 研发团队)：到目前为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切
-  * 【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。
-  * 【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。
-  * 【各方立场与态度】到目前为止我们所知道的关于 Anthropic 强大的内部 Model 7 的一切。
+  * 【核心事件】Anthropic安全研究团队与内部前沿模型Model 7：披露内部Model 7的强大能力，并基于此更新AI对齐与自动化AI研发的安全风险评估
+  * 【起因与机理】Model 7展现出的前沿能力突破了现有评估框架，且暴露出当前业界无法完全防止模型权重遭窃取的安全短板
+  * 【关键技术规格】Anthropic内部代号“Model 7”的前沿大模型展现出强大自主研发能力。
+  * 【各方立场与态度】暴露出当前前沿AI实验室缺乏足够安全措施防止模型权重遭高级威胁窃取。
 
 ### 阿里巴巴的 Qwen 团队推出 Qwen-SVG，这是一种以代码形式生成图像、动画、文本和声音的 AI 模型
 - 落地页链接: https://ainewsradar.xyz/zh/news/f1a47b252f5eb45c
@@ -301,16 +311,6 @@
   * 【起因与机理】突破传统隐空间黑箱限制，提升多模态生成内容的结构化、可解释性与精细编辑能力
   * 【关键技术规格】阿里Qwen团队推出多模态代码生成模型Qwen-SVG。
   * 【各方立场与态度】支持在任意浏览器中直接渲染、编辑和导出完整的SVG多媒体文件。
-
-### 巴西立法征收大型科技企业数字服务税
-- 落地页链接: https://ainewsradar.xyz/zh/news/79e6a802d79acfb4
-- 原始信源: Financial Times (https://www.ft.com/content/0a6c7a91-a0ea-4120-be26-2bec58f26ca6)
-- 核心摘要: 巴西国会通过一项法案，拟对年营业额超一定规模的跨国科技公司征收5%数字服务税
-- 核验事实清单:
-  * 【核心事件】巴西国会、卢拉总统（巴西总统）在巴西立法机构：通过针对大型科技平台的5%数字服务税法案
-  * 【起因与机理】补充公共财政并挑战美国科技巨头在全球的免税地位
-  * 【关键数据与实测】针对全球营收超7.5亿欧元且在巴境内达1亿雷亚尔的企业征税。
-  * 【各方立场与态度】可能触发美方贸易制裁，法案正等待总统最终签署。
 
 ---
 
@@ -329,8 +329,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/e7d9a48b7933dce7
 - 官方/开源地址: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - 一句话亮点: 代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个
-- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +8,477 Stars，总计 11,282 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +8,477 Stars (总星标 11,282)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: icm-architect 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +8,477 Stars，总计 11,286 Stars）。代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +8,477 Stars (总星标 11,286)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -338,8 +338,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/d38b826ea5ce4d81
 - 官方/开源地址: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - 一句话亮点: 阻止编码代理隐藏答案的技能。多动症友好的输出。
-- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,097 Stars，总计 66,099 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,097 Stars (总星标 66,099)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: i-have-adhd 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,097 Stars，总计 66,100 Stars）。阻止编码代理隐藏答案的技能。多动症友好的输出。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,097 Stars (总星标 66,100)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ayghri/i-have-adhd.git`
 
@@ -347,8 +347,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dc3e46e4e947984c
 - 官方/开源地址: https://github.com/hindsightai/hindsight?ref=ainewsradar
 - 一句话亮点: 事后诸葛亮：智能体的学习记忆
-- 核心概览: hindsight 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,833 Stars，总计 70,755 Stars）。事后诸葛亮：智能体的学习记忆，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,833 Stars (总星标 70,755)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: hindsight 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +5,833 Stars，总计 70,758 Stars）。事后诸葛亮：智能体的学习记忆，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,833 Stars (总星标 70,758)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/hindsightai/hindsight.git`
 
@@ -356,8 +356,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/62b715ac2a2ae3dc
 - 官方/开源地址: https://github.com/ethanplusai/sellbird?ref=ainewsradar
 - 一句话亮点: Sellbird（以前称为 Harvey）：在 Claude 或 ChatGPT 计划上运行的开源外展平台。查找公司和决策者，验证电子邮件，写入
-- 核心概览: sellbird 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,255 Stars，总计 10,577 Stars）。Sellbird（以前称为 Harvey）：在 Claude 或 ChatGPT 计划上运行的开源外展平台。查找公司和决策者，验证电子邮件，写入，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,255 Stars (总星标 10,577)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: sellbird 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,255 Stars，总计 10,580 Stars）。Sellbird（以前称为 Harvey）：在 Claude 或 ChatGPT 计划上运行的开源外展平台。查找公司和决策者，验证电子邮件，写入，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,255 Stars (总星标 10,580)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ethanplusai/sellbird.git`
 
@@ -374,17 +374,17 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6c89713cdc5e36bb
 - 官方/开源地址: https://github.com/stablyai/orca?ref=ainewsradar
 - 一句话亮点: Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。
-- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +18,651 Stars，总计 175,631 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +18,651 Stars (总星标 175,631)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +18,651 Stars，总计 175,641 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +18,651 Stars (总星标 175,641)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/stablyai/orca.git`
 
 ### infisical
 - 落地页链接: https://ainewsradar.xyz/zh/tools/948a2caf4d75b6b9
 - 官方/开源地址: https://github.com/Infisical/infisical?ref=ainewsradar
-- 一句话亮点: Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。
-- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,610 Stars，总计 33,762 Stars）。Infisical 是一个用于保护秘密、证书、访问和人工智能代理的开源平台。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,610 Stars (总星标 33,762)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 一句话亮点: Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。
+- 核心概览: infisical 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,610 Stars，总计 33,763 Stars）。Infisical 是用于保护秘密、证书、访问和 AI 代理的开源平台。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,610 Stars (总星标 33,763)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Infisical/infisical.git`
 
@@ -392,8 +392,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/512e025f705d6a7c
 - 官方/开源地址: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - 一句话亮点: 红队自主黑客代理
-- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,337 Stars，总计 10,999 Stars）。红队自主黑客代理，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,337 Stars (总星标 10,999)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,337 Stars，总计 11,000 Stars）。红队自主黑客代理，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,337 Stars (总星标 11,000)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -401,8 +401,8 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/8b9f09b4a71d6731
 - 官方/开源地址: https://github.com/Niko1221/Strata?ref=ainewsradar
 - 一句话亮点: 任何消费类硬件上的大人工智能模型：适用于 Windows / Linux / Mac 的一键安装。 Strata 推理引擎支持所有 Intel、AMD、Nvid
-- 核心概览: Strata 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +9,398 Stars，总计 60,618 Stars）。任何消费类硬件上的大人工智能模型：适用于 Windows / Linux / Mac 的一键安装。 Strata 推理引擎支持所有 Intel、AMD、Nvidia 和 Apple 硬件。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +9,398 Stars (总星标 60,618)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Strata 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +9,398 Stars，总计 60,625 Stars）。任何消费类硬件上的大人工智能模型：适用于 Windows / Linux / Mac 的一键安装。 Strata 推理引擎支持所有 Intel、AMD、Nvidia 和 Apple 硬件。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +9,398 Stars (总星标 60,625)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Niko1221/Strata.git`
 
@@ -410,28 +410,28 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dfc8bd812481c2fd
 - 官方/开源地址: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - 一句话亮点: 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、A
-- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,347 Stars，总计 17,497 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,347 Stars (总星标 17,497)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +6,347 Stars，总计 17,505 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +6,347 Stars (总星标 17,505)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/magnitudedev/magnitude.git`
-
-### hermes-agent
-- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
-- 官方/开源地址: https://hermesagent.com?ref=ainewsradar
-- 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,992 Stars，总计 270,672 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,992 Stars (总星标 270,672)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/hermes-agent.git`
 
 ### sculta
 - 落地页链接: https://ainewsradar.xyz/zh/tools/2fdff8805d90c55d
 - 官方/开源地址: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - 一句话亮点: 用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器
-- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +14,075 Stars，总计 18,402 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +14,075 Stars (总星标 18,402)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
+- 核心概览: sculta 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +14,063 Stars，总计 18,408 Stars）。用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +14,063 Stars (总星标 18,408)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/wrong-nebula/sculta.git`
+
+### hermes-agent
+- 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
+- 官方/开源地址: https://hermesagent.com?ref=ainewsradar
+- 一句话亮点: 与您共同成长的代理商
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,996 Stars，总计 270,678 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,996 Stars (总星标 270,678)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/hermes-agent.git`
 
 ### oh-my-pi
 - 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f

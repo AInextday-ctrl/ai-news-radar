@@ -1,12 +1,22 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-11 21:55:27Z
+Generated: 2026-12-11 22:10:50Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Cryptography researchers urge Anthropic and OpenAI to provide the cryptography community with access to advanced models under narrow safeguards against misuse (Adam Kovac/Scientific American)
+- Canonical URL: https://ainewsradar.xyz/news/974223720687f355
+- Primary Source: Scientific American (https://www.scientificamerican.com/article/scientists-call-out-anthropic-openai-saying-preventing-ai-from-codebreaking-is-riskier-in-the-long-term/)
+- Executive Summary: Dozens of global cryptography and cybersecurity experts published an open letter criticizing Anthropic and OpenAI for implementing strict anti-hacking limitations on their frontier models. While the companies intend to prevent misuse, researchers warn that blocking independent security probing hinders defenders from identifying vulnerabilities before malicious actors exploit them.
+- Key Verified Facts:
+* [Core Event] Bruce Schneier (Harvard/Univ of Toronto) and global cybersecurity experts: Published an open letter urging Anthropic and OpenAI to grant restricted model access for legitimate cryptography research instead of imposing blanket bans
+* [Root Cause & Mechanism] Overly restrictive anti-hacking measures hinder defensive researchers from discovering and patching system vulnerabilities before adversaries exploit them
+* [Key Metrics] Editor’s Note (12/1: This is a developing news story and may be updated).
+* [Scope & Next Steps] Experts warn that restricting research hampers defensive vulnerability discovery.
 
 ### In potential boon for AI firms, funding bill would give Trump control over US Copyright Office
 - Canonical URL: https://ainewsradar.xyz/news/915474092c7a7cc4
@@ -50,12 +60,12 @@ Canonical: https://ainewsradar.xyz
 ### AI agent exploits Power BI Report Server flaw
 - Canonical URL: https://ainewsradar.xyz/news/5d24274d115d91d4
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5)
-- Executive Summary: Zscaler ThreatLabz reported that a Chinese-speaking threat actor utilized stolen administrative credentials, alongside the open-source Cairn offensive framework, Claude Code, and an unreleased DeepSeek-Flash-Cyber model, to discover and exploit a zero-day vulnerability in Microsoft's Power BI Report Server. The AI-driven agent leveraged leaked ASP.NET machine keys to forge __VIEWSTATE payloads for remote code execution, targeting over 50 organizations worldwide.
+- Executive Summary: Zscaler ThreatLabz reported that an attacker leveraging existing administrative credentials and an AI agent framework (Cairn, Claude Code, and DeepSeek-Flash-Cyber) exploited a zero-day vulnerability in the on-premises Power BI Report Server across more than 50 organizations. The agent utilized a leaked ASP.NET machine key to forge a payload for remote code execution.
 - Key Verified Facts:
-* [Core Event] Zscaler ThreatLabz and an unnamed Chinese-speaking threat actor: Exploited a zero-day vulnerability using an AI agent to leak machine keys and execute remote code across over 50 targeted organizations
-* [Root Cause & Mechanism] Attackers leveraged open-source offensive frameworks like Cairn and frontier LLMs to automate reconnaissance, credential abuse, and exploit delivery at machine speed
-* [Key Technical Spec] Attack context: Attackers used existing admin credentials and AI agents powered by Cairn, Claude Code, and DeepSeek models.
-* [Industry Impact & Outlook] Scope & impact: Over 50 organizations globally affected; Microsoft and AI providers have yet to release comprehensive fixes orCVE details.
+* [Core Event] Zscaler ThreatLabz and a Chinese-speaking threat actor: Attacker deployed an AI agent to exploit a zero-day vulnerability, forging a payload for remote code execution using leaked server keys
+* [Root Cause & Mechanism] Leveraging prior administrative credentials, the threat actor scaled reconnaissance and exploitation via automated AI agent frameworks
+* [Key Technical Spec] Threat actor combines administrative credentials with AI agents for zero-day exploits.
+* [Key Position & Outlook] Attacker utilized Cairn framework backed by Claude Code and DeepSeek models for RCE.
 
 ### OpenAI launches GPT-6.3 Astra with direct audio-video processing and a day-long persistent mode
 - Canonical URL: https://ainewsradar.xyz/news/ec4980109b61deb5
@@ -80,12 +90,12 @@ Canonical: https://ainewsradar.xyz
 ### One insurer spends 2x its SaaS savings on AI
 - Canonical URL: https://ainewsradar.xyz/news/19a308338b34ad9c
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMitAJBVV95cUxNZWNHRDE5Tm9zVmNjS0djb09IaVRSWkJJREgwMFgzRl91LVgweVpQY1hiWmtZSXBOc1pOaVdSZFpFWGUzbkVoVk9NTFJyaElzZFJFR1ZrMkZ2V3RzSHF6bjB6cmdoOWRQS2J1NVU5Q05vcE5WMjBYTFUzcElZU2o3WFphUjJDRWY3QkJIQlhneUdsX2VydkdzS3VQaFNSZnFUclpjSmRaOTFWeHZXTzZTUi04QS1Ec1Z1MElsYU1nWlpyYS16eDBoekItZE5fSmUyMmlKcHJnMkRkVG9vcjVlVlRkQUlRVjlSaXR0cVBCM0NydHh6UkhpUWY0R0RqQXhrcHdtVWI5YmpUVU5yOElHVXlFZVN5cEhyNzZ4SmtkSkVrQ0hJalZWSXlyWGhlVksxUzN1ZA?oc=5)
-- Executive Summary: Citing a National Bureau of Economic Research study, MIT Technology Review highlighted that after adopting autonomous coding agents, developers' lines of code surged by 2,450% while software releases increased by just 30%. Much like Toyota's manufacturing revolution in the 1990s, the software engineering industry must shift from volume-driven code generation to 'dim software factories' focused on getting code right the first time without rework.
+- Executive Summary: Industry financial reporting reveals that a major insurance enterprise's spending on artificial intelligence infrastructure and model utilization has reached twice the amount it saved by trimming legacy SaaS licenses. This underscores the heavy upfront capital and operational costs associated with enterprise AI adoption.
 - Key Verified Facts:
-* [Core Event] MIT Technology Review and National Bureau of Economic Research (NBER): Highlighted the productivity imbalance where AI coding agents caused code volume to surge 2,450% with only a 30% rise in releases, advocating for 'dim software factories
-* [Root Cause & Mechanism] To warn against the 'fix-at-the-end' trap of brute-force AI code generation and demand rigorous quality-first automation governance
-* [Key Metrics] Productivity mismatch: NBER study shows AI coding agents increased lines of code by 2,450% while release frequency rose only 30%.
-* [Key Position & Outlook] Future evolution: Advocating for 'dim software factories' focused on zero-rework and reliable automated delivery.
+* [Core Event] A major insurance enterprise and IT procurement leadership: AI expenditures surged to twice the financial savings achieved through SaaS rationalization
+* [Root Cause & Mechanism] High compute, licensing, and integration costs of generative AI workflows rapidly outpace legacy software cost-cutting
+* [Key Fact Detail] Insurance firm's AI spend hits double its SaaS savings.
+* [Key Position & Outlook] High inference and deployment costs squeezing short-term corporate AI ROI.
 
 ### GitHub confirms hackers took limited enterprise customer data in a May breach and says they copied ~4,300 internal repos, ~500 more than first reported (Eduard Kovacs/SecurityWeek)
 - Canonical URL: https://ainewsradar.xyz/news/fd95e87604f88de0
@@ -190,12 +200,12 @@ Canonical: https://ainewsradar.xyz
 ### OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode
 - Canonical URL: https://ainewsradar.xyz/news/9e2f218db4afe6bc
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5)
-- Executive Summary: Industry analysis indicates that traditional insurance companies accelerating digital transformation and AI deployment are spending twice as much on artificial intelligence infrastructure, compute, and model invocation as they save from streamlining traditional SaaS subscriptions. This highlights a structural reallocation of enterprise IT budgets, showing that short-term AI implementation costs currently exceed savings from legacy software replacement.
+- Executive Summary: OpenAI announced GPT-6.3 Astra across ChatGPT, Codex, and its API, maintaining previous pricing while boosting speed by 25%. The model introduces native audio-video perception—slashing long-form video analysis costs on LVBench by 95%—and a 24-hour autonomous 'Persistent' mode designed for complex enterprise software engineering and automation workflows.
 - Key Verified Facts:
-* [Core Event] Traditional insurance enterprises and IT decision-making bodies: Insurance companies' total AI spending has reached twice the amount saved by cutting legacy SaaS subscriptions
-* [Root Cause & Mechanism] High costs of LLM API consumption, customized compute infrastructure, and complex integration short-term overshadow savings from software consolidation
-* [Key Metrics] On LVBench, that design slashed the estimated cost of hour-long video analysis by nearly 95%, from $5.
-* [Official Stance & Demand] Strategic implication: Enterprise AI deployment exhibits heavy upfront costs and delayed returns, demanding structural IT budget reconfiguration.
+* [Core Event] OpenAI CEO Sam Altman and VP of Research Mia Glaese: Launched GPT-6.3 Astra featuring native audio-video perception, a 24-hour 'Persistent' autonomous mode, and improved API speed
+* [Root Cause & Mechanism] Rapid iteration to address user and enterprise feedback from GPT-6.2 while capturing complex workflow automation market share
+* [Key Metrics] Launched GPT-6.3 Astra with unchanged API pricing and 25% speed gains.
+* [Key Position & Outlook] Unveiled 24-hour 'Persistent' mode targeting complex enterprise automation workflows.
 
 ### OpenAI says GPT-6.3 Astra now natively understands video and audio
 - Canonical URL: https://ainewsradar.xyz/news/029eb7468cb8bf3b
@@ -279,11 +289,12 @@ Canonical: https://ainewsradar.xyz
 ### Everything we know so far about Anthropic’s powerful, internal Model 7
 - Canonical URL: https://ainewsradar.xyz/news/4ceb861190196fd6
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMiowFBVV95cUxPa2p6dklaT2ZvdHlSN2R6cldSc3RYZ3lOZmJWanBmY0pqVnN2UTVVT2p5N1Zoc2JiaVR3eVVMYmpRNzZZOUNyLUZnUl9TTV9wRV9sbmtSdy1tZ185d0pKaFd0bk83NVkwbEhKb195VVhjVnJxWnZyYS1iT1dGMG4tNzdpQ3pJMXlKSVVKS0JPMVpqUkhpbG5oNHJKMFI5SVdVVm0w?oc=5)
-- Executive Summary: Everything we know so far about Anthropic’s powerful, internal Model 7 VentureBeat
+- Executive Summary: Anthropic's latest risk report updates highlight its powerful internal frontier model, 'Model 7.' The model's advanced reasoning and automated research capabilities prompted Anthropic to revise its catastrophic misalignment risk assessment from 'very low' to 'low' and marked automated AI R&D risks as 'uncertain,' underscoring the severe security gaps in protecting model weights.
 - Key Verified Facts:
-* [Core Event] Industry Leaders: Everything we know so far about Anthropic’s powerful, internal Model 7
-* [Context & Motivation] Everything we know so far about Anthropic’s powerful, internal Model 7 VentureBeat.
-* [Key Fact] Everything we know so far about Anthropic’s powerful, internal Model 7&nbsp;&nbsp;VentureBeat.
+* [Core Event] Anthropic safety research team and internal frontier model 'Model 7: Disclosed capabilities of internal Model 7 and updated alignment and automated AI R&D risk assessments accordingly
+* [Root Cause & Mechanism] Model 7's advanced capabilities exceeded previous evaluation baselines and exposed severe industry vulnerabilities in securing model weights
+* [Key Technical Spec] Anthropic's internal 'Model 7' demonstrates advanced autonomous R&D capabilities.
+* [Key Position & Outlook] Highlights severe industry-wide vulnerabilities in protecting model weights from advanced threats.
 
 ### Alibaba's Qwen team unveils Qwen-SVG, an AI model that generates images, animation, text, and sound as code
 - Canonical URL: https://ainewsradar.xyz/news/f1a47b252f5eb45c
@@ -294,16 +305,6 @@ Canonical: https://ainewsradar.xyz
 * [Root Cause & Mechanism] To overcome latent space black-box limitations and improve structural transparency and editability of generated media
 * [Key Technical Spec] Alibaba's Qwen team introduced the multimodal code-generation model Qwen-SVG.
 * [Key Position & Outlook] Enables direct rendering, editing, and export of complete SVG multimedia files in browsers.
-
-### Brazil backs ‘big tech tax’, inflaming US tensions
-- Canonical URL: https://ainewsradar.xyz/news/79e6a802d79acfb4
-- Primary Source: Financial Times (https://www.ft.com/content/0a6c7a91-a0ea-4120-be26-2bec58f26ca6)
-- Executive Summary: Brazil’s Congress approved a 5% digital service tax on large tech platforms with global turnover exceeding €750mn and local revenue over R$100mn, affecting companies like Meta, Amazon, and Google. The legislation aims to bolster public finances and now awaits President Lula da Silva’s signature.
-- Key Verified Facts:
-* [Core Event] Brazilian Congress, President Lula da Silva (Brazilian Legislature): Approved a 5% digital services tax bill
-* [Root Cause & Mechanism] To shore up public finances and challenge US tech dominance
-* [Key Metrics] Tax applies to firms with €750mn+ global/R$100mn+ local revenue.
-* [Industry Impact & Outlook] Risk of US trade retaliation; pending presidential signature.
 
 ---
 
@@ -322,8 +323,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
 - Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,477 stars this week, 11,282 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +8,477 stars this week (11,282 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,477 stars this week, 11,286 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +8,477 stars this week (11,286 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -331,8 +332,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d38b826ea5ce4d81
 - Official Source: https://github.com/ayghri/i-have-adhd?ref=ainewsradar
 - Headline: A skill to stop your coding agent from burying the answer. ADHD-friendly output.
-- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,097 stars this week, 66,099 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
-- Features: ['📈 Exponential community momentum: +2,097 stars this week (66,099 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: i-have-adhd is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,097 stars this week, 66,100 total). A skill to stop your coding agent from burying the answer. ADHD-friendly output..
+- Features: ['📈 Exponential community momentum: +2,097 stars this week (66,100 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/ayghri/i-have-adhd.git`
 
@@ -340,8 +341,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
 - Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
 - Headline: Hindsight: Agent Memory That Learns
-- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,833 stars this week, 70,755 total). Hindsight: Agent Memory That Learns.
-- Features: ['📈 Exponential community momentum: +5,833 stars this week (70,755 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,833 stars this week, 70,758 total). Hindsight: Agent Memory That Learns.
+- Features: ['📈 Exponential community momentum: +5,833 stars this week (70,758 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
 
@@ -349,8 +350,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/62b715ac2a2ae3dc
 - Official Source: https://github.com/ethanplusai/sellbird?ref=ainewsradar
 - Headline: Sellbird (formerly Harvey): the open-source outreach platform that runs on your
-- Overview: sellbird is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,255 stars this week, 10,577 total). Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies..
-- Features: ['📈 Exponential community momentum: +2,255 stars this week (10,577 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: sellbird is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,255 stars this week, 10,580 total). Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies..
+- Features: ['📈 Exponential community momentum: +2,255 stars this week (10,580 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/ethanplusai/sellbird.git`
 
@@ -367,8 +368,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+18,651 stars this week, 175,631 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +18,651 stars this week (175,631 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+18,651 stars this week, 175,641 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +18,651 stars this week (175,641 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -376,8 +377,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/948a2caf4d75b6b9
 - Official Source: https://github.com/Infisical/infisical?ref=ainewsradar
 - Headline: Infisical is the open-source platform for securing secrets, certificates, access
-- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,610 stars this week, 33,762 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
-- Features: ['📈 Exponential community momentum: +2,610 stars this week (33,762 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,610 stars this week, 33,763 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
+- Features: ['📈 Exponential community momentum: +2,610 stars this week (33,763 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Infisical/infisical.git`
 
@@ -385,8 +386,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,337 stars this week, 10,999 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +3,337 stars this week (10,999 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,337 stars this week, 11,000 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +3,337 stars this week (11,000 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -394,8 +395,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/8b9f09b4a71d6731
 - Official Source: https://github.com/Niko1221/Strata?ref=ainewsradar
 - Headline: Big AI models on any consumer hardware: one-click install for Windows / Linux /
-- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,398 stars this week, 60,618 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
-- Features: ['📈 Exponential community momentum: +9,398 stars this week (60,618 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,398 stars this week, 60,625 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
+- Features: ['📈 Exponential community momentum: +9,398 stars this week (60,625 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Niko1221/Strata.git`
 
@@ -403,28 +404,28 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+6,347 stars this week, 17,497 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +6,347 stars this week (17,497 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+6,347 stars this week, 17,505 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +6,347 stars this week (17,505 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
-
-### hermes-agent
-- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
-- Official Source: https://hermesagent.com?ref=ainewsradar
-- Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,992 stars this week, 270,672 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +7,992 stars this week (270,672 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/hermes-agent.git`
 
 ### sculta
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+14,075 stars this week, 18,402 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +14,075 stars this week (18,402 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+14,063 stars this week, 18,408 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +14,063 stars this week (18,408 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
+
+### hermes-agent
+- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
+- Official Source: https://hermesagent.com?ref=ainewsradar
+- Headline: The agent that grows with you
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,996 stars this week, 270,678 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +7,996 stars this week (270,678 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/hermes-agent.git`
 
 ### oh-my-pi
 - URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
