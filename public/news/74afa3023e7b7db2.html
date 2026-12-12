@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI needs an architecture that keeps its options… | AI News Radar</title>
-  <meta name="description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew">
+  <meta name="description" content="AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat">
   <meta name="ainr-tags" content="🔬 Frontier Tech, news, VentureBeat AI, AI needs an architecture that keeps its options open,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="AI needs an architecture that keeps its options… | AI News Radar">
-  <meta property="og:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew">
+  <meta property="og:description" content="AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/74afa3023e7b7db2">
   <meta name="twitter:title" content="AI needs an architecture that keeps its options… | AI News Radar">
-  <meta name="twitter:description" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew">
+  <meta name="twitter:description" content="AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="AI needs an architecture that keeps its options open">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/74afa3023e7b7db2">
-  <meta name="citation_abstract" content="Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew">
+  <meta name="citation_abstract" content="AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "AI needs an architecture that keeps its options open",
-"description": "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew",
+"description": "AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "An agentic AI application can be due for a rewrite before it ships. When it’s built around a single model, GPU configuration, or cloud, a new model release or infrastructure update can send engineers back into the code while the application is still in pilot.\n\n“It’s important for us as AI users to continuously look at the results and not get bound up within a single vendor or a single system or model,” says Oscar Wahlberg, senior director of product management for agentic AI at Nutanix. “You need to be able to adjust to what’s happening in the space.”\n\nThat flexibility also matters when an agent needs to run somewhere else. Operations teams need to be able to move workloads among public clouds, managed services, and their own data centers while enforcing consistent security controls at scale.\n\nBottom line: The goal is to keep infrastructure choices flexible while giving developers one consistent way to reach models and tools, wherever they run.\n\nRunning several models, CPU and GPU configurations, storage systems, and deployment environments side by side produces a compatibility matrix that grows with each new entry. Every combination needs drivers, firmware, Kubernetes versions, and inference settings that work together, and an upgrade to any one of them can break the others. When the developers building agents also have to keep those combinations working, infrastructure tickets take hours away that could have been spent on building the application.\n\nValidated configurations can take some of that testing off developers’ plates. The next question is what the application depends on. If it calls a model through a proprietary interface, switching models or moving inference to another environment can still mean changing application code.\n\n“From a customer or organizational perspective, the goal is to integrate with open standards, or at least with de facto industry standards,” Wahlberg says. “The deeper you go into a vendor’s integrated stack using proprietary APIs or tools, the harder it is to move away from it.”\n\nFor an agentic AI application, that means looking at the interfaces it actually calls for models and inference.\n\nTo keep the application from depending on a specific model, teams can put an agent gateway between the application and the inference service. The application calls one stable endpoint, and operators can switch compatible models behind the gateway without editing application code. They can also integrate new services and connect Model Context Protocol (MCP) servers through the gateway.\n\n“From a developer perspective you don’t even need to know what model you’re using on the back end,” Wahlberg says. “I can send your request to a frontier model, or I could send it to an open-weight model that I’m running internally.”\n\nWith a stable endpoint, teams can compare how different models perform on the same workflow before deciding whether to switch. That makes it easier to keep evaluating the model as new versions become available.\n\n“Sometimes you get very locked in on a specific model and you don’t think and evaluate the outcome as much,” Wahlberg says.\n\nA team building an agent may also need notebooks, a vector database, a retrieval-augmented generation (RAG) pipeline, or an agent framework. A self-service catalog offers those tools as tested packages that developers can request on demand, so teams spend less time assembling the components by hand. A catalog can also give operations teams a consistent way to maintain and upgrade those tools after deployment.\n\nFor requests that pass through the gateway, it can enforce policy without requiring developers to build those controls into the agent. It authenticates the caller, applies role-based access controls (RBAC) and token-based rate limits, and routes the request according to what the caller can access.\n\nThose controls can also govern what an agent does inside business systems. An agent that needs to read Salesforce data can be given read-only access through a Salesforce MCP server. Developers can then connect the agent to a system of record while restricting its ability to edit records.\n\nTeams can build those controls in before they have any plans to move a workload.\n\n“Even if you’re running your AI application in a public cloud, I’d put a gateway between the application and whatever model you’re using, and integrate it with your authentication and role-based access controls,” Wahlberg says. “That lets you change your routing and point to a different model in the future.”\n\nWith Nutanix, If a workload moves to another environment, teams can verify that the same controls apply wherever the agent’s requests are handled.\n\nNutanix works with its hardware partnersto test and certify configurations, from the servers to the open-weight models it publishes in its catalog. It also fine-tunes selected models for specific workloads and appropriately sizes the GPUs they’ll run on. That gives customers a tested starting point and helps reducethe integration work they need to do themselves, Wahlberg says.\n\n“It’s actually really simple to take an open-weight model and stand it up, but to get the best performance out of it, you have to tweak hundreds of different parameters,” he says.\n\nNutanix AI Inference provides a pre-validated catalog of AI models, including Hugging Face models and NVIDIA NIM microservices. Through Nutanix Agent Gateway, applications access models through standardized gateway APIs, including OpenAI-compatible interfaces.\n\nCatalogs on the Nutanix Kubernetes Platform (NKP), which uses upstream Kubernetes, give developers self-service access to notebooks, vector databases, RAG pipelines, and agent frameworks. The agent gateway centralizes authentication, role-based access control, rate limiting, token observability, and policy enforcement for model and tool requests routed through it.\n\nA pilot shows whether an agent works with the versions the team installed when it launched. The next model release, Kubernetes upgrade, or GPU generation can bring another round of testing.\n\n“You really need to think aboutwhat happens the next time a new model is released? Is that going to be certified on this stack? Is somebody going to test it and optimize it?” Wahlberg says.\n\nHardware needs the same qualification work each time a new accelerator generation ships. And unless a company has the internal manpower and know-how to do this as a customer, that’s where organizations should lean on their vendors, Wahlberg says.\n\n“This space is moving very fast,” he says. “You need a vendor that understands that, has a track record of making things like upgrades easy, and works with you to create a supportable solution over time.”",
 "wordCount": 1055,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Autonomous Agent, Semiconductor",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI",
 "isBasedOn": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ3hyYnhnWk1oOTFyZVBvRU0wY2ZwWUc5aVlBcW5JQ3F4LWNGR2EyTXNBcjY0a2JlMGIzc2IydHlxaHZtazZIOVlWVnBJNk1NT3UzTUQ2UnRTX1BrN2VQRTFJZ01xdU5BN0N0S0Fkbm5kXzBhRDNqWTN3VVktSHZqb05VTHZUVFJhdWVQUXJoVXREdmJ1Mnc?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -160,19 +160,7 @@
 "@type": "ImageObject",
 "url": "https://ainewsradar.xyz/favicon.ico"
 }
-},
-"mentions": [
-{
-"@type": "Thing",
-"name": "Autonomous Agent",
-"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
-},
-{
-"@type": "Thing",
-"name": "Semiconductor",
-"sameAs": "https://en.wikipedia.org/wiki/Semiconductor"
 }
-]
 },
 {
 "@type": "FAQPage",
@@ -182,7 +170,7 @@
 "name": "What are the key facts regarding AI needs an architecture that keeps its options open?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Oscar Wahlberg, Senior Director of Agentic AI at Nutanix: Advocates deploying agent gateways and open standard interfaces to decouple applications from underlying models and hardware To prevent vendor lock-in and avoid costly code rewrites driven by frequent infrastructure or model updates Agentic AI apps frequently require rewrites due to single-vendor dependencies. Leveraging open standards ensures security and migration flexibility across multi-cloud setups."
+"text": "Industry Leaders: AI needs an architecture that keeps its options open AI needs an architecture that keeps its options open VentureBeat. AI needs an architecture that keeps its options open."
 }
 },
 {
@@ -190,7 +178,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "The primary bottleneck for enterprise AI agent deployment is shifting from algorithmic performance to infrastructure compatibility and migration overhead. Decoupling model inference through an abstraction gateway reshapes enterprise procurement leverage for multi-cloud management while accelerating the plug-and-play adoption of open-source and heterogeneous compute in production environments."
+"text": "AI needs an architecture that keeps its options open VentureBeat"
 }
 }
 ]
@@ -256,7 +244,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rewrites due to rigid ties to a single model, GPU configuration, or cloud. Operations teams require the flexibility to migrate workloads across public clouds, managed services, and private data centers while enforcing uniform security. By deploying an agent gateway between the application and inference service, development teams can call a single stable endpoint and swap compatible models without editing core application code, mitigating vendor lock-in risks.
+            AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat
           </p>
         </div>
 
@@ -266,7 +254,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Oscar Wahlberg, Senior Director of Agentic AI at Nutanix: Advocates deploying agent gateways and open standard interfaces to decouple applications from underlying models and hardware</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To prevent vendor lock-in and avoid costly code rewrites driven by frequent infrastructure or model updates</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Agentic AI apps frequently require rewrites due to single-vendor dependencies.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Leveraging open standards ensures security and migration flexibility across multi-cloud setups.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Industry Leaders: AI needs an architecture that keeps its options open</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Context &amp; Motivation]</strong> AI needs an architecture that keeps its options open VentureBeat.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> AI needs an architecture that keeps its options open.</li>
           </ul>
         </section>
         
@@ -351,7 +339,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The primary bottleneck for enterprise AI agent deployment is shifting from algorithmic performance to infrastructure compatibility and migration overhead. Decoupling model inference through an abstraction gateway reshapes enterprise procurement leverage for multi-cloud management while accelerating the plug-and-play adoption of open-source and heterogeneous compute in production environments.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI needs an architecture that keeps its options open VentureBeat</p>
         </div>
         
 
@@ -449,7 +437,7 @@
       id: "74afa3023e7b7db2",
       type: "news",
       title: "AI needs an architecture that keeps its options open",
-      snippet: "Oscar Wahlberg, senior director of product management for agentic AI at Nutanix, emphasizes that agentic AI applications often face premature code rew",
+      snippet: "AI needs an architecture that keeps its options open&amp;nbsp;&amp;nbsp;VentureBeat",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
