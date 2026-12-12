@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 12:20:54 UTC",
+  "generated_at": "2026-12-12 12:38:15 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 12:20:54 UTC",
+      "updated_at": "2026-12-12 12:38:15 UTC",
       "headline_item": {
-        "id": "62d13ad347d97a94",
+        "id": "9cf32c0277fa86a7",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "人工智能粉丝电影没有其低成本前辈的人类魅力",
-        "title_en": "AI fan films have none of their low-budget predecessors’ human charm",
-        "source": "The Verge AI",
-        "author": "Charles Pulliam-Moore",
-        "cover_image": "https://ainewsradar.xyz/images/verge_4630dcd461cea7b4.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_4630dcd461cea7b4.jpg",
-        "published_at": "2026-12-12T12:00:00+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
-        "event_summary_zh": "Anthropic与OpenAI两大竞争对手罕见发表联合声明，称在未发布模型测试中发现保护互联网的基础加密技术存在底层数学漏洞，并承诺加速向后量子密码学过渡",
-        "event_summary_en": "In a rare joint statement, Anthropic and OpenAI announced that independent testing of unreleased models revealed pre-existing mathematical weaknesses in foundational internet cryptographic protocols. Both firms emphasized no immediate public threat exists and NIST post-quantum standards are unaffected, but as a precaution, they are accelerating their critical system migration timelines to the first half of 2027.",
+        "title_zh": "研究发现顶尖AI企业严重依赖相同的核心数据供应商",
+        "title_en": "OpenAI, Google, and Anthropic rely on the same small group of data suppliers, study finds",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+        "published_at": "2026-12-12T12:20:45+00:00",
+        "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/",
+        "event_summary_zh": "一项最新研究显示，OpenAI、谷歌与Anthropic等顶尖AI开发商严重依赖相同的小型数据供应商，存在严重的供应链单点故障风险",
+        "event_summary_en": "Researchers found that leading AI developers including OpenAI, Google, and Anthropic heavily rely on a small, overlapping group of data suppliers, posing single-point-of-failure risks. The study warns that data tampering or outages at shared suppliers could simultaneously impact multiple competitors and drive model homogenization. Furthermore, the supply network splits along national lines, with US firms favoring independent overseas vendors and Chinese firms relying more on domestic or in-house resources.",
         "core_facts_zh": [
-          "【核心事件】Anthropic与OpenAI研发安全团队及美国政府监管部门：联合公告在未发布模型测试中发现基础加密技术的数学漏洞，并宣布将后量子密码迁移计划提前至2027年上半年",
-          "【起因与机理】AI模型能力的提升使其能够暴露出传统互联网底层密码学中长期存在的数学薄弱环节",
-          "【核心事实细节】两大竞争对手Anthropic与OpenAI罕见跨界发表联合安全声明。",
-          "【各方立场与态度】将关键系统迁移至后量子密码学的最后期限大幅提前至2027年上半年。"
+          "【核心事件】OpenAI、Google、Anthropic等顶尖AI开发商与相关研究人员在arXiv学术预印本平台与全球AI训练数据市场：通过梳理1950个供应商关系发现主流AI厂商高度共享相同的数据供应源，且全球数据供应链呈现中美阵营分化",
+          "【起因与机理】优质合规训练数据资源高度集中于少数专业服务商，且行业对多模态海量标注数据的刚性需求驱动了供应商重叠",
+          "【核心事实细节】顶尖AI厂商高度依赖相同的小型数据供应商网络。",
+          "【行业影响与走向】全球AI数据供应链呈现明显的中美双向分化格局。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic and OpenAI R&D security teams with U.S. government agencies: Issued joint statement on discovering mathematical cryptographic vulnerabilities through model testing, accelerating post-quantum migration to H1 2027",
-          "[Root Cause & Mechanism] Advanced AI model capabilities successfully exposed pre-existing mathematical weaknesses in legacy internet cryptography",
-          "[Regulatory & Investigation Focus] Competitors Anthropic and OpenAI issue a rare joint security statement.",
-          "[Industry Impact & Outlook] Critical system migration timelines to post-quantum cryptography accelerated to H1 2027."
+          "[Core Event] OpenAI, Google, Anthropic, and independent researchers: Documented 1,950 supplier relationships revealing heavy reliance on shared data vendors and a national-line split between US and Chinese markets",
+          "[Root Cause & Mechanism] High concentration of specialized data curation expertise and intense demand for massive, high-quality training corpora",
+          "[Key Fact Detail] Top AI developers heavily rely on shared small-group data suppliers.",
+          "[Industry Impact & Outlook] Global AI data supply chains show clear national-line bifurcation between the US and China."
         ],
-        "industry_impact_zh": "两大竞争对手的破冰联手证明，前沿AI已具备系统性洞察并逆向解构人类数字基础设施底层安全假设的超强能力。这一事件实质上充当了全球互联网向后量子密码学（PQC）强制迁移的强力催化剂，将大幅重塑全球数字安全与密码合规产业的资本开支周期。",
-        "industry_impact_en": "The rare alliance between competitors proves that frontier AI possesses the capability to systematically audit and deconstruct foundational security assumptions of human digital infrastructure. This event acts as a powerful catalyst accelerating the global internet's forced migration to Post-Quantum Cryptography (PQC)."
+        "industry_impact_zh": "AI大模型行业的底层供应链脆弱性正从算力硬件向数据服务加速蔓延。数据供应商的集中化不仅放大了单点故障与投毒攻击的系统性风险，也是导致各大商业模型在多维评测中表现趋同的隐性根源。",
+        "industry_impact_en": "Underlying supply chain vulnerabilities in the foundational AI industry are expanding from hardware compute to data curation services. This vendor concentration not only amplifies systemic risks of single points of failure and data poisoning, but also implicitly drives the behavioral convergence observed across commercial large language models."
       },
       "headlines": [
+        {
+          "id": "9cf32c0277fa86a7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "研究发现顶尖AI企业严重依赖相同的核心数据供应商",
+          "title_en": "OpenAI, Google, and Anthropic rely on the same small group of data suppliers, study finds",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+          "published_at": "2026-12-12T12:20:45+00:00",
+          "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/",
+          "event_summary_zh": "一项最新研究显示，OpenAI、谷歌与Anthropic等顶尖AI开发商严重依赖相同的小型数据供应商，存在严重的供应链单点故障风险",
+          "event_summary_en": "Researchers found that leading AI developers including OpenAI, Google, and Anthropic heavily rely on a small, overlapping group of data suppliers, posing single-point-of-failure risks. The study warns that data tampering or outages at shared suppliers could simultaneously impact multiple competitors and drive model homogenization. Furthermore, the supply network splits along national lines, with US firms favoring independent overseas vendors and Chinese firms relying more on domestic or in-house resources.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI、Google、Anthropic等顶尖AI开发商与相关研究人员在arXiv学术预印本平台与全球AI训练数据市场：通过梳理1950个供应商关系发现主流AI厂商高度共享相同的数据供应源，且全球数据供应链呈现中美阵营分化",
+            "【起因与机理】优质合规训练数据资源高度集中于少数专业服务商，且行业对多模态海量标注数据的刚性需求驱动了供应商重叠",
+            "【核心事实细节】顶尖AI厂商高度依赖相同的小型数据供应商网络。",
+            "【行业影响与走向】全球AI数据供应链呈现明显的中美双向分化格局。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI, Google, Anthropic, and independent researchers: Documented 1,950 supplier relationships revealing heavy reliance on shared data vendors and a national-line split between US and Chinese markets",
+            "[Root Cause & Mechanism] High concentration of specialized data curation expertise and intense demand for massive, high-quality training corpora",
+            "[Key Fact Detail] Top AI developers heavily rely on shared small-group data suppliers.",
+            "[Industry Impact & Outlook] Global AI data supply chains show clear national-line bifurcation between the US and China."
+          ],
+          "industry_impact_zh": "AI大模型行业的底层供应链脆弱性正从算力硬件向数据服务加速蔓延。数据供应商的集中化不仅放大了单点故障与投毒攻击的系统性风险，也是导致各大商业模型在多维评测中表现趋同的隐性根源。",
+          "industry_impact_en": "Underlying supply chain vulnerabilities in the foundational AI industry are expanding from hardware compute to data curation services. This vendor concentration not only amplifies systemic risks of single points of failure and data poisoning, but also implicitly drives the behavioral convergence observed across commercial large language models."
+        },
         {
           "id": "62d13ad347d97a94",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "当前AI Agent的商业闭环严重受制于长链条任务中的动态成本控制与容错率，其实际投产比距离完全自主商业化仍有显著差距。这也意味着早期SaaS替代逻辑正在向更复杂的算力成本重构阶段过渡。",
           "industry_impact_en": "The commercial closure of current AI agents remains constrained by dynamic cost control and error tolerances in long-chain tasks, showing a clear gap from full autonomous commercialization. This indicates that early SaaS-replacement models are transitioning toward complex compute cost restructuring."
-        },
-        {
-          "id": "c2505173f6e0d68c",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "OpenAI营收增长放缓并面临IPO挑战",
-          "title_en": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_9377c3a8c71149dd.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_9377c3a8c71149dd.jpg",
-          "published_at": "2026-12-12T11:01:38+00:00",
-          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/",
-          "event_summary_zh": "OpenAI十一月营收未达标，企业业务缩水42%，拟依赖GPT-6.3 Astra迭代寻求2027年上半年IPO转机",
-          "event_summary_en": "OpenAI missed its November quarterly revenue targets with enterprise business underperforming by 42%, as GPT-6.2 Astra saw significant customer churn to Google's Gemini 4 Neon. The company is accelerating the release of GPT-6.3 Astra to regain momentum while maintaining its goal for a 2027 IPO to cover $750 billion in projected compute infrastructure liabilities.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI在企业级AI服务市场：营收目标未达标，寄希望于GPT-6.3 Astra发布以支撑2027年IPO计划",
-            "【起因与机理】GPT-6.2模型性能反馈不佳导致大客户转向竞争对手，且面临巨额算力资本开支压力",
-            "【关键数据与实测】企业业务营收缺口达42%，GPT-6.2 Astra客户流失明显。",
-            "【各方立场与态度】2027年上半年IPO目标受巨额算力合同与市场对标企业表现制约。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI (Enterprise AI market): Missed revenue targets, targeting 2027 IPO via GPT-6.3 Astra",
-            "[Root Cause & Mechanism] Poor market adoption of GPT-6.2 and immense compute infrastructure debt",
-            "[Key Metrics] 42% enterprise revenue shortfall, significant churn to Gemini 4 Neon.",
-            "[Key Position & Outlook] 2027 IPO goal constrained by $750B compute obligations and peer valuations."
-          ],
-          "industry_impact_zh": "OpenAI的估值逻辑正由“大模型信仰”转向“资本回报验证”，若新模型无法在三个月内重夺市场份额，其高达7500亿美元的算力杠杆将引发资本市场质疑。Anthropic已上市并承载高估值，OpenAI若不能在技术护城河外展示更强的现金流造血能力，其上市估值将直接受制于Anthropic的二级市场表现。",
-          "industry_impact_en": "OpenAI is transitioning from a 'model-first' narrative to a 'capital efficiency' validation phase. If GPT-6.3 fails to reverse churn, the burden of $750 billion in compute debt will pose a systemic valuation risk, especially as public market comparables like Anthropic serve as the primary benchmark for institutional investors."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 12:20:54 UTC",
+      "updated_at": "2026-12-12 12:38:15 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 12:20:54 UTC",
+      "updated_at": "2026-12-12 12:38:15 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,516 Stars (总星标 18,837)",
+            "📈 社区热度指数级飙升：本周新增 +13,505 Stars (总星标 18,842)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,516 stars this week (18,837 total)",
+            "📈 Exponential community momentum: +13,505 stars this week (18,842 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
