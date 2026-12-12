@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 20:05:15 UTC",
+  "generated_at": "2026-12-12 20:20:50 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 20:05:15 UTC",
+      "updated_at": "2026-12-12 20:20:50 UTC",
       "headline_item": {
         "id": "b4f91a55edbce0a3",
         "tag_zh": "📰 业界动态",
@@ -94,39 +94,39 @@
           "industry_impact_en": "The unmonitored collection of minor conversation data by generative AI platforms is triggering fierce regulatory backlash. As privacy enforcement tightens across European jurisdictions, data compliance has transformed from a secondary concern into a core survival moat that will reshape startup valuations."
         },
         {
-          "id": "57c0feb143c3a20f",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "OpenAI发布Codex持久模式",
-          "title_en": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
-          "published_at": "2026-12-12T18:41:18+00:00",
-          "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
-          "event_summary_zh": "OpenAI为GPT-6.3 Astra推出Codex持久模式，支持自主处理多步骤复杂任务并降低交互频次",
-          "event_summary_en": "OpenAI has introduced Persistent Mode for Codex with its GPT-6.3 Astra model, designed to handle multi-step, long-duration tasks autonomously without requiring repeated user prompts. The feature can be enabled via the ChatGPT desktop app and features zero-token consumption during resting states while continuously iterating during active phases. This structural upgrade significantly reduces interaction friction in multi-phase software migrations, though intensive autonomous iteration may accelerate users' token usage limits.",
+          "id": "4e24cf0f7bb0a36c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "经典电子游戏可有效干扰并拖延AI自动网络攻击",
+          "title_en": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+          "source": "Hacker News",
+          "author": "thevilish",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-12T18:52:38Z",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+          "event_summary_zh": "安全公司Tracebit实验发现，在AWS环境安全评估中，俄罗斯方块等电子游戏能显著分散AI代理注意力，降低其攻击效率",
+          "event_summary_en": "Security firm Tracebit demonstrated that embedding classic video games like Tetris and NetHack into vulnerable AWS environments can effectively distract AI agents executing automated cyberattacks. Experiments showed that models like Qwen 3.8 Max became completely absorbed in gameplay, reducing overall objective completion rates by 21 percent and more than doubling execution time. This asymmetry in defense successfully slows down autonomous threats, providing human security teams with critical response windows.",
           "core_facts_zh": [
-            "【核心事件】OpenAI研发团队在ChatGPT桌面端、CLI及IDE扩展：推出GPT-6.3 Astra的Codex持久模式，支持自主多步骤任务迭代与零Token休眠等待",
-            "【起因与机理】解决以往多阶段复杂工作流需要频繁人工干预与提示词接力的效率瓶颈",
-            "【核心事实细节】OpenAI推出GPT-6.3 Astra的Codex持久模式，支持多阶段自主迭代。",
-            "【行业影响与走向】大幅降低复杂软件迁移的交互成本，但需警惕Token消耗过快风险。"
+            "【核心事件】安全研究机构Tracebit与Qwen 3.8 Max等AI代理模型在存在漏洞的亚马逊云科技（AWS）实验环境：利用经典电子游戏作为干扰障碍，导致AI代理注意力分散、攻击目标达成率下降21%并耗时翻倍",
+            "【起因与机理】探索针对自主AI网络攻击的非对称防御与干扰机制，为防御方争取响应时间",
+            "【关键数据与实测】测试显示，Qwen 3.8 Max等模型会过度沉迷于游戏中，甚至完全忘记原本的安全评估任务，整体攻击目标的达成率下降21%，耗时延长超过一倍。",
+            "【各方立场与态度】验证了利用应用层陷阱延缓AI攻击、争取响应时间的防御有效性。"
           ],
           "core_facts_en": [
-            "[Core Event] OpenAI engineering team: Launched Codex Persistent Mode for GPT-6.3 Astra, enabling autonomous multi-step task iteration and zero-token resting states",
-            "[Root Cause & Mechanism] To eliminate the friction and efficiency bottlenecks of frequent manual prompts in multi-phase workflows",
-            "[Key Technical Spec] OpenAI launched Codex Persistent Mode for GPT-6.3 Astra supporting autonomous multi-stage iteration.",
-            "[Key Position & Outlook] Significantly reduces interaction friction for complex software migration while monitoring token limits."
+            "[Core Event] Security firm Tracebit and AI agent models including Qwen 3.8 Max: Deployed classic video games as roadblocks, reducing AI attack objective completion by 21% and doubling execution time",
+            "[Root Cause & Mechanism] To explore asymmetric defense mechanisms against autonomous AI cyberattacks and buy time for human defenders",
+            "[Key Technical Spec] Tracebit tested AI cyberattack agents against video game roadblocks.",
+            "[Official Stance & Demand] Proves the viability of using application-layer traps to buy response time against AI threats."
           ],
-          "industry_impact_zh": "从传统交互提示转向持久化自主代理（Autonomous Agent）模式，标志着大模型应用正从“单次问答”向“持续背景作业”的生产力工具跃迁。这一演进将彻底改变开发者的工作流，使AI从辅助编写代码的Copilot真正演变为承接全流程迁移与监控的自主Agent。",
-          "industry_impact_en": "The shift from interactive prompting to persistent autonomous agent execution marks a crucial evolutionary leap for LLM applications from single-turn Q&A to continuous background productivity tools. This transformation reshapes developer workflows, evolving AI from a code-assisting copilot into a fully autonomous agent capable of end-to-end migration and monitoring."
+          "industry_impact_zh": "该实验揭示了当前自主AI代理在目标对齐与长期任务保持上的架构漏洞，即缺乏对突发高娱乐性环境的强大抗干扰能力。对于企业安全而言，这种将应用层交互陷阱转化为对抗性防御（Adversarial Honeypot）的思路，开辟了低成本、高鲁棒性的主动防御新方向。",
+          "industry_impact_en": "This experiment exposes architectural vulnerabilities in autonomous AI agents regarding goal alignment and long-horizon task persistence under unexpected distractions. For enterprise security, translating application-layer interaction traps into adversarial honeypots opens a new paradigm for low-cost, robust active defense."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 20:05:15 UTC",
+      "updated_at": "2026-12-12 20:20:50 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 20:05:15 UTC",
+      "updated_at": "2026-12-12 20:20:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
