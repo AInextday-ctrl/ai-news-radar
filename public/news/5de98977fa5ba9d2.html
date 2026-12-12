@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>An AI agent exploited a Power BI Report Server… | AI News Radar</title>
-  <meta name="description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po">
+  <meta name="description" content="Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta property="og:description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po">
+  <meta property="og:description" content="Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
   <meta name="twitter:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta name="twitter:description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po">
+  <meta name="twitter:description" content="Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
-  <meta name="citation_abstract" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po">
+  <meta name="citation_abstract" content="Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-"description": "Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po",
+"description": "Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -121,15 +121,15 @@
 "inLanguage": "en",
 "mainEntityOfPage": "https://ainewsradar.xyz/news/5de98977fa5ba9d2",
 "articleSection": "Artificial Intelligence",
-"articleBody": "Zscaler ThreatLabz reported Wednesday that a Chinese-speaking attacker with existing administrative credentials found a zero-day in a Power BI report server and an AI agent exploited it, in a campaign that targeted more than 50 organizations. The agent used a leaked server key to run its own code.\n\nZscaler's post does not identify affected software versions, a CVE or a fix. Teams running Microsoft's on-premises Power BI Report Server can hunt for the activity Zscaler documented, but it remains unclear whether the latest software update addresses the vulnerability.\n\n\"We reported the flaw to Microsoft,\" Zscaler told VentureBeat. The company said \"we are limited in what we can share publicly at this time\" and did not answer how many organizations were compromised or whether the flaw works without administrative credentials.\n\nMicrosoft's media relations team told VentureBeat that Microsoft \"doesn't have a comment to share at this time.\" The company did not confirm the vulnerability or identify affected versions of Power BI Report Server, which Microsoft says \"becomes the default on-premises reporting solution for SQL Server\" starting with SQL Server 2025.\n\nThe agent ran on Cairn, an open-source offensive security testing framework, with Claude Code as the harness and DeepSeek-Flash-Cyber as the model, Zscaler says. According to Zscaler, the attacker accessed the model through the official DeepSeek API, even though the model was not publicly available at the time of the report.\n\nDeepSeek did not respond to VentureBeat's request for comment by the time of publication.\n\nIn November, Amazon documented Cairn agents independently discovering and exploiting a zero-day in MONAI Label, an open-source medical imaging AI application.\n\nWhile Cairn explored ways in, the attacker \"discovered a zero-day vulnerability in the Power BI report server\" and already held administrative credentials obtained another way, the post says. The flaw leaked the ASP.NET machine key, and Cairn forged a __VIEWSTATE payload to get remote code execution.\n\nA compromised report server could expose sensitive business reports and connected data sources, depending on the permissions available to the attacker. Zscaler did not disclose what data, if any, the attacker accessed on the Power BI server.\n\n\"Frameworks like this automate reconnaissance and vulnerability discovery across dozens of targets at machine speed, while a human still directs the strategy, credential abuse and post-exploitation decisions,\" said Jason J. Hogg, chairman and CEO of incident response firm AprosSyber. AprosSyber uses Zscaler and Microsoft products, and has no formal partnership with either, according to the firm.\n\nThese checks draw on Zscaler's post, Microsoft's February 2025 ViewState guidance and what Hogg told VentureBeat.\n\nFind every internet-reachable Power BI Report Server, restrict unnecessary public access, and confirm each runs the newest build in Microsoft's change log. Microsoft has not confirmed whether the latest build addresses this vulnerability.\n\nFor deployments using custom forms authentication, review access permissions on the RSReportServer.config file, which contains the machine key Microsoft documents. Configure file access auditing for the configuration file and review existing access logs for suspicious activity, where available.\n\nReview administrator sign-ins to the report server from September on, using available application authentication logs and Windows Security Event IDs 4624 and 4625.\n\nHunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler's campaign-wide indicators of compromise.\n\nReview whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.",
-"wordCount": 575,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Anthropic, Microsoft, DeepSeek, Large Language Model",
+"articleBody": "Zscaler ThreatLabz reported Wednesday that a Chinese-speaking attacker with existing administrative credentials found a zero-day in a Power BI report server and an AI agent exploited it, in a campaign that targeted more than 50 organizations. The agent used a leaked server key to run its own code.\n\nZscaler's post does not identify affected software versions, a CVE or a fix. Teams running Microsoft's on-premises Power BI Report Server can hunt for the activity Zscaler documented, but it remains unclear whether the latest software update addresses the vulnerability.\n\n\"We reported the flaw to Microsoft,\" Zscaler told VentureBeat. The company said \"we are limited in what we can share publicly at this time\" and did not answer how many organizations were compromised or whether the flaw works without administrative credentials.\n\nMicrosoft's media relations team told VentureBeat that Microsoft \"doesn't have a comment to share at this time.\" The company did not confirm the vulnerability or identify affected versions of Power BI Report Server, which Microsoft says \"becomes the default on-premises reporting solution for SQL Server\" starting with SQL Server 2025.\n\nThe agent ran on Cairn, an open-source offensive security testing framework, with Claude Code as the harness and DeepSeek-Flash-Cyber as the model, Zscaler says. According to Zscaler, the attacker accessed the model through the official DeepSeek API, even though the model was not publicly available at the time of the report.\n\nDeepSeek did not respond to VentureBeat's request for comment by the time of publication.\n\nIn November, Amazon documented Cairn agents independently discovering and exploiting a zero-day in MONAI Label, an open-source medical imaging AI application.\n\nWhile Cairn explored ways in, the attacker \"discovered a zero-day vulnerability in the Power BI report server\" and already held administrative credentials obtained another way, the post says. The flaw leaked the ASP.NET machine key, and Cairn forged a __VIEWSTATE payload to get remote code execution.\n\nA compromised report server could expose sensitive business reports and connected data sources, depending on the permissions available to the attacker. Zscaler did not disclose what data, if any, the attacker accessed on the Power BI server.\n\n\"Frameworks like this automate reconnaissance and vulnerability discovery across dozens of targets at machine speed, while a human still directs the strategy, credential abuse and post-exploitation decisions,\" said Jason J. Hogg, chairman and CEO of incident response firm AprosSyber. AprosSyber uses Zscaler and Microsoft products, and has no formal partnership with either, according to the firm.\n\nThese checks draw on Zscaler's post, Microsoft's February 2025 ViewState guidance and what Hogg told VentureBeat.\n\nFind every internet-reachable Power BI Report Server, restrict unnecessary public access, and confirm each runs the newest build in Microsoft's change log. Microsoft has not confirmed whether the latest build addresses this vulnerability.\n\nFor deployments using custom forms authentication, review access permissions on the RSReportServer.config file, which contains the machine key Microsoft documents. Configure file access auditing for the configuration file and review existing access logs for suspicious activity, where available.\n\nReview administrator sign-ins to the report server from September on, using available application authentication logs and Windows Security Event IDs 4624 and 4625.\n\nHunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler's campaign-wide indicators of compromise.\n\nReview whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.\n\nIf there is evidence of key exposure or exploitation, investigate for compromise rather than relying on key rotation alone. After exploitation, rotation \"will not sufficiently address possible backdoors or persistence methods,\" the 2025 guidance says, and tells teams to consider reformatting web-facing servers. Hogg said responders should \"immediately isolate the host while preserving forensic logs before anyone reboots the machine\" and rotate \"all credentials tied to that server and check connected databases for lateral movement.\"",
+"wordCount": 650,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Microsoft, Autonomous Agent",
 "isBasedOn": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5&ref=ainewsradar",
 "about": [
 {
 "@type": "Organization",
-"name": "Anthropic",
-"sameAs": "https://en.wikipedia.org/wiki/Anthropic"
+"name": "Microsoft",
+"sameAs": "https://en.wikipedia.org/wiki/Microsoft"
 }
 ],
 "copyrightHolder": {
@@ -163,24 +163,14 @@
 },
 "mentions": [
 {
-"@type": "Organization",
-"name": "Microsoft",
-"sameAs": "https://en.wikipedia.org/wiki/Microsoft"
-},
-{
-"@type": "Organization",
-"name": "DeepSeek",
-"sameAs": "https://www.deepseek.com/"
-},
-{
 "@type": "Thing",
 "name": "Artificial Intelligence",
 "sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 },
 {
 "@type": "Thing",
-"name": "Large Language Model",
-"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+"name": "Autonomous Agent",
+"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
 ]
 },
@@ -192,7 +182,7 @@
 "name": "What are the key facts regarding An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Zscaler ThreatLabz and Microsoft: Disclosed automated exploitation of a Power BI zero-day by AI agents affecting 50+ organizations, with Microsoft yet to confirm Attackers leveraged automated reconnaissance and remote execution, highlighting double-edged cybersecurity risks of AI agents Attackers used AI agents to target Power BI servers across 50+ organizations. Microsoft has not yet confirmed the vulnerability or released a patch."
+"text": "Zscaler and Microsoft: An AI agent exploited a Power BI Report Server zero-day without a confirmed Microsoft patch Rising autonomous capabilities of AI agents introduce novel attack vectors against enterprise infrastructure Zscaler alerts on AI agent exploiting Power BI Report Server zero-day. Highlights emerging security challenges posed by autonomous AI agents in cyber threats."
 }
 },
 {
@@ -200,7 +190,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "This incident marks a critical watershed where AI agents are actively deployed for machine-speed vulnerability exploitation. The weaponization of open-source security frameworks by LLMs exponentially accelerates zero-day exploitation, forcing enterprises to transition from manual patch management to automated, AI-driven defense architectures."
+"text": "The weaponization of AI agents in exploiting software vulnerabilities lowers the barrier to entry for cyberattacks, forcing enterprise security to shift from reactive patching to preemptive control planes."
 }
 }
 ]
@@ -266,7 +256,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Power BI Report Server across more than 50 organizations. The agent utilized the open-source Cairn framework powered by Claude Code and DeepSeek-Flash-Cyber to forge payloads via leaked server keys, while Microsoft has yet to officially confirm a fix.
+            Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Server, while Microsoft has yet to confirm a fix.
           </p>
         </div>
 
@@ -276,18 +266,18 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Zscaler ThreatLabz and Microsoft: Disclosed automated exploitation of a Power BI zero-day by AI agents affecting 50+ organizations, with Microsoft yet to confirm</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Attackers leveraged automated reconnaissance and remote execution, highlighting double-edged cybersecurity risks of AI agents</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Attackers used AI agents to target Power BI servers across 50+ organizations.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Microsoft has not yet confirmed the vulnerability or released a patch.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Zscaler and Microsoft: An AI agent exploited a Power BI Report Server zero-day without a confirmed Microsoft patch</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Rising autonomous capabilities of AI agents introduce novel attack vectors against enterprise infrastructure</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Zscaler alerts on AI agent exploiting Power BI Report Server zero-day.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Highlights emerging security challenges posed by autonomous AI agents in cyber threats.</li>
           </ul>
         </section>
         
         
         
-        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 In-Depth Coverage (Excerpt)">
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
           <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
             <div class="flex items-center gap-2.5">
               <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
               <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-                📰 In-Depth Coverage (Excerpt)
+                📰 Full In-Depth Coverage
               </h2>
             </div>
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">VentureBeat AI Full Report</span>
@@ -326,13 +316,10 @@
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Hunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler&#x27;s campaign-wide indicators of compromise.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Review whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">If there is evidence of key exposure or exploitation, investigate for compromise rather than relying on key rotation alone. After exploitation, rotation &quot;will not sufficiently address possible backdoors or persistence methods,&quot; the 2025 guidance says, and tells teams to consider reformatting web-facing servers. Hogg said responders should &quot;immediately isolate the host while preserving forensic logs before anyone reboots the machine&quot; and rotate &quot;all credentials tied to that server and check connected databases for lateral movement.&quot;</p>
           </div>
           
-          <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
-            <span class="text-base shrink-0 leading-none">🔒</span>
-            <div class="leading-relaxed font-medium">Exclusive coverage from VentureBeat AI (paywall-protected; key intelligence record extracted above). Click 'Read Original Source Report' below for the full story on official site.</div>
-          </div>
-            
           <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
         </section>
         
@@ -341,7 +328,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This incident marks a critical watershed where AI agents are actively deployed for machine-speed vulnerability exploitation. The weaponization of open-source security frameworks by LLMs exponentially accelerates zero-day exploitation, forcing enterprises to transition from manual patch management to automated, AI-driven defense architectures.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The weaponization of AI agents in exploiting software vulnerabilities lowers the barrier to entry for cyberattacks, forcing enterprise security to shift from reactive patching to preemptive control planes.</p>
         </div>
         
 
@@ -439,7 +426,7 @@
       id: "5de98977fa5ba9d2",
       type: "news",
       title: "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-      snippet: "Zscaler ThreatLabz reported that a Chinese-speaking attacker leveraged an AI agent to exploit a zero-day vulnerability in the on-premises Microsoft Po",
+      snippet: "Cybersecurity firm Zscaler reported that an autonomous AI agent successfully exploited a zero-day vulnerability in the Microsoft Power BI Report Serve",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
