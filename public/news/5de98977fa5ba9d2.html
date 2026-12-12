@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>An AI agent exploited a Power BI Report Server… | AI News Radar</title>
-  <meta name="description" content="Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u">
+  <meta name="description" content="Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta property="og:description" content="Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u">
+  <meta property="og:description" content="Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
   <meta name="twitter:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta name="twitter:description" content="Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u">
+  <meta name="twitter:description" content="Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
-  <meta name="citation_abstract" content="Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u">
+  <meta name="citation_abstract" content="Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-"description": "Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u",
+"description": "Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -123,7 +123,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Zscaler ThreatLabz reported Wednesday that a Chinese-speaking attacker with existing administrative credentials found a zero-day in a Power BI report server and an AI agent exploited it, in a campaign that targeted more than 50 organizations. The agent used a leaked server key to run its own code.\n\nZscaler's post does not identify affected software versions, a CVE or a fix. Teams running Microsoft's on-premises Power BI Report Server can hunt for the activity Zscaler documented, but it remains unclear whether the latest software update addresses the vulnerability.\n\n\"We reported the flaw to Microsoft,\" Zscaler told VentureBeat. The company said \"we are limited in what we can share publicly at this time\" and did not answer how many organizations were compromised or whether the flaw works without administrative credentials.\n\nMicrosoft's media relations team told VentureBeat that Microsoft \"doesn't have a comment to share at this time.\" The company did not confirm the vulnerability or identify affected versions of Power BI Report Server, which Microsoft says \"becomes the default on-premises reporting solution for SQL Server\" starting with SQL Server 2025.\n\nThe agent ran on Cairn, an open-source offensive security testing framework, with Claude Code as the harness and DeepSeek-Flash-Cyber as the model, Zscaler says. According to Zscaler, the attacker accessed the model through the official DeepSeek API, even though the model was not publicly available at the time of the report.\n\nDeepSeek did not respond to VentureBeat's request for comment by the time of publication.\n\nIn November, Amazon documented Cairn agents independently discovering and exploiting a zero-day in MONAI Label, an open-source medical imaging AI application.\n\nWhile Cairn explored ways in, the attacker \"discovered a zero-day vulnerability in the Power BI report server\" and already held administrative credentials obtained another way, the post says. The flaw leaked the ASP.NET machine key, and Cairn forged a __VIEWSTATE payload to get remote code execution.\n\nA compromised report server could expose sensitive business reports and connected data sources, depending on the permissions available to the attacker. Zscaler did not disclose what data, if any, the attacker accessed on the Power BI server.\n\n\"Frameworks like this automate reconnaissance and vulnerability discovery across dozens of targets at machine speed, while a human still directs the strategy, credential abuse and post-exploitation decisions,\" said Jason J. Hogg, chairman and CEO of incident response firm AprosSyber. AprosSyber uses Zscaler and Microsoft products, and has no formal partnership with either, according to the firm.\n\nThese checks draw on Zscaler's post, Microsoft's February 2025 ViewState guidance and what Hogg told VentureBeat.\n\nFind every internet-reachable Power BI Report Server, restrict unnecessary public access, and confirm each runs the newest build in Microsoft's change log. Microsoft has not confirmed whether the latest build addresses this vulnerability.\n\nFor deployments using custom forms authentication, review access permissions on the RSReportServer.config file, which contains the machine key Microsoft documents. Configure file access auditing for the configuration file and review existing access logs for suspicious activity, where available.\n\nReview administrator sign-ins to the report server from September on, using available application authentication logs and Windows Security Event IDs 4624 and 4625.\n\nHunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler's campaign-wide indicators of compromise.\n\nReview whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.",
 "wordCount": 575,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Anthropic, Microsoft, DeepSeek, Large Language Model",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Anthropic, Microsoft, DeepSeek, Autonomous Agent",
 "isBasedOn": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -179,8 +179,8 @@
 },
 {
 "@type": "Thing",
-"name": "Large Language Model",
-"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+"name": "Autonomous Agent",
+"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
 ]
 },
@@ -192,7 +192,7 @@
 "name": "What are the key facts regarding An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Zscaler ThreatLabz and Microsoft Corporation: AI agents automated reconnaissance and exploited a zero-day vulnerability to run arbitrary code To leverage machine-speed AI reconnaissance for scaling enterprise network exploitation Zscaler uncovers AI-driven zero-day exploitation across 50+ targets. Highlights severe security risks of autonomous AI agent abuse in offensive operations."
+"text": "Zscaler ThreatLabz, Microsoft, attackers utilizing the Cairn framework and DeepSeek/Claude models: An AI agent exploited a zero-day vulnerability to forge a payload and achieve remote code execution across 50+ targets; Microsoft has not confirmed a fix Attackers paired administrative credentials with autonomous AI offensive frameworks for automated vulnerability discovery Core incident: Zscaler revealed an AI-driven zero-day exploit targeting 50+ organizations via Power BI Report Server. Timeline & response: Microsoft has yet to confirm the vulnerability or release a definitive security patch."
 }
 },
 {
@@ -200,7 +200,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "This incident marks the dangerous transition of AI-driven offensive security from proof-of-concept to industrial-scale weaponization. Leveraging standard LLM APIs to orchestrate zero-day exploits exposes critical governance gaps in dual-use AI frameworks, demanding immediate architectural shifts toward agentic behavioral threat detection."
+"text": "Offensive AI agents are transitioning from proof-of-concept exercises to industrialized, weaponized execution. The fusion of automated exploitation frameworks with frontier models compresses the zero-day weaponization cycle into machine speed, posing catastrophic risks to enterprise on-premises attack surfaces."
 }
 }
 ]
@@ -266,7 +266,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an unpatched zero-day vulnerability in Microsoft&#x27;s Power BI Report Server. The campaign targeted over 50 organizations by forging __VIEWSTATE payloads to achieve remote code execution, while Microsoft has yet to confirm the flaw or release a fix.
+            Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-Flash-Cyber to exploit a zero-day in Microsoft&#x27;s on-premises Power BI Report Server. The agent forged a payload using a leaked ASP.NET machine key for remote code execution, while Microsoft has yet to confirm a fix.
           </p>
         </div>
 
@@ -276,7 +276,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Zscaler ThreatLabz and Microsoft Corporation: AI agents automated reconnaissance and exploited a zero-day vulnerability to run arbitrary code</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To leverage machine-speed AI reconnaissance for scaling enterprise network exploitation</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Zscaler uncovers AI-driven zero-day exploitation across 50+ targets.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Highlights severe security risks of autonomous AI agent abuse in offensive operations.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Zscaler ThreatLabz, Microsoft, attackers utilizing the Cairn framework and DeepSeek/Claude models: An AI agent exploited a zero-day vulnerability to forge a payload and achieve remote code execution across 50+ targets; Microsoft has not confirmed a fix</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Attackers paired administrative credentials with autonomous AI offensive frameworks for automated vulnerability discovery</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Core incident: Zscaler revealed an AI-driven zero-day exploit targeting 50+ organizations via Power BI Report Server.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Timeline &amp; response: Microsoft has yet to confirm the vulnerability or release a definitive security patch.</li>
           </ul>
         </section>
         
@@ -341,7 +341,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This incident marks the dangerous transition of AI-driven offensive security from proof-of-concept to industrial-scale weaponization. Leveraging standard LLM APIs to orchestrate zero-day exploits exposes critical governance gaps in dual-use AI frameworks, demanding immediate architectural shifts toward agentic behavioral threat detection.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Offensive AI agents are transitioning from proof-of-concept exercises to industrialized, weaponized execution. The fusion of automated exploitation frameworks with frontier models compresses the zero-day weaponization cycle into machine speed, posing catastrophic risks to enterprise on-premises attack surfaces.</p>
         </div>
         
 
@@ -387,6 +387,22 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
+            <a href="/news/893b9ee0289d58ec" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://imgproxy.divecdn.com/ynriFiROj5vKOCRf2SqdEQHLO1tQZzbBZgTJig67vUA/g:nowe:0:0/c:3200:1807/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI2NzA5NzMwXzBvTmUyQjYuanBn.webp" alt="Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government&#x27;s approach to incident response (Eric Geller/Cybersecurity Dive)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Cybersecurity Dive</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government&#x27;s approach to incident response (Eric Geller/Cybersecurity Dive)</h4>
+            </a>
+            
+            <a href="/news/bdd5b62937cbeffb" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/wsj_5bd83113c43a8c1d.jpg" alt="OpenAI Financials Show Just How Much It Has Riding on New Model Launches" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI Financials Show Just How Much It Has Riding on New Model Launches</h4>
+            </a>
+            
             <a href="/news/c08b040ab0914e98" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://fedscoop.com/wp-content/uploads/sites/5/2026/12/GettyImages-1246019280.jpg" alt="DHS inspector general finds CISA didn&#x27;t do required testing on tools that it made available to 96 federal agencies, potentially leaving systems vulnerable (Lindsey Wilkinson/FedScoop)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -401,22 +417,6 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge AI</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Google’s SynthID Detector is checking for C2PA metadata now</h4>
-            </a>
-            
-            <a href="/news/7dfd9fb9cfa58148" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Source: the White House is reviewing a plan for tech companies to fund an independent institute that would set AI safety standards and assess company practices (John Hewitt Jones/Politico)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Politico</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Source: the White House is reviewing a plan for tech companies to fund an independent institute that would set AI safety standards and assess company practices (John Hewitt Jones/Politico)</h4>
-            </a>
-            
-            <a href="/news/95813b9f77a08078" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/nyt_253fd0e9e49e5b8e.jpg" alt="Maryland Declares Emergency Amid Cyberattack on Unemployment Systems" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">New York Times</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Maryland Declares Emergency Amid Cyberattack on Unemployment Systems</h4>
             </a>
             
               </div>
@@ -439,7 +439,7 @@
       id: "5de98977fa5ba9d2",
       type: "news",
       title: "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-      snippet: "Zscaler ThreatLabz reported that attackers utilized an AI agent powered by Claude Code and the DeepSeek API within the Cairn framework to exploit an u",
+      snippet: "Zscaler ThreatLabz reported that an attacker targeted over 50 organizations using an AI agent built on the Cairn framework, Claude Code, and DeepSeek-",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
