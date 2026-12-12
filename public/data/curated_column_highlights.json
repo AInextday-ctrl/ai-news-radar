@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 12:50:59 UTC",
+  "generated_at": "2026-12-12 13:06:41 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 12:50:59 UTC",
+      "updated_at": "2026-12-12 13:06:42 UTC",
       "headline_item": {
-        "id": "b00dc79ce01e7e52",
+        "id": "731a75a9befed9f0",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "艾伦人工智能研究所发布开源模型Molmo 3",
-        "title_en": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
-        "source": "THE DECODER",
-        "author": "Jonathan Kemper",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
-        "published_at": "2026-12-12T12:41:15+00:00",
-        "url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
-        "event_summary_zh": "艾伦人工智能研究所推出开源视觉模型Molmo 3，具备卓越的3D空间理解与测距能力，并开源全套权重与训练数据",
-        "event_summary_en": "The Allen Institute for AI (Ai2) has released Molmo 3, an open-source vision model available in 4B and 8B parameter sizes, along with its full weights, code, and training data. The model addresses spatial understanding shortcomings in traditional vision models by supporting precise distance estimation, surface orientation recognition, and multi-view point alignment without requiring separate segmentation tools.",
+        "title_zh": "Anthropic重点转向生物医学研究",
+        "title_en": "Q&A with Anthropic Chief Scientist Jared Kaplan on the company's focus on biomedical research, choosing which scientific problems to work on, and more (Nature)",
+        "source": "Nature",
+        "author": "Nature",
+        "cover_image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04061-4/d41586-026-04061-4_54083244.jpg",
+        "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04061-4/d41586-026-04061-4_54083244.jpg",
+        "published_at": "2026-12-12T12:50:01+00:00",
+        "url": "https://www.nature.com/articles/d41586-026-04061-4",
+        "event_summary_zh": "Anthropic首席科学家贾里德·卡普兰确认，公司正将资源重心向生物医学研究倾斜，旨在通过Claude模型提升科学研究效率与人类福利",
+        "event_summary_en": "Jared Kaplan, Chief Scientist at Anthropic, has prioritized biomedical research as the firm's core objective. The company currently provides Claude model access to over 400,000 scientists via a subsidized program and is leveraging its own laboratory to enhance the model's capabilities in hypothesis generation and scientific interpretability.",
         "core_facts_zh": [
-          "【核心事件】艾伦人工智能研究所（Allen Institute for AI, Ai2）在全球开源AI技术社区：发布具备3D空间理解能力的开源视觉模型Molmo 3，提供4B与8B版本并开源全套训练数据",
-          "【起因与机理】突破当前视觉模型在处理绝对距离、表面方向和多视角几何匹配等3D空间任务时的技术瓶颈",
-          "【关键数据与实测】艾伦人工智能研究所（Ai2）正式发布全新开源视觉模型Molmo 3，提供40亿与80亿参数版本，并罕见地同时开源了模型权重、代码及训练数据。",
-          "【各方立场与态度】在多项3D空间任务基准中超越部分商业API模型，为具身智能与机器人交互提供更具性价比的开源技术路径。"
+          "【核心事件】贾里德·卡普兰（Anthropic联合创始人兼首席科学家）：战略重心转向生物科学，强化模型在科研解释性与假设生成的能力",
+          "【起因与机理】寻求将AI技术转化为能够直接提升人类社会福利的实用科学成果",
+          "【核心事实细节】将生物医学研究列为公司核心优先级。",
+          "【各方立场与态度】致力于增强模型在科学逻辑解释性与 hypothesis 生成的能力。"
         ],
         "core_facts_en": [
-          "[Core Event] Allen Institute for AI (Ai2) (Global open-source AI community): Released Molmo 3, an open vision model with 3D spatial understanding in 4B/8B variants, accompanied by full training data",
-          "[Root Cause & Mechanism] To overcome the limitations of traditional vision models in handling 3D spatial tasks such as absolute distance and multi-view geometry",
-          "[Key Metrics] Ai2 launched Molmo 3 in 4B and 8B variants with complete open training data.",
-          "[Key Position & Outlook] Outperforms selected commercial APIs on 3D spatial tasks, offering a cost-effective open path for embodied AI."
+          "[Core Event] Jared Kaplan (Co-founder and Chief Scientist at Anthropic) (Biomedical R&D and AI application): Strategic pivot to bioscience, emphasizing interpretability and hypothesis generation",
+          "[Root Cause & Mechanism] Converting AI capability into measurable human welfare improvements",
+          "[Key Fact Detail] Prioritization of biomedical research as a core goal.",
+          "[Key Position & Outlook] Focus on improving scientific interpretability and hypothesis generation."
         ],
-        "industry_impact_zh": "Molmo 3通过端到端原生3D空间推理显著降低了轻量化端侧视觉多模态的应用门槛，其开源全套训练数据的策略更对闭源商业API构成了实质性的生态蚕食。这种不依赖独立分割模型而直接实现3D边界框与多视角对齐的技术路线，正在重新定义开源多模态模型在机器人操控与具身智能领域的实用基准。",
-        "industry_impact_en": "Molmo 3 lowers the adoption barrier for lightweight edge multimodal applications through native end-to-end 3D spatial reasoning, while its full-data open-source strategy aggressively challenges closed-source commercial APIs. This design—achieving 3D bounding and multi-view alignment without auxiliary segmentation tools—redefines the practical baseline for open multimodal models in robotics and embodied AI."
+        "industry_impact_zh": "Anthropic的战略重心转移显示了头部AI模型公司正集体逃离纯语言模型竞赛，转而追求具有高经济护城河与科学验证门槛的垂类领域。解决科学问题的能力将成为评估模型“真实智力”的最终基准，这也标志着AI商业模式正从简单的B2C订阅转向深度的垂直行业重构。",
+        "industry_impact_en": "Anthropic's strategic pivot highlights a broader industry trend of moving away from commodity LLM competition toward domains with high economic moats and stringent scientific verification requirements. The ability to solve scientific problems is becoming the ultimate benchmark for 'true intelligence,' signaling a shift in AI business models from B2C subscriptions to deep vertical industry restructuring."
       },
       "headlines": [
+        {
+          "id": "731a75a9befed9f0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic重点转向生物医学研究",
+          "title_en": "Q&A with Anthropic Chief Scientist Jared Kaplan on the company's focus on biomedical research, choosing which scientific problems to work on, and more (Nature)",
+          "source": "Nature",
+          "author": "Nature",
+          "cover_image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04061-4/d41586-026-04061-4_54083244.jpg",
+          "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04061-4/d41586-026-04061-4_54083244.jpg",
+          "published_at": "2026-12-12T12:50:01+00:00",
+          "url": "https://www.nature.com/articles/d41586-026-04061-4",
+          "event_summary_zh": "Anthropic首席科学家贾里德·卡普兰确认，公司正将资源重心向生物医学研究倾斜，旨在通过Claude模型提升科学研究效率与人类福利",
+          "event_summary_en": "Jared Kaplan, Chief Scientist at Anthropic, has prioritized biomedical research as the firm's core objective. The company currently provides Claude model access to over 400,000 scientists via a subsidized program and is leveraging its own laboratory to enhance the model's capabilities in hypothesis generation and scientific interpretability.",
+          "core_facts_zh": [
+            "【核心事件】贾里德·卡普兰（Anthropic联合创始人兼首席科学家）：战略重心转向生物科学，强化模型在科研解释性与假设生成的能力",
+            "【起因与机理】寻求将AI技术转化为能够直接提升人类社会福利的实用科学成果",
+            "【核心事实细节】将生物医学研究列为公司核心优先级。",
+            "【各方立场与态度】致力于增强模型在科学逻辑解释性与 hypothesis 生成的能力。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Jared Kaplan (Co-founder and Chief Scientist at Anthropic) (Biomedical R&D and AI application): Strategic pivot to bioscience, emphasizing interpretability and hypothesis generation",
+            "[Root Cause & Mechanism] Converting AI capability into measurable human welfare improvements",
+            "[Key Fact Detail] Prioritization of biomedical research as a core goal.",
+            "[Key Position & Outlook] Focus on improving scientific interpretability and hypothesis generation."
+          ],
+          "industry_impact_zh": "Anthropic的战略重心转移显示了头部AI模型公司正集体逃离纯语言模型竞赛，转而追求具有高经济护城河与科学验证门槛的垂类领域。解决科学问题的能力将成为评估模型“真实智力”的最终基准，这也标志着AI商业模式正从简单的B2C订阅转向深度的垂直行业重构。",
+          "industry_impact_en": "Anthropic's strategic pivot highlights a broader industry trend of moving away from commodity LLM competition toward domains with high economic moats and stringent scientific verification requirements. The ability to solve scientific problems is becoming the ultimate benchmark for 'true intelligence,' signaling a shift in AI business models from B2C subscriptions to deep vertical industry restructuring."
+        },
         {
           "id": "b00dc79ce01e7e52",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "Molmo 3 lowers the adoption barrier for lightweight edge multimodal applications through native end-to-end 3D spatial reasoning, while its full-data open-source strategy aggressively challenges closed-source commercial APIs. This design—achieving 3D bounding and multi-view alignment without auxiliary segmentation tools—redefines the practical baseline for open multimodal models in robotics and embodied AI."
         },
         {
-          "id": "62d13ad347d97a94",
+          "id": "9cf32c0277fa86a7",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "人工智能粉丝电影没有其低成本前辈的人类魅力",
-          "title_en": "AI fan films have none of their low-budget predecessors’ human charm",
-          "source": "The Verge AI",
-          "author": "Charles Pulliam-Moore",
-          "cover_image": "https://ainewsradar.xyz/images/verge_4630dcd461cea7b4.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_4630dcd461cea7b4.jpg",
-          "published_at": "2026-12-12T12:00:00+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
-          "event_summary_zh": "Anthropic与OpenAI两大竞争对手罕见发表联合声明，称在未发布模型测试中发现保护互联网的基础加密技术存在底层数学漏洞，并承诺加速向后量子密码学过渡",
-          "event_summary_en": "In a rare joint statement, Anthropic and OpenAI announced that independent testing of unreleased models revealed pre-existing mathematical weaknesses in foundational internet cryptographic protocols. Both firms emphasized no immediate public threat exists and NIST post-quantum standards are unaffected, but as a precaution, they are accelerating their critical system migration timelines to the first half of 2027.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic与OpenAI研发安全团队及美国政府监管部门：联合公告在未发布模型测试中发现基础加密技术的数学漏洞，并宣布将后量子密码迁移计划提前至2027年上半年",
-            "【起因与机理】AI模型能力的提升使其能够暴露出传统互联网底层密码学中长期存在的数学薄弱环节",
-            "【核心事实细节】两大竞争对手Anthropic与OpenAI罕见跨界发表联合安全声明。",
-            "【各方立场与态度】将关键系统迁移至后量子密码学的最后期限大幅提前至2027年上半年。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic and OpenAI R&D security teams with U.S. government agencies: Issued joint statement on discovering mathematical cryptographic vulnerabilities through model testing, accelerating post-quantum migration to H1 2027",
-            "[Root Cause & Mechanism] Advanced AI model capabilities successfully exposed pre-existing mathematical weaknesses in legacy internet cryptography",
-            "[Regulatory & Investigation Focus] Competitors Anthropic and OpenAI issue a rare joint security statement.",
-            "[Industry Impact & Outlook] Critical system migration timelines to post-quantum cryptography accelerated to H1 2027."
-          ],
-          "industry_impact_zh": "两大竞争对手的破冰联手证明，前沿AI已具备系统性洞察并逆向解构人类数字基础设施底层安全假设的超强能力。这一事件实质上充当了全球互联网向后量子密码学（PQC）强制迁移的强力催化剂，将大幅重塑全球数字安全与密码合规产业的资本开支周期。",
-          "industry_impact_en": "The rare alliance between competitors proves that frontier AI possesses the capability to systematically audit and deconstruct foundational security assumptions of human digital infrastructure. This event acts as a powerful catalyst accelerating the global internet's forced migration to Post-Quantum Cryptography (PQC)."
-        },
-        {
-          "id": "d4fb8fd9352c668e",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "现实世界的商业测试表明领先的人工智能代理仍然无法盈利",
-          "title_en": "Real-world business test shows leading AI agents still cannot turn a profit",
+          "title_zh": "研究发现顶尖AI企业严重依赖相同的核心数据供应商",
+          "title_en": "OpenAI, Google, and Anthropic rely on the same small group of data suppliers, study finds",
           "source": "THE DECODER",
-          "author": "Tomislav Bezmalinović",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_b85a0661e2059403.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_b85a0661e2059403.jpg",
-          "published_at": "2026-12-12T11:58:53+00:00",
-          "url": "https://the-decoder.com/three-leading-ai-models-each-got-1000-to-start-a-business-and-all-15-companies-lost-money/",
-          "event_summary_zh": "AI安全研究机构Andon Labs通过全新基准测试评估主流AI模型的创业技能，结果显示其在现实商业决策中仍难以实现独立盈利",
-          "event_summary_en": "AI safety research firm Andon Labs evaluated leading AI models using its new benchmark 'Make Me a Million-Bench' to test their entrepreneurial skills in the real world. The results show that despite different approaches to risk and decision-making, the tested models still struggle to achieve independent profitability.",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
+          "published_at": "2026-12-12T12:20:45+00:00",
+          "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/",
+          "event_summary_zh": "一项最新研究显示，OpenAI、谷歌与Anthropic等顶尖AI开发商严重依赖相同的小型数据供应商，存在严重的供应链单点故障风险",
+          "event_summary_en": "Researchers found that leading AI developers including OpenAI, Google, and Anthropic heavily rely on a small, overlapping group of data suppliers, posing single-point-of-failure risks. The study warns that data tampering or outages at shared suppliers could simultaneously impact multiple competitors and drive model homogenization. Furthermore, the supply network splits along national lines, with US firms favoring independent overseas vendors and Chinese firms relying more on domestic or in-house resources.",
           "core_facts_zh": [
-            "【核心事件】AI安全研究机构Andon Labs：通过Make Me a Million-Bench基准测试评估AI模型的创业与盈利能力",
-            "【起因与机理】探究当前前沿AI Agent在真实商业环境中自主生存与变现的实际效能",
-            "【商业与财务细节】Andon Labs推出Make Me a Million-Bench基准测试。",
-            "【各方立场与态度】揭示当前AI Agent在商业化长链条任务中的局限性。"
+            "【核心事件】OpenAI、Google、Anthropic等顶尖AI开发商与相关研究人员在arXiv学术预印本平台与全球AI训练数据市场：通过梳理1950个供应商关系发现主流AI厂商高度共享相同的数据供应源，且全球数据供应链呈现中美阵营分化",
+            "【起因与机理】优质合规训练数据资源高度集中于少数专业服务商，且行业对多模态海量标注数据的刚性需求驱动了供应商重叠",
+            "【核心事实细节】顶尖AI厂商高度依赖相同的小型数据供应商网络。",
+            "【行业影响与走向】全球AI数据供应链呈现明显的中美双向分化格局。"
           ],
           "core_facts_en": [
-            "[Core Event] AI safety research firm Andon Labs: Evaluated entrepreneurial and profit-making capabilities of AI models via Make Me a Million-Bench",
-            "[Root Cause & Mechanism] To examine the actual commercial viability and autonomous monetization of current frontier AI agents",
-            "[Market & Financial Detail] Andon Labs launched Make Me a Million-Bench benchmark.",
-            "[Key Position & Outlook] Highlights limitations of AI agents in long-chain commercial tasks."
+            "[Core Event] OpenAI, Google, Anthropic, and independent researchers: Documented 1,950 supplier relationships revealing heavy reliance on shared data vendors and a national-line split between US and Chinese markets",
+            "[Root Cause & Mechanism] High concentration of specialized data curation expertise and intense demand for massive, high-quality training corpora",
+            "[Key Fact Detail] Top AI developers heavily rely on shared small-group data suppliers.",
+            "[Industry Impact & Outlook] Global AI data supply chains show clear national-line bifurcation between the US and China."
           ],
-          "industry_impact_zh": "当前AI Agent的商业闭环严重受制于长链条任务中的动态成本控制与容错率，其实际投产比距离完全自主商业化仍有显著差距。这也意味着早期SaaS替代逻辑正在向更复杂的算力成本重构阶段过渡。",
-          "industry_impact_en": "The commercial closure of current AI agents remains constrained by dynamic cost control and error tolerances in long-chain tasks, showing a clear gap from full autonomous commercialization. This indicates that early SaaS-replacement models are transitioning toward complex compute cost restructuring."
+          "industry_impact_zh": "AI大模型行业的底层供应链脆弱性正从算力硬件向数据服务加速蔓延。数据供应商的集中化不仅放大了单点故障与投毒攻击的系统性风险，也是导致各大商业模型在多维评测中表现趋同的隐性根源。",
+          "industry_impact_en": "Underlying supply chain vulnerabilities in the foundational AI industry are expanding from hardware compute to data curation services. This vendor concentration not only amplifies systemic risks of single points of failure and data poisoning, but also implicitly drives the behavioral convergence observed across commercial large language models."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 12:50:59 UTC",
+      "updated_at": "2026-12-12 13:06:42 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 12:50:59 UTC",
+      "updated_at": "2026-12-12 13:06:42 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,497 Stars (总星标 18,850)",
+            "📈 社区热度指数级飙升：本周新增 +13,487 Stars (总星标 18,857)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,497 stars this week (18,850 total)",
+            "📈 Exponential community momentum: +13,487 stars this week (18,857 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
