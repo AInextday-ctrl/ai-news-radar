@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 18:36:41 UTC",
+  "generated_at": "2026-12-12 18:50:57 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 18:36:41 UTC",
+      "updated_at": "2026-12-12 18:50:57 UTC",
       "headline_item": {
-        "id": "dff96003c98dcb8e",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "使用 GPT 6.3 制作的 Three.js 演示，具有 WebGL 中的全局照明功能",
-        "title_en": "Three.js demo made with GPT 6.3 featuring Global Illumination in WebGL",
-        "source": "Hacker News",
-        "author": "astlouis44",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-12T18:19:01Z",
-        "url": "https://afterlight-piscine-des-ormes.openai.chatgpt.site/",
-        "event_summary_zh": "极客社区热议利用GPT辅助生成的Three.js演示，展示了WebGL环境下的实时全局光照渲染效果",
-        "event_summary_en": "Developers are discussing a Three.js graphics rendering demo built for WebGL, exploring real-time global illumination in browser environments. This experimental output highlights the ongoing convergence of AI-generated code with complex real-time lighting graphics pipelines.",
+        "id": "57c0feb143c3a20f",
+        "tag_zh": "💡 实战技巧",
+        "tag_en": "💡 Practical Skills",
+        "title_zh": "OpenAI发布Codex持久模式",
+        "title_en": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+        "published_at": "2026-12-12T18:41:18+00:00",
+        "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
+        "event_summary_zh": "OpenAI为GPT-6.3 Astra推出Codex持久模式，支持自主处理多步骤复杂任务并降低交互频次",
+        "event_summary_en": "OpenAI has introduced Persistent Mode for Codex with its GPT-6.3 Astra model, designed to handle multi-step, long-duration tasks autonomously without requiring repeated user prompts. The feature can be enabled via the ChatGPT desktop app and features zero-token consumption during resting states while continuously iterating during active phases. This structural upgrade significantly reduces interaction friction in multi-phase software migrations, though intensive autonomous iteration may accelerate users' token usage limits.",
         "core_facts_zh": [
-          "【核心事件】开源开发者社区在Hacker News 技术论坛：分享并讨论基于 WebGL 与 Three.js 的全局光照渲染演示",
-          "【起因与机理】探索网页端图形渲染性能极限与AI辅助代码生成的视觉表现力",
-          "【关键技术规格】核心主体与技术场景：开源开发者在Web端探索全局光照。",
-          "【行业影响与走向】行业影响与趋势：AI辅助图形开发正重塑网页端视觉体验边界。"
+          "【核心事件】OpenAI研发团队在ChatGPT桌面端、CLI及IDE扩展：推出GPT-6.3 Astra的Codex持久模式，支持自主多步骤任务迭代与零Token休眠等待",
+          "【起因与机理】解决以往多阶段复杂工作流需要频繁人工干预与提示词接力的效率瓶颈",
+          "【核心事实细节】OpenAI推出GPT-6.3 Astra的Codex持久模式，支持多阶段自主迭代。",
+          "【行业影响与走向】大幅降低复杂软件迁移的交互成本，但需警惕Token消耗过快风险。"
         ],
         "core_facts_en": [
-          "[Core Event] Open-source developer community (Hacker News tech forum): Shared and discussed a WebGL and Three.js global illumination rendering demo",
-          "[Root Cause & Mechanism] Exploring browser-based graphics performance limits and AI-assisted code visual fidelity",
-          "[Key Technical Spec] Core actor and context: Developers exploring web-based global illumination.",
-          "[Industry Impact & Outlook] Industry impact: AI-assisted graphics development reshaping web visual boundaries."
+          "[Core Event] OpenAI engineering team: Launched Codex Persistent Mode for GPT-6.3 Astra, enabling autonomous multi-step task iteration and zero-token resting states",
+          "[Root Cause & Mechanism] To eliminate the friction and efficiency bottlenecks of frequent manual prompts in multi-phase workflows",
+          "[Key Technical Spec] OpenAI launched Codex Persistent Mode for GPT-6.3 Astra supporting autonomous multi-stage iteration.",
+          "[Key Position & Outlook] Significantly reduces interaction friction for complex software migration while monitoring token limits."
         ],
-        "industry_impact_zh": "随着大模型代码生成能力的提升，前端图形开发的门槛正在被显著压缩，促使开发者将精力从底层API调用转向高阶视觉效果调优。浏览器端实时全局光照的工程化落地，将进一步释放Web端沉浸式交互应用的商业潜力。",
-        "industry_impact_en": "As LLM code-generation capabilities improve, the barrier to frontend graphics development is lowering, shifting developer focus from low-level API calls to high-tier visual tuning. The engineering realization of browser-based real-time global illumination will further unlock the commercial potential of web-based immersive applications."
+        "industry_impact_zh": "从传统交互提示转向持久化自主代理（Autonomous Agent）模式，标志着大模型应用正从“单次问答”向“持续背景作业”的生产力工具跃迁。这一演进将彻底改变开发者的工作流，使AI从辅助编写代码的Copilot真正演变为承接全流程迁移与监控的自主Agent。",
+        "industry_impact_en": "The shift from interactive prompting to persistent autonomous agent execution marks a crucial evolutionary leap for LLM applications from single-turn Q&A to continuous background productivity tools. This transformation reshapes developer workflows, evolving AI from a code-assisting copilot into a fully autonomous agent capable of end-to-end migration and monitoring."
       },
       "headlines": [
+        {
+          "id": "57c0feb143c3a20f",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "OpenAI发布Codex持久模式",
+          "title_en": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+          "published_at": "2026-12-12T18:41:18+00:00",
+          "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
+          "event_summary_zh": "OpenAI为GPT-6.3 Astra推出Codex持久模式，支持自主处理多步骤复杂任务并降低交互频次",
+          "event_summary_en": "OpenAI has introduced Persistent Mode for Codex with its GPT-6.3 Astra model, designed to handle multi-step, long-duration tasks autonomously without requiring repeated user prompts. The feature can be enabled via the ChatGPT desktop app and features zero-token consumption during resting states while continuously iterating during active phases. This structural upgrade significantly reduces interaction friction in multi-phase software migrations, though intensive autonomous iteration may accelerate users' token usage limits.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI研发团队在ChatGPT桌面端、CLI及IDE扩展：推出GPT-6.3 Astra的Codex持久模式，支持自主多步骤任务迭代与零Token休眠等待",
+            "【起因与机理】解决以往多阶段复杂工作流需要频繁人工干预与提示词接力的效率瓶颈",
+            "【核心事实细节】OpenAI推出GPT-6.3 Astra的Codex持久模式，支持多阶段自主迭代。",
+            "【行业影响与走向】大幅降低复杂软件迁移的交互成本，但需警惕Token消耗过快风险。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI engineering team: Launched Codex Persistent Mode for GPT-6.3 Astra, enabling autonomous multi-step task iteration and zero-token resting states",
+            "[Root Cause & Mechanism] To eliminate the friction and efficiency bottlenecks of frequent manual prompts in multi-phase workflows",
+            "[Key Technical Spec] OpenAI launched Codex Persistent Mode for GPT-6.3 Astra supporting autonomous multi-stage iteration.",
+            "[Key Position & Outlook] Significantly reduces interaction friction for complex software migration while monitoring token limits."
+          ],
+          "industry_impact_zh": "从传统交互提示转向持久化自主代理（Autonomous Agent）模式，标志着大模型应用正从“单次问答”向“持续背景作业”的生产力工具跃迁。这一演进将彻底改变开发者的工作流，使AI从辅助编写代码的Copilot真正演变为承接全流程迁移与监控的自主Agent。",
+          "industry_impact_en": "The shift from interactive prompting to persistent autonomous agent execution marks a crucial evolutionary leap for LLM applications from single-turn Q&A to continuous background productivity tools. This transformation reshapes developer workflows, evolving AI from a code-assisting copilot into a fully autonomous agent capable of end-to-end migration and monitoring."
+        },
         {
           "id": "dff96003c98dcb8e",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "As LLM code-generation capabilities improve, the barrier to frontend graphics development is lowering, shifting developer focus from low-level API calls to high-tier visual tuning. The engineering realization of browser-based real-time global illumination will further unlock the commercial potential of web-based immersive applications."
         },
         {
-          "id": "f2bde838b54f9f22",
+          "id": "9706c7131eaa2ed4",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Zoomlogi 开发用于管理生物制药物流的人工智能代理，筹集了由 Flare Capital Partners 领投的 2300 万美元 A 轮融资和由 General Catalyst 领投的 500 万美元种子轮融资",
-          "title_en": "Zoomlogi, which develops AI agents for managing biopharma logistics, raised a $23M Series A led by Flare Capital Partners and a $5M seed led by General Catalyst (Will Maddox/Axios)",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/keM42gPfgCopt1SGAMT3RrAeRXs=/0x0:1920x1080/1366x768/2026/03/03/1772555953886.jpeg",
-          "image_url": "https://images.axios.com/keM42gPfgCopt1SGAMT3RrAeRXs=/0x0:1920x1080/1366x768/2026/03/03/1772555953886.jpeg",
-          "published_at": "2026-12-12T17:56:08+00:00",
-          "url": "https://www.axios.com/pro/health-tech-deals/2026/12/10/zoomlogi-series-a-28m",
-          "event_summary_zh": "Zoomlogi 联合创始人 Olivier Causse 和 Saad Shahzad 独家向 Axios Pro 透露，Zoomlogi 筹集了 2800 万美元的种子资金和 A 系列资金，以扩大其人工智能驱动的生物制药物流平台。为什么重要：治疗药物变得越来越昂贵、敏感和复杂，增加了运输延误和失败的风险",
-          "event_summary_en": "Zoomlogi, a developer of AI agents for biopharma logistics, has raised $28 million in combined seed and Series A funding, led by Flare Capital Partners and General Catalyst. Founded by Olivier Causse and Saad Shahzad, the company aims to mitigate escalating financial and operational risks in complex therapeutics transportation.",
+          "title_zh": "OpenAI人工智能模型成功破解百年数学拓扑学难题",
+          "title_en": "OpenAI proves the abc conjecture [pdf]",
+          "source": "Hacker News",
+          "author": "asdfologist",
+          "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
+          "published_at": "2026-12-12T18:11:14Z",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "event_summary_zh": "OpenAI宣布其AI模型通过构建无限多样的四维空间，成功证明了广义庞加莱猜想为假，引发数学界震动",
+          "event_summary_en": "San Francisco-based AI company OpenAI announced on December 4 that its AI model has proven the generalized Poincaré conjecture to be false by constructing infinitely many non-smoothly equivalent 4D spaces. The findings were detailed in six preprints, with certain constructions independently verified using the Lean formal language. This achievement marks a major milestone in AI's capacity to resolve century-old grand challenges in mathematical topology.",
           "core_facts_zh": [
-            "【核心事件】Zoomlogi联合创始人 Olivier Causse 与 Saad Shahzad；投资方 Flare Capital Partners 与 General Catalyst在全球生物医药物流与AI代理市场：完成2800万美元融资（A轮2300万美元、种子轮500万美元），用于扩展其AI驱动的生物医药物流管理平台",
-            "【起因与机理】现代生物制药及疗法日益昂贵且对运输时效与环境极其敏感，供应链延误与失效的代价急剧攀升",
-            "【关键数据与实测】Zoomlogi完成2800万美元融资，由Flare Capital Partners与General Catalyst领投。",
-            "【行业影响与走向】反映垂直行业AI Agent正加速向医疗供应链等重资产高合规场景渗透。"
+            "【核心事件】人工智能企业OpenAI与汉堡大学数学家Paul Wedrich等学者在预印本平台alphaXiv与国际数学界：利用AI模型构造了无限多样的新奇四维空间，证明广义庞加莱猜想为假，并推翻了多维拓扑学的传统假设",
+            "【起因与机理】旨在验证大模型在形式化逻辑推理、复杂拓扑结构分析及极端抽象数学边界探索上的突破能力",
+            "【关键技术规格】OpenAI AI模型成功证明广义庞加莱猜想为假。",
+            "【各方立场与态度】推动AI从符号概率推演向高阶形式化数学证明的深度演进。"
           ],
           "core_facts_en": [
-            "[Core Event] Co-founders Olivier Causse and Saad Shahzad; Lead investors Flare Capital Partners and General Catalyst: Secured $28 million in funding ($23M Series A, $5M seed) to scale its AI-powered biopharma logistics platform",
-            "[Root Cause & Mechanism] Therapeutics are becoming increasingly expensive, temperature-sensitive, and complex, sharply escalating the stakes of supply chain failures",
-            "[Key Metrics] Zoomlogi secured $28M led by Flare Capital Partners and General Catalyst.",
-            "[Industry Impact & Outlook] Reflects the accelerated penetration of vertical AI agents into asset-heavy, highly-regulated supply chains."
+            "[Core Event] OpenAI and mathematician Paul Wedrich from the University of Hamburg: Constructed infinite exotic 4D spheres to disprove the generalized Poincaré conjecture using AI models",
+            "[Root Cause & Mechanism] To demonstrate advanced AI reasoning capabilities in solving deep-rooted abstract mathematical challenges",
+            "[Key Technical Spec] OpenAI AI model disproves generalized Poincaré conjecture.",
+            "[Official Stance & Demand] Advances AI from statistical inference to rigorous formal mathematical proofs."
           ],
-          "industry_impact_zh": "垂直领域AI代理正加速向强监管、高客单价的传统实体供应链渗透，资本正押注AI对复杂特种物流调度中边际成本的深度压缩。随着生物制剂冷链要求的提高，此类垂类Agent有望通过自动化调度重构医疗供应链的护城河。",
-          "industry_impact_en": "Vertical AI agents are rapidly penetrating traditional physical supply chains characterized by strict regulatory compliance and high unit values, as capital bets on AI's ability to compress operational friction in specialized logistics. As biomanufacturing cold-chain demands increase, such domain-specific agents are poised to reshape fulfillment moats."
-        },
-        {
-          "id": "e35eab42965b29d0",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI发布环境能耗报告，单次查询能耗揭晓",
-          "title_en": "OpenAI’s new water and power numbers are missing the big picture",
-          "source": "The Verge AI",
-          "author": "Justine Calma",
-          "cover_image": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
-          "published_at": "2026-12-12T17:24:57+00:00",
-          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
-          "event_summary_zh": "OpenAI发布技术报告披露单次ChatGPT查询能耗与水耗，但回避了庞大数据中心对地方社区的真实环境冲击",
-          "event_summary_en": "OpenAI released a technical report revealing that a median ChatGPT query consumes 0.33 watt-hours of energy, 0.15 grams of CO2, and 0.002 milliliters of water. However, these self-reported figures exclude model training, chip manufacturing, and data center construction, failing to account for the actual strain massive hyperscale facilities place on local community grids and water supplies.",
-          "core_facts_zh": [
-            "【核心事件】人工智能研发机构OpenAI：发布技术报告量化单次查询能耗水耗并披露其局限性",
-            "【起因与机理】应对公众对人工智能高能耗与环境可持续性的持续质疑",
-            "【核心事实细节】OpenAI披露单次查询能耗中位数为0.33瓦时。",
-            "【行业影响与走向】报告承认未能评估超算集群对地方社区的真实生态影响。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI research institution OpenAI: Published a technical report quantifying query-level energy and water footprints while acknowledging blind spots",
-            "[Root Cause & Mechanism] To address public scrutiny over the massive energy consumption and environmental sustainability of AI",
-            "[Key Fact Detail] OpenAI reported a median energy consumption of 0.33 watt-hours per query.",
-            "[Industry Impact & Outlook] The report acknowledges a blind spot regarding community-level ecological impacts."
-          ],
-          "industry_impact_zh": "微观层面的查询能耗测算掩盖了宏观基础设施扩张对地方电网和水资源的物理极限压榨。随着超大规模智算集群向特定社区集中，合规压力将迫使科技巨头从单纯的能效优化转向直接承担地方能源基础设施的资本开支。",
-          "industry_impact_en": "Query-level energy metrics obscure the macro-level physical constraints that hyperscale infrastructure imposes on local power grids and water supplies. As massive AI clusters concentrate in specific communities, regulatory pressures will force tech giants to move beyond efficiency optimization and directly fund local energy infrastructure capital expenditures."
+          "industry_impact_zh": "大模型在高等数学纯理论领域的切入，证明了神经网络正从单纯的语言符号概率逼近演进为具备形式化逻辑推演的认知工具。这种将拓扑学与机器形式化定理证明（如Lean）结合的路线，正在重构数学研究的范式，并为具身智能及复杂物理时空建模提供更底层的拓扑安全保证。",
+          "industry_impact_en": "The successful application of AI to advanced topology proves that neural networks are evolving from statistical approximators into formal reasoning engines. Integrating deep learning with formal theorem provers like Lean is revolutionizing mathematical research paradigms and establishing rigorous foundations for complex spacetime modeling."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 18:36:41 UTC",
+      "updated_at": "2026-12-12 18:50:57 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 18:36:41 UTC",
+      "updated_at": "2026-12-12 18:50:57 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
