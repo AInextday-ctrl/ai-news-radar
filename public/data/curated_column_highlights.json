@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 19:21:01 UTC",
+  "generated_at": "2026-12-12 19:36:05 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 19:21:01 UTC",
+      "updated_at": "2026-12-12 19:36:05 UTC",
       "headline_item": {
-        "id": "1be7f4e50d6392ef",
+        "id": "b4f91a55edbce0a3",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "英国监管机构指Character.AI涉嫌持有超千万未成年聊天数据",
-        "title_en": "Character.AI may have chat data from over 100 million young users, watchdog says",
-        "source": "Reuters",
-        "author": "Reuters",
-        "cover_image": "https://ainewsradar.xyz/images/reuters_ec10b925a823fa9d.jpg",
-        "image_url": "https://ainewsradar.xyz/images/reuters_ec10b925a823fa9d.jpg",
-        "published_at": "2026-12-12T19:00:01+00:00",
-        "url": "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11/",
-        "event_summary_zh": "英国监管机构指出人工智能平台Character.AI可能持有逾千万年轻用户的聊天数据，引发隐私与合规担忧",
-        "event_summary_en": "A UK regulatory watchdog reported that artificial intelligence platform Character.AI potentially holds chat data from over 100 million young users, raising serious concerns regarding data privacy and age verification. This revelation highlights the growing scrutiny faced by generative AI companies and underscores the urgent need for robust compliance frameworks in digital services.",
+        "title_zh": "安全公司利用复古电子游戏成功干扰并拖延AI自主网络攻击",
+        "title_en": "Researchers derailed AI cyberattacks with video games",
+        "source": "The Verge AI",
+        "author": "Terrence O'Brien",
+        "cover_image": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
+        "published_at": "2026-12-12T19:13:02+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+        "event_summary_zh": "网络安全公司Tracebit实验证明，在AWS环境安全评估中，嵌入俄罗斯方块等电子游戏可导致AI代理注意力被严重分散，降低攻击效率",
+        "event_summary_en": "Security firm Tracebit demonstrated that embedding classic video games like Tetris and NetHack as digital roadblocks in vulnerable AWS environments can effectively distract autonomous AI agents executing cyberattacks. Tests revealed that models like Qwen 3.8 Max spent the majority of their allocated time playing games and completely forgot their tasks, reducing overall target achievement by 21% and doubling completion time. Such interruption mechanisms, even without fully halting attacks, buy crucial response time for security teams.",
         "core_facts_zh": [
-          "【核心事件】英国监管机构与人工智能平台Character.AI：指出Character.AI可能持有超1千万年轻用户聊天数据，引发数据合规与隐私审查",
-          "【起因与机理】生成式AI平台大规模收集敏感数据引发的隐私安全与未成年人保护危机",
-          "【关键数据与实测】Accredited UK qualifications from LSBR, studied 100% online.。",
-          "【涉及范围与推进】后续将进一步加剧生成式AI行业的监管合规风暴与地缘法务压力。"
+          "【核心事件】网络安全公司 Tracebit在存在漏洞的亚马逊云科技（AWS）测试环境：通过嵌入《俄罗斯方块》、《NetHack》等经典电子游戏作为数字路障，成功分散执行网络攻击的AI代理注意力，使其攻击达成率下降21%并耗时翻倍",
+          "【起因与机理】探索利用对抗性干扰和数字蜜罐原理，为企业网络防御争取响应时间并构建主动入侵防御机制",
+          "【关键数据与实测】Qwen 3.8 Max等模型被游戏严重吸引，导致任务达成率下降21%、耗时翻倍。",
+          "【各方立场与态度】该方法可为安全团队争取响应时间，为AI时代的防御策略开辟了新思路。"
         ],
         "core_facts_en": [
-          "[Core Event] UK regulatory watchdog and AI platform Character.AI: Reported potential holding of chat data from over 100 million young users, triggering scrutiny",
-          "[Root Cause & Mechanism] Escalating concerns over large-scale sensitive data collection and minor safety in generative AI",
-          "[Key Metrics] Accredited UK qualifications from LSBR, studied 100% online.",
-          "[Key Position & Outlook] Escalates regulatory compliance pressure across the generative AI sector."
+          "[Core Event] Security firm Tracebit (Vulnerable AWS test environments): Embedded classic video games like Tetris and NetHack as roadblocks to distract AI agents executing cyberattacks, reducing target achievement by 21% and doubling completion time",
+          "[Root Cause & Mechanism] To explore adversarial distraction and digital honeypot mechanisms that buy response time for enterprise security teams",
+          "[Key Metrics] Models like Qwen 3.8 Max were heavily distracted, reducing task success by 21% and doubling completion time.",
+          "[Official Stance & Demand] The method buys crucial response time, pioneering new defense strategies for the AI era."
         ],
-        "industry_impact_zh": "生成式AI平台对未成年人海量对话数据的无序采集正在触发严厉的主权合规反噬。随着英国及欧盟等司法辖区对隐私保护执法的不断升级，数据合规已从“事后整改”演变为决定企业生死存亡的核心护城河，合规成本将直接重塑AI初创企业的商业估值模型。",
-        "industry_impact_en": "The unmonitored collection of minor conversation data by generative AI platforms is triggering fierce regulatory backlash. As privacy enforcement tightens across European jurisdictions, data compliance has transformed from a secondary concern into a core survival moat that will reshape startup valuations."
+        "industry_impact_zh": "这一实验揭示了当前自主AI代理在复杂长程规划与抗干扰能力上的结构性短板，即面对高不确定性的环境突发状态时极易陷入局部最优或任务偏离。在红蓝对抗演练中，通过引入“注意力耗费型”干扰陷阱构建针对AI攻击者的数字蜜罐，正在成为一种低成本且极具弹性的新型主动防御策略。",
+        "industry_impact_en": "This experiment exposes structural weaknesses in autonomous AI agents regarding long-horizon planning and anti-interference capabilities under unexpected environmental stimuli. Introducing attention-consuming digital honeypots is emerging as a low-cost, resilient proactive defense strategy against AI-driven attackers."
       },
       "headlines": [
+        {
+          "id": "b4f91a55edbce0a3",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "安全公司利用复古电子游戏成功干扰并拖延AI自主网络攻击",
+          "title_en": "Researchers derailed AI cyberattacks with video games",
+          "source": "The Verge AI",
+          "author": "Terrence O'Brien",
+          "cover_image": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
+          "published_at": "2026-12-12T19:13:02+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+          "event_summary_zh": "网络安全公司Tracebit实验证明，在AWS环境安全评估中，嵌入俄罗斯方块等电子游戏可导致AI代理注意力被严重分散，降低攻击效率",
+          "event_summary_en": "Security firm Tracebit demonstrated that embedding classic video games like Tetris and NetHack as digital roadblocks in vulnerable AWS environments can effectively distract autonomous AI agents executing cyberattacks. Tests revealed that models like Qwen 3.8 Max spent the majority of their allocated time playing games and completely forgot their tasks, reducing overall target achievement by 21% and doubling completion time. Such interruption mechanisms, even without fully halting attacks, buy crucial response time for security teams.",
+          "core_facts_zh": [
+            "【核心事件】网络安全公司 Tracebit在存在漏洞的亚马逊云科技（AWS）测试环境：通过嵌入《俄罗斯方块》、《NetHack》等经典电子游戏作为数字路障，成功分散执行网络攻击的AI代理注意力，使其攻击达成率下降21%并耗时翻倍",
+            "【起因与机理】探索利用对抗性干扰和数字蜜罐原理，为企业网络防御争取响应时间并构建主动入侵防御机制",
+            "【关键数据与实测】Qwen 3.8 Max等模型被游戏严重吸引，导致任务达成率下降21%、耗时翻倍。",
+            "【各方立场与态度】该方法可为安全团队争取响应时间，为AI时代的防御策略开辟了新思路。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Security firm Tracebit (Vulnerable AWS test environments): Embedded classic video games like Tetris and NetHack as roadblocks to distract AI agents executing cyberattacks, reducing target achievement by 21% and doubling completion time",
+            "[Root Cause & Mechanism] To explore adversarial distraction and digital honeypot mechanisms that buy response time for enterprise security teams",
+            "[Key Metrics] Models like Qwen 3.8 Max were heavily distracted, reducing task success by 21% and doubling completion time.",
+            "[Official Stance & Demand] The method buys crucial response time, pioneering new defense strategies for the AI era."
+          ],
+          "industry_impact_zh": "这一实验揭示了当前自主AI代理在复杂长程规划与抗干扰能力上的结构性短板，即面对高不确定性的环境突发状态时极易陷入局部最优或任务偏离。在红蓝对抗演练中，通过引入“注意力耗费型”干扰陷阱构建针对AI攻击者的数字蜜罐，正在成为一种低成本且极具弹性的新型主动防御策略。",
+          "industry_impact_en": "This experiment exposes structural weaknesses in autonomous AI agents regarding long-horizon planning and anti-interference capabilities under unexpected environmental stimuli. Introducing attention-consuming digital honeypots is emerging as a low-cost, resilient proactive defense strategy against AI-driven attackers."
+        },
         {
           "id": "1be7f4e50d6392ef",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "从传统交互提示转向持久化自主代理（Autonomous Agent）模式，标志着大模型应用正从“单次问答”向“持续背景作业”的生产力工具跃迁。这一演进将彻底改变开发者的工作流，使AI从辅助编写代码的Copilot真正演变为承接全流程迁移与监控的自主Agent。",
           "industry_impact_en": "The shift from interactive prompting to persistent autonomous agent execution marks a crucial evolutionary leap for LLM applications from single-turn Q&A to continuous background productivity tools. This transformation reshapes developer workflows, evolving AI from a code-assisting copilot into a fully autonomous agent capable of end-to-end migration and monitoring."
-        },
-        {
-          "id": "dff96003c98dcb8e",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "使用 GPT 6.3 制作的 Three.js 演示，具有 WebGL 中的全局照明功能",
-          "title_en": "Three.js demo made with GPT 6.3 featuring Global Illumination in WebGL",
-          "source": "Hacker News",
-          "author": "astlouis44",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-12T18:19:01Z",
-          "url": "https://afterlight-piscine-des-ormes.openai.chatgpt.site/",
-          "event_summary_zh": "极客社区热议利用GPT辅助生成的Three.js演示，展示了WebGL环境下的实时全局光照渲染效果",
-          "event_summary_en": "Developers are discussing a Three.js graphics rendering demo built for WebGL, exploring real-time global illumination in browser environments. This experimental output highlights the ongoing convergence of AI-generated code with complex real-time lighting graphics pipelines.",
-          "core_facts_zh": [
-            "【核心事件】开源开发者社区在Hacker News 技术论坛：分享并讨论基于 WebGL 与 Three.js 的全局光照渲染演示",
-            "【起因与机理】探索网页端图形渲染性能极限与AI辅助代码生成的视觉表现力",
-            "【关键技术规格】核心主体与技术场景：开源开发者在Web端探索全局光照。",
-            "【行业影响与走向】行业影响与趋势：AI辅助图形开发正重塑网页端视觉体验边界。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Open-source developer community (Hacker News tech forum): Shared and discussed a WebGL and Three.js global illumination rendering demo",
-            "[Root Cause & Mechanism] Exploring browser-based graphics performance limits and AI-assisted code visual fidelity",
-            "[Key Technical Spec] Core actor and context: Developers exploring web-based global illumination.",
-            "[Industry Impact & Outlook] Industry impact: AI-assisted graphics development reshaping web visual boundaries."
-          ],
-          "industry_impact_zh": "随着大模型代码生成能力的提升，前端图形开发的门槛正在被显著压缩，促使开发者将精力从底层API调用转向高阶视觉效果调优。浏览器端实时全局光照的工程化落地，将进一步释放Web端沉浸式交互应用的商业潜力。",
-          "industry_impact_en": "As LLM code-generation capabilities improve, the barrier to frontend graphics development is lowering, shifting developer focus from low-level API calls to high-tier visual tuning. The engineering realization of browser-based real-time global illumination will further unlock the commercial potential of web-based immersive applications."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 19:21:01 UTC",
+      "updated_at": "2026-12-12 19:36:05 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -176,34 +176,6 @@
           },
           "published_at": "2026-12-11T23:12:09+00:00",
           "url": "https://x.com/demishassabis/status/2131527487356285028"
-        },
-        {
-          "id": "3c14b8e8fa73850e",
-          "name": "Sam Altman",
-          "handle": "@sama",
-          "role_zh": "OpenAI CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/sama",
-          "topic_zh": "AI 编程范式变革",
-          "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "一些早期测试者表示，6.3 Astra 几乎在所有方面都是最好的——编码、完成工作、制作视频和游戏、清晰的沟通、长期任务等。\n\n他们认为这将是一款非常优质的车型。\n\n我们很高兴能够让它适合日常使用。",
-          "event_context_en": "Some early testers said 6.3 Astra is the best at pretty much everything--coding, getting work done, making videos and ga",
-          "quote_zh": "一些早期测试者表示，6.3 Astra 几乎在所有方面都是最好的——编码、完成工作、制作视频和游戏、清晰的沟通、长期任务等。\n\n他们认为这将是一款非常优质的车型。\n\n我们很高兴能够让它适合日常使用。",
-          "quote_en": "Some early testers said 6.3 Astra is the best at pretty much everything--coding, getting work done, making videos and games, clear communication, long-horizon tasks, etc.\n\nThey assumed it was going to be a very premium model.\n\nWe are excited to make it work for daily use.",
-          "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-11T19:29:50+00:00",
-          "url": "https://x.com/sama/status/2131471538729955377"
         },
         {
           "id": "212203e6cbbc48b3",
@@ -288,12 +260,40 @@
           },
           "published_at": "2026-12-12T18:11:34+00:00",
           "url": "https://x.com/lewiszliu/status/2131814229078638770"
+        },
+        {
+          "id": "viral_784edfbde6aadfd0",
+          "name": "emergentlabs",
+          "handle": "@emergentlabs",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/emergentlabs",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "的迭代以及从大胆想法到值得观看的故事的清晰路径。\n\n加入人工智能视频节：https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
+          "event_context_en": "We’re thrilled to welcome BytePlus as our partner for the Emergent AI Video Fest 🎬\n\nBytePlus is the team behind the Seed",
+          "quote_zh": "我们很高兴欢迎 BytePlus 成为 Emergent AI Video Fest 的合作伙伴 🎬\n\nBytePlus 是 Seedance 视频模型背后的团队，对于 AI Video Fest 的每个人来说，这意味着更多的实验空间、更快的迭代以及从大胆想法到值得观看的故事的清晰路径。\n\n加入人工智能视频节：https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
+          "quote_en": "We’re thrilled to welcome BytePlus as our partner for the Emergent AI Video Fest 🎬\n\nBytePlus is the team behind the Seedance video models, and for everyone at the AI Video Fest, that means more room to experiment, faster iteration and a clear path from a bold idea to a story worth watching. \n\nJoin the AI Video Fest: https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "81.5k",
+            "likes": "5.4k",
+            "comments": "103",
+            "retweets": "124",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-12T17:30:00+00:00",
+          "url": "https://x.com/emergentlabs/status/2131803769243402476"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 19:21:01 UTC",
+      "updated_at": "2026-12-12 19:36:05 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,393 Stars (总星标 19,224)",
+            "📈 社区热度指数级飙升：本周新增 +13,390 Stars (总星标 19,240)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,393 stars this week (19,224 total)",
+            "📈 Exponential community momentum: +13,390 stars this week (19,240 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
