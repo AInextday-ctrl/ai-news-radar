@@ -1,68 +1,68 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 12:38:15 UTC",
+  "generated_at": "2026-12-12 12:50:59 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 12:38:15 UTC",
+      "updated_at": "2026-12-12 12:50:59 UTC",
       "headline_item": {
-        "id": "9cf32c0277fa86a7",
+        "id": "b00dc79ce01e7e52",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "研究发现顶尖AI企业严重依赖相同的核心数据供应商",
-        "title_en": "OpenAI, Google, and Anthropic rely on the same small group of data suppliers, study finds",
+        "title_zh": "艾伦人工智能研究所发布开源模型Molmo 3",
+        "title_en": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
         "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
-        "published_at": "2026-12-12T12:20:45+00:00",
-        "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/",
-        "event_summary_zh": "一项最新研究显示，OpenAI、谷歌与Anthropic等顶尖AI开发商严重依赖相同的小型数据供应商，存在严重的供应链单点故障风险",
-        "event_summary_en": "Researchers found that leading AI developers including OpenAI, Google, and Anthropic heavily rely on a small, overlapping group of data suppliers, posing single-point-of-failure risks. The study warns that data tampering or outages at shared suppliers could simultaneously impact multiple competitors and drive model homogenization. Furthermore, the supply network splits along national lines, with US firms favoring independent overseas vendors and Chinese firms relying more on domestic or in-house resources.",
+        "author": "Jonathan Kemper",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
+        "published_at": "2026-12-12T12:41:15+00:00",
+        "url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
+        "event_summary_zh": "艾伦人工智能研究所推出开源视觉模型Molmo 3，具备卓越的3D空间理解与测距能力，并开源全套权重与训练数据",
+        "event_summary_en": "The Allen Institute for AI (Ai2) has released Molmo 3, an open-source vision model available in 4B and 8B parameter sizes, along with its full weights, code, and training data. The model addresses spatial understanding shortcomings in traditional vision models by supporting precise distance estimation, surface orientation recognition, and multi-view point alignment without requiring separate segmentation tools.",
         "core_facts_zh": [
-          "【核心事件】OpenAI、Google、Anthropic等顶尖AI开发商与相关研究人员在arXiv学术预印本平台与全球AI训练数据市场：通过梳理1950个供应商关系发现主流AI厂商高度共享相同的数据供应源，且全球数据供应链呈现中美阵营分化",
-          "【起因与机理】优质合规训练数据资源高度集中于少数专业服务商，且行业对多模态海量标注数据的刚性需求驱动了供应商重叠",
-          "【核心事实细节】顶尖AI厂商高度依赖相同的小型数据供应商网络。",
-          "【行业影响与走向】全球AI数据供应链呈现明显的中美双向分化格局。"
+          "【核心事件】艾伦人工智能研究所（Allen Institute for AI, Ai2）在全球开源AI技术社区：发布具备3D空间理解能力的开源视觉模型Molmo 3，提供4B与8B版本并开源全套训练数据",
+          "【起因与机理】突破当前视觉模型在处理绝对距离、表面方向和多视角几何匹配等3D空间任务时的技术瓶颈",
+          "【关键数据与实测】艾伦人工智能研究所（Ai2）正式发布全新开源视觉模型Molmo 3，提供40亿与80亿参数版本，并罕见地同时开源了模型权重、代码及训练数据。",
+          "【各方立场与态度】在多项3D空间任务基准中超越部分商业API模型，为具身智能与机器人交互提供更具性价比的开源技术路径。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI, Google, Anthropic, and independent researchers: Documented 1,950 supplier relationships revealing heavy reliance on shared data vendors and a national-line split between US and Chinese markets",
-          "[Root Cause & Mechanism] High concentration of specialized data curation expertise and intense demand for massive, high-quality training corpora",
-          "[Key Fact Detail] Top AI developers heavily rely on shared small-group data suppliers.",
-          "[Industry Impact & Outlook] Global AI data supply chains show clear national-line bifurcation between the US and China."
+          "[Core Event] Allen Institute for AI (Ai2) (Global open-source AI community): Released Molmo 3, an open vision model with 3D spatial understanding in 4B/8B variants, accompanied by full training data",
+          "[Root Cause & Mechanism] To overcome the limitations of traditional vision models in handling 3D spatial tasks such as absolute distance and multi-view geometry",
+          "[Key Metrics] Ai2 launched Molmo 3 in 4B and 8B variants with complete open training data.",
+          "[Key Position & Outlook] Outperforms selected commercial APIs on 3D spatial tasks, offering a cost-effective open path for embodied AI."
         ],
-        "industry_impact_zh": "AI大模型行业的底层供应链脆弱性正从算力硬件向数据服务加速蔓延。数据供应商的集中化不仅放大了单点故障与投毒攻击的系统性风险，也是导致各大商业模型在多维评测中表现趋同的隐性根源。",
-        "industry_impact_en": "Underlying supply chain vulnerabilities in the foundational AI industry are expanding from hardware compute to data curation services. This vendor concentration not only amplifies systemic risks of single points of failure and data poisoning, but also implicitly drives the behavioral convergence observed across commercial large language models."
+        "industry_impact_zh": "Molmo 3通过端到端原生3D空间推理显著降低了轻量化端侧视觉多模态的应用门槛，其开源全套训练数据的策略更对闭源商业API构成了实质性的生态蚕食。这种不依赖独立分割模型而直接实现3D边界框与多视角对齐的技术路线，正在重新定义开源多模态模型在机器人操控与具身智能领域的实用基准。",
+        "industry_impact_en": "Molmo 3 lowers the adoption barrier for lightweight edge multimodal applications through native end-to-end 3D spatial reasoning, while its full-data open-source strategy aggressively challenges closed-source commercial APIs. This design—achieving 3D bounding and multi-view alignment without auxiliary segmentation tools—redefines the practical baseline for open multimodal models in robotics and embodied AI."
       },
       "headlines": [
         {
-          "id": "9cf32c0277fa86a7",
+          "id": "b00dc79ce01e7e52",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "研究发现顶尖AI企业严重依赖相同的核心数据供应商",
-          "title_en": "OpenAI, Google, and Anthropic rely on the same small group of data suppliers, study finds",
+          "title_zh": "艾伦人工智能研究所发布开源模型Molmo 3",
+          "title_en": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
           "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_c3c3e9ff0b0d70d9.jpg",
-          "published_at": "2026-12-12T12:20:45+00:00",
-          "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/",
-          "event_summary_zh": "一项最新研究显示，OpenAI、谷歌与Anthropic等顶尖AI开发商严重依赖相同的小型数据供应商，存在严重的供应链单点故障风险",
-          "event_summary_en": "Researchers found that leading AI developers including OpenAI, Google, and Anthropic heavily rely on a small, overlapping group of data suppliers, posing single-point-of-failure risks. The study warns that data tampering or outages at shared suppliers could simultaneously impact multiple competitors and drive model homogenization. Furthermore, the supply network splits along national lines, with US firms favoring independent overseas vendors and Chinese firms relying more on domestic or in-house resources.",
+          "author": "Jonathan Kemper",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_38603ca118d0ffe5.jpg",
+          "published_at": "2026-12-12T12:41:15+00:00",
+          "url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
+          "event_summary_zh": "艾伦人工智能研究所推出开源视觉模型Molmo 3，具备卓越的3D空间理解与测距能力，并开源全套权重与训练数据",
+          "event_summary_en": "The Allen Institute for AI (Ai2) has released Molmo 3, an open-source vision model available in 4B and 8B parameter sizes, along with its full weights, code, and training data. The model addresses spatial understanding shortcomings in traditional vision models by supporting precise distance estimation, surface orientation recognition, and multi-view point alignment without requiring separate segmentation tools.",
           "core_facts_zh": [
-            "【核心事件】OpenAI、Google、Anthropic等顶尖AI开发商与相关研究人员在arXiv学术预印本平台与全球AI训练数据市场：通过梳理1950个供应商关系发现主流AI厂商高度共享相同的数据供应源，且全球数据供应链呈现中美阵营分化",
-            "【起因与机理】优质合规训练数据资源高度集中于少数专业服务商，且行业对多模态海量标注数据的刚性需求驱动了供应商重叠",
-            "【核心事实细节】顶尖AI厂商高度依赖相同的小型数据供应商网络。",
-            "【行业影响与走向】全球AI数据供应链呈现明显的中美双向分化格局。"
+            "【核心事件】艾伦人工智能研究所（Allen Institute for AI, Ai2）在全球开源AI技术社区：发布具备3D空间理解能力的开源视觉模型Molmo 3，提供4B与8B版本并开源全套训练数据",
+            "【起因与机理】突破当前视觉模型在处理绝对距离、表面方向和多视角几何匹配等3D空间任务时的技术瓶颈",
+            "【关键数据与实测】艾伦人工智能研究所（Ai2）正式发布全新开源视觉模型Molmo 3，提供40亿与80亿参数版本，并罕见地同时开源了模型权重、代码及训练数据。",
+            "【各方立场与态度】在多项3D空间任务基准中超越部分商业API模型，为具身智能与机器人交互提供更具性价比的开源技术路径。"
           ],
           "core_facts_en": [
-            "[Core Event] OpenAI, Google, Anthropic, and independent researchers: Documented 1,950 supplier relationships revealing heavy reliance on shared data vendors and a national-line split between US and Chinese markets",
-            "[Root Cause & Mechanism] High concentration of specialized data curation expertise and intense demand for massive, high-quality training corpora",
-            "[Key Fact Detail] Top AI developers heavily rely on shared small-group data suppliers.",
-            "[Industry Impact & Outlook] Global AI data supply chains show clear national-line bifurcation between the US and China."
+            "[Core Event] Allen Institute for AI (Ai2) (Global open-source AI community): Released Molmo 3, an open vision model with 3D spatial understanding in 4B/8B variants, accompanied by full training data",
+            "[Root Cause & Mechanism] To overcome the limitations of traditional vision models in handling 3D spatial tasks such as absolute distance and multi-view geometry",
+            "[Key Metrics] Ai2 launched Molmo 3 in 4B and 8B variants with complete open training data.",
+            "[Key Position & Outlook] Outperforms selected commercial APIs on 3D spatial tasks, offering a cost-effective open path for embodied AI."
           ],
-          "industry_impact_zh": "AI大模型行业的底层供应链脆弱性正从算力硬件向数据服务加速蔓延。数据供应商的集中化不仅放大了单点故障与投毒攻击的系统性风险，也是导致各大商业模型在多维评测中表现趋同的隐性根源。",
-          "industry_impact_en": "Underlying supply chain vulnerabilities in the foundational AI industry are expanding from hardware compute to data curation services. This vendor concentration not only amplifies systemic risks of single points of failure and data poisoning, but also implicitly drives the behavioral convergence observed across commercial large language models."
+          "industry_impact_zh": "Molmo 3通过端到端原生3D空间推理显著降低了轻量化端侧视觉多模态的应用门槛，其开源全套训练数据的策略更对闭源商业API构成了实质性的生态蚕食。这种不依赖独立分割模型而直接实现3D边界框与多视角对齐的技术路线，正在重新定义开源多模态模型在机器人操控与具身智能领域的实用基准。",
+          "industry_impact_en": "Molmo 3 lowers the adoption barrier for lightweight edge multimodal applications through native end-to-end 3D spatial reasoning, while its full-data open-source strategy aggressively challenges closed-source commercial APIs. This design—achieving 3D bounding and multi-view alignment without auxiliary segmentation tools—redefines the practical baseline for open multimodal models in robotics and embodied AI."
         },
         {
           "id": "62d13ad347d97a94",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 12:38:15 UTC",
+      "updated_at": "2026-12-12 12:50:59 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 12:38:15 UTC",
+      "updated_at": "2026-12-12 12:50:59 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,7 +391,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "18.8k",
+          "stars": "18.9k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,505 Stars (总星标 18,842)",
+            "📈 社区热度指数级飙升：本周新增 +13,497 Stars (总星标 18,850)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,505 stars this week (18,842 total)",
+            "📈 Exponential community momentum: +13,497 stars this week (18,850 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
