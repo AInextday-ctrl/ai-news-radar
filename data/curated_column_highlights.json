@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 20:20:50 UTC",
+  "generated_at": "2026-12-12 20:36:01 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 20:20:50 UTC",
+      "updated_at": "2026-12-12 20:36:01 UTC",
       "headline_item": {
-        "id": "b4f91a55edbce0a3",
+        "id": "5e72ef39332ea614",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "安全公司利用复古电子游戏成功干扰并拖延AI自主网络攻击",
-        "title_en": "Researchers derailed AI cyberattacks with video games",
-        "source": "The Verge AI",
-        "author": "Terrence O'Brien",
-        "cover_image": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_0d5232781e70b182.jpg",
-        "published_at": "2026-12-12T19:13:02+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-        "event_summary_zh": "网络安全公司Tracebit实验证明，在AWS环境安全评估中，嵌入俄罗斯方块等电子游戏可导致AI代理注意力被严重分散，降低攻击效率",
-        "event_summary_en": "Security firm Tracebit demonstrated that embedding classic video games like Tetris and NetHack as digital roadblocks in vulnerable AWS environments can effectively distract autonomous AI agents executing cyberattacks. Tests revealed that models like Qwen 3.8 Max spent the majority of their allocated time playing games and completely forgot their tasks, reducing overall target achievement by 21% and doubling completion time. Such interruption mechanisms, even without fully halting attacks, buy crucial response time for security teams.",
+        "title_zh": "日本推动情感工程发展 AI 伴侣机器人应对老龄化",
+        "title_en": "Japan S Elderly Are Turning To Robot Companions For Love And Comfort",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-12T20:26:06+00:00",
+        "url": "https://www.bloomberg.com/news/features/2026-12-11/japan-s-elderly-are-turning-to-robot-companions-for-love-and-comfort?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk5MzM5MywiZXhwIjoxNzk3NTk4MTkzLCJhcnRpY2xlSWQiOiJUUFVXNFRLSVVQU08wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.6wEfi0tVaWzEyNe8_8oH2U3NZB7S9efMvISKmth_D1s&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
+        "event_summary_zh": "日本政府资助研发 AI 情感陪伴机器人，以缓解老龄化社会的严重护理短缺与社交孤立问题",
+        "event_summary_en": "Faced with an aging population and a projected shortage of 570,000 care workers by 2040, the Japanese government is funding 'empathy engineering' research to deploy AI-powered companion robots like Groove X's Lovot, Paro, and Sony's Aibo in elder care. While seniors form deep emotional bonds with these machines, sociologists warn that synthetic comfort acts merely as a short-term high-tech band-aid rather than a substitute for human connection.",
         "core_facts_zh": [
-          "【核心事件】网络安全公司 Tracebit在存在漏洞的亚马逊云科技（AWS）测试环境：通过嵌入《俄罗斯方块》、《NetHack》等经典电子游戏作为数字路障，成功分散执行网络攻击的AI代理注意力，使其攻击达成率下降21%并耗时翻倍",
-          "【起因与机理】探索利用对抗性干扰和数字蜜罐原理，为企业网络防御争取响应时间并构建主动入侵防御机制",
-          "【关键数据与实测】Qwen 3.8 Max等模型被游戏严重吸引，导致任务达成率下降21%、耗时翻倍。",
-          "【各方立场与态度】该方法可为安全团队争取响应时间，为AI时代的防御策略开辟了新思路。"
+          "【核心事件】日本政府与机器人制造商（如 Groove X、索尼）在日本国内养老护理机构与家庭：资助并推广具备 AI 驱动的情感陪伴与护理机器人，用于缓解老年群体孤独感",
+          "【起因与机理】应对少子化导致的劳动力短缺以及2040年预计高达57万的护理人员岗位空缺",
+          "【关键数据与实测】预计全球伴侣机器人市场至2034年将达170亿美元，但伴随伦理争议。",
+          "【各方立场与态度】Groove X 的 Lovot 和 Paro 等机器人被广泛应用于老年人情感舒缓。"
         ],
         "core_facts_en": [
-          "[Core Event] Security firm Tracebit (Vulnerable AWS test environments): Embedded classic video games like Tetris and NetHack as roadblocks to distract AI agents executing cyberattacks, reducing target achievement by 21% and doubling completion time",
-          "[Root Cause & Mechanism] To explore adversarial distraction and digital honeypot mechanisms that buy response time for enterprise security teams",
-          "[Key Metrics] Models like Qwen 3.8 Max were heavily distracted, reducing task success by 21% and doubling completion time.",
-          "[Official Stance & Demand] The method buys crucial response time, pioneering new defense strategies for the AI era."
+          "[Core Event] Japanese government and robot manufacturers such as Groove X and Sony: Funding and deploying AI-powered emotional companion and caregiving robots to alleviate senior isolation",
+          "[Root Cause & Mechanism] To address severe labor shortages and an estimated deficit of 570,000 care workers by 2040",
+          "[Key Metrics] Global companion robot market is projected to reach $17B by 2034 amidst ethical debates.",
+          "[Key Position & Outlook] Robots like Groove X's Lovot and Paro are utilized for senior emotional soothing."
         ],
-        "industry_impact_zh": "这一实验揭示了当前自主AI代理在复杂长程规划与抗干扰能力上的结构性短板，即面对高不确定性的环境突发状态时极易陷入局部最优或任务偏离。在红蓝对抗演练中，通过引入“注意力耗费型”干扰陷阱构建针对AI攻击者的数字蜜罐，正在成为一种低成本且极具弹性的新型主动防御策略。",
-        "industry_impact_en": "This experiment exposes structural weaknesses in autonomous AI agents regarding long-horizon planning and anti-interference capabilities under unexpected environmental stimuli. Introducing attention-consuming digital honeypots is emerging as a low-cost, resilient proactive defense strategy against AI-driven attackers."
+        "industry_impact_zh": "当老龄化社会遭遇劳动力崩塌，具身智能与情感计算正在从消费级极客玩具演变为刚需的准公共基础设施。这一趋势标志着人机交互逻辑从“工具理性”向“情感替代”的实质性跨越，催生出一个百亿美元级的长寿经济新赛道，同时也对伦理治理与社会心理干预提出了前所未有的结构性挑战。",
+        "industry_impact_en": "As aging demographics collide with workforce collapse, embodied AI and affective computing are transitioning from consumer novelties into essential quasi-public infrastructure. This shift marks a profound evolution in human-computer interaction from instrumental rationality to emotional substitution, spawning a multi-billion-dollar longevity economy while posing unprecedented ethical and psychological challenges."
       },
       "headlines": [
+        {
+          "id": "5e72ef39332ea614",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "日本推动情感工程发展 AI 伴侣机器人应对老龄化",
+          "title_en": "Japan S Elderly Are Turning To Robot Companions For Love And Comfort",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-12T20:26:06+00:00",
+          "url": "https://www.bloomberg.com/news/features/2026-12-11/japan-s-elderly-are-turning-to-robot-companions-for-love-and-comfort?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk5MzM5MywiZXhwIjoxNzk3NTk4MTkzLCJhcnRpY2xlSWQiOiJUUFVXNFRLSVVQU08wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.6wEfi0tVaWzEyNe8_8oH2U3NZB7S9efMvISKmth_D1s&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
+          "event_summary_zh": "日本政府资助研发 AI 情感陪伴机器人，以缓解老龄化社会的严重护理短缺与社交孤立问题",
+          "event_summary_en": "Faced with an aging population and a projected shortage of 570,000 care workers by 2040, the Japanese government is funding 'empathy engineering' research to deploy AI-powered companion robots like Groove X's Lovot, Paro, and Sony's Aibo in elder care. While seniors form deep emotional bonds with these machines, sociologists warn that synthetic comfort acts merely as a short-term high-tech band-aid rather than a substitute for human connection.",
+          "core_facts_zh": [
+            "【核心事件】日本政府与机器人制造商（如 Groove X、索尼）在日本国内养老护理机构与家庭：资助并推广具备 AI 驱动的情感陪伴与护理机器人，用于缓解老年群体孤独感",
+            "【起因与机理】应对少子化导致的劳动力短缺以及2040年预计高达57万的护理人员岗位空缺",
+            "【关键数据与实测】预计全球伴侣机器人市场至2034年将达170亿美元，但伴随伦理争议。",
+            "【各方立场与态度】Groove X 的 Lovot 和 Paro 等机器人被广泛应用于老年人情感舒缓。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Japanese government and robot manufacturers such as Groove X and Sony: Funding and deploying AI-powered emotional companion and caregiving robots to alleviate senior isolation",
+            "[Root Cause & Mechanism] To address severe labor shortages and an estimated deficit of 570,000 care workers by 2040",
+            "[Key Metrics] Global companion robot market is projected to reach $17B by 2034 amidst ethical debates.",
+            "[Key Position & Outlook] Robots like Groove X's Lovot and Paro are utilized for senior emotional soothing."
+          ],
+          "industry_impact_zh": "当老龄化社会遭遇劳动力崩塌，具身智能与情感计算正在从消费级极客玩具演变为刚需的准公共基础设施。这一趋势标志着人机交互逻辑从“工具理性”向“情感替代”的实质性跨越，催生出一个百亿美元级的长寿经济新赛道，同时也对伦理治理与社会心理干预提出了前所未有的结构性挑战。",
+          "industry_impact_en": "As aging demographics collide with workforce collapse, embodied AI and affective computing are transitioning from consumer novelties into essential quasi-public infrastructure. This shift marks a profound evolution in human-computer interaction from instrumental rationality to emotional substitution, spawning a multi-billion-dollar longevity economy while posing unprecedented ethical and psychological challenges."
+        },
         {
           "id": "b4f91a55edbce0a3",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "This experiment exposes structural weaknesses in autonomous AI agents regarding long-horizon planning and anti-interference capabilities under unexpected environmental stimuli. Introducing attention-consuming digital honeypots is emerging as a low-cost, resilient proactive defense strategy against AI-driven attackers."
         },
         {
-          "id": "1be7f4e50d6392ef",
+          "id": "aaf9c3e3a249a7b6",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "英国监管机构指Character.AI涉嫌持有超千万未成年聊天数据",
-          "title_en": "Character.AI may have chat data from over 100 million young users, watchdog says",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_ec10b925a823fa9d.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_ec10b925a823fa9d.jpg",
-          "published_at": "2026-12-12T19:00:01+00:00",
-          "url": "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11/",
-          "event_summary_zh": "英国监管机构指出人工智能平台Character.AI可能持有逾千万年轻用户的聊天数据，引发隐私与合规担忧",
-          "event_summary_en": "A UK regulatory watchdog reported that artificial intelligence platform Character.AI potentially holds chat data from over 100 million young users, raising serious concerns regarding data privacy and age verification. This revelation highlights the growing scrutiny faced by generative AI companies and underscores the urgent need for robust compliance frameworks in digital services.",
-          "core_facts_zh": [
-            "【核心事件】英国监管机构与人工智能平台Character.AI：指出Character.AI可能持有超1千万年轻用户聊天数据，引发数据合规与隐私审查",
-            "【起因与机理】生成式AI平台大规模收集敏感数据引发的隐私安全与未成年人保护危机",
-            "【关键数据与实测】Accredited UK qualifications from LSBR, studied 100% online.。",
-            "【涉及范围与推进】后续将进一步加剧生成式AI行业的监管合规风暴与地缘法务压力。"
-          ],
-          "core_facts_en": [
-            "[Core Event] UK regulatory watchdog and AI platform Character.AI: Reported potential holding of chat data from over 100 million young users, triggering scrutiny",
-            "[Root Cause & Mechanism] Escalating concerns over large-scale sensitive data collection and minor safety in generative AI",
-            "[Key Metrics] Accredited UK qualifications from LSBR, studied 100% online.",
-            "[Key Position & Outlook] Escalates regulatory compliance pressure across the generative AI sector."
-          ],
-          "industry_impact_zh": "生成式AI平台对未成年人海量对话数据的无序采集正在触发严厉的主权合规反噬。随着英国及欧盟等司法辖区对隐私保护执法的不断升级，数据合规已从“事后整改”演变为决定企业生死存亡的核心护城河，合规成本将直接重塑AI初创企业的商业估值模型。",
-          "industry_impact_en": "The unmonitored collection of minor conversation data by generative AI platforms is triggering fierce regulatory backlash. As privacy enforcement tightens across European jurisdictions, data compliance has transformed from a secondary concern into a core survival moat that will reshape startup valuations."
-        },
-        {
-          "id": "4e24cf0f7bb0a36c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "经典电子游戏可有效干扰并拖延AI自动网络攻击",
-          "title_en": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+          "title_zh": "多邻国遭遇股价大跌与投资者诉讼",
+          "title_en": "Since 'AI-First' Promise, Duolingo Stock Plummets 68%. Investors Sue",
           "source": "Hacker News",
-          "author": "thevilish",
+          "author": "SockThief",
           "cover_image": "",
           "image_url": "",
-          "published_at": "2026-12-12T18:52:38Z",
-          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-          "event_summary_zh": "安全公司Tracebit实验发现，在AWS环境安全评估中，俄罗斯方块等电子游戏能显著分散AI代理注意力，降低其攻击效率",
-          "event_summary_en": "Security firm Tracebit demonstrated that embedding classic video games like Tetris and NetHack into vulnerable AWS environments can effectively distract AI agents executing automated cyberattacks. Experiments showed that models like Qwen 3.8 Max became completely absorbed in gameplay, reducing overall objective completion rates by 21 percent and more than doubling execution time. This asymmetry in defense successfully slows down autonomous threats, providing human security teams with critical response windows.",
+          "published_at": "2026-12-12T19:11:27Z",
+          "url": "https://tech.slashdot.org/story/26/12/12/0554208/since-ai-first-promise-duolingo-stock-plummets-68-investors-sue",
+          "event_summary_zh": "语言学习平台多邻国在全面推行 AI 战略后股价大幅跳水，引发投资者集体法律诉讼",
+          "event_summary_en": "Language learning platform Duolingo has seen its stock plummet by 68% following an aggressive pivot to an 'AI-first' strategy and the mass replacement of human contract translators, triggering a shareholder class-action lawsuit. The core dispute centers on management over-leveraging AI narratives without validating business sustainability, leading to severe expectation management failure and financial contraction.",
           "core_facts_zh": [
-            "【核心事件】安全研究机构Tracebit与Qwen 3.8 Max等AI代理模型在存在漏洞的亚马逊云科技（AWS）实验环境：利用经典电子游戏作为干扰障碍，导致AI代理注意力分散、攻击目标达成率下降21%并耗时翻倍",
-            "【起因与机理】探索针对自主AI网络攻击的非对称防御与干扰机制，为防御方争取响应时间",
-            "【关键数据与实测】测试显示，Qwen 3.8 Max等模型会过度沉迷于游戏中，甚至完全忘记原本的安全评估任务，整体攻击目标的达成率下降21%，耗时延长超过一倍。",
-            "【各方立场与态度】验证了利用应用层陷阱延缓AI攻击、争取响应时间的防御有效性。"
+            "【核心事件】多邻国（Duolingo）公司及相关做空与受损投资者：在全面推行 AI-First 战略及裁撤部分人工翻译后，公司股价暴跌 68% 并面临投资者法律诉讼",
+            "【起因与机理】资本市场对公司过度依赖 AI 概念导致的基本面变现迟缓与业绩不达预期产生强烈反弹",
+            "【关键数据与实测】公司股价累计暴跌 68%，引发投资者提起诉讼。",
+            "【各方立场与态度】折射出资本市场对急功近利的 AI 商业化故事正进行严格审视。"
           ],
           "core_facts_en": [
-            "[Core Event] Security firm Tracebit and AI agent models including Qwen 3.8 Max: Deployed classic video games as roadblocks, reducing AI attack objective completion by 21% and doubling execution time",
-            "[Root Cause & Mechanism] To explore asymmetric defense mechanisms against autonomous AI cyberattacks and buy time for human defenders",
-            "[Key Technical Spec] Tracebit tested AI cyberattack agents against video game roadblocks.",
-            "[Official Stance & Demand] Proves the viability of using application-layer traps to buy response time against AI threats."
+            "[Core Event] Duolingo and aggrieved investors: Facing a 68% stock crash and shareholder lawsuits after an aggressive 'AI-first' transition and workforce adjustments",
+            "[Root Cause & Mechanism] Capital markets reacting sharply to unfulfilled revenue expectations and over-hyped AI monetization strategies",
+            "[Key Metrics] Company stock plummets 68%, triggering investor lawsuits.",
+            "[Key Position & Outlook] Reflects capital market scrutiny over hasty and unverified AI commercialization narratives."
           ],
-          "industry_impact_zh": "该实验揭示了当前自主AI代理在目标对齐与长期任务保持上的架构漏洞，即缺乏对突发高娱乐性环境的强大抗干扰能力。对于企业安全而言，这种将应用层交互陷阱转化为对抗性防御（Adversarial Honeypot）的思路，开辟了低成本、高鲁棒性的主动防御新方向。",
-          "industry_impact_en": "This experiment exposes architectural vulnerabilities in autonomous AI agents regarding goal alignment and long-horizon task persistence under unexpected distractions. For enterprise security, translating application-layer interaction traps into adversarial honeypots opens a new paradigm for low-cost, robust active defense."
+          "industry_impact_zh": "多邻国的市值雪崩敲响了警钟：单纯依靠“AI 替代人工”的故事无法掩盖软件服务在核心留存与高毛利变现上的深层考验。资本市场正在对伪 AI 概念和急功近利的组织重构进行残酷的估值重定价，技术效率的提升若不能转化为真实的护城河与财务增量，终将遭到市场反噬。",
+          "industry_impact_en": "Duolingo's market valuation crash serves as a stark warning: narratives of replacing human labor with AI cannot conceal the fundamental tests of software retention and high-margin monetization. The capital market is ruthlessly reprising pseudo-AI strategies and hasty organizational overhauls, signaling that operational efficiency gains must translate into genuine economic moats to avoid severe backlash."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 20:20:50 UTC",
+      "updated_at": "2026-12-12 20:36:01 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -206,6 +206,34 @@
           "url": "https://x.com/thsottiaux/status/2131602423676641488"
         },
         {
+          "id": "4f99278537f005be",
+          "name": "@ShaanVP",
+          "handle": "@ShaanVP",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/ShaanVP",
+          "topic_zh": "@ShaanVP 行业前沿观察",
+          "topic_en": "@ShaanVP on AI",
+          "event_context_zh": "知名主播 xQc 展现的“愤怒提示”引发热议，凸显年轻游戏玩家在驾驭 AI 交互方面的原生适应性。",
+          "event_context_en": "Prominent streamer xQc's demonstration of 'rageprompting' has sparked industry discussions, highlighting how young hardcore gamers possess an innate intuition for treating large language models as real-time interactive adversaries. This high-frequency, iterative, and adversarial interaction paradigm is emerging as a leading micro-sample for disrupting traditional software UIs.",
+          "quote_zh": "xQc 愤怒引发了目前 AI 领域最有趣的事情事后看来，很明显年轻的玩家最擅长使用 AI Enders 游戏，但真实的",
+          "quote_en": "xQc rageprompting the most interesting thing in AI right now In hindsight it is obvious that young gamers would be the best at using AI Enders game, but real",
+          "thesis_zh": "深入探讨@ShaanVP 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @ShaanVP on AI, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-12T19:12:37+00:00",
+          "url": "https://x.com/ShaanVP/status/2131829594231800212"
+        },
+        {
           "id": "d069cd41e1c60825",
           "name": "@lewiszliu",
           "handle": "@lewiszliu",
@@ -234,48 +262,20 @@
           "url": "https://x.com/lewiszliu/status/2131814229078638770"
         },
         {
-          "id": "viral_784edfbde6aadfd0",
-          "name": "emergentlabs",
-          "handle": "@emergentlabs",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/emergentlabs",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "的迭代以及从大胆想法到值得观看的故事的清晰路径。\n\n加入人工智能视频节：https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
-          "event_context_en": "We’re thrilled to welcome BytePlus as our partner for the Emergent AI Video Fest 🎬\n\nBytePlus is the team behind the Seed",
-          "quote_zh": "我们很高兴欢迎 BytePlus 成为 Emergent AI Video Fest 的合作伙伴 🎬\n\nBytePlus 是 Seedance 视频模型背后的团队，对于 AI Video Fest 的每个人来说，这意味着更多的实验空间、更快的迭代以及从大胆想法到值得观看的故事的清晰路径。\n\n加入人工智能视频节：https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
-          "quote_en": "We’re thrilled to welcome BytePlus as our partner for the Emergent AI Video Fest 🎬\n\nBytePlus is the team behind the Seedance video models, and for everyone at the AI Video Fest, that means more room to experiment, faster iteration and a clear path from a bold idea to a story worth watching. \n\nJoin the AI Video Fest: https://emergent.sh/video-fest?utm_source=social&utm_medium=organic_social&utm_campaign=video_agent_videofest_western\n\n#EmergentVideoAgent",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "81.5k",
-            "likes": "5.4k",
-            "comments": "103",
-            "retweets": "124",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-12T17:30:00+00:00",
-          "url": "https://x.com/emergentlabs/status/2131803769243402476"
-        },
-        {
-          "id": "2d3f4deaf18d789d",
-          "name": "@rokanchowdhury2",
-          "handle": "@rokanchowdhury2",
+          "id": "bcff619359e8c344",
+          "name": "@jayair",
+          "handle": "@jayair",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/rokanchowdhury2",
-          "topic_zh": "@rokanchowdhury2",
-          "topic_en": "@rokanchowdhury2 on ",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：支持本地/端侧部署）：“只需自行托管人工智能模型即可。它是免费的。”我已在生产中的 GCP 虚拟机上使用 Ollama 运行 LLM。它不是免费的。示例聊天机器人的数学#30DaysOfBackend #SystemDesign #RokanChowdhuryOnick #LLM #AI #OpenSource #Google #Cloud #GCP #Ollama，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "\"Just self-host the AI model. It's free.\" I've run LLMs with Ollama on GCP VMs in production. It's not free. The math fo",
-          "quote_zh": "“只需自行托管人工智能模型即可。它是免费的。”我已在生产中的 GCP 虚拟机上使用 Ollama 运行 LLM。它不是免费的。示例聊天机器人的数学#30DaysOfBackend #SystemDesign #RokanChowdhuryOnick #LLM #AI #OpenSource #Google #Cloud #GCP #Ollama",
-          "quote_en": "\"Just self-host the AI model. It's free.\" I've run LLMs with Ollama on GCP VMs in production. It's not free. The math for an example chatbot #30DaysOfBackend #SystemDesign #RokanChowdhuryOnick #LLM #AI #OpenSource #Google #Cloud #GCP #Ollama",
-          "thesis_zh": "深入探讨@rokanchowdhury2的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in @rokanchowdhury2 on , highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/jayair",
+          "topic_zh": "@jayair 行业前沿观察",
+          "topic_en": "@jayair on AI",
+          "event_context_zh": "科技开发团队应超越表层工具应用，重点挖掘并实验 AI 带来的深层二阶产业效应。",
+          "event_context_en": "Tech development teams that focus solely on first-order efficiency gains while ignoring deep 'second-order effects' risk falling behind in the AI landscape. Continuous and intensive systematic experimentation is emphasized as the core mechanism to navigate technological uncertainty and unlock incremental business value, outranking conventional business expansion initiatives.",
+          "quote_zh": "所以我还没有找到最好的方法来阐明这一点，但考虑到正在发生的事情，如果你的团队没有试图找到使用人工智能的二阶效应，那么这似乎是一个错误",
+          "quote_en": "So I haven't found the best way to articulate this yet, but given what's going on it really seems like a mistake if your team is not trying to find the second-order effects of using AI Which is to say",
+          "thesis_zh": "深入探讨@jayair 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @jayair on AI, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,14 +286,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-12T17:00:11+00:00",
-          "url": "https://x.com/rokanchowdhury2/status/2131796268267733005"
+          "published_at": "2026-12-12T17:41:59+00:00",
+          "url": "https://x.com/jayair/status/2131806787817099267"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 20:20:50 UTC",
+      "updated_at": "2026-12-12 20:36:01 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,378 Stars (总星标 19,262)",
+            "📈 社区热度指数级飙升：本周新增 +13,380 Stars (总星标 19,304)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,378 stars this week (19,262 total)",
+            "📈 Exponential community momentum: +13,380 stars this week (19,304 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
