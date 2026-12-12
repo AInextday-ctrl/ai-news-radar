@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 01:50:55 UTC",
+  "generated_at": "2026-12-12 02:06:23 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 01:50:55 UTC",
+      "updated_at": "2026-12-12 02:06:23 UTC",
       "headline_item": {
         "id": "a264e4542298a92f",
         "tag_zh": "📰 业界动态",
@@ -65,6 +65,34 @@
           "industry_impact_en": "This dynamic exposes the structural tension between national security export controls and the immense market capitalization of domestic tech giants. When a single firm comprises 10% of the S&P 500, its political moat effectively compromises the operational independence of regulatory agencies, illustrating the delicate trade-off between geopolitical tech containment and corporate lobbying power."
         },
         {
+          "id": "ac4aeb5a404bfc23",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "护城河：使用 AI 代理将 100 个 CUDA 项目移植到 ROCm",
+          "title_en": "Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+          "source": "Hacker News",
+          "author": "mikepapadim",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-12T01:27:55Z",
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+          "event_summary_zh": "MOAT 正在通过人工智能辅助移植、硬件验证和人工审核来扩展 AMD GPU 用户可用的软件。截至 2026 年 11 月 30 日，该工作已完成 127 个 CUDA 到 HIP 端口，开放了 119 个上游拉取请求，并合并或落地了 38 个请求。 HIP 是一种可移植的 C++ GPU 编程模型和运行时 A",
+          "event_summary_en": "Hacker News discussion: 5 points, 0 comments.",
+          "core_facts_zh": [
+            "【核心事件】麦克帕帕丁：护城河：使用 AI 代理将 100 个 CUDA 项目移植到 ROCm",
+            "【关键数据与实测】截至 2026 年 11 月 30 日，该工作已完成 127 个 CUDA 到 HIP 端口，开放了 119 个上游拉取请求，并合并或落地了 38 个请求。",
+            "【行业研判】HIP是一个可移植的C++ GPU编程模型和运行时API：用HIP编写的代码运行。"
+          ],
+          "core_facts_en": [
+            "[Core Event] mikepapadim: Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+            "[Context & Motivation] Hacker News discussion: 5 points, 0 comments..",
+            "[Key Technical Spec] Moat: Porting 100 CUDA Projects to ROCm with AI Agents.",
+            "[Industry Analysis] Hacker News discussion: 5 points, 0 comments."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
+        {
           "id": "6b3075a5f8e40bae",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
@@ -92,41 +120,12 @@
           ],
           "industry_impact_zh": "AI展现出的超强数学求解能力正在动摇现代数字信任的底层基石，迫使产业界从被动防御转向主动刹车。这一动向凸显出基础模型能力外溢与网络空间关键基础设施防御之间的结构性矛盾，后量子密码学（PQC）的全球标准落地进程将被迫显著提速。",
           "industry_impact_en": "The emergent mathematical capabilities of frontier AI are undermining the foundational trust of modern digital systems, forcing a preemptive brake on offensive crypto-analysis research. This shift highlights a structural tension between rapid capability scaling and critical infrastructure security, likely accelerating global Post-Quantum Cryptography (PQC) adoption timelines."
-        },
-        {
-          "id": "893b9ee0289d58ec",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "特朗普签行政备忘录：指令联邦机构应用AI加强网络安全",
-          "title_en": "Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government's approach to incident response (Eric Geller/Cybersecurity Dive)",
-          "source": "Cybersecurity Dive",
-          "author": "Cybersecurity Dive",
-          "cover_image": "https://imgproxy.divecdn.com/ynriFiROj5vKOCRf2SqdEQHLO1tQZzbBZgTJig67vUA/g:nowe:0:0/c:3200:1807/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI2NzA5NzMwXzBvTmUyQjYuanBn.webp",
-          "image_url": "https://imgproxy.divecdn.com/ynriFiROj5vKOCRf2SqdEQHLO1tQZzbBZgTJig67vUA/g:nowe:0:0/c:3200:1807/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI2NzA5NzMwXzBvTmUyQjYuanBn.webp",
-          "published_at": "2026-12-12T00:00:14+00:00",
-          "url": "https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/",
-          "event_summary_zh": "美国总统特朗普签署国家安全总统备忘录，指示联邦民事机构及国家安全委员会利用AI技术全面提升网络防御与应急响应能力",
-          "event_summary_en": "US President Donald Trump signed a national security presidential memorandum directing federal civilian agencies and the NSC to deploy AI to bolster cybersecurity and modernize legacy systems. Led by DNI Jay Clayton's White House AI task force, the directive targets mounting AI-fueled threats, legacy OT replacement, and public-private threat data sharing.",
-          "core_facts_zh": [
-            "【核心事件】美国总统特朗普、国家情报总监兼白宫AI工作组负责人杰伊·克莱顿（Jay Clayton）、白宫科技政策办公室主任迈克尔·克拉蒂奥斯（Michael Kratsios）在美国华盛顿白宫：签署国家安全总统备忘录，指令联邦机构清查高影响系统、淘汰落后技术、全面利用AI加速网络防御并改善应急响应",
-            "【起因与机理】应对前沿AI模型带来的网络攻击加剧、加密削弱及多重网络安全隐患",
-            "【核心事实细节】核心主体诉求：特朗普签署国家安全备忘录，要求联邦与地方加速推进网络安全现代化。",
-            "【行业影响与走向】后续行业影响：全面提升关键基础设施的机器速度攻防能力，重塑公共与私营部门的合规安全标准。"
-          ],
-          "core_facts_en": [
-            "[Core Event] President Donald Trump, DNI & White House AI Task Force Lead Jay Clayton, OSTP Director Michael Kratsios (White House, Washington): Signed a national security presidential memo directing federal agencies to inventory internet-facing systems, replace legacy tech, and use AI for cyber defense",
-            "[Root Cause & Mechanism] To counter mounting, AI-fueled cybersecurity threats and accelerated offensive capabilities of frontier models",
-            "[Regulatory & Investigation Focus] Core action: Trump signed a presidential memo to modernize national cybersecurity via AI adoption.",
-            "[Key Position & Outlook] Outlook: Accelerating machine-speed defense across critical infrastructure and reshaping public-private security compliance."
-          ],
-          "industry_impact_zh": "该备忘录标志着美国联邦层面正试图通过行政集权与技术杠杆，解决政企在应对前沿AI安全红线上的协同滞后问题。通过将AI深度嵌入民事机构的漏洞清查与响应机制，华盛顿正在将网络安全从传统的被动合规推向高强度的机器速度攻防战。",
-          "industry_impact_en": "This memorandum highlights Washington's institutional push to leverage administrative authority and machine-speed AI defenses to bridge the cybersecurity gap. By forcing federal agencies to operationalize AI in threat hunting and incident response, the administration is shifting cyber defense into an automated paradigm."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 01:50:55 UTC",
+      "updated_at": "2026-12-12 02:06:23 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 01:50:55 UTC",
+      "updated_at": "2026-12-12 02:06:23 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +401,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,909 Stars (总星标 18,515)",
+            "📈 社区热度指数级飙升：本周新增 +13,899 Stars (总星标 18,523)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,909 stars this week (18,515 total)",
+            "📈 Exponential community momentum: +13,899 stars this week (18,523 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],

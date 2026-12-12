@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moat: Porting 100 CUDA Projects to ROCm with AI… | AI News Radar</title>
+  <meta name="description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Moat: Porting 100 CUDA Projects to ROCm with AI Agents, ,">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/ac4aeb5a404bfc23">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/ac4aeb5a404bfc23">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="Moat: Porting 100 CUDA Projects to ROCm with AI… | AI News Radar">
+  <meta property="og:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti">
+  <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
+  <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moat: Porting 100 CUDA Projects to ROCm with AI Agents">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <meta name="twitter:title" content="Moat: Porting 100 CUDA Projects to ROCm with AI… | AI News Radar">
+  <meta name="twitter:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti">
+  <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
+  <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
+  <meta name="twitter:image:alt" content="Moat: Porting 100 CUDA Projects to ROCm with AI Agents">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="Moat: Porting 100 CUDA Projects to ROCm with AI Agents">
+  <meta name="citation_publication_date" content="2026-12-12">
+  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/ac4aeb5a404bfc23">
+  <meta name="citation_abstract" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+"item": "https://ainewsradar.xyz/news/ac4aeb5a404bfc23"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+"description": "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti",
+"image": [
+"https://ainewsradar.xyz/images/og-default.jpg"
+],
+"url": "https://ainewsradar.xyz/news/ac4aeb5a404bfc23",
+"datePublished": "2026-12-12T01:27:55Z",
+"dateModified": "2026-12-12T01:27:55Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/ac4aeb5a404bfc23",
+"articleSection": "Artificial Intelligence",
+"articleBody": "MOAT is expanding the software available to AMD GPU users through AI-assisted porting, hardware validation, and human review. As of November 30, 2026, the effort has completed 127 CUDA-to-HIP ports, with 119 upstream pull requests opened and 38 merged or landed.\n\nHIP is a portable C++ GPU programming model and runtime API: code written in HIP runs on AMD GPUs. HIP runs on ROCm, AMD’s open software platform for GPU computing.\n\nMOAT, short for Migration Orchestration via Automated Translation, started at the end of May 2026. Each port is a small job on its own, and AI coding agents make it practical to do hundreds of them. Agents screen a candidate, plan the port, write it, review it, and run the project’s own test suite on real AMD GPUs. A person approves every pull request before it reaches a maintainer. In this post, you’ll see how the pipeline works and what the agents learned about the portability bugs a second GPU architecture exposes. You’ll also see the bugs they found in the projects, in ROCm and in LLVM, how to port a CUDA project of your own, and some fun numbers from the first six months.\n\nThe ports matter most where a project’s maintainers took AMD support in and kept going with it. A few examples:\n\nCOLMAP is the standard open-source tool for rebuilding 3D scenes from photos. Its lead maintainer reviewed the GPU SIFT port over several rounds, sent fixes to our fork, and landed it with every commit kept. COLMAP’s README now says AMD GPUs are supported through HIP and ROCm when building from source.\n\nALIEN, a GPU artificial-life simulator, had an open issue from users asking for AMD GPU support. The maintainer asked for one round of code reorganization, merged the port, and now ships an AMD build in the nightly Windows installer.\n\nk2, a speech-recognition library, merged the port. Its maintainers then built ROCm wheels, a ROCm CI job, and an installation page themselves.\n\nTornadoVM, which runs Java code on GPUs, merged a native HIP backend after two maintainers approved it, one of them testing it on an AMD Radeon 890M laptop GPU. They then suggested their LLM engine as the next project to port.\n\nIBM aihwkit, an analog AI hardware simulation toolkit, has no AMD hardware to test on, so its maintainers added a README section that points users to the AMD fork, which MOAT keeps in sync with upstream.\n\nPyTorch3D at Meta added a ROCm build job to its CI along with the port.\n\nSeveral maintainers also suggested other projects of theirs for MOAT to port next, and those are now in the pipeline.\n\n587 candidate repositories screened, and 179 adopted and forked into the AMD-Ecosystem GitHub organization.\n\n127 ports built and passing their own test suites on AMD GPUs, 105 of them on both AMD wavefront widths and on Windows.\n\n119 upstream pull requests opened, 38 merged or landed so far, including Meta’s FAISS and NVIDIA’s barney and cuBQL.\n\nAbout 111 million agent tokens and 1,992 failed builds along the way.\n\nAt least 70 latent bugs found in the ported projects, 45 issues filed against ROCm and AMD GPU libraries, and 8 compiler bugs found in LLVM.\n\n93 runtime fault patterns, among more than 330 entries, written down in an open AMD AI skill for the next porter, human or agent.\n\nMOAT is open-source tooling, in AMD-Ecosystem/moat, that drives off-the-shelf coding agents (Claude Code or Codex) and records each project’s state, so any machine can pick up where another left off. If you want the internals, MOAT, visually walks through them in twelve diagrams.\n\nIntake checks the license, looks for an existing AMD port, judges whether the project is viable, and writes a recommendation. It never decides whether to adopt the project; a person makes that call by creating the fork.\n\nPlanner reads the build system and the CUDA surface, picks a porting strategy, and writes plan.md.\n\nPorter implements the port on the fork’s moat-port branch and builds it.\n\nReviewer reviews the fork diff and records findings. It can send the work back to the porter.\n\nValidator builds the port and runs the project’s real tests on one AMD GPU, recording the result against the exact commit it tested.\n\nValidation is where most of the interesting work happens. A compile is not evidence. AMD calls a group of GPU threads that execute in lockstep a wavefront, the counterpart of a CUDA warp. Its width depends on the GPU family, so a port counts as done only after the project’s own tests pass on three kinds of hardware, which MOAT calls gates:\n\nwave64: a GPU with a 64-lane wavefront. That covers AMD’s GCN architecture and CDNA 1 through 4, which include every AMD Instinct™ GPU before the MI450 series. MOAT tests on Instinct MI200, MI300, and MI350 series GPUs.\n\nwave32: a GPU with a 32-lane wavefront. That covers AMD Radeon™ RX 5000 series and later GPUs (RDNA) and the AMD Instinct MI450 series (CDNA 5). MOAT tests on Radeon RX 7000 and RX 9000 series GPUs.\n\nwindows: a Windows machine with an AMD GPU.\n\nThe wave64 gate catches the most bugs. CUDA code has assumed a 32-thread warp for its entire history, and plenty of it hard-codes that number in ways no compiler can flag.\n\nA test result counts only for the exact code it tested. Change the port, and every platform validates it again.\n\nThe agents work autonomously inside a fence, and the tooling enforces the fence; nobody relies on the agents to behave. A person decides:\n\nand anything visible on an upstream repository.\n\nThat last point matters most to maintainers. An agent writes every upstream pull request and says so in the description. Before it opens, a person reads and approves it on a review page in the AMD fork. MOAT sends at most one pull request per project. No bot follows up on a schedule; every reply to a maintainer is a separate decision by a person. A maintainer can tell us to stop with a comment or an opt-out issue. The tooling then enforces it in three places: the repository drops out of the candidate list, cannot be adopted, and cannot receive a pull request.\n\nMaintainers have answered in more than one way: most merged the port or are reviewing it, and some, like IBM’s aihwkit team, point their users at the AMD fork instead.\n\nThe HIP porting guide covers the general approach. MOAT’s planner sorts every project into one of two main strategies, with a catch-all for the rest:\n\nPure CMake projects get a single compatibility header that maps CUDA names to HIP, plus enable_language(HIP). The same source tree then builds with CUDA for NVIDIA GPUs and with HIP for AMD GPUs, so maintainers take on no second fork to maintain. Where possible, the port puts shadow headers on the HIP include path only, so the source tree stays identical to upstream and the diff stays small.\n\nPyTorch extensions rely on PyTorch’s build-time hipify step, which translates CUDA source to HIP much like AMD’s HIPIFY tools. The port fixes only what hipify cannot.\n\nEverything else includes runtime PTX with the CUDA driver API, qmake, Go with cgo, Java FFM, Rust cc builds, and code generators. All of these showed up.\n\nFor the CMake strategy, the start of a compatibility header looks like this. A real one covers every CUDA name the project uses. CMake adds it only to the HIP build, so the CUDA build never sees it.\n\n// cuda_to_hip.h: used only by the HIP build #include <hip/hip_runtime.h> #define cudaMalloc hipMalloc #define cudaMemcpyAsync hipMemcpyAsync #define cudaStream_t hipStream_t The goal is always the smallest complete port: keep the upstream structure, add AMD support, and change nothing else. Before a person sees a port, it is also compiled with nvcc, so every existing user keeps a working build. The median port diff is about 500 lines. The smallest, for the PyTorch extension FastGeodis, touched 2 files with 26 lines added and 2 removed; PyTorch’s hipify step translated the rest.\n\nWhen an agent hits a bug that would also catch someone porting a different project, the lesson goes into a shared skill, cuda-to-rocm, which every role reads before it starts. We review each lesson alongside the port that produced it, so nothing unreviewed lands in the shared knowledge. The skill is not tied to MOAT: AMD publishes it in the AMD AI Skills catalog as moat-cuda-to-rocm, so you can load it into your own coding agent and port a CUDA project yourself. Every port MOAT finishes can make that skill better. It now holds more than 330 entries, 93 of them runtime fault patterns in four groups. Most share a theme: code that depends on behavior a language or API never promised, and that happens to work on one GPU. Porting to a second architecture exposes these bugs, and fixing them makes the code more correct everywhere. Some favorites:\n\nWarp size is not 32. It is 64 on GCN and CDNA 1 through 4, and 32 on RDNA and CDNA 5. Arrays sized with the warp size need the upper bound of 64. Arrays sized as blockDim / warpSize need the lower bound of 32. Getting it backwards writes out of bounds.\n\nA compatibility __ballot_sync that casts the result to uint32_t returns the wrong half of the lanes on wave64.\n\nAn over-wide __shfl width silently clamps to the physical wavefront instead of failing. The symptom is a shifted metric, not a crash.\n\nOut-of-bounds reads and uninitialized memory. Testing across architectures exposed code that read one element past an allocation or assumed fresh device memory was zeroed. Neither is guaranteed on any GPU, so both needed fixing.\n\n-ffp-contract=fast is the clang default for HIP, and it forms fused multiply-adds across expressions, where nvcc only fuses within one. Tests with exact floating-point expectations notice.\n\n__HIP_PLATFORM_AMD__ is undefined until hip_runtime.h is included, so a platform check placed above that include silently takes the CUDA branch.\n\nAMD compute-capability values collide with NVIDIA architecture numbers, so dispatch keyed on compute capability can pick the wrong code path.\n\nThe first of these is the one the wave64 gate catches most often. Here it is in code:\n\n// Before: assumes 32 lanes. On wave64, lanes 32-63 write past the end. __shared__ float lane_vals[32]; lane_vals[threadIdx.x % warpSize] = v; // After: size per-lane storage for the widest wavefront (64), // and per-warp storage for the narrowest (32 lanes = most warps per block). __shared__ float lane_vals[64]; __shared__ float warp_sums[1024 / 32]; Bugs Found Along the Way# Running a project’s real test suite on new hardware, with a new compiler, is a good way to shake out bugs. Not all of them are in the port. Counting conservatively, MOAT has turned up:\n\nAt least 70 latent bugs in the ported projects themselves. These upstream defects span 40 projects. They either also affect the CUDA path or involve undefined behavior that nvcc happened to tolerate. Fixing them helps every user of the project, not just AMD users.\n\n45 issues filed against ROCm and AMD GPU libraries, covering math libraries, the HIP runtime, media decoders, packaging, HIP RT, and Orochi, and we’re still reducing more to clean reproducers before filing them.\n\n8 compiler bugs in LLVM, one of which already has a fix under review in LLVM.\n\nIn the quantum simulator qrack, a device-to-device copy ran in the wrong direction and ignored its offsets, so gates that touched paged qubits lost their amplitudes. It failed the same way on an NVIDIA GPU. The fix merged upstream.\n\nIn Leela Chess Zero, a race between uploading the network weights and the first compute was hidden by CUDA’s timing. The maintainers fixed it upstream.\n\nIn EnvGS, NaN gradients that looked like a compiler bug turned out to be caused by __device__ functions that could reach their end without returning a value. That is undefined behavior; nvcc and clang just handled it differently.\n\nIn HIP RT and Orochi, 32-bit lane masks made BVH builds hang and radix sort corrupt data on 64-wide wavefronts.\n\nIn ROCm itself, the first HIP kernel launch silently reseeded the application’s C rand(), which broke reproducible runs of a molecular-dynamics code.\n\nThese are numbers about the effort, not performance claims: every port is about making a project work on ROCm. They come from the telemetry MOAT records for every project as it goes: wall-clock time for every build and test command, session times, and the token counts each agent harness reports for a unit of work. Token counts are approximate. A few early ports have no token records, so treat every token total here as a lower bound.\n\nThe funnel. Discovery surfaced 587 candidate repositories. People screened them: 174 turned out not to be porting targets at all, 84 already supported AMD, someone else had already ported 32, and we did not pursue 31 in this effort, including projects whose dependencies need additional AMD enablement first. We forked 179 projects, and 127 of those are complete.\n\nUpstream pull requests. 119 opened, 38 merged or landed, 77 still open, and 4 closed. Those merged or landed include Meta’s FAISS, NVIDIA’s barney and cuBQL, Meta’s PyTorch3D, Leela Chess Zero, k2, arbor, COLMAP, and stdgpu.\n\nTokens. The agents used about 111 million tokens across 137 projects. By role, validation took the most (about 48 million) because it runs on every platform and repeats whenever the port changes. Porting took about 32 million, review 12 million, and planning 7 million. The median complete port took about 710,000 tokens. The cheapest was tsne-cuda at about 67,000. The most expensive was opencv_contrib at about 3.7 million. Screening projects that we ended up declining cost about 2 million tokens, and we kept those in the totals.\n\nFailure is the job. The agents ran 6,257 build commands, and 1,992 of them failed: about 16 failed builds for every complete port. They ran 6,411 test commands, and 1,760 of those exited with an error. Every failure was a step toward the fix. Builds took about 146 hours of wall-clock time in total, and tests about 299.\n\nHardware. We validated ports on nine GPU and operating-system combinations: AMD Instinct MI200, MI300, MI350, and MI450 series GPUs on Linux; AMD Radeon RX 7000 and RX 9000 series GPUs on Linux and Windows; and an AMD Ryzen™ AI Max laptop on Windows.\n\nVariety. The 127 complete ports span 71 CMake projects, 30 PyTorch extensions, and builds in Make, qmake, Rust, Go, and Java.\n\nThe porting guidance developed through MOAT is available in the AMD Skills catalog as the moat-cuda-to-rocm skill. It helps your coding agent inspect CUDA dependencies, add a HIP backend for AMD GPUs alongside the existing CUDA build, and validate the port. The guidance covers issues that can surface after API translation, including assumptions about GPU wavefront size and how to map CUDA libraries to ROCm libraries.\n\nInstall the skill. With Node.js installed, run the following command from your project directory and select your coding agent when prompted:\n\nnpx skills add amd/skills --skill moat-cuda-to-rocm Start with a porting plan. Ask your coding agent:\n\nUse moat-cuda-to-rocm to inspect this repository and propose a plan to add a HIP backend while preserving the CUDA build. Identify dependencies that need manual work and list the tests to run on the target AMD GPU. Pick a porting strategy. For a CMake project, add a compatibility header and use enable_language(HIP) while keeping the existing CUDA sources. For a PyTorch extension, let PyTorch’s build-time hipify step translate the code and fix what it misses. HIPIFY can also translate CUDA code in other projects.\n\nValidate the port on AMD hardware. Run the project’s test suite on the target AMD GPU and record the results, GPU model, and operating system. If you can, test on both wavefront widths. A port that passes on a Radeon GPU with wave32 can still fail on an Instinct MI300 series GPU with wave64, and vice versa.\n\nCheck the common fault patterns. If a test fails, use the skill to check for issues such as out-of-bounds reads, uninitialized memory, or hard-coded warp sizes.\n\nIf you would rather we did it, file a port request.\n\nEvery port lives on the moat-port branch of its fork in the AMD-Ecosystem organization. The fork’s default branch stays an unmodified mirror of upstream. Once the upstream pull request merges, the project’s own repository is the place to get it.\n\nThe MOAT repository lists every project and its status. If you maintain a project that MOAT has ported or might port, the MOAT repository’s README has a section written for you, including how to opt out.\n\nOur discovery and intake are far from exhaustive. The 587 candidates came from searches and lists that are bound to miss projects people actually depend on. If there is a CUDA project you would like to run on AMD GPUs, file a port request. It lands in the same queue as our own discovery, and a person decides whether to take it up.\n\nIn this post, you saw how MOAT uses a pipeline of AI coding agents (intake, planner, porter, reviewer, and validator) to port open-source CUDA projects to ROCm and HIP. You saw how tests on real wave64, wave32, and Windows hardware decide when a port is done, and how a person approves everything an upstream maintainer will see. In six months, the pipeline completed 127 ports, opened 119 upstream pull requests, and recorded what it learned in a skill with 93 runtime fault patterns that anyone porting CUDA code can use. Along the way, the agents found at least 70 latent bugs in the projects themselves, plus bugs in ROCm and LLVM. Load the moat-cuda-to-rocm skill to port your own CUDA project, or file a port request if you want us to take one on. Through AI-assisted porting, validation on real AMD hardware, and human review, MOAT keeps expanding the software available to AMD GPU users, one repository at a time.\n\nApplication portability with HIP, an earlier ROCm blog post on porting CUDA code with HIPIFY.\n\nAgentKernelArena, on benchmarking AI coding agents for GPU kernel work on AMD GPUs.\n\nHIP porting guide and HIPIFY documentation in the ROCm docs.\n\nmoat-cuda-to-rocm in the AMD AI Skills catalog.\n\nThis post was drafted with the help of an AI coding agent from MOAT’s own records, and then reviewed and edited by the author.\n\nThird-party content is licensed to you directly by the third party that owns it and is not licensed to you by AMD.\n\nUse or mention of third-party marks, logos, products, services, or solutions herein is for informational purposes only and no endorsement by AMD is intended or implied.",
+"wordCount": 3104,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, NVIDIA, AMD, Autonomous Agent",
+"isBasedOn": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "NVIDIA",
+"sameAs": "https://en.wikipedia.org/wiki/Nvidia"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "AMD",
+"sameAs": "https://en.wikipedia.org/wiki/AMD"
+},
+{
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+},
+{
+"@type": "Thing",
+"name": "Autonomous Agent",
+"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding Moat: Porting 100 CUDA Projects to ROCm with AI Agents?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "mikepapadim: Moat: Porting 100 CUDA Projects to ROCm with AI Agents Hacker News discussion: 5 points, 0 comments.. Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Hacker News discussion: 5 points, 0 comments."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Hacker News discussion: 5 points, 0 comments."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/ac4aeb5a404bfc23" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <img src="https://ainewsradar.xyz/images/og-default.jpg" alt="Moat: Porting 100 CUDA Projects to ROCm with AI Agents" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+            Primary Source: Hacker News
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          Moat: Porting 100 CUDA Projects to ROCm with AI Agents
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By mikepapadim</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            Hacker News discussion: 5 points, 0 comments.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> mikepapadim: Moat: Porting 100 CUDA Projects to ROCm with AI Agents</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Context &amp; Motivation]</strong> Hacker News discussion: 5 points, 0 comments..</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Moat: Porting 100 CUDA Projects to ROCm with AI Agents.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Analysis]</strong> Hacker News discussion: 5 points, 0 comments.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">MOAT is expanding the software available to AMD GPU users through AI-assisted porting, hardware validation, and human review. As of November 30, 2026, the effort has completed 127 CUDA-to-HIP ports, with 119 upstream pull requests opened and 38 merged or landed.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">HIP is a portable C++ GPU programming model and runtime API: code written in HIP runs on AMD GPUs. HIP runs on ROCm, AMD’s open software platform for GPU computing.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MOAT, short for Migration Orchestration via Automated Translation, started at the end of May 2026. Each port is a small job on its own, and AI coding agents make it practical to do hundreds of them. Agents screen a candidate, plan the port, write it, review it, and run the project’s own test suite on real AMD GPUs. A person approves every pull request before it reaches a maintainer. In this post, you’ll see how the pipeline works and what the agents learned about the portability bugs a second GPU architecture exposes. You’ll also see the bugs they found in the projects, in ROCm and in LLVM, how to port a CUDA project of your own, and some fun numbers from the first six months.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The ports matter most where a project’s maintainers took AMD support in and kept going with it. A few examples:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">COLMAP is the standard open-source tool for rebuilding 3D scenes from photos. Its lead maintainer reviewed the GPU SIFT port over several rounds, sent fixes to our fork, and landed it with every commit kept. COLMAP’s README now says AMD GPUs are supported through HIP and ROCm when building from source.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">ALIEN, a GPU artificial-life simulator, had an open issue from users asking for AMD GPU support. The maintainer asked for one round of code reorganization, merged the port, and now ships an AMD build in the nightly Windows installer.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">k2, a speech-recognition library, merged the port. Its maintainers then built ROCm wheels, a ROCm CI job, and an installation page themselves.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">TornadoVM, which runs Java code on GPUs, merged a native HIP backend after two maintainers approved it, one of them testing it on an AMD Radeon 890M laptop GPU. They then suggested their LLM engine as the next project to port.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">IBM aihwkit, an analog AI hardware simulation toolkit, has no AMD hardware to test on, so its maintainers added a README section that points users to the AMD fork, which MOAT keeps in sync with upstream.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">PyTorch3D at Meta added a ROCm build job to its CI along with the port.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Several maintainers also suggested other projects of theirs for MOAT to port next, and those are now in the pipeline.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">587 candidate repositories screened, and 179 adopted and forked into the AMD-Ecosystem GitHub organization.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">127 ports built and passing their own test suites on AMD GPUs, 105 of them on both AMD wavefront widths and on Windows.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">119 upstream pull requests opened, 38 merged or landed so far, including Meta’s FAISS and NVIDIA’s barney and cuBQL.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">About 111 million agent tokens and 1,992 failed builds along the way.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">At least 70 latent bugs found in the ported projects, 45 issues filed against ROCm and AMD GPU libraries, and 8 compiler bugs found in LLVM.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">93 runtime fault patterns, among more than 330 entries, written down in an open AMD AI skill for the next porter, human or agent.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MOAT is open-source tooling, in AMD-Ecosystem/moat, that drives off-the-shelf coding agents (Claude Code or Codex) and records each project’s state, so any machine can pick up where another left off. If you want the internals, MOAT, visually walks through them in twelve diagrams.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Intake checks the license, looks for an existing AMD port, judges whether the project is viable, and writes a recommendation. It never decides whether to adopt the project; a person makes that call by creating the fork.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Planner reads the build system and the CUDA surface, picks a porting strategy, and writes plan.md.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Porter implements the port on the fork’s moat-port branch and builds it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Reviewer reviews the fork diff and records findings. It can send the work back to the porter.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Validator builds the port and runs the project’s real tests on one AMD GPU, recording the result against the exact commit it tested.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Validation is where most of the interesting work happens. A compile is not evidence. AMD calls a group of GPU threads that execute in lockstep a wavefront, the counterpart of a CUDA warp. Its width depends on the GPU family, so a port counts as done only after the project’s own tests pass on three kinds of hardware, which MOAT calls gates:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">wave64: a GPU with a 64-lane wavefront. That covers AMD’s GCN architecture and CDNA 1 through 4, which include every AMD Instinct™ GPU before the MI450 series. MOAT tests on Instinct MI200, MI300, and MI350 series GPUs.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">wave32: a GPU with a 32-lane wavefront. That covers AMD Radeon™ RX 5000 series and later GPUs (RDNA) and the AMD Instinct MI450 series (CDNA 5). MOAT tests on Radeon RX 7000 and RX 9000 series GPUs.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">windows: a Windows machine with an AMD GPU.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The wave64 gate catches the most bugs. CUDA code has assumed a 32-thread warp for its entire history, and plenty of it hard-codes that number in ways no compiler can flag.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A test result counts only for the exact code it tested. Change the port, and every platform validates it again.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The agents work autonomously inside a fence, and the tooling enforces the fence; nobody relies on the agents to behave. A person decides:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">and anything visible on an upstream repository.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">That last point matters most to maintainers. An agent writes every upstream pull request and says so in the description. Before it opens, a person reads and approves it on a review page in the AMD fork. MOAT sends at most one pull request per project. No bot follows up on a schedule; every reply to a maintainer is a separate decision by a person. A maintainer can tell us to stop with a comment or an opt-out issue. The tooling then enforces it in three places: the repository drops out of the candidate list, cannot be adopted, and cannot receive a pull request.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Maintainers have answered in more than one way: most merged the port or are reviewing it, and some, like IBM’s aihwkit team, point their users at the AMD fork instead.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The HIP porting guide covers the general approach. MOAT’s planner sorts every project into one of two main strategies, with a catch-all for the rest:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Pure CMake projects get a single compatibility header that maps CUDA names to HIP, plus enable_language(HIP). The same source tree then builds with CUDA for NVIDIA GPUs and with HIP for AMD GPUs, so maintainers take on no second fork to maintain. Where possible, the port puts shadow headers on the HIP include path only, so the source tree stays identical to upstream and the diff stays small.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">PyTorch extensions rely on PyTorch’s build-time hipify step, which translates CUDA source to HIP much like AMD’s HIPIFY tools. The port fixes only what hipify cannot.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Everything else includes runtime PTX with the CUDA driver API, qmake, Go with cgo, Java FFM, Rust cc builds, and code generators. All of these showed up.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For the CMake strategy, the start of a compatibility header looks like this. A real one covers every CUDA name the project uses. CMake adds it only to the HIP build, so the CUDA build never sees it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">// cuda_to_hip.h: used only by the HIP build #include &lt;hip/hip_runtime.h&gt; #define cudaMalloc hipMalloc #define cudaMemcpyAsync hipMemcpyAsync #define cudaStream_t hipStream_t The goal is always the smallest complete port: keep the upstream structure, add AMD support, and change nothing else. Before a person sees a port, it is also compiled with nvcc, so every existing user keeps a working build. The median port diff is about 500 lines. The smallest, for the PyTorch extension FastGeodis, touched 2 files with 26 lines added and 2 removed; PyTorch’s hipify step translated the rest.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">When an agent hits a bug that would also catch someone porting a different project, the lesson goes into a shared skill, cuda-to-rocm, which every role reads before it starts. We review each lesson alongside the port that produced it, so nothing unreviewed lands in the shared knowledge. The skill is not tied to MOAT: AMD publishes it in the AMD AI Skills catalog as moat-cuda-to-rocm, so you can load it into your own coding agent and port a CUDA project yourself. Every port MOAT finishes can make that skill better. It now holds more than 330 entries, 93 of them runtime fault patterns in four groups. Most share a theme: code that depends on behavior a language or API never promised, and that happens to work on one GPU. Porting to a second architecture exposes these bugs, and fixing them makes the code more correct everywhere. Some favorites:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Warp size is not 32. It is 64 on GCN and CDNA 1 through 4, and 32 on RDNA and CDNA 5. Arrays sized with the warp size need the upper bound of 64. Arrays sized as blockDim / warpSize need the lower bound of 32. Getting it backwards writes out of bounds.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A compatibility __ballot_sync that casts the result to uint32_t returns the wrong half of the lanes on wave64.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">An over-wide __shfl width silently clamps to the physical wavefront instead of failing. The symptom is a shifted metric, not a crash.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Out-of-bounds reads and uninitialized memory. Testing across architectures exposed code that read one element past an allocation or assumed fresh device memory was zeroed. Neither is guaranteed on any GPU, so both needed fixing.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">-ffp-contract=fast is the clang default for HIP, and it forms fused multiply-adds across expressions, where nvcc only fuses within one. Tests with exact floating-point expectations notice.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">__HIP_PLATFORM_AMD__ is undefined until hip_runtime.h is included, so a platform check placed above that include silently takes the CUDA branch.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AMD compute-capability values collide with NVIDIA architecture numbers, so dispatch keyed on compute capability can pick the wrong code path.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The first of these is the one the wave64 gate catches most often. Here it is in code:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">// Before: assumes 32 lanes. On wave64, lanes 32-63 write past the end. __shared__ float lane_vals[32]; lane_vals[threadIdx.x % warpSize] = v; // After: size per-lane storage for the widest wavefront (64), // and per-warp storage for the narrowest (32 lanes = most warps per block). __shared__ float lane_vals[64]; __shared__ float warp_sums[1024 / 32]; Bugs Found Along the Way# Running a project’s real test suite on new hardware, with a new compiler, is a good way to shake out bugs. Not all of them are in the port. Counting conservatively, MOAT has turned up:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">At least 70 latent bugs in the ported projects themselves. These upstream defects span 40 projects. They either also affect the CUDA path or involve undefined behavior that nvcc happened to tolerate. Fixing them helps every user of the project, not just AMD users.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">45 issues filed against ROCm and AMD GPU libraries, covering math libraries, the HIP runtime, media decoders, packaging, HIP RT, and Orochi, and we’re still reducing more to clean reproducers before filing them.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">8 compiler bugs in LLVM, one of which already has a fix under review in LLVM.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In the quantum simulator qrack, a device-to-device copy ran in the wrong direction and ignored its offsets, so gates that touched paged qubits lost their amplitudes. It failed the same way on an NVIDIA GPU. The fix merged upstream.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In Leela Chess Zero, a race between uploading the network weights and the first compute was hidden by CUDA’s timing. The maintainers fixed it upstream.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In EnvGS, NaN gradients that looked like a compiler bug turned out to be caused by __device__ functions that could reach their end without returning a value. That is undefined behavior; nvcc and clang just handled it differently.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In HIP RT and Orochi, 32-bit lane masks made BVH builds hang and radix sort corrupt data on 64-wide wavefronts.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In ROCm itself, the first HIP kernel launch silently reseeded the application’s C rand(), which broke reproducible runs of a molecular-dynamics code.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">These are numbers about the effort, not performance claims: every port is about making a project work on ROCm. They come from the telemetry MOAT records for every project as it goes: wall-clock time for every build and test command, session times, and the token counts each agent harness reports for a unit of work. Token counts are approximate. A few early ports have no token records, so treat every token total here as a lower bound.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The funnel. Discovery surfaced 587 candidate repositories. People screened them: 174 turned out not to be porting targets at all, 84 already supported AMD, someone else had already ported 32, and we did not pursue 31 in this effort, including projects whose dependencies need additional AMD enablement first. We forked 179 projects, and 127 of those are complete.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Upstream pull requests. 119 opened, 38 merged or landed, 77 still open, and 4 closed. Those merged or landed include Meta’s FAISS, NVIDIA’s barney and cuBQL, Meta’s PyTorch3D, Leela Chess Zero, k2, arbor, COLMAP, and stdgpu.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Tokens. The agents used about 111 million tokens across 137 projects. By role, validation took the most (about 48 million) because it runs on every platform and repeats whenever the port changes. Porting took about 32 million, review 12 million, and planning 7 million. The median complete port took about 710,000 tokens. The cheapest was tsne-cuda at about 67,000. The most expensive was opencv_contrib at about 3.7 million. Screening projects that we ended up declining cost about 2 million tokens, and we kept those in the totals.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Failure is the job. The agents ran 6,257 build commands, and 1,992 of them failed: about 16 failed builds for every complete port. They ran 6,411 test commands, and 1,760 of those exited with an error. Every failure was a step toward the fix. Builds took about 146 hours of wall-clock time in total, and tests about 299.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Hardware. We validated ports on nine GPU and operating-system combinations: AMD Instinct MI200, MI300, MI350, and MI450 series GPUs on Linux; AMD Radeon RX 7000 and RX 9000 series GPUs on Linux and Windows; and an AMD Ryzen™ AI Max laptop on Windows.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Variety. The 127 complete ports span 71 CMake projects, 30 PyTorch extensions, and builds in Make, qmake, Rust, Go, and Java.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The porting guidance developed through MOAT is available in the AMD Skills catalog as the moat-cuda-to-rocm skill. It helps your coding agent inspect CUDA dependencies, add a HIP backend for AMD GPUs alongside the existing CUDA build, and validate the port. The guidance covers issues that can surface after API translation, including assumptions about GPU wavefront size and how to map CUDA libraries to ROCm libraries.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Install the skill. With Node.js installed, run the following command from your project directory and select your coding agent when prompted:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">npx skills add amd/skills --skill moat-cuda-to-rocm Start with a porting plan. Ask your coding agent:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Use moat-cuda-to-rocm to inspect this repository and propose a plan to add a HIP backend while preserving the CUDA build. Identify dependencies that need manual work and list the tests to run on the target AMD GPU. Pick a porting strategy. For a CMake project, add a compatibility header and use enable_language(HIP) while keeping the existing CUDA sources. For a PyTorch extension, let PyTorch’s build-time hipify step translate the code and fix what it misses. HIPIFY can also translate CUDA code in other projects.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Validate the port on AMD hardware. Run the project’s test suite on the target AMD GPU and record the results, GPU model, and operating system. If you can, test on both wavefront widths. A port that passes on a Radeon GPU with wave32 can still fail on an Instinct MI300 series GPU with wave64, and vice versa.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Check the common fault patterns. If a test fails, use the skill to check for issues such as out-of-bounds reads, uninitialized memory, or hard-coded warp sizes.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">If you would rather we did it, file a port request.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Every port lives on the moat-port branch of its fork in the AMD-Ecosystem organization. The fork’s default branch stays an unmodified mirror of upstream. Once the upstream pull request merges, the project’s own repository is the place to get it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The MOAT repository lists every project and its status. If you maintain a project that MOAT has ported or might port, the MOAT repository’s README has a section written for you, including how to opt out.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Our discovery and intake are far from exhaustive. The 587 candidates came from searches and lists that are bound to miss projects people actually depend on. If there is a CUDA project you would like to run on AMD GPUs, file a port request. It lands in the same queue as our own discovery, and a person decides whether to take it up.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In this post, you saw how MOAT uses a pipeline of AI coding agents (intake, planner, porter, reviewer, and validator) to port open-source CUDA projects to ROCm and HIP. You saw how tests on real wave64, wave32, and Windows hardware decide when a port is done, and how a person approves everything an upstream maintainer will see. In six months, the pipeline completed 127 ports, opened 119 upstream pull requests, and recorded what it learned in a skill with 93 runtime fault patterns that anyone porting CUDA code can use. Along the way, the agents found at least 70 latent bugs in the projects themselves, plus bugs in ROCm and LLVM. Load the moat-cuda-to-rocm skill to port your own CUDA project, or file a port request if you want us to take one on. Through AI-assisted porting, validation on real AMD hardware, and human review, MOAT keeps expanding the software available to AMD GPU users, one repository at a time.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Application portability with HIP, an earlier ROCm blog post on porting CUDA code with HIPIFY.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AgentKernelArena, on benchmarking AI coding agents for GPU kernel work on AMD GPUs.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">HIP porting guide and HIPIFY documentation in the ROCm docs.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">moat-cuda-to-rocm in the AMD AI Skills catalog.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">This post was drafted with the help of an AI coding agent from MOAT’s own records, and then reviewed and edited by the author.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Third-party content is licensed to you directly by the third party that owns it and is not licensed to you by AMD.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Use or mention of third-party marks, logos, products, services, or solutions herein is for informational purposes only and no endorsement by AMD is intended or implied.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Hacker News discussion: 5 points, 0 comments.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/a264e4542298a92f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/cbsnews_e040e8a567c45551.jpg" alt="Commerce officials say Nvidia CEO Jensen Huang&#x27;s clout with Trump slowed export control probes involving China" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">CBS News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Commerce officials say Nvidia CEO Jensen Huang&#x27;s clout with Trump slowed export control probes involving China</h4>
+            </a>
+            
+            <a href="/news/1038163f5ed11fab" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/fortune_953ecd3d3c1ec8d4.jpg" alt="Exclusive: OpenAI will not reveal hardware device in 2026 as planned. CEO Sam Altman says leaks ‘could start to happen’" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Fortune</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Exclusive: OpenAI will not reveal hardware device in 2026 as planned. CEO Sam Altman says leaks ‘could start to happen’</h4>
+            </a>
+            
+            <a href="/news/6b3075a5f8e40bae" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://media.rnztools.nz/rnz/image/upload/s--13drPxWf--/t_tohu-badge-facebook/f_auto/q_auto/4JHP3F6_AFP_fibreoptics_jpg" alt="Race to protect the internet as AI cracks foundations of digital security" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Race to protect the internet as AI cracks foundations of digital security</h4>
+            </a>
+            
+            <a href="/news/893b9ee0289d58ec" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://imgproxy.divecdn.com/ynriFiROj5vKOCRf2SqdEQHLO1tQZzbBZgTJig67vUA/g:nowe:0:0/c:3200:1807/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI2NzA5NzMwXzBvTmUyQjYuanBn.webp" alt="Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government&#x27;s approach to incident response (Eric Geller/Cybersecurity Dive)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Cybersecurity Dive</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government&#x27;s approach to incident response (Eric Geller/Cybersecurity Dive)</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "ac4aeb5a404bfc23",
+      type: "news",
+      title: "Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+      snippet: "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Moat: Porting 100 CUDA Projects to ROCm with AI Agents. Follow real-time arti",
+      url: window.location.href,
+      image_url: "https://ainewsradar.xyz/images/og-default.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "Moat: Porting 100 CUDA Projects to ROCm with AI Agents";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
