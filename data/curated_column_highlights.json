@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 17:21:05 UTC",
+  "generated_at": "2026-12-12 17:36:53 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 17:21:05 UTC",
+      "updated_at": "2026-12-12 17:36:53 UTC",
       "headline_item": {
-        "id": "c40b1e46f52b5477",
+        "id": "e35eab42965b29d0",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI代理深度重构现代农业供应链",
-        "title_en": "Farmers Are Often Early Tech Adopters. Here’s How They’re Using A.I.",
-        "source": "New York Times",
-        "author": "Eli Tan",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_1407314bacbec022.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_1407314bacbec022.jpg",
-        "published_at": "2026-12-12T17:05:01+00:00",
-        "url": "https://www.nytimes.com/2026/12/08/technology/ai-farming.html?unlocked_article_code=1.XVE.yaI1.wJgh3bL3Ttuf&smid=url-share",
-        "event_summary_zh": "华盛顿州果农Jon McCoy使用由John Deere收购的Orchard AI开发的Canary代理，大幅提升苹果产量预测精度",
-        "event_summary_en": "Jon McCoy, an apple grower in Prosser, Washington, deployed an AI agent named Canary developed by Orchard AI, a San Francisco startup acquired by John Deere last month. Canary collects field data via tractor-mounted cameras powered by Nvidia chips and moisture sensors to build digital twins of farms, assisting growers with precise fertilization, pruning, and harvesting schedules.",
+        "title_zh": "OpenAI发布环境能耗报告，单次查询能耗揭晓",
+        "title_en": "OpenAI’s new water and power numbers are missing the big picture",
+        "source": "The Verge AI",
+        "author": "Justine Calma",
+        "cover_image": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
+        "published_at": "2026-12-12T17:24:57+00:00",
+        "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+        "event_summary_zh": "OpenAI发布技术报告披露单次ChatGPT查询能耗与水耗，但回避了庞大数据中心对地方社区的真实环境冲击",
+        "event_summary_en": "OpenAI released a technical report revealing that a median ChatGPT query consumes 0.33 watt-hours of energy, 0.15 grams of CO2, and 0.002 milliliters of water. However, these self-reported figures exclude model training, chip manufacturing, and data center construction, failing to account for the actual strain massive hyperscale facilities place on local community grids and water supplies.",
         "core_facts_zh": [
-          "【核心事件】果农Jon McCoy与农业初创公司Orchard AI（已被John Deere收购）在美国华盛顿州Prosser果园：部署AI代理Canary采集毫米级作物数据并优化农场运营",
-          "【起因与机理】应对劳动力短缺、农资成本上升及农业极低利润率的严峻挑战",
-          "【核心事实细节】主体诉求与事件起因：果农面临劳动力短缺与成本飙升压力，引入AI代理优化产量预测与田间管理。",
-          "【行业影响与走向】行业影响与后续节点：John Deere通过收购加速农机智能化，推动每年每英亩百美元级的SaaS化农业转型。"
+          "【核心事件】人工智能研发机构OpenAI：发布技术报告量化单次查询能耗水耗并披露其局限性",
+          "【起因与机理】应对公众对人工智能高能耗与环境可持续性的持续质疑",
+          "【核心事实细节】OpenAI披露单次查询能耗中位数为0.33瓦时。",
+          "【行业影响与走向】报告承认未能评估超算集群对地方社区的真实生态影响。"
         ],
         "core_facts_en": [
-          "[Core Event] Grower Jon McCoy and agricultural startup Orchard AI (acquired by John Deere): Deployed the Canary AI agent to collect millimeter-level crop data and optimize farm operations",
-          "[Root Cause & Mechanism] To address labor shortages, rising fertilizer/diesel costs, and extremely thin profit margins in agriculture",
-          "[Key Metrics] The software costs around $100 an acre each year, fairly cheap for agriculture equipment, Mr.",
-          "[Industry Impact & Outlook] Industry impact: John Deere's acquisition accelerates smart agriculture and software-driven farming business models."
+          "[Core Event] AI research institution OpenAI: Published a technical report quantifying query-level energy and water footprints while acknowledging blind spots",
+          "[Root Cause & Mechanism] To address public scrutiny over the massive energy consumption and environmental sustainability of AI",
+          "[Key Fact Detail] OpenAI reported a median energy consumption of 0.33 watt-hours per query.",
+          "[Industry Impact & Outlook] The report acknowledges a blind spot regarding community-level ecological impacts."
         ],
-        "industry_impact_zh": "传统农机巨头通过收割垂直领域AI初创公司，正加速将重资产农机演进为边缘AI边缘计算节点。这种将传感器网络与大语言模型交互层深度结合的模式，标志着农业正从粗放式规模化迈向基于数字孪生的全自动化精细运营时代。",
-        "industry_impact_en": "Traditional agricultural machinery giants are accelerating the transformation of heavy equipment into edge AI computing nodes through the acquisition of vertical AI startups. This integration of sensor networks with LLM interactive layers marks agriculture's shift from broad-scale farming to full-automation precision operations based on digital twins."
+        "industry_impact_zh": "微观层面的查询能耗测算掩盖了宏观基础设施扩张对地方电网和水资源的物理极限压榨。随着超大规模智算集群向特定社区集中，合规压力将迫使科技巨头从单纯的能效优化转向直接承担地方能源基础设施的资本开支。",
+        "industry_impact_en": "Query-level energy metrics obscure the macro-level physical constraints that hyperscale infrastructure imposes on local power grids and water supplies. As massive AI clusters concentrate in specific communities, regulatory pressures will force tech giants to move beyond efficiency optimization and directly fund local energy infrastructure capital expenditures."
       },
       "headlines": [
+        {
+          "id": "e35eab42965b29d0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "OpenAI发布环境能耗报告，单次查询能耗揭晓",
+          "title_en": "OpenAI’s new water and power numbers are missing the big picture",
+          "source": "The Verge AI",
+          "author": "Justine Calma",
+          "cover_image": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_12e1c9afd6cf6d78.jpg",
+          "published_at": "2026-12-12T17:24:57+00:00",
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+          "event_summary_zh": "OpenAI发布技术报告披露单次ChatGPT查询能耗与水耗，但回避了庞大数据中心对地方社区的真实环境冲击",
+          "event_summary_en": "OpenAI released a technical report revealing that a median ChatGPT query consumes 0.33 watt-hours of energy, 0.15 grams of CO2, and 0.002 milliliters of water. However, these self-reported figures exclude model training, chip manufacturing, and data center construction, failing to account for the actual strain massive hyperscale facilities place on local community grids and water supplies.",
+          "core_facts_zh": [
+            "【核心事件】人工智能研发机构OpenAI：发布技术报告量化单次查询能耗水耗并披露其局限性",
+            "【起因与机理】应对公众对人工智能高能耗与环境可持续性的持续质疑",
+            "【核心事实细节】OpenAI披露单次查询能耗中位数为0.33瓦时。",
+            "【行业影响与走向】报告承认未能评估超算集群对地方社区的真实生态影响。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI research institution OpenAI: Published a technical report quantifying query-level energy and water footprints while acknowledging blind spots",
+            "[Root Cause & Mechanism] To address public scrutiny over the massive energy consumption and environmental sustainability of AI",
+            "[Key Fact Detail] OpenAI reported a median energy consumption of 0.33 watt-hours per query.",
+            "[Industry Impact & Outlook] The report acknowledges a blind spot regarding community-level ecological impacts."
+          ],
+          "industry_impact_zh": "微观层面的查询能耗测算掩盖了宏观基础设施扩张对地方电网和水资源的物理极限压榨。随着超大规模智算集群向特定社区集中，合规压力将迫使科技巨头从单纯的能效优化转向直接承担地方能源基础设施的资本开支。",
+          "industry_impact_en": "Query-level energy metrics obscure the macro-level physical constraints that hyperscale infrastructure imposes on local power grids and water supplies. As massive AI clusters concentrate in specific communities, regulatory pressures will force tech giants to move beyond efficiency optimization and directly fund local energy infrastructure capital expenditures."
+        },
+        {
+          "id": "8f37a08c69654e69",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "英国AI安全研究所发布前沿模型首份技术指南",
+          "title_en": "Britain's AI safety watchdog laid out its first playbook for frontier models",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_ed887d1edd4df95b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_ed887d1edd4df95b.jpg",
+          "published_at": "2026-12-12T17:18:55+00:00",
+          "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/",
+          "event_summary_zh": "英国AI安全研究所发布首批前沿AI模型安全开发讨论草案，涵盖内部风险监控与关键阶段前风控记录",
+          "event_summary_en": "The UK AI Security Institute (AISI) has published three technical discussion drafts for the safe development of frontier AI models, focusing on high-risk internal use monitoring, automated research transparency, and risk documentation before critical training stages. The drafts require developers to make testable safety claims reviewed by independent experts and governments, appoint responsible executives before major training runs, and establish mechanisms to prevent AI evasion.",
+          "core_facts_zh": [
+            "【核心事件】英国人工智能安全研究所（AISI）：发布首批前沿AI模型安全开发技术指南讨论草案",
+            "【起因与机理】应对前沿模型日益复杂且难以监控的技术演进速度，防范失控风险",
+            "【关键技术规格】AISI发布三份前沿AI模型安全开发讨论草案。",
+            "【各方立场与态度】强制规定重大训练前指定负责高管以落实问责。"
+          ],
+          "core_facts_en": [
+            "[Core Event] UK AI Security Institute (AISI): Published its first technical discussion drafts for safe frontier AI model development",
+            "[Root Cause & Mechanism] To counter the accelerating and hard-to-monitor evolution of frontier models and mitigate runaway risks",
+            "[Key Technical Spec] AISI released three discussion drafts for frontier AI safety development.",
+            "[Official Stance & Demand] Requires the appointment of responsible executives prior to major training runs for accountability."
+          ],
+          "industry_impact_zh": "英国AISI通过推动前沿模型开发商的显式风险审计和高管问责机制，试图将事后监管前置为带有法律约束力的事前合规准入。这种政策框架正在迫使Anthropic、OpenAI等头部企业将安全治理成本结构性 indices 结构性嵌入产品研发管线。",
+          "industry_impact_en": "By pushing for explicit risk audits and executive accountability mechanisms among frontier developers, the UK AISI is attempting to shift ex-post regulation toward legally binding ex-ante compliance barriers. This policy framework is forcing leading firms like Anthropic and OpenAI to structurally embed safety governance costs into their R&D pipelines."
+        },
         {
           "id": "c40b1e46f52b5477",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "传统农机巨头通过收割垂直领域AI初创公司，正加速将重资产农机演进为边缘AI边缘计算节点。这种将传感器网络与大语言模型交互层深度结合的模式，标志着农业正从粗放式规模化迈向基于数字孪生的全自动化精细运营时代。",
           "industry_impact_en": "Traditional agricultural machinery giants are accelerating the transformation of heavy equipment into edge AI computing nodes through the acquisition of vertical AI startups. This integration of sensor networks with LLM interactive layers marks agriculture's shift from broad-scale farming to full-automation precision operations based on digital twins."
-        },
-        {
-          "id": "759ea33477eed578",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "维珍航空 (Virgin Atlantic)、瑞安航空 (Ryanair) 和 Jet2 表示，客户数据受到支付处理商 Apexx 漏洞的影响；瑞安航空称约 50 万客户详细信息被盗取",
-          "title_en": "Virgin Atlantic, Ryanair, Jet2 say customer data was affected by a breach at payment processor Apexx; Ryanair says about 500K customer details were taken (Peter Campbell/Financial Times)",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F441d3585-f970-4711-86c6-8dc477987167.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-          "image_url": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F441d3585-f970-4711-86c6-8dc477987167.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
-          "published_at": "2026-12-12T15:45:01+00:00",
-          "url": "https://www.ft.com/content/bf4f5eb7-5827-43ec-bcb6-9d2088050674",
-          "event_summary_zh": "维珍航空加入了因支付提供商数据泄露而遭受打击的航空公司行列，航空业成为最新一个因涉嫌网络攻击而受到干扰的行业。维珍航空周六表示，大约 100 名客户的数据受到 Apexx 的泄露影响，Apexx 是一家主要的支付处理商",
-          "event_summary_en": "Payment processor Apexx suffered a security breach affecting multiple airlines including Virgin Atlantic, Ryanair, and Jet2, compromising hundreds of thousands of customer records. Ryanair reported about 500,000 affected customer details, while Jet2 confirmed 75,000 records leaked including limited payment information. Affected carriers have suspended partnerships with Apexx as the incident highlights systemic vulnerabilities in third-party aviation payment supply chains.",
-          "core_facts_zh": [
-            "【核心事件】维珍航空（Virgin Atlantic）、瑞安航空（Ryanair）、Jet2与支付处理商Apexx在全球航空客运与支付清算供应链网络：Apexx系统遭网络攻击导致多家中大型航司数十万条客户个人及预定数据泄露",
-            "【起因与机理】第三方支付与服务提供商网络防御体系存在漏洞并遭到外部黑客渗透",
-            "【关键数据与实测】瑞安航空约50万名、Jet2约7.5万名客户个人及预定信息外泄，部分涉支付数据。",
-            "【各方立场与态度】涉事航司已暂停与Apexx合作，暴露出第三方支付供应链的数字化安全短板。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Virgin Atlantic, Ryanair, Jet2, and payment processor Apexx: Data breach at Apexx exposed personal details and booking references for hundreds of thousands of airline customers",
-            "[Root Cause & Mechanism] Vulnerabilities in third-party payment vendor's security perimeter exploited by cyber attackers",
-            "[Key Metrics] Roughly 500K Ryanair and 75K Jet2 customer records compromised.",
-            "[Key Position & Outlook] Airlines suspend Apexx partnership, exposing vulnerabilities in third-party vendor security."
-          ],
-          "industry_impact_zh": "此次事件凸显了航司数字化转型中对第三方支付中枢高度依赖所带来的系统性风险。随着垂直领域支付网关逐渐成为勒索与数据窃取的核心靶点，产业链核心企业亟需建立严格的供应商安全审计与零信任隔离机制，以防范供应链源头的级联崩塌。",
-          "industry_impact_en": "This breach underscores the systemic risk posed by the aviation industry's deep reliance on centralized third-party payment hubs. As vertical payment gateways become prime targets for attackers, core enterprises must enforce rigorous vendor security audits and zero-trust isolation to prevent cascading failures across the supply chain."
-        },
-        {
-          "id": "dc2305668fc9a0dd",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英国原子能管理局遭遇网络攻击",
-          "title_en": "UK Atomic Energy Authority hit by cyber incident",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_34957c87072e2a9f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_34957c87072e2a9f.jpg",
-          "published_at": "2026-12-12T15:10:46+00:00",
-          "url": "https://www.ft.com/content/e989ebf2-345b-4849-97f2-9a3574c38ccc",
-          "event_summary_zh": "英国原子能管理局遭受网络安全事件，已紧急关闭部分微软服务并控制局势，核心运行设施安全未受影响",
-          "event_summary_en": "The UK Atomic Energy Authority (UKAEA) was hit by a cyber incident on Wednesday, prompting it to shut down access to some Microsoft services as a precautionary measure. Headquartered near Abingdon, Oxfordshire, UKAEA confirmed the incident has been contained with recovery work underway, emphasizing that its operational sites remain safe and secure without involving nuclear weapons or the national power grid.",
-          "core_facts_zh": [
-            "【核心事件】英国原子能管理局（UKAEA）首席执行官 Dennis Whyte 教授及相关机构：遭遇网络安全事件导致部分微软云服务关闭，目前局势已受控并展开系统恢复",
-            "【起因与机理】在人工智能时代背景下，关键科研及老旧数字基础设施面临日益严峻的网络渗透与地缘黑客攻击风险",
-            "【核心事实细节】英国原子能管理局遭遇突发网络安全事件并主动切断部分微软办公服务。",
-            "【各方立场与态度】凸显了前沿敏感能源科研资产在全球数字化与网络对抗环境下的脆弱性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] UK Atomic Energy Authority (UKAEA) led by CEO Prof. Dennis Whyte: Hit by a cyber incident leading to partial shutdown of Microsoft services; containment and recovery underway",
-            "[Root Cause & Mechanism] Growing cyber threats to critical research infrastructure and aging digital systems in the AI era",
-            "[Key Fact Detail] UKAEA faced a cyber incident and proactively shut down select Microsoft services.",
-            "[Key Position & Outlook] Highlights the cyber vulnerabilities of sensitive energy R&D infrastructure."
-          ],
-          "industry_impact_zh": "核聚变商业化正处于通往地缘能源主导权的关键窗口期，作为前沿敏感科研机构，UKAEA的网络脆弱性直接暴露出高精尖能源资产面临的地缘安全隐患。随着大国在商业聚变领域的竞争白热化，关键科研基础设施的数字防护已演变为国家级战略安全的底线防线。",
-          "industry_impact_en": "As commercial nuclear fusion approaches a geopolitical turning point, UKAEA's cyber vulnerability exposes severe security risks facing advanced energy R&D assets. With major powers racing to commercialize fusion, digital defense of critical research infrastructure has become a paramount national security imperative."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 17:21:05 UTC",
+      "updated_at": "2026-12-12 17:36:53 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 17:21:06 UTC",
+      "updated_at": "2026-12-12 17:36:53 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,396 Stars (总星标 19,068)",
+            "📈 社区热度指数级飙升：本周新增 +13,393 Stars (总星标 19,085)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,396 stars this week (19,068 total)",
+            "📈 Exponential community momentum: +13,393 stars this week (19,085 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
