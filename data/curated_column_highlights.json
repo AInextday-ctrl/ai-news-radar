@@ -1,68 +1,68 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-12 23:20:15 UTC",
+  "generated_at": "2026-12-12 23:40:15 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-12 23:20:15 UTC",
+      "updated_at": "2026-12-12 23:40:15 UTC",
       "headline_item": {
-        "id": "7bc6336663c3d7f7",
+        "id": "43379f1d4fb2a447",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI 声称证明了 Schanuel 猜想 [pdf]",
-        "title_en": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+        "title_zh": "OpenAI形式化验证黎曼猜想进展",
+        "title_en": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
         "source": "Hacker News",
-        "author": "ColinWright",
+        "author": "pelican0",
         "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
         "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
-        "published_at": "2026-12-12T21:35:37Z",
-        "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
-        "event_summary_zh": "极客社区热议OpenAI在形式化数学证明领域取得的新进展，引发关于AI辅助数学定理证明的讨论",
-        "event_summary_en": "Hacker News discussed recent developments regarding OpenAI's work on formal mathematical proofs, highlighting advancements in machine-verified mathematical reasoning. This reflects AI's ongoing shift toward rigorous, logic-driven problem-solving.",
+        "published_at": "2026-12-12T22:48:46Z",
+        "url": "https://math.mit.edu/~drew/erh/",
+        "event_summary_zh": "OpenAI通过Lean证明助手成功对扩展黎曼猜想的数学形式化定义及1081个相关模块进行了机器全检校验",
+        "event_summary_en": "OpenAI research team successfully passed machine-level checks for 1,081 mathematical modules related to the Extended Riemann Hypothesis using the Lean interactive theorem prover. The codebase encompasses 199,784 lines of formalizations regarding Millennium Prize Problems, marking a significant milestone in AI-assisted rigorous mathematical proof generation and verification.",
         "core_facts_zh": [
-          "【核心事件】OpenAI研发团队在Hacker News极客社区：探讨AI在形式化数学猜想证明方面的应用与突破",
-          "【起因与机理】大模型在严密逻辑与形式化数学证明能力上的边界探索",
-          "【核心事实细节】极客社区关注AI形式化数学证明新进展。",
-          "【各方立场与态度】体现AI向严密科学推理演进的技术趋势。"
+          "【核心事件】OpenAI数学研究与形式化验证团队在Lean交互式定理证明器及数论存储库环境：完成包含黎曼猜想、广义黎曼猜想及Hecke L函数在内的1081个模块（共199,784行代码）的形式化验证",
+          "【起因与机理】探索大语言模型在超长逻辑链、高阶抽象数学推理以及零错误机器形式化证明中的能力边界",
+          "【关键数据与实测】OpenAI完成扩展黎曼猜想相关1081个Lean模块的形式化机器校验。",
+          "【各方立场与态度】展示了大模型在处理高阶严密数学证明与符号逻辑校验上的潜力。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI research team (Hacker News): Discussing AI applications and breakthroughs in formal mathematical conjecture proofs",
-          "[Root Cause & Mechanism] Exploring the boundaries of LLMs in rigorous logic and formal theorem proving",
-          "[Key Fact Detail] Geek community focus on AI formal mathematical proofs.",
-          "[Industry Impact & Outlook] Reflecting the trend toward rigorous scientific reasoning."
+          "[Core Event] OpenAI mathematical research and formal verification team: Passed automated checks for 1,081 modules (199,784 lines of code) covering the Riemann Hypothesis and related conjectures",
+          "[Root Cause & Mechanism] To evaluate and push the boundaries of AI models in executing ultra-long logical chains and zero-error formal mathematical reasoning",
+          "[Key Metrics] That is, if $\\zeta(s) = 0$, $s \\neq 1$, and $s$ is not a trivial zero $-2(n+1)$ for some $n \\in \\mathbb{N}$, then $\\operatorname{Re}(s) = \\frac{1}{2}$.",
+          "[Key Position & Outlook] Demonstrates AI potential in high-order rigorous mathematical proofs and logic checks."
         ],
-        "industry_impact_zh": "大模型在形式化数学证明中的应用，标志着AI正从概率预测向确定性逻辑推理演进。攻克高阶数学猜想不仅验证了推理时计算（Inference-time Compute）的潜力，也为构建具备自校验能力的科学发现大模型奠定了基础。",
-        "industry_impact_en": "The application of large models in formal mathematical proofs marks AI's evolution from probabilistic prediction to deterministic logical reasoning. Conquering advanced mathematical conjectures validates the potential of inference-time compute and lays the foundation for self-verifying scientific AI."
+        "industry_impact_zh": "大模型从统计概率预测向符号逻辑推理的跃迁，正通过Lean等形式化证明工具获得硬约束校验底座。这种将神经网络生成能力与定理证明器对齐的技术路线，为解决算法幻觉和实现数学级可靠性开辟了全新的工程路径。",
+        "industry_impact_en": "The transition of large models from statistical prediction to symbolic logic reasoning is increasingly anchored by hard-constraint checks via formal provers like Lean. Aligning neural generation with theorem provers opens a viable engineering pathway to mitigate hallucinations and achieve mathematical reliability."
       },
       "headlines": [
         {
-          "id": "7bc6336663c3d7f7",
+          "id": "43379f1d4fb2a447",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI 声称证明了 Schanuel 猜想 [pdf]",
-          "title_en": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+          "title_zh": "OpenAI形式化验证黎曼猜想进展",
+          "title_en": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
           "source": "Hacker News",
-          "author": "ColinWright",
+          "author": "pelican0",
           "cover_image": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
           "image_url": "https://images.openai.com/blob/574ebad3-c5b7-4147-920f-07440409a341/introducing-the-misalignment-reporting-framework.png",
-          "published_at": "2026-12-12T21:35:37Z",
-          "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
-          "event_summary_zh": "极客社区热议OpenAI在形式化数学证明领域取得的新进展，引发关于AI辅助数学定理证明的讨论",
-          "event_summary_en": "Hacker News discussed recent developments regarding OpenAI's work on formal mathematical proofs, highlighting advancements in machine-verified mathematical reasoning. This reflects AI's ongoing shift toward rigorous, logic-driven problem-solving.",
+          "published_at": "2026-12-12T22:48:46Z",
+          "url": "https://math.mit.edu/~drew/erh/",
+          "event_summary_zh": "OpenAI通过Lean证明助手成功对扩展黎曼猜想的数学形式化定义及1081个相关模块进行了机器全检校验",
+          "event_summary_en": "OpenAI research team successfully passed machine-level checks for 1,081 mathematical modules related to the Extended Riemann Hypothesis using the Lean interactive theorem prover. The codebase encompasses 199,784 lines of formalizations regarding Millennium Prize Problems, marking a significant milestone in AI-assisted rigorous mathematical proof generation and verification.",
           "core_facts_zh": [
-            "【核心事件】OpenAI研发团队在Hacker News极客社区：探讨AI在形式化数学猜想证明方面的应用与突破",
-            "【起因与机理】大模型在严密逻辑与形式化数学证明能力上的边界探索",
-            "【核心事实细节】极客社区关注AI形式化数学证明新进展。",
-            "【各方立场与态度】体现AI向严密科学推理演进的技术趋势。"
+            "【核心事件】OpenAI数学研究与形式化验证团队在Lean交互式定理证明器及数论存储库环境：完成包含黎曼猜想、广义黎曼猜想及Hecke L函数在内的1081个模块（共199,784行代码）的形式化验证",
+            "【起因与机理】探索大语言模型在超长逻辑链、高阶抽象数学推理以及零错误机器形式化证明中的能力边界",
+            "【关键数据与实测】OpenAI完成扩展黎曼猜想相关1081个Lean模块的形式化机器校验。",
+            "【各方立场与态度】展示了大模型在处理高阶严密数学证明与符号逻辑校验上的潜力。"
           ],
           "core_facts_en": [
-            "[Core Event] OpenAI research team (Hacker News): Discussing AI applications and breakthroughs in formal mathematical conjecture proofs",
-            "[Root Cause & Mechanism] Exploring the boundaries of LLMs in rigorous logic and formal theorem proving",
-            "[Key Fact Detail] Geek community focus on AI formal mathematical proofs.",
-            "[Industry Impact & Outlook] Reflecting the trend toward rigorous scientific reasoning."
+            "[Core Event] OpenAI mathematical research and formal verification team: Passed automated checks for 1,081 modules (199,784 lines of code) covering the Riemann Hypothesis and related conjectures",
+            "[Root Cause & Mechanism] To evaluate and push the boundaries of AI models in executing ultra-long logical chains and zero-error formal mathematical reasoning",
+            "[Key Metrics] That is, if $\\zeta(s) = 0$, $s \\neq 1$, and $s$ is not a trivial zero $-2(n+1)$ for some $n \\in \\mathbb{N}$, then $\\operatorname{Re}(s) = \\frac{1}{2}$.",
+            "[Key Position & Outlook] Demonstrates AI potential in high-order rigorous mathematical proofs and logic checks."
           ],
-          "industry_impact_zh": "大模型在形式化数学证明中的应用，标志着AI正从概率预测向确定性逻辑推理演进。攻克高阶数学猜想不仅验证了推理时计算（Inference-time Compute）的潜力，也为构建具备自校验能力的科学发现大模型奠定了基础。",
-          "industry_impact_en": "The application of large models in formal mathematical proofs marks AI's evolution from probabilistic prediction to deterministic logical reasoning. Conquering advanced mathematical conjectures validates the potential of inference-time compute and lays the foundation for self-verifying scientific AI."
+          "industry_impact_zh": "大模型从统计概率预测向符号逻辑推理的跃迁，正通过Lean等形式化证明工具获得硬约束校验底座。这种将神经网络生成能力与定理证明器对齐的技术路线，为解决算法幻觉和实现数学级可靠性开辟了全新的工程路径。",
+          "industry_impact_en": "The transition of large models from statistical prediction to symbolic logic reasoning is increasingly anchored by hard-constraint checks via formal provers like Lean. Aligning neural generation with theorem provers opens a viable engineering pathway to mitigate hallucinations and achieve mathematical reliability."
         },
         {
           "id": "5e72ef39332ea614",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-12 23:20:15 UTC",
+      "updated_at": "2026-12-12 23:40:15 UTC",
       "author": "Thibault Sottiaux (Tibo)",
       "author_handle": "@thsottiaux",
       "author_role_zh": "OpenAI Codex 负责人 / 前沿模型产品主管",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-12 23:20:15 UTC",
+      "updated_at": "2026-12-12 23:40:15 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
