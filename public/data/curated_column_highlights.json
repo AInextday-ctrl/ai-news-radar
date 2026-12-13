@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 21:36:00 UTC",
+  "generated_at": "2026-12-13 21:52:27 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 21:36:01 UTC",
+      "updated_at": "2026-12-13 21:52:27 UTC",
       "headline_item": {
-        "id": "ffb60836430dc400",
+        "id": "3c0ea2abc51b52f3",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "华盛顿安全智库C4ADS揭秘AI芯片走私网",
-        "title_en": "The quiet DC outfit that helped crack open Megaspeed says it’s ‘just the tip of the iceberg’",
-        "source": "TechCrunch",
-        "author": "Connie Loizos",
-        "cover_image": "https://ainewsradar.xyz/images/tc_1f334f5b76ffb6ce.jpg",
-        "image_url": "https://ainewsradar.xyz/images/tc_1f334f5b76ffb6ce.jpg",
-        "published_at": "2026-12-13T20:26:04+00:00",
-        "url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/",
-        "event_summary_zh": "华盛顿安全智库C4ADS指出，新加坡Megaspeed等AI芯片走私案只是冰山一角，跨境隐蔽供应链与空壳公司规避出口管制的情况依然严峻",
-        "event_summary_en": "Varun Vira, executive director of the DC-based global security nonprofit C4ADS, stated that the chip-diversion scandal surrounding Singapore-based Megaspeed is just the tip of the iceberg. Using corporate plumbing analysis, the nonprofit identified three primary illicit pathways—direct university procurement, third-country transshipment, and obscured shell companies—through which restricted Nvidia AI chips bypass US export controls.",
+        "title_zh": "AI对齐核心标准与多学科治理博弈",
+        "title_en": "Who Decides If an AI Is ‘Aligned’?",
+        "source": "Hacker News",
+        "author": "odig",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-13T21:00:22Z",
+        "url": "https://www.wsj.com/opinion/who-decides-if-an-ai-is-aligned-47696e43",
+        "event_summary_zh": "探讨AI安全性与模型对齐的多学科治理框架，重点聚焦有用性、诚实与无害性标准",
+        "event_summary_en": "The AI research community is actively examining cross-disciplinary frameworks for AI safety and model alignment, aiming to prevent unintended or malicious harm. Current alignment efforts heavily rely on the 'Triple-H' framework—Helpfulness, Honesty, and Harmlessness—to steer model behaviors toward human values and intentions.",
         "core_facts_zh": [
-          "【核心事件】华盛顿全球安全智库高级防御研究中心（C4ADS）执行董事瓦伦·维拉（Varun Vira）与英伟达公司（Nvidia）CEO黄仁勋：C4ADS通过追踪企业股权与贸易流水，揭露了受美国出口管制限制的英伟达AI芯片通过东南亚空壳公司、高校研究机构及第三国转运流入中国市场的多条隐蔽供应链。",
-          "【起因与机理】中国企业为规避美国日益严厉的AI芯片出口管制，在东南亚等地设立复杂的离岸空壳公司与转运网络进行合规穿透。",
-          "【核心事实细节】C4ADS指出Megaspeed芯片走私案仅为全球违规贸易网络冰山一角。",
-          "【各方立场与态度】突显当前美国对华AI硬件出口管制在穿透式供应链监管上面临的严峻挑战。"
+          "【核心事件】AI研究人员与安全治理机构在全球人工智能安全与治理领域：探讨模型对齐的跨学科标准与Triple-H行为准则",
+          "【起因与机理】随着高能力AI系统在关键领域的广泛部署，控制与对齐风险成为行业核心痛点",
+          "【关键技术规格】跨学科AI安全研究聚焦模型鲁棒性与对齐机制。",
+          "【各方立场与态度】平衡商业落地效能与人类价值观控制的长期博弈。"
         ],
         "core_facts_en": [
-          "[Core Event] Varun Vira (Executive Director of C4ADS) and Jensen Huang (CEO of Nvidia): C4ADS exposed how restricted Nvidia AI chips are smuggled through Southeast Asian shell companies, academic institutions, and transshipment hubs by analyzing corporate ownership plumbing and trade flows.",
-          "[Root Cause & Mechanism] Chinese entities established complex offshore cutouts and routing networks in Southeast Asia to evade tightening US AI export controls.",
-          "[Key Metrics] Here, the group found records of at least 56 restricted chips, worth $1.",
-          "[Key Position & Outlook] Highlights severe structural challenges in enforcing cross-border AI hardware export controls."
+          "[Core Event] AI researchers and safety governance bodies: Discussing cross-disciplinary standards and the Triple-H framework for model alignment",
+          "[Root Cause & Mechanism] Mitigating catastrophic risks and controlling high-capability AI deployments in critical sectors",
+          "[Key Fact Detail] Interdisciplinary AI safety research focuses on robustness and alignment.",
+          "[Key Position & Outlook] Balancing commercial utility with strict human value alignment."
         ],
-        "industry_impact_zh": "该事件暴露出当前以国别为基础的AI硬件出口管制正遭遇严重的“离岸代持与跨境转运”结构性漏洞。随着监管不断向东南亚及中亚延伸，芯片合规审查的重点将从单纯的终端买家核查，彻底转向穿透式企业最终受益人（UBO）审计与供应链物流全链路溯源。",
-        "industry_impact_en": "This case exposes structural vulnerabilities in country-based AI hardware export controls driven by offshore cutouts and transshipment. As regulatory enforcement expands to Southeast Asia, compliance scrutiny will inevitably shift from simple end-user verification to exhaustive Ultimate Beneficial Ownership (UBO) audits and full-chain supply chain provenance tracking."
+        "industry_impact_zh": "模型对齐已从早期的理论探讨演变为决定AI商业化落地与合规准入的核心瓶颈。Triple-H准则在实际工程落地中常面临内在张力，如何在提升模型有用性的同时避免过度安全限制导致的性能衰减，将是各厂商构建技术壁垒的关键。",
+        "industry_impact_en": "Model alignment has shifted from theoretical debate to a critical engineering bottleneck determining commercial deployment and regulatory compliance. Resolving the inherent trade-offs within the Triple-H framework remains a pivotal challenge for AI labs seeking to balance utility with rigorous safety."
       },
       "headlines": [
+        {
+          "id": "3c0ea2abc51b52f3",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI对齐核心标准与多学科治理博弈",
+          "title_en": "Who Decides If an AI Is ‘Aligned’?",
+          "source": "Hacker News",
+          "author": "odig",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-13T21:00:22Z",
+          "url": "https://www.wsj.com/opinion/who-decides-if-an-ai-is-aligned-47696e43",
+          "event_summary_zh": "探讨AI安全性与模型对齐的多学科治理框架，重点聚焦有用性、诚实与无害性标准",
+          "event_summary_en": "The AI research community is actively examining cross-disciplinary frameworks for AI safety and model alignment, aiming to prevent unintended or malicious harm. Current alignment efforts heavily rely on the 'Triple-H' framework—Helpfulness, Honesty, and Harmlessness—to steer model behaviors toward human values and intentions.",
+          "core_facts_zh": [
+            "【核心事件】AI研究人员与安全治理机构在全球人工智能安全与治理领域：探讨模型对齐的跨学科标准与Triple-H行为准则",
+            "【起因与机理】随着高能力AI系统在关键领域的广泛部署，控制与对齐风险成为行业核心痛点",
+            "【关键技术规格】跨学科AI安全研究聚焦模型鲁棒性与对齐机制。",
+            "【各方立场与态度】平衡商业落地效能与人类价值观控制的长期博弈。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI researchers and safety governance bodies: Discussing cross-disciplinary standards and the Triple-H framework for model alignment",
+            "[Root Cause & Mechanism] Mitigating catastrophic risks and controlling high-capability AI deployments in critical sectors",
+            "[Key Fact Detail] Interdisciplinary AI safety research focuses on robustness and alignment.",
+            "[Key Position & Outlook] Balancing commercial utility with strict human value alignment."
+          ],
+          "industry_impact_zh": "模型对齐已从早期的理论探讨演变为决定AI商业化落地与合规准入的核心瓶颈。Triple-H准则在实际工程落地中常面临内在张力，如何在提升模型有用性的同时避免过度安全限制导致的性能衰减，将是各厂商构建技术壁垒的关键。",
+          "industry_impact_en": "Model alignment has shifted from theoretical debate to a critical engineering bottleneck determining commercial deployment and regulatory compliance. Resolving the inherent trade-offs within the Triple-H framework remains a pivotal challenge for AI labs seeking to balance utility with rigorous safety."
+        },
         {
           "id": "ffb60836430dc400",
           "tag_zh": "📰 业界动态",
@@ -92,52 +121,23 @@
           ],
           "industry_impact_zh": "端到端低延迟全双工语音架构打破传统级联瓶颈，以极低边际成本加速多模态实时交互在各端侧应用场景的规模化普及。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "f01776791b23c244",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "研究显示大模型每15天生成文本量等同全网",
-          "title_en": "AI is writing the equivalent of the public internet every 15 days",
-          "source": "Hacker News",
-          "author": "theanonymousone",
-          "cover_image": "https://www.sid.ai/share.png",
-          "image_url": "https://www.sid.ai/share.png",
-          "published_at": "2026-12-13T19:06:06Z",
-          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
-          "event_summary_zh": "最新研究表明，到2026年12月，大语言模型生成的输出Token总量预计将达到人类在所有数字源中创作总量的1.7倍，相当于每15天产出相当于整个索引公共网络的文本量",
-          "event_summary_en": "Recent research estimates that by December 2026, large language models (LLMs) will have generated output tokens equivalent to 1.7 times the total text written by humans across all digital sources. The study indicates that LLMs produced a volume of output tokens matching the entire indexed public web every 15 days in 2026, substantiating projections that synthetic content will vastly exceed human output.",
-          "core_facts_zh": [
-            "【核心事件】研究机构与学术分析团队：发布关于大语言模型输出Token增长速率的量化研究，指出2026年每15天产出相当于整个索引公共网络的文本量，总量将达人类数字创作总量的1.7倍",
-            "【起因与机理】为了用严谨的经验数据和方法论验证埃隆·马斯克等业界人士关于AI内容爆发式增长的预测，评估合成文本对数字内容生态的深远影响",
-            "【关键数据与实测】2026年12月前LLM输出Token总量预计将达人类数字创作总量的1.7倍。",
-            "【各方立场与态度】合成文本爆发式增长对传统数据过滤、搜索索引及模型训练回灌机制提出严峻挑战。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Research analysts and academic modelers: Quantified that LLM output tokens will reach 1.7x total human-written digital text by Dec 2026, generating the equivalent of the indexed public web every 15 days",
-            "[Root Cause & Mechanism] To provide rigorous empirical methodology validating predictions by tech leaders regarding the exponential supremacy of synthetic content over human output",
-            "[Key Metrics] The comment was viewed 23M times, but the associated chart lists no sources and features no supporting analysis or rationale.",
-            "[Key Position & Outlook] Explosive synthetic text growth challenges traditional data filtering, search indexing, and recursive training loops."
-          ],
-          "industry_impact_zh": "合成文本呈指数级超越人类创作，意味着传统的互联网文本检索、训练数据过滤及内容真伪验证机制正面临根本性失效。当AI生成内容反向成为未来大模型训练的主要喂养源时，如何防范模型坍塌与信息熵增，将成为决定下一代基础架构演进成败的核心分水岭。",
-          "industry_impact_en": "The exponential dominance of synthetic text over human-authored data signals the structural obsolescence of traditional web indexing and data curation pipelines. As AI-generated content increasingly feeds future model training loops, preventing model collapse and informational entropy will dictate the next frontier of infrastructure viability."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 21:36:01 UTC",
+      "updated_at": "2026-12-13 21:52:27 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
       "author_role_en": "AI Engineer / Tech Builder",
       "author_avatar": "https://unavatar.io/x/ylecun",
-      "url": "https://x.com/ylecun/status/2132167442856300956",
-      "published_at": "2026-12-13T17:35:06+00:00",
-      "quote_zh": "5年后，你几乎肯定会后悔退学。\n我从来没有遇到过任何人告诉我“我希望我从博士学位中退学”\n我遇到了很多很多人，他们告诉我“我从博士学位中退学了，但愿我没有这么做”\n\n随着人工智能的进步，对有远见、有品味、有研究能力、有能力知道哪些事情还没有做、哪些事情可以做的人的需求将会增加。\n\n对拥有高级学位的人的需求“更多”，而对受过基础大学教育的人的需求却在减少",
-      "quote_en": "5 years later, you will almost certainly regret dropping out. \nI never met anyone who told me \"I wish I had dropped out of my PhD\" \nI met many, many people who told me \"I dropped out of my PhD and wish I had not\" \n\nAs AI makes progress, the need for people with a vision, with a taste and ability for research, and an ability to know what has not been done and what can work will increase. \n\nThere is *more* demand for people with advanced degrees and diminishing demand for folks with a basic college education",
-      "thesis_zh": "深入探讨Yann LeCun 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
-      "thesis_en": "Dissecting crucial inflection points in Yann LeCun on AI, highlighting system trade-offs and engineering shifts.",
+      "url": "https://x.com/ylecun/status/2132220058999165333",
+      "published_at": "2026-12-13T21:04:11+00:00",
+      "quote_zh": "现有知识触手可及。\n但博士学位会教你如何提出新想法、新概念、新方法、新理论，然后根据现有技术对它们进行测试，而不是欺骗自己认为你刚刚发明了自切片面包以来最好的东西。\n这是一个完整的方法论：科学方法。\n人工智能可以回答问题并解决问题。\n攻读博士学位可以教会您提出哪些问题以及值得解决哪些问题。",
+      "quote_en": "Existing knowledge is at your fingertips. \nBut a PhD teaches you how to come up with new ideas, new concepts, new methods, new theories, and then to test them against the prior art without fooling yourself into thinking you just invented the best thing since sliced bread.\nIt's a whole methodology: the scientific method. \nAI can answer questions and solve problems. \nDoing a PhD teaches you what questions to ask and what problems are worth solving.",
+      "thesis_zh": "深入探讨推理架构与深度思考的关键演进，直指核心工程落地与技术范式转移。",
+      "thesis_en": "Dissecting crucial inflection points in Reasoning & Deep Search, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
@@ -150,20 +150,20 @@
       },
       "titans": [
         {
-          "id": "4f8d68689cee2622",
+          "id": "2b35753be34cc20f",
           "name": "Yann LeCun",
           "handle": "@ylecun",
           "role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/x/ylecun",
-          "topic_zh": "Yann LeCun 行业前沿观",
-          "topic_en": "Yann LeCun on AI",
-          "event_context_zh": "做、哪些事情可以做的人的需求将会增加。\n\n对拥有高级学位的人的需求“更多”，而对受过基础大学教育的人的需求却在减少",
-          "event_context_en": "5 years later, you will almost certainly regret dropping out. \nI never met anyone who told me \"I wish I had dropped out ",
-          "quote_zh": "5年后，你几乎肯定会后悔退学。\n我从来没有遇到过任何人告诉我“我希望我从博士学位中退学”\n我遇到了很多很多人，他们告诉我“我从博士学位中退学了，但愿我没有这么做”\n\n随着人工智能的进步，对有远见、有品味、有研究能力、有能力知道哪些事情还没有做、哪些事情可以做的人的需求将会增加。\n\n对拥有高级学位的人的需求“更多”，而对受过基础大学教育的人的需求却在减少",
-          "quote_en": "5 years later, you will almost certainly regret dropping out. \nI never met anyone who told me \"I wish I had dropped out of my PhD\" \nI met many, many people who told me \"I dropped out of my PhD and wish I had not\" \n\nAs AI makes progress, the need for people with a vision, with a taste and ability for research, and an ability to know what has not been done and what can work will increase. \n\nThere is *more* demand for people with advanced degrees and diminishing demand for folks with a basic college education",
-          "thesis_zh": "深入探讨Yann LeCun 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Yann LeCun on AI, highlighting system trade-offs and engineering shifts.",
+          "topic_zh": "推理架构与深度思考",
+          "topic_en": "Reasoning & Deep Search",
+          "event_context_zh": "士学位可以教会您提出哪些问题以及值得解决哪些问题。",
+          "event_context_en": "Existing knowledge is at your fingertips. \nBut a PhD teaches you how to come up with new ideas, new concepts, new method",
+          "quote_zh": "现有知识触手可及。\n但博士学位会教你如何提出新想法、新概念、新方法、新理论，然后根据现有技术对它们进行测试，而不是欺骗自己认为你刚刚发明了自切片面包以来最好的东西。\n这是一个完整的方法论：科学方法。\n人工智能可以回答问题并解决问题。\n攻读博士学位可以教会您提出哪些问题以及值得解决哪些问题。",
+          "quote_en": "Existing knowledge is at your fingertips. \nBut a PhD teaches you how to come up with new ideas, new concepts, new methods, new theories, and then to test them against the prior art without fooling yourself into thinking you just invented the best thing since sliced bread.\nIt's a whole methodology: the scientific method. \nAI can answer questions and solve problems. \nDoing a PhD teaches you what questions to ask and what problems are worth solving.",
+          "thesis_zh": "深入探讨推理架构与深度思考的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Reasoning & Deep Search, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -174,8 +174,8 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-13T17:35:06+00:00",
-          "url": "https://x.com/ylecun/status/2132167442856300956"
+          "published_at": "2026-12-13T21:04:11+00:00",
+          "url": "https://x.com/ylecun/status/2132220058999165333"
         },
         {
           "id": "cb2bf69c7954bd8d",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 21:36:01 UTC",
+      "updated_at": "2026-12-13 21:52:27 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
