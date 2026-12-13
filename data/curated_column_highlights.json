@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 23:23:13 UTC",
+  "generated_at": "2026-12-13 23:37:15 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 23:23:13 UTC",
+      "updated_at": "2026-12-13 23:37:15 UTC",
       "headline_item": {
         "id": "fdefc4e50bba3357",
         "tag_zh": "📰 业界动态",
@@ -124,7 +124,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 23:23:13 UTC",
+      "updated_at": "2026-12-13 23:37:15 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -232,6 +232,34 @@
           "url": "https://x.com/thsottiaux/status/2131982894872789205"
         },
         {
+          "id": "93642a845173e7ee",
+          "name": "@rohanpaul_ai",
+          "handle": "@rohanpaul_ai",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/rohanpaul_ai",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "人代理会在许多任务中保留历史记录、内存和文件。早期任务中剩余的脚本和假设可能会悄悄地破坏后面的任务。\n\n他们在 1 个会话中将 GAIA2 和 SWE-Bench Pro 作为最多 40 个任务的序列运行，任务和评分器保持不变。然后，Seq-RL 在遵循 100K 令牌会话历史记录的 6 任务延续上训练 30B 模型。\n\nOpus 4.6 和 GPT-5.4 保持了分数，而 DeepSeek v4 Pro 下降了 5.9 分，并且所有 3 者写入的令牌都减少了 20% 到 60%。在训练中看不见的 SWE-Bench Pro 上，Seq-RL 将下降幅度降至 6.0 分，而单任务 RL 的下降幅度为 21.9 分。\n\n在长时间持续的会话中测试您的代理，而不仅仅是新鲜的会话，并考虑以这种方式培训他们。",
+          "event_context_en": "New Meta paper finds agents doing task after task in 1 session cut effort and skip checks.\n\nFound agents working through",
+          "quote_zh": "新的元论文发现，代理在 1 个会话中完成一项又一项任务，从而减少工作量并跳过检查。\n\n发现执行长时间任务会话的代理写入的令牌减少了 20% 到 60%，并且 1M 令牌上下文使每个模型变得更糟。\n\n基准会在任务之间重置代理，但真正的编码和个人代理会在许多任务中保留历史记录、内存和文件。早期任务中剩余的脚本和假设可能会悄悄地破坏后面的任务。\n\n他们在 1 个会话中将 GAIA2 和 SWE-Bench Pro 作为最多 40 个任务的序列运行，任务和评分器保持不变。然后，Seq-RL 在遵循 100K 令牌会话历史记录的 6 任务延续上训练 30B 模型。\n\nOpus 4.6 和 GPT-5.4 保持了分数，而 DeepSeek v4 Pro 下降了 5.9 分，并且所有 3 者写入的令牌都减少了 20% 到 60%。在训练中看不见的 SWE-Bench Pro 上，Seq-RL 将下降幅度降至 6.0 分，而单任务 RL 的下降幅度为 21.9 分。\n\n在长时间持续的会话中测试您的代理，而不仅仅是新鲜的会话，并考虑以这种方式培训他们。",
+          "quote_en": "New Meta paper finds agents doing task after task in 1 session cut effort and skip checks.\n\nFound agents working through long task sessions wrote 20% to 60% fewer tokens, and a 1M-token context made every model worse.\n\nBenchmarks reset the agent between tasks, but real coding and personal agents keep history, memory, and files across many tasks. Leftover scripts and assumptions from earlier tasks can quietly break later ones.\n\nThey ran GAIA2 and SWE-Bench Pro as sequences of up to 40 tasks in 1 session, with tasks and graders unchanged. Seq-RL then trains a 30B model on 6-task continuations that follow a 100K-token session history.\n\nOpus 4.6 and GPT-5.4 held their scores, while DeepSeek v4 Pro lost 5.9 points, and all 3 wrote 20% to 60% fewer tokens. On SWE-Bench Pro, unseen in training, Seq-RL cut the drop to 6.0 points, versus 21.9 for single-task RL.\n\nTest your agents in long persistent sessions, not only fresh ones, and consider training them that way too.",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-13T23:15:00+00:00",
+          "url": "https://x.com/rohanpaul_ai/status/2132252980032536589"
+        },
+        {
           "id": "269e6ae4fa759f0b",
           "name": "@sarbjeetjohal",
           "handle": "@sarbjeetjohal",
@@ -258,40 +286,12 @@
           },
           "published_at": "2026-12-13T22:56:35+00:00",
           "url": "https://x.com/sarbjeetjohal/status/2132248344563187945"
-        },
-        {
-          "id": "f97848f4ae42e7b0",
-          "name": "@SuJinyan6",
-          "handle": "@SuJinyan6",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/SuJinyan6",
-          "topic_zh": "Scaling 路线与算力",
-          "topic_en": "Scaling Laws & Compute",
-          "event_context_zh": "字里有扩散这个词，但它只是用扩散来起草和加速。）\n\n由于运行的请求很少，正常解码每次都会生成一个令牌，并且受到内存带宽的限制，因此大多数 GPU 计算处于空闲状态。该模型将空闲计算用于绘图。每一遍都会以正常的自回归方式检查 7 个草稿令牌，并将它们保留到它拒绝的第一个令牌。同一遍在一个扩散步骤中填充了 16 个掩模位置，这些位置成为下一个草稿。没有单独的草案模型，也没有第二次通过。平均有 2.2 个草稿通过，检查又添加了 1 个代币，因此每次通过提交 3.2 个代币。\n\n在一台 B200 上，单个请求的解码速度比自回归运行的相同权重快 2.1 倍。随着更多请求共享 GPU，增益会缩小，因为闲置的计算量会减少。 4 至 64 个请求时为 1.7 至 1.8 倍，128 个请求时为 1.4 倍。",
-          "event_context_en": "They trained ZAYA1.5-8B-Diffusion, an 8.8B mixture-of-experts LLM with 1.3B active parameters, to draft and check its ow",
-          "quote_zh": "他们训练了 ZAYA1.5-8B-Diffusion，这是一种具有 1.3B 活动参数的 8.8B 专家混合 LLM，在一次前向传递中起草和检查自己的令牌。这使得解码速度提高了 2.1 倍，而无需更改输出分布。 （注：这不是扩散模型，虽然名字里有扩散这个词，但它只是用扩散来起草和加速。）\n\n由于运行的请求很少，正常解码每次都会生成一个令牌，并且受到内存带宽的限制，因此大多数 GPU 计算处于空闲状态。该模型将空闲计算用于绘图。每一遍都会以正常的自回归方式检查 7 个草稿令牌，并将它们保留到它拒绝的第一个令牌。同一遍在一个扩散步骤中填充了 16 个掩模位置，这些位置成为下一个草稿。没有单独的草案模型，也没有第二次通过。平均有 2.2 个草稿通过，检查又添加了 1 个代币，因此每次通过提交 3.2 个代币。\n\n在一台 B200 上，单个请求的解码速度比自回归运行的相同权重快 2.1 倍。随着更多请求共享 GPU，增益会缩小，因为闲置的计算量会减少。 4 至 64 个请求时为 1.7 至 1.8 倍，128 个请求时为 1.4 倍。",
-          "quote_en": "They trained ZAYA1.5-8B-Diffusion, an 8.8B mixture-of-experts LLM with 1.3B active parameters, to draft and check its own tokens in one forward pass. This makes decoding up to 2.1x faster without changing the output distribution. （Note: this is not a diffusion model, though it has the word \"diffusion\" in its name, it just uses diffusion to draft and speed up.)\n\nWith few requests running, normal decoding makes one token per pass and is limited by memory bandwidth, so most GPU compute sits idle. This model spends the idle compute on drafting. Each pass checks 7 draft tokens the normal autoregressive way and keeps them up to the first one it rejects. The same pass fills 16 masked positions in one diffusion step, and these become the next draft. There is no separate draft model and no second pass. On average 2.2 drafts pass, and the check adds one more token, so each pass commits 3.2 tokens.\n\nOn one B200, a single request decodes 2.1x faster than the same weights running autoregressively. The gain shrinks as more requests share the GPU, because less compute is left idle. It is 1.7x to 1.8x from 4 to 64 requests and 1.4x at 128.",
-          "thesis_zh": "深入探讨Scaling 路线与算力的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Scaling Laws & Compute, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-13T21:40:04+00:00",
-          "url": "https://x.com/SuJinyan6/status/2132229091227205937"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 23:23:13 UTC",
+      "updated_at": "2026-12-13 23:37:15 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
