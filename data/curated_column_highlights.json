@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 08:09:02 UTC",
+  "generated_at": "2026-12-13 08:23:21 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 08:09:02 UTC",
+      "updated_at": "2026-12-13 08:23:21 UTC",
       "headline_item": {
-        "id": "8cb01569b87d3fc0",
+        "id": "43240e1a795c8018",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "自动驾驶实验室融合机器人与AI加速材料研发",
-        "title_en": "A look at the increasingly prevalent companies and academic facilities that combine robotics and AI to keep a constant cycle of experiments running (Rachel Brazil/Knowable Magazine)",
-        "source": "Knowable Magazine",
-        "author": "Knowable Magazine",
-        "cover_image": "https://knowablemagazine.org/docserver/fulltext/autonomous-labs-1200x630.jpg",
-        "image_url": "https://knowablemagazine.org/docserver/fulltext/autonomous-labs-1200x630.jpg",
-        "published_at": "2026-12-13T07:00:00+00:00",
-        "url": "https://knowablemagazine.org/content/article/technology/2026/the-rise-of-autonomous-labs-in-materials-science",
-        "event_summary_zh": "全球学术机构与科技企业正将人工智能与机器人技术深度融合，打造能够自主规划、执行并解读实验的自驱动实验室，以打破传统材料科学研发周期过长的瓶颈",
-        "event_summary_en": "Academic and industrial leaders, including chemical engineer Matthew McDonald of Drexel University and Hermann Tribukait, cofounder and CEO of Atinary Technologies, highlight that modern self-driving labs are moving beyond mere laboratory automation by integrating AI for experimental planning and design. By combining robotic arms with automated analysis tools like electron microscopes, these platforms significantly compress the decades-long R&D cycles traditionally required for advanced materials such as lithium-ion batteries and clean energy catalysts.",
+        "title_zh": "AI代理攻破HDMI视频加密，泄露三星等303款显示器密钥",
+        "title_en": "AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video — keys decrypt HDCP 2.x protected HDMI video; revoking them could cut off owners of up to 303 models",
+        "source": "Hacker News",
+        "author": "Shane Downing",
+        "cover_image": "https://ainewsradar.xyz/images/toms_f7bdb07ef93060c3.jpg",
+        "image_url": "https://ainewsradar.xyz/images/toms_f7bdb07ef93060c3.jpg",
+        "published_at": "2026-12-13T07:24:56Z",
+        "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+        "event_summary_zh": "安全研究员利用AI代理分析多款显示器固件，提取出HDCP 2.x私钥并成功解密4K视频内容",
+        "event_summary_en": "Security researcher Xusheng Li utilized an AI agent to analyze 814 monitor firmware images from brands like Samsung, LG, and Asus, successfully extracting 12 HDCP 2.x private keys used for HDMI link protection. By using a programmed development board to masquerade as a monitor, the researcher bypassed copy protection mechanisms to decrypt 4K video streams across 303 affected monitor models, primarily stemming from the reuse of pre-provisioned keys in third-party components.",
         "core_facts_zh": [
-          "【核心事件】德雷克塞尔大学化学工程师马修·麦克唐纳与Atinary Technologies联合创始人兼CEO赫尔曼·特里布凯特：推动机器人与人工智能深度融合，打造能够自主规划、执行及解析实验循环的自驱动实验室平台",
-          "【起因与机理】传统材料科学研发周期过长（如锂电池耗时超20年），无法满足全球应对气候变化与能源转型的紧迫需求",
-          "【核心事实细节】学术与企业界正推进AI与机器人的深度融合，构建能够自主思考与规划的自驱动实验室。",
-          "【各方立场与态度】旨在解决传统材料研发耗时过长的行业痛点，以应对全球能源转型与气候变化的紧迫时间压力。"
+          "【核心事件】Vector 35研究员 李旭晟：通过AI代理自动化分析814个固件镜像，提取出12个HDCP 2.x私钥并解密受保护的4K视频",
+          "【起因与机理】显示器制造商在scaler芯片或HDMI接收端组件中重复使用相同的预置私钥导致系统性漏洞",
+          "【关键数据与实测】AI代理自动化逆向814个固件镜像并提取HDCP 2.x私钥。",
+          "【各方立场与态度】吊销密钥将面临导致大量合法终端用户无法播放高清视频的合规难题。"
         ],
         "core_facts_en": [
-          "[Core Event] Matthew McDonald (Chemical Engineer, Drexel University) and Hermann Tribukait (Co-founder & CEO, Atinary Technologies): Developing self-driving lab platforms that integrate robotics and AI to autonomously plan, execute, and interpret experimental cycles",
-          "[Root Cause & Mechanism] Traditional materials science R&D cycles are too prolonged (e.g., over 20 years for lithium-ion batteries) to meet urgent climate and energy transition demands",
-          "[Key Metrics] This $300 million, 6,000-square-meter autonomous R&D facility in Berlin is planned for launch in 2028.",
-          "[Official Stance & Demand] Addressing the critical pain point of prolonged R&D cycles to meet urgent global energy transition and climate timelines."
+          "[Core Event] Xusheng Li, researcher at Vector 35: Automated analysis of 814 firmware images via AI agent to extract 12 HDCP 2.x private keys and decrypt protected 4K video",
+          "[Root Cause & Mechanism] Systemic vulnerability caused by manufacturers reusing pre-provisioned private keys across scaler chips and HDMI receiver components",
+          "[Key Metrics] By using a programmed development board to masquerade as a monitor, the researcher bypassed copy protection mechanisms to decrypt 4K video streams across 303 affected monitor models, primarily stemming from the reuse of pre-provisioned keys in third-party components.",
+          "[Industry Impact & Outlook] Revoking keys risks disrupting millions of legitimate end-users' protected playback capabilities."
         ],
-        "industry_impact_zh": "自驱动实验室的崛起标志着材料科学从经验驱动向算法与自动化范式的根本性跃迁。通过打通实验设计到微观结构解析的数字闭环，该技术不仅将显著压缩清洁能源和电池材料的商业化时间窗口，还将重塑化工与新能源领域的上游供应链竞争力。",
-        "industry_impact_en": "The rise of self-driving labs signifies a fundamental paradigm shift in materials science from empirical trial-and-error to algorithm-driven automation. By closing the digital loop from experimental design to microstructure analysis, this technology will drastically compress commercialization timelines for clean energy and battery materials, reshaping upstream supply chain competitiveness."
+        "industry_impact_zh": "该事件暴露了消费电子供应链在第三方芯片组件集成上的安全短板，固件中硬编码私钥的惯例正面临AI自动化逆向工具的严峻挑战。若数字内容保护组织（DCP）选择大规模吊销泄露密钥，将导致数百万合法消费者无法正常播放高带宽数字内容，在安全合规与用户体验之间制造了巨大的博弈困境。",
+        "industry_impact_en": "This incident exposes the security vulnerabilities in consumer electronics supply chains regarding third-party component integration, as hardcoded private keys in firmware face severe challenges from automated AI reverse-engineering tools. If the Digital Content Protection (DCP) organization chooses to revoke the leaked keys at scale, it will disrupt millions of legitimate consumers attempting to play protected media, creating a stark trade-off between security compliance and user experience."
       },
       "headlines": [
+        {
+          "id": "43240e1a795c8018",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI代理攻破HDMI视频加密，泄露三星等303款显示器密钥",
+          "title_en": "AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video — keys decrypt HDCP 2.x protected HDMI video; revoking them could cut off owners of up to 303 models",
+          "source": "Hacker News",
+          "author": "Shane Downing",
+          "cover_image": "https://ainewsradar.xyz/images/toms_f7bdb07ef93060c3.jpg",
+          "image_url": "https://ainewsradar.xyz/images/toms_f7bdb07ef93060c3.jpg",
+          "published_at": "2026-12-13T07:24:56Z",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+          "event_summary_zh": "安全研究员利用AI代理分析多款显示器固件，提取出HDCP 2.x私钥并成功解密4K视频内容",
+          "event_summary_en": "Security researcher Xusheng Li utilized an AI agent to analyze 814 monitor firmware images from brands like Samsung, LG, and Asus, successfully extracting 12 HDCP 2.x private keys used for HDMI link protection. By using a programmed development board to masquerade as a monitor, the researcher bypassed copy protection mechanisms to decrypt 4K video streams across 303 affected monitor models, primarily stemming from the reuse of pre-provisioned keys in third-party components.",
+          "core_facts_zh": [
+            "【核心事件】Vector 35研究员 李旭晟：通过AI代理自动化分析814个固件镜像，提取出12个HDCP 2.x私钥并解密受保护的4K视频",
+            "【起因与机理】显示器制造商在scaler芯片或HDMI接收端组件中重复使用相同的预置私钥导致系统性漏洞",
+            "【关键数据与实测】AI代理自动化逆向814个固件镜像并提取HDCP 2.x私钥。",
+            "【各方立场与态度】吊销密钥将面临导致大量合法终端用户无法播放高清视频的合规难题。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Xusheng Li, researcher at Vector 35: Automated analysis of 814 firmware images via AI agent to extract 12 HDCP 2.x private keys and decrypt protected 4K video",
+            "[Root Cause & Mechanism] Systemic vulnerability caused by manufacturers reusing pre-provisioned private keys across scaler chips and HDMI receiver components",
+            "[Key Metrics] By using a programmed development board to masquerade as a monitor, the researcher bypassed copy protection mechanisms to decrypt 4K video streams across 303 affected monitor models, primarily stemming from the reuse of pre-provisioned keys in third-party components.",
+            "[Industry Impact & Outlook] Revoking keys risks disrupting millions of legitimate end-users' protected playback capabilities."
+          ],
+          "industry_impact_zh": "该事件暴露了消费电子供应链在第三方芯片组件集成上的安全短板，固件中硬编码私钥的惯例正面临AI自动化逆向工具的严峻挑战。若数字内容保护组织（DCP）选择大规模吊销泄露密钥，将导致数百万合法消费者无法正常播放高带宽数字内容，在安全合规与用户体验之间制造了巨大的博弈困境。",
+          "industry_impact_en": "This incident exposes the security vulnerabilities in consumer electronics supply chains regarding third-party component integration, as hardcoded private keys in firmware face severe challenges from automated AI reverse-engineering tools. If the Digital Content Protection (DCP) organization chooses to revoke the leaked keys at scale, it will disrupt millions of legitimate consumers attempting to play protected media, creating a stark trade-off between security compliance and user experience."
+        },
         {
           "id": "8cb01569b87d3fc0",
           "tag_zh": "📰 业界动态",
@@ -91,41 +120,12 @@
           ],
           "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "1d9321f4a09e046d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Setpoint 的人工智能工具可帮助贷款人和借款人进行资产支持融资交易，该公司从 Hg 筹集了约 3.3 亿美元以推动其欧洲扩张",
-          "title_en": "Setpoint, whose AI-powered tools help lenders and borrowers navigate asset-backed financing transactions, raised ~$330M from Hg to drive its European expansion (Dan Willis/FinTech Global)",
-          "source": "FinTech Global",
-          "author": "FinTech Global",
-          "cover_image": "https://fintech.global/wp-content/uploads/2026/12/Setpoint-lands-330m-to-take-ABF-verification-to-Europe-scaled.jpg",
-          "image_url": "https://fintech.global/wp-content/uploads/2026/12/Setpoint-lands-330m-to-take-ABF-verification-to-Europe-scaled.jpg",
-          "published_at": "2026-12-13T06:50:01+00:00",
-          "url": "https://fintech.global/2026/12/10/setpoint-lands-330m-to-take-abf-verification-to-europe/",
-          "event_summary_zh": "Setpoint 是一个为资产支持金融 (ABF) 设定运营标准的人工智能平台，已从 Hg 筹集了约 3.3 亿美元的成长型股权投资。这笔交易为该公司提供了资金，可以扩展到欧洲并开发更多人工智能产品，而此时贷方需要证明其抵押品背后的内容。汞投资于",
-          "event_summary_en": "Setpoint, an AI platform setting the operating standard for asset-backed finance (ABF), has raised a growth equity investment of around $330m from Hg.\n\nThe deal gives the company money to expand into Europe and build more AI products, at a time when lenders want proof of what sits behind their collateral.\n\nHg invests in European and transatlantic software and services businesses. Setpoint’s three founders, Stuart Wall, Ben Rubenstein and Michael Lam, will stay in charge of the business and keep",
-          "core_facts_zh": [
-            "【核心事件】Setpoint 的人工智能工具可帮助贷款人和借款人进行资产支持融资交易，该公司从 Hg 筹集了约 3.3 亿美元以推动其欧洲扩张",
-            "【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
-            "【关键数据与实测】Setpoint 是一个为资产支持金融 (ABF) 设定运营标准的人工智能平台，已从 Hg 筹集了约 3.3 亿美元的成长型股权投资。",
-            "【各方立场与态度】Setpoint在全球产业与技术前沿一线。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Setpoint, whose AI-powered tools help lenders and borrowers navigate asset-backed financing transactions, raised ~$330M from Hg to drive its European expansion (Dan Willis/FinTech Global)",
-            "[Root Cause & Mechanism] Setpoint, an AI platform setting the operating standard for asset-backed finance (ABF), has raised a growth equity investment of around $330m from Hg.",
-            "[Key Fact Detail] The deal gives the company money to expand into Europe and build more AI products, at a time when lenders want proof of what sits behind their collateral.",
-            "[Industry Analysis] Setpoint’s three founders, Stuart Wall, Ben Rubenstein and Michael Lam, will stay in charge of the business and keep."
-          ],
-          "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 08:09:02 UTC",
+      "updated_at": "2026-12-13 08:23:21 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -140,10 +140,10 @@
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "152.0k",
-        "likes": "38.2k",
-        "comments": "2.1k",
-        "retweets": "5.6k",
+        "views": "",
+        "likes": "",
+        "comments": "",
+        "retweets": "",
         "platform": "x",
         "verified": true
       },
@@ -166,10 +166,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "152.0k",
-            "likes": "38.2k",
-            "comments": "2.1k",
-            "retweets": "5.6k",
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
             "platform": "x",
             "verified": true
           },
@@ -292,14 +292,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 08:09:02 UTC",
+      "updated_at": "2026-12-13 08:23:21 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "178.3k",
+        "stars": "178.4k",
         "weekly_growth_zh": "本周暴增 +19,818 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,818 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -330,7 +330,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "178.3k",
+          "stars": "178.4k",
           "weekly_growth_zh": "本周暴增 +19,818 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,818 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -390,7 +390,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "21.1k",
+          "stars": "21.2k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -401,12 +401,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +13,980 Stars (总星标 21,127)",
+            "📈 社区热度指数级飙升：本周新增 +13,997 Stars (总星标 21,175)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +13,980 stars this week (21,127 total)",
+            "📈 Exponential community momentum: +13,997 stars this week (21,175 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
