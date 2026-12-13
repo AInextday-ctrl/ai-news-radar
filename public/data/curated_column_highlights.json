@@ -1,45 +1,74 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 22:52:30 UTC",
+  "generated_at": "2026-12-13 23:08:03 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 22:52:30 UTC",
+      "updated_at": "2026-12-13 23:08:03 UTC",
       "headline_item": {
-        "id": "823e00bfa4a4cb9f",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "提升AI生成代码的生产环境可靠性路径",
-        "title_en": "How to make AI-generated code reliable enough for production",
-        "source": "VentureBeat AI",
-        "author": "VentureBeat AI",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-13T22:15:00+00:00",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQY184Q0N6bFlpYjJ5eXlpdVd3Wm9RVXkxRWNPZV9oZVYzV0RXZXNSTmt2cGpRZGxQa0JlREFrSkZVQ0FpNmk4TlhncTVsODBpOHAtRTZHdDNpdXAzRWQ1aF9PWmxaa3pPVmdoY0g5N0NYWTA3UF8wc29GZV9PbGQwT3BiV0RzMlFZY0E4dENtbmRmbmxfTGpiMVF1eWNYUFVhUUFJYk54Vm1lWFdxbUg4Wk1PQUY?oc=5",
-        "event_summary_zh": "探讨如何解决AI生成代码在实际生产环境中的可靠性与稳定性瓶颈，优化工程落地难题",
-        "event_summary_en": "VentureBeat published an analysis on improving the reliability of AI-generated code for production environments, addressing LLM hallucinations and logic gaps in software engineering. The industry is leveraging enhanced testing frameworks, static code analysis, and RAG to bridge the gap between toy demos and industrial deployment.",
+        "id": "593924d1b9fa5cec",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "OpenAI发布数学难题验证成果",
+        "title_en": "OpenAI releases twelve manuscripts claiming solutions to long-standing math problems, including the abc and Schanuel conjectures, some with Lean-verified proofs (Truman Dickerson/Business Insider)",
+        "source": "Business Insider",
+        "author": "Business Insider",
+        "cover_image": "https://i.insider.com/6b1da028cc2b68f64e732e4d?width=1200&format=jpeg",
+        "image_url": "https://i.insider.com/6b1da028cc2b68f64e732e4d?width=1200&format=jpeg",
+        "published_at": "2026-12-13T22:56:06+00:00",
+        "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12",
+        "event_summary_zh": "OpenAI宣布利用未公开的内部模型破解了包括abc猜想、Schanuel猜想及广义黎曼猜想在内的多项数学难题",
+        "event_summary_en": "OpenAI research team has presented solutions for twelve long-standing mathematical problems, including the abc conjecture, Schanuel's conjecture, and the extended Riemann Hypothesis. The organization claims these proofs have been verified using the Lean programming language, marking a shift toward AI-driven breakthroughs in formal science.",
         "core_facts_zh": [
-          "【核心事件】VentureBeat与AI软件工程研究机构在企业级软件开发与生产环境：探讨并提出提升AI生成代码可靠性的架构设计与测试验证方法",
-          "【起因与机理】克服当前AI代码生成工具在复杂工程逻辑、错误排查及长周期维护方面的固有缺陷",
-          "【关键技术规格】聚焦AI生成代码在企业生产环境中的可靠性瓶颈与逻辑漏洞。",
-          "【各方立场与态度】推动代码生成工具从辅助开发向工业级工程落地演进。"
+          "【核心事件】OpenAI（人工智能研究机构）、Sam Altman（CEO）、Dan Roberts（研究主管）在数学理论领域及AI研究发布平台：发布十二项数学难题解决方案，并声称利用Lean程序进行自动化验证",
+          "【起因与机理】旨在验证AI在复杂逻辑推演与形式化数学证明中的推理能力",
+          "【核心事实细节】OpenAI发布十二项长期数学难题的AI解决方案。",
+          "【各方立场与态度】该成果尚待数学学术界同行评审以确认其论证严密性。"
         ],
         "core_facts_en": [
-          "[Core Event] VentureBeat and AI software engineering researchers: Explored architectural designs and verification methods to improve AI-generated code reliability",
-          "[Root Cause & Mechanism] To overcome inherent limitations of current AI coding tools in complex logic and long-term maintenance",
-          "[Key Technical Spec] Focuses on reliability bottlenecks and logic gaps of AI-generated code in production.",
-          "[Key Position & Outlook] Drives the evolution of coding tools from peripheral assistants to industrial-grade deployment."
+          "[Core Event] OpenAI, Sam Altman (CEO), Dan Roberts (Research Lead): Published proofs for twelve math problems, claimed verification via Lean",
+          "[Root Cause & Mechanism] To demonstrate the reasoning capabilities of AI models in complex logical and formal mathematical derivation",
+          "[Key Fact Detail] OpenAI unveils AI-driven solutions for twelve long-standing math problems.",
+          "[Key Position & Outlook] Results await peer review within the academic mathematical community."
         ],
-        "industry_impact_zh": "AI编程工具的竞争正从单纯的代码补全速度，加速转向对大规模代码库上下文的理解深度与形式化验证能力。谁能率先解决生成代码的安全漏洞与回归测试难题，谁就能真正切入企业核心代码库的预算池。",
-        "industry_impact_en": "Competition in AI coding is shifting from raw completion speed to deep repository-level context understanding and formal verification. Whoever first solves security vulnerabilities and regression testing in generated code will capture enterprise core software budgets."
+        "industry_impact_zh": "此次发布将AI从单纯的生成式应用推向形式化科学验证领域，标志着模型不仅依赖概率预测，更开始尝试通过结构化语言构建严密逻辑链条。若Lean验证能够成为工业标准，将重塑数学界对算法辅助研究的认可机制，加速基础理论向应用技术的转化效率。",
+        "industry_impact_en": "This release pushes AI beyond generative applications into formal scientific verification, signaling that models are evolving from probabilistic prediction to structured logical reasoning. If Lean-based verification gains industrial acceptance, it will reshape the mathematical community's reliance on algorithmic research, drastically accelerating the translation of basic theory into practical innovation."
       },
       "headlines": [
+        {
+          "id": "593924d1b9fa5cec",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "OpenAI发布数学难题验证成果",
+          "title_en": "OpenAI releases twelve manuscripts claiming solutions to long-standing math problems, including the abc and Schanuel conjectures, some with Lean-verified proofs (Truman Dickerson/Business Insider)",
+          "source": "Business Insider",
+          "author": "Business Insider",
+          "cover_image": "https://i.insider.com/6b1da028cc2b68f64e732e4d?width=1200&format=jpeg",
+          "image_url": "https://i.insider.com/6b1da028cc2b68f64e732e4d?width=1200&format=jpeg",
+          "published_at": "2026-12-13T22:56:06+00:00",
+          "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12",
+          "event_summary_zh": "OpenAI宣布利用未公开的内部模型破解了包括abc猜想、Schanuel猜想及广义黎曼猜想在内的多项数学难题",
+          "event_summary_en": "OpenAI research team has presented solutions for twelve long-standing mathematical problems, including the abc conjecture, Schanuel's conjecture, and the extended Riemann Hypothesis. The organization claims these proofs have been verified using the Lean programming language, marking a shift toward AI-driven breakthroughs in formal science.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI（人工智能研究机构）、Sam Altman（CEO）、Dan Roberts（研究主管）在数学理论领域及AI研究发布平台：发布十二项数学难题解决方案，并声称利用Lean程序进行自动化验证",
+            "【起因与机理】旨在验证AI在复杂逻辑推演与形式化数学证明中的推理能力",
+            "【核心事实细节】OpenAI发布十二项长期数学难题的AI解决方案。",
+            "【各方立场与态度】该成果尚待数学学术界同行评审以确认其论证严密性。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI, Sam Altman (CEO), Dan Roberts (Research Lead): Published proofs for twelve math problems, claimed verification via Lean",
+            "[Root Cause & Mechanism] To demonstrate the reasoning capabilities of AI models in complex logical and formal mathematical derivation",
+            "[Key Fact Detail] OpenAI unveils AI-driven solutions for twelve long-standing math problems.",
+            "[Key Position & Outlook] Results await peer review within the academic mathematical community."
+          ],
+          "industry_impact_zh": "此次发布将AI从单纯的生成式应用推向形式化科学验证领域，标志着模型不仅依赖概率预测，更开始尝试通过结构化语言构建严密逻辑链条。若Lean验证能够成为工业标准，将重塑数学界对算法辅助研究的认可机制，加速基础理论向应用技术的转化效率。",
+          "industry_impact_en": "This release pushes AI beyond generative applications into formal scientific verification, signaling that models are evolving from probabilistic prediction to structured logical reasoning. If Lean-based verification gains industrial acceptance, it will reshape the mathematical community's reliance on algorithmic research, drastically accelerating the translation of basic theory into practical innovation."
+        },
         {
           "id": "823e00bfa4a4cb9f",
           "tag_zh": "💼 商业落地",
           "tag_en": "💼 Business Cases",
-          "title_zh": "提升AI生成代码的生产环境可靠性路径",
+          "title_zh": "如何使人工智能生成的代码足够可靠以用于生产",
           "title_en": "How to make AI-generated code reliable enough for production",
           "source": "VentureBeat AI",
           "author": "VentureBeat AI",
@@ -48,21 +77,19 @@
           "published_at": "2026-12-13T22:15:00+00:00",
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQY184Q0N6bFlpYjJ5eXlpdVd3Wm9RVXkxRWNPZV9oZVYzV0RXZXNSTmt2cGpRZGxQa0JlREFrSkZVQ0FpNmk4TlhncTVsODBpOHAtRTZHdDNpdXAzRWQ1aF9PWmxaa3pPVmdoY0g5N0NYWTA3UF8wc29GZV9PbGQwT3BiV0RzMlFZY0E4dENtbmRmbmxfTGpiMVF1eWNYUFVhUUFJYk54Vm1lWFdxbUg4Wk1PQUY?oc=5",
           "event_summary_zh": "探讨如何解决AI生成代码在实际生产环境中的可靠性与稳定性瓶颈，优化工程落地难题",
-          "event_summary_en": "VentureBeat published an analysis on improving the reliability of AI-generated code for production environments, addressing LLM hallucinations and logic gaps in software engineering. The industry is leveraging enhanced testing frameworks, static code analysis, and RAG to bridge the gap between toy demos and industrial deployment.",
+          "event_summary_en": "How to make AI-generated code reliable enough for production VentureBeat",
           "core_facts_zh": [
-            "【核心事件】VentureBeat与AI软件工程研究机构在企业级软件开发与生产环境：探讨并提出提升AI生成代码可靠性的架构设计与测试验证方法",
-            "【起因与机理】克服当前AI代码生成工具在复杂工程逻辑、错误排查及长周期维护方面的固有缺陷",
-            "【关键技术规格】聚焦AI生成代码在企业生产环境中的可靠性瓶颈与逻辑漏洞。",
-            "【各方立场与态度】推动代码生成工具从辅助开发向工业级工程落地演进。"
+            "【核心事件】如何使人工智能生成的代码足够可靠以用于生产",
+            "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+            "【关键技术规格】如何使人工智能生成的代码足够可在全球产业与技术前沿一线。"
           ],
           "core_facts_en": [
-            "[Core Event] VentureBeat and AI software engineering researchers: Explored architectural designs and verification methods to improve AI-generated code reliability",
-            "[Root Cause & Mechanism] To overcome inherent limitations of current AI coding tools in complex logic and long-term maintenance",
-            "[Key Technical Spec] Focuses on reliability bottlenecks and logic gaps of AI-generated code in production.",
-            "[Key Position & Outlook] Drives the evolution of coding tools from peripheral assistants to industrial-grade deployment."
+            "[Core Event] Industry Leaders: How to make AI-generated code reliable enough for production",
+            "[Context & Motivation] How to make AI-generated code reliable enough for production VentureBeat.",
+            "[Key Technical Spec] How to make AI-generated code reliable enough for production."
           ],
-          "industry_impact_zh": "AI编程工具的竞争正从单纯的代码补全速度，加速转向对大规模代码库上下文的理解深度与形式化验证能力。谁能率先解决生成代码的安全漏洞与回归测试难题，谁就能真正切入企业核心代码库的预算池。",
-          "industry_impact_en": "Competition in AI coding is shifting from raw completion speed to deep repository-level context understanding and formal verification. Whoever first solves security vulnerabilities and regression testing in generated code will capture enterprise core software budgets."
+          "industry_impact_zh": "自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         },
         {
           "id": "eb80380b2953a4b5",
@@ -92,41 +119,12 @@
           ],
           "industry_impact_zh": "此项投资标志着存储与代工巨头正加速通过资本纽带绑定本土最具潜力的AI芯片设计力量，意图在NVIDIA主导的GPU生态之外构建差异化的亚洲AI硬件联盟。通过将Rebellions的推理芯片设计能力与自身的先进晶圆代工产能深度耦合，三星正试图在垂直整合供应链中抢占高附加值的AI硬件份额。",
           "industry_impact_en": "This investment highlights Samsung's strategy of leveraging capital to bind top-tier domestic AI chip designers, aiming to carve out a foothold in the AI hardware ecosystem alongside its foundry capabilities. By coupling Rebellions' NPU design expertise with Samsung's advanced foundry capacity, the conglomerate is aggressively securing a stake in the high-margin AI inference market outside the NVIDIA-dominated GPU monopoly."
-        },
-        {
-          "id": "e54028face75ce46",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "不受欢迎的观点：人工智能时代 YC 需要彻底改革领导层",
-          "title_en": "Unpopular opinion: YC needs complete leadership overhaul in the AI era",
-          "source": "Hacker News",
-          "author": "skmurphy",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-13T21:22:59Z",
-          "url": "https://www.reddit.com/r/ycombinator/comments/1yk21t4/unpopular_opinion_yc_needs_complete_leadership/",
-          "event_summary_zh": "硅谷极客社群围绕Y Combinator在AI时代的领导层架构与孵化策略展开激烈讨论",
-          "event_summary_en": "Silicon Valley tech community discussed the necessity of a complete leadership overhaul at Y Combinator in the AI era. The debate reflects growing pressure on traditional startup incubators to adapt their investment and support models as generative AI fundamentally reshapes the venture ecosystem.",
-          "core_facts_zh": [
-            "【核心事件】Y Combinator 孵化器及硅谷科技社群在Hacker News 线上讨论平台：探讨在AI时代对孵化机构领导层及孵化机制进行全面重组的必要性",
-            "【起因与机理】大模型与生成式AI对传统初创企业孵化范式提出了结构性挑战",
-            "【核心事实细节】孵化机制与AI时代初创企业诉求的错位争议。",
-            "【行业影响与走向】早期风投机构生态位重塑的长期趋势。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Y Combinator and Silicon Valley tech community: Debating the necessity of a leadership overhaul and strategic shift for incubators in the AI era",
-            "[Root Cause & Mechanism] Generative AI introduces structural challenges to traditional startup incubation models",
-            "[Key Fact Detail] Debate over incubator alignment with AI startup needs.",
-            "[Key Position & Outlook] Long-term restructuring of early-stage venture capital ecosystems."
-          ],
-          "industry_impact_zh": "传统孵化器依赖高频次、轻资产的SaaS模式孵化经验，在高度烧钱、重算力的AI时代面临水土不服。孵化机构若不能从单一资金注入转向算力分发与大模型工程化支持，其在早期科技投资中的核心话语权将被垂直AI风险投资基金迅速稀释。",
-          "industry_impact_en": "Traditional incubators relying on lightweight SaaS playbooks struggle in the capital-intensive AI era. Unless accelerators evolve to provide compute infrastructure and engineering support, their dominance in early-stage tech investing will be challenged by AI-focused funds."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 22:52:30 UTC",
+      "updated_at": "2026-12-13 23:08:03 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -234,6 +232,34 @@
           "url": "https://x.com/thsottiaux/status/2131982894872789205"
         },
         {
+          "id": "269e6ae4fa759f0b",
+          "name": "@sarbjeetjohal",
+          "handle": "@sarbjeetjohal",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/sarbjeetjohal",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "基于语言的用户体验为胜利！ MCP 的美丽在行动。请看我昨晚启用 MCP 的应用程序中的这个示例。顺便说一句，我的应用程序只有两个任务类别：个人和专业。没有预定义的“技术”类别，但人工智能可以识别",
+          "event_context_en": "Language-based UX for the win! The beauty of MCP in action. Look at this example from my app which I MCP enabled last ni",
+          "quote_zh": "基于语言的用户体验为胜利！ MCP 的美丽在行动。请看我昨晚启用 MCP 的应用程序中的这个示例。\n\n顺便说一句，我的应用程序只有两个任务类别：个人和专业。没有预定义的“技术”类别，但人工智能可以识别和检索与技术相关的任务！\n\n关键是新的（基于语言的用户体验）范例",
+          "quote_en": "Language-based UX for the win! The beauty of MCP in action. Look at this example from my app which I MCP enabled last night.\n\nBTW, my app has only two task categories: Personal and Professional. There is no predefined “Technology” category, yet AI can identify and retrieve technology-related tasks!\n\nThe key is the new (language based UX) paradigm is that not every user intent needs a predefined UI construct.\n\nTested it from Gemini, ChatGPT and Claude. Screenshot is from\nChatGPT.\n\nPS. \n\nDifferent LLM Bots present things slightly differently. They learn your preferences, hence there’s some stickiness to those switching is not as seamless as we all think. Going forward, there will be companies which will help you migrate from one to the other 😊\n\nI built this personal productivity tool 15-17 years ago. I use it on daily basis, it’s my dashboard for more than 25 years. Recently rewrote with AI’s help. Brought it to modern platform, current framework, and better database/persistence, better presentation layer UI/UX, better security, and now added MCP for ultimate UX and integrate-ability. \n\ncc @furrier @rseroter @dvellante @pvergadia @efipm @BevEve @craw @pnashawaty @dhinchcliffe @jeffbarr \n\n#developers #devs #AIdev #AgenticAI",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "",
+            "likes": "",
+            "comments": "",
+            "retweets": "",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-13T22:56:35+00:00",
+          "url": "https://x.com/sarbjeetjohal/status/2132248344563187945"
+        },
+        {
           "id": "f97848f4ae42e7b0",
           "name": "@SuJinyan6",
           "handle": "@SuJinyan6",
@@ -260,47 +286,19 @@
           },
           "published_at": "2026-12-13T21:40:04+00:00",
           "url": "https://x.com/SuJinyan6/status/2132229091227205937"
-        },
-        {
-          "id": "3f3306d1e19cc344",
-          "name": "@gregisenberg",
-          "handle": "@gregisenberg",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/gregisenberg",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：如何通过 AI 代理（Claude、ChatGPT、Gemini、Grok）危险地擅长学习任何东西 我认为这种使用 AI 代理的方法可以让你比行业中的几乎所有人都拥有相当可笑的优势。如果你坚持到最后，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "How to get dangerously good at learning anything with AI agents (Claude, ChatGPT, Gemini, Grok) There's this way to use ",
-          "quote_zh": "如何通过 AI 代理（Claude、ChatGPT、Gemini、Grok）危险地擅长学习任何东西 我认为这种使用 AI 代理的方法可以给你带来比几乎所有方法都相当荒谬的优势",
-          "quote_en": "How to get dangerously good at learning anything with AI agents (Claude, ChatGPT, Gemini, Grok) There's this way to use AI agents that I think gives you a pretty ridiculous advantage over almost every",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-13T20:41:12+00:00",
-          "url": "https://x.com/gregisenberg/status/2132214273338228872"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 22:52:30 UTC",
+      "updated_at": "2026-12-13 23:08:03 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "179.5k",
+        "stars": "179.6k",
         "weekly_growth_zh": "本周暴增 +19,818 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,818 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +329,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "179.5k",
+          "stars": "179.6k",
           "weekly_growth_zh": "本周暴增 +19,818 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,818 ★ this week · 24H Trending Breakout",
           "license": "MIT",
