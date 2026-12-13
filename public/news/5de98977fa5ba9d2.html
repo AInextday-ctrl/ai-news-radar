@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>An AI agent exploited a Power BI Report Server… | AI News Radar</title>
-  <meta name="description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI">
+  <meta name="description" content="Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat AI, An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta property="og:description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI">
+  <meta property="og:description" content="Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin">
   <meta property="og:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
   <meta name="twitter:title" content="An AI agent exploited a Power BI Report Server… | AI News Radar">
-  <meta name="twitter:description" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI">
+  <meta name="twitter:description" content="Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/og-default.jpg">
   <meta name="twitter:image:alt" content="An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat AI">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/5de98977fa5ba9d2">
-  <meta name="citation_abstract" content="Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI">
+  <meta name="citation_abstract" content="Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -111,7 +111,7 @@
 {
 "@type": "NewsArticle",
 "headline": "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-"description": "Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI",
+"description": "Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin",
 "image": [
 "https://ainewsradar.xyz/images/og-default.jpg"
 ],
@@ -121,9 +121,9 @@
 "inLanguage": "en",
 "mainEntityOfPage": "https://ainewsradar.xyz/news/5de98977fa5ba9d2",
 "articleSection": "Artificial Intelligence",
-"articleBody": "Zscaler ThreatLabz reported Wednesday that a Chinese-speaking attacker with existing administrative credentials found a zero-day in a Power BI report server and an AI agent exploited it, in a campaign that targeted more than 50 organizations. The agent used a leaked server key to run its own code.\n\nZscaler's post does not identify affected software versions, a CVE or a fix. Teams running Microsoft's on-premises Power BI Report Server can hunt for the activity Zscaler documented, but it remains unclear whether the latest software update addresses the vulnerability.\n\n\"We reported the flaw to Microsoft,\" Zscaler told VentureBeat. The company said \"we are limited in what we can share publicly at this time\" and did not answer how many organizations were compromised or whether the flaw works without administrative credentials.\n\nMicrosoft's media relations team told VentureBeat that Microsoft \"doesn't have a comment to share at this time.\" The company did not confirm the vulnerability or identify affected versions of Power BI Report Server, which Microsoft says \"becomes the default on-premises reporting solution for SQL Server\" starting with SQL Server 2025.\n\nThe agent ran on Cairn, an open-source offensive security testing framework, with Claude Code as the harness and DeepSeek-Flash-Cyber as the model, Zscaler says. According to Zscaler, the attacker accessed the model through the official DeepSeek API, even though the model was not publicly available at the time of the report.\n\nDeepSeek did not respond to VentureBeat's request for comment by the time of publication.\n\nIn November, Amazon documented Cairn agents independently discovering and exploiting a zero-day in MONAI Label, an open-source medical imaging AI application.\n\nWhile Cairn explored ways in, the attacker \"discovered a zero-day vulnerability in the Power BI report server\" and already held administrative credentials obtained another way, the post says. The flaw leaked the ASP.NET machine key, and Cairn forged a __VIEWSTATE payload to get remote code execution.\n\nA compromised report server could expose sensitive business reports and connected data sources, depending on the permissions available to the attacker. Zscaler did not disclose what data, if any, the attacker accessed on the Power BI server.\n\n\"Frameworks like this automate reconnaissance and vulnerability discovery across dozens of targets at machine speed, while a human still directs the strategy, credential abuse and post-exploitation decisions,\" said Jason J. Hogg, chairman and CEO of incident response firm AprosSyber. AprosSyber uses Zscaler and Microsoft products, and has no formal partnership with either, according to the firm.\n\nThese checks draw on Zscaler's post, Microsoft's February 2025 ViewState guidance and what Hogg told VentureBeat.\n\nFind every internet-reachable Power BI Report Server, restrict unnecessary public access, and confirm each runs the newest build in Microsoft's change log. Microsoft has not confirmed whether the latest build addresses this vulnerability.\n\nFor deployments using custom forms authentication, review access permissions on the RSReportServer.config file, which contains the machine key Microsoft documents. Configure file access auditing for the configuration file and review existing access logs for suspicious activity, where available.\n\nReview administrator sign-ins to the report server from September on, using available application authentication logs and Windows Security Event IDs 4624 and 4625.\n\nHunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler's campaign-wide indicators of compromise.\n\nReview whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.",
-"wordCount": 575,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Microsoft, Large Language Model, Autonomous Agent",
+"articleBody": "Attackers' AI agents independently discovered a zero-day in MONAI Label, an open-source medical imaging AI application, and used it to write files outside the intended storage directory in about 11 minutes, Amazon said Friday. The fix has been merged into the source code, but no patched release is available.\n\nAmazon assesses with high confidence that the flaw was a zero-day because it found no prior fix, issue, advisory or mention in vulnerability databases at the time of discovery.\n\nAmazon found the attackers' Cairn server Sept. 10 running without authentication and read the operator's prompts. Cairn is an open-source framework that coordinates AI agents for security testing. The campaign ran about 48 hours from Sept. 8 against universities in East Asia outside mainland China, and Amazon assesses a China nexus with moderate confidence.\n\nThe operator gave the agents one goal, \"obtain shell access.\" On MONAI Label, the agents discovered they could manipulate a file-upload feature to place files outside the application's intended storage area. In a later session, they exploited the same flaw to run malicious code and gain full control of the server.\n\nMONAI Label's maintainers published a critical GitHub security advisory on Wednesday. It lists no patched version for 0.8.5 and earlier and says the fix \"will be included in the next MONAI Label release.\" The fix was merged into the project's main branch on Oct. 19 in pull request #1915. MONAI Label’s newest release on the Python Package Index (PyPI) is still 0.8.5, uploaded Nov. 25, 2024.\n\nAuthentication is disabled by default, the advisory says, meaning anyone who can reach the server can exploit the vulnerability. Even with authentication enabled, users assigned the ANNOTATOR role can still exploit it.\n\nWith no patched release available, administrators should identify MONAI Label servers running version 0.8.5 or earlier. The security advisory recommends three workarounds:\n\nEnable authentication and restrict the ANNOTATOR role to trusted users.\n\nKeep MONAI Label servers off untrusted networks.\n\nRun the software without administrator privileges and limit its ability to write files outside its designated storage directory.\n\nOnce a release containing the fix becomes available, administrators should upgrade.",
+"wordCount": 349,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI, Microsoft, Amazon, Intel, Autonomous Agent",
 "isBasedOn": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzJOOFNwU1ZEZnF4ZFRaYXNOYVR2NFVRQ0ZEX01LVndBQ21CaTNQSm9uel9tSk1WMWtGQk5MVHlQaHVsMEs5Sjl6Y3pwVGdxelRrX013YjZ3dHZrZzVnM3BwdUdpSndMNVJsVVJzZ1dINXd2OWJZYVo2VXlqNXVXY2VzVVdpYnVVd013RDJBUTllNFRJWFE4SG55TlJkbS0xRnVIT1cxWTVKRXE2Zm9abU9mSlloeWgtM3U0Y1FDeHpQcTQtZ0JqdlUxWVAxdDZPbGlZ?oc=5&ref=ainewsradar",
 "about": [
 {
@@ -163,14 +163,19 @@
 },
 "mentions": [
 {
-"@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+"@type": "Organization",
+"name": "Amazon",
+"sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
+},
+{
+"@type": "Organization",
+"name": "Intel",
+"sameAs": "https://en.wikipedia.org/wiki/Intel"
 },
 {
 "@type": "Thing",
-"name": "Large Language Model",
-"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 },
 {
 "@type": "Thing",
@@ -187,7 +192,7 @@
 "name": "What are the key facts regarding An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Security firm Zscaler ThreatLabz and attacker (Microsoft Power BI Report Server): Exploited a zero-day vulnerability via an AI agent using leaked server keys, impacting over 50 organizations Attackers leverage automated reconnaissance and agent frameworks to execute attacks at machine speed Zscaler discloses AI agent-driven zero-day exploitation on Power BI report servers. Microsoft remains silent on vulnerabilities, highlighting risks in enterprise on-premises software."
+"text": "Amazon security team and MONAI Label maintainers: Attackers utilized AI agents to independently discover and exploit a file-upload vulnerability in MONAI Label, achieving unauthorized file writes and full server control Default disabled authentication and flawed authorization checks in file upload features Amazon security detected AI agents exploiting a MONAI Label zero-day vulnerability for unauthorized file writes. Administrators are advised to enable auth, restrict roles, and isolate untrusted networks."
 }
 },
 {
@@ -195,7 +200,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "This incident marks the advent of machine-speed 'AI vs. AI' cyber warfare, where attackers utilize open-source frameworks and foundation models for automated reconnaissance and code execution. As enterprises accelerate autonomous deployments, downstream infrastructure and on-premises servers are exposing unprecedented attack surfaces, forcing vendors to overhaul vulnerability governance."
+"text": "The autonomous vulnerability discovery demonstrated by AI agents pushes cyber threats from automated scanning to intelligent, targeted penetration. As attackers leverage AI to drastically shorten attack chains, enterprise defense must shift from traditional patch-response models to real-time confrontation centered on zero-trust architectures and dynamic behavioral blocking."
 }
 }
 ]
@@ -261,7 +266,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI report server using an AI agent, targeting over 50 organizations. The agent leveraged a leaked server key to execute arbitrary code, while Microsoft has not yet confirmed the vulnerability or provided a software patch.
+            Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowing attacker-controlled AI agents to bypass storage restrictions and write malicious code within approximately 11 minutes. Although patches were merged into the main branch in October, no official fixed release has been published on PyPI as of reporting, prompting security recommendations for immediate access controls and network isolation.
           </p>
         </div>
 
@@ -271,7 +276,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Security firm Zscaler ThreatLabz and attacker (Microsoft Power BI Report Server): Exploited a zero-day vulnerability via an AI agent using leaked server keys, impacting over 50 organizations</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Attackers leverage automated reconnaissance and agent frameworks to execute attacks at machine speed</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Zscaler discloses AI agent-driven zero-day exploitation on Power BI report servers.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Microsoft remains silent on vulnerabilities, highlighting risks in enterprise on-premises software.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Amazon security team and MONAI Label maintainers: Attackers utilized AI agents to independently discover and exploit a file-upload vulnerability in MONAI Label, achieving unauthorized file writes and full server control</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Default disabled authentication and flawed authorization checks in file upload features</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Regulatory &amp; Investigation Focus]</strong> Amazon security detected AI agents exploiting a MONAI Label zero-day vulnerability for unauthorized file writes.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Administrators are advised to enable auth, restrict roles, and isolate untrusted networks.</li>
           </ul>
         </section>
         
@@ -288,39 +293,29 @@
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">VentureBeat AI Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
-            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Zscaler ThreatLabz reported Wednesday that a Chinese-speaking attacker with existing administrative credentials found a zero-day in a Power BI report server and an AI agent exploited it, in a campaign that targeted more than 50 organizations. The agent used a leaked server key to run its own code.</p>
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Attackers&#x27; AI agents independently discovered a zero-day in MONAI Label, an open-source medical imaging AI application, and used it to write files outside the intended storage directory in about 11 minutes, Amazon said Friday. The fix has been merged into the source code, but no patched release is available.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Zscaler&#x27;s post does not identify affected software versions, a CVE or a fix. Teams running Microsoft&#x27;s on-premises Power BI Report Server can hunt for the activity Zscaler documented, but it remains unclear whether the latest software update addresses the vulnerability.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Amazon assesses with high confidence that the flaw was a zero-day because it found no prior fix, issue, advisory or mention in vulnerability databases at the time of discovery.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;We reported the flaw to Microsoft,&quot; Zscaler told VentureBeat. The company said &quot;we are limited in what we can share publicly at this time&quot; and did not answer how many organizations were compromised or whether the flaw works without administrative credentials.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Amazon found the attackers&#x27; Cairn server Sept. 10 running without authentication and read the operator&#x27;s prompts. Cairn is an open-source framework that coordinates AI agents for security testing. The campaign ran about 48 hours from Sept. 8 against universities in East Asia outside mainland China, and Amazon assesses a China nexus with moderate confidence.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Microsoft&#x27;s media relations team told VentureBeat that Microsoft &quot;doesn&#x27;t have a comment to share at this time.&quot; The company did not confirm the vulnerability or identify affected versions of Power BI Report Server, which Microsoft says &quot;becomes the default on-premises reporting solution for SQL Server&quot; starting with SQL Server 2025.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The operator gave the agents one goal, &quot;obtain shell access.&quot; On MONAI Label, the agents discovered they could manipulate a file-upload feature to place files outside the application&#x27;s intended storage area. In a later session, they exploited the same flaw to run malicious code and gain full control of the server.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The agent ran on Cairn, an open-source offensive security testing framework, with Claude Code as the harness and DeepSeek-Flash-Cyber as the model, Zscaler says. According to Zscaler, the attacker accessed the model through the official DeepSeek API, even though the model was not publicly available at the time of the report.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">DeepSeek did not respond to VentureBeat&#x27;s request for comment by the time of publication.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In November, Amazon documented Cairn agents independently discovering and exploiting a zero-day in MONAI Label, an open-source medical imaging AI application.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">While Cairn explored ways in, the attacker &quot;discovered a zero-day vulnerability in the Power BI report server&quot; and already held administrative credentials obtained another way, the post says. The flaw leaked the ASP.NET machine key, and Cairn forged a __VIEWSTATE payload to get remote code execution.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MONAI Label&#x27;s maintainers published a critical GitHub security advisory on Wednesday. It lists no patched version for 0.8.5 and earlier and says the fix &quot;will be included in the next MONAI Label release.&quot; The fix was merged into the project&#x27;s main branch on Oct. 19 in pull request #1915. MONAI Label’s newest release on the Python Package Index (PyPI) is still 0.8.5, uploaded Nov. 25, 2024.</p>
 
 <aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A compromised report server could expose sensitive business reports and connected data sources, depending on the permissions available to the attacker. Zscaler did not disclose what data, if any, the attacker accessed on the Power BI server.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Authentication is disabled by default, the advisory says, meaning anyone who can reach the server can exploit the vulnerability. Even with authentication enabled, users assigned the ANNOTATOR role can still exploit it.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;Frameworks like this automate reconnaissance and vulnerability discovery across dozens of targets at machine speed, while a human still directs the strategy, credential abuse and post-exploitation decisions,&quot; said Jason J. Hogg, chairman and CEO of incident response firm AprosSyber. AprosSyber uses Zscaler and Microsoft products, and has no formal partnership with either, according to the firm.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">With no patched release available, administrators should identify MONAI Label servers running version 0.8.5 or earlier. The security advisory recommends three workarounds:</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">These checks draw on Zscaler&#x27;s post, Microsoft&#x27;s February 2025 ViewState guidance and what Hogg told VentureBeat.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Enable authentication and restrict the ANNOTATOR role to trusted users.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Find every internet-reachable Power BI Report Server, restrict unnecessary public access, and confirm each runs the newest build in Microsoft&#x27;s change log. Microsoft has not confirmed whether the latest build addresses this vulnerability.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Keep MONAI Label servers off untrusted networks.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For deployments using custom forms authentication, review access permissions on the RSReportServer.config file, which contains the machine key Microsoft documents. Configure file access auditing for the configuration file and review existing access logs for suspicious activity, where available.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Run the software without administrator privileges and limit its ability to write files outside its designated storage directory.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Review administrator sign-ins to the report server from September on, using available application authentication logs and Windows Security Event IDs 4624 and 4625.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Hunt 170.205.30[.]211, the Cairn server, and 170.205.31[.]53 and asdqwe.faoiai68[.]xyz, the staging and command-and-control servers for the SNOWLIGHT and VSHELL malware, plus both SHA256 hashes listed in Zscaler&#x27;s campaign-wide indicators of compromise.</p>
-
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Review whether detection rules can identify low-volume reconnaissance and credential abuse. Zscaler found that the operator instructed the agent to limit request rates and avoid password spraying and brute-force attacks.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Once a release containing the fix becomes available, administrators should upgrade.</p>
           </div>
           
           <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
@@ -336,7 +331,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This incident marks the advent of machine-speed &#x27;AI vs. AI&#x27; cyber warfare, where attackers utilize open-source frameworks and foundation models for automated reconnaissance and code execution. As enterprises accelerate autonomous deployments, downstream infrastructure and on-premises servers are exposing unprecedented attack surfaces, forcing vendors to overhaul vulnerability governance.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The autonomous vulnerability discovery demonstrated by AI agents pushes cyber threats from automated scanning to intelligent, targeted penetration. As attackers leverage AI to drastically shorten attack chains, enterprise defense must shift from traditional patch-response models to real-time confrontation centered on zero-trust architectures and dynamic behavioral blocking.</p>
         </div>
         
 
@@ -434,7 +429,7 @@
       id: "5de98977fa5ba9d2",
       type: "news",
       title: "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn&#x27;t confirmed a fix",
-      snippet: "Zscaler ThreatLabz reported that a Chinese-speaking attacker with existing administrative credentials exploited a zero-day vulnerability in a Power BI",
+      snippet: "Amazon security teams reported that open-source medical imaging AI application MONAI Label contains an unauthenticated zero-day vulnerability, allowin",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/og-default.jpg"
     };
