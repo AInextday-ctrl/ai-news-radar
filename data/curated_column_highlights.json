@@ -1,132 +1,131 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 14:31:29 UTC",
+  "generated_at": "2026-12-13 15:01:43 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 14:31:29 UTC",
+      "updated_at": "2026-12-13 15:01:43 UTC",
       "headline_item": {
-        "id": "659ba50d20544eae",
+        "id": "07685971aa77e05e",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "杂乱的、开放式的任务可能不会像批评者所期望的那样成为人工智能的永久围墙",
-        "title_en": "Messy, open-ended tasks might not be the permanent wall for AI that critics expect",
+        "title_zh": "GPT-6.3 Astra 独立掌控缩微胶卷扫描仪",
+        "title_en": "GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes",
         "source": "THE DECODER",
-        "author": "Manuel Uth",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_005b5f24b9ce07d1.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_005b5f24b9ce07d1.jpg",
-        "published_at": "2026-12-13T13:22:12+00:00",
-        "url": "https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/",
-        "event_summary_zh": "分析师Todd指出，AI在难以评估的开放式与模糊任务上的进步速度与结构化任务相当，并非不可逾越的鸿沟",
-        "event_summary_en": "Analyst Todd argues based on METR and benchmark data that AI progress on hard-to-evaluate, open-ended tasks is not lagging behind structured tasks, driven by scaling compute, data, and sophisticated feedback.",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_e5ae83fef74df226.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_e5ae83fef74df226.jpg",
+        "published_at": "2026-12-13T14:35:39+00:00",
+        "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
+        "event_summary_zh": "OpenAI 的 GPT-6.3 Astra 利用 Computer Use 功能在 20 分钟内学会独立操作 ScanPro 3000 扫描仪，大幅降低档案数字化成本",
+        "event_summary_en": "Historian Mark Humphries demonstrated that OpenAI's GPT-6.3 Astra model autonomously controlled a ScanPro 3000 robotic microfilm scanner via Computer Use in 20 minutes. The model learned to adjust focus, zoom, and lighting, wrote its own control scripts, and achieved error-free scanning at 3.7 seconds per page with a reel cost of about 50 cents. This breakthrough marks a transition of multimodal AI agents into physical device control, significantly lowering the financial and labor barriers for large-scale archival digitization.",
         "core_facts_zh": [
-          "【核心事件】分析师Todd与各大AI研究机构（如METR、Anthropic、OpenAI）：论证开放式、难评估任务并非AI发展的永久壁垒，并预测相关能力将在2028年前后达到人类专家水平",
-          "【起因与机理】探究AI在非结构化真实世界任务中的能力边界与演进规律",
-          "【核心事实细节】开放式与模糊任务并非AI能力提升的永久障碍。",
-          "【各方立场与态度】多领域复杂基准测试显示AI正逼近人类专家水平。"
+          "【核心事件】历史学家 Mark Humphries 与 OpenAI 研发的 GPT-6.3 Astra 模型：通过 Computer Use 功能独立操作 ScanPro 3000 缩微胶卷扫描仪，实现全自动、零错误的高效扫描与文件归档",
+          "【起因与机理】传统人工扫描成本高昂且耗时，亟需借助 AI 智能体将人力从重复性劳作中解放出来，使大规模历史文献数字化在财务上切实可行",
+          "【关键数据与实测】该模型在 20 分钟内自主学会调整对焦、变焦、亮度和对比度，编写控制脚本并生成可复用技能，以每页约 3.7 秒的速度实现零错误扫描，单卷成本低至 50 美分。",
+          "【各方立场与态度】标志着通用 AI 智能体正式切入物理外设控制与档案数字化领域。"
         ],
         "core_facts_en": [
-          "[Core Event] Analyst Todd and AI research labs like METR, Anthropic, and OpenAI: Demonstrated that open-ended, hard-to-evaluate tasks are not permanent barriers for AI, predicting human-expert parity around 2028",
-          "[Root Cause & Mechanism] To examine AI capability boundaries and evolution patterns in unstructured real-world domains",
-          "[Key Fact Detail] Open-ended and messy tasks are not permanent walls for AI.",
-          "[Key Position & Outlook] Complex benchmarks show AI approaching human-expert levels."
+          "[Core Event] Historian Mark Humphries and OpenAI's GPT-6.3 Astra model: Autonomously operated the ScanPro 3000 microfilm scanner via Computer Use to achieve error-free, high-speed document scanning and organization",
+          "[Root Cause & Mechanism] Manual scanning is cost-prohibitive and labor-intensive, creating an urgent need for AI agents to make large-scale archival digitization economically feasible",
+          "[Key Metrics] At that rate, the $100 monthly plan could cover about 200 reels, or 200,000 images, per month.",
+          "[Key Position & Outlook] Marks the entry of general AI agents into physical peripheral control and archival digitization."
         ],
-        "industry_impact_zh": "大模型在非结构化与长周期复杂任务上的能力延伸，正在迅速打破传统软件的边界并重塑知识密集型行业。随着模型在法律、金融及网络安全等领域的深度渗透，端到端自主执行复杂任务的商业化落地节奏正在显著加快。",
-        "industry_impact_en": "The capability extension of large models into unstructured and long-horizon tasks is rapidly dismantling traditional software boundaries and reshaping knowledge-intensive industries. As models penetrate legal, financial, and cybersecurity domains, the commercial deployment pace of end-to-end autonomous execution is accelerating significantly."
+        "industry_impact_zh": "Computer Use 从纯数字界面向物理硬件外设的延伸，正在打破传统实验室自动化依赖高昂专用驱动的束缚。通用视觉大模型通过直接模拟人类操作软件接口，展示了极低部署门槛的具身智能替代潜力，这将彻底重塑中小型科研机构与档案管理的工作流经济学。",
+        "industry_impact_en": "The expansion of Computer Use from digital interfaces to physical hardware peripherals is breaking the traditional laboratory automation's reliance on expensive proprietary drivers. By directly simulating human software operation, general vision models demonstrate low-barrier embodiment potential, which will fundamentally reshape the workflow economics for research institutions and archives."
       },
       "headlines": [
         {
-          "id": "659ba50d20544eae",
+          "id": "07685971aa77e05e",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "杂乱的、开放式的任务可能不会像批评者所期望的那样成为人工智能的永久围墙",
-          "title_en": "Messy, open-ended tasks might not be the permanent wall for AI that critics expect",
-          "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_005b5f24b9ce07d1.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_005b5f24b9ce07d1.jpg",
-          "published_at": "2026-12-13T13:22:12+00:00",
-          "url": "https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/",
-          "event_summary_zh": "分析师Todd指出，AI在难以评估的开放式与模糊任务上的进步速度与结构化任务相当，并非不可逾越的鸿沟",
-          "event_summary_en": "Analyst Todd argues based on METR and benchmark data that AI progress on hard-to-evaluate, open-ended tasks is not lagging behind structured tasks, driven by scaling compute, data, and sophisticated feedback.",
-          "core_facts_zh": [
-            "【核心事件】分析师Todd与各大AI研究机构（如METR、Anthropic、OpenAI）：论证开放式、难评估任务并非AI发展的永久壁垒，并预测相关能力将在2028年前后达到人类专家水平",
-            "【起因与机理】探究AI在非结构化真实世界任务中的能力边界与演进规律",
-            "【核心事实细节】开放式与模糊任务并非AI能力提升的永久障碍。",
-            "【各方立场与态度】多领域复杂基准测试显示AI正逼近人类专家水平。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Analyst Todd and AI research labs like METR, Anthropic, and OpenAI: Demonstrated that open-ended, hard-to-evaluate tasks are not permanent barriers for AI, predicting human-expert parity around 2028",
-            "[Root Cause & Mechanism] To examine AI capability boundaries and evolution patterns in unstructured real-world domains",
-            "[Key Fact Detail] Open-ended and messy tasks are not permanent walls for AI.",
-            "[Key Position & Outlook] Complex benchmarks show AI approaching human-expert levels."
-          ],
-          "industry_impact_zh": "大模型在非结构化与长周期复杂任务上的能力延伸，正在迅速打破传统软件的边界并重塑知识密集型行业。随着模型在法律、金融及网络安全等领域的深度渗透，端到端自主执行复杂任务的商业化落地节奏正在显著加快。",
-          "industry_impact_en": "The capability extension of large models into unstructured and long-horizon tasks is rapidly dismantling traditional software boundaries and reshaping knowledge-intensive industries. As models penetrate legal, financial, and cybersecurity domains, the commercial deployment pace of end-to-end autonomous execution is accelerating significantly."
-        },
-        {
-          "id": "d350158e09e5c421",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "世界上最难的数学课出现了一个残酷的新问题——人工智能无法解决它",
-          "title_en": "The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It",
-          "source": "Wall Street Journal",
-          "author": "Ben Cohen",
-          "cover_image": "https://ainewsradar.xyz/images/wsj_91cf5c9a1d58c042.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wsj_91cf5c9a1d58c042.jpg",
-          "published_at": "2026-12-13T11:35:00+00:00",
-          "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?st=Ty6jQA&reflink=desktopwebshare_permalink",
-          "event_summary_zh": "被誉为全球最难大学数学课的哈佛大学Math 55迎来全新残酷考题，人工智能在面对其极限抽象思维与深奥推导时依然宣告失效",
-          "event_summary_en": "Harvard University's notorious Math 55, widely regarded as the world's hardest undergraduate math class, has introduced a brutal new problem set that current artificial intelligence systems fail to solve. This highlights the ongoing limitations of AI in handling ultra-abstract mathematical reasoning, topological intuition, and rigorous proof derivation.",
-          "core_facts_zh": [
-            "【核心事件】哈佛大学数学系教授与学生群体在美国马萨诸塞州剑桥市哈佛大学课堂：推出全新且极具挑战性的数学难题，验证人工智能在极限数学推理上的表现",
-            "【起因与机理】测试当前最先进的AI在处理极高抽象度数学证明时的能力边界",
-            "【核心事实细节】哈佛大学Math 55课程以极高强度和深奥内容著称。",
-            "【各方立场与态度】暴露出AI在纯粹数学符号推理和极限抽象思维上的核心技术短板。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Harvard University mathematics professors and students: Introduced brutal new problem sets and tested AI capabilities against advanced mathematical reasoning",
-            "[Root Cause & Mechanism] To examine the limits of current artificial intelligence in handling highly abstract mathematical proofs",
-            "[Key Fact Detail] Harvard's Math 55 is renowned for its extreme intensity and advanced curriculum.",
-            "[Key Position & Outlook] Exposes fundamental bottlenecks of AI in formal symbolic reasoning and abstract math."
-          ],
-          "industry_impact_zh": "当前大语言模型严重依赖模式匹配与统计概率预测，在需要绝对形式化逻辑自洽与深层数学直觉的顶级数理推导面前，暴露出缺乏真正的符号推理与元认知架构的致命短板。这一现象再次证明，实现通用人工智能（AGI）不仅需要扩大算力和参数规模，更亟需在底层认知架构上突破形式化逻辑验证的硬卡点。",
-          "industry_impact_en": "Current large language models rely heavily on pattern matching and probabilistic prediction, exposing fundamental bottlenecks in formal logical consistency and deep mathematical intuition. This underscores that achieving artificial general intelligence requires architectural breakthroughs in symbolic reasoning rather than mere scale expansions."
-        },
-        {
-          "id": "43db34a3f52a1d7e",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI发布拓展黎曼猜想证明，展现全新AI数学范式",
-          "title_en": "Math professor calls OpenAI's new extended Riemann hypothesis proof \"a psychedelic dream conjured up by a superhuman AI\"",
+          "title_zh": "GPT-6.3 Astra 独立掌控缩微胶卷扫描仪",
+          "title_en": "GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes",
           "source": "THE DECODER",
           "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
-          "published_at": "2026-12-13T11:22:52+00:00",
-          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
-          "event_summary_zh": "OpenAI发布包含拓展黎曼猜想证明在内的12篇数学论文，其非人类直觉的推演逻辑引发数学界关注",
-          "event_summary_en": "OpenAI has published 12 new math manuscripts, including a 150-page proposed proof of the extended Riemann hypothesis. University College London professor Abhishek Saha noted that the proof relies heavily on other AI-generated papers and employs a radically alien mathematical theory beyond conventional number theory. Meanwhile, MIT mathematician Andrew Sutherland independently verified the machine-readable Lean proofs using Claude Code, confirming they passed all formal verification tests.",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_e5ae83fef74df226.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_e5ae83fef74df226.jpg",
+          "published_at": "2026-12-13T14:35:39+00:00",
+          "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
+          "event_summary_zh": "OpenAI 的 GPT-6.3 Astra 利用 Computer Use 功能在 20 分钟内学会独立操作 ScanPro 3000 扫描仪，大幅降低档案数字化成本",
+          "event_summary_en": "Historian Mark Humphries demonstrated that OpenAI's GPT-6.3 Astra model autonomously controlled a ScanPro 3000 robotic microfilm scanner via Computer Use in 20 minutes. The model learned to adjust focus, zoom, and lighting, wrote its own control scripts, and achieved error-free scanning at 3.7 seconds per page with a reel cost of about 50 cents. This breakthrough marks a transition of multimodal AI agents into physical device control, significantly lowering the financial and labor barriers for large-scale archival digitization.",
           "core_facts_zh": [
-            "【核心事件】OpenAI研究团队、伦敦大学学院数学教授阿布舍克·萨哈（Abhishek Saha）、麻省理工学院数学家安德鲁·萨瑟兰（Andrew Sutherland）在全球学术界与AI数学前沿领域：OpenAI发布了包含拓展黎曼猜想证明在内的12篇长篇数学手稿，并通过Lean工具完成了形式化验证通过",
-            "【起因与机理】AI模型在计算复杂度研究中展现出超越人类直觉的自主数学推理与体系构建能力",
-            "【核心事实细节】OpenAI发布12篇总计数百页的数学手稿，提出拓展黎曼猜想的证明。",
-            "【各方立场与态度】麻省理工学院数学家通过Claude Code对机读Lean证明进行独立测试并全部通过。"
+            "【核心事件】历史学家 Mark Humphries 与 OpenAI 研发的 GPT-6.3 Astra 模型：通过 Computer Use 功能独立操作 ScanPro 3000 缩微胶卷扫描仪，实现全自动、零错误的高效扫描与文件归档",
+            "【起因与机理】传统人工扫描成本高昂且耗时，亟需借助 AI 智能体将人力从重复性劳作中解放出来，使大规模历史文献数字化在财务上切实可行",
+            "【关键数据与实测】该模型在 20 分钟内自主学会调整对焦、变焦、亮度和对比度，编写控制脚本并生成可复用技能，以每页约 3.7 秒的速度实现零错误扫描，单卷成本低至 50 美分。",
+            "【各方立场与态度】标志着通用 AI 智能体正式切入物理外设控制与档案数字化领域。"
           ],
           "core_facts_en": [
-            "[Core Event] OpenAI research team, UCL Professor Abhishek Saha, MIT Mathematician Andrew Sutherland: OpenAI released 12 mathematical manuscripts including an extended Riemann hypothesis proof, which successfully passed automated Lean formal verification tests",
-            "[Root Cause & Mechanism] AI models have demonstrated autonomous mathematical reasoning and theory-building capabilities that transcend traditional human mathematical intuition",
-            "[Key Fact Detail] OpenAI released 12 math manuscripts containing a proposed proof for the extended Riemann hypothesis.",
-            "[Key Position & Outlook] MIT mathematicians independently verified the machine-readable Lean proofs with successful test results."
+            "[Core Event] Historian Mark Humphries and OpenAI's GPT-6.3 Astra model: Autonomously operated the ScanPro 3000 microfilm scanner via Computer Use to achieve error-free, high-speed document scanning and organization",
+            "[Root Cause & Mechanism] Manual scanning is cost-prohibitive and labor-intensive, creating an urgent need for AI agents to make large-scale archival digitization economically feasible",
+            "[Key Metrics] At that rate, the $100 monthly plan could cover about 200 reels, or 200,000 images, per month.",
+            "[Key Position & Outlook] Marks the entry of general AI agents into physical peripheral control and archival digitization."
           ],
-          "industry_impact_zh": "AI生成超越人类直觉的“外星数学”证明，标志着数学研究正在从基于人类历史直觉的演绎推理，转向依靠高维模式搜索的自动化体系构建。尽管Lean形式化验证确保了逻辑语法的正确性，但这种缺乏直观解释的黑箱证明对传统数学界的同行评议机制和知识接收体系构成了颠覆性挑战。",
-          "industry_impact_en": "The generation of proofs utilizing alien mathematical paradigms marks a fundamental shift from human-intuition-driven deduction to automated high-dimensional pattern construction. While Lean formal verification guarantees syntactic correctness, these unexplainable black-box proofs challenge traditional peer review and human mathematical comprehension frameworks."
+          "industry_impact_zh": "Computer Use 从纯数字界面向物理硬件外设的延伸，正在打破传统实验室自动化依赖高昂专用驱动的束缚。通用视觉大模型通过直接模拟人类操作软件接口，展示了极低部署门槛的具身智能替代潜力，这将彻底重塑中小型科研机构与档案管理的工作流经济学。",
+          "industry_impact_en": "The expansion of Computer Use from digital interfaces to physical hardware peripherals is breaking the traditional laboratory automation's reliance on expensive proprietary drivers. By directly simulating human software operation, general vision models demonstrate low-barrier embodiment potential, which will fundamentally reshape the workflow economics for research institutions and archives."
+        },
+        {
+          "id": "0d7f72cc80e8efdc",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "有人和Claude一起写过复杂的软件系统吗？",
+          "title_en": "Has anyone written a complex software system with Claude?",
+          "source": "Hacker News",
+          "author": "code-delta-app",
+          "cover_image": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1200&auto=format&fit=crop",
+          "image_url": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1200&auto=format&fit=crop",
+          "published_at": "2026-12-13T14:22:07Z",
+          "url": "https://news.ycombinator.com/item?id=50876719",
+          "event_summary_zh": "HN 极客热议: 10 点赞, 8 讨论",
+          "event_summary_en": "Hacker News discussion: 10 points, 8 comments.",
+          "core_facts_zh": [
+            "【核心事件】代码增量应用程序：有人和Claude一起写过复杂的软件系统吗？",
+            "【核心事实细节】有人和Claude一起写过复杂的软件系统吗？。",
+            "【行业研判】HN 极客热议: 10 点赞, 8 讨论。"
+          ],
+          "core_facts_en": [
+            "[Core Event] code-delta-app: Has anyone written a complex software system with Claude?",
+            "[Context & Motivation] Hacker News discussion: 10 points, 8 comments..",
+            "[Key Fact Detail] Has anyone written a complex software system with Claude?.",
+            "[Industry Analysis] Hacker News discussion: 10 points, 8 comments."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
+        {
+          "id": "7c0e7cedf33e53c3",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "理论物理学 AI 能力超越评测基准",
+          "title_en": "AI capabilities in theoretical physics outpace attempts to measure them",
+          "source": "Hacker News",
+          "author": "torutofu",
+          "cover_image": "https://aip.brightspotcdn.com/dims4/default/16faa20/2147483647/strip/true/crop/1200x675+0+59/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk1-prod-aip.s3.us-east-2.amazonaws.com%2Fbrightspot%2F70%2F9b%2F2a1a34634369b1afd0c2f40278b6%2Fpt-00294-rf-results-combined.png",
+          "image_url": "https://aip.brightspotcdn.com/dims4/default/16faa20/2147483647/strip/true/crop/1200x675+0+59/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk1-prod-aip.s3.us-east-2.amazonaws.com%2Fbrightspot%2F70%2F9b%2F2a1a34634369b1afd0c2f40278b6%2Fpt-00294-rf-results-combined.png",
+          "published_at": "2026-12-13T13:56:51Z",
+          "url": "https://physicstoday.aip.org/news/ai-capabilities-in-theoretical-physics-outpace-attempts-to-measure-them",
+          "event_summary_zh": "顶尖大模型在应对 50 道专家级理论物理学基准测试时表现惊艳，能够解决绝大部分问题并纠正人类专家的微小失误",
+          "event_summary_en": "During his sabbatical at Google DeepMind, International Centre for Theoretical Sciences professor Suvrat Raju found explosive growth in LLM reasoning capabilities within theoretical physics. When challenged with 50 expert-level theoretical physics benchmarking problems, the top-performing public model solved all but one, even catching minor errors in experts' solutions. Consequently, the academic community urgently needs new benchmarking frameworks with confidential answers to keep pace with AI capabilities rapidly outpacing existing measurement tools.",
+          "core_facts_zh": [
+            "【核心事件】印度国际理论科学中心教授 Suvrat Raju 与 Google DeepMind 合作研究团队：顶级大模型在 50 道专家级理论物理评测题中通关 49 道，并能纠正专家错误，促使学界紧急开发保密型“钠钾问题”新基准",
+            "【起因与机理】AI 在科学推理上的能力进化速度已经超越了现有的静态评测手段，亟需建立能够动态评估前沿研究突破的科学基准",
+            "【关键数据与实测】顶级大模型在 50 道专家级理论物理学基准测试中通过率高达 49/50。",
+            "【各方立场与态度】学界正筹备以未发表的“钠钾问题”建立动态保密评测基准。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Suvrat Raju, professor at India's International Centre for Theoretical Sciences, and Google DeepMind researchers: Top LLMs solved 49 out of 50 expert-level physics benchmark problems and corrected human errors, prompting the development of confidential 'sodium-potassium' benchmarks",
+            "[Root Cause & Mechanism] AI's scientific reasoning capabilities are advancing faster than existing static testing methods, demanding dynamic benchmarks for frontier research",
+            "[Key Metrics] Top LLMs achieved a 49/50 success rate on expert-level theoretical physics benchmarks.",
+            "[Key Position & Outlook] Academics are developing dynamic, confidential benchmarks using unpublished 'sodium-potassium' problems."
+          ],
+          "industry_impact_zh": "AI 在高阶理论物理中展现出的跨领域外推与纠错能力，表明大模型正逐步突破符号逻辑的浅层拟合，向实质性科学发现逼近。当大模型能够自主攻克研究生级别的“钠钾问题”时，学术界评测体系的失效正倒逼科学研究范式向“人机协同验证”加速转型。",
+          "industry_impact_en": "The cross-domain extrapolation and error-correction capabilities demonstrated by AI in advanced theoretical physics indicate that LLMs are moving beyond shallow symbolic fitting toward substantive scientific discovery. As models autonomously tackle graduate-level problems, the obsolescence of existing academic benchmarks is forcing a rapid transition toward a human-AI collaborative research paradigm."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 14:31:29 UTC",
+      "updated_at": "2026-12-13 15:01:43 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -293,7 +292,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 14:31:29 UTC",
+      "updated_at": "2026-12-13 15:01:43 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,7 +390,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "22.3k",
+          "stars": "22.4k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
