@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 04:07:13 UTC",
+  "generated_at": "2026-12-13 04:23:58 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 04:07:13 UTC",
+      "updated_at": "2026-12-13 04:23:58 UTC",
       "headline_item": {
-        "id": "d7b0c1dee0fff06d",
+        "id": "f71a102eb162d530",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美军软件库涉嫌包含中国代码遭限",
-        "title_en": "An AI Firm Found Chinese Code in 22 Security-Vetted US Military SW Packages",
-        "source": "Hacker News",
-        "author": "firesteelrain",
-        "cover_image": "https://d.ibtimes.com/en/full/3492438/pentagon-80394-1920.jpg",
-        "image_url": "https://d.ibtimes.com/en/full/3492438/pentagon-80394-1920.jpg",
-        "published_at": "2026-12-13T02:51:49Z",
-        "url": "https://www.ibtimes.com/air-force-restricts-platform-one-over-code-dependencies-3810786",
-        "event_summary_zh": "人工智能初创公司American Intelligence发现美国空军Platform One的Iron Bank软件库中包含来自阿里巴巴、华为、腾讯和百度等中国企业的代码依赖项，引发国防供应链安全担忧",
-        "event_summary_en": "AI firm American Intelligence discovered that the U.S. Air Force's Platform One and its Iron Bank repository contained software dependencies linked to Chinese tech giants including Alibaba, Huawei, Tencent, and Baidu. This finding prompted the Air Force to restrict access to the software delivery platform and take Iron Bank off the public internet, exposing severe supply chain transparency and vetting vulnerabilities in military software procurement.",
+        "title_zh": "EBANX直连秘鲁Yape钱包，赋能跨境电商",
+        "title_en": "Cash-Loving Peru Is About to Shake Up Its Fintech Revolution",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_peru-fintechs-digital-wallet-yape-is-abo.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_peru-fintechs-digital-wallet-yape-is-abo.jpg",
+        "published_at": "2026-12-13T04:10:00+00:00",
+        "url": "https://www.bloomberg.com/news/features/2026-12-11/peru-fintechs-digital-wallet-yape-is-about-to-get-more-competition",
+        "event_summary_zh": "跨境支付平台EBANX宣布与秘鲁数字钱包Yape实现直连，助力全球商家触达当地14万活跃用户",
+        "event_summary_en": "Cross-border payment platform EBANX has launched a direct integration with Peru's leading digital wallet Yape, enabling global merchants to tap into its 14 million active users. The partnership supports both one-time and recurring transactions, addressing low approval rates of traditional international cards in Latin America. As Peru's e-commerce market is projected to reach $60 billion by 2027, local payment integration has become critical for global merchants expanding into emerging digital economies.",
         "core_facts_zh": [
-          "【核心事件】美国空军与人工智能初创公司American Intelligence：排查并限制了包含中国及俄罗斯科技企业代码依赖项的22个安全审查软件包访问权限",
-          "【起因与机理】防范通过开源及第三方软件组件引入的潜在供应链安全风险及已知漏洞攻击",
-          "【关键技术规格】American Intelligence利用AI工具排查出美空军Iron Bank代码库中包含中国及俄罗斯科技企业的底层代码依赖项。",
-          "【各方立场与态度】事件凸显国防软件供应链在开源组件审计与地缘政治合规上面临的严峻漏洞与升级压力。"
+          "【核心事件】跨境支付平台EBANX与秘鲁数字钱包平台Yape（支付负责人Claudia Silva）在秘鲁及拉美跨境电商与数字支付市场：EBANX实现与Yape的系统直连，允许全球商户通过Yape的1400万活跃用户基础进行单次和循环扣款",
+          "【起因与机理】拉美市场偏好本地化移动支付以获得更高交易成功率，且秘鲁电商市场正迎来爆发式增长",
+          "【关键数据与实测】EBANX与秘鲁Yape达成直接系统集成，打通全球商户与1400万本地用户的支付链路。",
+          "【各方立场与态度】顺应秘鲁电商市场向600亿美元规模迈进的趋势，抢占移动优先支付红利。"
         ],
         "core_facts_en": [
-          "[Core Event] U.S. Air Force and AI startup American Intelligence: Restricted access to 22 vetted software packages containing Chinese and Russian code dependencies",
-          "[Root Cause & Mechanism] Mitigating supply chain security risks and known vulnerability exploitation via third-party components",
-          "[Regulatory & Investigation Focus] American Intelligence identified Chinese and Russian code dependencies within the U.S. Air Force's Iron Bank repository using AI auditing tools.",
-          "[Industry Impact & Outlook] The incident highlights severe vulnerabilities and escalating compliance pressures in military software supply chain open-source audits."
+          "[Core Event] Cross-border payment platform EBANX and Peruvian digital wallet Yape: EBANX launched a direct integration with Yape, enabling global merchants to accept payments from its 14 million users for single and recurring transactions",
+          "[Root Cause & Mechanism] High preference for mobile-first local payment methods in Latin America and rapid growth of Peru's e-commerce sector",
+          "[Key Metrics] EBANX integrates directly with Peru's Yape, connecting global merchants to 14M local users.",
+          "[Key Position & Outlook] Capitalizes on Peru's booming e-commerce market heading toward a $60 billion valuation by 2027."
         ],
-        "industry_impact_zh": "现代军事软件高度依赖开源和第三方商业组件，这在提高开发效率的同时，也彻底暴露了深层软件供应链在代码溯源和跨境依赖上的盲区。此次审查事件表明，美国国防体系正试图通过更严格的自动化代码审计来切断任何潜在的技术回溯风险，这将对全球开源软件的协同开发与国防科技采购合规产生深远的冷却效应。",
-        "industry_impact_en": "The heavy reliance of modern military software on open-source and third-party components exposes blind spots in code provenance and cross-border dependencies. This incident indicates that the U.S. defense apparatus is tightening automated code audits to eliminate potential supply chain exposure, which will exert a cooling effect on global open-source collaboration and defense tech procurement compliance."
+        "industry_impact_zh": "拉美跨境电商的底层核心痛点在于国际信用卡渗透率低与传统清算通道的高拒付率。EBANX通过绕过传统卡网、直接打通Yape等本土绝对统治级的超级钱包，实质上构建了数字经济时代的区域性封闭清算闭环。这种“本地化支付基建出海”的模式，为全球资本规避拉美外汇与合规摩擦提供了标杆范式。",
+        "industry_impact_en": "The structural bottleneck of Latin American e-commerce lies in low international credit card penetration and high rejection rates. By bypassing traditional card networks to directly integrate with dominant local super-wallets like Yape, EBANX is establishing regional clearing monopolies. This localized infrastructure play sets a benchmark for global capital navigating Latin American regulatory and currency friction."
       },
       "headlines": [
+        {
+          "id": "f71a102eb162d530",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "EBANX直连秘鲁Yape钱包，赋能跨境电商",
+          "title_en": "Cash-Loving Peru Is About to Shake Up Its Fintech Revolution",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_peru-fintechs-digital-wallet-yape-is-abo.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_peru-fintechs-digital-wallet-yape-is-abo.jpg",
+          "published_at": "2026-12-13T04:10:00+00:00",
+          "url": "https://www.bloomberg.com/news/features/2026-12-11/peru-fintechs-digital-wallet-yape-is-about-to-get-more-competition",
+          "event_summary_zh": "跨境支付平台EBANX宣布与秘鲁数字钱包Yape实现直连，助力全球商家触达当地14万活跃用户",
+          "event_summary_en": "Cross-border payment platform EBANX has launched a direct integration with Peru's leading digital wallet Yape, enabling global merchants to tap into its 14 million active users. The partnership supports both one-time and recurring transactions, addressing low approval rates of traditional international cards in Latin America. As Peru's e-commerce market is projected to reach $60 billion by 2027, local payment integration has become critical for global merchants expanding into emerging digital economies.",
+          "core_facts_zh": [
+            "【核心事件】跨境支付平台EBANX与秘鲁数字钱包平台Yape（支付负责人Claudia Silva）在秘鲁及拉美跨境电商与数字支付市场：EBANX实现与Yape的系统直连，允许全球商户通过Yape的1400万活跃用户基础进行单次和循环扣款",
+            "【起因与机理】拉美市场偏好本地化移动支付以获得更高交易成功率，且秘鲁电商市场正迎来爆发式增长",
+            "【关键数据与实测】EBANX与秘鲁Yape达成直接系统集成，打通全球商户与1400万本地用户的支付链路。",
+            "【各方立场与态度】顺应秘鲁电商市场向600亿美元规模迈进的趋势，抢占移动优先支付红利。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Cross-border payment platform EBANX and Peruvian digital wallet Yape: EBANX launched a direct integration with Yape, enabling global merchants to accept payments from its 14 million users for single and recurring transactions",
+            "[Root Cause & Mechanism] High preference for mobile-first local payment methods in Latin America and rapid growth of Peru's e-commerce sector",
+            "[Key Metrics] EBANX integrates directly with Peru's Yape, connecting global merchants to 14M local users.",
+            "[Key Position & Outlook] Capitalizes on Peru's booming e-commerce market heading toward a $60 billion valuation by 2027."
+          ],
+          "industry_impact_zh": "拉美跨境电商的底层核心痛点在于国际信用卡渗透率低与传统清算通道的高拒付率。EBANX通过绕过传统卡网、直接打通Yape等本土绝对统治级的超级钱包，实质上构建了数字经济时代的区域性封闭清算闭环。这种“本地化支付基建出海”的模式，为全球资本规避拉美外汇与合规摩擦提供了标杆范式。",
+          "industry_impact_en": "The structural bottleneck of Latin American e-commerce lies in low international credit card penetration and high rejection rates. By bypassing traditional card networks to directly integrate with dominant local super-wallets like Yape, EBANX is establishing regional clearing monopolies. This localized infrastructure play sets a benchmark for global capital navigating Latin American regulatory and currency friction."
+        },
         {
           "id": "d7b0c1dee0fff06d",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "The heavy reliance of modern military software on open-source and third-party components exposes blind spots in code provenance and cross-border dependencies. This incident indicates that the U.S. defense apparatus is tightening automated code audits to eliminate potential supply chain exposure, which will exert a cooling effect on global open-source collaboration and defense tech procurement compliance."
         },
         {
-          "id": "5e72ef39332ea614",
+          "id": "95adec3c261d8691",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "日本推动情感工程发展 AI 伴侣机器人应对老龄化",
-          "title_en": "Japan’s Elderly Leave Record Sums of Unclaimed Inheritance to Government",
-          "source": "Bloomberg",
-          "author": "Mari Kiyohara",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_japan-s-elderly-are-turning-to-robot-com.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_japan-s-elderly-are-turning-to-robot-com.jpg",
-          "published_at": "2026-12-12T20:26:06+00:00",
-          "url": "https://www.bloomberg.com/news/features/2026-12-11/japan-s-elderly-are-turning-to-robot-companions-for-love-and-comfort?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk5MzM5MywiZXhwIjoxNzk3NTk4MTkzLCJhcnRpY2xlSWQiOiJUUFVXNFRLSVVQU08wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.6wEfi0tVaWzEyNe8_8oH2U3NZB7S9efMvISKmth_D1s&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
-          "event_summary_zh": "日本政府资助研发 AI 情感陪伴机器人，以缓解老龄化社会的严重护理短缺与社交孤立问题",
-          "event_summary_en": "Faced with an aging population and a projected shortage of 570,000 care workers by 2040, the Japanese government is funding 'empathy engineering' research to deploy AI-powered companion robots like Groove X's Lovot, Paro, and Sony's Aibo in elder care. While seniors form deep emotional bonds with these machines, sociologists warn that synthetic comfort acts merely as a short-term high-tech band-aid rather than a substitute for human connection.",
-          "core_facts_zh": [
-            "【核心事件】日本政府与机器人制造商（如 Groove X、索尼）在日本国内养老护理机构与家庭：资助并推广具备 AI 驱动的情感陪伴与护理机器人，用于缓解老年群体孤独感",
-            "【起因与机理】应对少子化导致的劳动力短缺以及2040年预计高达57万的护理人员岗位空缺",
-            "【关键数据与实测】预计全球伴侣机器人市场至2034年将达170亿美元，但伴随伦理争议。",
-            "【各方立场与态度】Groove X 的 Lovot 和 Paro 等机器人被广泛应用于老年人情感舒缓。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Japanese government and robot manufacturers such as Groove X and Sony: Funding and deploying AI-powered emotional companion and caregiving robots to alleviate senior isolation",
-            "[Root Cause & Mechanism] To address severe labor shortages and an estimated deficit of 570,000 care workers by 2040",
-            "[Key Metrics] Global companion robot market is projected to reach $17B by 2034 amidst ethical debates.",
-            "[Key Position & Outlook] Robots like Groove X's Lovot and Paro are utilized for senior emotional soothing."
-          ],
-          "industry_impact_zh": "当老龄化社会遭遇劳动力崩塌，具身智能与情感计算正在从消费级极客玩具演变为刚需的准公共基础设施。这一趋势标志着人机交互逻辑从“工具理性”向“情感替代”的实质性跨越，催生出一个百亿美元级的长寿经济新赛道，同时也对伦理治理与社会心理干预提出了前所未有的结构性挑战。",
-          "industry_impact_en": "As aging demographics collide with workforce collapse, embodied AI and affective computing are transitioning from consumer novelties into essential quasi-public infrastructure. This shift marks a profound evolution in human-computer interaction from instrumental rationality to emotional substitution, spawning a multi-billion-dollar longevity economy while posing unprecedented ethical and psychological challenges."
-        },
-        {
-          "id": "96149e5634921455",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "李开复建议发展中国家聚焦应用而非超级模型",
-          "title_en": "'Stop being obsessed' with the two AI Superpowers",
+          "title_zh": "人工智能效应：智能边界的动态重定义",
+          "title_en": "AI Effect",
           "source": "Hacker News",
-          "author": "jruohonen",
-          "cover_image": "https://images.euronews.com/articles/stories/10/02/92/82/1200x675_cmsv2_2519bb2b-c894-5121-a281-314d28c7983c-10029282.jpg",
-          "image_url": "https://images.euronews.com/articles/stories/10/02/92/82/1200x675_cmsv2_2519bb2b-c894-5121-a281-314d28c7983c-10029282.jpg",
-          "published_at": "2026-12-12T20:23:04Z",
-          "url": "https://www.euronews.com/2026/12/12/stop-being-obsessed-with-the-two-ai-superpowers-says-former-google-china-president",
-          "event_summary_zh": "零一万物CEO李开复在多哈论坛表示中等强国应聚焦现有AI模型应用，而非盲目投入前沿模型研发",
-          "event_summary_en": "Dr. Kai-Fu Lee, CEO of 01.AI, stated at the Doha Forum that the US and China will dominate frontier AI models for the foreseeable future, advising middle powers and developing nations against wasting capital on building duplicate frontier models. He argued that regions like Europe should focus on harnessing existing models to boost economic efficiency, aligning with 01.AI's global commercial strategy.",
+          "author": "thunderbong",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-13T02:41:12Z",
+          "url": "https://en.wikipedia.org/wiki/AI_effect",
+          "event_summary_zh": "探讨人工智能领域长期的现象——泰斯勒定理与AI效应，分析机器攻克特定认知任务后被重新归类为常规计算的行业认知规律",
+          "event_summary_en": "The AI effect describes a sociotechnical pattern where successful AI achievements are reclassified as routine computation rather than genuine intelligence once solved. Historians and researchers note this moving-goalpost phenomenon, encapsulated by Tesler's theorem that 'AI is whatever hasn't been done yet.' This cognitive tendency continuously shifts evaluation benchmarks as machines master new capabilities.",
           "core_facts_zh": [
-            "【核心事件】零一万物创始人兼CEO李开复：建议中等强国与发展中国家放弃追赶中美前沿模型，转而聚焦于应用现有模型驱动经济与产业效率",
-            "【起因与机理】中美在资金、GPU算力和顶尖人才上具有难以逾越的绝对优势",
-            "【关键数据与实测】I can't say they're wrong, but… we should start talking about, as that likelihood increases to 10% or more, what to do.。",
-            "【行业影响与走向】指出AI代理将极大重塑传统企业运营并带来显著的岗位替代。"
+            "【核心事件】人工智能研究界、历史学家帕梅拉·麦科德克与研究员罗德尼·布鲁克斯：梳理并阐述AI效应的定义、泰斯勒定理及技术成果被转化为常规工程的演变规律",
+            "【起因与机理】随着机器不断攻克棋类博弈、语音与图像识别等历史难题，人类对智能定义的主观标准发生了动态演变",
+            "【核心事实细节】梳理AI效应及泰斯勒定理的理论定义与历史溯源。",
+            "【行业影响与走向】探讨人类认知标准动态演变对人工智能研究方向的长期影响。"
           ],
           "core_facts_en": [
-            "[Core Event] Dr. Kai-Fu Lee, CEO of 01.AI (Doha Forum interview with Euronews): Advised developing nations to stop competing on frontier AI models and focus on leveraging existing models for economic efficiency",
-            "[Root Cause & Mechanism] The insurmountable advantages held by the US and China in funding, GPU clusters, and elite talent",
-            "[Key Metrics] These AI workers are faster, dramatically cheaper, and work 24/7.",
-            "[Industry Impact & Outlook] Highlighted that AI agents will drastically reshape enterprise operations and cause widespread job displacement."
+            "[Core Event] AI researchers, historian Pamela McCorduck, and researcher Rodney Brooks: Analyzed the definition of the AI effect, Tesler's theorem, and the recurrent reclassification of AI achievements into standard engineering",
+            "[Root Cause & Mechanism] Human definitions of intelligence dynamically shift as machines successfully automate previously complex cognitive tasks",
+            "[Key Fact Detail] Overview of the AI effect and Tesler's theorem definitions.",
+            "[Key Position & Outlook] Examination of shifting human cognitive standards on AI research."
           ],
-          "industry_impact_zh": "这一观点精准切中了当前全球AI产业的两极分化趋势：底层大模型正在迅速演变为极少数巨头的资本与算力垄断游戏。对于缺乏海量资本禀赋的地区而言，跳过基础层、专注垂直领域AI代理（Agent）的商业化落地，是实现数字化跃迁的唯一现实路径。",
-          "industry_impact_en": "This perspective accurately captures the deepening bifurcation of the global AI industry, where foundational models are rapidly becoming a capital and compute monopoly for a few giants. For regions lacking massive capital endowments, bypassing the foundational layer to focus on vertical AI agent deployment is the only pragmatic path to digital transformation."
+          "industry_impact_zh": "AI效应本质上反映了人类对通用智能认知锚点的持续漂移，这种将突破性成果迅速工具化、常规化的倾向掩盖了基础算法的演进速率。产业界在商业化落地时必须超越单纯的图灵测试思维，将技术评估锚定在实际业务效能与计算经济学之上，而非陷入对智能本质的永恒哲学争辩。",
+          "industry_impact_en": "The AI effect reflects the continuous drifting of human cognitive anchors regarding general intelligence, masking the underlying algorithmic velocity with rapid instrumentalization. Commercialization strategies must anchor technical evaluation in practical enterprise utility and computational economics rather than philosophical debates on machine consciousness."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 04:07:13 UTC",
+      "updated_at": "2026-12-13 04:23:58 UTC",
       "author": "Aravind Srinivas",
       "author_handle": "@AravSrinivas",
       "author_role_zh": "Perplexity AI CEO",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 04:07:13 UTC",
+      "updated_at": "2026-12-13 04:23:58 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,7 +391,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "20.2k",
+          "stars": "20.3k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
