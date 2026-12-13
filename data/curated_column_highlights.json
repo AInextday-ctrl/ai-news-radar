@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-13 15:16:24 UTC",
+  "generated_at": "2026-12-13 15:43:52 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-13 15:16:24 UTC",
+      "updated_at": "2026-12-13 15:43:52 UTC",
       "headline_item": {
         "id": "cb0323ee50aac02b",
         "tag_zh": "📰 业界动态",
@@ -93,39 +93,39 @@
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         },
         {
-          "id": "7c0e7cedf33e53c3",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "AI在理论物理学领域能力爆发，基准测试面临滞后挑战",
-          "title_en": "AI capabilities in theoretical physics outpace attempts to measure them",
+          "id": "a6baa97ad6f13ddb",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Running Qwen 3.5 4B locally with Ollama and OpenCode",
+          "title_en": "Running Qwen 3.5 4B locally with Ollama and OpenCode",
           "source": "Hacker News",
-          "author": "torutofu",
-          "cover_image": "https://aip.brightspotcdn.com/dims4/default/16faa20/2147483647/strip/true/crop/1200x675+0+59/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk1-prod-aip.s3.us-east-2.amazonaws.com%2Fbrightspot%2F70%2F9b%2F2a1a34634369b1afd0c2f40278b6%2Fpt-00294-rf-results-combined.png",
-          "image_url": "https://aip.brightspotcdn.com/dims4/default/16faa20/2147483647/strip/true/crop/1200x675+0+59/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk1-prod-aip.s3.us-east-2.amazonaws.com%2Fbrightspot%2F70%2F9b%2F2a1a34634369b1afd0c2f40278b6%2Fpt-00294-rf-results-combined.png",
-          "published_at": "2026-12-13T13:56:51Z",
-          "url": "https://physicstoday.aip.org/news/ai-capabilities-in-theoretical-physics-outpace-attempts-to-measure-them",
-          "event_summary_zh": "顶级大模型在50道专家级理论物理基准测试中表现惊艳，引发学界对制定全新AI评估标准的强烈诉求",
-          "event_summary_en": "Suvrat Raju, a professor at India's International Centre for Theoretical Sciences, found that frontier LLMs could successfully solve 49 out of 50 expert-level theoretical physics benchmarking problems while at Google DeepMind. To address this rapid capability escalation, researchers are developing secret benchmark sets to objectively measure AI's scientific reasoning beyond data contamination.",
+          "author": "OpenTechYou",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-13T14:15:04Z",
+          "url": "https://historiawelcomesyou.blogspot.com/2026/12/running-local-ai-on-laptop-what.html",
+          "event_summary_zh": "开发者分享了使用Ollama和OpenCode在个人电脑上完全离线部署Qwen 3.5 4B大模型的实操经验",
+          "event_summary_en": "Developers implemented a fully offline AI stack using Ollama and OpenCode to run the open-weight Qwen 3.5 4B model locally. The setup enables tasks like document summarization and private PDF querying without cloud dependencies. Proper configuration during installation ensures data remains entirely on-device by bypassing cloud account requirements.",
           "core_facts_zh": [
-            "【核心事件】印度国际理论科学中心教授苏夫拉·拉朱与谷歌DeepMind研究人员普拉尼特·内特拉帕利（Praneeth Netrapalli）：顶级大模型在50道专家级理论物理测试中解出49道，学界正紧急开发隔离污染的“钠钾问题”保密基准集",
-            "【起因与机理】AI在理论物理领域的爆发速度远超现有评测标准，迫切需要建立类似数学界First Proof的全新学术评估规范",
-            "【关键技术规格】前沿AI大模型在50道专家级理论物理测试中解出49道。",
-            "【各方立场与态度】学术界正加紧制定规范，以应对AI在基础科学研究中的爆发式能力。"
+            "【核心事件】开源AI开发者与技术博主：通过Ollama和OpenCode离线部署Qwen 3.5 4B大模型并完成私有化文本处理",
+            "【起因与机理】满足用户对数据隐私、零云端成本和免API速率限制的本地推理需求",
+            "【关键数据与实测】Select the same model used in chat — in this case, Qwen 3.5 4B.。",
+            "【各方立场与态度】适用于文档摘要与私有数据问答，降低对云端API的依赖。"
           ],
           "core_facts_en": [
-            "[Core Event] Suvrat Raju (Professor, ICTS) and Praneeth Netrapalli (Google DeepMind collaborator): Top LLMs solved 49 of 50 expert-level physics problems; researchers are creating 'sodium-potassium' secret benchmarks",
-            "[Root Cause & Mechanism] AI capability escalation in physics has outpaced evaluation frameworks, necessitating new rigorous assessment standards",
-            "[Key Fact Detail] Frontier LLMs solved 49 out of 50 expert-level theoretical physics problems.",
-            "[Key Position & Outlook] Academia is tightening standards to evaluate AI capabilities in basic science."
+            "[Core Event] Open source AI developers and tech bloggers: Deployed Qwen 3.5 4B offline via Ollama and OpenCode for private document processing",
+            "[Root Cause & Mechanism] To address user demands for data privacy, zero cloud costs, and freedom from API rate limits",
+            "[Key Metrics] Deployed Qwen 3.5 4B locally using the Ollama engine and OpenCode.",
+            "[Key Position & Outlook] Suited for document summarization and private queries, reducing cloud API dependency."
           ],
-          "industry_impact_zh": "理论物理学基准测试的快速失守证明，大模型已开始从单纯的符号检索向具备科学衍生推理的阶段跨越。随着学术界开始构建“未公开的动态沙盒”测试，AI在基础科学研究中的真实赋能边界正被重新定义。",
-          "industry_impact_en": "The rapid saturation of theoretical physics benchmarks demonstrates that frontier models are shifting from retrieval to genuine scientific reasoning. As academia builds dynamic sandbox benchmarks, the true boundaries of AI-driven basic research are being redefined."
+          "industry_impact_zh": "轻量级开源模型在消费级硬件上的高效落地，正加速推动AI推理从云端API向边缘侧本地化迁移。这种架构有效解决了企业与个人处理敏感数据时的合规痛点，对传统依赖中心化云算力的SaaS商业模式构成了实质性分流。",
+          "industry_impact_en": "The efficient deployment of lightweight open-weight models on consumer hardware accelerates the shift of AI inference from cloud APIs to edge computing. This architecture addresses compliance pain points in handling sensitive data, diverting demand away from centralized cloud SaaS models."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-13 15:16:25 UTC",
+      "updated_at": "2026-12-13 15:43:52 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -261,18 +261,18 @@
           "url": "https://x.com/thsottiaux/status/2131982894872789205"
         },
         {
-          "id": "679ad201d380040d",
-          "name": "@stevekrouse",
-          "handle": "@stevekrouse",
+          "id": "edf0785c57ab7d94",
+          "name": "@GergelyOrosz",
+          "handle": "@GergelyOrosz",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/stevekrouse",
+          "avatar": "https://unavatar.io/x/GergelyOrosz",
           "topic_zh": "AI 编程范式变革",
           "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：代码工程增强）：我喜欢氛围编码。我的电视上有美丽的天气屏幕保护程序。与 chatgpt 实时随意聊天两个小时，更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "I love vibe coding. Beautful weather screensaver on my TV. Two hours chatting casually with chatgpt realtime",
-          "quote_zh": "我喜欢氛围编码。我的电视上有美丽的天气屏幕保护程序。与 chatgpt 实时随意聊天两个小时",
-          "quote_en": "I love vibe coding. Beautful weather screensaver on my TV. Two hours chatting casually with chatgpt realtime",
+          "event_context_zh": "发送电子邮件。\n\n对编码一无所知的人实际上正在疯狂地构建和部署生产软件。这些人工智能工具正在扩大“软件开发人员”的规模\n\n（我也使用这个应用程序，它......很好？如您所期望的那样工作）",
+          "event_context_en": "It’s wild how someone with zero technical background built this fully custom app in ~3 months, to fit perfectly what the",
+          "quote_zh": "零技术背景的人在大约 3 个月内构建了这个完全定制的应用程序，以完美地满足他们对小型企业的需求，这真是太疯狂了。\n\n由我健身房的培训师与 Claude 一起构建，计划为每月 20 美元，部署在 Cloudflare 上并使用 Resend 发送电子邮件。\n\n对编码一无所知的人实际上正在疯狂地构建和部署生产软件。这些人工智能工具正在扩大“软件开发人员”的规模\n\n（我也使用这个应用程序，它......很好？如您所期望的那样工作）",
+          "quote_en": "It’s wild how someone with zero technical background built this fully custom app in ~3 months, to fit perfectly what they wanted for their small business.\n\nBuilt with Claude by a trainer at my gym, with the $20/month plan, deployed on Cloudflare and using Resend for emails.\n\nPeople who know nothing about coding are really building and deploying production software, wild. The pool of “software developers” is expanding with these AI tools\n\n(I use this app as well, and it’s… fine? Works as you’d expect)",
           "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
@@ -285,14 +285,14 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-13T14:32:33+00:00",
-          "url": "https://x.com/stevekrouse/status/2132121500509479106"
+          "published_at": "2026-12-13T14:38:35+00:00",
+          "url": "https://x.com/GergelyOrosz/status/2132123020244262913"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-13 15:16:25 UTC",
+      "updated_at": "2026-12-13 15:43:52 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -390,7 +390,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "22.5k",
+          "stars": "22.6k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
