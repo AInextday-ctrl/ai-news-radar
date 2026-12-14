@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/823e00bfa4a4cb9f",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "VentureBeat探讨如何通过工程化手段和测试验证机制，解决AI生成代码的可靠性痛点以满足生产环境部署要求\n\nVentureBeat及软件工程研发社群：探讨并分析将AI生成代码转化为高可靠性生产级代码的工程路径与技术保障机制 克服AI编码工具在幻觉、安全漏洞及长周期维护方面的固有缺陷 聚焦AI生成代码在生产环境中的可靠性挑战。 推动AI编程向具备强测试验证的自主闭环演进。\n\n当前AI编程工具正从早期的“单文件生成”向具备完整测试、静态分析及上下文感知能力的“自主研发工作流”演进。代码合规性与可测试性验证正在成为决定AI编程商业化价值能否转化为生产力的分水岭。",
-      "wordCount": 284,
+      "articleBody": "今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、人工智能从中得出答案的精选法律内容库，以及将所有这些联系在一起的 API。\n\n我给自己两周时间将其投入生产。几年前，我会将其范围限制为 2 到 3 个月。\n\n它按计划在生产中运行，并且此后一直保持运行状态。但速度并不是我想写的。让我印象深刻的是我学到的关于可靠性的知识，因为同样的人工智能工具可以让两周的时间成为可能，也让运送易碎物品变得非常容易。\n\n该堆栈没什么奇特的：Supabase 作为主干，它为我提供了 Postgres、通过 pgvector 进行身份验证和矢量搜索以获取合法内容，以及 Python 摄取作业和顶部的 API 层。我自始至终都使用人工智能编码助手。 GitHub Copilot 位于我的编辑器中，我使用代理工具来完成更大的工作，例如编写源连接器、生成数据模型和起草数据库迁移。\n\n令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来要花一天时间的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。\n\n就在那时我意识到我有问题。一切都很顺利，但我不相信其中任何一个。\n\n工具给我的几乎每一段代码都处理了一切顺利的情况。源返回干净的记录，页面加载，模式匹配。对于演示来说这很好。但生产数据平台主要是关于出现问题时会发生什么，而律师数据不断出错。同一位律师出现在三个来源中，其名字有三种拼写。公司改变其执业领域。许可证状态发生变化，但没有人告诉您。\n\n对于合法产品来说，这些都不是表面问题。推荐不再执业的律师或不处理案件类型的律师是一种会永远失去用户信任的错误。\n\n除非我要求，否则这些都不会出现在生成的代码中。公平地说，这并不是工具的错。我没有告诉他们这些案件，他们也不知道你的消息来源有多混乱。但这意味着我节省了建设时间，我必须花时间进行加固。粗略地讲，前 4 天用于建造这个东西，接下来的 8 天用于确保安全。\n\n这个比例是我拿走的最有用的东西。人工智能大大缩短了我的构建时间。它根本没有缩短我的可靠性时间。如果说有什么不同的话，那就是可靠性成为了工作的重中之重。\n\n首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析为一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从未单独提出过建议。\n\n其次，我把合同放在边缘。对于每个来源，我写下了我所期望的内容：字段、类型、哪些可以为空、粗略的记录计数。然后我在任何内容到达主数据库之前强制执行该操作。当消息来源违反合同时，管道会停止并提醒我，而不是悄悄加载错误的数据，这些数据稍后会作为错误的建议浮出水面。人工智能在这里确实很有用。给它一个示例文件，它会在几秒钟内起草一份架构检查。我的工作是决定哪些检查应该阻止负载，哪些检查应该只发出警告。\n\n第三，我将测试视为规范，而不是事后的想法。由于人工智能编写了如此多的代码，我无法给予每一行我自己的关注。所以我把它翻过来。我把注意力集中在描述系统必须做什么的测试上，并使生成的代码证明自己的能力：对匹配和转换逻辑的单元测试，以及一些端到端检查，这些检查在整个平台上运行了一组已知的小律师和法律问题，并将结果与​​我的预期进行了比较。当人工智能生成的代码未通过这些测试时，我并没有争论。我修复了它或重新生成了它。\n\n我还会再次做同样的事情：我在第一周添加了日志记录、指标和警报。每项作业都会向一个地方报告记录计数、运行时间和故障。当我上线时，我已经知道正常是什么样子，所以异常很快就脱颖而出了。",
+      "wordCount": 1683,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat AI",
       "isBasedOn": "https://venturebeat.com/orchestration/ai-generated-pipelines-can-pass-a-demo-and-still-put-production-data-at-risk?ref=ainewsradar",
       "about": [
@@ -262,6 +262,51 @@
         
         
         
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">VentureBeat AI 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、人工智能从中得出答案的精选法律内容库，以及将所有这些联系在一起的 API。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我给自己两周时间将其投入生产。几年前，我会将其范围限制为 2 到 3 个月。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">它按计划在生产中运行，并且此后一直保持运行状态。但速度并不是我想写的。让我印象深刻的是我学到的关于可靠性的知识，因为同样的人工智能工具可以让两周的时间成为可能，也让运送易碎物品变得非常容易。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">该堆栈没什么奇特的：Supabase 作为主干，它为我提供了 Postgres、通过 pgvector 进行身份验证和矢量搜索以获取合法内容，以及 Python 摄取作业和顶部的 API 层。我自始至终都使用人工智能编码助手。 GitHub Copilot 位于我的编辑器中，我使用代理工具来完成更大的工作，例如编写源连接器、生成数据模型和起草数据库迁移。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来要花一天时间的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">就在那时我意识到我有问题。一切都很顺利，但我不相信其中任何一个。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">工具给我的几乎每一段代码都处理了一切顺利的情况。源返回干净的记录，页面加载，模式匹配。对于演示来说这很好。但生产数据平台主要是关于出现问题时会发生什么，而律师数据不断出错。同一位律师出现在三个来源中，其名字有三种拼写。公司改变其执业领域。许可证状态发生变化，但没有人告诉您。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">对于合法产品来说，这些都不是表面问题。推荐不再执业的律师或不处理案件类型的律师是一种会永远失去用户信任的错误。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">除非我要求，否则这些都不会出现在生成的代码中。公平地说，这并不是工具的错。我没有告诉他们这些案件，他们也不知道你的消息来源有多混乱。但这意味着我节省了建设时间，我必须花时间进行加固。粗略地讲，前 4 天用于建造这个东西，接下来的 8 天用于确保安全。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">这个比例是我拿走的最有用的东西。人工智能大大缩短了我的构建时间。它根本没有缩短我的可靠性时间。如果说有什么不同的话，那就是可靠性成为了工作的重中之重。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析为一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从未单独提出过建议。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">其次，我把合同放在边缘。对于每个来源，我写下了我所期望的内容：字段、类型、哪些可以为空、粗略的记录计数。然后我在任何内容到达主数据库之前强制执行该操作。当消息来源违反合同时，管道会停止并提醒我，而不是悄悄加载错误的数据，这些数据稍后会作为错误的建议浮出水面。人工智能在这里确实很有用。给它一个示例文件，它会在几秒钟内起草一份架构检查。我的工作是决定哪些检查应该阻止负载，哪些检查应该只发出警告。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">第三，我将测试视为规范，而不是事后的想法。由于人工智能编写了如此多的代码，我无法给予每一行我自己的关注。所以我把它翻过来。我把注意力集中在描述系统必须做什么的测试上，并使生成的代码证明自己的能力：对匹配和转换逻辑的单元测试，以及一些端到端检查，这些检查在整个平台上运行了一组已知的小律师和法律问题，并将结果与​​我的预期进行了比较。当人工智能生成的代码未通过这些测试时，我并没有争论。我修复了它或重新生成了它。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我还会再次做同样的事情：我在第一周添加了日志记录、指标和警报。每项作业都会向一个地方报告记录计数、运行时间和故障。当我上线时，我已经知道正常是什么样子，所以异常很快就脱颖而出了。</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
         
         <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
@@ -313,14 +358,6 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
-            <a href="/zh/news/2ad80e871bc616dd" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&amp;q=75" alt="如何使人工智能生成的代码足够可靠以用于生产" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">如何使人工智能生成的代码足够可靠以用于生产</h4>
-            </a>
-            
             <a href="/zh/news/3239fce76f0326e5" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="/images/thumbnails/wsj_3f1da5d044f47510.webp" alt="美国拟利用光速延迟限制高端AI芯片流向" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
@@ -343,6 +380,14 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI对齐核心标准与多学科治理博弈</h4>
+            </a>
+            
+            <a href="/zh/news/ffb60836430dc400" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/tc_1f334f5b76ffb6ce.webp" alt="华盛顿安全智库C4ADS揭秘AI芯片走私网" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">TechCrunch</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">华盛顿安全智库C4ADS揭秘AI芯片走私网</h4>
             </a>
             
               </div>
