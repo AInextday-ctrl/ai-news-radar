@@ -50,6 +50,7 @@ import {
 import {
   answerCallbackQuery,
   approveJoinRequest,
+  createSingleUseInviteLink,
   declineJoinRequest,
   editMessageText,
   escapeHtml,
@@ -934,6 +935,9 @@ async function sendVipMenuDm(env, user) {
   ];
 
   if (vip) {
+    if (env.TG_VIP_CHAT_ID) {
+      rows.push([{ text: t(lang, "btnJoinVipGroup"), callback_data: "vip:invite" }]);
+    }
     rows.push([
       {
         text: user.realtime_enabled ? t(lang, "btnToggleRealtimeOn") : t(lang, "btnToggleRealtimeOff"),
@@ -1033,6 +1037,27 @@ async function handleSearchCommand(env, user, query) {
 async function handleGroupMessage(env, msg) {
   const chatId = msg.chat.id;
   const text = String(msg.text || "").trim();
+
+  // Admin helper: send /chatid in any group to retrieve its exact -100... chat_id for TG_VIP_CHAT_ID
+  if (/^\/chatid(?:@\w+)?\b/i.test(text) && isAdmin(env, msg.from?.id)) {
+    const title = escapeHtml(msg.chat?.title || "Group");
+    const cType = escapeHtml(msg.chat?.type || "group");
+    await sendMessage(
+      env,
+      chatId,
+      `🆔 <b>群组 ID 信息</b>\n` +
+        `• 群名称：<b>${title}</b>\n` +
+        `• 群类型：<code>${cType}</code>\n` +
+        `• Chat ID：<code>${chatId}</code>\n\n` +
+        `💡 <i>请复制上方数字 ID（含负号），在终端运行</i> <code>npx wrangler secret put TG_VIP_CHAT_ID</code> <i>粘贴即可生效。</i>`
+    );
+    return;
+  }
+
+  // Do not send public-group free check-in prompts inside the Private VIP Group
+  if (env.TG_VIP_CHAT_ID && String(chatId) === String(env.TG_VIP_CHAT_ID)) {
+    return;
+  }
 
   // Welcome new members in their own Telegram client language with zero-command buttons
   if (Array.isArray(msg.new_chat_members) && msg.new_chat_members.length) {
@@ -1552,6 +1577,42 @@ async function handleCallbackQuery(env, cb) {
     return;
   }
 
+  if (data === "vip:invite") {
+    if (!isUserVip(user)) {
+      await answerCallbackQuery(env, cb.id, "VIP only", true);
+      await sendVipMenuDm(env, user);
+      return;
+    }
+    if (!env.TG_VIP_CHAT_ID) {
+      await answerCallbackQuery(env, cb.id, "VIP group not enabled yet", true);
+      return;
+    }
+    const invite = await createSingleUseInviteLink(
+      env,
+      env.TG_VIP_CHAT_ID,
+      `VIP_${user.user_id}_${Date.now().toString(36)}`
+    );
+    if (invite?.ok && invite.result?.invite_link) {
+      await answerCallbackQuery(env, cb.id, "✅");
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      await sendMessage(
+        env,
+        user.user_id,
+        isZh
+          ? `🔐 <b>VIP 专属私密群入群通道</b>\n\n已为您生成一次性专属审批链接（点击后系统将在 1 秒内自动校验您的 VIP 身份并放行，转发给非会员无效）：`
+          : `🔐 <b>Private VIP Group Access</b>\n\nYour single-use approval link is ready (auto-approved for active VIPs; non-VIP requests are automatically declined):`,
+        {
+          reply_markup: {
+            inline_keyboard: [[{ text: t(lang, "btnJoinVipGroup"), url: invite.result.invite_link }]],
+          },
+        }
+      );
+    } else {
+      await answerCallbackQuery(env, cb.id, "Failed to create invite link (check Bot admin rights)", true);
+    }
+    return;
+  }
+
   if (data === "toggle_rt") {
     const nextVal = user.realtime_enabled ? 0 : 1;
     await env.DB.prepare("UPDATE users SET realtime_enabled = ?, updated_at = ? WHERE user_id = ?")
@@ -1589,6 +1650,22 @@ export async function handleTelegramUpdate(env, update) {
   }
   if (update.callback_query) {
     return handleCallbackQuery(env, update.callback_query);
+  }
+  if (update.channel_post) {
+    const post = update.channel_post;
+    const text = String(post.text || "").trim();
+    if (/^\/chatid(?:@\w+)?\b/i.test(text) && post.chat?.id) {
+      const title = escapeHtml(post.chat?.title || "Channel");
+      await sendMessage(
+        env,
+        post.chat.id,
+        `🆔 <b>频道 ID 信息（Private Channel）</b>\n` +
+          `• 频道名称：<b>${title}</b>\n` +
+          `• Chat ID：<code>${post.chat.id}</code>\n\n` +
+          `💡 <i>请复制上方数字 ID（含负号），在终端运行</i> <code>npx wrangler secret put TG_VIP_CHAT_ID</code> <i>粘贴后，删掉这两条测试消息即可。</i>`
+      );
+    }
+    return;
   }
   if (update.message) {
     const chatType = update.message.chat?.type;
