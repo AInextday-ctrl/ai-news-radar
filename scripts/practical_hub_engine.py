@@ -581,23 +581,90 @@ def _merge_live_consumer_apps(
     return merged[:9]
 
 
+def _merge_option_a_freebies(
+    live_freebies: Optional[List[Dict[str, Any]]] = None,
+    max_total: int = 8,
+) -> List[Dict[str, Any]]:
+    """
+    Option A High-Signal Curation (Strict Top 8, Zero Filler):
+    Blends up to 3 freshest Option-A-audited live discoveries (e.g. Notion/Opus Clip/Granola true free alts)
+    with gold-standard evergreen zero-cost hall-of-fame alternatives (Photopea, DaVinci, Google AI Studio,
+    Stirling-PDF, Upscayl) — never overwhelming users with dozens of low-signal tools.
+    """
+    merged: List[Dict[str, Any]] = []
+    seen_names: set[str] = set()
+    seen_replaces: set[str] = set()
+
+    if live_freebies:
+        live_added = 0
+        for item in live_freebies:
+            replaces_en = str(item.get("replaces_en") or "").strip()
+            # Only admit live items that replace a recognizable named commercial tool
+            if not replaces_en or replaces_en == "Paid Commercial SaaS" or len(replaces_en) > 26:
+                continue
+            rep_key = replaces_en.lower()
+            if rep_key in seen_replaces:
+                continue
+            name = str(item.get("app_name") or "").strip()
+            norm = re.sub(r"[^a-z0-9]", "", name.lower())
+            if not norm or norm in seen_names:
+                continue
+            seen_names.add(norm)
+            seen_replaces.add(rep_key)
+            merged.append(
+                {
+                    "slug": f"live-{norm[:22]}",
+                    "name": name,
+                    "url": str(item.get("official_url") or item.get("url") or ""),
+                    "replaces_en": replaces_en,
+                    "replaces_zh": str(item.get("replaces_zh") or replaces_en),
+                    "savings_en": str(item.get("savings_en") or "100% Free & Open-Source"),
+                    "savings_zh": str(item.get("savings_zh") or "开源免费平替"),
+                    "tag_en": "Live Verified Alt",
+                    "tag_zh": "实抓核验平替",
+                    "sector_en": str(item.get("scenario_key") or "Productivity").title(),
+                    "sector_zh": re.sub(r"^[^\w\u4e00-\u9fff]+\s*", "", str(item.get("scenario_tag") or "实用工具")),
+                    "summary_en": str(item.get("app_hook_en") or item.get("summary_en") or "")[:200],
+                    "summary_zh": str(item.get("app_hook") or item.get("summary_zh") or "")[:180],
+                    "tips_en": f"Verified via {item.get('source', 'Open-Source Radar')}: {item.get('growth_badge_en', '')}",
+                    "tips_zh": f"信源实测（{item.get('source', '开源雷达')}）：{item.get('growth_badge_zh', '')}",
+                }
+            )
+            live_added += 1
+            if live_added >= 3:
+                break
+
+    for c in CURATED_FREEBIES:
+        if len(merged) >= max_total:
+            break
+        norm = re.sub(r"[^a-z0-9]", "", c["name"].lower())
+        if norm in seen_names:
+            continue
+        seen_names.add(norm)
+        merged.append(c)
+
+    return merged[:max_total]
+
+
 def build_practical_hub_records(
     live_tools: Optional[List[Dict[str, Any]]] = None,
+    live_freebies: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, List[Dict[str, Any]]]:
     """
     Returns Worker-ready article records for all 3 practical consumer categories:
-    - `freebies`
-    - `consumer_ai`
-    - `playbooks`
+    - `freebies`    (Option A strict Top 8: zero BYOK shells, zero filler)
+    - `consumer_ai` (Browser-ready zero-code apps)
+    - `playbooks`   (Ready-to-copy practical prompts)
     """
     base_now = datetime.now(timezone.utc)
     freebies_out: List[Dict[str, Any]] = []
     consumer_out: List[Dict[str, Any]] = []
     playbooks_out: List[Dict[str, Any]] = []
 
-    # 1. Freebies (Legal Free Alternatives & Official AI Perks)
-    total_f = len(CURATED_FREEBIES)
-    for idx, f in enumerate(CURATED_FREEBIES, start=1):
+    # 1. Freebies (Option A Strict Top 8: Live Audited Zero-Cost Alts + Evergreen Hall-of-Fame)
+    freebie_list = _merge_option_a_freebies(live_freebies, max_total=8)
+    total_f = len(freebie_list)
+    for idx, f in enumerate(freebie_list, start=1):
         meta = {
             "rank": idx,
             "total": total_f,
@@ -763,8 +830,13 @@ def build_practical_hub_records(
 # Bilingual Static Website Hub Publisher (public/hub/index.html & public/zh/hub/index.html)
 # Pure EN on /hub (ZERO Chinese chars -> CI Assertion 8 clean!), Pure ZH on /zh/hub
 # ---------------------------------------------------------------------------
-def _render_hub_html(lang: str, consumer_apps: List[Dict[str, Any]]) -> str:
+def _render_hub_html(
+    lang: str,
+    consumer_apps: List[Dict[str, Any]],
+    freebie_list: Optional[List[Dict[str, Any]]] = None,
+) -> str:
     is_zh = lang == "zh"
+    active_freebies = freebie_list if freebie_list is not None else CURATED_FREEBIES
     page_title = (
         "AI 实用神器、免费正版平替与实战模板库 | AI News Radar"
         if is_zh
@@ -785,7 +857,7 @@ def _render_hub_html(lang: str, consumer_apps: List[Dict[str, Any]]) -> str:
 
     # Build cards for each section
     freebie_cards = []
-    for f in CURATED_FREEBIES:
+    for f in active_freebies:
         replaces = f["replaces_zh"] if is_zh else f["replaces_en"]
         savings = f["savings_zh"] if is_zh else f["savings_en"]
         tag = f["tag_zh"] if is_zh else f["tag_en"]
@@ -1059,9 +1131,13 @@ def _render_hub_html(lang: str, consumer_apps: List[Dict[str, Any]]) -> str:
 """
 
 
-def build_practical_hub_pages(live_tools: Optional[List[Dict[str, Any]]] = None) -> List[str]:
+def build_practical_hub_pages(
+    live_tools: Optional[List[Dict[str, Any]]] = None,
+    live_freebies: Optional[List[Dict[str, Any]]] = None,
+) -> List[str]:
     """Builds bilingual `/hub/index.html` (pure EN) and `/zh/hub/index.html` (ZH) showcase pages."""
     consumer_apps = _merge_live_consumer_apps(live_tools)
+    freebie_list = _merge_option_a_freebies(live_freebies, max_total=8)
     outputs = [
         ("en", os.path.join(WORKSPACE_DIR, "public", "hub", "index.html")),
         ("zh", os.path.join(WORKSPACE_DIR, "public", "zh", "hub", "index.html")),
@@ -1069,7 +1145,7 @@ def build_practical_hub_pages(live_tools: Optional[List[Dict[str, Any]]] = None)
     written: List[str] = []
     for lang, out_path in outputs:
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        html_doc = _render_hub_html(lang, consumer_apps)
+        html_doc = _render_hub_html(lang, consumer_apps, freebie_list=freebie_list)
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(html_doc)
         written.append(out_path)
@@ -1079,15 +1155,24 @@ def build_practical_hub_pages(live_tools: Optional[List[Dict[str, Any]]] = None)
 
 if __name__ == "__main__":
     live: List[Dict[str, Any]] = []
+    live_alts: List[Dict[str, Any]] = []
     try:
         from scripts.daily_tools_radar import fetch_daily_surging_ai_tools
 
         live = fetch_daily_surging_ai_tools(limit=10)
     except Exception as exc:
         print(f"⚠️ [Practical Hub] Live tools merge skipped: {exc}")
-    recs = build_practical_hub_records(live_tools=live)
+    try:
+        from scripts.free_alternatives_crawler import run_independent_crawl
+
+        crawl_report = run_independent_crawl()
+        if crawl_report.get("audit_passed"):
+            live_alts = crawl_report.get("items") or []
+    except Exception as exc:
+        print(f"⚠️ [Practical Hub] Live Option A freebies merge skipped: {exc}")
+    recs = build_practical_hub_records(live_tools=live, live_freebies=live_alts)
     print(
         f"📦 [Practical Hub] Records ready: freebies={len(recs['freebies'])}, "
         f"consumer_ai={len(recs['consumer_ai'])}, playbooks={len(recs['playbooks'])}"
     )
-    build_practical_hub_pages(live_tools=live)
+    build_practical_hub_pages(live_tools=live, live_freebies=live_alts)

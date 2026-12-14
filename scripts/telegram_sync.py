@@ -473,12 +473,23 @@ def main() -> None:
         except Exception as tool_err:
             print(f"⚠️ [Telegram Sync] Daily 24h tools fetch failed (non-fatal): {tool_err}")
 
-    # Always include the 3 zero-barrier practical categories: freebies, consumer_ai, playbooks
+    # Always include the 3 zero-barrier practical categories (Option A strict zero-cost freebies + consumer_ai + playbooks)
     hub_items: List[Dict[str, Any]] = []
     try:
         from scripts.practical_hub_engine import build_practical_hub_records
 
-        hub_map = build_practical_hub_records(live_tools=daily_tools)
+        live_freebies: List[Dict[str, Any]] = []
+        if not args.skip_live_tools:
+            try:
+                from scripts.free_alternatives_crawler import run_independent_crawl
+
+                alt_report = run_independent_crawl()
+                if alt_report.get("audit_passed"):
+                    live_freebies = alt_report.get("items") or []
+            except Exception as alt_err:
+                print(f"⚠️ [Telegram Sync] Option A live freebies crawl skipped (non-fatal): {alt_err}")
+
+        hub_map = build_practical_hub_records(live_tools=daily_tools, live_freebies=live_freebies)
         hub_items = hub_map["freebies"] + hub_map["consumer_ai"] + hub_map["playbooks"]
         items = hub_items + items
     except Exception as hub_err:
