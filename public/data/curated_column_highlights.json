@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-14 01:53:03 UTC",
+  "generated_at": "2026-12-14 02:07:21 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-14 01:53:03 UTC",
+      "updated_at": "2026-12-14 02:07:21 UTC",
       "headline_item": {
-        "id": "d2b7a84f88d0297c",
+        "id": "dc86317a6c36ba5b",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "微软 Azure 存储遭遇全球大范围故障",
-        "title_en": "An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it \"found no evidence of a cybersecurity event\" (Simon Sharwood/The Register)",
-        "source": "The Register",
-        "author": "The Register",
-        "cover_image": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-        "image_url": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-        "published_at": "2026-12-14T01:07:46+00:00",
-        "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
-        "event_summary_zh": "微软 Azure 存储服务因底层主机代理软件漏洞引发大面积宕机，波及除中国外全球30多个区域的多项核心云服务",
-        "event_summary_en": "Microsoft's Azure storage service suffered a major multi-region outage starting around 17:30 UTC on December 13, 2026, affecting over 30 regions due to a host agent memory corruption bug in RDAgent. The incident paralyzed dozens of core services including Azure SQL Database and Virtual Machines, prompting Microsoft to halt updates and deploy automated recovery procedures.",
+        "title_zh": "SK海力士杠杆ETF暴涨暴跌引发反思",
+        "title_en": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_ai-boom-s-biggest-leveraged-etf-bet-ends.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_ai-boom-s-biggest-leveraged-etf-bet-ends.jpg",
+        "published_at": "2026-12-14T01:55:01+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning",
+        "event_summary_zh": "追踪SK海力士的杠杆ETF在半年内暴涨超1300%后惨跌80%，暴露出AI浪潮下高风险金融衍生品的结构性脆弱",
+        "event_summary_en": "The CSOP SK Hynix Daily Max 2x Leveraged Product surged over 1,300% to amass nearly $17 billion in assets before plunging more than 80%, inflicting heavy losses on retail investors. This dramatic boom and bust exposes the structural vulnerabilities of leveraged exchange-traded funds amid the AI stock frenzy, prompting regulatory scrutiny over high-risk financial derivatives.",
         "core_facts_zh": [
-          "【核心事件】微软公司（Microsoft Azure 团队）在全球 Azure 云服务多区域（除中国区外）：因主机代理（RDAgent）内存损坏和配置缺陷引发大规模存储服务不可用，导致虚拟机、SQL数据库、容器注册表等十余项核心服务瘫痪",
-          "【起因与机理】近期发布的软件更新中包含导致宿主机管理代理异常终止或无法启动的代码漏洞",
-          "【关键数据与实测】微软公司旗下的 Azure 存储服务于 2026 年 12 月 13 日 UTC 时间 17:30 左右突发重大故障，因宿主机管理组件“RDAgent”出现内存损坏及代码缺陷，导致超 30 个区域的计算、数据库与备份等十余项核心云服务陷入瘫痪。",
-          "【涉及范围与推进】微软已暂停相关更新并验证无需重启的修复程序，正推进全面自动化恢复。"
+          "【核心事件】香港上市的CSOP SK海力士每日2倍杠杆产品（代码7709）及散户投资者Thomas Xie在香港交易所与全球杠杆ETF市场：基金资产规模飙升至170亿美元后遭遇超80%暴跌，引发投资者巨额亏损与监管干预",
+          "【起因与机理】AI基础设施建设热潮推动存储芯片股价飙升，激发了市场对高杠杆衍生品的投机狂热",
+          "【关键数据与实测】单只股票杠杆ETF因AI热潮资产规模曾飙升至170亿美元。",
+          "【行业影响与走向】衍生品对冲机制反向影响底层资产，促使监管收紧高风险产品合规管控。"
         ],
         "core_facts_en": [
-          "[Core Event] Microsoft Azure Team: Widespread service outage affecting storage and core infrastructure like VMs and SQL Databases due to RDAgent failures",
-          "[Root Cause & Mechanism] A recent software or configuration update introduced a bug causing memory corruption within the Host Agent",
-          "[Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.",
-          "[Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery."
+          "[Core Event] CSOP SK Hynix Daily Max 2x Leveraged Product (Ticker 7709) and retail investors: Fund assets surged to nearly $17B before crashing over 80%, causing massive losses and regulatory alarms",
+          "[Root Cause & Mechanism] AI infrastructure boom fueled memory chip surges, triggering excessive speculation in leveraged derivatives",
+          "[Key Metrics] Single-stock leveraged ETF assets surged to $17B amid AI frenzy.",
+          "[Key Position & Outlook] Hedging mechanics distorted underlying shares, triggering tighter regulatory scrutiny."
         ],
-        "industry_impact_zh": "频繁的配置更新与代码迭代正在侵蚀超大规模公有云的底座鲁棒性，暴露出持续集成与自动化流水线在系统弹性管理上的深层漏洞。对于企业级用户而言，此类由基础设施端管理组件失控引发的跨区域雪崩，再次凸显了多云架构与关键业务容灾备份的不可替代性。",
-        "industry_impact_en": "Frequent configuration updates eroding cloud infrastructure robustness expose profound vulnerabilities in automated deployment pipelines. For enterprise clients, multi-region avalanches triggered by management agent failures underscore the imperative of multi-cloud architectures and localized disaster recovery."
+        "industry_impact_zh": "当单只股票杠杆ETF的规模膨胀至足以反向驱动底层资产波动的程度时，衍生品对冲机制便会与市场投机形成危险的正反馈循环。这一事件标志着AI资本炒作已从直接股权投资蔓延至高风险衍生品结构性风险防范的新阶段，监管层未来势必收紧对极端杠杆金融产品的审批与流动性监控。",
+        "industry_impact_en": "When a single-stock leveraged ETF grows large enough to drive the underlying asset's volatility, hedging mechanics create a dangerous feedback loop with market speculation. This event marks a critical turning point where AI capital mania spills over into high-risk derivatives, forcing regulators to tighten oversight on extreme leverage structures."
       },
       "headlines": [
+        {
+          "id": "dc86317a6c36ba5b",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "SK海力士杠杆ETF暴涨暴跌引发反思",
+          "title_en": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+          "source": "Bloomberg",
+          "author": "Bloomberg",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_ai-boom-s-biggest-leveraged-etf-bet-ends.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_ai-boom-s-biggest-leveraged-etf-bet-ends.jpg",
+          "published_at": "2026-12-14T01:55:01+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning",
+          "event_summary_zh": "追踪SK海力士的杠杆ETF在半年内暴涨超1300%后惨跌80%，暴露出AI浪潮下高风险金融衍生品的结构性脆弱",
+          "event_summary_en": "The CSOP SK Hynix Daily Max 2x Leveraged Product surged over 1,300% to amass nearly $17 billion in assets before plunging more than 80%, inflicting heavy losses on retail investors. This dramatic boom and bust exposes the structural vulnerabilities of leveraged exchange-traded funds amid the AI stock frenzy, prompting regulatory scrutiny over high-risk financial derivatives.",
+          "core_facts_zh": [
+            "【核心事件】香港上市的CSOP SK海力士每日2倍杠杆产品（代码7709）及散户投资者Thomas Xie在香港交易所与全球杠杆ETF市场：基金资产规模飙升至170亿美元后遭遇超80%暴跌，引发投资者巨额亏损与监管干预",
+            "【起因与机理】AI基础设施建设热潮推动存储芯片股价飙升，激发了市场对高杠杆衍生品的投机狂热",
+            "【关键数据与实测】单只股票杠杆ETF因AI热潮资产规模曾飙升至170亿美元。",
+            "【行业影响与走向】衍生品对冲机制反向影响底层资产，促使监管收紧高风险产品合规管控。"
+          ],
+          "core_facts_en": [
+            "[Core Event] CSOP SK Hynix Daily Max 2x Leveraged Product (Ticker 7709) and retail investors: Fund assets surged to nearly $17B before crashing over 80%, causing massive losses and regulatory alarms",
+            "[Root Cause & Mechanism] AI infrastructure boom fueled memory chip surges, triggering excessive speculation in leveraged derivatives",
+            "[Key Metrics] Single-stock leveraged ETF assets surged to $17B amid AI frenzy.",
+            "[Key Position & Outlook] Hedging mechanics distorted underlying shares, triggering tighter regulatory scrutiny."
+          ],
+          "industry_impact_zh": "当单只股票杠杆ETF的规模膨胀至足以反向驱动底层资产波动的程度时，衍生品对冲机制便会与市场投机形成危险的正反馈循环。这一事件标志着AI资本炒作已从直接股权投资蔓延至高风险衍生品结构性风险防范的新阶段，监管层未来势必收紧对极端杠杆金融产品的审批与流动性监控。",
+          "industry_impact_en": "When a single-stock leveraged ETF grows large enough to drive the underlying asset's volatility, hedging mechanics create a dangerous feedback loop with market speculation. This event marks a critical turning point where AI capital mania spills over into high-risk derivatives, forcing regulators to tighten oversight on extreme leverage structures."
+        },
         {
           "id": "d2b7a84f88d0297c",
           "tag_zh": "📰 业界动态",
@@ -90,57 +119,28 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "7bb49f8807dd1362",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "开源社区推出 Claude Code 本地回顾插件",
-          "title_en": "Show HN: Compiled – Cute 2026 Recap for Claude Code",
-          "source": "Hacker News",
-          "author": "suki_park",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-14T00:05:21Z",
-          "url": "https://sukipark.com/compiled/",
-          "event_summary_zh": "开发者社区推出了一款名为 Compiled 的 Claude Code 年度本地日志回顾插件，完全在本地运行且保护隐私",
-          "event_summary_en": "The Hacker News community featured 'Compiled', an open-source plugin designed to generate a year-in-review for Claude Code users. Operating entirely via local logs and running locally without data uploads, it highlights growing developer engagement and privacy-conscious visualization around AI coding tools.",
-          "core_facts_zh": [
-            "【核心事件】开源开发者社区（@Sukicurates）：发布 Compiled 插件，用于解析本地 Claude Code 日志并生成可分享的年度总结卡片",
-            "【起因与机理】满足开发者对 AI 编程工具使用历程的复盘需求，同时强调本地运行的零数据上传隐私保护",
-            "【关键技术规格】社区推出 Compiled 插件用于生成 Claude Code 个人年度使用卡片。",
-            "【各方立场与态度】提示开发者谨慎评估第三方插件安全，需先行审查代码。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Open-source developer community (@Sukicurates): Released Compiled plugin to parse local Claude Code logs and generate shareable year-in-review cards",
-            "[Root Cause & Mechanism] To fulfill developer demand for AI coding tool retrospectives while ensuring zero-upload local privacy",
-            "[Key Technical Spec] Community launched Compiled plugin for personalized Claude Code annual review cards.",
-            "[Key Position & Outlook] Reminds developers to audit source code before installing community plugins."
-          ],
-          "industry_impact_zh": "随着 AI 编程助手深度嵌入日常工程流，围绕开发者行为数据的本地化轻量复盘工具正在成为社区生态的新宠。这种强调零云端传输的本地原生插件，为开发者工具链的趣味性与数据安全提供了平衡范本。",
-          "industry_impact_en": "As AI coding assistants embed deeper into daily engineering workflows, local lightweight telemetry and retrospectives are emerging as community favorites. Such local-first plugins balance community engagement with uncompromising data privacy."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-14 01:53:03 UTC",
+      "updated_at": "2026-12-14 02:07:21 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
       "author_role_en": "AI Engineer / Tech Builder",
       "author_avatar": "https://unavatar.io/x/ylecun",
-      "url": "https://x.com/ylecun/status/2132221907529519394",
-      "published_at": "2026-12-13T21:11:32+00:00",
-      "quote_zh": "@AhsonBuilds @agihippo 博士学位教你成为一名科学家，即不断学习，永不停歇。\n在当今技术进步加速的世界中，学习是让你保持与时俱进的关键。",
-      "quote_en": "@AhsonBuilds @agihippo A PhD teaches you to be a scientist, i.e. to learn continuously and to never stop. \nIn today's world of accelerated technological progress, learning is what keeps you relevant.",
+      "url": "https://x.com/ylecun/status/2132289776996741578",
+      "published_at": "2026-12-14T01:41:13+00:00",
+      "quote_zh": "@FutureJurvetson @agihippo 我们见过面。我不知道你已经开始攻读博士学位。\n我并没有说每个退学的博士生都后悔退学。我说我遇到过很多辍学的人。\n我从未见过后悔毕业的博士毕业生。\n谢尔盖和拉里最终毕业了。\n但突发财富综合症的一个症状是退出学位课程。",
+      "quote_en": "@FutureJurvetson @agihippo We've met. I didn't know you had started a PhD. \nI didn't say that every PhD drop out regretted dropping out. I said I met many drop outs who did.\nI never met PhD graduates who regretted graduating. \nSergey and Larry did graduate eventually. \nBut one symptom of sudden wealth syndrom is dropping out of a degree program.",
       "thesis_zh": "深入探讨Yann LeCun 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
       "thesis_en": "Dissecting crucial inflection points in Yann LeCun on AI, highlighting system trade-offs and engineering shifts.",
       "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
       "debate_en": "Global developer community actively debates the broader industry implications.",
       "metrics": {
-        "views": "436",
-        "likes": "8",
+        "views": "601",
+        "likes": "2",
         "comments": "0",
         "retweets": "0",
         "platform": "x",
@@ -148,7 +148,7 @@
       },
       "titans": [
         {
-          "id": "57196bbca5219b97",
+          "id": "91a8d46f994f8a25",
           "name": "Yann LeCun",
           "handle": "@ylecun",
           "role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -156,24 +156,24 @@
           "avatar": "https://unavatar.io/x/ylecun",
           "topic_zh": "Yann LeCun 行业前沿观",
           "topic_en": "Yann LeCun on AI",
-          "event_context_zh": "@AhsonBuilds @agihippo 博士学位教你成为一名科学家，即不断学习，永不停歇。\n在当今技术进步加速的世界中，学习是让你保持与时俱进的关键。",
-          "event_context_en": "@AhsonBuilds @agihippo A PhD teaches you to be a scientist, i.e. to learn continuously and to never stop. \nIn today's wo",
-          "quote_zh": "@AhsonBuilds @agihippo 博士学位教你成为一名科学家，即不断学习，永不停歇。\n在当今技术进步加速的世界中，学习是让你保持与时俱进的关键。",
-          "quote_en": "@AhsonBuilds @agihippo A PhD teaches you to be a scientist, i.e. to learn continuously and to never stop. \nIn today's world of accelerated technological progress, learning is what keeps you relevant.",
+          "event_context_zh": "富综合症的一个症状是退出学位课程。",
+          "event_context_en": "@FutureJurvetson @agihippo We've met. I didn't know you had started a PhD. \nI didn't say that every PhD drop out regrett",
+          "quote_zh": "@FutureJurvetson @agihippo 我们见过面。我不知道你已经开始攻读博士学位。\n我并没有说每个退学的博士生都后悔退学。我说我遇到过很多辍学的人。\n我从未见过后悔毕业的博士毕业生。\n谢尔盖和拉里最终毕业了。\n但突发财富综合症的一个症状是退出学位课程。",
+          "quote_en": "@FutureJurvetson @agihippo We've met. I didn't know you had started a PhD. \nI didn't say that every PhD drop out regretted dropping out. I said I met many drop outs who did.\nI never met PhD graduates who regretted graduating. \nSergey and Larry did graduate eventually. \nBut one symptom of sudden wealth syndrom is dropping out of a degree program.",
           "thesis_zh": "深入探讨Yann LeCun 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in Yann LeCun on AI, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "436",
-            "likes": "8",
+            "views": "601",
+            "likes": "2",
             "comments": "0",
             "retweets": "0",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-13T21:11:32+00:00",
-          "url": "https://x.com/ylecun/status/2132221907529519394"
+          "published_at": "2026-12-14T01:41:13+00:00",
+          "url": "https://x.com/ylecun/status/2132289776996741578"
         },
         {
           "id": "4cb2ac4f9eee46e1",
@@ -291,14 +291,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-14 01:53:03 UTC",
+      "updated_at": "2026-12-14 02:07:21 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "179.9k",
+        "stars": "180k",
         "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -329,7 +329,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "179.9k",
+          "stars": "180k",
           "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -389,7 +389,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "23.6k",
+          "stars": "23.7k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
