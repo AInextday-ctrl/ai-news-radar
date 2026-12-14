@@ -64,3 +64,14 @@
   - 高清大图（1200×800 / 1200×628）经 `localize_bloomberg_image` 下载托管至 `/images/bloomberg_{slug}.jpg`，严禁无关库存假图或泛型头像。
 - **零图注与社媒分享杂质**：正文须经 `_clean_paragraph` 熔断剥离前置图注（`... | Bloomberg`）与社媒分享栏（`SHARE/SAVE X Facebook LinkedIn ...`）；优先提取现场撰稿记者真名（如 `Saritha Rai`），杜绝笼统标记为 `Bloomberg News`。
 - **头条链路字段透传**：`curator_engine.py` 组装 `data/curated_column_highlights.json` 时必须保留并透传 `cover_image`、`image_url` 与 `author`，严禁丢失导致前台回退品牌卡。
+
+---
+
+## 6. 金融时报信源独立穿透守则 (Financial Times — Contract Frozen)
+
+`crawlers/ft_crawler.py` 已实现三层独立穿透闭环：
+- **信源身份强制归位**：凡指向 `ft.com/content/...` 的条目无论经 Hacker News、Google News 还是官方 AI RSS 传入，统一归属 `source = "Financial Times"` 并剥离 `?syn-...` 追踪参数防重复建档。
+- **官方 RSS + 双源公开新闻穿透**：直连 `403`/付费墙时，优先通过 FT 官方公开 RSS（`artificial-intelligence?format=rss` / `technology?format=rss`）按 UUID 还原原厂标题与时间戳，再经 Google News + Bing News 双轨穿透权威公开报道；**严格执行标题关键词重合度 `>= 35%` 与多候选综合打分**（屏蔽 `luxtimes.lu`、`marketscreener.com`、`zonebourse.com`、`streetinsider.com`、`investing.com`、`finviz.com` 等拦截/垃圾站点，过滤 Cloudflare/Anubis 验证拦截词）。
+- **高清配图本地化与缓存防投毒**：合法新闻配图本地化托管至 `public/images/ft_{hash}.jpg`（映射 `https://ainewsradar.xyz/images/ft_{hash}.jpg`），读取 `data/ft_cache.json` 时必须经 `has_paywall_or_truncation_noise` 与本地图片存在性双重复检，严禁脏缓存回流。
+- **全站广告图熔断 (`is_ad_or_promo_image`)**：封面与正文图片抓取必须先剥离 `<aside>` / `<ins>` / `<iframe>` / 广告容器，拦截广告联盟域名（DoubleClick/GoogleSyndication/Outbrain/Taboola 等）、`/ads/` 路径、赞助/推广语义属性及 IAB 标准广告横幅尺寸（`728×90`、`300×250`、`970×90`、`160×600` 等），误伤合法 AI 广告产业报道时不得误封 `-ad-` 连字符slug。
+

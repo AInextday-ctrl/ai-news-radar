@@ -1445,21 +1445,71 @@ def fetch_cross_grounding_facts(item: Dict[str, Any]) -> Optional[str]:
     import urllib.parse
     import urllib.request
     import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
     from article_extractor import ArticleExtractor
+    from crawlers.content_filters import (
+        extract_semantic_tokens,
+        semantic_overlap_ratio,
+        has_paywall_or_truncation_noise,
+        clean_article_paragraphs,
+    )
+
+    ref_tokens = extract_semantic_tokens(clean_title)
+    if len(ref_tokens) < 2:
+        return None
+
+    item_pub_raw = str(item.get("raw_published_at") or "").strip()
+    item_ts = None
+    if item_pub_raw:
+        try:
+            from datetime import datetime
+            item_ts = datetime.fromisoformat(item_pub_raw.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            item_ts = None
 
     try:
         q = urllib.parse.quote(clean_title[:80])
         bing_url = f"https://www.bing.com/news/search?q={q}&format=rss"
-        req = urllib.request.Request(bing_url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        })
-        with urllib.request.urlopen(req, timeout=7) as r:
-            root = ET.fromstring(r.read())
-            items = root.findall('.//item')
-            
-            # 1. 优先尝试解析已获授权公开报道的真实正文全文 (Yahoo, CryptoBriefing, Devdiscourse, MSN等)
+        xml_bytes = None
+        try:
+            from crawlers.ft_crawler import _http_get
+            rb = _http_get(bing_url, timeout=8)
+            if rb and rb.status_code == 200 and "<item>" in rb.text:
+                xml_bytes = rb.text.encode("utf-8")
+        except Exception:
+            xml_bytes = None
+
+        if xml_bytes is None:
+            req = urllib.request.Request(bing_url, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+            })
+            with urllib.request.urlopen(req, timeout=7) as r:
+                xml_bytes = r.read()
+
+        if xml_bytes:
+            root = ET.fromstring(xml_bytes)
+            raw_items = root.findall('.//item')
+            # 强制执行标题关键词重合度 >= 35% 与 14 天时效门禁，彻底杜绝旧文/跨事件幻觉污染
+            items = []
+            for cand_it in raw_items:
+                cand_title = (cand_it.findtext('title') or '').strip()
+                ov_t, shared_t = semantic_overlap_ratio(ref_tokens, cand_title)
+                if ov_t < 0.35 or shared_t < 2:
+                    continue
+                cand_pub = (cand_it.findtext('pubDate') or '').strip()
+                if item_ts and cand_pub:
+                    try:
+                        cand_ts = parsedate_to_datetime(cand_pub).timestamp()
+                        if abs(item_ts - cand_ts) > 14 * 86400:
+                            continue
+                    except Exception:
+                        pass
+                items.append(cand_it)
+
+            # 1. 优先尝试解析已获授权公开报道的真实正文全文 (PYMNTS, Yahoo, CNBC, MSN等)
             for it in items[:6]:
                 raw_l = it.findtext('link') or ''
+                cand_title = (it.findtext('title') or '').strip()
                 real_u = ''
                 if 'url=' in raw_l:
                     real_u = urllib.parse.unquote(raw_l.split('url=')[1].split('&')[0])
@@ -1469,16 +1519,27 @@ def fetch_cross_grounding_facts(item: Dict[str, Any]) -> Optional[str]:
                 if not real_u:
                     continue
 
-                # 避开已知强付费墙
-                if any(pw in real_u for pw in ['wsj.com', 'bloomberg.com', 'ft.com', 'theinformation.com', 'nytimes.com', 'economist.com']):
+                # 避开已知强付费墙与低质机翻/财经垃圾爬虫
+                if any(pw in real_u.lower() for pw in [
+                    'wsj.com', 'bloomberg.com', 'ft.com', 'theinformation.com',
+                    'nytimes.com', 'economist.com', 'marketscreener.com',
+                    'zonebourse.com', 'streetinsider.com', 'investing.com', 'finviz.com',
+                ]):
                     continue
 
                 try:
                     ext = ArticleExtractor.extract_article(real_u)
-                    if ext.get('status') == 'success' and len(ext.get('full_text') or '') >= 300:
-                        full_txt = ext['full_text'].strip()
+                    paras = clean_article_paragraphs(ext.get('paragraphs') or [])
+                    if ext.get('status') == 'success' and paras and not has_paywall_or_truncation_noise(paras):
+                        full_txt = "\n\n".join(paras).strip()
+                        if len(full_txt) < 300:
+                            continue
+                        verify_str = f"{ext.get('title') or cand_title} {' '.join(paras[:2])}"
+                        ov_b, shared_b = semantic_overlap_ratio(ref_tokens, verify_str)
+                        if ov_b < 0.35 or shared_b < 2:
+                            continue
                         pub_name = ext.get('publisher') or real_u.split('/')[2]
-                        print(f"  ✓ 成功从公开信源 [{pub_name}] 提取深度正文 ({len(full_txt)} 字)")
+                        print(f"  ✓ 成功从公开信源 [{pub_name}] 提取深度正文 ({len(full_txt)} 字, 重合度={ov_b:.2f})")
                         return full_txt
                 except Exception:
                     pass

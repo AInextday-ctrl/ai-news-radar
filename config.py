@@ -578,6 +578,13 @@ SOURCES = {
         "default_category": "news",
         "type": "rss"
     },
+    "financial_times_ai": {
+        "name": "Financial Times",
+        "url": "https://www.ft.com/artificial-intelligence?format=rss",
+        "fallback_url": "https://news.google.com/rss/search?q=site:ft.com+(AI+OR+OpenAI+OR+Anthropic+OR+Nvidia+OR+chip+OR+computer)+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "default_category": "news",
+        "type": "rss"
+    },
     "the_decoder": {
         "name": "THE DECODER",
         "url": "https://the-decoder.com/feed/",

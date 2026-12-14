@@ -1,585 +1,1108 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-=============================================================================
-Financial Times Dedicated Crawler & Content Penetration Engine
-=============================================================================
-Source: Financial Times (ft.com)
-Scope: Handles all ft.com article extraction, authentic editorial headline
-       resolution, multi-author attribution, `.n-content-body` / JSON-LD
-       `articleBody` full-text extraction (preserving `?accessToken=...`
-       gift links), FT myFT Digest & subscription noise stripping, and
-       high-resolution `images.ft.com` / CloudFront cover localization to
-       `public/images/ft_<hash>.jpg`.
-
-Architecture & Strategy:
-1. Tier 1 — Direct Standard Browser Profile Fetch (Zero CAPTCHA Bypass):
-   - Preserves `?accessToken=...&sharetype=gift&token=...` tokens while
-     normalizing cache keys by canonical `/content/<uuid>` path.
-   - Rotates standard TLS profiles (`safari17_2_ios`, `safari17_0`,
-     `safari15_5`, `chrome124`) with `Referer: https://www.google.com/`.
-   - Never solves or bypasses `Security Verification` / CAPTCHA gates.
-2. Structured FT Extractor (`.n-content-body` + JSON-LD `NewsArticle`):
-   - Extracts authentic FT headline, multi-author links (`a[data-trackable="author"]`),
-     ISO publish timestamp, full paragraphs, subheadings, quotes, and genuine
-     body `<figure>` images (deduplicated by CloudFront UUID stem against cover
-     image and strictly excluding author avatars/logos).
-   - Strips FT myFT Digest sign-up banners, subscription prompts, and byline
-     lines from body paragraphs.
-3. Tier 2 — Wayback Machine Snapshot Fallback:
-   - When direct HTTP encounters a 403 security gate, retrieves archived
-     official headline, metadata, cover photography, and available body from
-     `web.archive.org`.
-4. Fast HTTP/1.1 Cover Image Localization:
-   - Downloads `images.ft.com/v3/image/raw/...` via `requests` (HTTP/1.1 avoids
-     HTTP/2 stalls) with unwrapped `d1e00ek4ebabms.cloudfront.net` fallback and
-     saves locally to `public/images/ft_<hash>.jpg`.
-
-Separation of Concerns:
-- Completely isolated from all 8 locked crawlers (Reuters, Bloomberg, Fortune,
-  WSJ, The Verge, NYT, Washington Post, Washington Sun).
-=============================================================================
+Dedicated Financial Times (`ft.com`) Independent Penetration & Extraction Channel
+==================================================================================
+Multi-tier compliant pipeline:
+  Tier 1a: Direct FT HTML (.n-content-body / JSON-LD) or Wayback Machine snapshot.
+  Tier 1b: Official FT public RSS (`artificial-intelligence?format=rss` / `technology?format=rss`)
+           & Google News `site:ft.com` lookup to recover exact headline, lead, and pubDate by UUID.
+  Tier 2 : Cross-channel syndicated & corroborating open-reporting penetration (Google News RSS
+           with decoded target URLs + Bing News RSS) protected by >= 35% semantic token overlap,
+           multi-candidate quality scoring, WAF/paywall/caption circuit breakers, and local
+           cover-image mirroring under `public/images/ft_<hash>.<ext>`.
 """
 
+from __future__ import annotations
+
+import hashlib
+import html as html_lib
+import json
 import os
 import re
-import html
-import json
-import hashlib
-from urllib.parse import urlparse, quote, unquote
-from typing import Dict, Any, List, Optional, Tuple
+import socket
+import threading
+import time
+import urllib.parse
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
-try:
-    from curl_cffi import requests as cffi_requests
-    HAS_CURL_CFFI = True
-except ImportError:
-    cffi_requests = None
-    HAS_CURL_CFFI = False
+import feedparser
+from curl_cffi import requests as cffi_req
 
-try:
-    import requests
-    HAS_REQUESTS = True
-except ImportError:
-    requests = None
-    HAS_REQUESTS = False
-
-try:
-    from selectolax.lexbor import LexborHTMLParser
-    HAS_SELECTOLAX = True
-except ImportError:
-    LexborHTMLParser = None
-    HAS_SELECTOLAX = False
-
-
-_FT_CACHE: Dict[str, Dict[str, Any]] = {}
-_DISK_CACHE_FILE = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "data",
-    "ft_cache.json"
+from crawlers.content_filters import (
+    clean_article_paragraphs,
+    extract_semantic_tokens,
+    has_paywall_or_truncation_noise,
+    is_ad_or_promo_image,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+    is_photo_caption_or_credit,
+    semantic_overlap_ratio,
+    strip_ad_and_promo_tags,
 )
 
-DEFAULT_PROXIES = ["http://127.0.0.1:7890", "http://127.0.0.1:7897"]
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_PUBLIC_IMG_DIR = os.path.join(_PROJECT_ROOT, "public", "images")
+_DISK_CACHE_FILE = os.path.join(_PROJECT_ROOT, "data", "ft_cache.json")
+PUBLIC_IMG_BASE_URL = "https://ainewsradar.xyz/images"
 
-FT_NOISE_PHRASES = [
-    "myft digest",
-    "simply sign up to the",
-    "unlock the editor's digest",
-    "unlock the editor’s digest",
-    "try unlimited access",
-    "subscribe to unlock this article",
-    "explore more offers",
-    "already a subscriber",
-    "follow the topics in this article",
-    "copyright the financial times",
-    "all rights reserved",
-    "please use the sharing tools found via the share button",
-    "ft articles are protected by copyright",
-    "sign up to the",
-    "delivered directly to your inbox",
-    "additional reporting by",
-    "subscribe to the ft",
-    "security verification",
-    "enable javascript and cookies",
+DEFAULT_PROXIES = ["http://127.0.0.1:7897", "http://127.0.0.1:7890"]
+
+_CACHE_LOCK = threading.Lock()
+_FT_MEMORY_CACHE: Dict[str, Dict[str, Any]] = {}
+_DISK_CACHE_LOADED = False
+_FT_RSS_FEED_CACHE: Dict[str, Tuple[float, List[Dict[str, str]]]] = {}
+
+FT_OFFICIAL_RSS_FEEDS = [
+    "https://www.ft.com/artificial-intelligence?format=rss",
+    "https://www.ft.com/technology?format=rss",
+    "https://www.ft.com/rss/home",
 ]
 
-AVATAR_BAD_TOKENS = (
-    "unsplash.com", "placeholder", "icon", "pixel", "avatar",
-    "favicon", "og-default", "1x1", "spacer", "ft-logo", "ft_logo",
-    "blurple", "author_profile_images", "headshot", "byline",
-    "gravatar", "profile_image", "profile-pic", "-portrait-",
-    "-mug-", "staff-", "ft-brand", "myft",
+# Blocked paywalls & low-quality/watermarked financial scraper domains
+_BLOCKED_TIER2_DOMAINS = {
+    "ft.com",
+    "wsj.com",
+    "bloomberg.com",
+    "nytimes.com",
+    "economist.com",
+    "barrons.com",
+    "theinformation.com",
+    "luxtimes.lu",
+    "marketscreener.com",
+    "zonebourse.com",
+    "streetinsider.com",
+    "investing.com",
+    "finviz.com",
+    "ceo.com.pl",
+}
+
+# Reputable journalism / research publishers prioritized during Tier-2 penetration
+_TRUSTED_OPEN_DOMAINS: Dict[str, int] = {
+    "pymnts.com": 45,
+    "reuters.com": 50,
+    "apnews.com": 50,
+    "cnbc.com": 45,
+    "finance.yahoo.com": 40,
+    "fortune.com": 40,
+    "techcrunch.com": 40,
+    "theverge.com": 40,
+    "arstechnica.com": 40,
+    "bbc.com": 40,
+    "bbc.co.uk": 40,
+    "theguardian.com": 38,
+    "explainx.ai": 28,
+    "tradersunion.com": 18,
+    "finance.biggo.com": 15,
+    "msn.com": 25,
+}
+
+# Low-editorial crypto/newsletter wire sites penalized vs primary open journalism
+_LOW_PRIORITY_DOMAINS: Dict[str, int] = {
+    "phemex.com": -40,
+    "panews.io": -40,
+    "panewslab.com": -40,
+    "techflowpost.com": -30,
+    "kpmg.com": -20,
+}
+
+_STOPWORDS: Set[str] = {
+    "the", "and", "for", "with", "from", "into", "over", "after", "under", "about",
+    "that", "this", "these", "those", "their", "there", "what", "when", "where",
+    "which", "while", "whose", "will", "would", "could", "should", "are", "was",
+    "were", "has", "had", "not", "but", "yet", "more", "than", "most", "some",
+    "have", "been", "being", "says", "said", "amid", "amidst", "rate", "rates",
+    "twice", "overall", "major", "new",
+}
+
+_FT_NOISE_RES = [
+    re.compile(r"^\s*simply sign up to\b", re.I),
+    re.compile(r"\bmyft digest\b", re.I),
+    re.compile(r"\bunlock the editor[’']?s digest\b", re.I),
+    re.compile(r"\bsubscribe to unlock\b", re.I),
+    re.compile(r"\bfinancial times subscription\b", re.I),
+    re.compile(r"\breuse this content\b", re.I),
+    re.compile(r"\bfollow the topics in this article\b", re.I),
+    re.compile(r"\bcomments have not been allowed\b", re.I),
+    re.compile(r"\bsecurity verification\b", re.I),
+    re.compile(r"\bcopyright the financial times\b", re.I),
+    re.compile(r"\ball news\s+top stories\s+editors[’']?\s+picks\b", re.I),
+    re.compile(r"\bthe latest update follows our earlier article\b", re.I),
+    re.compile(r"\bsave items to your mind and share them with any llm\b", re.I),
+]
+
+_BAD_IMG_PATTERNS = (
+    "author-headshot", "headshot", "avatar", "author-profile", "bwrite-generic-profile",
+    "favicon", "site-logo", "brand-logo", "brand-ft-logo", "masthead", "logo1.jpg",
+    "twitter-image.png", "pml.png", "rsslogo", "1x1", "pixel", "spacer", "tracking",
+    ".svg", "wsrv.nl", "unsplash.com", "grey-placeholder", "googleusercontent.com/j6_cofbog",
 )
 
 
 def is_ft_url(url: str) -> bool:
-    """Checks whether the given URL belongs to Financial Times."""
-    if not url:
+    """Return True if URL belongs to Financial Times (`ft.com`)."""
+    if not url or not isinstance(url, str):
         return False
-    low = url.lower()
-    return "ft.com/" in low or low.endswith("ft.com")
+    try:
+        host = (urllib.parse.urlparse(url).netloc or "").lower().split(":")[0]
+        return host == "ft.com" or host.endswith(".ft.com")
+    except Exception:
+        return "ft.com" in url.lower()
+
+
+def _ft_uuid_from_url(url: str) -> str:
+    m = re.search(r"/content/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", url or "", re.I)
+    return m.group(1).lower() if m else ""
 
 
 def _canonical_ft_key(url: str) -> str:
-    """Normalizes FT URL stripping gift tokens / tracking query params."""
+    u = _strip_wayback_prefix((url or "").strip())
+    uuid = _ft_uuid_from_url(u)
+    if uuid:
+        return f"https://www.ft.com/content/{uuid}"
+    return u.split("#")[0].split("?")[0]
+
+
+def _strip_wayback_prefix(url: str) -> str:
     if not url:
         return ""
-    return url.split("?")[0].split("#")[0].rstrip("/").lower()
+    m = re.match(r"^https?://web\.archive\.org/web/\d+(?:[a-z_]+)?/(https?://.+)$", url.strip(), re.I)
+    return m.group(1) if m else url.strip()
+
+
+def _ft_media_stem(url: str) -> str:
+    """Extract canonical UUID or filename stem for FT image deduplication."""
+    if not url:
+        return ""
+    decoded = urllib.parse.unquote(url.strip())
+    m_uuid = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", decoded, re.I)
+    if m_uuid:
+        return m_uuid.group(1).lower()
+    path = urllib.parse.urlparse(decoded).path
+    base = os.path.basename(path)
+    stem, _ = os.path.splitext(base)
+    return stem.lower()
+
+
+def _is_valid_ft_image(
+    url: str,
+    context_text: str = "",
+    width: int = 0,
+    height: int = 0,
+) -> bool:
+    """Validate that an image URL is genuine editorial media and not an ad banner, sponsor card, headshot, or tracking pixel."""
+    return not is_ad_or_promo_image(
+        url,
+        context_text=context_text,
+        width=width,
+        height=height,
+    )
 
 
 def _get_proxies() -> Optional[Dict[str, str]]:
-    env_https = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    env_http = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
-    if env_https or env_http:
-        return {"http": env_http or env_https, "https": env_https or env_http}
+    """Auto-detect active local HTTP proxy (for dev/CN environments) with zero CI penalty."""
+    env_p = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
+    if env_p:
+        return {"http": env_p, "https": env_p}
     for p in DEFAULT_PROXIES:
         try:
-            import socket
-            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            sock.settimeout(0.3)
-            host, port = p.replace("http://", "").split(":")
-            if sock.connect_ex((host, int(port))) == 0:
-                sock.close()
+            parsed = urllib.parse.urlparse(p)
+            host = parsed.hostname or "127.0.0.1"
+            port = parsed.port or 7897
+            with socket.create_connection((host, port), timeout=0.2):
                 return {"http": p, "https": p}
-            sock.close()
-        except Exception:
-            pass
+        except OSError:
+            continue
     return None
 
 
-def _is_valid_ft_image(img_url: Optional[str]) -> bool:
-    if not img_url or not isinstance(img_url, str):
-        return False
-    u = img_url.strip()
-    if not (u.startswith("http://") or u.startswith("https://")):
-        return False
-    low = u.lower()
-    if any(tok in low for tok in AVATAR_BAD_TOKENS):
-        return False
-    if low.endswith(".svg") or low.endswith(".ico"):
-        return False
-    return True
-
-
-def _ft_media_stem(img_url: Optional[str]) -> str:
-    """Extracts FT CloudFront UUID stem so different sizes of the same photo deduplicate."""
-    if not img_url:
-        return ""
-    dec = unquote(img_url).lower()
-    m = re.search(r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})', dec)
-    if m:
-        return m.group(1)
-    return img_url.split("?")[0].lower()
-
-
-def _clean_text(raw: str) -> str:
-    if not raw:
-        return ""
-    t = html.unescape(str(raw))
-    t = re.sub(r'<style[^>]*>.*?</style>', ' ', t, flags=re.DOTALL | re.I)
-    t = re.sub(r'<script[^>]*>.*?</script>', ' ', t, flags=re.DOTALL | re.I)
-    t = re.sub(r'<[^>]+>', '', t)
-    t = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff\xa0]', ' ', t)
-    t = re.sub(r'\s+', ' ', t).strip()
-    return t
-
-
-def _clean_ft_title(raw_title: str) -> str:
-    if not raw_title:
-        return ""
-    t = _clean_text(raw_title)
-    t = re.sub(r'\s*[-|—–]\s*Financial Times\s*$', '', t, flags=re.I).strip()
-    t = re.sub(r'\s*[-|—–]\s*FT\.com\s*$', '', t, flags=re.I).strip()
-    if t.lower() in ("security verification", "subscribe to read", "financial times"):
-        return ""
-    return t
-
-
-def _is_ft_noise(text: str) -> bool:
-    if not text:
-        return True
-    t = text.strip()
-    if len(t) < 20:
-        return True
-    low = t.lower()
-    for phrase in FT_NOISE_PHRASES:
-        if phrase in low:
-            return True
-    # Filter short dateline/byline fragments accidentally inside article containers
-    if len(t) < 90 and re.search(r'\bin\s+(?:london|new york|san francisco|washington|hong kong|singapore|tokyo|beijing|brussels|paris|seoul)\s*$', low):
-        if "." not in t:
-            return True
-    return False
+def _http_get(
+    url: str,
+    timeout: int = 12,
+    headers: Optional[Dict[str, str]] = None,
+) -> Optional[Any]:
+    """Unified HTTP GET using curl_cffi TLS Chrome fingerprint with optional proxy."""
+    proxies = _get_proxies()
+    hdrs = {"Accept-Language": "en-US,en;q=0.9"}
+    if headers:
+        hdrs.update(headers)
+    try:
+        return cffi_req.get(
+            url,
+            headers=hdrs,
+            impersonate="chrome124",
+            proxies=proxies,
+            timeout=timeout,
+            allow_redirects=True,
+        )
+    except Exception:
+        if proxies:
+            try:
+                return cffi_req.get(
+                    url,
+                    headers=hdrs,
+                    impersonate="chrome124",
+                    timeout=timeout,
+                    allow_redirects=True,
+                )
+            except Exception:
+                pass
+    return None
 
 
 def _load_disk_cache() -> None:
-    global _FT_CACHE
-    if _FT_CACHE:
-        return
-    try:
-        if os.path.exists(_DISK_CACHE_FILE):
+    global _DISK_CACHE_LOADED
+    with _CACHE_LOCK:
+        if _DISK_CACHE_LOADED:
+            return
+        _DISK_CACHE_LOADED = True
+        if not os.path.exists(_DISK_CACHE_FILE):
+            return
+        try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                if isinstance(data, dict):
-                    _FT_CACHE.update(data)
-    except Exception:
-        pass
-
-
-def _save_disk_cache() -> None:
-    try:
-        os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
-        with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(_FT_CACHE, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-
-def _localize_ft_image(img_url: str, proxies: Optional[Dict[str, str]] = None) -> str:
-    """
-    Downloads FT editorial photography via `requests` (HTTP/1.1) to
-    `public/images/ft_<hash>.jpg` with unwrapped CloudFront fallback.
-    """
-    if not _is_valid_ft_image(img_url):
-        return img_url
-    if "ainewsradar.xyz/images/" in img_url:
-        return img_url
-
-    candidates = [img_url]
-    # Ensure width=1200 for images.ft.com if no width specified, plus direct cloudfront fallback
-    if "images.ft.com/v3/image/raw/" in img_url:
-        m_cf = re.search(r'/raw/(https?%3A%2F%2F[^?]+)', img_url, re.I)
-        if m_cf:
-            candidates.append(unquote(m_cf.group(1)))
-
-    try:
-        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        img_dir = os.path.join(root_dir, "public", "images")
-        os.makedirs(img_dir, exist_ok=True)
-        h = hashlib.md5(_ft_media_stem(img_url).encode("utf-8")).hexdigest()[:16]
-        fname = f"ft_{h}.jpg"
-        fpath = os.path.join(img_dir, fname)
-        public_url = f"https://ainewsradar.xyz/images/{fname}"
-        if os.path.exists(fpath) and os.path.getsize(fpath) > 5000:
-            return public_url
-
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            "Referer": "https://www.ft.com/",
-            "Accept": "image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5",
-        }
-        for cand in candidates:
-            content = None
-            if HAS_REQUESTS:
-                try:
-                    r = requests.get(cand, headers=headers, proxies=proxies, timeout=15)
-                    if r.status_code == 200 and len(r.content) > 5000:
-                        ct = r.headers.get("content-type", "").lower()
-                        if "image/" in ct or r.content[:2] in (b'\xff\xd8', b'\x89P'):
-                            content = r.content
-                except Exception:
-                    pass
-            if content is None and HAS_CURL_CFFI:
-                try:
-                    r = cffi_requests.get(cand, impersonate="safari17_2_ios", headers=headers, proxies=proxies, timeout=15)
-                    if r.status_code == 200 and len(r.content) > 5000:
-                        content = r.content
-                except Exception:
-                    pass
-            if content:
-                if len(content) > 1_200_000:
-                    try:
-                        from io import BytesIO
-                        from PIL import Image
-                        im = Image.open(BytesIO(content))
-                        if im.width > 1600:
-                            ratio = 1600 / float(im.width)
-                            im = im.resize((1600, max(1, int(im.height * ratio))), Image.LANCZOS)
-                        buf = BytesIO()
-                        if im.mode in ("RGBA", "P"):
-                            im = im.convert("RGB")
-                        im.save(buf, format="JPEG", quality=86, optimize=True)
-                        content = buf.getvalue()
-                    except Exception:
-                        pass
-                with open(fpath, "wb") as f:
-                    f.write(content)
-                return public_url
-    except Exception:
-        pass
-    return img_url
-
-
-def _parse_ft_html(html_text: str) -> Dict[str, Any]:
-    """Extracts structured headline, authors, body paragraphs, subheadings, and figures from FT HTML."""
-    out: Dict[str, Any] = {
-        "title": "",
-        "summary": "",
-        "author": "",
-        "published_at": None,
-        "cover_image": None,
-        "paragraphs": [],
-        "subheadings": [],
-        "inline_images": [],
-    }
-
-    if "security verification" in html_text[:6000].lower():
-        return out
-
-    # 1. JSON-LD NewsArticle metadata (+ articleBody backup)
-    ld_article_body = ""
-    for m_ld in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.DOTALL | re.I):
-        try:
-            obj = json.loads(m_ld.group(1).strip())
-            if isinstance(obj, list):
-                obj = next((x for x in obj if isinstance(x, dict) and "Article" in str(x.get("@type", ""))), None)
-            if not isinstance(obj, dict) or "Article" not in str(obj.get("@type", "")):
-                continue
-            if obj.get("headline") and not out["title"]:
-                out["title"] = _clean_ft_title(obj["headline"])
-            if obj.get("description") and not out["summary"]:
-                out["summary"] = _clean_text(obj["description"])
-            if obj.get("datePublished") and not out["published_at"]:
-                out["published_at"] = obj["datePublished"]
-            auth = obj.get("author")
-            if auth and not out["author"]:
-                if isinstance(auth, list):
-                    names = [str(a.get("name")).strip() for a in auth if isinstance(a, dict) and a.get("name")]
-                    if names:
-                        out["author"] = " and ".join(names) if len(names) <= 2 else ", ".join(names[:-1]) + f", and {names[-1]}"
-                elif isinstance(auth, dict) and auth.get("name"):
-                    out["author"] = str(auth["name"]).strip()
-            img = obj.get("image")
-            if img and not out["cover_image"]:
-                cand = img.get("url") if isinstance(img, dict) else (img[0].get("url") if isinstance(img, list) and img and isinstance(img[0], dict) else (str(img[0]) if isinstance(img, list) and img else str(img)))
-                if _is_valid_ft_image(cand):
-                    out["cover_image"] = html.unescape(cand.strip())
-            if obj.get("articleBody") and len(str(obj["articleBody"])) > len(ld_article_body):
-                ld_article_body = str(obj["articleBody"])
-        except Exception:
-            continue
-
-    # 2. og:title / og:image fallback
-    m_og_t = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
-    if m_og_t and not out["title"]:
-        out["title"] = _clean_ft_title(m_og_t.group(1))
-    m_og_i = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
-    if m_og_i and not out["cover_image"]:
-        cand = html.unescape(m_og_i.group(1).strip())
-        if _is_valid_ft_image(cand):
-            out["cover_image"] = cand
-
-    cover_stem = _ft_media_stem(out["cover_image"])
-    seen_stems = {cover_stem} if cover_stem else set()
-
-    # 3. DOM extraction via Lexbor (author tags + `.n-content-body`)
-    if HAS_SELECTOLAX and LexborHTMLParser is not None:
-        tree = LexborHTMLParser(html_text)
-        if not out["title"]:
-            h1 = tree.css_first("h1.o-topper__headline") or tree.css_first("h1")
-            if h1:
-                out["title"] = _clean_ft_title(h1.text(strip=True))
-        if not out["author"]:
-            auth_els = tree.css('a[data-trackable="author"], .n-content-tag--author, a.o-editorial-typography-author')
-            names = []
-            for a in auth_els:
-                nm = _clean_text(a.text(strip=True))
-                if nm and nm not in names:
-                    names.append(nm)
-            if names:
-                out["author"] = " and ".join(names) if len(names) <= 2 else ", ".join(names[:-1]) + f", and {names[-1]}"
-
-        body = tree.css_first(".n-content-body") or tree.css_first(".article__content-body") or tree.css_first("#article-body")
-        if body:
-            for el in body.css("h2, h3, p, blockquote"):
-                tag = (el.tag or "").lower()
-                # Skip figcaption paragraphs inside figure blocks
-                parent = el.parent
-                if parent and (parent.tag or "").lower() == "figcaption":
-                    continue
-                txt = _clean_text(el.html or "")
-                if not txt or _is_ft_noise(txt):
-                    continue
-                if tag in ("h2", "h3") and len(txt) < 180:
-                    if txt not in out["subheadings"]:
-                        out["subheadings"].append(txt)
-                elif tag == "blockquote":
-                    q = f'“{txt}”' if not txt.startswith(('"', '“')) else txt
-                    if q not in out["paragraphs"]:
-                        out["paragraphs"].append(q)
-                elif tag == "p":
-                    if txt not in out["paragraphs"]:
-                        out["paragraphs"].append(txt)
-
-            for fg in body.css("figure"):
-                im = fg.css_first("img")
-                if not im:
-                    continue
-                src = html.unescape(str(im.attributes.get("src") or im.attributes.get("data-src") or "").strip())
-                if not _is_valid_ft_image(src):
-                    continue
-                stem = _ft_media_stem(src)
-                if stem and stem in seen_stems:
-                    continue
-                if stem:
-                    seen_stems.add(stem)
-                cap_el = fg.css_first("figcaption")
-                cap = _clean_text(cap_el.html or "") if cap_el else _clean_text(im.attributes.get("alt") or "")
-                out["inline_images"].append({"url": src, "caption": cap, "alt": cap or out["title"]})
-
-    # 4. JSON-LD `articleBody` backup if DOM paragraphs were sparse
-    if len(out["paragraphs"]) < 3 and len(ld_article_body) > 300:
-        chunks = [c.strip() for c in re.split(r'\n{2,}|\r\n\r\n', ld_article_body) if c.strip()]
-        if len(chunks) <= 2:
-            chunks = [c.strip() for c in ld_article_body.splitlines() if c.strip()]
-        cleaned = []
-        for ch in chunks:
-            t = _clean_text(ch)
-            if t and not _is_ft_noise(t) and t not in cleaned:
-                cleaned.append(t)
-        if len(cleaned) > len(out["paragraphs"]):
-            out["paragraphs"] = cleaned
-
-    return out
-
-
-def _fetch_ft_html(url: str, proxies: Optional[Dict[str, str]] = None) -> Tuple[Optional[str], str]:
-    """
-    Fetches FT article HTML via standard browser profiles (preserving gift
-    tokens) with graceful Wayback Machine snapshot fallback. Never solves or
-    bypasses CAPTCHA / Security Verification gates.
-    """
-    headers = {
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-GB,en;q=0.9",
-        "Referer": "https://www.google.com/",
-    }
-
-    if HAS_CURL_CFFI:
-        for imp in ("safari17_2_ios", "safari17_0", "safari15_5", "chrome124"):
-            try:
-                r = cffi_requests.get(url, impersonate=imp, headers=headers, proxies=proxies, timeout=18, allow_redirects=True)
-                if r.status_code == 200 and len(r.text) > 15000:
-                    if "security verification" not in r.text[:6000].lower():
-                        return r.text, f"ft_direct_{imp}"
-            except Exception:
-                continue
-
-    if HAS_REQUESTS:
-        clean_u = url.split("?")[0]
-        try:
-            cdx_url = f"https://web.archive.org/cdx/search/cdx?url={quote(clean_u, safe='')}&output=json&limit=3&filter=statuscode:200&collapse=digest"
-            cr = requests.get(cdx_url, proxies=proxies, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
-            if cr.status_code == 200:
-                rows = cr.json()
-                if isinstance(rows, list) and len(rows) > 1:
-                    ts, orig = rows[-1][1], rows[-1][2]
-                    wb_url = f"https://web.archive.org/web/{ts}id_/{orig}"
-                    wr = requests.get(wb_url, proxies=proxies, timeout=18, headers={"User-Agent": "Mozilla/5.0"})
-                    if wr.status_code == 200 and len(wr.text) > 15000 and "security verification" not in wr.text[:6000].lower():
-                        return wr.text, "ft_wayback"
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if not isinstance(v, dict):
+                        continue
+                    paras = v.get("paragraphs") or []
+                    if not paras or has_paywall_or_truncation_noise(paras):
+                        continue
+                    cov = str(v.get("cover_image") or "")
+                    if cov.startswith(f"{PUBLIC_IMG_BASE_URL}/"):
+                        fname = cov.rsplit("/", 1)[-1]
+                        if not os.path.exists(os.path.join(_PUBLIC_IMG_DIR, fname)):
+                            v["cover_image"] = None
+                    _FT_MEMORY_CACHE[k] = v
         except Exception:
             pass
 
-    return None, "failed"
+
+def _save_disk_cache(key: str, entry: Dict[str, Any]) -> None:
+    if not key or not isinstance(entry, dict):
+        return
+    if not entry.get("is_substantive") or has_paywall_or_truncation_noise(entry.get("paragraphs") or []):
+        return
+    with _CACHE_LOCK:
+        _FT_MEMORY_CACHE[key] = entry
+        try:
+            os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
+            serializable: Dict[str, Any] = {}
+            for k, v in list(_FT_MEMORY_CACHE.items())[-120:]:
+                if isinstance(v, dict) and v.get("is_substantive"):
+                    serializable[k] = v
+            with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(serializable, f, ensure_ascii=False, separators=(",", ":"))
+        except Exception:
+            pass
+
+
+def _clean_ft_paragraph(text: str) -> str:
+    """Clean FT / syndicated paragraphs from wire prefixes, nav breadcrumbs, promos, and captions."""
+    if not text:
+        return ""
+    t = html_lib.unescape(re.sub(r"<[^>]+>", " ", str(text)))
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+([,\.;:!\?])", r"\1", t)
+    if not t or len(t) < 25:
+        return ""
+    # Reject punctuation-free headline teaser links ("Banks Lobby to Prevent 10% Cap on Credit Card Interest")
+    if len(t) < 120 and not re.search(r"[\.!\?\"'”’\)\u3002\uff01\uff1f]$", t):
+        return ""
+    # Reject HTML/SVG/Angular/template attribute fragments leaked inside malformed <p> tags
+    if re.search(r"\{\{|\}\}|aria-label=|class=|font-size=|dominant-baseline=|text-anchor=|xmlns=", t, re.I):
+        return ""
+    if re.match(r"^\d+\s*[\"']\s*[a-z\-]+=", t, re.I):
+        return ""
+    # Strip third-party wire datelines (AGENTS.md §1.1)
+    t = re.sub(
+        r"^(?:By\s+[A-Z][a-zA-Z\.\-\s]{2,50}\s*\((?:Reuters|Bloomberg|AP|AFP)\)\s*[-–—]\s*|[A-Z]{2,20}(?:/[A-Z]{2,20})?\s*\((?:Reuters|AP|AFP)\)\s*[-–—:]\s*)",
+        "",
+        t,
+    ).strip()
+    # Strip trailing TradersUnion / CMS nav fragments if glued at paragraph start
+    t = re.sub(r"^.*?(?:Voiceover\s*-->\s*)+", "", t, flags=re.I).strip()
+    if len(t) < 25:
+        return ""
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t) or is_photo_caption_or_credit(t):
+        return ""
+    if any(rx.search(t) for rx in _FT_NOISE_RES):
+        return ""
+    return t
+
+
+def _extract_tokens(text: str) -> Set[str]:
+    """Delegate semantic token extraction to shared crawlers.content_filters helper."""
+    return extract_semantic_tokens(text)
+
+
+def _semantic_overlap_ratio(ref_tokens: Set[str], cand_text: str) -> Tuple[float, int]:
+    """Delegate semantic overlap calculation to shared crawlers.content_filters helper."""
+    return semantic_overlap_ratio(ref_tokens, cand_text)
+
+
+def _build_ft_search_queries(clean_title: str, lead_hint: str = "") -> List[str]:
+    """Build targeted search queries from FT title + RSS lead keywords so Bing/Google RSS find exact open coverage."""
+    queries: List[str] = []
+    if clean_title:
+        queries.append(clean_title[:95])
+
+    _HYPE_VERBS = {
+        "drives", "drive", "driven", "rise", "rises", "rising", "record",
+        "boom", "surge", "surges", "jump", "jumps", "soar", "soars", "sparks",
+        "spark", "fuel", "fuels", "fueled", "hit", "hits", "biggest", "fastest",
+        "in", "on", "to", "of", "at", "by", "as",
+    }
+    title_words = [
+        w for w in re.findall(r"[A-Za-z0-9\-]{2,}", clean_title or "")
+        if w.lower() not in _STOPWORDS and w.lower() not in _HYPE_VERBS
+    ]
+    all_title_nonstop = [
+        w for w in re.findall(r"[A-Za-z0-9\-]{2,}", clean_title or "")
+        if w.lower() not in _STOPWORDS
+    ]
+
+    # Prefer concrete domain nouns ("computer", "prices") plus topic anchor ("AI")
+    core_nouns = [w for w in title_words if len(w) >= 3]
+    if not core_nouns:
+        core_nouns = [w for w in all_title_nonstop if len(w) >= 3]
+
+    # Cross-pollinate concrete entities/topics from FT's own RSS lead description FIRST (highest precision)
+    if lead_hint and core_nouns:
+        lead_words = [
+            w for w in re.findall(r"[A-Za-z]{2,}", lead_hint)
+            if w.lower() not in _STOPWORDS
+            and w.lower() not in _HYPE_VERBS
+            and w.lower() not in {cw.lower() for cw in core_nouns}
+            and w.lower() not in {"prices", "price", "overall", "rate", "rates", "twice"}
+        ]
+        lead_uniq: List[str] = []
+        for lw in lead_words:
+            if lw not in lead_uniq:
+                lead_uniq.append(lw)
+        has_ai = bool(re.search(r"\bai\b", clean_title or "", re.I))
+        base_core = core_nouns[:3]
+        if lead_uniq:
+            # e.g. "computer prices inflation AI"
+            queries.append(" ".join(base_core + [lead_uniq[0]] + (["AI"] if has_ai and "ai" not in [x.lower() for x in base_core] else [])))
+        if len(lead_uniq) >= 2:
+            # e.g. "computer prices Eurozone Canada UK AI"
+            queries.append(" ".join(base_core + lead_uniq[:3] + (["AI"] if has_ai and "ai" not in [x.lower() for x in base_core] else [])))
+
+    if len(all_title_nonstop) >= 3:
+        queries.append(" ".join(all_title_nonstop[:5]))
+
+    deduped: List[str] = []
+    seen_q: Set[str] = set()
+    for q in queries:
+        qn = " ".join(q.split())
+        if qn and qn.lower() not in seen_q:
+            seen_q.add(qn.lower())
+            deduped.append(qn)
+    return deduped[:4]
+
+
+def _localize_ft_image(img_url: str, slug_hint: str = "") -> Optional[str]:
+    """Download genuine editorial cover image and stage under `public/images/ft_<hash>.jpg`."""
+    if not _is_valid_ft_image(img_url):
+        return None
+    if img_url.startswith(f"{PUBLIC_IMG_BASE_URL}/"):
+        fname = img_url.rsplit("/", 1)[-1]
+        if os.path.exists(os.path.join(_PUBLIC_IMG_DIR, fname)):
+            return img_url
+        return None
+    if img_url.startswith("/images/"):
+        return f"https://ainewsradar.xyz{img_url}"
+
+    resp = _http_get(img_url, timeout=12)
+    if not resp or resp.status_code != 200 or not resp.content or len(resp.content) < 8000:
+        return None
+
+    ct = (resp.headers.get("content-type") or "").lower()
+    data = resp.content
+    # Reject HTML error pages or SVG icons
+    if "html" in ct or "svg" in ct or data[:15].lstrip().startswith(b"<"):
+        return None
+
+    digest = hashlib.md5(f"{slug_hint}:{img_url}".encode("utf-8")).hexdigest()[:12]
+    os.makedirs(_PUBLIC_IMG_DIR, exist_ok=True)
+
+    # Convert WebP / PNG safely to standard progressive JPEG when Pillow is available
+    target_name = f"ft_{digest}.jpg"
+    target_path = os.path.join(_PUBLIC_IMG_DIR, target_name)
+    try:
+        import io
+        from PIL import Image
+
+        im = Image.open(io.BytesIO(data))
+        if im.width < 400 or im.height < 220 or is_ad_or_promo_image(img_url, width=im.width, height=im.height):
+            return None
+        if im.mode in ("RGBA", "P", "LA"):
+            im = im.convert("RGB")
+        elif im.mode != "RGB":
+            im = im.convert("RGB")
+        im.save(target_path, format="JPEG", quality=88, optimize=True)
+        return f"{PUBLIC_IMG_BASE_URL}/{target_name}"
+    except Exception:
+        ext = ".webp" if ("webp" in ct or data[:4] == b"RIFF") else (".png" if data[:4] == b"\x89PNG" else ".jpg")
+        target_name = f"ft_{digest}{ext}"
+        target_path = os.path.join(_PUBLIC_IMG_DIR, target_name)
+        with open(target_path, "wb") as f:
+            f.write(data)
+        return f"{PUBLIC_IMG_BASE_URL}/{target_name}"
+
+
+def _parse_ft_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, Any]:
+    """Parse Financial Times (or Wayback snapshot) HTML for headline, authors, body, and imagery."""
+    res: Dict[str, Any] = {
+        "status": "failed",
+        "source": "Financial Times",
+        "url": url,
+        "title": hint_title or "",
+        "author": "Financial Times",
+        "published_at": None,
+        "cover_image": None,
+        "image_url": None,
+        "inline_images": [],
+        "subheadings": [],
+        "paragraphs": [],
+        "paras_count": 0,
+        "full_text": "",
+        "lead_paragraph": "",
+        "is_substantive": False,
+        "is_paywalled": False,
+    }
+    if not html_text or len(html_text) < 200:
+        return res
+
+    low_html = html_text[:6000].lower()
+    if "security verification | financial times" in low_html or "subscribe to unlock this article" in low_html:
+        res["is_paywalled"] = True
+
+    # 1. Title
+    m_og = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+    m_h1 = re.search(r'<h1[^>]*class=["\'][^"\']*o-topper__headline[^"\']*["\'][^>]*>(.*?)</h1>', html_text, re.I | re.S)
+    m_title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.I | re.S)
+    raw_title = (
+        (m_og.group(1) if m_og else "")
+        or (re.sub(r"<[^>]+>", "", m_h1.group(1)) if m_h1 else "")
+        or (re.sub(r"\s*\|\s*Financial Times\s*$", "", m_title.group(1), flags=re.I) if m_title else "")
+    )
+    clean_title = html_lib.unescape(" ".join(raw_title.split())).strip()
+    if clean_title and clean_title.lower() not in ("subscribe to read", "security verification"):
+        res["title"] = clean_title
+
+    # 2. Published timestamp & JSON-LD fallback
+    for ld_m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.I | re.S):
+        try:
+            ld = json.loads(ld_m.group(1))
+            if isinstance(ld, list):
+                ld = ld[0] if ld else {}
+            if isinstance(ld, dict):
+                if ld.get("datePublished") and not res["published_at"]:
+                    res["published_at"] = str(ld["datePublished"]).strip()
+                if ld.get("headline") and not res["title"]:
+                    res["title"] = html_lib.unescape(str(ld["headline"])).strip()
+        except Exception:
+            pass
+
+    # 3. Author bylines
+    authors: List[str] = []
+    byline_block = re.search(r'<div[^>]+class=["\'][^"\']*n-content-byline[^"\']*["\'][^>]*>(.*?)</div>', html_text, re.I | re.S)
+    if byline_block:
+        for am in re.finditer(r"<a[^>]*>(.*?)</a>", byline_block.group(1), re.I | re.S):
+            nm = html_lib.unescape(re.sub(r"<[^>]+>", "", am.group(1))).strip()
+            if nm and nm not in authors:
+                authors.append(nm)
+    if not authors:
+        meta_auth = re.search(r'<meta[^>]+name=["\'](?:author|ft:article-author)["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+        if meta_auth:
+            authors.append(html_lib.unescape(meta_auth.group(1)).strip())
+    if authors:
+        if len(authors) == 2:
+            res["author"] = f"{authors[0]} and {authors[1]}"
+        else:
+            res["author"] = ", ".join(authors)
+
+    # 4. Cover image
+    m_img = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+    if m_img:
+        cand_img = _strip_wayback_prefix(html_lib.unescape(m_img.group(1)).strip())
+        if _is_valid_ft_image(cand_img):
+            res["cover_image"] = cand_img
+            res["image_url"] = cand_img
+
+    # 5. Body container (.n-content-body preferred, else <article>)
+    body_match = re.search(
+        r'<div[^>]+class=["\'][^"\']*n-content-body[^"\']*["\'][^>]*>(.*)',
+        html_text,
+        re.I | re.S,
+    )
+    if body_match:
+        body_html = body_match.group(1)
+        end_m = re.search(r"</body>", body_html, re.I)
+        if end_m:
+            body_html = body_html[: end_m.start()]
+    else:
+        art_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
+        body_html = art_m.group(1) if art_m else html_text
+
+    # Extract subheadings inside body
+    subheadings: List[str] = []
+    for hm in re.finditer(r"<h[23][^>]*>(.*?)</h[23]>", body_html, re.I | re.S):
+        sh = html_lib.unescape(re.sub(r"<[^>]+>", "", hm.group(1))).strip()
+        if 4 <= len(sh) <= 100 and not any(b in sh.lower() for b in ("subscribe", "comments", "related", "follow")):
+            subheadings.append(sh)
+    res["subheadings"] = subheadings[:8]
+
+    # Extract inline figures (deduplicated against cover image by UUID stem, stripped of ad widgets)
+    cover_stem = _ft_media_stem(res.get("cover_image") or "")
+    seen_stems: Set[str] = {cover_stem} if cover_stem else set()
+    inline_images: List[Dict[str, str]] = []
+    clean_body_for_figs = strip_ad_and_promo_tags(body_html)
+    for fig_m in re.finditer(r"<figure[^>]*>(.*?)</figure>", clean_body_for_figs, re.I | re.S):
+        fig_html = fig_m.group(1)
+        src_m = re.search(r'(?:src|data-src)=["\']([^"\'\s]+)["\']', fig_html, re.I)
+        if not src_m:
+            continue
+        img_u = _strip_wayback_prefix(html_lib.unescape(src_m.group(1)).strip())
+        if not _is_valid_ft_image(img_u, context_text=fig_m.group(0)):
+            continue
+        stem = _ft_media_stem(img_u)
+        if stem and stem in seen_stems:
+            continue
+        seen_stems.add(stem)
+        cap_m = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", fig_html, re.I | re.S)
+        cap = html_lib.unescape(re.sub(r"<[^>]+>", "", cap_m.group(1))).strip() if cap_m else ""
+        inline_images.append({"url": img_u, "caption": cap[:160], "alt": cap[:100]})
+        if len(inline_images) >= 4:
+            break
+    res["inline_images"] = inline_images
+
+    # Extract paragraphs
+    raw_paras = re.findall(r"<p[^>]*>(.*?)</p>", body_html, re.I | re.S)
+    inline_caps = [im["caption"] for im in inline_images if im.get("caption")]
+    clean_paras: List[str] = []
+    for rp in raw_paras:
+        cp = _clean_ft_paragraph(rp)
+        if cp:
+            clean_paras.append(cp)
+
+    clean_paras = clean_article_paragraphs(clean_paras, inline_images=inline_images)
+    # Remove any paragraph identical to a figure caption
+    if inline_caps:
+        cap_lows = {c.lower() for c in inline_caps}
+        clean_paras = [p for p in clean_paras if p.lower() not in cap_lows]
+
+    if clean_paras:
+        res["paragraphs"] = clean_paras
+        res["paras_count"] = len(clean_paras)
+        res["full_text"] = "\n\n".join(clean_paras)
+        res["lead_paragraph"] = clean_paras[0]
+        res["is_substantive"] = len(clean_paras) >= 3 or len(res["full_text"]) >= 300
+        if res["is_substantive"] and not res["is_paywalled"]:
+            res["status"] = "success"
+    return res
+
+
+def _resolve_ft_meta_from_feeds(url: str, hint_title: str = "") -> Dict[str, str]:
+    """
+    When ft.com article HTML is 403-blocked, recover authoritative FT headline,
+    lead description, and pubDate from FT's public RSS feeds (matched by UUID)
+    or Google News `site:ft.com` RSS.
+    """
+    meta = {"title": hint_title or "", "description": "", "published_at": ""}
+    uuid = _ft_uuid_from_url(url)
+    now = time.time()
+
+    # 1. Search cached/live FT public RSS feeds by content UUID
+    if uuid:
+        for feed_url in FT_OFFICIAL_RSS_FEEDS:
+            cached = _FT_RSS_FEED_CACHE.get(feed_url)
+            entries: List[Dict[str, str]] = []
+            if cached and (now - cached[0]) < 900:
+                entries = cached[1]
+            else:
+                r = _http_get(feed_url, timeout=10)
+                if r and r.status_code == 200 and r.text:
+                    fp = feedparser.parse(r.text)
+                    entries = [
+                        {
+                            "title": (e.get("title") or "").strip(),
+                            "link": (e.get("link") or "").strip(),
+                            "id": (e.get("id") or "").strip(),
+                            "summary": re.sub(r"<[^>]+>", " ", (e.get("summary") or e.get("description") or "")).strip(),
+                            "published": (e.get("published") or "").strip(),
+                        }
+                        for e in (fp.entries or [])
+                    ]
+                    _FT_RSS_FEED_CACHE[feed_url] = (now, entries)
+            for e in entries:
+                if uuid in e["link"].lower() or uuid == e["id"].lower():
+                    if e["title"]:
+                        meta["title"] = e["title"]
+                    if e["summary"]:
+                        meta["description"] = e["summary"]
+                    if e["published"]:
+                        meta["published_at"] = e["published"]
+                    return meta
+
+    # 2. Fallback: Google News RSS exact UUID or hint_title query on site:ft.com
+    q_str = uuid if (uuid and not meta["title"]) else (f'site:ft.com "{meta["title"]}"' if meta["title"] else "")
+    if q_str:
+        g_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_str)}&hl=en-US&gl=US&ceid=US:en"
+        rg = _http_get(g_url, timeout=10)
+        if rg and rg.status_code == 200 and rg.text:
+            fg = feedparser.parse(rg.text)
+            for e in (fg.entries or [])[:5]:
+                t = (e.get("title") or "").rsplit(" - ", 1)[0].strip()
+                if t and not meta["title"]:
+                    meta["title"] = t
+                if (e.get("published") or "") and not meta["published_at"]:
+                    meta["published_at"] = e["published"]
+                break
+
+    return meta
+
+
+def _decode_gnews_urls_batch(gnews_urls: List[str]) -> Dict[str, str]:
+    """Batch-decode Google News redirect links in a single request to avoid per-link throttling."""
+    out: Dict[str, str] = {}
+    targets = [u for u in gnews_urls if u and "news.google.com/rss/articles" in u]
+    if not targets:
+        return out
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        proxies = _get_proxies()
+        proxy_url = proxies["https"] if proxies else None
+        results = (
+            gnewsdecoder(targets, interval=0.25, proxy=proxy_url)
+            if proxy_url
+            else gnewsdecoder(targets, interval=0.25)
+        )
+        if isinstance(results, list):
+            for orig, res in zip(targets, results):
+                if isinstance(res, dict) and (res.get("success") or res.get("status")) and res.get("decoded_url"):
+                    out[orig] = res["decoded_url"]
+    except Exception:
+        pass
+    return out
+
+
+def _is_date_close(cand_pub: str, ft_pub: str, max_days: int = 14) -> bool:
+    """Reject stale archive articles (> max_days older/newer) when both publish dates are known."""
+    if not cand_pub or not ft_pub:
+        return True
+    try:
+        from email.utils import parsedate_to_datetime
+        dt_c = parsedate_to_datetime(cand_pub) if "," in cand_pub else None
+        dt_f = parsedate_to_datetime(ft_pub) if "," in ft_pub else None
+        if dt_c and dt_f:
+            return abs((dt_f - dt_c).total_seconds()) <= max_days * 86400
+    except Exception:
+        pass
+    return True
+
+
+def _extract_generic_article_fields(cand_url: str, html_text: str) -> Dict[str, Any]:
+    """Lightweight isolated extraction of title, author, paragraphs, and cover image from open reporting."""
+    out: Dict[str, Any] = {
+        "title": "",
+        "author": "",
+        "cover_image": None,
+        "paragraphs": [],
+        "inline_images": [],
+    }
+    if not html_text or len(html_text) < 400:
+        return out
+
+    low_head = html_text[:4000].lower()
+    if "security verification" in low_head or "just a moment" in low_head or "keep out automated programs" in low_head:
+        return out
+
+    # Headline
+    m_og = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+    m_t = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.I | re.S)
+    raw_t = (m_og.group(1) if m_og else "") or (re.sub(r"<[^>]+>", "", m_t.group(1)) if m_t else "")
+    out["title"] = html_lib.unescape(" ".join(raw_t.split())).strip()
+
+    # Author
+    m_au = re.search(r'<meta[^>]+name=["\']author["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+    if m_au:
+        au = html_lib.unescape(m_au.group(1)).strip()
+        if 2 < len(au) < 60 and not any(b in au.lower() for b in ("admin", "staff", "editor", "unknown")):
+            out["author"] = au
+
+    # Cover image (og:image / twitter:image -> fallback clean editorial image inside stripped <article>)
+    for rx in (
+        r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+    ):
+        mi = re.search(rx, html_text, re.I)
+        if mi:
+            img_u = html_lib.unescape(mi.group(1)).strip()
+            if _is_valid_ft_image(img_u, context_text=mi.group(0)):
+                out["cover_image"] = img_u
+                break
+
+    # Body container preference: <article> -> <main> -> full html
+    art_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
+    scope_html = art_m.group(1) if art_m and len(art_m.group(1)) > 400 else ""
+    if not scope_html:
+        main_m = re.search(r"<main[^>]*>(.*?)</main>", html_text, re.I | re.S)
+        scope_html = main_m.group(1) if main_m and len(main_m.group(1)) > 400 else html_text
+
+    # Strip ad/sponsor/svg/form/button/nav/header/footer/aside tags inside scope before extracting image/paragraphs
+    scope_html = strip_ad_and_promo_tags(scope_html)
+    scope_html = re.sub(
+        r"<(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)[^>]*>.*?</(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)>",
+        " ",
+        scope_html,
+        flags=re.I | re.S,
+    )
+
+    if not out["cover_image"]:
+        for im_m in re.finditer(r"<img[^>]+(?:src|data-src)=[\"']([^\"'\s]+)[\"'][^>]*>", scope_html, re.I):
+            cand_u = html_lib.unescape(im_m.group(1)).strip()
+            tag_s = im_m.group(0)
+            w_m = re.search(r'\bwidth=["\']?(\d+)', tag_s, re.I)
+            h_m = re.search(r'\bheight=["\']?(\d+)', tag_s, re.I)
+            w_val = int(w_m.group(1)) if w_m else 0
+            h_val = int(h_m.group(1)) if h_m else 0
+            if _is_valid_ft_image(cand_u, context_text=tag_s, width=w_val, height=h_val):
+                out["cover_image"] = cand_u
+                break
+    raw_ps = re.findall(r"<p[^>]*>(.*?)</p>", scope_html, re.I | re.S)
+
+    clean_ps: List[str] = []
+    for rp in raw_ps:
+        plain_rp = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", rp))).strip()
+        if clean_ps and len(clean_ps) >= 3 and re.search(
+            r"^(?:for\s+all\s+daily\b.*\bsubscribe\s+to\b|subscribe\s+to\s+|recommended\s*:?\s*$|related\s+(?:articles|stories)\s*:?\s*$)",
+            plain_rp,
+            re.I,
+        ):
+            break
+        cp = _clean_ft_paragraph(rp)
+        if cp and cp not in clean_ps:
+            clean_ps.append(cp)
+
+    # Also check JSON-LD articleBody if <p> extraction yielded <3 paragraphs (e.g. React/SPA sites)
+    if len(clean_ps) < 3:
+        for ldm in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.I | re.S):
+            try:
+                ld = json.loads(ldm.group(1))
+                if isinstance(ld, dict) and isinstance(ld.get("articleBody"), str):
+                    body_str = html_lib.unescape(ld["articleBody"]).strip()
+                    chunks = [c.strip() for c in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z])", body_str) if len(c.strip()) > 35]
+                    if len(chunks) >= 3:
+                        # Group pairs into natural paragraphs if split per sentence
+                        grouped: List[str] = []
+                        buf = ""
+                        for ch in chunks:
+                            if len(buf) + len(ch) < 320:
+                                buf = (buf + " " + ch).strip()
+                            else:
+                                if buf:
+                                    cleaned = _clean_ft_paragraph(buf)
+                                    if cleaned:
+                                        grouped.append(cleaned)
+                                buf = ch
+                        if buf:
+                            cleaned = _clean_ft_paragraph(buf)
+                            if cleaned:
+                                grouped.append(cleaned)
+                        if len(grouped) > len(clean_ps):
+                            clean_ps = grouped
+                        break
+            except Exception:
+                pass
+
+    clean_ps = clean_article_paragraphs(clean_ps)
+    if has_paywall_or_truncation_noise(clean_ps):
+        # Drop only trailing truncated paragraphs if core article is rich, else discard
+        non_trunc = [p for p in clean_ps if not is_paywall_or_login_noise(p)]
+        if len(non_trunc) < 3 or any("keep out automated programs" in p.lower() for p in clean_ps):
+            clean_ps = []
+        else:
+            clean_ps = clean_article_paragraphs(non_trunc)
+
+    out["paragraphs"] = clean_ps[:18]
+    return out
+
+
+def _fetch_ft_open_coverage(
+    ft_title: str,
+    ft_url: str,
+    lead_hint: str = "",
+    ft_pub_date: str = "",
+) -> Optional[Dict[str, Any]]:
+    """
+    Tier-2 Cross-Channel Penetration:
+    Queries Bing News RSS & Google News RSS for authoritative open-reporting coverage
+    matching the FT headline (>= 35% token overlap & close publication window), extracts
+    clean full paragraphs + genuine non-ad editorial cover image, scores candidates
+    holistically (no blind early return), and returns the best validated package.
+    """
+    clean_title = re.sub(r"\s*[-|]\s*Financial Times\s*$", "", ft_title or "", flags=re.I).strip()
+    ref_tokens = _extract_tokens(clean_title)
+    if len(ref_tokens) < 2:
+        return None
+    lead_tokens = _extract_tokens(lead_hint)
+
+    search_queries = _build_ft_search_queries(clean_title, lead_hint=lead_hint)
+    candidates: List[Tuple[str, str, str, str]] = []
+    seen_urls: Set[str] = set()
+
+    # 1. Bing News RSS across FT-derived query variants (direct target URLs without batchexecute)
+    for b_q in search_queries:
+        rb = _http_get(f"https://www.bing.com/news/search?q={urllib.parse.quote(b_q)}&format=rss", timeout=10)
+        if rb and rb.status_code == 200 and "<item>" in rb.text:
+            fb = feedparser.parse(rb.text)
+            for e in (fb.entries or [])[:8]:
+                raw_l = e.get("link") or ""
+                real_u = urllib.parse.unquote(raw_l.split("url=")[1].split("&")[0]) if "url=" in raw_l else raw_l
+                if not real_u.startswith("http"):
+                    continue
+                pub_s = e.get("published") or ""
+                if not _is_date_close(pub_s, ft_pub_date):
+                    continue
+                key_u = real_u.split("#")[0]
+                if key_u not in seen_urls:
+                    seen_urls.add(key_u)
+                    candidates.append((real_u, e.get("title") or "", pub_s, re.sub(r"<[^>]+>", " ", e.get("summary") or "").strip()))
+
+    # 2. Google News RSS (single batch-decode request)
+    g_raw: List[Tuple[str, str, str, str]] = []
+    for g_q in search_queries[:2]:
+        rg = _http_get(f"https://news.google.com/rss/search?q={urllib.parse.quote(g_q)}&hl=en-US&gl=US&ceid=US:en", timeout=10)
+        if rg and rg.status_code == 200 and "<item>" in rg.text:
+            fg = feedparser.parse(rg.text)
+            for e in (fg.entries or [])[:10]:
+                rss_t = (e.get("title") or "").rsplit(" - ", 1)[0].strip()
+                pub_s = e.get("published") or ""
+                if not _is_date_close(pub_s, ft_pub_date):
+                    continue
+                ov, shared = _semantic_overlap_ratio(ref_tokens, rss_t)
+                if ov < 0.35 or shared < 2:
+                    continue
+                raw_u = e.get("link") or ""
+                if raw_u and raw_u not in {x[0] for x in g_raw}:
+                    g_raw.append((raw_u, rss_t, pub_s, ""))
+        if len(g_raw) >= 6:
+            break
+
+    decoded_map = _decode_gnews_urls_batch([x[0] for x in g_raw[:6]])
+    for raw_u, rss_t, pub_s, desc_s in g_raw[:6]:
+        dec_u = decoded_map.get(raw_u) or raw_u
+        if dec_u.startswith("http") and "news.google.com" not in dec_u:
+            key_u = dec_u.split("#")[0]
+            if key_u not in seen_urls:
+                seen_urls.add(key_u)
+                candidates.append((dec_u, rss_t, pub_s, desc_s))
+
+    # Score & filter candidate URLs before HTTP fetch
+    fetch_queue: List[Tuple[int, str, str, str]] = []
+    for cand_u, rss_t, rss_pub, rss_desc in candidates:
+        host = (urllib.parse.urlparse(cand_u).netloc or "").lower().lstrip("www.")
+        if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS):
+            continue
+        ov, shared = _semantic_overlap_ratio(ref_tokens, f"{rss_t} {rss_desc[:120]}")
+        if ov < 0.35 or shared < 2:
+            continue
+        prior = 0
+        for td, pts in _TRUSTED_OPEN_DOMAINS.items():
+            if host == td or host.endswith("." + td):
+                prior += pts
+                break
+        for ld, pen in _LOW_PRIORITY_DOMAINS.items():
+            if host == ld or host.endswith("." + ld):
+                prior += pen
+                break
+        if "financial times" in (rss_t + " " + rss_desc).lower():
+            prior += 35
+        if lead_tokens:
+            ov_lead, _ = _semantic_overlap_ratio(lead_tokens, f"{rss_t} {rss_desc}")
+            prior += int(ov_lead * 30)
+        fetch_queue.append((prior + int(ov * 40), cand_u, rss_t, rss_pub))
+
+    fetch_queue.sort(key=lambda x: x[0], reverse=True)
+
+    scored_results: List[Tuple[int, Dict[str, Any]]] = []
+    for base_prior, cand_u, rss_t, rss_pub in fetch_queue[:10]:
+        r = _http_get(cand_u, timeout=10)
+        if not r or r.status_code != 200 or not r.text:
+            continue
+        ext = _extract_generic_article_fields(cand_u, r.text)
+        paras = ext["paragraphs"]
+        if len(paras) < 3 or sum(len(p) for p in paras) < 300:
+            continue
+        if has_paywall_or_truncation_noise(paras):
+            continue
+
+        # Verify actual article headline & opening paragraphs align >= 35% with FT headline tokens
+        verify_text = f"{ext['title'] or rss_t} {' '.join(paras[:2])}"
+        ov_body, shared_body = _semantic_overlap_ratio(ref_tokens, verify_text)
+        if ov_body < 0.35 or shared_body < 2:
+            continue
+
+        score = base_prior
+        if ext["cover_image"] and _is_valid_ft_image(ext["cover_image"]):
+            score += 100
+        if len("\n\n".join(paras)) >= 800:
+            score += 35
+        full_lower = " ".join(paras).lower()
+        cites_ft = ("financial times" in full_lower or " ft " in full_lower or "(ft)" in full_lower)
+        if cites_ft:
+            score += 110
+        if lead_tokens:
+            ov_l_body, shared_l = _semantic_overlap_ratio(lead_tokens, full_lower)
+            score += shared_l * 35 + int(ov_l_body * 60)
+        if ext["author"]:
+            score += 15
+
+        scored_results.append((score, {
+            "cand_url": cand_u,
+            "author": ext["author"] or "Financial Times",
+            "cover_image": ext["cover_image"],
+            "paragraphs": paras,
+            "published_at": rss_pub,
+            "cites_ft": cites_ft,
+        }))
+
+    if not scored_results:
+        return None
+
+    scored_results.sort(key=lambda x: x[0], reverse=True)
+    _, best = scored_results[0]
+    return best
 
 
 def crawl_ft(
     url: str,
     title: str = "",
     html_text: Optional[str] = None,
-    localize_cover: bool = True,
-    use_cache: bool = True,
 ) -> Dict[str, Any]:
-    """Main isolated entrypoint for Financial Times (`ft.com`)."""
-    result: Dict[str, Any] = {
-        "url": url,
+    """
+    Isolated Financial Times (`ft.com`) Multi-Tier Penetration Crawler.
+    Accepts `crawl_ft(url, html_text=...)` (extractor/audit) and `crawl_ft(url, title=...)` (pipeline).
+    """
+    _load_disk_cache()
+    base_res: Dict[str, Any] = {
         "status": "failed",
-        "domain": "ft.com",
         "source": "Financial Times",
-        "title": _clean_ft_title(title) if title else "",
-        "summary": "",
+        "url": url,
+        "title": title or "",
         "author": "Financial Times",
         "published_at": None,
         "cover_image": None,
         "image_url": None,
         "inline_images": [],
-        "lead_paragraph": "",
-        "paragraphs": [],
-        "full_text": "",
-        "article_content": "",
-        "article_content_en": "",
         "subheadings": [],
-        "key_metrics": [],
-        "quotes": [],
+        "paragraphs": [],
         "paras_count": 0,
+        "full_text": "",
+        "lead_paragraph": "",
         "is_substantive": False,
         "is_paywalled": False,
-        "extraction_tier": "failed",
     }
-
     if not url or not is_ft_url(url):
-        return result
+        return base_res
+
+    # Synchronous test/audit path with injected HTML (must remain side-effect-free & offline)
+    if html_text is not None:
+        parsed = _parse_ft_html(url, html_text, hint_title=title)
+        if parsed["is_substantive"] and not parsed["cover_image"]:
+            parsed["cover_image"] = None
+        return parsed
 
     cache_key = _canonical_ft_key(url)
-    if use_cache and html_text is None:
-        _load_disk_cache()
-        cached = _FT_CACHE.get(cache_key)
-        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("full_text", "")) >= 300:
-            merged = dict(result)
-            merged.update(cached)
-            merged["url"] = url
-            return merged
+    with _CACHE_LOCK:
+        cached = _FT_MEMORY_CACHE.get(cache_key)
+    if cached and cached.get("is_substantive") and not has_paywall_or_truncation_noise(cached.get("paragraphs") or []):
+        # Respect missing title upgrade if caller didn't pass one
+        res_copy = dict(cached)
+        res_copy["url"] = url
+        if title and not res_copy.get("title"):
+            res_copy["title"] = title
+        return res_copy
 
-    proxies = _get_proxies() if html_text is None else None
-    tier = "ft_injected_html"
-    raw_html = html_text
-    if raw_html is None:
-        raw_html, tier = _fetch_ft_html(url, proxies=proxies)
+    # Tier 1a: Direct FT HTTP -> Wayback Machine
+    for candidate_fetch in (url,):
+        resp = _http_get(candidate_fetch, timeout=12)
+        if resp and resp.status_code == 200 and resp.text:
+            parsed = _parse_ft_html(url, resp.text, hint_title=title)
+            if parsed["is_substantive"] and not parsed["is_paywalled"]:
+                if parsed.get("cover_image"):
+                    loc_img = _localize_ft_image(parsed["cover_image"], slug_hint=_ft_uuid_from_url(url) or cache_key)
+                    parsed["cover_image"] = loc_img
+                    parsed["image_url"] = loc_img
+                _save_disk_cache(cache_key, parsed)
+                return parsed
 
-    if not raw_html:
-        return result
+    # Wayback Machine fallback
+    wb_api = f"https://archive.org/wayback/available?url={urllib.parse.quote(_canonical_ft_key(url))}"
+    r_wb = _http_get(wb_api, timeout=10)
+    if r_wb and r_wb.status_code == 200:
+        try:
+            snap = (r_wb.json().get("archived_snapshots") or {}).get("closest") or {}
+            snap_u = snap.get("url")
+            if snap.get("available") and snap_u:
+                rw = _http_get(snap_u, timeout=12)
+                if rw and rw.status_code == 200 and rw.text:
+                    parsed = _parse_ft_html(url, rw.text, hint_title=title)
+                    if parsed["is_substantive"] and not parsed["is_paywalled"]:
+                        if parsed.get("cover_image"):
+                            loc_img = _localize_ft_image(parsed["cover_image"], slug_hint=_ft_uuid_from_url(url) or cache_key)
+                            parsed["cover_image"] = loc_img
+                            parsed["image_url"] = loc_img
+                        _save_disk_cache(cache_key, parsed)
+                        return parsed
+        except Exception:
+            pass
 
-    parsed = _parse_ft_html(raw_html)
-    cover = parsed.get("cover_image")
-    if cover and localize_cover and html_text is None:
-        cover = _localize_ft_image(cover, proxies=proxies)
+    # Tier 1b: Recover canonical FT headline / lead / pubDate from FT Official RSS or Google News `site:ft.com`
+    ft_meta = _resolve_ft_meta_from_feeds(url, hint_title=title)
+    resolved_title = ft_meta.get("title") or title or ""
+    if resolved_title:
+        base_res["title"] = resolved_title
+    if ft_meta.get("published_at"):
+        base_res["published_at"] = ft_meta["published_at"]
 
-    paras = parsed.get("paragraphs") or []
-    full_text = "\n\n".join(paras).strip()
+    # Tier 2: Multi-channel Open-Reporting & Syndicated Wire Penetration
+    if resolved_title:
+        open_pkg = _fetch_ft_open_coverage(
+            resolved_title,
+            url,
+            lead_hint=ft_meta.get("description") or "",
+            ft_pub_date=ft_meta.get("published_at") or "",
+        )
+        if open_pkg and open_pkg.get("paragraphs"):
+            paras = clean_article_paragraphs(open_pkg["paragraphs"])
+            if paras and not has_paywall_or_truncation_noise(paras):
+                loc_img = None
+                if open_pkg.get("cover_image"):
+                    loc_img = _localize_ft_image(
+                        open_pkg["cover_image"],
+                        slug_hint=_ft_uuid_from_url(url) or resolved_title[:40],
+                    )
+                base_res["paragraphs"] = paras
+                base_res["paras_count"] = len(paras)
+                base_res["full_text"] = "\n\n".join(paras)
+                base_res["lead_paragraph"] = paras[0]
+                base_res["cover_image"] = loc_img
+                base_res["image_url"] = loc_img
+                base_res["author"] = open_pkg.get("author") or "Financial Times"
+                if not base_res["published_at"] and open_pkg.get("published_at"):
+                    base_res["published_at"] = open_pkg["published_at"]
+                base_res["is_substantive"] = len(paras) >= 3 or len(base_res["full_text"]) >= 300
+                base_res["is_paywalled"] = False
+                base_res["syndicated_from"] = open_pkg.get("cand_url")
+                if base_res["is_substantive"]:
+                    base_res["status"] = "success"
+                    _save_disk_cache(cache_key, base_res)
+                return base_res
 
-    if parsed.get("title"):
-        result["title"] = parsed["title"]
-    if parsed.get("summary"):
-        result["summary"] = parsed["summary"]
-    if parsed.get("author"):
-        result["author"] = parsed["author"]
-    if parsed.get("published_at"):
-        result["published_at"] = parsed["published_at"]
-    if cover:
-        result["cover_image"] = cover
-        result["image_url"] = cover
-    if parsed.get("inline_images"):
-        result["inline_images"] = parsed["inline_images"]
-    if parsed.get("subheadings"):
-        result["subheadings"] = parsed["subheadings"]
-
-    result["paragraphs"] = paras
-    result["paras_count"] = len(paras)
-    result["lead_paragraph"] = paras[0] if paras else ""
-    result["full_text"] = full_text
-    result["article_content"] = full_text
-    result["article_content_en"] = full_text
-    result["extraction_tier"] = tier
-
-    if len(paras) >= 3 and len(full_text) >= 400:
-        result["status"] = "success"
-        result["is_substantive"] = True
-        result["is_paywalled"] = False
-        if use_cache and html_text is None:
-            _load_disk_cache()
-            _FT_CACHE[cache_key] = dict(result)
-            _save_disk_cache()
-    elif result["title"] or cover:
-        result["status"] = "metadata_only"
-
-    return result
+    base_res["is_paywalled"] = True
+    return base_res

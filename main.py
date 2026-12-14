@@ -2105,6 +2105,10 @@ def load_existing_items() -> list:
 
         # 6.9 金融时报 (Financial Times) 官方真实标题、记者署名、.n-content-body 全量长文与高清原图自愈保真机制 (仅针对近 3 天资讯且限流防超时)
         if "ft.com/" in u_now.lower():
+            it["source"] = "Financial Times"
+            if "?" in u_now and ("syn-" in u_now or "mrfcid=" in u_now):
+                u_now = u_now.split("#")[0].split("?")[0]
+                it["url"] = u_now
             ft_ts = parse_time_for_sort(it)
             is_recent_ft = (ft_ts > 0) and ((now_ts_load - ft_ts) <= 3 * 86400)
             t_curr = str(it.get("title") or "")
@@ -2117,6 +2121,7 @@ def load_existing_items() -> list:
                 not img_curr or
                 "unsplash.com" in img_curr or
                 "images.openai.com" in img_curr or
+                bool(it.get("is_cross_grounded")) or
                 len(art_en_curr) < 600 or
                 len(art_zh_curr) < 200
             )
@@ -2130,10 +2135,10 @@ def load_existing_items() -> list:
                         it["title_en"] = ft_data["title"]
                     if ft_data.get("author") and ft_data["author"] != "Financial Times":
                         it["author"] = ft_data["author"]
-                    if ft_data.get("cover_image") and str(ft_data["cover_image"]).startswith("http"):
+                    if ft_data.get("cover_image") and (str(ft_data["cover_image"]).startswith("http") or str(ft_data["cover_image"]).startswith("/images/")):
                         it["image_url"] = ft_data["cover_image"]
                         it["cover_image"] = ft_data["cover_image"]
-                    if ft_data.get("is_substantive") and len(ft_data.get("full_text", "")) > len(art_en_curr):
+                    if ft_data.get("is_substantive") and (it.get("is_cross_grounded") or len(ft_data.get("full_text", "")) > len(art_en_curr)):
                         it["paragraphs"] = ft_data.get("paragraphs", [])
                         it["subheadings"] = ft_data.get("subheadings", [])
                         it["article_content"] = ft_data["full_text"]
@@ -2141,6 +2146,9 @@ def load_existing_items() -> list:
                         it["inline_images"] = ft_data.get("inline_images", [])
                         it["is_substantive"] = True
                         it["is_paywalled"] = False
+                        if it.get("is_cross_grounded"):
+                            it["is_cross_grounded"] = False
+                            it["article_content_zh"] = ""
                         art_en_curr = ft_data["full_text"]
                     if art_en_curr and len(str(it.get("article_content_zh") or "")) < 200:
                         paras_en = [p.strip() for p in art_en_curr.split("\n\n") if len(p.strip()) > 20]

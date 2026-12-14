@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 04:36:05 UTC` | **代码文件**: `124` 个 | **索引符号**: `1461` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 05:36:32 UTC` | **代码文件**: `124` 个 | **索引符号**: `1477` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -10,7 +10,7 @@
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `16,041 B` | `66.8%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `6,509 B` | `27.1%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `8,204 B` | `34.2%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,125 B` | `25.5%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -26,7 +26,7 @@
 ### 信源抓取与解析层 (Dedicated Source Crawlers)
 *31 个隔离权威信源爬虫、通用内容过滤器（content_filters.py）与统一路由导出（__init__.py）。*
 
-- [`crawlers/__init__.py`](../crawlers/__init__.py) (3.9 KB): `No exported symbols`
+- [`crawlers/__init__.py`](../crawlers/__init__.py) (4.0 KB): `No exported symbols`
 - [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (28.1 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
 - [`crawlers/arstechnica_crawler.py`](../crawlers/arstechnica_crawler.py) (31.0 KB): `is_arstechnica_url, crawl_arstechnica`
 - [`crawlers/bbc_crawler.py`](../crawlers/bbc_crawler.py) (29.6 KB): `is_bbc_url, crawl_bbc`
@@ -34,12 +34,12 @@
 - [`crawlers/cbsnews_crawler.py`](../crawlers/cbsnews_crawler.py) (31.1 KB): `is_cbsnews_url, crawl_cbsnews`
 - [`crawlers/cnbc_crawler.py`](../crawlers/cnbc_crawler.py) (27.9 KB): `is_cnbc_url, crawl_cnbc`
 - [`crawlers/coindesk_crawler.py`](../crawlers/coindesk_crawler.py) (32.5 KB): `is_coindesk_url, crawl_coindesk`
-- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (15.0 KB): `detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise, is_truncated_paragraph, has_paywall_or_truncation_noise...`
+- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (23.4 KB): `detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise, is_truncated_paragraph, has_paywall_or_truncation_noise...`
 - [`crawlers/decoder_crawler.py`](../crawlers/decoder_crawler.py) (36.7 KB): `is_decoder_url, crawl_decoder`
 - [`crawlers/deepmind_crawler.py`](../crawlers/deepmind_crawler.py) (24.4 KB): `is_deepmind_url, extract_deepmind_slug, clean_deepmind_title, extract_deepmind_author_from_title, clean_deepmind_paragraphs...`
 - [`crawlers/forbes_crawler.py`](../crawlers/forbes_crawler.py) (28.2 KB): `is_forbes_url, extract_forbes_slug, clean_forbes_title, resolve_forbes_author_from_url, resolve_forbes_image_and_metadata_from_feeds...`
 - [`crawlers/fortune_crawler.py`](../crawlers/fortune_crawler.py) (21.8 KB): `is_fortune_url, fetch_fortune_html, download_and_host_image, crawl_fortune`
-- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (22.7 KB): `is_ft_url, crawl_ft`
+- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (45.5 KB): `is_ft_url, crawl_ft`
 - [`crawlers/ifixit_crawler.py`](../crawlers/ifixit_crawler.py) (31.9 KB): `is_ifixit_url, crawl_ifixit`
 - [`crawlers/ign_crawler.py`](../crawlers/ign_crawler.py) (44.2 KB): `is_ign_url, extract_ign_article, crawl_ign`
 - [`crawlers/mittr_crawler.py`](../crawlers/mittr_crawler.py) (35.7 KB): `is_mittr_url, crawl_mittr`
@@ -63,12 +63,12 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (257.5 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
-- [`processor.py`](../processor.py) (119.8 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
-- [`fetcher.py`](../fetcher.py) (224.9 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
-- [`article_extractor.py`](../article_extractor.py) (56.4 KB): `ArticleExtractor, extract_article_substantive`
+- [`main.py`](../main.py) (258.0 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`processor.py`](../processor.py) (122.5 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
+- [`fetcher.py`](../fetcher.py) (233.1 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
+- [`article_extractor.py`](../article_extractor.py) (56.9 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (41.9 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
-- [`config.py`](../config.py) (111.5 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
+- [`config.py`](../config.py) (111.8 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
 - [`knowledge_base.py`](../knowledge_base.py) (21.3 KB): `DynamicKnowledgeStore`
 - [`translate_fast.py`](../translate_fast.py) (4.6 KB): `is_valid_chinese_content, translate_single_item, ensure_articles_translated, sync_all_json_files`
 
@@ -118,7 +118,7 @@
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (8.1 KB): `main`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
 - [`tools/prune_firebase_versions.py`](../tools/prune_firebase_versions.py) (6.7 KB): `prune_old_versions`
-- [`tools/safe_sync.py`](../tools/safe_sync.py) (3.8 KB): `clean_git_locks, setup_proxy, run_sync`
+- [`tools/safe_sync.py`](../tools/safe_sync.py) (4.2 KB): `clean_git_locks, setup_proxy, run_sync`
 - [`tools/sync_forbes_data.py`](../tools/sync_forbes_data.py) (4.3 KB): `patch_item, sync_file`
 - [`tools/test_fetch_pillars.py`](../tools/test_fetch_pillars.py) (5.8 KB): `test_pillars`
 - [`tools/trigger_workflow.py`](../tools/trigger_workflow.py) (1.9 KB): `trigger_dispatch`
@@ -133,7 +133,7 @@
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
 - [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (7.0 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
 - [`scripts/push_indexnow.py`](../scripts/push_indexnow.py) (4.0 KB): `extract_urls_from_sitemap, submit_indexnow, main`
-- [`scripts/rebuild_public_data.py`](../scripts/rebuild_public_data.py) (7.8 KB): `clean_archive_item, clean_public_item, parse_time, rebuild`
+- [`scripts/rebuild_public_data.py`](../scripts/rebuild_public_data.py) (8.7 KB): `clean_archive_item, clean_public_item, parse_time, rebuild`
 - [`scripts/purify_language_data.py`](../scripts/purify_language_data.py) (14.7 KB): `translate_en_string, purify_item, process_file, main`
 - [`scripts/sync_curated_tools.py`](../scripts/sync_curated_tools.py) (3.0 KB): `main`
 - [`scripts/enrich_github_tools.py`](../scripts/enrich_github_tools.py) (13.3 KB): `clean_url, get_mshots_url, extract_gh_owner_repo, fetch_readme, extract_website_from_readme...`
@@ -153,7 +153,7 @@
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (51.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
-- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (4.3 KB): `TestFtCrawler`
+- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (6.5 KB): `TestFtCrawler`
 - [`tests/test_ifixit_crawler.py`](../tests/test_ifixit_crawler.py) (4.8 KB): `TestIFixitCrawler`
 - [`tests/test_ign_crawler.py`](../tests/test_ign_crawler.py) (9.8 KB): `TestIGNCrawler`
 - [`tests/test_mittr_crawler.py`](../tests/test_mittr_crawler.py) (8.5 KB): `TestMittrCrawler`
@@ -188,14 +188,14 @@
 - **`data/github_stars_history.json`** (`117.6 KB`)
 - **`data/indexnow_ledger.json`** (`457.5 KB`)
 - **`data/knowledge_graph.json`** (`85.6 KB`)
-- **`data/latest_news.json`** (`26.65 MB`)
+- **`data/latest_news.json`** (`26.67 MB`)
 - **`data/latest_wechat.json`** (`51.0 KB`)
-- **`data/master_archive.json`** (`82.59 MB`)
+- **`data/master_archive.json`** (`75.42 MB`)
 - **`data/processed_news_ledger.json`** (`12.84 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`22.8 KB`)
-- **`public/data/latest_news.json`** (`648.3 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.35 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`726.5 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.33 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 

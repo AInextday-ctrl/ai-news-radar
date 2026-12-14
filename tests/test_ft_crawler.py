@@ -67,6 +67,38 @@ class TestFtCrawler(unittest.TestCase):
             "15e21b6f-8c7a-414d-ab8d-ca1234567890",
         )
 
+    def test_ad_and_promo_image_filtering(self):
+        from crawlers.content_filters import is_ad_or_promo_image
+
+        # Ad networks, ad directories, IAB ad dimensions, and sponsored HTML contexts must be blocked
+        self.assertFalse(_is_valid_ft_image("https://pagead2.googlesyndication.com/pagead/imgad?id=123"))
+        self.assertFalse(_is_valid_ft_image("https://cdn.example.com/ads/sidebar-promo.jpg"))
+        self.assertFalse(_is_valid_ft_image("https://cdn.example.com/images/hero-728x90.jpg"))
+        self.assertTrue(is_ad_or_promo_image("https://cdn.example.com/img.jpg", width=300, height=250))
+        self.assertTrue(is_ad_or_promo_image("https://cdn.example.com/img.jpg", context_text='<img src="..." alt="Advertisement">'))
+        # Genuine editorial images (including stories about ads) must remain valid
+        self.assertTrue(_is_valid_ft_image("https://www.pymnts.com/wp-content/uploads/2026/12/Computer-Prices-AI-1.jpeg"))
+        self.assertFalse(is_ad_or_promo_image("https://cdn.example.com/uploads/2026/12/chatgpt-ad-revenue-report.jpg", width=1200, height=675))
+
+    def test_semantic_overlap_and_anti_poisoning(self):
+        from crawlers.ft_crawler import _extract_tokens, _semantic_overlap_ratio, _clean_ft_paragraph
+
+        ref = _extract_tokens("AI boom drives record rise in computer prices")
+        ov_bad, shared_bad = _semantic_overlap_ratio(ref, "SK Hynix hits record quarterly revenue on Q3 DRAM demand")
+        self.assertLess(ov_bad, 0.35)
+        self.assertLess(shared_bad, 2)
+
+        ov_good, shared_good = _semantic_overlap_ratio(ref, "Computer Prices Jump 10.5% Amid Rising AI Demand in US and Eurozone")
+        self.assertGreaterEqual(ov_good, 0.35)
+        self.assertGreaterEqual(shared_good, 2)
+
+        # Anti-bot challenge & third-party wire dateline checks
+        self.assertEqual(_clean_ft_paragraph("This check is automatic and usually takes a few seconds."), "")
+        self.assertEqual(
+            _clean_ft_paragraph("LONDON (Reuters) - Computer hardware costs climbed across major Western markets."),
+            "Computer hardware costs climbed across major Western markets.",
+        )
+
     def test_ft_extraction_and_routing(self):
         url = "https://www.ft.com/content/26e52d2a-b259-4283-af83-e2c75d67a2fc"
         res = ArticleExtractor.extract_article(url, html_text=SAMPLE_FT_HTML)

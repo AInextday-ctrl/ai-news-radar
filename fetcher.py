@@ -531,26 +531,42 @@ def enrich_tweet_media(item: Dict[str, Any], client: Optional[httpx.Client] = No
 
 
 def extract_image_url(entry: Any, raw_html: str = "") -> Optional[str]:
-    """Extract featured cover image from feed entry or HTML snippet."""
+    """Extract featured cover image from feed entry or HTML snippet, filtering ad/sponsor/promo banners."""
+    from crawlers.content_filters import is_ad_or_promo_image, strip_ad_and_promo_tags
+
+    def _safe_img(u: str, ctx: str = "") -> Optional[str]:
+        if not u:
+            return None
+        cand = html.unescape(str(u)).strip()
+        return None if is_ad_or_promo_image(cand, context_text=ctx) else cand
+
     # 1. media:content
     if hasattr(entry, "media_content") and entry.media_content:
         for m in entry.media_content:
             if "url" in m and (m.get("medium") == "image" or "image" in m.get("type", "") or not m.get("medium")):
-                return html.unescape(m["url"])
+                cand = _safe_img(m["url"])
+                if cand:
+                    return cand
         if "url" in entry.media_content[0]:
-            return html.unescape(entry.media_content[0]["url"])
+            cand = _safe_img(entry.media_content[0]["url"])
+            if cand:
+                return cand
 
     # 2. media:thumbnail
     if hasattr(entry, "media_thumbnail") and entry.media_thumbnail:
         for t in entry.media_thumbnail:
             if "url" in t:
-                return html.unescape(t["url"])
+                cand = _safe_img(t["url"])
+                if cand:
+                    return cand
 
     # 3. enclosures
     if hasattr(entry, "enclosures") and entry.enclosures:
         for enc in entry.enclosures:
             if "image" in enc.get("type", "") and "href" in enc:
-                return html.unescape(enc["href"])
+                cand = _safe_img(enc["href"])
+                if cand:
+                    return cand
 
     # 3.1 links
     if hasattr(entry, "links") and entry.links:
@@ -559,17 +575,23 @@ def extract_image_url(entry: Any, raw_html: str = "") -> Optional[str]:
             rel = link.get("rel", "")
             ltype = link.get("type", "")
             if href and ("image" in ltype or rel in ("enclosure", "image_src")):
-                return html.unescape(href)
+                cand = _safe_img(href)
+                if cand:
+                    return cand
 
     # 3.2 entry.image
     if hasattr(entry, "image") and entry.image:
         img_val = entry.image
         if isinstance(img_val, dict) and "href" in img_val:
-            return html.unescape(img_val["href"])
+            cand = _safe_img(img_val["href"])
+            if cand:
+                return cand
         elif isinstance(img_val, str) and img_val.startswith("http"):
-            return html.unescape(img_val)
+            cand = _safe_img(img_val)
+            if cand:
+                return cand
 
-    # 4. 正文与摘要中的 <img> 标签 (含 Reddit preview, WordPress, data-src, srcset)
+    # 4. 正文与摘要中的 <img> 标签 (含 Reddit preview, WordPress, data-src, srcset，先剥离广告/推广块)
     text_to_search = raw_html or ""
     if hasattr(entry, "content") and entry.content:
         for c in entry.content:
@@ -579,15 +601,16 @@ def extract_image_url(entry: Any, raw_html: str = "") -> Optional[str]:
     if hasattr(entry, "description"):
         text_to_search += " " + getattr(entry, "description", "")
 
-    img_matches = re.findall(r'<img[^>]+(?:src|data-src|data-original|data-lazy-src)=["\'](https?://[^"\'>]+)["\']', text_to_search, re.IGNORECASE)
-    meta_matches = re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\'](https?://[^"\'>]+)["\']', text_to_search, re.IGNORECASE)
-    img_matches.extend(meta_matches)
+    clean_search_html = strip_ad_and_promo_tags(text_to_search)
+    for m_tag in re.finditer(r'<img[^>]+(?:src|data-src|data-original|data-lazy-src)=["\'](https?://[^"\'>]+)["\'][^>]*>', clean_search_html, re.IGNORECASE):
+        cand = _safe_img(m_tag.group(1), ctx=m_tag.group(0))
+        if cand:
+            return cand
 
-    for img_url in img_matches:
-        img_url = html.unescape(img_url)
-        # 过滤跟踪像素、无意义图标与 Techmeme 站内永久链接图章 pml.png
-        if not any(bad in img_url.lower() for bad in ["tracking", "spacer", "pixel", "avatar", "icon", "1x1", "feed-icon", "wp-includes", "pml.png", "techmeme.com/img", "techmeme.com/pml"]):
-            return img_url
+    for m_meta in re.finditer(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\'](https?://[^"\'>]+)["\']', text_to_search, re.IGNORECASE):
+        cand = _safe_img(m_meta.group(1), ctx=m_meta.group(0))
+        if cand:
+            return cand
 
     return None
 
@@ -598,6 +621,8 @@ def extract_article_multimedia(entry: Any, raw_html: str = "") -> Dict[str, Any]
     提取封面主图、正文信息图表、系统架构图、推文附图及关键帧。
     全面支持 X 推文、微信图文、YouTube 视频帧、GitHub 架构图、技术博文与学术论文。
     """
+    from crawlers.content_filters import is_ad_or_promo_image, strip_ad_and_promo_tags
+
     media_assets = {
         "cover_image": None,
         "inline_images": [],
@@ -608,7 +633,7 @@ def extract_article_multimedia(entry: Any, raw_html: str = "") -> Dict[str, Any]
     cover = extract_image_url(entry, raw_html)
     media_assets["cover_image"] = cover
 
-    # 2. 深度扫描正文中的所有真实图表与配图
+    # 2. 深度扫描正文中的所有真实图表与配图（剔除广告图与追踪像素）
     text_to_search = raw_html or ""
     if hasattr(entry, "content") and entry.content:
         for c in entry.content:
@@ -618,15 +643,15 @@ def extract_article_multimedia(entry: Any, raw_html: str = "") -> Dict[str, Any]
     if hasattr(entry, "description"):
         text_to_search += " " + getattr(entry, "description", "")
 
-    img_matches = re.findall(r'<img[^>]+(?:src|data-src|data-original|data-lazy-src)=["\'](https?://[^"\'>]+)["\']', text_to_search, re.IGNORECASE)
+    clean_search_html = strip_ad_and_promo_tags(text_to_search)
+    img_matches = re.finditer(r'<img[^>]+(?:src|data-src|data-original|data-lazy-src)=["\'](https?://[^"\'>]+)["\'][^>]*>', clean_search_html, re.IGNORECASE)
     seen = set()
     if cover:
         seen.add(cover)
 
-    for img in img_matches:
-        img_clean = html.unescape(img)
-        # 严格过滤追踪像素、表情包、头像、小图标、站内角标 pml.png
-        if any(b in img_clean.lower() for b in ["pixel", "track", "emoji", "avatar", "icon", "spacer", "badge", "1x1", "button", "pml.png", "techmeme.com/img", "techmeme.com/pml"]):
+    for m_img in img_matches:
+        img_clean = html.unescape(m_img.group(1))
+        if is_ad_or_promo_image(img_clean, context_text=m_img.group(0)):
             continue
         if img_clean not in seen:
             seen.add(img_clean)
@@ -676,6 +701,124 @@ def resolve_techmeme_hd_image(permalink_or_thumb: str, client: Optional[Any] = N
     return None
 
 
+AUTHORITATIVE_PUBLISHER_DOMAIN_MAP: Dict[str, str] = {
+    "ft.com": "Financial Times",
+    "wsj.com": "Wall Street Journal",
+    "bloomberg.com": "Bloomberg",
+    "reuters.com": "Reuters",
+    "nytimes.com": "The New York Times",
+    "washingtonpost.com": "The Washington Post",
+    "washingtonsun.com": "The Washington Sun",
+    "forbes.com": "Forbes",
+    "fortune.com": "Fortune",
+    "cnbc.com": "CNBC",
+    "bbc.com": "BBC News",
+    "bbc.co.uk": "BBC News",
+    "cbsnews.com": "CBS News",
+    "theguardian.com": "The Guardian",
+    "the-independent.com": "The Independent",
+    "independent.co.uk": "The Independent",
+    "techcrunch.com": "TechCrunch",
+    "theverge.com": "The Verge",
+    "wired.com": "WIRED",
+    "arstechnica.com": "Ars Technica",
+    "technologyreview.com": "MIT Tech Review",
+    "the-decoder.com": "THE DECODER",
+    "siliconangle.com": "SiliconANGLE",
+    "semafor.com": "Semafor",
+    "coindesk.com": "CoinDesk",
+    "finance.yahoo.com": "Yahoo Finance",
+    "euronews.com": "Euronews",
+    "bleepingcomputer.com": "BleepingComputer",
+    "venturebeat.com": "VentureBeat",
+    "apnews.com": "Associated Press",
+    "economist.com": "The Economist",
+    "nature.com": "Nature",
+    "openai.com": "OpenAI",
+    "anthropic.com": "Anthropic",
+    "claude.com": "Anthropic",
+    "deepmind.google": "Google DeepMind",
+    "institute.deepmind.com": "Google DeepMind",
+    "blog.google": "Google",
+    "ai.meta.com": "Meta AI",
+    "about.fb.com": "Meta AI",
+    "tech.eu": "Tech.eu",
+    "tomshardware.com": "Tom's Hardware",
+    "9to5mac.com": "9to5Mac",
+    "ifixit.com": "iFixit",
+    "nypost.com": "New York Post",
+    "techfundingnews.com": "Tech Funding News",
+    "ign.com": "IGN",
+    "pymnts.com": "PYMNTS",
+    "arxiv.org": "arXiv",
+    "businessinsider.com": "Business Insider",
+    "theregister.com": "The Register",
+    "theatlantic.com": "The Atlantic",
+    "theinformation.com": "The Information",
+    "axios.com": "Axios",
+    "engadget.com": "Engadget",
+    "zdnet.com": "ZDNET",
+    "cnet.com": "CNET",
+    "slashdot.org": "Slashdot",
+    "fox40.com": "FOX40",
+    "kidscreen.com": "Kidscreen",
+    "stanforddaily.com": "The Stanford Daily",
+    "physicstoday.aip.org": "Physics Today",
+}
+
+NO_STOCK_COVER_SOURCES = {
+    "Financial Times", "Bloomberg", "Wall Street Journal", "Reuters", "Forbes",
+    "The New York Times", "The Washington Post", "The Economist", "The Information",
+    "Tech.eu", "Google DeepMind", "DeepMind Institute",
+}
+
+
+def normalize_canonical_article_url(url: str) -> str:
+    """Strip transient syndication/tracking query params on canonical publisher URLs (e.g. ft.com ?syn-...)."""
+    if not url or not isinstance(url, str):
+        return ""
+    u = url.strip()
+    if "ft.com/content/" in u.lower():
+        u = u.split("#")[0].split("?")[0]
+    return u
+
+
+def resolve_canonical_source_from_url(url: str, current_source: str = "") -> str:
+    """
+    Resolve an article URL's true publisher name when coming from an aggregator
+    (Hacker News, Techmeme, Google News) or raw domain label.
+    """
+    src = (current_source or "").strip()
+    if not url or not url.startswith("http"):
+        return src or "AI News"
+    from urllib.parse import urlparse
+    try:
+        parsed = urlparse(url)
+        host = (parsed.netloc or "").lower().lstrip("www.")
+        path = (parsed.path or "").lower()
+    except Exception:
+        return src or "AI News"
+
+    if src.startswith("𝕏") or src.startswith("Threads") or src.startswith("Reddit"):
+        return src
+
+    if host == "news.ycombinator.com":
+        return "Hacker News"
+    if host == "github.com":
+        if path.startswith("/openai/"):
+            return "OpenAI"
+        if path.startswith("/anthropics/"):
+            return "Anthropic"
+        if path.startswith("/google-deepmind/"):
+            return "Google DeepMind"
+
+    for dom in sorted(AUTHORITATIVE_PUBLISHER_DOMAIN_MAP.keys(), key=len, reverse=True):
+        if host == dom or host.endswith("." + dom):
+            return AUTHORITATIVE_PUBLISHER_DOMAIN_MAP[dom]
+
+    return src or "AI News"
+
+
 def resolve_article_og_media(url: str, client: Optional[Any] = None) -> Dict[str, Any]:
     """
     Universal Fallback Media Resolver (全网通用降级图文与深度正文穿透解析器):
@@ -686,6 +829,8 @@ def resolve_article_og_media(url: str, client: Optional[Any] = None) -> Dict[str
         "inline_images": [],
         "description": None,
         "article_content": None,
+        "author": None,
+        "source": None,
         "has_video": False,
         "video_url": None
     }
@@ -714,12 +859,20 @@ def resolve_article_og_media(url: str, client: Optional[Any] = None) -> Dict[str
                 result["description"] = ext_data["lead_paragraph"]
             if ext_data.get("inline_images"):
                 result["inline_images"] = ext_data["inline_images"]
+            if ext_data.get("author"):
+                result["author"] = ext_data["author"]
+            if ext_data.get("source"):
+                result["source"] = ext_data["source"]
         elif ext_data.get("cover_image"):
             result["cover_image"] = ext_data["cover_image"]
             if ext_data.get("lead_paragraph"):
                 result["description"] = ext_data["lead_paragraph"]
             if ext_data.get("inline_images"):
                 result["inline_images"] = ext_data["inline_images"]
+            if ext_data.get("author"):
+                result["author"] = ext_data["author"]
+            if ext_data.get("source"):
+                result["source"] = ext_data["source"]
     except Exception as e:
         pass
 
@@ -2809,7 +2962,8 @@ def fetch_news_and_celebrities() -> List[Dict[str, Any]]:
         ("openai_official", 6),   # OpenAI 官方研究与发布动态直连
         ("deepmind_blog", 6),     # Google DeepMind 官方博客直连
         ("anthropic_news", 6),    # Anthropic 官方新闻与研究动态
-        ("mit_tech_review", 6)    # 麻省理工科技评论官方长文
+        ("mit_tech_review", 6),   # 麻省理工科技评论官方长文
+        ("financial_times_ai", 6) # Financial Times 官方 AI 专题直连 RSS
     ]
     for key, count in news_sources:
         try:
@@ -3115,16 +3269,21 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                             try:
                                 if hasattr(googlenewsdecoder, "gnewsdecoder"):
                                     dec = googlenewsdecoder.gnewsdecoder(url)
-                                    if dec and isinstance(dec, dict) and dec.get("status") and dec.get("decoded_url"):
+                                    if dec and isinstance(dec, dict) and (dec.get("status") or dec.get("success")) and dec.get("decoded_url"):
                                         url = dec["decoded_url"]
                                     elif dec and isinstance(dec, dict) and dec.get("url"):
                                         url = dec["url"]
                                 elif hasattr(googlenewsdecoder, "new_decoderv1"):
                                     dec = googlenewsdecoder.new_decoderv1(url, interval=0.1)
-                                    if dec and dec.get("status") and dec.get("decoded_url"):
+                                    if dec and (dec.get("status") or dec.get("success")) and dec.get("decoded_url"):
                                         url = dec["decoded_url"]
                             except Exception:
                                 pass
+
+                        url = normalize_canonical_article_url(url)
+                        source_display = resolve_canonical_source_from_url(url, source_display)
+                        if not author_display or author_display in ("Hacker News", "Google News", "Techmeme"):
+                            author_display = source_display
 
                     # 严格过滤掉 Google News 纸折飞机占位图标
                     if img_url and any(bad in img_url.lower() for bad in ["lh3.googleusercontent.com/j6_cofbog", "lh3.googleusercontent.com", "pml.png"]):
@@ -3216,6 +3375,10 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                         og_media = og_results.get(idx) or {}
                         if not img_url and og_media.get("cover_image"):
                             img_url = og_media["cover_image"]
+                        if og_media.get("source"):
+                            source_display = resolve_canonical_source_from_url(url, og_media["source"])
+                        if og_media.get("author") and str(og_media["author"]).strip() not in ("", source_display, "Financial Times"):
+                            author_display = og_media["author"]
                         if og_media.get("has_video"):
                             media_assets["has_video"] = True
                             if og_media.get("video_url"):
@@ -3242,8 +3405,8 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                     except Exception:
                         pass
 
-                    if not img_url:
-                        img_url = get_smart_cover_url(title, category, cfg["name"])
+                    if not img_url and source_display not in NO_STOCK_COVER_SOURCES:
+                        img_url = get_smart_cover_url(title, category, source_display or cfg["name"])
 
                     items.append({
                         "id": make_id(url, title),
@@ -3291,15 +3454,48 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                     title = hit.get("title")
                     if not title or not hn_ai_re.search(title):
                         continue
-                    url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
+                    url = normalize_canonical_article_url(
+                        hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
+                    )
                     points = hit.get("points") or 0
                     comments = hit.get("num_comments") or 0
                     snippet = f"HN 极客热议: {points} 点赞, {comments} 讨论"
                     iso_time = parse_to_iso(raw_str=hit.get("created_at", ""))
 
+                    real_source = resolve_canonical_source_from_url(url, "Hacker News")
                     spec_tags = extract_tech_specs(title, snippet)
                     category = "news"
-                    img_url = get_smart_cover_url(title, category, "Hacker News")
+
+                    img_url = None
+                    article_content_val = None
+                    original_content_val = snippet
+                    inline_imgs_val = []
+                    author_val = hit.get("author", "HN User")
+                    tags_val = ["黑客探讨", "行业热议"]
+
+                    if real_source != "Hacker News":
+                        author_val = real_source
+                        tags_val = [real_source, "行业要闻", "Hacker News 热议"]
+
+                    # 对独立外链权威信源实时穿透解析真实正文与官方大图，避免“来源错配 + 无图缺文”
+                    if url.startswith("http") and "news.ycombinator.com" not in url and real_source != "Hacker News":
+                        try:
+                            og_media = resolve_article_og_media(url)
+                            if og_media.get("cover_image"):
+                                img_url = og_media["cover_image"]
+                            if og_media.get("inline_images"):
+                                inline_imgs_val = og_media["inline_images"]
+                            if og_media.get("article_content") and len(og_media["article_content"].strip()) >= 220:
+                                article_content_val = og_media["article_content"].strip()
+                                original_content_val = article_content_val
+                                snippet = og_media.get("description") or article_content_val[:280]
+                            if og_media.get("author") and str(og_media["author"]).strip() not in ("", real_source):
+                                author_val = og_media["author"]
+                        except Exception:
+                            pass
+
+                    if not img_url and real_source not in NO_STOCK_COVER_SOURCES:
+                        img_url = get_smart_cover_url(title, category, real_source)
 
                     items.append({
                         "id": make_id(url, title),
@@ -3307,17 +3503,20 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                         "title_en": title,
                         "url": url,
                         "image_url": img_url,
-                        "source": "Hacker News",
-                        "author": hit.get("author", "HN User"),
+                        "inline_images": inline_imgs_val,
+                        "source": real_source,
+                        "author": author_val,
                         "author_handle": "",
                         "author_avatar": "",
                         "raw_published_at": iso_time,
                         "metrics": {"score": points, "comments": comments},
                         "spec_tags": spec_tags,
+                        "article_content": article_content_val,
+                        "original_content": original_content_val,
                         "content_snippet": snippet,
-                        "summary_en": f"Hacker News discussion: {points} points, {comments} comments.",
+                        "summary_en": snippet if (article_content_val and len(snippet) >= 40) else f"{real_source} report discussed on Hacker News ({points} points, {comments} comments).",
                         "category": category,
-                        "tags": ["黑客探讨", "行业热议"]
+                        "tags": tags_val
                     })
                     if len(items) >= max_items:
                         break

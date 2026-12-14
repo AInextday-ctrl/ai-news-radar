@@ -32,17 +32,26 @@ def clean_git_locks() -> None:
 
 
 def setup_proxy() -> None:
-    # Ensure proxy is set to 127.0.0.1:7890
+    import socket
+    active_proxy = None
+    for port in (7890, 7897):
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.3):
+                active_proxy = f"http://127.0.0.1:{port}"
+                break
+        except OSError:
+            continue
     try:
-        subprocess.run(["git", "config", "http.proxy", "http://127.0.0.1:7890"], cwd=WORKSPACE_DIR, check=True)
-        subprocess.run(["git", "config", "https.proxy", "http://127.0.0.1:7890"], cwd=WORKSPACE_DIR, check=True)
+        if active_proxy:
+            subprocess.run(["git", "config", "http.proxy", active_proxy], cwd=WORKSPACE_DIR, check=True)
+            subprocess.run(["git", "config", "https.proxy", active_proxy], cwd=WORKSPACE_DIR, check=True)
         # Unset postbuffer if set to avoid RAM explosion
         subprocess.run(["git", "config", "--unset", "http.postbuffer"], cwd=WORKSPACE_DIR, capture_output=True)
     except Exception as e:
         print(f"⚠️ [SafeSync] Proxy config warning: {e}")
 
 
-def run_sync() -> bool:
+def run_sync(commit_msg: str = "chore: automated safe sync baseline [skip ci]") -> bool:
     print("🚀 [SafeSync] Starting automated resilient Git sync...")
     clean_git_locks()
     setup_proxy()
@@ -53,7 +62,7 @@ def run_sync() -> bool:
         print("📦 [SafeSync] Staging and committing local changes...")
         subprocess.run(["git", "add", "-A"], cwd=WORKSPACE_DIR, check=True)
         commit_res = subprocess.run(
-            ["git", "commit", "-m", "chore: automated safe sync baseline [skip ci]"],
+            ["git", "commit", "-m", commit_msg],
             cwd=WORKSPACE_DIR,
             capture_output=True,
             text=True
@@ -90,5 +99,6 @@ def run_sync() -> bool:
 
 
 if __name__ == "__main__":
-    success = run_sync()
+    msg_arg = sys.argv[1] if len(sys.argv) > 1 else "chore: automated safe sync baseline [skip ci]"
+    success = run_sync(commit_msg=msg_arg)
     sys.exit(0 if success else 1)

@@ -149,7 +149,7 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"^(?:get the most important|sign up for|subscribe to|read more about|listen to|follow us on).*?(?:inbox|newsletter|podcast|updates)", re.I),
     re.compile(r"\bin your inbox each week\.?$", re.I),
     re.compile(r"^(?:to receive this newsletter in your inbox|delivered directly to your inbox)", re.I),
-    re.compile(r"^(?:sign up for the \w+ newsletter|get our newsletter)", re.I),
+    re.compile(r"^(?:sign up for the \w+ newsletter|get our newsletter|for all daily .{0,60} subscribe to\b)", re.I),
     re.compile(r"^(?:this article was originally published on|read the original article on)", re.I),
     re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问)"),
 ]
@@ -167,6 +167,10 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\bto continue,?\s*please\s+click\s+the\s+box\s+below\b", re.I),
     re.compile(r"\bplease\s+(?:verify|confirm)\s+(?:you\s+are|that\s+you['’]?re)\s+(?:a\s+)?human\b", re.I),
     re.compile(r"\bplease\s+enable\s+(?:js|javascript)\s+and\s+(?:disable\s+any\s+ad\s+blocker|cookies)\b", re.I),
+    re.compile(r"\bthis\s+check\s+is\s+automatic\s+and\s+usually\s+takes\s+a\s+few\s+seconds\b", re.I),
+    re.compile(r"\bkeep\s+out\s+automated\s+programs\s+that\s+scrape\b", re.I),
+    re.compile(r"\byou\s+will\s+be\s+taken\s+there\s+when\s+it\s+finishes\b", re.I),
+    re.compile(r"\bwhy\s+did\s+this\s+happen\b.*\bmake\s+sure\s+your\s+browser\s+supports\s+javascript\b", re.I | re.S),
     re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限)"),
 ]
 
@@ -347,4 +351,185 @@ def clean_article_paragraphs(
         cleaned.append(p_str)
 
     return cleaned
+
+
+AD_IMAGE_DOMAINS: Tuple[str, ...] = (
+    "doubleclick.net", "2mdn.net", "googlesyndication.com", "googleadservices.com",
+    "adservice.google", "amazon-adsystem.com", "adnxs.com", "appnexus.com",
+    "outbrain.com", "taboola.com", "criteo.com", "criteo.net", "pubmatic.com",
+    "rubiconproject.com", "openx.net", "casalemedia.com", "bidswitch.net",
+    "smartadserver.com", "moatads.com", "adsafeprotected.com", "mediavine.com",
+    "adthrive.com", "cafemedia.com", "ezoic.net", "buysellads.com", "carbonads.net",
+    "carbonads.com", "revcontent.com", "mgid.com", "teads.tv", "dianomi.com",
+    "nativo.com", "sharethrough.com", "zemanta.com", "gumgum.com", "triplelift.com",
+    "sovrn.com", "lijit.com", "paved.com", "liveintent.com", "powerinbox.com",
+    "feedblitz.com", "ads-twitter.com", "adcolony.com", "applovin.com",
+    "spotxchange.com", "springserve.com", "yieldmo.com", "indexexchange.com",
+    "contextweb.com", "adform.net", "flashtalking.com", "sizmek.com",
+)
+
+_AD_URL_TOKEN_RE = re.compile(
+    r"/(?:ads?|advert(?:orial|isement|ising)?|adserver|adsystem|adslot|adunit|"
+    r"sponsored|house-?ads?|affiliates?)/|"
+    r"(?<![a-z0-9])(?:advert(?:isement|orial|ising)?|adserver|adsystem|adslot|adunit|"
+    r"ad[-_]?banner|ad[-_]?choice|ad[-_]?holder|ad[-_]?frame|house[-_]?ads?|"
+    r"sponsor[-_]?(?:banner|logo|card|box|img|cta)|"
+    r"promo[-_]?(?:banner|box|card|tile|cta)|"
+    r"(?:newsletter|subscribe|paywall)[-_]?(?:banner|cta|promo)|"
+    r"affiliate[-_]?(?:banner|widget|badge)|leaderboard|skyscraper|medrect|gampad|dfp)(?![a-z0-9])",
+    re.I,
+)
+
+_IAB_SIZE_TOKEN_RE = re.compile(
+    r"(?<![0-9])(?:300x250|728x90|970x90|970x250|160x600|300x600|320x50|"
+    r"320x100|468x60|120x600|336x280|250x250|120x240|234x60|1x1|2x2)(?![0-9])",
+    re.I,
+)
+
+_IAB_AD_DIMENSIONS: Set[Tuple[int, int]] = {
+    (300, 250), (728, 90), (970, 90), (970, 250), (160, 600), (300, 600),
+    (320, 50), (320, 100), (468, 60), (120, 600), (336, 280), (250, 250),
+    (120, 240), (234, 60),
+}
+
+_BAD_NON_EDITORIAL_IMAGE_MARKERS: Tuple[str, ...] = (
+    "author-headshot", "headshot", "avatar", "author-profile", "bwrite-generic-profile",
+    "gravatar", "favicon", "site-logo", "brand-logo", "brand-ft-logo", "masthead",
+    "wordmark", "lockup", "techcrunch-logo", "tc-logo", "logo1.jpg", "rsslogo",
+    "twitter-image.png", "pml.png", "techmeme.com/img", "techmeme.com/pml",
+    "spacer", "pixel", "tracking", "1x1", ".svg", "data:image", "wsrv.nl",
+    "grey-placeholder", "placeholder", "googleusercontent.com/j6_cofbog",
+    "static.phemex.com/pubimg/", "bing.com/th?id=onut", "bing.com/aclick",
+    "unsplash.com/photo-1620712943543",
+)
+
+_AD_HTML_CONTEXT_RE = re.compile(
+    r"\b(?:advertisement|advertorial|sponsored(?:\s+(?:by|content|post|link|story))?|"
+    r"paid\s+(?:post|content|partner)|partner\s+(?:content|offer|spotlight)|"
+    r"promoted(?:\s+by)?|ad[\s\-_]?choices?|ad[\s\-_]?(?:slot|unit|banner|container|wrapper|box|frame|label|holder)|"
+    r"house[\s\-_]?ad|newsletter[\s\-_]?(?:signup|promo|banner)|subscribe[\s\-_]?(?:now|banner|cta)|"
+    r"buy\s+now|shop\s+now|limited[\s\-_]+time[\s\-_]+offer|affiliate)\b|"
+    r"data-ad(?:-[a-z0-9]+)?=|data-google-query-id|width=[\"']?[12][\"']?|height=[\"']?[12][\"']?",
+    re.I,
+)
+
+
+def is_ad_or_promo_image(
+    img_url: str,
+    context_text: str = "",
+    width: int = 0,
+    height: int = 0,
+) -> bool:
+    """
+    Detect advertising banners, affiliate widgets, newsletter CTAs, tracking pixels,
+    IAB ad dimensions, and generic brand/avatar placeholders so only genuine editorial
+    photography and diagrams are accepted.
+    """
+    if not img_url or not isinstance(img_url, str):
+        return True
+    import html as _html
+    raw = _html.unescape(img_url).strip()
+    low = raw.lower()
+    if not (low.startswith("http") or low.startswith("/images/")):
+        return True
+
+    # Decode percent-encoded parts carefully (e.g. proxy/CDN image wrappers)
+    try:
+        from urllib.parse import unquote, urlparse
+        decoded_low = unquote(raw).lower()
+        parsed = urlparse(raw)
+        host = (parsed.netloc or "").lower().lstrip("www.")
+        path_query = f"{parsed.path}?{parsed.query}".lower()
+    except Exception:
+        decoded_low = low
+        host = ""
+        path_query = low
+
+    # 1. Known ad-tech / affiliate / native-ad / tracking domains
+    if any(host == dom or host.endswith("." + dom) or dom in decoded_low for dom in AD_IMAGE_DOMAINS):
+        return True
+
+    # 2. Known non-editorial badges, avatars, logos, pixels, and proxy placeholders
+    if any(m in decoded_low for m in _BAD_NON_EDITORIAL_IMAGE_MARKERS):
+        return True
+
+    # 3. Path/query URL tokens indicating an ad/sponsor/promo banner or IAB slot dimensions
+    # Check both direct path_query and unwrapped URL path when proxy-wrapped (avoid matching hosts)
+    check_str = unquote(path_query).lower()
+    if _AD_URL_TOKEN_RE.search(check_str) or _IAB_SIZE_TOKEN_RE.search(check_str):
+        return True
+
+    # 4. HTML tag / parent container / alt / figcaption context check
+    if context_text and _AD_HTML_CONTEXT_RE.search(str(context_text)):
+        return True
+
+    # 5. Physical image pixel dimensions & extreme banner aspect-ratio checks
+    if width > 0 and height > 0:
+        if (width, height) in _IAB_AD_DIMENSIONS:
+            return True
+        if width < 200 or height < 120:
+            return True
+        ratio = width / float(height)
+        if ratio > 3.2 or ratio < 0.45:
+            return True
+
+    return False
+
+
+def strip_ad_and_promo_tags(html_text: str) -> str:
+    """Remove <aside>, <ins>, <iframe>, and obvious self-contained ad/sponsor/promo containers before scanning images."""
+    if not html_text:
+        return ""
+    cleaned = re.sub(r"<(?:aside|ins|iframe)[^>]*>.*?</(?:aside|ins|iframe)>", " ", html_text, flags=re.I | re.S)
+    cleaned = re.sub(
+        r"<(?:div|section|figure)[^>]+(?:class|id|aria-label)=[\"'][^\"']*(?:advertisement|ad-slot|ad-container|ad-wrapper|sponsored-content|promo-banner|taboola|outbrain|newsletter-signup)[^\"']*[\"'][^>]*>(?:(?!<(?:div|section|figure)\b).)*?</(?:div|section|figure)>",
+        " ",
+        cleaned,
+        flags=re.I | re.S,
+    )
+    return cleaned
+
+
+_SEMANTIC_STOPWORDS: Set[str] = {
+    "the", "and", "for", "with", "from", "into", "over", "after", "under", "about",
+    "that", "this", "these", "those", "their", "there", "what", "when", "where",
+    "which", "while", "whose", "will", "would", "could", "should", "are", "was",
+    "were", "has", "had", "not", "but", "yet", "more", "than", "most", "some",
+    "have", "been", "being", "says", "said", "amid", "amidst", "rate", "rates",
+    "twice", "overall", "major", "new",
+}
+
+
+def extract_semantic_tokens(text: str) -> Set[str]:
+    """Extract normalized lowercase content tokens (preserving key short acronyms like ai/pc/uk, normalizing plurals/gerunds)."""
+    words = re.findall(r"[a-z0-9]{2,}", (text or "").lower())
+    out: Set[str] = set()
+    for w in words:
+        if w in _SEMANTIC_STOPWORDS:
+            continue
+        if w.isdigit() and len(w) == 4:
+            continue
+        if len(w) == 2 and w not in {"ai", "pc", "uk", "us", "eu"}:
+            continue
+        if len(w) > 4 and w.endswith("ing"):
+            w = w[:-3]
+        elif len(w) > 3 and w.endswith("es") and not w.endswith("ses"):
+            w = w[:-1] if w.endswith("ces") else w[:-2]
+        elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.add(w)
+    return out
+
+
+def semantic_overlap_ratio(ref_tokens: Set[str], cand_text: str) -> Tuple[float, int]:
+    """Compute token overlap ratio & shared count against reference headline tokens."""
+    if not ref_tokens or not cand_text:
+        return 0.0, 0
+    cand_tokens = extract_semantic_tokens(cand_text)
+    if not cand_tokens:
+        return 0.0, 0
+    shared = len(ref_tokens & cand_tokens)
+    return shared / float(len(ref_tokens)), shared
+
+
 

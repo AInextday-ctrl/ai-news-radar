@@ -1100,21 +1100,25 @@ class ArticleExtractor:
                     return result
             return result
 
-        # 1. 提取高清配图 (og:image / twitter:image)
+        from crawlers.content_filters import is_ad_or_promo_image, strip_ad_and_promo_tags
+
+        # 1. 提取高清配图 (og:image / twitter:image)，严格熔断广告/赞助/追踪图片
         m_img = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
         if m_img:
             cand_img = html.unescape(m_img.group(1)).strip()
-            if not any(bad in cand_img.lower() for bad in ["pml.png", "techmeme.com", "pixel", "spacer", "tracking", "avatar", "icon", "placeholder"]):
+            if not is_ad_or_promo_image(cand_img, context_text=m_img.group(0)):
                 result["cover_image"] = cand_img
 
-        # 1.5 提取正文高价值图景 (Inline Body Images & Figures)
+        # 1.5 提取正文高价值图景 (Inline Body Images & Figures，先剥离 <aside>/广告容器再校验属性与像素尺寸)
         inline_images = []
         seen_img_urls = set()
         if result.get("cover_image"):
             seen_img_urls.add(result["cover_image"])
 
+        img_scan_html = strip_ad_and_promo_tags(html_text)
+
         # 优先提取带 figure 容器的编辑部摄影与图表
-        figure_matches = re.findall(r'<figure[^>]*>(.*?)</figure>', html_text, flags=re.DOTALL | re.IGNORECASE)
+        figure_matches = re.findall(r'<figure[^>]*>(.*?)</figure>', img_scan_html, flags=re.DOTALL | re.IGNORECASE)
         for fig in figure_matches:
             src_m = re.search(r'(?:src|data-src)=["\']([^"\'\s]+)', fig, flags=re.IGNORECASE)
             if not src_m:
@@ -1125,7 +1129,7 @@ class ArticleExtractor:
             clean_src = raw_src.split("?")[0] if "media.wired.com" not in raw_src else raw_src
             if clean_src in seen_img_urls:
                 continue
-            if any(bad in clean_src.lower() for bad in ["pixel", "spacer", "tracking", "avatar", "icon", "logo", "1x1", "data:image", "ad-", "banner"]):
+            if is_ad_or_promo_image(clean_src, context_text=fig):
                 continue
 
             cap_m = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', fig, flags=re.DOTALL | re.IGNORECASE)
@@ -1136,6 +1140,8 @@ class ArticleExtractor:
                 alt_m = re.search(r'alt=["\']([^"\']+)["\']', fig, flags=re.IGNORECASE)
                 if alt_m:
                     caption = ' '.join(html.unescape(alt_m.group(1)).split()).strip()
+            if is_ad_or_promo_image(clean_src, context_text=caption):
+                continue
 
             inline_images.append({
                 "url": raw_src,
@@ -1146,19 +1152,23 @@ class ArticleExtractor:
             if len(inline_images) >= 4:
                 break
 
-        # 兜底：若无 figure，提取正文中具名 alt 的大图
+        # 兜底：若无 figure，提取正文中具名 alt 的大图（同样过滤广告与尺寸陷阱）
         if not inline_images:
-            body_img_matches = re.finditer(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\'][^>]*>', html_text, flags=re.IGNORECASE)
+            body_img_matches = re.finditer(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\'][^>]*>', img_scan_html, flags=re.IGNORECASE)
             for bm in body_img_matches:
                 img_tag = bm.group(0)
                 raw_src = html.unescape(bm.group(1)).strip()
                 if not raw_src.startswith("http") or raw_src in seen_img_urls:
                     continue
-                if any(bad in raw_src.lower() for bad in ["pixel", "spacer", "tracking", "avatar", "icon", "logo", "emoji", "1x1", "svg", "pml.png"]):
+                w_m = re.search(r'\bwidth=["\']?(\d+)', img_tag, re.I)
+                h_m = re.search(r'\bheight=["\']?(\d+)', img_tag, re.I)
+                w_val = int(w_m.group(1)) if w_m else 0
+                h_val = int(h_m.group(1)) if h_m else 0
+                if is_ad_or_promo_image(raw_src, context_text=img_tag, width=w_val, height=h_val):
                     continue
                 alt_m = re.search(r'alt=["\']([^"\']+)["\']', img_tag, flags=re.IGNORECASE)
                 caption = html.unescape(alt_m.group(1)).strip() if alt_m else ""
-                if len(caption) >= 6 and not any(bad in caption.lower() for bad in ["advertisement", "icon", "logo", "arrow", "button", "share"]):
+                if len(caption) >= 6 and not any(bad in caption.lower() for bad in ["advertisement", "sponsored", "icon", "logo", "arrow", "button", "share", "promo"]):
                     inline_images.append({
                         "url": raw_src,
                         "caption": caption[:160],

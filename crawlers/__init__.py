@@ -38,7 +38,7 @@ from .ign_crawler import crawl_ign, is_ign_url
 from .anthropic_crawler import crawl_anthropic, is_anthropic_url
 from .techeu_crawler import crawl_techeu, is_techeu_url
 from .deepmind_crawler import crawl_deepmind, is_deepmind_url
-from .content_filters import is_low_value_roundup_or_promo, detect_low_value_roundup_or_promo
+from .content_filters import is_low_value_roundup_or_promo, detect_low_value_roundup_or_promo, is_ad_or_promo_image, strip_ad_and_promo_tags
 
 __all__ = [
     "crawl_reuters",
@@ -105,5 +105,7 @@ __all__ = [
     "crawl_deepmind",
     "is_deepmind_url",
     "is_low_value_roundup_or_promo",
-    "detect_low_value_roundup_or_promo"
+    "detect_low_value_roundup_or_promo",
+    "is_ad_or_promo_image",
+    "strip_ad_and_promo_tags"
 ]
