@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cloudflare debuts Clairic, a System One-class… | AI News Radar</title>
   <meta name="description" content="Cloudflare unveiled Clairic, a specialized &#x27;System One&#x27; extraction model hosted on Workers AI designed to extract, compute, and forecast values from u">
-  <meta name="ainr-tags" content="📰 Industry News, news, Cloudflare, Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare),">
+  <meta name="ainr-tags" content="📰 Industry News, news, Cloudflare, Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs, Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and m">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/2685458bb9758616">
@@ -25,7 +25,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)">
+  <meta property="og:image:alt" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs">
   <meta property="og:url" content="https://ainewsradar.xyz/news/2685458bb9758616">
   <meta property="og:type" content="article">
   
@@ -40,10 +40,10 @@
   <meta name="twitter:description" content="Cloudflare unveiled Clairic, a specialized &#x27;System One&#x27; extraction model hosted on Workers AI designed to extract, compute, and forecast values from u">
   <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png">
   <meta property="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png">
-  <meta name="twitter:image:alt" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)">
+  <meta name="twitter:image:alt" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs">
 
   <!-- Academic & GEO Citation Meta Tags -->
-  <meta name="citation_title" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)">
+  <meta name="citation_title" content="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs">
   <meta name="citation_publication_date" content="2026-10-19">
   <meta name="citation_author" content="Cloudflare">
   <meta name="citation_journal_title" content="AI News Radar">
@@ -104,14 +104,14 @@
 {
 "@type": "ListItem",
 "position": 3,
-"name": "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)",
+"name": "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs",
 "item": "https://ainewsradar.xyz/news/2685458bb9758616"
 }
 ]
 },
 {
 "@type": "NewsArticle",
-"headline": "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)",
+"headline": "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs",
 "description": "Cloudflare unveiled Clairic, a specialized &#x27;System One&#x27; extraction model hosted on Workers AI designed to extract, compute, and forecast values from u",
 "image": [
 "https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png"
@@ -122,8 +122,8 @@
 "inLanguage": "en",
 "mainEntityOfPage": "https://ainewsradar.xyz/news/2685458bb9758616",
 "articleSection": "Artificial Intelligence",
-"articleBody": "Today, we're announcing a preview of a new class of System One-style models: extraction models. Our first one, Clairic, is available hosted on Workers AI as @cf/cloudflare/clairic.We intend to release the model open-weights soon. Clairic is an extraction model that is able to extract, compute, estimate, and forecast values from unstructured inputs — all at a significantly higher accuracy, faster latency, and cheaper cost than traditional LLMs.\n\nWhen System One models were announced by TypeSafe a month ago, it took the industry by storm. As referenced by TypeSafe in their blog and defined by Daniel Kahneman’s book Thinking, Fast and Slow, a System One model should be fast and precise, which contrasts a System Two model that is capable of deliberate reasoning (like LLMs). With this, TypeSafe introduced Jev — a model that is purpose-fit for a specific use case, and priced accessibly given its niche domain. It excelled where LLMs failed, helping users make decisions based on probabilities and well-typed outputs. The introduction of Jev prompted people to start thinking about a new class of models that were not LLMs and how to integrate them into their workflows.\n\nWe were inspired by the concept of System One models and started thinking about other tasks where LLMs are inefficient. There are many structured-output calls going to frontier LLMs today with the same shapes again and again: What's the invoice total? When was this delivered? How many days late is it? What will this repair cost? What will traffic look like over the next 24 hours? None of these have answers you can list out in advance, which is needed for a decision model to give probabilities against. That led us to the class of models we're introducing today: System One extraction models.\n\nUntil now, every System One model has been a decision model: Jev and Clef take an input state and a list of questions and give probabilities against the inputs and your listed questions. Clairic is the first model in a new class: System One extraction models. It is still fast, typed, and cheap, but it answers with values directly extracted from the input, computed from it, or predicted beyond it.\n\nMost model tasks ask for one of three kinds of output: a number, a choice from a fixed set, or open-ended text. Clairic handles the first, returning numbers with an 80% range, and also pulls typed values like names, dates and lists out of the input. Clef handles the second: it picks among options and returns a probability for each. LLMs handle the third. We call Clairic and Clef System One models because they answer in a single pass, without reasoning or generating tokens. They charge only for input and typically respond in under a second, while an LLM that reasons through the same step takes several seconds.\n\nAnd because it generates no tokens, it can't produce a mistyped answer or “hallucinate” in the same way as an LLM (though it can, of course, make mistakes). Outputs are a value of the type you asked for, or null when the model fails to find an answer in the input. It also comes with confidence scores against the outputs to help you evaluate if it is appropriate to trust the model or to take a second look.\n\nHere’s how extraction models fit into the landscape of System One and System Two models:\n\nTyped values: spans, numbers, dates, times, lists, distributions, with calibrated probabilities\n\nWhich category is it? Is it legitimate? Which action should we take?\n\nWhy did it happen? How should we approach it? Can you fix it?\n\nYes: every answer is a value of its declared type (or null), inside your bounds\n\nTogether, these models can work together in unison to help you get closer to parsing through real-world data, making decisions on inputs, and then taking actions. Extraction models turn raw input into typed values, decision models turn values into decisions, and LLMs turn decisions into words.\n\nClairic is designed differently than an LLM. Similar to a decision model, it only processes input tokens with a single forward pass, and thus has no charge for output tokens. It is much faster, cheaper, and more accurate than an LLM for certain use cases.\n\nA request is a state (the text to read, plus up to four optional images) and a map of typed fields. You name each field, give it a type and optional plain-language instructions, and get back one typed answer per field, all from one parallel pass. There is no reasoning and no output tokens – everything computes in a single forward pass, which means it is both fast and cheap.\n\nA distribution inside your [min, max], on your step grid, linear or log scale.\n\nEvery scalar answer comes with p_null (the probability that the value isn’t in the inputs) and confidence. Every estimate answer comes with a median and an 80% interval (p10 to p90), plus all 99 percentiles on request. There's no limit on the number of fields: if they don't fit beside the input in one pass, the server splits them into parallel passes that each see the whole input, then merges the answers.\n\nHere are some examples to illustrate the model’s features. Of course, using these features in a workflow would require appropriate inputs.\n\nExtraction is probably the most common job handed to LLMs today: \"return the invoice number, vendor and due date as JSON.\" It works most of the time, but the failure modes are hard to catch. The output may not be valid JSON, a digit can be misread as it's generated, and once a text excerpt comes back, there's no way to trace it to where it appeared in the source. Most people build extraction pipelines to combat this, with multiple layers of parsing, schema validation, retries and spot checks. On top of that, you pay for reasoning and output tokens on every field of every document.\n\nClairic operates differently; it doesn’t generate text answers. Instead, you get:\n\nLet’s walk through an example to illustrate the ways Clairic can extract values from unstructured data and make estimates. Take a customer support email:\n\nHi, order A-88412 arrived on Sept 28, 2026 with a cracked screen and a dented corner. I paid $649.00 plus $52.10 tax. It's now Oct 9, 2026 and I'd like this fixed or refunded. Thanks, Dana\n\nFrom a Worker, you would make a request to Clairic to process this data:\n\nconst { answers } = await env.AI.run(\"@cf/cloudflare/clairic\", {\nstate: email,\nfields: {\norder_id: { type: \"text\", instructions: \"Order number\" },\ndelivered_on: { type: \"date\", instructions: \"Delivery date\" },\namount_paid: { type: \"number\", decimals: 2, unit: \"USD\", instructions: \"Total paid including tax\" },\ndays_since_delivery: { type: \"duration\", unit: \"days\", integer: true,\ninstructions: \"Days from delivery to the date the customer wrote\" },\ndamage: { type: \"list\", items: \"text\", instructions: \"Each kind of damage described\" },\ntracking_number: { type: \"text\" },\n},\n});globalThis.process??={},globalThis.process.env??={},document.querySelectorAll(`[data-code-copy]`).forEach(e=>{let t=e.closest(`.emdash-code`)?.querySelector(`pre code`);if(!t)return;let n=e.dataset.copyLabel??``,r=e.dataset.copiedLabel??``,i=null;e.addEventListener(`click`,()=>{navigator.clipboard.writeText(t.textContent??``).then(()=>{e.setAttribute(`data-copied`,``),e.setAttribute(`aria-label`,r),i&&clearTimeout(i),i=setTimeout(()=>{e.removeAttribute(`data-copied`),e.setAttribute(`aria-label`,n),i=null},1500)}).catch(e=>{console.warn(`code-copy: clipboard write failed`,e)})})});Clairic returns the extracted values, spans in the input, probability that it is null (p_null) and confidence score:\n\n{\n\"order_id\": {\n\"type\": \"text\",\n\"p_null\": 3.4e-6,\n\"span\": [10, 17],\n\"guess\": \"A-88412\",\n\"confidence\": 0.999957,\n\"value\": \"A-88412\"\n},\n\"delivered_on\": {\n\"type\": \"date\",\n\"p_null\": 6.5e-8,\n\"guess\": \"2026-09-28\",\n\"confidence\": 0.999999,\n\"value\": \"2026-09-28\"\n},\n\"amount_paid\": {\n\"type\": \"number\",\n\"p_null\": 1.6e-5,\n\"guess\": 701.1,\n\"confidence\": 0.999944,\n\"value\": 701.1\n},\n\"days_since_delivery\": {\n\"type\": \"duration\",\n\"p_null\": 6.1e-9,\n\"unit\": \"days\",\n\"guess\": 11,\n\"confidence\": 0.999999,\n\"value\": 11\n},\n\"damage\": {\n\"type\": \"list\",\n\"value\": [\"cracked screen\", \"dented corner\"],\n\"spans\": [[50, 64], [71, 84]]\n},\n\"tracking_number\": {\n\"type\": \"text\",\n\"p_null\": 1,\n\"span\": [106, 112],\n\"guess\": \"$52.10\",\n\"confidence\": 0.416016,\n\"value\": null\n}\n}A few things to notice:\n\nHere’s a real-life photo of a receipt — the text is not perfect and the angle of the image doesn’t help its legibility. We passed this image to Clairic to see what it could extract:\n\n{\n\"model\": \"clairic\",\n\"answers\": {\n\"order_number\": {\n\"type\": \"number\",\n\"p_null\": 0.0040206750854849815,\n\"guess\": 77245,\n\"confidence\": 0.776249383996532,\n\"value\": 77245\n},\n\"purchased_at\": {\n\"type\": \"datetime\",\n\"p_null\": 4.136094133855295e-08,\n\"guess\": \"2026-07-01T13:34:00\",\n\"confidence\": 0.831464227002992,\n\"value\": \"2026-07-01T13:34:00\"\n},\n\"quantity\": {\n\"type\": \"number\",\n\"p_null\": 5.2313655629632194e-08,\n\"guess\": 2,\n\"confidence\": 0.9997007500403496,\n\"value\": 2\n},\n\"unit_price\": {\n\"type\": \"number\",\n\"p_null\": 0.001599092734977603,\n\"guess\": 7.99,\n\"confidence\": 0.9991279019989127,\n\"value\": 7.99\n},\n\"subtotal\": {\n\"type\": \"number\",\n\"p_null\": 9.69956488461321e-08,\n\"guess\": 15.98,\n\"confidence\": 0.9999881983893096,\n\"value\": 15.98\n},\n\"sales_tax\": {\n\"type\": \"number\",\n\"p_null\": 2.5511653802823275e-06,\n\"guess\": 0,\n\"confidence\": 0.9999800924450729,\n\"value\": 0\n},\n\"tip\": {\n\"type\": \"number\",\n\"p_null\": 5.953857908025384e-05,\n\"guess\": 2.39,\n\"confidence\": 0.9335768781214697,\n\"value\": 2.39\n},\n\"discount\": {\n\"type\": \"number\",\n\"p_null\": 0.9994148015975952,\n\"guess\": 0,\n\"confidence\": 0.91852733929319,\n\"value\": null\n}\n}\n}As you can see, it was able to extract all the values from the images, alongside a confidence score. It also correctly stated that there was no discount shown in the receipt, giving the value as null.\n\nSome values aren't in the input at all, but the input carries evidence for them. For example, values might not be in plain text but can be discerned from values around it. If you ask an LLM for an estimation, you usually get a single number with no sense of how sure the model is. It will make safe guesses or hallucinate, or reason its way around the answer. If you land on an estimate, any downstream processing can't tell a confident $180 from an unconfident $180, so it can't help you decide what is appropriate to automate in the circumstances. It is also a lot slower and more expensive to do reasoning through LLMs.\n\nA decision model can approximate an estimate by choosing among buckets (\"under $100\", \"$100–500\", …), but buckets are coarse, every bucket adds input tokens, and each new category adds more sources of confusion for the model during its decision making process.\n\nClairic returns a distribution over the range you declare: a point value, a median, an 80% interval, and every percentile on request. The estimate is designed to fall inside your bounds, so there's nothing to clamp or round afterward. The width of the interval reflects data confidence: a narrow range signals high certainty, while a wide range indicates low certainty, information you can use to route another check.\n\nHere’s another example, where Clairic looks at historical home prices and comparable sales, to determine an estimate :",
-"wordCount": 1695,
+"articleBody": "Today, we're announcing a preview of a new class of System One-style models: extraction models. Our first one, Clairic, is available hosted on Workers AI as @cf/cloudflare/clairic.We intend to release the model open-weights soon. Clairic is an extraction model that is able to extract, compute, estimate, and forecast values from unstructured inputs — all at a significantly higher accuracy, faster latency, and cheaper cost than traditional LLMs.\n\nWhen System One models were announced by TypeSafe a month ago, it took the industry by storm. As referenced by TypeSafe in their blog and defined by Daniel Kahneman’s book Thinking, Fast and Slow, a System One model should be fast and precise, which contrasts a System Two model that is capable of deliberate reasoning (like LLMs). With this, TypeSafe introduced Jev — a model that is purpose-fit for a specific use case, and priced accessibly given its niche domain. It excelled where LLMs failed, helping users make decisions based on probabilities and well-typed outputs. The introduction of Jev prompted people to start thinking about a new class of models that were not LLMs and how to integrate them into their workflows.\n\nWe were inspired by the concept of System One models and started thinking about other tasks where LLMs are inefficient. There are many structured-output calls going to frontier LLMs today with the same shapes again and again: What's the invoice total? When was this delivered? How many days late is it? What will this repair cost? What will traffic look like over the next 24 hours? None of these have answers you can list out in advance, which is needed for a decision model to give probabilities against. That led us to the class of models we're introducing today: System One extraction models.\n\nUntil now, every System One model has been a decision model: Jev and Clef take an input state and a list of questions and give probabilities against the inputs and your listed questions. Clairic is the first model in a new class: System One extraction models. It is still fast, typed, and cheap, but it answers with values directly extracted from the input, computed from it, or predicted beyond it.\n\nMost model tasks ask for one of three kinds of output: a number, a choice from a fixed set, or open-ended text. Clairic handles the first, returning numbers with an 80% range, and also pulls typed values like names, dates and lists out of the input. Clef handles the second: it picks among options and returns a probability for each. LLMs handle the third. We call Clairic and Clef System One models because they answer in a single pass, without reasoning or generating tokens. They charge only for input and typically respond in under a second, while an LLM that reasons through the same step takes several seconds.\n\nAnd because it generates no tokens, it can't produce a mistyped answer or “hallucinate” in the same way as an LLM (though it can, of course, make mistakes). Outputs are a value of the type you asked for, or null when the model fails to find an answer in the input. It also comes with confidence scores against the outputs to help you evaluate if it is appropriate to trust the model or to take a second look.\n\nHere’s how extraction models fit into the landscape of System One and System Two models:\n\nTyped values: spans, numbers, dates, times, lists, distributions, with calibrated probabilities\n\nWhich category is it? Is it legitimate? Which action should we take?\n\nWhy did it happen? How should we approach it? Can you fix it?\n\nYes: every answer is a value of its declared type (or null), inside your bounds\n\nTogether, these models can work together in unison to help you get closer to parsing through real-world data, making decisions on inputs, and then taking actions. Extraction models turn raw input into typed values, decision models turn values into decisions, and LLMs turn decisions into words.\n\nClairic is designed differently than an LLM. Similar to a decision model, it only processes input tokens with a single forward pass, and thus has no charge for output tokens. It is much faster, cheaper, and more accurate than an LLM for certain use cases.\n\nA request is a state (the text to read, plus up to four optional images) and a map of typed fields. You name each field, give it a type and optional plain-language instructions, and get back one typed answer per field, all from one parallel pass. There is no reasoning and no output tokens – everything computes in a single forward pass, which means it is both fast and cheap.\n\nA distribution inside your [min, max], on your step grid, linear or log scale.\n\nEvery scalar answer comes with p_null (the probability that the value isn’t in the inputs) and confidence. Every estimate answer comes with a median and an 80% interval (p10 to p90), plus all 99 percentiles on request. There's no limit on the number of fields: if they don't fit beside the input in one pass, the server splits them into parallel passes that each see the whole input, then merges the answers.\n\nHere are some examples to illustrate the model’s features. Of course, using these features in a workflow would require appropriate inputs.\n\nExtraction is probably the most common job handed to LLMs today: \"return the invoice number, vendor and due date as JSON.\" It works most of the time, but the failure modes are hard to catch. The output may not be valid JSON, a digit can be misread as it's generated, and once a text excerpt comes back, there's no way to trace it to where it appeared in the source. Most people build extraction pipelines to combat this, with multiple layers of parsing, schema validation, retries and spot checks. On top of that, you pay for reasoning and output tokens on every field of every document.\n\nClairic operates differently; it doesn’t generate text answers. Instead, you get:\n\nLet’s walk through an example to illustrate the ways Clairic can extract values from unstructured data and make estimates. Take a customer support email:\n\nHi, order A-88412 arrived on Sept 28, 2026 with a cracked screen and a dented corner. I paid $649.00 plus $52.10 tax. It's now Oct 9, 2026 and I'd like this fixed or refunded. Thanks, Dana\n\nFrom a Worker, you would make a request to Clairic to process this data:\n\nconst { answers } = await env.AI.run(\"@cf/cloudflare/clairic\", {\n\nstate: email,\n\norder_id: { type: \"text\", instructions: \"Order number\" },\n\ndelivered_on: { type: \"date\", instructions: \"Delivery date\" },\n\namount_paid: { type: \"number\", decimals: 2, unit: \"USD\", instructions: \"Total paid including tax\" },\n\ndays_since_delivery: { type: \"duration\", unit: \"days\", integer: true,\n\ninstructions: \"Days from delivery to the date the customer wrote\" },\n\ndamage: { type: \"list\", items: \"text\", instructions: \"Each kind of damage described\" },\n\ntracking_number: { type: \"text\" },\n\n});globalThis.process??={},globalThis.process.env??={},document.querySelectorAll(`[data-code-copy]`).forEach(e=>{let t=e.closest(`.emdash-code`)?.querySelector(`pre code`);if(!t)return;let n=e.dataset.copyLabel??``,r=e.dataset.copiedLabel??``,i=null;e.addEventListener(`click`,()=>{navigator.clipboard.writeText(t.textContent??``).then(()=>{e.setAttribute(`data-copied`,``),e.setAttribute(`aria-label`,r),i&&clearTimeout(i),i=setTimeout(()=>{e.removeAttribute(`data-copied`),e.setAttribute(`aria-label`,n),i=null},1500)}).catch(e=>{console.warn(`code-copy: clipboard write failed`,e)})})});Clairic returns the extracted values, spans in the input, probability that it is null (p_null) and confidence score:\n\n\"order_id\": {\n\n\"type\": \"text\",\n\n\"p_null\": 3.4e-6,\n\n\"span\": [10, 17],\n\n\"guess\": \"A-88412\",\n\n\"confidence\": 0.999957,\n\n\"value\": \"A-88412\"\n\n\"delivered_on\": {\n\n\"type\": \"date\",\n\n\"p_null\": 6.5e-8,\n\n\"guess\": \"2026-09-28\",\n\n\"confidence\": 0.999999,\n\n\"value\": \"2026-09-28\"\n\n\"amount_paid\": {\n\n\"type\": \"number\",\n\n\"p_null\": 1.6e-5,\n\n\"guess\": 701.1,\n\n\"confidence\": 0.999944,\n\n\"value\": 701.1\n\n\"days_since_delivery\": {\n\n\"type\": \"duration\",\n\n\"p_null\": 6.1e-9,\n\n\"unit\": \"days\",\n\n\"guess\": 11,\n\n\"confidence\": 0.999999,\n\n\"value\": 11\n\n\"damage\": {\n\n\"type\": \"list\",\n\n\"value\": [\"cracked screen\", \"dented corner\"],\n\n\"spans\": [[50, 64], [71, 84]]\n\n\"tracking_number\": {\n\n\"type\": \"text\",\n\n\"p_null\": 1,\n\n\"span\": [106, 112],\n\n\"guess\": \"$52.10\",\n\n\"confidence\": 0.416016,\n\n\"value\": null\n\n}A few things to notice:\n\nHere’s a real-life photo of a receipt — the text is not perfect and the angle of the image doesn’t help its legibility. We passed this image to Clairic to see what it could extract:\n\n\"model\": \"clairic\",\n\n\"answers\": {\n\n\"order_number\": {\n\n\"type\": \"number\",\n\n\"p_null\": 0.0040206750854849815,\n\n\"guess\": 77245,\n\n\"confidence\": 0.776249383996532,\n\n\"value\": 77245\n\n\"purchased_at\": {\n\n\"type\": \"datetime\",\n\n\"p_null\": 4.136094133855295e-08,\n\n\"guess\": \"2026-07-01T13:34:00\",\n\n\"confidence\": 0.831464227002992,\n\n\"value\": \"2026-07-01T13:34:00\"\n\n\"quantity\": {\n\n\"type\": \"number\",\n\n\"p_null\": 5.2313655629632194e-08,\n\n\"guess\": 2,\n\n\"confidence\": 0.9997007500403496,\n\n\"value\": 2\n\n\"unit_price\": {\n\n\"type\": \"number\",\n\n\"p_null\": 0.001599092734977603,\n\n\"guess\": 7.99,\n\n\"confidence\": 0.9991279019989127,\n\n\"value\": 7.99\n\n\"subtotal\": {\n\n\"type\": \"number\",\n\n\"p_null\": 9.69956488461321e-08,\n\n\"guess\": 15.98,\n\n\"confidence\": 0.9999881983893096,\n\n\"value\": 15.98\n\n\"sales_tax\": {\n\n\"type\": \"number\",\n\n\"p_null\": 2.5511653802823275e-06,\n\n\"guess\": 0,\n\n\"confidence\": 0.9999800924450729,\n\n\"value\": 0\n\n\"type\": \"number\",\n\n\"p_null\": 5.953857908025384e-05,\n\n\"guess\": 2.39,\n\n\"confidence\": 0.9335768781214697,\n\n\"value\": 2.39\n\n\"discount\": {\n\n\"type\": \"number\",\n\n\"p_null\": 0.9994148015975952,\n\n\"guess\": 0,\n\n\"confidence\": 0.91852733929319,\n\n\"value\": null\n\n}As you can see, it was able to extract all the values from the images, alongside a confidence score. It also correctly stated that there was no discount shown in the receipt, giving the value as null.\n\nSome values aren't in the input at all, but the input carries evidence for them. For example, values might not be in plain text but can be discerned from values around it. If you ask an LLM for an estimation, you usually get a single number with no sense of how sure the model is. It will make safe guesses or hallucinate, or reason its way around the answer. If you land on an estimate, any downstream processing can't tell a confident $180 from an unconfident $180, so it can't help you decide what is appropriate to automate in the circumstances. It is also a lot slower and more expensive to do reasoning through LLMs.\n\nA decision model can approximate an estimate by choosing among buckets (\"under $100\", \"$100–500\", …), but buckets are coarse, every bucket adds input tokens, and each new category adds more sources of confusion for the model during its decision making process.\n\nClairic returns a distribution over the range you declare: a point value, a median, an 80% interval, and every percentile on request. The estimate is designed to fall inside your bounds, so there's nothing to clamp or round afterward. The width of the interval reflects data confidence: a narrow range signals high certainty, while a wide range indicates low certainty, information you can use to route another check.\n\nHere’s another example, where Clairic looks at historical home prices and comparable sales, to determine an estimate :",
+"wordCount": 1673,
 "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Cloudflare, Large Language Model, Semiconductor",
 "isBasedOn": "https://blog.cloudflare.com/clairic-extraction-model/?ref=ainewsradar",
 "about": [
@@ -180,7 +180,7 @@
 "mainEntity": [
 {
 "@type": "Question",
-"name": "What are the key facts regarding Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)?",
+"name": "What are the key facts regarding Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs?",
 "acceptedAnswer": {
 "@type": "Answer",
 "text": "Cloudflare (Workers AI developer ecosystem): Introduced Clairic, a high-efficiency extraction model, with open-weights releasing soon Targeting the compute overkill and prohibitive costs of deploying massive LLMs for basic extraction Clairic handles the first, returning numbers with an 80% range, and also pulls typed values like names, dates and lists out of the input. Open-weight roadmap aims to displace heavy foundational models for enterprise workloads."
@@ -237,7 +237,7 @@
       
       <!-- Preview Image -->
       <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-        <img src="https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png" alt="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <img src="https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png" alt="Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
         <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
@@ -250,7 +250,7 @@
       <div class="p-6 sm:p-10 lg:p-12">
         
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
-          Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)
+          Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs
         </h1>
         <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Cloudflare</span></div>
 
@@ -330,128 +330,209 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">From a Worker, you would make a request to Clairic to process this data:</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">const { answers } = await env.AI.run(&quot;@cf/cloudflare/clairic&quot;, {
-  state: email,
-  fields: {
-    order_id:            { type: &quot;text&quot;, instructions: &quot;Order number&quot; },
-    delivered_on:        { type: &quot;date&quot;, instructions: &quot;Delivery date&quot; },
-    amount_paid:         { type: &quot;number&quot;, decimals: 2, unit: &quot;USD&quot;, instructions: &quot;Total paid including tax&quot; },
-    days_since_delivery: { type: &quot;duration&quot;, unit: &quot;days&quot;, integer: true,
-                           instructions: &quot;Days from delivery to the date the customer wrote&quot; },
-    damage:              { type: &quot;list&quot;, items: &quot;text&quot;, instructions: &quot;Each kind of damage described&quot; },
-    tracking_number:     { type: &quot;text&quot; },
-  },
-});globalThis.process??={},globalThis.process.env??={},document.querySelectorAll(`[data-code-copy]`).forEach(e=&gt;{let t=e.closest(`.emdash-code`)?.querySelector(`pre code`);if(!t)return;let n=e.dataset.copyLabel??``,r=e.dataset.copiedLabel??``,i=null;e.addEventListener(`click`,()=&gt;{navigator.clipboard.writeText(t.textContent??``).then(()=&gt;{e.setAttribute(`data-copied`,``),e.setAttribute(`aria-label`,r),i&amp;&amp;clearTimeout(i),i=setTimeout(()=&gt;{e.removeAttribute(`data-copied`),e.setAttribute(`aria-label`,n),i=null},1500)}).catch(e=&gt;{console.warn(`code-copy: clipboard write failed`,e)})})});Clairic returns the extracted values, spans in the input, probability that it is null (p_null) and confidence score:</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">const { answers } = await env.AI.run(&quot;@cf/cloudflare/clairic&quot;, {</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">{
-  &quot;order_id&quot;: {
-    &quot;type&quot;: &quot;text&quot;,
-    &quot;p_null&quot;: 3.4e-6,
-    &quot;span&quot;: [10, 17],
-    &quot;guess&quot;: &quot;A-88412&quot;,
-    &quot;confidence&quot;: 0.999957,
-    &quot;value&quot;: &quot;A-88412&quot;
-  },
-  &quot;delivered_on&quot;: {
-    &quot;type&quot;: &quot;date&quot;,
-    &quot;p_null&quot;: 6.5e-8,
-    &quot;guess&quot;: &quot;2026-09-28&quot;,
-    &quot;confidence&quot;: 0.999999,
-    &quot;value&quot;: &quot;2026-09-28&quot;
-  },
-  &quot;amount_paid&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 1.6e-5,
-    &quot;guess&quot;: 701.1,
-    &quot;confidence&quot;: 0.999944,
-    &quot;value&quot;: 701.1
-  },
-  &quot;days_since_delivery&quot;: {
-    &quot;type&quot;: &quot;duration&quot;,
-    &quot;p_null&quot;: 6.1e-9,
-    &quot;unit&quot;: &quot;days&quot;,
-    &quot;guess&quot;: 11,
-    &quot;confidence&quot;: 0.999999,
-    &quot;value&quot;: 11
-  },
-  &quot;damage&quot;: {
-    &quot;type&quot;: &quot;list&quot;,
-    &quot;value&quot;: [&quot;cracked screen&quot;, &quot;dented corner&quot;],
-    &quot;spans&quot;: [[50, 64], [71, 84]]
-  },
-  &quot;tracking_number&quot;: {
-    &quot;type&quot;: &quot;text&quot;,
-    &quot;p_null&quot;: 1,
-    &quot;span&quot;: [106, 112],
-    &quot;guess&quot;: &quot;$52.10&quot;,
-    &quot;confidence&quot;: 0.416016,
-    &quot;value&quot;: null
-  }
-}A few things to notice:</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">state: email,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">order_id:            { type: &quot;text&quot;, instructions: &quot;Order number&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">delivered_on:        { type: &quot;date&quot;, instructions: &quot;Delivery date&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">amount_paid:         { type: &quot;number&quot;, decimals: 2, unit: &quot;USD&quot;, instructions: &quot;Total paid including tax&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">days_since_delivery: { type: &quot;duration&quot;, unit: &quot;days&quot;, integer: true,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">instructions: &quot;Days from delivery to the date the customer wrote&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">damage:              { type: &quot;list&quot;, items: &quot;text&quot;, instructions: &quot;Each kind of damage described&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">tracking_number:     { type: &quot;text&quot; },</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">});globalThis.process??={},globalThis.process.env??={},document.querySelectorAll(`[data-code-copy]`).forEach(e=&gt;{let t=e.closest(`.emdash-code`)?.querySelector(`pre code`);if(!t)return;let n=e.dataset.copyLabel??``,r=e.dataset.copiedLabel??``,i=null;e.addEventListener(`click`,()=&gt;{navigator.clipboard.writeText(t.textContent??``).then(()=&gt;{e.setAttribute(`data-copied`,``),e.setAttribute(`aria-label`,r),i&amp;&amp;clearTimeout(i),i=setTimeout(()=&gt;{e.removeAttribute(`data-copied`),e.setAttribute(`aria-label`,n),i=null},1500)}).catch(e=&gt;{console.warn(`code-copy: clipboard write failed`,e)})})});Clairic returns the extracted values, spans in the input, probability that it is null (p_null) and confidence score:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;order_id&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;text&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 3.4e-6,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;span&quot;: [10, 17],</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: &quot;A-88412&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.999957,</p>
+
+<blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
+                  <p>&quot;value&quot;: &quot;A-88412&quot;</p>
+                </blockquote>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;delivered_on&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;date&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 6.5e-8,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: &quot;2026-09-28&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.999999,</p>
+
+<blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
+                  <p>&quot;value&quot;: &quot;2026-09-28&quot;</p>
+                </blockquote>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;amount_paid&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 1.6e-5,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 701.1,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.999944,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 701.1</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;days_since_delivery&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;duration&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 6.1e-9,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;unit&quot;: &quot;days&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 11,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.999999,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 11</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;damage&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;list&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: [&quot;cracked screen&quot;, &quot;dented corner&quot;],</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;spans&quot;: [[50, 64], [71, 84]]</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;tracking_number&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;text&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 1,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;span&quot;: [106, 112],</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: &quot;$52.10&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.416016,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: null</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">}A few things to notice:</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Here’s a real-life photo of a receipt — the text is not perfect and the angle of the image doesn’t help its legibility. We passed this image to Clairic to see what it could extract:</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">{
-  &quot;model&quot;: &quot;clairic&quot;,
-  &quot;answers&quot;: {
-   &quot;order_number&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 0.0040206750854849815,
-    &quot;guess&quot;: 77245,
-    &quot;confidence&quot;: 0.776249383996532,
-    &quot;value&quot;: 77245
-   },
-   &quot;purchased_at&quot;: {
-    &quot;type&quot;: &quot;datetime&quot;,
-    &quot;p_null&quot;: 4.136094133855295e-08,
-    &quot;guess&quot;: &quot;2026-07-01T13:34:00&quot;,
-    &quot;confidence&quot;: 0.831464227002992,
-    &quot;value&quot;: &quot;2026-07-01T13:34:00&quot;
-   },
-   &quot;quantity&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 5.2313655629632194e-08,
-    &quot;guess&quot;: 2,
-    &quot;confidence&quot;: 0.9997007500403496,
-    &quot;value&quot;: 2
-   },
-   &quot;unit_price&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 0.001599092734977603,
-    &quot;guess&quot;: 7.99,
-    &quot;confidence&quot;: 0.9991279019989127,
-    &quot;value&quot;: 7.99
-   },
-   &quot;subtotal&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 9.69956488461321e-08,
-    &quot;guess&quot;: 15.98,
-    &quot;confidence&quot;: 0.9999881983893096,
-    &quot;value&quot;: 15.98
-   },
-   &quot;sales_tax&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 2.5511653802823275e-06,
-    &quot;guess&quot;: 0,
-    &quot;confidence&quot;: 0.9999800924450729,
-    &quot;value&quot;: 0
-   },
-   &quot;tip&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 5.953857908025384e-05,
-    &quot;guess&quot;: 2.39,
-    &quot;confidence&quot;: 0.9335768781214697,
-    &quot;value&quot;: 2.39
-   },
-   &quot;discount&quot;: {
-    &quot;type&quot;: &quot;number&quot;,
-    &quot;p_null&quot;: 0.9994148015975952,
-    &quot;guess&quot;: 0,
-    &quot;confidence&quot;: 0.91852733929319,
-    &quot;value&quot;: null
-   }
-  }
-}As you can see, it was able to extract all the values from the images, alongside a confidence score. It also correctly stated that there was no discount shown in the receipt, giving the value as null.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;model&quot;: &quot;clairic&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;answers&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;order_number&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 0.0040206750854849815,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 77245,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.776249383996532,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 77245</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;purchased_at&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;datetime&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 4.136094133855295e-08,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: &quot;2026-07-01T13:34:00&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.831464227002992,</p>
+
+<blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
+                  <p>&quot;value&quot;: &quot;2026-07-01T13:34:00&quot;</p>
+                </blockquote>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;quantity&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 5.2313655629632194e-08,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 2,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.9997007500403496,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 2</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;unit_price&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 0.001599092734977603,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 7.99,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.9991279019989127,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 7.99</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;subtotal&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 9.69956488461321e-08,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 15.98,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.9999881983893096,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 15.98</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;sales_tax&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 2.5511653802823275e-06,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 0,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.9999800924450729,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 0</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 5.953857908025384e-05,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 2.39,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.9335768781214697,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: 2.39</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;discount&quot;: {</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;type&quot;: &quot;number&quot;,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;p_null&quot;: 0.9994148015975952,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;guess&quot;: 0,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;confidence&quot;: 0.91852733929319,</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">&quot;value&quot;: null</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">}As you can see, it was able to extract all the values from the images, alongside a confidence score. It also correctly stated that there was no discount shown in the receipt, giving the value as null.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Some values aren&#x27;t in the input at all, but the input carries evidence for them. For example, values might not be in plain text but can be discerned from values around it. If you ask an LLM for an estimation, you usually get a single number with no sense of how sure the model is. It will make safe guesses or hallucinate, or reason its way around the answer. If you land on an estimate, any downstream processing can&#x27;t tell a confident $180 from an unconfident $180, so it can&#x27;t help you decide what is appropriate to automate in the circumstances. It is also a lot slower and more expensive to do reasoning through LLMs.</p>
 
@@ -567,7 +648,7 @@
     const NEWS_DATA = {
       id: "2685458bb9758616",
       type: "news",
-      title: "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)",
+      title: "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs",
       snippet: "Cloudflare unveiled Clairic, a specialized &#x27;System One&#x27; extraction model hosted on Workers AI designed to extract, compute, and forecast values from u",
       url: window.location.href,
       image_url: "https://blog.cloudflare.com/_emdash/api/media/file/01M5AKCBMF8BCH80YN3A4DG9FH.png"
@@ -576,7 +657,7 @@
     function shareDirect(platform) {
       const baseShareUrl = window.location.origin + window.location.pathname;
       const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
-      const title = "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs (Cloudflare)";
+      const title = "Cloudflare debuts Clairic, a System One-class extraction model it says processes unstructured data faster, more cheaply, and more accurately than normal LLMs";
       const rawTitle = title.replace(/<[^>]+>/g, '').trim();
       const cleanTitleX = rawTitle.slice(0, 140);
       const cleanTitleThreads = rawTitle.slice(0, 300);

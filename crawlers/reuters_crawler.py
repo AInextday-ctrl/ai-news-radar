@@ -26,6 +26,8 @@ DO NOT MODIFY WITHOUT EXPLICIT PERMISSION.
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -234,6 +236,8 @@ def _clean_paragraph(text: str) -> str:
         'download the standard app',
         'download the app',
         'standard marketing',
+        'stay updated with notifications for breaking news',
+        'join our channel for the top reads',
         'copyright ©'
     ]
     if any(np in low for np in noise_phrases):
@@ -315,9 +319,23 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
 
     if html_text and "captcha-delivery" not in html_text:
         # 1. Title
+        _BAD_REUTERS_TITLES = {"mobile navigation", "menu", "reuters", "sign in", "subscribe", "home"}
         m_title = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
-        if m_title:
-            result["title"] = html.unescape(m_title.group(1)).strip()
+        if not m_title:
+            m_title = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:title["\']', html_text, re.I)
+        cand_t = html.unescape(m_title.group(1)).strip() if m_title else ""
+        if cand_t and cand_t.lower() not in _BAD_REUTERS_TITLES and len(cand_t) >= 8:
+            result["title"] = cand_t
+        else:
+            m_h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html_text, re.I | re.S)
+            h1_txt = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m_h1.group(1)))).strip() if m_h1 else ""
+            if h1_txt and h1_txt.lower() not in _BAD_REUTERS_TITLES and len(h1_txt) >= 8:
+                result["title"] = h1_txt
+            else:
+                m_doc_t = re.search(r'<title[^>]*>(.*?)</title>', html_text, re.I | re.S)
+                doc_t = re.sub(r'\s*\|\s*Reuters\s*$', '', html.unescape(re.sub(r'<[^>]+>', ' ', m_doc_t.group(1))), flags=re.I).strip() if m_doc_t else ""
+                if doc_t and doc_t.lower() not in _BAD_REUTERS_TITLES and len(doc_t) >= 8:
+                    result["title"] = doc_t
 
         # 2. Cover image
         m_img = re.search(r'<meta[^>]+property=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
@@ -335,11 +353,17 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
             m_body = re.search(r'data-testid="article-body"[^>]*>(.*?)</div>', html_text, re.DOTALL | re.I)
             if m_body:
                 raw_paras = re.findall(r'<p[^>]*>(.*?)</p>', m_body.group(1), re.DOTALL | re.I)
+        if not raw_paras:
+            m_art = re.search(r'<article[^>]*>(.*?)</article>', html_text, re.DOTALL | re.I)
+            if m_art:
+                raw_paras = re.findall(r'<p[^>]*>(.*?)</p>', m_art.group(1), re.DOTALL | re.I)
 
         for rp in raw_paras:
             cp = _clean_paragraph(rp)
             if cp and len(cp) >= 25 and cp not in paras:
                 paras.append(cp)
+        from crawlers.content_filters import clean_article_paragraphs
+        paras = clean_article_paragraphs(paras)
 
         # 4. Inline gallery / figure images
         figure_matches = re.findall(r'<figure[^>]*>(.*?)</figure>', html_text, re.DOTALL | re.I)
@@ -550,6 +574,8 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                                     continue
                                 if txt not in paras:
                                     paras.append(txt)
+                    from crawlers.content_filters import clean_article_paragraphs
+                    paras = clean_article_paragraphs(paras)
                 else:
                     # Regex fallback (also extracts authentic title & og:image)
                     m_og_t = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', synd_html, re.I)

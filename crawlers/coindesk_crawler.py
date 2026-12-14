@@ -31,6 +31,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -493,11 +495,23 @@ def _parse_coindesk_html(html_text: str) -> Dict[str, Any]:
     m_og_d = re.search(r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
     if m_og_d and not out["summary"]:
         out["summary"] = _clean_text(m_og_d.group(1))
-    m_og_i = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+    m_og_i = (
+        re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+        or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html_text, re.I)
+        or re.search(r'<meta[^>]+(?:name|property)=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
+        or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:name|property)=["\']twitter:image(?::src)?["\']', html_text, re.I)
+    )
     if m_og_i and not out["cover_image"]:
         u = _unwrap_next_image_url(m_og_i.group(1))
         if _is_valid_coindesk_image(u):
             out["cover_image"] = u
+    if not out["cover_image"]:
+        m_ld_img = re.search(r'"image"\s*:\s*(?:"(https?://[^"]+)"|\{\s*"@type"\s*:\s*"ImageObject"[^}]*"url"\s*:\s*"(https?://[^"]+)"|\[\s*"(https?://[^"]+)")', html_text, re.I)
+        if m_ld_img:
+            ld_u = next((g for g in m_ld_img.groups() if g), "")
+            u = _unwrap_next_image_url(ld_u)
+            if _is_valid_coindesk_image(u):
+                out["cover_image"] = u
     m_pub = re.search(r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
     if m_pub and not out["published_at"]:
         out["published_at"] = m_pub.group(1).strip()
@@ -783,6 +797,8 @@ def crawl_coindesk(
         result["filter_reason"] = pre_reason
         return result
 
+    from crawlers.content_filters import clean_article_paragraphs, has_paywall_or_truncation_noise
+
     cache_key = _canonical_coindesk_key(url)
     if use_cache and html_text is None:
         _load_disk_cache()
@@ -792,7 +808,12 @@ def crawl_coindesk(
             merged.update(cached)
             merged["url"] = url
             return merged
-        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("full_text", "")) >= 300:
+        if (
+            isinstance(cached, dict)
+            and cached.get("is_substantive")
+            and len(cached.get("full_text", "")) >= 300
+            and not has_paywall_or_truncation_noise(cached.get("paragraphs") or [])
+        ):
             merged = dict(result)
             merged.update(cached)
             merged["url"] = url
@@ -831,6 +852,13 @@ def crawl_coindesk(
     inlines = list(parsed.get("inline_images") or [])
     if cover and not _is_valid_coindesk_image(cover):
         cover = None
+    if not cover:
+        for inl in inlines:
+            cand = inl.get("url") if isinstance(inl, dict) else str(inl)
+            cand = _unwrap_next_image_url(cand)
+            if cand and _is_valid_coindesk_image(cand):
+                cover = cand
+                break
     if cover:
         c_stem = _media_stem(cover)
         inlines = [
@@ -840,7 +868,7 @@ def crawl_coindesk(
         if localize_cover and html_text is None:
             cover = _localize_coindesk_image(cover, proxies=proxies)
 
-    paras = parsed.get("paragraphs") or []
+    paras = clean_article_paragraphs(parsed.get("paragraphs") or [])
     full_text = "\n\n".join(paras).strip()
 
     if parsed.get("title"):

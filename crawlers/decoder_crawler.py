@@ -23,6 +23,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -64,6 +66,10 @@ _DISK_CACHE_FILE = os.path.join(
 DEFAULT_PROXIES = ["http://127.0.0.1:7890", "http://127.0.0.1:7897"]
 
 DECODER_NOISE_PHRASES = [
+    "continue reading with the decoder",
+    "every plus article",
+    "frontier radar:",
+    "already a subscriber",
     "subscribe to the decoder",
     "ad-free reading",
     "weekly ai newsletter",
@@ -550,6 +556,16 @@ def _parse_content_dom(content_html: str, cover_image: Optional[str] = None) -> 
             txt = _clean_text(node.text(separator=" "))
             if not txt:
                 continue
+            low_txt = txt.lower()
+            if (
+                "continue reading with the decoder+" in low_txt
+                or "every plus article and the full archive" in low_txt
+                or low_txt.startswith("already a subscriber")
+            ):
+                break
+            from crawlers.content_filters import is_editorial_noise_or_watermark
+            if is_editorial_noise_or_watermark(txt):
+                continue
             if tag in ("h2", "h3", "h4"):
                 if not _is_noise_heading(txt):
                     subheadings.append(txt)
@@ -828,6 +844,8 @@ def crawl_decoder(
         result["filter_reason"] = pre_reason
         return result
 
+    from crawlers.content_filters import has_paywall_or_truncation_noise, clean_article_paragraphs
+
     cache_key = _canonical_decoder_key(url)
     if use_cache and html_text is None and wp_post is None:
         _load_disk_cache()
@@ -837,9 +855,19 @@ def crawl_decoder(
             merged.update(cached)
             merged["url"] = url
             return merged
-        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("full_text", "")) >= 300:
+        c_paras = cached.get("paragraphs") or [] if isinstance(cached, dict) else []
+        if (
+            isinstance(cached, dict)
+            and cached.get("is_substantive")
+            and len(cached.get("full_text", "")) >= 300
+            and not has_paywall_or_truncation_noise(c_paras)
+        ):
             merged = dict(result)
             merged.update(cached)
+            merged["paragraphs"] = clean_article_paragraphs(list(c_paras))
+            merged["paras_count"] = len(merged["paragraphs"])
+            merged["full_text"] = "\n\n".join(merged["paragraphs"])
+            merged["lead_paragraph"] = merged["paragraphs"][0] if merged["paragraphs"] else ""
             merged["url"] = url
             return merged
 

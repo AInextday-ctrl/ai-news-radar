@@ -134,6 +134,9 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"\b(?:in a|in this)\s+(?:company\s+)?(?:handout\s+)?(?:portrait|photo(?:graph)?)\s+released by\b", re.I),
     re.compile(r"^(?:file photo|archive photo|handout photo|editorial image|stock photo):?\s*", re.I),
     re.compile(r"^(?:photo\s+by|image\s+courtesy\s+of|courtesy\s+of)\s+[A-Za-z0-9\s,\./\-]{3,60}$", re.I),
+    re.compile(r"\b(?:image|photo|illustration|chart|graphic)\s+courtesy\s+of\b", re.I),
+    re.compile(r"\bREUTERS/[A-Z][A-Za-z\s,\.\-]{2,40}$"),
+    re.compile(r"\|\s*(?:Bloomberg|Reuters|Getty Images|AP Photo)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,60})?$", re.I),
     re.compile(r",?\s*in a (?:company\s+)?(?:handout\s+)?portrait released by the company(?:\s+in\s+\d{4})?(?:\.|$)", re.I),
     re.compile(r",?\s*in a (?:company\s+)?(?:handout\s+)?photo(?:graph)?(?:\s+released by\s+.*?)?(?:\.|$)", re.I),
     re.compile(r"^\s*shown (?:here\s+)?(?:in|at|during)\s+.*?(?:\.|$)", re.I),
@@ -147,11 +150,17 @@ PHOTO_CAPTION_INDICATORS = [
 
 NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"^(?:get the most important|sign up for|subscribe to|read more about|listen to|follow us on).*?(?:inbox|newsletter|podcast|updates)", re.I),
+    re.compile(r"^welcome to\s+.{2,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\b", re.I),
+    re.compile(r"\bsign up for our newsletters?\s+with\s+product\s+updates\b", re.I),
     re.compile(r"\bin your inbox each week\.?$", re.I),
     re.compile(r"^(?:to receive this newsletter in your inbox|delivered directly to your inbox)", re.I),
     re.compile(r"^(?:sign up for the \w+ newsletter|get our newsletter|for all daily .{0,60} subscribe to\b)", re.I),
     re.compile(r"^(?:this article was originally published on|read the original article on)", re.I),
-    re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问)"),
+    re.compile(r"\bstay updated with notifications for breaking news\b", re.I),
+    re.compile(r"\bjoin our channel for the top reads\b", re.I),
+    re.compile(r"\bmore from\s+ndtv\s+profit\b", re.I),
+    re.compile(r"\bin a time of both misinformation and too much information.{0,80}subscrib", re.I),
+    re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问|第一时间获取突发新闻通知|加入我们的频道获取每日精选)"),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -159,6 +168,10 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"^\s*(?:log\s*in|sign\s*in)\s+to\s+(?:keep\s+reading|continue|access)\b", re.I),
     re.compile(r"^\s*(?:subscribe|join\s+now)\s+to\s+(?:keep\s+reading|continue|access|read)\b", re.I),
     re.compile(r"^\s*to\s+continue\s+reading,?\s*(?:please\s+)?(?:log\s*in|subscribe|sign\s*in)\b", re.I),
+    re.compile(r"continue\s+reading\s+with\s+the\s+decoder\+?", re.I),
+    re.compile(r"^\s*every\s+plus\s+article\s+and\s+the\s+full\s+archive\b", re.I),
+    re.compile(r"^\s*frontier\s+radar:\s*\d+\s+deep\s+dives\s+a\s+year\b", re.I),
+    re.compile(r"^(?:#{1,4}\s*)?(?:continue\s+reading\s+with|unlock\s+this\s+article|become\s+a\s+member\s+to\s+read)\b", re.I),
     re.compile(r"\b(?:already a subscriber|already have an account)\??\s+(?:log\s*in|sign\s*in)\b", re.I),
     re.compile(r"\byou have reached your maximum number of saved items\b", re.I),
     re.compile(r"\b(?:you have reached your|reached your)\s+(?:free\s+)?(?:article|reading)\s+limit\b", re.I),
@@ -171,7 +184,16 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\bkeep\s+out\s+automated\s+programs\s+that\s+scrape\b", re.I),
     re.compile(r"\byou\s+will\s+be\s+taken\s+there\s+when\s+it\s+finishes\b", re.I),
     re.compile(r"\bwhy\s+did\s+this\s+happen\b.*\bmake\s+sure\s+your\s+browser\s+supports\s+javascript\b", re.I | re.S),
-    re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限)"),
+    re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限|继续阅读\s*THE\s*DECODER)"),
+]
+
+WATERMARK_OR_CLI_NOISE_INDICATORS = [
+    re.compile(r"(?:™|©|\bTM\b).*?(?:\bcopyright\b|\btrademark\s+of\b|\ball\s+rights\s+reserved\b)", re.I),
+    re.compile(r"\b(?:is\s+a\s+trademark|are\s+trademarks)\s+of\b", re.I),
+    re.compile(r"^\s*(?:©\s*\d{4}|copyright\s*©?\s*\d{4})\b", re.I),
+    re.compile(r"^\s*(?:@article\{|curl\s+-fsSL\s+https?://|irm\s+https?://|git\s+clone\s+https?://|Fetch\s+\.torrent\b|Link:\s*https?://)", re.I),
+    re.compile(r"\bSHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit)\b", re.I),
+    re.compile(r"\bWelcome\s+to\s+[^.]{2,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\b", re.I),
 ]
 
 TRUNCATION_INDICATORS = [
@@ -239,6 +261,54 @@ def clean_guardian_fullscreen_prefix(text: str) -> str:
             return ""
         return cleaned
     return t
+
+
+def strip_glued_editorial_prefixes(text: str) -> str:
+    """
+    Strip glued site navigation / byline / timestamp / wire-caption prefixes while
+    preserving any real journalistic sentence that follows.
+    """
+    if not text:
+        return ""
+    t = str(text).strip()
+    # 1. Guardian glued header: "AuthorSun 13 Dec 2026 10.00 ESTLast modified ...Share Prefer the Guardian on Google <Real lead>"
+    t = re.sub(
+        r"^[A-Z][a-zA-Z\.\-']+(?:\s+[A-Z][a-zA-Z\.\-']+){0,4}\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}.*?Prefer\s+the\s+Guardian\s+on\s+Google\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    t = re.sub(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
+    # 2. Wired newsletter header sentence glued before real story: "Welcome to Kernel Panic, a weekly newsletter by ... In this edition:" or trailing sentence
+    t = re.sub(
+        r"^Welcome\s+to\s+[^.]{3,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\s+[^.]+\.\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    # 3. Fused caption + byline + wire share bar: "Caption... | Bloomberg By Author BLOOMBERG NEWS SHARE/SAVE ..."
+    t = re.sub(
+        r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Email|\s)*)?\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    # 4. Inline Markdown links inside prose -> clean anchor text
+    t = re.sub(r"\[([^\]]{2,80})\]\(https?://[^)\s]+\)", r"\1", t)
+    return t.strip()
+
+
+def is_editorial_noise_or_watermark(text: str) -> bool:
+    """Detect trademark/copyright footers, raw CLI/BibTeX/torrent noise, and promo/paywall banners."""
+    if not text:
+        return False
+    t = text.strip()
+    if any(rx.search(t) for rx in WATERMARK_OR_CLI_NOISE_INDICATORS):
+        return True
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
+        return True
+    return False
 
 
 def is_newsletter_or_promo_noise(text: str) -> bool:
@@ -332,15 +402,17 @@ def clean_article_paragraphs(
         p_str = str(p or "").strip()
         if not p_str:
             continue
-        # Un-glue Guardian fullscreen prefix
+        # Un-glue Guardian fullscreen prefix & wire/navigation glued prefixes
         p_str = clean_guardian_fullscreen_prefix(p_str)
+        p_str = strip_glued_editorial_prefixes(p_str)
         if not p_str or len(p_str) < 10:
             continue
-        # Check newsletter promo
-        if is_newsletter_or_promo_noise(p_str):
+        # Check trademark watermarks / CLI / BibTeX / newsletter / paywall noise (also rejects noisy ### subheadings!)
+        if is_editorial_noise_or_watermark(p_str):
             continue
-        # Check paywall & login prompt noise
-        if is_paywall_or_login_noise(p_str):
+        # Preserve legitimate section subheadings (`### Heading`) without caption/truncation false positives
+        if p_str.startswith("### "):
+            cleaned.append(p_str)
             continue
         # Check hanging truncation
         if is_truncated_paragraph(p_str):

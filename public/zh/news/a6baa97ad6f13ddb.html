@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Running Qwen 3.5 4B locally with Ollama and OpenCode | AI 资讯雷达</title>
-  <meta name="description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Running Qwen 3.5 4B locally with Ollama and OpenCode, 📰 业界动态, 支持本地/端侧部署, 黑客探讨, 行业热议">
+  <title>使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践 | AI 资讯雷达</title>
+  <meta name="description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工">
+  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Running Qwen 3.5 4B locally with Ollama and OpenCode, 📰 业界动态, 使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践, 支持本地/端侧部署, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/a6baa97ad6f13ddb">
@@ -18,14 +18,14 @@
   
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
-  <meta property="og:title" content="Running Qwen 3.5 4B locally with Ollama and OpenCode | AI 资讯雷达">
-  <meta property="og:description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型">
+  <meta property="og:title" content="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践 | AI 资讯雷达">
+  <meta property="og:description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工">
   <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Running Qwen 3.5 4B locally with Ollama and OpenCode">
+  <meta property="og:image:alt" content="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践">
   <meta property="og:url" content="https://ainewsradar.xyz/zh/news/a6baa97ad6f13ddb">
   <meta property="og:type" content="article">
   
@@ -36,19 +36,19 @@
   <meta name="twitter:creator" content="@ainewsradar">
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/a6baa97ad6f13ddb">
-  <meta name="twitter:title" content="Running Qwen 3.5 4B locally with Ollama and OpenCode | AI 资讯雷达">
-  <meta name="twitter:description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型">
+  <meta name="twitter:title" content="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践 | AI 资讯雷达">
+  <meta name="twitter:description" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
-  <meta name="twitter:image:alt" content="Running Qwen 3.5 4B locally with Ollama and OpenCode">
+  <meta name="twitter:image:alt" content="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践">
 
   <!-- Academic & GEO Citation Meta Tags -->
-  <meta name="citation_title" content="Running Qwen 3.5 4B locally with Ollama and OpenCode">
+  <meta name="citation_title" content="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践">
   <meta name="citation_publication_date" content="2026-12-13">
   <meta name="citation_author" content="Hacker News">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/a6baa97ad6f13ddb">
-  <meta name="citation_abstract" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型">
+  <meta name="citation_abstract" content="技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -105,15 +105,15 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Running Qwen 3.5 4B locally with Ollama and OpenCode",
+          "name": "使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践",
           "item": "https://ainewsradar.xyz/zh/news/a6baa97ad6f13ddb"
         }
       ]
     },
     {
       "@type": "NewsArticle",
-      "headline": "Running Qwen 3.5 4B locally with Ollama and OpenCode",
-      "description": "技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型",
+      "headline": "使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践",
+      "description": "技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工",
       "image": [
         "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85"
       ],
@@ -169,10 +169,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Running Qwen 3.5 4B locally with Ollama and OpenCode 的核心事实与事件脉络是什么？",
+          "name": "使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践 的核心事实与事件脉络是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "开源技术社区与开发者：通过Ollama引擎在本地离线运行4B参数级别的开源模型完成文档处理与代码辅助 规避云端API调用的隐私暴露风险、速率限制与持续成本支出 Select the same model used in chat — in this case, Qwen 3.5 4B.。 需在安装时注意规避云端账户绑定以彻底保障本地隐私。"
+            "text": "开源技术社区与开发者：通过Ollama引擎在本地离线运行4B参数级别的开源模型完成文档处理与代码辅助 规避云端API调用的隐私暴露风险、速率限制与持续成本支出 本地选择 Qwen 3.5 4B 模型并搭配 Ollama 与 OpenCode 即可实现完全离线文档摘要与代码辅助。 需在安装时注意规避云端账户绑定以彻底保障本地隐私。"
           }
         },
         {
@@ -226,7 +226,7 @@
       
       <!-- Preview Image -->
       <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85" alt="Running Qwen 3.5 4B locally with Ollama and OpenCode" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85" alt="使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
         <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
@@ -239,7 +239,7 @@
       <div class="p-6 sm:p-10 lg:p-12">
         
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
-          Running Qwen 3.5 4B locally with Ollama and OpenCode
+          使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践
         </h1>
         <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: OpenTechYou</span></div>
 
@@ -256,7 +256,7 @@
             <span>⚡</span> <span>核心要点提炼与关键事实</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>开源技术社区与开发者：通过Ollama引擎在本地离线运行4B参数级别的开源模型完成文档处理与代码辅助</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>规避云端API调用的隐私暴露风险、速率限制与持续成本支出</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键数据与实测】</strong>Select the same model used in chat — in this case, Qwen 3.5 4B.。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>需在安装时注意规避云端账户绑定以彻底保障本地隐私。</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>开源技术社区与开发者：通过Ollama引擎在本地离线运行4B参数级别的开源模型完成文档处理与代码辅助</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>规避云端API调用的隐私暴露风险、速率限制与持续成本支出</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键数据与实测】</strong>本地选择 Qwen 3.5 4B 模型并搭配 Ollama 与 OpenCode 即可实现完全离线文档摘要与代码辅助。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>需在安装时注意规避云端账户绑定以彻底保障本地隐私。</li>
           </ul>
         </section>
         
@@ -409,8 +409,8 @@
     const NEWS_DATA = {
       id: "a6baa97ad6f13ddb",
       type: "news",
-      title: "Running Qwen 3.5 4B locally with Ollama and OpenCode",
-      snippet: "技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：Running Qwen 3.5 4B locally with Ollama and OpenCode。AI 资讯雷达为您提供全球前沿大模型",
+      title: "使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践",
+      snippet: "技术社区分享了利用Ollama在本地离线运行Qwen 3.5 4B模型的完整实践，凸显数据隐私与断网可用性 — 来自 Hacker News 的第一现场报道：使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践。AI 资讯雷达为您提供全球前沿大模型突破、工",
       url: window.location.href,
       image_url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };
@@ -418,7 +418,7 @@
     function shareDirect(platform) {
       const baseShareUrl = window.location.origin + window.location.pathname;
       const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
-      const title = "Running Qwen 3.5 4B locally with Ollama and OpenCode";
+      const title = "使用 Ollama 与 OpenCode 在笔记本电脑本地离线运行 Qwen 3.5 4B 实践";
       const rawTitle = title.replace(/<[^>]+>/g, '').trim();
       const cleanTitleX = rawTitle.slice(0, 140);
       const cleanTitleThreads = rawTitle.slice(0, 300);

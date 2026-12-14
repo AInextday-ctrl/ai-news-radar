@@ -197,11 +197,13 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
     else:
         item["title_zh"] = normalize_ai_terminology_zh(clean_news_text(title_zh))
 
-    # 保证 title_en 存在且不含中文
-    title_en = item.get("title_en") or item.get("title") or ""
+    # 保证 title_en 存在、剔除末尾媒体括号且不含中文
+    title_en = re.sub(r'\s*\([A-Z][A-Za-z0-9\s\.\-&]{1,35}\)\s*$', '', str(item.get("title_en") or item.get("title") or "")).strip()
     if not title_en or has_cjk(title_en):
         item["title_en"] = free_translate_en(strip_chinglish_to_english(title_en) or item.get("title_zh", "AI Industry Update"))
         fixes.append("title_en 纯英文自愈")
+    else:
+        item["title_en"] = title_en
 
     # 2. 摘要治理：summary_zh 必须为纯中文，且严禁注入空洞水词
     sum_zh = item.get("summary_zh") or ""
@@ -227,7 +229,22 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
         item["summary_en"] = free_translate_en(sum_en or item.get("title_en") or "Latest development and technical analysis in AI.")
         fixes.append("summary_en 纯英文自愈")
 
-    # 3. 深度长文实录治理：article_content 与 article_content_zh
+    # 3. 深度长文实录治理：paragraphs / article_content 与 article_content_zh
+    if isinstance(item.get("paragraphs"), list) and item["paragraphs"]:
+        try:
+            from crawlers.content_filters import clean_article_paragraphs
+            cleaned_p = clean_article_paragraphs(
+                [str(p) for p in item["paragraphs"]],
+                inline_images=item.get("inline_images"),
+                cover_caption=item.get("image_caption"),
+            )
+            if len(cleaned_p) != len(item["paragraphs"]):
+                item["paragraphs"] = cleaned_p
+                item["article_content"] = "\n\n".join(cleaned_p) if cleaned_p else None
+                item["lead_paragraph"] = cleaned_p[0] if cleaned_p else ""
+                fixes.append("news.paragraphs 剔除非正文推广/图注/水印杂质")
+        except Exception:
+            pass
     # 严格判断是否抓取到实质全文；若仅为单句导语/短摘要碎片，坚决置为 None，由前台无缝隐藏中间原文卡片
     art_en = item.get("article_content")
     if art_en:
@@ -303,7 +320,7 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
             except Exception:
                 pass
         
-        # 净化套话
+        # 净化套话与误混入的整句英文
         clean_b_zh = []
         forbidden_phrases_zh = ["推动相关工程应用落地", "关键指标与工程规格", "涉及 $"]
         t_zh = str(item.get("title_zh") or "")
@@ -313,6 +330,14 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
                 b_s = b_s.replace(fz, "前沿落地验证与技术推进")
             if b_s == f"核心突破：{t_zh}":
                 b_s = f"【技术突破】{t_zh}的技术架构演进与能力升级"
+            m_tag = re.match(r'^(【[^】]+】)\s*(.*)$', b_s)
+            tag_p = m_tag.group(1) if m_tag else ""
+            body_p = m_tag.group(2) if m_tag else b_s
+            if re.search(r'(?:[A-Za-z][A-Za-z0-9\'\-\.]*\s+){6,}[A-Za-z]', body_p):
+                tr_b = clean_news_text(free_translate_zh(body_p[:280]), preserve_paragraphs=False)
+                if count_chinese_chars(tr_b) >= 6:
+                    b_s = f"{tag_p}{tr_b}"
+                    fixes.append("news.fact_bullets_zh 翻译剔除残留整句英文")
             clean_b_zh.append(b_s)
         item["fact_bullets_zh"] = clean_b_zh
 

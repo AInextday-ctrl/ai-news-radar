@@ -515,33 +515,34 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
         except Exception:
             pass
 
-    # Try RSS feeds first
-    feed_meta = resolve_forbes_image_and_metadata_from_feeds(clean_u, slug)
-    if feed_meta:
-        if feed_meta.get("title"):
-            resolved_title = feed_meta["title"]
-        if feed_meta.get("author"):
-            resolved_author = feed_meta["author"]
-        if feed_meta.get("cover_image"):
-            resolved_image = feed_meta["cover_image"]
-        if feed_meta.get("published_at"):
-            published_at = feed_meta["published_at"]
-        if feed_meta.get("lead_summary"):
-            lead_summary = feed_meta["lead_summary"]
+    if html_text is None:
+        # Try RSS feeds first
+        feed_meta = resolve_forbes_image_and_metadata_from_feeds(clean_u, slug)
+        if feed_meta:
+            if feed_meta.get("title"):
+                resolved_title = feed_meta["title"]
+            if feed_meta.get("author"):
+                resolved_author = feed_meta["author"]
+            if feed_meta.get("cover_image"):
+                resolved_image = feed_meta["cover_image"]
+            if feed_meta.get("published_at"):
+                published_at = feed_meta["published_at"]
+            if feed_meta.get("lead_summary"):
+                lead_summary = feed_meta["lead_summary"]
 
-    # Try Google News RSS for authoritative headline if not resolved from feed
-    if not resolved_title or resolved_title == clean_u:
-        gnews_meta = resolve_forbes_headline_via_gnews(clean_u, slug)
-        if gnews_meta:
-            resolved_title = gnews_meta.get("title", resolved_title)
-            if not published_at and gnews_meta.get("published_at"):
-                published_at = gnews_meta["published_at"]
+        # Try Google News RSS for authoritative headline if not resolved from feed
+        if not resolved_title or resolved_title == clean_u:
+            gnews_meta = resolve_forbes_headline_via_gnews(clean_u, slug)
+            if gnews_meta:
+                resolved_title = gnews_meta.get("title", resolved_title)
+                if not published_at and gnews_meta.get("published_at"):
+                    published_at = gnews_meta["published_at"]
 
-    # Localize image if available
-    if resolved_image and resolved_image.startswith("http"):
-        local_img = download_and_localize_forbes_image(resolved_image, slug)
-        if local_img:
-            resolved_image = local_img
+        # Localize image if available
+        if resolved_image and resolved_image.startswith("http"):
+            local_img = download_and_localize_forbes_image(resolved_image, slug)
+            if local_img:
+                resolved_image = local_img
 
     # Build result
     result = {

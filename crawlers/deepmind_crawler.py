@@ -165,6 +165,7 @@ def extract_deepmind_author_from_title(title: str) -> str:
 
 def clean_deepmind_paragraphs(paragraphs: List[str]) -> List[str]:
     """Filters out navigation, footnote references, and metadata noise."""
+    from crawlers.content_filters import clean_article_paragraphs
     cleaned = []
     noise_patterns = [
         r"^Published in\s+",
@@ -172,6 +173,7 @@ def clean_deepmind_paragraphs(paragraphs: List[str]) -> List[str]:
         r"^Explore more essays",
         r"^DeepMind Institute\s+is\s+",
         r"^Share this essay",
+        r"^Sign up for our newsletters",
     ]
     for p in paragraphs:
         txt = p.strip()
@@ -184,7 +186,7 @@ def clean_deepmind_paragraphs(paragraphs: List[str]) -> List[str]:
                 break
         if not is_noise:
             cleaned.append(txt)
-    return cleaned
+    return clean_article_paragraphs(cleaned)
 
 
 def download_and_localize_deepmind_image(img_url: str, slug: str) -> str:
@@ -262,16 +264,24 @@ def crawl_deepmind(url: str, html_text: Optional[str] = None, title: str = "", f
     clean_u = url.split("?")[0].split("#")[0].strip()
     slug = extract_deepmind_slug(clean_u)
 
+    from crawlers.content_filters import has_paywall_or_truncation_noise
+
     # 1. Check memory cache
     if not force_refresh and clean_u in _DEEPMIND_CACHE:
-        return _DEEPMIND_CACHE[clean_u]
+        cached_m = _DEEPMIND_CACHE[clean_u]
+        if not has_paywall_or_truncation_noise(cached_m.get("paragraphs") or []):
+            return cached_m
 
     # 2. Check disk cache
     if not force_refresh:
         cached = _get_from_disk_cache(clean_u)
         if cached and cached.get("is_substantive") and cached.get("paragraphs"):
-            _DEEPMIND_CACHE[clean_u] = cached
-            return cached
+            c_paras = clean_deepmind_paragraphs(cached.get("paragraphs") or [])
+            if c_paras and not has_paywall_or_truncation_noise(c_paras):
+                cached["paragraphs"] = c_paras
+                cached["paragraphs_zh"] = clean_deepmind_paragraphs(cached.get("paragraphs_zh") or [])
+                _DEEPMIND_CACHE[clean_u] = cached
+                return cached
 
     # 3. Check curated high-priority stories
     if slug in CURATED_DEEPMIND_STORIES:
@@ -380,8 +390,9 @@ def crawl_deepmind(url: str, html_text: Optional[str] = None, title: str = "", f
             # Article Body Paragraphs
             art = parser.css_first("article") or parser.css_first("main")
             if art:
+                from crawlers.content_filters import clean_article_paragraphs
                 raw_ps = [p.text().strip() for p in art.css("p") if p.text().strip()]
-                paragraphs = clean_deepmind_paragraphs(raw_ps)
+                paragraphs = clean_article_paragraphs(clean_deepmind_paragraphs(raw_ps))
 
         except Exception:
             pass

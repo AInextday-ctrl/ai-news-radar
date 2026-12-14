@@ -85,29 +85,50 @@ export async function getLocalizedArticle(env, article, lang = "en", { titleOnly
       `Return ONLY valid JSON with keys: title, summary, bullets (array of strings), body.\n\n` +
       JSON.stringify(sourcePayload);
 
-    const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+    const modelChain = [
+      ...new Set([
+        env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3-flash-preview",
+      ]),
+    ];
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14000);
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
-    clearTimeout(timer);
-
-    if (!res.ok) {
+    let data = null;
+    for (const model of modelChain) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: "application/json",
+            },
+          }),
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          data = await res.json();
+          break;
+        }
+        // Retry next fallback model on 404 (deprecated) / 429 (rate limit) / 503 (high demand)
+        if (![404, 429, 500, 502, 503].includes(res.status)) {
+          return fallback;
+        }
+      } catch {
+        clearTimeout(timer);
+      }
+    }
+    if (!data) {
       return fallback;
     }
-    const data = await res.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     const parsed = JSON.parse(rawText);
 

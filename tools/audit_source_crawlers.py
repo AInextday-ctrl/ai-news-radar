@@ -4,6 +4,8 @@ Audits all 30 isolated source crawlers in the crawlers/ package.
 Verifies contract integrity, dispatch routing, DOM parsing safety,
 and compliance with Architecture & Quality Gate Rules.
 """
+from __future__ import annotations
+
 import os
 import sys
 import inspect
@@ -11,10 +13,6 @@ import inspect
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def audit_all_crawlers():
-    print("============================================================")
-    print("🛡️ [SOURCE CRAWLERS AUDIT] 正在全面审计 30 个专属独立信源爬虫")
-    print("============================================================")
-
     import crawlers
     
     crawler_specs = [
@@ -49,8 +47,19 @@ def audit_all_crawlers():
         ("anthropic", crawlers.crawl_anthropic, crawlers.is_anthropic_url, "https://www.anthropic.com/news/sample-claude"),
         ("techeu", crawlers.crawl_techeu, crawlers.is_techeu_url, "https://tech.eu/2026/11/20/sample-european-ai"),
         ("deepmind", crawlers.crawl_deepmind, crawlers.is_deepmind_url, "https://deepmind.google/discover/blog/sample-ai-science"),
-        ("hackernews", crawlers.crawl_hackernews, crawlers.is_hackernews_url, "https://news.ycombinator.com/item?id=50871000")
+        ("hackernews", crawlers.crawl_hackernews, crawlers.is_hackernews_url, "https://news.ycombinator.com/item?id=50871000"),
+        ("venturebeat", crawlers.crawl_venturebeat, crawlers.is_venturebeat_url, "https://venturebeat.com/ai/sample-ai-story"),
+        ("axios", crawlers.crawl_axios, crawlers.is_axios_url, "https://www.axios.com/2026/12/01/sample-ai-story"),
+        ("guardian", crawlers.crawl_guardian, crawlers.is_guardian_url, "https://www.theguardian.com/technology/2026/dec/01/sample-ai-story"),
+        ("googleblog", crawlers.crawl_googleblog, crawlers.is_googleblog_url, "https://blog.google/technology/ai/sample-ai-story/"),
+        ("businessinsider", crawlers.crawl_businessinsider, crawlers.is_businessinsider_url, "https://www.businessinsider.com/sample-ai-story-2026-12"),
+        ("politico", crawlers.crawl_politico, crawlers.is_politico_url, "https://www.politico.com/news/2026/12/01/sample-ai-story-0001"),
+        ("theregister", crawlers.crawl_theregister, crawlers.is_theregister_url, "https://www.theregister.com/2026/12/01/sample-ai-story/"),
     ]
+
+    print("============================================================")
+    print(f"🛡️ [SOURCE CRAWLERS AUDIT] 正在全面审计 {len(crawler_specs)} 个专属独立信源爬虫")
+    print("============================================================")
 
     sample_html = """
     <!DOCTYPE html>

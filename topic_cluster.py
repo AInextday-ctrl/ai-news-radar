@@ -82,21 +82,20 @@ def _get_cached_topic_focus_if_fresh(interval_hours: float) -> Optional[List[Dic
 
 def get_gemini_client():
     """获取 Gemini API 客户端，支持多 Key 自动适配与主备容灾"""
-    for candidate_key in [
-        os.getenv("GEMINI_API_KEY_TOPICS", "").strip(),
-        os.getenv("GEMINI_API_KEY_TOPIC", "").strip(),
-        os.getenv("GEMINI_API_KEY_2", "").strip(),
-        os.getenv("GEMINI_API_KEY", "").strip(),
-        os.getenv("GEMINI_API_KEY_NEWS", "").strip(),
-    ]:
-        if candidate_key and candidate_key != "your_gemini_api_key_here":
-            try:
-                from google import genai
-                from google.genai import types
-                return genai.Client(api_key=candidate_key, http_options=types.HttpOptions(timeout=20000))
-            except Exception as e:
-                print(f"⚠️ [topic_cluster] 候选 Key 初始化异常: {e}")
-                continue
+    from processor import get_gemini_api_keys, make_gemini_client
+    keys = get_gemini_api_keys((
+        "GEMINI_API_KEY_TOPICS",
+        "GEMINI_API_KEY_TOPIC",
+        "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY",
+        "GEMINI_API_KEY_NEWS",
+    ))
+    for candidate_key in keys:
+        try:
+            return make_gemini_client(candidate_key, timeout_ms=20000)
+        except Exception as e:
+            print(f"⚠️ [topic_cluster] 候选 Key 初始化异常: {e}")
+            continue
     return None
 
 
@@ -302,24 +301,24 @@ def _cluster_topics_with_gemini(
 ]
 """
 
-    models_to_try = [
-        "gemini-3.6-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash"
-    ]
+    from processor import generate_content_with_failover, get_gemini_model_chain
 
-    for model_name in models_to_try:
-        try:
-            print(f"🤖 [topic_cluster] 正在调用 Gemini 模型 ({model_name}) 聚类当日突发话题...")
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt
-            )
-            if not response or not response.text:
-                continue
-
+    models_to_try = get_gemini_model_chain()
+    try:
+        print(f"🤖 [topic_cluster] 正在调用 Gemini 模型链 ({models_to_try[0]}) 聚类当日突发话题...")
+        response = generate_content_with_failover(
+            contents=prompt,
+            preferred_vars=(
+                "GEMINI_API_KEY_TOPICS",
+                "GEMINI_API_KEY_TOPIC",
+                "GEMINI_API_KEY_2",
+                "GEMINI_API_KEY",
+                "GEMINI_API_KEY_NEWS",
+            ),
+            preferred_model=models_to_try[0],
+            timeout_ms=20000,
+        )
+        if response and response.text:
             raw_text = response.text.strip()
             if raw_text.startswith("```json"):
                 raw_text = raw_text[7:]
@@ -332,7 +331,6 @@ def _cluster_topics_with_gemini(
             if isinstance(parsed, list) and len(parsed) >= 2:
                 topic_results = []
                 for idx, t_obj in enumerate(parsed[:3]):
-                    # 解析匹配关联快讯
                     n_indices = t_obj.get("linked_news_indices", [])
                     matched_news = []
                     for n_idx in n_indices:
@@ -349,7 +347,6 @@ def _cluster_topics_with_gemini(
                                 "published_at": n_item.get("raw_published_at", "")
                             })
 
-                    # 解析匹配关联推文
                     tw_indices = t_obj.get("linked_tweet_indices", [])
                     matched_tweets = []
                     for tw_idx in tw_indices:
@@ -366,7 +363,6 @@ def _cluster_topics_with_gemini(
                                 "platform": tw_item.get("platform", "x")
                             })
 
-                    # 关联工具推荐
                     tool_kw = t_obj.get("tool_keyword", "")
                     matched_tool = _match_best_tool_or_workflow(
                         tool_keyword=tool_kw,
@@ -403,14 +399,8 @@ def _cluster_topics_with_gemini(
 
                 print(f"✨ [topic_cluster] Gemini 成功挖掘生成 Top {len(topic_results)} 突发热点专题！")
                 return topic_results
-
-        except Exception as e:
-            err_str = str(e).lower()
-            if "429" in err_str or "quota" in err_str or "resource_exhausted" in err_str or "rate limit" in err_str:
-                print(f"🛑 [topic_cluster] 检测到 Gemini 配额限流 (429/ResourceExhausted)。为避免影响其他项目，立即启动熔断，切换至零消耗保底算法！")
-                break
-            print(f"⚠️ [topic_cluster] 模型 {model_name} 聚类异常: {e}")
-            continue
+    except Exception as e:
+        print(f"⚠️ [topic_cluster] Gemini 聚类异常，切换确定性兜底引擎: {e}")
 
     return None
 

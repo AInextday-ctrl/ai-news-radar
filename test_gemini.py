@@ -2,6 +2,8 @@
 Test script to verify Google Gemini API connectivity.
 """
 
+from __future__ import annotations
+
 import os
 import sys
 if hasattr(sys.stdout, "reconfigure"):
@@ -19,14 +21,14 @@ def test_gemini():
         print("💡 请先在项目根目录的 .env 文件中填入从 https://aistudio.google.com/ 获取的 Key。")
         return False
 
-    preferred_model = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    preferred_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     candidates = [
         preferred_model,
-        "gemini-flash-latest",
-        "gemini-3.7-flash",
-        "gemini-flash-lite-latest",
+        "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
-        "gemini-3.8-flash"
+        "gemini-flash-lite-latest",
+        "gemini-3-flash-preview",
+        "gemini-3.6-flash",
     ]
     # Deduplicate while preserving order
     models_to_try = []

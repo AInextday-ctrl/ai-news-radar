@@ -4,6 +4,8 @@ article_extractor.py - Targeted Source Deconstruction & Full-Text Crawler Engine
 建立针对信源的单一专属抓取机制 (Single Dedicated Source Extractor Architecture)，坚决杜绝混用。
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -1081,6 +1083,51 @@ class ArticleExtractor:
             except Exception:
                 pass
 
+        # Dispatch newly isolated editorial crawlers (and Google News -> VentureBeat decode)
+        target_u = url
+        if "news.google.com" in domain and html_text is None:
+            try:
+                from crawlers.editorial_dom import get_proxies, resolve_google_news_url
+                decoded_u = resolve_google_news_url(url, proxies=get_proxies())
+                if decoded_u and "news.google.com" not in decoded_u.lower():
+                    target_u = decoded_u
+                    result["url"] = target_u
+            except Exception:
+                pass
+
+        try:
+            from crawlers import (
+                crawl_axios, is_axios_url,
+                crawl_businessinsider, is_businessinsider_url,
+                crawl_googleblog, is_googleblog_url,
+                crawl_guardian, is_guardian_url,
+                crawl_politico, is_politico_url,
+                crawl_theregister, is_theregister_url,
+                crawl_venturebeat, is_venturebeat_url,
+            )
+            _new_dispatch = (
+                (is_venturebeat_url, crawl_venturebeat),
+                (is_axios_url, crawl_axios),
+                (is_guardian_url, crawl_guardian),
+                (is_googleblog_url, crawl_googleblog),
+                (is_businessinsider_url, crawl_businessinsider),
+                (is_politico_url, crawl_politico),
+                (is_theregister_url, crawl_theregister),
+            )
+            for _matcher, _crawler in _new_dispatch:
+                if _matcher(target_u):
+                    _ext_res = _crawler(target_u, html_text=html_text)
+                    if _ext_res.get("is_filtered_out"):
+                        result["is_filtered_out"] = True
+                        result["status"] = _ext_res.get("status", "filtered_promo_or_roundup")
+                        result["filter_reason"] = _ext_res.get("filter_reason", "")
+                        return result
+                    if _ext_res.get("is_substantive") or _ext_res.get("paras_count", 0) >= 1 or _ext_res.get("title"):
+                        result.update(_ext_res)
+                        return result
+        except Exception:
+            pass
+
         # 获取 HTML
         if not html_text:
             html_text = cls.fetch_html(url)
@@ -1112,12 +1159,44 @@ class ArticleExtractor:
 
         from crawlers.content_filters import is_ad_or_promo_image, strip_ad_and_promo_tags
 
-        # 1. 提取高清配图 (og:image / twitter:image)，严格熔断广告/赞助/追踪图片
-        m_img = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
-        if m_img:
-            cand_img = html.unescape(m_img.group(1)).strip()
-            if not is_ad_or_promo_image(cand_img, context_text=m_img.group(0)):
-                result["cover_image"] = cand_img
+        # 1. 提取高清配图 (og:image / twitter:image / JSON-LD)，严格熔断广告/赞助/追踪图片
+        meta_img_pats = [
+            r'<meta[^>]+(?:property|name)=["\'](?:og:image:secure_url|og:image|twitter:image:src|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image:secure_url|og:image|twitter:image:src|twitter:image)["\']',
+        ]
+        for pat in meta_img_pats:
+            m_img = re.search(pat, html_text, re.I)
+            if m_img:
+                cand_img = html.unescape(m_img.group(1)).strip()
+                if not is_ad_or_promo_image(cand_img, context_text=m_img.group(0)):
+                    result["cover_image"] = cand_img
+                    break
+
+        if not result.get("cover_image"):
+            for ld_m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.I | re.S):
+                try:
+                    ld_obj = json.loads(ld_m.group(1).strip())
+                except Exception:
+                    continue
+                objs = ld_obj if isinstance(ld_obj, list) else (ld_obj.get("@graph", [ld_obj]) if isinstance(ld_obj, dict) else [])
+                for o in objs:
+                    if not isinstance(o, dict):
+                        continue
+                    im = o.get("image")
+                    cand = ""
+                    if isinstance(im, str):
+                        cand = im
+                    elif isinstance(im, dict):
+                        cand = str(im.get("url") or im.get("contentUrl") or "")
+                    elif isinstance(im, list) and im:
+                        first_im = im[0]
+                        cand = first_im if isinstance(first_im, str) else str((first_im or {}).get("url") or "")
+                    cand = html.unescape(cand).strip()
+                    if cand.startswith("http") and not is_ad_or_promo_image(cand):
+                        result["cover_image"] = cand
+                        break
+                if result.get("cover_image"):
+                    break
 
         # 1.5 提取正文高价值图景 (Inline Body Images & Figures，先剥离 <aside>/广告容器再校验属性与像素尺寸)
         inline_images = []
@@ -1189,6 +1268,8 @@ class ArticleExtractor:
                         break
 
         result["inline_images"] = inline_images
+        if not result.get("cover_image") and inline_images:
+            result["cover_image"] = inline_images[0]["url"]
 
         # 2. 提取 meta description 备用导语
         m_desc = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:description|twitter:description|description)["\'][^>]+content=["\']([^"\']+)["\']', html_text, re.I)
@@ -1240,12 +1321,15 @@ class ArticleExtractor:
                 key_metrics.append(mm_clean)
         result["key_metrics"] = key_metrics[:8]
 
-        from crawlers.content_filters import clean_article_paragraphs
+        from crawlers.content_filters import clean_article_paragraphs, strip_glued_editorial_prefixes
         clean_paras = clean_article_paragraphs(
             clean_paras,
             inline_images=result.get("inline_images"),
             cover_caption=result.get("cover_image")
         )
+        # Drop trailing trademark/copyright/promo watermarks cleaned after extraction
+        clean_paras = [strip_glued_editorial_prefixes(p) for p in clean_paras]
+        clean_paras = [p for p in clean_paras if p and len(p) >= 20]
 
         result["paragraphs"] = clean_paras
         result["paras_count"] = len(clean_paras)

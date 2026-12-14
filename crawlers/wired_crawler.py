@@ -19,6 +19,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -59,6 +61,9 @@ _DISK_CACHE_FILE = os.path.join(
 DEFAULT_PROXIES = ["http://127.0.0.1:7890", "http://127.0.0.1:7897"]
 
 WIRED_NOISE_PHRASES = [
+    "welcome to kernel panic",
+    "a weekly newsletter by",
+    "a daily newsletter by",
     "subscribe to wired",
     "get unlimited digital access",
     "sign up for our",
@@ -566,11 +571,18 @@ def crawl_wired(
     if not url or not is_wired_url(url):
         return result
 
+    from crawlers.content_filters import clean_article_paragraphs, has_paywall_or_truncation_noise
+
     cache_key = _canonical_wired_key(url)
     if use_cache and html_text is None:
         _load_disk_cache()
         cached = _WIRED_CACHE.get(cache_key)
-        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("full_text", "")) >= 300:
+        if (
+            isinstance(cached, dict)
+            and cached.get("is_substantive")
+            and len(cached.get("full_text", "")) >= 300
+            and not has_paywall_or_truncation_noise(cached.get("paragraphs") or [])
+        ):
             merged = dict(result)
             merged.update(cached)
             merged["url"] = url
@@ -590,7 +602,7 @@ def crawl_wired(
     if cover and localize_cover and html_text is None:
         cover = _localize_wired_image(cover, proxies=proxies)
 
-    paras = parsed.get("paragraphs") or []
+    paras = clean_article_paragraphs(parsed.get("paragraphs") or [])
     full_text = "\n\n".join(paras).strip()
 
     if parsed.get("title"):

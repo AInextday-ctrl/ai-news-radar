@@ -86,7 +86,7 @@ MIN_HN_EXTERNAL_ARTICLE_CHARS = 800
 MIN_HN_EXTERNAL_PARAS = 3
 
 _README_CODE_LINE_RE = re.compile(
-    r"^\s*(?://|/\*|\*/|#\s*README\.md\b|>\s*/?(?:plugin|npx|npm|pip|uv|curl|git|brew)\b|\$\s+|import\s+\{|export\s+(?:default|const|function)\b)",
+    r"^\s*(?://|/\*|\*/|#\s*README\.md\b|>\s*/?(?:plugin|npx|npm|pip|uv|curl|git|brew)\b|\$\s+|curl\s+-fsSL\b|irm\s+https?://|git\s+clone\b|@article\{|Fetch\s+\.torrent|Link:\s*https?://|import\s+\{|export\s+(?:default|const|function)\b)",
     re.I,
 )
 
@@ -386,7 +386,12 @@ def _parse_hn_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
             if len(p_clean) >= 25:
                 paras.append(p_clean)
 
-    paras = clean_article_paragraphs(paras)
+    from crawlers.content_filters import is_editorial_noise_or_watermark
+    paras = [p for p in clean_article_paragraphs(paras) if not is_editorial_noise_or_watermark(p)]
+    if paras:
+        cli_hits = sum(1 for p in paras if is_editorial_noise_or_watermark(p) or re.search(r'(?:curl\s+-fsSL|\birm\s+https?://|\bgit\s+clone\b|@article\{|Fetch\s+\.torrent)', p, re.I))
+        if cli_hits > max(1, int(len(paras) * 0.2)):
+            paras = []
     if paras:
         res["paragraphs"] = paras
         res["paras_count"] = len(paras)
@@ -479,7 +484,8 @@ def crawl_hackernews(
 
     top_replies = _collect_top_hn_comments(children, limit=8)
     paras.extend(top_replies)
-    paras = clean_article_paragraphs(paras)
+    from crawlers.content_filters import is_editorial_noise_or_watermark
+    paras = [p for p in clean_article_paragraphs(paras) if not is_editorial_noise_or_watermark(p)]
 
     if len(paras) < 2 or sum(len(p) for p in paras) < 250 or has_paywall_or_truncation_noise(paras):
         return res

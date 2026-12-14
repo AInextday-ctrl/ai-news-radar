@@ -36,7 +36,100 @@ GEMINI_API_KEY = (
     or os.getenv("GEMINI_API_KEY", "").strip()
     or os.getenv("GEMINI_API_KEY_2", "").strip()
 )
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_MODEL_CHAIN = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3-flash-preview",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+]
+_UNSTABLE_OR_DEPRECATED_MODELS = {
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.5-flash",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+}
+MODEL_NAME = "gemini-3.5-flash-lite"
+
+
+def get_gemini_model_chain(preferred: Optional[str] = None) -> List[str]:
+    """Return ordered deduplicated Gemini models prioritizing live verified 200-OK Flash-Lite tiers."""
+    pref = (preferred or os.getenv("GEMINI_MODEL") or MODEL_NAME).strip()
+    if preferred is None and pref in _UNSTABLE_OR_DEPRECATED_MODELS:
+        pref = MODEL_NAME
+    ordered: List[str] = []
+    for m in [pref] + GEMINI_MODEL_CHAIN:
+        if m and m not in ordered and (m == preferred or m not in _UNSTABLE_OR_DEPRECATED_MODELS):
+            ordered.append(m)
+    return ordered
+
+
+def get_gemini_api_keys(preferred_vars: Optional[Tuple[str, ...]] = None) -> List[str]:
+    """Collect distinct valid Gemini API keys across all configured env secrets for rotation."""
+    var_order = preferred_vars or (
+        "GEMINI_API_KEY_NEWS",
+        "GEMINI_API_KEY",
+        "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_TOPICS",
+        "GEMINI_API_KEY_TOPIC",
+    )
+    keys: List[str] = []
+    for var_name in var_order:
+        val = os.getenv(var_name, "").strip()
+        if val and val != "your_gemini_api_key_here" and val not in keys:
+            keys.append(val)
+    return keys
+
+
+def make_gemini_client(api_key: str, timeout_ms: int = 20000) -> Any:
+    """Create a Google GenAI Client with explicit HttpOptions timeout."""
+    from google import genai
+    from google.genai import types
+    try:
+        return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=timeout_ms))
+    except Exception:
+        return genai.Client(api_key=api_key)
+
+
+def generate_content_with_failover(
+    contents: Any,
+    preferred_vars: Optional[Tuple[str, ...]] = None,
+    preferred_model: Optional[str] = None,
+    config: Any = None,
+    timeout_ms: int = 20000,
+) -> Any:
+    """Execute generate_content across rotated API keys and verified Gemini models."""
+    keys = get_gemini_api_keys(preferred_vars=preferred_vars)
+    if not keys:
+        raise RuntimeError("No valid Gemini API keys configured")
+    models = get_gemini_model_chain(preferred_model)
+    last_err: Optional[Exception] = None
+    for api_key in keys:
+        try:
+            client = make_gemini_client(api_key, timeout_ms=timeout_ms)
+        except Exception as exc:
+            last_err = exc
+            continue
+        for model_name in models:
+            try:
+                kwargs: Dict[str, Any] = {"model": model_name, "contents": contents}
+                if config is not None:
+                    kwargs["config"] = config
+                resp = client.models.generate_content(**kwargs)
+                if resp and getattr(resp, "text", None):
+                    return resp
+            except Exception as exc:
+                last_err = exc
+                err_s = str(exc).upper()
+                # Quota exhausted on this project key -> switch immediately to next API key
+                if "RESOURCE_EXHAUSTED" in err_s or "429" in err_s:
+                    break
+                continue
+    raise last_err or RuntimeError("All Gemini API keys and models failed")
 
 # 翻译内存缓存与自适应恢复计数器，避免单次超时导致全局永久熔断
 _TRANSLATION_CACHE = {}
@@ -439,23 +532,13 @@ def free_translate_en(text: str) -> str:
 
 
 def get_gemini_client():
-    """Initialize Google GenAI client. Prioritizes dedicated GEMINI_API_KEY_NEWS with fallback to GEMINI_API_KEY."""
-    for candidate_key in [
-        os.getenv("GEMINI_API_KEY_NEWS", "").strip(),
-        os.getenv("GEMINI_API_KEY", "").strip(),
-    ]:
-        if candidate_key and candidate_key != "your_gemini_api_key_here":
-            try:
-                from google import genai
-                from google.genai import types
-                return genai.Client(api_key=candidate_key, http_options=types.HttpOptions(timeout=30000))
-            except Exception:
-                try:
-                    from google import genai
-                    return genai.Client(api_key=candidate_key)
-                except Exception as e:
-                    print(f"[Warning] Failed to initialize Gemini client with candidate key: {e}")
-                    continue
+    """Initialize Google GenAI client across configured news/global keys with HttpOptions timeout."""
+    for candidate_key in get_gemini_api_keys():
+        try:
+            return make_gemini_client(candidate_key, timeout_ms=25000)
+        except Exception as e:
+            print(f"[Warning] Failed to initialize Gemini client with candidate key: {e}")
+            continue
     return None
 
 
@@ -643,9 +726,31 @@ def clean_news_text(text: str, preserve_paragraphs: bool = True) -> str:
     t = html.unescape(text)
     t = t.replace("&nbsp;", " ").replace("\u00a0", " ")
     
-    # 1. 深度应用全网聚合器废话黑名单规则库
+    # 1. 深度应用全网聚合器废话黑名单规则库与粘连前缀剥离
+    try:
+        from crawlers.content_filters import strip_glued_editorial_prefixes
+        if preserve_paragraphs:
+            t = "\n".join(strip_glued_editorial_prefixes(ln) if ln.strip() else "" for ln in t.split("\n"))
+        else:
+            t = strip_glued_editorial_prefixes(t)
+    except Exception:
+        pass
     for rule in AGGREGATOR_NOISE_RULES:
         t = re.sub(rule, '', t, flags=re.IGNORECASE)
+
+    # 1.5 剥离 Markdown 链接外壳、订阅/登录尾部噪声与低质口嗨套话
+    t = re.sub(r'\[([^\]]{1,120})\]\(https?://[^)]+\)', r'\1', t)
+    t = re.sub(r'(?:^|\s)(?:Subscribe\s+to\s+[^.!?\n]{2,80}|Sign\s+up\s+for\s+[^.!?\n]{2,80}|Continue\s+reading\s+with\s+[^.!?\n]{2,80})[.!?\s]*$', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'^(?:【AI点评】|AI点评[：:]\s*|AI研判[：:]\s*)', '', t)
+    for cliche in (
+        "折射出当前AI产业链加速从探索走向落地",
+        "折射出当前 AI 产业链加速从探索走向落地",
+        "神仙打架",
+        "吃瓜群众",
+        "老狐狸",
+        "巨轮撞冰山",
+    ):
+        t = t.replace(cliche, "")
 
     # 2. 移除陈旧模板前缀与多余标识
     t = re.sub(r'^【.*?】\s*', '', t)
@@ -680,6 +785,224 @@ def clean_news_text(text: str, preserve_paragraphs: bool = True) -> str:
 def clean_multiline_text(text: str) -> str:
     """Helper to clean multi-line content (tweets, articles, code, tutorials) with 100% newline fidelity."""
     return clean_news_text(text, preserve_paragraphs=True)
+
+
+_DEDICATED_URL_MATCHERS_CACHE: Optional[List[Any]] = None
+
+_GENERIC_PUBLISHER_AUTHORS = {
+    "Bloomberg News", "Reuters", "Fortune", "Wall Street Journal", "The Verge",
+    "The New York Times", "The Washington Post", "The Washington Sun", "Financial Times",
+    "WIRED", "MIT Technology Review", "TechCrunch", "Ars Technica", "CNBC",
+    "THE DECODER", "SiliconANGLE", "Semafor", "CoinDesk", "CBS News", "iFixit News",
+    "9to5Mac", "Tom's Hardware", "BBC News", "BBC", "New York Post", "Tech Funding News",
+    "IGN", "VentureBeat", "Axios", "The Guardian", "Google Blog", "Google",
+    "Business Insider", "Politico", "The Register", "Hacker News", "DeepMind Institute",
+    "Tech.eu", "Anthropic", "Forbes",
+}
+
+
+def is_dedicated_crawler_url(url: str) -> bool:
+    """Return True if URL is handled by any of the 39 isolated crawlers in `crawlers`."""
+    global _DEDICATED_URL_MATCHERS_CACHE
+    if not url or not isinstance(url, str):
+        return False
+    if _DEDICATED_URL_MATCHERS_CACHE is None:
+        try:
+            import crawlers as _crawlers_pkg
+            matchers: List[Any] = []
+            for attr_name in getattr(_crawlers_pkg, "__all__", []):
+                if attr_name.startswith("is_") and attr_name.endswith("_url"):
+                    fn = getattr(_crawlers_pkg, attr_name, None)
+                    if callable(fn):
+                        matchers.append(fn)
+            _DEDICATED_URL_MATCHERS_CACHE = matchers
+        except Exception:
+            _DEDICATED_URL_MATCHERS_CACHE = []
+    for matcher in _DEDICATED_URL_MATCHERS_CACHE:
+        try:
+            if matcher(url):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def _strip_raw_urls_and_promos(text: str) -> str:
+    """Remove raw URLs and stray newsletter/subscribe fragments from editorial summaries & commentary."""
+    if not text:
+        return ""
+    s = clean_news_text(str(text), preserve_paragraphs=False)
+    s = re.sub(r'https?://\S+', '', s)
+    s = re.sub(r'\b(?:Subscribe|Sign\s+up|Register\s+for\s+free|Continue\s+reading\s+with)\b[^。！？.!?]{0,120}[。！？.!?]?', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\s{2,}', ' ', s).strip()
+    return s
+
+
+def sanitize_ai_output_item(item: Dict[str, Any], allow_translate: bool = True) -> None:
+    """Post-validate AI summaries, titles, commentary, and fact bullets for purity & bilingual integrity."""
+    if not isinstance(item, dict):
+        return
+    cat = item.get("category") or item.get("default_category") or "news"
+    if cat != "news":
+        return
+
+    # 1. Title EN: strip trailing publisher tags like "(Ventureburn)" & ensure zero Chinese
+    t_en = str(item.get("title_en") or item.get("title") or "").strip()
+    if t_en:
+        t_en = re.sub(r'\s*\([A-Z][A-Za-z0-9\s\.\-&]{1,35}\)\s*$', '', t_en).strip()
+        if allow_translate and any('\u4e00' <= c <= '\u9fff' for c in t_en):
+            t_en = free_translate_en(t_en)
+        item["title_en"] = t_en
+
+    # 2. Title ZH: must contain real Chinese characters (auto-translate pure-English titles)
+    t_zh = clean_news_text(str(item.get("title_zh") or ""), preserve_paragraphs=False)
+    if allow_translate and t_zh and not any('\u4e00' <= c <= '\u9fff' for c in t_zh):
+        translated_t = clean_news_text(free_translate_zh(t_zh[:180]), preserve_paragraphs=False)
+        if any('\u4e00' <= c <= '\u9fff' for c in translated_t):
+            t_zh = translated_t
+    if t_zh:
+        item["title_zh"] = t_zh
+
+    # 3. Summaries: strip Subscribe / raw URLs / clichés
+    if item.get("summary_zh"):
+        s_zh = _strip_raw_urls_and_promos(str(item["summary_zh"]))
+        if s_zh:
+            item["summary_zh"] = s_zh
+    if item.get("summary_en"):
+        s_en = _strip_raw_urls_and_promos(str(item["summary_en"]))
+        if allow_translate and any('\u4e00' <= c <= '\u9fff' for c in s_en):
+            s_en = free_translate_en(s_en)
+        if s_en:
+            item["summary_en"] = s_en
+
+    # 4. ai_analysis fields
+    ai_ana = item.get("ai_analysis")
+    if isinstance(ai_ana, dict):
+        for k in ("briefing_zh", "digest_zh", "insight_zh", "takeaway_zh"):
+            if ai_ana.get(k):
+                ai_ana[k] = _strip_raw_urls_and_promos(str(ai_ana[k]))
+        for k in ("briefing_en", "digest_en", "insight_en", "takeaway_en"):
+            if ai_ana.get(k):
+                cleaned_en = _strip_raw_urls_and_promos(str(ai_ana[k]))
+                if allow_translate and any('\u4e00' <= c <= '\u9fff' for c in cleaned_en):
+                    cleaned_en = free_translate_en(cleaned_en)
+                ai_ana[k] = cleaned_en
+        for lk, is_en in (("key_points_zh", False), ("key_points_en", True)):
+            if isinstance(ai_ana.get(lk), list):
+                cleaned_list = []
+                for entry in ai_ana[lk]:
+                    ce = _strip_raw_urls_and_promos(str(entry))
+                    if not ce:
+                        continue
+                    if is_en and allow_translate and any('\u4e00' <= c <= '\u9fff' for c in ce):
+                        ce = free_translate_en(ce)
+                    elif not is_en and allow_translate and re.search(r'(?:[A-Za-z][A-Za-z0-9\'\-\.]*\s+){6,}[A-Za-z]', ce):
+                        tr = _strip_raw_urls_and_promos(free_translate_zh(ce[:260]))
+                        if any('\u4e00' <= c <= '\u9fff' for c in tr):
+                            ce = tr
+                    cleaned_list.append(ce)
+                ai_ana[lk] = cleaned_list
+
+    # 5. fact_bullets_zh / fact_bullets_en: catch untranslated English sentences in zh bullets & promos
+    if isinstance(item.get("fact_bullets_zh"), list):
+        new_fb_zh: List[str] = []
+        for b in item["fact_bullets_zh"]:
+            bs = str(b).strip()
+            if not bs:
+                continue
+            m_tag = re.match(r'^(【[^】]+】)\s*(.*)$', bs)
+            tag_prefix = m_tag.group(1) if m_tag else ""
+            body = m_tag.group(2) if m_tag else bs
+            body = _strip_raw_urls_and_promos(body)
+            if not body:
+                continue
+            if allow_translate and re.search(r'(?:[A-Za-z][A-Za-z0-9\'\-\.]*\s+){6,}[A-Za-z]', body):
+                tr = _strip_raw_urls_and_promos(free_translate_zh(body[:280]))
+                if any('\u4e00' <= c <= '\u9fff' for c in tr):
+                    body = tr
+            new_fb_zh.append(f"{tag_prefix}{body}" if tag_prefix else body)
+        item["fact_bullets_zh"] = new_fb_zh
+
+    if isinstance(item.get("fact_bullets_en"), list):
+        new_fb_en: List[str] = []
+        for b in item["fact_bullets_en"]:
+            bs = _strip_raw_urls_and_promos(str(b))
+            if not bs:
+                continue
+            if allow_translate and any('\u4e00' <= c <= '\u9fff' for c in bs):
+                bs = free_translate_en(bs)
+            new_fb_en.append(bs)
+        item["fact_bullets_en"] = new_fb_en
+
+
+def _apply_dedicated_crawler_extraction(item: Dict[str, Any], mark_extracted: bool = False) -> Tuple[bool, str]:
+    """Run ArticleExtractor for dedicated crawlers or short news bodies, propagating localized covers cleanly."""
+    raw_art_en = str(item.get("article_content") or item.get("article_content_en") or "").strip()
+    item_url = str(item.get("url") or "").strip()
+    low_u = item_url.lower()
+    is_dedicated = is_dedicated_crawler_url(item_url)
+    is_openai = ("://openai.com/" in low_u) or ("://www.openai.com/" in low_u)
+    is_bloomberg = ("bloomberg.com" in low_u) or ("bloomberg.net" in low_u)
+    needs_extract = (len(raw_art_en) < 600) or raw_art_en.startswith("STORY:") or is_dedicated
+    if not (needs_extract and item_url.startswith("http")):
+        return False, raw_art_en
+    try:
+        if mark_extracted:
+            item["_art_extracted"] = True
+        from article_extractor import ArticleExtractor
+        ext = ArticleExtractor.extract_article(item_url)
+        if ext.get("is_filtered_out"):
+            item["is_filtered_out"] = True
+            return True, raw_art_en
+        if ext.get("url") and "news.google.com" in low_u and "news.google.com" not in str(ext["url"]).lower():
+            item["url"] = ext["url"]
+        if ext.get("is_substantive") or len(ext.get("full_text", "")) >= 200:
+            raw_art_en = ext["full_text"]
+            item["article_content"] = raw_art_en
+            item["article_content_en"] = raw_art_en
+            item["is_substantive"] = True
+            if is_dedicated:
+                item["is_paywalled"] = False
+            if ext.get("paragraphs"):
+                from crawlers.content_filters import clean_article_paragraphs
+                item["paragraphs"] = clean_article_paragraphs(
+                    ext["paragraphs"],
+                    inline_images=ext.get("inline_images"),
+                    cover_caption=ext.get("image_caption"),
+                )
+            if is_dedicated:
+                item["inline_images"] = ext.get("inline_images", [])
+            elif ext.get("inline_images"):
+                item["inline_images"] = ext["inline_images"]
+            if ext.get("subheadings"):
+                item["subheadings"] = ext["subheadings"]
+            if ext.get("cover_image") and not item.get("image_url"):
+                item["image_url"] = ext["cover_image"]
+                item["cover_image"] = ext["cover_image"]
+        if is_dedicated and ext.get("title"):
+            item["title"] = ext["title"]
+            item["title_en"] = ext["title"]
+        if is_openai:
+            item["author"] = ext.get("author") or "OpenAI"
+        elif is_dedicated and ext.get("author") and ext["author"] not in _GENERIC_PUBLISHER_AUTHORS:
+            item["author"] = ext["author"]
+        cov = ext.get("cover_image")
+        if is_dedicated and cov and str(cov).startswith(("http", "/images/")):
+            item["image_url"] = cov
+            item["cover_image"] = cov
+        elif is_bloomberg and "unsplash.com" in str(item.get("image_url") or ""):
+            item["image_url"] = None
+            item["cover_image"] = None
+        if is_dedicated and ext.get("has_video"):
+            item["has_video"] = True
+            for vk in ("video_url", "video_id", "video_provider", "video_direct_url", "video_embed_script", "video_aspect", "video_poster", "video_title", "inline_videos"):
+                if ext.get(vk):
+                    item[vk] = ext[vk]
+        if is_bloomberg and ext.get("paragraphs_zh"):
+            item["article_content_zh"] = "\n\n".join(ext["paragraphs_zh"])
+    except Exception:
+        pass
+    return False, raw_art_en
 
 
 def compute_title_summary_overlap(title_zh: str, summary_zh: str) -> float:
@@ -1667,90 +1990,11 @@ def sanitize_bilingual_item(item: Dict[str, Any]) -> Dict[str, Any]:
     # 4.6 深度报道 news 类别保障文章长正文 article_content_zh 双语对称并保持段落排版
     if item.get("category") == "news":
         raw_art_en = str(item.get("article_content") or item.get("article_content_en") or "").strip()
-        item_url = str(item.get("url") or "").strip()
-        # 兜底深度穿透：若长正文依然缺失且为合法 URL，最后尝试一次源站深度解构
-        is_reuters = "reuters.com" in item_url.lower() or "reutersagency.com" in item_url.lower()
-        is_bloomberg = "bloomberg.com" in item_url.lower() or "bloomberg.net" in item_url.lower()
-        is_fortune = "fortune.com" in item_url.lower() or "fortune.net" in item_url.lower()
-        is_wsj = "wsj.com" in item_url.lower() or "dowjones.com" in item_url.lower()
-        is_verge = "theverge.com" in item_url.lower()
-        is_nyt = "nytimes.com" in item_url.lower() or "nyti.ms" in item_url.lower()
-        is_wapo = "washingtonpost.com" in item_url.lower() or "wapo.st" in item_url.lower()
-        is_washsun = "washingtonsun.com" in item_url.lower()
-        is_ft = "ft.com/" in item_url.lower()
-        is_wired = "wired.com/" in item_url.lower()
-        is_mittr = "technologyreview.com" in item_url.lower()
-        is_tc = "techcrunch.com" in item_url.lower()
-        is_ars = "arstechnica.com" in item_url.lower()
-        is_cnbc = "cnbc.com" in item_url.lower()
-        is_decoder = "the-decoder.com" in item_url.lower()
-        is_openai = "://openai.com/" in item_url.lower() or "://www.openai.com/" in item_url.lower()
-        is_sa = "siliconangle.com" in item_url.lower()
-        is_semafor = "semafor.com" in item_url.lower()
-        is_coindesk = "coindesk.com" in item_url.lower()
-        is_cbsnews = "cbsnews.com" in item_url.lower()
-        is_ifixit = "ifixit.com" in item_url.lower()
-        is_9to5mac = "9to5mac.com" in item_url.lower()
-        is_toms = "tomshardware.com" in item_url.lower()
-        is_bbc = "bbc.com/" in item_url.lower() or "bbc.co.uk/" in item_url.lower()
-        is_nypost = "nypost.com" in item_url.lower()
-        is_tfn = "techfundingnews.com" in item_url.lower()
-        is_ign = ("://ign.com/" in item_url.lower()) or (".ign.com/" in item_url.lower())
-        is_ant = ("anthropic.com" in item_url.lower()) or ("claude.com" in item_url.lower())
-        needs_art_refresh = (not item.get("_art_extracted")) and (len(raw_art_en) < 600 or raw_art_en.startswith("STORY:") or is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant)
-        item.pop("_art_extracted", None)
-        if needs_art_refresh and item_url.startswith("http"):
-            try:
-                from article_extractor import ArticleExtractor
-                ext = ArticleExtractor.extract_article(item_url)
-                if ext.get("is_filtered_out"):
-                    item["is_filtered_out"] = True
-                    return item
-                if ext.get("is_substantive") or len(ext.get("full_text", "")) >= 200:
-                    raw_art_en = ext["full_text"]
-                    item["article_content"] = raw_art_en
-                    item["article_content_en"] = raw_art_en
-                    item["is_substantive"] = True
-                    if is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant:
-                        item["is_paywalled"] = False
-                    if ext.get("paragraphs"):
-                        from crawlers.content_filters import clean_article_paragraphs
-                        item["paragraphs"] = clean_article_paragraphs(
-                            ext["paragraphs"],
-                            inline_images=ext.get("inline_images"),
-                            cover_caption=ext.get("image_caption")
-                        )
-                    if is_nyt or is_verge or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant:
-                        item["inline_images"] = ext.get("inline_images", [])
-                    elif ext.get("inline_images"):
-                        item["inline_images"] = ext["inline_images"]
-                    if ext.get("subheadings"):
-                        item["subheadings"] = ext["subheadings"]
-                    if ext.get("cover_image") and not item.get("image_url"):
-                        item["image_url"] = ext["cover_image"]
-                if (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("title"):
-                    item["title"] = ext["title"]
-                    item["title_en"] = ext["title"]
-                if is_openai:
-                    item["author"] = ext.get("author") or "OpenAI"
-                elif (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("author") and ext["author"] not in ("Bloomberg News", "Reuters", "Fortune", "Wall Street Journal", "The Verge", "The New York Times", "The Washington Post", "The Washington Sun", "Financial Times", "WIRED", "MIT Technology Review", "TechCrunch", "Ars Technica", "CNBC", "THE DECODER", "SiliconANGLE", "Semafor", "CoinDesk", "CBS News", "iFixit News", "9to5Mac", "Tom's Hardware", "BBC News", "BBC", "New York Post", "Tech Funding News", "IGN"):
-                    item["author"] = ext["author"]
-                if (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("cover_image") and str(ext["cover_image"]).startswith("http"):
-                    item["image_url"] = ext["cover_image"]
-                    item["cover_image"] = ext["cover_image"]
-                elif is_bloomberg and "unsplash.com" in str(item.get("image_url") or ""):
-                    item["image_url"] = None
-                    item["cover_image"] = None
-                if (is_fortune or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("has_video"):
-                    item["has_video"] = True
-                    for vk in ("video_url", "video_id", "video_provider", "video_direct_url", "video_embed_script", "video_aspect", "video_poster", "video_title", "inline_videos"):
-                        if ext.get(vk):
-                            item[vk] = ext[vk]
-                if is_bloomberg and ext.get("paragraphs_zh"):
-                    item["article_content_zh"] = "\n\n".join(ext["paragraphs_zh"])
-                    art_zh = item["article_content_zh"]
-            except Exception:
-                pass
+        already_extracted = bool(item.pop("_art_extracted", False))
+        if not already_extracted:
+            filtered_out, raw_art_en = _apply_dedicated_crawler_extraction(item, mark_extracted=False)
+            if filtered_out:
+                return item
 
         art_zh = str(item.get("article_content_zh") or "").strip()
         art_en_lines = len([l for l in raw_art_en.splitlines() if len(l.strip()) > 30])
@@ -1858,6 +2102,7 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
             p_item["summary_en"] = clean_news_text(item.get("summary_en") or item.get("content_snippet", ""))
             p_item["hot_score"] = 4 if cat in ["celebrity", "videos"] else 3
             p_item["tags"] = item.get("tags") or [item.get("source", "AI快讯")]
+            sanitize_ai_output_item(p_item)
             processed_ai.append(p_item)
         print("  ✓ 纯正中文翻译、看点提炼与 AI 深度分析生成完毕！")
         return direct_items + processed_ai
@@ -1865,14 +2110,7 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
     print("🤖 正在调用 Google Gemini 进行批量智能翻译、深度分析与分类...")
 
     results = []
-    models_to_try = list(dict.fromkeys([
-        MODEL_NAME,
-        "gemini-3.6-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash",
-    ]))
+    models_to_try = get_gemini_model_chain()
 
     gemini_circuit_broken = False
     for i in range(0, len(need_ai_items), batch_size):
@@ -1891,88 +2129,16 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
                 fallback["hot_score"] = 3
                 fallback["tags"] = orig_item.get("tags") or [orig_item.get("source", "AI快讯")]
                 fallback["ai_analysis"] = generate_smart_ai_analysis(orig_item, title_zh)
+                sanitize_ai_output_item(fallback)
                 results.append(fallback)
             continue
 
-        # 自动化源站穿透与跨信源事实补全：针对付费墙截断与残缺新闻，优先解构源站，次选检索补充公开报道事实
+        # 自动化源站穿透与跨信源事实补全：针对付费墙截断与残缺新闻，统一经 39 路独立爬虫深度解构源站
         for it in chunk:
-            # 1. 若为 news 类别且正文残缺/为空或受限于摘要，优先通过 ArticleExtractor 深度穿透源站长文
-            curr_content = str(it.get("article_content") or it.get("article_content_en") or "").strip()
-            item_url = str(it.get("url") or "").strip()
-            is_reuters = "reuters.com" in item_url.lower() or "reutersagency.com" in item_url.lower()
-            is_bloomberg = "bloomberg.com" in item_url.lower() or "bloomberg.net" in item_url.lower()
-            is_fortune = "fortune.com" in item_url.lower() or "fortune.net" in item_url.lower()
-            is_wsj = "wsj.com" in item_url.lower() or "dowjones.com" in item_url.lower()
-            is_verge = "theverge.com" in item_url.lower()
-            is_nyt = "nytimes.com" in item_url.lower() or "nyti.ms" in item_url.lower()
-            is_wapo = "washingtonpost.com" in item_url.lower() or "wapo.st" in item_url.lower()
-            is_washsun = "washingtonsun.com" in item_url.lower()
-            is_ft = "ft.com/" in item_url.lower()
-            is_wired = "wired.com/" in item_url.lower()
-            is_mittr = "technologyreview.com" in item_url.lower()
-            is_tc = "techcrunch.com" in item_url.lower()
-            is_ars = "arstechnica.com" in item_url.lower()
-            is_cnbc = "cnbc.com" in item_url.lower()
-            is_decoder = "the-decoder.com" in item_url.lower()
-            is_openai = "://openai.com/" in item_url.lower() or "://www.openai.com/" in item_url.lower()
-            is_sa = "siliconangle.com" in item_url.lower()
-            is_semafor = "semafor.com" in item_url.lower()
-            is_coindesk = "coindesk.com" in item_url.lower()
-            is_cbsnews = "cbsnews.com" in item_url.lower()
-            is_ifixit = "ifixit.com" in item_url.lower()
-            is_9to5mac = "9to5mac.com" in item_url.lower()
-            is_toms = "tomshardware.com" in item_url.lower()
-            is_bbc = "bbc.com/" in item_url.lower() or "bbc.co.uk/" in item_url.lower()
-            is_nypost = "nypost.com" in item_url.lower()
-            is_tfn = "techfundingnews.com" in item_url.lower()
-            is_ign = ("://ign.com/" in item_url.lower()) or (".ign.com/" in item_url.lower())
-            is_ant = ("anthropic.com" in item_url.lower()) or ("claude.com" in item_url.lower())
-            needs_full_text = (len(curr_content) < 600) or curr_content.startswith("STORY:") or is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant
-            if it.get("category") == "news" and needs_full_text and item_url.startswith("http"):
-                try:
-                    it["_art_extracted"] = True
-                    from article_extractor import ArticleExtractor
-                    ext = ArticleExtractor.extract_article(item_url)
-                    if ext.get("is_filtered_out"):
-                        it["is_filtered_out"] = True
-                        continue
-                    if ext.get("is_substantive") or len(ext.get("full_text", "")) >= 200:
-                        it["article_content"] = ext["full_text"]
-                        it["article_content_en"] = ext["full_text"]
-                        it["is_substantive"] = True
-                        if is_reuters or is_bloomberg or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant:
-                            it["is_paywalled"] = False
-                        if ext.get("paragraphs"):
-                            it["paragraphs"] = ext["paragraphs"]
-                        if is_nyt or is_verge or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant:
-                            it["inline_images"] = ext.get("inline_images", [])
-                        elif ext.get("inline_images"):
-                            it["inline_images"] = ext["inline_images"]
-                        if ext.get("subheadings"):
-                            it["subheadings"] = ext["subheadings"]
-                        if ext.get("cover_image") and not it.get("image_url"):
-                            it["image_url"] = ext["cover_image"]
-                        print(f"  ✨ [processor] 成功穿透抓取源站长文 ({len(ext['full_text'])} 字): {it.get('title', '')[:40]}")
-                    if (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("title"):
-                        it["title"] = ext["title"]
-                        it["title_en"] = ext["title"]
-                    if is_openai:
-                        it["author"] = ext.get("author") or "OpenAI"
-                    elif (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("author") and ext["author"] not in ("Bloomberg News", "Reuters", "Fortune", "Wall Street Journal", "The Verge", "The New York Times", "The Washington Post", "The Washington Sun", "Financial Times", "WIRED", "MIT Technology Review", "TechCrunch", "Ars Technica", "CNBC", "THE DECODER", "SiliconANGLE", "Semafor", "CoinDesk", "CBS News", "iFixit News", "9to5Mac", "Tom's Hardware", "BBC News", "BBC", "New York Post", "Tech Funding News", "IGN"):
-                        it["author"] = ext["author"]
-                    if (is_bloomberg or is_reuters or is_fortune or is_wsj or is_verge or is_nyt or is_wapo or is_washsun or is_ft or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("cover_image") and str(ext["cover_image"]).startswith("http"):
-                        it["image_url"] = ext["cover_image"]
-                        it["cover_image"] = ext["cover_image"]
-                    elif is_bloomberg and "unsplash.com" in str(it.get("image_url") or ""):
-                        it["image_url"] = None
-                        it["cover_image"] = None
-                    if (is_fortune or is_wired or is_mittr or is_tc or is_ars or is_cnbc or is_decoder or is_openai or is_sa or is_semafor or is_coindesk or is_cbsnews or is_ifixit or is_9to5mac or is_toms or is_bbc or is_nypost or is_tfn or is_ign or is_ant) and ext.get("has_video"):
-                        it["has_video"] = True
-                        for vk in ("video_url", "video_id", "video_provider", "video_direct_url", "video_embed_script", "video_aspect", "video_poster", "video_title", "inline_videos"):
-                            if ext.get(vk):
-                                it[vk] = ext[vk]
-                except Exception:
-                    pass
+            if it.get("category") == "news":
+                filtered_out, _ = _apply_dedicated_crawler_extraction(it, mark_extracted=True)
+                if filtered_out:
+                    continue
 
             # 2. 仅对 news 类别且依然残缺的资讯，通过 Bing 即时新闻与外电网络跨信源提取长文实录（绝不误查推文/工具）
             if (it.get("category") == "news") and (not it.get("article_content") or len(str(it.get("article_content")).strip()) < 220):
@@ -1986,12 +2152,28 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
                 except Exception:
                     pass
 
+        from crawlers.content_filters import clean_article_paragraphs
+
+        def _preclean_llm_body(item_obj: Dict[str, Any]) -> str:
+            raw_p = item_obj.get("paragraphs")
+            if isinstance(raw_p, list) and raw_p:
+                cleaned_p = clean_article_paragraphs([str(x) for x in raw_p])
+                if cleaned_p:
+                    return "\n\n".join(cleaned_p)[:2500]
+            raw_body = str(item_obj.get("article_content") or item_obj.get("original_content") or item_obj.get("content_snippet") or "")
+            if raw_body:
+                split_p = [p.strip() for p in re.split(r'\n+', raw_body) if p.strip()]
+                cleaned_p = clean_article_paragraphs(split_p)
+                if cleaned_p:
+                    return "\n\n".join(cleaned_p)[:2500]
+            return raw_body[:2500]
+
         simplified_chunk = [
             {
                 "index": idx,
                 "title": it.get("title", ""),
                 "source": it.get("source", ""),
-                "content": (it.get("article_content") or it.get("original_content") or it.get("content_snippet", ""))[:2500],
+                "content": _preclean_llm_body(it),
                 "suggested_category": it.get("category") or it.get("default_category", "news")
             }
             for idx, it in enumerate(chunk)
@@ -2000,8 +2182,8 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
         prompt = f"""
 你是一个顶级科技智库的新闻总编与前沿科技战略分析师。请对以下最新资讯进行高信息密度的专业新闻简报（News Briefing）提炼与深度产业研判。
 【核心采编与提炼原则】：
-1. 严禁在正文出现“据XX报道”、“由XX发布”、记者姓名或外链等杂质（信源已在界面标题栏统一展示）。
-2. 高事实密度（5W1H）：必须交代清楚核心实体全名（官员全名与职务、企业机构、芯片型号、法案或听证会名称、关键日期节点），清晰叙述事件动因背景与核心举措，让读者无需翻阅外媒长文即可透彻掌握事件前因后果与深度细节。
+1. 严禁在正文、摘要、要点或点评中出现“据XX报道”、“由XX发布”、记者姓名、摄影机构署名、Subscribe/Sign up/Newsletter 订阅诱导语或任何原始 URL 链接（信源已在界面标题栏统一展示）。
+2. 高事实密度（5W1H）：必须交代清楚核心实体全名（官员全名与职务、企业机构、芯片型号、法案或听证会名称、关键日期节点），清晰叙述事件动因背景与核心举措，让读者无需翻阅外媒长文即可透彻掌握事件前因后果与深度细节；`title_zh`、`summary_zh`、`key_points_zh` 必须为纯正流畅中文，严禁夹杂整句未翻译英文。
 3. 【AI 研判与技术透视（insight_zh）要求】：
    - 必须是顶级科技智库/资深产业战略顾问级别的深刻透视（2-3句话），提供独到的商业推演、供应链影响、技术路线分析或地缘监管制衡研判。
    - 严禁任何空洞打油诗、轻浮戏谑黑话或廉价网络俗套比喻（坚决严禁使用“老狐狸”、“巨轮撞冰山”、“深水区”、“神仙打架”、“吃瓜群众”等无意义口嗨词汇）。
@@ -2062,22 +2244,11 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
 """
 
         try:
-            response = None
-            last_err = None
-            for m in models_to_try:
-                try:
-                    response = client.models.generate_content(
-                        model=m,
-                        contents=prompt
-                    )
-                    if response and response.text:
-                        break
-                except Exception as m_err:
-                    last_err = m_err
-                    continue
-
-            if not response or not response.text:
-                raise last_err or Exception("All Gemini models failed")
+            response = generate_content_with_failover(
+                contents=prompt,
+                preferred_model=models_to_try[0] if models_to_try else None,
+                timeout_ms=25000,
+            )
 
             raw_text = response.text.strip()
             if raw_text.startswith("```json"):
@@ -2154,6 +2325,7 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
                     if "digest_zh" in ai_analysis:
                         ai_analysis["digest_zh"] = clean_news_text(ai_analysis["digest_zh"])
                 merged["ai_analysis"] = ai_analysis
+                sanitize_ai_output_item(merged)
                 results.append(merged)
 
             print(f"  ✓ 已完成 {min(i + batch_size, len(need_ai_items))}/{len(need_ai_items)} 条")

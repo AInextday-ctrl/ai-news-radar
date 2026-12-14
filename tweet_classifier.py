@@ -15,6 +15,8 @@ Combines fast deterministic rules with Gemini 3.5 Flash-Lite structured output,
 with persistent disk caching in data/tweet_tags_cache.json.
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import json
@@ -232,13 +234,14 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
     # Save cache
     save_tags_cache()
 
+    from processor import generate_content_with_failover, get_gemini_api_keys
+
     # Optional Gemini batch refinement for ambiguous/news items
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if use_gemini and api_key and to_gemini:
+    keys = get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"))
+    if use_gemini and keys and to_gemini:
         try:
-            from google import genai
             from google.genai import types
-            from pydantic import BaseModel, Field
+            from pydantic import BaseModel
             from typing import Literal
 
             class TweetClassification(BaseModel):
@@ -255,8 +258,6 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
             class BatchClassificationResponse(BaseModel):
                 results: List[TweetClassification]
 
-            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20000))
-
             # Process in chunks of 15
             chunk_size = 15
             for i in range(0, min(len(to_gemini), 45), chunk_size):
@@ -265,34 +266,28 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
                     {"id": item[0], "author": item[1], "text": (item[2] or item[3])[:300]}
                     for item in chunk
                 ]
-                
-                resp = None
-                for model_cand in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.6-flash"):
-                    try:
-                        resp = client.models.generate_content(
-                            model=model_cand,
-                            contents=(
-                                "You are a premier AI tech editor. Classify each tweet into exactly one category:\n"
-                                "- tech_frontier: Research papers, model architectures, benchmark runs, weights release, context window innovations.\n"
-                                "- practical_skills: Specific AI tool guides, Claude Code / Cursor tricks, prompts, tutorials, developer workflows.\n"
-                                "- workplace_ai: Automating jobs, replacing repetitive workplace tasks, AI productivity impact, agent task execution.\n"
-                                "- business_cases: Commercial revenue, company deployment ROI, profit margins, monetization, enterprise AI.\n"
-                                "- promos_benefits: Free quotas, reset credits, grants, hackathon prizes, discount coupons, giveaways.\n"
-                                "- industry_news: Executive moves, ecosystem drama, general tech commentary, partnerships, regulations.\n\n"
-                                f"Tweets:\n{json.dumps(prompt_input, ensure_ascii=False)}"
-                            ),
-                            config=types.GenerateContentConfig(
-                                response_mime_type="application/json",
-                                response_schema=BatchClassificationResponse,
-                                temperature=0.1
-                            )
-                        )
-                        if resp and resp.text:
-                            break
-                    except Exception:
-                        continue
 
-                if resp.text:
+                resp = generate_content_with_failover(
+                    contents=(
+                        "You are a premier AI tech editor. Classify each tweet into exactly one category:\n"
+                        "- tech_frontier: Research papers, model architectures, benchmark runs, weights release, context window innovations.\n"
+                        "- practical_skills: Specific AI tool guides, Claude Code / Cursor tricks, prompts, tutorials, developer workflows.\n"
+                        "- workplace_ai: Automating jobs, replacing repetitive workplace tasks, AI productivity impact, agent task execution.\n"
+                        "- business_cases: Commercial revenue, company deployment ROI, profit margins, monetization, enterprise AI.\n"
+                        "- promos_benefits: Free quotas, reset credits, grants, hackathon prizes, discount coupons, giveaways.\n"
+                        "- industry_news: Executive moves, ecosystem drama, general tech commentary, partnerships, regulations.\n\n"
+                        f"Tweets:\n{json.dumps(prompt_input, ensure_ascii=False)}"
+                    ),
+                    preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"),
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=BatchClassificationResponse,
+                        temperature=0.1,
+                    ),
+                    timeout_ms=20000,
+                )
+
+                if resp and resp.text:
                     parsed = json.loads(resp.text)
                     for r in parsed.get("results", []):
                         cid = r.get("id")

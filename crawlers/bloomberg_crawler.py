@@ -615,6 +615,8 @@ def _clean_paragraph(text: str) -> str:
         'for more articles like this, please visit us at bloomberg.com',
         'most read from bloomberg',
         'more stories like this are available on bloomberg.com',
+        'more from ndtv profit',
+        'in a time of both misinformation and too much information',
     ]
     if any(np in low for np in noise_phrases):
         return ""
@@ -1059,7 +1061,10 @@ def resolve_bloomberg_syndicated_fulltext(
             cand_sample = (cand_title + " " + " ".join(ext.get('paragraphs', [])[:2])).lower()
             if ref_tokens:
                 matched_tokens = sum(1 for tok in ref_tokens if tok in cand_sample)
-                if matched_tokens < max(2, int(len(ref_tokens) * 0.35)):
+                title_lower = cand_title.lower()
+                title_hits = sum(1 for tok in ref_tokens if tok in title_lower)
+                min_req = max(2, int(len(ref_tokens) * 0.40)) if len(ref_tokens) >= 4 else max(1, len(ref_tokens))
+                if matched_tokens < min_req or (len(ref_tokens) >= 3 and title_hits == 0 and matched_tokens < max(3, int(len(ref_tokens) * 0.50))):
                     continue
 
             cand_paras = []
@@ -1198,7 +1203,11 @@ def crawl_bloomberg(
         return result
 
     # 2. Check memory & disk cache with strict anti-pollution validation
-    from crawlers.content_filters import has_paywall_or_truncation_noise, clean_article_paragraphs
+    from crawlers.content_filters import (
+        has_paywall_or_truncation_noise,
+        clean_article_paragraphs,
+        is_editorial_noise_or_watermark,
+    )
 
     def _is_valid_cached_bloomberg(entry: Optional[Dict[str, Any]]) -> bool:
         if not entry or entry.get("status") != "success" or not entry.get("is_substantive"):
@@ -1206,7 +1215,12 @@ def crawl_bloomberg(
         if _is_generic_bloomberg_title(entry.get("title", "")):
             return False
         e_paras = entry.get("paragraphs", [])
-        if len(e_paras) < 3 or has_paywall_or_truncation_noise(e_paras) or _has_reuters_contamination(e_paras):
+        if (
+            len(e_paras) < 3
+            or has_paywall_or_truncation_noise(e_paras)
+            or _has_reuters_contamination(e_paras)
+            or any(is_editorial_noise_or_watermark(p) for p in e_paras)
+        ):
             return False
         return True
 
@@ -1243,7 +1257,9 @@ def crawl_bloomberg(
                 parsed_author = cand_author
 
     # 3. Resolve authentic Bloomberg headline & published date
-    real_title, real_date = resolve_authentic_bloomberg_headline(clean_url, slug, proxies=proxies)
+    real_title, real_date = (None, None)
+    if html_text is None:
+        real_title, real_date = resolve_authentic_bloomberg_headline(clean_url, slug, proxies=proxies)
     if real_title and not _is_generic_bloomberg_title(real_title):
         result["title"] = real_title
     elif html_text:
@@ -1298,7 +1314,7 @@ def crawl_bloomberg(
                 loc = localize_bloomberg_image(cand, slug, proxies=proxies)
                 result["cover_image"] = loc or cand
 
-    if not result.get("cover_image"):
+    if not result.get("cover_image") and html_text is None:
         synd_img = resolve_bloomberg_image_from_syndication(slug, proxies=proxies)
         if synd_img and not _is_invalid_bloomberg_image(synd_img):
             result["cover_image"] = synd_img

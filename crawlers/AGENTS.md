@@ -88,4 +88,17 @@
   - 外链文章强制经 `resolve_canonical_source_from_url` 归位至原发媒体/实验室（如 `Wall Street Journal`、`Financial Times`、`OpenAI`），不再错标为 `Hacker News`；
   - 站内讨论贴强制通过 Algolia Items API (`/api/v1/items/{id}`) 抓取主楼发问与最高赞工程评论（正文 `< 250` 字或少于 2 段直接丢弃，严禁写入 `"Hacker News discussion: X points, Y comments."` 空壳占位符）。
 
+---
+
+## 8. 新增 7 路独立信源与共享 DOM 纯化层 (`crawlers/editorial_dom.py`)
+
+为消除高频英文科技/政经信源缺失封面图与页眉/订阅条粘连缺陷，新增共享纯化与本土化图床引擎 `crawlers/editorial_dom.py`（双向 `og:image`/`twitter:image`、`JSON-LD`、`Google News` 跳转解码、`/images/<src>_<hash>.jpg` 本地化及 `clean_article_paragraphs` 硬过滤），并新增 7 个隔离爬虫模块使注册爬虫总数扩展至 39 个：
+- `crawlers/venturebeat_crawler.py` (`is_venturebeat_url`, `crawl_venturebeat`)：自动解码 `news.google.com` 跳转并抓取 `wp-content` 高清封面。
+- `crawlers/axios_crawler.py` (`is_axios_url`, `crawl_axios`)：兼容 DOM 与 Next.js `__NEXT_DATA__` 块并剔除订阅条。
+- `crawlers/guardian_crawler.py` (`is_guardian_url`, `crawl_guardian`)：剥离 `Prefer the Guardian on Google`、`view image in fullscreen` 与捐赠呼吁块。
+- `crawlers/googleblog_crawler.py` (`is_googleblog_url`, `crawl_googleblog`)：覆盖 `blog.google`、`ai.google`、`research.google` 官方博客。
+- `crawlers/businessinsider_crawler.py` (`is_businessinsider_url`, `crawl_businessinsider`)：JSON-LD 与 Wayback 穿透并过滤 Insider 推广块。
+- `crawlers/politico_crawler.py` (`is_politico_url`, `crawl_politico`)：双向元数据图床提取并剥离 Playbook 订阅广告。
+- `crawlers/theregister_crawler.py` (`is_theregister_url`, `crawl_theregister`)：剥离赞助白皮书推广与评论区并本地化 `regmedia` 配图。
+
 

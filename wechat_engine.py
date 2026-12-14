@@ -8,6 +8,8 @@ Provides:
 4. Local archival (data/wechat_articles/) and online deployment output (public/data/wechat_articles.json).
 """
 
+from __future__ import annotations
+
 import sys
 
 try:
@@ -32,7 +34,7 @@ except ImportError:
     pass
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -44,16 +46,14 @@ LOCAL_WECHAT_JSON = os.path.join(DATA_DIR, "latest_wechat.json")
 
 
 def get_gemini_client():
-    """Get Gemini GenAI client if configured."""
-    if not GEMINI_API_KEY or GEMINI_API_KEY == "your_gemini_api_key_here":
-        return None
-    try:
-        from google import genai
-        from google.genai import types
-        return genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=30000))
-    except Exception as e:
-        print(f"[WeChat Engine] 提示: 未初始化 Gemini 客户端: {e}")
-        return None
+    """Get Gemini GenAI client across configured keys with explicit HttpOptions timeout."""
+    from processor import get_gemini_api_keys, make_gemini_client
+    for cand_key in get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS")):
+        try:
+            return make_gemini_client(cand_key, timeout_ms=25000)
+        except Exception as e:
+            print(f"[WeChat Engine] 提示: 未初始化 Gemini 客户端: {e}")
+    return None
 
 
 # ==============================================================================
@@ -2357,9 +2357,12 @@ def generate_wechat_article_content(item: Dict[str, Any], scores: Dict[str, Any]
   "interactive_ending": "50字左右的文末互动问题，引导读者在留言区发表看法"
 }}
 """
-            resp = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=prompt
+            from processor import generate_content_with_failover
+            resp = generate_content_with_failover(
+                contents=prompt,
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_model=MODEL_NAME,
+                timeout_ms=25000,
             )
             if resp and resp.text:
                 raw_text = resp.text.strip()
@@ -2738,9 +2741,12 @@ def gemini_critic_evaluator(
   "verdict": "认知独到深刻，时效性与论据扎实，达到 95+ 顶级推文质检标准"
 }}
 """
-            resp = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=critic_prompt
+            from processor import generate_content_with_failover
+            resp = generate_content_with_failover(
+                contents=critic_prompt,
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_model=MODEL_NAME,
+                timeout_ms=25000,
             )
             if resp and resp.text:
                 raw_text = resp.text.strip()
@@ -2989,9 +2995,12 @@ def refine_article_with_critic(
 必须输出符合规范的纯 JSON，格式与上一轮相同。
 """
     try:
-        resp = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt
+        from processor import generate_content_with_failover
+        resp = generate_content_with_failover(
+            contents=prompt,
+            preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+            preferred_model=MODEL_NAME,
+            timeout_ms=25000,
         )
         if resp and resp.text:
             raw_text = resp.text.strip()
@@ -3066,9 +3075,12 @@ def gemini_compliance_auditor(
   "verdict": "一审审核通过，立意正向，符合微信公众平台生态与国家网信合规要求。"
 }}
 """
-            resp = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=compliance_prompt
+            from processor import generate_content_with_failover
+            resp = generate_content_with_failover(
+                contents=compliance_prompt,
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_model=MODEL_NAME,
+                timeout_ms=25000,
             )
             raw = resp.text.strip()
             clean_json = re.sub(r'^```(?:json)?\s*', '', raw)

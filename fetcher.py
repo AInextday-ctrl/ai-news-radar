@@ -291,7 +291,10 @@ def _hydrate_tweet_from_fxtwitter(user: str, status_id: str, item: Dict[str, Any
 
         fx_text = str(tw.get("text") or "").strip()
         cur_en = str(item.get("full_text_en") or item.get("quote_en") or item.get("title_en") or "").strip()
-        if fx_text and (len(fx_text) > len(cur_en) + 12 or ("t.co/" in cur_en and len(fx_text) >= len(cur_en))):
+        if fx_text and (
+            len(fx_text) > len(cur_en) + 12
+            or ("t.co/" in cur_en and not is_tweet_text_truncated(fx_text) and len(fx_text) >= 30)
+        ):
             item["full_text_en"] = fx_text
             item["quote_en"] = fx_text
             item["title_en"] = fx_text
@@ -739,7 +742,12 @@ AUTHORITATIVE_PUBLISHER_DOMAIN_MAP: Dict[str, str] = {
     "claude.com": "Anthropic",
     "deepmind.google": "Google DeepMind",
     "institute.deepmind.com": "Google DeepMind",
-    "blog.google": "Google",
+    "blog.google": "Google Blog",
+    "ai.google": "Google Blog",
+    "research.google": "Google Blog",
+    "developers.googleblog.com": "Google Blog",
+    "politico.com": "Politico",
+    "politico.eu": "Politico",
     "ai.meta.com": "Meta AI",
     "about.fb.com": "Meta AI",
     "tech.eu": "Tech.eu",
@@ -838,6 +846,15 @@ def resolve_article_og_media(url: str, client: Optional[Any] = None) -> Dict[str
         return result
 
     clean_url = url.split("#")[0].strip()
+    if "news.google.com" in clean_url.lower():
+        try:
+            from crawlers.editorial_dom import get_proxies, resolve_google_news_url
+            decoded_u = resolve_google_news_url(clean_url, proxies=get_proxies())
+            if decoded_u and "news.google.com" not in decoded_u.lower():
+                clean_url = normalize_canonical_article_url(decoded_u)
+                result["source"] = resolve_canonical_source_from_url(clean_url, result.get("source") or "")
+        except Exception:
+            pass
     
     # 针对 YouTube 链接快速提取
     m_yt = re.search(r'(?:youtube\.com/watch\?v=|youtu\.be/)([\w\-]+)', clean_url)

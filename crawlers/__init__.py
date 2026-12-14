@@ -7,6 +7,8 @@ Each news source has its own isolated crawler implementation to guarantee:
 3. Lockable contracts: once verified and accepted by user, each module is locked.
 """
 
+from __future__ import annotations
+
 from .reuters_crawler import crawl_reuters, is_reuters_url
 from .bloomberg_crawler import crawl_bloomberg, is_bloomberg_url, resolve_bloomberg_broadcast_media
 from .fortune_crawler import crawl_fortune, is_fortune_url
@@ -39,6 +41,13 @@ from .anthropic_crawler import crawl_anthropic, is_anthropic_url
 from .techeu_crawler import crawl_techeu, is_techeu_url
 from .deepmind_crawler import crawl_deepmind, is_deepmind_url
 from .hackernews_crawler import crawl_hackernews, is_hackernews_url
+from .venturebeat_crawler import crawl_venturebeat, is_venturebeat_url
+from .axios_crawler import crawl_axios, is_axios_url
+from .guardian_crawler import crawl_guardian, is_guardian_url
+from .googleblog_crawler import crawl_googleblog, is_googleblog_url
+from .businessinsider_crawler import crawl_businessinsider, is_businessinsider_url
+from .politico_crawler import crawl_politico, is_politico_url
+from .theregister_crawler import crawl_theregister, is_theregister_url
 from .content_filters import is_low_value_roundup_or_promo, detect_low_value_roundup_or_promo, is_ad_or_promo_image, strip_ad_and_promo_tags
 
 __all__ = [
@@ -107,6 +116,20 @@ __all__ = [
     "is_deepmind_url",
     "crawl_hackernews",
     "is_hackernews_url",
+    "crawl_venturebeat",
+    "is_venturebeat_url",
+    "crawl_axios",
+    "is_axios_url",
+    "crawl_guardian",
+    "is_guardian_url",
+    "crawl_googleblog",
+    "is_googleblog_url",
+    "crawl_businessinsider",
+    "is_businessinsider_url",
+    "crawl_politico",
+    "is_politico_url",
+    "crawl_theregister",
+    "is_theregister_url",
     "is_low_value_roundup_or_promo",
     "detect_low_value_roundup_or_promo",
     "is_ad_or_promo_image",
