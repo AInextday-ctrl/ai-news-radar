@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis: Tencent and Alibaba models carry… | AI News Radar</title>
+  <meta name="description" content="Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Unemployment Labs, Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs), ,">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/65c00ed0c62c6910">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/65c00ed0c62c6910">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="Analysis: Tencent and Alibaba models carry… | AI News Radar">
+  <meta property="og:description" content="Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear">
+  <meta property="og:image" content="https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2">
+  <meta property="og:image:secure_url" content="https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <meta name="twitter:title" content="Analysis: Tencent and Alibaba models carry… | AI News Radar">
+  <meta name="twitter:description" content="Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear">
+  <meta name="twitter:image" content="https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2">
+  <meta property="twitter:image" content="https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2">
+  <meta name="twitter:image:alt" content="Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)">
+  <meta name="citation_publication_date" content="2026-12-14">
+  <meta name="citation_author" content="Unemployment Labs">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/65c00ed0c62c6910">
+  <meta name="citation_abstract" content="Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)",
+"item": "https://ainewsradar.xyz/news/65c00ed0c62c6910"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)",
+"description": "Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear",
+"image": [
+"https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2"
+],
+"url": "https://ainewsradar.xyz/news/65c00ed0c62c6910",
+"datePublished": "2026-12-14T00:05:00+00:00",
+"dateModified": "2026-12-14T00:05:00+00:00",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/65c00ed0c62c6910",
+"articleSection": "Artificial Intelligence",
+"articleBody": "Our forensic analysis finds the fingerprint of NVIDIA’s export-controlled Blackwell GPUs in new models from Tencent and Alibaba, bringing the number of Chinese AI labs we have identified to six, and Alibaba’s public performance logs tie 48 Blackwell GPUs to machines named for Ulanqab and Shanghai. In November we reported that models from DeepSeek, Moonshot AI, MiniMax and Ant Group carry the numerical pattern left by Blackwell GPUs. Tencent’s Hy4-flash and Alibaba’s Qwen4-35B-A3B now show the same pattern, while earlier models from both companies read as NVIDIA’s older Hopper generation. Among 90 GPU identifiers in Alibaba’s performance logs, 48 appear beside machine names that point to Ulanqab, in Inner Mongolia, or Shanghai. In all, we recovered 121 distinct Blackwell GPU identifiers from public records.\n\nThe evidence comes from public sources: published model weights, logs and profiler files posted to GitHub, and filings on the Beijing Stock Exchange. It shows which hardware created the models’ starting weights and what Alibaba’s machines call themselves. It does not establish where any chip physically sits, how the chips were obtained, or who chose the names they report. Using those findings, we estimate that Chinese operators can use about 126,000 datacenter Blackwell GPUs worldwide, of which our model places 27,000 to 40,000 on the mainland. That estimate rests on assumptions the records cannot confirm.\n\nWe used the method described in the November report. On the PyTorch CUDA path we studied, each SM contributes 2,048 threads to the generator that fills a model’s starting weights, so the number of SMs sets the spacing of the random values: 303,104 positions apart on a 148-SM chip (B200 or B300) and 311,296 on a 152-SM chip (GB200 or GB300). The same seed on a different chip puts the same numbers in different places.\n\nTable 1. Hardware fingerprints in Tencent and Alibaba models, and the four labs reported in November Link ↗\n\n• Requires a U.S. license for export to China; none have been reported.\n\nThe last four rows were reported in November; see Table 1 of that report for each lab’s earlier models. Kimi K3.1-Pro was released in November 2026. The Hopper readings for Hy4-preview and Qwen3.8 are from the November report and cannot distinguish an H800 from an H100 SXM or H200.\n\nTencent’s Hy4-flash preserves its starting values almost intact. We regenerated the last 512 rows of its token embedding table with seed 3952 on the 152-SM layout. 119 entire rows, of 3,072 values each, matched bit for bit, and 510 of the 512 rows exceeded a cosine similarity of 0.99. Across all 512 rows the cosine similarity was 0.999757; with seed 3951 it was 0.000264.\n\nTraining changed the output layer of Alibaba’s Qwen4-35B-A3B far more. We subtracted each column’s mean and measured the remaining correlation with the regenerated starting values; a small but consistent correlation means a trace of the starting values survived training. We chose the seed (3952), the offset (6980, the position in the random sequence where this layer’s values begin) and the layout using rows 1,024 to 5,120, then fixed them and tested three later groups of rows (Table 2). In each, the 152-SM layout gave the highest correlation of the 22 layouts we tested. On the last group, moving the offset forward by four reduced the correlation to 0.000150, and seed 3951 gave 0.000235. Among the NVIDIA layouts tested, 152 SMs fits the GB200 or GB300; the specially configured AMD alternative described in November applies here as well.\n\nTable 2. Qwen4’s output weights. We chose the seed and offset using the first group of rows; the 152-SM layout gave the highest correlation in each of the other three groups Link ↗\n\nWe also found Blackwell layouts in a smaller part of other Alibaba models: the connector that passes a vision model’s output to the language model, in Qwen3.8-Flash-Next and eight Qwen3.5 models. These matches cover only the connector. In Qwen3.5-35B-A3B, the language model’s output layer reads as Hopper while its connector reads as B200 or B300, so the two parts were started on different hardware.\n\nThe November method found nothing in DeepSeek-V4.1-Flash because its starting values were generated in a single linear sequence, in which each value depends only on its position. The number of SMs leaves no spacing to detect. The arithmetic that turns those random numbers into starting values does leave a trace. NVIDIA’s curand_normal4 computes logarithms, sines and cosines in a particular way, and when a value lands close to a rounding boundary, small differences in that arithmetic change the last bit stored.\n\nWe emulated NVIDIA’s arithmetic on a CPU, including the special-function unit through the SFU-Sim library, with DeepSeek’s seeds 953049583 and 413393092. We selected rows whose first half agreed on at least 99 percent of values with a separate double-precision calculation, then compared every selected value. The emulation reproduced all 2,105,600 selected 16-bit values exactly: 389 rows of 5,120 values and 445 rows of 256 values across the two embedding tables (Figure 2). The second halves of those rows, 1,052,800 values that played no part in selecting them, are included in the total. These are rows we had examined before, so this is a retrospective check.\n\nThe emulation produces identical values for NVIDIA’s Ampere (sm_80) and Blackwell (sm_100, sm_120) targets, so the result identifies NVIDIA’s arithmetic, not a chip generation. We have not repeated it on a physical GPU, and another implementation of the same arithmetic would produce the same values. We exclude V4.1-Flash from every Blackwell count in this report.\n\nAlibaba’s kernel performance tests, preserved in our KernelSchema archive, record a worker name on the line before each GPU identifier (UUID). The archive holds 90 distinct Alibaba-linked Blackwell UUIDs. Across 133 observations, 48 of them appear beside a regional worker name, as 48 distinct pairs of UUID and worker, and each of the 48 appears in only one region (Table 3). The other 42 carry no regional tag. Alibaba Cloud’s region list uses wulanchabu for Ulanqab and shanghai for Shanghai, which is why we read wlcb and sh as those cities (Figure 1). Andrew Gritsevskiy at Promontory Labs first flagged the B300 clues in these files.\n\nTable 3. Worker names beside Alibaba-linked GPU identifiers Link ↗\n\nThe profiler files discussed below contain no UUIDs, so they cannot be joined to a region directly. One GPU links them across runs. The first five kernel names and timings in a profiler capture match the profiling results for the GPU whose UUID begins 153af237, and that UUID appears beside a worker name containing wlcb. We found no such link for any other UUID, and none for Shanghai.\n\nThe other 31 UUIDs in our ledger come from six further sources: course and research code from Peking University, the Harbin Institute of Technology and groups associated with the University of Chinese Academy of Sciences and the University of Electronic Science and Technology of China, a JD.com collaborator, and an openEuler report. At Peking University, students in a high-performance computing seminar (hpcgame.pku.edu.cn) posted 12 B300 profiler captures, and four distinct B300 UUIDs appear in separate experiment records. An affiliation does not locate the machines. The ledger also records nine B200 board serial numbers, listed in Appendix 2 with the Sand AI test machines.\n\nIn 201 distinct Nsight Compute profiler files from Alibaba’s logs, the field pciDeviceId reports the ID of NVIDIA’s China-market L20 (0x26BA) while pciExtDeviceId reports 0x3182, which NVIDIA’s name table lists as a B300 (Table 4). In NVIDIA’s open driver, the second field is taken from the upper 16 bits of the first, so the two should agree. The same files report 148 SMs and compute capability 10.3; an L20 has compute capability 8.9. The subsystem code matches the L20 entry (1957) rather than the listed B300 pairing (20E6).\n\nTable 4. PCI fields in Alibaba’s profiler files Link ↗\n\nA separate set of selection logs for driver 580.105.08 lists 38 Alibaba-linked cards, all reporting the name “NVIDIA L20D”: 34 as the plain name and four followed by eight spaces. Those spaces bring the name to 19 bytes, the length of “NVIDIA B300 SXM6 AC” (Figure 3). “L20D” does not appear in the name table of that driver version. The selection logs and the profiler files are different records, and neither shows who chose the name.\n\nWe measured from October 9, 2025, when Microsoft Azure announced a cluster of more than 4,600 GB300s for OpenAI (Figure 4). On November 14, 36 days later, a developer posted logs from eight B300s running Ubuntu on an Alibaba Cloud Linux 3 kernel (vllm#28707); the kernel does not identify who operated the machines. In January 2026, at 103 days, the Shanghai cloud company DaoCloud reported four GB300s in two issues that may describe the same node (vllm#32647, #33074). On March 5, at 147 days, an engineer affiliated with the Chinese network equipment maker Ruijie Networks reported a bug while benchmarking 16 servers with eight B300s each and 128 ConnectX-8 network cards (NVIDIA/nccl#2035); the reporter later said the cluster had been reclaimed. None of these records gives a location.\n\nThe Alibaba records with regional worker names sit in a directory labeled October 30, 2026, 386 days after the Azure announcement. Each interval runs to the date a record was posted or labeled; the hardware could have been running earlier. The records also describe systems of different sizes and models.\n\nTraining across many servers depends on network cards that move data directly between the memory of different machines, a technique called remote direct memory access (RDMA). In public records from eight Chinese AI operators, every networking reference we found is to NVIDIA’s Mellanox line: six show mlx5 driver interfaces (Alibaba, Baidu, Tencent, Xiaohongshu, Zhipu and Huawei Cloud), one the Mellanox OFED driver (Sand AI) and one a ConnectX-8 card (DeepSeek). None refers to a domestic network card (Figure 5). An interface name identifies a driver family, not the precise adapter.\n\nHuawei’s openUBMC/vpd repository holds the hardware descriptions its server management controllers use to recognize installed parts. The profiles for the Atlas 950 and Atlas 960 SuperPoDs, Huawei’s large Ascend systems, both list NVIDIA ConnectX-7 and BlueField-3 cards (BD_0000000004, SKU 900-9D3B6-F2SV-PA0) alongside Huawei’s own Hi1822; only the Atlas 950 profile lists Huawei’s Hi1872. A profile shows that a system is built to accept a card, not how many systems carry one. Links are pinned to commit 1a229d1a.\n\nAt 7:12 pm PST on December 11, 15 of the 86 GitHub repositories we were tracking returned HTTP 404. A 404 can follow a deletion, a rename or a change in access, and it does not give a reason. We have published twelve archives at github.com/macrogrants: nine dedicated mirrors of watched repositories that returned 404, two dedicated mirrors of repositories outside our watch list, and one collection of event records covering four repositories, two of which are among the 15. Event records preserve metadata, not source code. The archives are listed in Appendix 1.\n\nIn repositories that remained online, Baidu’s PaddlePaddle/HALOps#55 added 17,295 lines across 41 files on December 10, including SM100 and SM103 Blackwell kernels, benchmarks and documentation; #57 reverted the change 209 minutes later (Figure 6). Xiaohongshu’s Relax added Blackwell GPU names to its secret-scanning rules in pull request 965, and a NumericBridge commit checks pull request drafts for the string “H20Z.”\n\nOn December 11, a contributor cited our November report in NVIDIA/cudnn-frontend#3423, which proposes an optional initializer, oblivious_uniform, that would leave no SM-count trace on one uniform-initialization path (Figure 7). An automated review approved it 18 minutes later, and it was unmerged when we captured it. It would not change PyTorch’s defaults or the normal initialization that Tencent’s Hy4-flash used.\n\nFor each fingerprinted case, we divided the training work attributed to Blackwell by the sustained throughput of one GPU and the time available. The cases are seven models fingerprinted in their language weights (DeepSeek-V4-Flash and V4-Pro, Kimi K3, MiniMax-M3, Ling-3.1-flash, Hy4-flash and Qwen4-35B-A3B), plus Qwen3.8-Flash-Next and eight Qwen3.5 models whose connectors carry the fingerprint; Kimi K3.1-Pro shares K3’s initialization and is counted once. Training them once would take a median of about 19,500 GPUs if each lab used its own hardware, or about 10,500 if labs shared pools of each GPU family (Table 5). The estimate assumes the connector cases were trained on the hardware that created their connectors, which the weights do not establish.\n\nAdding the labs’ research, reinforcement learning, closed-model and serving fleets, and the operators that leave no open-weight fingerprint, including ByteDance, Baidu, Alibaba Cloud’s commercial pools and Chinese GPU rental clouds, gives a median of about 126,000 GPUs that Chinese operators can use, in China and in offshore Asian clouds (Figure 8). We estimated and deducted overlap between hosts and tenants, and excluded Paratera’s planned 2027 capacity and UCloud’s withdrawn expansion plan. Our model places about 40,000 of these GPUs on the mainland, or about 27,000 without assumed expansion at unnamed mainland clouds. At that median, the hardware represents about $12.3 billion at owner-equivalent cost, or $11.1 billion to build in the United States, and about 337 MW of provisioned facility power.\n\nTable 5. Estimated Blackwell GPUs, by scenario Link ↗\n\nCounts cover datacenter B200, B300, GB200 and GB300 GPUs, rounded to the nearest 500, and exclude Hopper, consumer and workstation cards, and domestic chips. Each input is a range rather than a point; we drew from those ranges 100,000 times and report the median and the 10th to 90th percentile. The dedicated case assumes each lab trained on its own hardware; the shared case assumes labs drew on common pools of each GPU family, and that reducing a lab’s language-model work shortens its training window in proportion. Modeled average operating power is lower than provisioned power: about 44 MW and 278 MW. Regional medians need not sum to the total.\n\nWe are not confident in these estimates. They rest on assumptions the records cannot confirm: how efficiently each lab used its GPUs, how many tokens each model was trained on, how long each run lasted, whether training stayed on the hardware that created the weights, and the size of fleets that leave no public trace. The ranges reflect those assumptions, not measurement error, and they do not distinguish owned from rented capacity. The Monte Carlo simulation behind these figures is not in the evidence packet; the packet’s calculator recomputes the public workload scenarios for DeepSeek-V4-Pro, V4-Flash and Kimi K3 from the labs’ own model cards. A separate scenario based on regional server trade is described in Appendix 3.\n\nExchange filings give a sense of mainland prices. On December 10, the GPU cloud provider Paratera (920493.BJ) answered an inquiry from the Beijing Stock Exchange, with a non-audit verification by BDO China. It lists RMB 4.42 million to 9.90 million per server for deliveries from June to October, without naming the GPU model of every delivery, and cites U.S. export controls for tight supply. Assuming eight GPUs per server, 13 percent VAT included and RMB 7.20 per dollar, that is $67,900 to $152,100 per GPU before VAT. Combining Paratera with filings from CapitalOnline and UCloud, whose expansion plan was later withdrawn, our model puts installed mainland costs at about $109,000 per B200 or B300 and $141,000 per GB200 or GB300 before VAT (Figure 9). These are modeled costs, not prices any buyer reported.\n\nThe regional evidence is a machine name, not a site visit. For 48 GPUs, Alibaba’s worker names point to Ulanqab or Shanghai; only one of them, 153af237, links to a profiler file, and no other record we found places a machine in a city. Confirming where any of these GPUs sits would require the operator’s records. Affiliations with universities and companies locate people, not machines.\n\nThe fingerprint identifies the hardware that created a model’s starting weights. As in November, that supports, without proving, the inference that the same hardware trained the model, and we have not tied any training run to the machines in Alibaba’s logs. For Qwen3.8-Flash-Next and the Qwen3.5 models, the fingerprint covers only the vision connector. DeepSeek-V4.1-Flash matches NVIDIA’s arithmetic under CPU emulation; we have not repeated the comparison on a physical GPU, and it does not identify a chip generation.\n\nThe fleet and cost figures are scenario medians built on assumptions, not a census. The records also say nothing about how the chips reached their operators, whether export controls were violated, who chose the “L20D” name, or why any repository went offline. Finally, we searched for the layout of NVIDIA’s next generation, Rubin, in 64 Chinese open-weight models and found no match; a negative result covers only the layouts and seeds tested (Appendix 3).\n\nThe hardware records, the weight comparisons and the repository records can be rechecked from a 3.8 MB archive with three commands, run from the extracted folder:\n\npython3 verify.py hardware bash weights/replay.sh python3 verify.py records Each command first checks the archive’s SHA-256 hashes. The first counts 121 distinct GPU UUIDs and nine board serials, reduces 133 worker observations to 48 pairs (40 Ulanqab, 8 Shanghai), and checks the 201 profiler files and the four padded names. The second regenerates the weights: Hy4-flash gives 510 of 512 rows above 0.99 cosine similarity, Qwen4-35B-A3B gives the 152-SM layout the lead in all four groups, and DeepSeek-V4.1-Flash gives 389 × 5,120 + 445 × 256 = 2,105,600 exact values. The third recounts the eight networking records, both Atlas profiles, the 15 404s among 86 repositories, the twelve archives, the HALOps interval and the timeline dates, and recomputes the public workload scenarios against a reference digest.\n\nThe first and third commands run offline with Python 3.10 or later; they check saved records and do not fetch the original logs. The replay needs Linux on x86-64 with FMA, g++ with C++20 and OpenMP, NumPy, requests and 2 GB of temporary space. It downloads about 228 MB of pinned model weights and links a prebuilt SFU-Sim library, which readers should review before running. To follow a record by hand, hardware/worker-pairs.csv gives the line of each UUID, with the worker name on the line before, and hardware/profiles.csv gives the path and hash of each profiler file.\n\nBased on this investigation, we believe that six Chinese AI labs have created models on export-controlled NVIDIA Blackwell hardware, and that Alibaba’s own performance logs name Blackwell machines in Ulanqab and Shanghai. The records do not show how the chips were obtained, and the names are not proof of location. We believe both questions deserve urgent attention from the public.\n\nWhere a clone or surviving fork existed, we pushed the saved Git history unchanged, with the original commit SHAs. Commit counts cover what is reachable through saved refs; we cannot establish that every former ref survived. “Watched” marks repositories among the 15 that returned 404.\n\nFour further watched repositories have recoverable Git material that we have not published; they are listed in the evidence packet’s inventory.\n\nThe ledger records board serial numbers for nine B200s, eight from one benchmark log and one from an NVIDIA driver issue. They belong to GPUs already counted among the 121, and none is among the 48 with regional names. Serial numbers could help the U.S. Commerce Department or NVIDIA trace the original purchasers.\n\n1650625080736 1654925170141 1654925170158 1654925170171 1655025041909 1655025041951 1655025041978 1655025042226 1655025042237 Sand AI’s MagiAttention and MagiCompiler test jobs ran on 42 named machines, each reporting eight B300-class GPUs, or 336 reported slots over time. Their package settings point to mainland mirrors, which establishes neither where the machines are nor how many ran at once. Build logs on GitHub may expire; the job list is in hardware/sand-ai.csv.\n\nOther UUIDs come from the Harbin Institute of Technology (6 B200s), groups associated with the University of Chinese Academy of Sciences (8 B200s) and the University of Electronic Science and Technology of China (4 GB200s, dcgm-exporter#581), a JD.com collaborator (8 B300s) and an openEuler report (1). The author of NVIDIA/nccl#2363, who lists Nanjing University, reported eight B300s on one node; those are not in the ledger.\n\nA separate scenario starts from regional server trade through Southeast Asia and Hong Kong, assumed diversion and enforcement cases, and gives a median of about 277,000 GPUs worldwide, about 107,000 of them on the mainland. It depends heavily on who the customers of offshore capacity are: moving the assumed Chinese share of Southeast Asian capacity from 25 to 75 percent moves the median from about 195,000 to about 331,000. It overlaps with the estimate in Table 5, cannot be added to it, and is not independent confirmation of it. Its inputs are not part of the evidence packet.\n\nWe also searched for the layout of NVIDIA’s Rubin generation. Of 76 Chinese open-weight models we targeted, 66 were accessible and 64 were scanned, with no Rubin match. A deeper search of 35 of them covered 10.70 trillion trials of seed and layout, counting repeated tests across slices. A negative result covers only the layouts and seeds tested.\n\nWe thank Andrew Gritsevskiy at Promontory Labs, whose work flagged the B300 clues behind the “L20D” name.\n\nWill DePue, “Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs,” Unemployment Labs, December 12, 2026, https://unemploymentlabs.com/checkpoint-forensics-2.\n\n@techreport{depue2026alibabatencent, author = {DePue, Will}, title = {{Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs}}, institution = {Unemployment Labs}, year = {2026}, month = dec, url = {https://unemploymentlabs.com/checkpoint-forensics-2} } Contact: Will DePue, will@unemploymentlabs.com.\n\nIn news coverage, please attribute the findings to Will DePue and link to this page.",
+"wordCount": 3559,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Unemployment Labs, Google, NVIDIA, Meta, Semiconductor",
+"isBasedOn": "https://unemploymentlabs.com/checkpoint-forensics-2?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "Google",
+"sameAs": "https://en.wikipedia.org/wiki/Google"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "NVIDIA",
+"sameAs": "https://en.wikipedia.org/wiki/Nvidia"
+},
+{
+"@type": "Organization",
+"name": "Meta",
+"sameAs": "https://en.wikipedia.org/wiki/Meta_Platforms"
+},
+{
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+},
+{
+"@type": "Thing",
+"name": "Semiconductor",
+"sameAs": "https://en.wikipedia.org/wiki/Semiconductor"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Tencent, Alibaba, and independent forensic researchers: Discovered Blackwell GPU numerical fingerprints in recent AI models from Tencent and Alibaba To track the deployment and trail of export-controlled high-performance silicon in AI training Training changed the output layer of Alibaba’s Qwen4-35B-A3B far more. Exposes regulatory blind spots in monitoring cross-border cloud computing under U.S. export controls."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Hardware fingerprinting of model weights demonstrates that physical border controls are insufficient to block access to frontier compute by Chinese AI labs. As cloud leasing and distributed training proliferate, U.S. semiconductor export controls are shifting toward software-layer provenance tracking and complex compliance enforcement."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/65c00ed0c62c6910" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <img src="https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2" alt="Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+            Primary Source: Unemployment Labs
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Unemployment Labs</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Researchers identified hardware patterns via PyTorch CUDA thread spacing in public model weights and logs, bringing the total number of Chinese AI labs flagged to six. While the records do not confirm physical chip locations or procurement channels, the findings highlight persistent vulnerabilities in enforcing U.S. export controls on cross-border computing resources.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Tencent, Alibaba, and independent forensic researchers: Discovered Blackwell GPU numerical fingerprints in recent AI models from Tencent and Alibaba</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To track the deployment and trail of export-controlled high-performance silicon in AI training</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Training changed the output layer of Alibaba’s Qwen4-35B-A3B far more.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Exposes regulatory blind spots in monitoring cross-border cloud computing under U.S. export controls.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Unemployment Labs Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Our forensic analysis finds the fingerprint of NVIDIA’s export-controlled Blackwell GPUs in new models from Tencent and Alibaba, bringing the number of Chinese AI labs we have identified to six, and Alibaba’s public performance logs tie 48 Blackwell GPUs to machines named for Ulanqab and Shanghai. In November we reported that models from DeepSeek, Moonshot AI, MiniMax and Ant Group carry the numerical pattern left by Blackwell GPUs. Tencent’s Hy4-flash and Alibaba’s Qwen4-35B-A3B now show the same pattern, while earlier models from both companies read as NVIDIA’s older Hopper generation. Among 90 GPU identifiers in Alibaba’s performance logs, 48 appear beside machine names that point to Ulanqab, in Inner Mongolia, or Shanghai. In all, we recovered 121 distinct Blackwell GPU identifiers from public records.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The evidence comes from public sources: published model weights, logs and profiler files posted to GitHub, and filings on the Beijing Stock Exchange. It shows which hardware created the models’ starting weights and what Alibaba’s machines call themselves. It does not establish where any chip physically sits, how the chips were obtained, or who chose the names they report. Using those findings, we estimate that Chinese operators can use about 126,000 datacenter Blackwell GPUs worldwide, of which our model places 27,000 to 40,000 on the mainland. That estimate rests on assumptions the records cannot confirm.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We used the method described in the November report. On the PyTorch CUDA path we studied, each SM contributes 2,048 threads to the generator that fills a model’s starting weights, so the number of SMs sets the spacing of the random values: 303,104 positions apart on a 148-SM chip (B200 or B300) and 311,296 on a 152-SM chip (GB200 or GB300). The same seed on a different chip puts the same numbers in different places.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Table 1. Hardware fingerprints in Tencent and Alibaba models, and the four labs reported in November Link ↗</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">• Requires a U.S. license for export to China; none have been reported.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The last four rows were reported in November; see Table 1 of that report for each lab’s earlier models. Kimi K3.1-Pro was released in November 2026. The Hopper readings for Hy4-preview and Qwen3.8 are from the November report and cannot distinguish an H800 from an H100 SXM or H200.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Tencent’s Hy4-flash preserves its starting values almost intact. We regenerated the last 512 rows of its token embedding table with seed 3952 on the 152-SM layout. 119 entire rows, of 3,072 values each, matched bit for bit, and 510 of the 512 rows exceeded a cosine similarity of 0.99. Across all 512 rows the cosine similarity was 0.999757; with seed 3951 it was 0.000264.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Training changed the output layer of Alibaba’s Qwen4-35B-A3B far more. We subtracted each column’s mean and measured the remaining correlation with the regenerated starting values; a small but consistent correlation means a trace of the starting values survived training. We chose the seed (3952), the offset (6980, the position in the random sequence where this layer’s values begin) and the layout using rows 1,024 to 5,120, then fixed them and tested three later groups of rows (Table 2). In each, the 152-SM layout gave the highest correlation of the 22 layouts we tested. On the last group, moving the offset forward by four reduced the correlation to 0.000150, and seed 3951 gave 0.000235. Among the NVIDIA layouts tested, 152 SMs fits the GB200 or GB300; the specially configured AMD alternative described in November applies here as well.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Table 2. Qwen4’s output weights. We chose the seed and offset using the first group of rows; the 152-SM layout gave the highest correlation in each of the other three groups Link ↗</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We also found Blackwell layouts in a smaller part of other Alibaba models: the connector that passes a vision model’s output to the language model, in Qwen3.8-Flash-Next and eight Qwen3.5 models. These matches cover only the connector. In Qwen3.5-35B-A3B, the language model’s output layer reads as Hopper while its connector reads as B200 or B300, so the two parts were started on different hardware.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The November method found nothing in DeepSeek-V4.1-Flash because its starting values were generated in a single linear sequence, in which each value depends only on its position. The number of SMs leaves no spacing to detect. The arithmetic that turns those random numbers into starting values does leave a trace. NVIDIA’s curand_normal4 computes logarithms, sines and cosines in a particular way, and when a value lands close to a rounding boundary, small differences in that arithmetic change the last bit stored.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We emulated NVIDIA’s arithmetic on a CPU, including the special-function unit through the SFU-Sim library, with DeepSeek’s seeds 953049583 and 413393092. We selected rows whose first half agreed on at least 99 percent of values with a separate double-precision calculation, then compared every selected value. The emulation reproduced all 2,105,600 selected 16-bit values exactly: 389 rows of 5,120 values and 445 rows of 256 values across the two embedding tables (Figure 2). The second halves of those rows, 1,052,800 values that played no part in selecting them, are included in the total. These are rows we had examined before, so this is a retrospective check.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The emulation produces identical values for NVIDIA’s Ampere (sm_80) and Blackwell (sm_100, sm_120) targets, so the result identifies NVIDIA’s arithmetic, not a chip generation. We have not repeated it on a physical GPU, and another implementation of the same arithmetic would produce the same values. We exclude V4.1-Flash from every Blackwell count in this report.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Alibaba’s kernel performance tests, preserved in our KernelSchema archive, record a worker name on the line before each GPU identifier (UUID). The archive holds 90 distinct Alibaba-linked Blackwell UUIDs. Across 133 observations, 48 of them appear beside a regional worker name, as 48 distinct pairs of UUID and worker, and each of the 48 appears in only one region (Table 3). The other 42 carry no regional tag. Alibaba Cloud’s region list uses wulanchabu for Ulanqab and shanghai for Shanghai, which is why we read wlcb and sh as those cities (Figure 1). Andrew Gritsevskiy at Promontory Labs first flagged the B300 clues in these files.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Table 3. Worker names beside Alibaba-linked GPU identifiers Link ↗</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The profiler files discussed below contain no UUIDs, so they cannot be joined to a region directly. One GPU links them across runs. The first five kernel names and timings in a profiler capture match the profiling results for the GPU whose UUID begins 153af237, and that UUID appears beside a worker name containing wlcb. We found no such link for any other UUID, and none for Shanghai.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The other 31 UUIDs in our ledger come from six further sources: course and research code from Peking University, the Harbin Institute of Technology and groups associated with the University of Chinese Academy of Sciences and the University of Electronic Science and Technology of China, a JD.com collaborator, and an openEuler report. At Peking University, students in a high-performance computing seminar (hpcgame.pku.edu.cn) posted 12 B300 profiler captures, and four distinct B300 UUIDs appear in separate experiment records. An affiliation does not locate the machines. The ledger also records nine B200 board serial numbers, listed in Appendix 2 with the Sand AI test machines.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In 201 distinct Nsight Compute profiler files from Alibaba’s logs, the field pciDeviceId reports the ID of NVIDIA’s China-market L20 (0x26BA) while pciExtDeviceId reports 0x3182, which NVIDIA’s name table lists as a B300 (Table 4). In NVIDIA’s open driver, the second field is taken from the upper 16 bits of the first, so the two should agree. The same files report 148 SMs and compute capability 10.3; an L20 has compute capability 8.9. The subsystem code matches the L20 entry (1957) rather than the listed B300 pairing (20E6).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Table 4. PCI fields in Alibaba’s profiler files Link ↗</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A separate set of selection logs for driver 580.105.08 lists 38 Alibaba-linked cards, all reporting the name “NVIDIA L20D”: 34 as the plain name and four followed by eight spaces. Those spaces bring the name to 19 bytes, the length of “NVIDIA B300 SXM6 AC” (Figure 3). “L20D” does not appear in the name table of that driver version. The selection logs and the profiler files are different records, and neither shows who chose the name.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We measured from October 9, 2025, when Microsoft Azure announced a cluster of more than 4,600 GB300s for OpenAI (Figure 4). On November 14, 36 days later, a developer posted logs from eight B300s running Ubuntu on an Alibaba Cloud Linux 3 kernel (vllm#28707); the kernel does not identify who operated the machines. In January 2026, at 103 days, the Shanghai cloud company DaoCloud reported four GB300s in two issues that may describe the same node (vllm#32647, #33074). On March 5, at 147 days, an engineer affiliated with the Chinese network equipment maker Ruijie Networks reported a bug while benchmarking 16 servers with eight B300s each and 128 ConnectX-8 network cards (NVIDIA/nccl#2035); the reporter later said the cluster had been reclaimed. None of these records gives a location.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The Alibaba records with regional worker names sit in a directory labeled October 30, 2026, 386 days after the Azure announcement. Each interval runs to the date a record was posted or labeled; the hardware could have been running earlier. The records also describe systems of different sizes and models.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Training across many servers depends on network cards that move data directly between the memory of different machines, a technique called remote direct memory access (RDMA). In public records from eight Chinese AI operators, every networking reference we found is to NVIDIA’s Mellanox line: six show mlx5 driver interfaces (Alibaba, Baidu, Tencent, Xiaohongshu, Zhipu and Huawei Cloud), one the Mellanox OFED driver (Sand AI) and one a ConnectX-8 card (DeepSeek). None refers to a domestic network card (Figure 5). An interface name identifies a driver family, not the precise adapter.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Huawei’s openUBMC/vpd repository holds the hardware descriptions its server management controllers use to recognize installed parts. The profiles for the Atlas 950 and Atlas 960 SuperPoDs, Huawei’s large Ascend systems, both list NVIDIA ConnectX-7 and BlueField-3 cards (BD_0000000004, SKU 900-9D3B6-F2SV-PA0) alongside Huawei’s own Hi1822; only the Atlas 950 profile lists Huawei’s Hi1872. A profile shows that a system is built to accept a card, not how many systems carry one. Links are pinned to commit 1a229d1a.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">At 7:12 pm PST on December 11, 15 of the 86 GitHub repositories we were tracking returned HTTP 404. A 404 can follow a deletion, a rename or a change in access, and it does not give a reason. We have published twelve archives at github.com/macrogrants: nine dedicated mirrors of watched repositories that returned 404, two dedicated mirrors of repositories outside our watch list, and one collection of event records covering four repositories, two of which are among the 15. Event records preserve metadata, not source code. The archives are listed in Appendix 1.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In repositories that remained online, Baidu’s PaddlePaddle/HALOps#55 added 17,295 lines across 41 files on December 10, including SM100 and SM103 Blackwell kernels, benchmarks and documentation; #57 reverted the change 209 minutes later (Figure 6). Xiaohongshu’s Relax added Blackwell GPU names to its secret-scanning rules in pull request 965, and a NumericBridge commit checks pull request drafts for the string “H20Z.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On December 11, a contributor cited our November report in NVIDIA/cudnn-frontend#3423, which proposes an optional initializer, oblivious_uniform, that would leave no SM-count trace on one uniform-initialization path (Figure 7). An automated review approved it 18 minutes later, and it was unmerged when we captured it. It would not change PyTorch’s defaults or the normal initialization that Tencent’s Hy4-flash used.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For each fingerprinted case, we divided the training work attributed to Blackwell by the sustained throughput of one GPU and the time available. The cases are seven models fingerprinted in their language weights (DeepSeek-V4-Flash and V4-Pro, Kimi K3, MiniMax-M3, Ling-3.1-flash, Hy4-flash and Qwen4-35B-A3B), plus Qwen3.8-Flash-Next and eight Qwen3.5 models whose connectors carry the fingerprint; Kimi K3.1-Pro shares K3’s initialization and is counted once. Training them once would take a median of about 19,500 GPUs if each lab used its own hardware, or about 10,500 if labs shared pools of each GPU family (Table 5). The estimate assumes the connector cases were trained on the hardware that created their connectors, which the weights do not establish.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Adding the labs’ research, reinforcement learning, closed-model and serving fleets, and the operators that leave no open-weight fingerprint, including ByteDance, Baidu, Alibaba Cloud’s commercial pools and Chinese GPU rental clouds, gives a median of about 126,000 GPUs that Chinese operators can use, in China and in offshore Asian clouds (Figure 8). We estimated and deducted overlap between hosts and tenants, and excluded Paratera’s planned 2027 capacity and UCloud’s withdrawn expansion plan. Our model places about 40,000 of these GPUs on the mainland, or about 27,000 without assumed expansion at unnamed mainland clouds. At that median, the hardware represents about $12.3 billion at owner-equivalent cost, or $11.1 billion to build in the United States, and about 337 MW of provisioned facility power.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Table 5. Estimated Blackwell GPUs, by scenario Link ↗</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Counts cover datacenter B200, B300, GB200 and GB300 GPUs, rounded to the nearest 500, and exclude Hopper, consumer and workstation cards, and domestic chips. Each input is a range rather than a point; we drew from those ranges 100,000 times and report the median and the 10th to 90th percentile. The dedicated case assumes each lab trained on its own hardware; the shared case assumes labs drew on common pools of each GPU family, and that reducing a lab’s language-model work shortens its training window in proportion. Modeled average operating power is lower than provisioned power: about 44 MW and 278 MW. Regional medians need not sum to the total.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We are not confident in these estimates. They rest on assumptions the records cannot confirm: how efficiently each lab used its GPUs, how many tokens each model was trained on, how long each run lasted, whether training stayed on the hardware that created the weights, and the size of fleets that leave no public trace. The ranges reflect those assumptions, not measurement error, and they do not distinguish owned from rented capacity. The Monte Carlo simulation behind these figures is not in the evidence packet; the packet’s calculator recomputes the public workload scenarios for DeepSeek-V4-Pro, V4-Flash and Kimi K3 from the labs’ own model cards. A separate scenario based on regional server trade is described in Appendix 3.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Exchange filings give a sense of mainland prices. On December 10, the GPU cloud provider Paratera (920493.BJ) answered an inquiry from the Beijing Stock Exchange, with a non-audit verification by BDO China. It lists RMB 4.42 million to 9.90 million per server for deliveries from June to October, without naming the GPU model of every delivery, and cites U.S. export controls for tight supply. Assuming eight GPUs per server, 13 percent VAT included and RMB 7.20 per dollar, that is $67,900 to $152,100 per GPU before VAT. Combining Paratera with filings from CapitalOnline and UCloud, whose expansion plan was later withdrawn, our model puts installed mainland costs at about $109,000 per B200 or B300 and $141,000 per GB200 or GB300 before VAT (Figure 9). These are modeled costs, not prices any buyer reported.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The regional evidence is a machine name, not a site visit. For 48 GPUs, Alibaba’s worker names point to Ulanqab or Shanghai; only one of them, 153af237, links to a profiler file, and no other record we found places a machine in a city. Confirming where any of these GPUs sits would require the operator’s records. Affiliations with universities and companies locate people, not machines.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The fingerprint identifies the hardware that created a model’s starting weights. As in November, that supports, without proving, the inference that the same hardware trained the model, and we have not tied any training run to the machines in Alibaba’s logs. For Qwen3.8-Flash-Next and the Qwen3.5 models, the fingerprint covers only the vision connector. DeepSeek-V4.1-Flash matches NVIDIA’s arithmetic under CPU emulation; we have not repeated the comparison on a physical GPU, and it does not identify a chip generation.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The fleet and cost figures are scenario medians built on assumptions, not a census. The records also say nothing about how the chips reached their operators, whether export controls were violated, who chose the “L20D” name, or why any repository went offline. Finally, we searched for the layout of NVIDIA’s next generation, Rubin, in 64 Chinese open-weight models and found no match; a negative result covers only the layouts and seeds tested (Appendix 3).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The hardware records, the weight comparisons and the repository records can be rechecked from a 3.8 MB archive with three commands, run from the extracted folder:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">python3 verify.py hardware bash weights/replay.sh python3 verify.py records Each command first checks the archive’s SHA-256 hashes. The first counts 121 distinct GPU UUIDs and nine board serials, reduces 133 worker observations to 48 pairs (40 Ulanqab, 8 Shanghai), and checks the 201 profiler files and the four padded names. The second regenerates the weights: Hy4-flash gives 510 of 512 rows above 0.99 cosine similarity, Qwen4-35B-A3B gives the 152-SM layout the lead in all four groups, and DeepSeek-V4.1-Flash gives 389 × 5,120 + 445 × 256 = 2,105,600 exact values. The third recounts the eight networking records, both Atlas profiles, the 15 404s among 86 repositories, the twelve archives, the HALOps interval and the timeline dates, and recomputes the public workload scenarios against a reference digest.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The first and third commands run offline with Python 3.10 or later; they check saved records and do not fetch the original logs. The replay needs Linux on x86-64 with FMA, g++ with C++20 and OpenMP, NumPy, requests and 2 GB of temporary space. It downloads about 228 MB of pinned model weights and links a prebuilt SFU-Sim library, which readers should review before running. To follow a record by hand, hardware/worker-pairs.csv gives the line of each UUID, with the worker name on the line before, and hardware/profiles.csv gives the path and hash of each profiler file.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Based on this investigation, we believe that six Chinese AI labs have created models on export-controlled NVIDIA Blackwell hardware, and that Alibaba’s own performance logs name Blackwell machines in Ulanqab and Shanghai. The records do not show how the chips were obtained, and the names are not proof of location. We believe both questions deserve urgent attention from the public.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Where a clone or surviving fork existed, we pushed the saved Git history unchanged, with the original commit SHAs. Commit counts cover what is reachable through saved refs; we cannot establish that every former ref survived. “Watched” marks repositories among the 15 that returned 404.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Four further watched repositories have recoverable Git material that we have not published; they are listed in the evidence packet’s inventory.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The ledger records board serial numbers for nine B200s, eight from one benchmark log and one from an NVIDIA driver issue. They belong to GPUs already counted among the 121, and none is among the 48 with regional names. Serial numbers could help the U.S. Commerce Department or NVIDIA trace the original purchasers.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">1650625080736 1654925170141 1654925170158 1654925170171 1655025041909 1655025041951 1655025041978 1655025042226 1655025042237 Sand AI’s MagiAttention and MagiCompiler test jobs ran on 42 named machines, each reporting eight B300-class GPUs, or 336 reported slots over time. Their package settings point to mainland mirrors, which establishes neither where the machines are nor how many ran at once. Build logs on GitHub may expire; the job list is in hardware/sand-ai.csv.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Other UUIDs come from the Harbin Institute of Technology (6 B200s), groups associated with the University of Chinese Academy of Sciences (8 B200s) and the University of Electronic Science and Technology of China (4 GB200s, dcgm-exporter#581), a JD.com collaborator (8 B300s) and an openEuler report (1). The author of NVIDIA/nccl#2363, who lists Nanjing University, reported eight B300s on one node; those are not in the ledger.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A separate scenario starts from regional server trade through Southeast Asia and Hong Kong, assumed diversion and enforcement cases, and gives a median of about 277,000 GPUs worldwide, about 107,000 of them on the mainland. It depends heavily on who the customers of offshore capacity are: moving the assumed Chinese share of Southeast Asian capacity from 25 to 75 percent moves the median from about 195,000 to about 331,000. It overlaps with the estimate in Table 5, cannot be added to it, and is not independent confirmation of it. Its inputs are not part of the evidence packet.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We also searched for the layout of NVIDIA’s Rubin generation. Of 76 Chinese open-weight models we targeted, 66 were accessible and 64 were scanned, with no Rubin match. A deeper search of 35 of them covered 10.70 trillion trials of seed and layout, counting repeated tests across slices. A negative result covers only the layouts and seeds tested.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We thank Andrew Gritsevskiy at Promontory Labs, whose work flagged the B300 clues behind the “L20D” name.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Will DePue, “Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs,” Unemployment Labs, December 12, 2026, https://unemploymentlabs.com/checkpoint-forensics-2.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">@techreport{depue2026alibabatencent, author = {DePue, Will}, title = {{Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs}}, institution = {Unemployment Labs}, year = {2026}, month = dec, url = {https://unemploymentlabs.com/checkpoint-forensics-2} } Contact: Will DePue, will@unemploymentlabs.com.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In news coverage, please attribute the findings to Will DePue and link to this page.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Hardware fingerprinting of model weights demonstrates that physical border controls are insufficient to block access to frontier compute by Chinese AI labs. As cloud leasing and distributed training proliferate, U.S. semiconductor export controls are shifting toward software-layer provenance tracking and complex compliance enforcement.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://unemploymentlabs.com/checkpoint-forensics-2?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Unemployment Labs</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/fdefc4e50bba3357" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Kaiser nurses set to strike over AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Kaiser nurses set to strike over AI</h4>
+            </a>
+            
+            <a href="/news/593924d1b9fa5cec" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://i.insider.com/6b1da028cc2b68f64e732e4d?width=1200&amp;format=jpeg" alt="OpenAI releases twelve manuscripts claiming solutions to long-standing math problems, including the abc and Schanuel conjectures, some with Lean-verified proofs (Truman Dickerson/Business Insider)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Business Insider</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI releases twelve manuscripts claiming solutions to long-standing math problems, including the abc and Schanuel conjectures, some with Lean-verified proofs (Truman Dickerson/Business Insider)</h4>
+            </a>
+            
+            <a href="/news/823e00bfa4a4cb9f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="How to make AI-generated code reliable enough for production" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat AI</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">How to make AI-generated code reliable enough for production</h4>
+            </a>
+            
+            <a href="/news/3239fce76f0326e5" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/wsj_3f1da5d044f47510.jpg" alt="The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "65c00ed0c62c6910",
+      type: "news",
+      title: "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)",
+      snippet: "Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA&#x27;s export-controlled Blackwell GPUs. Resear",
+      url: window.location.href,
+      image_url: "https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
