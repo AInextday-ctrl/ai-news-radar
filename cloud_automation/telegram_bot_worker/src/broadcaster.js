@@ -36,6 +36,18 @@ export function buildActionDeepLink(env, payload) {
   return `https://t.me/${bot}?start=${payload}`;
 }
 
+export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
+  const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarGlobal").replace(/^@/, "");
+  const groupUrl = `https://t.me/${pubHandle}`;
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const prefix = isZh
+    ? "📡 AI 情报雷达 · 彭博/WSJ/FT 深度 AI 资讯 + 24h 飙升工具（每日免费领 2+5）"
+    : "📡 AI News Radar · Bloomberg/WSJ/FT AI Briefings & 24h Surging Tools (Free Daily 2+5)";
+  const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
+  const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
+  return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
+}
+
 /**
  * Generates clean, high-signal multi-language Telegram Search Engine hashtags
  * (indexed by Telegram Global Search, TGStat, Telemetr, Jisou, SuperIndex, etc.)
@@ -60,6 +72,7 @@ export function buildMultilingualSeoHashtags(articles = []) {
     ["wall street journal", "#WSJ"],
     ["financial times", "#FinancialTimes"],
     ["openai", "#OpenAI"],
+    ["chatgpt", "#ChatGPT"],
     ["anthropic", "#Anthropic"],
     ["claude", "#Claude"],
     ["gemini", "#Gemini"],
@@ -67,6 +80,8 @@ export function buildMultilingualSeoHashtags(articles = []) {
     ["nvidia", "#Nvidia"],
     ["xai", "#xAI"],
     ["meta", "#MetaAI"],
+    ["agent", "#AIAgent"],
+    ["open source", "#AITools"],
   ];
 
   for (const [kw, tag] of entityMap) {
@@ -176,7 +191,12 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   lines.push("<code>────────────────────────</code>");
   lines.push(await buildVipUnlockBannerHtml(env, lang));
   lines.push("");
-  lines.push(`<i>${buildMultilingualSeoHashtags([...freePremium, ...freeStandard, ...maskedTeasers])}</i>`);
+  lines.push(buildMultilingualSeoHashtags([...freePremium, ...freeStandard, ...maskedTeasers]));
+
+  const leadHint = (freePremium[0] || freeStandard[0])
+    ? (lang === "zh-hans" ? (freePremium[0] || freeStandard[0]).title_zh : (freePremium[0] || freeStandard[0]).title_en) || ""
+    : "";
+  const shareLabel = lang === "zh-hans" || lang === "zh-hant" ? "📤 转发早报给好友" : "📤 Share Briefing";
 
   const replyMarkup = {
     inline_keyboard: [
@@ -186,7 +206,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
       ],
       [
         { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
-        { text: t(lang, "btnGuide"), url: buildActionDeepLink(env, "help") },
+        { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
   };
@@ -194,18 +214,18 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   return { text: lines.join("\n"), replyMarkup };
 }
 
-export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing") {
+export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
-  const defaultLang = env.DEFAULT_LANG || "en";
-  const built = await buildPublicDigestMessage(env, { lang: defaultLang, slotLabel });
+  const targetLang = langOverride || env.DEFAULT_LANG || "en";
+  const built = await buildPublicDigestMessage(env, { lang: targetLang, slotLabel });
   if (!built) return { ok: false, skipped: "No articles available" };
 
   const res = await sendMessage(env, chatId, built.text, {
     reply_markup: built.replyMarkup,
   });
-  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id };
+  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang };
 }
 
 /**
@@ -271,13 +291,20 @@ export async function buildPublicRealtimeFlashMessage(env, articles = [], { lang
   lines.push("<code>────────────────────────</code>");
   lines.push(await buildVipUnlockBannerHtml(env, lang));
   lines.push("");
-  lines.push(`<i>${buildMultilingualSeoHashtags(newsOnly)}</i>`);
+  lines.push(buildMultilingualSeoHashtags(newsOnly));
+
+  const flashHint = top3[0] ? (lang === "zh-hans" ? top3[0].title_zh : top3[0].title_en) || "" : "";
+  const shareLabel = lang === "zh-hans" || lang === "zh-hant" ? "📤 转发快讯" : "📤 Share Flash";
 
   const replyMarkup = {
     inline_keyboard: [
       [
         { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
         { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
+      ],
+      [
+        { text: t(lang, "btnLang"), url: buildActionDeepLink(env, "lang") },
+        { text: shareLabel, url: buildShareGroupUrl(env, flashHint, lang) },
       ],
     ],
   };
@@ -331,7 +358,7 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
       ],
       [
         { text: "👑 Unlock VIP Priority (USDT)", url: buildActionDeepLink(env, "vip") },
-        { text: "❓ Guide / 指南", url: buildActionDeepLink(env, "help") },
+        { text: "📤 Share / 分享本群", url: buildShareGroupUrl(env, "", "en") },
       ],
     ],
   };

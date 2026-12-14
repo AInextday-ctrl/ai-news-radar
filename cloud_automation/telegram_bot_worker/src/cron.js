@@ -80,6 +80,14 @@ async function processVipExpirations(env) {
   return { reminded, removed };
 }
 
+export function pickDigestLangForSlot(hmStr, defaultLang = "en") {
+  // Bilingual UTC rotation: Beijing 08:30 (00:30 UTC) & Asia/Americas evening (17:30 UTC) -> Chinese;
+  // EU/US morning slots (05:30, 12:30 UTC) -> Global English. Feeds both EN & ZH Telegram search engines daily!
+  if (hmStr === "00:30" || hmStr === "17:30") return "zh-hans";
+  if (hmStr === "05:30" || hmStr === "12:30") return "en";
+  return defaultLang || "en";
+}
+
 async function maybePushScheduledDigest(env, now = new Date()) {
   const slots = String(env.DIGEST_UTC_SLOTS || "00:30,05:30,12:30,17:30")
     .split(",")
@@ -95,7 +103,8 @@ async function maybePushScheduledDigest(env, now = new Date()) {
   const lastSlot = await getSystemState(env, "last_digest_slot", "");
   if (lastSlot === slotKey) return { skipped: true };
 
-  const res = await pushPublicScheduledDigest(env, `${getUtcDateStr(now)} · ${currentHm} UTC`);
+  const slotLang = pickDigestLangForSlot(currentHm, env.DEFAULT_LANG || "en");
+  const res = await pushPublicScheduledDigest(env, `${getUtcDateStr(now)} · ${currentHm} UTC`, slotLang);
   if (res?.ok) {
     await setSystemState(env, "last_digest_slot", slotKey);
   }
