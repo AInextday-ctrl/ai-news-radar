@@ -140,49 +140,62 @@ async function fetchRecentTrc20Transfers(env, walletAddress) {
   }));
 }
 
+function getBaseRpcCandidates(env) {
+  const configured = String(env.BASE_RPC_URL || "").trim();
+  const list = [
+    "https://base-rpc.publicnode.com",
+    configured || "https://mainnet.base.org",
+    "https://base.meowrpc.com",
+  ].filter(Boolean);
+  return [...new Set(list)];
+}
+
+async function baseRpcCall(env, method, params) {
+  const rpcs = getBaseRpcCandidates(env);
+  for (const rpcUrl of rpcs) {
+    try {
+      const res = await fetch(rpcUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      });
+      if (!res.ok) continue;
+      const json = await res.json().catch(() => null);
+      if (json && !json.error && json.result !== undefined) {
+        return json.result;
+      }
+    } catch {
+      // Fail over to next public Base RPC
+    }
+  }
+  return null;
+}
+
 /**
- * Fetches recent ERC-20 Transfer logs TO our Base cold wallet via Base JSON-RPC `eth_getLogs`.
+ * Fetches recent ERC-20 Transfer logs TO our Base cold wallet via Base JSON-RPC `eth_getLogs`
+ * with automatic multi-RPC failover (avoids publicnode/mainnet 429 rate limits).
  */
 async function fetchRecentBaseTransfers(env, walletAddress, network) {
   const tokenInfo = TOKEN_CONTRACTS[network];
   if (!tokenInfo) return [];
-  const rpcUrl = env.BASE_RPC_URL || "https://mainnet.base.org";
 
-  // 1. Get latest block number
-  const blockRes = await fetch(rpcUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }),
-  });
-  if (!blockRes.ok) return [];
-  const blockJson = await blockRes.json();
-  const latestBlock = parseInt(blockJson?.result || "0x0", 16);
+  const latestHex = await baseRpcCall(env, "eth_blockNumber", []);
+  const latestBlock = parseInt(latestHex || "0x0", 16);
   if (!latestBlock) return [];
 
   // Base produces ~1 block every 2 seconds => 1200 blocks ≈ 40 minutes
   const fromBlock = Math.max(0, latestBlock - 1200);
   const toTopic = padEvmAddressTopic(walletAddress);
 
-  const logsRes = await fetch(rpcUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 2,
-      method: "eth_getLogs",
-      params: [
-        {
-          fromBlock: `0x${fromBlock.toString(16)}`,
-          toBlock: `0x${latestBlock.toString(16)}`,
-          address: tokenInfo.contract,
-          topics: [ERC20_TRANSFER_TOPIC, null, toTopic],
-        },
-      ],
-    }),
-  });
-  if (!logsRes.ok) return [];
-  const logsJson = await logsRes.json();
-  const logs = Array.isArray(logsJson?.result) ? logsJson.result : [];
+  const logs = await baseRpcCall(env, "eth_getLogs", [
+    {
+      fromBlock: `0x${fromBlock.toString(16)}`,
+      toBlock: `0x${latestBlock.toString(16)}`,
+      address: tokenInfo.contract,
+      topics: [ERC20_TRANSFER_TOPIC, null, toTopic],
+    },
+  ]);
+  if (!Array.isArray(logs)) return [];
 
   return logs.map((log) => ({
     txHash: String(log.transactionHash || "").toLowerCase(),
@@ -371,19 +384,7 @@ export async function verifyManualTxHash(env, userId, rawTxHash) {
   const minAcceptedMicro = BigInt(Math.floor(Number(order.base_amount) * 0.98 * 1_000_000));
 
   if (isEvm && (order.network === "base_usdc" || order.network === "base_usdt")) {
-    const rpcUrl = env.BASE_RPC_URL || "https://mainnet.base.org";
-    const res = await fetch(rpcUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "eth_getTransactionReceipt",
-        params: [normalizedHash],
-      }),
-    });
-    const json = await res.json().catch(() => null);
-    const receipt = json?.result;
+    const receipt = await baseRpcCall(env, "eth_getTransactionReceipt", [normalizedHash]);
     if (!receipt || receipt.status !== "0x1") return { ok: false, reason: "tx_not_confirmed" };
 
     const expectedToTopic = padEvmAddressTopic(order.pay_address);
