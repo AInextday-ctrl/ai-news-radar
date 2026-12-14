@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-14 02:07:21 UTC",
+  "generated_at": "2026-12-14 02:21:10 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-14 02:07:21 UTC",
+      "updated_at": "2026-12-14 02:21:10 UTC",
       "headline_item": {
         "id": "dc86317a6c36ba5b",
         "tag_zh": "📰 业界动态",
@@ -65,66 +65,68 @@
           "industry_impact_en": "When a single-stock leveraged ETF grows large enough to drive the underlying asset's volatility, hedging mechanics create a dangerous feedback loop with market speculation. This event marks a critical turning point where AI capital mania spills over into high-risk derivatives, forcing regulators to tighten oversight on extreme leverage structures."
         },
         {
-          "id": "d2b7a84f88d0297c",
+          "id": "2b0cd2856b57f909",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "微软 Azure 存储遭遇全球大范围故障",
-          "title_en": "An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it \"found no evidence of a cybersecurity event\" (Simon Sharwood/The Register)",
-          "source": "The Register",
-          "author": "The Register",
-          "cover_image": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "image_url": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-          "published_at": "2026-12-14T01:07:46+00:00",
-          "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
-          "event_summary_zh": "微软 Azure 存储服务因底层主机代理软件漏洞引发大面积宕机，波及除中国外全球30多个区域的多项核心云服务",
-          "event_summary_en": "Microsoft's Azure storage service suffered a major multi-region outage starting around 17:30 UTC on December 13, 2026, affecting over 30 regions due to a host agent memory corruption bug in RDAgent. The incident paralyzed dozens of core services including Azure SQL Database and Virtual Machines, prompting Microsoft to halt updates and deploy automated recovery procedures.",
+          "title_zh": "青年群体对生成式AI内容反感度持续攀升",
+          "title_en": "Young viewers are rapidly losing interest in AI-made content",
+          "source": "Hacker News",
+          "author": "randycupertino",
+          "cover_image": "https://cdn.kidscreen.com/wp/wp-content/uploads/2026/05/vitaly-gariev-ZFEs1Xhbhl4-unsplash1.jpg",
+          "image_url": "https://cdn.kidscreen.com/wp/wp-content/uploads/2026/05/vitaly-gariev-ZFEs1Xhbhl4-unsplash1.jpg",
+          "published_at": "2026-12-14T01:37:28Z",
+          "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
+          "event_summary_zh": "媒体研究机构Luminate发布的报告显示，美国Z世代与Alpha世代对AI生成影视和音乐的接受度在2025年下半年显著下降",
+          "event_summary_en": "A report by media research firm Luminate surveying 2,000 consumers over 13 reveals that aversion to AI-generated movies, shows, and music among Gen Z and Alpha in the US significantly increased between May and November 2025. Young audiences showed declining comfort levels across all production categories, including digital replicas, AI scripts, and machine-composed music. This trend indicates that studio efforts to cut production costs using AI face severe cultural pushback from key young demographics.",
           "core_facts_zh": [
-            "【核心事件】微软公司（Microsoft Azure 团队）在全球 Azure 云服务多区域（除中国区外）：因主机代理（RDAgent）内存损坏和配置缺陷引发大规模存储服务不可用，导致虚拟机、SQL数据库、容器注册表等十余项核心服务瘫痪",
-            "【起因与机理】近期发布的软件更新中包含导致宿主机管理代理异常终止或无法启动的代码漏洞",
-            "【关键数据与实测】微软公司旗下的 Azure 存储服务于 2026 年 12 月 13 日 UTC 时间 17:30 左右突发重大故障，因宿主机管理组件“RDAgent”出现内存损坏及代码缺陷，导致超 30 个区域的计算、数据库与备份等十余项核心云服务陷入瘫痪。",
-            "【涉及范围与推进】微软已暂停相关更新并验证无需重启的修复程序，正推进全面自动化恢复。"
+            "【核心事件】媒体研究机构 Luminate在美国消费市场：发布生成式AI在音乐、电影与电视领域的消费调研报告，指出Z世代与Alpha世代对AI内容的接受度呈净负增长且在不断恶化",
+            "【起因与机理】年轻一代对人工智能深度介入创意与文娱产业产生强烈的文化防御与抵触情绪",
+            "【关键数据与实测】Z世代与Alpha世代对AI影视内容的净负份额从-6%扩大至-13%。",
+            "【各方立场与态度】内容产业单纯追求降本增效的AI化转型正遭遇核心年轻受众的信任危机。"
           ],
           "core_facts_en": [
-            "[Core Event] Microsoft Azure Team: Widespread service outage affecting storage and core infrastructure like VMs and SQL Databases due to RDAgent failures",
-            "[Root Cause & Mechanism] A recent software or configuration update introduced a bug causing memory corruption within the Host Agent",
-            "[Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.",
-            "[Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery."
+            "[Core Event] Media research firm Luminate (US consumer market): Published a report showing declining acceptance and growing aversion toward AI-generated entertainment among Gen Z and Alpha",
+            "[Root Cause & Mechanism] Growing cultural resistance among youth toward AI replacing human creativity in media production",
+            "[Key Metrics] Net share of young viewers opposed to AI video content widened from -6% to -13%.",
+            "[Key Position & Outlook] Cost-cutting AI integration in media faces a severe trust crisis from core young demographics."
           ],
-          "industry_impact_zh": "频繁的配置更新与代码迭代正在侵蚀超大规模公有云的底座鲁棒性，暴露出持续集成与自动化流水线在系统弹性管理上的深层漏洞。对于企业级用户而言，此类由基础设施端管理组件失控引发的跨区域雪崩，再次凸显了多云架构与关键业务容灾备份的不可替代性。",
-          "industry_impact_en": "Frequent configuration updates eroding cloud infrastructure robustness expose profound vulnerabilities in automated deployment pipelines. For enterprise clients, multi-region avalanches triggered by management agent failures underscore the imperative of multi-cloud architectures and localized disaster recovery."
+          "industry_impact_zh": "年轻受众对AI娱乐内容的反感暴露了“效率驱动”与“情感价值”在创意产业中的根本冲突。资本若忽视消费者对人类创作原真性的精神诉求，单纯依靠AI降本增效可能导致受众忠诚度的快速崩塌。",
+          "industry_impact_en": "The growing youth backlash against AI entertainment highlights the fundamental conflict between efficiency-driven production and human-centric emotional value in creative industries. Ignoring consumer demand for authenticity in favor of cost-cutting could trigger a severe erosion of audience loyalty."
         },
         {
-          "id": "5a1ca8356cf89e7d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "问 HN：如果没有人工智能，你在做什么？ （2026 年 12 月）",
-          "title_en": "Ask HN: What are you working on without AI? (December 2026)",
+          "id": "d8401dffb296cafe",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "SK海力士单季营收破千亿韩元大关",
+          "title_en": "AI boom drives record rise in computer prices",
           "source": "Hacker News",
-          "author": "thom",
+          "author": "hannakrause",
           "cover_image": "",
           "image_url": "",
-          "published_at": "2026-12-14T00:12:15Z",
-          "url": "https://news.ycombinator.com/item?id=50883203",
-          "event_summary_zh": "更多技术实测与行业影响持续跟踪",
-          "event_summary_en": "Hacker News discussion: 5 points, 2 comments.",
+          "published_at": "2026-12-14T01:14:40Z",
+          "url": "https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06",
+          "event_summary_zh": "受AI数据中心内存需求飙升驱动，SK海力士第三季度营收达104.62万亿韩元，同比激增328%",
+          "event_summary_en": "South Korean memory chipmaker SK Hynix Inc reported third-quarter revenue exceeding 100 trillion won for the first time, reaching 104.62 trillion won (approx. $79 billion), up 328% year-on-year. Driven by unprecedented demand for AI data center memory and server DRAM, the company's operating profit surged 632% to a record high, yielding an operating margin of 80%.",
           "core_facts_zh": [
-            "【核心事件】thom：问 HN：如果没有人工智能，你在做什么？ （2026 年 12 月）",
-            "【核心事实细节】问 HN：如果没有人工智能，你在做什么？ （2026 年 12 月）。",
-            "【行业研判】HN 极客热议: 5 点赞, 2 讨论。"
+            "【核心事件】韩国内存芯片制造商 SK海力士（SK Hynix Inc）在全球资本市场与半导体产业：发布2026年第三季度财报，实现单季营收104.62万亿韩元、营业利润率达80%的历史纪录",
+            "【起因与机理】AI数据中心建设狂潮引发服务器内存与高带宽内存（HBM）价格和出货量暴涨",
+            "【关键数据与实测】第三季度营收达104.62万亿韩元，同比激增328%。",
+            "【各方立场与态度】DRAM平均售价实现高20%幅度增长，已完成2027年HBM长期供货协议锁定。"
           ],
           "core_facts_en": [
-            "[Core Event] thom: Ask HN: What are you working on without AI? (December 2026)",
-            "[Context & Motivation] Hacker News discussion: 5 points, 2 comments..",
-            "[Key Fact Detail] Hacker News discussion: 5 points, 2 comments."
+            "[Core Event] South Korean memory chipmaker SK Hynix Inc: Reported Q3 financial results with record quarterly revenue of 104.62 trillion won and an 80% operating margin",
+            "[Root Cause & Mechanism] Surging AI data center demand drove massive price and shipment spikes in server DRAM and HBM",
+            "[Key Metrics] Q3 revenue reached 104.62 trillion won, up 328% year-on-year.",
+            "[Key Position & Outlook] DRAM average selling prices rose by high-20s percentage, with 2027 HBM supply agreements finalized."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "SK海力士财报展现了AI基础设施红利向核心上游存储厂商高度集中的垄断态势。随着1cnm工艺扩张及长期HBM供货协议落地，存储巨头正通过高额现金回购锁定其在算力供应链中的超额资本收益。",
+          "industry_impact_en": "SK Hynix's financial results demonstrate a high concentration of AI infrastructure dividends among upstream memory oligopolies. By expanding 1cnm manufacturing and securing long-term HBM supply agreements, memory giants are locking in exceptional capital returns within the compute supply chain."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-14 02:07:21 UTC",
+      "updated_at": "2026-12-14 02:21:10 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -291,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-14 02:07:21 UTC",
+      "updated_at": "2026-12-14 02:21:10 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
