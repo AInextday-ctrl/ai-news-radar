@@ -81,15 +81,24 @@ async function processVipExpirations(env) {
 }
 
 export function pickDigestLangForSlot(hmStr, defaultLang = "en") {
-  // Bilingual UTC rotation: Beijing 08:30 (00:30 UTC) & Asia/Americas evening (17:30 UTC) -> Chinese;
-  // EU/US morning slots (05:30, 12:30 UTC) -> Global English. Feeds both EN & ZH Telegram search engines daily!
-  if (hmStr === "00:30" || hmStr === "17:30") return "zh-hans";
-  if (hmStr === "05:30" || hmStr === "12:30") return "en";
-  return defaultLang || "en";
+  // 5-language timezone rotation across global Telegram peak windows:
+  // 00:30 UTC (08:30 Beijing) -> Chinese
+  // 03:00 UTC (12:00 Tokyo)   -> Japanese
+  // 06:00 UTC (09:00 Moscow)  -> Russian
+  // 12:30 UTC (08:30 US East) -> English
+  // 17:30 UTC (18:30 Madrid)  -> Spanish
+  const slotMap = {
+    "00:30": "zh-hans",
+    "03:00": "ja",
+    "06:00": "ru",
+    "12:30": "en",
+    "17:30": "es",
+  };
+  return slotMap[hmStr] || defaultLang || "en";
 }
 
 async function maybePushScheduledDigest(env, now = new Date()) {
-  const slots = String(env.DIGEST_UTC_SLOTS || "00:30,05:30,12:30,17:30")
+  const slots = String(env.DIGEST_UTC_SLOTS || "00:30,03:00,06:00,12:30,17:30")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

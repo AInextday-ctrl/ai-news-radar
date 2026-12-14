@@ -32,9 +32,10 @@ FOUNDING_LIMIT = "100"
 FOUNDING_QUARTER_USDT = "12.9"
 FOUNDING_YEAR_USDT = "39.9"
 
-# Scheduled public group digest times (UTC HH:MM, comma-separated)
-# 00:30 UTC (08:30 Beijing), 05:30 UTC (13:30 Beijing), 12:30 UTC (20:30 Beijing), 17:30 UTC (US Noon)
-DIGEST_UTC_SLOTS = "00:30,05:30,12:30,17:30"
+# Scheduled public group digest times (UTC HH:MM, comma-separated — 5-language timezone rotation)
+# 00:30 UTC (ZH 08:30 Beijing), 03:00 UTC (JA 12:00 Tokyo), 06:00 UTC (RU 09:00 Moscow),
+# 12:30 UTC (EN 08:30 US East), 17:30 UTC (ES 18:30 Madrid / LatAm noon)
+DIGEST_UTC_SLOTS = "00:30,03:00,06:00,12:30,17:30"
 
 # Base EVM RPC endpoint (free public endpoint, or replace with Alchemy/QuickNode URL)
 BASE_RPC_URL = "https://mainnet.base.org"

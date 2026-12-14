@@ -36,13 +36,27 @@ export function buildActionDeepLink(env, payload) {
   return `https://t.me/${bot}?start=${payload}`;
 }
 
+function getLocalizedShareLabel(lang, isFlash = false) {
+  if (lang === "zh-hans" || lang === "zh-hant") return isFlash ? "📤 转发快讯" : "📤 转发早报给好友";
+  if (lang === "ru") return isFlash ? "📤 Поделиться" : "📤 Поделиться дайджестом";
+  if (lang === "es") return isFlash ? "📤 Compartir" : "📤 Compartir resumen";
+  if (lang === "ja") return isFlash ? "📤 速報をシェア" : "📤 ニュースをシェア";
+  return isFlash ? "📤 Share Flash" : "📤 Share Briefing";
+}
+
 export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
   const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarGlobal").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
-  const isZh = lang === "zh-hans" || lang === "zh-hant";
-  const prefix = isZh
-    ? "📡 AI 情报雷达 · 彭博/WSJ/FT 深度 AI 资讯 + 24h 飙升工具（每日免费领 2+5）"
-    : "📡 AI News Radar · Bloomberg/WSJ/FT AI Briefings & 24h Surging Tools (Free Daily 2+5)";
+  const prefixMap = {
+    "zh-hans": "📡 AI 情报雷达 · 彭博/WSJ/FT 深度 AI 资讯 + 24h 飙升工具（每日免费领 2+5）",
+    "zh-hant": "📡 AI 情報雷達 · 彭博/WSJ/FT 深度 AI 資訊 + 24h 飆升工具（每日免費領 2+5）",
+    ru: "📡 AI News Radar · Новости ИИ (Bloomberg/WSJ/FT) + Топ ИИ-инструменты 24ч",
+    es: "📡 AI News Radar · Noticias IA (Bloomberg/WSJ/FT) + Herramientas IA 24h",
+    ja: "📡 AI News Radar · 世界のAI速報（Bloomberg/WSJ/FT）＋24時間急上昇AIツール",
+  };
+  const prefix =
+    prefixMap[lang] ||
+    "📡 AI News Radar · Bloomberg/WSJ/FT AI Briefings & 24h Surging Tools (Free Daily 2+5)";
   const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
   const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
   return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -196,7 +210,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   const leadHint = (freePremium[0] || freeStandard[0])
     ? (lang === "zh-hans" ? (freePremium[0] || freeStandard[0]).title_zh : (freePremium[0] || freeStandard[0]).title_en) || ""
     : "";
-  const shareLabel = lang === "zh-hans" || lang === "zh-hant" ? "📤 转发早报给好友" : "📤 Share Briefing";
+  const shareLabel = getLocalizedShareLabel(lang, false);
 
   const replyMarkup = {
     inline_keyboard: [
@@ -294,7 +308,7 @@ export async function buildPublicRealtimeFlashMessage(env, articles = [], { lang
   lines.push(buildMultilingualSeoHashtags(newsOnly));
 
   const flashHint = top3[0] ? (lang === "zh-hans" ? top3[0].title_zh : top3[0].title_en) || "" : "";
-  const shareLabel = lang === "zh-hans" || lang === "zh-hant" ? "📤 转发快讯" : "📤 Share Flash";
+  const shareLabel = getLocalizedShareLabel(lang, true);
 
   const replyMarkup = {
     inline_keyboard: [
@@ -342,10 +356,12 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
 
   const text =
     `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文提示：</b>无需记任何口令！点下方按钮即可 <b>每日签到领 2+5 免费图文</b> / <b>切换语言</b> / <b>开通 VIP 优先快推</b>；直接点击群内蓝色标题即可阅读完整图文。\n` +
-    `🇷🇺 <b>Русский:</b> Команды не нужны — нажмите кнопки ниже или любой заголовок!\n\n` +
+    `🇨🇳 <b>中文：</b>点下方按钮每日免费领 2+5 彭博/华尔街深度图文，支持 15 国语言切换。\n` +
+    `🇷🇺 <b>Русский:</b> Команды не нужны — нажмите кнопки ниже для дайджеста ИИ и выбора языка.\n` +
+    `🇪🇸 <b>Español:</b> Pulsa los botones para recibir noticias IA (Bloomberg/WSJ/FT) en tu idioma.\n` +
+    `🇯🇵 <b>日本語：</b>下のボタンから毎日2+5のAI最新ニュース＆言語切替が使えます。\n\n` +
     `${vipBanner}\n\n` +
-    `#AINews #AI资讯 #人工智能 #НовостиИИ #NoticiasIA #Bloomberg #WSJ #FinancialTimes #AITools`;
+    `#AINews #AI资讯 #НовостиИИ #NoticiasIA #AIニュース #Bloomberg #WSJ #OpenAI #AITools`;
 
   const replyMarkup = {
     inline_keyboard: [

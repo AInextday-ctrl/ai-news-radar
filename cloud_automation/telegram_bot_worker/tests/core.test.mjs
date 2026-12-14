@@ -207,12 +207,13 @@ test("VIP push strictly requires at least 1 new AI News article (never pushes to
   assert.equal(res.sentVipDms, 0);
 });
 
-test("TG-SEO UTC bilingual digest rotation and share deep-link work cleanly", () => {
+test("TG-SEO UTC 5-language digest rotation and share deep-link work cleanly", () => {
   assert.equal(pickDigestLangForSlot("00:30"), "zh-hans");
-  assert.equal(pickDigestLangForSlot("05:30"), "en");
+  assert.equal(pickDigestLangForSlot("03:00"), "ja");
+  assert.equal(pickDigestLangForSlot("06:00"), "ru");
   assert.equal(pickDigestLangForSlot("12:30"), "en");
-  assert.equal(pickDigestLangForSlot("17:30"), "zh-hans");
-  const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarGlobal" }, "OpenAI launch", "en");
+  assert.equal(pickDigestLangForSlot("17:30"), "es");
+  const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarGlobal" }, "OpenAI launch", "ru");
   assert.ok(shareUrl.startsWith("https://t.me/share/url?url="));
   assert.ok(shareUrl.includes("AINewsRadarGlobal"));
 });
