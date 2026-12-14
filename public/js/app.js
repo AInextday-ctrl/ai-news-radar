@@ -9534,7 +9534,22 @@ AI资讯雷达=AI News Radar
       applyCurrentTranslation();
     }
 
+    function hydrateSsrTimestamps() {
+      try {
+        document.querySelectorAll('time[data-pub-iso]').forEach(el => {
+          const iso = el.getAttribute('data-pub-iso');
+          if (!iso) return;
+          const timeObj = formatTime(iso, currentLang);
+          if (!timeObj) return;
+          const useClock = el.getAttribute('data-ssr-clock') !== '0';
+          el.textContent = (useClock ? '🕒 ' : '') + (timeObj.relative || timeObj.display);
+          if (timeObj.display) el.setAttribute('title', timeObj.display);
+        });
+      } catch (e) {}
+    }
+
     function syncSsrBadgesAndTicker(data) {
+      hydrateSsrTimestamps();
       if (!data) return;
       const allNews = data.grouped?.news || data.news || data.industry_news || [];
       const allCeleb = data.grouped?.celebrity || data.celebrity || data.leader_opinions || [];
@@ -12745,6 +12760,7 @@ AI资讯雷达=AI News Radar
     setInterval(() => {
       if (document.hidden) return;
       refreshCountdown--;
+      if (refreshCountdown % 60 === 0) hydrateSsrTimestamps();
       const timer = document.getElementById('timer');
       if (timer) {
         if (refreshCountdown >= 60) {
@@ -12832,6 +12848,7 @@ AI资讯雷达=AI News Radar
     } else {
       const hasSsrHome = !!(document.querySelector('meta[name="ssr-updated"]') && (document.querySelector('#stream-news article') || document.querySelector('#topic-focus-section article') || document.querySelector('#viral-ticker-section article') || document.querySelector('#top-three-grid article')));
       if (hasSsrHome) {
+        hydrateSsrTimestamps();
         const ssrPages = document.querySelectorAll('#viral-ticker-slider .viral-ticker-page');
         if (ssrPages.length > 0) {
           window.viralTickerTotalPages = ssrPages.length;

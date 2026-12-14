@@ -2282,29 +2282,55 @@ def is_valid_tweet_image_url(url: str) -> bool:
 
 def format_tweet_publish_time(it: dict, is_zh: bool) -> tuple:
     """
-    解析推文真实发布时间并返回 (full_time_display, relative_display)
-    如 ('10-18 00:20 · 20h前', '20h前') 或 ('10-18 00:20 · 20h ago', '20h ago')
+    解析资讯/推文真实发布时间并返回 (full_time_display, relative_display)
     """
-    raw_time = it.get("raw_published_at") or it.get("pubDate") or it.get("date") or it.get("created_at") or ""
+    raw_time = it.get("raw_published_at") or it.get("pubDate") or it.get("published_at") or it.get("date") or it.get("created_at") or ""
     if not raw_time:
-        return ("24h 实时" if is_zh else "24h Live", "24h")
-    try:
-        dt = datetime.fromisoformat(str(raw_time).replace("Z", "+00:00"))
-        tz_cst = timezone(timedelta(hours=8))
-        dt_cst = dt.astimezone(tz_cst)
-        now_cst = datetime.now(tz_cst)
-        diff_h = max(0.1, (now_cst - dt_cst).total_seconds() / 3600.0)
-        if diff_h < 1.0:
-            rel_str = f"{max(1, int(diff_h * 60))}m前" if is_zh else f"{max(1, int(diff_h * 60))}m ago"
-        elif diff_h < 24.0:
-            rel_str = f"{int(diff_h)}h前" if is_zh else f"{int(diff_h)}h ago"
-        else:
-            days = int(diff_h / 24.0)
-            rel_str = f"{days}d前" if is_zh else f"{days}d ago"
-        dt_str = dt_cst.strftime("%m-%d %H:%M")
-        return (f"{dt_str} · {rel_str}", rel_str)
-    except Exception:
-        return ("24h 实时" if is_zh else "24h Live", "24h")
+        fallback = "24h 实时" if is_zh else "24h Live"
+        return (fallback, fallback)
+    ts = parse_tweet_time(it)
+    if ts > 0:
+        try:
+            tz_cst = timezone(timedelta(hours=8))
+            dt_cst = datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(tz_cst)
+            now_cst = datetime.now(tz_cst)
+            diff_min = max(1, int((now_cst - dt_cst).total_seconds() // 60))
+            if diff_min < 60:
+                rel_str = f"{diff_min}分钟前" if is_zh else f"{diff_min}m ago"
+            elif diff_min < 1440:
+                rel_str = f"{diff_min // 60}小时前" if is_zh else f"{diff_min // 60}h ago"
+            elif diff_min < 2880:
+                rel_str = dt_cst.strftime("昨天 %H:%M") if is_zh else dt_cst.strftime("Yesterday %H:%M")
+            else:
+                rel_str = f"{diff_min // 1440}天前" if is_zh else f"{diff_min // 1440}d ago"
+            dt_str = dt_cst.strftime("%Y-%m-%d %H:%M")
+            return (f"{dt_str} · {rel_str}", rel_str)
+        except Exception:
+            pass
+    fallback = "24h 实时" if is_zh else "24h Live"
+    return (fallback, fallback)
+
+
+def format_ssr_time_tag(
+    it: dict,
+    is_zh: bool,
+    show_clock: bool = True,
+    extra_cls: str = "text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto",
+) -> str:
+    """Render semantic <time data-pub-iso=...> for instant SSR display and zero-fetch client hydration."""
+    pub_iso = safe_text(
+        it.get("raw_published_at") or it.get("published_at") or it.get("pubDate") or it.get("created_at") or "",
+        40,
+    )
+    full_disp, rel_disp = format_tweet_publish_time(it, is_zh)
+    prefix = "🕒 " if show_clock else ""
+    if pub_iso:
+        return (
+            f'<time datetime="{pub_iso}" data-pub-iso="{pub_iso}" '
+            f'data-ssr-clock="{"1" if show_clock else "0"}" '
+            f'class="ssr-pub-time {extra_cls}" title="{full_disp}">{prefix}{rel_disp}</time>'
+        )
+    return f'<span class="{extra_cls}" title="{full_disp}">{prefix}{rel_disp}</span>'
 
 
 def format_viral_page_card(it: dict, is_zh: bool, card_idx: int = 0) -> str:
@@ -2415,8 +2441,7 @@ def format_viral_page_card(it: dict, is_zh: bool, card_idx: int = 0) -> str:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <span>🕒</span>
-                    <span class="truncate">{time_str}</span>
+                    {format_ssr_time_tag(it, is_zh=is_zh, show_clock=True, extra_cls="truncate")}
                   </span>
                   <a href="{u}" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>{btn_text}</span>
@@ -2454,8 +2479,7 @@ def format_viral_page_card(it: dict, is_zh: bool, card_idx: int = 0) -> str:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <span>🕒</span>
-                    <span class="truncate">{time_str}</span>
+                    {format_ssr_time_tag(it, is_zh=is_zh, show_clock=True, extra_cls="truncate")}
                   </span>
                   <a href="{u}" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     {btn_text}
@@ -2579,8 +2603,8 @@ def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
                     <span class="truncate">{spotlight_tag}</span>
                   </span>
                   <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none" title="{'推文发布时间 (北京时间 UTC+8)' if is_zh else 'Tweet Publish Time (UTC+8)'}">
-                      <span>🕒 {pub_time_rel}</span>
+                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none">
+                      {format_ssr_time_tag(it, is_zh=is_zh, show_clock=True, extra_cls="leading-none")}
                     </span>
                     <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
                     <a href="{u}" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
@@ -2929,7 +2953,7 @@ def format_hero_media_showcase(hero_showcase: dict, is_zh: bool) -> str:
           </div>
 
           <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0">
-            <span class="font-mono">⚡ {'24h 实时' if is_zh else '24h Live'}</span>
+            {format_ssr_time_tag(tw, is_zh=is_zh, show_clock=True, extra_cls="font-mono")}
             <a href="{tw_url}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 font-semibold hover:underline flex items-center gap-0.5">
               <span>{'查看原推 ↗' if is_zh else 'View Post ↗'}</span>
             </a>
@@ -3204,7 +3228,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[10px] gap-2">
                 <span class="font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/25 shrink-0">{badge}</span>
-                <span class="text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">Today's Pick</span>
+                {format_ssr_time_tag(item, is_zh=False, show_clock=True)}
               </div>
               <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug">
                 <a href="{url}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">{title_en}</a>
@@ -3276,7 +3300,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ {src}</span>
-                      <span class="text-[10px] text-slate-400 font-mono">Breaking</span>
+                      {format_ssr_time_tag(it, is_zh=False, show_clock=True)}
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/{it_id}" onclick="handleNewsTitleClick('{it_id}', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -3310,7 +3334,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ {src}</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">Dispatch</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 font-mono">Wire</span>
+                    {format_ssr_time_tag(it, is_zh=False, show_clock=True)}
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/news/{it_id}" onclick="handleNewsTitleClick('{it_id}', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -3383,7 +3407,11 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                   </p>
                 </div>
                 <div class="flex items-center justify-between text-[11px] pt-2 border-t border-slate-100 dark:border-slate-800/60">
-                  <span class="text-slate-400 font-mono text-[10px]">𝕏 Intel</span>
+                  <div class="flex items-center gap-2 text-slate-400 font-mono text-[10px]">
+                    <span>𝕏 Intel</span>
+                    <span>·</span>
+                    {format_ssr_time_tag(it, is_zh=False, show_clock=True, extra_cls="text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap")}
+                  </div>
                   <a href="{u}" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 font-semibold hover:text-sky-800 dark:hover:text-sky-300 hover:underline">View Post ↗</a>
                 </div>
               </article>"""
@@ -3863,7 +3891,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[10px] gap-2">
                 <span class="font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/25 shrink-0">{badge}</span>
-                <span class="text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">今日精选</span>
+                {format_ssr_time_tag(item, is_zh=True, show_clock=True)}
               </div>
               <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug">
                 <a href="{url}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">{title_zh}</a>
@@ -3926,7 +3954,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ {src}</span>
-                      <span class="text-[10px] text-slate-400 font-mono">快讯</span>
+                      {format_ssr_time_tag(it, is_zh=True, show_clock=True)}
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/{it_id}" onclick="handleNewsTitleClick('{it_id}', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -3960,7 +3988,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ {src}</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 font-mono">专电</span>
+                    {format_ssr_time_tag(it, is_zh=True, show_clock=True)}
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/zh/news/{it_id}" onclick="handleNewsTitleClick('{it_id}', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -4023,7 +4051,11 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
                   </p>
                 </div>
                 <div class="flex items-center justify-between text-[11px] pt-2 border-t border-slate-100 dark:border-slate-800/60">
-                  <span class="text-slate-400 font-mono text-[10px]">𝕏 社交雷达</span>
+                  <div class="flex items-center gap-2 text-slate-400 font-mono text-[10px]">
+                    <span>𝕏 社交雷达</span>
+                    <span>·</span>
+                    {format_ssr_time_tag(it, is_zh=True, show_clock=True, extra_cls="text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap")}
+                  </div>
                   <a href="{u}" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 font-semibold hover:text-sky-800 dark:hover:text-sky-300 hover:underline">查看原文 ↗</a>
                 </div>
               </article>"""

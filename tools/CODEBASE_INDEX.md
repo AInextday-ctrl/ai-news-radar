@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 03:17:07 UTC` | **代码文件**: `124` 个 | **索引符号**: `1459` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 04:36:05 UTC` | **代码文件**: `124` 个 | **索引符号**: `1461` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -84,7 +84,7 @@
 ### 静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)
 *单篇静态落地页编译、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。*
 
-- [`content_publisher.py`](../content_publisher.py) (268.3 KB): `format_static_tool_card, format_static_video_card, format_static_prompt_card, format_static_arxiv_card, parse_tweet_time...`
+- [`content_publisher.py`](../content_publisher.py) (269.8 KB): `format_static_tool_card, format_static_video_card, format_static_prompt_card, format_static_arxiv_card, parse_tweet_time...`
 - [`tool_news_publisher.py`](../tool_news_publisher.py) (154.1 KB): `parse_iso_date, sanitize_for_en, escape, build_theme_toggle_html, build_ainr_tags_meta...`
 - [`build_flagship_articles.py`](../build_flagship_articles.py) (30.1 KB): `generate_article_page, generate_articles_index, build_all_flagship_pages, main`
 - [`seo_geo_engine.py`](../seo_geo_engine.py) (41.1 KB): `atomic_write_text, atomic_write_bytes, sanitize_for_en, xml_escape, parse_iso_or_rfc...`
@@ -101,7 +101,7 @@
 ### 前端客户端与单页交互 (Frontend SPA, Theme & Monetization)
 *极速弹窗阅读、分卷按需加载、联盟好物光学混合展示、主题/多语言切换与移动端自适应。*
 
-- [`public/js/app.js`](../public/js/app.js) (763.1 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
+- [`public/js/app.js`](../public/js/app.js) (763.8 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/js/monetization.js`](../public/js/monetization.js) (37.5 KB): `amzDp, amzSearch, isZhPage, isDarkPage, esc...`
 - [`public/js/page_language.js`](../public/js/page_language.js) (23.8 KB): `showToast, updateButtonLabel, ensureChineseConverter, loadTranslateEngine, exec...`
 - [`public/js/page_theme.js`](../public/js/page_theme.js) (3.0 KB): `getStoredTheme, resolveIsDark, updateToggleButtons, applyPageTheme, setPageTheme...`
@@ -179,10 +179,10 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`403.2 KB`)
+- **`data/apify_crawler_state.json`** (`403.5 KB`)
 - **`data/archive_celebrity.json`** (`14.91 MB`)
-- **`data/archive_news.json`** (`63.96 MB`)
-- **`data/curated_column_highlights.json`** (`37.4 KB`)
+- **`data/archive_news.json`** (`63.98 MB`)
+- **`data/curated_column_highlights.json`** (`36.8 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`117.6 KB`)
@@ -190,12 +190,12 @@
 - **`data/knowledge_graph.json`** (`85.6 KB`)
 - **`data/latest_news.json`** (`26.65 MB`)
 - **`data/latest_wechat.json`** (`51.0 KB`)
-- **`data/master_archive.json`** (`82.55 MB`)
+- **`data/master_archive.json`** (`82.59 MB`)
 - **`data/processed_news_ledger.json`** (`12.84 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`22.8 KB`)
 - **`public/data/latest_news.json`** (`648.3 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.34 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.35 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 
