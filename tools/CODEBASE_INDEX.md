@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 16:36:53 UTC` | **代码文件**: `138` 个 | **索引符号**: `1558` 个 | **注册信源**: `42` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 16:58:26 UTC` | **代码文件**: `138` 个 | **索引符号**: `1561` 个 | **注册信源**: `42` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -127,7 +127,7 @@
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (8.1 KB): `main`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
 - [`tools/prune_firebase_versions.py`](../tools/prune_firebase_versions.py) (6.7 KB): `prune_old_versions`
-- [`tools/safe_sync.py`](../tools/safe_sync.py) (4.2 KB): `clean_git_locks, setup_proxy, run_sync`
+- [`tools/safe_sync.py`](../tools/safe_sync.py) (8.4 KB): `clean_git_locks, setup_proxy, run_sync`
 - [`tools/sync_forbes_data.py`](../tools/sync_forbes_data.py) (4.3 KB): `patch_item, sync_file`
 - [`tools/test_fetch_pillars.py`](../tools/test_fetch_pillars.py) (5.8 KB): `test_pillars`
 - [`tools/trigger_workflow.py`](../tools/trigger_workflow.py) (1.9 KB): `trigger_dispatch`
@@ -202,14 +202,14 @@
 - **`data/github_stars_history.json`** (`118.5 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
 - **`data/knowledge_graph.json`** (`85.9 KB`)
-- **`data/latest_news.json`** (`14.48 MB`)
+- **`data/latest_news.json`** (`27.79 MB`)
 - **`data/latest_wechat.json`** (`27.6 KB`)
 - **`data/master_archive.json`** (`75.55 MB`)
 - **`data/processed_news_ledger.json`** (`12.96 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.4 KB`)
-- **`public/data/latest_news.json`** (`622.0 KB`)
+- **`public/data/latest_news.json`** (`626.4 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `30.70 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---

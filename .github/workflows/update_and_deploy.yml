@@ -12,6 +12,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'cloud_automation/**'
 
 permissions:
   contents: write
@@ -99,19 +101,31 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -- tools/CODEBASE_INDEX.md tools/codebase_index.json 2>/dev/null || true
           git add data/ public/ .nojekyll
           ls -lh data/master_archive.json data/archive_news.json public/data/latest_news.json || true
-          if ! git diff --quiet || ! git diff --staged --quiet; then
+          if ! git diff --cached --quiet; then
             git commit -m "🤖 自动同步最新 AI 资讯与静态 SEO 索引 [skip ci]"
-            if ! git pull --rebase -X theirs origin main; then
-              echo "⚠️ 检测到远程仓库在此次运行期间已被更新的提交修改，尝试智能合并最新提交..."
-              git rebase --abort || true
-              git pull --no-rebase -X ours origin main --no-edit || true
-            fi
-            if ! git push origin main; then
-              echo "⚠️ 首次 git push 遇阻，尝试 rebase 重试一次..."
-              git pull --rebase -X theirs origin main || true
-              git push origin main || echo "⚠️ Git push 仍未能完成（请检查文件大小或并发占用），继续执行 Firebase 部署。"
+            PUSH_OK=0
+            for attempt in 1 2 3; do
+              echo "🔄 [Git Sync] 第 ${attempt}/3 次尝试与 origin/main 同步并推送..."
+              if ! git pull --rebase --autostash -X theirs origin main; then
+                echo "⚠️ Rebase 遇到冲突，回退并尝试 stash + no-rebase 合并..."
+                git rebase --abort || true
+                git stash push -u -m "ci-autostash" || true
+                git pull --no-rebase -X ours origin main --no-edit || true
+                git stash pop || true
+              fi
+              if git push origin main; then
+                PUSH_OK=1
+                echo "✅ [Git Sync] origin/main 推送成功！"
+                break
+              fi
+              echo "⚠️ 第 ${attempt}/3 次 git push 未成功，等待 3 秒后重试..."
+              sleep 3
+            done
+            if [ "$PUSH_OK" -ne 1 ]; then
+              echo "::error::Git push origin main failed after 3 attempts; live deploy will continue but repo data may lag!"
             fi
           fi
 
