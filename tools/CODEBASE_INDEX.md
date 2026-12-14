@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 12:17:54 UTC` | **代码文件**: `128` 个 | **索引符号**: `1506` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 12:41:47 UTC` | **代码文件**: `129` 个 | **索引符号**: `1510` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -64,7 +64,7 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (259.2 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (260.4 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (122.5 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
 - [`fetcher.py`](../fetcher.py) (234.0 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (57.3 KB): `ArticleExtractor, extract_article_substantive`
@@ -80,7 +80,7 @@
 - [`topic_cluster.py`](../topic_cluster.py) (69.6 KB): `get_gemini_client, generate_24h_topic_focus, build_topic_focus_html, load_latest_topic_focus`
 - [`language_sentinel.py`](../language_sentinel.py) (30.6 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, sanitize_item_language...`
 - [`tweet_classifier.py`](../tweet_classifier.py) (14.7 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
-- [`tool_fusion.py`](../tool_fusion.py) (22.8 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
+- [`tool_fusion.py`](../tool_fusion.py) (23.5 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
 
 ### 静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)
 *单篇静态落地页编译、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。*
@@ -132,7 +132,7 @@
 
 - [`scripts/update_arena_leaderboard.py`](../scripts/update_arena_leaderboard.py) (12.2 KB): `sync_arena_leaderboard, run_daily_scheduler`
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
-- [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (7.0 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
+- [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (8.4 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
 - [`scripts/push_indexnow.py`](../scripts/push_indexnow.py) (4.0 KB): `extract_urls_from_sitemap, submit_indexnow, main`
 - [`scripts/rebuild_public_data.py`](../scripts/rebuild_public_data.py) (8.7 KB): `clean_archive_item, clean_public_item, parse_time, rebuild`
 - [`scripts/purify_language_data.py`](../scripts/purify_language_data.py) (14.7 KB): `translate_en_string, purify_item, process_file, main`
@@ -151,7 +151,7 @@
 - [`tests/test_cbsnews_crawler.py`](../tests/test_cbsnews_crawler.py) (4.4 KB): `TestCBSNewsCrawler`
 - [`tests/test_cnbc_crawler.py`](../tests/test_cnbc_crawler.py) (4.3 KB): `TestCnbcCrawler`
 - [`tests/test_coindesk_crawler.py`](../tests/test_coindesk_crawler.py) (5.3 KB): `TestCoinDeskCrawler`
-- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (51.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
+- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (54.1 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_free_alternatives_crawler.py`](../tests/test_free_alternatives_crawler.py) (5.0 KB): `TestFreeAlternativesCrawler`
@@ -171,6 +171,7 @@
 - [`tests/test_techfundingnews_crawler.py`](../tests/test_techfundingnews_crawler.py) (2.7 KB): `TestTechFundingNewsCrawler`
 - [`tests/test_telegram_sync.py`](../tests/test_telegram_sync.py) (7.4 KB): `TestTelegramSync`
 - [`tests/test_tomshardware_crawler.py`](../tests/test_tomshardware_crawler.py) (3.8 KB): `TestTomsHardwareCrawler`
+- [`tests/test_tool_fusion.py`](../tests/test_tool_fusion.py) (3.8 KB): `TestToolFusionDedup`
 - [`tests/test_verge_crawler.py`](../tests/test_verge_crawler.py) (5.0 KB): `TestVergeCrawler`
 - [`tests/test_video_pipeline.py`](../tests/test_video_pipeline.py) (4.9 KB): `TestVideoPipeline`
 - [`tests/test_wapo_crawler.py`](../tests/test_wapo_crawler.py) (5.9 KB): `TestWashingtonCrawlers`
@@ -185,7 +186,7 @@
 - **`data/affiliate_products.json`** (`310.8 KB`)
 - **`data/apify_crawler_state.json`** (`406.9 KB`)
 - **`data/archive_celebrity.json`** (`14.87 MB`)
-- **`data/archive_news.json`** (`64.39 MB`)
+- **`data/archive_news.json`** (`64.05 MB`)
 - **`data/curated_column_highlights.json`** (`37.4 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
@@ -194,7 +195,7 @@
 - **`data/knowledge_graph.json`** (`85.9 KB`)
 - **`data/latest_news.json`** (`27.77 MB`)
 - **`data/latest_wechat.json`** (`27.6 KB`)
-- **`data/master_archive.json`** (`83.19 MB`)
+- **`data/master_archive.json`** (`75.66 MB`)
 - **`data/processed_news_ledger.json`** (`12.92 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.8 KB`)

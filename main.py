@@ -3316,6 +3316,16 @@ def save_news(items: list):
 
     # 1. 载入并合并持久化主库 (Master Archive)，确保历史零丢失
     master_dict = {}
+    def _normalize_key_url(raw_u: str) -> str:
+        s = str(raw_u or "").strip()
+        if not s:
+            return ""
+        s = s.split("#", 1)[0]
+        s = re.sub(r'([?&])(?:ref|utm_[^=&]+)=[^&]*', r'\1', s, flags=re.I)
+        s = re.sub(r'[?&]{2,}', lambda m: '?' if '?' in m.group(0) else '&', s)
+        s = s.rstrip('?&/').strip()
+        return s.lower()
+
     def get_it_key(it):
         if not it:
             return ""
@@ -3329,7 +3339,8 @@ def save_news(items: list):
         sid = str(it.get("status_id") or "").strip()
         if sid:
             return f"tweet_{sid}"
-        return it.get("url") or it.get("id") or ""
+        norm_u = _normalize_key_url(u)
+        return norm_u or str(it.get("id") or "")
 
     # 优先级与 load_existing_items 严格对齐：PUBLIC_ARCHIVE_OUTPUT_FILE 与 MASTER_ARCHIVE_FILE 必须先于陈旧的 data/archive_news.json
     for old_file in [OUTPUT_FILE, PUBLIC_OUTPUT_FILE, PUBLIC_ARCHIVE_OUTPUT_FILE, MASTER_ARCHIVE_FILE, ARCHIVE_OUTPUT_FILE]:
@@ -3869,6 +3880,18 @@ def save_news(items: list):
 
     all_master_items = valid_master_items
     all_master_items.sort(key=parse_time_for_sort, reverse=True)
+
+    # 🛡️ 工具全渠道三指纹去重与多源融合（必须在写入 master_archive.json 与静态分卷之前执行，
+    # 彻底消除 GitHub / Product Hunt / Hugging Face 跨渠道与 ?ref=ainewsradar 重抓造成的重复工具）
+    try:
+        from tool_fusion import fuse_and_deduplicate_tools
+        _master_tools_raw = [it for it in all_master_items if it.get("category") == "tools"]
+        _master_non_tools = [it for it in all_master_items if it.get("category") != "tools"]
+        _master_tools_fused = fuse_and_deduplicate_tools([_master_tools_raw])
+        all_master_items = _master_non_tools + _master_tools_fused
+        all_master_items.sort(key=parse_time_for_sort, reverse=True)
+    except Exception as _tf_err:
+        print(f"⚠️ [tool_fusion] 主库工具去重异常，降级按 ID 去重: {_tf_err}")
 
     # 分品类滚动保留并剥除爬虫原始冗余大字段，严防 master_archive.json 突破 GitHub 100 MiB 单文件推送红线
     _STRIP_MASTER_KEYS = {

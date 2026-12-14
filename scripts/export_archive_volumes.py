@@ -12,12 +12,18 @@ export_archive_volumes.py
 让前端在纯静态 CDN 环境下，完美实现真正的【翻到哪一页就加载哪一页】，彻底解锁全量历史！
 ======================================================================
 """
+from __future__ import annotations
 
 import os
+import sys
 import json
+import re
 from datetime import datetime, timezone
+from typing import Any, Dict, List
 
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if WORKSPACE_DIR not in sys.path:
+    sys.path.insert(0, WORKSPACE_DIR)
 MASTER_ARCHIVE_FILE = os.path.join(WORKSPACE_DIR, "data", "master_archive.json")
 PUBLIC_ARCHIVE_DIR = os.path.join(WORKSPACE_DIR, "public", "data", "archive")
 
@@ -115,6 +121,26 @@ def export_all_archive_volumes():
         # 严格按时间倒序排列 (最新在前)
         cat_items.sort(key=parse_time_for_sort, reverse=True)
 
+        # 🛡️ 防御性去重：tools 启用三指纹跨源融合，其余分类强制按 id 去重
+        if cat == 'tools':
+            try:
+                from tool_fusion import fuse_and_deduplicate_tools
+                cat_items = fuse_and_deduplicate_tools([cat_items])
+                cat_items.sort(key=parse_time_for_sort, reverse=True)
+            except Exception as _tf_err:
+                print(f"⚠️ [export_archive_volumes] tool_fusion 异常，回退按 ID 去重: {_tf_err}")
+
+        _seen_vol_ids = set()
+        _deduped_cat: List[Dict[str, Any]] = []
+        for _it in cat_items:
+            _iid = str(_it.get("id") or "").strip()
+            if _iid:
+                if _iid in _seen_vol_ids:
+                    continue
+                _seen_vol_ids.add(_iid)
+            _deduped_cat.append(_it)
+        cat_items = _deduped_cat
+
         total_items = len(cat_items)
         total_pages = (total_items + PAGE_SIZE - 1) // PAGE_SIZE if total_items > 0 else 0
         total_volumes = (total_items + VOLUME_SIZE - 1) // VOLUME_SIZE if total_items > 0 else 0
@@ -144,6 +170,15 @@ def export_all_archive_volumes():
             vol_path = os.path.join(cat_dir, f"vol_{vol_num}.json")
             with open(vol_path, "w", encoding="utf-8") as f:
                 json.dump(vol_cleaned_slice, f, ensure_ascii=False, separators=(',', ':'))
+
+        # 清理去重后多余的过期旧分卷，防止陈旧重复分卷残留
+        for existing_fn in os.listdir(cat_dir):
+            m_vol = re.match(r'^vol_(\d+)\.json$', existing_fn)
+            if m_vol and int(m_vol.group(1)) > total_volumes:
+                try:
+                    os.remove(os.path.join(cat_dir, existing_fn))
+                except OSError:
+                    pass
 
         summary_stats[cat] = {
             "total_items": total_items,

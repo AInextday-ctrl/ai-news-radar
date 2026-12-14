@@ -611,6 +611,51 @@ def run_quality_gate_assertions(payload: dict) -> bool:
     assert len(monetag_polluted_pages) == 0, f"断言 22 失败：检测到核心页面存在 Monetag 广告或验证代码残留: {monetag_polluted_pages}"
     print(f"✅ 断言 22 通过: 核心静态资产完备且零 Monetag 污染 (核验 {len(critical_assets)} 核心资产与 {len(core_pages)} 核心页面)")
 
+    # ----------------------------------------------------
+    # 断言 23: 全站工具栏目多渠道零重复门禁 (Zero Duplicate Tools across Home, Archive & Volumes)
+    # ----------------------------------------------------
+    import glob as _glob
+    from collections import defaultdict as _defaultdict
+    from tool_fusion import extract_tool_fingerprints as _extract_tool_fps
+
+    def _audit_tool_pool_unique(pool_label: str, pool_items: list):
+        seen_ids = set()
+        dup_ids = []
+        fp_owners = _defaultdict(list)
+        for t in pool_items:
+            if not isinstance(t, dict):
+                continue
+            tid = str(t.get("id") or "").strip()
+            if tid:
+                if tid in seen_ids:
+                    dup_ids.append(tid)
+                seen_ids.add(tid)
+            for fp in _extract_tool_fps(t):
+                fp_owners[fp].append((tid, t.get("app_name") or t.get("title", "")[:32]))
+        fp_dups = {k: v for k, v in fp_owners.items() if len(v) > 1}
+        assert len(dup_ids) == 0, f"断言 23 失败：[{pool_label}] 存在 {len(dup_ids)} 个重复工具 ID: {dup_ids[:5]}"
+        assert len(fp_dups) == 0, f"断言 23 失败：[{pool_label}] 存在 {len(fp_dups)} 组跨渠道工具指纹重复: {list(fp_dups.items())[:3]}"
+
+    _audit_tool_pool_unique("latest_news.grouped.tools", grouped.get("tools", []))
+
+    pub_arch_tools_path = os.path.join(WORKSPACE_DIR, "public", "data", "archive_tools.json")
+    if os.path.exists(pub_arch_tools_path):
+        with open(pub_arch_tools_path, "r", encoding="utf-8") as f:
+            _audit_tool_pool_unique("public/data/archive_tools.json", json.load(f))
+
+    tool_vol_files = sorted(_glob.glob(os.path.join(WORKSPACE_DIR, "public", "data", "archive", "tools", "vol_*.json")))
+    if tool_vol_files:
+        all_vol_tools = []
+        for vf in tool_vol_files:
+            with open(vf, "r", encoding="utf-8") as f:
+                arr = json.load(f)
+                if isinstance(arr, list):
+                    all_vol_tools.extend(arr)
+        _audit_tool_pool_unique("public/data/archive/tools/vol_*.json", all_vol_tools)
+        print(f"✅ 断言 23 通过: 全站工具跨渠道零重复门禁达标 (首页 {len(grouped.get('tools', []))} 条、分卷 {len(all_vol_tools)} 条 / {len(tool_vol_files)} 卷，0 重复 ID、0 指纹冲突)")
+    else:
+        print(f"✅ 断言 23 通过: 全站工具跨渠道零重复门禁达标 (首页 {len(grouped.get('tools', []))} 条，0 重复 ID、0 指纹冲突)")
+
     print("=" * 60)
     print("🏆 【质量门禁 100% 审计通过】全站数据满足零垃圾、高价值上线标准！")
     print("=" * 60 + "\n")

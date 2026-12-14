@@ -35,15 +35,22 @@ BAD_TOOL_REPO_NAMES = {
 # Domains that represent generic hosting, communities, or aggregators (cannot be used as apex identity)
 GENERIC_PLATFORM_DOMAINS = {
     "github.com", "github.io", "gitlab.com", "gitee.com",
-    "huggingface.co", "hf.space",
+    "huggingface.co", "hf.space", "gradio.live",
     "producthunt.com",
     "x.com", "twitter.com",
     "youtube.com", "youtu.be",
     "bilibili.com",
     "reddit.com", "discord.gg", "discord.com", "t.me", "telegram.org",
     "medium.com", "substack.com", "notion.site", "notion.so",
-    "arxiv.org", "wikipedia.org", "google.com", "apple.com"
+    "arxiv.org", "wikipedia.org", "google.com", "apple.com",
+    # Shared PaaS / static hosting suffixes (subdomains belong to distinct apps)
+    "vercel.app", "netlify.app", "pages.dev", "workers.dev",
+    "streamlit.app", "fly.dev", "onrender.com", "railway.app",
+    "replit.app", "web.app", "firebaseapp.com", "herokuapp.com",
+    "deno.dev", "zeabur.app", "ngrok.io", "trycloudflare.com",
 }
+
+MULTI_PART_TLDS = {"co.uk", "org.uk", "ac.uk", "com.cn", "org.cn", "net.cn", "co.jp", "ne.jp", "com.au", "com.tw", "com.hk", "com.sg"}
 
 GENERIC_NAMES = {
     "ai", "agent", "agents", "tool", "tools", "assistant", "model", "models",
@@ -102,7 +109,7 @@ def extract_repo_fingerprint(item: Dict[str, Any]) -> Optional[str]:
     gh_match = re.search(r'github\.com/([a-zA-Z0-9_\-\.]+)/([a-zA-Z0-9_\-\.]+)', combined_urls, re.IGNORECASE)
     if gh_match:
         owner = gh_match.group(1).lower()
-        repo = gh_match.group(2).lower().rstrip('.git')
+        repo = re.sub(r'\.git$', '', gh_match.group(2).lower())
         # Filter out non-repo routes
         if owner not in {"features", "topics", "trending", "explore", "search", "settings", "site", "about"}:
             if not repo.endswith((".png", ".jpg", ".jpeg", ".svg", ".json")):
@@ -140,8 +147,11 @@ def extract_apex_domain_fingerprint(item: Dict[str, Any]) -> Optional[str]:
                 host = host[4:]
             if host in GENERIC_PLATFORM_DOMAINS or any(host.endswith(f".{p}") for p in GENERIC_PLATFORM_DOMAINS):
                 continue
-            # Basic apex domain extraction: e.g. 'app.cursor.com' -> 'cursor.com'
+            # Basic apex domain extraction: e.g. 'app.cursor.com' -> 'cursor.com', 'foo.co.uk' -> 'foo.co.uk'
             parts = host.split('.')
+            if len(parts) >= 3 and ".".join(parts[-2:]) in MULTI_PART_TLDS:
+                apex = ".".join(parts[-3:])
+                return f"dom:{apex}"
             if len(parts) >= 2:
                 apex = ".".join(parts[-2:]) if len(parts[-1]) >= 2 else host
                 return f"dom:{apex}"
