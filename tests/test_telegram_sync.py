@@ -97,7 +97,7 @@ class TestTelegramSync(unittest.TestCase):
             -1,
         )
         self.assertEqual(
-            _score_celebrity_item({"author_handle": "@ylecun", "title_en": "New world model paper", "metrics": {"likes": "2.4k", "verified": True}})[0],
+            _score_celebrity_item({"author_handle": "@ylecun", "title_en": "New world model paper", "metrics": {"likes": "2.4k", "verified": True}})[1],
             2,
         )
 

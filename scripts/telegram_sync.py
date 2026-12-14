@@ -80,6 +80,7 @@ SPAM_TWEET_RE = re.compile(
 LOW_SIGNAL_HANDLES = {
     "@dear_autumn0403", "@arabnewspk", "@philippinestar", "@soayeb_0x",
     "@slash1sol", "@aiden_tech_ai", "@sadcreatortalks", "@retrochainer",
+    "@sonofpeace0001", "@joyasweets", "@coolcha41", "@2xnmore",
 }
 
 
@@ -100,13 +101,22 @@ def _parse_metric_number(val: Any) -> float:
         return 0.0
 
 
-def _score_celebrity_item(item: Dict[str, Any]) -> Tuple[int, float, str]:
+def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h: str = "") -> Tuple[int, int, float, str]:
     handle = str(item.get("author_handle") or "").strip().lower()
     if handle and not handle.startswith("@"):
         handle = f"@{handle}"
     text = f"{item.get('title_en', '')} {item.get('title_zh', '')} {item.get('full_text_en', '')}"
     if handle in LOW_SIGNAL_HANDLES or SPAM_TWEET_RE.search(text):
-        return (-1, 0.0, "")
+        return (-1, 0, 0.0, "")
+
+    pub = str(item.get("raw_published_at") or "")
+    # Freshness bucket: 2 = within 24h (strictly prioritized!), 1 = 24-48h, 0 = older
+    if cutoff_24h and pub >= cutoff_24h:
+        freshness = 2
+    elif cutoff_48h and pub >= cutoff_48h:
+        freshness = 1
+    else:
+        freshness = 0
 
     metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
     likes = _parse_metric_number(metrics.get("likes"))
@@ -115,9 +125,55 @@ def _score_celebrity_item(item: Dict[str, Any]) -> Tuple[int, float, str]:
     has_media = bool(item.get("video_url") or item.get("image_url") or item.get("cover_image"))
 
     is_tier1 = handle in TIER1_AI_LEADERS
-    tier = 2 if is_tier1 else (1 if verified and (likes >= 80 or views >= 10_000) else 0)
-    score = likes * 2.0 + views * 0.01 + (500.0 if has_media else 0.0) + (250.0 if item.get("video_url") else 0.0)
-    return (tier, score, str(item.get("raw_published_at") or ""))
+    tier = 2 if is_tier1 else (1 if verified and (likes >= 30 or views >= 3_000) else 0)
+    score = likes * 2.0 + views * 0.01 + (400.0 if has_media else 0.0) + (200.0 if item.get("video_url") else 0.0)
+    return (freshness, tier, score, pub)
+
+
+def _select_diverse_celebrities(rows: List[Dict[str, Any]], limit: int = 25) -> List[Dict[str, Any]]:
+    """
+    Strictly enforces:
+    1. 24-hour freshness first (falls back to 48h only if needed)
+    2. Max 1 post per author handle in primary pass (prevents @openaidevs / single-account flooding!)
+    """
+    now_utc = datetime.now(timezone.utc)
+    c24 = (now_utc - timedelta(hours=24)).isoformat()
+    c48 = (now_utc - timedelta(hours=48)).isoformat()
+
+    scored = [(_score_celebrity_item(x, cutoff_24h=c24, cutoff_48h=c48), x) for x in rows]
+    scored = [pair for pair in scored if pair[0][0] >= 0]
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+
+    picked: List[Dict[str, Any]] = []
+    handle_counts: Dict[str, int] = {}
+
+    # Pass 1: strictly max 1 tweet per unique author handle (prioritizing <=24h & Tier-1/verified)
+    for meta, item in scored:
+        if len(picked) >= limit:
+            break
+        if meta[0] < 1:  # skip >48h old posts in Pass 1
+            continue
+        h = str(item.get("author_handle") or item.get("author") or "").strip().lower()
+        if handle_counts.get(h, 0) >= 1:
+            continue
+        handle_counts[h] = 1
+        picked.append(item)
+
+    # Pass 2 (only if < limit): allow at most 2nd post per author within 48h
+    if len(picked) < limit:
+        picked_ids = {str(x.get("id") or "") for x in picked}
+        for meta, item in scored:
+            if len(picked) >= limit:
+                break
+            if str(item.get("id") or "") in picked_ids:
+                continue
+            h = str(item.get("author_handle") or item.get("author") or "").strip().lower()
+            if handle_counts.get(h, 0) >= 2:
+                continue
+            handle_counts[h] = handle_counts.get(h, 0) + 1
+            picked.append(item)
+
+    return picked
 
 
 def normalize_media_url(url: Optional[str]) -> str:
@@ -325,11 +381,8 @@ def collect_items_to_sync(
     selected: List[Dict[str, Any]] = []
     for cat, rows in by_cat.items():
         if cat == "celebrity":
-            # Filter out spam/giveaways and prioritize Tier-1 Silicon Valley AI leaders with photos/videos
-            scored = [(_score_celebrity_item(x), x) for x in rows]
-            scored = [pair for pair in scored if pair[0][0] >= 0]
-            scored.sort(key=lambda pair: pair[0], reverse=True)
-            rows = [pair[1] for pair in scored]
+            # Strictly enforce 24h freshness priority + max 1 tweet per account diversity!
+            rows = _select_diverse_celebrities(rows, limit=cat_limits[cat])
         else:
             rows.sort(
                 key=lambda x: (

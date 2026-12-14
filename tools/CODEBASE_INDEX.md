@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 11:37:07 UTC` | **代码文件**: `127` 个 | **索引符号**: `1501` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 11:54:01 UTC` | **代码文件**: `127` 个 | **索引符号**: `1501` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -196,7 +196,7 @@
 - **`data/master_archive.json`** (`83.19 MB`)
 - **`data/processed_news_ledger.json`** (`12.92 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
-- **`data/telegram_pushed_ledger.json`** (`8.7 KB`)
+- **`data/telegram_pushed_ledger.json`** (`9.8 KB`)
 - **`data/topic_focus.json`** (`25.8 KB`)
 - **`public/data/latest_news.json`** (`702.5 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `33` 个文件，合计 `30.67 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
