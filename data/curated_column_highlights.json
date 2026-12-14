@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-14 00:23:23 UTC",
+  "generated_at": "2026-12-14 00:36:47 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-14 00:23:23 UTC",
+      "updated_at": "2026-12-14 00:36:47 UTC",
       "headline_item": {
         "id": "65c00ed0c62c6910",
         "tag_zh": "🔬 前沿技术",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-14 00:23:23 UTC",
+      "updated_at": "2026-12-14 00:36:47 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -262,20 +262,20 @@
           "url": "https://x.com/thsottiaux/status/2131982894872789205"
         },
         {
-          "id": "93642a845173e7ee",
-          "name": "@rohanpaul_ai",
-          "handle": "@rohanpaul_ai",
+          "id": "6192f71a8dd81918",
+          "name": "@rsalakhu",
+          "handle": "@rsalakhu",
           "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/rohanpaul_ai",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "人代理会在许多任务中保留历史记录、内存和文件。早期任务中剩余的脚本和假设可能会悄悄地破坏后面的任务。\n\n他们在 1 个会话中将 GAIA2 和 SWE-Bench Pro 作为最多 40 个任务的序列运行，任务和评分器保持不变。然后，Seq-RL 在遵循 100K 令牌会话历史记录的 6 任务延续上训练 30B 模型。\n\nOpus 4.6 和 GPT-5.4 保持了分数，而 DeepSeek v4 Pro 下降了 5.9 分，并且所有 3 者写入的令牌都减少了 20% 到 60%。在训练中看不见的 SWE-Bench Pro 上，Seq-RL 将下降幅度降至 6.0 分，而单任务 RL 的下降幅度为 21.9 分。\n\n在长时间持续的会话中测试您的代理，而不仅仅是新鲜的会话，并考虑以这种方式培训他们。",
-          "event_context_en": "New Meta paper finds agents doing task after task in 1 session cut effort and skip checks.\n\nFound agents working through",
-          "quote_zh": "新的元论文发现，代理在 1 个会话中完成一项又一项任务，从而减少工作量并跳过检查。\n\n发现执行长时间任务会话的代理写入的令牌减少了 20% 到 60%，并且 1M 令牌上下文使每个模型变得更糟。\n\n基准会在任务之间重置代理，但真正的编码和个人代理会在许多任务中保留历史记录、内存和文件。早期任务中剩余的脚本和假设可能会悄悄地破坏后面的任务。\n\n他们在 1 个会话中将 GAIA2 和 SWE-Bench Pro 作为最多 40 个任务的序列运行，任务和评分器保持不变。然后，Seq-RL 在遵循 100K 令牌会话历史记录的 6 任务延续上训练 30B 模型。\n\nOpus 4.6 和 GPT-5.4 保持了分数，而 DeepSeek v4 Pro 下降了 5.9 分，并且所有 3 者写入的令牌都减少了 20% 到 60%。在训练中看不见的 SWE-Bench Pro 上，Seq-RL 将下降幅度降至 6.0 分，而单任务 RL 的下降幅度为 21.9 分。\n\n在长时间持续的会话中测试您的代理，而不仅仅是新鲜的会话，并考虑以这种方式培训他们。",
-          "quote_en": "New Meta paper finds agents doing task after task in 1 session cut effort and skip checks.\n\nFound agents working through long task sessions wrote 20% to 60% fewer tokens, and a 1M-token context made every model worse.\n\nBenchmarks reset the agent between tasks, but real coding and personal agents keep history, memory, and files across many tasks. Leftover scripts and assumptions from earlier tasks can quietly break later ones.\n\nThey ran GAIA2 and SWE-Bench Pro as sequences of up to 40 tasks in 1 session, with tasks and graders unchanged. Seq-RL then trains a 30B model on 6-task continuations that follow a 100K-token session history.\n\nOpus 4.6 and GPT-5.4 held their scores, while DeepSeek v4 Pro lost 5.9 points, and all 3 wrote 20% to 60% fewer tokens. On SWE-Bench Pro, unseen in training, Seq-RL cut the drop to 6.0 points, versus 21.9 for single-task RL.\n\nTest your agents in long persistent sessions, not only fresh ones, and consider training them that way too.",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "avatar": "https://unavatar.io/x/rsalakhu",
+          "topic_zh": "@rsalakhu 行业前沿观察",
+          "topic_en": "@rsalakhu on AI",
+          "event_context_zh": "卡耐基梅隆大学教授鲁斯兰·萨拉赫丁诺夫结合学生经历公开呼吁，AI人才切勿在中途辍学，应坚持完成博士学位。",
+          "event_context_en": "Carnegie Mellon University professor Ruslan Salakhutdinov publicly advised AI researchers not to drop out of their PhD programs halfway through, noting that students who temporarily left for leading AI startups eventually returned to finish their degrees. This highlights the ongoing tension between short-term industry recruitment pressures and the long-term necessity of rigorous academic training.",
+          "quote_zh": "我完全同意@ylecun 的观点。我自己的一些学生在完成学位之前加入了领先的人工智能公司/初创公司，但几乎所有人都回来并完成了博士学位。大学教师'",
+          "quote_en": "I couldn't agree more with @ylecun. A few of my own students joined leading AI companies / startups before completing their degrees, but almost all of them have come back and finished their PhDs. Don'",
+          "thesis_zh": "深入探讨@rsalakhu 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in @rsalakhu on AI, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
@@ -286,21 +286,21 @@
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-13T23:15:00+00:00",
-          "url": "https://x.com/rohanpaul_ai/status/2132252980032536589"
+          "published_at": "2026-12-13T23:34:48+00:00",
+          "url": "https://x.com/rsalakhu/status/2132257963792367693"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-14 00:23:23 UTC",
+      "updated_at": "2026-12-14 00:36:47 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "179.6k",
+        "stars": "179.7k",
         "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "179.6k",
+          "stars": "179.7k",
           "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -391,7 +391,7 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "23.4k",
+          "stars": "23.5k",
           "weekly_growth_zh": "本周暴增 +15,114 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+15,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
