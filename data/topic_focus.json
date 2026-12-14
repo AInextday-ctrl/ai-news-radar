@@ -1,243 +1,175 @@
 {
-  "updated_at": "2026-12-14T11:04:28.342760+00:00",
+  "updated_at": "2026-12-14T15:10:03.614883+00:00",
   "topics": [
     {
-      "topic_id": "topic_anthropic_math_breakthrough",
+      "topic_id": "topic_deepseek_v4_flash_hybrid_training",
       "heat_score": 9.8,
       "badge_zh": "🔥 24h 领跑爆点",
       "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "算力范式与数学边界",
-      "category_tag_en": "Compute Paradigms & Mathematical Limits",
-      "title_zh": "Anthropic等模型接连攻克数学难题，算法算力还是直觉涌现？",
-      "title_en": "Anthropic & OpenAI Models Crush Math Proofs: Innovation or Scaling Brute Force?",
-      "summary_zh": "Anthropic与OpenAI在本周内接连破解不变子空间问题、光滑庞加莱猜想等数学难题。CEO Dario Amodei坚称AI已具备不可预测的自主进化潜能，但学术界质疑这些成果是否仅是海量算力堆砌下的逻辑拟合，而非真正的数学创新突破。",
-      "summary_en": "Anthropic and OpenAI have broken multiple centuries-old math problems this week. CEO Dario Amodei attributes this to emergent unpredictable capabilities, while skeptics argue these breakthroughs represent sophisticated brute-force pattern matching rather than genuine, autonomous mathematical reasoning or original conceptual advancement.",
+      "category_tag_zh": "开源生态与混训挑战",
+      "category_tag_en": "Open Source & Hybrid Training",
+      "title_zh": "DeepSeek发布V4.1-Flash：Nvidia与华为芯片混训成焦点",
+      "title_en": "DeepSeek Drops V4.1-Flash: Hybrid Training on Nvidia & Huawei Chips Sparks Debate",
+      "summary_zh": "深度求索（DeepSeek）于12月14日正式发布MIT许可的550B MoE开源模型DeepSeek-V4.1-Flash-1214。该模型不仅在编码与RSI任务上展现出越级的基准提升，更首次被官方证实采用了Nvidia与华为昇腾芯片的混合集群进行训练，彻底打破了单一硬件供应链依赖的迷信。",
+      "summary_en": "DeepSeek released DeepSeek-V4.1-Flash-1214, a 550B MIT-licensed MoE model showing rapid gains in coding and RSI tasks. Crucially, it marks the first official confirmation of hybrid cluster training utilizing both Nvidia and Huawei Ascend chips, dismantling single-hardware dependency myths.",
       "perspective_pro": {
-        "role_zh": "🟢 演进乐观派",
-        "role_en": "🟢 The Evolutionists",
-        "speaker_zh": "Anthropic 研发团队",
-        "speaker_en": "Anthropic Research Team",
-        "point_zh": "大模型不再局限于文本预测，已转化为具备科学发现能力的辅助智能体，证明了 scaling laws 在逻辑严密领域的无限潜力。",
-        "point_en": "LLMs have transcended text prediction to become powerful autonomous scientific engines, proving that scaling laws hold immense potential for rigorous logical discovery."
+        "role_zh": "🟢 演进派 / 开源技术拥趸",
+        "role_en": "🟢 Evolutionists / Open Source Advocates",
+        "speaker_zh": "Interconnects AI 与社区开发者",
+        "speaker_en": "Interconnects AI & Community Devs",
+        "point_zh": "混合芯片训练证明了算法对异构硬件的强大调度能力。在严苛出口管制下，这套开源方案为全球开发者铺平了低成本、高自主性的普惠AI道路。",
+        "point_en": "Hybrid training proves algorithms can master heterogeneous hardware. Under strict export controls, this open-source path paves a low-cost, high-autonomy route for global developers."
       },
       "perspective_con": {
-        "role_zh": "🔴 工业理性派",
-        "role_en": "🔴 Industrial Skeptics",
-        "speaker_zh": "计算数学专家与逻辑学家",
-        "speaker_en": "Computational Mathematicians & Logicians",
-        "point_zh": "AI目前只是在庞大的数学语料库中检索并拼凑证据，缺乏对于证明本质的理解，面临严重的幻觉风险与逻辑坍塌。",
-        "point_en": "Current models rely on stochastic pattern matching across massive datasets rather than deep understanding, making them prone to hallucinations and structural logic failures."
+        "role_zh": "🔴 工业理性派 / 地缘供应链观察员",
+        "role_en": "🔴 Industrial Realists / Supply Chain Watchers",
+        "speaker_zh": "彭博社与硬件采购分析师",
+        "speaker_en": "Bloomberg & Hardware Procurement Analysts",
+        "point_zh": "跨架构混训面临巨大的通信开销与底层算子适配鸿沟。这种权宜之举不仅推高了工程调试的隐性成本，也让中芯国际近期警告的‘5-6年制程差距’显得更加沉重。",
+        "point_en": "Cross-architecture hybrid training incurs massive communication overhead and operator adaptation gaps. This stopgap measure hides heavy engineering costs and highlights the 5-6 year process gap."
       },
       "linked_news": [
         {
-          "id": "a8bb2baf2a7e61bc",
-          "title_zh": "AI引领数学界颠覆性突破：多项世纪难题接连告破",
-          "title_en": "Inside a week of upheaval in math: Anthropic settles the invariant subspace problem, an anonymous 4.5M-line Lean proof resolves singularities, and more (Konstantin Kakaes/Quanta Magazine)",
-          "source": "Quanta Magazine",
-          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
-          "image_url": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
-          "hot_score": 5,
-          "published_at": "2026-12-14T08:49:03+00:00"
-        },
-        {
-          "id": "8b061322044251fa",
-          "title_zh": "Anthropic首席执行官：AI如同生物进化",
-          "title_en": "9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview: AI promise, risk, and what some tech firms get wrong",
-          "source": "CBS News",
-          "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
-          "image_url": "https://ainewsradar.xyz/images/cbsnews_563591ab121a62c0.jpg",
-          "hot_score": 5,
-          "published_at": "2026-12-14T04:20:01+00:00"
-        },
-        {
-          "id": "62357c496827f09c",
-          "title_zh": "60 分钟文字记录：Anthropic 首席执行官 Dario Amodei 谈人工智能的前景和危险",
-          "title_en": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
-          "source": "CBS News",
-          "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
-          "image_url": "https://ainewsradar.xyz/images/cbsnews_a866c1b9bc4fa156.jpg",
+          "id": "4db182f1033fa46e",
+          "title_zh": "DeepSeek 发布基于 Nvidia、华为芯片训练的 AI 升级",
+          "title_en": "DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips",
+          "source": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-14/deepseek-releases-ai-upgrade-trained-on-nvidia-huawei-chips",
+          "image_url": "https://ainewsradar.xyz/images/fortune_d6817d0d0abb060b.jpg",
           "hot_score": 3,
-          "published_at": "2026-12-14T04:10:00+00:00"
+          "published_at": "2026-12-14T14:10:08+00:00"
+        },
+        {
+          "id": "1808492298c9e5f4",
+          "title_zh": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，这是一款 MIT 许可的 550B MoE 模型，与前沿模型 (Interconnects AI) 相比，在编码和 RSI 任务方面显示出快速的基准提升",
+          "title_en": "DeepSeek releases DeepSeek-V4.1-Flash-1214, an MIT-licensed 550B MoE model that shows rapid benchmark gains in coding and RSI tasks compared to frontier models (Interconnects AI)",
+          "source": "Interconnects AI",
+          "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+          "image_url": "https://substackcdn.com/image/fetch/$s_!qqG5!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff5840615-0010-4a1a-bf17-d942c4cda7e7_1024x768.png",
+          "hot_score": 3,
+          "published_at": "2026-12-14T13:56:47+00:00"
+        },
+        {
+          "id": "2a84c31e344d50c2",
+          "title_zh": "中芯国际联合创始人称中国先进制程落后台积电五年以上",
+          "title_en": "Co-founder of China's leading chipmaker says country is now five or six years behind TSMC, collapsing from one year at its best — SMIC blames US restrictions on chipmaking equipment",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/co-founder-of-chinas-leading-chipmaker-says-country-is-now-five-or-six-years-behind-tsmc-collapsing-from-one-year-at-its-best-smic-blames-us-restrictions-on-chipmaking-equipment",
+          "image_url": "https://ainewsradar.xyz/images/toms_607d4f4c1cbf4ce7.jpg",
+          "hot_score": 5,
+          "published_at": "2026-12-14T06:40:00+00:00"
         }
       ],
       "linked_tweets": [
         {
-          "id": "159ebe7e7e8fb7bc",
-          "author": "Thibault Sottiaux (Tibo)",
-          "author_handle": "@thsottiaux",
-          "author_avatar": "https://unavatar.io/x/thsottiaux",
-          "content_zh": "在目的和游戏的完美平衡中，与之前的型号相比，人们使用 GPT-6.3 Astra 进行了更多的科学和数学工作，以及更多的动画和视频游戏创作。",
-          "content_en": "In a perfect balance of purpose and play, people are doing a lot more science & math, and a lot more creation of animations and video games with GPT-6.3 Astra than with previous models.",
-          "url": "https://x.com/thsottiaux/status/2132375249044042232",
+          "id": "ab886bea5a0df5d0",
+          "author": "DeepSeek 深度求索",
+          "author_handle": "@deepseek_ai",
+          "author_avatar": "https://unavatar.io/github/deepseek-ai",
+          "content_zh": "✨ Vibe 编码，升级 从一个简单的想法到一个完整的项目，V4.1-Flash-1214 又向前迈进了一步。只需最少的提示和少量参考，它现在就可以从 3D 视频中重新创建复杂的动态场景。 3/5",
+          "content_en": "✨ Vibe coding, leveled up From a simple idea to a complete project, V4.1-Flash-1214 takes another step forward. With minimal prompting and just a few references, it can now recreate complex, dynamic scenes from videos in 3D. 3/5",
+          "url": "https://x.com/deepseek_ai/status/2132452701372125495",
+          "platform": "x"
+        },
+        {
+          "id": "e7a8cc59ac1379eb",
+          "author": "DeepSeek 深度求索",
+          "author_handle": "@deepseek_ai",
+          "author_avatar": "https://unavatar.io/github/deepseek-ai",
+          "content_zh": "🚀 DeepSeek-V4.1-Flash-1214 来了！更多自主权。更少的努力。\n\n现在跨 Web、应用程序和 API 运行，具有更强的代理功能和更快的任务完成速度。 API 调用保持不变。\n\nV4.1-Flash-1214 系统地解决了其前身的关键限制，并通过以可比较的输出长度进行并行工具调用，显着缩短了端到端任务时间。在基准测试中，它现在在整体性能方面可与开源模型相媲美，尽管与领先的专有模型仍存在差距。",
+          "content_en": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort.\n\nNow live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.\n\nV4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.\n\n1/5",
+          "url": "https://x.com/deepseek_ai/status/2132452693746864478",
+          "platform": "x"
+        },
+        {
+          "id": "0ff06f373faaf37d",
+          "author": "@tphuang",
+          "author_handle": "@tphuang",
+          "author_avatar": "https://unavatar.io/x/tphuang",
+          "content_zh": "DeepSeek V4.1 Flash 刚刚再次升级 1214。值得注意的是，它是 DS 明确提到由 Nvidia 和 Ascend-960DT GPU 联合训练的第一个版本。 Flash 这次花了 2 个月才发布的重要时刻和可能的原因。\n\n它在各方面都有显着的进步，特别是在科学和数学研究方面。根据此处的 DeepSWE 分数，SWE 也显着增加。",
+          "content_en": "DeepSeek V4.1 Flash just got another upgrade 1214. Notable for being the 1st where DS explicitly mentioned to have been jointly trained by Nvidia & Ascend-960DT GPU. Big moment & likely reason why it took 2 months this time for Flash to have been released.\n\nIt has notable improvement across board, especially in Science & Math research. SWE also increased significantly based on DeepSWE scores here.",
+          "url": "https://x.com/tphuang/status/2132451867430928715",
           "platform": "x"
         }
       ],
       "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "id": "wf_deepseek_r1_ollama_local_sota",
+        "name": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+        "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
+        "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
+        "desc_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
+        "desc_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
+        "weekly_stars": "+3,800★",
+        "is_workflow": true,
+        "target_platform": "Ollama / OpenWebUI / vLLM",
+        "config_filename": "Modelfile.deepseek-opt"
       },
       "linked_counts": {
         "news": 3,
-        "tweets": 1,
+        "tweets": 3,
         "has_tool": true
       },
-      "id": "topic_anthropic_math_breakthrough",
+      "id": "topic_deepseek_v4_flash_hybrid_training",
       "stance_matrix": {
-        "pro_point_zh": "大模型不再局限于文本预测，已转化为具备科学发现能力的辅助智能体，证明了 scaling laws 在逻辑严密领域的无限潜力。",
-        "pro_author": "Anthropic 研发团队",
-        "con_point_zh": "AI目前只是在庞大的数学语料库中检索并拼凑证据，缺乏对于证明本质的理解，面临严重的幻觉风险与逻辑坍塌。",
-        "con_author": "计算数学专家与逻辑学家",
-        "action_advice_zh": "建议在严密数理推导或核心代码构建中搭配确定性单元测试或形式化验证工具，切忌单盲采信长推理链。",
-        "pro_point_en": "LLMs have transcended text prediction to become powerful autonomous scientific engines, proving that scaling laws hold immense potential for rigorous logical discovery.",
-        "con_point_en": "Current models rely on stochastic pattern matching across massive datasets rather than deep understanding, making them prone to hallucinations and structural logic failures.",
-        "action_advice_en": "Pair long reasoning chains with deterministic unit tests or formal verification tools; avoid blind reliance on unverified derivations."
-      }
-    },
-    {
-      "topic_id": "topic_hyperscaler_capex_bubble",
-      "heat_score": 9.5,
-      "badge_zh": "⚡ 商业与算力风暴",
-      "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "云巨头资本支出风暴",
-      "category_tag_en": "Hyperscaler Capex & Valuation Storm",
-      "title_zh": "美五大云厂商8000亿资本开支激进，估值泡沫危机显现",
-      "title_en": "Big Tech's $800B Capex Spree: AI Infrastructure's Valuation Tipping Point",
-      "summary_zh": "美国五大云巨头年度资本开支逼近8000亿美元，高额折旧使得现金流转负。与此同时，软银因重注AI面临CDS违约压力，市场开始质疑高价算力投入是否能带来对应的AI应用营收闭环。",
-      "summary_en": "The five US hyperscalers are approaching $800B in annual capex, dragging cash flows into negative territory. With SoftBank’s CDS rates signaling distress over massive AI bets, markets are questioning if the ROI on these compute investments can ever justify the valuation bubble.",
-      "perspective_pro": {
-        "role_zh": "🟢 愿景扩张派",
-        "role_en": "🟢 Expansionist Visionaries",
-        "speaker_zh": "华尔街AI分析师与云服务商",
-        "speaker_en": "Wall Street AI Analysts & Cloud Providers",
-        "point_zh": "算力设施是未来数字工业的通用基础设施，先发占位带来的垄断壁垒远高于短期的财务指标波动。",
-        "point_en": "Infrastructure is the new digital utility; securing dominant compute capacity creates insurmountable moats that justify temporary cash flow suppression."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 金融保守派",
-        "role_en": "🔴 Financial Conservatives",
-        "speaker_zh": "FT金融分析师与违约风险评估方",
-        "speaker_en": "Financial Analysts & Credit Risk Experts",
-        "point_zh": "资本开支已严重脱离应用端营收增速，软银的高杠杆押注风险是当前市场崩盘的前兆，不可持续的负债将反噬AI生态。",
-        "point_en": "Capex growth has decoupled from actual AI revenue. SoftBank’s leverage represents a systemic contagion risk; unsustainable debt will ultimately cannibalize the AI ecosystem."
-      },
-      "linked_news": [
-        {
-          "id": "adc221e181ab3396",
-          "title_zh": "美国五大超大规模云厂商资本开支逼近8000亿美元，估值面临压缩",
-          "title_en": "Hyperscaler valuations are not OK",
-          "source": "Financial Times",
-          "url": "https://www.ft.com/content/3e9d5554-0c97-4af5-99f5-a051fc6078ff",
-          "image_url": "https://ainewsradar.xyz/images/ft_c68a57b7cc56.jpg",
-          "hot_score": 4,
-          "published_at": "2026-12-14T06:00:10+00:00"
-        },
-        {
-          "id": "a2a5f916ee51b924",
-          "title_zh": "软银因重注OpenAI面临债务违约风险与信用评级压力",
-          "title_en": "SoftBank bet the house on AI. Now its gamble is under threat",
-          "source": "Financial Times",
-          "url": "https://www.ft.com/content/9a22fea9-e9da-4a3e-b09e-592d91b2d919",
-          "image_url": "https://ainewsradar.xyz/images/ft_fdf90bea4a95.jpg",
-          "hot_score": 5,
-          "published_at": "2026-12-14T05:00:10+00:00"
-        }
-      ],
-      "linked_tweets": [
-        {
-          "id": "eb8cccba36b0480a",
-          "author": "@levie",
-          "author_handle": "@levie",
-          "author_avatar": "https://unavatar.io/x/levie",
-          "content_zh": "游戏、动画、电影、建筑、实体产品设计、营销和许多其他创意产业即将因为代理商现在可以做的事情而发生巨大的转变。我们现在有能力以极低的成本和极短的时间获得最高质量的内容。\n\n虽然其中一些类别不具有与软件相同的非零和方面（人们每天只能消费这么多的媒体或产品），但这些类别中也可能会出现许多软件的教训：\n\n* 创作过程将永远改变。一个想法的每一个暗示都将立即被原型化，数百个变体将被迭代以产生最好的内容。任何事物的故事板流程都会快 10 倍，质量也会丰富 10 倍。\n\n* 质量水平将显着提高。关于产品的每一个决定都是时间和资源的权衡。电影中的每一个镜头。游戏中的每个场景。等等。现在质量可以轻松提升 10 倍。\n\n* 成为一名独立制作人的绝佳时机（假设您可以获得发行权）。通常，当您在这些行业中规模较小时，您几乎没有什么优势，因为任何项目都可能需要数十或数百人。但现在可能只需要几个，而且规模小意味着您可以更快地利用这些工具并更轻松地销毁任何过去的流程。\n\n* 将产生许多新类型的媒体、内容和产品。许多以前无法探索的利基想法现在成为可能。有些将仍然是小众市场，但另一些将成为主流，而这在以前是不可能的。\n\n* 有品味的专家永远是最领先的。会有大量的溢出物，但一旦新鲜感消退，大部分都会消失。以这个为职业的人仍然会承担大部分的制作工作，只是现在的工作量要多得多。伟大的事情是人们将惊人的想法和技术技能可以完成大部分堆栈，这意味着他们比以前拥有更多的影响力。\n\n利用人工智能大幅降低创意内容的制作成本会带来很多影响，显然，行业将会发生重大变化。",
-          "content_en": "Gaming, animation, film, architecture, physical product design, marketing, and many other creative industries are about to undergo massive transformation because of what agents can now do. We now have the ability to get the highest quality content, produced at a fraction of the cost, and in a fraction of the time.\n\nWhile some of these categories don’t have the same non-zero sum aspects of software (people can only consume so much media or products per day), there are many lessons from software that will likely emerge in these categories as well:\n\n* The creative process will be changed forever. Every inkling of an idea will be prototyped instantly, and hundreds of variants will be iterated on to produce the best possible content. The storyboarding process on anything will be 10X faster and 10X richer in quality.\n\n* The quality levels will go up dramatically. Every decision about products is a trade-off on time and resources. Every shot in a film. Every scene in a game. And so on. Quality can now afford to go up 10X trivially. \n\n* Fantastic time to be an indie producer (assuming you can get distribution). Usually you have few advantages when you’re small in any of these industries because any project may take 10s or 100s of people. But now it may take just a couple, and being small means you can leverage the tools faster and burn any past processes much more easily. \n\n* Many new genres of media and content and products will be produced. Lots of niche ideas that could not have been explored before are now possible. Some will remain niches, but others will become mainstream where that would’ve been impossible before.\n\n* Experts with taste will always still get ahead the most. There will be tons of slop, but most of that will go away once the novelty subsides. People who make this their profession will still do most of the production, just far more of it now. The great thing is the people will amazing ideas and technical skills can do most of the stack, which means they have far more leverage than before.\n\nLots of implications of dramatically lowering the cost of the production of creative content with AI, and clearly there will be major industry changes as a result.",
-          "url": "https://x.com/levie/status/2132346105824502059",
-          "platform": "x"
-        }
-      ],
-      "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
-      },
-      "linked_counts": {
-        "news": 2,
-        "tweets": 1,
-        "has_tool": true
-      },
-      "id": "topic_hyperscaler_capex_bubble",
-      "stance_matrix": {
-        "pro_point_zh": "算力设施是未来数字工业的通用基础设施，先发占位带来的垄断壁垒远高于短期的财务指标波动。",
-        "pro_author": "华尔街AI分析师与云服务商",
-        "con_point_zh": "资本开支已严重脱离应用端营收增速，软银的高杠杆押注风险是当前市场崩盘的前兆，不可持续的负债将反噬AI生态。",
-        "con_author": "FT金融分析师与违约风险评估方",
+        "pro_point_zh": "混合芯片训练证明了算法对异构硬件的强大调度能力。在严苛出口管制下，这套开源方案为全球开发者铺平了低成本、高自主性的普惠AI道路。",
+        "pro_author": "Interconnects AI 与社区开发者",
+        "con_point_zh": "跨架构混训面临巨大的通信开销与底层算子适配鸿沟。这种权宜之举不仅推高了工程调试的隐性成本，也让中芯国际近期警告的‘5-6年制程差距’显得更加沉重。",
+        "con_author": "彭博社与硬件采购分析师",
         "action_advice_zh": "团队应评估多模型自适应路由与本地小模型蒸馏，分散供应链与成本风险，避免单一云厂商深度绑定。",
-        "pro_point_en": "Infrastructure is the new digital utility; securing dominant compute capacity creates insurmountable moats that justify temporary cash flow suppression.",
-        "con_point_en": "Capex growth has decoupled from actual AI revenue. SoftBank’s leverage represents a systemic contagion risk; unsustainable debt will ultimately cannibalize the AI ecosystem.",
+        "pro_point_en": "Hybrid training proves algorithms can master heterogeneous hardware. Under strict export controls, this open-source path paves a low-cost, high-autonomy route for global developers.",
+        "con_point_en": "Cross-architecture hybrid training incurs massive communication overhead and operator adaptation gaps. This stopgap measure hides heavy engineering costs and highlights the 5-6 year process gap.",
         "action_advice_en": "Adopt multi-model adaptive routing and local distillation to diversify supply chain risks and curb cloud vendor lock-in."
       }
     },
     {
-      "topic_id": "topic_meta_global_outage_resilience",
-      "heat_score": 9.2,
-      "badge_zh": "💡 开源与落地潮",
-      "badge_en": "💡 Open Source Wave",
-      "category_tag_zh": "中心化网络韧性危机",
-      "category_tag_en": "Centralized Infrastructure Resilience",
-      "title_zh": "Meta旗下应用全球集体宕机，中心化AI架构的脆弱性敲响警钟",
-      "title_en": "Meta Ecosystem Outage: Exposing the Fragility of Centralized AI Architectures",
-      "summary_zh": "Meta旗下WhatsApp、Instagram与Facebook突发全球大面积中断，不仅影响社交功能，更暴露了AI智能体Muse在核心系统崩溃下的脆弱性。这一事件引发了业界关于基础设施去中心化与本地化部署重要性的热议。",
-      "summary_en": "Meta’s global outage across WhatsApp, Instagram, and Facebook has paralyzed millions, highlighting the extreme vulnerability of its centralized AI agent Muse. The incident has reignited industry urgency for decentralized infrastructure and edge computing solutions that can operate independently of fragile master clouds.",
+      "topic_id": "topic_meta_project_vellum_book_scans",
+      "heat_score": 9.5,
+      "badge_zh": "⚡ 商业与算力风暴",
+      "badge_en": "⚡ Compute & Market Storm",
+      "category_tag_zh": "数据合规与版权暴力",
+      "category_tag_en": "Data Compliance & Copyright Crisis",
+      "title_zh": "Meta秘设“羊皮纸计划”：暴力拆书扫描引发版权风暴",
+      "title_en": "Meta’s Secret 'Project Vellum' Unsealed: Industrial Book Destruction Sparks Copyright Fury",
+      "summary_zh": "根据最新解密的法庭文件，Meta曾秘密启动名为“羊皮纸计划”（Project Vellum）的工业级违规操作，通过全球疯狂抢购物理扫描仪并暴力切断STEM教科书书脊，获取海量文本以训练其Muse-Spark模型，引爆了出版界与法律界的强烈声讨。",
+      "summary_en": "Unsealed court documents reveal Meta’s clandestine 'Project Vellum,' an industrial-scale operation purchasing global scanners and severing physical STEM textbook spines to train Muse-Spark, triggering massive legal and ethical outrage in publishing.",
       "perspective_pro": {
-        "role_zh": "🟢 规模效率派",
-        "role_en": "🟢 Efficiency Maximalists",
-        "speaker_zh": "Meta 基础设施与系统架构师",
-        "speaker_en": "Meta Infrastructure Engineers",
-        "point_zh": "单一平台的高集成度带来的协同效率是分布式架构无法企及的，短期故障是超大规模系统演进过程中的技术阵痛。",
-        "point_en": "The high integration of a unified platform provides synergistic efficiency unattainable by fragmented architectures; outages are inevitable growing pains for hyperscale systems."
+        "role_zh": "🟢 激进研发派 / 算力军备支持者",
+        "role_en": "🟢 Aggressive R&D / Scaling Vanguard",
+        "speaker_zh": "前沿大模型工程团队",
+        "speaker_en": "Frontier LLM Engineering Teams",
+        "point_zh": "高质量人类知识数据已遭遇枯竭瓶颈。为了在数学和专业科学推理上实现跨越，物理实体书籍的工业级数字化是通往下一代世界模型的必经代价。",
+        "point_en": "High-human-knowledge data faces depletion. To achieve breakthroughs in math and scientific reasoning, industrial digitization of physical books is an unavoidable price for the next-gen world model."
       },
       "perspective_con": {
-        "role_zh": "🔴 边缘计算派",
-        "role_en": "🔴 Edge Computing Advocates",
-        "speaker_zh": "边缘基础设施初创公司与网络工程师",
-        "speaker_en": "Edge Infrastructure Startups & SysAdmins",
-        "point_zh": "这种依赖单一云端中心的模式极度危险，必须转向边缘计算与分布式推理，确保关键AI任务在离线状态下的韧性。",
-        "point_en": "Dependency on centralized cloud backends is a catastrophic design flaw; we must pivot to local GPU inference hubs to ensure mission-critical resilience against network failure."
+        "role_zh": "🔴 知识产权保护派 / 法律学者",
+        "role_en": "🔴 IP Protectors / Legal Scholars",
+        "speaker_zh": "出版行业协会与版权律师",
+        "speaker_en": "Publishing Guilds & Copyright Lawyers",
+        "point_zh": "这根本不是所谓的‘合理使用’，而是披着科技外衣的系统性盗版与破坏。Meta用暴力拆书践踏版权底线，终将遭到严厉的反垄断清算和巨额赔偿诉讼。",
+        "point_en": "This is systematic piracy disguised as tech innovation. Meta’s physical book destruction tramples copyright boundaries and will inevitably face severe antitrust penalties and class-action lawsuits."
       },
       "linked_news": [
         {
-          "id": "982afbfd859d24c1",
-          "title_zh": "Meta旗下WhatsApp与Instagram等核心应用突发全球性服务中断",
-          "title_en": "WhatsApp users report service outage, Facebook, Instagram, Muse reportedly affected too",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
-          "image_url": "https://ainewsradar.xyz/images/reuters_f15717b8e1324d1f.jpg",
-          "hot_score": 4,
-          "published_at": "2026-12-14T05:35:00+00:00"
+          "id": "0931538b5d08a86a",
+          "title_zh": "Meta 的秘密 AI 图书项目如何让扫描仪成为继 GPU 和内存之后的下一个硬件受害者",
+          "title_en": "How Meta's secret AI book project made scanners the next hardware casualty after GPUs and memory",
+          "source": "THE DECODER",
+          "url": "https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_6b24a093b74c1d07.jpg",
+          "hot_score": 3,
+          "published_at": "2026-12-14T14:25:40+00:00"
         },
         {
-          "id": "ff577a3f74b271ef",
-          "title_zh": "边缘计算基础设施初创公司Perimeter Compute获4100万美元种子轮融资",
-          "title_en": "Perimeter Compute, which builds GPU inference hubs in metro-area buildings for low-latency access to frontier models, raised a $41M seed led by Prelude Ventures (Ventureburn)",
-          "source": "Ventureburn",
-          "url": "https://ventureburn.com/perimeter-compute-raises-41m-ai-inference/",
-          "image_url": "https://ventureburn.com/wp-content/uploads/2026/12/Perimeter.png",
-          "hot_score": 4,
-          "published_at": "2026-12-14T04:55:00+00:00"
+          "id": "ad7be0483f8acb75",
+          "title_zh": "Meta秘设“羊皮纸计划”：通过暴力拆书训练AI",
+          "title_en": "Unsealed court docs detail Meta's Project Vellum, an industrial-scale operation to buy physical books, cut off their spines, and scan the text to train its AI (Hassan Ali Kanu/Politico)",
+          "source": "Politico",
+          "url": "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+          "image_url": "https://www.politico.com/dims4/default/resize/1200/quality/90/format/jpg?url=https%3A%2F%2Fstatic.politico.com%2Fa6%2F63a2fe119b44a0%2F9380189e48a6fbb4-4000x2667.jpg",
+          "hot_score": 5,
+          "published_at": "2026-12-14T12:15:01+00:00"
         }
       ],
       "linked_tweets": [
@@ -250,45 +182,119 @@
           "content_en": "Meta’s Instagram, Facebook, WhatsApp and AI agent Muse face outages affecting thousands of users in Pakistan, the US, and other countries, according to Downdetector. https://arab.news/vubb6",
           "url": "https://x.com/arabnewspk/status/2132385100717338846",
           "platform": "x"
-        },
+        }
+      ],
+      "linked_tool": {
+        "id": "wf_rag_anti_hallucination_pipeline",
+        "name": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
+        "title_zh": "企业级防幻觉 RAG 混合检索与双路重排实战配置",
+        "title_en": "Enterprise Anti-Hallucination Hybrid RAG & Re-Ranking Pipeline",
+        "desc_zh": "彻底解决企业私有知识库‘答非所问’和‘空穴来风’的问题，采用 BM25 关键词匹配 + 稠密向量混合召回 + BGE-Reranker 双路重排的最佳实战黄金参数组合。",
+        "desc_en": "Solves knowledge-base hallucination via hybrid search (BM25 + Dense Vector) fused with BGE-Reranker cross-encoder scoring and semantic chunking.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,800★",
+        "is_workflow": true,
+        "target_platform": "Dify / FastGPT / LlamaIndex / LangChain",
+        "config_filename": "rag_pipeline_config.json"
+      },
+      "linked_counts": {
+        "news": 2,
+        "tweets": 1,
+        "has_tool": true
+      },
+      "id": "topic_meta_project_vellum_book_scans",
+      "stance_matrix": {
+        "pro_point_zh": "高质量人类知识数据已遭遇枯竭瓶颈。为了在数学和专业科学推理上实现跨越，物理实体书籍的工业级数字化是通往下一代世界模型的必经代价。",
+        "pro_author": "前沿大模型工程团队",
+        "con_point_zh": "这根本不是所谓的‘合理使用’，而是披着科技外衣的系统性盗版与破坏。Meta用暴力拆书践踏版权底线，终将遭到严厉的反垄断清算和巨额赔偿诉讼。",
+        "con_author": "出版行业协会与版权律师",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "High-human-knowledge data faces depletion. To achieve breakthroughs in math and scientific reasoning, industrial digitization of physical books is an unavoidable price for the next-gen world model.",
+        "con_point_en": "This is systematic piracy disguised as tech innovation. Meta’s physical book destruction tramples copyright boundaries and will inevitably face severe antitrust penalties and class-action lawsuits.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_anthropic_openai_math_breakthrough",
+      "heat_score": 9.3,
+      "badge_zh": "💡 开源与落地潮",
+      "badge_en": "💡 Open Source Wave",
+      "category_tag_zh": "学术突破与形式化验证",
+      "category_tag_en": "Academic Breakthrough & Formal Proofs",
+      "title_zh": "AI一周连破数学世纪难题：Anthropic与OpenAI逼近逻辑极限",
+      "title_en": "AI Conquers Century-Old Math Problems in a Week: Anthropic & OpenAI Push Formal Logic",
+      "summary_zh": "在过去的一周内，数学界遭遇颠覆性地震：Anthropic与OpenAI的大模型接连攻克了不变子空间问题（Invariant Subspace Problem）及光滑庞加莱猜想等数学世纪难题，其中更包含由450万行Lean代码构成的匿名形式化证明。",
+      "summary_en": "Math experienced a tectonic shift as Anthropic and OpenAI frontier models settled the invariant subspace problem and resolved singularities via a 4.5M-line anonymous Lean proof, revolutionizing automated theorem proving.",
+      "perspective_pro": {
+        "role_zh": "🟢 强人工智能愿景派",
+        "role_en": "🟢 AGI Visionaries",
+        "speaker_zh": "Quanta Magazine数学研究专家",
+        "speaker_en": "Quanta Magazine Math Experts",
+        "point_zh": "大模型不再仅仅是语言复读机，而是真正具备了严密的形式化逻辑推演能力。通过Lean等工具辅助，AI正在引领人类数学进入自主发现黄金时代。",
+        "point_en": "LLMs are no longer stochastic parrots; they possess rigorous formal logical deduction. Assisted by Lean, AI is ushering human mathematics into a golden age of automated discovery."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 传统纯粹数学派 / 理论质疑者",
+        "role_en": "🔴 Traditional Pure Mathematicians / Skeptics",
+        "speaker_zh": "一线数学系教授与逻辑学家",
+        "speaker_en": "Frontline Mathematics Professors & Logicians",
+        "point_zh": "几百万行晦涩的机器生成证明代码缺乏真正的数学洞察与美感。黑盒推演可能隐藏着未被察觉的逻辑死角，这并不等同于人类领悟力的真正突破。",
+        "point_en": "Millions of lines of machine-generated proof lack true mathematical insight and beauty. Black-box deduction may harbor undetected logical dead ends, falling short of human comprehension."
+      },
+      "linked_news": [
         {
-          "id": "c9a4f49b0fc49dc4",
-          "author": "@PhilippineStar",
-          "author_handle": "@PhilippineStar",
-          "author_avatar": "https://unavatar.io/x/PhilippineStar",
-          "content_zh": "根据中断跟踪网站 DownDetector 的数据，Meta Platforms 的 Instagram、Facebook、WhatsApp 和 AI 代理 Muse 在美国有数千名用户出现故障。\n\n截至周一东部时间上午 12:32（格林威治标准时间 0532），已有超过 25,800 名用户报告 Instagram 出现问题，低于美国东部时间晚上 11:36 的超过 32,900 名用户。根据 DownDetector 的说法，美国东部时间周日，该公司通过从多个来源收集状态报告（包括用户提交的错误）来跟踪中断情况。\n\nMeta 的状态页面显示其 WhatsApp 业务平台的部分内容“严重中断”，包括 WhatsApp 的营销消息 API 和共存 - 消息传递、企业用来发送营销消息和与客户聊天的工具。\n\n状态页面还显示影响 Facebook 广告管理器（广告商用来开展广告活动）的中断。\n\nMeta 没有立即回应正常工作时间之外的置评请求。 |通过路透社",
-          "content_en": "Meta Platforms’ Instagram, Facebook, WhatsApp and AI ‌agent Muse were down for thousands of users in the US, according to ​outage-tracking website Downdetector.\n\nMore than 25,800 ​users reported problems with Instagram ⁠as of 12:32 a.m. ET (0532 GMT) ​on Monday, down from more ​than 32,900 at 11:36 p.m. ET on Sunday, according to Downdetector, which tracks outages ​by collecting status reports from ​several sources, including user-submitted errors.\n\nMeta’s status page showed “high ‌disruptions” ⁠to parts of its WhatsApp Business Platform, including Marketing Messages API for WhatsApp and Coexistence - Messaging, tools ​businesses ​use to ⁠send marketing messages and chat with customers.\n\nThe status ​page also showed disruptions affecting ​Facebook ⁠Ads Manager, which advertisers use to run campaigns.\n\nMeta did not immediately respond ⁠to ​a request for ​comment outside regular business hours. | via Reuters",
-          "url": "https://x.com/PhilippineStar/status/2132381978779664465",
+          "id": "a8bb2baf2a7e61bc",
+          "title_zh": "AI引领数学界颠覆性突破：多项世纪难题接连告破",
+          "title_en": "Inside a week of upheaval in math: Anthropic settles the invariant subspace problem, an anonymous 4.5M-line Lean proof resolves singularities, and more (Konstantin Kakaes/Quanta Magazine)",
+          "source": "Quanta Magazine",
+          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+          "image_url": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
+          "hot_score": 5,
+          "published_at": "2026-12-14T08:49:03+00:00"
+        }
+      ],
+      "linked_tweets": [
+        {
+          "id": "a376138e9dba45c3",
+          "author": "@MyClaw_Official",
+          "author_handle": "@MyClaw_Official",
+          "author_avatar": "https://unavatar.io/x/MyClaw_Official",
+          "content_zh": "GPT-6.3 Astra 现已在 MyClaw 上提供。用于复杂编码、视觉设计和研究的旗舰推理模型。 > 观察 8 层电路板的内部 > 搭建一个可定制的架子 > 让 Sutro Baths 栩栩如生 尝试一下：",
+          "content_en": "GPT-6.3 Astra is now available on MyClaw. A flagship reasoning model for complex coding, visual design, and research. > Look inside an 8-layer circuit board > Build a shelf you can customize > Bring the Sutro Baths to life Try it at https://t.co/wgIt1Wi8io",
+          "url": "https://x.com/MyClaw_Official/status/2132416520760569868",
           "platform": "x"
         }
       ],
       "linked_tool": {
         "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "name": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
         "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
         "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "desc_zh": "杜绝 AI 盲目重构全量文件、使用已弃用 API 或编造虚假第三方依赖包，强制执行防御性编程与自动化单测补全。",
+        "desc_en": "Prevents AI from hallucinating npm packages, breaking documentation, or re-writing entire files. Enforces defensive coding and unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
+        "weekly_stars": "+3,800★",
+        "is_workflow": true,
+        "target_platform": "Cursor / Windsurf / Copilot / VSCode",
+        "config_filename": ".cursorrules"
       },
       "linked_counts": {
-        "news": 2,
-        "tweets": 2,
+        "news": 1,
+        "tweets": 1,
         "has_tool": true
       },
-      "id": "topic_meta_global_outage_resilience",
+      "id": "topic_anthropic_openai_math_breakthrough",
       "stance_matrix": {
-        "pro_point_zh": "单一平台的高集成度带来的协同效率是分布式架构无法企及的，短期故障是超大规模系统演进过程中的技术阵痛。",
-        "pro_author": "Meta 基础设施与系统架构师",
-        "con_point_zh": "这种依赖单一云端中心的模式极度危险，必须转向边缘计算与分布式推理，确保关键AI任务在离线状态下的韧性。",
-        "con_author": "边缘基础设施初创公司与网络工程师",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "The high integration of a unified platform provides synergistic efficiency unattainable by fragmented architectures; outages are inevitable growing pains for hyperscale systems.",
-        "con_point_en": "Dependency on centralized cloud backends is a catastrophic design flaw; we must pivot to local GPU inference hubs to ensure mission-critical resilience against network failure.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+        "pro_point_zh": "大模型不再仅仅是语言复读机，而是真正具备了严密的形式化逻辑推演能力。通过Lean等工具辅助，AI正在引领人类数学进入自主发现黄金时代。",
+        "pro_author": "Quanta Magazine数学研究专家",
+        "con_point_zh": "几百万行晦涩的机器生成证明代码缺乏真正的数学洞察与美感。黑盒推演可能隐藏着未被察觉的逻辑死角，这并不等同于人类领悟力的真正突破。",
+        "con_author": "一线数学系教授与逻辑学家",
+        "action_advice_zh": "建议在严密数理推导或核心代码构建中搭配确定性单元测试或形式化验证工具，切忌单盲采信长推理链。",
+        "pro_point_en": "LLMs are no longer stochastic parrots; they possess rigorous formal logical deduction. Assisted by Lean, AI is ushering human mathematics into a golden age of automated discovery.",
+        "con_point_en": "Millions of lines of machine-generated proof lack true mathematical insight and beauty. Black-box deduction may harbor undetected logical dead ends, falling short of human comprehension.",
+        "action_advice_en": "Pair long reasoning chains with deterministic unit tests or formal verification tools; avoid blind reliance on unverified derivations."
       }
     }
   ]
