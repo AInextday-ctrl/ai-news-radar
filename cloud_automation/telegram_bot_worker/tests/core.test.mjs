@@ -1,0 +1,142 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { getPricingPlans, isPremiumSource } from "../src/config.js";
+import {
+  buildLanguageInlineKeyboard,
+  buildPersistentKeyboard,
+  detectLanguage,
+  localizeSource,
+  maskTitleForTeaser,
+  matchKeyboardAction,
+  SUPPORTED_LANGS,
+} from "../src/i18n.js";
+import { buildMultilingualSeoHashtags } from "../src/broadcaster.js";
+import {
+  formatArticleCaptionHtml,
+  paginateArticleBody,
+  splitIntoAiryParagraphs,
+} from "../src/formatter.js";
+import { toMicroUnits } from "../src/payment.js";
+
+test("detectLanguage covers global Telegram languages with English default", () => {
+  assert.equal(detectLanguage(""), "en");
+  assert.equal(detectLanguage("en-US"), "en");
+  assert.equal(detectLanguage("zh-hans"), "zh-hans");
+  assert.equal(detectLanguage("zh-CN"), "zh-hans");
+  assert.equal(detectLanguage("zh-TW"), "zh-hant");
+  assert.equal(detectLanguage("zh-HK"), "zh-hant");
+  assert.equal(detectLanguage("ru"), "ru");
+  assert.equal(detectLanguage("uk"), "ru");
+  assert.equal(detectLanguage("pt-BR"), "pt");
+  assert.equal(detectLanguage("ja"), "ja");
+  assert.equal(detectLanguage("ar"), "ar");
+  assert.equal(detectLanguage("unknown-xyz"), "en");
+  assert.equal(SUPPORTED_LANGS.length, 15);
+});
+
+test("maskTitleForTeaser hard-truncates to first 3-5 chars/words + solid block mask", () => {
+  const enTitle = "OpenAI Weighs New Enterprise Pricing Tier Ahead of Next Flagship Model";
+  const maskedEn = maskTitleForTeaser(enTitle, "en");
+  assert.ok(maskedEn.endsWith("░░░░"));
+  assert.ok(maskedEn.startsWith("OpenAI Weighs New"));
+  assert.ok(!maskedEn.includes("Flagship"), "Must never leak full headline in masked preview");
+
+  const zhTitle = "英伟达新一代AI机架供应链迎来关键封装瓶颈";
+  const maskedZh = maskTitleForTeaser(zhTitle, "zh-hans");
+  assert.ok(maskedZh.endsWith("░░░░"));
+  assert.ok(maskedZh.startsWith("英伟达新"));
+  assert.ok(!maskedZh.includes("封装瓶颈"), "Must never leak full Chinese headline");
+});
+
+test("persistent keyboard buttons map cleanly back to actions across languages", () => {
+  for (const lang of ["en", "zh-hans", "zh-hant", "ru", "ja", "ko", "es"]) {
+    const kb = buildPersistentKeyboard(lang);
+    assert.equal(kb.is_persistent, true);
+    assert.equal(matchKeyboardAction(kb.keyboard[0][0].text), "checkin");
+    assert.equal(matchKeyboardAction(kb.keyboard[0][1].text), "today");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "vip");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "lang");
+  }
+  const langKb = buildLanguageInlineKeyboard(false);
+  assert.equal(langKb.inline_keyboard.flat().length, 15);
+});
+
+test("premium source taxonomy and localized media names", () => {
+  assert.equal(isPremiumSource("Bloomberg", false), true);
+  assert.equal(isPremiumSource("Wall Street Journal", false), true);
+  assert.equal(isPremiumSource("Financial Times", false), true);
+  assert.equal(isPremiumSource("Hacker News", false), false);
+  assert.equal(isPremiumSource("FOX40", true), false);
+  assert.equal(localizeSource("Bloomberg", "zh-hans"), "彭博社");
+  assert.equal(localizeSource("Wall Street Journal", "zh-hans"), "华尔街日报");
+  assert.equal(localizeSource("Financial Times", "zh-hans"), "金融时报");
+  assert.equal(localizeSource("The New York Times", "zh-hans"), "纽约时报");
+});
+
+test("pricing switches automatically from founding early-bird to standard after limit", () => {
+  const early = getPricingPlans({}, 12);
+  assert.equal(early.isFoundingOpen, true);
+  assert.equal(early.foundingLeft, 88);
+  assert.equal(early.plans.month.price, 6.9);
+  assert.equal(early.plans.quarter.price, 12.9);
+  assert.equal(early.plans.year.price, 39.9);
+
+  const std = getPricingPlans({}, 100);
+  assert.equal(std.isFoundingOpen, false);
+  assert.equal(std.plans.quarter.price, 16.9);
+  assert.equal(std.plans.year.price, 49.9);
+});
+
+test("micro-unit conversion avoids IEEE754 float mismatch for exact 4-decimal USDT matching", () => {
+  assert.equal(toMicroUnits("16.9042"), 16_904_200n);
+  assert.equal(toMicroUnits("6.9001"), 6_900_100n);
+  assert.equal(toMicroUnits("49.9999"), 49_999_900n);
+});
+
+test("multilingual Telegram SEO hashtags stay concise and include dynamic entities", () => {
+  const tags = buildMultilingualSeoHashtags([
+    { source: "Bloomberg", title_en: "OpenAI and Nvidia expand datacenter deal" },
+    { source: "Financial Times", title_en: "DeepSeek releases reasoning paper" },
+  ]);
+  assert.ok(tags.includes("#AINews"));
+  assert.ok(tags.includes("#AI资讯"));
+  assert.ok(tags.includes("#НовостиИИ"));
+  assert.ok(tags.includes("#Bloomberg"));
+  assert.ok(tags.includes("#OpenAI"));
+  assert.ok(tags.split(" ").length <= 9, "Keep tags <= 9 to avoid Telegram anti-spam penalty");
+});
+
+test("magazine formatter splits dense walls of text into airy paragraphs and expandable fold", () => {
+  const denseZh =
+    "第一句话讲述英伟达最新AI芯片架构的重大突破，性能提升显著。第二句话分析台积电先进封装产能目前极度紧张，交期拉长至六个季度。" +
+    "第三句话指出微软与谷歌正在加速自研推理芯片以降低对单一供应商的依赖。第四句话提到华尔街分析师上调了全年资本开支预期至两千亿美元。" +
+    "第五句话补充了亚洲供应链在高频基板与散热模组上的最新订单变化。第六句话披露了香港对冲基金在高杠杆半导体ETF上的剧烈回撤情况。" +
+    "第七句话引用了业内资深基金经理对本轮算力投资周期可持续性的冷静判断。第八句话总结了未来十二个月企业级AI落地变现的关键考核指标。";
+
+  const paras = splitIntoAiryParagraphs(denseZh, "zh-hans");
+  assert.ok(paras.length >= 3, `Expected airy split >= 3 paragraphs, got ${paras.length}`);
+
+  const caption = formatArticleCaptionHtml({
+    badge: "💎",
+    sourceName: "彭博社",
+    pubDate: "2026-12-14 02:30",
+    title: "测试Beacon获2000万美元融资",
+    bullets: ["【核心事件】测试要点一", "【关键数据】测试要点二"],
+    takeawaysLabel: "💡 <b>核心要点</b>",
+    lang: "zh-hans",
+  });
+  assert.ok(caption.includes("<blockquote>"));
+  assert.ok(caption.includes("Beacon 获 2000 万"));
+  assert.ok(caption.includes("① <b>核心事件</b>｜测试要点一"));
+
+  const longBody = Array(7).fill(denseZh.slice(0, 120)).join("\n\n");
+  const page1 = paginateArticleBody({ rawBody: longBody, lang: "zh-hans", sourceName: "彭博社", page: 1 });
+  assert.ok(page1.totalPages >= 2, "Long Chinese report should paginate cleanly into >= 2 white-background pages");
+  assert.ok(!page1.html.includes("<blockquote expandable>"), "Should NOT trap full report inside pink blockquote");
+  assert.ok(page1.html.includes("▎ "), "Chinese lead should use crisp accent bar instead of blurry italic");
+  assert.ok(page1.html.includes("1 / "));
+  const page2 = paginateArticleBody({ rawBody: longBody, lang: "zh-hans", sourceName: "彭博社", page: 2 });
+  assert.equal(page2.page, 2);
+  assert.ok(page2.html.includes("2 / "));
+});

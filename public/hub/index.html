@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Code AI Apps, Legal Free Alternatives &amp; Practical Playbooks | AI News Radar</title>
+  <meta name="description" content="Curated 100% legal free open-source software alternatives, browser-ready zero-code AI apps, and copy-paste AI playbooks.">
+  <link rel="canonical" href="https://ainewsradar.xyz/hub">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/hub">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/hub">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <script src="/js/page_theme.js?v=1"></script>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
+      --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --accent: #4f46e5; --accent-soft: #eef2ff; --code-bg: #f8fafc;
+    }
+    html.dark {
+      --bg: #070b14; --surface: #0f172a; --surface-alt: #1e293b;
+      --text: #f1f5f9; --muted: #94a3b8; --border: #1e293b;
+      --accent: #818cf8; --accent-soft: rgba(99,102,241,0.16); --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .nav-btn {
+      padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-alt); font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 32px 28px; margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.25; }
+    .hero p { margin: 0; color: var(--muted); max-width: 820px; font-size: 15px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .section-block { margin-bottom: 36px; }
+    .section-title { font-size: 20px; font-weight: 800; margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .pill-emerald { background: rgba(16,185,129,0.14); color: #059669; }
+    html.dark .pill-emerald { color: #34d399; }
+    .pill-indigo { background: rgba(79,70,229,0.14); color: #4f46e5; }
+    html.dark .pill-indigo { color: #a5b4fc; }
+    .pill-amber { background: rgba(245,158,11,0.15); color: #b45309; }
+    html.dark .pill-amber { color: #fbbf24; }
+    .pill-purple { background: rgba(147,51,234,0.14); color: #7e22ce; }
+    html.dark .pill-purple { color: #d8b4fe; }
+    .pill-slate { background: var(--surface-alt); color: var(--muted); }
+    .card-title { margin: 2px 0 0; font-size: 17px; font-weight: 800; line-height: 1.35; }
+    .card-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .card-desc { margin: 0; font-size: 14px; color: var(--text); }
+    .card-tip { margin: 0; font-size: 12.5px; color: var(--muted); background: var(--surface-alt); padding: 9px 11px; border-radius: 10px; }
+    .prompt-box {
+      margin: 4px 0 0; padding: 12px; border-radius: 10px; background: var(--code-bg);
+      border: 1px solid var(--border); font-size: 12.5px; white-space: pre-wrap; word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-height: 220px; overflow-y: auto;
+    }
+    .card-footer { margin-top: auto; padding-top: 8px; display: flex; justify-content: flex-end; }
+    .btn-primary, .btn-copy {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .tg-banner {
+      margin-top: 32px; background: var(--surface); border: 1px solid var(--accent);
+      border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .tg-banner h2 { margin: 0 0 6px; font-size: 19px; }
+    .tg-banner p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .meta-foot { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">🤖 AI News Radar</a>
+    <div class="nav-actions">
+      <a href="/" class="nav-btn">← Back to AI News Radar</a>
+      <a href="/zh/hub" class="nav-btn">🇨🇳 Chinese</a>
+      <button type="button" class="nav-btn" onclick="if(window.cyclePageTheme){window.cyclePageTheme();}else{document.documentElement.classList.toggle('dark');}">🌓</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-badge">100% LEGAL · ZERO-CODE CURATED HUB</div>
+      <h1>Everyday AI Toolkit: Free Alternatives, Zero-Code Apps & Playbooks</h1>
+      <p>Skip complex developer repos and risky pirated tools — explore 100% legal free software alternatives, instant browser AI apps, and copy-paste productivity playbooks.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="filterHub('all', this)">All Curated</button>
+      <button type="button" class="tab-btn" onclick="filterHub('freebies', this)">🆓 Free Alternatives & Perks</button>
+      <button type="button" class="tab-btn" onclick="filterHub('consumer_ai', this)">✨ Zero-Code AI Apps</button>
+      <button type="button" class="tab-btn" onclick="filterHub('playbooks', this)">💰 Practical Playbooks</button>
+    </div>
+
+    <section class="section-block" data-section="freebies">
+      <h2 class="section-title">🆓 100% Legal Free Software Alternatives & Official AI Perks</h2>
+      <div class="grid"><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $22.99/mo</span>
+    <span class="pill pill-slate">Browser Free Alt</span>
+  </div>
+  <h3 class="card-title">Photopea</h3>
+  <p class="card-sub">Replaces: <strong>Adobe Photoshop</strong> · Image Editing</p>
+  <p class="card-desc">Full-featured browser image editor supporting PSD, AI, Sketch, and Figma files with zero installation.</p>
+  <p class="card-tip">Open directly in any desktop browser; supports layers, masks, smart objects, and AI background removal.</p>
+  <div class="card-footer">
+    <a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $22.99/mo</span>
+    <span class="pill pill-slate">Official Free Edition</span>
+  </div>
+  <h3 class="card-title">DaVinci Resolve (Free)</h3>
+  <p class="card-sub">Replaces: <strong>Premiere Pro &amp; After Effects</strong> · Video Editing</p>
+  <p class="card-desc">Hollywood-grade video editing, Fusion VFX, Fairlight audio, and industry-leading color grading — free forever.</p>
+  <p class="card-tip">Supports up to 4K 60fps export with zero watermarks on Windows, macOS, and Linux.</p>
+  <div class="card-footer">
+    <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $20+/mo</span>
+    <span class="pill pill-slate">Official Free Tier</span>
+  </div>
+  <h3 class="card-title">Google AI Studio</h3>
+  <p class="card-sub">Replaces: <strong>Paid AI Chat &amp; API Credits</strong> · Frontier AI &amp; API</p>
+  <p class="card-desc">Official Google workbench offering generous free access to multimodal frontier models, huge context windows, and free API keys.</p>
+  <p class="card-tip">Upload entire 1-hour videos, large PDFs, or audio recordings to summarize and extract structured notes for free.</p>
+  <div class="card-footer">
+    <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $19.99/mo</span>
+    <span class="pill pill-slate">Open-Source Free</span>
+  </div>
+  <h3 class="card-title">Stirling-PDF</h3>
+  <p class="card-sub">Replaces: <strong>Adobe Acrobat Pro</strong> · PDF &amp; Documents</p>
+  <p class="card-desc">All-in-one open-source PDF toolkit: merge, split, OCR, compress, sign, convert to Word/images with 100% local privacy.</p>
+  <p class="card-tip">Runs locally or via free hosted web instances without uploading private contracts to sketchy converters.</p>
+  <div class="card-footer">
+    <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $10/mo</span>
+    <span class="pill pill-slate">Free Local-First</span>
+  </div>
+  <h3 class="card-title">Obsidian</h3>
+  <p class="card-sub">Replaces: <strong>Paid Note &amp; Knowledge SaaS</strong> · Notes &amp; Knowledge</p>
+  <p class="card-desc">Lightning-fast local Markdown knowledge base with bi-directional links, canvas whiteboards, and 1,500+ community plugins.</p>
+  <p class="card-tip">Pair with iCloud, OneDrive, or Git for zero-cost multi-device sync across desktop and mobile.</p>
+  <div class="card-footer">
+    <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $9.99/mo</span>
+    <span class="pill pill-slate">Open-Source Free</span>
+  </div>
+  <h3 class="card-title">ONLYOFFICE Desktop</h3>
+  <p class="card-sub">Replaces: <strong>Microsoft 365 / WPS VIP</strong> · Office Suite</p>
+  <p class="card-desc">Clean, ad-free open-source Docs, Sheets, and Slides with native DOCX/XLSX/PPTX compatibility and built-in PDF editing.</p>
+  <p class="card-tip">Supports AI assistant plugins and preserves complex Word/Excel formatting far better than legacy free suites.</p>
+  <div class="card-footer">
+    <a href="https://www.onlyoffice.com/desktop.aspx" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $15+/mo</span>
+    <span class="pill pill-slate">Official Free Quota</span>
+  </div>
+  <h3 class="card-title">Groq &amp; OpenRouter Free Tier</h3>
+  <p class="card-sub">Replaces: <strong>Paid LLM API Subscriptions</strong> · Free AI Models</p>
+  <p class="card-desc">Unified OpenAI-compatible gateways offering official `:free` tiers across leading open-source reasoning and chat models.</p>
+  <p class="card-tip">Filter models by &#x27;:free&#x27; on OpenRouter or claim free daily fast-inference tokens on GroqCloud.</p>
+  <div class="card-footer">
+    <a href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="freebies">
+  <div class="card-top">
+    <span class="pill pill-emerald">Save $199</span>
+    <span class="pill pill-slate">Open-Source Free</span>
+  </div>
+  <h3 class="card-title">Upscayl</h3>
+  <p class="card-sub">Replaces: <strong>Topaz Photo AI / Paid Upscalers</strong> · AI Image Upscale</p>
+  <p class="card-desc">Free open-source desktop AI image upscaler that turns blurry low-res photos and logos into crisp 4K assets offline.</p>
+  <p class="card-tip">Batch-process dozens of e-commerce product images offline with zero per-image credit fees.</p>
+  <div class="card-footer">
+    <a href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Official Site ↗</a>
+  </div>
+</article></div>
+    </section>
+
+    <section class="section-block" data-section="consumer_ai">
+      <h2 class="section-title">✨ Zero-Code Browser AI Apps (No Install Required)</h2>
+      <div class="grid"><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Video</span>
+    <span class="pill pill-amber">Live Today · Browser Ready</span>
+  </div>
+  <h3 class="card-title">wan2-2-i2v-v3</h3>
+  <p class="card-desc">Trending interactive AI browser app on Hugging Face (hf-Asdqqq/wan2-2-i2v-v3).</p>
+  <div class="card-footer">
+    <a href="https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Security</span>
+    <span class="pill pill-amber">Live Launch · Web App</span>
+  </div>
+  <h3 class="card-title">Ralio</h3>
+  <p class="card-desc">Guardrails, identity and audit for AI agent payments</p>
+  <div class="card-footer">
+    <a href="https://www.producthunt.com/products/ralio" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Audio</span>
+    <span class="pill pill-amber">Live Today · Browser Ready</span>
+  </div>
+  <h3 class="card-title">cohere-transcribe-2.0</h3>
+  <p class="card-desc">Trending interactive AI browser app on Hugging Face (CohereLabs/cohere-transcribe-2.0).</p>
+  <div class="card-footer">
+    <a href="https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Research &amp; Podcast</span>
+    <span class="pill pill-amber">Browser Ready · Free</span>
+  </div>
+  <h3 class="card-title">Google NotebookLM</h3>
+  <p class="card-desc">Upload PDFs, YouTube links, or web articles to generate grounded Q&amp;A, mind maps, and natural 2-host audio podcasts.</p>
+  <div class="card-footer">
+    <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Presentations &amp; Docs</span>
+    <span class="pill pill-amber">Browser Ready · Freemium</span>
+  </div>
+  <h3 class="card-title">Gamma</h3>
+  <p class="card-desc">Paste an outline or document and watch AI generate polished, modern slide decks and web pages in 60 seconds.</p>
+  <div class="card-footer">
+    <a href="https://gamma.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">Text-to-Infographic</span>
+    <span class="pill pill-amber">Browser Ready · Free Tier</span>
+  </div>
+  <h3 class="card-title">Napkin AI</h3>
+  <p class="card-desc">Highlight any paragraph of text and instantly turn it into clean business diagrams, flowcharts, and slide infographics.</p>
+  <div class="card-footer">
+    <a href="https://www.napkin.ai/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Answer Engine</span>
+    <span class="pill pill-amber">Web &amp; App · Free Tier</span>
+  </div>
+  <h3 class="card-title">Perplexity</h3>
+  <p class="card-desc">Skip 10 blue links and ads — ask any question and get a concise, cited research answer directly from live web sources.</p>
+  <div class="card-footer">
+    <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Music &amp; BGM</span>
+    <span class="pill pill-amber">Browser Ready · Daily Free</span>
+  </div>
+  <h3 class="card-title">Suno</h3>
+  <p class="card-desc">Type a mood, lyrics, or topic to create studio-quality songs and background music for videos in seconds.</p>
+  <div class="card-footer">
+    <a href="https://suno.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article><article class="hub-card" data-cat="consumer_ai">
+  <div class="card-top">
+    <span class="pill pill-indigo">AI Design &amp; Social Media</span>
+    <span class="pill pill-amber">Browser Ready · Freemium</span>
+  </div>
+  <h3 class="card-title">Canva Magic Studio</h3>
+  <p class="card-desc">All-in-one visual design studio with AI background removal, magic resize, and instant social media thumbnail templates.</p>
+  <div class="card-footer">
+    <a href="https://www.canva.com/magic/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Web App ↗</a>
+  </div>
+</article></div>
+    </section>
+
+    <section class="section-block" data-section="playbooks">
+      <h2 class="section-title">💰 Ready-to-Copy AI Playbooks & Prompt Workflows</h2>
+      <div class="grid"><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Content &amp; Traffic</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">3-Second Hook &amp; Viral Short-Video Script Factory</h3>
+  <p class="card-desc">Turn any topic into 3 high-retention opening hooks, a tight 60-second script, and visual shot cues for Reels/Shorts/TikTok.</p>
+  <pre class="prompt-box" id="pb-prompt-0">Act as a top short-form video strategist (10M+ views).
+Topic: [INSERT TOPIC]
+Target Audience: [INSERT AUDIENCE]
+
+Deliver:
+1. Three 3-second opening hooks using curiosity gap, contrarian truth, or concrete numbers.
+2. One tight 60-second spoken script (~140 words) with zero fluff and short punchy sentences.
+3. Visual B-roll / on-screen text cues for every 5-second beat.
+4. One natural comment-triggering CTA at the end.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-0', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">E-Commerce &amp; Sales</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">High-Conversion Product Page &amp; Review Pain-Point Miner</h3>
+  <p class="card-desc">Convert raw product specs and competitor negative reviews into persuasive Amazon/Shopify bullet points and FAQs.</p>
+  <pre class="prompt-box" id="pb-prompt-1">Act as a senior e-commerce conversion copywriter.
+Product &amp; Specs: [PASTE PRODUCT INFO]
+Competitor 1-3 Star Reviews: [PASTE REVIEWS]
+
+Output:
+1. Top 5 buyer pain points extracted from competitor reviews.
+2. 3 SEO-friendly high-CTR product titles.
+3. 5 benefit-first bullet points (Feature -&gt; Emotional Benefit -&gt; Proof).
+4. 3 objection-handling FAQ pairs for the product page.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-1', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Investing &amp; Finance</span>
+    <span class="pill pill-slate">Frontier Reasoning LLMs</span>
+  </div>
+  <h3 class="card-title">10-Minute Wall Street Earnings &amp; Research Report Analyst</h3>
+  <p class="card-desc">Distill dense 50-page earnings releases or analyst reports into growth drivers, hidden risks, and bull/bear cases.</p>
+  <pre class="prompt-box" id="pb-prompt-2">Act as a buy-side equity research analyst. Analyze the attached earnings release / report:
+[PASTE TEXT OR ATTACH PDF]
+
+Provide a structured 1-page memo:
+1. Beat/Miss Snapshot: Revenue, EPS, Margin, and Guidance vs. expectations.
+2. Top 3 Growth Engines (with exact numbers).
+3. Top 3 Red Flags / Hidden Risks management downplayed.
+4. Bull Case vs. Bear Case for the next 12 months.
+Do not invent any figures not present in the source.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-2', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Career &amp; Income</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">JD-Aligned Resume Quantifier &amp; STAR Interview Coach</h3>
+  <p class="card-desc">Rewrite vague job duties into measurable ATS-ready achievements and simulate tough interviewer follow-ups.</p>
+  <pre class="prompt-box" id="pb-prompt-3">Act as a Fortune 500 hiring manager.
+Target JD: [PASTE JD]
+My Resume: [PASTE RESUME]
+
+Tasks:
+1. Score ATS keyword match (0-100) and list top missing high-impact keywords.
+2. Rewrite my 5 weakest bullet points using Action Verb + Quantified Impact + Context.
+3. Ask me 5 tough behavioral interview questions tailored to my gaps, one at a time, and critique each answer using STAR.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-3', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Indie &amp; SaaS</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">High-Converting SaaS &amp; Side-Project Landing Page Blueprint</h3>
+  <p class="card-desc">Generate hero headline, social proof structure, objection-busting pricing table, and CTA copy for any product or service.</p>
+  <pre class="prompt-box" id="pb-prompt-4">Act as a SaaS conversion architect.
+Product/Service: [DESCRIBE OFFER]
+Ideal Buyer: [DESCRIBE BUYER]
+
+Write complete landing page copy:
+1. Hero Headline (clear outcome in &lt;10 words) + Subheadline + Primary CTA.
+2. &#x27;Before vs. After&#x27; pain-to-relief section (3 contrasts).
+3. 3-tier pricing table with clear anchor pricing &amp; &#x27;Most Popular&#x27; framing.
+4. 4 high-trust FAQs that remove purchase friction.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-4', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Daily Productivity</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">Meeting / Podcast Transcript to Action Plan Extractor</h3>
+  <p class="card-desc">Turn messy transcripts into crisp decisions, owner-assigned action items, deadlines, and unresolved open questions.</p>
+  <pre class="prompt-box" id="pb-prompt-5">Convert this raw transcript into an executive action summary:
+[PASTE TRANSCRIPT]
+
+Format strictly as:
+• TL;DR (3 sentences max)
+• Confirmed Decisions (bullet list)
+• Action Items Table: Task | Owner | Deadline | Priority
+• Unresolved Questions needing follow-up</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-5', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Global Trade &amp; Work</span>
+    <span class="pill pill-slate">Universal SOTA LLMs</span>
+  </div>
+  <h3 class="card-title">Executive Multilingual Email &amp; Negotiation Polisher</h3>
+  <p class="card-desc">Turn blunt drafts into native-sounding English/Chinese emails for follow-ups, price negotiation, or polite pushback.</p>
+  <pre class="prompt-box" id="pb-prompt-6">Rewrite my rough message into native, persuasive business English (and keep a concise Chinese back-translation).
+Goal: [e.g., polite payment reminder / decline scope creep / negotiate better rate]
+Rough Draft: [PASTE DRAFT]
+
+Provide 2 versions:
+1. Warm &amp; Collaborative
+2. Firm &amp; Direct (still polite)
+Include a crisp email subject line for each.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-6', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article><article class="hub-card playbook-card" data-cat="playbooks">
+  <div class="card-top">
+    <span class="pill pill-purple">Side-Hustle &amp; Business</span>
+    <span class="pill pill-slate">Frontier Reasoning LLMs</span>
+  </div>
+  <h3 class="card-title">5-Minute AI Side-Hustle &amp; Niche Opportunity Validator</h3>
+  <p class="card-desc">Stress-test any micro-business idea: real willingness to pay, fastest 7-day MVP validation, pricing anchor, and traffic channels.</p>
+  <pre class="prompt-box" id="pb-prompt-7">Act as a brutally honest indie business mentor.
+My Skills / Assets: [LIST SKILLS]
+Idea to Validate: [DESCRIBE IDEA]
+
+Deliver a realistic 1-page validation plan:
+1. Who pays &amp; what painful problem makes them pull out their wallet today?
+2. Top 3 reasons this idea could fail (don&#x27;t sugarcoat).
+3. 7-day zero-cost MVP test to get the first 5 paying customers.
+4. Recommended pricing tiers and top 2 organic acquisition channels.</pre>
+  <div class="card-footer">
+    <button type="button" class="btn-copy" onclick="copyPrompt('pb-prompt-7', this, 'Copied', 'Copy Full Prompt')">Copy Full Prompt</button>
+  </div>
+</article></div>
+    </section>
+
+    <section class="tg-banner">
+      <div>
+        <h2>📡 Join Our Telegram AI Radar · Free Daily 2+5 Briefings & 24h Surging Tools</h2>
+        <p>Daily check-in unlocks free Bloomberg, WSJ & Financial Times AI briefings plus our 24h global surging AI tools radar across 15 languages.</p>
+      </div>
+      <a href="https://t.me/AINewsRadarGlobal" target="_blank" rel="noopener noreferrer" class="btn-primary">Join @AINewsRadarGlobal ↗</a>
+    </section>
+
+    <footer class="meta-foot">AI News Radar · Updated 2026-12-14 UTC</footer>
+  </main>
+
+  <script>
+    function filterHub(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('[data-section]').forEach(sec => {
+        sec.classList.toggle('hidden', cat !== 'all' && sec.getAttribute('data-section') !== cat);
+      });
+    }
+    function copyPrompt(id, btn, copiedLabel, defaultLabel) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(function() {
+        btn.textContent = '✅ ' + copiedLabel;
+        setTimeout(function() { btn.textContent = defaultLabel; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

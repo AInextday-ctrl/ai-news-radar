@@ -75,6 +75,7 @@ jobs:
         run: |
           python tool_news_publisher.py
           python content_publisher.py
+          python scripts/practical_hub_engine.py || echo "⚠️ Practical Hub 双语静态页生成异常，安全放行"
           python fix_seo_titles.py || echo "⚠️ SEO 标题长度守护异常，自愈放行"
 
       - name: Verify Code Integrity & Regression Unit Tests
@@ -187,6 +188,19 @@ jobs:
         if: success()
         run: |
           python indexnow_submitter.py || echo "⚠️ IndexNow 增量推送异常，安全放行"
+
+      - name: Sync Latest AI News to Telegram Bot Worker (VIP Real-Time & Digest)
+        if: success()
+        env:
+          TG_WORKER_URL: ${{ secrets.TG_WORKER_URL }}
+          TG_SYNC_SECRET: ${{ secrets.TG_SYNC_SECRET }}
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          if [ -n "$TG_WORKER_URL" ] && [ -n "$TG_SYNC_SECRET" ]; then
+            python scripts/telegram_sync.py || echo "⚠️ Telegram Worker 增量同步异常，安全放行"
+          else
+            echo "ℹ️ [Telegram Sync] 未配置 TG_WORKER_URL / TG_SYNC_SECRET，跳过同步。"
+          fi
 
       - name: Setup GitHub Pages
         if: success() && vars.ENABLE_GITHUB_PAGES == 'true'

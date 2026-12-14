@@ -1,0 +1,54 @@
+name = "ai-news-radar-telegram-bot"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+# Cloudflare D1 Database Binding
+# Run: npx wrangler d1 create ai_news_radar_tg
+# Then replace database_id below with your generated ID.
+[[d1_databases]]
+binding = "DB"
+database_name = "ai_news_radar_tg"
+database_id = "1d0e3040-9fe4-46be-a51d-1bf2c681d0b0"
+
+# Cron Triggers:
+# Every minute: check pending USDT (TRC20 / Base) orders, run scheduled public group digests,
+# and run daily VIP expiry reminders / auto-removal at 01:00 UTC.
+[triggers]
+crons = ["*/1 * * * *"]
+
+[vars]
+BOT_USERNAME = "AINewsRadarxyBot"
+TG_PUBLIC_CHAT_ID = "@AINewsRadarGlobal"
+SITE_BASE_URL = "https://ainewsradar.xyz"
+DEFAULT_LANG = "en"
+FREE_PREMIUM_QUOTA = "2"
+FREE_STANDARD_QUOTA = "5"
+
+# Pricing (USDT) — adjust anytime without modifying code
+PRICE_MONTH_USDT = "6.9"
+PRICE_QUARTER_USDT = "16.9"
+PRICE_YEAR_USDT = "49.9"
+FOUNDING_LIMIT = "100"
+FOUNDING_QUARTER_USDT = "12.9"
+FOUNDING_YEAR_USDT = "39.9"
+
+# Scheduled public group digest times (UTC HH:MM, comma-separated)
+# 00:30 UTC (08:30 Beijing), 05:30 UTC (13:30 Beijing), 12:30 UTC (20:30 Beijing), 17:30 UTC (US Noon)
+DIGEST_UTC_SLOTS = "00:30,05:30,12:30,17:30"
+
+# Base EVM RPC endpoint (free public endpoint, or replace with Alchemy/QuickNode URL)
+BASE_RPC_URL = "https://mainnet.base.org"
+TRONGRID_BASE_URL = "https://api.trongrid.io"
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Required Secrets (set via `npx wrangler secret put <NAME>`):
+# - TG_BOT_TOKEN              : Bot token from @BotFather
+# - TG_WEBHOOK_SECRET         : Random secret string for Telegram webhook verification
+# - SYNC_SECRET               : Shared bearer token for GitHub Actions -> Worker sync
+# - TG_PUBLIC_CHAT_ID         : Public group/channel numeric ID (e.g. -100xxxxxxxxxx)
+# - TG_VIP_CHAT_ID            : (Optional) Private VIP group numeric ID (e.g. -100yyyyyyyyyy)
+# - ADMIN_USER_IDS            : Comma-separated Telegram numeric user IDs of admins
+# - WALLET_TRC20_ADDRESS      : Your Tron TRC20 cold wallet address (T...)
+# - WALLET_BASE_ADDRESS       : Your Base EVM cold wallet address (0x...)
+# - GEMINI_API_KEY            : (Optional) Gemini API key for on-demand 13-language translation
+# - TRONGRID_API_KEY          : (Optional) Free TronGrid Pro API key for higher rate limits

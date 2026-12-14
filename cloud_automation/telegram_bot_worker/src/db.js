@@ -1,0 +1,277 @@
+/**
+ * Cloudflare D1 persistence helpers for users, quotas, articles, and dynamic VIP lock stats.
+ */
+
+import { getQuotas, getUtcDateStr } from "./config.js";
+import { detectLanguage, localizeSource } from "./i18n.js";
+
+export async function upsertUser(env, tgUser) {
+  if (!tgUser || !tgUser.id) return null;
+  const now = new Date().toISOString();
+  const detectedLang = detectLanguage(tgUser.language_code || "");
+  const existing = await env.DB.prepare("SELECT * FROM users WHERE user_id = ?")
+    .bind(tgUser.id)
+    .first();
+
+  if (!existing) {
+    await env.DB.prepare(
+      `INSERT INTO users (user_id, username, first_name, lang, lang_manual, realtime_enabled, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 0, 1, ?, ?)`
+    )
+      .bind(
+        tgUser.id,
+        tgUser.username || "",
+        tgUser.first_name || "",
+        detectedLang,
+        now,
+        now
+      )
+      .run();
+    return env.DB.prepare("SELECT * FROM users WHERE user_id = ?").bind(tgUser.id).first();
+  }
+
+  // If user has NOT manually chosen a language, keep auto-syncing with their Telegram client language
+  const nextLang = existing.lang_manual ? existing.lang : detectedLang;
+  if (
+    existing.username !== (tgUser.username || "") ||
+    existing.first_name !== (tgUser.first_name || "") ||
+    existing.lang !== nextLang
+  ) {
+    await env.DB.prepare(
+      "UPDATE users SET username = ?, first_name = ?, lang = ?, updated_at = ? WHERE user_id = ?"
+    )
+      .bind(tgUser.username || "", tgUser.first_name || "", nextLang, now, tgUser.id)
+      .run();
+    existing.username = tgUser.username || "";
+    existing.first_name = tgUser.first_name || "";
+    existing.lang = nextLang;
+  }
+  return existing;
+}
+
+export async function setUserLanguage(env, userId, langCode) {
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "UPDATE users SET lang = ?, lang_manual = 1, updated_at = ? WHERE user_id = ?"
+  )
+    .bind(langCode, now, userId)
+    .run();
+}
+
+export async function setPendingArticle(env, userId, articleId) {
+  const now = new Date().toISOString();
+  await env.DB.prepare("UPDATE users SET pending_article_id = ?, updated_at = ? WHERE user_id = ?")
+    .bind(articleId || null, now, userId)
+    .run();
+}
+
+export function isUserVip(user) {
+  if (!user || !user.vip_until) return false;
+  return new Date(user.vip_until).getTime() > Date.now();
+}
+
+export async function performDailyCheckin(env, userId) {
+  const today = getUtcDateStr();
+  const existing = await env.DB.prepare(
+    "SELECT streak_days FROM daily_checkins WHERE user_id = ? AND checkin_date = ?"
+  )
+    .bind(userId, today)
+    .first();
+
+  if (existing) {
+    return { alreadyCheckedIn: true, streak: existing.streak_days || 1 };
+  }
+
+  const yesterday = getUtcDateStr(new Date(Date.now() - 86400 * 1000));
+  const prev = await env.DB.prepare(
+    "SELECT streak_days FROM daily_checkins WHERE user_id = ? AND checkin_date = ?"
+  )
+    .bind(userId, yesterday)
+    .first();
+
+  const streak = prev ? (prev.streak_days || 0) + 1 : 1;
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO daily_checkins (user_id, checkin_date, streak_days, created_at) VALUES (?, ?, ?, ?)"
+  )
+    .bind(userId, today, streak, now)
+    .run();
+
+  return { alreadyCheckedIn: false, streak };
+}
+
+export async function getUserDailyQuotaState(env, userId) {
+  const today = getUtcDateStr();
+  const quotas = getQuotas(env);
+  const checkin = await env.DB.prepare(
+    "SELECT streak_days FROM daily_checkins WHERE user_id = ? AND checkin_date = ?"
+  )
+    .bind(userId, today)
+    .first();
+
+  const readsRes = await env.DB.prepare(
+    "SELECT article_id, tier FROM daily_reads WHERE user_id = ? AND read_date = ?"
+  )
+    .bind(userId, today)
+    .all();
+
+  const reads = readsRes.results || [];
+  let premUsed = 0;
+  let stdUsed = 0;
+  const readIds = new Set();
+  for (const r of reads) {
+    readIds.add(r.article_id);
+    if (r.tier === "premium") premUsed += 1;
+    else stdUsed += 1;
+  }
+
+  return {
+    today,
+    checkedIn: Boolean(checkin),
+    streak: checkin?.streak_days || 0,
+    premUsed,
+    stdUsed,
+    premMax: quotas.premium,
+    stdMax: quotas.standard,
+    premLeft: Math.max(0, quotas.premium - premUsed),
+    stdLeft: Math.max(0, quotas.standard - stdUsed),
+    readIds,
+  };
+}
+
+export async function recordArticleRead(env, userId, articleId, isPremium) {
+  const today = getUtcDateStr();
+  const now = new Date().toISOString();
+  const tier = isPremium ? "premium" : "standard";
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO daily_reads (user_id, read_date, article_id, tier, created_at) VALUES (?, ?, ?, ?, ?)"
+  )
+    .bind(userId, today, articleId, tier, now)
+    .run();
+}
+
+export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardLimit = 5, teaserLimit = 6 } = {}) {
+  const sinceIso = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+
+  const premRes = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE category = 'news' AND is_premium = 1
+     ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
+     LIMIT ?`
+  )
+    .bind(sinceIso, premiumLimit + teaserLimit)
+    .all();
+
+  const stdRes = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE category = 'news' AND is_premium = 0
+     ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
+     LIMIT ?`
+  )
+    .bind(sinceIso, standardLimit + 4)
+    .all();
+
+  const allPrem = premRes.results || [];
+  const allStd = stdRes.results || [];
+
+  const freePremium = allPrem.slice(0, premiumLimit);
+  const freeStandard = allStd.slice(0, standardLimit);
+
+  // Masked teasers prioritize remaining locked premium stories first, then remaining breaking AI news
+  const maskedTeasers = [...allPrem.slice(premiumLimit), ...allStd.slice(standardLimit)].slice(0, teaserLimit);
+
+  return { freePremium, freeStandard, maskedTeasers };
+}
+
+/**
+ * Computes HONEST, live publication-date counts of locked paywall media reports
+ * strictly by `published_at` (never `synced_at`), with clean top-4 media pill badges.
+ */
+export async function getTodayLockedStats(env, lang = "en") {
+  const quotas = getQuotas(env);
+  const since24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+
+  let windowHours = 24;
+  let premRows = (
+    await env.DB.prepare(
+      `SELECT source, COUNT(*) as cnt FROM articles
+       WHERE category = 'news' AND is_premium = 1 AND published_at >= ?
+       GROUP BY source ORDER BY cnt DESC`
+    )
+      .bind(since24h)
+      .all()
+  ).results || [];
+
+  let totalPrem = premRows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
+  if (totalPrem <= quotas.premium) {
+    windowHours = 48;
+    const since48h = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+    premRows = (
+      await env.DB.prepare(
+        `SELECT source, COUNT(*) as cnt FROM articles
+         WHERE category = 'news' AND is_premium = 1 AND published_at >= ?
+         GROUP BY source ORDER BY cnt DESC`
+      )
+        .bind(since48h)
+        .all()
+    ).results || [];
+    totalPrem = premRows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
+  }
+
+  const lockedPremiumCount = Math.max(0, totalPrem - quotas.premium);
+
+  // Show top 4 outlets cleanly with monospace count pills so lines never wrap awkwardly
+  const breakdownParts = [];
+  for (const row of premRows.slice(0, 4)) {
+    const cnt = Number(row.cnt || 0);
+    if (cnt > 0) {
+      breakdownParts.push(`${localizeSource(row.source, lang)} <code>${cnt}</code>`);
+    }
+  }
+
+  return {
+    windowHours,
+    totalPremium: totalPrem,
+    lockedPremiumCount,
+    breakdownText: breakdownParts.join(" · "),
+  };
+}
+
+export async function getSystemState(env, key, defaultVal = "") {
+  const row = await env.DB.prepare("SELECT value FROM system_state WHERE key = ?").bind(key).first();
+  return row ? row.value : defaultVal;
+}
+
+export async function setSystemState(env, key, value) {
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO system_state (key, value, updated_at) VALUES (?, ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+  )
+    .bind(key, String(value), now)
+    .run();
+}
+
+export async function getFoundingSoldCount(env) {
+  const raw = await getSystemState(env, "founding_sold_count", "0");
+  return parseInt(raw, 10) || 0;
+}
+
+export async function incrementFoundingSoldCount(env) {
+  const current = await getFoundingSoldCount(env);
+  await setSystemState(env, "founding_sold_count", String(current + 1));
+  return current + 1;
+}
+
+export async function searchArticles(env, query, limit = 8) {
+  const q = `%${String(query || "").trim()}%`;
+  const res = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE title_en LIKE ? OR title_zh LIKE ? OR summary_en LIKE ? OR summary_zh LIKE ? OR source LIKE ?
+     ORDER BY is_premium DESC, published_at DESC
+     LIMIT ?`
+  )
+    .bind(q, q, q, q, q, limit)
+    .all();
+  return res.results || [];
+}

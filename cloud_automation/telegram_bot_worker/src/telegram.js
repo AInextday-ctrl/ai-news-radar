@@ -1,0 +1,170 @@
+/**
+ * Lightweight Telegram Bot API client for Cloudflare Workers.
+ */
+
+import { LOCALIZED_COMMANDS } from "./i18n.js";
+
+export function escapeHtml(str = "") {
+  return String(str || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+export async function tgCall(env, method, payload = {}) {
+  const token = env.TG_BOT_TOKEN;
+  if (!token) {
+    throw new Error("TG_BOT_TOKEN secret is not configured");
+  }
+  const url = `https://api.telegram.org/bot${token}/${method}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
+  if (!data.ok) {
+    console.error(`[Telegram API Error] ${method}:`, JSON.stringify(data));
+  }
+  return data;
+}
+
+export async function sendMessage(env, chatId, text, options = {}) {
+  return tgCall(env, "sendMessage", {
+    chat_id: chatId,
+    text,
+    parse_mode: "HTML",
+    link_preview_options: { is_disabled: true },
+    ...options,
+  });
+}
+
+export async function editMessageText(env, chatId, messageId, text, options = {}) {
+  return tgCall(env, "editMessageText", {
+    chat_id: chatId,
+    message_id: messageId,
+    text,
+    parse_mode: "HTML",
+    link_preview_options: { is_disabled: true },
+    ...options,
+  });
+}
+
+export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {}) {
+  const safeCaption = caption.length > 1020 ? `${caption.slice(0, 1015)}...` : caption;
+  return tgCall(env, "sendPhoto", {
+    chat_id: chatId,
+    photo: photoUrl,
+    caption: safeCaption,
+    parse_mode: "HTML",
+    ...options,
+  });
+}
+
+export async function sendMediaGroup(env, chatId, photoUrls = [], options = {}) {
+  const media = photoUrls.slice(0, 6).map((url) => ({ type: "photo", media: url }));
+  if (!media.length) return { ok: true };
+  return tgCall(env, "sendMediaGroup", {
+    chat_id: chatId,
+    media,
+    ...options,
+  });
+}
+
+export async function answerCallbackQuery(env, callbackQueryId, text = "", showAlert = false) {
+  return tgCall(env, "answerCallbackQuery", {
+    callback_query_id: callbackQueryId,
+    text: text ? String(text).slice(0, 195) : undefined,
+    show_alert: showAlert,
+  });
+}
+
+export async function deleteMessage(env, chatId, messageId) {
+  return tgCall(env, "deleteMessage", {
+    chat_id: chatId,
+    message_id: messageId,
+  });
+}
+
+export async function pinChatMessage(env, chatId, messageId, disableNotification = true) {
+  return tgCall(env, "pinChatMessage", {
+    chat_id: chatId,
+    message_id: messageId,
+    disable_notification: disableNotification,
+  });
+}
+
+export async function createSingleUseInviteLink(env, chatId, name = "VIP Access") {
+  return tgCall(env, "createChatInviteLink", {
+    chat_id: chatId,
+    name,
+    creates_join_request: true,
+    expire_date: Math.floor(Date.now() / 1000) + 3600 * 24,
+  });
+}
+
+export async function approveJoinRequest(env, chatId, userId) {
+  return tgCall(env, "approveChatJoinRequest", {
+    chat_id: chatId,
+    user_id: userId,
+  });
+}
+
+export async function declineJoinRequest(env, chatId, userId) {
+  return tgCall(env, "declineChatJoinRequest", {
+    chat_id: chatId,
+    user_id: userId,
+  });
+}
+
+/**
+ * Cleanly removes an expired VIP from the private group WITHOUT permanently banning them,
+ * so they can immediately rejoin after renewing.
+ */
+export async function kickWithoutPermanentBan(env, chatId, userId) {
+  await tgCall(env, "banChatMember", { chat_id: chatId, user_id: userId });
+  await tgCall(env, "unbanChatMember", { chat_id: chatId, user_id: userId, only_if_banned: true });
+}
+
+export async function registerLocalizedBotCommands(env) {
+  const results = [];
+  for (const [langCode, commands] of Object.entries(LOCALIZED_COMMANDS)) {
+    const payload = { commands };
+    if (langCode) payload.language_code = langCode;
+    results.push(await tgCall(env, "setMyCommands", payload));
+  }
+  return results;
+}
+
+/**
+ * Splits long HTML-safe text into chunks under Telegram's 4096-character message limit.
+ */
+export function chunkTextForTelegram(text = "", maxLen = 3800) {
+  const clean = String(text || "").trim();
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+
+  const paragraphs = clean.split(/\n{2,}/);
+  const chunks = [];
+  let current = "";
+  for (const p of paragraphs) {
+    if ((current ? current.length + 2 : 0) + p.length > maxLen) {
+      if (current) {
+        chunks.push(current);
+        current = "";
+      }
+      if (p.length > maxLen) {
+        for (let i = 0; i < p.length; i += maxLen) {
+          chunks.push(p.slice(i, i + maxLen));
+        }
+      } else {
+        current = p;
+      }
+    } else {
+      current = current ? `${current}\n\n${p}` : p;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}

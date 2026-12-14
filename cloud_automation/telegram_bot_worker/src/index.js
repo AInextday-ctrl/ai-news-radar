@@ -1,0 +1,226 @@
+/**
+ * Cloudflare Worker Entrypoint for AI News Radar Telegram Bot & Paid Subscription Engine.
+ */
+
+import { handleTelegramUpdate } from "./bot.js";
+import { publishPinnedGroupPanel, pushPublicScheduledDigest, pushVipRealtimeAlerts } from "./broadcaster.js";
+import { isPremiumSource } from "./config.js";
+import { runScheduledTasks } from "./cron.js";
+import { registerLocalizedBotCommands, tgCall } from "./telegram.js";
+
+function jsonResp(body, status = 200) {
+  return new Response(JSON.stringify(body, null, 2), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+function checkBearerSecret(request, expected) {
+  if (!expected) return false;
+  const auth = request.headers.get("Authorization") || "";
+  return auth === `Bearer ${expected}`;
+}
+
+async function handleArticleSync(request, env) {
+  if (!checkBearerSecret(request, env.SYNC_SECRET)) {
+    return jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  }
+
+  const body = await request.json().catch(() => null);
+  const items = Array.isArray(body?.items) ? body.items : [];
+  if (!items.length) {
+    return jsonResp({ ok: true, inserted: 0, updated: 0 });
+  }
+
+  const nowIso = new Date().toISOString();
+  if (body?.replace_daily_tools) {
+    await env.DB.prepare("DELETE FROM articles WHERE category = 'tools'").run();
+  }
+  if (body?.replace_practical_hub) {
+    await env.DB.prepare("DELETE FROM articles WHERE category IN ('freebies', 'consumer_ai', 'playbooks')").run();
+  }
+  const newlyAdded = [];
+  let inserted = 0;
+  let updated = 0;
+
+  for (const item of items) {
+    if (!item || !item.id) continue;
+    const exists = await env.DB.prepare("SELECT id, pushed_vip FROM articles WHERE id = ?")
+      .bind(String(item.id))
+      .first();
+
+    const isPrem = isPremiumSource(item.source, Boolean(item.is_paywalled || item.is_premium)) ? 1 : 0;
+    const row = {
+      id: String(item.id),
+      category: String(item.category || "news"),
+      source: String(item.source || "AI Radar"),
+      is_premium: isPrem,
+      title_en: String(item.title_en || item.title || ""),
+      title_zh: String(item.title_zh || item.title_en || item.title || ""),
+      summary_en: String(item.summary_en || ""),
+      summary_zh: String(item.summary_zh || ""),
+      bullets_en: JSON.stringify(Array.isArray(item.bullets_en) ? item.bullets_en : []),
+      bullets_zh: JSON.stringify(Array.isArray(item.bullets_zh) ? item.bullets_zh : []),
+      body_en: String(item.body_en || ""),
+      body_zh: String(item.body_zh || ""),
+      cover_image: String(item.cover_image || ""),
+      inline_images: JSON.stringify(Array.isArray(item.inline_images) ? item.inline_images : []),
+      source_url: String(item.source_url || ""),
+      web_url: String(item.web_url || ""),
+      author: String(item.author || ""),
+      published_at: String(item.published_at || nowIso),
+    };
+
+    if (!exists) {
+      await env.DB.prepare(
+        `INSERT INTO articles
+         (id, category, source, is_premium, title_en, title_zh, summary_en, summary_zh,
+          bullets_en, bullets_zh, body_en, body_zh, cover_image, inline_images,
+          source_url, web_url, author, published_at, synced_at, pushed_public, pushed_vip)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0)`
+      )
+        .bind(
+          row.id,
+          row.category,
+          row.source,
+          row.is_premium,
+          row.title_en,
+          row.title_zh,
+          row.summary_en,
+          row.summary_zh,
+          row.bullets_en,
+          row.bullets_zh,
+          row.body_en,
+          row.body_zh,
+          row.cover_image,
+          row.inline_images,
+          row.source_url,
+          row.web_url,
+          row.author,
+          row.published_at,
+          nowIso
+        )
+        .run();
+      inserted += 1;
+      newlyAdded.push(row);
+    } else {
+      await env.DB.prepare(
+        `UPDATE articles SET
+          source = ?, is_premium = ?, title_en = ?, title_zh = ?, summary_en = ?, summary_zh = ?,
+          bullets_en = ?, bullets_zh = ?, body_en = ?, body_zh = ?, cover_image = ?, inline_images = ?,
+          source_url = ?, web_url = ?, author = ?, published_at = ?, synced_at = ?
+         WHERE id = ?`
+      )
+        .bind(
+          row.source,
+          row.is_premium,
+          row.title_en,
+          row.title_zh,
+          row.summary_en,
+          row.summary_zh,
+          row.bullets_en,
+          row.bullets_zh,
+          row.body_en,
+          row.body_zh,
+          row.cover_image,
+          row.inline_images,
+          row.source_url,
+          row.web_url,
+          row.author,
+          row.published_at,
+          nowIso,
+          row.id
+        )
+        .run();
+      updated += 1;
+    }
+  }
+
+  // Push real-time alerts to active VIPs for freshly synced items (skip on initial bulk seed!)
+  let vipPush = { sentVipGroup: 0, sentVipDms: 0 };
+  if (newlyAdded.length && !body?.skip_realtime_push) {
+    vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
+  }
+
+  let digestRes = null;
+  if (body?.push_public_digest) {
+    digestRes = await pushPublicScheduledDigest(env, body.slot_label || "AI News Briefing");
+  }
+
+  return jsonResp({
+    ok: true,
+    inserted,
+    updated,
+    vipPush,
+    digestRes,
+  });
+}
+
+async function handleAdminSetup(request, env) {
+  if (!checkBearerSecret(request, env.SYNC_SECRET)) {
+    return jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  }
+  const url = new URL(request.url);
+  const webhookUrl = `${url.origin}/webhook/telegram`;
+
+  const webhookRes = await tgCall(env, "setWebhook", {
+    url: webhookUrl,
+    secret_token: env.TG_WEBHOOK_SECRET || undefined,
+    allowed_updates: ["message", "callback_query", "chat_join_request"],
+  });
+
+  const cmdRes = await registerLocalizedBotCommands(env);
+
+  let pinRes = null;
+  if (url.searchParams.get("pin") === "1" && env.TG_PUBLIC_CHAT_ID) {
+    pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID);
+  }
+
+  return jsonResp({
+    ok: true,
+    webhookUrl,
+    webhookRes,
+    localizedCommandsCount: cmdRes.length,
+    pinRes,
+  });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (request.method === "GET" && url.pathname === "/health") {
+      return jsonResp({
+        ok: true,
+        service: "ai-news-radar-telegram-bot",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    if (request.method === "POST" && url.pathname === "/webhook/telegram") {
+      if (env.TG_WEBHOOK_SECRET) {
+        const hdr = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
+        if (hdr !== env.TG_WEBHOOK_SECRET) {
+          return jsonResp({ ok: false, error: "Forbidden" }, 403);
+        }
+      }
+      const update = await request.json().catch(() => null);
+      ctx.waitUntil(handleTelegramUpdate(env, update));
+      return jsonResp({ ok: true });
+    }
+
+    if (request.method === "POST" && url.pathname === "/internal/sync") {
+      return handleArticleSync(request, env);
+    }
+
+    if (request.method === "POST" && url.pathname === "/admin/setup") {
+      return handleAdminSetup(request, env);
+    }
+
+    return jsonResp({ ok: false, error: "Not Found" }, 404);
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runScheduledTasks(env, new Date(event.scheduledTime || Date.now())));
+  },
+};

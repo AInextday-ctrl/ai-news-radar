@@ -1,0 +1,272 @@
+/**
+ * Editorial / Magazine-grade Telegram HTML typography & pagination formatter.
+ * Features:
+ * - Automatic CJK-Latin/Digit spacing (Pangu spacing)
+ * - Clean white-background Kindle-style pagination (NO pink blockquote wall for long text!)
+ * - Crisp non-italic CJK rendering (avoids blurry Windows/mobile Chinese faux-italics)
+ * - Automatic short-subheading & bullet-list formatting inside article bodies
+ * - Structured <blockquote> Executive Brief reserved ONLY for the 3-bullet summary
+ * - Neutral gray redacted teaser bars (`<code>░░░░</code>`)
+ */
+
+import { isCjkLang } from "./i18n.js";
+import { escapeHtml } from "./telegram.js";
+
+/**
+ * Adds clean typographic spacing between CJK characters and Latin words/numbers
+ * (e.g. "公司Beacon获2000万美元" -> "公司 Beacon 获 2000 万美元").
+ */
+export function applyCjkSpacing(text = "") {
+  let s = String(text || "");
+  if (!s) return "";
+  s = s.replace(/([\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af])([A-Za-z0-9])/g, "$1 $2");
+  s = s.replace(/([A-Za-z0-9%$€£¥])([\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af])/g, "$1 $2");
+  s = s.replace(/[ \t]{2,}/g, " ");
+  return s.trim();
+}
+
+/**
+ * Splits overly dense paragraphs into airy 2-3 sentence blocks.
+ */
+export function splitIntoAiryParagraphs(rawText = "", lang = "en") {
+  const normalized = String(rawText || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\u3000/g, " ")
+    .trim();
+
+  if (!normalized) return [];
+
+  const cjk = isCjkLang(lang);
+  const maxCharsPerPara = cjk ? 110 : 250;
+
+  const initialBlocks = normalized
+    .split(/\n+/)
+    .map((p) => {
+      const cleaned = p.replace(/\s+/g, " ").trim();
+      return cjk ? applyCjkSpacing(cleaned) : cleaned;
+    })
+    .filter(Boolean);
+
+  const airy = [];
+
+  for (const block of initialBlocks) {
+    // Keep bullet points and short headings intact
+    if (/^[•·▪▸\-*]\s+/.test(block) || block.length <= maxCharsPerPara) {
+      airy.push(block);
+      continue;
+    }
+
+    const sentences = cjk
+      ? block.match(/[^。！？!?]+[。！？!?]*["”’」』）)]*/g) || [block]
+      : block.match(/[^.!?]+[.!?]+["”’)\]]*\s*|[^.!?]+$/g) || [block];
+
+    let buf = "";
+    for (const rawSentence of sentences) {
+      const s = rawSentence.trim();
+      if (!s) continue;
+      const sep = cjk ? "" : buf ? " " : "";
+      if (buf && buf.length + sep.length + s.length > maxCharsPerPara) {
+        airy.push(buf.trim());
+        buf = s;
+      } else {
+        buf = `${buf}${sep}${s}`;
+      }
+    }
+    if (buf.trim()) {
+      airy.push(buf.trim());
+    }
+  }
+
+  return airy;
+}
+
+/**
+ * Polishes structured bullet strings (e.g. "【核心事件】..." -> "<b>核心事件</b>｜...").
+ */
+export function formatSingleBulletHtml(rawBullet = "", lang = "en") {
+  const cjk = isCjkLang(lang);
+  const text = cjk ? applyCjkSpacing(rawBullet) : String(rawBullet || "").trim();
+  if (!text) return "";
+
+  const zhTag = text.match(/^【([^】]{2,12})】\s*(.+)$/);
+  if (zhTag) {
+    return `<b>${escapeHtml(zhTag[1])}</b>｜${escapeHtml(zhTag[2])}`;
+  }
+  const enBracket = text.match(/^\[([^\]]{2,22})\]\s*(.+)$/);
+  if (enBracket) {
+    return `<b>${escapeHtml(enBracket[1])}</b> · ${escapeHtml(enBracket[2])}`;
+  }
+  const colonTag = text.match(/^([^:：]{2,22})[:：]\s*(.+)$/);
+  if (colonTag) {
+    return `<b>${escapeHtml(colonTag[1])}</b>｜${escapeHtml(colonTag[2])}`;
+  }
+  return escapeHtml(text);
+}
+
+/**
+ * Formats an article's cover photo caption (<= 1010 chars) with editorial hierarchy.
+ */
+export function formatArticleCaptionHtml({
+  badge = "⚡",
+  sourceName = "",
+  pubDate = "",
+  title = "",
+  bullets = [],
+  takeawaysLabel = "💡 <b>Key Takeaways</b>",
+  lang = "en",
+}) {
+  const cjk = isCjkLang(lang);
+  const cleanTitle = cjk ? applyCjkSpacing(title) : String(title || "").trim();
+  const shortDate = String(pubDate || "").replace(/^\d{4}-/, "");
+
+  const header =
+    `${badge} <b>${escapeHtml(sourceName)}</b>   <code>${escapeHtml(shortDate)} UTC</code>\n` +
+    `<code>────────────────────</code>\n` +
+    `<b>${escapeHtml(cleanTitle)}</b>`;
+
+  if (!bullets || !bullets.length) {
+    return header.slice(0, 1010);
+  }
+
+  const markers = ["①", "②", "③"];
+  const bulletLines = [];
+  for (let i = 0; i < Math.min(3, bullets.length); i += 1) {
+    const formatted = formatSingleBulletHtml(bullets[i], lang);
+    if (!formatted) continue;
+    const line = `${markers[i] || "▸"} ${formatted}`;
+    const candidate =
+      `${header}\n\n` +
+      `<blockquote>${takeawaysLabel}\n\n` +
+      `${[...bulletLines, line].join("\n\n")}</blockquote>`;
+    if (candidate.length <= 1005) {
+      bulletLines.push(line);
+    }
+  }
+
+  if (!bulletLines.length) {
+    return header.slice(0, 1010);
+  }
+
+  return `${header}\n\n<blockquote>${takeawaysLabel}\n\n${bulletLines.join("\n\n")}</blockquote>`;
+}
+
+function formatBodyParagraphHtml(p, { lang, isLead = false }) {
+  const cjk = isCjkLang(lang);
+  const clean = String(p || "").trim();
+  if (!clean) return "";
+
+  // Bullet item inside body
+  const bulletMatch = clean.match(/^[•·▪▸\-*]\s+(.+)$/);
+  if (bulletMatch) {
+    return `  • ${escapeHtml(bulletMatch[1])}`;
+  }
+
+  // Short standalone subheading (no ending sentence punctuation, concise length)
+  const maxHeadingLen = cjk ? 28 : 65;
+  const endsWithSentencePunct = /[。！？.!?;；:：]$/.test(clean);
+  if (!isLead && clean.length >= 4 && clean.length <= maxHeadingLen && !endsWithSentencePunct) {
+    return `<b>▸ ${escapeHtml(clean)}</b>`;
+  }
+
+  // Clean lead accent WITHOUT blurry Chinese faux-italics
+  if (isLead) {
+    return cjk ? `▎ ${escapeHtml(clean)}` : `<i>${escapeHtml(clean)}</i>`;
+  }
+
+  return escapeHtml(clean);
+}
+
+/**
+ * Paginates long article bodies onto clean white-background Telegram cards
+ * (~480 CJK chars or ~1100 EN chars per page) with in-place Next/Prev page flipping.
+ */
+export function paginateArticleBody({
+  rawBody = "",
+  lang = "en",
+  sourceName = "",
+  page = 1,
+  includeHeaderHtml = "",
+}) {
+  const paragraphs = splitIntoAiryParagraphs(rawBody, lang);
+  const cjk = isCjkLang(lang);
+  const sectionTitle = cjk ? "<b>▍深度正文</b>" : "<b>▍FULL REPORT</b>";
+
+  if (!paragraphs.length) {
+    return { html: includeHeaderHtml || "", page: 1, totalPages: 1 };
+  }
+
+  const pageCharBudget = cjk ? 520 : 1150;
+  const pages = [];
+  let current = [];
+  let currentLen = 0;
+
+  for (let i = 0; i < paragraphs.length; i += 1) {
+    const p = paragraphs[i];
+    const pLen = p.length;
+    if (current.length > 0 && (currentLen + pLen > pageCharBudget || current.length >= 5)) {
+      pages.push(current);
+      current = [{ text: p, globalIdx: i }];
+      currentLen = pLen;
+    } else {
+      current.push({ text: p, globalIdx: i });
+      currentLen += pLen;
+    }
+  }
+  if (current.length) pages.push(current);
+
+  const totalPages = Math.max(1, pages.length);
+  const safePage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+  const pageItems = pages[safePage - 1] || [];
+
+  const pageBadge = totalPages > 1 ? `   <code>${safePage} / ${totalPages}</code>` : "";
+  const headerBlock =
+    includeHeaderHtml && safePage === 1
+      ? `${includeHeaderHtml}\n\n<code>────────────────────</code>\n\n${sectionTitle}${pageBadge}\n\n`
+      : `${sectionTitle}${pageBadge}\n\n`;
+
+  // Join bullets tightly with single newline, normal paragraphs with airy double newline
+  const renderedLines = [];
+  for (let i = 0; i < pageItems.length; i += 1) {
+    const item = pageItems[i];
+    const isLead = item.globalIdx === 0 && paragraphs.length >= 2;
+    const isBullet = /^[•·▪▸\-*]\s+/.test(item.text);
+    const prevWasBullet = i > 0 && /^[•·▪▸\-*]\s+/.test(pageItems[i - 1].text);
+    const htmlPara = formatBodyParagraphHtml(item.text, { lang, isLead });
+    if (i > 0) {
+      renderedLines.push(isBullet && prevWasBullet ? "\n" : "\n\n");
+    }
+    renderedLines.push(htmlPara);
+  }
+
+  const footer = sourceName
+    ? `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "来源" : "Source"}: ${escapeHtml(sourceName)}</i>`
+    : "";
+
+  const full = `${headerBlock}${renderedLines.join("")}${footer}`;
+  return {
+    html: full.length > 3950 ? `${full.slice(0, 3945)}...` : full,
+    page: safePage,
+    totalPages,
+  };
+}
+
+/**
+ * Clean Swiss-editorial list entry (whitespace over symbol clutter):
+ *   <b>01</b>  华尔街日报
+ *   <a href="...">采用人工智能提高工作场所生产力</a>
+ */
+export function formatEditorialListItem({ index, sourceName, title, url, lang = "en" }) {
+  const num = String(index).padStart(2, "0");
+  const cleanTitle = isCjkLang(lang) ? applyCjkSpacing(title) : String(title || "").trim();
+  return `<b>${num}</b>  ${escapeHtml(sourceName)}\n<a href="${url}">${escapeHtml(cleanTitle)}</a>`;
+}
+
+/**
+ * Classified redacted teaser line with crisp chevron and neutral gray monospace bar (`<code>░░░░</code>`).
+ */
+export function formatMaskedTeaserItem({ sourceName, visibleSnippet, url, lang = "en" }) {
+  const cleanSnippet = isCjkLang(lang)
+    ? applyCjkSpacing(visibleSnippet)
+    : String(visibleSnippet || "").trim();
+  return `› <b>${escapeHtml(sourceName)}</b> · <a href="${url}">${escapeHtml(cleanSnippet)}…</a> <code>░░░░</code>`;
+}
