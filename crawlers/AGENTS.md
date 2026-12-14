@@ -82,7 +82,7 @@
 `crawlers/hackernews_crawler.py` 已确立独立的双轨发现与严格准入契约：
 - **双轨发现 + 高赞硬门槛 (`is_high_value_hn_story`)**：放弃 `points >= 5` 低质时间流，改为 `search_by_date (points >= 30)` + `tags=front_page` AI 专题双轨发现：
   - 站内 `Ask HN` / 讨论帖强制 **`points >= 50` 且 `comments >= 15`**；
-  - 外链工程/论文/博客强制 **`points >= 30`**（`Show HN` 须 `points >= 25` 且 `comments >= 5`）。
+  - 外链工程/论文/博客强制 **`points >= 30`**（`Show HN` 须 **`points >= 30` 且 `comments >= 8`**），且必须具备 **`>= 800` 字符与 `>= 3` 段纯叙述正文**（`is_substantive_hn_external_article`），坚决剔除以 `// ` 代码注释、`README.md` 与 CLI 安装命令为主的单页小工具展示页。
 - **负向语义与招聘噪声屏蔽 (`HN_ANTI_OR_OFFTOPIC_RE`)**：坚决拦截 `"without AI"`、`"no AI"` 逆向闲聊水帖、职业焦虑吐槽与 YC 招聘链接（`jobs.ashbyhq.com` / `greenhouse.io` / `lever.co`）。
 - **杜绝空壳复读与真实内容抽取 (`crawl_hackernews`)**：
   - 外链文章强制经 `resolve_canonical_source_from_url` 归位至原发媒体/实验室（如 `Wall Street Journal`、`Financial Times`、`OpenAI`），不再错标为 `Hacker News`；

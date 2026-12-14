@@ -3448,6 +3448,7 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
         crawl_hackernews,
         discover_high_value_hn_stories,
         is_hackernews_url,
+        is_substantive_hn_external_article,
     )
 
     items: List[Dict[str, Any]] = []
@@ -3513,8 +3514,8 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                 except Exception:
                     pass
 
-                # 若既无完整正文也无实质性事件摘要，坚决丢弃空壳，杜绝无内容条目入库
-                if not article_content_val and len(snippet) < 45:
+                # 外链文章必须提取到 >= 800 字、>= 3 段纯净叙述正文，坚决拦截 README / // 代码注释与玩具展示页
+                if not article_content_val or not is_substantive_hn_external_article(article_content_val, title=title, url=url):
                     continue
 
             if not img_url and (not is_self) and real_source not in NO_STOCK_COVER_SOURCES:

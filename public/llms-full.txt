@@ -1,7 +1,7 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-14 07:16:19Z
+Generated: 2026-12-14 07:26:03Z
 Canonical: https://ainewsradar.xyz
 
 ---
@@ -271,10 +271,10 @@ Canonical: https://ainewsradar.xyz
 - Primary Source: Financial Times (https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06)
 - Executive Summary: A Financial Times analysis shows consumer computer prices surging 10.5% in the US, 13% in Europe, 10.8% in Canada, and nearly 8% in the UK—more than double overall inflation—as chipmakers pivot wafer capacity toward AI server HBM.
 - Key Verified Facts:
-* [Core Event] Financial Times, JPMorgan economist Abiel Reinhart, IDC analysts, and major global memory makers: Personal computer prices posted decade-high annual gains of 10.5% (US), 13% (Europe), 10.8% (Canada), and nearly 8% (UK)
-* [Root Cause & Mechanism] Hyperscaler AI data center spending drove chipmakers to shift wafer production to HBM for AI servers, starving conventional PC memory supply
-* [Key Metrics] Annual computer prices jumped 10.5% in the US, 13% in Europe, 10.8% in Canada, and nearly 8% in the UK—over 2x overall inflation.
-* [Key Position & Outlook] JPMorgan estimates memory chip inflation will add 20 to 40 basis points to US core inflation, with roughly half already realized.
+* [Core Event] Financial Times analysis shows annual computer prices surged 10.5% in the US, 13% in Europe, 10.8% in Canada, and nearly 8% in the UK.
+* [Root Cause] Surging AI data center investments prompted memory makers to pivot wafer capacity toward HBM for AI servers, tightening conventional PC DRAM supply.
+* [Key Metrics] Computer inflation exceeded 2x headline CPI across major Western markets; JPMorgan estimates memory prices will add 20–40 bps to US core inflation.
+* [Industry Outlook] IDC warns every wafer allocated to HBM is denied to consumer electronics, while shoppers increasingly hesitate over big-ticket hardware costs.
 
 ### An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it "found no evidence of a cybersecurity event" (Simon Sharwood/The Register)
 - Canonical URL: https://ainewsradar.xyz/news/d2b7a84f88d0297c
@@ -286,16 +286,6 @@ Canonical: https://ainewsradar.xyz
 * [Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.
 * [Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery.
 
-### Show HN: Compiled – Cute 2026 Recap for Claude Code
-- Canonical URL: https://ainewsradar.xyz/news/7bb49f8807dd1362
-- Primary Source: Hacker News (https://sukipark.com/compiled/)
-- Executive Summary: The Hacker News community featured 'Compiled', an open-source plugin designed to generate a year-in-review for Claude Code users. Operating entirely via local logs and running locally without data uploads, it highlights growing developer engagement and privacy-conscious visualization around AI coding tools.
-- Key Verified Facts:
-* [Core Event] Open-source developer community (@Sukicurates): Released Compiled plugin to parse local Claude Code logs and generate shareable year-in-review cards
-* [Root Cause & Mechanism] To fulfill developer demand for AI coding tool retrospectives while ensuring zero-upload local privacy
-* [Key Technical Spec] Community launched Compiled plugin for personalized Claude Code annual review cards.
-* [Key Position & Outlook] Reminds developers to audit source code before installing community plugins.
-
 ### Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)
 - Canonical URL: https://ainewsradar.xyz/news/65c00ed0c62c6910
 - Primary Source: Unemployment Labs (https://unemploymentlabs.com/checkpoint-forensics-2)
@@ -305,6 +295,16 @@ Canonical: https://ainewsradar.xyz
 * [Root Cause & Mechanism] To track the deployment and trail of export-controlled high-performance silicon in AI training
 * [Key Metrics] Training changed the output layer of Alibaba’s Qwen4-35B-A3B far more.
 * [Key Position & Outlook] Exposes regulatory blind spots in monitoring cross-border cloud computing under U.S. export controls.
+
+### AI capabilities in theoretical physics outpace attempts to measure them
+- Canonical URL: https://ainewsradar.xyz/news/7c0e7cedf33e53c3
+- Primary Source: Physics Today (https://physicstoday.aip.org/news/ai-capabilities-in-theoretical-physics-outpace-attempts-to-measure-them)
+- Executive Summary: During his sabbatical at Google DeepMind, International Centre for Theoretical Sciences professor Suvrat Raju found explosive growth in LLM reasoning capabilities within theoretical physics. When challenged with 50 expert-level theoretical physics benchmarking problems, the top-performing public model solved all but one, even catching minor errors in experts' solutions. Consequently, the academic community urgently needs new benchmarking frameworks with confidential answers to keep pace with AI capabilities rapidly outpacing existing measurement tools.
+- Key Verified Facts:
+* [Core Event] Suvrat Raju, professor at India's International Centre for Theoretical Sciences, and Google DeepMind researchers: Top LLMs solved 49 out of 50 expert-level physics benchmark problems and corrected human errors, prompting the development of confidential 'sodium-potassium' benchmarks
+* [Root Cause & Mechanism] AI's scientific reasoning capabilities are advancing faster than existing static testing methods, demanding dynamic benchmarks for frontier research
+* [Key Metrics] Top LLMs achieved a 49/50 success rate on expert-level theoretical physics benchmarks.
+* [Key Position & Outlook] Academics are developing dynamic, confidential benchmarks using unpublished 'sodium-potassium' problems.
 
 ---
 
@@ -534,6 +534,15 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +2,474 stars this week (2,689 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/zword.git`
+
+### ppt-master
+- URL: https://ainewsradar.xyz/tools/bb9ac6458e9aef22
+- Official Source: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
+- Headline: AI turns documents or topics into real, native PowerPoint decks—with native shap
+- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+10,504 stars this week, 84,164 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
+- Features: ['📈 Exponential community momentum: +10,504 stars this week (84,164 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows
+- Quickstart: `git clone https://github.com/ppt-master.git`
 
 ---
 

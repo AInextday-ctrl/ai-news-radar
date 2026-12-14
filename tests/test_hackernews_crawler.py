@@ -15,6 +15,8 @@ from crawlers.hackernews_crawler import (
     crawl_hackernews,
     is_hackernews_url,
     is_high_value_hn_story,
+    is_low_value_hn_content,
+    is_substantive_hn_external_article,
 )
 
 
@@ -93,6 +95,30 @@ class TestHackerNewsCrawler(unittest.TestCase):
         self.assertTrue(res["is_substantive"])
         self.assertEqual(res["paras_count"], 3)
         self.assertIn("Deterministic sandbox state verification", res["full_text"])
+
+    def test_readme_code_comment_and_shallow_demo_rejection(self):
+        readme_body = (
+            "Your year in Claude Code, as 12 shareable cards.\n\n"
+            "// A plugin reads your local logs, your own Claude writes the jokes, "
+            "and the cards open on your computer. Nothing is uploaded.\n\n"
+            "// made yours? share it and tag @Sukicurates on X\n\n"
+            "// only install plugins from sources you trust. read the code first."
+        )
+        bad, reason = is_low_value_hn_content(readme_body, title="Show HN: Compiled", url="https://sukipark.com/compiled/")
+        self.assertTrue(bad)
+        self.assertIn("code_comment_readme", reason)
+        self.assertFalse(is_substantive_hn_external_article(readme_body))
+
+        shallow_demo = "I built this mini game in an afternoon with Claude Code and deployed it online."
+        self.assertFalse(is_substantive_hn_external_article(shallow_demo))
+
+        deep_article = "\n\n".join([
+            "Security researchers uncovered a technique dubbed search smuggling that manipulates AI deep-research agents into amplifying unverified citations across automated web retrieval pipelines.",
+            "In controlled evaluations across four frontier reasoning models, injecting targeted anchor phrases into secondary web pages skewed synthesized reports even when primary statistical evidence contradicted those claims.",
+            "Engineering teams deploying retrieval-augmented research agents are urged to enforce multi-source corroboration, cryptographic provenance checks, and strict semantic overlap verification before finalizing briefs.",
+            "Furthermore, production monitoring logs demonstrate that independent source isolation prevents cascading downstream hallucinations when third-party aggregators echo manipulated benchmark narratives across developer forums.",
+        ])
+        self.assertTrue(is_substantive_hn_external_article(deep_article))
 
 
 if __name__ == "__main__":

@@ -78,10 +78,17 @@ _JOB_DOMAINS: Tuple[str, ...] = (
 )
 
 MIN_HN_EXTERNAL_POINTS = 30
-MIN_HN_SHOW_POINTS = 25
-MIN_HN_SHOW_COMMENTS = 5
+MIN_HN_SHOW_POINTS = 30
+MIN_HN_SHOW_COMMENTS = 8
 MIN_HN_SELF_POINTS = 50
 MIN_HN_SELF_COMMENTS = 15
+MIN_HN_EXTERNAL_ARTICLE_CHARS = 800
+MIN_HN_EXTERNAL_PARAS = 3
+
+_README_CODE_LINE_RE = re.compile(
+    r"^\s*(?://|/\*|\*/|#\s*README\.md\b|>\s*/?(?:plugin|npx|npm|pip|uv|curl|git|brew)\b|\$\s+|import\s+\{|export\s+(?:default|const|function)\b)",
+    re.I,
+)
 
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -159,6 +166,43 @@ def is_high_value_hn_story(hit: Dict[str, Any]) -> Tuple[bool, str]:
         return True, "ok_external"
 
     return False, f"low_engagement_external({points}pts)"
+
+
+def is_low_value_hn_content(text: str, title: str = "", url: str = "") -> Tuple[bool, str]:
+    """
+    Detect low-value single-page Show HN tool READMEs, code-comment landings (`// ...`),
+    CLI install snippets, and shallow < 800-char blurbs that do not qualify as substantive news.
+    """
+    raw = (text or "").strip()
+    if not raw:
+        return True, "empty_body"
+
+    raw_lines = [ln.strip() for ln in re.split(r"\n+", raw) if ln.strip()]
+    if not raw_lines:
+        return True, "empty_lines"
+
+    code_like = sum(1 for ln in raw_lines if _README_CODE_LINE_RE.search(ln))
+    if len(raw_lines) >= 2 and (code_like / float(len(raw_lines))) >= 0.4:
+        return True, f"code_comment_readme({code_like}/{len(raw_lines)})"
+
+    # Keep genuine narrative paragraphs (not CLI commands / // comment snippets)
+    narrative_paras = [
+        ln for ln in raw_lines
+        if len(ln) >= 40
+        and not _README_CODE_LINE_RE.search(ln)
+        and re.search(r"[\.!\?\"'”’\)\u3002\uff01\uff1f]$", ln)
+    ]
+    clean_len = sum(len(p) for p in narrative_paras)
+    if len(narrative_paras) < MIN_HN_EXTERNAL_PARAS or clean_len < MIN_HN_EXTERNAL_ARTICLE_CHARS:
+        return True, f"shallow_prose(paras={len(narrative_paras)},chars={clean_len})"
+
+    return False, "ok"
+
+
+def is_substantive_hn_external_article(article_text: str, title: str = "", url: str = "") -> bool:
+    """Return True only when an external HN link provides >= 800 chars of real multi-paragraph reporting."""
+    bad, _ = is_low_value_hn_content(article_text, title=title, url=url)
+    return not bad
 
 
 def _clean_hn_html_fragment(raw_html: str) -> str:

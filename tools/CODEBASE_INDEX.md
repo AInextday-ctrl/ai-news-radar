@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 06:49:00 UTC` | **代码文件**: `126` 个 | **索引符号**: `1492` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 07:16:35 UTC` | **代码文件**: `126` 个 | **索引符号**: `1495` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -10,7 +10,7 @@
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `16,041 B` | `66.8%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `9,533 B` | `39.7%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `9,751 B` | `40.6%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,125 B` | `25.5%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -40,7 +40,7 @@
 - [`crawlers/forbes_crawler.py`](../crawlers/forbes_crawler.py) (28.2 KB): `is_forbes_url, extract_forbes_slug, clean_forbes_title, resolve_forbes_author_from_url, resolve_forbes_image_and_metadata_from_feeds...`
 - [`crawlers/fortune_crawler.py`](../crawlers/fortune_crawler.py) (21.8 KB): `is_fortune_url, fetch_fortune_html, download_and_host_image, crawl_fortune`
 - [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (46.6 KB): `is_ft_url, crawl_ft`
-- [`crawlers/hackernews_crawler.py`](../crawlers/hackernews_crawler.py) (18.6 KB): `is_hackernews_url, is_high_value_hn_story, crawl_hackernews, discover_high_value_hn_stories`
+- [`crawlers/hackernews_crawler.py`](../crawlers/hackernews_crawler.py) (20.4 KB): `is_hackernews_url, is_high_value_hn_story, is_low_value_hn_content, is_substantive_hn_external_article, crawl_hackernews...`
 - [`crawlers/ifixit_crawler.py`](../crawlers/ifixit_crawler.py) (31.9 KB): `is_ifixit_url, crawl_ifixit`
 - [`crawlers/ign_crawler.py`](../crawlers/ign_crawler.py) (44.2 KB): `is_ign_url, extract_ign_article, crawl_ign`
 - [`crawlers/mittr_crawler.py`](../crawlers/mittr_crawler.py) (35.7 KB): `is_mittr_url, crawl_mittr`
@@ -66,7 +66,7 @@
 
 - [`main.py`](../main.py) (259.2 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (122.5 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
-- [`fetcher.py`](../fetcher.py) (233.9 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
+- [`fetcher.py`](../fetcher.py) (234.0 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (57.3 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (41.9 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
 - [`config.py`](../config.py) (111.9 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
@@ -155,7 +155,7 @@
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (7.1 KB): `TestFtCrawler`
-- [`tests/test_hackernews_crawler.py`](../tests/test_hackernews_crawler.py) (4.0 KB): `TestHackerNewsCrawler`
+- [`tests/test_hackernews_crawler.py`](../tests/test_hackernews_crawler.py) (6.0 KB): `TestHackerNewsCrawler`
 - [`tests/test_ifixit_crawler.py`](../tests/test_ifixit_crawler.py) (4.8 KB): `TestIFixitCrawler`
 - [`tests/test_ign_crawler.py`](../tests/test_ign_crawler.py) (9.8 KB): `TestIGNCrawler`
 - [`tests/test_mittr_crawler.py`](../tests/test_mittr_crawler.py) (8.5 KB): `TestMittrCrawler`
@@ -183,20 +183,20 @@
 - **`data/affiliate_products.json`** (`310.8 KB`)
 - **`data/apify_crawler_state.json`** (`404.4 KB`)
 - **`data/archive_celebrity.json`** (`14.91 MB`)
-- **`data/archive_news.json`** (`63.89 MB`)
+- **`data/archive_news.json`** (`63.81 MB`)
 - **`data/curated_column_highlights.json`** (`37.2 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`117.8 KB`)
 - **`data/indexnow_ledger.json`** (`457.5 KB`)
 - **`data/knowledge_graph.json`** (`85.9 KB`)
-- **`data/latest_news.json`** (`26.57 MB`)
+- **`data/latest_news.json`** (`26.47 MB`)
 - **`data/latest_wechat.json`** (`53.4 KB`)
-- **`data/master_archive.json`** (`75.32 MB`)
+- **`data/master_archive.json`** (`75.22 MB`)
 - **`data/processed_news_ledger.json`** (`12.87 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`24.7 KB`)
-- **`public/data/latest_news.json`** (`758.9 KB`)
+- **`public/data/latest_news.json`** (`774.2 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.52 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
