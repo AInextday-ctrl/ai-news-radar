@@ -56,8 +56,10 @@ test("persistent keyboard buttons map cleanly back to actions across languages",
     assert.equal(kb.is_persistent, true);
     assert.equal(matchKeyboardAction(kb.keyboard[0][0].text), "checkin");
     assert.equal(matchKeyboardAction(kb.keyboard[0][1].text), "today");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "freebies");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "playbooks");
+    assert.equal(matchKeyboardAction(kb.keyboard[1][0].text), "premium");
+    assert.equal(matchKeyboardAction(kb.keyboard[1][1].text), "celebs");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "tools");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "freebies");
     assert.equal(matchKeyboardAction(kb.keyboard[3][0].text), "vip");
     assert.equal(matchKeyboardAction(kb.keyboard[3][1].text), "lang");
   }

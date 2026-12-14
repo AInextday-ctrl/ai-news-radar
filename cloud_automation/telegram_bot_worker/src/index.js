@@ -62,8 +62,8 @@ async function handleArticleSync(request, env) {
     await env.DB.prepare("DELETE FROM articles WHERE category = 'tools'").run();
   }
   if (body?.replace_practical_hub) {
-    await snapshotPushed("category IN ('freebies', 'consumer_ai', 'playbooks')");
-    await env.DB.prepare("DELETE FROM articles WHERE category IN ('freebies', 'consumer_ai', 'playbooks')").run();
+    await snapshotPushed("category IN ('freebies', 'consumer_ai', 'playbooks', 'prompts')");
+    await env.DB.prepare("DELETE FROM articles WHERE category IN ('freebies', 'consumer_ai', 'playbooks', 'prompts')").run();
   }
   if (body?.replace_celebrity) {
     await snapshotPushed("category = 'celebrity'");

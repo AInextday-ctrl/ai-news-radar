@@ -261,7 +261,7 @@ function isFreeSampleItem(article) {
   if (!article) return false;
   const meta = parseItemMeta(article, 1);
   if (article.category === "tools") return meta.rank === 10;
-  if (["freebies", "consumer_ai", "playbooks"].includes(article.category)) {
+  if (["freebies", "consumer_ai"].includes(article.category)) {
     return meta.total > 0 && meta.rank === meta.total;
   }
   return false;
@@ -273,11 +273,10 @@ function buildExtrasTabKeyboard(lang, activeTab = "tools") {
     inline_keyboard: [
       [
         { text: mark("tools", "btnToolsTab"), callback_data: "extras:tools" },
-        { text: mark("consumer_ai", "btnConsumerTab"), callback_data: "extras:consumer_ai" },
         { text: mark("freebies", "btnFreebiesTab"), callback_data: "extras:freebies" },
       ],
       [
-        { text: mark("playbooks", "btnPlaybooksTab"), callback_data: "extras:playbooks" },
+        { text: mark("consumer_ai", "btnConsumerTab"), callback_data: "extras:consumer_ai" },
         { text: mark("celebrity", "btnCelebsTab"), callback_data: "extras:celebrity" },
       ],
       [
@@ -1291,9 +1290,9 @@ async function handlePrivateMessage(env, msg) {
   if (kbAction === "checkin") return handleCheckinAction(env, user);
   if (kbAction === "today") return sendTodayBriefingDm(env, user);
   if (kbAction === "premium") return sendPremiumListDm(env, user);
-  if (kbAction === "extras") return sendVipExtrasDm(env, user);
+  if (kbAction === "celebs") return sendCategoryExtrasDm(env, user, "celebrity");
+  if (kbAction === "tools" || kbAction === "extras") return sendToolsRankDm(env, user);
   if (kbAction === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
-  if (kbAction === "playbooks") return sendPracticalCategoryDm(env, user, "playbooks");
   if (kbAction === "vip") return sendVipMenuDm(env, user);
   if (kbAction === "lang") {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
@@ -1495,7 +1494,7 @@ async function handleCallbackQuery(env, cb) {
       await answerCallbackQuery(env, cb.id, "⚡ 生成中...");
       const recentRes = await env.DB.prepare(
         `SELECT * FROM articles
-         WHERE category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai', 'playbooks')
+         WHERE category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai')
          ORDER BY is_premium DESC, published_at DESC
          LIMIT 60`
       ).all();
@@ -1547,17 +1546,17 @@ async function handleCallbackQuery(env, cb) {
     await answerCallbackQuery(env, cb.id);
     return sendToolsRankDm(env, user);
   }
-  if (data === "extras:freebies" || data === "extras:consumer_ai" || data === "extras:playbooks") {
+  if (data === "extras:freebies" || data === "extras:consumer_ai") {
     await answerCallbackQuery(env, cb.id);
     return sendPracticalCategoryDm(env, user, data.slice(7));
+  }
+  if (data === "extras:playbooks" || data === "extras:prompts") {
+    await answerCallbackQuery(env, cb.id);
+    return sendPracticalCategoryDm(env, user, "freebies");
   }
   if (data === "extras:celebrity") {
     await answerCallbackQuery(env, cb.id);
     return sendCategoryExtrasDm(env, user, "celebrity");
-  }
-  if (data === "extras:prompts") {
-    await answerCallbackQuery(env, cb.id);
-    return sendCategoryExtrasDm(env, user, "prompts");
   }
 
   if (data.startsWith("art:")) {

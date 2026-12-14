@@ -927,24 +927,22 @@ def _render_hub_html(
 </article>"""
         )
 
-    hero_badge = "100% 合法正版 · 零门槛实用精选" if is_zh else "100% LEGAL · ZERO-CODE CURATED HUB"
+    hero_badge = "100% 合法正版 · 严选零成本" if is_zh else "100% LEGAL · STRICT ZERO-COST CURATION"
     hero_h1 = (
-        "普通人的 AI 实用百宝箱：免费平替、零门槛神器与实战模板"
+        "普通人的 AI 实用百宝箱：严选免费平替与零门槛神器"
         if is_zh
-        else "Everyday AI Toolkit: Free Alternatives, Zero-Code Apps & Playbooks"
+        else "Everyday AI Toolkit: Verified Free Alternatives & Zero-Code Apps"
     )
     hero_lead = (
-        "远离晦涩代码与高风险破解包——这里只收录 100% 合法的昂贵软件免费平替、打开浏览器就能用的消费级 AI 神器，以及复制即用的高价值实战指令。"
+        "远离晦涩代码、套壳收费与高风险破解包——这里只收录通过方案 A 严审的 100% 合法免费平替软件，以及打开浏览器即用的消费级 AI 神器。"
         if is_zh
-        else "Skip complex developer repos and risky pirated tools — explore 100% legal free software alternatives, instant browser AI apps, and copy-paste productivity playbooks."
+        else "Skip complex developer repos, BYOK shells, and risky pirated tools — explore strictly audited 100% legal zero-cost software alternatives and instant browser AI apps."
     )
     tab_all = "全部精选" if is_zh else "All Curated"
     tab_free = "🆓 免费平替与羊毛" if is_zh else "🆓 Free Alternatives & Perks"
     tab_app = "✨ 零门槛 AI 神器" if is_zh else "✨ Zero-Code AI Apps"
-    tab_play = "💰 实战与提效模板" if is_zh else "💰 Practical Playbooks"
     sec1_title = "🆓 昂贵软件 100% 合法免费平替 & 官方羊毛" if is_zh else "🆓 100% Legal Free Software Alternatives & Official AI Perks"
     sec2_title = "✨ 零门槛消费级 AI 神器（网页直开免安装）" if is_zh else "✨ Zero-Code Browser AI Apps (No Install Required)"
-    sec3_title = "💰 开箱即用 AI 实战与搞钱 Prompt 模板" if is_zh else "💰 Ready-to-Copy AI Playbooks & Prompt Workflows"
     tg_title = (
         "加入 Telegram 实时情报群 · 每日免费领 2+5 AI 深度资讯与 24h 飙升榜"
         if is_zh
@@ -1080,7 +1078,6 @@ def _render_hub_html(
       <button type="button" class="tab-btn active" onclick="filterHub('all', this)">{tab_all}</button>
       <button type="button" class="tab-btn" onclick="filterHub('freebies', this)">{tab_free}</button>
       <button type="button" class="tab-btn" onclick="filterHub('consumer_ai', this)">{tab_app}</button>
-      <button type="button" class="tab-btn" onclick="filterHub('playbooks', this)">{tab_play}</button>
     </div>
 
     <section class="section-block" data-section="freebies">
@@ -1091,11 +1088,6 @@ def _render_hub_html(
     <section class="section-block" data-section="consumer_ai">
       <h2 class="section-title">{sec2_title}</h2>
       <div class="grid">{''.join(consumer_cards)}</div>
-    </section>
-
-    <section class="section-block" data-section="playbooks">
-      <h2 class="section-title">{sec3_title}</h2>
-      <div class="grid">{''.join(playbook_cards)}</div>
     </section>
 
     <section class="tg-banner">

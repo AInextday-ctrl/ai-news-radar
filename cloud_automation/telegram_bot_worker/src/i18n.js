@@ -164,9 +164,9 @@ const EN = {
   kbCheckin: "📅 Daily Check-in",
   kbToday: "📰 Today 2+5",
   kbPremium: "💎 Paywall Deep",
-  kbExtras: "🔥 24h Surging & Leaders",
+  kbCelebs: "🗣️ AI Leaders",
+  kbTools: "🔥 24h Surging Tools",
   kbFreebies: "🆓 Free Alts & Apps",
-  kbPlaybooks: "💰 AI Playbooks",
   kbVip: "👑 VIP / Status",
   kbLang: "🌐 Language",
 
@@ -192,7 +192,7 @@ const EN = {
   welcomeDm:
     "👋 Welcome to <b>AI News Radar</b>!\n\n" +
     "• <b>Free Daily Check-in</b>: Unlock top <b>2 Paywalled AI reports</b> (Bloomberg / WSJ / FT) + <b>5 AI Headlines</b> with full images & translation.\n" +
-    "• <b>VIP Members</b>: Priority hourly AI alerts in your language, ALL paywalled media reports, Silicon Valley leader threads, curated AI tools &amp; prompts, and full archive search.\n\n" +
+    "• <b>VIP Members</b>: Priority hourly AI alerts in your language, ALL paywalled media reports, Silicon Valley leader threads, 24h surging tools &amp; free alternatives, and full archive search.\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
     "📌 <b>AI News Radar — Group Quick Navigation</b>\n" +
@@ -209,7 +209,7 @@ const EN = {
     "1️⃣ <b>Tap Any Headline</b> in the group or Bot list to open full text + images.\n" +
     "2️⃣ <b>Daily Check-in</b> (📅 button): Unlocks <b>2 Paywalled</b> (Bloomberg/WSJ/FT) + <b>5 Standard AI News</b> free every UTC day.\n" +
     "3️⃣ <b>Switch Language</b> (🌐 button): Supports 15 global languages with instant translation.\n" +
-    "4️⃣ <b>VIP Membership</b> (👑 button): Real-time push alerts + unlock all masked Bloomberg/WSJ/FT stories + Silicon Valley leader threads + new AI tools & prompts + <code>/search keyword</code>.",
+    "4️⃣ <b>VIP Membership</b> (👑 button): Priority alerts + unlock all masked Bloomberg/WSJ/FT stories + Silicon Valley leader threads + 24h surging tools &amp; free alternatives + <code>/search keyword</code>.",
 
   // Language picker
   chooseLangTitle: "🌐 <b>Choose your preferred language</b>\n<i>Your choice applies to menus, daily briefings, and full article translations.</i>",
@@ -232,7 +232,7 @@ const EN = {
     "⚡ Upgrade to VIP with <b>USDT (TRC20 / Base)</b> — instant auto-activation in ~10 seconds, no KYC required!",
   vipOnlyFeature:
     "👑 <b>VIP Exclusive Intelligence</b>\n\n" +
-    "Full Silicon Valley AI Leader threads, New AI Tools, Practical Prompts, and Archive Search are unlocked for VIP members.\n\n" +
+    "Full Silicon Valley AI Leader threads, 24h Surging AI Tools, Verified Free Alternatives, and Archive Search are unlocked for VIP members.\n\n" +
     "{vipBanner}",
 
   // Tier names
@@ -246,7 +246,7 @@ const EN = {
   sectionMaskedVip: "🔒 <b>VIP CLASSIFIED</b>  <i>Tap to unlock</i>",
   vipBannerHeader: "👑 <b>Unlock Full VIP Intelligence</b>",
   vipBannerPaywallLine: "<b>Paywall Deep</b>  <b>+{count}</b> more locked ({hours}h)\n{breakdown}",
-  vipBannerExtrasLine: "<b>Also Included</b>\nPriority Hourly Alerts · AI Leaders · Curated Tools &amp; Prompts · Archive Search",
+  vipBannerExtrasLine: "<b>Also Included</b>\nPriority News Alerts · AI Leaders · 24h Surging Tools &amp; Free Alts · Archive Search",
   vipBannerSimple: "• Unlimited real-time AI alerts + all Bloomberg / WSJ / FT stories + AI Leaders & Tools + Archive Search",
   vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
   publicFlashHeader: "⚡ <b>LIVE AI FLASH</b>  ·  <code>Just In</code>",
@@ -270,7 +270,7 @@ const EN = {
     "• <b>Priority Hourly Alerts</b> delivered directly in your native language\n" +
     "• <b>Unlimited Paywalled AI Reports</b> (Bloomberg, WSJ, FT, Wired, Fortune...)\n" +
     "• <b>Silicon Valley AI Leader Threads</b> (Altman, Musk, Karpathy, LeCun...)\n" +
-    "• <b>Curated AI Tools, Open-Source Repos, Prompts & Full Archive Search</b>\n\n" +
+    "• <b>24h Surging AI Tools, Verified Free Alternatives &amp; Full Archive Search</b>\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>Anonymous Auto-Activation via USDT / USDC</b> (No KYC, activates in ~10s):",
@@ -347,9 +347,9 @@ const ZH_HANS = {
   kbCheckin: "📅 每日签到",
   kbToday: "📰 今日 2+5",
   kbPremium: "💎 付费墙深度",
-  kbExtras: "🔥 24h 飙升榜 & 大V",
+  kbCelebs: "🗣️ 硅谷大V原声",
+  kbTools: "🔥 24h 飙升工具",
   kbFreebies: "🆓 免费平替 & 神器",
-  kbPlaybooks: "💰 实战与搞钱模板",
   kbVip: "👑 VIP / 状态",
   kbLang: "🌐 切换语言",
 
@@ -373,7 +373,7 @@ const ZH_HANS = {
   welcomeDm:
     "👋 欢迎来到 <b>AI 情报雷达 (AI News Radar)</b>！\n\n" +
     "• <b>每日免费签到</b>：每天免费领取 <b>2 篇顶级付费墙 AI 深度报道</b>（彭博社 / 华尔街日报 / 金融时报）＋ <b>5 篇实时 AI 快讯</b>完整图文。\n" +
-    "• <b>VIP 会员</b>：每小时优先快推（支持母语）、解锁全量付费媒体报道、硅谷 AI 大 V 长推精译、精选 AI 工具与 Prompt 库、全库历史检索。\n\n" +
+    "• <b>VIP 会员</b>：优先焦点快报（支持自定义免打扰）、解锁全量付费媒体报道、硅谷 AI 大 V 原声精译、24h 飙升工具与严选免费平替、全库历史检索。\n\n" +
     "👇 <b>无需记忆任何口令</b>，直接点击下方常驻菜单按钮即可使用！",
   pinnedGroupPanel:
     "📌 <b>AI 情报雷达 · 群组快捷导航面板</b>\n" +
@@ -389,7 +389,7 @@ const ZH_HANS = {
     "1️⃣ <b>直接点标题</b>：点击群里或列表中的任意蓝色标题，立即展开高清配图＋完整母语正文。\n" +
     "2️⃣ <b>每日签到</b>（点底部 📅）：每天免费解锁 <b>2 篇付费墙媒体 + 5 篇普通 AI 资讯</b>，当天重看同一篇不扣次数。\n" +
     "3️⃣ <b>随时切语言</b>（点 🌐）：支持全球 15 种电报主力语言实时切换。\n" +
-    "4️⃣ <b>VIP 特权</b>（点 👑）：每小时优先快推、解锁全部被遮蔽的彭博/华尔街/FT 报道、硅谷大 V 原声、精选 AI 工具/Prompt 以及 <code>/search 关键词</code> 检索。",
+    "4️⃣ <b>VIP 特权</b>（点 👑）：优先焦点快报（可自定义免打扰）、解锁全部彭博/华尔街/FT 深度报道、硅谷大 V 原声、24h 飙升工具与严选免费平替，以及 <code>/search 关键词</code> 检索。",
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
@@ -410,7 +410,7 @@ const ZH_HANS = {
     "⚡ 支持 <b>USDT (TRC20 / Base)</b> 免实名自动核销，转账后约 10 秒自动开通 VIP！",
   vipOnlyFeature:
     "👑 <b>VIP 专属情报板块</b>\n\n" +
-    "硅谷 AI 大 V 完整长推精译、精选 AI 工具/开源库、实战 Prompt 以及全库检索为 VIP 会员专享。\n\n" +
+    "硅谷 AI 大 V 完整图文/视频原声、24h 飙升 AI 工具榜、严选免费平替以及全库检索为 VIP 会员专享。\n\n" +
     "{vipBanner}",
 
   tierPremium: "付费墙深度",
@@ -422,7 +422,7 @@ const ZH_HANS = {
   sectionMaskedVip: "🔒 <b>VIP 情报预告</b>  <i>点击任意条目解锁</i>",
   vipBannerHeader: "👑 <b>VIP 情报解锁</b>",
   vipBannerPaywallLine: "<b>付费深度</b>  还有 <b>+{count}</b> 篇未解锁（近 {hours}h）\n{breakdown}",
-  vipBannerExtrasLine: "<b>同步特权</b>\n优先快推 · 硅谷大 V 原声 · 精选工具与开源库 · 实战 Prompt · 全库检索",
+  vipBannerExtrasLine: "<b>同步特权</b>\n优先快报 · 硅谷大 V 原声 · 24h 飙升工具与严选平替 · 全库检索",
   vipBannerSimple: "• 每小时优先快推 + 解锁全量彭博/华尔街/FT 深度报道 + 硅谷大 V 与精选工具库",
   vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
   publicFlashHeader: "⚡ <b>实时 AI 情报速递</b>  ·  <code>刚刚入库</code>",
@@ -444,7 +444,7 @@ const ZH_HANS = {
     "• <b>优先快推直达</b>：每轮全网采集完成后按你的母语第一时间推送\n" +
     "• <b>全量解锁付费墙媒体</b>：彭博社、华尔街日报、金融时报、Wired 等全部 AI 深度图文\n" +
     "• <b>硅谷大 V 一手长推精译</b>：Altman、Musk、Karpathy、LeCun 等完整原声\n" +
-    "• <b>精选 AI 工具与开源库、实战 Prompt 与全库历史检索</b>\n\n" +
+    "• <b>24h 全球飙升 AI 工具榜、严选真零成本免费平替与全库检索</b>\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>免实名 USDT / USDC 链上自动核销</b>（零 KYC，到账秒开通）：",
@@ -734,18 +734,22 @@ const KB_KEY_TO_ACTION = {
   kbCheckin: "checkin",
   kbToday: "today",
   kbPremium: "premium",
-  kbExtras: "extras",
+  kbCelebs: "celebs",
+  kbTools: "tools",
   kbFreebies: "freebies",
-  kbPlaybooks: "playbooks",
   kbVip: "vip",
   kbLang: "lang",
 };
 
 const KB_LABEL_MAP = new Map([
-  ["🗣️ 大V与工具", "extras"],
-  ["🗣️ Leaders & Tools", "extras"],
-  ["🔥 飙升工具 & 大V", "extras"],
-  ["🔥 24h Tools & Leaders", "extras"],
+  ["🗣️ 大V与工具", "tools"],
+  ["🗣️ Leaders & Tools", "tools"],
+  ["🔥 飙升工具 & 大V", "tools"],
+  ["🔥 24h Tools & Leaders", "tools"],
+  ["🔥 24h 飙升榜 & 大V", "tools"],
+  ["🔥 24h Surging & Leaders", "tools"],
+  ["💰 实战与搞钱模板", "freebies"],
+  ["💰 AI Playbooks", "freebies"],
 ]);
 for (const dict of Object.values(DICTIONARIES)) {
   for (const [key, action] of Object.entries(KB_KEY_TO_ACTION)) {
@@ -763,8 +767,8 @@ export function buildPersistentKeyboard(lang) {
   return {
     keyboard: [
       [{ text: t(lang, "kbCheckin") }, { text: t(lang, "kbToday") }],
-      [{ text: t(lang, "kbPremium") }, { text: t(lang, "kbExtras") }],
-      [{ text: t(lang, "kbFreebies") }, { text: t(lang, "kbPlaybooks") }],
+      [{ text: t(lang, "kbPremium") }, { text: t(lang, "kbCelebs") }],
+      [{ text: t(lang, "kbTools") }, { text: t(lang, "kbFreebies") }],
       [{ text: t(lang, "kbVip") }, { text: t(lang, "kbLang") }],
     ],
     resize_keyboard: true,

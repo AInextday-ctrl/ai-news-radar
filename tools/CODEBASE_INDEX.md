@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 12:41:47 UTC` | **代码文件**: `129` 个 | **索引符号**: `1510` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 14:06:34 UTC` | **代码文件**: `129` 个 | **索引符号**: `1510` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -169,9 +169,9 @@
 - [`tests/test_siliconangle_crawler.py`](../tests/test_siliconangle_crawler.py) (2.9 KB): `TestSiliconAngleCrawler`
 - [`tests/test_techcrunch_crawler.py`](../tests/test_techcrunch_crawler.py) (4.4 KB): `TestTechCrunchCrawler`
 - [`tests/test_techfundingnews_crawler.py`](../tests/test_techfundingnews_crawler.py) (2.7 KB): `TestTechFundingNewsCrawler`
-- [`tests/test_telegram_sync.py`](../tests/test_telegram_sync.py) (7.4 KB): `TestTelegramSync`
+- [`tests/test_telegram_sync.py`](../tests/test_telegram_sync.py) (7.3 KB): `TestTelegramSync`
 - [`tests/test_tomshardware_crawler.py`](../tests/test_tomshardware_crawler.py) (3.8 KB): `TestTomsHardwareCrawler`
-- [`tests/test_tool_fusion.py`](../tests/test_tool_fusion.py) (3.8 KB): `TestToolFusionDedup`
+- [`tests/test_tool_fusion.py`](../tests/test_tool_fusion.py) (3.9 KB): `TestToolFusionDedup`
 - [`tests/test_verge_crawler.py`](../tests/test_verge_crawler.py) (5.0 KB): `TestVergeCrawler`
 - [`tests/test_video_pipeline.py`](../tests/test_video_pipeline.py) (4.9 KB): `TestVideoPipeline`
 - [`tests/test_wapo_crawler.py`](../tests/test_wapo_crawler.py) (5.9 KB): `TestWashingtonCrawlers`
@@ -200,7 +200,7 @@
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.8 KB`)
 - **`data/topic_focus.json`** (`25.8 KB`)
-- **`public/data/latest_news.json`** (`702.5 KB`)
+- **`public/data/latest_news.json`** (`702.9 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `33` 个文件，合计 `30.67 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---

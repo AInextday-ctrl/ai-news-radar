@@ -353,9 +353,7 @@ function trimConciseHeadline(text, maxChars = 76) {
 function getOtherCategoryBadge(cat, isZh) {
   if (cat === "tools") return isZh ? "🔥 24h 飙升工具" : "🔥 24h Surging Tool";
   if (cat === "freebies") return isZh ? "🆓 免费平替" : "🆓 Free Alternative";
-  if (cat === "consumer_ai") return isZh ? "✨ 零门槛神器" : "✨ Zero-Code AI";
-  if (cat === "playbooks") return isZh ? "💰 实战模板" : "💰 Pro Playbook";
-  return isZh ? "🧠 实战 Prompt" : "🧠 Pro Prompt";
+  return isZh ? "✨ 零门槛神器" : "✨ Zero-Code AI";
 }
 
 function extractCelebHandleLabel(article) {
@@ -401,7 +399,7 @@ export function curateVipBriefingSlice(articles = []) {
       return String(b.published_at || "").localeCompare(String(a.published_at || ""));
     });
 
-  const otherPriority = { tools: 0, freebies: 1, consumer_ai: 2, playbooks: 3, prompts: 4 };
+  const otherPriority = { tools: 0, freebies: 1, consumer_ai: 2 };
   const otherAll = list
     .filter((a) => a && a.category in otherPriority)
     .sort((a, b) => {
@@ -683,7 +681,7 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
   const since10h = new Date(now.getTime() - 10 * 3600 * 1000).toISOString();
   const artRes = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE synced_at >= ? AND category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai', 'playbooks')
+     WHERE synced_at >= ? AND category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai')
      ORDER BY is_premium DESC, published_at DESC
      LIMIT 60`
   )

@@ -128,8 +128,7 @@ class TestTelegramSync(unittest.TestCase):
         recs = build_practical_hub_records(live_tools=[])
         self.assertGreaterEqual(len(recs["freebies"]), 6)
         self.assertGreaterEqual(len(recs["consumer_ai"]), 6)
-        self.assertGreaterEqual(len(recs["playbooks"]), 6)
-        for cat in ("freebies", "consumer_ai", "playbooks"):
+        for cat in ("freebies", "consumer_ai"):
             last_meta = json.loads(recs[cat][-1]["author"])
             self.assertEqual(last_meta["rank"], last_meta["total"])
             for item in recs[cat]:

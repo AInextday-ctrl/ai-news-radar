@@ -369,7 +369,7 @@ def collect_items_to_sync(
 
     # Cap per category to keep sync payload lean and focused on freshest high-value items.
     # Tools are refreshed live daily via `scripts/daily_tools_radar.py` (GitHub Daily + HF + PH + Show HN).
-    cat_limits = {"news": 60, "celebrity": 25, "prompts": 15}
+    cat_limits = {"news": 60, "celebrity": 25}
     by_cat: Dict[str, List[Dict[str, Any]]] = {k: [] for k in cat_limits}
 
     for item in raw_items:
@@ -493,7 +493,7 @@ def main() -> None:
                 print(f"⚠️ [Telegram Sync] Option A live freebies crawl skipped (non-fatal): {alt_err}")
 
         hub_map = build_practical_hub_records(live_tools=daily_tools, live_freebies=live_freebies)
-        hub_items = hub_map["freebies"] + hub_map["consumer_ai"] + hub_map["playbooks"]
+        hub_items = hub_map["freebies"] + hub_map["consumer_ai"]
         items = hub_items + items
     except Exception as hub_err:
         print(f"⚠️ [Telegram Sync] Practical Hub build failed (non-fatal): {hub_err}")
