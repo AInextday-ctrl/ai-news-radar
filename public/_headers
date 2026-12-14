@@ -1,0 +1,154 @@
+https://*.pages.dev/*
+  X-Robots-Tag: noindex
+
+/
+  Cache-Control: public, max-age=120, s-maxage=1800, stale-while-revalidate=3600
+
+/zh
+  Cache-Control: public, max-age=120, s-maxage=1800, stale-while-revalidate=3600
+
+/zh/
+  Cache-Control: public, max-age=120, s-maxage=1800, stale-while-revalidate=3600
+
+/m
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/m/
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/zh/m
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/zh/m/
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/m/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/m/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/news/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/zh/news/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/tools/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/zh/tools/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/articles/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/zh/articles/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/daily/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/zh/daily/*
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/app-v746.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/zh/js/app-v746.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/monetization.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/app.js
+  Cache-Control: no-cache, must-revalidate
+
+/zh/js/app.js
+  Cache-Control: no-cache, must-revalidate
+
+/js/app.min.js
+  Cache-Control: no-cache, must-revalidate
+
+/zh/js/app.min.js
+  Cache-Control: no-cache, must-revalidate
+
+/js/page_theme.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/page_language.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/chinese_converter.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/style-v735.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/style-v736.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/style.min.css
+  Cache-Control: no-cache, must-revalidate
+
+/data/version.json
+  Cache-Control: no-cache, must-revalidate
+
+/data/affiliate_products.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/data/latest_news.json
+  Cache-Control: public, max-age=300, s-maxage=900, stale-while-revalidate=1800
+
+/data/curated_column_highlights.json
+  Cache-Control: public, max-age=300, s-maxage=900, stale-while-revalidate=1800
+
+/data/curated_prompts_library.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/curated_workflows_library.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/archive/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/robots.txt
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/news-sitemap.xml
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/feed.xml
+  Cache-Control: public, max-age=900, stale-while-revalidate=1800
+
+/zh/feed.xml
+  Cache-Control: public, max-age=900, stale-while-revalidate=1800
+
+/feed.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=900, stale-while-revalidate=1800
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/zh/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/zh/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
