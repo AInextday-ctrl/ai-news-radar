@@ -48,7 +48,8 @@ def audit_all_crawlers():
         ("ign", crawlers.crawl_ign, crawlers.is_ign_url, "https://www.ign.com/articles/sample-ai-gaming"),
         ("anthropic", crawlers.crawl_anthropic, crawlers.is_anthropic_url, "https://www.anthropic.com/news/sample-claude"),
         ("techeu", crawlers.crawl_techeu, crawlers.is_techeu_url, "https://tech.eu/2026/11/20/sample-european-ai"),
-        ("deepmind", crawlers.crawl_deepmind, crawlers.is_deepmind_url, "https://deepmind.google/discover/blog/sample-ai-science")
+        ("deepmind", crawlers.crawl_deepmind, crawlers.is_deepmind_url, "https://deepmind.google/discover/blog/sample-ai-science"),
+        ("hackernews", crawlers.crawl_hackernews, crawlers.is_hackernews_url, "https://news.ycombinator.com/item?id=50871000")
     ]
 
     sample_html = """

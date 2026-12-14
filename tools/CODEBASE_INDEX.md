@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
 
-> **生成时间**: `2026-12-14 05:36:32 UTC` | **代码文件**: `124` 个 | **索引符号**: `1477` 个 | **注册信源**: `34` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 06:39:04 UTC` | **代码文件**: `126` 个 | **索引符号**: `1492` 个 | **注册信源**: `35` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -10,7 +10,7 @@
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `16,041 B` | `66.8%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `8,204 B` | `34.2%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `9,533 B` | `39.7%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,125 B` | `25.5%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -26,7 +26,7 @@
 ### 信源抓取与解析层 (Dedicated Source Crawlers)
 *31 个隔离权威信源爬虫、通用内容过滤器（content_filters.py）与统一路由导出（__init__.py）。*
 
-- [`crawlers/__init__.py`](../crawlers/__init__.py) (4.0 KB): `No exported symbols`
+- [`crawlers/__init__.py`](../crawlers/__init__.py) (4.1 KB): `No exported symbols`
 - [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (28.1 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
 - [`crawlers/arstechnica_crawler.py`](../crawlers/arstechnica_crawler.py) (31.0 KB): `is_arstechnica_url, crawl_arstechnica`
 - [`crawlers/bbc_crawler.py`](../crawlers/bbc_crawler.py) (29.6 KB): `is_bbc_url, crawl_bbc`
@@ -39,7 +39,8 @@
 - [`crawlers/deepmind_crawler.py`](../crawlers/deepmind_crawler.py) (24.4 KB): `is_deepmind_url, extract_deepmind_slug, clean_deepmind_title, extract_deepmind_author_from_title, clean_deepmind_paragraphs...`
 - [`crawlers/forbes_crawler.py`](../crawlers/forbes_crawler.py) (28.2 KB): `is_forbes_url, extract_forbes_slug, clean_forbes_title, resolve_forbes_author_from_url, resolve_forbes_image_and_metadata_from_feeds...`
 - [`crawlers/fortune_crawler.py`](../crawlers/fortune_crawler.py) (21.8 KB): `is_fortune_url, fetch_fortune_html, download_and_host_image, crawl_fortune`
-- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (45.5 KB): `is_ft_url, crawl_ft`
+- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (46.6 KB): `is_ft_url, crawl_ft`
+- [`crawlers/hackernews_crawler.py`](../crawlers/hackernews_crawler.py) (18.1 KB): `is_hackernews_url, is_high_value_hn_story, crawl_hackernews, discover_high_value_hn_stories`
 - [`crawlers/ifixit_crawler.py`](../crawlers/ifixit_crawler.py) (31.9 KB): `is_ifixit_url, crawl_ifixit`
 - [`crawlers/ign_crawler.py`](../crawlers/ign_crawler.py) (44.2 KB): `is_ign_url, extract_ign_article, crawl_ign`
 - [`crawlers/mittr_crawler.py`](../crawlers/mittr_crawler.py) (35.7 KB): `is_mittr_url, crawl_mittr`
@@ -63,12 +64,12 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (258.0 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (259.2 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (122.5 KB): `has_chinglish_seams, strip_chinglish_to_english, normalize_ai_terminology_zh, free_translate_zh, free_translate_en...`
-- [`fetcher.py`](../fetcher.py) (233.1 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
-- [`article_extractor.py`](../article_extractor.py) (56.9 KB): `ArticleExtractor, extract_article_substantive`
+- [`fetcher.py`](../fetcher.py) (233.9 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
+- [`article_extractor.py`](../article_extractor.py) (57.3 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (41.9 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
-- [`config.py`](../config.py) (111.8 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
+- [`config.py`](../config.py) (111.9 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
 - [`knowledge_base.py`](../knowledge_base.py) (21.3 KB): `DynamicKnowledgeStore`
 - [`translate_fast.py`](../translate_fast.py) (4.6 KB): `is_valid_chinese_content, translate_single_item, ensure_articles_translated, sync_all_json_files`
 
@@ -111,10 +112,10 @@
 ### 工程运维与自动化工具链 (DevOps, Index & Catalog Tools)
 *极速索引同步、免锁安全推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*
 
-- [`tools/audit_source_crawlers.py`](../tools/audit_source_crawlers.py) (7.4 KB): `audit_all_crawlers`
+- [`tools/audit_source_crawlers.py`](../tools/audit_source_crawlers.py) (7.5 KB): `audit_all_crawlers`
 - [`tools/build_affiliate_catalog.py`](../tools/build_affiliate_catalog.py) (4.1 KB): `validate_catalog, sync_into_monetization_js`
 - [`tools/check_seo_descriptions.py`](../tools/check_seo_descriptions.py) (2.6 KB): `check`
-- [`tools/fast_index.py`](../tools/fast_index.py) (62.1 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
+- [`tools/fast_index.py`](../tools/fast_index.py) (62.5 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (8.1 KB): `main`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
 - [`tools/prune_firebase_versions.py`](../tools/prune_firebase_versions.py) (6.7 KB): `prune_old_versions`
@@ -153,7 +154,8 @@
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (51.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
-- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (6.5 KB): `TestFtCrawler`
+- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (7.1 KB): `TestFtCrawler`
+- [`tests/test_hackernews_crawler.py`](../tests/test_hackernews_crawler.py) (3.9 KB): `TestHackerNewsCrawler`
 - [`tests/test_ifixit_crawler.py`](../tests/test_ifixit_crawler.py) (4.8 KB): `TestIFixitCrawler`
 - [`tests/test_ign_crawler.py`](../tests/test_ign_crawler.py) (9.8 KB): `TestIGNCrawler`
 - [`tests/test_mittr_crawler.py`](../tests/test_mittr_crawler.py) (8.5 KB): `TestMittrCrawler`
@@ -179,27 +181,27 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`403.5 KB`)
-- **`data/archive_celebrity.json`** (`14.91 MB`)
-- **`data/archive_news.json`** (`63.98 MB`)
-- **`data/curated_column_highlights.json`** (`36.8 KB`)
+- **`data/apify_crawler_state.json`** (`404.4 KB`)
+- **`data/archive_celebrity.json`** (`14.87 MB`)
+- **`data/archive_news.json`** (`63.89 MB`)
+- **`data/curated_column_highlights.json`** (`37.1 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`117.6 KB`)
 - **`data/indexnow_ledger.json`** (`457.5 KB`)
 - **`data/knowledge_graph.json`** (`85.6 KB`)
-- **`data/latest_news.json`** (`26.67 MB`)
-- **`data/latest_wechat.json`** (`51.0 KB`)
-- **`data/master_archive.json`** (`75.42 MB`)
-- **`data/processed_news_ledger.json`** (`12.84 MB`)
+- **`data/latest_news.json`** (`26.57 MB`)
+- **`data/latest_wechat.json`** (`53.4 KB`)
+- **`data/master_archive.json`** (`75.32 MB`)
+- **`data/processed_news_ledger.json`** (`12.86 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/topic_focus.json`** (`22.8 KB`)
-- **`public/data/latest_news.json`** (`726.5 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.33 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`758.9 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `32` 个文件，合计 `30.45 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, verge, wapo, washsun, wired, wsj）
 
 ---
 
-## 3. 全量权威信源与爬虫路由注册表 (Source Registry — 34 Sources)
+## 3. 全量权威信源与爬虫路由注册表 (Source Registry — 35 Sources)
 
 | 信源 / 域名 | 解析模块 | 调度入口 | 校验 / 单测 | 守则锚点 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -234,6 +236,7 @@
 | **`tomshardware.com`** (Tom's Hardware) | [`crawlers/tomshardware_crawler.py`](../crawlers/tomshardware_crawler.py) | `crawl_tomshardware` | `tests/test_tomshardware_crawler.py` | `crawlers/AGENTS.md §1` |
 | **`ifixit.com`** (iFixit) | [`crawlers/ifixit_crawler.py`](../crawlers/ifixit_crawler.py) | `crawl_ifixit` | `tests/test_ifixit_crawler.py` | `crawlers/AGENTS.md §1` |
 | **`ign.com`** (IGN) | [`crawlers/ign_crawler.py`](../crawlers/ign_crawler.py) | `crawl_ign` | `tests/test_ign_crawler.py` | `crawlers/AGENTS.md §1` |
+| **`news.ycombinator.com`** (Hacker News) | [`crawlers/hackernews_crawler.py`](../crawlers/hackernews_crawler.py) | `crawl_hackernews` | `tests/test_hackernews_crawler.py` | `crawlers/AGENTS.md §7` |
 | **`youtube.com`** (YouTube) | [`viral_video_engine.py`](../viral_video_engine.py) | `fetch_trending_ai_videos` | `tests/test_video_pipeline.py` | `AGENTS.md §3.5 & docs/CODE_INDEX.md (断言 4, 18)` |
 | **`x.com`** (X (Twitter)) | [`apify_crawler.py`](../apify_crawler.py) | `fetch_incremental_tweets` | `tests/test_data_quality_gate.py` | `docs/CODE_INDEX.md (断言 5, 10, 11, 12)` |
 | **`arxiv.org`** (arXiv) | [`fetcher.py`](../fetcher.py) | `fetch_arxiv_papers` | `tests/test_data_quality_gate.py` | `AGENTS.md §3.5` |

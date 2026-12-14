@@ -1071,6 +1071,16 @@ class ArticleExtractor:
             except Exception:
                 pass
 
+        if "news.ycombinator.com" in domain:
+            try:
+                from crawlers.hackernews_crawler import crawl_hackernews
+                hn_data = crawl_hackernews(url, html_text=html_text)
+                if hn_data.get("is_substantive") or hn_data.get("paras_count", 0) >= 1 or hn_data.get("title"):
+                    result.update(hn_data)
+                    return result
+            except Exception:
+                pass
+
         # 获取 HTML
         if not html_text:
             html_text = cls.fetch_html(url)

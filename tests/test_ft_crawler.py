@@ -99,6 +99,12 @@ class TestFtCrawler(unittest.TestCase):
             "Computer hardware costs climbed across major Western markets.",
         )
 
+    def test_www_prefix_stripping_preserves_w_domains(self):
+        from fetcher import resolve_canonical_source_from_url
+        self.assertEqual(resolve_canonical_source_from_url("https://www.wsj.com/tech/ai/test", "Hacker News"), "Wall Street Journal")
+        self.assertEqual(resolve_canonical_source_from_url("https://www.wired.com/story/test", "Hacker News"), "WIRED")
+        self.assertEqual(resolve_canonical_source_from_url("https://www.washingtonpost.com/tech/test", "Hacker News"), "The Washington Post")
+
     def test_ft_extraction_and_routing(self):
         url = "https://www.ft.com/content/26e52d2a-b259-4283-af83-e2c75d67a2fc"
         res = ArticleExtractor.extract_article(url, html_text=SAMPLE_FT_HTML)

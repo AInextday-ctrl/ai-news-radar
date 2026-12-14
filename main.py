@@ -2171,6 +2171,24 @@ def load_existing_items() -> list:
                 except Exception:
                     pass
 
+        # 6.9b Hacker News (news.ycombinator.com) 站内讨论贴正文与高赞评论自愈补全机制
+        if "news.ycombinator.com/" in u_now.lower():
+            art_en_hn = str(it.get("article_content") or it.get("article_content_en") or "")
+            if len(art_en_hn) < 250:
+                try:
+                    from crawlers.hackernews_crawler import crawl_hackernews
+                    hn_data = crawl_hackernews(u_now, title=str(it.get("title") or ""))
+                    if hn_data.get("is_substantive") and hn_data.get("full_text"):
+                        it["paragraphs"] = hn_data.get("paragraphs", [])
+                        it["article_content"] = hn_data["full_text"]
+                        it["article_content_en"] = hn_data["full_text"]
+                        it["lead_paragraph"] = hn_data.get("lead_paragraph") or hn_data["paragraphs"][0]
+                        it["is_substantive"] = True
+                        if hn_data.get("author") and hn_data["author"] != "Hacker News":
+                            it["author"] = hn_data["author"]
+                except Exception:
+                    pass
+
         # 6.10 WIRED (连线杂志) 官方真实标题、记者署名、.body__inner-container 全量长文与高清原图自愈保真机制 (仅针对近 3 天资讯且限流防超时)
         if "wired.com/" in u_now.lower():
             w_ts = parse_time_for_sort(it)

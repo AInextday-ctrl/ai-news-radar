@@ -794,7 +794,7 @@ def resolve_canonical_source_from_url(url: str, current_source: str = "") -> str
     from urllib.parse import urlparse
     try:
         parsed = urlparse(url)
-        host = (parsed.netloc or "").lower().lstrip("www.")
+        host = (parsed.netloc or "").lower().removeprefix("www.")
         path = (parsed.path or "").lower()
     except Exception:
         return src or "AI News"
@@ -3439,87 +3439,112 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
 
 
 def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
-    items = []
-    cfg = SOURCES["hacker_news"]
-    hn_ai_re = re.compile(
-        r'\b(ai|llm|llms|gpt|openai|anthropic|claude|deepseek|gemini|qwen|llama|mistral|minimax|grok|agent|agents|agentic|mcp|rag|diffusion|transformer|neural|nvidia|robotics|copilot|cursor|vllm|ollama|reasoning|inference|model)\b',
-        re.I
+    """
+    Fetch high-signal AI discussions and engineering links from Hacker News via the
+    isolated `crawlers.hackernews_crawler` discovery & extraction pipeline.
+    Rejects low-score chatter (`points < 30/50`), anti-AI water threads, and empty shells.
+    """
+    from crawlers.hackernews_crawler import (
+        crawl_hackernews,
+        discover_high_value_hn_stories,
+        is_hackernews_url,
     )
+
+    items: List[Dict[str, Any]] = []
     try:
-        with httpx.Client(headers=HEADERS, timeout=12) as client:
-            resp = client.get(cfg["url"])
-            if resp.status_code == 200:
-                data = resp.json()
-                for hit in data.get("hits", []):
-                    title = hit.get("title")
-                    if not title or not hn_ai_re.search(title):
-                        continue
-                    url = normalize_canonical_article_url(
-                        hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
-                    )
-                    points = hit.get("points") or 0
-                    comments = hit.get("num_comments") or 0
-                    snippet = f"HN 极客热议: {points} 点赞, {comments} 讨论"
-                    iso_time = parse_to_iso(raw_str=hit.get("created_at", ""))
+        hits = discover_high_value_hn_stories(max_items=max(max_items * 2, 16))
+        for hit in hits:
+            title = (hit.get("title") or "").strip()
+            if not title:
+                continue
+            oid = hit.get("objectID")
+            raw_url = hit.get("url") or f"https://news.ycombinator.com/item?id={oid}"
+            url = normalize_canonical_article_url(raw_url)
+            points = int(hit.get("points") or 0)
+            comments = int(hit.get("num_comments") or 0)
+            iso_time = parse_to_iso(raw_str=hit.get("created_at", ""))
 
-                    real_source = resolve_canonical_source_from_url(url, "Hacker News")
-                    spec_tags = extract_tech_specs(title, snippet)
-                    category = "news"
+            is_self = is_hackernews_url(url)
+            real_source = "Hacker News" if is_self else resolve_canonical_source_from_url(url, "Hacker News")
+            category = "news"
 
-                    img_url = None
-                    article_content_val = None
-                    original_content_val = snippet
-                    inline_imgs_val = []
-                    author_val = hit.get("author", "HN User")
-                    tags_val = ["黑客探讨", "行业热议"]
+            img_url = None
+            article_content_val = None
+            original_content_val = None
+            inline_imgs_val: List[Any] = []
+            paragraphs_val: List[str] = []
+            author_val = hit.get("author") or real_source
+            snippet = ""
 
-                    if real_source != "Hacker News":
-                        author_val = real_source
-                        tags_val = [real_source, "行业要闻", "Hacker News 热议"]
+            if is_self:
+                hn_data = crawl_hackernews(url, title=title)
+                if not hn_data.get("is_substantive"):
+                    continue
+                paragraphs_val = hn_data.get("paragraphs") or []
+                article_content_val = hn_data.get("full_text") or "\n\n".join(paragraphs_val)
+                original_content_val = article_content_val
+                snippet = hn_data.get("lead_paragraph") or (paragraphs_val[0] if paragraphs_val else "")
+                author_val = hn_data.get("author") or author_val
+                tags_val = ["Hacker News", "技术深思", f"🔥 {points} 赞"]
+            else:
+                if real_source != "Hacker News":
+                    author_val = real_source
+                    tags_val = [real_source, "行业要闻", "Hacker News 热议"]
+                else:
+                    tags_val = ["Hacker News", "工程实践"]
 
-                    # 对独立外链权威信源实时穿透解析真实正文与官方大图，避免“来源错配 + 无图缺文”
-                    if url.startswith("http") and "news.ycombinator.com" not in url and real_source != "Hacker News":
-                        try:
-                            og_media = resolve_article_og_media(url)
-                            if og_media.get("cover_image"):
-                                img_url = og_media["cover_image"]
-                            if og_media.get("inline_images"):
-                                inline_imgs_val = og_media["inline_images"]
-                            if og_media.get("article_content") and len(og_media["article_content"].strip()) >= 220:
-                                article_content_val = og_media["article_content"].strip()
-                                original_content_val = article_content_val
-                                snippet = og_media.get("description") or article_content_val[:280]
-                            if og_media.get("author") and str(og_media["author"]).strip() not in ("", real_source):
-                                author_val = og_media["author"]
-                        except Exception:
-                            pass
+                # 对全部高赞外链统一并发/穿透抓取真实正文与合法封面图，拦截空壳站点与广告图
+                try:
+                    og_media = resolve_article_og_media(url)
+                    if og_media.get("cover_image"):
+                        img_url = og_media["cover_image"]
+                    if og_media.get("inline_images"):
+                        inline_imgs_val = og_media["inline_images"]
+                    if og_media.get("article_content") and len(og_media["article_content"].strip()) >= 220:
+                        article_content_val = og_media["article_content"].strip()
+                        original_content_val = article_content_val
+                        paragraphs_val = [p.strip() for p in article_content_val.split("\n\n") if len(p.strip()) >= 20]
+                        snippet = og_media.get("description") or article_content_val[:280]
+                    elif og_media.get("description") and len(og_media["description"].strip()) >= 45:
+                        snippet = og_media["description"].strip()
+                        original_content_val = snippet
+                    if og_media.get("author") and str(og_media["author"]).strip() not in ("", real_source):
+                        author_val = og_media["author"]
+                except Exception:
+                    pass
 
-                    if not img_url and real_source not in NO_STOCK_COVER_SOURCES:
-                        img_url = get_smart_cover_url(title, category, real_source)
+                # 若既无完整正文也无实质性事件摘要，坚决丢弃空壳，杜绝无内容条目入库
+                if not article_content_val and len(snippet) < 45:
+                    continue
 
-                    items.append({
-                        "id": make_id(url, title),
-                        "title": title,
-                        "title_en": title,
-                        "url": url,
-                        "image_url": img_url,
-                        "inline_images": inline_imgs_val,
-                        "source": real_source,
-                        "author": author_val,
-                        "author_handle": "",
-                        "author_avatar": "",
-                        "raw_published_at": iso_time,
-                        "metrics": {"score": points, "comments": comments},
-                        "spec_tags": spec_tags,
-                        "article_content": article_content_val,
-                        "original_content": original_content_val,
-                        "content_snippet": snippet,
-                        "summary_en": snippet if (article_content_val and len(snippet) >= 40) else f"{real_source} report discussed on Hacker News ({points} points, {comments} comments).",
-                        "category": category,
-                        "tags": tags_val
-                    })
-                    if len(items) >= max_items:
-                        break
+            if not img_url and (not is_self) and real_source not in NO_STOCK_COVER_SOURCES:
+                img_url = get_smart_cover_url(title, category, real_source)
+
+            spec_tags = extract_tech_specs(title, snippet or article_content_val or "")
+            items.append({
+                "id": make_id(url, title),
+                "title": title,
+                "title_en": title,
+                "url": url,
+                "image_url": img_url,
+                "inline_images": inline_imgs_val,
+                "paragraphs": paragraphs_val if paragraphs_val else None,
+                "source": real_source,
+                "author": author_val,
+                "author_handle": "",
+                "author_avatar": "",
+                "raw_published_at": iso_time,
+                "metrics": {"score": points, "comments": comments},
+                "spec_tags": spec_tags,
+                "article_content": article_content_val,
+                "original_content": original_content_val or snippet,
+                "content_snippet": snippet[:500],
+                "summary_en": snippet[:500],
+                "category": category,
+                "tags": tags_val,
+            })
+            if len(items) >= max_items:
+                break
     except Exception as e:
         print(f"  ❌ [Hacker News] 抓取失败: {e}")
     return items

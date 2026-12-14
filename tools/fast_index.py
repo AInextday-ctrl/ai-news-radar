@@ -452,6 +452,16 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "rule_section": "crawlers/AGENTS.md §1",
         "features": ["游戏产业与生成式 AI 动态", "多段正文解析"],
     },
+    "news.ycombinator.com": {
+        "source": "Hacker News",
+        "crawler_file": "crawlers/hackernews_crawler.py",
+        "entrypoint": "crawl_hackernews",
+        "url_matcher": "is_hackernews_url",
+        "test_file": "tests/test_hackernews_crawler.py",
+        "cache_file": "data/hackernews_cache.json",
+        "rule_section": "crawlers/AGENTS.md §7",
+        "features": ["高赞阈值过滤(>=30/50pts)", "去无AI闲聊/招聘", "站内主楼+高赞评论抓取"],
+    },
     "youtube.com": {
         "source": "YouTube",
         "crawler_file": "viral_video_engine.py",

@@ -438,7 +438,7 @@ def is_ad_or_promo_image(
         from urllib.parse import unquote, urlparse
         decoded_low = unquote(raw).lower()
         parsed = urlparse(raw)
-        host = (parsed.netloc or "").lower().lstrip("www.")
+        host = (parsed.netloc or "").lower().removeprefix("www.")
         path_query = f"{parsed.path}?{parsed.query}".lower()
     except Exception:
         decoded_low = low

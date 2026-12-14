@@ -75,3 +75,17 @@
 - **高清配图本地化与缓存防投毒**：合法新闻配图本地化托管至 `public/images/ft_{hash}.jpg`（映射 `https://ainewsradar.xyz/images/ft_{hash}.jpg`），读取 `data/ft_cache.json` 时必须经 `has_paywall_or_truncation_noise` 与本地图片存在性双重复检，严禁脏缓存回流。
 - **全站广告图熔断 (`is_ad_or_promo_image`)**：封面与正文图片抓取必须先剥离 `<aside>` / `<ins>` / `<iframe>` / 广告容器，拦截广告联盟域名（DoubleClick/GoogleSyndication/Outbrain/Taboola 等）、`/ads/` 路径、赞助/推广语义属性及 IAB 标准广告横幅尺寸（`728×90`、`300×250`、`970×90`、`160×600` 等），误伤合法 AI 广告产业报道时不得误封 `-ad-` 连字符slug。
 
+---
+
+## 7. Hacker News 高信噪比发现与站内讨论抽取守则 (Hacker News — Contract Frozen)
+
+`crawlers/hackernews_crawler.py` 已确立独立的双轨发现与严格准入契约：
+- **双轨发现 + 高赞硬门槛 (`is_high_value_hn_story`)**：放弃 `points >= 5` 低质时间流，改为 `search_by_date (points >= 30)` + `tags=front_page` AI 专题双轨发现：
+  - 站内 `Ask HN` / 讨论帖强制 **`points >= 50` 且 `comments >= 15`**；
+  - 外链工程/论文/博客强制 **`points >= 30`**（`Show HN` 须 `points >= 25` 且 `comments >= 5`）。
+- **负向语义与招聘噪声屏蔽 (`HN_ANTI_OR_OFFTOPIC_RE`)**：坚决拦截 `"without AI"`、`"no AI"` 逆向闲聊水帖、职业焦虑吐槽与 YC 招聘链接（`jobs.ashbyhq.com` / `greenhouse.io` / `lever.co`）。
+- **杜绝空壳复读与真实内容抽取 (`crawl_hackernews`)**：
+  - 外链文章强制经 `resolve_canonical_source_from_url` 归位至原发媒体/实验室（如 `Wall Street Journal`、`Financial Times`、`OpenAI`），不再错标为 `Hacker News`；
+  - 站内讨论贴强制通过 Algolia Items API (`/api/v1/items/{id}`) 抓取主楼发问与最高赞工程评论（正文 `< 250` 字或少于 2 段直接丢弃，严禁写入 `"Hacker News discussion: X points, Y comments."` 空壳占位符）。
+
+

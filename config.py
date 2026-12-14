@@ -593,8 +593,9 @@ SOURCES = {
     },
     "hacker_news": {
         "name": "Hacker News",
-        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI+LLM+OpenAI+Claude+DeepSeek+Agent+Gemini&optionalWords=AI,LLM,OpenAI,Claude,DeepSeek,Agent,Gemini&numericFilters=points>=5&hitsPerPage=20",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI+LLM+OpenAI+Claude+DeepSeek+Agent+Gemini&optionalWords=AI,LLM,OpenAI,Claude,DeepSeek,Agent,Gemini&numericFilters=points>=30&hitsPerPage=35",
         "default_category": "news",
+        "min_points": 30,
         "type": "hn_api"
     },
 

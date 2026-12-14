@@ -905,7 +905,7 @@ def _fetch_ft_open_coverage(
     # Score & filter candidate URLs before HTTP fetch
     fetch_queue: List[Tuple[int, str, str, str]] = []
     for cand_u, rss_t, rss_pub, rss_desc in candidates:
-        host = (urllib.parse.urlparse(cand_u).netloc or "").lower().lstrip("www.")
+        host = (urllib.parse.urlparse(cand_u).netloc or "").lower().removeprefix("www.")
         if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS):
             continue
         ov, shared = _semantic_overlap_ratio(ref_tokens, f"{rss_t} {rss_desc[:120]}")
