@@ -18,6 +18,11 @@ export function buildArticleDeepLink(env, articleId) {
   return `https://t.me/${bot}?start=art_${articleId}`;
 }
 
+export function buildRealtimeDeepLink(env, articleId) {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  return `https://t.me/${bot}?start=rt_${articleId}`;
+}
+
 export function buildActionDeepLink(env, payload) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
   return `https://t.me/${bot}?start=${payload}`;
@@ -193,6 +198,102 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
     reply_markup: built.replyMarkup,
   });
   return { ok: Boolean(res?.ok), message_id: res?.result?.message_id };
+}
+
+/**
+ * Real-Time Public Group Flash (keeps the newly launched group active every sync wave!):
+ * - First 3 items: full source + full clickable headline (paywall media ranked first!)
+ * - Items 4+: hard-masked to ONLY source + first 3-5 words/chars + `░░░░`
+ * - ALL links use `start=rt_<id>` so ONLY VIP members can view full details when clicking;
+ *   non-VIPs are shown a clean VIP upgrade card (+ Free Daily 2+5 Check-in fallback).
+ */
+export async function buildPublicRealtimeFlashMessage(env, articles = [], { lang = "en" } = {}) {
+  const newsOnly = [...articles]
+    .filter((a) => a && a.category === "news")
+    .sort((a, b) => {
+      const pDiff = Number(b.is_premium || 0) - Number(a.is_premium || 0);
+      if (pDiff !== 0) return pDiff;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    })
+    .slice(0, 8);
+
+  if (!newsOnly.length) return null;
+
+  const top3 = newsOnly.slice(0, 3);
+  const rest = newsOnly.slice(3);
+
+  const lines = [
+    t(lang, "publicFlashHeader"),
+    "<code>────────────────────────</code>",
+    "",
+  ];
+
+  for (let i = 0; i < top3.length; i += 1) {
+    const a = top3[i];
+    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    const badge = a.is_premium ? "💎 " : "";
+    lines.push(
+      formatEditorialListItem({
+        index: i + 1,
+        sourceName: `${badge}${localizeSource(a.source, lang)}`,
+        title: loc.title,
+        url: buildRealtimeDeepLink(env, a.id),
+        lang,
+      }),
+      ""
+    );
+  }
+
+  if (rest.length) {
+    lines.push(t(lang, "publicFlashMoreHeader"), "");
+    for (const a of rest) {
+      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+      lines.push(
+        formatMaskedTeaserItem({
+          sourceName: localizeSource(a.source, lang),
+          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          url: buildRealtimeDeepLink(env, a.id),
+          lang,
+        })
+      );
+    }
+    lines.push("");
+  }
+
+  lines.push("<code>────────────────────────</code>");
+  lines.push(await buildVipUnlockBannerHtml(env, lang));
+  lines.push("");
+  lines.push(`<i>${buildMultilingualSeoHashtags(newsOnly)}</i>`);
+
+  const replyMarkup = {
+    inline_keyboard: [
+      [
+        { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
+        { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
+      ],
+    ],
+  };
+
+  return { text: lines.join("\n"), replyMarkup, count: newsOnly.length };
+}
+
+export async function pushPublicRealtimeFlash(env, newArticles = []) {
+  const chatId = env.TG_PUBLIC_CHAT_ID;
+  if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
+
+  let candidates = newArticles.filter((a) => a && a.category === "news");
+  if (!candidates.length) {
+    return { ok: false, skipped: "No new news articles" };
+  }
+
+  const lang = env.DEFAULT_LANG || "en";
+  const built = await buildPublicRealtimeFlashMessage(env, candidates, { lang });
+  if (!built) return { ok: false, skipped: "Empty flash" };
+
+  const res = await sendMessage(env, chatId, built.text, {
+    reply_markup: built.replyMarkup,
+  });
+  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, count: built.count };
 }
 
 /**

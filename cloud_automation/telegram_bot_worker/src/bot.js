@@ -15,6 +15,7 @@ import {
   buildArticleDeepLink,
   buildVipUnlockBannerHtml,
   publishPinnedGroupPanel,
+  pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
 } from "./broadcaster.js";
 import {
@@ -862,6 +863,13 @@ async function handleGroupMessage(env, msg) {
     await pushPublicScheduledDigest(env, "Live AI Briefing");
     return;
   }
+  if (text.startsWith("/pushflash") && isAdmin(env, msg.from?.id)) {
+    const latestRes = await env.DB.prepare(
+      "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 8"
+    ).all();
+    await pushPublicRealtimeFlash(env, latestRes.results || []);
+    return;
+  }
 
   // If a group member types /lang, /checkin, /vip, /help, /today -> show clean clickable deep-link buttons
   if (/^\/(lang|checkin|vip|help|today|start)(@[\w_]+)?\b/i.test(text)) {
@@ -949,6 +957,8 @@ async function handlePrivateMessage(env, msg) {
   if (kbAction === "today") return sendTodayBriefingDm(env, user);
   if (kbAction === "premium") return sendPremiumListDm(env, user);
   if (kbAction === "extras") return sendVipExtrasDm(env, user);
+  if (kbAction === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
+  if (kbAction === "playbooks") return sendPracticalCategoryDm(env, user, "playbooks");
   if (kbAction === "vip") return sendVipMenuDm(env, user);
   if (kbAction === "lang") {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
@@ -960,6 +970,22 @@ async function handlePrivateMessage(env, msg) {
   // 2. Deep-link `/start <payload>` handling
   if (text.startsWith("/start")) {
     const payload = text.split(/\s+/)[1] || "";
+    if (payload.startsWith("rt_")) {
+      const artId = payload.slice(3);
+      if (isUserVip(user)) {
+        return openArticleForUser(env, user, artId);
+      }
+      const vipBanner = await buildVipUnlockBannerHtml(env, lang);
+      await sendMessage(env, user.user_id, t(lang, "realtimeVipOnlyNotice", { vipBanner }), {
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+            [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
+          ],
+        },
+      });
+      return;
+    }
     if (payload.startsWith("art_")) {
       return openArticleForUser(env, user, payload.slice(4));
     }

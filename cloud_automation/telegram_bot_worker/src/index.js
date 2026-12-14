@@ -3,7 +3,12 @@
  */
 
 import { handleTelegramUpdate } from "./bot.js";
-import { publishPinnedGroupPanel, pushPublicScheduledDigest, pushVipRealtimeAlerts } from "./broadcaster.js";
+import {
+  publishPinnedGroupPanel,
+  pushPublicRealtimeFlash,
+  pushPublicScheduledDigest,
+  pushVipRealtimeAlerts,
+} from "./broadcaster.js";
 import { isPremiumSource } from "./config.js";
 import { runScheduledTasks } from "./cron.js";
 import { registerLocalizedBotCommands, tgCall } from "./telegram.js";
@@ -136,10 +141,12 @@ async function handleArticleSync(request, env) {
     }
   }
 
-  // Push real-time alerts to active VIPs for freshly synced items (skip on initial bulk seed!)
+  // Push real-time alerts to active VIPs AND live flash (top 3 titles + masked rest) to public group!
   let vipPush = { sentVipGroup: 0, sentVipDms: 0 };
+  let publicFlash = null;
   if (newlyAdded.length && !body?.skip_realtime_push) {
     vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
+    publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
   }
 
   let digestRes = null;
@@ -152,6 +159,7 @@ async function handleArticleSync(request, env) {
     inserted,
     updated,
     vipPush,
+    publicFlash,
     digestRes,
   });
 }

@@ -164,7 +164,9 @@ const EN = {
   kbCheckin: "📅 Daily Check-in",
   kbToday: "📰 Today 2+5",
   kbPremium: "💎 Paywall Deep",
-  kbExtras: "🔥 24h Tools & Leaders",
+  kbExtras: "🔥 24h Surging & Leaders",
+  kbFreebies: "🆓 Free Alts & Apps",
+  kbPlaybooks: "💰 AI Playbooks",
   kbVip: "👑 VIP / Status",
   kbLang: "🌐 Language",
 
@@ -246,7 +248,14 @@ const EN = {
   vipBannerPaywallLine: "<b>Paywall Deep</b>  <b>+{count}</b> more locked ({hours}h)\n{breakdown}",
   vipBannerExtrasLine: "<b>Also Included</b>\nPriority Hourly Alerts · AI Leaders · Curated Tools &amp; Prompts · Archive Search",
   vipBannerSimple: "• Unlimited real-time AI alerts + all Bloomberg / WSJ / FT stories + AI Leaders & Tools + Archive Search",
-  vipRealtimeBadge: "🚨 <b>[VIP Real-Time AI Alert]</b>",
+  vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
+  publicFlashHeader: "⚡ <b>LIVE AI FLASH</b>  ·  <code>Just In</code>",
+  publicFlashMoreHeader: "🔒 <b>More Just-In Reports</b>  <i>(VIP only — tap to unlock)</i>",
+  realtimeVipOnlyNotice:
+    "🔒 <b>Live Real-Time Report — VIP Exclusive</b>\n\n" +
+    "Full details &amp; images of live group flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
+    "{vipBanner}\n\n" +
+    "💡 <i>Tip: Free members can still tap 📅 Daily Check-in to read today's 2+5 curated briefing for free!</i>",
 
   // Article detail
   keyTakeaways: "💡 <b>Key Takeaways</b>",
@@ -338,7 +347,9 @@ const ZH_HANS = {
   kbCheckin: "📅 每日签到",
   kbToday: "📰 今日 2+5",
   kbPremium: "💎 付费墙深度",
-  kbExtras: "🔥 飙升工具 & 大V",
+  kbExtras: "🔥 24h 飙升榜 & 大V",
+  kbFreebies: "🆓 免费平替 & 神器",
+  kbPlaybooks: "💰 实战与搞钱模板",
   kbVip: "👑 VIP / 状态",
   kbLang: "🌐 切换语言",
 
@@ -413,7 +424,14 @@ const ZH_HANS = {
   vipBannerPaywallLine: "<b>付费深度</b>  还有 <b>+{count}</b> 篇未解锁（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>同步特权</b>\n优先快推 · 硅谷大 V 原声 · 精选工具与开源库 · 实战 Prompt · 全库检索",
   vipBannerSimple: "• 每小时优先快推 + 解锁全量彭博/华尔街/FT 深度报道 + 硅谷大 V 与精选工具库",
-  vipRealtimeBadge: "🚨 <b>【VIP 实时 AI 快报】</b>",
+  vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
+  publicFlashHeader: "⚡ <b>实时 AI 情报速递</b>  ·  <code>刚刚入库</code>",
+  publicFlashMoreHeader: "🔒 <b>本轮更多快讯</b>  <i>（仅展示信源与前几字，VIP 解锁详情）</i>",
+  realtimeVipOnlyNotice:
+    "🔒 <b>实时快推详情为 VIP 会员专享</b>\n\n" +
+    "群内每轮实时快推的完整图文与深译正文仅对 <b>VIP 会员</b>开放查看。\n\n" +
+    "{vipBanner}\n\n" +
+    "💡 <i>提示：非会员仍可点击下方「📅 每日签到」免费阅读今日 2+5 精选图文！</i>",
 
   keyTakeaways: "💡 <b>核心事实要点</b>",
   translatingHint: "🌐 正在为你实时翻译，请稍候...",
@@ -717,6 +735,8 @@ const KB_KEY_TO_ACTION = {
   kbToday: "today",
   kbPremium: "premium",
   kbExtras: "extras",
+  kbFreebies: "freebies",
+  kbPlaybooks: "playbooks",
   kbVip: "vip",
   kbLang: "lang",
 };
@@ -724,6 +744,8 @@ const KB_KEY_TO_ACTION = {
 const KB_LABEL_MAP = new Map([
   ["🗣️ 大V与工具", "extras"],
   ["🗣️ Leaders & Tools", "extras"],
+  ["🔥 飙升工具 & 大V", "extras"],
+  ["🔥 24h Tools & Leaders", "extras"],
 ]);
 for (const dict of Object.values(DICTIONARIES)) {
   for (const [key, action] of Object.entries(KB_KEY_TO_ACTION)) {
@@ -742,6 +764,7 @@ export function buildPersistentKeyboard(lang) {
     keyboard: [
       [{ text: t(lang, "kbCheckin") }, { text: t(lang, "kbToday") }],
       [{ text: t(lang, "kbPremium") }, { text: t(lang, "kbExtras") }],
+      [{ text: t(lang, "kbFreebies") }, { text: t(lang, "kbPlaybooks") }],
       [{ text: t(lang, "kbVip") }, { text: t(lang, "kbLang") }],
     ],
     resize_keyboard: true,
