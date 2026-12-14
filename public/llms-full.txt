@@ -1,12 +1,32 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-14 01:13:36Z
+Generated: 2026-12-14 01:25:12Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it "found no evidence of a cybersecurity event" (Simon Sharwood/The Register)
+- Canonical URL: https://ainewsradar.xyz/news/d2b7a84f88d0297c
+- Primary Source: The Register (https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267)
+- Executive Summary: Microsoft's Azure storage service suffered a major multi-region outage starting around 17:30 UTC on December 13, 2026, affecting over 30 regions due to a host agent memory corruption bug in RDAgent. The incident paralyzed dozens of core services including Azure SQL Database and Virtual Machines, prompting Microsoft to halt updates and deploy automated recovery procedures.
+- Key Verified Facts:
+* [Core Event] Microsoft Azure Team: Widespread service outage affecting storage and core infrastructure like VMs and SQL Databases due to RDAgent failures
+* [Root Cause & Mechanism] A recent software or configuration update introduced a bug causing memory corruption within the Host Agent
+* [Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.
+* [Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery.
+
+### Show HN: Compiled – Cute 2026 Recap for Claude Code
+- Canonical URL: https://ainewsradar.xyz/news/7bb49f8807dd1362
+- Primary Source: Hacker News (https://sukipark.com/compiled/)
+- Executive Summary: The Hacker News community featured 'Compiled', an open-source plugin designed to generate a year-in-review for Claude Code users. Operating entirely via local logs and running locally without data uploads, it highlights growing developer engagement and privacy-conscious visualization around AI coding tools.
+- Key Verified Facts:
+* [Core Event] Open-source developer community (@Sukicurates): Released Compiled plugin to parse local Claude Code logs and generate shareable year-in-review cards
+* [Root Cause & Mechanism] To fulfill developer demand for AI coding tool retrospectives while ensuring zero-upload local privacy
+* [Key Technical Spec] Community launched Compiled plugin for personalized Claude Code annual review cards.
+* [Key Position & Outlook] Reminds developers to audit source code before installing community plugins.
 
 ### Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)
 - Canonical URL: https://ainewsradar.xyz/news/65c00ed0c62c6910
@@ -51,12 +71,11 @@ Canonical: https://ainewsradar.xyz
 ### How to make AI-generated code reliable enough for production
 - Canonical URL: https://ainewsradar.xyz/news/823e00bfa4a4cb9f
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMitAFBVV95cUxQY184Q0N6bFlpYjJ5eXlpdVd3Wm9RVXkxRWNPZV9oZVYzV0RXZXNSTmt2cGpRZGxQa0JlREFrSkZVQ0FpNmk4TlhncTVsODBpOHAtRTZHdDNpdXAzRWQ1aF9PWmxaa3pPVmdoY0g5N0NYWTA3UF8wc29GZV9PbGQwT3BiV0RzMlFZY0E4dENtbmRmbmxfTGpiMVF1eWNYUFVhUUFJYk54Vm1lWFdxbUg4Wk1PQUY?oc=5)
-- Executive Summary: VentureBeat published a technical analysis focusing on how to resolve the reliability pain points of AI-generated code in enterprise production environments. The article examines core technical bottlenecks such as hallucinations, edge-case handling flaws, and a lack of context awareness when LLMs process complex codebases. By introducing multiple validation pipelines and formal verification methods, the industry is attempting to overcome the final trust deficit in AI-assisted programming.
+- Executive Summary: How to make AI-generated code reliable enough for production VentureBeat
 - Key Verified Facts:
-* [Core Event] VentureBeat tech media and software engineering community (VentureBeat digital media platform): Discussing engineering paths and verification methods to improve reliability of AI-generated code in production
-* [Root Cause & Mechanism] AI-assisted programming has long faced trust deficits regarding hallucinations and logical bugs in complex production environments
-* [Key Technical Spec] Analyze hallucinations and logic defects in LLM-generated production code.
-* [Industry Impact & Outlook] Accelerate the evolution of AI-assisted programming toward industrial reliability standards.
+* [Core Event] Industry Leaders: How to make AI-generated code reliable enough for production
+* [Context & Motivation] How to make AI-generated code reliable enough for production VentureBeat.
+* [Key Technical Spec] How to make AI-generated code reliable enough for production.
 
 ### The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China
 - Canonical URL: https://ainewsradar.xyz/news/3239fce76f0326e5
@@ -210,12 +229,11 @@ Canonical: https://ainewsradar.xyz
 ### Agents don't need to be aggressive to shape human decisions
 - Canonical URL: https://ainewsradar.xyz/news/8fd2b9e48e8410fe
 - Primary Source: VentureBeat AI (https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNUVXcXlHWU1Fbm5uSlB0ZFEyOWhpeHkzMVNxcFRLT29kbnNob3BKZm81cldWdXJaUERjX0kwY2JJNjhZVWdCb1I0Y0pSanBTYnR5SE5ZUDNxaVhGN2ZDd0FjTjVycklta2ZNM2NoXzhQSG52cjJVZFN5ZlVMcFNPWk1vdHZCcEZ3UDlMWU1UOEt4aGJrNk9sSHFxN3FEVF9xNEY1OHZCNmozNXdzNXFkWGxpV0RESmhKbzVJSEh0V09mNDFwbG1aaWRPdEpzLW5nbDEw?oc=5)
-- Executive Summary: VentureBeat published an analysis on the soft influence of AI agents in human-computer interaction, pointing out that they can deeply guide human decisions without exhibiting aggressiveness. As multimodal agents become deeply embedded in daily workflows, their information presentation preferences and contextual guidance mechanisms are subtly reshaping human cognition. This non-adversarial psychological induction characteristic poses novel challenges to existing ethical review and HCI compliance frameworks.
+- Executive Summary: Agents don't need to be aggressive to shape human decisions VentureBeat
 - Key Verified Facts:
-* [Core Event] VentureBeat industry observers and AI research community (VentureBeat news platform): Analyzing how AI agents influence human decisions through soft interaction without being aggressive
-* [Root Cause & Mechanism] Implicit cognitive intervention effects brought by LLM agents deeply embedded in workflows spark ethical concerns
-* [Key Technical Spec] Reveal characteristics of AI agents influencing human decisions via implicit context guidance.
-* [Official Stance & Demand] Call for new ethical and compliance defense lines targeting human-computer cognitive interaction.
+* [Core Event] Industry Leaders: Agents don't need to be aggressive to shape human decisions
+* [Context & Motivation] Agents don't need to be aggressive to shape human decisions VentureBeat.
+* [Key Technical Spec] Agents don't need to be aggressive to shape human decisions.
 
 ### Controversial AI detector Pangram tells users it is not 'perfectly accurate'
 - Canonical URL: https://ainewsradar.xyz/news/63ff34263685b952
@@ -285,26 +303,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] 4B parameter models run smoothly on standard laptops supporting offline document parsing.
 * [Key Position & Outlook] Requires opting out of cloud account binding during installation to ensure complete privacy.
 
-### AI capabilities in theoretical physics outpace attempts to measure them
-- Canonical URL: https://ainewsradar.xyz/news/7c0e7cedf33e53c3
-- Primary Source: Hacker News (https://physicstoday.aip.org/news/ai-capabilities-in-theoretical-physics-outpace-attempts-to-measure-them)
-- Executive Summary: During his sabbatical at Google DeepMind, International Centre for Theoretical Sciences professor Suvrat Raju found explosive growth in LLM reasoning capabilities within theoretical physics. When challenged with 50 expert-level theoretical physics benchmarking problems, the top-performing public model solved all but one, even catching minor errors in experts' solutions. Consequently, the academic community urgently needs new benchmarking frameworks with confidential answers to keep pace with AI capabilities rapidly outpacing existing measurement tools.
-- Key Verified Facts:
-* [Core Event] Suvrat Raju, professor at India's International Centre for Theoretical Sciences, and Google DeepMind researchers: Top LLMs solved 49 out of 50 expert-level physics benchmark problems and corrected human errors, prompting the development of confidential 'sodium-potassium' benchmarks
-* [Root Cause & Mechanism] AI's scientific reasoning capabilities are advancing faster than existing static testing methods, demanding dynamic benchmarks for frontier research
-* [Key Metrics] Top LLMs achieved a 49/50 success rate on expert-level theoretical physics benchmarks.
-* [Key Position & Outlook] Academics are developing dynamic, confidential benchmarks using unpublished 'sodium-potassium' problems.
-
-### Messy, open-ended tasks might not be the permanent wall for AI that critics expect
-- Canonical URL: https://ainewsradar.xyz/news/659ba50d20544eae
-- Primary Source: THE DECODER (https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/)
-- Executive Summary: Analyst Todd argues based on METR and benchmark data that AI progress on hard-to-evaluate, open-ended tasks is not lagging behind structured tasks, driven by scaling compute, data, and sophisticated feedback.
-- Key Verified Facts:
-* [Core Event] Analyst Todd and AI research labs like METR, Anthropic, and OpenAI: Demonstrated that open-ended, hard-to-evaluate tasks are not permanent barriers for AI, predicting human-expert parity around 2028
-* [Root Cause & Mechanism] To examine AI capability boundaries and evolution patterns in unstructured real-world domains
-* [Key Fact Detail] Open-ended and messy tasks are not permanent walls for AI.
-* [Key Position & Outlook] Complex benchmarks show AI approaching human-expert levels.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -313,8 +311,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
 - Official Source: https://hermesagent.com?ref=ainewsradar
 - Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,077 stars this week, 271,668 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +3,077 stars this week (271,668 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,077 stars this week, 271,670 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +3,077 stars this week (271,670 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/NousResearch/hermes-agent.git`
 
@@ -331,8 +329,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2f0cdb2317e48191
 - Official Source: https://github.com/tt-a1i/archify?ref=ainewsradar
 - Headline: Turn any idea, plan, or codebase into an interactive diagram or one-page answer:
-- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+5,253 stars this week, 109,665 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
-- Features: ['📈 Exponential community momentum: +5,253 stars this week (109,665 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+5,253 stars this week, 109,676 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
+- Features: ['📈 Exponential community momentum: +5,253 stars this week (109,676 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/tt-a1i/archify.git`
 
@@ -340,8 +338,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
 - Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
 - Headline: Hindsight: Agent Memory That Learns
-- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,709 stars this week, 72,567 total). Hindsight: Agent Memory That Learns.
-- Features: ['📈 Exponential community momentum: +7,709 stars this week (72,567 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,709 stars this week, 72,570 total). Hindsight: Agent Memory That Learns.
+- Features: ['📈 Exponential community momentum: +7,709 stars this week (72,570 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
 
@@ -349,8 +347,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/948a2caf4d75b6b9
 - Official Source: https://github.com/Infisical/infisical?ref=ainewsradar
 - Headline: Infisical is the open-source platform for securing secrets, certificates, access
-- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,735 stars this week, 34,016 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
-- Features: ['📈 Exponential community momentum: +1,735 stars this week (34,016 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: infisical is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,735 stars this week, 34,019 total). Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents..
+- Features: ['📈 Exponential community momentum: +1,735 stars this week (34,019 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Infisical/infisical.git`
 
@@ -358,8 +356,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/ff1c7c2dafd2837c
 - Official Source: https://github.com/PurpleDoubleD/locally-uncensored?ref=ainewsradar
 - Headline: The all-in-one local AI studio for your desktop: chat, image and video generatio
-- Overview: locally-uncensored is a fast-growing open-source AI tool for Video Editing & Generation (+3,362 stars this week, 8,589 total). The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required..
-- Features: ['📈 Exponential community momentum: +3,362 stars this week (8,589 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: locally-uncensored is a fast-growing open-source AI tool for Video Editing & Generation (+3,362 stars this week, 8,596 total). The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required..
+- Features: ['📈 Exponential community momentum: +3,362 stars this week (8,596 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/PurpleDoubleD/locally-uncensored.git`
 
@@ -367,8 +365,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,830 stars this week, 179,730 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +19,830 stars this week (179,730 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,830 stars this week, 179,768 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +19,830 stars this week (179,768 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -376,8 +374,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/957a8f6c9376c92a
 - Official Source: https://github.com/koala73/worldmonitor?ref=ainewsradar
 - Headline: Open-source real-time global intelligence dashboard, REST API, and MCP server —
-- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,340 stars this week, 94,170 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
-- Features: ['📈 Exponential community momentum: +2,340 stars this week (94,170 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,340 stars this week, 94,177 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
+- Features: ['📈 Exponential community momentum: +2,340 stars this week (94,177 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/koala73/worldmonitor.git`
 
@@ -385,8 +383,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/8b9f09b4a71d6731
 - Official Source: https://github.com/Niko1221/Strata?ref=ainewsradar
 - Headline: Big AI models on any consumer hardware: one-click install for Windows / Linux /
-- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,653 stars this week, 62,600 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
-- Features: ['📈 Exponential community momentum: +9,653 stars this week (62,600 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,653 stars this week, 62,609 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
+- Features: ['📈 Exponential community momentum: +9,653 stars this week (62,609 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Niko1221/Strata.git`
 
@@ -394,8 +392,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,924 stars this week, 11,906 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +3,924 stars this week (11,906 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,924 stars this week, 11,925 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +3,924 stars this week (11,925 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -403,8 +401,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
 - Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,251 stars this week, 12,002 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +5,251 stars this week (12,002 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,251 stars this week, 12,007 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +5,251 stars this week (12,007 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -412,8 +410,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,800 stars this week, 19,028 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +8,800 stars this week (19,028 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,800 stars this week, 19,030 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +8,800 stars this week (19,030 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 

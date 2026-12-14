@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-14 01:10:06 UTC",
+  "generated_at": "2026-12-14 01:21:28 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-14 01:10:06 UTC",
+      "updated_at": "2026-12-14 01:21:28 UTC",
       "headline_item": {
-        "id": "65c00ed0c62c6910",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "腾讯与阿里新模型被曝携带英伟达Blackwell芯片特征",
-        "title_en": "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)",
-        "source": "Unemployment Labs",
-        "author": "Unemployment Labs",
-        "cover_image": "https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2",
-        "image_url": "https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2",
-        "published_at": "2026-12-14T00:05:00+00:00",
-        "url": "https://unemploymentlabs.com/checkpoint-forensics-2",
-        "event_summary_zh": "取证分析显示腾讯与阿里新模型出现Blackwell GPU特征，中国共有6家实验室被指使用受管制硬件",
-        "event_summary_en": "Forensic analysis reveals that new models from Tencent and Alibaba bear the numerical fingerprint of NVIDIA's export-controlled Blackwell GPUs. Researchers identified hardware patterns via PyTorch CUDA thread spacing in public model weights and logs, bringing the total number of Chinese AI labs flagged to six. While the records do not confirm physical chip locations or procurement channels, the findings highlight persistent vulnerabilities in enforcing U.S. export controls on cross-border computing resources.",
+        "id": "d2b7a84f88d0297c",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "微软 Azure 存储遭遇全球大范围故障",
+        "title_en": "An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it \"found no evidence of a cybersecurity event\" (Simon Sharwood/The Register)",
+        "source": "The Register",
+        "author": "The Register",
+        "cover_image": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image_url": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "published_at": "2026-12-14T01:07:46+00:00",
+        "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
+        "event_summary_zh": "微软 Azure 存储服务因底层主机代理软件漏洞引发大面积宕机，波及除中国外全球30多个区域的多项核心云服务",
+        "event_summary_en": "Microsoft's Azure storage service suffered a major multi-region outage starting around 17:30 UTC on December 13, 2026, affecting over 30 regions due to a host agent memory corruption bug in RDAgent. The incident paralyzed dozens of core services including Azure SQL Database and Virtual Machines, prompting Microsoft to halt updates and deploy automated recovery procedures.",
         "core_facts_zh": [
-          "【核心事件】腾讯控股有限公司、阿里巴巴集团及独立研究机构在公开模型权重、GitHub代码库与证券交易所文件：通过取证分析发现腾讯与阿里最新AI模型携带英伟达Blackwell架构GPU的数值指纹",
-          "【起因与机理】追踪受管制高性能芯片在全球大模型训练中的实际流向与合规漏洞",
-          "【关键数据与实测】腾讯Hy4-flash与阿里Qwen4-35B-A3B被检测出携带Blackwell芯片数值指纹。",
-          "【各方立场与态度】凸显出美国对华半导体出口在云端与跨境算力调用监管上面临的技术盲区。"
+          "【核心事件】微软公司（Microsoft Azure 团队）在全球 Azure 云服务多区域（除中国区外）：因主机代理（RDAgent）内存损坏和配置缺陷引发大规模存储服务不可用，导致虚拟机、SQL数据库、容器注册表等十余项核心服务瘫痪",
+          "【起因与机理】近期发布的软件更新中包含导致宿主机管理代理异常终止或无法启动的代码漏洞",
+          "【关键数据与实测】微软公司旗下的 Azure 存储服务于 2026 年 12 月 13 日 UTC 时间 17:30 左右突发重大故障，因宿主机管理组件“RDAgent”出现内存损坏及代码缺陷，导致超 30 个区域的计算、数据库与备份等十余项核心云服务陷入瘫痪。",
+          "【涉及范围与推进】微软已暂停相关更新并验证无需重启的修复程序，正推进全面自动化恢复。"
         ],
         "core_facts_en": [
-          "[Core Event] Tencent, Alibaba, and independent forensic researchers: Discovered Blackwell GPU numerical fingerprints in recent AI models from Tencent and Alibaba",
-          "[Root Cause & Mechanism] To track the deployment and trail of export-controlled high-performance silicon in AI training",
-          "[Key Metrics] Training changed the output layer of Alibaba’s Qwen4-35B-A3B far more.",
-          "[Key Position & Outlook] Exposes regulatory blind spots in monitoring cross-border cloud computing under U.S. export controls."
+          "[Core Event] Microsoft Azure Team: Widespread service outage affecting storage and core infrastructure like VMs and SQL Databases due to RDAgent failures",
+          "[Root Cause & Mechanism] A recent software or configuration update introduced a bug causing memory corruption within the Host Agent",
+          "[Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.",
+          "[Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery."
         ],
-        "industry_impact_zh": "模型权重的硬件指纹逆向工程表明，单纯依靠海关实体硬件拦截已无法完全阻断中国AI实验室对前沿算力的触达。随着云端算力租赁与多地分布式训练的普及，美对华半导体出口管制正在从物理硬件审查转向更加复杂的软件层溯源与合规博弈。",
-        "industry_impact_en": "Hardware fingerprinting of model weights demonstrates that physical border controls are insufficient to block access to frontier compute by Chinese AI labs. As cloud leasing and distributed training proliferate, U.S. semiconductor export controls are shifting toward software-layer provenance tracking and complex compliance enforcement."
+        "industry_impact_zh": "频繁的配置更新与代码迭代正在侵蚀超大规模公有云的底座鲁棒性，暴露出持续集成与自动化流水线在系统弹性管理上的深层漏洞。对于企业级用户而言，此类由基础设施端管理组件失控引发的跨区域雪崩，再次凸显了多云架构与关键业务容灾备份的不可替代性。",
+        "industry_impact_en": "Frequent configuration updates eroding cloud infrastructure robustness expose profound vulnerabilities in automated deployment pipelines. For enterprise clients, multi-region avalanches triggered by management agent failures underscore the imperative of multi-cloud architectures and localized disaster recovery."
       },
       "headlines": [
+        {
+          "id": "d2b7a84f88d0297c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "微软 Azure 存储遭遇全球大范围故障",
+          "title_en": "An Azure Storage failure hits 30+ of its regions; Microsoft says a recent change may be to blame, and that it \"found no evidence of a cybersecurity event\" (Simon Sharwood/The Register)",
+          "source": "The Register",
+          "author": "The Register",
+          "cover_image": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "image_url": "https://image.theregister.com/257741.jpg?imageId=257741&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "published_at": "2026-12-14T01:07:46+00:00",
+          "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
+          "event_summary_zh": "微软 Azure 存储服务因底层主机代理软件漏洞引发大面积宕机，波及除中国外全球30多个区域的多项核心云服务",
+          "event_summary_en": "Microsoft's Azure storage service suffered a major multi-region outage starting around 17:30 UTC on December 13, 2026, affecting over 30 regions due to a host agent memory corruption bug in RDAgent. The incident paralyzed dozens of core services including Azure SQL Database and Virtual Machines, prompting Microsoft to halt updates and deploy automated recovery procedures.",
+          "core_facts_zh": [
+            "【核心事件】微软公司（Microsoft Azure 团队）在全球 Azure 云服务多区域（除中国区外）：因主机代理（RDAgent）内存损坏和配置缺陷引发大规模存储服务不可用，导致虚拟机、SQL数据库、容器注册表等十余项核心服务瘫痪",
+            "【起因与机理】近期发布的软件更新中包含导致宿主机管理代理异常终止或无法启动的代码漏洞",
+            "【关键数据与实测】微软公司旗下的 Azure 存储服务于 2026 年 12 月 13 日 UTC 时间 17:30 左右突发重大故障，因宿主机管理组件“RDAgent”出现内存损坏及代码缺陷，导致超 30 个区域的计算、数据库与备份等十余项核心云服务陷入瘫痪。",
+            "【涉及范围与推进】微软已暂停相关更新并验证无需重启的修复程序，正推进全面自动化恢复。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Microsoft Azure Team: Widespread service outage affecting storage and core infrastructure like VMs and SQL Databases due to RDAgent failures",
+            "[Root Cause & Mechanism] A recent software or configuration update introduced a bug causing memory corruption within the Host Agent",
+            "[Regulatory & Investigation Focus] Azure storage and dozens of core services faced widespread outages across 30+ regions.",
+            "[Scope & Next Steps] Microsoft halted updates, validated a no-reboot fix, and is automating infrastructure recovery."
+          ],
+          "industry_impact_zh": "频繁的配置更新与代码迭代正在侵蚀超大规模公有云的底座鲁棒性，暴露出持续集成与自动化流水线在系统弹性管理上的深层漏洞。对于企业级用户而言，此类由基础设施端管理组件失控引发的跨区域雪崩，再次凸显了多云架构与关键业务容灾备份的不可替代性。",
+          "industry_impact_en": "Frequent configuration updates eroding cloud infrastructure robustness expose profound vulnerabilities in automated deployment pipelines. For enterprise clients, multi-region avalanches triggered by management agent failures underscore the imperative of multi-cloud architectures and localized disaster recovery."
+        },
+        {
+          "id": "7bb49f8807dd1362",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "开源社区推出 Claude Code 本地回顾插件",
+          "title_en": "Show HN: Compiled – Cute 2026 Recap for Claude Code",
+          "source": "Hacker News",
+          "author": "suki_park",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-14T00:05:21Z",
+          "url": "https://sukipark.com/compiled/",
+          "event_summary_zh": "开发者社区推出了一款名为 Compiled 的 Claude Code 年度本地日志回顾插件，完全在本地运行且保护隐私",
+          "event_summary_en": "The Hacker News community featured 'Compiled', an open-source plugin designed to generate a year-in-review for Claude Code users. Operating entirely via local logs and running locally without data uploads, it highlights growing developer engagement and privacy-conscious visualization around AI coding tools.",
+          "core_facts_zh": [
+            "【核心事件】开源开发者社区（@Sukicurates）：发布 Compiled 插件，用于解析本地 Claude Code 日志并生成可分享的年度总结卡片",
+            "【起因与机理】满足开发者对 AI 编程工具使用历程的复盘需求，同时强调本地运行的零数据上传隐私保护",
+            "【关键技术规格】社区推出 Compiled 插件用于生成 Claude Code 个人年度使用卡片。",
+            "【各方立场与态度】提示开发者谨慎评估第三方插件安全，需先行审查代码。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Open-source developer community (@Sukicurates): Released Compiled plugin to parse local Claude Code logs and generate shareable year-in-review cards",
+            "[Root Cause & Mechanism] To fulfill developer demand for AI coding tool retrospectives while ensuring zero-upload local privacy",
+            "[Key Technical Spec] Community launched Compiled plugin for personalized Claude Code annual review cards.",
+            "[Key Position & Outlook] Reminds developers to audit source code before installing community plugins."
+          ],
+          "industry_impact_zh": "随着 AI 编程助手深度嵌入日常工程流，围绕开发者行为数据的本地化轻量复盘工具正在成为社区生态的新宠。这种强调零云端传输的本地原生插件，为开发者工具链的趣味性与数据安全提供了平衡范本。",
+          "industry_impact_en": "As AI coding assistants embed deeper into daily engineering workflows, local lightweight telemetry and retrospectives are emerging as community favorites. Such local-first plugins balance community engagement with uncompromising data privacy."
+        },
         {
           "id": "65c00ed0c62c6910",
           "tag_zh": "🔬 前沿技术",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "模型权重的硬件指纹逆向工程表明，单纯依靠海关实体硬件拦截已无法完全阻断中国AI实验室对前沿算力的触达。随着云端算力租赁与多地分布式训练的普及，美对华半导体出口管制正在从物理硬件审查转向更加复杂的软件层溯源与合规博弈。",
           "industry_impact_en": "Hardware fingerprinting of model weights demonstrates that physical border controls are insufficient to block access to frontier compute by Chinese AI labs. As cloud leasing and distributed training proliferate, U.S. semiconductor export controls are shifting toward software-layer provenance tracking and complex compliance enforcement."
-        },
-        {
-          "id": "cc59efc9b79c8b67",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "圣诞节我只想发生一场造成大规模伤亡的人工智能事件",
-          "title_en": "All I want for Christmas is a mass casualty AI incident",
-          "source": "Hacker News",
-          "author": "cwal37",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-13T23:01:02Z",
-          "url": "https://www.lesswrong.com/posts/hHzFp34g9boBhndiY/all-i-want-for-christmas-is-a-mass-casualty-ai-incident",
-          "event_summary_zh": "Hacker News极客社区针对AI技术潜在的大规模灾难风险展开热烈讨论，引发对系统安全边界的审视",
-          "event_summary_en": "The Hacker News developer community engaged in a discussion regarding the potential for AI technologies to trigger large-scale catastrophic incidents. This discourse reflects the tech industry's persistent anxiety over system loss of control and safety boundaries amid the accelerated evolution of AGI. Community sentiment is gradually shifting from early technological optimism to a serious examination of extreme risk mitigation mechanisms.",
-          "core_facts_zh": [
-            "【核心事件】Hacker News社区开发者与技术极客在Hacker News在线技术论坛：探讨AI技术引发大规模灾难性事件的概率与安全边界",
-            "【起因与机理】AGI快速演进带来的潜在系统失控风险引发业界对安全红线的焦虑",
-            "【核心事实细节】极客社区聚焦AI极端风险与灾难性失效场景。",
-            "【各方立场与态度】推动技术路线从追求单纯性能向安全对齐回归。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Hacker News developers and tech geeks (Hacker News online tech forum): Discussing the probability of AI-induced catastrophic incidents and safety boundaries",
-            "[Root Cause & Mechanism] Rapid AGI evolution and potential loss of control triggers industry anxiety over safety",
-            "[Key Fact Detail] Geek community focuses on extreme AI risks and catastrophic failure scenarios.",
-            "[Key Position & Outlook] Drives technical paradigm back toward safety alignment from pure performance."
-          ],
-          "industry_impact_zh": "随着大模型能力边界不断拓宽，安全治理已从理论论证转向对极端失效场景的压力测试。缺乏硬性安全对齐和可解释性架构的盲目扩张，将迫使监管机构提前收紧技术合规法案。",
-          "industry_impact_en": "As large model capability boundaries expand, safety governance has shifted from theoretical arguments to stress testing against extreme failure scenarios. Blind expansion lacking hard safety alignment and interpretable architecture will force regulators to tighten technical compliance frameworks ahead of schedule."
-        },
-        {
-          "id": "fdefc4e50bba3357",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "凯萨永久医疗护士计划因AI应用发起罢工",
-          "title_en": "Kaiser nurses set to strike over AI",
-          "source": "Hacker News",
-          "author": "Betelbuddy",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-13T22:58:35Z",
-          "url": "https://fox40.com/news/california-connection/kaiser-permanente-nurses-strike-ai/",
-          "event_summary_zh": "加州凯萨永久医疗系统2.5万名注册护士因担忧AI威胁工作安全及患者隐私，计划于12月21日至23日举行为期两天的罢工",
-          "event_summary_en": "Registered nurses represented by the California Nurses Association at 22 Kaiser Permanente facilities plan a two-day strike from December 21 to 23. The union protests the healthcare system's investment in unproven AI tools over nurse staffing, citing risks to clinical judgment, job security, and patient privacy. Kaiser criticized the timing during peak respiratory virus season, maintaining that AI serves only to support clinicians rather than replace care.",
-          "core_facts_zh": [
-            "【核心事件】加州护士协会（California Nurses Association）与凯萨永久医疗系统（Kaiser Permanente）在美国加利福尼亚州22处凯萨医疗设施：2.5万名注册护士计划于12月21日至23日举行两天的抗议AI技术滥用罢工",
-            "【起因与机理】对资方将资金投入未经充分验证的AI系统、威胁护理质量与医护隐私及工作安全的不满",
-            "【关键数据与实测】加州护士协会代表2.5万名医护抗议凯萨医疗引入未经验证的AI系统。",
-            "【各方立场与态度】劳资双方在AI技术辅助临床决策的边界与医疗资源分配上存在结构性矛盾。"
-          ],
-          "core_facts_en": [
-            "[Core Event] California Nurses Association and Kaiser Permanente: 25,000 registered nurses plan a two-day strike from Dec 21 to 23 over AI deployment",
-            "[Root Cause & Mechanism] Concerns that AI investments compromise nursing judgment, staffing levels, job security, and patient privacy",
-            "[Key Fact Detail] CNA union representing 25,000 nurses protests Kaiser Permanente's AI deployment.",
-            "[Key Position & Outlook] Structural conflict between labor and management over clinical AI boundaries and staffing resource allocation."
-          ],
-          "industry_impact_zh": "医疗大模型与临床自动化落地的核心阻力正从技术可行性向劳资合规与医护信任转移。这一罢工事件表明，在医疗这一强监管、强伦理场景中，资本对AI基础设施的激进投入若缺乏对一线临床人员工作自主权和职业安全感的保障，将迅速演变为系统性运营风险。未来医疗机构在推进智能化转型时，必须建立更加透明的劳资沟通机制与临床责任划界标准。",
-          "industry_impact_en": "The primary friction for clinical AI adoption is shifting from technological feasibility to labor compliance and professional trust. This strike illustrates that aggressive AI deployment in high-stakes healthcare environments without securing frontline clinical autonomy and job security will trigger severe operational risks. Future healthcare digital transformations must establish transparent labor consultation frameworks and clear accountability boundaries."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-14 01:10:06 UTC",
+      "updated_at": "2026-12-14 01:21:28 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -256,7 +256,7 @@
             "comments": "51",
             "retweets": "1",
             "platform": "x",
-            "verified": false
+            "verified": true
           },
           "published_at": "2026-12-14T00:22:45+00:00",
           "url": "https://x.com/thsottiaux/status/2132270030339580035"
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-14 01:10:06 UTC",
+      "updated_at": "2026-12-14 01:21:28 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "179.7k",
+        "stars": "179.8k",
         "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "179.7k",
+          "stars": "179.8k",
           "weekly_growth_zh": "本周暴增 +19,830 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,830 ★ this week · 24H Trending Breakout",
           "license": "MIT",
