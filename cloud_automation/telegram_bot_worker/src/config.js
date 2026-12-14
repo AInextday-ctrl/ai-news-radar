@@ -24,6 +24,91 @@ export const PREMIUM_SOURCES = new Set([
   "Forbes",
 ]);
 
+export const SOURCE_AUTHORITY_SCORES = {
+  bloomberg: 100,
+  "wall street journal": 99,
+  wsj: 99,
+  "financial times": 98,
+  ft: 98,
+  reuters: 97,
+  "the new york times": 96,
+  "new york times": 96,
+  nytimes: 96,
+  "the economist": 95,
+  economist: 95,
+  "the information": 95,
+  openai: 94,
+  anthropic: 94,
+  "google deepmind": 94,
+  "deepmind institute": 94,
+  "google blog": 92,
+  google: 92,
+  "meta ai": 92,
+  "the washington post": 91,
+  "washington post": 91,
+  "associated press": 90,
+  "ap news": 90,
+  "bbc news": 89,
+  bbc: 89,
+  cnbc: 88,
+  axios: 87,
+  politico: 87,
+  "the guardian": 86,
+  guardian: 86,
+  fortune: 86,
+  forbes: 85,
+  "barron's": 85,
+  barrons: 85,
+  "mit technology review": 84,
+  "mit tech review": 84,
+  nature: 84,
+  wired: 83,
+  "wired ai": 83,
+  techcrunch: 81,
+  "the verge": 80,
+  verge: 80,
+  "ars technica": 79,
+  semafor: 79,
+  "business insider": 78,
+  "venturebeat ai": 77,
+  venturebeat: 77,
+  "cbs news": 76,
+  "the decoder": 75,
+  decoder: 75,
+  siliconangle: 74,
+  "the register": 73,
+  "tom's hardware": 72,
+  toms: 72,
+  "9to5mac": 71,
+  coindesk: 71,
+  "tech.eu": 70,
+  bleepingcomputer: 70,
+  ifixit: 70,
+  "new york post": 66,
+  "tech funding news": 65,
+  ign: 62,
+  "hacker news": 60,
+  "yahoo finance": 60,
+  slashdot: 55,
+};
+
+const SORTED_AUTHORITY_KEYS = Object.keys(SOURCE_AUTHORITY_SCORES).sort((a, b) => b.length - a.length);
+
+export function getSourceAuthorityScore(source = "", isPremium = false) {
+  const lower = String(source || "").trim().toLowerCase();
+  if (lower) {
+    if (lower in SOURCE_AUTHORITY_SCORES) {
+      return SOURCE_AUTHORITY_SCORES[lower];
+    }
+    for (const key of SORTED_AUTHORITY_KEYS) {
+      if (lower.includes(key)) {
+        return SOURCE_AUTHORITY_SCORES[key];
+      }
+    }
+  }
+  return isPremium ? 75 : 50;
+}
+
 export const TOKEN_CONTRACTS = {
   trc20: {
     symbol: "USDT",

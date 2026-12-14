@@ -63,6 +63,7 @@ import {
   sendPhoto,
   sendVideo,
 } from "./telegram.js";
+import { rankAndDisperseNews } from "./ranker.js";
 import { getLocalizedArticle } from "./translator.js";
 
 function parseJsonArray(raw) {
@@ -184,9 +185,9 @@ async function sendPremiumListDm(env, user) {
   const quotas = getQuotas(env);
   const res = await env.DB.prepare(
     `SELECT * FROM articles WHERE category = 'news' AND is_premium = 1
-     ORDER BY published_at DESC LIMIT 12`
+     ORDER BY published_at DESC LIMIT 24`
   ).all();
-  const rows = res.results || [];
+  const rows = rankAndDisperseNews(res.results || []).ordered.slice(0, 12);
   const lines = [
     `💎 <b>${t(lang, "tierPremium")}</b>  ·  <code>Bloomberg · WSJ · FT · Wired</code>`,
     "<code>────────────────────────</code>",
@@ -1110,7 +1111,7 @@ async function handleGroupMessage(env, msg) {
   }
   if (text.startsWith("/pushflash") && isAdmin(env, msg.from?.id)) {
     const latestRes = await env.DB.prepare(
-      "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 8"
+      "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 20"
     ).all();
     await pushPublicRealtimeFlash(env, latestRes.results || []);
     return;
@@ -1879,7 +1880,7 @@ export async function handleTelegramUpdate(env, update) {
     }
     if (/^\/pushflash(?:@\w+)?\b/i.test(text) && post.chat?.id) {
       const latestRes = await env.DB.prepare(
-        "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 8"
+        "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 20"
       ).all();
       await pushPublicRealtimeFlash(env, latestRes.results || []);
       return;

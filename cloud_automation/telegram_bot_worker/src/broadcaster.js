@@ -6,6 +6,7 @@
 import { getQuotas } from "./config.js";
 import {
   formatDndWindowLabel,
+  getSystemState,
   getTodayLockedStats,
   getTodayOrderedBriefing,
   getUserDndConfig,
@@ -18,6 +19,7 @@ import {
   formatMaskedTeaserItem,
 } from "./formatter.js";
 import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
+import { rankAndDisperseNews } from "./ranker.js";
 import { escapeHtml, pinChatMessage, sendMessage } from "./telegram.js";
 import { getLocalizedArticle } from "./translator.js";
 
@@ -242,27 +244,80 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
   return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang };
 }
 
+async function _loadRecentPushedNewsMeta(env, stateKey) {
+  if (!env?.DB) return [];
+  try {
+    const raw = await getSystemState(env, stateKey, "[]");
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const cutoff = Date.now() - 12 * 3600 * 1000;
+    return parsed.filter((x) => x && (!x.pushed_at || x.pushed_at >= cutoff));
+  } catch {
+    return [];
+  }
+}
+
+async function _saveRecentPushedNewsMeta(env, stateKey, existing = [], pushedArticles = []) {
+  if (!env?.DB || !pushedArticles.length) return;
+  try {
+    const nowMs = Date.now();
+    const cutoff = nowMs - 12 * 3600 * 1000;
+    const seenIds = new Set();
+    const fresh = [];
+    for (const a of pushedArticles) {
+      if (!a) continue;
+      const aid = a.id ? String(a.id) : "";
+      if (aid) seenIds.add(aid);
+      fresh.push({
+        id: aid,
+        source: a.source || "",
+        is_premium: Number(a.is_premium || 0),
+        title_en: String(a.title_en || a.title || "").slice(0, 180),
+        title_zh: String(a.title_zh || "").slice(0, 120),
+        summary_en: String(a.summary_en || "").slice(0, 180),
+        published_at: a.published_at || "",
+        pushed_at: nowMs,
+      });
+    }
+    const merged = [...fresh];
+    for (const prev of existing) {
+      if (!prev || (prev.pushed_at && prev.pushed_at < cutoff)) continue;
+      if (prev.id && seenIds.has(String(prev.id))) continue;
+      merged.push(prev);
+      if (merged.length >= 30) break;
+    }
+    await setSystemState(env, stateKey, JSON.stringify(merged.slice(0, 30)));
+  } catch {
+    // ignore non-fatal state write error
+  }
+}
+
 /**
  * Real-Time Public Group Flash (keeps the newly launched group active every sync wave!):
- * - First 3 items: full source + full clickable headline (paywall media ranked first!)
- * - Items 4+: hard-masked to ONLY source + first 3-5 words/chars + `░░░░`
+ * - Ranks stories by media authority and clusters identical breaking events
+ * - First 3 items: strictly 3 DISTINCT stories led by the highest-authority outlet
+ * - Items 4+: remaining stories + secondary outlets covering the same event in reverse order, hard-masked (`░░░░`)
  * - ALL links use `start=rt_<id>` so ONLY VIP members can view full details when clicking;
  *   non-VIPs are shown a clean VIP upgrade card (+ Free Daily 2+5 Check-in fallback).
  */
-export async function buildPublicRealtimeFlashMessage(env, articles = [], { lang = "en" } = {}) {
-  const newsOnly = [...articles]
-    .filter((a) => a && a.category === "news")
-    .sort((a, b) => {
-      const pDiff = Number(b.is_premium || 0) - Number(a.is_premium || 0);
-      if (pDiff !== 0) return pDiff;
-      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
-    })
-    .slice(0, 8);
+export async function buildPublicRealtimeFlashMessage(
+  env,
+  articles = [],
+  { lang = "en", recentlyPushed = [] } = {}
+) {
+  const candidates = (Array.isArray(articles) ? articles : []).filter(
+    (a) => a && a.category === "news"
+  );
+  if (!candidates.length) return null;
 
-  if (!newsOnly.length) return null;
+  const { primaryLeads, followups } = rankAndDisperseNews(candidates, {
+    recentlyPushed,
+  });
+  if (!primaryLeads.length) return null;
 
-  const top3 = newsOnly.slice(0, 3);
-  const rest = newsOnly.slice(3);
+  const top3 = primaryLeads.slice(0, 3);
+  const rest = [...primaryLeads.slice(3), ...followups].slice(0, 5);
+  const newsOnly = [...top3, ...rest];
 
   const lines = [
     t(lang, "publicFlashHeader"),
@@ -323,7 +378,7 @@ export async function buildPublicRealtimeFlashMessage(env, articles = [], { lang
     ],
   };
 
-  return { text: lines.join("\n"), replyMarkup, count: newsOnly.length };
+  return { text: lines.join("\n"), replyMarkup, count: newsOnly.length, leadArticles: top3 };
 }
 
 export async function pushPublicRealtimeFlash(env, newArticles = []) {
@@ -335,13 +390,25 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
     return { ok: false, skipped: "No new news articles" };
   }
 
+  const recentPublic = await _loadRecentPushedNewsMeta(env, "recent_pushed_public_news_meta");
   const lang = env.DEFAULT_LANG || "en";
-  const built = await buildPublicRealtimeFlashMessage(env, candidates, { lang });
-  if (!built) return { ok: false, skipped: "Empty flash" };
+  const built = await buildPublicRealtimeFlashMessage(env, candidates, {
+    lang,
+    recentlyPushed: recentPublic,
+  });
+  if (!built) return { ok: false, skipped: "Duplicate or empty flash" };
 
   const res = await sendMessage(env, chatId, built.text, {
     reply_markup: built.replyMarkup,
   });
+  if (res?.ok) {
+    await _saveRecentPushedNewsMeta(
+      env,
+      "recent_pushed_public_news_meta",
+      recentPublic,
+      built.leadArticles || []
+    );
+  }
   return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, count: built.count };
 }
 
@@ -422,16 +489,11 @@ function extractCelebHandleLabel(article) {
  * - 1 curated AI Leader (celebrity) highlight (prefers original posts over bare RTs)
  * - 1 curated Other practical highlight (24h surging tool / free alternative / zero-code app / playbook)
  */
-export function curateVipBriefingSlice(articles = []) {
+export function curateVipBriefingSlice(articles = [], { recentlyPushed = [] } = {}) {
   const list = Array.isArray(articles) ? articles : [];
 
-  const newsAll = list
-    .filter((a) => a && a.category === "news")
-    .sort((a, b) => {
-      const premDiff = Number(b.is_premium || 0) - Number(a.is_premium || 0);
-      if (premDiff !== 0) return premDiff;
-      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
-    });
+  const rawNews = list.filter((a) => a && a.category === "news");
+  const { primaryLeads, followups } = rankAndDisperseNews(rawNews, { recentlyPushed });
 
   const celebAll = list
     .filter((a) => a && a.category === "celebrity")
@@ -452,8 +514,9 @@ export function curateVipBriefingSlice(articles = []) {
     });
 
   return {
-    leadNews: newsAll.slice(0, 3),
-    totalNews: newsAll.length,
+    leadNews: primaryLeads.slice(0, 3),
+    followupNews: followups,
+    totalNews: rawNews.length,
     celebPick: celebAll[0] || null,
     totalCelebs: celebAll.length,
     otherPick: otherAll[0] || null,
@@ -624,11 +687,14 @@ export async function buildVipBriefingCard(
 export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
   if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
 
-  const slice = curateVipBriefingSlice(newArticles);
+  const recentVip = await _loadRecentPushedNewsMeta(env, "recent_pushed_vip_news_meta");
+  const slice = curateVipBriefingSlice(newArticles, { recentlyPushed: recentVip });
   if (!slice.leadNews.length) {
-    // Do NOT actively push when only tools / freebies / tweets updated without real AI news.
+    // Do NOT actively push when only tools / freebies / tweets / duplicate echoes arrived.
     return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
   }
+
+  await _saveRecentPushedNewsMeta(env, "recent_pushed_vip_news_meta", recentVip, slice.leadNews);
 
   let sentVipGroup = 0;
   let sentVipDms = 0;

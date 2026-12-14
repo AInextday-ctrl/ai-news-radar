@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getPricingPlans, isPremiumSource } from "../src/config.js";
+import { getPricingPlans, getSourceAuthorityScore, isPremiumSource } from "../src/config.js";
+import { areSameStory, rankAndDisperseNews } from "../src/ranker.js";
 import {
   buildLanguageInlineKeyboard,
   buildPersistentKeyboard,
@@ -13,6 +14,7 @@ import {
 } from "../src/i18n.js";
 import {
   buildMultilingualSeoHashtags,
+  buildPublicRealtimeFlashMessage,
   buildShareGroupUrl,
   curateVipBriefingSlice,
   pushVipRealtimeAlerts,
@@ -216,4 +218,147 @@ test("TG-SEO UTC 5-language digest rotation and share deep-link work cleanly", (
   const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily" }, "OpenAI launch", "ru");
   assert.ok(shareUrl.startsWith("https://t.me/share/url?url="));
   assert.ok(shareUrl.includes("AINewsRadarDaily"));
+});
+
+test("media authority ranking prioritizes premier wire/business outlets over tech blogs", () => {
+  const bbg = getSourceAuthorityScore("Bloomberg", true);
+  const wsj = getSourceAuthorityScore("Wall Street Journal", true);
+  const ft = getSourceAuthorityScore("Financial Times", true);
+  const reuters = getSourceAuthorityScore("Reuters", false);
+  const nyt = getSourceAuthorityScore("The New York Times", true);
+  const wired = getSourceAuthorityScore("Wired AI", true);
+  const tc = getSourceAuthorityScore("TechCrunch", false);
+  const decoder = getSourceAuthorityScore("THE DECODER", false);
+  const hn = getSourceAuthorityScore("Hacker News", false);
+
+  assert.ok(bbg > wsj && wsj > ft && ft > reuters && reuters > nyt);
+  assert.ok(nyt > wired && wired > tc && tc > decoder && decoder > hn);
+});
+
+test("same-story clustering separates Bloomberg and THE DECODER DeepSeek Flash coverage into lead vs tail", async () => {
+  const deepseekBbg = {
+    id: "ds-bbg",
+    category: "news",
+    source: "Bloomberg",
+    is_premium: 1,
+    published_at: "2026-12-14T16:10:00Z",
+    title_en: "DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips",
+    title_zh: "DeepSeek发布基于英伟达与华为芯片训练的AI升级模型",
+  };
+  const deepseekDecoder = {
+    id: "ds-dec",
+    category: "news",
+    source: "THE DECODER",
+    is_premium: 0,
+    published_at: "2026-12-14T16:15:00Z",
+    title_en: "DeepSeek's V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control",
+    title_zh: "DeepSeek V4.1-Flash-1214 更新加快智能体工具调用",
+  };
+  const koreaReuters = {
+    id: "kr-reu",
+    category: "news",
+    source: "Reuters",
+    is_premium: 0,
+    published_at: "2026-12-14T16:05:00Z",
+    title_en: "South Korea to launch free homegrown AI service taking on foreign rivals",
+    title_zh: "韩国推出国家级免费AI服务",
+  };
+  const ftValuations = {
+    id: "ft-hyp",
+    category: "news",
+    source: "Financial Times",
+    is_premium: 1,
+    published_at: "2026-12-14T15:55:00Z",
+    title_en: "Hyperscaler valuations are not OK",
+    title_zh: "美国超大规模云厂商资本开支激增承压",
+  };
+
+  assert.equal(areSameStory(deepseekBbg, deepseekDecoder), true);
+  assert.equal(areSameStory(deepseekBbg, koreaReuters), false);
+
+  const slice = curateVipBriefingSlice([deepseekDecoder, deepseekBbg, koreaReuters, ftValuations]);
+  assert.deepEqual(
+    slice.leadNews.map((a) => a.id),
+    ["ds-bbg", "ft-hyp", "kr-reu"],
+    "VIP top 3 should each be a distinct story led by highest-authority outlet"
+  );
+  assert.equal(slice.followupNews.length, 1);
+  assert.equal(slice.followupNews[0].id, "ds-dec");
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DB: {
+      prepare: () => ({
+        bind: () => ({
+          all: async () => ({
+            results: [
+              { source: "Bloomberg", cnt: 8 },
+              { source: "Financial Times", cnt: 10 },
+            ],
+          }),
+        }),
+      }),
+    },
+  };
+  const flash = await buildPublicRealtimeFlashMessage(
+    mockEnv,
+    [deepseekDecoder, deepseekBbg, koreaReuters, ftValuations],
+    { lang: "en" }
+  );
+  assert.deepEqual(
+    flash.leadArticles.map((a) => a.id),
+    ["ds-bbg", "ft-hyp", "kr-reu"]
+  );
+  assert.ok(flash.text.includes("DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips"));
+  const [topSection, maskedTail = ""] = flash.text.split("More Just-In Reports");
+  assert.ok(!topSection.includes("V4.1-Flash-1214"), "Duplicate DECODER DeepSeek headline must NOT sit in top 3");
+  assert.ok(maskedTail.includes("THE DECODER"), "Secondary DECODER coverage should move to the masked tail");
+});
+
+test("areSameStory keeps distinct stories about the same company separate", () => {
+  const launch = {
+    id: "oai-1",
+    source: "OpenAI",
+    published_at: "2026-12-14T12:00:00Z",
+    title_en: "OpenAI launches GPT-6.3 reasoning flagship for developers",
+  };
+  const probe = {
+    id: "oai-2",
+    source: "Politico",
+    published_at: "2026-12-14T14:00:00Z",
+    title_en: "OpenAI faces EU antitrust probe over enterprise bundling",
+  };
+  assert.equal(areSameStory(launch, probe), false);
+});
+
+test("multi-outlet story puts highest authority first, distinct stories next, and secondary coverage reversed at tail", () => {
+  const bbgA = { id: "bbgA", source: "Bloomberg", is_premium: 1, published_at: "2026-12-14T10:00:00Z", title_en: "Nvidia announces Vera Rubin cluster launch" };
+  const reuA = { id: "reuA", source: "Reuters", is_premium: 0, published_at: "2026-12-14T10:15:00Z", title_en: "Nvidia launches Vera Rubin cluster for AI datacenters" };
+  const decA = { id: "decA", source: "THE DECODER", is_premium: 0, published_at: "2026-12-14T10:30:00Z", title_en: "Nvidia upgrades AI datacenter stack with Vera Rubin release" };
+  const ftB = { id: "ftB", source: "Financial Times", is_premium: 1, published_at: "2026-12-14T09:00:00Z", title_en: "SoftBank faces debt rating review over AI bets" };
+  const vergeC = { id: "vergeC", source: "The Verge", is_premium: 0, published_at: "2026-12-14T11:00:00Z", title_en: "Meta WhatsApp service outage disrupts global messaging" };
+
+  const ranked = rankAndDisperseNews([decA, reuA, bbgA, ftB, vergeC]);
+  assert.deepEqual(
+    ranked.ordered.map((x) => x.id),
+    ["bbgA", "ftB", "vergeC", "decA", "reuA"],
+    "Expected lead Bloomberg -> distinct FT -> distinct Verge -> tail lowest-to-second-highest [THE DECODER, Reuters]"
+  );
+});
+
+test("cross-wave anti-repetition suppresses lower-authority echoes but upgrades higher-authority exclusives", () => {
+  const bbg = { id: "w1-bbg", source: "Bloomberg", is_premium: 1, published_at: "2026-12-14T10:00:00Z", title_en: "DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips" };
+  const dec = { id: "w2-dec", source: "THE DECODER", is_premium: 0, published_at: "2026-12-14T11:00:00Z", title_en: "DeepSeek's V4.1-Flash-1214 update speeds up agents" };
+
+  const wave2Suppressed = rankAndDisperseNews([dec], { recentlyPushed: [bbg] });
+  assert.equal(wave2Suppressed.primaryLeads.length, 0, "Lower-authority echo in Wave 2 must not become a new lead");
+  assert.equal(wave2Suppressed.followups.length, 1);
+
+  const wave2Upgraded = rankAndDisperseNews([bbg], { recentlyPushed: [dec] });
+  assert.deepEqual(
+    wave2Upgraded.primaryLeads.map((x) => x.id),
+    ["w1-bbg"],
+    "Higher-authority Bloomberg report (+25 authority over DECODER) should break through in Wave 2"
+  );
 });

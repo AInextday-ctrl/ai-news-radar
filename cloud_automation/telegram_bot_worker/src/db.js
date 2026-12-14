@@ -4,6 +4,7 @@
 
 import { getQuotas, getUtcDateStr } from "./config.js";
 import { detectLanguage, localizeSource } from "./i18n.js";
+import { areSameStory, rankAndDisperseNews } from "./ranker.js";
 
 export function inferDefaultTzOffset(lang) {
   const map = {
@@ -257,28 +258,62 @@ export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardL
     `SELECT * FROM articles
      WHERE category = 'news' AND is_premium = 1
      ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
-     LIMIT ?`
+     LIMIT 25`
   )
-    .bind(sinceIso, premiumLimit + teaserLimit)
+    .bind(sinceIso)
     .all();
 
   const stdRes = await env.DB.prepare(
     `SELECT * FROM articles
      WHERE category = 'news' AND is_premium = 0
      ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
-     LIMIT ?`
+     LIMIT 25`
   )
-    .bind(sinceIso, standardLimit + 4)
+    .bind(sinceIso)
     .all();
 
   const allPrem = premRes.results || [];
   const allStd = stdRes.results || [];
 
-  const freePremium = allPrem.slice(0, premiumLimit);
-  const freeStandard = allStd.slice(0, standardLimit);
+  const { primaryLeads, followups } = rankAndDisperseNews([...allPrem, ...allStd]);
+  const usedIds = new Set();
 
-  // Masked teasers prioritize remaining locked premium stories first, then remaining breaking AI news
-  const maskedTeasers = [...allPrem.slice(premiumLimit), ...allStd.slice(standardLimit)].slice(0, teaserLimit);
+  const freePremium = [];
+  for (const item of [...primaryLeads, ...followups]) {
+    if (freePremium.length >= premiumLimit) break;
+    if (Number(item.is_premium || 0) === 1 && !usedIds.has(item.id)) {
+      freePremium.push(item);
+      usedIds.add(item.id);
+    }
+  }
+
+  const freeStandard = [];
+  for (const item of primaryLeads) {
+    if (freeStandard.length >= standardLimit) break;
+    if (Number(item.is_premium || 0) !== 0 || usedIds.has(item.id)) continue;
+    if (freePremium.some((p) => areSameStory(p, item))) continue;
+    freeStandard.push(item);
+    usedIds.add(item.id);
+  }
+  if (freeStandard.length < standardLimit) {
+    for (const item of [...primaryLeads, ...followups]) {
+      if (freeStandard.length >= standardLimit) break;
+      if (Number(item.is_premium || 0) === 0 && !usedIds.has(item.id)) {
+        freeStandard.push(item);
+        usedIds.add(item.id);
+      }
+    }
+  }
+
+  // Masked teasers prioritize remaining distinct leads first, then reverse-ordered secondary perspectives
+  const maskedTeasers = [];
+  for (const item of [...primaryLeads, ...followups]) {
+    if (maskedTeasers.length >= teaserLimit) break;
+    if (!usedIds.has(item.id)) {
+      maskedTeasers.push(item);
+      usedIds.add(item.id);
+    }
+  }
 
   return { freePremium, freeStandard, maskedTeasers };
 }
