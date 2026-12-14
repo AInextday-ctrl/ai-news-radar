@@ -15,6 +15,7 @@ Features:
 - Schema.org JSON-LD structured data for SoftwareApplication and NewsArticle.
 - Built-in In-Site Bookmark toggle and direct 1-click sharing buttons.
 """
+from __future__ import annotations
 
 import os
 import sys
@@ -68,7 +69,10 @@ def escape(val: Any) -> str:
     return html.escape(str(val or ""))
 
 
-TAILWIND_THEME_HEAD = """<script src="https://cdn.tailwindcss.com"></script>
+CANONICAL_HOST_REDIRECT = """<script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>"""
+
+TAILWIND_THEME_HEAD = CANONICAL_HOST_REDIRECT + """
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
     (function () {
@@ -80,6 +84,64 @@ TAILWIND_THEME_HEAD = """<script src="https://cdn.tailwindcss.com"></script>
     })();
   </script>
   <script defer src="/js/page_theme.js?v=2"></script>"""
+
+_THUMB_CACHE_SET: Optional[set] = None
+
+
+def _thumb_or_img(url: str) -> str:
+    """Resolve local /images/<file> to ultra-lightweight /images/thumbnails/<base>.webp when available."""
+    global _THUMB_CACHE_SET
+    if not url or not isinstance(url, str):
+        return url
+    u = url.strip()
+    if u.startswith("https://ainewsradar.xyz/images/"):
+        rel = u[len("https://ainewsradar.xyz"):]
+    elif u.startswith("/images/"):
+        rel = u
+    else:
+        return u
+    if rel.startswith(("/images/thumbnails/", "/images/products/")) or "og-default" in rel:
+        return u
+    fname = rel[len("/images/"):]
+    if "/" in fname or not fname:
+        return u
+    if _THUMB_CACHE_SET is None:
+        tdir = os.path.join(WORKSPACE_DIR, "public", "images", "thumbnails")
+        try:
+            _THUMB_CACHE_SET = set(os.listdir(tdir)) if os.path.isdir(tdir) else set()
+        except Exception:
+            _THUMB_CACHE_SET = set()
+    base = os.path.splitext(fname)[0]
+    webp_name = f"{base}.webp"
+    if webp_name in _THUMB_CACHE_SET:
+        return f"/images/thumbnails/{webp_name}"
+    return u
+
+
+def _pick_related_neighbors(items: List[Dict[str, Any]], idx: int, limit: int = 4) -> List[Dict[str, Any]]:
+    """Deterministic neighbor window so historical articles never mutate when newer items arrive."""
+    total = len(items)
+    picked: List[Dict[str, Any]] = []
+    for j in range(idx + 1, min(total, idx + 1 + limit)):
+        picked.append(items[j])
+    if len(picked) < limit and idx > 0:
+        for j in range(idx - 1, max(-1, idx - 1 - (limit - len(picked))), -1):
+            picked.append(items[j])
+    return picked
+
+
+def _write_if_changed(path: str, content: str) -> bool:
+    """Avoid rewriting static HTML files with identical content to preserve mtimes and CDN cache."""
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                if f.read() == content:
+                    return False
+        except Exception:
+            pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    return True
 
 
 def build_theme_toggle_html(is_zh: bool = False) -> str:
@@ -418,7 +480,7 @@ def build_tool_html(tool: Dict[str, Any], is_zh: bool = False, related_tools: Li
                 continue
             rt_name = sanitize_for_en(rt.get("app_name_en") or rt.get("app_name") or "AI Tool") if not is_zh else (rt.get("app_name") or rt.get("title") or "AI 工具")
             rt_hook = sanitize_for_en(rt.get("app_hook_en") or rt.get("summary_en") or "") if not is_zh else (rt.get("app_hook") or rt.get("summary_zh") or "")
-            rt_img = rt.get("image_url") or "https://ainewsradar.xyz/images/og-default.png"
+            rt_img = _thumb_or_img(rt.get("image_url") or "https://ainewsradar.xyz/images/og-default.png")
             rt_url = f"/zh/tools/{rt_id}" if is_zh else f"/tools/{rt_id}"
             cards.append(f"""
             <a href="{rt_url}" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-500/60 transition-all shadow-xs">
@@ -533,7 +595,7 @@ def build_tool_html(tool: Dict[str, Any], is_zh: bool = False, related_tools: Li
   <link rel="alternate" type="application/rss+xml" title="{"AI 资讯雷达 RSS" if is_zh else "AI News Radar (Chinese Edition RSS)"}" href="https://ainewsradar.xyz/zh/feed.xml">
   <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
   {TAILWIND_THEME_HEAD}
-  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/monetization.js?v=47"></script>
   <script defer src="/js/page_language.js"></script>
   {CLARITY_SCRIPT}
   
@@ -1550,7 +1612,7 @@ def build_news_html(item: Dict[str, Any], is_zh: bool = False, related_news: Lis
             if not rn_id or rn_id == news_id:
                 continue
             rn_title = sanitize_for_en(rn.get("title_en") or rn.get("title") or "") if not is_zh else (rn.get("title_zh") or rn.get("title") or "")
-            rn_img = rn.get("image_url") or "https://ainewsradar.xyz/images/og-default.png"
+            rn_img = _thumb_or_img(rn.get("image_url") or "https://ainewsradar.xyz/images/og-default.png")
             rn_src = sanitize_for_en(rn.get("source") or "") if not is_zh else (rn.get("source") or "")
             rn_url = f"/zh/news/{rn_id}" if is_zh else f"/news/{rn_id}"
             cards.append(f"""
@@ -1800,7 +1862,7 @@ def build_news_html(item: Dict[str, Any], is_zh: bool = False, related_news: Lis
   <link rel="alternate" type="application/rss+xml" title="{"AI 资讯雷达 RSS" if is_zh else "AI News Radar (Chinese Edition RSS)"}" href="https://ainewsradar.xyz/zh/feed.xml">
   <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
   {TAILWIND_THEME_HEAD}
-  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/monetization.js?v=47"></script>
   <script defer src="/js/page_language.js"></script>
   {CLARITY_SCRIPT}
   
@@ -2008,7 +2070,7 @@ def build_news_hub_html(news_items: List[Dict[str, Any]], is_zh: bool = False) -
         if not is_zh:
             item_summary = sanitize_for_en(item_summary)
         raw_img = item.get("cover_image") or item.get("image_url") or "/images/og-default.jpg"
-        item_img = get_optimized_og_image(raw_img, item_title, item.get("category", ""))
+        item_img = _thumb_or_img(get_optimized_og_image(raw_img, item_title, item.get("category", "")))
         item_source = item.get("source") or "Tech Source"
         if not is_zh:
             item_source = sanitize_for_en(item_source)
@@ -2172,7 +2234,7 @@ def build_tools_hub_html(tool_items: List[Dict[str, Any]], is_zh: bool = False) 
         item_hook = item.get("app_hook" if is_zh else "app_hook_en") or item.get("summary_zh" if is_zh else "summary_en") or ""
         if not is_zh:
             item_hook = sanitize_for_en(item_hook)
-        item_img = item.get("image_url") or "/images/og-default.jpg"
+        item_img = _thumb_or_img(item.get("image_url") or "/images/og-default.jpg")
         item_url = f"/zh/tools/{item_id}" if is_zh else f"/tools/{item_id}"
         full_url = f"https://ainewsradar.xyz{item_url}"
         
@@ -2596,41 +2658,52 @@ def generate_all_landing_pages():
 
     print(f"🚀 Generating {len(tools)} tools and {len(news)} news landing pages...")
 
+    written_cnt = 0
+    skipped_cnt = 0
+
     # 1. Tools
     for idx, tool in enumerate(tools):
         t_id = tool.get("id")
         if not t_id:
             continue
-        related = [t for i, t in enumerate(tools) if i != idx]
+        related = _pick_related_neighbors(tools, idx, 4)
         
         # English Tool Page (Quality Gate Assertion 8 guarantee: 0 Chinese characters)
         en_html = build_tool_html(tool, is_zh=False, related_tools=related)
         en_html = re.sub(r'[\u4e00-\u9fff]', '', en_html)
-        with open(os.path.join(en_tools_dir, f"{t_id}.html"), "w", encoding="utf-8") as f:
-            f.write(en_html)
+        if _write_if_changed(os.path.join(en_tools_dir, f"{t_id}.html"), en_html):
+            written_cnt += 1
+        else:
+            skipped_cnt += 1
 
         # Chinese Tool Page
         zh_html = build_tool_html(tool, is_zh=True, related_tools=related)
-        with open(os.path.join(zh_tools_dir, f"{t_id}.html"), "w", encoding="utf-8") as f:
-            f.write(zh_html)
+        if _write_if_changed(os.path.join(zh_tools_dir, f"{t_id}.html"), zh_html):
+            written_cnt += 1
+        else:
+            skipped_cnt += 1
 
     # 2. News
     for idx, item in enumerate(news):
         n_id = item.get("id")
         if not n_id:
             continue
-        related = [n for i, n in enumerate(news) if i != idx]
+        related = _pick_related_neighbors(news, idx, 4)
 
         # English News Page (Quality Gate Assertion 8 guarantee: 0 Chinese characters)
         en_html = build_news_html(item, is_zh=False, related_news=related)
         en_html = re.sub(r'[\u4e00-\u9fff]', '', en_html)
-        with open(os.path.join(en_news_dir, f"{n_id}.html"), "w", encoding="utf-8") as f:
-            f.write(en_html)
+        if _write_if_changed(os.path.join(en_news_dir, f"{n_id}.html"), en_html):
+            written_cnt += 1
+        else:
+            skipped_cnt += 1
 
         # Chinese News Page
         zh_html = build_news_html(item, is_zh=True, related_news=related)
-        with open(os.path.join(zh_news_dir, f"{n_id}.html"), "w", encoding="utf-8") as f:
-            f.write(zh_html)
+        if _write_if_changed(os.path.join(zh_news_dir, f"{n_id}.html"), zh_html):
+            written_cnt += 1
+        else:
+            skipped_cnt += 1
 
     # 3. Create Full-Fledged Hub index.html for Directories
     en_tool_idx = build_tools_hub_html(tools, is_zh=False)
@@ -2638,16 +2711,18 @@ def generate_all_landing_pages():
     en_news_idx = build_news_hub_html(news, is_zh=False)
     zh_news_idx = build_news_hub_html(news, is_zh=True)
 
-    with open(os.path.join(en_tools_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(en_tool_idx)
-    with open(os.path.join(zh_tools_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(zh_tool_idx)
-    with open(os.path.join(en_news_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(en_news_idx)
-    with open(os.path.join(zh_news_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(zh_news_idx)
+    for p, c in [
+        (os.path.join(en_tools_dir, "index.html"), en_tool_idx),
+        (os.path.join(zh_tools_dir, "index.html"), zh_tool_idx),
+        (os.path.join(en_news_dir, "index.html"), en_news_idx),
+        (os.path.join(zh_news_dir, "index.html"), zh_news_idx),
+    ]:
+        if _write_if_changed(p, c):
+            written_cnt += 1
+        else:
+            skipped_cnt += 1
 
-    print("✅ All landing pages generated successfully!")
+    print(f"✅ All landing pages processed (updated {written_cnt}, unchanged skipped {skipped_cnt})!")
 
 if __name__ == "__main__":
     try:

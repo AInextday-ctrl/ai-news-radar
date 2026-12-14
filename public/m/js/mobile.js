@@ -525,16 +525,18 @@
   async function loadData(forceRefresh = false) {
     const feedContainer = document.getElementById('mobile-feed');
 
-    // Step A: Instant 0ms hydration from sessionStorage only if recent (<5 min) and not forceRefresh
+    // Step A: Instant 0ms hydration from sessionStorage only if recent (<20 min) and not forceRefresh
+    let hadRecentCache = false;
     if (!cachedData && !forceRefresh) {
       try {
         const stored = sessionStorage.getItem('ai_radar_m_cached_data');
         const storedTime = sessionStorage.getItem('ai_radar_m_cached_time');
-        const isRecent = storedTime && (Date.now() - parseInt(storedTime, 10) < 300000);
+        const isRecent = storedTime && (Date.now() - parseInt(storedTime, 10) < 1200000);
         if (stored && isRecent) {
           cachedData = JSON.parse(stored);
           buildFastIndex(cachedData);
           renderCurrentView();
+          hadRecentCache = true;
         } else {
           sessionStorage.removeItem('ai_radar_m_cached_data');
           sessionStorage.removeItem('ai_radar_m_cached_time');
@@ -546,9 +548,25 @@
       feedContainer.innerHTML = renderSkeleton();
     }
 
-    // Step B: Cache-busting network fetch (Rule 3.5 & Strict Timestamp Hydration)
+    // Step B: Lightweight 80B version probe before pulling full 700KB latest_news.json when cached
+    let latestVersionHint = '';
+    if (!forceRefresh && hadRecentCache && cachedData && cachedData.updated_at) {
+      try {
+        const vRes = await fetch('/data/version.json', { cache: 'no-cache' });
+        if (vRes.ok) {
+          const vObj = await vRes.json();
+          const serverVer = String((vObj && vObj.updated_at) || '').trim();
+          if (serverVer && serverVer === String(cachedData.updated_at).trim()) {
+            return;
+          }
+          latestVersionHint = serverVer;
+        }
+      } catch (e) {}
+    }
+
     try {
-      const fetchUrl = forceRefresh ? `/data/latest_news.json?t=${Date.now()}` : '/data/latest_news.json';
+      const verQuery = latestVersionHint ? `?v=${encodeURIComponent(latestVersionHint)}` : '';
+      const fetchUrl = forceRefresh ? `/data/latest_news.json?t=${Date.now()}` : `/data/latest_news.json${verQuery}`;
       const res = await fetch(fetchUrl, {
         cache: forceRefresh ? 'reload' : 'default'
       });

@@ -1,3 +1,4 @@
+from __future__ import annotations
 import os
 import re
 
@@ -248,6 +249,7 @@ import re
 import json
 import glob
 import time
+import hashlib
 from datetime import datetime, timezone, timedelta
 from typing import List, Dict, Any, Optional
 
@@ -367,7 +369,7 @@ ZH_INDEX_FILE = os.path.join(ZH_DIR, "index.html")
 ZH_DAILY_DIR = os.path.join(ZH_DIR, "daily")
 ZH_ARTICLES_DIR = os.path.join(ZH_DIR, "articles")
 
-ADSENSE_SCRIPT = """<script defer src="/js/monetization.js?v=46"></script>"""
+ADSENSE_SCRIPT = """<script defer src="/js/monetization.js?v=47"></script>"""
 CLARITY_SCRIPT = """<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -2974,6 +2976,24 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
         except Exception:
             payload = {}
 
+    # 写出极简版版本清单 (~80B)，供前端仅做轻量版本探测而不盲拉 700KB 全量 JSON
+    try:
+        ver_path = os.path.join(PUBLIC_DIR, "data", "version.json")
+        ver_obj = {
+            "updated_at": str(payload.get("updated_at") or ""),
+            "total_archived": int(payload.get("total_archived") or 0),
+        }
+        ver_str = json.dumps(ver_obj, ensure_ascii=False, separators=(',', ':'))
+        old_ver = ""
+        if os.path.exists(ver_path):
+            with open(ver_path, "r", encoding="utf-8") as vf:
+                old_ver = vf.read()
+        if old_ver != ver_str:
+            with open(ver_path, "w", encoding="utf-8") as vf:
+                vf.write(ver_str)
+    except Exception as e_ver:
+        print(f"⚠️ [version.json] 写入提示: {e_ver}")
+
     if not topic_focus:
         try:
             from topic_cluster import load_latest_topic_focus
@@ -4274,12 +4294,21 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
         os.path.join(PUBLIC_DIR, "m", "index.html"),
         os.path.join(PUBLIC_DIR, "zh", "m", "index.html")
     ]
-    version_str = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
+    mobile_js_p = os.path.join(PUBLIC_DIR, "m", "js", "mobile.min.js")
+    if not os.path.exists(mobile_js_p):
+        mobile_js_p = os.path.join(PUBLIC_DIR, "m", "js", "mobile.js")
+    version_str = "v1"
+    if os.path.exists(mobile_js_p):
+        try:
+            with open(mobile_js_p, "rb") as mjsf:
+                version_str = hashlib.md5(mjsf.read()).hexdigest()[:10]
+        except Exception:
+            version_str = "v1"
     for m_path in mobile_files:
         if os.path.exists(m_path):
             with open(m_path, "r", encoding="utf-8") as f:
-                m_html = f.read()
-            m_html = re.sub(r'\s*<link rel="preload" as="image" [^>]*>', '', m_html)
+                old_m_html = f.read()
+            m_html = re.sub(r'\s*<link rel="preload" as="image" [^>]*>', '', old_m_html)
             if mobile_hero_img:
                 m_html = m_html.replace('</head>', f'  <link rel="preload" as="image" href="{mobile_hero_img}" fetchpriority="high">\n</head>')
             # [Anti-Monetag Clean Guard] 确保移动端彻底移除任何 Monetag 广告与验证标签
@@ -4287,8 +4316,9 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             m_html = re.sub(r'\s*<script>[^<]*12339176[^<]*</script>', '', m_html)
             m_html = re.sub(r'\s*<script>[^<]*nap5k\.com[^<]*</script>', '', m_html)
             m_html = re.sub(r'<script [^>]*src="/m/js/mobile(?:\.min)?\.js[^"]*"[^>]*></script>', f'<script defer src="/m/js/mobile.min.js?v={version_str}"></script>', m_html)
-            with open(m_path, "w", encoding="utf-8") as f:
-                f.write(m_html)
+            if m_html != old_m_html:
+                with open(m_path, "w", encoding="utf-8") as f:
+                    f.write(m_html)
     print(f"📱 [移动端预渲染引擎] mobile/index.html 已同步注入 LCP 图像预加载 ({mobile_hero_img}) 与 minified 脚本！")
 
 
@@ -4398,12 +4428,13 @@ def run_full_content_publication(items: Optional[List[Dict[str, Any]]] = None,
         generate_rss_and_json_feeds(news_list, tools_list, articles_meta)
         generate_llms_manifests(news_list, tools_list, articles_meta)
         generate_robots_txt()
-        # 6. Bing & Microsoft Copilot 实时索引秒级推送 (IndexNow)
-        try:
-            from indexnow_submitter import auto_submit_recent_or_all
-            auto_submit_recent_or_all()
-        except Exception as e_idx:
-            print(f"⚠️ [IndexNow Auto-Submit] 推送异常放行: {e_idx}")
+        # 6. Bing & Microsoft Copilot 实时索引秒级推送 (IndexNow) —— CI 中由部署后单步统一推送，避免重复触发
+        if os.environ.get("SKIP_INDEXNOW", "").lower() not in ("1", "true", "yes"):
+            try:
+                from indexnow_submitter import auto_submit_recent_or_all
+                auto_submit_recent_or_all()
+            except Exception as e_idx:
+                print(f"⚠️ [IndexNow Auto-Submit] 推送异常放行: {e_idx}")
     except Exception as e:
         print(f"⚠️ [SEO & GEO Pipeline] 执行异常: {e}")
 

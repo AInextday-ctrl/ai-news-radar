@@ -6,6 +6,11 @@
   <script>
     (function() {
       try {
+        var h = window.location.hostname;
+        if (h === 'ai-radar-news.web.app' || h === 'ai-radar-news.firebaseapp.com') {
+          window.location.replace('https://ainewsradar.xyz' + window.location.pathname + window.location.search + window.location.hash);
+          return;
+        }
         var userLang = localStorage.getItem('ai_radar_user_site_lang') || '';
         if (userLang === 'chinese_simplified' || userLang === 'chinese_traditional') {
           window.location.replace('/zh/m' + window.location.search + window.location.hash);
@@ -310,7 +315,7 @@
   <script>
     window.__IS_ZH = false;
   </script>
-  <script defer src="/m/js/mobile.min.js?v=20261214_0312"></script>
+  <script defer src="/m/js/mobile.min.js?v=0f297a4131"></script>
   <!-- Microsoft Clarity (Deferred) -->
   <script type="text/javascript">
     window.addEventListener('load', function() {

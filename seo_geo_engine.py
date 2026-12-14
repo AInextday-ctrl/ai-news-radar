@@ -14,6 +14,8 @@ Capabilities:
 5. AI-First Robots.txt Generator (Welcomes GPTBot, PerplexityBot, ClaudeBot, Google-Extended, etc.).
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import re
@@ -812,125 +814,147 @@ def generate_robots_txt() -> None:
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
+Disallow: /m
+Disallow: /m/
+Disallow: /zh/m
+Disallow: /zh/m/
 Disallow: /go
 Disallow: /go/
 Disallow: /go?*
 Disallow: /r/
 Disallow: /r?*
 
+# --- High-Volume Scrapers & Bulk Model-Training Crawlers Blocked to Protect Origin Bandwidth ---
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
 # --- Modern Generative AI Search & Answer Engine Crawlers ---
 User-agent: GPTBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: GoogleOther
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: GoogleOther-Image
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: GoogleOther-Video
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Googlebot-News
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: YouBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: TavilyBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: ExaBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Applebot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: DuckAssistBot
 Allow: /
 Disallow: /cdn-cgi/
-
-User-agent: Amazonbot
-Allow: /
-Disallow: /cdn-cgi/
-
-User-agent: Bytespider
-Allow: /
-Disallow: /cdn-cgi/
-
-User-agent: cohere-ai
-Allow: /
-Disallow: /cdn-cgi/
-
-User-agent: Meta-ExternalAgent
-Allow: /
-Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: FacebookBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: MistralAI-User
 Allow: /
 Disallow: /cdn-cgi/
-
-User-agent: Diffbot
-Allow: /
-Disallow: /cdn-cgi/
-
-User-agent: CCBot
-Allow: /
-Disallow: /cdn-cgi/
+Disallow: /data/
 
 # --- Traditional Major Search Engines ---
 User-agent: Googlebot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 Disallow: /go
 Disallow: /go/
 Disallow: /r/
@@ -938,6 +962,7 @@ Disallow: /r/
 User-agent: bingbot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 Disallow: /go
 Disallow: /go/
 Disallow: /r/
@@ -945,6 +970,7 @@ Disallow: /r/
 User-agent: msnbot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 Disallow: /go
 Disallow: /go/
 Disallow: /r/
@@ -952,6 +978,7 @@ Disallow: /r/
 User-agent: BingPreview
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 Disallow: /go
 Disallow: /go/
 Disallow: /r/
@@ -959,14 +986,17 @@ Disallow: /r/
 User-agent: Baiduspider
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: YandexBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /data/
 
 User-agent: Mediapartners-Google
 Allow: /

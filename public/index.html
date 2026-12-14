@@ -6,6 +6,11 @@
   <script>
     (function() {
       try {
+        var h = window.location.hostname;
+        if (h === 'ai-radar-news.web.app' || h === 'ai-radar-news.firebaseapp.com') {
+          window.location.replace('https://ainewsradar.xyz' + window.location.pathname + window.location.search + window.location.hash);
+          return;
+        }
         if (window.location.search.indexOf('view=desktop') !== -1) {
           sessionStorage.setItem('prefer_desktop', '1');
         }
@@ -929,7 +934,7 @@ skill file used:
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
                     <span>🕒</span>
-                    <span class="truncate">12-14 10:45 · 26m ago</span>
+                    <span class="truncate">12-14 01:05 · 10h ago</span>
                   </span>
                   <a href="https://x.com/OpenAIDevs/status/2132305982596567262" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1184,6 +1189,47 @@ However, he doesn't just rely on his own chart. Dan Hendrycks, the guy behind
                     <span class="truncate">12-14 05:37 · 5h ago</span>
                   </span>
                   <a href="https://x.com/Kalshi_Finance/status/2132228387733475659" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
+                    View Post ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
+                  <div class="flex items-center space-x-2 min-w-0 h-8">
+                    <div class="relative shrink-0 w-7 h-7">
+                      <img src="https://wsrv.nl/?url=https%3A//unavatar.io/x/sundarpichai&w=80&h=80&fit=cover&output=webp&q=80" alt="Sundar Pichai" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                    </div>
+                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
+                      <div class="flex items-center space-x-1 leading-none h-4">
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Sundar Pichai</span>
+                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
+                      </div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
+                        @sundarpichai · AI Engineer / Tech Builder
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center h-8 shrink-0">
+                    <span class="font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-500/25 shrink-0 text-[10px] leading-none">🔥 24H TRENDING</span>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                    Enjoyed meeting German Chancellor @bundeskanzler at the G20 summit.
+
+Every day we collaborate with outstanding German partners from industry leaders to innovative Mittelstand companies and startups to help turn innovation into impact.
+
+Our long-term
+                  </p>
+                  
+                </div>
+                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
+                  <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
+                    <span>🕒</span>
+                    <span class="truncate">12-14 05:31 · 5h ago</span>
+                  </span>
+                  <a href="https://x.com/sundarpichai/status/2132226913670451636" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
@@ -4278,8 +4324,8 @@ Found agents working through long task sessions wrote 20% to 60% fewer tokens, a
     };
   </script>
 
-  <script defer src="/js/app-v746.min.js?v=3"></script>
-  <script defer src="/js/monetization.js?v=46"></script>
+  <script defer src="/js/app-v746.min.js?v=4"></script>
+  <script defer src="/js/monetization.js?v=47"></script>
 
   <!-- Partner Showcase Pre-Footer (Zero-CLS Deferred Visual Showcase) -->
   <section aria-label="Recommended AI Partners" class="relative z-10 max-w-[1760px] w-full mx-auto px-4 sm:px-6 lg:px-8 mt-8">

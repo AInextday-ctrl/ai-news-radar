@@ -17,6 +17,7 @@ from typing import Any, Dict, List
 
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(WORKSPACE_DIR, "data", "affiliate_products.json")
+PUBLIC_CATALOG_PATH = os.path.join(WORKSPACE_DIR, "public", "data", "affiliate_products.json")
 MONETIZATION_JS_PATH = os.path.join(WORKSPACE_DIR, "public", "js", "monetization.js")
 
 
@@ -64,22 +65,23 @@ def validate_catalog(items: List[Dict[str, Any]]) -> None:
 
 
 def sync_into_monetization_js(items: List[Dict[str, Any]]) -> None:
+    os.makedirs(os.path.dirname(PUBLIC_CATALOG_PATH), exist_ok=True)
+    with open(PUBLIC_CATALOG_PATH, "w", encoding="utf-8") as pf:
+        json.dump(items, pf, ensure_ascii=False, separators=(",", ":"))
+    print(f"[OK] Exported {len(items)} products to {os.path.relpath(PUBLIC_CATALOG_PATH, WORKSPACE_DIR)} ({os.path.getsize(PUBLIC_CATALOG_PATH) / 1024:.1f} KB)")
+
     with open(MONETIZATION_JS_PATH, "r", encoding="utf-8") as f:
         src = f.read()
 
-    # Check if markers exist; otherwise replace var PRODUCT_POOL = [...];
-    json_payload = json.dumps(items, ensure_ascii=False, indent=2)
-    # Indent 2 spaces inside IIFE
-    indented = "\n".join(("  " + line if line else "") for line in json_payload.splitlines())
-    replacement = f"var PRODUCT_POOL = {indented.lstrip()};"
-
-    pattern = re.compile(r"var PRODUCT_POOL = \[[\s\S]*?\n  \];")
+    # Keep monetization.js thin (~45 KB): runtime lazy-loads /data/affiliate_products.json when slots enter view
+    pattern = re.compile(r"var PRODUCT_POOL = \[(?:[\s\S]*?\n  \]|\]);")
     assert pattern.search(src), "Could not locate `var PRODUCT_POOL = [...];` block in public/js/monetization.js"
-    updated = pattern.sub(lambda _m: replacement, src, count=1)
+    updated = pattern.sub(lambda _m: "var PRODUCT_POOL = [];", src, count=1)
 
-    with open(MONETIZATION_JS_PATH, "w", encoding="utf-8") as f:
-        f.write(updated)
-    print(f"[OK] Synced {len(items)} products into {os.path.relpath(MONETIZATION_JS_PATH, WORKSPACE_DIR)}")
+    if updated != src:
+        with open(MONETIZATION_JS_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+    print(f"[OK] Synced slim stub for {len(items)} products in {os.path.relpath(MONETIZATION_JS_PATH, WORKSPACE_DIR)} ({os.path.getsize(MONETIZATION_JS_PATH) / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

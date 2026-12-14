@@ -10,6 +10,7 @@ Specifications:
 - Key: 8f87acc55231fb3e55bf3989fe3dc9ab
 - Key Location: https://ainewsradar.xyz/8f87acc55231fb3e55bf3989fe3dc9ab.txt
 """
+from __future__ import annotations
 
 import os
 import sys
@@ -135,12 +136,26 @@ def submit_urls_to_indexnow(urls: List[str], batch_size: int = 500) -> Dict[str,
     }
 
 
-def auto_submit_recent_or_all(submit_all: bool = False, max_urls: int = 500) -> Dict[str, Any]:
-    """Automatically selects candidate URLs from sitemap and submits them."""
+def _seconds_since_last_submission(ledger: Dict[str, Any]) -> float:
+    """Returns seconds elapsed since last successful IndexNow push, or inf when absent."""
+    last_iso = ledger.get("last_submission")
+    if not last_iso or not isinstance(last_iso, str):
+        return 1e9
+    try:
+        dt = datetime.fromisoformat(last_iso.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return max(0.0, (datetime.now(timezone.utc) - dt).total_seconds())
+    except Exception:
+        return 1e9
+
+
+def auto_submit_recent_or_all(submit_all: bool = False, max_urls: int = 500, pin_cooldown_sec: int = 3600) -> Dict[str, Any]:
+    """Automatically selects candidate URLs from sitemap and submits strictly incremental updates."""
     all_urls = load_sitemap_urls()
     if not all_urls:
         print("⚠️ [IndexNow] 未从 sitemap.xml 发现任何有效 URL。")
-        return {"status": "empty", "count": 0}
+        return {"status": "empty", "count": 0, "total_submitted": 0}
 
     ledger = load_ledger()
     submitted_set = set(ledger.get("submitted_urls", {}).keys())
@@ -148,7 +163,6 @@ def auto_submit_recent_or_all(submit_all: bool = False, max_urls: int = 500) -> 
     if submit_all:
         candidates = all_urls[:max_urls]
     else:
-        # Submit newly discovered URLs first, plus homepages and daily index
         core_pinned = [
             f"https://{INDEXNOW_HOST}/",
             f"https://{INDEXNOW_HOST}/zh/",
@@ -156,9 +170,12 @@ def auto_submit_recent_or_all(submit_all: bool = False, max_urls: int = 500) -> 
             f"https://{INDEXNOW_HOST}/zh/daily/"
         ]
         unsubmitted = [u for u in all_urls if u not in submitted_set]
-        # If all already submitted, pick the top 50 most recently updated
         if not unsubmitted:
-            candidates = list(dict.fromkeys(core_pinned + all_urls[:50]))
+            elapsed = _seconds_since_last_submission(ledger)
+            if elapsed < pin_cooldown_sec:
+                print(f"⏭️ [IndexNow] 无新增 URL 且距上次推送仅 {int(elapsed)}s (< {pin_cooldown_sec}s 冷却期)，跳过重复推送。")
+                return {"status": "skipped", "count": 0, "total_submitted": 0}
+            candidates = core_pinned
         else:
             candidates = list(dict.fromkeys(core_pinned + unsubmitted))[:max_urls]
 

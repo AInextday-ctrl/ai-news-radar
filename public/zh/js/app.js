@@ -2291,7 +2291,8 @@ AI资讯雷达=رادار الذكاء الاصطناعي
           }
           executeTabRender();
         } else {
-          // 数据未就绪时展示全屏骨架屏
+          // 数据未就绪时展示全屏骨架屏并按需拉取
+          if (!window._inFlightLoadNews) loadNews(false);
           const skel = document.getElementById('cat-loading-skeleton');
           const wrap = document.getElementById('cat-content-wrap');
           if (skel && wrap) {
@@ -2516,6 +2517,8 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       renderHotTags();
       if (cachedData) {
         renderUI(cachedData);
+      } else if (searchQuery) {
+        loadNews(false);
       }
     }
 
@@ -4839,7 +4842,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       if (event && event.target && event.target.closest('a, button')) return;
       const isZh = (typeof currentLang !== 'undefined' && currentLang === 'zh') || window.location.pathname.startsWith('/zh');
       const targetUrl = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
-      if (typeof openAiNewsModal === 'function' && typeof cachedData !== 'undefined' && cachedData) {
+      if (typeof openAiNewsModal === 'function') {
         try {
           const opened = openAiNewsModal(newsId);
           if (opened !== false) return;
@@ -4854,7 +4857,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1)) {
         return; // 允许原生新标签页打开 (中键 / Ctrl / Command)
       }
-      if (typeof openAiNewsModal === 'function' && typeof cachedData !== 'undefined' && cachedData) {
+      if (typeof openAiNewsModal === 'function') {
         try {
           const opened = openAiNewsModal(newsId);
           if (opened !== false) {
@@ -4871,7 +4874,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       if (event && event.target && event.target.closest('a, button')) return;
       const isZh = (typeof currentLang !== 'undefined' && currentLang === 'zh') || window.location.pathname.startsWith('/zh');
       const targetUrl = isZh ? `/zh/tools/${toolId}` : `/tools/${toolId}`;
-      if (typeof openToolDetailModal === 'function' && typeof cachedData !== 'undefined' && cachedData) {
+      if (typeof openToolDetailModal === 'function') {
         try {
           const opened = openToolDetailModal(toolId);
           if (opened !== false) return;
@@ -9189,6 +9192,25 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       }
     }
 
+    // 轻量版本探测 (~80B version.json)，避免 SSR 首屏与轮询空拉 700KB 全量 JSON
+    async function checkVersionAndLoadIfStale() {
+      try {
+        const res = await fetch('/data/version.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const ver = await res.json();
+        const latestVer = String((ver && ver.updated_at) || '').trim();
+        if (!latestVer) return;
+        window._latestServerVersion = latestVer;
+        const ssrVer = (document.querySelector('meta[name="ssr-updated"]')?.getAttribute('content') || '').trim();
+        const currentVer = (cachedData && cachedData.updated_at) ? String(cachedData.updated_at).trim() : ssrVer;
+        if (!currentVer || latestVer !== currentVer) {
+          await loadNews(false);
+        } else {
+          refreshCountdown = 600;
+        }
+      } catch (e) {}
+    }
+
     // 加载数据 (高性能智能缓存版)
     async function loadNews(isManual = false) {
       if (window._inFlightLoadNews && !isManual) return window._inFlightLoadNews;
@@ -9197,12 +9219,14 @@ AI资讯雷达=رادار الذكاء الاصطناعي
 
       const runner = (async () => {
       try {
-        const fetchUrl = isManual ? `/data/latest_news.json?t=${Date.now()}` : '/data/latest_news.json';
+        const verHint = window._latestServerVersion ? (`?v=${encodeURIComponent(window._latestServerVersion)}`) : '';
+        const fetchUrl = isManual ? `/data/latest_news.json?t=${Date.now()}` : `/data/latest_news.json${verHint}`;
         const res = await fetch(fetchUrl, {
-          cache: isManual ? 'reload' : 'no-cache'
+          cache: isManual ? 'reload' : 'default'
         });
         if (!res.ok) throw new Error("HTTP error " + res.status);
         const data = await res.json();
+        if (data && data.updated_at) window._latestServerVersion = String(data.updated_at).trim();
 
         // 智能兼容：若服务端精简了 items，动态构建 items 集合，确保向下兼容
         if (data.grouped && !data.items) {
@@ -9212,13 +9236,9 @@ AI资讯雷达=رادار الذكاء الاصطناعي
           });
         }
 
-        // 三大核心专栏重点事实看板数据 (news, celebrity, tools) 预热/按需拉取
-        if (!window._curatedColumnHighlights) {
-          if (['news', 'celebrity', 'tools'].includes(currentTab)) {
-            await loadCuratedColumnHighlights(isManual);
-          } else {
-            loadCuratedColumnHighlights(isManual);
-          }
+        // 仅在三大核心专栏页签下按需拉取重点事实看板，避免首页全览浪费额外请求
+        if (!window._curatedColumnHighlights && ['news', 'celebrity', 'tools'].includes(currentTab)) {
+          await loadCuratedColumnHighlights(isManual);
         }
 
         // 仅在用户访问提示词专栏或搜索时按需拉取提示词/工作流扩展库，避免首屏阻塞带宽与主线程
@@ -9276,7 +9296,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
         const ssrMeta = document.querySelector('meta[name="ssr-updated"]');
         const ssrUpdated = ssrMeta ? ssrMeta.getAttribute('content') : '';
         const hasSsrDom = !!(ssrUpdated && (document.querySelector('#stream-news article') || document.querySelector('#topic-focus-section article') || document.querySelector('#viral-ticker-section article') || document.querySelector('#top-three-grid article')));
-        const isSameAsSsr = !isManual && !window._hasInitialRendered && currentTab === 'all' && hasSsrDom && (ssrUpdated && data.updated_at && ssrUpdated === data.updated_at);
+        const isSameAsSsr = !isManual && !window._hasInitialRendered && !searchQuery && currentTab === 'all' && hasSsrDom && (ssrUpdated && data.updated_at && ssrUpdated === data.updated_at);
 
         // 性能防护锁：仅当已完成首次渲染且后台轮询版本未变时才跳过
         const isSameUpdate = window._hasInitialRendered && cachedData && cachedData.updated_at && data.updated_at && (cachedData.updated_at === data.updated_at);
@@ -9675,8 +9695,11 @@ AI资讯雷达=رادار الذكاء الاصطناعي
     function openAiNewsModal(newsId) {
       const isZh = currentLang === 'zh';
       if (!cachedData) {
-        window.location.href = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
-        return false;
+        loadNews(false).then(() => {
+          if (cachedData) openAiNewsModal(newsId);
+          else window.location.href = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
+        });
+        return true;
       }
       const t = I18N[currentLang] || I18N.zh;
       const buckets = [
@@ -11408,8 +11431,11 @@ AI资讯雷达=رادار الذكاء الاصطناعي
     function openToolDetailModal(toolId) {
       const isZh = currentLang === 'zh';
       if (!cachedData) {
-        window.location.href = isZh ? `/zh/tools/${toolId}.html` : `/tools/${toolId}.html`;
-        return false;
+        loadNews(false).then(() => {
+          if (cachedData) openToolDetailModal(toolId);
+          else window.location.href = isZh ? `/zh/tools/${toolId}` : `/tools/${toolId}`;
+        });
+        return true;
       }
       const volumeTools = [];
       if (typeof _volumeCache !== 'undefined' && _volumeCache && _volumeCache.tools) {
@@ -12324,14 +12350,14 @@ AI资讯雷达=رادار الذكاء الاصطناعي
         }
       }
       if (refreshCountdown <= 0) {
-        loadNews();
+        checkVersionAndLoadIfStale();
       }
     }, 1000);
 
-    // 用户切回标签页且倒计时将尽时平滑触发静默预热刷新
+    // 用户切回标签页且倒计时将尽时仅先探测 80B 版本清单
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && refreshCountdown <= 60) {
-        loadNews();
+        checkVersionAndLoadIfStale();
       }
     });
 
@@ -12408,7 +12434,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
         const triggerDeferredLoad = () => {
           if (window._deferredNewsScheduled) return;
           window._deferredNewsScheduled = true;
-          loadNews();
+          checkVersionAndLoadIfStale();
         };
         const scheduleIdleLoad = () => {
           if ('requestIdleCallback' in window) {
