@@ -164,9 +164,26 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
         self.assertTrue(is_editorial_noise_or_watermark("@article{abc, title={x}}"))
 
     def test_gemini_model_chain_and_ai_output_sanitizer(self) -> None:
+        from unittest.mock import patch
+        from processor import get_gemini_api_keys
+
         chain = get_gemini_model_chain()
         self.assertEqual(chain[0], "gemini-3.5-flash-lite")
         self.assertNotIn("gemini-2.5-flash", chain)
+
+        with patch.dict(
+            os.environ,
+            {
+                "GEMINI_API_KEY_NEWS": "key-news-1",
+                "GEMINI_API_KEY_NEWS2": "key-news-2",
+                "GEMINI_API_KEY": "key-main",
+                "GEMINI_API_KEY_2": "key-backup",
+                "GEMINI_API_KEY_TOPICS": "key-topics",
+            },
+            clear=False,
+        ):
+            keys = get_gemini_api_keys()
+            self.assertEqual(keys[:5], ["key-news-1", "key-news-2", "key-main", "key-backup", "key-topics"])
 
         sample_item = {
             "id": "test123",

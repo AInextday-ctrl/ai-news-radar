@@ -48,6 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_TOPICS: ${{ secrets.GEMINI_API_KEY_TOPICS }}
           GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
+          GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MODEL: 'gemini-3.5-flash-lite'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,6 +75,8 @@ jobs:
           SKIP_INDEXNOW: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
+          GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
         run: |
           python tool_news_publisher.py
           python content_publisher.py
@@ -198,6 +201,8 @@ jobs:
           TG_SYNC_SECRET: ${{ secrets.TG_SYNC_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
+          GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
           PYTHONIOENCODING: 'utf-8'
         run: |
           if [ -n "$TG_WORKER_URL" ] && [ -n "$TG_SYNC_SECRET" ]; then

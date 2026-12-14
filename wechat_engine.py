@@ -48,7 +48,7 @@ LOCAL_WECHAT_JSON = os.path.join(DATA_DIR, "latest_wechat.json")
 def get_gemini_client():
     """Get Gemini GenAI client across configured keys with explicit HttpOptions timeout."""
     from processor import get_gemini_api_keys, make_gemini_client
-    for cand_key in get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS")):
+    for cand_key in get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS")):
         try:
             return make_gemini_client(cand_key, timeout_ms=25000)
         except Exception as e:
@@ -2360,7 +2360,7 @@ def generate_wechat_article_content(item: Dict[str, Any], scores: Dict[str, Any]
             from processor import generate_content_with_failover
             resp = generate_content_with_failover(
                 contents=prompt,
-                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2"),
                 preferred_model=MODEL_NAME,
                 timeout_ms=25000,
             )
@@ -2744,7 +2744,7 @@ def gemini_critic_evaluator(
             from processor import generate_content_with_failover
             resp = generate_content_with_failover(
                 contents=critic_prompt,
-                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2"),
                 preferred_model=MODEL_NAME,
                 timeout_ms=25000,
             )
@@ -2998,7 +2998,7 @@ def refine_article_with_critic(
         from processor import generate_content_with_failover
         resp = generate_content_with_failover(
             contents=prompt,
-            preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+            preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2"),
             preferred_model=MODEL_NAME,
             timeout_ms=25000,
         )
@@ -3078,7 +3078,7 @@ def gemini_compliance_auditor(
             from processor import generate_content_with_failover
             resp = generate_content_with_failover(
                 contents=compliance_prompt,
-                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2"),
+                preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2"),
                 preferred_model=MODEL_NAME,
                 timeout_ms=25000,
             )

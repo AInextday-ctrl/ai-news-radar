@@ -33,6 +33,7 @@ except ImportError:
 # 支持专属新闻翻译提炼 Key（GEMINI_API_KEY_NEWS），未配置时无缝回退至全局 Key
 GEMINI_API_KEY = (
     os.getenv("GEMINI_API_KEY_NEWS", "").strip()
+    or os.getenv("GEMINI_API_KEY_NEWS2", "").strip()
     or os.getenv("GEMINI_API_KEY", "").strip()
     or os.getenv("GEMINI_API_KEY_2", "").strip()
 )
@@ -72,6 +73,7 @@ def get_gemini_api_keys(preferred_vars: Optional[Tuple[str, ...]] = None) -> Lis
     """Collect distinct valid Gemini API keys across all configured env secrets for rotation."""
     var_order = preferred_vars or (
         "GEMINI_API_KEY_NEWS",
+        "GEMINI_API_KEY_NEWS2",
         "GEMINI_API_KEY",
         "GEMINI_API_KEY_2",
         "GEMINI_API_KEY_TOPICS",

@@ -89,6 +89,7 @@ def get_gemini_client():
         "GEMINI_API_KEY_2",
         "GEMINI_API_KEY",
         "GEMINI_API_KEY_NEWS",
+        "GEMINI_API_KEY_NEWS2",
     ))
     for candidate_key in keys:
         try:
@@ -314,6 +315,7 @@ def _cluster_topics_with_gemini(
                 "GEMINI_API_KEY_2",
                 "GEMINI_API_KEY",
                 "GEMINI_API_KEY_NEWS",
+                "GEMINI_API_KEY_NEWS2",
             ),
             preferred_model=models_to_try[0],
             timeout_ms=20000,

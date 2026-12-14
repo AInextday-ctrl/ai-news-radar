@@ -237,7 +237,7 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
     from processor import generate_content_with_failover, get_gemini_api_keys
 
     # Optional Gemini batch refinement for ambiguous/news items
-    keys = get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"))
+    keys = get_gemini_api_keys(("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"))
     if use_gemini and keys and to_gemini:
         try:
             from google.genai import types
@@ -278,7 +278,7 @@ def classify_tweets_batch(items: List[Dict[str, Any]], use_gemini: bool = True) 
                         "- industry_news: Executive moves, ecosystem drama, general tech commentary, partnerships, regulations.\n\n"
                         f"Tweets:\n{json.dumps(prompt_input, ensure_ascii=False)}"
                     ),
-                    preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"),
+                    preferred_vars=("GEMINI_API_KEY", "GEMINI_API_KEY_NEWS", "GEMINI_API_KEY_NEWS2", "GEMINI_API_KEY_2", "GEMINI_API_KEY_TOPICS"),
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
                         response_schema=BatchClassificationResponse,
