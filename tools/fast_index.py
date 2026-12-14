@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AI Codebase Fast Index & Auto-Sync Engine v2.0 (AI 代码与规则极速索引同步系统)
+AI Codebase Fast Index & Auto-Sync Engine v2.1 (AI 代码与规则极速索引同步系统)
 ------------------------------------------------------------------------
 专为 AI 辅助开发与自动化流水线设计的极速索引引擎：
-1. 毫秒级符号与模块倒排索引 (Python AST 含别名 + 核心前端 JS 符号提取)
-2. 全量信源与爬虫路由注册表 (覆盖 31 个隔离爬虫 + YouTube/X/arXiv，自动校验零漂移)
+1. 毫秒级符号与模块倒排索引 (Python AST 含别名 + 核心前端 JS + Telegram Worker ESM 符号提取)
+2. 全量信源与爬虫路由注册表 (覆盖 39 个隔离爬虫 + YouTube/X/arXiv 共 42 信源，自动校验零漂移)
 3. 项目作用域规则与技能预算监测 (AGENTS.md 24 KB 截断红线 + .agents/skills/* 索引)
 4. 底层数据存储仓元数据索引与分级键值直查 (免全盘慢扫，按需回退归档仓)
-5. 代码与规则修改全自动增量同步 (Auto-Sync Hook & Integrity Guard 联动)
+5. 跨平台换行归一化内容指纹校验 (彻底杜绝 CI 检出时间戳误判导致的 index 脏写)
 """
 
 from __future__ import annotations
 
 import ast
 import glob
+import hashlib
 import json
 import os
 import re
@@ -61,6 +62,10 @@ CORE_PIPELINE_SCRIPTS: List[str] = [
     "scripts/enrich_github_tools.py",
     "scripts/enrich_tool_media.py",
     "scripts/update_prompt_templates.py",
+    "scripts/telegram_sync.py",
+    "scripts/practical_hub_engine.py",
+    "scripts/daily_tools_radar.py",
+    "scripts/free_alternatives_crawler.py",
 ]
 
 # Architectural Tiers
@@ -68,7 +73,7 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
     "crawlers": {
         "title": "信源抓取与解析层 (Dedicated Source Crawlers)",
         "pattern": r"^crawlers/.*\.py$",
-        "desc": "31 个隔离权威信源爬虫、通用内容过滤器（content_filters.py）与统一路由导出（__init__.py）。",
+        "desc": "39 个隔离权威信源爬虫、共享 DOM 纯化层（editorial_dom.py）、通用过滤器（content_filters.py）与统一路由导出（__init__.py）。",
     },
     "core": {
         "title": "流水线核心调度层 (Core Pipeline & Orchestration)",
@@ -118,20 +123,25 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
         "files": CORE_JS_FILES,
         "desc": "极速弹窗阅读、分卷按需加载、联盟好物光学混合展示、主题/多语言切换与移动端自适应。",
     },
+    "telegram_bot": {
+        "title": "Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)",
+        "pattern": r"^cloud_automation/telegram_bot_worker/(?:src/.*\.js|tests/.*\.mjs)$",
+        "desc": "Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。",
+    },
     "tools": {
         "title": "工程运维与自动化工具链 (DevOps, Index & Catalog Tools)",
         "pattern": r"^tools/(?!verify_code_integrity\.py$).*\.py$",
-        "desc": "极速索引同步、免锁安全推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。",
+        "desc": "极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。",
     },
     "pipeline_scripts": {
         "title": "流水线核心辅助脚本 (Active Pipeline Scripts)",
         "files": CORE_PIPELINE_SCRIPTS,
-        "desc": "CI/CD 与日常数据同步调用的榜单更新、工具配图本地化、分卷导出与 IndexNow 推送脚本。",
+        "desc": "CI/CD 与日常数据同步调用的榜单更新、Telegram 同步、Practical Hub、工具雷达与 IndexNow 推送脚本。",
     },
     "quality_gates": {
         "title": "工程规范与数据质量门禁 (Quality Gates & Verification)",
         "pattern": r"^(tests/.*\.py|tools/verify_code_integrity\.py)$",
-        "desc": "22 项数据质量硬性门禁、视频时效单元测试、27+ 爬虫单测与全工程防回退静态校验。",
+        "desc": "23 项数据质量硬性门禁、视频时效单元测试、全量爬虫单测与全工程防回退静态校验。",
     },
     "data_stores": {
         "title": "底层数据存储仓 (Data Stores & Cache Registries)",
@@ -140,7 +150,7 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
     },
 }
 
-# Full Source Crawler Registry (31 isolated crawlers + 3 platform producers)
+# Full Source Crawler Registry (39 isolated crawlers + 3 platform producers)
 SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
     "bloomberg.com": {
         "source": "Bloomberg",
@@ -771,30 +781,39 @@ def extract_python_symbols(filepath: str) -> Dict[str, Any]:
 
 
 def extract_js_symbols(filepath: str) -> Dict[str, Any]:
-    """Extracts functions, arrow bindings, and window/globalThis exports from core JS files."""
-    symbols: Dict[str, Any] = {"functions": {}}
+    """Extracts functions, ESM exports, arrow bindings, and exported constants from JS/MJS files."""
+    symbols: Dict[str, Any] = {"functions": {}, "constants": []}
     if not os.path.exists(filepath):
         return symbols
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             lines = f.readlines()
         for idx, line in enumerate(lines):
-            # function name(...) / async function name(...)
-            m_fn = re.search(r"(?:async\s+)?function\s+([a-zA-Z0-9_$]+)\s*\(([^)]*)\)", line)
+            # function / export function / export async function / async function
+            m_fn = re.search(
+                r"(?:export\s+(?:default\s+)?)?(?:async\s+)?function\s+([a-zA-Z0-9_$]+)\s*\(([^)]*)\)",
+                line,
+            )
             if m_fn:
                 name = m_fn.group(1)
                 args = [a.strip() for a in m_fn.group(2).split(",") if a.strip()]
                 if name not in symbols["functions"]:
                     symbols["functions"][name] = {"line": idx + 1, "args": args}
-            # window.name = ... / globalThis.name = ... / const|let|var name = (...) =>
+            # window.name = ... / globalThis.name = ... / (export) const|let|var name = (...) =>
             m_win = re.search(
-                r"(?:(?:window|globalThis)\.([a-zA-Z0-9_$]+)\s*=|(?:const|let|var)\s+([a-zA-Z0-9_$]+)\s*=\s*(?:async\s*)?(?:function|\([^)]*\)\s*=>))",
+                r"(?:(?:window|globalThis)\.([a-zA-Z0-9_$]+)\s*=|(?:export\s+)?(?:const|let|var)\s+([a-zA-Z0-9_$]+)\s*=\s*(?:async\s*)?(?:function|\([^)]*\)\s*=>|[a-zA-Z0-9_$]+\s*=>))",
                 line,
             )
             if m_win:
                 name = m_win.group(1) or m_win.group(2)
                 if name and name not in symbols["functions"]:
                     symbols["functions"][name] = {"line": idx + 1, "args": []}
+            # export const UPPER_CONST = ...
+            m_const = re.match(r"^\s*export\s+const\s+([A-Z][A-Z0-9_]{2,})\s*=", line)
+            if m_const:
+                cname = m_const.group(1)
+                if cname not in symbols["constants"]:
+                    symbols["constants"].append(cname)
     except Exception:
         pass
     return symbols
@@ -818,14 +837,48 @@ def _collect_target_source_files() -> List[str]:
         for rel in CORE_JS_FILES
         if os.path.exists(os.path.join(ROOT_DIR, rel.replace("/", os.sep)))
     ]
+    worker_files = sorted(
+        glob.glob(os.path.join(ROOT_DIR, "cloud_automation", "telegram_bot_worker", "src", "*.js"))
+        + glob.glob(os.path.join(ROOT_DIR, "cloud_automation", "telegram_bot_worker", "tests", "*.mjs"))
+    )
     seen = set()
     ordered: List[str] = []
-    for p in sorted(py_files) + sorted(script_files) + js_files:
+    for p in sorted(py_files) + sorted(script_files) + js_files + worker_files:
         norm = os.path.normpath(p)
         if norm not in seen and os.path.isfile(norm):
             seen.add(norm)
             ordered.append(norm)
     return ordered
+
+
+def _hash_file_normalized(filepath: str) -> str:
+    """Computes a cross-platform (CRLF/LF-normalized) 16-char SHA-256 hex digest."""
+    try:
+        with open(filepath, "rb") as f:
+            raw = f.read().replace(b"\r\n", b"\n")
+        return hashlib.sha256(raw).hexdigest()[:16]
+    except Exception:
+        return "err"
+
+
+def _compute_content_fingerprint(source_files: List[str], rs: Dict[str, Any]) -> str:
+    """Computes a deterministic cross-OS fingerprint across all tracked code, rule, and skill files."""
+    h = hashlib.sha256()
+    h.update(b"fast_index:2.1.0\n")
+    for dom in sorted(SOURCE_REGISTRY.keys()):
+        h.update(f"src:{dom}\n".encode("utf-8"))
+    entries: List[str] = []
+    for fp in source_files:
+        entries.append(f"code:{_rel(fp)}:{_hash_file_normalized(fp)}")
+    for r in rs.get("rules", []):
+        rp = os.path.join(ROOT_DIR, r["file"].replace("/", os.sep))
+        entries.append(f"rule:{r['file']}:{_hash_file_normalized(rp)}")
+    for sk in rs.get("skills", []):
+        sp = os.path.join(ROOT_DIR, sk["file"].replace("/", os.sep))
+        entries.append(f"skill:{sk['file']}:{_hash_file_normalized(sp)}")
+    for item in sorted(entries):
+        h.update((item + "\n").encode("utf-8"))
+    return h.hexdigest()[:16]
 
 
 def _build_verified_source_registry() -> Dict[str, Dict[str, Any]]:
@@ -867,10 +920,14 @@ def build_codebase_index() -> Dict[str, Any]:
     rules_and_skills = discover_rules_and_skills()
     data_stores = discover_data_stores()
 
+    all_target_files = _collect_target_source_files()
+    content_fp = _compute_content_fingerprint(all_target_files, rules_and_skills)
+
     index: Dict[str, Any] = {
-        "version": "2.0.0",
+        "version": "2.1.0",
+        "content_fingerprint": content_fp,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-        "total_files": 0,
+        "total_files": len(all_target_files),
         "total_symbols": 0,
         "total_sources": len(verified_registry),
         "rules_and_skills": rules_and_skills,
@@ -880,9 +937,6 @@ def build_codebase_index() -> Dict[str, Any]:
         "file_index": {},
         "symbol_lookup": {},
     }
-
-    all_target_files = _collect_target_source_files()
-    index["total_files"] = len(all_target_files)
 
     # 1. Parse and index each source file
     for fpath in all_target_files:
@@ -976,7 +1030,7 @@ def generate_markdown_index(index: Dict[str, Any]) -> None:
     data_stores = index.get("data_stores", {"core": [], "caches": []})
 
     lines: List[str] = [
-        "# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)",
+        "# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)",
         "",
         (
             f"> **生成时间**: `{index['updated_at']}` | **代码文件**: `{index['total_files']}` 个 | "
@@ -1075,7 +1129,7 @@ def generate_markdown_index(index: Dict[str, Any]) -> None:
             "# 1. 符号定位（精确 O(1) + 大小写不敏感与模糊建议，支持函数别名与核心 JS）",
             "python tools/fast_index.py symbol crawl_bloomberg",
             "",
-            "# 2. 信源路由查询（支持全部 31 爬虫 + YouTube/X/arXiv）",
+            f"# 2. 信源路由查询（支持全部 {index['total_sources']} 注册信源：隔离爬虫 + YouTube/X/arXiv）",
             "python tools/fast_index.py source bloomberg",
             "",
             "# 3. 全局模糊检索（跨规则、技能、信源、文件与符号）",
@@ -1327,17 +1381,16 @@ def query_data(target_query: str, scan_archives: bool = False) -> List[Dict[str,
 
 
 def is_index_stale() -> bool:
-    """Checks if any tracked code, rule, or skill file changed, was added, or was deleted."""
+    """Checks deterministically (via CRLF/LF-normalized content fingerprint) if code, rules, or skills changed."""
     if not os.path.exists(INDEX_JSON_PATH) or not os.path.exists(INDEX_MD_PATH):
         return True
     try:
-        index_mtime = os.path.getmtime(INDEX_JSON_PATH)
         with open(INDEX_JSON_PATH, "r", encoding="utf-8") as f:
             idx = json.load(f)
     except Exception:
         return True
 
-    if idx.get("version") != "2.0.0":
+    if idx.get("version") != "2.1.0":
         return True
 
     current_files = _collect_target_source_files()
@@ -1346,21 +1399,7 @@ def is_index_stale() -> bool:
     if current_rels != indexed_rels:
         return True
 
-    for fp in current_files:
-        if os.path.getmtime(fp) > index_mtime:
-            return True
-
-    # Also check rules & skills mtime/count
     rs = discover_rules_and_skills()
-    for r in rs["rules"]:
-        rp = os.path.join(ROOT_DIR, r["file"].replace("/", os.sep))
-        if os.path.getmtime(rp) > index_mtime:
-            return True
-    for sk in rs["skills"]:
-        sp = os.path.join(ROOT_DIR, sk["file"].replace("/", os.sep))
-        if os.path.getmtime(sp) > index_mtime:
-            return True
-
     indexed_rules = {r["file"] for r in idx.get("rules_and_skills", {}).get("rules", [])}
     current_rules = {r["file"] for r in rs["rules"]}
     if indexed_rules != current_rules:
@@ -1369,6 +1408,10 @@ def is_index_stale() -> bool:
     indexed_skills = {s["file"] for s in idx.get("rules_and_skills", {}).get("skills", [])}
     current_skills = {s["file"] for s in rs["skills"]}
     if indexed_skills != current_skills:
+        return True
+
+    expected_fp = _compute_content_fingerprint(current_files, rs)
+    if idx.get("content_fingerprint") != expected_fp:
         return True
 
     return False
@@ -1434,7 +1477,7 @@ def main() -> None:
     args = sys.argv[1:]
     if not args or args[0] in ["--build", "build"]:
         t0 = time.time()
-        print("🚀 [FastIndex v2.0] Building codebase, rules & skills index...")
+        print("🚀 [FastIndex v2.1] Building codebase, rules & skills index...")
         idx = build_codebase_index()
         dt = time.time() - t0
         json_sz = _fmt_size(os.path.getsize(INDEX_JSON_PATH))
@@ -1455,7 +1498,7 @@ def main() -> None:
     if cmd in ["--check", "check"]:
         ok, issues = run_health_check()
         if ok:
-            print("✅ [FastIndex Check] 规则体积预算、31+ 信源注册表与索引时效全部健康！")
+            print("✅ [FastIndex Check] 规则体积预算、全量信源注册表与内容指纹索引全部健康！")
             sys.exit(0)
         else:
             print("❌ [FastIndex Check] 检出异常:")

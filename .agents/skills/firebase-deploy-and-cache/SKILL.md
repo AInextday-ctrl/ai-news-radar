@@ -5,34 +5,37 @@ description: Diagnoses GitHub Actions deployment failures and stale Firebase Hos
 
 # Firebase Hosting Deploy & Cache Playbook
 
-## 1. Diagnosing Stale Live Content ("No Change" After Fix)
+## 1. Diagnosing Stale Live Content & Old-Data Rollbacks
 
-When `https://ainewsradar.xyz` or static assets appear unchanged after a push:
+When `https://ainewsradar.xyz` or static assets appear unchanged or older than earlier runs after a push:
 
-1. **Bypass Cloudflare & check Firebase origin directly**:
-   - Inspect live `updated_at` and headers directly against `https://ai-radar-news.web.app` so CDN edge cache and origin state are separated immediately.
-   - Because `/` and `/zh` carry `s-maxage=600` (10-min CDN edge cache), append a cache-busting query string (e.g. `https://ainewsradar.xyz/?cb=<ts>` and `https://ai-radar-news.web.app/?cb=<ts>`) when verifying HTML changes immediately after a CI deploy finishes.
-2. **Verify active Firebase Hosting releases**:
-   - Run `npx firebase-tools hosting:channel:list --site ai-radar-news` and check GitHub Actions CI logs (`Step 12` in `.github/workflows/update_and_deploy.yml`).
+1. **Primary Cloudflare Pages vs Secondary Firebase Origin (`HTTP 509`)**:
+   - **Primary production domain**: `https://ainewsradar.xyz` is served via **Cloudflare Pages** (`ainewsradar-xyz`, unlimited bandwidth) and MUST return `HTTP 200` with the latest `updated_at` in `/data/latest_news.json`.
+   - **Secondary domain**: `https://ai-radar-news.web.app` is served by Firebase Hosting (Spark plan). If it returns **`HTTP 509 Quota Exceeded`**, Firebase's free monthly bandwidth quota is exhausted; treat `https://ainewsradar.xyz` as the authoritative production endpoint.
+   - Because HTML pages (`/`, `/zh`) carry CDN caching headers, append a cache-busting query string (e.g. `https://ainewsradar.xyz/?cb=<ts>` and `https://ainewsradar.xyz/data/latest_news.json?cb=<ts>`) when verifying deploys immediately.
+2. **Stale-Data Rollback Diagnostics (3-Point Check)**:
+   - Compare `updated_at` across local `data/latest_news.json`, `origin/main` (`git show HEAD:public/data/latest_news.json`), and live `https://ainewsradar.xyz/data/latest_news.json`.
+   - Inspect Step 11 (`Commit Updated News Data to Repo`) in the last `[crawl]` Actions run: verify `tools/CODEBASE_INDEX.*` did not abort `git pull --rebase` (`Step 11` now resets `tools/CODEBASE_INDEX.*` drift before staging `data/ public/ .nojekyll`, uses `git diff --cached --quiet`, and retries `--autostash` 3 times).
+   - Verify `.github/workflows/update_and_deploy.yml` keeps `paths-ignore: ['cloud_automation/**']` so Bot Worker pushes do not re-trigger static HTML builds over fresh crawls, and keep using `python tools/safe_sync.py` whose pre-commit & pre-push freshness guards block older local `data/` from overwriting newer `origin/main` (override only via `--allow-stale-data`).
 3. **Inspect GitHub Actions runs & logs on Windows (no `gh` CLI)**:
-   - `gh` is not installed in this environment. Query `https://api.github.com/repos/AInextday-ctrl/ai-news-radar/actions/...` via Python `requests` through local proxy `http://127.0.0.1:7890`.
+   - `gh` is not installed in this environment. Dynamically probe the active local proxy via `python -c "import urllib.request; print(urllib.request.getproxies())"` (usually `127.0.0.1:7897` or `127.0.0.1:7890`) rather than hardcoding `7890`, and let `requests` honor the system proxy automatically when querying `https://api.github.com/repos/AInextday-ctrl/ai-news-radar/actions/...`.
    - Retrieve the GitHub token via `git credential fill` (`protocol=https\nhost=github.com\n\n`).
-   - **Pitfall**: Never use `urllib.request` for `/actions/jobs/{job_id}/logs` — GitHub's `302` redirect to Azure Blob Storage rejects forwarded `Authorization` headers with `401`. Always use `requests.get(..., proxies=...)` (which strips `Authorization` cross-origin) and decode via `r.content.decode('utf-8', errors='replace')` so UTF-8 Chinese log lines are not garbled.
+   - **Pitfall**: Never use `urllib.request` for `/actions/jobs/{job_id}/logs` — GitHub's `302` redirect to Azure Blob Storage rejects forwarded `Authorization` headers with `401`. Always use `requests.get(...)` (which strips `Authorization` cross-origin) and decode via `r.content.decode('utf-8', errors='replace')`.
 4. **Fail loud in CI**:
-   - Never swallow deploy errors with `|| echo`. Ensure `.github/workflows/update_and_deploy.yml` exits non-zero (`exit 1`) on final deploy failure after pruning/retries so frozen deployments never go unnoticed.
+   - Never swallow Firebase deploy errors with `|| echo`, and emit `::error::` if Step 11 fails after 3 push attempts.
 5. **Triggering CI verification when pushing via `tools/safe_sync.py`**:
    - `tools/safe_sync.py` auto-commits dirty working trees with `[skip ci]`, which skips GitHub Actions.
-   - When pushing workflow/deploy fixes that need an immediate CI verification run, run `git add` + `git commit -m "..."` (without `[skip ci]`) **first**, then run `python tools/safe_sync.py` to rebase and push cleanly.
-   - If `tools/safe_sync.py` fails to connect on `127.0.0.1:7890`, inspect the active system proxy via `python -c "import urllib.request; print(urllib.request.getproxies())"` (e.g. `127.0.0.1:7897`) and pass `-c http.proxy=<proxy> -c https.proxy=<proxy>` to `git pull --rebase` / `git push` (with `GIT_TERMINAL_PROMPT=0`); when rebasing frontend-only changes onto newer 24x7 bot data commits, keep upstream `data/` and re-apply only the frontend patch if `origin/main` advanced.
+   - When pushing workflow/deploy fixes that need an immediate CI verification run, pass an explicit commit message without `[skip ci]` (or containing `[crawl]` for full crawl + Gemini summary), e.g. `python tools/safe_sync.py "fix: ... [crawl]"`.
+   - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings. When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
 
 ## 2. Resolving `HTTP 429: Hosting storage quota exceeded`
 
 Even with `retainedReleaseCount` configured, frequent 24x7 deploys can leave orphaned `FINALIZED` versions consuming tens of GB and silently halting new releases.
 
 1. **Prune stale versions via Hosting REST API**:
-   - In Windows PowerShell behind a local proxy, set proxy env vars first:
+   - In Windows PowerShell behind a local proxy, detect or set the active proxy env vars first (`7897` or `7890`, check via `urllib.request.getproxies()`):
      ```powershell
-     $env:HTTP_PROXY='http://127.0.0.1:7890'; $env:HTTPS_PROXY='http://127.0.0.1:7890'
+     $env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'
      ```
    - Inject `GCP_ACCESS_TOKEN` using the project-owning account `ladyvibeslofi@gmail.com` (other local `gcloud` accounts such as `lofishirley@gmail.com` return `403 PERMISSION_DENIED` on `ai-radar-news`):
      ```powershell

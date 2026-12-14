@@ -1,8 +1,8 @@
 # AI News Radar 核心架构、数据契约与符号依赖索引 (Architecture & Data Contract Index)
 
-> **版本**：v5.0  
-> **适用范围**：AI News Radar 全栈系统（采集、31 信源隔离爬虫、研判清洗、SSR/CSR 双轨渲染、CI 22 项硬门禁）  
-> **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)
+> **版本**：v6.0  
+> **适用范围**：AI News Radar 全栈系统（采集、39 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 23 项 CI 硬门禁）  
+> **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)、[`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)
 
 ---
 
@@ -10,15 +10,16 @@
 
 ```mermaid
 flowchart TD
-    subgraph DataProducers ["1. 数据采集与隔离爬虫层 (Producers)"]
+    subgraph DataProducers ["1. 数据采集与隔离爬虫层 (Producers · 42 信源)"]
         A1["apify_crawler.py - X (Twitter) 增量抓取"]
         A2["viral_video_engine.py - YouTube / TikTok"]
-        A3["fetcher.py + crawlers/*_crawler.py (31 个隔离信源爬虫)"]
+        A3["fetcher.py + crawlers/*_crawler.py (39 个隔离信源爬虫 + editorial_dom.py)"]
+        A4["daily_tools_radar.py + free_alternatives_crawler.py - 24h 工具与平替"]
     end
 
     subgraph DataProcessors ["2. 聚合研判与质检清洗层 (Processors & Sentinels)"]
         B1["main.py - 编排聚合与原子持久化"]
-        B2["curator_engine.py / topic_cluster.py - 头条研判与聚焦"]
+        B2["curator_engine.py / topic_cluster.py - 5-Key Gemini 容灾与头条研判"]
         B3["language_sentinel.py - 语言纯度与双语隔离哨兵"]
         B4["processor.py / article_extractor.py - 正文提取与机翻清洗"]
     end
@@ -29,16 +30,16 @@ flowchart TD
         C3[("public/data/latest_news.json (<=850KB) + archive/*/vol_N.json")]
     end
 
-    subgraph DualRendering ["4. 双轨渲染引擎 (Dual-Track Rendering)"]
-        D1["content_publisher.py + tool_news_publisher.py - SSR 静态编译"]
-        D2["public/js/app.js + public/m/js/mobile.js - CSR 动态交互"]
-        D3["public/js/monetization.js + page_theme.js - 联盟与主题同步"]
+    subgraph DualRendering ["4. 多端分发与静态发布 (Cloudflare Pages + Telegram Worker)"]
+        D1["content_publisher.py + tool_news_publisher.py + practical_hub_engine.py - SSR"]
+        D2["public/js/app.js + public/m/js/mobile.js - CSR 动态交互 (Cloudflare Pages 主站)"]
+        D3["scripts/telegram_sync.py -> cloud_automation/telegram_bot_worker/ (D1 + ranker.js)"]
     end
 
     subgraph QualityGates ["5. 质量防护与防回退门禁 (Quality Gates)"]
-        E1["tools/verify_code_integrity.py - 反模式/单测/索引/规则预算校验"]
-        E2["tools/audit_source_crawlers.py - 31 爬虫契约全量审计"]
-        E3["tests/test_data_quality_gate.py - 22 项 CI 生产数据硬性断言"]
+        E1["tools/verify_code_integrity.py - 反模式/单测/内容指纹索引/规则预算"]
+        E2["tools/audit_source_crawlers.py + tools/safe_sync.py - 爬虫审计与防旧数据回退"]
+        E3["tests/test_data_quality_gate.py - 23 项 CI 生产数据硬性断言"]
     end
 
     DataProducers --> DataProcessors
@@ -86,13 +87,16 @@ flowchart TD
 
 | 核心功能 / 业务域 | 生产 / 计算端 (Producer) | 服务端静态渲染 (SSR) | 客户端动态渲染 (CSR) | 门禁与测试 (CI Gate) |
 | :--- | :--- | :--- | :--- | :--- |
-| **31 权威信源定向抓取** | `crawlers/*_crawler.py` (`crawl_*`, `is_*_url`) | `tool_news_publisher.py` | `public/js/app.js` (`openAiNewsModal`) | `tools/audit_source_crawlers.py`<br>`tests/test_data_quality_gate.py` (断言 19, 20, 21) |
+| **39 权威信源定向抓取** | `crawlers/*_crawler.py` + `editorial_dom.py` (`crawl_*`, `is_*_url`) | `tool_news_publisher.py` | `public/js/app.js` (`openAiNewsModal`) | `tools/audit_source_crawlers.py`<br>`tests/test_data_quality_gate.py` (断言 19, 20, 21) |
+| **Practical Hub / 24h 工具 / 平替** | `daily_tools_radar.py` + `free_alternatives_crawler.py` + `tool_fusion.py` | `scripts/practical_hub_engine.py` + `tool_news_publisher.py` | `public/js/app.js` (`renderHomeTools`) | `tests/test_data_quality_gate.py` (断言 23 跨渠道零重复) |
+| **Telegram Bot 权威排重与多语** | `scripts/telegram_sync.py` | `cloud_automation/telegram_bot_worker/src/{config,ranker,broadcaster,db}.js` | `@AINewsRadarxyBot` / `@AINewsRadarDaily` (D1) | `node --test tests/core.test.mjs`<br>`wrangler deploy` |
+| **Gemini 5-Key 轮换与模型降级** | `processor.py` + `topic_cluster.py` + `tweet_classifier.py` + `wechat_engine.py` | `.github/workflows/update_and_deploy.yml` (Step 5/8/15) | — | `tests/test_data_quality_gate.py` (断言 1, 8) |
 | **视频时间解析与防伪** | `viral_video_engine.py`: `parse_relative_time_info()` | `content_publisher.py`: `format_static_video_card()` | `public/js/app.js`: `formatVideoTime()` | `tests/test_video_pipeline.py`<br>`tests/test_data_quality_gate.py` (断言 4, 18) |
 | **中英文纯度与语言隔离** | `language_sentinel.py`: `sanitize_item_language()` | `content_publisher.py` + `tool_news_publisher.py` | `public/js/app.js` + `page_language.js` | `tests/test_data_quality_gate.py` (断言 1, 8) |
 | **后端主库与前端分卷** | `main.py` + `scripts/export_archive_volumes.py` | **必须读取 `data/latest_news.json` 与 `data/master_archive.json`** | `public/js/app.js` 读取 `public/data/latest_news.json` + `vol_N.json` | `tests/test_data_quality_gate.py` (断言 14, 20) |
 | **推文多段落高保真** | `apify_crawler.py`: `fetch_incremental_tweets()` | `content_publisher.py` 保留 `\n\n` | `public/js/app.js` 弹窗多段渲染 | `tests/test_data_quality_gate.py` (断言 5, 10, 11, 12) |
 | **联盟好物与明暗主题** | `tools/build_affiliate_catalog.py` + `fetch_affiliate_images.py` | `tool_news_publisher.py` (`build_theme_toggle_html`) | `public/js/monetization.js` + `page_theme.js` | `tests/test_data_quality_gate.py` (断言 17, 22) |
-| **上线同步与配额治理** | `tools/safe_sync.py` + `tools/prune_firebase_versions.py` | `.github/workflows/update_and_deploy.yml` | Firebase Hosting (`firebase.json`) | `tests/test_data_quality_gate.py` (断言 15, 22) |
+| **上线同步与配额治理** | `tools/safe_sync.py` (含 `updated_at` 护盾) + `prune_firebase_versions.py` | `.github/workflows/update_and_deploy.yml` (`paths-ignore` + Step 11 重试) | **Cloudflare Pages 主站 (`ainewsradar.xyz`)** + Firebase 备站 | `tests/test_data_quality_gate.py` (断言 15, 22, 23) |
 
 ---
 
@@ -114,5 +118,5 @@ flowchart TD
 
 1. **极速检索定位**：优先运行 `python tools/fast_index.py symbol/source/search/data/rules`，禁止对 `data/*.json` 执行慢扫描。
 2. **目录作用域合规**：改动 `crawlers/` 时核对 `crawlers/AGENTS.md`，改动 `public/` 时核对 `public/AGENTS.md`。
-3. **三级防回退验证**：干净子进程导包 -> 下游发布器实跑 -> `verify_code_integrity.py`（含索引自动同步 + 规则 24 KB 预算校验）+ `test_data_quality_gate.py`（22 项断言）。
-4. **安全推送与双端实测**：使用 `python tools/safe_sync.py` 同步推送，并对 `https://ainewsradar.xyz` 与 `https://ai-radar-news.web.app` 现场抓包验收。
+3. **三级防回退验证**：干净子进程导包 -> 下游发布器实跑 -> `verify_code_integrity.py`（含跨平台内容指纹索引校验 + 规则 24 KB 预算校验）+ `test_data_quality_gate.py`（23 项断言）。
+4. **安全推送与线上实测**：使用 `python tools/safe_sync.py` 同步推送（内置防旧数据回退护盾），并在主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages）现场抓包验证 HTTP `200` 与最新 `updated_at`。

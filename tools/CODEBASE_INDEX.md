@@ -1,6 +1,6 @@
-# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.0)
+# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)
 
-> **生成时间**: `2026-12-14 16:58:26 UTC` | **代码文件**: `138` 个 | **索引符号**: `1561` 个 | **注册信源**: `42` 个 | **作用域规则**: `3` 个 | **本地技能**: `3` 个
+> **生成时间**: `2026-12-14 17:16:00 UTC` | **代码文件**: `155` 个 | **索引符号**: `1753` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,22 +9,24 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `16,041 B` | `66.8%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `17,240 B` | `71.8%` | `OK` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `3,719 B` | `15.5%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `11,290 B` | `47.0%` | `OK` |
-| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,125 B` | `25.5%` | `OK` |
+| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,404 B` | `26.7%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `3,922 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
-| **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `3,225 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `9,131 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
+| **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `3,549 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `10,087 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
+| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `3,354 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
 
 ## 2. 核心架构与功能分层 (Architectural Tiers)
 
 ### 信源抓取与解析层 (Dedicated Source Crawlers)
-*31 个隔离权威信源爬虫、通用内容过滤器（content_filters.py）与统一路由导出（__init__.py）。*
+*39 个隔离权威信源爬虫、共享 DOM 纯化层（editorial_dom.py）、通用过滤器（content_filters.py）与统一路由导出（__init__.py）。*
 
 - [`crawlers/__init__.py`](../crawlers/__init__.py) (4.9 KB): `No exported symbols`
 - [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (28.1 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
@@ -117,13 +119,30 @@
 - [`public/js/chinese_converter.js`](../public/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/m/js/mobile.js`](../public/m/js/mobile.js) (103.6 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
 
+### Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)
+*Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
+
+- [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (69.9 KB): `parseJsonArray, normalizeImageUrl, sendTodayBriefingDm, sendPremiumListDm, parseItemMeta...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (30.4 KB): `buildArticleDeepLink, buildRealtimeDeepLink, buildActionDeepLink, getLocalizedShareLabel, buildShareGroupUrl...`
+- [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (5.9 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getPricingPlans, getAdminIds...`
+- [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (5.0 KB): `processVipExpirations, pickDigestLangForSlot, maybePushScheduledDigest, runScheduledTasks`
+- [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (13.3 KB): `inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow, formatDndWindowLabel...`
+- [`cloud_automation/telegram_bot_worker/src/formatter.js`](../cloud_automation/telegram_bot_worker/src/formatter.js) (9.4 KB): `applyCjkSpacing, splitIntoAiryParagraphs, formatSingleBulletHtml, formatBodyParagraphHtml, formatEditorialListItem...`
+- [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (42.1 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
+- [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (10.0 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleAdminSetup`
+- [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (15.2 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
+- [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (12.2 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
+- [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (5.3 KB): `escapeHtml, tgCall, sendMessage, editMessageText, sendPhoto...`
+- [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (5.9 KB): `parseJsonArray, getLocalizedArticle`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (18.1 KB): `No exported symbols`
+
 ### 工程运维与自动化工具链 (DevOps, Index & Catalog Tools)
-*极速索引同步、免锁安全推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*
+*极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*
 
 - [`tools/audit_source_crawlers.py`](../tools/audit_source_crawlers.py) (8.5 KB): `audit_all_crawlers`
 - [`tools/build_affiliate_catalog.py`](../tools/build_affiliate_catalog.py) (4.1 KB): `validate_catalog, sync_into_monetization_js`
 - [`tools/check_seo_descriptions.py`](../tools/check_seo_descriptions.py) (2.6 KB): `check`
-- [`tools/fast_index.py`](../tools/fast_index.py) (66.0 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
+- [`tools/fast_index.py`](../tools/fast_index.py) (68.4 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (8.1 KB): `main`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
 - [`tools/prune_firebase_versions.py`](../tools/prune_firebase_versions.py) (6.7 KB): `prune_old_versions`
@@ -136,7 +155,7 @@
 - [`tools/verify_seo_fixes.py`](../tools/verify_seo_fixes.py) (2.9 KB): `verify`
 
 ### 流水线核心辅助脚本 (Active Pipeline Scripts)
-*CI/CD 与日常数据同步调用的榜单更新、工具配图本地化、分卷导出与 IndexNow 推送脚本。*
+*CI/CD 与日常数据同步调用的榜单更新、Telegram 同步、Practical Hub、工具雷达与 IndexNow 推送脚本。*
 
 - [`scripts/update_arena_leaderboard.py`](../scripts/update_arena_leaderboard.py) (12.2 KB): `sync_arena_leaderboard, run_daily_scheduler`
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
@@ -148,9 +167,13 @@
 - [`scripts/enrich_github_tools.py`](../scripts/enrich_github_tools.py) (13.3 KB): `clean_url, get_mshots_url, extract_gh_owner_repo, fetch_readme, extract_website_from_readme...`
 - [`scripts/enrich_tool_media.py`](../scripts/enrich_tool_media.py) (9.2 KB): `clean_url, get_website_screenshot_url, extract_github_readme_images, enrich_tool, main`
 - [`scripts/update_prompt_templates.py`](../scripts/update_prompt_templates.py) (9.9 KB): `main`
+- [`scripts/telegram_sync.py`](../scripts/telegram_sync.py) (21.9 KB): `normalize_media_url, is_premium_item, build_article_web_url, extract_body_en, extract_body_zh...`
+- [`scripts/practical_hub_engine.py`](../scripts/practical_hub_engine.py) (60.6 KB): `build_practical_hub_records, build_practical_hub_pages`
+- [`scripts/daily_tools_radar.py`](../scripts/daily_tools_radar.py) (21.9 KB): `classify_tool_sector, fetch_github_daily_trending, fetch_hf_trending_spaces, fetch_hn_show_ai_tools, fetch_product_hunt_daily_ai...`
+- [`scripts/free_alternatives_crawler.py`](../scripts/free_alternatives_crawler.py) (40.6 KB): `is_option_a_true_zero_cost, extract_replaces_info, classify_scenario, fetch_github_open_source_alternatives, fetch_hn_alternatives...`
 
 ### 工程规范与数据质量门禁 (Quality Gates & Verification)
-*22 项数据质量硬性门禁、视频时效单元测试、27+ 爬虫单测与全工程防回退静态校验。*
+*23 项数据质量硬性门禁、视频时效单元测试、全量爬虫单测与全工程防回退静态校验。*
 
 - [`tests/test_anthropic_crawler.py`](../tests/test_anthropic_crawler.py) (5.2 KB): `TestAnthropicCrawler`
 - [`tests/test_arstechnica_crawler.py`](../tests/test_arstechnica_crawler.py) (4.1 KB): `TestArsTechnicaCrawler`
@@ -209,7 +232,7 @@
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.4 KB`)
-- **`public/data/latest_news.json`** (`626.4 KB`)
+- **`public/data/latest_news.json`** (`631.5 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `30.70 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
@@ -269,7 +292,7 @@
 # 1. 符号定位（精确 O(1) + 大小写不敏感与模糊建议，支持函数别名与核心 JS）
 python tools/fast_index.py symbol crawl_bloomberg
 
-# 2. 信源路由查询（支持全部 31 爬虫 + YouTube/X/arXiv）
+# 2. 信源路由查询（支持全部 42 注册信源：隔离爬虫 + YouTube/X/arXiv）
 python tools/fast_index.py source bloomberg
 
 # 3. 全局模糊检索（跨规则、技能、信源、文件与符号）
