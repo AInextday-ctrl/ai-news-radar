@@ -72,6 +72,8 @@ jobs:
       - name: Dual Edition Static Prerender & SEO Publisher
         env:
           SKIP_INDEXNOW: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python tool_news_publisher.py
           python content_publisher.py
@@ -194,6 +196,8 @@ jobs:
         env:
           TG_WORKER_URL: ${{ secrets.TG_WORKER_URL }}
           TG_SYNC_SECRET: ${{ secrets.TG_SYNC_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONIOENCODING: 'utf-8'
         run: |
           if [ -n "$TG_WORKER_URL" ] && [ -n "$TG_SYNC_SECRET" ]; then
