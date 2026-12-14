@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI生成代码的生产环境可靠性挑战与落地反思 | AI 资讯雷达</title>
-  <meta name="description" content="开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报">
-  <meta name="ainr-tags" content="💡 Practical Skills, news, VentureBeat, How to make AI-generated code reliable enough for production, 💡 实战技巧, AI生成代码的生产环境可靠性挑战与落地反思, 代码工程增强, VentureBeat AI, 今日要闻">
+  <title>如何使人工智能生成的代码足够可靠以用于生产 | AI 资讯雷达</title>
+  <meta name="description" content="今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据">
+  <meta name="ainr-tags" content="💡 Practical Skills, news, VentureBeat, How to make AI-generated code reliable enough for production, 💡 实战技巧, 如何使人工智能生成的代码足够可靠以用于生产, 代码工程增强, VentureBeat AI, 今日要闻">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/2ad80e871bc616dd">
@@ -18,14 +18,14 @@
   
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
-  <meta property="og:title" content="AI生成代码的生产环境可靠性挑战与落地反思 | AI 资讯雷达">
-  <meta property="og:description" content="开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报">
+  <meta property="og:title" content="如何使人工智能生成的代码足够可靠以用于生产 | AI 资讯雷达">
+  <meta property="og:description" content="今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据">
   <meta property="og:image" content="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75">
   <meta property="og:image:secure_url" content="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AI生成代码的生产环境可靠性挑战与落地反思">
+  <meta property="og:image:alt" content="如何使人工智能生成的代码足够可靠以用于生产">
   <meta property="og:url" content="https://ainewsradar.xyz/zh/news/2ad80e871bc616dd">
   <meta property="og:type" content="article">
   
@@ -36,19 +36,19 @@
   <meta name="twitter:creator" content="@ainewsradar">
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/2ad80e871bc616dd">
-  <meta name="twitter:title" content="AI生成代码的生产环境可靠性挑战与落地反思 | AI 资讯雷达">
-  <meta name="twitter:description" content="开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报">
+  <meta name="twitter:title" content="如何使人工智能生成的代码足够可靠以用于生产 | AI 资讯雷达">
+  <meta name="twitter:description" content="今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据">
   <meta name="twitter:image" content="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75">
   <meta property="twitter:image" content="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75">
-  <meta name="twitter:image:alt" content="AI生成代码的生产环境可靠性挑战与落地反思">
+  <meta name="twitter:image:alt" content="如何使人工智能生成的代码足够可靠以用于生产">
 
   <!-- Academic & GEO Citation Meta Tags -->
-  <meta name="citation_title" content="AI生成代码的生产环境可靠性挑战与落地反思">
+  <meta name="citation_title" content="如何使人工智能生成的代码足够可靠以用于生产">
   <meta name="citation_publication_date" content="2026-12-13">
   <meta name="citation_author" content="VentureBeat">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/2ad80e871bc616dd">
-  <meta name="citation_abstract" content="开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报">
+  <meta name="citation_abstract" content="今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -105,15 +105,15 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "AI生成代码的生产环境可靠性挑战与落地反思",
+          "name": "如何使人工智能生成的代码足够可靠以用于生产",
           "item": "https://ainewsradar.xyz/zh/news/2ad80e871bc616dd"
         }
       ]
     },
     {
       "@type": "NewsArticle",
-      "headline": "AI生成代码的生产环境可靠性挑战与落地反思",
-      "description": "开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报",
+      "headline": "如何使人工智能生成的代码足够可靠以用于生产",
+      "description": "今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据",
       "image": [
         "https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75"
       ],
@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/2ad80e871bc616dd",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、人工智能从中得出答案的精选法律内容库，以及将所有这些联系在一起的 API。\n\n我给自己两周时间将其投入生产。几年前，我会将其范围限制为 2 到 3 个月。\n\n它按计划在生产中运行，并且此后一直保持运行状态。但速度并不是我想写的。让我印象深刻的是我学到的关于可靠性的知识，因为同样的人工智能工具可以让两周的时间成为可能，也让运送易碎物品变得非常容易。\n\n该堆栈没什么奇特的：Supabase 作为主干，它为我提供了 Postgres、通过 pgvector 进行身份验证和矢量搜索以获取合法内容，以及 Python 摄取作业和顶部的 API 层。我自始至终都使用人工智能编码助手。 GitHub Copilot 位于我的编辑器中，我使用代理工具来完成更大的工作，例如编写源连接器、生成数据模型和起草数据库迁移。\n\n令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来需要我一天时间才能完成的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。\n\n就在那时我意识到我有问题。一切都很顺利，但我不相信其中任何一个。\n\n工具给我的几乎每一段代码都处理了一切顺利的情况。源返回干净的记录，页面加载，模式匹配。对于演示来说这很好。但生产数据平台主要是关于出现问题时会发生什么，而律师数据不断出错。同一位律师出现在三个来源中，其名字有三种拼写。公司改变其执业领域。许可证状态发生变化，但没有人告诉您。\n\n对于合法产品来说，这些都不是表面问题。推荐不再执业的律师或不处理案件类型的律师是一种会永远失去用户信任的错误。\n\n除非我要求，否则这些都不会出现在生成的代码中。公平地说，这并不是工具的错。我没有告诉他们这些案件，他们也不知道你的消息来源有多混乱。但这意味着我节省了建设时间，我必须花时间进行加固。粗略地讲，前 4 天用于建造这个东西，接下来的 8 天用于确保安全。\n\n这个比例是我拿走的最有用的东西。人工智能大大缩短了我的构建时间。它根本没有缩短我的可靠性时间。如果说有什么不同的话，那就是可靠性成为了工作的重中之重。\n\n首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析到一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从来没有单独提出过这个建议。\n\n其次，我把合同放在边缘。对于每个来源，我写下了我所期望的内容：字段、类型、哪些可以为空、粗略的记录计数。然后我在任何内容到达主数据库之前强制执行该操作。当消息来源违反合同时，管道会停止并提醒我，而不是悄悄加载错误的数据，这些数据稍后会作为错误的建议浮出水面。人工智能在这里确实很有用。给它一个示例文件，它会在几秒钟内起草一份架构检查。我的工作是决定哪些检查应该阻止负载，哪些检查应该只发出警告。\n\n第三，我将测试视为规范，而不是事后的想法。由于人工智能编写了如此多的代码，我无法给予每一行我自己的关注。所以我把它翻过来。我把注意力集中在描述系统必须做什么的测试上，并使生成的代码证明自己的能力：对匹配和转换逻辑的单元测试，以及一些端到端检查，这些检查在整个平台上运行了一组已知的小律师和法律问题，并将结果与​​我的预期进行了比较。当人工智能生成的代码未通过这些测试时，我并没有争论。我修复了它或重新生成了它。\n\n我还会再次做同样的事情：我在第一周添加了日志记录、指标和警报。每项作业都会向一个地方报告记录计数、运行时间和故障。当我上线时，我已经知道正常是什么样子，所以异常很快就脱颖而出了。",
-      "wordCount": 1692,
+      "articleBody": "今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、人工智能从中得出答案的精选法律内容库，以及将所有这些联系在一起的 API。\n\n我给自己两周时间将其投入生产。几年前，我会将其范围限制为 2 到 3 个月。\n\n它按计划在生产中运行，并且此后一直保持运行状态。但速度并不是我想写的。让我印象深刻的是我学到的关于可靠性的知识，因为同样的人工智能工具可以让两周的时间成为可能，也让运送易碎物品变得非常容易。\n\n该堆栈没什么奇特的：Supabase 作为主干，它为我提供了 Postgres、通过 pgvector 进行身份验证和矢量搜索以获取合法内容，以及 Python 摄取作业和顶部的 API 层。我自始至终都使用人工智能编码助手。 GitHub Copilot 位于我的编辑器中，我使用代理工具来完成更大的工作，例如编写源连接器、生成数据模型和起草数据库迁移。\n\n令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来要花一天时间的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。\n\n就在那时我意识到我有问题。一切都很顺利，但我不相信其中任何一个。\n\n工具给我的几乎每一段代码都处理了一切顺利的情况。源返回干净的记录，页面加载，模式匹配。对于演示来说这很好。但生产数据平台主要是关于出现问题时会发生什么，而律师数据不断出错。同一位律师出现在三个来源中，其名字有三种拼写。公司改变其执业领域。许可证状态发生变化，但没有人告诉您。\n\n对于合法产品来说，这些都不是表面问题。推荐不再执业的律师或不处理案件类型的律师是一种会永远失去用户信任的错误。\n\n除非我要求，否则这些都不会出现在生成的代码中。公平地说，这并不是工具的错。我没有告诉他们这些案件，他们也不知道你的消息来源有多混乱。但这意味着我节省了建设时间，我必须花时间进行加固。粗略地讲，前 4 天用于建造这个东西，接下来的 8 天用于确保安全。\n\n这个比例是我拿走的最有用的东西。人工智能大大缩短了我的构建时间。它根本没有缩短我的可靠性时间。如果说有什么不同的话，那就是可靠性成为了工作的重中之重。\n\n首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析为一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从未单独提出过建议。\n\n其次，我把合同放在边缘。对于每个来源，我写下了我所期望的内容：字段、类型、哪些可以为空、粗略的记录计数。然后我在任何内容到达主数据库之前强制执行该操作。当消息来源违反合同时，管道会停止并提醒我，而不是悄悄加载错误的数据，这些数据稍后会作为错误的建议浮出水面。人工智能在这里确实很有用。给它一个示例文件，它会在几秒钟内起草一份架构检查。我的工作是决定哪些检查应该阻止负载，哪些检查应该只发出警告。\n\n第三，我将测试视为规范，而不是事后的想法。由于人工智能编写了如此多的代码，我无法给予每一行我自己的关注。所以我把它翻过来。我把注意力集中在描述系统必须做什么的测试上，并使生成的代码证明自己的能力：对匹配和转换逻辑的单元测试，以及一些端到端检查，这些检查在整个平台上运行了一组已知的小律师和法律问题，并将结果与​​我的预期进行了比较。当人工智能生成的代码未通过这些测试时，我并没有争论。我修复了它或重新生成了它。\n\n我还会再次做同样的事情：我在第一周添加了日志记录、指标和警报。每项作业都会向一个地方报告记录计数、运行时间和故障。当我上线时，我已经知道正常是什么样子，所以异常很快就脱颖而出了。",
+      "wordCount": 1683,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat",
       "isBasedOn": "https://venturebeat.com/orchestration/ai-generated-pipelines-can-pass-a-demo-and-still-put-production-data-at-risk?ref=ainewsradar",
       "about": [
@@ -169,10 +169,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "AI生成代码的生产环境可靠性挑战与落地反思 的核心事实与事件脉络是什么？",
+          "name": "如何使人工智能生成的代码足够可靠以用于生产 的核心事实与事件脉络是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "法律科技产品LawOnSight开发者：探讨AI编程助手在大幅缩短开发周期的同时，暴露出的生产环境异常处理与边界漏洞 AI工具倾向于处理理想化路径，缺乏对复杂脏数据和实际业务异常场景的默认认知 开发者两周内借助AI助手成功上线法律AI数据平台LawOnSight。 强调生产环境的稳定性取决于工程师对复杂现实场景的精细控制而非生成速度。"
+            "text": "创投人工智能：如何使人工智能生成的代码足够可靠以用于生产 自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。 VentureBeat AI在全球产业与技术前沿一线。 如何使人工智能生成的代码足够可靠以用于生产。"
           }
         },
         {
@@ -180,7 +180,7 @@
           "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AI编程工具正在将软件开发的瓶颈从“编写代码的语法效率”彻底转移到“定义系统的架构边界与容错逻辑”。当Vibe Coding能够轻松搞定常规逻辑时，企业对资深工程师的核心诉求已转向对复杂业务异常与数据清洗的深度校验能力。"
+            "text": "如何使人工智能生成的代码足够可靠以用于生产。 今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面后面有一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、精心策划的法律数据库库。"
           }
         }
       ]
@@ -226,7 +226,7 @@
       
       <!-- Preview Image -->
       <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-        <img src="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75" alt="AI生成代码的生产环境可靠性挑战与落地反思" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+        <img src="https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&q=75" alt="如何使人工智能生成的代码足够可靠以用于生产" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
         <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
@@ -239,14 +239,14 @@
       <div class="p-6 sm:p-10 lg:p-12">
         
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
-          AI生成代码的生产环境可靠性挑战与落地反思
+          如何使人工智能生成的代码足够可靠以用于生产
         </h1>
         <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: VentureBeat AI</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验
+            今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据
           </p>
         </div>
 
@@ -256,7 +256,7 @@
             <span>⚡</span> <span>核心要点提炼与关键事实</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>法律科技产品LawOnSight开发者：探讨AI编程助手在大幅缩短开发周期的同时，暴露出的生产环境异常处理与边界漏洞</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>AI工具倾向于处理理想化路径，缺乏对复杂脏数据和实际业务异常场景的默认认知</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键技术规格】</strong>开发者两周内借助AI助手成功上线法律AI数据平台LawOnSight。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心诉求与态度】</strong>强调生产环境的稳定性取决于工程师对复杂现实场景的精细控制而非生成速度。</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>创投人工智能：如何使人工智能生成的代码足够可靠以用于生产</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键技术规格】</strong>VentureBeat AI在全球产业与技术前沿一线。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>如何使人工智能生成的代码足够可靠以用于生产。</li>
           </ul>
         </section>
         
@@ -281,7 +281,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">该堆栈没什么奇特的：Supabase 作为主干，它为我提供了 Postgres、通过 pgvector 进行身份验证和矢量搜索以获取合法内容，以及 Python 摄取作业和顶部的 API 层。我自始至终都使用人工智能编码助手。 GitHub Copilot 位于我的编辑器中，我使用代理工具来完成更大的工作，例如编写源连接器、生成数据模型和起草数据库迁移。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来需要我一天时间才能完成的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">令我惊讶的是第一个版本的完成速度如此之快。到第四天结束时，数据已开始端到端流动，应用程序可以回答问题并建议律师。本来要花一天时间的连接器，每个都需要一两个小时。迁移和行级安全策略既无聊又正确。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">就在那时我意识到我有问题。一切都很顺利，但我不相信其中任何一个。</p>
 
@@ -295,7 +295,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">这个比例是我拿走的最有用的东西。人工智能大大缩短了我的构建时间。它根本没有缩短我的可靠性时间。如果说有什么不同的话，那就是可靠性成为了工作的重中之重。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析到一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从来没有单独提出过这个建议。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">首先，我使每个负载都是幂等的。每个摄取作业都必须安全地运行两次，而不会创建重复的律师或半更新的记录。这意味着更新插入以稳定标识符而不是附加为关键，每个批次都有一个运行 ID，以及只有在加载完全成功后才会交换的暂存表。我还添加了一个匹配步骤，以便来自不同来源的同一律师解析为一份个人资料。一旦我准确地描述了我想要的东西，人工智能就对此进行了很好的重构。它只是从未单独提出过建议。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">其次，我把合同放在边缘。对于每个来源，我写下了我所期望的内容：字段、类型、哪些可以为空、粗略的记录计数。然后我在任何内容到达主数据库之前强制执行该操作。当消息来源违反合同时，管道会停止并提醒我，而不是悄悄加载错误的数据，这些数据稍后会作为错误的建议浮出水面。人工智能在这里确实很有用。给它一个示例文件，它会在几秒钟内起草一份架构检查。我的工作是决定哪些检查应该阻止负载，哪些检查应该只发出警告。</p>
 
@@ -312,7 +312,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI编程工具正在将软件开发的瓶颈从“编写代码的语法效率”彻底转移到“定义系统的架构边界与容错逻辑”。当Vibe Coding能够轻松搞定常规逻辑时，企业对资深工程师的核心诉求已转向对复杂业务异常与数据清洗的深度校验能力。</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">如何使人工智能生成的代码足够可靠以用于生产。 今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面后面有一个数据平台：从多个公共来源提取的律师和公司记录、执业领域数据、精心策划的法律数据库库。</p>
         </div>
         
 
@@ -409,8 +409,8 @@
     const NEWS_DATA = {
       id: "2ad80e871bc616dd",
       type: "news",
-      title: "AI生成代码的生产环境可靠性挑战与落地反思",
-      snippet: "开发者分享利用AI助手两周内构建法律AI平台LawOnSight的实践，指出AI生成的代码在异常处理和数据真实性上面临严峻考验 — 来自 VentureBeat 的第一现场报道：AI生成代码的生产环境可靠性挑战与落地反思。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报",
+      title: "如何使人工智能生成的代码足够可靠以用于生产",
+      snippet: "今年早些时候，我开始构建 LawOnSight，这是一款人工智能产品，可以帮助人们用简单的语言理解法律问题，然后找到真正处理此类案件的律师。聊天界面的背后是一个数据平台：从多个公共来源提取的律师和事务所记录、执业领域数据",
       url: window.location.href,
       image_url: "https://images.ctfassets.net/jdtwqhzvc2n1/3KtH0Ln4PApL8BZTyAArIF/8311381901375ef73adfe6f1d4a1014e/u7277289442_Lighter._More_colorful._--ar_169_--edit_httpss.mj_2d998e23-14e1-4384-8736-ac1cf11116fb_0.png?w=800&amp;q=75"
     };
@@ -418,7 +418,7 @@
     function shareDirect(platform) {
       const baseShareUrl = window.location.origin + window.location.pathname;
       const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
-      const title = "AI生成代码的生产环境可靠性挑战与落地反思";
+      const title = "如何使人工智能生成的代码足够可靠以用于生产";
       const rawTitle = title.replace(/<[^>]+>/g, '').trim();
       const cleanTitleX = rawTitle.slice(0, 140);
       const cleanTitleThreads = rawTitle.slice(0, 300);
