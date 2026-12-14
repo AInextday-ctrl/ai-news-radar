@@ -44,6 +44,9 @@ async function handleArticleSync(request, env) {
   if (body?.replace_practical_hub) {
     await env.DB.prepare("DELETE FROM articles WHERE category IN ('freebies', 'consumer_ai', 'playbooks')").run();
   }
+  if (body?.replace_celebrity) {
+    await env.DB.prepare("DELETE FROM articles WHERE category = 'celebrity'").run();
+  }
   const newlyAdded = [];
   let inserted = 0;
   let updated = 0;

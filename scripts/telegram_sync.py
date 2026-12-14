@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -57,6 +58,66 @@ PREMIUM_SOURCES = {
     "Barron's",
     "Forbes",
 }
+
+TIER1_AI_LEADERS = {
+    "@sama", "@elonmusk", "@karpathy", "@ylecun", "@demishassabis", "@sundarpichai",
+    "@satyanadella", "@darioamodei", "@gregbrockman", "@gdb", "@fchollet", "@drjimfan",
+    "@emollick", "@bindureddy", "@rowancheung", "@openai", "@openaidevs", "@anthropicai",
+    "@claudeai", "@googledeepmind", "@googleai", "@xai", "@aiatmeta", "@nvidia",
+    "@huggingface", "@perplexity_ai", "@aravsrinivas", "@cursor_ai", "@jeffdean",
+    "@ilyasut", "@mustafasuleyman", "@timsweeneyepic", "@mattshumer_", "@rohanpaul_ai",
+    "@higgsfield_ai", "@willdepue", "@thsottiaux", "@arena", "@vercel", "@rauchg",
+    "@levelsio", "@swyx", "@simonw", "@amasad", "@bcherny", "@steipete", "@hardmaru",
+    "@goodfellow_ian", "@lexfridman", "@chamath", "@paulg", "@pmarca", "@balajis",
+}
+
+SPAM_TWEET_RE = re.compile(
+    r"(giveaway|win\s+1\s+year|赢得\s*1\s*年|retweet\s+to\s+win|airdrop|drop\s+your\s+wallet|"
+    r"free\s+claude\s+pro|comment\s+['\"]|follow\s+\+\s+rt|memecoin|\$sol\b)",
+    re.I,
+)
+
+LOW_SIGNAL_HANDLES = {
+    "@dear_autumn0403", "@arabnewspk", "@philippinestar", "@soayeb_0x",
+    "@slash1sol", "@aiden_tech_ai", "@sadcreatortalks", "@retrochainer",
+}
+
+
+def _parse_metric_number(val: Any) -> float:
+    s = str(val or "").strip().lower().replace(",", "")
+    if not s:
+        return 0.0
+    mult = 1.0
+    if s.endswith("m"):
+        mult = 1_000_000.0
+        s = s[:-1]
+    elif s.endswith("k"):
+        mult = 1_000.0
+        s = s[:-1]
+    try:
+        return float(s) * mult
+    except ValueError:
+        return 0.0
+
+
+def _score_celebrity_item(item: Dict[str, Any]) -> Tuple[int, float, str]:
+    handle = str(item.get("author_handle") or "").strip().lower()
+    if handle and not handle.startswith("@"):
+        handle = f"@{handle}"
+    text = f"{item.get('title_en', '')} {item.get('title_zh', '')} {item.get('full_text_en', '')}"
+    if handle in LOW_SIGNAL_HANDLES or SPAM_TWEET_RE.search(text):
+        return (-1, 0.0, "")
+
+    metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
+    likes = _parse_metric_number(metrics.get("likes"))
+    views = _parse_metric_number(metrics.get("views"))
+    verified = bool(metrics.get("verified"))
+    has_media = bool(item.get("video_url") or item.get("image_url") or item.get("cover_image"))
+
+    is_tier1 = handle in TIER1_AI_LEADERS
+    tier = 2 if is_tier1 else (1 if verified and (likes >= 80 or views >= 10_000) else 0)
+    score = likes * 2.0 + views * 0.01 + (500.0 if has_media else 0.0) + (250.0 if item.get("video_url") else 0.0)
+    return (tier, score, str(item.get("raw_published_at") or ""))
 
 
 def normalize_media_url(url: Optional[str]) -> str:
@@ -151,13 +212,30 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not title_en and not title_zh:
         return None
 
-    # Keep celebrity titles concise (first line / 140 chars) while full text goes into body
+    # Pack structured X (Twitter) metadata (name, handle, verified, video_url, metrics) for X-style feed rendering!
+    author_field = str(item.get("author") or "").strip()
     if cat == "celebrity":
-        author = str(item.get("author") or item.get("author_handle") or "AI Leader").strip()
+        name = str(item.get("author") or item.get("author_handle") or "AI Leader").strip()
+        handle = str(item.get("author_handle") or "").strip()
+        if handle and not handle.startswith("@"):
+            handle = f"@{handle}"
+        metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
+        video_url = normalize_media_url(item.get("video_url"))
+        x_meta = {
+            "name": name,
+            "handle": handle,
+            "verified": bool(metrics.get("verified")),
+            "video_url": video_url,
+            "likes": str(metrics.get("likes") or ""),
+            "retweets": str(metrics.get("retweets") or ""),
+            "comments": str(metrics.get("comments") or ""),
+            "views": str(metrics.get("views") or ""),
+        }
+        author_field = json.dumps(x_meta, ensure_ascii=False, separators=(",", ":"))
         first_en = title_en.split("\n")[0][:130].strip()
         first_zh = title_zh.split("\n")[0][:110].strip()
-        title_en = f"{author}: {first_en}" if author and not first_en.startswith(author) else first_en
-        title_zh = f"{author}: {first_zh}" if author and not first_zh.startswith(author) else first_zh
+        title_en = f"{name}: {first_en}" if name and not first_en.startswith(name) else first_en
+        title_zh = f"{name}: {first_zh}" if name and not first_zh.startswith(name) else first_zh
 
     cover = normalize_media_url(item.get("cover_image") or item.get("image_url"))
     inline_raw = item.get("inline_images")
@@ -188,7 +266,7 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         "inline_images": inline_images,
         "source_url": str(item.get("url") or "").strip(),
         "web_url": "",
-        "author": str(item.get("author") or "").strip(),
+        "author": author_field,
         "published_at": str(item.get("raw_published_at") or datetime.now(timezone.utc).isoformat()),
     }
 
@@ -246,16 +324,23 @@ def collect_items_to_sync(
 
     selected: List[Dict[str, Any]] = []
     for cat, rows in by_cat.items():
-        rows.sort(
-            key=lambda x: (
-                1 if (cat == "news" and is_premium_item(x)) else 0,
-                str(x.get("raw_published_at") or ""),
-            ),
-            reverse=True,
-        )
+        if cat == "celebrity":
+            # Filter out spam/giveaways and prioritize Tier-1 Silicon Valley AI leaders with photos/videos
+            scored = [(_score_celebrity_item(x), x) for x in rows]
+            scored = [pair for pair in scored if pair[0][0] >= 0]
+            scored.sort(key=lambda pair: pair[0], reverse=True)
+            rows = [pair[1] for pair in scored]
+        else:
+            rows.sort(
+                key=lambda x: (
+                    1 if (cat == "news" and is_premium_item(x)) else 0,
+                    str(x.get("raw_published_at") or ""),
+                ),
+                reverse=True,
+            )
         for item in rows[: cat_limits[cat]]:
             item_id = str(item.get("id") or "")
-            if not seed_mode and item_id in ledger:
+            if not seed_mode and cat != "celebrity" and item_id in ledger:
                 continue
             transformed = transform_item_for_worker(item)
             if transformed:
@@ -272,6 +357,7 @@ def sync_to_worker(
     push_public_digest: bool = False,
     replace_daily_tools: bool = False,
     replace_practical_hub: bool = False,
+    replace_celebrity: bool = False,
     batch_size: int = 25,
 ) -> Tuple[int, int]:
     endpoint = f"{worker_url.rstrip('/')}/internal/sync"
@@ -292,6 +378,7 @@ def sync_to_worker(
             "push_public_digest": push_public_digest if is_last else False,
             "replace_daily_tools": replace_daily_tools if is_first else False,
             "replace_practical_hub": replace_practical_hub if is_first else False,
+            "replace_celebrity": replace_celebrity if is_first else False,
         }
         resp = requests.post(endpoint, headers=headers, json=payload, timeout=30)
         resp.raise_for_status()
@@ -368,6 +455,7 @@ def main() -> None:
         print("✅ [Telegram Sync] No new incremental items to sync.")
         return
 
+    has_celebs = any(x["category"] == "celebrity" for x in items)
     inserted, updated = sync_to_worker(
         worker_url=worker_url,
         sync_secret=sync_secret,
@@ -376,6 +464,7 @@ def main() -> None:
         push_public_digest=args.push_digest,
         replace_daily_tools=bool(daily_tools),
         replace_practical_hub=bool(hub_items),
+        replace_celebrity=has_celebs,
     )
 
     now_iso = datetime.now(timezone.utc).isoformat()

@@ -87,6 +87,19 @@ class TestTelegramSync(unittest.TestCase):
         assert celeb is not None
         self.assertTrue(celeb["title_en"].startswith("Sam Altman:"))
         self.assertIn("Second paragraph", celeb["body_en"])
+        import json
+        from scripts.telegram_sync import _score_celebrity_item
+
+        celeb_meta = json.loads(celeb["author"])
+        self.assertEqual(celeb_meta["name"], "Sam Altman")
+        self.assertEqual(
+            _score_celebrity_item({"author_handle": "@Aiden_Tech_Ai", "title_zh": "赢得 1 年 CLAUDE PRO! 🎁"})[0],
+            -1,
+        )
+        self.assertEqual(
+            _score_celebrity_item({"author_handle": "@ylecun", "title_en": "New world model paper", "metrics": {"likes": "2.4k", "verified": True}})[0],
+            2,
+        )
 
     def test_daily_tools_radar_balances_multiple_sources(self) -> None:
         from scripts.daily_tools_radar import _dedup_and_balance_top_tools, classify_tool_sector

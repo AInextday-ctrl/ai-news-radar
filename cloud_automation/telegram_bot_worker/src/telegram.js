@@ -62,6 +62,18 @@ export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {
   });
 }
 
+export async function sendVideo(env, chatId, videoUrl, caption = "", options = {}) {
+  const safeCaption = caption.length > 1020 ? `${caption.slice(0, 1015)}...` : caption;
+  return tgCall(env, "sendVideo", {
+    chat_id: chatId,
+    video: videoUrl,
+    caption: safeCaption,
+    parse_mode: "HTML",
+    supports_streaming: true,
+    ...options,
+  });
+}
+
 export async function sendMediaGroup(env, chatId, photoUrls = [], options = {}) {
   const media = photoUrls.slice(0, 6).map((url) => ({ type: "photo", media: url }));
   if (!media.length) return { ok: true };

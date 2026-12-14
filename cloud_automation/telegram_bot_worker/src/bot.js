@@ -41,6 +41,7 @@ import {
 } from "./i18n.js";
 import { createVipOrder, verifyManualTxHash, verifyPendingOrders } from "./payment.js";
 import {
+  applyCjkSpacing,
   formatArticleCaptionHtml,
   formatEditorialListItem,
   formatMaskedTeaserItem,
@@ -55,6 +56,7 @@ import {
   sendMediaGroup,
   sendMessage,
   sendPhoto,
+  sendVideo,
 } from "./telegram.js";
 import { getLocalizedArticle } from "./translator.js";
 
@@ -453,7 +455,210 @@ async function sendPracticalCategoryDm(env, user, category = "freebies") {
   });
 }
 
+function parseXMeta(article) {
+  try {
+    const parsed = JSON.parse(article?.author || "{}");
+    if (parsed && typeof parsed === "object" && (parsed.name || parsed.handle)) {
+      return {
+        name: String(parsed.name || "AI Leader"),
+        handle: String(parsed.handle || ""),
+        verified: Boolean(parsed.verified),
+        video_url: String(parsed.video_url || ""),
+        likes: String(parsed.likes || ""),
+        retweets: String(parsed.retweets || ""),
+        comments: String(parsed.comments || ""),
+        views: String(parsed.views || ""),
+      };
+    }
+  } catch {
+    // fallback for legacy plain-text author
+  }
+  const src = String(article?.source || "");
+  const hm = src.match(/@[\w_]+/);
+  return {
+    name: String(article?.author || (hm ? hm[0] : "AI Leader")),
+    handle: hm ? hm[0] : "",
+    verified: true,
+    video_url: "",
+    likes: "",
+    retweets: "",
+    comments: "",
+    views: "",
+  };
+}
+
+/**
+ * X (Twitter)-style native feed card for Silicon Valley AI Leaders:
+ * - Plays MP4 videos natively inline (`sendVideo`) or displays HD tweet photos (`sendPhoto`)
+ * - Shows authentic X header (Name ☑️ @handle · timestamp), clean body, and ❤️/🔁/💬/👁️ engagement bar
+ * - Free users get Tweet #1 as a live free preview; VIPs can swipe through the entire curated leader feed!
+ */
+async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } = {}) {
+  const lang = user.lang || "en";
+  const vip = isUserVip(user);
+  const cjk = lang === "zh-hans" || lang === "zh-hant";
+
+  const res = await env.DB.prepare(
+    `SELECT * FROM articles WHERE category = 'celebrity'
+     ORDER BY published_at DESC LIMIT 25`
+  ).all();
+  const rows = res.results || [];
+
+  if (!rows.length) {
+    await sendMessage(env, user.user_id, t(lang, "articleNotFound"), {
+      reply_markup: buildExtrasTabKeyboard(lang, "celebrity"),
+    });
+    return;
+  }
+
+  const total = rows.length;
+  const safeIdx = Math.min(Math.max(0, Number(index) || 0), total - 1);
+
+  // Free user: index 0 is 100% free live X-card sample; index >= 1 triggers VIP unlock card
+  if (!vip && safeIdx > 0) {
+    const vipBanner = await buildVipUnlockBannerHtml(env, lang);
+    await sendMessage(env, user.user_id, t(lang, "vipOnlyFeature", { vipBanner }), {
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+          [{ text: cjk ? "⬅️ 返回第 1 条免费样板" : "⬅️ Back to Free Sample #1", callback_data: "xfeed:0" }],
+        ],
+      },
+    });
+    return;
+  }
+
+  const article = rows[safeIdx];
+  const xMeta = parseXMeta(article);
+  const targetLang = showOriginalEn ? "en" : lang;
+  const loc = await getLocalizedArticle(env, article, targetLang, { titleOnly: false });
+
+  const bodyRaw = (loc.body || loc.summary || loc.title || "").trim();
+  const formattedBody =
+    targetLang === "zh-hans" || targetLang === "zh-hant" ? applyCjkSpacing(bodyRaw) : bodyRaw;
+
+  const shortDate = String(article.published_at || "").slice(5, 16).replace("T", " ");
+  const verifiedBadge = xMeta.verified ? " ☑️" : "";
+  const handleHtml = xMeta.handle ? `  <code>${escapeHtml(xMeta.handle)}</code>` : "";
+
+  const metricParts = [];
+  if (xMeta.likes) metricParts.push(`❤️ ${escapeHtml(xMeta.likes)}`);
+  if (xMeta.retweets) metricParts.push(`🔁 ${escapeHtml(xMeta.retweets)}`);
+  if (xMeta.comments) metricParts.push(`💬 ${escapeHtml(xMeta.comments)}`);
+  if (xMeta.views) metricParts.push(`👁️ ${escapeHtml(xMeta.views)}`);
+  const metricsLine = metricParts.length
+    ? `\n\n<code>────────────────────</code>\n${metricParts.join("   ")}`
+    : "";
+
+  const sampleBanner =
+    !vip && safeIdx === 0
+      ? cjk
+        ? `\n<i>🎁 免费体验第 1 / ${total} 条 · 开通 VIP 畅刷全部硅谷大 V 原声</i>`
+        : `\n<i>🎁 Free preview 1 / ${total} · Upgrade to VIP to browse all leader posts</i>`
+      : "";
+
+  const headerHtml =
+    `<b>𝕏</b>  <b>${escapeHtml(xMeta.name)}</b>${verifiedBadge}${handleHtml}\n` +
+    `<code>${escapeHtml(shortDate)} UTC</code>`;
+
+  const cardText = `${headerHtml}\n\n${escapeHtml(formattedBody)}${metricsLine}${sampleBanner}`;
+
+  // Build X-style swipe navigation keyboard
+  const kbRows = [];
+  if (vip) {
+    const navRow = [];
+    if (safeIdx > 0) {
+      navRow.push({ text: cjk ? "⬅️ 上一条" : "⬅️ Prev", callback_data: `xfeed:${safeIdx - 1}` });
+    }
+    navRow.push({ text: `𝕏 ${safeIdx + 1} / ${total}`, callback_data: "noop" });
+    if (safeIdx < total - 1) {
+      navRow.push({ text: cjk ? "下一条 ➡️" : "Next ➡️", callback_data: `xfeed:${safeIdx + 1}` });
+    }
+    kbRows.push(navRow);
+  } else {
+    kbRows.push([
+      {
+        text: cjk ? `🔒 下一条（VIP 解锁其余 ${total - 1} 条大 V 原声）` : `🔒 Next (Unlock ${total - 1} more with VIP)`,
+        callback_data: "xfeed:1",
+      },
+    ]);
+  }
+
+  const utilRow = [];
+  const origSourceUrl = String(article.source_url || "").trim();
+  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl)) {
+    utilRow.push({ text: cjk ? "🔗 X 原推" : "🔗 View on X", url: origSourceUrl });
+  }
+  if (lang !== "en") {
+    utilRow.push({
+      text: showOriginalEn ? (cjk ? "🌐 切回中文" : "🌐 Translated") : cjk ? "🔤 看英文原文" : "🔤 Original EN",
+      callback_data: showOriginalEn ? `xfeed:${safeIdx}` : `xfeed:${safeIdx}:orig`,
+    });
+  }
+  if (utilRow.length) kbRows.push(utilRow);
+
+  kbRows.push([
+    { text: t(lang, "btnToolsTab"), callback_data: "extras:tools" },
+    { text: t(lang, "btnConsumerTab"), callback_data: "extras:consumer_ai" },
+    { text: t(lang, "btnFreebiesTab"), callback_data: "extras:freebies" },
+  ]);
+  kbRows.push([
+    { text: t(lang, "btnVip"), callback_data: "menu:vip" },
+    { text: t(lang, "btnBackToday"), callback_data: "today" },
+  ]);
+
+  const replyMarkup = { inline_keyboard: kbRows };
+  const videoUrl = normalizeImageUrl(env, xMeta.video_url);
+  const coverUrl = normalizeImageUrl(env, article.cover_image);
+  const fitsCaption = cardText.length <= 1000;
+
+  let mediaSent = false;
+
+  // 1. Native inline MP4 video (falls back cleanly to thumbnail photo if TG rejects remote video)
+  if (videoUrl) {
+    const vRes = await sendVideo(
+      env,
+      user.user_id,
+      videoUrl,
+      fitsCaption ? cardText : headerHtml,
+      {
+        reply_markup: fitsCaption ? replyMarkup : undefined,
+      }
+    );
+    mediaSent = Boolean(vRes?.ok);
+  }
+
+  // 2. HD Tweet Photo (or thumbnail fallback when video failed)
+  if (!mediaSent && coverUrl) {
+    const pRes = await sendPhoto(
+      env,
+      user.user_id,
+      coverUrl,
+      fitsCaption ? cardText : headerHtml,
+      {
+        reply_markup: fitsCaption ? replyMarkup : undefined,
+      }
+    );
+    mediaSent = Boolean(pRes?.ok);
+  }
+
+  // 3. Long tweet continuation (or text-only tweet when no media)
+  if (!mediaSent) {
+    await sendMessage(env, user.user_id, cardText.slice(0, 3950), {
+      reply_markup: replyMarkup,
+    });
+  } else if (!fitsCaption) {
+    const restText = `${escapeHtml(formattedBody)}${metricsLine}${sampleBanner}`;
+    await sendMessage(env, user.user_id, restText.slice(0, 3950), {
+      reply_markup: replyMarkup,
+    });
+  }
+}
+
 async function sendCategoryExtrasDm(env, user, category = "celebrity") {
+  if (category === "celebrity") {
+    return sendXFeedCardDm(env, user, 0);
+  }
   const lang = user.lang || "en";
   const vip = isUserVip(user);
   const res = await env.DB.prepare(
@@ -1158,6 +1363,14 @@ async function handleCallbackQuery(env, cb) {
       reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages),
     });
     return;
+  }
+
+  if (data.startsWith("xfeed:")) {
+    const parts = data.split(":");
+    const idx = parseInt(parts[1] || "0", 10) || 0;
+    const showOrig = parts[2] === "orig";
+    await answerCallbackQuery(env, cb.id);
+    return sendXFeedCardDm(env, user, idx, { showOriginalEn: showOrig });
   }
 
   if (data === "extras:tools") {
