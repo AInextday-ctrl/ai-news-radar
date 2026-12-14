@@ -14,11 +14,15 @@ import {
 } from "../src/i18n.js";
 import {
   buildMultilingualSeoHashtags,
+  buildPublicDigestMessage,
   buildPublicRealtimeFlashMessage,
   buildShareGroupUrl,
+  buildVipArticleDeepLink,
+  buildVipBriefingCard,
   curateVipBriefingSlice,
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
+import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
 import { pickDigestLangForSlot } from "../src/cron.js";
 import { isUserInDndWindow } from "../src/db.js";
 import {
@@ -361,4 +365,171 @@ test("cross-wave anti-repetition suppresses lower-authority echoes but upgrades 
     ["w1-bbg"],
     "Higher-authority Bloomberg report (+25 authority over DECODER) should break through in Wave 2"
   );
+});
+
+test("masked VIP teasers and VIP briefings exclusively emit vip_ deep links (never art_)", async () => {
+  const articles = [
+    { id: "p1", category: "news", source: "Bloomberg", is_premium: 1, published_at: "2026-12-14T16:00:00Z", title_en: "Alpha chips boom" },
+    { id: "p2", category: "news", source: "Wall Street Journal", is_premium: 1, published_at: "2026-12-14T15:50:00Z", title_en: "Beta cloud deal" },
+    { id: "p3", category: "news", source: "Financial Times", is_premium: 1, published_at: "2026-12-14T15:40:00Z", title_en: "Gamma secret audit" },
+    { id: "s1", category: "news", source: "Reuters", is_premium: 0, published_at: "2026-12-14T15:30:00Z", title_en: "Delta policy launch" },
+  ];
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    FREE_PREMIUM_QUOTA: "2",
+    FREE_STANDARD_QUOTA: "5",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async all() {
+            if (sql.includes("GROUP BY source")) {
+              return { results: [{ source: "Bloomberg", cnt: 5 }] };
+            }
+            if (sql.includes("is_premium = 1")) {
+              return { results: articles.filter((a) => a.is_premium === 1) };
+            }
+            if (sql.includes("is_premium = 0")) {
+              return { results: articles.filter((a) => a.is_premium === 0) };
+            }
+            return { results: [] };
+          },
+        };
+      },
+    },
+  };
+
+  const digest = await buildPublicDigestMessage(mockEnv, { lang: "en", slotLabel: "Test" });
+  const [freePart, maskedPart = ""] = digest.text.split("VIP CLASSIFIED");
+  assert.ok(freePart.includes("?start=art_p1"));
+  assert.ok(freePart.includes("?start=art_p2"));
+  assert.ok(freePart.includes("?start=art_s1"));
+  assert.ok(maskedPart.includes("?start=vip_p3"), "Masked VIP teaser must use ?start=vip_<id>");
+  assert.ok(!maskedPart.includes("?start=art_"), "Masked VIP section must NEVER contain ?start=art_");
+
+  const slice = curateVipBriefingSlice(articles);
+  const vipCard = await buildVipBriefingCard(mockEnv, slice, "en");
+  assert.ok(vipCard.text.includes("?start=vip_"), "VIP briefing cards must emit ?start=vip_ links");
+  assert.ok(!vipCard.text.includes("?start=art_"), "VIP briefing cards must not emit free art_ links");
+  assert.equal(buildVipArticleDeepLink(mockEnv, "abc"), "https://t.me/AINewsRadarxyBot?start=vip_abc");
+});
+
+test("isArticleAllowedForFreeUser strictly restricts free reads to live 2+5 briefing or alreadyReadIds", () => {
+  const freePremium = [{ id: "fp1" }, { id: "fp2" }];
+  const freeStandard = [{ id: "fs1" }, { id: "fs2" }, { id: "fs3" }, { id: "fs4" }, { id: "fs5" }];
+  const readIds = new Set(["already1"]);
+
+  assert.equal(isArticleAllowedForFreeUser("fp1", { freePremium, freeStandard, readIds }), true);
+  assert.equal(isArticleAllowedForFreeUser("fs5", { freePremium, freeStandard, readIds }), true);
+  assert.equal(isArticleAllowedForFreeUser("already1", { freePremium, freeStandard, readIds }), true);
+  assert.equal(isArticleAllowedForFreeUser("masked1", { freePremium, freeStandard, readIds }), false);
+  assert.equal(isArticleAllowedForFreeUser("", { freePremium, freeStandard, readIds }), false);
+});
+
+test("handleTelegramUpdate blocks non-VIP users from vip_ and forged art_ links outside live 2+5 without burning quota", async () => {
+  const nowIso = new Date().toISOString();
+  const articles = [
+    { id: "fp1", category: "news", source: "Bloomberg", is_premium: 1, published_at: nowIso, title_en: "Alpha chips", title_zh: "芯片突破", summary_en: "Alpha chips detail", summary_zh: "芯片突破摘要", bullets_en: "[\"A\"]", bullets_zh: "[\"要点A\"]", body_en: "Body Alpha", body_zh: "正文甲" },
+    { id: "fp2", category: "news", source: "Wall Street Journal", is_premium: 1, published_at: nowIso, title_en: "Beta cloud", title_zh: "云端融资", summary_en: "Beta cloud detail", summary_zh: "云端融资摘要", bullets_en: "[\"B\"]", bullets_zh: "[\"要点B\"]", body_en: "Body Beta", body_zh: "正文乙" },
+    { id: "masked1", category: "news", source: "Financial Times", is_premium: 1, published_at: "2026-12-14T01:00:00Z", title_en: "Gamma secret", title_zh: "机密审计", summary_en: "Gamma detail", summary_zh: "机密审计摘要", bullets_en: "[\"C\"]", bullets_zh: "[\"要点C\"]", body_en: "Body Gamma", body_zh: "正文丙" },
+    { id: "fs1", category: "news", source: "Reuters", is_premium: 0, published_at: nowIso, title_en: "Delta policy", title_zh: "政策动态", summary_en: "Delta detail", summary_zh: "政策动态摘要", bullets_en: "[\"D\"]", bullets_zh: "[\"要点D\"]", body_en: "Body Delta", body_zh: "正文丁" },
+  ];
+  const dailyReads = [];
+  const users = new Map([
+    [1001, { user_id: 1001, username: "free", first_name: "Free", lang: "zh-hans", lang_manual: 1, vip_until: null }],
+    [2002, { user_id: 2002, username: "vip", first_name: "VIP", lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z" }],
+  ]);
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    FREE_PREMIUM_QUOTA: "2",
+    FREE_STANDARD_QUOTA: "5",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id")) return users.get(this._args[0]) || null;
+            if (sql.includes("FROM articles WHERE id")) return articles.find((a) => a.id === this._args[0]) || null;
+            if (sql.includes("FROM daily_checkins")) return { streak_days: 1 };
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM daily_reads")) {
+              const uid = this._args[0];
+              return { results: dailyReads.filter((r) => r.user_id === uid) };
+            }
+            if (sql.includes("GROUP BY source")) return { results: [{ source: "Bloomberg", cnt: 3 }] };
+            if (sql.includes("is_premium = 1")) return { results: articles.filter((a) => a.is_premium === 1) };
+            if (sql.includes("is_premium = 0")) return { results: articles.filter((a) => a.is_premium === 0) };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT OR IGNORE INTO daily_reads")) {
+              const [user_id, read_date, article_id, tier] = this._args;
+              if (!dailyReads.some((r) => r.user_id === user_id && r.read_date === read_date && r.article_id === article_id)) {
+                dailyReads.push({ user_id, read_date, article_id, tier });
+              }
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Free user clicking vip_masked1 -> blocked, zero reads recorded
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start vip_masked1" },
+    });
+    assert.equal(dailyReads.length, 0);
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("VIP 专属深度情报")));
+
+    // 2. Free user submitting forged art_masked1 (outside live 2+5) -> also blocked, zero reads recorded
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start art_masked1" },
+    });
+    assert.equal(dailyReads.length, 0);
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("VIP 专属深度情报")));
+    assert.ok(!tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙")));
+
+    // 3. Free checked-in user opening live free item art_fp1 -> allowed and recorded
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start art_fp1" },
+    });
+    assert.equal(dailyReads.length, 1);
+    assert.equal(dailyReads[0].article_id, "fp1");
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文甲")));
+
+    // 4. VIP user opening vip_masked1 -> allowed
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 2002, type: "private" }, from: { id: 2002, language_code: "zh-hans" }, text: "/start vip_masked1" },
+    });
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

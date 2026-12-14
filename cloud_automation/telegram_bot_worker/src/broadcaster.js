@@ -33,6 +33,11 @@ export function buildRealtimeDeepLink(env, articleId) {
   return `https://t.me/${bot}?start=rt_${articleId}`;
 }
 
+export function buildVipArticleDeepLink(env, articleId) {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  return `https://t.me/${bot}?start=vip_${articleId}`;
+}
+
 export function buildActionDeepLink(env, payload) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
   return `https://t.me/${bot}?start=${payload}`;
@@ -196,7 +201,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
         formatMaskedTeaserItem({
           sourceName: localizeSource(a.source, lang),
           visibleSnippet: extractTeaserPrefix(loc.title, lang),
-          url: buildArticleDeepLink(env, a.id),
+          url: buildVipArticleDeepLink(env, a.id),
           lang,
         })
       );
@@ -560,7 +565,7 @@ export async function buildVipBriefingCard(
           index: i + 1,
           sourceName: `${icon} ${localizeSource(a.source, lang)}`,
           title: loc.title,
-          url: buildArticleDeepLink(env, a.id),
+          url: buildVipArticleDeepLink(env, a.id),
           lang,
         }),
         ""
@@ -573,7 +578,7 @@ export async function buildVipBriefingCard(
     const a = slice.celebPick;
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const handle = escapeHtml(extractCelebHandleLabel(a));
-    const url = buildArticleDeepLink(env, a.id);
+    const url = buildVipArticleDeepLink(env, a.id);
     const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 58 : 90));
     const moreTag =
       slice.totalCelebs > 1
@@ -593,7 +598,7 @@ export async function buildVipBriefingCard(
     const a = slice.otherPick;
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const badge = getOtherCategoryBadge(a.category, isZh);
-    const url = buildArticleDeepLink(env, a.id);
+    const url = buildVipArticleDeepLink(env, a.id);
     const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 56 : 86));
     lines.push(
       isZh ? `🛠️ <b>附 · 实用精选 (1条)</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,

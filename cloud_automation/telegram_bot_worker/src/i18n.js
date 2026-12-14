@@ -256,6 +256,11 @@ const EN = {
     "Full details &amp; images of live group flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>Tip: Free members can still tap 📅 Daily Check-in to read today's 2+5 curated briefing for free!</i>",
+  vipLockedArticleNotice:
+    "🔒 <b>VIP Exclusive Report</b>\n\n" +
+    "This masked or extended report is locked for <b>VIP members</b>.\n" +
+    "Free members who check in can read today's latest curated <b>2 Paywall Deep + 5 AI Headlines</b> in 📰 Today 2+5.\n\n" +
+    "{vipBanner}",
 
   // Article detail
   keyTakeaways: "💡 <b>Key Takeaways</b>",
@@ -432,6 +437,11 @@ const ZH_HANS = {
     "群内每轮实时快推的完整图文与深译正文仅对 <b>VIP 会员</b>开放查看。\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>提示：非会员仍可点击下方「📅 每日签到」免费阅读今日 2+5 精选图文！</i>",
+  vipLockedArticleNotice:
+    "🔒 <b>VIP 专属深度情报</b>\n\n" +
+    "该条属于遮挡或进阶深度报道，仅限 <b>VIP 会员</b>解锁完整图文与正文。\n" +
+    "普通用户每日签到后，可查看 <b>📰 今日 2+5</b> 中当前最新整理的 <b>2 篇付费信源 + 5 篇快速资讯</b>，其余资讯保持 VIP 锁定。\n\n" +
+    "{vipBanner}",
 
   keyTakeaways: "💡 <b>核心事实要点</b>",
   translatingHint: "🌐 正在为你实时翻译，请稍候...",
@@ -532,6 +542,11 @@ const ZH_HANT = {
   vipBannerHeader: "👑 <b>VIP 情報解鎖</b>",
   vipBannerPaywallLine: "<b>付費深度</b>  還有 <b>+{count}</b> 篇未解鎖（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>同步特權</b>\n優先快推 · 矽谷大 V 原聲 · 精選工具與開源庫 · 實戰 Prompt · 全庫檢索",
+  vipLockedArticleNotice:
+    "🔒 <b>VIP 專屬深度情報</b>\n\n" +
+    "該條屬於遮擋或進階深度報導，僅限 <b>VIP 會員</b>解鎖完整圖文與正文。\n" +
+    "普通用戶每日簽到後，可查看 <b>📰 今日 2+5</b> 中當前最新整理的 <b>2 篇付費信源 + 5 篇快速資訊</b>，其餘資訊保持 VIP 鎖定。\n\n" +
+    "{vipBanner}",
 };
 
 const RU = {

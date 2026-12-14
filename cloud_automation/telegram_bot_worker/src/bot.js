@@ -13,6 +13,7 @@ import { TOKEN_CONTRACTS, getPricingPlans, getQuotas, isAdmin } from "./config.j
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
+  buildVipArticleDeepLink,
   buildVipBriefingCard,
   buildVipUnlockBannerHtml,
   curateVipBriefingSlice,
@@ -145,7 +146,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
     for (const a of maskedTeasers) {
       const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       const src = localizeSource(a.source, lang);
-      const url = buildArticleDeepLink(env, a.id);
+      const url = buildVipArticleDeepLink(env, a.id);
       if (vip) {
         lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(loc.title)}</a>`);
       } else {
@@ -183,11 +184,20 @@ async function sendPremiumListDm(env, user) {
   const lang = user.lang || "en";
   const vip = isUserVip(user);
   const quotas = getQuotas(env);
+  const { freePremium } = await getTodayOrderedBriefing(env, {
+    premiumLimit: quotas.premium,
+    standardLimit: 0,
+    teaserLimit: 0,
+  });
+  const freePremIds = new Set(freePremium.map((a) => String(a.id)));
   const res = await env.DB.prepare(
     `SELECT * FROM articles WHERE category = 'news' AND is_premium = 1
-     ORDER BY published_at DESC LIMIT 24`
+     ORDER BY published_at DESC LIMIT 25`
   ).all();
-  const rows = rankAndDisperseNews(res.results || []).ordered.slice(0, 12);
+  const rankedExtras = rankAndDisperseNews(res.results || []).ordered.filter(
+    (a) => !freePremIds.has(String(a.id))
+  );
+  const rows = [...freePremium, ...rankedExtras].slice(0, 12);
   const lines = [
     `💎 <b>${t(lang, "tierPremium")}</b>  ·  <code>Bloomberg · WSJ · FT · Wired</code>`,
     "<code>────────────────────────</code>",
@@ -197,8 +207,9 @@ async function sendPremiumListDm(env, user) {
     const a = rows[i];
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const src = localizeSource(a.source, lang);
-    const url = buildArticleDeepLink(env, a.id);
-    const unlockedPreview = vip || i < quotas.premium;
+    const isCurrentFreePrem = freePremIds.has(String(a.id));
+    const url = isCurrentFreePrem ? buildArticleDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
+    const unlockedPreview = vip || isCurrentFreePrem;
     if (unlockedPreview) {
       lines.push(formatEditorialListItem({ index: i + 1, sourceName: src, title: loc.title, url, lang }), "");
     } else {
@@ -744,6 +755,33 @@ function buildArticleActionKeyboard(article, lang, page, totalPages) {
   return { inline_keyboard: actionRows };
 }
 
+export function isArticleAllowedForFreeUser(
+  articleId,
+  { freePremium = [], freeStandard = [], readIds = new Set() } = {}
+) {
+  const id = String(articleId || "");
+  if (!id) return false;
+  if (readIds && typeof readIds.has === "function" && readIds.has(id)) {
+    return true;
+  }
+  const allowedIds = new Set([...freePremium, ...freeStandard].map((a) => String(a?.id || "")));
+  return allowedIds.has(id);
+}
+
+async function sendVipLockedNotice(env, user) {
+  const lang = user.lang || "en";
+  const vipBanner = await buildVipUnlockBannerHtml(env, lang);
+  const qState = await getUserDailyQuotaState(env, user.user_id);
+  const secondBtn = qState.checkedIn
+    ? { text: t(lang, "btnBackToday"), callback_data: "today" }
+    : { text: t(lang, "btnCheckin"), callback_data: "checkin" };
+  await sendMessage(env, user.user_id, t(lang, "vipLockedArticleNotice", { vipBanner }), {
+    reply_markup: {
+      inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }], [secondBtn]],
+    },
+  });
+}
+
 /**
  * Core article reader with photo + bullets + clean white-background paginated full body.
  */
@@ -780,6 +818,26 @@ async function openArticleForUser(env, user, articleId) {
     }
 
     const qState = await getUserDailyQuotaState(env, user.user_id);
+    const alreadyReadToday = qState.readIds.has(article.id);
+    if (!alreadyReadToday) {
+      const quotas = getQuotas(env);
+      const { freePremium, freeStandard } = await getTodayOrderedBriefing(env, {
+        premiumLimit: quotas.premium,
+        standardLimit: quotas.standard,
+        teaserLimit: 0,
+      });
+      if (
+        !isArticleAllowedForFreeUser(article.id, {
+          freePremium,
+          freeStandard,
+          readIds: qState.readIds,
+        })
+      ) {
+        await sendVipLockedNotice(env, user);
+        return;
+      }
+    }
+
     if (!qState.checkedIn) {
       // Save this article so clicking "Daily Check-in" immediately opens it!
       await setPendingArticle(env, user.user_id, article.id);
@@ -794,7 +852,6 @@ async function openArticleForUser(env, user, articleId) {
       return;
     }
 
-    const alreadyReadToday = qState.readIds.has(article.id);
     if (!alreadyReadToday) {
       const isPrem = Boolean(article.is_premium);
       const left = isPrem ? qState.premLeft : qState.stdLeft;
@@ -1321,6 +1378,13 @@ async function handlePrivateMessage(env, msg) {
       });
       return;
     }
+    if (payload.startsWith("vip_")) {
+      const artId = payload.slice(4);
+      if (isUserVip(user)) {
+        return openArticleForUser(env, user, artId);
+      }
+      return sendVipLockedNotice(env, user);
+    }
     if (payload.startsWith("art_")) {
       return openArticleForUser(env, user, payload.slice(4));
     }
@@ -1519,6 +1583,13 @@ async function handleCallbackQuery(env, cb) {
     const article = await env.DB.prepare("SELECT * FROM articles WHERE id = ?").bind(artId).first();
     if (!article || !cb.message) {
       return answerCallbackQuery(env, cb.id);
+    }
+    if (!isUserVip(user) && !isFreeSampleItem(article)) {
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      if (!qState.readIds.has(article.id)) {
+        await answerCallbackQuery(env, cb.id, "VIP only", true);
+        return sendVipLockedNotice(env, user);
+      }
     }
     const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
     const srcName = localizeSource(article.source, lang);
