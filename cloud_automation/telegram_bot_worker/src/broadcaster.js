@@ -355,16 +355,24 @@ export async function pushVipRealtimeAlerts(env, newArticles = []) {
   let sentVipGroup = 0;
   let sentVipDms = 0;
 
-  // 1. Optional Private VIP Group broadcast (unmasked full titles + direct links + protect_content)
+  // 1. Optional Private VIP Channel/Group broadcast (unmasked Swiss-editorial full titles + direct links + protect_content)
   if (env.TG_VIP_CHAT_ID) {
     const lang = env.DEFAULT_LANG || "en";
-    const lines = [t(lang, "vipRealtimeBadge"), ""];
-    for (const a of sorted) {
+    const lines = [t(lang, "vipRealtimeBadge"), "<code>────────────────────────</code>", ""];
+    for (let i = 0; i < sorted.length; i += 1) {
+      const a = sorted[i];
       const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       const icon = a.is_premium ? "💎" : a.category === "celebrity" ? "🗣️" : "⚡";
-      const src = escapeHtml(localizeSource(a.source, lang));
-      const url = buildArticleDeepLink(env, a.id);
-      lines.push(`${icon} <b>[${src}]</b> <a href="${url}">${escapeHtml(loc.title)}</a>`);
+      lines.push(
+        formatEditorialListItem({
+          index: i + 1,
+          sourceName: `${icon} ${localizeSource(a.source, lang)}`,
+          title: loc.title,
+          url: buildArticleDeepLink(env, a.id),
+          lang,
+        }),
+        ""
+      );
     }
     const res = await sendMessage(env, env.TG_VIP_CHAT_ID, lines.join("\n"), {
       protect_content: true,

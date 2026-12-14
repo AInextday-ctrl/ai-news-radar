@@ -177,7 +177,7 @@ async function handleAdminSetup(request, env) {
   const webhookRes = await tgCall(env, "setWebhook", {
     url: webhookUrl,
     secret_token: env.TG_WEBHOOK_SECRET || undefined,
-    allowed_updates: ["message", "callback_query", "chat_join_request"],
+    allowed_updates: ["message", "channel_post", "callback_query", "chat_join_request"],
   });
 
   const cmdRes = await registerLocalizedBotCommands(env);
