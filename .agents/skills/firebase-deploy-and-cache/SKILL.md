@@ -26,7 +26,7 @@ When `https://ainewsradar.xyz` or static assets appear unchanged or older than e
 5. **Triggering CI verification when pushing via `tools/safe_sync.py`**:
    - `tools/safe_sync.py` auto-commits dirty working trees with `[skip ci]`, which skips GitHub Actions.
    - When pushing workflow/deploy fixes that need an immediate CI verification run, pass an explicit commit message without `[skip ci]` (or containing `[crawl]` for full crawl + Gemini summary), e.g. `python tools/safe_sync.py "fix: ... [crawl]"`.
-   - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings. When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
+   - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings and treats its first positional argument directly as the Git commit message — **never pass ad-hoc flags like `--help`** (only optional `--allow-stale-data` is recognized). When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
 
 ## 2. Resolving `HTTP 429: Hosting storage quota exceeded`
 

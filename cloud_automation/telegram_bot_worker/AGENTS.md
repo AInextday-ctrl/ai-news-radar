@@ -30,9 +30,12 @@
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。
    - 严禁虚假承诺（如「0 延迟」、不可持续的「每日必更 20+ 工具」等），表述须与真实同步频率一致。
-4. **遮挡区与免费签到严格鉴权 (`vip_` 深链 + 服务端实时 2+5 白名单)**：
-   - 凡 `🔒 VIP 情报预告` 遮挡条、付费第 3+ 篇扩展报道及 VIP 焦点快报，必须使用 `buildVipArticleDeepLink`（`?start=vip_<id>`），严禁混用 `?start=art_<id>`；
-   - `openArticleForUser` 与 `artpage:` 必须在服务端校验实时 `2+5` 白名单（`isArticleAllowedForFreeUser`）——普通会员仅能开启「每日 2+5 最新简报」当前条目及今日已合法解锁条目（`readIds`），点击其他条目或伪造 `art_<id>` 一律直接拦截并弹出 VIP 锁卡，严禁扣减免费额度或写入 `pending_article_id`。
+4. **三层深链分区与服务端鉴权铁律 (`art_` / `rt_` / `vip_` + 实时 2+5 白名单)**：
+   - **深链严格分区**：
+     - `?start=art_<id>`（`buildArticleDeepLink`）：**仅限** `getTodayOrderedBriefing` 当前最新整理的 `2` 篇付费信源 + `5` 篇快速资讯及榜单免费样板；`sendPremiumListDm` 列表前 2 篇必须同源读取 `getTodayOrderedBriefing` 的 `freePremium`，严禁各自独立排序产生分叉。
+     - `?start=rt_<id>`（`buildRealtimeDeepLink`）：公开频道 `LIVE AI FLASH` 全量条目，非 VIP 一律拦截。
+     - `?start=vip_<id>`（`buildVipArticleDeepLink`）：全部 `🔒 VIP 情报预告` 遮挡条、付费第 3+ 篇与 `VIP 焦点快报`（防转发泄漏），严禁混用 `?start=art_<id>`。
+   - **服务端校验顺序铁律（`openArticleForUser` & `artpage:`）**：对非 VIP 且非免费样板的 `news`，必须严格按 **① 实时 `2+5` 白名单 / 今日已合法解锁 `readIds` 校验 (`isArticleAllowedForFreeUser`) -> ② 签到检查与 `pending_article_id` -> ③ 额度校验与扣减 (`recordArticleRead`)** 顺序执行；点击遮挡区、历史遗留 `art_<id>` 或超出实时 `2+5` 的条目一律直接拦截弹出 `vipLockedArticleNotice`，严禁扣减额度或写入 `pending_article_id`。
 
 ---
 

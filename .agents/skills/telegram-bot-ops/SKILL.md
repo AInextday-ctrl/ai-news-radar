@@ -52,13 +52,25 @@ python scripts/telegram_sync.py
 python scripts/telegram_sync.py --seed --push-digest
 ```
 
-## 5. Inspecting D1 State & Cross-Wave Dedup Keys
+## 5. Inspecting D1 State, Schema & Quota Reset
+
+Exact core schema column names (from `schema.sql` — do **not** guess `last_checkin_date`, `is_premium`, or `read_at` on checkins/reads tables):
+- `users(user_id, username, first_name, lang, vip_until, pending_article_id, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset)`
+- `daily_checkins(user_id, checkin_date, streak_days, created_at)`
+- `daily_reads(user_id, read_date, article_id, tier, created_at)` (`tier IN ('premium', 'standard')`)
 
 Use Wrangler D1 remote queries to inspect user quotas, VIP subscriptions, or isolated cross-wave anti-repetition state:
 
 ```powershell
 cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
+# Cross-wave state & digest slot:
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT key, substr(value, 1, 180) AS preview, updated_at FROM system_state WHERE key IN ('recent_pushed_public_news_meta', 'recent_pushed_vip_news_meta', 'last_digest_slot')"
+
+# Inspect users, checkins, and reads:
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT user_id, username, first_name, lang, vip_until FROM users LIMIT 10; SELECT * FROM daily_checkins ORDER BY checkin_date DESC LIMIT 10; SELECT * FROM daily_reads ORDER BY created_at DESC LIMIT 15"
+
+# Reset accidental test quota rows for a user:
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "DELETE FROM daily_reads WHERE user_id = <UID> AND article_id IN ('<ART_ID>')"
 ```
 
 Note:

@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)
 
-> **生成时间**: `2026-12-14 17:26:49 UTC` | **代码文件**: `155` 个 | **索引符号**: `1756` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-14 17:30:16 UTC` | **代码文件**: `155` 个 | **索引符号**: `1756` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,8 +9,8 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `17,240 B` | `71.8%` | `OK` |
-| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `4,387 B` | `18.3%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `17,496 B` | `72.9%` | `OK` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `5,063 B` | `21.1%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `11,290 B` | `47.0%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `6,404 B` | `26.7%` | `OK` |
 
@@ -18,8 +18,8 @@
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `3,922 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `3,549 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `10,087 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
-| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `3,354 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `10,260 B` | Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting st... |
+| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `4,355 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
 
@@ -216,24 +216,24 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`406.9 KB`)
-- **`data/archive_celebrity.json`** (`14.85 MB`)
-- **`data/archive_news.json`** (`63.73 MB`)
-- **`data/curated_column_highlights.json`** (`36.2 KB`)
+- **`data/apify_crawler_state.json`** (`408.9 KB`)
+- **`data/archive_celebrity.json`** (`14.84 MB`)
+- **`data/archive_news.json`** (`63.91 MB`)
+- **`data/curated_column_highlights.json`** (`36.4 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`118.5 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
-- **`data/knowledge_graph.json`** (`85.9 KB`)
-- **`data/latest_news.json`** (`27.79 MB`)
+- **`data/knowledge_graph.json`** (`86.3 KB`)
+- **`data/latest_news.json`** (`28.62 MB`)
 - **`data/latest_wechat.json`** (`27.6 KB`)
-- **`data/master_archive.json`** (`75.55 MB`)
-- **`data/processed_news_ledger.json`** (`12.96 MB`)
+- **`data/master_archive.json`** (`82.75 MB`)
+- **`data/processed_news_ledger.json`** (`12.99 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.4 KB`)
-- **`public/data/latest_news.json`** (`631.5 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `30.70 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`682.7 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `31.12 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 
