@@ -1862,11 +1862,27 @@ export async function handleTelegramUpdate(env, update) {
       await sendMessage(
         env,
         post.chat.id,
-        `🆔 <b>频道 ID 信息（Private Channel）</b>\n` +
+        `🆔 <b>频道 ID 信息（Channel）</b>\n` +
           `• 频道名称：<b>${title}</b>\n` +
           `• Chat ID：<code>${post.chat.id}</code>\n\n` +
           `💡 <i>请复制上方数字 ID（含负号），在终端运行</i> <code>npx wrangler secret put TG_VIP_CHAT_ID</code> <i>粘贴后，删掉这两条测试消息即可。</i>`
       );
+      return;
+    }
+    if (/^\/pinpanel(?:@\w+)?\b/i.test(text) && post.chat?.id) {
+      await publishPinnedGroupPanel(env, post.chat.id);
+      return;
+    }
+    if (/^\/pushdigest(?:@\w+)?\b/i.test(text) && post.chat?.id) {
+      await pushPublicScheduledDigest(env, "Live AI Briefing");
+      return;
+    }
+    if (/^\/pushflash(?:@\w+)?\b/i.test(text) && post.chat?.id) {
+      const latestRes = await env.DB.prepare(
+        "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 8"
+      ).all();
+      await pushPublicRealtimeFlash(env, latestRes.results || []);
+      return;
     }
     return;
   }

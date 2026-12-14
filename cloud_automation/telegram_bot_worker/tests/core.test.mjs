@@ -213,7 +213,7 @@ test("TG-SEO UTC 5-language digest rotation and share deep-link work cleanly", (
   assert.equal(pickDigestLangForSlot("06:00"), "ru");
   assert.equal(pickDigestLangForSlot("12:30"), "en");
   assert.equal(pickDigestLangForSlot("17:30"), "es");
-  const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarGlobal" }, "OpenAI launch", "ru");
+  const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily" }, "OpenAI launch", "ru");
   assert.ok(shareUrl.startsWith("https://t.me/share/url?url="));
-  assert.ok(shareUrl.includes("AINewsRadarGlobal"));
+  assert.ok(shareUrl.includes("AINewsRadarDaily"));
 });

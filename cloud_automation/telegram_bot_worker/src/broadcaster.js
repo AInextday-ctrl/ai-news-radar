@@ -45,7 +45,7 @@ function getLocalizedShareLabel(lang, isFlash = false) {
 }
 
 export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
-  const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarGlobal").replace(/^@/, "");
+  const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
   const prefixMap = {
     "zh-hans": "📡 AI 情报雷达 · 彭博/WSJ/FT 深度 AI 资讯 + 24h 飙升工具（每日免费领 2+5）",

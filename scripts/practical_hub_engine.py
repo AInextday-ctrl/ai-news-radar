@@ -949,11 +949,11 @@ def _render_hub_html(
         else "Join Our Telegram AI Radar · Free Daily 2+5 Briefings & 24h Surging Tools"
     )
     tg_desc = (
-        "在 @AINewsRadarGlobal 每日签到免费看彭博社 / 华尔街日报 / 金融时报精选 AI 报道，支持全球 15 种语言实时切换。"
+        "在 @AINewsRadarDaily 每日签到免费看彭博社 / 华尔街日报 / 金融时报精选 AI 报道，支持全球 15 种语言实时切换。"
         if is_zh
         else "Daily check-in unlocks free Bloomberg, WSJ & Financial Times AI briefings plus our 24h global surging AI tools radar across 15 languages."
     )
-    tg_btn = "加入 @AINewsRadarGlobal ↗" if is_zh else "Join @AINewsRadarGlobal ↗"
+    tg_btn = "加入 @AINewsRadarDaily ↗" if is_zh else "Join @AINewsRadarDaily ↗"
     back_home = "← 返回 AI News Radar 首页" if is_zh else "← Back to AI News Radar"
     html_lang = "zh-CN" if is_zh else "en"
 
@@ -1095,7 +1095,7 @@ def _render_hub_html(
         <h2>📡 {tg_title}</h2>
         <p>{tg_desc}</p>
       </div>
-      <a href="https://t.me/AINewsRadarGlobal" target="_blank" rel="noopener noreferrer" class="btn-primary">{tg_btn}</a>
+      <a href="https://t.me/AINewsRadarDaily" target="_blank" rel="noopener noreferrer" class="btn-primary">{tg_btn}</a>
     </section>
 
     <footer class="meta-foot">AI News Radar · Updated {updated_str} UTC</footer>
