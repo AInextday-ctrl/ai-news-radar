@@ -117,9 +117,9 @@ jobs:
           CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            PROJECT="${CF_PAGES_PROJECT:-ai-news-radar}"
+            PROJECT="${CF_PAGES_PROJECT:-ainewsradar-xyz}"
             echo "☁️ [Cloudflare Pages] 正在免流量上限直传部署至项目: $PROJECT ..."
-            npx --yes wrangler@latest pages project create "$PROJECT" --production-branch=main >/dev/null 2>&1 || true
+            npx --yes wrangler@latest pages project create "$PROJECT" --production-branch=main 2>&1 || true
             npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true || \
             (echo "⚠️ 首次直传遇到网络抖动，5 秒后自动重试..." && sleep 5 && npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true)
           else
