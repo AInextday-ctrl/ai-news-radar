@@ -13,12 +13,15 @@ import { TOKEN_CONTRACTS, getPricingPlans, getQuotas, isAdmin } from "./config.j
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
+  buildVipBriefingCard,
   buildVipUnlockBannerHtml,
+  curateVipBriefingSlice,
   publishPinnedGroupPanel,
   pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
 } from "./broadcaster.js";
 import {
+  formatDndWindowLabel,
   getFoundingSoldCount,
   getTodayOrderedBriefing,
   getUserDailyQuotaState,
@@ -27,6 +30,7 @@ import {
   recordArticleRead,
   searchArticles,
   setPendingArticle,
+  setUserDndSettings,
   setUserLanguage,
   upsertUser,
 } from "./db.js";
@@ -935,6 +939,8 @@ async function sendVipMenuDm(env, user) {
   ];
 
   if (vip) {
+    const dnd = formatDndWindowLabel(user);
+    const isZh = lang === "zh-hans" || lang === "zh-hant";
     if (env.TG_VIP_CHAT_ID) {
       rows.push([{ text: t(lang, "btnJoinVipGroup"), callback_data: "vip:invite" }]);
     }
@@ -943,8 +949,18 @@ async function sendVipMenuDm(env, user) {
         text: user.realtime_enabled ? t(lang, "btnToggleRealtimeOn") : t(lang, "btnToggleRealtimeOff"),
         callback_data: "toggle_rt",
       },
-      { text: t(lang, "btnSearch"), callback_data: "menu:search" },
+      {
+        text: dnd.enabled
+          ? isZh
+            ? `🌙 免打扰 ${dnd.range}`
+            : `🌙 DND ${dnd.range}`
+          : isZh
+            ? "🌙 免打扰：已关"
+            : "🌙 DND: Off",
+        callback_data: "menu:dnd",
+      },
     ]);
+    rows.push([{ text: t(lang, "btnSearch"), callback_data: "menu:search" }]);
   }
 
   if (isAdmin(env, user.user_id)) {
@@ -1125,6 +1141,77 @@ async function handleGroupMessage(env, msg) {
   }
 }
 
+async function sendDndSettingsDm(env, user, editMsg = null) {
+  const lang = user.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const dnd = formatDndWindowLabel(user);
+
+  const statusText = dnd.enabled
+    ? isZh
+      ? `🌙 <b>已开启</b> · 每晚 <code>${dnd.range}</code>（<code>${dnd.tz}</code>）`
+      : `🌙 <b>Enabled</b> · Quiet hours <code>${dnd.range}</code> (<code>${dnd.tz}</code>)`
+    : isZh
+      ? `🔔 <b>已关闭</b> · 全天 24 小时实时送达（<code>${dnd.tz}</code>）`
+      : `🔔 <b>Off</b> · 24/7 real-time alerts (<code>${dnd.tz}</code>)`;
+
+  const descText = isZh
+    ? `• <b>默认策略</b>：每晚 23:00 – 次日 07:00 静音休眠，绝不半夜响铃打扰。\n` +
+      `• <b>早安汇总</b>：免打扰结束整点（如早上 07:00）自动发送 1 条 <b>☀️ VIP 早安速览</b>，30 秒补齐昨夜精选动态。`
+    : `• <b>Default</b>: Quiet between 23:00 – 07:00 local time so alerts never wake you.\n` +
+      `• <b>Morning Catch-Up</b>: When quiet hours end (e.g. 07:00), you receive 1 concise <b>☀️ VIP Morning Catch-Up</b> summarizing overnight highlights.`;
+
+  const text =
+    (isZh ? `🌙 <b>VIP 推送免打扰设置</b>\n` : `🌙 <b>VIP Quiet Hours (DND)</b>\n`) +
+    `<code>────────────────────────</code>\n\n` +
+    `${isZh ? "当前状态" : "Status"}：${statusText}\n\n` +
+    `${descText}`;
+
+  const mark = (cond) => (cond ? "✓ " : "");
+  const inlineKeyboard = [
+    [
+      {
+        text: `${mark(dnd.enabled && dnd.startHour === 23 && dnd.endHour === 7)}${isZh ? "🌙 23:00–07:00 (默认)" : "🌙 23:00–07:00 (Default)"}`,
+        callback_data: "dnd:preset:1:23:7",
+      },
+      {
+        text: `${mark(dnd.enabled && dnd.startHour === 22 && dnd.endHour === 8)}${isZh ? "😴 22:00–08:00 (早睡)" : "😴 22:00–08:00"}`,
+        callback_data: "dnd:preset:1:22:8",
+      },
+    ],
+    [
+      {
+        text: `${mark(dnd.enabled && dnd.startHour === 0 && dnd.endHour === 8)}${isZh ? "🦉 00:00–08:00 (夜猫)" : "🦉 00:00–08:00"}`,
+        callback_data: "dnd:preset:1:0:8",
+      },
+      {
+        text: `${mark(!dnd.enabled)}${isZh ? "🔔 关闭免打扰 (全天)" : "🔔 Off (24/7)"}`,
+        callback_data: "dnd:preset:0:23:7",
+      },
+    ],
+    [
+      { text: `${mark(dnd.tzOffset === 8)}UTC+8 北京`, callback_data: "dnd:tz:8" },
+      { text: `${mark(dnd.tzOffset === 9)}UTC+9 东京`, callback_data: "dnd:tz:9" },
+      { text: `${mark(dnd.tzOffset === 0)}UTC+0 伦敦`, callback_data: "dnd:tz:0" },
+    ],
+    [
+      { text: `${mark(dnd.tzOffset === 1)}UTC+1 中欧`, callback_data: "dnd:tz:1" },
+      { text: `${mark(dnd.tzOffset === -5)}UTC-5 美东`, callback_data: "dnd:tz:-5" },
+      { text: `${mark(dnd.tzOffset === -8)}UTC-8 美西`, callback_data: "dnd:tz:-8" },
+    ],
+    [{ text: isZh ? "◀️ 返回 VIP 状态" : "◀️ Back to VIP", callback_data: "menu:vip" }],
+  ];
+
+  if (editMsg) {
+    await editMessageText(env, editMsg.chat.id, editMsg.message_id, text, {
+      reply_markup: { inline_keyboard: inlineKeyboard },
+    });
+  } else {
+    await sendMessage(env, user.user_id, text, {
+      reply_markup: { inline_keyboard: inlineKeyboard },
+    });
+  }
+}
+
 async function sendAdminPanelDm(env, user) {
   const vip = isUserVip(user);
   const today = new Date().toISOString().slice(0, 10);
@@ -1169,7 +1256,10 @@ async function sendAdminPanelDm(env, user) {
           { text: "💎 预览付费墙深度", callback_data: "admin:preview:premium" },
           { text: "🗣️ 预览大V与工具", callback_data: "admin:preview:extras" },
         ],
-        [{ text: "🔄 刷新运营看板", callback_data: "admin:stats" }],
+        [
+          { text: "⚡ 预览新版 VIP 焦点快报", callback_data: "admin:preview:vipbrief" },
+          { text: "🔄 刷新运营看板", callback_data: "admin:stats" },
+        ],
       ],
     },
   });
@@ -1222,6 +1312,9 @@ async function handlePrivateMessage(env, msg) {
     if (payload === "checkin") return handleCheckinAction(env, user);
     if (payload === "today") return sendTodayBriefingDm(env, user);
     if (payload === "vip") return sendVipMenuDm(env, user);
+    if (payload === "extras") return sendCategoryExtrasDm(env, user, "celebrity");
+    if (payload === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
+    if (payload === "dnd") return sendDndSettingsDm(env, user);
     if (payload === "lang") {
       await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
         reply_markup: buildLanguageInlineKeyboard(false),
@@ -1246,6 +1339,7 @@ async function handlePrivateMessage(env, msg) {
   if (text.startsWith("/checkin")) return handleCheckinAction(env, user);
   if (text.startsWith("/today")) return sendTodayBriefingDm(env, user);
   if (text.startsWith("/vip") || text.startsWith("/status")) return sendVipMenuDm(env, user);
+  if (text.startsWith("/dnd") || text.startsWith("/quiet")) return sendDndSettingsDm(env, user);
   if (text.startsWith("/lang")) {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
       reply_markup: buildLanguageInlineKeyboard(false),
@@ -1365,6 +1459,26 @@ async function handleCallbackQuery(env, cb) {
     if (data === "admin:preview:extras") {
       await answerCallbackQuery(env, cb.id);
       return sendVipExtrasDm(env, user);
+    }
+    if (data === "admin:preview:vipbrief") {
+      await answerCallbackQuery(env, cb.id, "⚡ 生成中...");
+      const recentRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai', 'playbooks')
+         ORDER BY is_premium DESC, published_at DESC
+         LIMIT 60`
+      ).all();
+      const slice = curateVipBriefingSlice(recentRes.results || []);
+      const card = await buildVipBriefingCard(env, slice, lang, {
+        mode: "realtime",
+        dndInfo: formatDndWindowLabel(user),
+        isChannel: false,
+      });
+      await sendMessage(env, user.user_id, card.text, {
+        reply_markup: card.replyMarkup,
+        protect_content: true,
+      });
+      return;
     }
   }
 
@@ -1611,6 +1725,33 @@ async function handleCallbackQuery(env, cb) {
       await answerCallbackQuery(env, cb.id, "Failed to create invite link (check Bot admin rights)", true);
     }
     return;
+  }
+
+  if (data === "menu:dnd") {
+    await answerCallbackQuery(env, cb.id);
+    return sendDndSettingsDm(env, user);
+  }
+  if (data.startsWith("dnd:preset:")) {
+    const [, , enStr, stStr, endStr] = data.split(":");
+    const enabled = enStr === "1";
+    const startHour = parseInt(stStr, 10);
+    const endHour = parseInt(endStr, 10);
+    await setUserDndSettings(env, user.user_id, { enabled, startHour, endHour });
+    user.dnd_enabled = enabled ? 1 : 0;
+    user.dnd_start_hour = startHour;
+    user.dnd_end_hour = endHour;
+    await answerCallbackQuery(env, cb.id, enabled ? `🌙 ${String(startHour).padStart(2, "0")}:00–${String(endHour).padStart(2, "0")}:00` : "🔔 24/7");
+    return sendDndSettingsDm(env, user, cb.message || null);
+  }
+  if (data.startsWith("dnd:tz:")) {
+    const tzOffset = parseInt(data.slice(7), 10);
+    if (Number.isFinite(tzOffset) && tzOffset >= -12 && tzOffset <= 14) {
+      await setUserDndSettings(env, user.user_id, { tzOffset });
+      user.tz_offset = tzOffset;
+      await answerCallbackQuery(env, cb.id, tzOffset >= 0 ? `UTC+${tzOffset}` : `UTC${tzOffset}`);
+      return sendDndSettingsDm(env, user, cb.message || null);
+    }
+    return answerCallbackQuery(env, cb.id);
   }
 
   if (data === "toggle_rt") {

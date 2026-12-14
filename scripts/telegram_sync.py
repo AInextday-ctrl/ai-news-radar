@@ -427,7 +427,10 @@ def sync_to_worker(
         is_last = i + batch_size >= len(items)
         payload = {
             "items": batch,
-            "skip_realtime_push": skip_realtime_push,
+            # Always hold intermediate batches and flush ONE consolidated VIP briefing card on the last batch
+            "skip_realtime_push": True,
+            "mark_seeded_pushed": skip_realtime_push,
+            "flush_realtime_push": (not skip_realtime_push) if is_last else False,
             "push_public_digest": push_public_digest if is_last else False,
             "replace_daily_tools": replace_daily_tools if is_first else False,
             "replace_practical_hub": replace_practical_hub if is_first else False,

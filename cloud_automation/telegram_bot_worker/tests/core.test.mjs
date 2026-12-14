@@ -11,7 +11,8 @@ import {
   matchKeyboardAction,
   SUPPORTED_LANGS,
 } from "../src/i18n.js";
-import { buildMultilingualSeoHashtags } from "../src/broadcaster.js";
+import { buildMultilingualSeoHashtags, curateVipBriefingSlice } from "../src/broadcaster.js";
+import { isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
   paginateArticleBody,
@@ -141,4 +142,42 @@ test("magazine formatter splits dense walls of text into airy paragraphs and exp
   const page2 = paginateArticleBody({ rawBody: longBody, lang: "zh-hans", sourceName: "彭博社", page: 2 });
   assert.equal(page2.page, 2);
   assert.ok(page2.html.includes("2 / "));
+});
+
+test("VIP briefing slice enforces News-first (<=3), 1 non-RT celebrity, and 1 practical pick", () => {
+  const sample = [
+    { id: "n1", category: "news", is_premium: 0, published_at: "2026-12-14T12:00:00Z" },
+    { id: "n2", category: "news", is_premium: 1, published_at: "2026-12-14T11:00:00Z" },
+    { id: "n3", category: "news", is_premium: 0, published_at: "2026-12-14T10:00:00Z" },
+    { id: "n4", category: "news", is_premium: 1, published_at: "2026-12-14T13:00:00Z" },
+    { id: "c1", category: "celebrity", title_en: "RT @someone: retweet noise", published_at: "2026-12-14T13:30:00Z" },
+    { id: "c2", category: "celebrity", title_en: "Original deep insight on agents", published_at: "2026-12-14T12:30:00Z" },
+    { id: "c3", category: "celebrity", title_en: "Older insight", published_at: "2026-12-14T09:00:00Z" },
+    { id: "f1", category: "freebies", published_at: "2026-12-14T13:00:00Z" },
+    { id: "t1", category: "tools", published_at: "2026-12-14T12:00:00Z" },
+  ];
+  const slice = curateVipBriefingSlice(sample);
+  assert.equal(slice.leadNews.length, 3);
+  assert.equal(slice.totalNews, 4);
+  assert.equal(slice.leadNews[0].id, "n4", "Newest paywalled news should lead");
+  assert.equal(slice.leadNews[1].id, "n2");
+  assert.equal(slice.celebPick.id, "c2", "Original post should beat newer RT");
+  assert.equal(slice.totalCelebs, 3);
+  assert.equal(slice.otherPick.id, "t1", "Top surging tool leads other practical pick");
+  assert.equal(slice.totalOthers, 2);
+});
+
+test("DND quiet hours default 23:00-07:00 respects user local timezone and toggle", () => {
+  const zhUser = { lang: "zh-hans", dnd_enabled: 1, dnd_start_hour: 23, dnd_end_hour: 7, tz_offset: 8 };
+  // 15:30 UTC == 23:30 UTC+8 (inside DND)
+  assert.equal(isUserInDndWindow(zhUser, new Date("2026-12-14T15:30:00Z")), true);
+  // 22:59 UTC == 06:59 UTC+8 (inside DND)
+  assert.equal(isUserInDndWindow(zhUser, new Date("2026-12-14T22:59:00Z")), true);
+  // 23:00 UTC == 07:00 UTC+8 (wake up, outside DND)
+  assert.equal(isUserInDndWindow(zhUser, new Date("2026-12-14T23:00:00Z")), false);
+  // 06:00 UTC == 14:00 UTC+8 (daytime, outside DND)
+  assert.equal(isUserInDndWindow(zhUser, new Date("2026-12-14T06:00:00Z")), false);
+
+  const offUser = { ...zhUser, dnd_enabled: 0 };
+  assert.equal(isUserInDndWindow(offUser, new Date("2026-12-14T15:30:00Z")), false);
 });

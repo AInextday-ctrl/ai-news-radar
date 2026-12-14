@@ -11,6 +11,7 @@ import {
 } from "./broadcaster.js";
 import { isPremiumSource } from "./config.js";
 import { runScheduledTasks } from "./cron.js";
+import { getSystemState, setSystemState } from "./db.js";
 import { registerLocalizedBotCommands, tgCall } from "./telegram.js";
 
 function jsonResp(body, status = 200) {
@@ -38,15 +39,41 @@ async function handleArticleSync(request, env) {
   }
 
   const nowIso = new Date().toISOString();
+
+  // Preserve previously pushed IDs across replace_* refreshes so refreshed tweets/tools never re-spam VIPs!
+  let pushedIdSet = new Set();
+  try {
+    const rawSaved = await getSystemState(env, "recent_pushed_vip_ids", "[]");
+    const arr = JSON.parse(rawSaved || "[]");
+    if (Array.isArray(arr)) pushedIdSet = new Set(arr.map(String));
+  } catch {
+    pushedIdSet = new Set();
+  }
+
+  const snapshotPushed = async (whereSql) => {
+    const res = await env.DB.prepare(`SELECT id FROM articles WHERE ${whereSql} AND pushed_vip = 1`).all();
+    for (const r of res.results || []) {
+      if (r?.id) pushedIdSet.add(String(r.id));
+    }
+  };
+
   if (body?.replace_daily_tools) {
+    await snapshotPushed("category = 'tools'");
     await env.DB.prepare("DELETE FROM articles WHERE category = 'tools'").run();
   }
   if (body?.replace_practical_hub) {
+    await snapshotPushed("category IN ('freebies', 'consumer_ai', 'playbooks')");
     await env.DB.prepare("DELETE FROM articles WHERE category IN ('freebies', 'consumer_ai', 'playbooks')").run();
   }
   if (body?.replace_celebrity) {
+    await snapshotPushed("category = 'celebrity'");
     await env.DB.prepare("DELETE FROM articles WHERE category = 'celebrity'").run();
   }
+  if (body?.replace_daily_tools || body?.replace_practical_hub || body?.replace_celebrity) {
+    await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
+  }
+
+  const markSeeded = Boolean(body?.mark_seeded_pushed);
   const newlyAdded = [];
   let inserted = 0;
   let updated = 0;
@@ -80,12 +107,13 @@ async function handleArticleSync(request, env) {
     };
 
     if (!exists) {
+      const alreadyPushedBefore = markSeeded || pushedIdSet.has(row.id) ? 1 : 0;
       await env.DB.prepare(
         `INSERT INTO articles
          (id, category, source, is_premium, title_en, title_zh, summary_en, summary_zh,
           bullets_en, bullets_zh, body_en, body_zh, cover_image, inline_images,
           source_url, web_url, author, published_at, synced_at, pushed_public, pushed_vip)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0)`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
       )
         .bind(
           row.id,
@@ -106,11 +134,14 @@ async function handleArticleSync(request, env) {
           row.web_url,
           row.author,
           row.published_at,
-          nowIso
+          nowIso,
+          alreadyPushedBefore
         )
         .run();
       inserted += 1;
-      newlyAdded.push(row);
+      if (!alreadyPushedBefore) {
+        newlyAdded.push(row);
+      }
     } else {
       await env.DB.prepare(
         `UPDATE articles SET
@@ -144,12 +175,35 @@ async function handleArticleSync(request, env) {
     }
   }
 
-  // Push real-time alerts to active VIPs AND live flash (top 3 titles + masked rest) to public group!
-  let vipPush = { sentVipGroup: 0, sentVipDms: 0 };
+  // Single consolidated VIP briefing & public live flash per sync wave (eliminates multi-batch spam!)
+  let vipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
   let publicFlash = null;
-  if (newlyAdded.length && !body?.skip_realtime_push) {
+  if (body?.flush_realtime_push) {
+    const since2h = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
+    const waveRes = await env.DB.prepare(
+      `SELECT * FROM articles
+       WHERE pushed_vip = 0 AND synced_at >= ?
+       ORDER BY is_premium DESC, published_at DESC
+       LIMIT 80`
+    )
+      .bind(since2h)
+      .all();
+    const waveItems = waveRes.results || [];
+    if (waveItems.length) {
+      vipPush = await pushVipRealtimeAlerts(env, waveItems);
+      publicFlash = await pushPublicRealtimeFlash(env, waveItems);
+      for (const w of waveItems) {
+        if (w?.id) pushedIdSet.add(String(w.id));
+      }
+      await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
+    }
+  } else if (newlyAdded.length && !body?.skip_realtime_push) {
     vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
     publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
+    for (const w of newlyAdded) {
+      if (w?.id) pushedIdSet.add(String(w.id));
+    }
+    await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
   }
 
   let digestRes = null;

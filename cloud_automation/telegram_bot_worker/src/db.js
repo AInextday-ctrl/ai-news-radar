@@ -5,6 +5,104 @@
 import { getQuotas, getUtcDateStr } from "./config.js";
 import { detectLanguage, localizeSource } from "./i18n.js";
 
+export function inferDefaultTzOffset(lang) {
+  const map = {
+    "zh-hans": 8,
+    "zh-hant": 8,
+    ja: 9,
+    ko: 9,
+    vi: 7,
+    id: 7,
+    hi: 5,
+    ru: 3,
+    tr: 3,
+    ar: 3,
+    de: 1,
+    fr: 1,
+    es: 1,
+    it: 1,
+    pt: -3,
+    en: 0,
+  };
+  return map[String(lang || "en").toLowerCase()] ?? 0;
+}
+
+export function getUserDndConfig(user) {
+  const enabled = user?.dnd_enabled === undefined || user?.dnd_enabled === null ? true : Boolean(Number(user.dnd_enabled));
+  const startHour = Number.isInteger(Number(user?.dnd_start_hour)) && user?.dnd_start_hour !== null && user?.dnd_start_hour !== undefined
+    ? ((Number(user.dnd_start_hour) % 24) + 24) % 24
+    : 23;
+  const endHour = Number.isInteger(Number(user?.dnd_end_hour)) && user?.dnd_end_hour !== null && user?.dnd_end_hour !== undefined
+    ? ((Number(user.dnd_end_hour) % 24) + 24) % 24
+    : 7;
+  const tzOffset = user?.tz_offset !== null && user?.tz_offset !== undefined
+    ? Number(user.tz_offset)
+    : inferDefaultTzOffset(user?.lang);
+  return { enabled, startHour, endHour, tzOffset };
+}
+
+export function getUserLocalClock(user, now = new Date()) {
+  const { tzOffset } = getUserDndConfig(user);
+  const localMs = now.getTime() + tzOffset * 3600 * 1000;
+  const d = new Date(localMs);
+  return {
+    hour: d.getUTCHours(),
+    minute: d.getUTCMinutes(),
+    dateStr: d.toISOString().slice(0, 10),
+    tzOffset,
+  };
+}
+
+export function isUserInDndWindow(user, now = new Date()) {
+  const { enabled, startHour, endHour } = getUserDndConfig(user);
+  if (!enabled || startHour === endHour) return false;
+  const { hour } = getUserLocalClock(user, now);
+  if (startHour > endHour) {
+    // Overnight window e.g. 23:00 -> 07:00
+    return hour >= startHour || hour < endHour;
+  }
+  // Same-day window e.g. 13:00 -> 15:00
+  return hour >= startHour && hour < endHour;
+}
+
+export function formatDndWindowLabel(user) {
+  const { enabled, startHour, endHour, tzOffset } = getUserDndConfig(user);
+  const pad = (h) => `${String(h).padStart(2, "0")}:00`;
+  const tz = tzOffset >= 0 ? `UTC+${tzOffset}` : `UTC${tzOffset}`;
+  return {
+    enabled,
+    range: `${pad(startHour)}–${pad(endHour)}`,
+    tz,
+    startHour,
+    endHour,
+    tzOffset,
+  };
+}
+
+export async function setUserDndSettings(env, userId, { enabled, startHour, endHour, tzOffset } = {}) {
+  const now = new Date().toISOString();
+  const sets = ["updated_at = ?"];
+  const vals = [now];
+  if (enabled !== undefined) {
+    sets.push("dnd_enabled = ?");
+    vals.push(enabled ? 1 : 0);
+  }
+  if (startHour !== undefined) {
+    sets.push("dnd_start_hour = ?");
+    vals.push(((Number(startHour) % 24) + 24) % 24);
+  }
+  if (endHour !== undefined) {
+    sets.push("dnd_end_hour = ?");
+    vals.push(((Number(endHour) % 24) + 24) % 24);
+  }
+  if (tzOffset !== undefined) {
+    sets.push("tz_offset = ?");
+    vals.push(Number(tzOffset));
+  }
+  vals.push(userId);
+  await env.DB.prepare(`UPDATE users SET ${sets.join(", ")} WHERE user_id = ?`).bind(...vals).run();
+}
+
 export async function upsertUser(env, tgUser) {
   if (!tgUser || !tgUser.id) return null;
   const now = new Date().toISOString();
@@ -14,15 +112,17 @@ export async function upsertUser(env, tgUser) {
     .first();
 
   if (!existing) {
+    const defaultTz = inferDefaultTzOffset(detectedLang);
     await env.DB.prepare(
-      `INSERT INTO users (user_id, username, first_name, lang, lang_manual, realtime_enabled, created_at, updated_at)
-       VALUES (?, ?, ?, ?, 0, 1, ?, ?)`
+      `INSERT INTO users (user_id, username, first_name, lang, lang_manual, realtime_enabled, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 0, 1, 1, 23, 7, ?, ?, ?)`
     )
       .bind(
         tgUser.id,
         tgUser.username || "",
         tgUser.first_name || "",
         detectedLang,
+        defaultTz,
         now,
         now
       )

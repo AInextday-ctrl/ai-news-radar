@@ -6,7 +6,7 @@
  * 3. Daily at 01:00 UTC: Send VIP T-3 / T-1 renewal reminders and remove expired VIPs from the private VIP group.
  */
 
-import { pushPublicScheduledDigest } from "./broadcaster.js";
+import { pushPublicScheduledDigest, pushVipMorningCatchup } from "./broadcaster.js";
 import { getUtcDateStr } from "./config.js";
 import { getSystemState, setSystemState } from "./db.js";
 import { t } from "./i18n.js";
@@ -105,11 +105,12 @@ async function maybePushScheduledDigest(env, now = new Date()) {
 export async function runScheduledTasks(env, now = new Date()) {
   const paymentStats = await verifyPendingOrders(env);
   const digestStats = await maybePushScheduledDigest(env, now);
+  const morningStats = await pushVipMorningCatchup(env, now);
 
   let expiryStats = { skipped: true };
   if (now.getUTCHours() === 1 && now.getUTCMinutes() < 5) {
     expiryStats = await processVipExpirations(env);
   }
 
-  return { paymentStats, digestStats, expiryStats };
+  return { paymentStats, digestStats, morningStats, expiryStats };
 }

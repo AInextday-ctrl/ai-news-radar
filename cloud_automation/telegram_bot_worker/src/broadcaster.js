@@ -4,7 +4,15 @@
  */
 
 import { getQuotas } from "./config.js";
-import { getTodayLockedStats, getTodayOrderedBriefing, setSystemState } from "./db.js";
+import {
+  formatDndWindowLabel,
+  getTodayLockedStats,
+  getTodayOrderedBriefing,
+  getUserDndConfig,
+  getUserLocalClock,
+  isUserInDndWindow,
+  setSystemState,
+} from "./db.js";
 import {
   formatEditorialListItem,
   formatMaskedTeaserItem,
@@ -336,33 +344,113 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
   return sent;
 }
 
+function trimConciseHeadline(text, maxChars = 76) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxChars) return clean;
+  return `${clean.slice(0, maxChars - 1).trim()}…`;
+}
+
+function getOtherCategoryBadge(cat, isZh) {
+  if (cat === "tools") return isZh ? "🔥 24h 飙升工具" : "🔥 24h Surging Tool";
+  if (cat === "freebies") return isZh ? "🆓 免费平替" : "🆓 Free Alternative";
+  if (cat === "consumer_ai") return isZh ? "✨ 零门槛神器" : "✨ Zero-Code AI";
+  if (cat === "playbooks") return isZh ? "💰 实战模板" : "💰 Pro Playbook";
+  return isZh ? "🧠 实战 Prompt" : "🧠 Pro Prompt";
+}
+
+function extractCelebHandleLabel(article) {
+  const rawAuthor = String(article?.author || "").trim();
+  if (rawAuthor.startsWith("{")) {
+    try {
+      const meta = JSON.parse(rawAuthor);
+      if (meta.handle) return meta.handle.startsWith("@") ? meta.handle : `@${meta.handle}`;
+      if (meta.author_name) return meta.author_name;
+    } catch {
+      // ignore
+    }
+  }
+  const src = String(article?.source || "").trim();
+  const m = src.match(/@[A-Za-z0-9_]+/);
+  if (m) return m[0];
+  return src || "X";
+}
+
 /**
- * Delivers priority unmasked AI alerts right after each sync cycle to:
- * 1. Private VIP Group (if TG_VIP_CHAT_ID is configured, with protect_content: true)
- * 2. Every active VIP member in D1 with realtime_enabled = 1 (localized to EACH VIP's chosen language!)
+ * Curates a focused, uncluttered VIP briefing slice from a batch of newly arrived items:
+ * - Primary focus: up to 3 News items (paywalled Bloomberg/WSJ/FT prioritized first)
+ * - 1 curated AI Leader (celebrity) highlight (prefers original posts over bare RTs)
+ * - 1 curated Other practical highlight (24h surging tool / free alternative / zero-code app / playbook)
  */
-export async function pushVipRealtimeAlerts(env, newArticles = []) {
-  if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0 };
+export function curateVipBriefingSlice(articles = []) {
+  const list = Array.isArray(articles) ? articles : [];
 
-  // Prioritize paywalled premium reports first, cap at 5 per sync wave to avoid flood
-  const sorted = [...newArticles]
-    .filter((a) => a.category === "news" || a.category === "celebrity")
-    .sort((a, b) => Number(b.is_premium || 0) - Number(a.is_premium || 0))
-    .slice(0, 5);
+  const newsAll = list
+    .filter((a) => a && a.category === "news")
+    .sort((a, b) => {
+      const premDiff = Number(b.is_premium || 0) - Number(a.is_premium || 0);
+      if (premDiff !== 0) return premDiff;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
 
-  if (!sorted.length) return { sentVipGroup: 0, sentVipDms: 0 };
+  const celebAll = list
+    .filter((a) => a && a.category === "celebrity")
+    .sort((a, b) => {
+      const aRt = /\bRT\s+@/i.test(String(a.title_en || a.title_zh || "")) ? 1 : 0;
+      const bRt = /\bRT\s+@/i.test(String(b.title_en || b.title_zh || "")) ? 1 : 0;
+      if (aRt !== bRt) return aRt - bRt;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
 
-  let sentVipGroup = 0;
-  let sentVipDms = 0;
+  const otherPriority = { tools: 0, freebies: 1, consumer_ai: 2, playbooks: 3, prompts: 4 };
+  const otherAll = list
+    .filter((a) => a && a.category in otherPriority)
+    .sort((a, b) => {
+      const pDiff = (otherPriority[a.category] ?? 9) - (otherPriority[b.category] ?? 9);
+      if (pDiff !== 0) return pDiff;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
 
-  // 1. Optional Private VIP Channel/Group broadcast (unmasked Swiss-editorial full titles + direct links + protect_content)
-  if (env.TG_VIP_CHAT_ID) {
-    const lang = env.DEFAULT_LANG || "en";
-    const lines = [t(lang, "vipRealtimeBadge"), "<code>────────────────────────</code>", ""];
-    for (let i = 0; i < sorted.length; i += 1) {
-      const a = sorted[i];
+  return {
+    leadNews: newsAll.slice(0, 3),
+    totalNews: newsAll.length,
+    celebPick: celebAll[0] || null,
+    totalCelebs: celebAll.length,
+    otherPick: otherAll[0] || null,
+    totalOthers: otherAll.length,
+  };
+}
+
+export async function buildVipBriefingCard(
+  env,
+  slice,
+  lang = "en",
+  { mode = "realtime", dndInfo = null, isChannel = false } = {}
+) {
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const header =
+    mode === "morning"
+      ? isZh
+        ? "☀️ <b>VIP 早安速览</b> · 隔夜更新精选"
+        : "☀️ <b>VIP Morning Catch-Up</b> · Overnight Highlights"
+      : isZh
+        ? "⚡ <b>VIP 焦点速递</b> · 刚刚更新"
+        : "⚡ <b>VIP Priority Briefing</b> · Just Updated";
+
+  const lines = [header, "<code>────────────────────────</code>", ""];
+
+  // 1. Primary Focus: News (up to 3 items, paywall first)
+  if (slice.leadNews.length) {
+    const moreNewsTag =
+      slice.totalNews > slice.leadNews.length
+        ? isZh
+          ? `  <i>（本次新进 +${slice.totalNews} 条）</i>`
+          : `  <i>(+${slice.totalNews} new)</i>`
+        : "";
+    lines.push(isZh ? `📰 <b>头条资讯</b>${moreNewsTag}` : `📰 <b>Top AI News</b>${moreNewsTag}`, "");
+    for (let i = 0; i < slice.leadNews.length; i += 1) {
+      const a = slice.leadNews[i];
       const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
-      const icon = a.is_premium ? "💎" : a.category === "celebrity" ? "🗣️" : "⚡";
+      const icon = a.is_premium ? "💎" : "⚡";
       lines.push(
         formatEditorialListItem({
           index: i + 1,
@@ -374,62 +462,256 @@ export async function pushVipRealtimeAlerts(env, newArticles = []) {
         ""
       );
     }
-    const res = await sendMessage(env, env.TG_VIP_CHAT_ID, lines.join("\n"), {
+  }
+
+  // 2. Curated AI Leader (strictly 1 highlight)
+  if (slice.celebPick) {
+    const a = slice.celebPick;
+    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    const handle = escapeHtml(extractCelebHandleLabel(a));
+    const url = buildArticleDeepLink(env, a.id);
+    const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 58 : 90));
+    const moreTag =
+      slice.totalCelebs > 1
+        ? isZh
+          ? ` <i>（共更新 ${slice.totalCelebs} 条）</i>`
+          : ` <i>(${slice.totalCelebs} new)</i>`
+        : "";
+    lines.push(
+      isZh ? `🗣️ <b>大V风向 · 精选 1 条</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
+      `› <b>${handle}</b> · <a href="${url}">${conciseTitle}</a>`,
+      ""
+    );
+  }
+
+  // 3. Curated Practical / Other Update (strictly 1 highlight)
+  if (slice.otherPick) {
+    const a = slice.otherPick;
+    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    const badge = getOtherCategoryBadge(a.category, isZh);
+    const url = buildArticleDeepLink(env, a.id);
+    const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 56 : 86));
+    lines.push(
+      isZh ? `🛠️ <b>实用精选 · 1 条</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,
+      `› <b>${badge}</b> · <a href="${url}">${conciseTitle}</a>`,
+      ""
+    );
+  }
+
+  lines.push(
+    isZh
+      ? "<i>其余更新已自动折叠，点击下方按钮按需展开 👇</i>"
+      : "<i>More updates folded below — tap a category to explore 👇</i>"
+  );
+
+  // Action buttons beneath the focused card
+  const newsCountSuffix = slice.totalNews > 0 ? ` (${slice.totalNews})` : "";
+  const celebCountSuffix = slice.totalCelebs > 0 ? ` (${slice.totalCelebs})` : "";
+  const otherCountSuffix = slice.totalOthers > 0 ? ` (${slice.totalOthers})` : "";
+
+  let inlineKeyboard;
+  if (isChannel) {
+    inlineKeyboard = [
+      [
+        {
+          text: isZh ? `📰 查看全部更新资讯${newsCountSuffix}` : `📰 All New Headlines${newsCountSuffix}`,
+          url: buildActionDeepLink(env, "today"),
+        },
+      ],
+      [
+        {
+          text: isZh ? `🗣️ 大V最新动态${celebCountSuffix}` : `🗣️ AI Leaders${celebCountSuffix}`,
+          url: buildActionDeepLink(env, "extras"),
+        },
+        {
+          text: isZh ? `🛠️ 飙升榜 & 平替${otherCountSuffix}` : `🛠️ Tools & Freebies${otherCountSuffix}`,
+          url: buildActionDeepLink(env, "freebies"),
+        },
+      ],
+    ];
+  } else {
+    const dndText = dndInfo
+      ? dndInfo.enabled
+        ? isZh
+          ? `🌙 免打扰 ${dndInfo.range}`
+          : `🌙 DND ${dndInfo.range}`
+        : isZh
+          ? "🔔 免打扰：已关闭"
+          : "🔔 DND: Off"
+      : isZh
+        ? "🌙 免打扰设置"
+        : "🌙 Quiet Hours";
+
+    inlineKeyboard = [
+      [
+        {
+          text: isZh ? `📰 更多更新资讯${newsCountSuffix}` : `📰 More News${newsCountSuffix}`,
+          callback_data: "today",
+        },
+        {
+          text: isZh ? `🗣️ 大V更新${celebCountSuffix}` : `🗣️ AI Leaders${celebCountSuffix}`,
+          callback_data: "extras:celebrity",
+        },
+      ],
+      [
+        {
+          text: isZh ? `🛠️ 工具 & 平替${otherCountSuffix}` : `🛠️ Tools & Freebies${otherCountSuffix}`,
+          callback_data: slice.otherPick?.category === "freebies" ? "extras:freebies" : "extras:tools",
+        },
+        {
+          text: dndText,
+          callback_data: "menu:dnd",
+        },
+      ],
+    ];
+  }
+
+  return {
+    text: lines.join("\n"),
+    replyMarkup: { inline_keyboard: inlineKeyboard },
+  };
+}
+
+/**
+ * Delivers ONE consolidated, focused VIP Priority Briefing Card per sync wave to:
+ * 1. Private VIP Channel/Group (if TG_VIP_CHAT_ID is configured, with protect_content: true)
+ * 2. Active VIP members in D1 with realtime_enabled = 1 (respecting each user's local DND window!)
+ */
+export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
+  if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+
+  const slice = curateVipBriefingSlice(newArticles);
+  if (!slice.leadNews.length && !slice.celebPick && !slice.otherPick) {
+    return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  }
+
+  let sentVipGroup = 0;
+  let sentVipDms = 0;
+  let skippedDnd = 0;
+
+  // 1. Optional Private VIP Channel/Group broadcast (single focused card + deep-link buttons + protect_content)
+  if (env.TG_VIP_CHAT_ID) {
+    const chLang = env.DEFAULT_LANG || "en";
+    const card = await buildVipBriefingCard(env, slice, chLang, { mode: "realtime", isChannel: true });
+    const res = await sendMessage(env, env.TG_VIP_CHAT_ID, card.text, {
+      reply_markup: card.replyMarkup,
       protect_content: true,
     });
     if (res?.ok) sentVipGroup = 1;
   }
 
-  // 2. Direct Real-Time Push to Active VIP Users in their OWN language
-  const nowIso = new Date().toISOString();
+  // 2. Direct Real-Time Push to Active VIP Users (localized & DND-aware)
+  const nowIso = now.toISOString();
   const vipUsersRes = await env.DB.prepare(
-    "SELECT user_id, lang FROM users WHERE vip_until IS NOT NULL AND vip_until > ? AND realtime_enabled = 1 LIMIT 200"
+    `SELECT user_id, lang, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset
+     FROM users
+     WHERE vip_until IS NOT NULL AND vip_until > ? AND realtime_enabled = 1
+     LIMIT 300`
   )
     .bind(nowIso)
     .all();
 
   const vipUsers = vipUsersRes.results || [];
   if (vipUsers.length) {
-    // Group by language so translation happens at most once per language
-    const msgByLang = new Map();
+    const textByLang = new Map();
     for (const u of vipUsers) {
-      const lang = u.lang || "en";
-      if (!msgByLang.has(lang)) {
-        const lines = [t(lang, "vipRealtimeBadge"), "<code>────────────────────────</code>", ""];
-        for (let i = 0; i < sorted.length; i += 1) {
-          const a = sorted[i];
-          const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
-          const icon = a.is_premium ? "💎" : a.category === "celebrity" ? "🗣️" : "⚡";
-          lines.push(
-            formatEditorialListItem({
-              index: i + 1,
-              sourceName: `${icon} ${localizeSource(a.source, lang)}`,
-              title: loc.title,
-              url: buildArticleDeepLink(env, a.id),
-              lang,
-            }),
-            ""
-          );
-        }
-        msgByLang.set(lang, {
-          text: lines.join("\n"),
-          replyMarkup: undefined,
-        });
+      if (isUserInDndWindow(u, now)) {
+        skippedDnd += 1;
+        continue;
       }
-
-      const payload = msgByLang.get(lang);
-      const res = await sendMessage(env, u.user_id, payload.text, {
-        reply_markup: payload.replyMarkup,
+      const lang = u.lang || "en";
+      const dndInfo = formatDndWindowLabel(u);
+      const card = await buildVipBriefingCard(env, slice, lang, {
+        mode: "realtime",
+        dndInfo,
+        isChannel: false,
+      });
+      if (!textByLang.has(lang)) {
+        textByLang.set(lang, card.text);
+      }
+      const res = await sendMessage(env, u.user_id, textByLang.get(lang), {
+        reply_markup: card.replyMarkup,
         protect_content: true,
       });
       if (res?.ok) sentVipDms += 1;
     }
   }
 
-  // Mark pushed_vip = 1 for these articles
-  for (const a of sorted) {
-    await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();
+  // Mark pushed_vip = 1 for ALL articles in this wave so folded items never re-trigger spam!
+  for (const a of newArticles) {
+    if (a?.id) {
+      await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();
+    }
   }
 
-  return { sentVipGroup, sentVipDms };
+  return { sentVipGroup, sentVipDms, skippedDnd };
+}
+
+/**
+ * Sends a single crisp Morning Catch-Up Digest when a VIP user's local DND quiet window ends
+ * (e.g., at 07:00 local time), summarizing overnight updates that arrived while they slept.
+ */
+export async function pushVipMorningCatchup(env, now = new Date()) {
+  const nowIso = now.toISOString();
+  const vipRes = await env.DB.prepare(
+    `SELECT user_id, lang, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date
+     FROM users
+     WHERE vip_until IS NOT NULL AND vip_until > ? AND realtime_enabled = 1 AND COALESCE(dnd_enabled, 1) = 1
+     LIMIT 300`
+  )
+    .bind(nowIso)
+    .all();
+
+  const users = vipRes.results || [];
+  if (!users.length) return { sent: 0 };
+
+  const dueUsers = [];
+  for (const u of users) {
+    const cfg = getUserDndConfig(u);
+    if (!cfg.enabled || cfg.startHour === cfg.endHour) continue;
+    const clock = getUserLocalClock(u, now);
+    if (clock.hour === cfg.endHour && clock.minute < 15 && u.last_morning_digest_date !== clock.dateStr) {
+      dueUsers.push({ user: u, dateStr: clock.dateStr });
+    }
+  }
+  if (!dueUsers.length) return { sent: 0 };
+
+  const since10h = new Date(now.getTime() - 10 * 3600 * 1000).toISOString();
+  const artRes = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE synced_at >= ? AND category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai', 'playbooks')
+     ORDER BY is_premium DESC, published_at DESC
+     LIMIT 60`
+  )
+    .bind(since10h)
+    .all();
+
+  const overnight = artRes.results || [];
+  const slice = curateVipBriefingSlice(overnight);
+  if (!slice.leadNews.length && !slice.celebPick && !slice.otherPick) {
+    return { sent: 0, noOvernightNews: true };
+  }
+
+  let sent = 0;
+  for (const { user: u, dateStr } of dueUsers) {
+    const lang = u.lang || "en";
+    const dndInfo = formatDndWindowLabel(u);
+    const card = await buildVipBriefingCard(env, slice, lang, {
+      mode: "morning",
+      dndInfo,
+      isChannel: false,
+    });
+    const res = await sendMessage(env, u.user_id, card.text, {
+      reply_markup: card.replyMarkup,
+      protect_content: true,
+    });
+    if (res?.ok) {
+      sent += 1;
+      await env.DB.prepare("UPDATE users SET last_morning_digest_date = ? WHERE user_id = ?")
+        .bind(dateStr, u.user_id)
+        .run();
+    }
+  }
+
+  return { sent };
 }
