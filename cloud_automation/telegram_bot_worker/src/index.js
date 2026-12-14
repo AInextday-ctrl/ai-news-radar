@@ -192,18 +192,22 @@ async function handleArticleSync(request, env) {
     if (waveItems.length) {
       vipPush = await pushVipRealtimeAlerts(env, waveItems);
       publicFlash = await pushPublicRealtimeFlash(env, waveItems);
-      for (const w of waveItems) {
-        if (w?.id) pushedIdSet.add(String(w.id));
+      if (!vipPush?.skippedNoNews) {
+        for (const w of waveItems) {
+          if (w?.id) pushedIdSet.add(String(w.id));
+        }
+        await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
       }
-      await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
     }
   } else if (newlyAdded.length && !body?.skip_realtime_push) {
     vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
     publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
-    for (const w of newlyAdded) {
-      if (w?.id) pushedIdSet.add(String(w.id));
+    if (!vipPush?.skippedNoNews) {
+      for (const w of newlyAdded) {
+        if (w?.id) pushedIdSet.add(String(w.id));
+      }
+      await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
     }
-    await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
   }
 
   let digestRes = null;

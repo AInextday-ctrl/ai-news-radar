@@ -443,8 +443,8 @@ export async function buildVipBriefingCard(
     const moreNewsTag =
       slice.totalNews > slice.leadNews.length
         ? isZh
-          ? `  <i>（本次新进 +${slice.totalNews} 条）</i>`
-          : `  <i>(+${slice.totalNews} new)</i>`
+          ? `  · 本次新进 +${slice.totalNews} 条`
+          : `  · +${slice.totalNews} new`
         : "";
     lines.push(isZh ? `📰 <b>头条资讯</b>${moreNewsTag}` : `📰 <b>Top AI News</b>${moreNewsTag}`, "");
     for (let i = 0; i < slice.leadNews.length; i += 1) {
@@ -464,7 +464,7 @@ export async function buildVipBriefingCard(
     }
   }
 
-  // 2. Curated AI Leader (strictly 1 highlight)
+  // 2. Curated AI Leader (strictly 1 highlight, attached to news only)
   if (slice.celebPick) {
     const a = slice.celebPick;
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
@@ -474,17 +474,17 @@ export async function buildVipBriefingCard(
     const moreTag =
       slice.totalCelebs > 1
         ? isZh
-          ? ` <i>（共更新 ${slice.totalCelebs} 条）</i>`
-          : ` <i>(${slice.totalCelebs} new)</i>`
+          ? ` · 共 ${slice.totalCelebs} 条`
+          : ` · ${slice.totalCelebs} new`
         : "";
     lines.push(
-      isZh ? `🗣️ <b>大V风向 · 精选 1 条</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
+      isZh ? `🗣️ <b>附 · 大V风向 (1条)</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
       `› <b>${handle}</b> · <a href="${url}">${conciseTitle}</a>`,
       ""
     );
   }
 
-  // 3. Curated Practical / Other Update (strictly 1 highlight)
+  // 3. Curated Practical / Other Update (strictly 1 highlight, attached to news only)
   if (slice.otherPick) {
     const a = slice.otherPick;
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
@@ -492,7 +492,7 @@ export async function buildVipBriefingCard(
     const url = buildArticleDeepLink(env, a.id);
     const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 56 : 86));
     lines.push(
-      isZh ? `🛠️ <b>实用精选 · 1 条</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,
+      isZh ? `🛠️ <b>附 · 实用精选 (1条)</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,
       `› <b>${badge}</b> · <a href="${url}">${conciseTitle}</a>`,
       ""
     );
@@ -500,7 +500,7 @@ export async function buildVipBriefingCard(
 
   lines.push(
     isZh
-      ? "<i>其余更新已自动折叠，点击下方按钮按需展开 👇</i>"
+      ? "其余更新已自动折叠，点击下方按钮按需查看 👇"
       : "<i>More updates folded below — tap a category to explore 👇</i>"
   );
 
@@ -576,13 +576,17 @@ export async function buildVipBriefingCard(
  * Delivers ONE consolidated, focused VIP Priority Briefing Card per sync wave to:
  * 1. Private VIP Channel/Group (if TG_VIP_CHAT_ID is configured, with protect_content: true)
  * 2. Active VIP members in D1 with realtime_enabled = 1 (respecting each user's local DND window!)
+ *
+ * STRICT NEWS-FIRST RULE: Never triggers an active push unless at least 1 genuinely new AI News
+ * article arrived. Non-news updates (celebrity / tools / freebies) ONLY piggyback as 1+1 attachments!
  */
 export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
-  if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
 
   const slice = curateVipBriefingSlice(newArticles);
-  if (!slice.leadNews.length && !slice.celebPick && !slice.otherPick) {
-    return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  if (!slice.leadNews.length) {
+    // Do NOT actively push when only tools / freebies / tweets updated without real AI news.
+    return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
   }
 
   let sentVipGroup = 0;
@@ -688,7 +692,7 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
 
   const overnight = artRes.results || [];
   const slice = curateVipBriefingSlice(overnight);
-  if (!slice.leadNews.length && !slice.celebPick && !slice.otherPick) {
+  if (!slice.leadNews.length) {
     return { sent: 0, noOvernightNews: true };
   }
 

@@ -29,12 +29,17 @@ export async function getLocalizedArticle(env, article, lang = "en", { titleOnly
   }
 
   if (lang === "zh-hans") {
-    return {
-      title: article.title_zh || article.title_en || "",
-      summary: article.summary_zh || article.summary_en || "",
-      bullets: parseJsonArray(article.bullets_zh),
-      body: article.body_zh || article.summary_zh || article.body_en || "",
-    };
+    const rawTitleZh = String(article.title_zh || "").trim();
+    const hasCjk = /[\u4e00-\u9fff]/.test(rawTitleZh);
+    if (hasCjk || !env.GEMINI_API_KEY) {
+      return {
+        title: rawTitleZh || article.title_en || "",
+        summary: article.summary_zh || article.summary_en || "",
+        bullets: parseJsonArray(article.bullets_zh),
+        body: article.body_zh || article.summary_zh || article.body_en || "",
+      };
+    }
+    // title_zh fell back to pure English (e.g. fresh 24h tool); fall through to cached Gemini translation!
   }
 
   // Check D1 permanent translation cache first

@@ -1145,20 +1145,23 @@ async function sendDndSettingsDm(env, user, editMsg = null) {
   const lang = user.lang || "en";
   const isZh = lang === "zh-hans" || lang === "zh-hant";
   const dnd = formatDndWindowLabel(user);
+  const pad = (h) => `${String(h).padStart(2, "0")}:00`;
 
   const statusText = dnd.enabled
     ? isZh
-      ? `🌙 <b>已开启</b> · 每晚 <code>${dnd.range}</code>（<code>${dnd.tz}</code>）`
-      : `🌙 <b>Enabled</b> · Quiet hours <code>${dnd.range}</code> (<code>${dnd.tz}</code>)`
+      ? `🌙 <b>已开启</b> · <code>${dnd.range}</code>（<code>${dnd.tz}</code>）`
+      : `🌙 <b>Enabled</b> · <code>${dnd.range}</code> (<code>${dnd.tz}</code>)`
     : isZh
       ? `🔔 <b>已关闭</b> · 全天 24 小时实时送达（<code>${dnd.tz}</code>）`
       : `🔔 <b>Off</b> · 24/7 real-time alerts (<code>${dnd.tz}</code>)`;
 
   const descText = isZh
-    ? `• <b>默认策略</b>：每晚 23:00 – 次日 07:00 静音休眠，绝不半夜响铃打扰。\n` +
-      `• <b>早安汇总</b>：免打扰结束整点（如早上 07:00）自动发送 1 条 <b>☀️ VIP 早安速览</b>，30 秒补齐昨夜精选动态。`
-    : `• <b>Default</b>: Quiet between 23:00 – 07:00 local time so alerts never wake you.\n` +
-      `• <b>Morning Catch-Up</b>: When quiet hours end (e.g. 07:00), you receive 1 concise <b>☀️ VIP Morning Catch-Up</b> summarizing overnight highlights.`;
+    ? `• <b>静音时段</b>：每晚 <code>${dnd.range}</code> 暂停实时快报，不打扰休息。\n` +
+      `• <b>早安速览</b>：结束整点（<code>${pad(dnd.endHour)}</code>）自动发 1 条 <b>☀️ VIP 早安速览</b>，补齐昨夜资讯。\n` +
+      `• <b>自由设定</b>：可直接点下方 ➖/➕ 任意调起止小时，或直接发 <code>/dnd 22-8</code> 自定义。`
+    : `• <b>Quiet Window</b>: Pauses alerts during <code>${dnd.range}</code> local time.\n` +
+      `• <b>Morning Catch-Up</b>: Sends 1 <b>☀️ VIP Morning Catch-Up</b> at <code>${pad(dnd.endHour)}</code>.\n` +
+      `• <b>Custom Time</b>: Tap ➖/➕ below to freely adjust any hour, or send <code>/dnd 22-8</code>.`;
 
   const text =
     (isZh ? `🌙 <b>VIP 推送免打扰设置</b>\n` : `🌙 <b>VIP Quiet Hours (DND)</b>\n`) +
@@ -1169,23 +1172,35 @@ async function sendDndSettingsDm(env, user, editMsg = null) {
   const mark = (cond) => (cond ? "✓ " : "");
   const inlineKeyboard = [
     [
+      { text: "➖ -1h", callback_data: "dnd:adj:start:-1" },
       {
-        text: `${mark(dnd.enabled && dnd.startHour === 23 && dnd.endHour === 7)}${isZh ? "🌙 23:00–07:00 (默认)" : "🌙 23:00–07:00 (Default)"}`,
-        callback_data: "dnd:preset:1:23:7",
+        text: isZh ? `🌙 开始：${pad(dnd.startHour)}` : `🌙 Start: ${pad(dnd.startHour)}`,
+        callback_data: "dnd:noop",
       },
+      { text: "➕ +1h", callback_data: "dnd:adj:start:1" },
+    ],
+    [
+      { text: "➖ -1h", callback_data: "dnd:adj:end:-1" },
       {
-        text: `${mark(dnd.enabled && dnd.startHour === 22 && dnd.endHour === 8)}${isZh ? "😴 22:00–08:00 (早睡)" : "😴 22:00–08:00"}`,
-        callback_data: "dnd:preset:1:22:8",
+        text: isZh ? `☀️ 结束：${pad(dnd.endHour)}` : `☀️ End: ${pad(dnd.endHour)}`,
+        callback_data: "dnd:noop",
       },
+      { text: "➕ +1h", callback_data: "dnd:adj:end:1" },
     ],
     [
       {
-        text: `${mark(dnd.enabled && dnd.startHour === 0 && dnd.endHour === 8)}${isZh ? "🦉 00:00–08:00 (夜猫)" : "🦉 00:00–08:00"}`,
-        callback_data: "dnd:preset:1:0:8",
+        text: dnd.enabled
+          ? isZh
+            ? "🔕 暂停免打扰（改为全天）"
+            : "🔔 Turn Off DND (24/7)"
+          : isZh
+            ? "🌙 开启免打扰"
+            : "🌙 Turn On DND",
+        callback_data: "dnd:toggle",
       },
       {
-        text: `${mark(!dnd.enabled)}${isZh ? "🔔 关闭免打扰 (全天)" : "🔔 Off (24/7)"}`,
-        callback_data: "dnd:preset:0:23:7",
+        text: isZh ? "↺ 默认 23:00–07:00" : "↺ Default 23–07",
+        callback_data: "dnd:preset:1:23:7",
       },
     ],
     [
@@ -1339,7 +1354,23 @@ async function handlePrivateMessage(env, msg) {
   if (text.startsWith("/checkin")) return handleCheckinAction(env, user);
   if (text.startsWith("/today")) return sendTodayBriefingDm(env, user);
   if (text.startsWith("/vip") || text.startsWith("/status")) return sendVipMenuDm(env, user);
-  if (text.startsWith("/dnd") || text.startsWith("/quiet")) return sendDndSettingsDm(env, user);
+  if (text.startsWith("/dnd") || text.startsWith("/quiet")) {
+    const mCustom = text.match(/(\d{1,2})(?::\d{2})?\s*[-–—~到至]\s*(\d{1,2})(?::\d{2})?/);
+    if (mCustom) {
+      const sh = parseInt(mCustom[1], 10);
+      const eh = parseInt(mCustom[2], 10);
+      if (sh >= 0 && sh <= 23 && eh >= 0 && eh <= 23) {
+        await setUserDndSettings(env, user.user_id, { enabled: true, startHour: sh, endHour: eh });
+        user.dnd_enabled = 1;
+        user.dnd_start_hour = sh;
+        user.dnd_end_hour = eh;
+      }
+    } else if (/\b(?:off|0|关|关闭)\b/i.test(text)) {
+      await setUserDndSettings(env, user.user_id, { enabled: false });
+      user.dnd_enabled = 0;
+    }
+    return sendDndSettingsDm(env, user);
+  }
   if (text.startsWith("/lang")) {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
       reply_markup: buildLanguageInlineKeyboard(false),
@@ -1730,6 +1761,38 @@ async function handleCallbackQuery(env, cb) {
   if (data === "menu:dnd") {
     await answerCallbackQuery(env, cb.id);
     return sendDndSettingsDm(env, user);
+  }
+  if (data === "dnd:noop") {
+    return answerCallbackQuery(env, cb.id, "点击两侧 ➖ / ➕ 自由微调小时，或发 /dnd 22-8");
+  }
+  if (data === "dnd:toggle") {
+    const cur = formatDndWindowLabel(user);
+    const nextEnabled = !cur.enabled;
+    await setUserDndSettings(env, user.user_id, { enabled: nextEnabled });
+    user.dnd_enabled = nextEnabled ? 1 : 0;
+    await answerCallbackQuery(env, cb.id, nextEnabled ? `🌙 已开启 ${cur.range}` : "🔔 已关闭免打扰");
+    return sendDndSettingsDm(env, user, cb.message || null);
+  }
+  if (data.startsWith("dnd:adj:")) {
+    const [, , which, deltaStr] = data.split(":");
+    const delta = parseInt(deltaStr, 10) || 0;
+    const cur = formatDndWindowLabel(user);
+    const nextStart = which === "start" ? (cur.startHour + delta + 24) % 24 : cur.startHour;
+    const nextEnd = which === "end" ? (cur.endHour + delta + 24) % 24 : cur.endHour;
+    await setUserDndSettings(env, user.user_id, {
+      enabled: true,
+      startHour: nextStart,
+      endHour: nextEnd,
+    });
+    user.dnd_enabled = 1;
+    user.dnd_start_hour = nextStart;
+    user.dnd_end_hour = nextEnd;
+    await answerCallbackQuery(
+      env,
+      cb.id,
+      `🌙 ${String(nextStart).padStart(2, "0")}:00–${String(nextEnd).padStart(2, "0")}:00`
+    );
+    return sendDndSettingsDm(env, user, cb.message || null);
   }
   if (data.startsWith("dnd:preset:")) {
     const [, , enStr, stStr, endStr] = data.split(":");

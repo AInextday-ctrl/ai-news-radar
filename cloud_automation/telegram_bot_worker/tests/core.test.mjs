@@ -11,7 +11,7 @@ import {
   matchKeyboardAction,
   SUPPORTED_LANGS,
 } from "../src/i18n.js";
-import { buildMultilingualSeoHashtags, curateVipBriefingSlice } from "../src/broadcaster.js";
+import { buildMultilingualSeoHashtags, curateVipBriefingSlice, pushVipRealtimeAlerts } from "../src/broadcaster.js";
 import { isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
@@ -180,4 +180,21 @@ test("DND quiet hours default 23:00-07:00 respects user local timezone and toggl
 
   const offUser = { ...zhUser, dnd_enabled: 0 };
   assert.equal(isUserInDndWindow(offUser, new Date("2026-12-14T15:30:00Z")), false);
+
+  // Custom freely adjusted same-day window: 13:00-15:00 UTC+8
+  const customUser = { lang: "zh-hans", dnd_enabled: 1, dnd_start_hour: 13, dnd_end_hour: 15, tz_offset: 8 };
+  assert.equal(isUserInDndWindow(customUser, new Date("2026-12-14T05:30:00Z")), true); // 13:30 UTC+8
+  assert.equal(isUserInDndWindow(customUser, new Date("2026-12-14T07:05:00Z")), false); // 15:05 UTC+8
+});
+
+test("VIP push strictly requires at least 1 new AI News article (never pushes tools/tweets alone)", async () => {
+  const onlyToolsAndCelebs = [
+    { id: "t1", category: "tools", title_en: "Filament" },
+    { id: "c1", category: "celebrity", title_en: "Tweet update" },
+    { id: "f1", category: "freebies", title_en: "docmost" },
+  ];
+  const res = await pushVipRealtimeAlerts({}, onlyToolsAndCelebs);
+  assert.equal(res.skippedNoNews, true);
+  assert.equal(res.sentVipGroup, 0);
+  assert.equal(res.sentVipDms, 0);
 });
