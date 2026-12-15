@@ -26,6 +26,7 @@ import {
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
+import worker from "../src/index.js";
 import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
@@ -1121,4 +1122,63 @@ test("getTranslateApiKeys isolates comma-separated TELEGRAM_TRANSLATE_KEY pool a
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("POST /internal/sync parses request JSON body and persists AI + finance items without ReferenceError", async () => {
+  const insertedIds = [];
+  const mockEnv = {
+    SYNC_SECRET: "sync-test-secret",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM system_state")) return null;
+            if (sql.includes("FROM articles WHERE id =")) return null;
+            return null;
+          },
+          async all() {
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT INTO articles")) {
+              insertedIds.push({ id: this._args[0], category: this._args[1], is_premium: this._args[3] });
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  const req = new Request("https://ai-news-radar-telegram-bot.example.workers.dev/internal/sync", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer sync-test-secret",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      skip_realtime_push: true,
+      mark_seeded_pushed: true,
+      flush_realtime_push: false,
+      items: [
+        { id: "ai_1", category: "news", source: "Bloomberg", is_paywalled: true, title_en: "AI Chip Boom" },
+        { id: "fn_1", category: "finance", source: "Reuters", is_paywalled: false, title_en: "Fed Holds Rates" },
+      ],
+    }),
+  });
+
+  const resp = await worker.fetch(req, mockEnv, { waitUntil() {} });
+  assert.equal(resp.status, 200);
+  const data = await resp.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.inserted, 2);
+  assert.deepEqual(insertedIds, [
+    { id: "ai_1", category: "news", is_premium: 1 },
+    { id: "fn_1", category: "finance", is_premium: 1 },
+  ]);
 });

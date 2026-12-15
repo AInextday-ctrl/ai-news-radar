@@ -33,6 +33,7 @@ async function handleArticleSync(request, env) {
     return jsonResp({ ok: false, error: "Unauthorized" }, 401);
   }
   await ensureDualTrackSchema(env);
+  const body = await request.json().catch(() => null);
   const items = Array.isArray(body?.items) ? body.items : [];
   if (!items.length) {
     return jsonResp({ ok: true, inserted: 0, updated: 0 });
