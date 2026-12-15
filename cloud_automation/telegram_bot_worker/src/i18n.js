@@ -190,6 +190,7 @@ const EN = {
   trackSelectFinTab: "💹 Finance Desk (5)",
   btnVip: "👑 Unlock VIP (USDT)",
   btnLang: "🌐 Switch Language",
+  btnChannelTranslate: "🌐 Translate (15 Langs)",
   btnGuide: "❓ Quick Guide",
   btnSearch: "🔍 Search Archive",
   btnPaidCheck: "✅ I've Paid — Verify Now",
@@ -230,6 +231,7 @@ const EN = {
   // Language picker
   chooseLangTitle: "🌐 <b>Choose your preferred language</b>\n<i>Your choice applies to menus, daily briefings, and full article translations.</i>",
   langUpdated: "✅ Language switched to <b>{langName}</b>! All menus and articles will now appear in your chosen language.",
+  channelTranslateReady: "🌐 <i>Translated into <b>{langName}</b> · Tap 🌐 below to switch among 15 languages.</i>",
 
   // Check-in & Quotas
   checkinSuccess:
@@ -436,6 +438,7 @@ const ZH_HANS = {
   trackSelectFinTab: "💹 经济财经 (5篇)",
   btnVip: "👑 开通 VIP (USDT 秒生效)",
   btnLang: "🌐 切换语言 / Language",
+  btnChannelTranslate: "🌐 一键翻译 / Translate",
   btnGuide: "❓ 使用指南",
   btnSearch: "🔍 搜索全库归档",
   btnPaidCheck: "✅ 我已转账，立即核验",
@@ -473,6 +476,7 @@ const ZH_HANS = {
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
+  channelTranslateReady: "🌐 <i>已自动为您翻译为 <b>{langName}</b> · 点击下方 🌐 可随时切换 15 种语言。</i>",
 
   checkinSuccess:
     "✅ <b>每日签到成功！</b>（已连续签到 <b>{streak}</b> 天）\n" +
@@ -691,9 +695,11 @@ const ZH_HANT = {
     "{vipBanner}",
   btnVip: "👑 開通 VIP (USDT 秒生效)",
   btnLang: "🌐 切換語言 / Language",
+  btnChannelTranslate: "🌐 一鍵翻譯 / Translate",
   btnGuide: "❓ 使用指南",
   chooseLangTitle: "🌐 <b>請選擇你的對話與閱讀語言</b>\n<i>切換後，選單、每日推送與文章圖文都將自動使用你的語言。</i>",
   langUpdated: "✅ 已將語言切換為 <b>{langName}</b>！",
+  channelTranslateReady: "🌐 <i>已自動為您翻譯為 <b>{langName}</b> · 點擊下方 🌐 可隨時切換 15 種語言。</i>",
   vipBannerHeader: "👑 <b>VIP 全量情報 · 免撞付費牆直讀</b>",
   vipBannerPaywallLine: "<b>付費深度</b>  還有 <b>+{count}</b> 篇未解鎖（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>1 份 VIP 同步解鎖</b>\n同題去重優先快報（支援免打擾）· 矽谷大 V X 原聲 · 24h 飆升工具與免費平替 · 15 語直讀 · 全庫檢索",
@@ -725,6 +731,7 @@ const RU = {
   btnToday: "🤖 Дайджест ИИ (2+5)",
   btnVip: "👑 Открыть VIP (USDT)",
   btnLang: "🌐 Сменить язык",
+  btnChannelTranslate: "🌐 Перевод / Translate",
   btnGuide: "❓ Инструкция",
   welcomeDm:
     "👋 Добро пожаловать в <b>AI &amp; Macro Finance Radar</b>!\n\n" +
@@ -735,6 +742,7 @@ const RU = {
     "📌 <b>AI &amp; Macro Finance Radar — Навигация по каналу</b>\n<i>39+ топ-СМИ (Bloomberg/WSJ/FT) · ИИ и глобальные рынки без дублей · USDT без KYC</i>",
   chooseLangTitle: "🌐 <b>Выберите ваш язык</b>",
   langUpdated: "✅ Язык изменён на <b>{langName}</b>!",
+  channelTranslateReady: "🌐 <i>Переведено на <b>{langName}</b> · Нажмите 🌐 ниже для выбора из 15 языков.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>ТРЕК ИИ И ТЕХНОЛОГИЙ</b>  ·  Модели · Чипы · Лидеры ИИ</blockquote>",
   finDigestHeader: "📈 <b>[ГЛОБАЛЬНЫЕ ФИНАНСЫ]</b>  ·  <code>{slotLabel}</code>",
@@ -768,6 +776,7 @@ const ES = {
   btnCheckin: "📅 Check-in Diario (IA 2+5 / Fin 5)",
   btnVip: "👑 Desbloquear VIP (USDT)",
   btnLang: "🌐 Cambiar Idioma",
+  btnChannelTranslate: "🌐 Traducir / Translate",
   btnToday: "🤖 Noticias IA (2+5)",
   btnFinanceToday: "💹 Finanzas (5)",
   btnFinanceCheckin: "📅 Check-in Finanzas",
@@ -775,6 +784,7 @@ const ES = {
   btnBundleSave: "🔥 Dúo -30%",
   chooseLangTitle: "🌐 <b>Elige tu idioma preferido</b>",
   langUpdated: "✅ Idioma cambiado a <b>{langName}</b>!",
+  channelTranslateReady: "🌐 <i>Traducido a <b>{langName}</b> · Toca 🌐 abajo para elegir entre 15 idiomas.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>CANAL IA Y TECH</b>  ·  Modelos · Chips · Líderes IA</blockquote>",
   finDigestHeader: "📈 <b>[FINANZAS GLOBALES]</b>  ·  <code>{slotLabel}</code>",
@@ -804,6 +814,7 @@ const JA = {
   btnCheckin: "📅 チェックイン (AI 2+5 / 金融 5)",
   btnVip: "👑 VIP登録 (USDT)",
   btnLang: "🌐 言語を切り替える",
+  btnChannelTranslate: "🌐 翻訳 / Translate",
   btnToday: "🤖 AI速報 (2+5)",
   btnFinanceToday: "💹 世界金融 (5本)",
   btnFinanceCheckin: "📅 金融無料チェックイン",
@@ -811,6 +822,7 @@ const JA = {
   btnBundleSave: "🔥 セット 30%OFF",
   chooseLangTitle: "🌐 <b>表示・翻訳言語を選択してください</b>",
   langUpdated: "✅ 言語を <b>{langName}</b> に変更しました！",
+  channelTranslateReady: "🌐 <i><b>{langName}</b> に翻訳しました · 下の 🌐 から15言語へ切替可能です。</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>AIテクノロジー枠</b>  ·  最先端AI · 半導体 · 有識者動向</blockquote>",
   finDigestHeader: "📈 <b>[グローバル金融デスク]</b>  ·  <code>{slotLabel}</code>",
@@ -840,10 +852,12 @@ const KO = {
   btnCheckin: "📅 출석체크 (AI 2+5 / 금융 5)",
   btnVip: "👑 VIP 업그레이드 (USDT)",
   btnLang: "🌐 언어 변경",
+  btnChannelTranslate: "🌐 번역 / Translate",
   btnToday: "🤖 AI 뉴스 (2+5)",
   btnFinanceToday: "💹 글로벌 금융 (5건)",
   chooseLangTitle: "🌐 <b>사용할 언어를 선택하세요</b>",
   langUpdated: "✅ 언어가 <b>{langName}</b>(으)로 변경되었습니다!",
+  channelTranslateReady: "🌐 <i><b>{langName}</b>로 번역되었습니다 · 아래 🌐 에서 15개 언어를 전환하세요.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   sectionPremiumFree: "💎 <b>유료 매체 심층</b>  <i>무료 {n}건/일</i>",
   sectionStandardFree: "⚡ <b>핵심 AI 뉴스</b>  <i>무료 {n}건/일</i>",

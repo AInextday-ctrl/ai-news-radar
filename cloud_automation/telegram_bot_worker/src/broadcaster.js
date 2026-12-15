@@ -119,6 +119,13 @@ export function buildFinanceVipDeepLink(env, articleId) {
   return `https://t.me/${bot}?start=finvip_${articleId}`;
 }
 
+export function buildTranslateDeepLink(env, track = "ai", sourceLang = "en") {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  const cleanTrack = track === "fin" || track === "flash" ? track : "ai";
+  const cleanLang = String(sourceLang || "en").replace(/[^A-Za-z0-9-]/g, "") || "en";
+  return `https://t.me/${bot}?start=tr_${cleanTrack}_${cleanLang}`;
+}
+
 export function buildActionDeepLink(env, payload) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
   return `https://t.me/${bot}?start=${payload}`;
@@ -345,7 +352,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     inline_keyboard: [
       [
         { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
-        { text: t(lang, "btnLang"), url: buildActionDeepLink(env, "lang") },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "ai", lang) },
       ],
       [
         { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
@@ -502,6 +509,9 @@ export async function buildFinanceScheduledMessage(
       ],
       [
         { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "finance") },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
+      ],
+      [
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -687,7 +697,7 @@ export async function buildPublicRealtimeFlashMessage(
         { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
       ],
       [
-        { text: t(lang, "btnLang"), url: buildActionDeepLink(env, "lang") },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "flash", lang) },
         { text: shareLabel, url: buildShareGroupUrl(env, flashHint, lang) },
       ],
     ],

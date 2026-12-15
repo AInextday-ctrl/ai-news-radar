@@ -50,6 +50,7 @@ import {
 import {
   buildLanguageInlineKeyboard,
   buildPersistentKeyboard,
+  detectLanguage,
   extractTeaserPrefix,
   getLangMeta,
   localizeSource,
@@ -99,6 +100,19 @@ function normalizeImageUrl(env, imgUrl) {
   if (s.startsWith("http://") || s.startsWith("https://")) return s;
   const base = String(env.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/$/, "");
   return `${base}${s.startsWith("/") ? "" : "/"}${s}`;
+}
+
+function resolvePendingTranslationTrack(pendingId) {
+  if (pendingId === "__tr_fin__") return "fin";
+  if (pendingId === "__tr_ai__" || pendingId === "__tr_flash__") return "ai";
+  return null;
+}
+
+async function dispatchTranslatedBriefingDm(env, user, track = "ai", { introText = "" } = {}) {
+  if (track === "fin") {
+    return sendFinanceBriefingDm(env, user, { introText });
+  }
+  return sendTodayBriefingDm(env, user, { introText });
 }
 
 async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
@@ -199,7 +213,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
       { text: t(lang, "trackSelectFinTab"), callback_data: "today:finance" },
     ],
     [
-      { text: t(lang, "btnLang"), callback_data: "menu:lang" },
+      { text: t(lang, "btnLang"), callback_data: "menu:lang:ai" },
       { text: t(lang, "btnVip"), callback_data: "menu:vip" },
     ],
   ];
@@ -287,13 +301,14 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
     ],
     finVip
       ? [
-          { text: t(lang, "btnLang"), callback_data: "menu:lang" },
+          { text: t(lang, "btnLang"), callback_data: "menu:lang:fin" },
           { text: t(lang, "btnVip"), callback_data: "vip:track:finance" },
         ]
       : [
           { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
           { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
         ],
+    ...(!finVip ? [[{ text: t(lang, "btnLang"), callback_data: "menu:lang:fin" }]] : []),
   ];
 
   const { financeBanner } = getTrackBannerUrls(env);
@@ -1403,6 +1418,10 @@ async function handleCheckinAction(env, user) {
     const targetId = user.pending_article_id;
     await setPendingArticle(env, user.user_id, null);
     await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+    const trTrack = resolvePendingTranslationTrack(targetId);
+    if (trTrack) {
+      return dispatchTranslatedBriefingDm(env, user, trTrack);
+    }
     await openArticleForUser(env, user, targetId);
     return;
   }
@@ -1859,6 +1878,25 @@ async function handlePrivateMessage(env, msg) {
     if (payload === "extras") return sendCategoryExtrasDm(env, user, "celebrity");
     if (payload === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
     if (payload === "dnd") return sendDndSettingsDm(env, user);
+    if (payload.startsWith("tr_")) {
+      const match = payload.match(/^tr_(ai|fin|flash)(?:_([A-Za-z0-9-]+))?$/);
+      if (match) {
+        const trTrack = match[1] === "fin" ? "fin" : "ai";
+        const srcLang = match[2] ? detectLanguage(match[2]) : "";
+        if (srcLang && lang !== srcLang) {
+          await setPendingArticle(env, user.user_id, null);
+          const meta = getLangMeta(lang);
+          return dispatchTranslatedBriefingDm(env, user, trTrack, {
+            introText: t(lang, "channelTranslateReady", { langName: meta.nativeName }),
+          });
+        }
+        await setPendingArticle(env, user.user_id, trTrack === "fin" ? "__tr_fin__" : "__tr_ai__");
+        await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
+          reply_markup: buildLanguageInlineKeyboard(false),
+        });
+        return;
+      }
+    }
     if (payload === "lang") {
       await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
         reply_markup: buildLanguageInlineKeyboard(false),
@@ -2202,8 +2240,11 @@ async function handleCallbackQuery(env, cb) {
     return sendVipMenuDm(env, user, track, cb.message || null);
   }
 
-  if (data === "menu:lang") {
+  if (data === "menu:lang" || data === "menu:lang:ai" || data === "menu:lang:fin") {
     await answerCallbackQuery(env, cb.id);
+    if (data === "menu:lang:fin" || data === "menu:lang:ai") {
+      await setPendingArticle(env, user.user_id, data === "menu:lang:fin" ? "__tr_fin__" : "__tr_ai__");
+    }
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
       reply_markup: buildLanguageInlineKeyboard(false),
     });
@@ -2244,6 +2285,10 @@ async function handleCallbackQuery(env, cb) {
       if (user.pending_article_id) {
         const targetId = user.pending_article_id;
         await setPendingArticle(env, user.user_id, null);
+        const trTrack = resolvePendingTranslationTrack(targetId);
+        if (trTrack) {
+          return dispatchTranslatedBriefingDm(env, user, trTrack);
+        }
         return openArticleForUser(env, user, targetId);
       }
       return sendTodayBriefingDm(env, user);

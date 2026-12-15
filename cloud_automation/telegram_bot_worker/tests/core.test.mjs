@@ -19,6 +19,7 @@ import {
   buildPublicDigestMessage,
   buildPublicRealtimeFlashMessage,
   buildShareGroupUrl,
+  buildTranslateDeepLink,
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   curateVipBriefingSlice,
@@ -1285,6 +1286,142 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
       { method: "sendPhoto", photo: "https://broken.example/404.jpg" },
       { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg" },
     ]);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("channel posts emit track-aware translate links and support 1-click DM translation + picker fallback", async () => {
+  const nowIso = new Date().toISOString();
+  const sampleArts = [
+    {
+      id: "ai_tr_1",
+      category: "news",
+      source: "Bloomberg",
+      is_premium: 1,
+      published_at: nowIso,
+      title_en: "Anthropic Expands Compute Cluster Across Europe",
+      title_zh: "Anthropic 扩大欧洲算力集群",
+    },
+    {
+      id: "fn_tr_1",
+      category: "finance",
+      source: "Financial Times",
+      is_premium: 1,
+      published_at: nowIso,
+      title_en: "ECB Signals Cautious Rate Path Ahead of GDP Data",
+      title_zh: "欧洲央行暗示谨慎利率路径",
+    },
+  ];
+
+  const users = new Map([
+    [5001, { user_id: 5001, username: "u_zh", first_name: "Z", lang: "zh-hans", lang_manual: 1, pending_article_id: null }],
+    [5002, { user_id: 5002, username: "u_en", first_name: "E", lang: "en", lang_manual: 1, pending_article_id: null }],
+  ]);
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id")) return users.get(this._args[0]) || null;
+            if (sql.includes("FROM article_translations")) return null;
+            if (sql.includes("FROM daily_checkins")) return { streak_days: 1 };
+            if (sql.includes("FROM system_state")) return { value: "0" };
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM article_translations")) return { results: [] };
+            if (sql.includes("category = 'finance'")) return { results: sampleArts.filter((a) => a.category === "finance") };
+            if (sql.includes("category = 'news'")) return { results: sampleArts.filter((a) => a.category === "news") };
+            if (sql.includes("FROM daily_reads")) return { results: [] };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("UPDATE users SET pending_article_id = ?")) {
+              const [pid, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) u.pending_article_id = pid;
+            }
+            if (sql.includes("UPDATE users SET lang = ?, lang_manual = 1")) {
+              const [newLang, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) {
+                u.lang = newLang;
+                u.lang_manual = 1;
+              }
+            }
+            return { success: true, meta: { changes: 1 } };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. All 3 channel card builders expose track-specific ?start=tr_<track>_<lang> buttons
+    assert.equal(
+      buildTranslateDeepLink(mockEnv, "fin", "en"),
+      "https://t.me/AINewsRadarxyBot?start=tr_fin_en"
+    );
+    const finDigest = await buildFinanceScheduledMessage(mockEnv, sampleArts, { lang: "en", slotLabel: "US Open" });
+    const aiDigest = await buildPublicDigestMessage(mockEnv, { lang: "ru", slotLabel: "06:00 UTC" });
+    const aiFlash = await buildPublicRealtimeFlashMessage(mockEnv, sampleArts, { lang: "en" });
+    assert.ok(JSON.stringify(finDigest.replyMarkup).includes("?start=tr_fin_en"));
+    assert.ok(JSON.stringify(aiDigest.replyMarkup).includes("?start=tr_ai_ru"));
+    assert.ok(JSON.stringify(aiFlash.replyMarkup).includes("?start=tr_flash_en"));
+
+    // 2. Non-English user tapping ?start=tr_fin_en gets instant Finance DM translation in 0 extra clicks
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 5001, type: "private" }, from: { id: 5001, language_code: "zh-hans" }, text: "/start tr_fin_en" },
+    });
+    const zhOut = tgCalls.find((c) => c.method === "sendPhoto" || c.method === "sendMessage");
+    const zhCaption = zhOut?.body?.caption || zhOut?.body?.text || "";
+    assert.ok(zhCaption.includes("已自动为您翻译为"));
+    assert.ok(zhCaption.includes("欧洲央行暗示谨慎利率路径"));
+    assert.ok(JSON.stringify(zhOut?.body?.reply_markup || {}).includes("menu:lang:fin"));
+
+    // 3. Same-language user tapping ?start=tr_fin_en picks language, then receives Finance DM (not AI)
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 5002, type: "private" }, from: { id: 5002, language_code: "en" }, text: "/start tr_fin_en" },
+    });
+    assert.equal(users.get(5002).pending_article_id, "__tr_fin__");
+    assert.ok(tgCalls.some((c) => c.body?.text?.includes("Choose your preferred language")));
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: {
+        id: "cb_tr_pick",
+        from: { id: 5002, language_code: "en" },
+        data: "lang:zh-hans",
+      },
+    });
+    assert.equal(users.get(5002).lang, "zh-hans");
+    assert.equal(users.get(5002).pending_article_id, null);
+    assert.ok(
+      tgCalls.some((c) => (c.body?.caption || c.body?.text || "").includes("经济财经精选")),
+      "Picking target language from finance translate flow must open Finance DM briefing"
+    );
   } finally {
     globalThis.fetch = origFetch;
   }
