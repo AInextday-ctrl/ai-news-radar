@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-15 12:20:25 UTC` | **代码文件**: `160` 个 | **索引符号**: `1890` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-15 12:30:55 UTC` | **代码文件**: `160` 个 | **索引符号**: `1890` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -228,33 +228,33 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`417.0 KB`)
-- **`data/archive_celebrity.json`** (`14.73 MB`)
-- **`data/archive_news.json`** (`64.47 MB`)
-- **`data/curated_column_highlights.json`** (`33.5 KB`)
+- **`data/apify_crawler_state.json`** (`417.5 KB`)
+- **`data/archive_celebrity.json`** (`14.72 MB`)
+- **`data/archive_news.json`** (`64.52 MB`)
+- **`data/curated_column_highlights.json`** (`35.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`119.5 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
 - **`data/knowledge_graph.json`** (`88.5 KB`)
-- **`data/latest_news.json`** (`29.93 MB`)
+- **`data/latest_news.json`** (`30.14 MB`)
 - **`data/latest_wechat.json`** (`28.0 KB`)
-- **`data/master_archive.json`** (`83.41 MB`)
-- **`data/processed_news_ledger.json`** (`13.24 MB`)
+- **`data/master_archive.json`** (`83.47 MB`)
+- **`data/processed_news_ledger.json`** (`13.26 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.6 KB`)
-- **`public/data/latest_news.json`** (`662.1 KB`)
+- **`public/data/latest_news.json`** (`679.6 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`2.83 MB`)
-- **`data/finance/finance_ledger.json`** (`2.83 MB`)
-- **`data/finance/finance_signals.jsonl`** (`191.7 KB`)
-- **`data/finance/finance_signals_feed.json`** (`192.2 KB`)
-- **`data/finance/latest_finance_news.json`** (`2.83 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`192.2 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1005.2 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `36` 个文件，合计 `33.31 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/archive_finance_news.json`** (`3.12 MB`)
+- **`data/finance/finance_ledger.json`** (`3.36 MB`)
+- **`data/finance/finance_signals.jsonl`** (`197.0 KB`)
+- **`data/finance/finance_signals_feed.json`** (`197.4 KB`)
+- **`data/finance/latest_finance_news.json`** (`2.90 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`197.4 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.02 MB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `36` 个文件，合计 `33.78 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 
