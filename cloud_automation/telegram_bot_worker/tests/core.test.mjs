@@ -1229,8 +1229,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(vipCard.text.includes("AI 头条资讯"));
   assert.ok(vipCard.text.includes("▰▰▰▰"));
   assert.ok(vipCard.text.includes("🔹 <b>01</b>"));
-  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/wired_demo.jpg");
-  assert.equal(vipCard.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-ai.jpg");
+  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-ai.jpg");
 
   const finCard = await buildFinanceScheduledMessage(
     mockEnv,
@@ -1241,6 +1240,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
         source: "Bloomberg",
         is_premium: 1,
         title_zh: "瑞银：英国银行业估值具有吸引力",
+        cover_image: "/images/bloomberg_selfie.jpg",
         published_at: "2026-12-15T11:00:00Z",
       },
     ],
@@ -1250,25 +1250,18 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(finCard.text.includes("════"));
   assert.ok(finCard.text.includes("🟡 <b>[01]</b>"));
   assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
-  assert.equal(finCard.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
 
-  const finCardWithImg = await buildFinanceScheduledMessage(
-    mockEnv,
-    [
-      {
-        id: "fn_2",
-        category: "finance",
-        source: "Bloomberg",
-        is_premium: 1,
-        title_zh: "美联储利率决议前瞻",
-        cover_image: "/images/bloomberg_macro.jpg",
-        published_at: "2026-12-15T11:30:00Z",
-      },
-    ],
-    { lang: "zh-hans", slotLabel: "2026-12-15" }
-  );
-  assert.equal(finCardWithImg.photoUrl, "https://ainewsradar.xyz/images/bloomberg_macro.jpg");
-  assert.equal(finCardWithImg.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
+  // Verbose EN finance digest with 10 stories must dynamically trim masked lines to stay <= 995 visible chars
+  const verboseFin = Array.from({ length: 10 }, (_, i) => ({
+    id: `f_${i}`,
+    category: "finance",
+    source: "Bloomberg",
+    is_premium: 1,
+    title_en: `Global Macro Market Briefing Story Number ${i} Covering Central Bank Rates And Equities`,
+    published_at: "2026-12-15T11:30:00Z",
+  }));
+  const finEn = await buildFinanceScheduledMessage(mockEnv, verboseFin, { lang: "en", slotLabel: "2026-12-15" });
+  assert.ok(getVisibleHtmlLength(finEn.text) <= 995, "Verbose EN digest must fit native sendPhoto caption limit");
 
   // Verify sendRichPhotoOrMessage falls back cleanly from broken primary image -> fallback banner
   const calls = [];

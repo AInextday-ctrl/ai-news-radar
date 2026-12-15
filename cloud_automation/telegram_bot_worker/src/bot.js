@@ -206,8 +206,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
 
   const { aiBanner } = getTrackBannerUrls(env);
   await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
-    photoUrl: pickLeadAiPhoto(env, [...freePremium, ...freeStandard]),
-    fallbackPhotoUrl: aiBanner,
+    photoUrl: aiBanner,
     reply_markup: { inline_keyboard: rows },
   });
 }
@@ -299,8 +298,7 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
 
   const { financeBanner } = getTrackBannerUrls(env);
   await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
-    photoUrl: pickLeadFinancePhoto(env, [...freeFinance, ...maskedFinance]),
-    fallbackPhotoUrl: financeBanner,
+    photoUrl: financeBanner,
     reply_markup: { inline_keyboard: rows },
   });
 }

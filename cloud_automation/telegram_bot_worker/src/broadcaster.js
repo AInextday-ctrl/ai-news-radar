@@ -25,7 +25,7 @@ import {
 } from "./formatter.js";
 import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
 import { rankAndDisperseNews } from "./ranker.js";
-import { escapeHtml, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
+import { escapeHtml, getVisibleHtmlLength, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
 export function getTrackBannerUrls(env = {}) {
@@ -55,6 +55,34 @@ export function pickLeadTrackPhoto(env = {}, articles = [], fallbackBanner = "")
 
 export function pickLeadAiPhoto(env = {}, articles = []) {
   return pickLeadTrackPhoto(env, articles, getTrackBannerUrls(env).aiBanner);
+}
+
+export function fitDigestLinesForPhoto(
+  prefixLines = [],
+  maskedHeaderLines = [],
+  maskedItemLines = [],
+  suffixLines = [],
+  compactSuffixLines = null,
+  maxVisible = 995
+) {
+  const build = (items, sfx) => {
+    const mid = items.length ? [...maskedHeaderLines, ...items, ""] : [];
+    return [...prefixLines, ...mid, ...sfx].join("\n");
+  };
+  let candidate = build(maskedItemLines, suffixLines);
+  if (getVisibleHtmlLength(candidate) <= maxVisible) return candidate;
+
+  for (let count = Math.min(maskedItemLines.length - 1, 3); count >= 2; count -= 1) {
+    candidate = build(maskedItemLines.slice(0, count), suffixLines);
+    if (getVisibleHtmlLength(candidate) <= maxVisible) return candidate;
+  }
+
+  const sfxList = Array.isArray(compactSuffixLines) ? compactSuffixLines : suffixLines;
+  for (let count = Math.min(maskedItemLines.length, 3); count >= 0; count -= 1) {
+    candidate = build(maskedItemLines.slice(0, count), sfxList);
+    if (getVisibleHtmlLength(candidate) <= maxVisible) return candidate;
+  }
+  return candidate;
 }
 
 export function pickLeadFinancePhoto(env = {}, articles = []) {
@@ -175,7 +203,7 @@ export function buildMultilingualSeoHashtags(articles = []) {
   return [...baseTags, ...dynamic].join(" ");
 }
 
-export async function buildVipUnlockBannerHtml(env, lang = "en") {
+export async function buildVipUnlockBannerHtml(env, lang = "en", { compact = false } = {}) {
   const stats = await getTodayLockedStats(env, lang);
   const blocks = [t(lang, "vipBannerHeader")];
 
@@ -188,11 +216,13 @@ export async function buildVipUnlockBannerHtml(env, lang = "en") {
       })
     );
   }
-  blocks.push(t(lang, "vipBannerExtrasLine"));
+  if (!compact) {
+    blocks.push(t(lang, "vipBannerExtrasLine"));
+  }
   return blocks.join("\n\n");
 }
 
-export async function buildFinVipUnlockBannerHtml(env, lang = "en") {
+export async function buildFinVipUnlockBannerHtml(env, lang = "en", { compact = false } = {}) {
   const stats = await getTodayLockedFinanceStats(env, lang);
   const blocks = [t(lang, "finVipBannerHeader")];
 
@@ -205,7 +235,9 @@ export async function buildFinVipUnlockBannerHtml(env, lang = "en") {
       })
     );
   }
-  blocks.push(t(lang, "finVipBannerExtrasLine"));
+  if (!compact) {
+    blocks.push(t(lang, "finVipBannerExtrasLine"));
+  }
   return blocks.join("\n\n");
 }
 
@@ -280,25 +312,29 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   }
 
   // Non-VIP masked preview block: neutral gray redacted bar (`<code>░░░░</code>`)
-  if (maskedTeasers.length) {
-    lines.push(t(lang, "sectionMaskedVip"), "");
-    for (const a of maskedTeasers) {
-      lines.push(
-        formatMaskedTeaserItem({
-          sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(titleOf(a), lang),
-          url: buildVipArticleDeepLink(env, a.id),
-          lang,
-        })
-      );
-    }
-    lines.push("");
-  }
+  const maskedHeaderLines = maskedTeasers.length ? [t(lang, "sectionMaskedVip"), ""] : [];
+  const maskedItemLines = maskedTeasers.map((a) =>
+    formatMaskedTeaserItem({
+      sourceName: localizeSource(a.source, lang),
+      visibleSnippet: extractTeaserPrefix(titleOf(a), lang),
+      url: buildVipArticleDeepLink(env, a.id),
+      lang,
+    })
+  );
 
-  lines.push(TRACK_DIVIDER_AI);
-  lines.push(await buildVipUnlockBannerHtml(env, lang));
-  lines.push("");
-  lines.push(buildMultilingualSeoHashtags([...freePremium, ...freeStandard, ...maskedTeasers]));
+  const seoTags = buildMultilingualSeoHashtags([...freePremium, ...freeStandard, ...maskedTeasers]);
+  const suffixLines = [
+    TRACK_DIVIDER_AI,
+    await buildVipUnlockBannerHtml(env, lang),
+    "",
+    seoTags,
+  ];
+  const compactSuffixLines = [
+    TRACK_DIVIDER_AI,
+    await buildVipUnlockBannerHtml(env, lang, { compact: true }),
+    "",
+    seoTags,
+  ];
 
   const leadHint = (freePremium[0] || freeStandard[0])
     ? (lang === "zh-hans" ? (freePremium[0] || freeStandard[0]).title_zh : (freePremium[0] || freeStandard[0]).title_en) || ""
@@ -319,8 +355,8 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   };
 
   const { aiBanner } = getTrackBannerUrls(env);
-  const photoUrl = pickLeadAiPhoto(env, [...freePremium, ...freeStandard]);
-  return { text: lines.join("\n"), replyMarkup, photoUrl, fallbackPhotoUrl: aiBanner };
+  const text = fitDigestLinesForPhoto(lines, maskedHeaderLines, maskedItemLines, suffixLines, compactSuffixLines);
+  return { text, replyMarkup, photoUrl: aiBanner, fallbackPhotoUrl: "" };
 }
 
 export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null) {
@@ -427,25 +463,31 @@ export async function buildFinanceScheduledMessage(
     );
   }
 
-  if (maskedItems.length > 0) {
-    lines.push(t(lang, "sectionFinanceMasked", { hidden: combined.length - visibleItems.length }), "");
-    for (const a of maskedItems) {
-      lines.push(
-        formatMaskedTeaserItem({
-          sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(finTitleOf(a), lang),
-          url: buildFinanceVipDeepLink(env, a.id),
-          lang,
-        })
-      );
-    }
-    lines.push("");
-  }
+  const finMaskedHeaderLines = maskedItems.length
+    ? [t(lang, "sectionFinanceMasked", { hidden: combined.length - visibleItems.length }), ""]
+    : [];
+  const finMaskedItemLines = maskedItems.map((a) =>
+    formatMaskedTeaserItem({
+      sourceName: localizeSource(a.source, lang),
+      visibleSnippet: extractTeaserPrefix(finTitleOf(a), lang),
+      url: buildFinanceVipDeepLink(env, a.id),
+      lang,
+    })
+  );
 
-  lines.push(TRACK_DIVIDER_FINANCE);
-  lines.push(await buildFinVipUnlockBannerHtml(env, lang));
-  lines.push("");
-  lines.push(buildMultilingualSeoHashtags(allShown));
+  const finSeoTags = buildMultilingualSeoHashtags(allShown);
+  const finSuffixLines = [
+    TRACK_DIVIDER_FINANCE,
+    await buildFinVipUnlockBannerHtml(env, lang),
+    "",
+    finSeoTags,
+  ];
+  const finCompactSuffixLines = [
+    TRACK_DIVIDER_FINANCE,
+    await buildFinVipUnlockBannerHtml(env, lang, { compact: true }),
+    "",
+    finSeoTags,
+  ];
 
   const leadHint = visibleItems[0]
     ? (lang.startsWith("zh") ? visibleItems[0].title_zh : visibleItems[0].title_en) || ""
@@ -466,12 +508,12 @@ export async function buildFinanceScheduledMessage(
   };
 
   const { financeBanner } = getTrackBannerUrls(env);
-  const photoUrl = pickLeadFinancePhoto(env, [...visibleItems, ...maskedItems]);
+  const text = fitDigestLinesForPhoto(lines, finMaskedHeaderLines, finMaskedItemLines, finSuffixLines, finCompactSuffixLines);
   return {
-    text: lines.join("\n"),
+    text,
     replyMarkup,
-    photoUrl,
-    fallbackPhotoUrl: financeBanner,
+    photoUrl: financeBanner,
+    fallbackPhotoUrl: "",
     visibleItems,
     maskedItems,
     totalCount: combined.length,
@@ -655,8 +697,8 @@ export async function buildPublicRealtimeFlashMessage(
   return {
     text: lines.join("\n"),
     replyMarkup,
-    photoUrl: pickLeadAiPhoto(env, top3),
-    fallbackPhotoUrl: aiBanner,
+    photoUrl: aiBanner,
+    fallbackPhotoUrl: "",
     count: newsOnly.length,
     leadArticles: top3,
   };
@@ -968,8 +1010,8 @@ export async function buildVipBriefingCard(
   return {
     text: lines.join("\n"),
     replyMarkup: { inline_keyboard: inlineKeyboard },
-    photoUrl: pickLeadAiPhoto(env, slice.leadNews),
-    fallbackPhotoUrl: aiBanner,
+    photoUrl: aiBanner,
+    fallbackPhotoUrl: "",
   };
 }
 
