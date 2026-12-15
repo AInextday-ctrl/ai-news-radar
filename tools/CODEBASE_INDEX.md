@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-15 11:41:44 UTC` | **代码文件**: `160` 个 | **索引符号**: `1884` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-15 12:01:48 UTC` | **代码文件**: `160` 个 | **索引符号**: `1887` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -130,19 +130,19 @@
 ### Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)
 *Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
 
-- [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (93.7 KB): `parseJsonArray, normalizeImageUrl, sendTodayBriefingDm, aiTitleOf, sendFinanceBriefingDm...`
-- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (39.5 KB): `buildArticleDeepLink, buildRealtimeDeepLink, buildVipArticleDeepLink, buildFinanceArticleDeepLink, buildFinanceRealtimeDeepLink...`
+- [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (94.1 KB): `parseJsonArray, normalizeImageUrl, sendTodayBriefingDm, aiTitleOf, sendFinanceBriefingDm...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (41.5 KB): `getTrackBannerUrls, pickLeadAiPhoto, buildArticleDeepLink, buildRealtimeDeepLink, buildVipArticleDeepLink...`
 - [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (9.2 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getChannelProfile, normalizeProductLine...`
 - [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (7.4 KB): `processVipExpirations, pickDigestLangForSlot, pickFinanceProfileForSlot, maybePushScheduledDigest, maybePushFinanceDigest...`
 - [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (18.6 KB): `ensureDualTrackSchema, inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow...`
-- [`cloud_automation/telegram_bot_worker/src/formatter.js`](../cloud_automation/telegram_bot_worker/src/formatter.js) (12.9 KB): `applyCjkSpacing, splitIntoAiryParagraphs, formatSingleBulletHtml, formatBodyParagraphHtml, stripRedundantTweetPrefix...`
-- [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (62.2 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
+- [`cloud_automation/telegram_bot_worker/src/formatter.js`](../cloud_automation/telegram_bot_worker/src/formatter.js) (13.3 KB): `applyCjkSpacing, splitIntoAiryParagraphs, formatSingleBulletHtml, formatBodyParagraphHtml, stripRedundantTweetPrefix...`
+- [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (64.3 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
 - [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (10.7 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleAdminSetup`
 - [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (16.4 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (12.2 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
-- [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (6.5 KB): `escapeHtml, tgCall, sendMessage, editMessageText, sendPhoto...`
+- [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (8.2 KB): `escapeHtml, tgCall, sendMessage, editMessageText, getVisibleHtmlLength...`
 - [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (13.1 KB): `parseJsonArray, getTranslateApiKeys, localizeArticlesBatch, getLocalizedArticle`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (57.0 KB): `fetch`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (60.5 KB): `fetch`
 
 ### 工程运维与自动化工具链 (DevOps, Index & Catalog Tools)
 *极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*
@@ -228,33 +228,33 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`414.7 KB`)
-- **`data/archive_celebrity.json`** (`14.77 MB`)
-- **`data/archive_news.json`** (`64.36 MB`)
-- **`data/curated_column_highlights.json`** (`40.1 KB`)
+- **`data/apify_crawler_state.json`** (`417.0 KB`)
+- **`data/archive_celebrity.json`** (`14.73 MB`)
+- **`data/archive_news.json`** (`64.47 MB`)
+- **`data/curated_column_highlights.json`** (`33.5 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
-- **`data/github_stars_history.json`** (`118.7 KB`)
+- **`data/github_stars_history.json`** (`119.5 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
-- **`data/knowledge_graph.json`** (`88.2 KB`)
-- **`data/latest_news.json`** (`29.43 MB`)
+- **`data/knowledge_graph.json`** (`88.5 KB`)
+- **`data/latest_news.json`** (`29.93 MB`)
 - **`data/latest_wechat.json`** (`28.0 KB`)
-- **`data/master_archive.json`** (`83.28 MB`)
-- **`data/processed_news_ledger.json`** (`13.19 MB`)
+- **`data/master_archive.json`** (`83.41 MB`)
+- **`data/processed_news_ledger.json`** (`13.24 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`23.4 KB`)
-- **`public/data/latest_news.json`** (`669.0 KB`)
+- **`data/topic_focus.json`** (`24.6 KB`)
+- **`public/data/latest_news.json`** (`662.1 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`1.17 MB`)
-- **`data/finance/finance_ledger.json`** (`1.17 MB`)
-- **`data/finance/finance_signals.jsonl`** (`79.8 KB`)
-- **`data/finance/finance_signals_feed.json`** (`80.3 KB`)
-- **`data/finance/latest_finance_news.json`** (`1.17 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`80.3 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`425.1 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `36` 个文件，合计 `31.97 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/archive_finance_news.json`** (`2.83 MB`)
+- **`data/finance/finance_ledger.json`** (`2.83 MB`)
+- **`data/finance/finance_signals.jsonl`** (`191.7 KB`)
+- **`data/finance/finance_signals_feed.json`** (`192.2 KB`)
+- **`data/finance/latest_finance_news.json`** (`2.83 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`192.2 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1005.2 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `36` 个文件，合计 `33.27 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

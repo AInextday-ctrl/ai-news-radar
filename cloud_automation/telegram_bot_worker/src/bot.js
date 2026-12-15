@@ -20,6 +20,8 @@ import {
   buildVipBriefingCard,
   buildVipUnlockBannerHtml,
   curateVipBriefingSlice,
+  getTrackBannerUrls,
+  pickLeadAiPhoto,
   publishPinnedGroupPanel,
   pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
@@ -62,6 +64,8 @@ import {
   formatTweetCardHtml,
   paginateArticleBody,
   stripRedundantTweetPrefix,
+  TRACK_DIVIDER_AI,
+  TRACK_DIVIDER_FINANCE,
 } from "./formatter.js";
 import {
   answerCallbackQuery,
@@ -73,6 +77,7 @@ import {
   sendMediaGroup,
   sendMessage,
   sendPhoto,
+  sendRichPhotoOrMessage,
   sendVideo,
 } from "./telegram.js";
 import { rankAndDisperseNews } from "./ranker.js";
@@ -108,7 +113,8 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
   const todayLabel = new Date().toISOString().slice(0, 10);
   const lines = [
     t(lang, "digestHeader", { slotLabel: todayLabel }),
-    "<code>────────────────────────</code>",
+    TRACK_DIVIDER_AI,
+    t(lang, "aiTrackQuote"),
     "",
   ];
   if (introText) {
@@ -133,6 +139,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
           title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
+          track: "ai",
         }),
         ""
       );
@@ -151,6 +158,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
           title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
+          track: "ai",
         }),
         ""
       );
@@ -180,7 +188,7 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
   }
 
   if (!vip) {
-    lines.push("<code>────────────────────────</code>", await buildVipUnlockBannerHtml(env, lang));
+    lines.push(TRACK_DIVIDER_AI, await buildVipUnlockBannerHtml(env, lang));
   }
 
   // Clean track switcher + minimalist action bar
@@ -195,7 +203,10 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
     ],
   ];
 
-  await sendMessage(env, user.user_id, lines.join("\n"), {
+  const { aiBanner } = getTrackBannerUrls(env);
+  await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
+    photoUrl: pickLeadAiPhoto(env, [...freePremium, ...freeStandard]),
+    fallbackPhotoUrl: aiBanner,
     reply_markup: { inline_keyboard: rows },
   });
 }
@@ -212,7 +223,8 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
   const todayLabel = new Date().toISOString().slice(0, 10);
   const lines = [
     t(lang, "finTodayHeader", { slotLabel: todayLabel }),
-    "<code>────────────────────────</code>",
+    TRACK_DIVIDER_FINANCE,
+    t(lang, "finTrackQuote"),
     "",
   ];
   if (introText) {
@@ -229,10 +241,11 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
       lines.push(
         formatEditorialListItem({
           index: i + 1,
-          sourceName: `💎 ${localizeSource(a.source, lang)}`,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}`,
           title: finDmTitleOf(a),
           url: buildFinanceArticleDeepLink(env, a.id),
           lang,
+          track: "finance",
         }),
         ""
       );
@@ -264,7 +277,7 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
   }
 
   if (!finVip) {
-    lines.push("<code>────────────────────────</code>", await buildFinVipUnlockBannerHtml(env, lang));
+    lines.push(TRACK_DIVIDER_FINANCE, await buildFinVipUnlockBannerHtml(env, lang));
   }
 
   const rows = [
@@ -283,7 +296,10 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
         ],
   ];
 
-  await sendMessage(env, user.user_id, lines.join("\n"), {
+  const { financeBanner } = getTrackBannerUrls(env);
+  await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
+    photoUrl: financeBanner,
+    fallbackPhotoUrl: financeBanner,
     reply_markup: { inline_keyboard: rows },
   });
 }
@@ -1183,7 +1199,16 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   // 2. Fetch localized article (0ms for en / zh-hans / cached; lazy Gemini translate for other 13 langs)
   const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
   const srcName = localizeSource(article.source, lang);
-  const badge = article.is_premium ? "💎" : article.category === "celebrity" ? "🗣️" : article.category === "tools" ? "🛠️" : "⚡";
+  const badge =
+    article.category === "finance"
+      ? "📈"
+      : article.is_premium
+        ? "💎"
+        : article.category === "celebrity"
+          ? "🗣️"
+          : article.category === "tools"
+            ? "🛠️"
+            : "⚡";
   const pubDate = String(article.published_at || "").slice(0, 16).replace("T", " ");
 
   const captionHtml = formatArticleCaptionHtml({

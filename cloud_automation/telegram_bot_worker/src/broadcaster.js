@@ -20,11 +20,38 @@ import {
   formatEditorialListItem,
   formatMaskedTeaserItem,
   stripRedundantTweetPrefix,
+  TRACK_DIVIDER_AI,
+  TRACK_DIVIDER_FINANCE,
 } from "./formatter.js";
 import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
 import { rankAndDisperseNews } from "./ranker.js";
-import { escapeHtml, pinChatMessage, sendMessage } from "./telegram.js";
+import { escapeHtml, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
+
+export function getTrackBannerUrls(env = {}) {
+  const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
+  return {
+    aiBanner: `${base}/images/tg-banner-ai.jpg`,
+    financeBanner: `${base}/images/tg-banner-finance.jpg`,
+  };
+}
+
+export function pickLeadAiPhoto(env = {}, articles = []) {
+  const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
+  const { aiBanner } = getTrackBannerUrls(env);
+  const list = Array.isArray(articles) ? articles : [];
+  const candidates = [];
+  for (const a of list) {
+    const raw = String(a?.cover_image || "").trim();
+    if (!raw || /og-default/i.test(raw)) continue;
+    let url = raw;
+    if (raw.startsWith("/")) url = `${base}${raw}`;
+    else if (!/^https?:\/\//i.test(raw)) url = `${base}/${raw.replace(/^\/+/, "")}`;
+    candidates.push(url);
+  }
+  const ownCdn = candidates.find((u) => u.startsWith(base));
+  return ownCdn || candidates[0] || aiBanner;
+}
 
 export function buildArticleDeepLink(env, articleId) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
@@ -196,7 +223,8 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
 
   const lines = [
     t(lang, "digestHeader", { slotLabel: escapeHtml(slotLabel) }),
-    "<code>────────────────────────</code>",
+    TRACK_DIVIDER_AI,
+    t(lang, "aiTrackQuote"),
     "",
   ];
 
@@ -218,6 +246,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
           title: titleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
+          track: "ai",
         }),
         ""
       );
@@ -235,6 +264,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
           title: titleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
+          track: "ai",
         }),
         ""
       );
@@ -257,7 +287,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     lines.push("");
   }
 
-  lines.push("<code>────────────────────────</code>");
+  lines.push(TRACK_DIVIDER_AI);
   lines.push(await buildVipUnlockBannerHtml(env, lang));
   lines.push("");
   lines.push(buildMultilingualSeoHashtags([...freePremium, ...freeStandard, ...maskedTeasers]));
@@ -280,7 +310,9 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     ],
   };
 
-  return { text: lines.join("\n"), replyMarkup };
+  const { aiBanner } = getTrackBannerUrls(env);
+  const photoUrl = pickLeadAiPhoto(env, [...freePremium, ...freeStandard]);
+  return { text: lines.join("\n"), replyMarkup, photoUrl, fallbackPhotoUrl: aiBanner };
 }
 
 export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null) {
@@ -291,7 +323,9 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
   const built = await buildPublicDigestMessage(env, { lang: targetLang, slotLabel });
   if (!built) return { ok: false, skipped: "No articles available" };
 
-  const res = await sendMessage(env, chatId, built.text, {
+  const res = await sendRichPhotoOrMessage(env, chatId, built.text, {
+    photoUrl: built.photoUrl,
+    fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
   return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang };
@@ -360,7 +394,8 @@ export async function buildFinanceScheduledMessage(
   const sectionKey = combined.length <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5";
   const lines = [
     t(lang, "finDigestHeader", { slotLabel: escapeHtml(slotLabel) }),
-    "<code>────────────────────────</code>",
+    TRACK_DIVIDER_FINANCE,
+    t(lang, "finTrackQuote"),
     "",
     t(lang, sectionKey, { visible: visibleItems.length, total: combined.length }),
     "",
@@ -374,10 +409,11 @@ export async function buildFinanceScheduledMessage(
     lines.push(
       formatEditorialListItem({
         index: i + 1,
-        sourceName: `💎 ${localizeSource(a.source, lang)}`,
+        sourceName: `🏦 ${localizeSource(a.source, lang)}`,
         title: finTitleOf(a),
         url: buildFinanceRealtimeDeepLink(env, a.id),
         lang,
+        track: "finance",
       }),
       ""
     );
@@ -398,7 +434,7 @@ export async function buildFinanceScheduledMessage(
     lines.push("");
   }
 
-  lines.push("<code>────────────────────────</code>");
+  lines.push(TRACK_DIVIDER_FINANCE);
   lines.push(await buildFinVipUnlockBannerHtml(env, lang));
   lines.push("");
   lines.push(buildMultilingualSeoHashtags(allShown));
@@ -421,9 +457,12 @@ export async function buildFinanceScheduledMessage(
     ],
   };
 
+  const { financeBanner } = getTrackBannerUrls(env);
   return {
     text: lines.join("\n"),
     replyMarkup,
+    photoUrl: financeBanner,
+    fallbackPhotoUrl: financeBanner,
     visibleItems,
     maskedItems,
     totalCount: combined.length,
@@ -443,7 +482,9 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
   });
   if (!built) return { ok: false, skipped: "No new finance articles" };
 
-  const res = await sendMessage(env, chatId, built.text, {
+  const res = await sendRichPhotoOrMessage(env, chatId, built.text, {
+    photoUrl: built.photoUrl,
+    fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
@@ -541,7 +582,8 @@ export async function buildPublicRealtimeFlashMessage(
 
   const lines = [
     t(lang, "publicFlashHeader"),
-    "<code>────────────────────────</code>",
+    TRACK_DIVIDER_AI,
+    t(lang, "aiTrackQuote"),
     "",
   ];
 
@@ -558,6 +600,7 @@ export async function buildPublicRealtimeFlashMessage(
         title: flashTitleOf(a),
         url: buildRealtimeDeepLink(env, a.id),
         lang,
+        track: "ai",
       }),
       ""
     );
@@ -578,7 +621,7 @@ export async function buildPublicRealtimeFlashMessage(
     lines.push("");
   }
 
-  lines.push("<code>────────────────────────</code>");
+  lines.push(TRACK_DIVIDER_AI);
   lines.push(await buildVipUnlockBannerHtml(env, lang));
   lines.push("");
   lines.push(buildMultilingualSeoHashtags(newsOnly));
@@ -599,7 +642,15 @@ export async function buildPublicRealtimeFlashMessage(
     ],
   };
 
-  return { text: lines.join("\n"), replyMarkup, count: newsOnly.length, leadArticles: top3 };
+  const { aiBanner } = getTrackBannerUrls(env);
+  return {
+    text: lines.join("\n"),
+    replyMarkup,
+    photoUrl: pickLeadAiPhoto(env, top3),
+    fallbackPhotoUrl: aiBanner,
+    count: newsOnly.length,
+    leadArticles: top3,
+  };
 }
 
 export async function pushPublicRealtimeFlash(env, newArticles = []) {
@@ -619,7 +670,9 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
   });
   if (!built) return { ok: false, skipped: "Duplicate or empty flash" };
 
-  const res = await sendMessage(env, chatId, built.text, {
+  const res = await sendRichPhotoOrMessage(env, chatId, built.text, {
+    photoUrl: built.photoUrl,
+    fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
@@ -756,13 +809,13 @@ export async function buildVipBriefingCard(
   const header =
     mode === "morning"
       ? isZh
-        ? "☀️ <b>VIP 早安速览</b> · 隔夜更新精选"
-        : "☀️ <b>VIP Morning Catch-Up</b> · Overnight Highlights"
+        ? "🤖☀️ <b>【AI 科技 · VIP 早安速览】</b> · <code>隔夜精选</code>"
+        : "🤖☀️ <b>[AI TECH · MORNING BRIEF]</b> · <code>Overnight</code>"
       : isZh
-        ? "⚡ <b>VIP 焦点速递</b> · 刚刚更新"
-        : "⚡ <b>VIP Priority Briefing</b> · Just Updated";
+        ? "🤖 <b>【AI 科技 · VIP 焦点速递】</b> · <code>刚刚更新</code>"
+        : "🤖 <b>[AI TECH · VIP BRIEFING]</b> · <code>Just Updated</code>";
 
-  const lines = [header, "<code>────────────────────────</code>", ""];
+  const lines = [header, TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), ""];
   const cardTitleMap = await localizeArticlesBatch(
     env,
     [...slice.leadNews, slice.celebPick, slice.otherPick].filter(Boolean),
@@ -770,7 +823,7 @@ export async function buildVipBriefingCard(
   );
   const cardTitleOf = (a) => cardTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
 
-  // 1. Primary Focus: News (up to 3 items, paywall first)
+  // 1. Primary Focus: AI News (up to 3 items, paywall first)
   if (slice.leadNews.length) {
     const moreNewsTag =
       slice.totalNews > slice.leadNews.length
@@ -778,7 +831,7 @@ export async function buildVipBriefingCard(
           ? `  · 本次新进 +${slice.totalNews} 条`
           : `  · +${slice.totalNews} new`
         : "";
-    lines.push(isZh ? `📰 <b>头条资讯</b>${moreNewsTag}` : `📰 <b>Top AI News</b>${moreNewsTag}`, "");
+    lines.push(isZh ? `💠 <b>AI 头条资讯</b>${moreNewsTag}` : `💠 <b>Top AI News</b>${moreNewsTag}`, "");
     for (let i = 0; i < slice.leadNews.length; i += 1) {
       const a = slice.leadNews[i];
       const icon = a.is_premium ? "💎" : "⚡";
@@ -789,6 +842,7 @@ export async function buildVipBriefingCard(
           title: cardTitleOf(a),
           url: buildVipArticleDeepLink(env, a.id),
           lang,
+          track: "ai",
         }),
         ""
       );
@@ -901,9 +955,12 @@ export async function buildVipBriefingCard(
     ];
   }
 
+  const { aiBanner } = getTrackBannerUrls(env);
   return {
     text: lines.join("\n"),
     replyMarkup: { inline_keyboard: inlineKeyboard },
+    photoUrl: pickLeadAiPhoto(env, slice.leadNews),
+    fallbackPhotoUrl: aiBanner,
   };
 }
 
@@ -935,7 +992,9 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
   if (env.TG_VIP_CHAT_ID) {
     const chLang = env.DEFAULT_LANG || "en";
     const card = await buildVipBriefingCard(env, slice, chLang, { mode: "realtime", isChannel: true });
-    const res = await sendMessage(env, env.TG_VIP_CHAT_ID, card.text, {
+    const res = await sendRichPhotoOrMessage(env, env.TG_VIP_CHAT_ID, card.text, {
+      photoUrl: card.photoUrl,
+      fallbackPhotoUrl: card.fallbackPhotoUrl,
       reply_markup: card.replyMarkup,
       protect_content: true,
     });
@@ -955,7 +1014,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
 
   const vipUsers = vipUsersRes.results || [];
   if (vipUsers.length) {
-    const textByLang = new Map();
+    const cardByLang = new Map();
     for (const u of vipUsers) {
       if (isUserInDndWindow(u, now)) {
         skippedDnd += 1;
@@ -968,10 +1027,13 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
         dndInfo,
         isChannel: false,
       });
-      if (!textByLang.has(lang)) {
-        textByLang.set(lang, card.text);
+      if (!cardByLang.has(lang)) {
+        cardByLang.set(lang, card);
       }
-      const res = await sendMessage(env, u.user_id, textByLang.get(lang), {
+      const cachedCard = cardByLang.get(lang);
+      const res = await sendRichPhotoOrMessage(env, u.user_id, cachedCard.text, {
+        photoUrl: cachedCard.photoUrl,
+        fallbackPhotoUrl: cachedCard.fallbackPhotoUrl,
         reply_markup: card.replyMarkup,
         protect_content: true,
       });
@@ -1043,7 +1105,9 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
       dndInfo,
       isChannel: false,
     });
-    const res = await sendMessage(env, u.user_id, card.text, {
+    const res = await sendRichPhotoOrMessage(env, u.user_id, card.text, {
+      photoUrl: card.photoUrl,
+      fallbackPhotoUrl: card.fallbackPhotoUrl,
       reply_markup: card.replyMarkup,
       protect_content: true,
     });

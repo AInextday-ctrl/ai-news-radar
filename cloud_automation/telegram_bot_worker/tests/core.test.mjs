@@ -28,6 +28,7 @@ import {
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
 import worker from "../src/index.js";
 import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
+import { getVisibleHtmlLength, sendRichPhotoOrMessage } from "../src/telegram.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { isUserInDndWindow } from "../src/db.js";
@@ -1181,4 +1182,98 @@ test("POST /internal/sync parses request JSON body and persists AI + finance ite
     { id: "ai_1", category: "news", is_premium: 1 },
     { id: "fn_1", category: "finance", is_premium: 1 },
   ]);
+});
+
+test("AI and Finance pushes attach distinct track banners, color markers, and safe photo fallbacks", async () => {
+  const sampleHtml = '🤖 <b>AI</b> · <a href="https://t.me/AINewsRadarxyBot?start=art_very_long_query_123456">Hello</a> &amp; Co';
+  assert.equal(getVisibleHtmlLength(sampleHtml), "🤖 AI · Hello & Co".length);
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DB: {
+      prepare: () => ({
+        bind: () => ({ all: async () => ({ results: [] }), first: async () => null, run: async () => ({}) }),
+        all: async () => ({ results: [] }),
+        first: async () => null,
+        run: async () => ({}),
+      }),
+    },
+  };
+
+  const vipCard = await buildVipBriefingCard(
+    mockEnv,
+    {
+      leadNews: [
+        {
+          id: "ai_lead_1",
+          category: "news",
+          source: "Bloomberg",
+          is_premium: 1,
+          title_zh: "OpenAI 拓展海外广告",
+          cover_image: "/images/wired_demo.jpg",
+          published_at: "2026-12-15T11:00:00Z",
+        },
+      ],
+      totalNews: 4,
+      celebPick: null,
+      totalCelebs: 0,
+      otherPick: null,
+      totalOthers: 0,
+    },
+    "zh-hans"
+  );
+  assert.ok(vipCard.text.includes("AI 科技 · VIP 焦点速递"));
+  assert.ok(vipCard.text.includes("AI 头条资讯"));
+  assert.ok(vipCard.text.includes("▰▰▰▰"));
+  assert.ok(vipCard.text.includes("🔹 <b>01</b>"));
+  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/wired_demo.jpg");
+  assert.equal(vipCard.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-ai.jpg");
+
+  const finCard = await buildFinanceScheduledMessage(
+    mockEnv,
+    [
+      {
+        id: "fn_1",
+        category: "finance",
+        source: "Bloomberg",
+        is_premium: 1,
+        title_zh: "瑞银：英国银行业估值具有吸引力",
+        published_at: "2026-12-15T11:00:00Z",
+      },
+    ],
+    { lang: "zh-hans", slotLabel: "2026-12-15" }
+  );
+  assert.ok(finCard.text.includes("全球经济财经 · 定时内参"));
+  assert.ok(finCard.text.includes("════"));
+  assert.ok(finCard.text.includes("🟡 <b>[01]</b>"));
+  assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
+
+  // Verify sendRichPhotoOrMessage falls back cleanly from broken primary image -> fallback banner
+  const calls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = JSON.parse(opts.body);
+    calls.push({ method, photo: body.photo });
+    if (body.photo === "https://broken.example/404.jpg") {
+      return new Response(JSON.stringify({ ok: false, description: "Bad Request: failed to get HTTP URL content" }), { status: 400 });
+    }
+    return new Response(JSON.stringify({ ok: true, result: { message_id: 777 } }), { status: 200 });
+  };
+  try {
+    const res = await sendRichPhotoOrMessage(mockEnv, 1001, vipCard.text, {
+      photoUrl: "https://broken.example/404.jpg",
+      fallbackPhotoUrl: "https://ainewsradar.xyz/images/tg-banner-ai.jpg",
+    });
+    assert.equal(res.ok, true);
+    assert.deepEqual(calls, [
+      { method: "sendPhoto", photo: "https://broken.example/404.jpg" },
+      { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai.jpg" },
+    ]);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

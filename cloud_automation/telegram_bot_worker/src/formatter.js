@@ -337,15 +337,24 @@ export function formatTweetCardHtml({
   };
 }
 
+export const TRACK_DIVIDER_AI = "<code>▰▰▰▰▰▰▰▰▰▰▰▰</code>";
+export const TRACK_DIVIDER_FINANCE = "<code>════════════════════</code>";
+
 /**
- * Clean Swiss-editorial list entry (whitespace over symbol clutter):
- *   <b>01</b>  华尔街日报
- *   <a href="...">采用人工智能提高工作场所生产力</a>
+ * Clean Swiss-editorial list entry with track-specific visual color markers:
+ * - AI track:      🔹 <b>01</b>  Source
+ * - Finance track: 🟡 <b>[01]</b>  Source
  */
-export function formatEditorialListItem({ index, sourceName, title, url, lang = "en" }) {
+export function formatEditorialListItem({ index, sourceName, title, url, lang = "en", track = "" }) {
   const num = String(index).padStart(2, "0");
   const cleanTitle = isCjkLang(lang) ? applyCjkSpacing(title) : String(title || "").trim();
-  return `<b>${num}</b>  ${escapeHtml(sourceName)}\n<a href="${url}">${escapeHtml(cleanTitle)}</a>`;
+  const prefix =
+    track === "finance"
+      ? `🟡 <b>[${num}]</b>`
+      : track === "ai"
+        ? `🔹 <b>${num}</b>`
+        : `<b>${num}</b>`;
+  return `${prefix}  ${escapeHtml(sourceName)}\n<a href="${url}">${escapeHtml(cleanTitle)}</a>`;
 }
 
 /**

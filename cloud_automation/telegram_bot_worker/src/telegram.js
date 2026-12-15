@@ -51,8 +51,24 @@ export async function editMessageText(env, chatId, messageId, text, options = {}
   });
 }
 
+export function getVisibleHtmlLength(html = "") {
+  return String(html || "")
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .length;
+}
+
 export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {}) {
-  const safeCaption = caption.length > 1020 ? `${caption.slice(0, 1015)}...` : caption;
+  const raw = String(caption || "");
+  let safeCaption = raw;
+  if (getVisibleHtmlLength(raw) > 1020) {
+    const plain = raw.replace(/<[^>]+>/g, "");
+    safeCaption = escapeHtml(plain.length > 1015 ? `${plain.slice(0, 1015)}...` : plain);
+  }
   return tgCall(env, "sendPhoto", {
     chat_id: chatId,
     photo: photoUrl,
@@ -60,6 +76,49 @@ export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {
     parse_mode: "HTML",
     ...options,
   });
+}
+
+/**
+ * Sends a visual photo-header card whenever visible text fits Telegram's 1024-char
+ * sendPhoto caption budget, automatically trying fallbackPhotoUrl and finally falling
+ * back to sendMessage (with large above-text media preview if >1024 visible chars).
+ */
+export async function sendRichPhotoOrMessage(
+  env,
+  chatId,
+  text,
+  { photoUrl = "", fallbackPhotoUrl = "", ...options } = {}
+) {
+  const candidates = [];
+  for (const raw of [photoUrl, fallbackPhotoUrl]) {
+    const u = String(raw || "").trim();
+    if (/^https?:\/\//i.test(u) && !candidates.includes(u)) {
+      candidates.push(u);
+    }
+  }
+
+  const visibleLen = getVisibleHtmlLength(text);
+  if (visibleLen <= 1010 && candidates.length > 0) {
+    for (const url of candidates) {
+      const res = await sendPhoto(env, chatId, url, text, options);
+      if (res?.ok) return res;
+    }
+  }
+
+  if (visibleLen > 1010 && candidates.length > 0) {
+    const previewRes = await sendMessage(env, chatId, text, {
+      ...options,
+      link_preview_options: {
+        is_disabled: false,
+        url: candidates[0],
+        prefer_large_media: true,
+        show_above_text: true,
+      },
+    });
+    if (previewRes?.ok) return previewRes;
+  }
+
+  return sendMessage(env, chatId, text, options);
 }
 
 export async function sendVideo(env, chatId, videoUrl, caption = "", options = {}) {
