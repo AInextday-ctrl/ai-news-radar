@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)
 
-> **生成时间**: `2026-12-15 03:43:43 UTC` | **代码文件**: `156` 个 | **索引符号**: `1772` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-15 04:33:12 UTC` | **代码文件**: `156` 个 | **索引符号**: `1772` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -29,7 +29,7 @@
 *39 个隔离权威信源爬虫、共享 DOM 纯化层（editorial_dom.py）、通用过滤器（content_filters.py）与统一路由导出（__init__.py）。*
 
 - [`crawlers/__init__.py`](../crawlers/__init__.py) (4.9 KB): `No exported symbols`
-- [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (28.3 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
+- [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (29.1 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
 - [`crawlers/arstechnica_crawler.py`](../crawlers/arstechnica_crawler.py) (31.0 KB): `is_arstechnica_url, crawl_arstechnica`
 - [`crawlers/axios_crawler.py`](../crawlers/axios_crawler.py) (6.2 KB): `is_axios_url, crawl_axios`
 - [`crawlers/bbc_crawler.py`](../crawlers/bbc_crawler.py) (29.6 KB): `is_bbc_url, crawl_bbc`
@@ -53,7 +53,7 @@
 - [`crawlers/mittr_crawler.py`](../crawlers/mittr_crawler.py) (35.7 KB): `is_mittr_url, crawl_mittr`
 - [`crawlers/nineto5mac_crawler.py`](../crawlers/nineto5mac_crawler.py) (39.7 KB): `is_nineto5mac_url, crawl_nineto5mac`
 - [`crawlers/nypost_crawler.py`](../crawlers/nypost_crawler.py) (30.5 KB): `is_nypost_url, crawl_nypost`
-- [`crawlers/nyt_crawler.py`](../crawlers/nyt_crawler.py) (34.6 KB): `is_nyt_url, crawl_nyt`
+- [`crawlers/nyt_crawler.py`](../crawlers/nyt_crawler.py) (35.5 KB): `is_nyt_url, crawl_nyt`
 - [`crawlers/openai_crawler.py`](../crawlers/openai_crawler.py) (53.2 KB): `is_openai_url, crawl_openai`
 - [`crawlers/politico_crawler.py`](../crawlers/politico_crawler.py) (5.3 KB): `is_politico_url, crawl_politico`
 - [`crawlers/reuters_crawler.py`](../crawlers/reuters_crawler.py) (32.5 KB): `is_reuters_url, crawl_reuters`
@@ -66,10 +66,10 @@
 - [`crawlers/tomshardware_crawler.py`](../crawlers/tomshardware_crawler.py) (32.1 KB): `is_tomshardware_url, crawl_tomshardware`
 - [`crawlers/venturebeat_crawler.py`](../crawlers/venturebeat_crawler.py) (5.8 KB): `is_venturebeat_url, crawl_venturebeat`
 - [`crawlers/verge_crawler.py`](../crawlers/verge_crawler.py) (23.1 KB): `is_verge_url, fetch_verge_html, crawl_verge`
-- [`crawlers/wapo_crawler.py`](../crawlers/wapo_crawler.py) (29.0 KB): `is_wapo_url, crawl_wapo`
-- [`crawlers/washsun_crawler.py`](../crawlers/washsun_crawler.py) (15.4 KB): `is_washsun_url, crawl_washsun`
+- [`crawlers/wapo_crawler.py`](../crawlers/wapo_crawler.py) (29.7 KB): `is_wapo_url, crawl_wapo`
+- [`crawlers/washsun_crawler.py`](../crawlers/washsun_crawler.py) (15.8 KB): `is_washsun_url, crawl_washsun`
 - [`crawlers/wired_crawler.py`](../crawlers/wired_crawler.py) (26.4 KB): `is_wired_url, crawl_wired`
-- [`crawlers/wsj_crawler.py`](../crawlers/wsj_crawler.py) (32.0 KB): `is_wsj_url, crawl_wsj`
+- [`crawlers/wsj_crawler.py`](../crawlers/wsj_crawler.py) (32.7 KB): `is_wsj_url, crawl_wsj`
 
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
@@ -123,18 +123,18 @@
 *Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
 
 - [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (76.2 KB): `parseJsonArray, normalizeImageUrl, sendTodayBriefingDm, sendPremiumListDm, parseItemMeta...`
-- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (30.9 KB): `buildArticleDeepLink, buildRealtimeDeepLink, buildVipArticleDeepLink, buildActionDeepLink, getLocalizedShareLabel...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (31.1 KB): `buildArticleDeepLink, buildRealtimeDeepLink, buildVipArticleDeepLink, buildActionDeepLink, getLocalizedShareLabel...`
 - [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (5.9 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getPricingPlans, getAdminIds...`
 - [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (5.0 KB): `processVipExpirations, pickDigestLangForSlot, maybePushScheduledDigest, runScheduledTasks`
 - [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (13.3 KB): `inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow, formatDndWindowLabel...`
 - [`cloud_automation/telegram_bot_worker/src/formatter.js`](../cloud_automation/telegram_bot_worker/src/formatter.js) (12.9 KB): `applyCjkSpacing, splitIntoAiryParagraphs, formatSingleBulletHtml, formatBodyParagraphHtml, stripRedundantTweetPrefix...`
-- [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (43.2 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
+- [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (45.8 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
 - [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (10.0 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleAdminSetup`
 - [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (15.2 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (12.2 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
 - [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (5.3 KB): `escapeHtml, tgCall, sendMessage, editMessageText, sendPhoto...`
 - [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (5.9 KB): `parseJsonArray, getLocalizedArticle`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (30.8 KB): `fetch`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (32.0 KB): `fetch`
 
 ### 工程运维与自动化工具链 (DevOps, Index & Catalog Tools)
 *极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*
@@ -182,7 +182,7 @@
 - [`tests/test_cbsnews_crawler.py`](../tests/test_cbsnews_crawler.py) (4.4 KB): `TestCBSNewsCrawler`
 - [`tests/test_cnbc_crawler.py`](../tests/test_cnbc_crawler.py) (4.3 KB): `TestCnbcCrawler`
 - [`tests/test_coindesk_crawler.py`](../tests/test_coindesk_crawler.py) (5.3 KB): `TestCoinDeskCrawler`
-- [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (9.4 KB): `TestCrawlerPurity`
+- [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (9.6 KB): `TestCrawlerPurity`
 - [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (11.8 KB): `TestNewIsolatedCrawlersAndPurity`
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (56.3 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
@@ -217,23 +217,23 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`412.6 KB`)
-- **`data/archive_celebrity.json`** (`14.59 MB`)
-- **`data/archive_news.json`** (`64.11 MB`)
-- **`data/curated_column_highlights.json`** (`37.4 KB`)
+- **`data/apify_crawler_state.json`** (`413.2 KB`)
+- **`data/archive_celebrity.json`** (`14.56 MB`)
+- **`data/archive_news.json`** (`64.08 MB`)
+- **`data/curated_column_highlights.json`** (`37.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`118.7 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
-- **`data/knowledge_graph.json`** (`87.9 KB`)
-- **`data/latest_news.json`** (`28.48 MB`)
+- **`data/knowledge_graph.json`** (`88.0 KB`)
+- **`data/latest_news.json`** (`28.45 MB`)
 - **`data/latest_wechat.json`** (`28.0 KB`)
-- **`data/master_archive.json`** (`83.02 MB`)
-- **`data/processed_news_ledger.json`** (`13.15 MB`)
+- **`data/master_archive.json`** (`82.97 MB`)
+- **`data/processed_news_ledger.json`** (`13.16 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.0 KB`)
-- **`public/data/latest_news.json`** (`595.8 KB`)
+- **`public/data/latest_news.json`** (`592.3 KB`)
 - **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `31.32 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---

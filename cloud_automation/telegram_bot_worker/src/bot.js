@@ -1918,8 +1918,8 @@ async function handleCallbackQuery(env, cb) {
         env,
         user.user_id,
         isZh
-          ? `🔐 <b>VIP 专属私密群入群通道</b>\n\n已为您生成一次性专属审批链接（点击后系统将在 1 秒内自动校验您的 VIP 身份并放行，转发给非会员无效）：`
-          : `🔐 <b>Private VIP Group Access</b>\n\nYour single-use approval link is ready (auto-approved for active VIPs; non-VIP requests are automatically declined):`,
+          ? `🔐 <b>VIP 专属私密频道通道</b>\n\n已为您生成一次性专属审批链接（点击后系统将在 1 秒内自动校验您的 VIP 身份并放行，转发给非会员无效）：`
+          : `🔐 <b>Private VIP Channel Access</b>\n\nYour single-use approval link is ready (auto-approved for active VIPs; non-VIP requests are automatically declined):`,
         {
           reply_markup: {
             inline_keyboard: [[{ text: t(lang, "btnJoinVipGroup"), url: invite.result.invite_link }]],

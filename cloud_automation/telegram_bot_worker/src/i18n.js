@@ -183,7 +183,7 @@ const EN = {
   btnPaidCheck: "✅ I've Paid — Verify Now",
   btnSubmitTx: "📎 Submit TxHash",
   btnCancelOrder: "❌ Cancel Order",
-  btnJoinVipGroup: "🚀 Join Private VIP Group",
+  btnJoinVipGroup: "🚀 Join Private VIP Channel",
   btnToggleRealtimeOn: "🔔 Real-time Alerts: ON",
   btnToggleRealtimeOff: "🔕 Real-time Alerts: OFF",
   btnReadSource: "🔗 Original Source",
@@ -191,28 +191,29 @@ const EN = {
   btnNext: "Next Page ➡️",
   btnBackToday: "📋 Back to Today's List",
 
-  // Welcome & pinned group panel
+  // Welcome & pinned channel panel
   welcomeDm:
     "👋 Welcome to <b>AI News Radar</b>!\n\n" +
-    "• <b>Free Daily Check-in</b>: Unlock top <b>2 Paywalled AI reports</b> (Bloomberg / WSJ / FT) + <b>5 AI Headlines</b> with full images & translation.\n" +
-    "• <b>VIP Members</b>: Priority hourly AI alerts in your language, ALL paywalled media reports, Silicon Valley leader threads, 24h surging tools &amp; free alternatives, and full archive search.\n\n" +
+    "<i>1 channel replaces $1,500+/yr of Bloomberg, WSJ &amp; FT subscriptions — 100% AI signal, zero spam.</i>\n\n" +
+    "• <b>Free Daily Check-in</b>: Unlock top <b>2 Paywalled AI reports</b> (Bloomberg / WSJ / FT) + <b>5 AI Headlines</b> with full images, 5W1H takeaways &amp; native translation.\n" +
+    "• <b>VIP Members</b>: Skip paywalls on ALL 39 top AI sources, deduplicated priority alerts (with custom quiet hours), Silicon Valley X leader threads, 24h surging tools &amp; legal free alternatives, plus archive search.\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
-    "📌 <b>AI News Radar — Group Quick Navigation</b>\n" +
-    "<i>Forgot the commands? Just tap any button below!</i>\n\n" +
-    "📅 <b>Daily Check-in</b>: Claim <b>2 Paywalled</b> (Bloomberg/WSJ/FT) + <b>5 AI News</b> free every day\n" +
-    "👆 <b>Direct Read</b>: Tap any blue headline in this group to read full images & text in your language\n" +
-    "👑 <b>VIP Priority</b>: Hourly priority alerts in your native language + unlock all masked reports &amp; tools",
+    "📌 <b>AI News Radar — Channel Quick Navigation</b>\n" +
+    "<i>1 Channel Replaces $1,500+/yr of Bloomberg/WSJ/FT · 100% AI Signal · Zero Duplicate Spam</i>\n\n" +
+    "📅 <b>Daily Check-in</b>: Claim <b>2 Paywalled Reports</b> (Bloomberg/WSJ/FT) + <b>5 AI News</b> free every day\n" +
+    "👆 <b>Direct Read</b>: Tap any headline in this channel to read full images, 5W1H facts &amp; native translation\n" +
+    "👑 <b>VIP Pass</b>: Priority alerts + unlock all masked paywalled stories, X leaders, 24h tools &amp; <code>/search</code>",
   groupNewMemberWelcome:
-    "👋 Welcome {name}! Tap any headline to read full AI news in your language, or use the buttons below (no commands needed):",
+    "👋 Welcome {name}! Tap any headline in this channel to read full AI news in your language, or use the buttons below (no commands needed):",
 
   // Guide
   guideText:
     "📖 <b>How to Use AI News Radar (Zero Commands Needed)</b>\n\n" +
-    "1️⃣ <b>Tap Any Headline</b> in the group or Bot list to open full text + images.\n" +
+    "1️⃣ <b>Tap Any Headline</b> in the channel or Bot list to open full text + 5W1H takeaways + images.\n" +
     "2️⃣ <b>Daily Check-in</b> (📅 button): Unlocks <b>2 Paywalled</b> (Bloomberg/WSJ/FT) + <b>5 Standard AI News</b> free every UTC day.\n" +
     "3️⃣ <b>Switch Language</b> (🌐 button): Supports 15 global languages with instant translation.\n" +
-    "4️⃣ <b>VIP Membership</b> (👑 button): Priority alerts + unlock all masked Bloomberg/WSJ/FT stories + Silicon Valley leader threads + 24h surging tools &amp; free alternatives + <code>/search keyword</code>.",
+    "4️⃣ <b>VIP Membership</b> (👑 button): Replace $1,500+/yr media paywalls — deduplicated priority alerts + all Bloomberg/WSJ/FT stories + Silicon Valley X threads + 24h surging tools &amp; free alternatives + <code>/search keyword</code>.",
 
   // Language picker
   chooseLangTitle: "🌐 <b>Choose your preferred language</b>\n<i>Your choice applies to menus, daily briefings, and full article translations.</i>",
@@ -232,7 +233,7 @@ const EN = {
   quotaReached:
     "🔒 <b>Today's Free Quota Used</b> ({used}/{max} {tierName})\n\n" +
     "{vipBanner}\n\n" +
-    "⚡ Upgrade to VIP with <b>USDT (TRC20 / Base)</b> — instant auto-activation in ~10 seconds, no KYC required!",
+    "⚡ Skip $1,500+/yr paywalls — upgrade to VIP with <b>USDT / USDC (Base or TRC20)</b> for auto-activation in ~10s, no KYC required!",
   vipOnlyFeature:
     "👑 <b>VIP Exclusive Intelligence</b>\n\n" +
     "Full Silicon Valley AI Leader threads, 24h Surging AI Tools, Verified Free Alternatives, and Archive Search are unlocked for VIP members.\n\n" +
@@ -247,16 +248,16 @@ const EN = {
   sectionPremiumFree: "💎 <b>PAYWALL DEEP</b>  <i>Free {n}/day</i>",
   sectionStandardFree: "⚡ <b>AI HEADLINES</b>  <i>Free {n}/day</i>",
   sectionMaskedVip: "🔒 <b>VIP CLASSIFIED</b>  <i>Tap to unlock</i>",
-  vipBannerHeader: "👑 <b>Unlock Full VIP Intelligence</b>",
+  vipBannerHeader: "👑 <b>Unlock Full VIP · Skip $1,500+/yr Paywalls</b>",
   vipBannerPaywallLine: "<b>Paywall Deep</b>  <b>+{count}</b> more locked ({hours}h)\n{breakdown}",
-  vipBannerExtrasLine: "<b>Also Included</b>\nPriority News Alerts · AI Leaders · 24h Surging Tools &amp; Free Alts · Archive Search",
-  vipBannerSimple: "• Unlimited real-time AI alerts + all Bloomberg / WSJ / FT stories + AI Leaders & Tools + Archive Search",
+  vipBannerExtrasLine: "<b>Included in 1 VIP Pass</b>\nDeduplicated Priority Alerts (Custom DND) · AI Leaders on X · 24h Surging Tools &amp; Free Alts · 15-Lang Full Text · Archive Search",
+  vipBannerSimple: "• Replace Bloomberg / WSJ / FT paywalls + deduplicated AI alerts + AI Leaders, 24h Tools & Archive Search",
   vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
   publicFlashHeader: "⚡ <b>LIVE AI FLASH</b>  ·  <code>Just In</code>",
   publicFlashMoreHeader: "🔒 <b>More Just-In Reports</b>  <i>(VIP only — tap to unlock)</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>Live Real-Time Report — VIP Exclusive</b>\n\n" +
-    "Full details &amp; images of live group flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
+    "Full details, 5W1H takeaways &amp; images of live channel flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>Tip: Free members can still tap 📅 Daily Check-in to read today's 2+5 curated briefing for free!</i>",
   vipLockedArticleNotice:
@@ -274,14 +275,15 @@ const EN = {
 
   // VIP & Payments
   vipMenuTitle:
-    "👑 <b>AI News Radar VIP Membership</b>\n\n" +
-    "• <b>Priority Hourly Alerts</b> delivered directly in your native language\n" +
-    "• <b>Unlimited Paywalled AI Reports</b> (Bloomberg, WSJ, FT, Wired, Fortune...)\n" +
-    "• <b>Silicon Valley AI Leader Threads</b> (Altman, Musk, Karpathy, LeCun...)\n" +
-    "• <b>24h Surging AI Tools, Verified Free Alternatives &amp; Full Archive Search</b>\n\n" +
+    "👑 <b>AI News Radar VIP · Replace $1,500+/yr of Paywalls</b>\n\n" +
+    "<i>Why pay $35–$75/mo per outlet and drown in off-topic finance noise?</i>\n" +
+    "• <b>39 Top AI Sources Unlocked</b>: Full Bloomberg, WSJ, FT, NYT, Wired &amp; lab blogs — read directly in Telegram, zero paywall walls\n" +
+    "• <b>100% AI Signal · Zero Duplicate Spam</b>: Authority-first deduplication + custom local DND quiet hours &amp; morning catch-up\n" +
+    "• <b>Silicon Valley X &amp; 24h Tool Radar</b>: Original AI leader posts, 24h surging tools, legal free alternatives &amp; full <code>/search</code>\n" +
+    "• <b>15 Languages Native Reading</b>: 5W1H executive takeaways + clean full-text translation in seconds\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
-    "💳 <b>Anonymous Auto-Activation via USDT / USDC</b> (No KYC, activates in ~10s):",
+    "💳 <b>Anonymous Auto-Activation via USDT / USDC</b> (No KYC · Base fee &lt;$0.01 · activates in ~10s):",
   foundingOpenText: "🔥 <b>Founding Member Early-Bird:</b> <b>{left}/{limit}</b> discounted slots left!",
   foundingClosedText: "💎 <b>Standard VIP Plans</b>",
   planMonthBtn: "📅 30 Days — {price} USDT",
@@ -370,7 +372,7 @@ const ZH_HANS = {
   btnPaidCheck: "✅ 我已转账，立即核验",
   btnSubmitTx: "📎 提交交易哈希 (TxHash)",
   btnCancelOrder: "❌ 取消订单",
-  btnJoinVipGroup: "🚀 加入 VIP 专属实时群",
+  btnJoinVipGroup: "🚀 加入 VIP 专属情报频道",
   btnToggleRealtimeOn: "🔔 实时突发推送：已开启",
   btnToggleRealtimeOff: "🔕 实时突发推送：已关闭",
   btnReadSource: "🔗 查看信源原文",
@@ -380,24 +382,25 @@ const ZH_HANS = {
 
   welcomeDm:
     "👋 欢迎来到 <b>AI 情报雷达 (AI News Radar)</b>！\n\n" +
-    "• <b>每日免费签到</b>：每天免费领取 <b>2 篇顶级付费墙 AI 深度报道</b>（彭博社 / 华尔街日报 / 金融时报）＋ <b>5 篇实时 AI 快讯</b>完整图文。\n" +
-    "• <b>VIP 会员</b>：优先焦点快报（支持自定义免打扰）、解锁全量付费媒体报道、硅谷 AI 大 V 原声精译、24h 飙升工具与严选免费平替、全库历史检索。\n\n" +
+    "<i>1 个频道替代每年 $1,500+ 的彭博 / WSJ / FT 高价订阅 — 100% AI 垂直降噪，绝不跨源刷屏。</i>\n\n" +
+    "• <b>每日免费签到</b>：每天免费领取 <b>2 篇顶级付费墙 AI 深度报道</b>（彭博社 / 华尔街日报 / 金融时报）＋ <b>5 篇实时 AI 快讯</b>完整图文与 5W1H 要点。\n" +
+    "• <b>VIP 会员</b>：全量直读 39 家顶级信源免撞付费墙、同题去重优先快报（支持自定义免打扰）、硅谷大 V X 原声、24h 飙升工具与严选免费平替、全库检索。\n\n" +
     "👇 <b>无需记忆任何口令</b>，直接点击下方常驻菜单按钮即可使用！",
   pinnedGroupPanel:
-    "📌 <b>AI 情报雷达 · 群组快捷导航面板</b>\n" +
-    "<i>总是忘记群组口令？直接点下面按钮即可！</i>\n\n" +
-    "📅 <b>每日签到</b>：每天免费领 <b>2 篇付费源（彭博/华尔街/FT）+ 5 篇 AI 快讯</b>\n" +
-    "👆 <b>标题直点</b>：直接点击群里任意蓝色标题，立即查看对应母语的完整图文详情\n" +
-    "👑 <b>VIP 优先情报</b>：每小时采集即优先直达 + 解锁全部遮蔽报道与大 V/工具库",
+    "📌 <b>AI 情报雷达 · 频道快捷导航面板</b>\n" +
+    "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT · 100% AI 垂直降噪 · 同题不刷屏</i>\n\n" +
+    "📅 <b>每日签到</b>：每天免费领 <b>2 篇付费深度（彭博/华尔街/FT）+ 5 篇 AI 快讯</b>\n" +
+    "👆 <b>标题直点</b>：直接点击频道里任意蓝色标题，立即查看对应母语的完整图文与 5W1H 事实要点\n" +
+    "👑 <b>VIP 会员</b>：同题去重优先快报 + 全量免墙直读 + 硅谷大 V X 原声 + 24h 工具榜与 <code>/search</code>",
   groupNewMemberWelcome:
-    "👋 欢迎 {name} 加入！点击群内任意标题即可查看完整图文，或直接点击下方按钮（无需记口令）：",
+    "👋 欢迎关注 AI 情报雷达！点击频道内任意标题即可查看完整图文，或直接点击下方按钮（无需记口令）：",
 
   guideText:
     "📖 <b>AI 情报雷达极速指南（零口令操作）</b>\n\n" +
-    "1️⃣ <b>直接点标题</b>：点击群里或列表中的任意蓝色标题，立即展开高清配图＋完整母语正文。\n" +
+    "1️⃣ <b>直接点标题</b>：点击频道或列表中的任意蓝色标题，立即展开高清配图＋5W1H 核心要点＋完整母语正文。\n" +
     "2️⃣ <b>每日签到</b>（点底部 📅）：每天免费解锁 <b>2 篇付费墙媒体 + 5 篇普通 AI 资讯</b>，当天重看同一篇不扣次数。\n" +
     "3️⃣ <b>随时切语言</b>（点 🌐）：支持全球 15 种电报主力语言实时切换。\n" +
-    "4️⃣ <b>VIP 特权</b>（点 👑）：优先焦点快报（可自定义免打扰）、解锁全部彭博/华尔街/FT 深度报道、硅谷大 V 原声、24h 飙升工具与严选免费平替，以及 <code>/search 关键词</code> 检索。",
+    "4️⃣ <b>VIP 特权</b>（点 👑）：1 份订阅替代彭博/WSJ/FT 等高价外媒，享同题去重优先快报（可设免打扰）、硅谷大 V 原声、24h 飙升工具与免费平替，以及 <code>/search 关键词</code>。",
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
@@ -415,7 +418,7 @@ const ZH_HANS = {
   quotaReached:
     "🔒 <b>今日免费额度已用完</b>（已读 {used}/{max} 篇{tierName}）\n\n" +
     "{vipBanner}\n\n" +
-    "⚡ 支持 <b>USDT (TRC20 / Base)</b> 免实名自动核销，转账后约 10 秒自动开通 VIP！",
+    "⚡ 告别每年 $1,500+ 外媒高价订阅 —— 支持 <b>USDT / USDC (Base / TRC20)</b> 免实名自动核销，约 10 秒开通！",
   vipOnlyFeature:
     "👑 <b>VIP 专属情报板块</b>\n\n" +
     "硅谷 AI 大 V 完整图文/视频原声、24h 飙升 AI 工具榜、严选免费平替以及全库检索为 VIP 会员专享。\n\n" +
@@ -428,21 +431,21 @@ const ZH_HANS = {
   sectionPremiumFree: "💎 <b>精选付费深度</b>  <i>签到免费看 {n} 篇</i>",
   sectionStandardFree: "⚡ <b>实时 AI 快讯</b>  <i>签到免费看 {n} 篇</i>",
   sectionMaskedVip: "🔒 <b>VIP 情报预告</b>  <i>点击任意条目解锁</i>",
-  vipBannerHeader: "👑 <b>VIP 情报解锁</b>",
+  vipBannerHeader: "👑 <b>VIP 全量情报 · 免撞付费墙直读</b>",
   vipBannerPaywallLine: "<b>付费深度</b>  还有 <b>+{count}</b> 篇未解锁（近 {hours}h）\n{breakdown}",
-  vipBannerExtrasLine: "<b>同步特权</b>\n优先快报 · 硅谷大 V 原声 · 24h 飙升工具与严选平替 · 全库检索",
-  vipBannerSimple: "• 每小时优先快推 + 解锁全量彭博/华尔街/FT 深度报道 + 硅谷大 V 与精选工具库",
+  vipBannerExtrasLine: "<b>1 份 VIP 同步解锁</b>\n同题去重优先快报（支持免打扰）· 硅谷大 V X 原声 · 24h 飙升工具与免费平替 · 15 语直读 · 全库检索",
+  vipBannerSimple: "• 替代彭博/WSJ/FT 高价订阅 + 同题去重优先快报 + 硅谷大 V 原声、24h 工具榜与全库检索",
   vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
   publicFlashHeader: "⚡ <b>实时 AI 情报速递</b>  ·  <code>刚刚入库</code>",
   publicFlashMoreHeader: "🔒 <b>本轮更多快讯</b>  <i>（仅展示信源与前几字，VIP 解锁详情）</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>实时快推详情为 VIP 会员专享</b>\n\n" +
-    "群内每轮实时快推的完整图文与深译正文仅对 <b>VIP 会员</b>开放查看。\n\n" +
+    "频道内每轮实时快推的 5W1H 核心要点与深译正文仅对 <b>VIP 会员</b>开放直读。\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>提示：非会员仍可点击下方「📅 每日签到」免费阅读今日 2+5 精选图文！</i>",
   vipLockedArticleNotice:
     "🔒 <b>VIP 专属深度情报</b>\n\n" +
-    "该条属于遮挡或进阶深度报道，仅限 <b>VIP 会员</b>解锁完整图文与正文。\n" +
+    "该条属于遮挡或进阶深度报道，仅限 <b>VIP 会员</b>免撞付费墙直接解锁完整图文与正文。\n" +
     "普通用户每日签到后，可查看 <b>📰 今日 2+5</b> 中当前最新整理的 <b>2 篇付费信源 + 5 篇快速资讯</b>，其余资讯保持 VIP 锁定。\n\n" +
     "{vipBanner}",
 
@@ -453,14 +456,15 @@ const ZH_HANS = {
   freeStatusBadge: "🆓 免费用户 · 今日剩余：{premLeft}/{premMax} 篇付费源，{stdLeft}/{stdMax} 篇 AI 快讯",
 
   vipMenuTitle:
-    "👑 <b>AI 情报雷达 VIP 会员</b>\n\n" +
-    "• <b>优先快推直达</b>：每轮全网采集完成后按你的母语第一时间推送\n" +
-    "• <b>全量解锁付费墙媒体</b>：彭博社、华尔街日报、金融时报、Wired 等全部 AI 深度图文\n" +
-    "• <b>硅谷大 V 一手长推精译</b>：Altman、Musk、Karpathy、LeCun 等完整原声\n" +
-    "• <b>24h 全球飙升 AI 工具榜、严选真零成本免费平替与全库检索</b>\n\n" +
+    "👑 <b>AI 情报雷达 VIP · 1 份订阅替代 $1,500+/年 付费外媒</b>\n\n" +
+    "<i>单家外媒月费 $35–$75 且充斥非 AI 噪音，在这里 1 站直读：</i>\n" +
+    "• <b>39 家顶级信源免墙直读</b>：全量解锁彭博社、WSJ、FT、纽约时报、Wired 完整图文与 5W1H 核心要点\n" +
+    "• <b>100% AI 垂直降噪 · 同题不刷屏</b>：权威媒体优先主推、同事件自动去重，支持自定义免打扰与晨间汇总\n" +
+    "• <b>硅谷大 V 原声 + 24h 工具库</b>：Altman/Karpathy/Musk 等 X 原声精译、24h 飙升榜、严选免费平替与 <code>/search</code> 全库检索\n" +
+    "• <b>15 语母语秒懂</b>：告别英文金融长难句，10 秒抓住关键数据与产业影响\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
-    "💳 <b>免实名 USDT / USDC 链上自动核销</b>（零 KYC，到账秒开通）：",
+    "💳 <b>免实名 USDT / USDC 链上自动核销</b>（零 KYC · Base 手续费 &lt;$0.01 · 到账约 10 秒开通）：",
   foundingOpenText: "🔥 <b>创始早鸟特惠：</b>仅剩 <b>{left}/{limit}</b> 个优惠名额！",
   foundingClosedText: "💎 <b>标准 VIP 套餐</b>",
   planMonthBtn: "📅 月卡 30 天 — {price} USDT",
@@ -542,9 +546,19 @@ const ZH_HANT = {
   btnGuide: "❓ 使用指南",
   chooseLangTitle: "🌐 <b>請選擇你的對話與閱讀語言</b>\n<i>切換後，選單、每日推送與文章圖文都將自動使用你的語言。</i>",
   langUpdated: "✅ 已將語言切換為 <b>{langName}</b>！",
-  vipBannerHeader: "👑 <b>VIP 情報解鎖</b>",
+  vipBannerHeader: "👑 <b>VIP 全量情報 · 免撞付費牆直讀</b>",
   vipBannerPaywallLine: "<b>付費深度</b>  還有 <b>+{count}</b> 篇未解鎖（近 {hours}h）\n{breakdown}",
-  vipBannerExtrasLine: "<b>同步特權</b>\n優先快推 · 矽谷大 V 原聲 · 精選工具與開源庫 · 實戰 Prompt · 全庫檢索",
+  vipBannerExtrasLine: "<b>1 份 VIP 同步解鎖</b>\n同題去重優先快報（支援免打擾）· 矽谷大 V X 原聲 · 24h 飆升工具與免費平替 · 15 語直讀 · 全庫檢索",
+  vipMenuTitle:
+    "👑 <b>AI 情報雷達 VIP · 1 份訂閱替代 $1,500+/年 付費外媒</b>\n\n" +
+    "<i>單家外媒月費 $35–$75 且充斥非 AI 噪音，在這裡 1 站直讀：</i>\n" +
+    "• <b>39 家頂級信源免牆直讀</b>：全量解鎖彭博社、WSJ、FT、紐約時報、Wired 完整圖文與 5W1H 核心要點\n" +
+    "• <b>100% AI 垂直降噪 · 同題不刷屏</b>：權威媒體優先主推、同事件自動去重，支援自訂免打擾與晨間彙整\n" +
+    "• <b>矽谷大 V 原聲 + 24h 工具庫</b>：Altman/Karpathy/Musk 等 X 原聲精譯、24h 飆升榜、嚴選免費平替與 <code>/search</code>\n" +
+    "• <b>15 語母語秒懂</b>：告別英文金融長難句，10 秒抓住關鍵數據與產業影響\n\n" +
+    "{foundingLine}\n" +
+    "{vipBanner}\n\n" +
+    "💳 <b>免實名 USDT / USDC 鏈上自動核銷</b>（零 KYC · Base 手續費 &lt;$0.01 · 到帳約 10 秒開通）：",
   vipLockedArticleNotice:
     "🔒 <b>VIP 專屬深度情報</b>\n\n" +
     "該條屬於遮擋或進階深度報導，僅限 <b>VIP 會員</b>解鎖完整圖文與正文。\n" +
@@ -567,10 +581,10 @@ const RU = {
   welcomeDm:
     "👋 Добро пожаловать в <b>AI News Radar</b>!\n\n" +
     "• <b>Ежедневная отметка</b>: бесплатно <b>2 статьи Bloomberg/WSJ/FT</b> + <b>5 главных новостей ИИ</b> с фото и переводом.\n" +
-    "• <b>VIP</b>: мгновенные алерты без задержек, все платные СМИ, посты лидеров ИИ, новые инструменты и поиск по архиву.\n\n" +
+    "• <b>VIP</b>: приоритетные сводки без дублей и пейволлов, все платные СМИ, посты лидеров ИИ, инструменты и поиск по архиву.\n\n" +
     "👇 Команды запоминать не нужно — пользуйтесь кнопками ниже!",
   pinnedGroupPanel:
-    "📌 <b>AI News Radar — Быстрое меню</b>\n<i>Забыли команды? Просто нажмите кнопку ниже!</i>",
+    "📌 <b>AI News Radar — Навигация по каналу</b>\n<i>39 топ-СМИ ИИ без пейволлов и дублей · Нажмите кнопку ниже!</i>",
   chooseLangTitle: "🌐 <b>Выберите ваш язык</b>",
   langUpdated: "✅ Язык изменён на <b>{langName}</b>!",
   vipBannerHeader: "👑 <b>Полный доступ VIP</b>",

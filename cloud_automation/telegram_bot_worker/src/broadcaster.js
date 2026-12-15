@@ -56,15 +56,15 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
   const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
   const prefixMap = {
-    "zh-hans": "📡 AI 情报雷达 · 彭博/WSJ/FT 深度 AI 资讯 + 24h 飙升工具（每日免费领 2+5）",
-    "zh-hant": "📡 AI 情報雷達 · 彭博/WSJ/FT 深度 AI 資訊 + 24h 飆升工具（每日免費領 2+5）",
-    ru: "📡 AI News Radar · Новости ИИ (Bloomberg/WSJ/FT) + Топ ИИ-инструменты 24ч",
-    es: "📡 AI News Radar · Noticias IA (Bloomberg/WSJ/FT) + Herramientas IA 24h",
-    ja: "📡 AI News Radar · 世界のAI速報（Bloomberg/WSJ/FT）＋24時間急上昇AIツール",
+    "zh-hans": "📡 AI 情报雷达 · 免墙直读彭博/WSJ/FT 深度 + 硅谷大V + 24h工具榜（同题不刷屏 · 每日免费2+5）",
+    "zh-hant": "📡 AI 情報雷達 · 免牆直讀彭博/WSJ/FT 深度 + 矽谷大V + 24h工具榜（同題不刷屏 · 每日免費2+5）",
+    ru: "📡 AI News Radar · ИИ без пейволлов (Bloomberg/WSJ/FT) + Топ-инструменты 24ч",
+    es: "📡 AI News Radar · IA sin muros de pago (Bloomberg/WSJ/FT) + Top herramientas 24h",
+    ja: "📡 AI News Radar · 有料壁なしでAI速報（Bloomberg/WSJ/FT）＋24h急上昇ツール",
   };
   const prefix =
     prefixMap[lang] ||
-    "📡 AI News Radar · Bloomberg/WSJ/FT AI Briefings & 24h Surging Tools (Free Daily 2+5)";
+    "📡 AI News Radar · Skip $1,500+/yr Bloomberg/WSJ/FT Paywalls · 100% AI Signal (Free Daily 2+5)";
   const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
   const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
   return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -429,10 +429,10 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
 
   const text =
     `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文：</b>点下方按钮每日免费领 2+5 彭博/华尔街深度图文，支持 15 国语言切换。\n` +
-    `🇷🇺 <b>Русский:</b> Команды не нужны — нажмите кнопки ниже для дайджеста ИИ и выбора языка.\n` +
-    `🇪🇸 <b>Español:</b> Pulsa los botones para recibir noticias IA (Bloomberg/WSJ/FT) en tu idioma.\n` +
-    `🇯🇵 <b>日本語：</b>下のボタンから毎日2+5のAI最新ニュース＆言語切替が使えます。\n\n` +
+    `🇨🇳 <b>中文：</b>1 个频道替代 <b>Bloomberg / WSJ / FT</b> 高价订阅｜同题不刷屏｜点下方按钮每日免费领 2+5 完整图文与 5W1H 要点。\n` +
+    `🇷🇺 <b>Русский:</b> Один канал вместо платных Bloomberg/WSJ/FT — все новости ИИ без дублей, перевод на 15 языков и топ-инструменты.\n` +
+    `🇪🇸 <b>Español:</b> Un canal en lugar de suscripciones a Bloomberg/WSJ/FT — solo IA sin ruido y lectura directa en tu idioma.\n` +
+    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI記事を壁なしで直読｜重複なし・15言語翻訳・毎日2+5無料。\n\n` +
     `${vipBanner}\n\n` +
     `#AINews #AI资讯 #НовостиИИ #NoticiasIA #AIニュース #Bloomberg #WSJ #OpenAI #AITools`;
 
@@ -446,8 +446,8 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
         { text: "🌐 Language / 切换语言", url: buildActionDeepLink(env, "lang") },
       ],
       [
-        { text: "👑 Unlock VIP Priority (USDT)", url: buildActionDeepLink(env, "vip") },
-        { text: "📤 Share / 分享本群", url: buildShareGroupUrl(env, "", "en") },
+        { text: "👑 Unlock VIP / 开通 VIP (USDT)", url: buildActionDeepLink(env, "vip") },
+        { text: "📤 Share Channel / 分享频道", url: buildShareGroupUrl(env, "", "en") },
       ],
     ],
   };

@@ -11,6 +11,7 @@ import {
   maskTitleForTeaser,
   matchKeyboardAction,
   SUPPORTED_LANGS,
+  t,
 } from "../src/i18n.js";
 import {
   buildMultilingualSeoHashtags,
@@ -616,4 +617,24 @@ test("celebrity X posts render crisp X cards without tofu glyph, 深度正文, o
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("channel copy eliminates legacy group/zero-delay wording and highlights anti-paywall VIP value", () => {
+  for (const lang of ["en", "zh-hans", "zh-hant", "ru"]) {
+    const pinned = t(lang, "pinnedGroupPanel");
+    const welcome = t(lang, "welcomeDm");
+    const vipTitle = t(lang, "vipMenuTitle");
+    const joinBtn = t(lang, "btnJoinVipGroup");
+    const rtNotice = t(lang, "realtimeVipOnlyNotice", { vipBanner: "" });
+    const joined = `${pinned}\n${welcome}\n${vipTitle}\n${joinBtn}\n${rtNotice}`;
+
+    assert.ok(!joined.includes("本群"), `${lang} must not mention 本群`);
+    assert.ok(!joined.includes("群组"), `${lang} must not mention 群组`);
+    assert.ok(!joined.includes("Group Quick Navigation"), `${lang} must not mention Group Quick Navigation`);
+    assert.ok(!joined.includes("Private VIP Group"), `${lang} must not mention Private VIP Group`);
+    assert.ok(!joined.includes("без задержек"), `${lang} must not make 0-delay claims`);
+    assert.ok(!joined.includes("0 延迟"), `${lang} must not make 0-delay claims`);
+  }
+  assert.ok(t("en", "vipMenuTitle").includes("$1,500+/yr"));
+  assert.ok(t("zh-hans", "vipMenuTitle").includes("39 家顶级信源免墙直读"));
 });
