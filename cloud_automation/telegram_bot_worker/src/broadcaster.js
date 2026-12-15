@@ -24,7 +24,7 @@ import {
 import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
 import { rankAndDisperseNews } from "./ranker.js";
 import { escapeHtml, pinChatMessage, sendMessage } from "./telegram.js";
-import { getLocalizedArticle } from "./translator.js";
+import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
 export function buildArticleDeepLink(env, articleId) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
@@ -200,16 +200,22 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     "",
   ];
 
+  const titleMap = await localizeArticlesBatch(
+    env,
+    [...freePremium, ...freeStandard, ...maskedTeasers],
+    lang
+  );
+  const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
   if (freePremium.length) {
     lines.push(t(lang, "sectionPremiumFree", { n: quotas.premium }), "");
     for (let i = 0; i < freePremium.length; i += 1) {
       const a = freePremium[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatEditorialListItem({
           index: i + 1,
           sourceName: localizeSource(a.source, lang),
-          title: loc.title,
+          title: titleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
         }),
@@ -222,12 +228,11 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     lines.push(t(lang, "sectionStandardFree", { n: quotas.standard }), "");
     for (let i = 0; i < freeStandard.length; i += 1) {
       const a = freeStandard[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatEditorialListItem({
           index: freePremium.length + i + 1,
           sourceName: localizeSource(a.source, lang),
-          title: loc.title,
+          title: titleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
         }),
@@ -240,11 +245,10 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   if (maskedTeasers.length) {
     lines.push(t(lang, "sectionMaskedVip"), "");
     for (const a of maskedTeasers) {
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatMaskedTeaserItem({
           sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          visibleSnippet: extractTeaserPrefix(titleOf(a), lang),
           url: buildVipArticleDeepLink(env, a.id),
           lang,
         })
@@ -362,14 +366,16 @@ export async function buildFinanceScheduledMessage(
     "",
   ];
 
+  const finTitleMap = await localizeArticlesBatch(env, allShown, lang);
+  const finTitleOf = (a) => finTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
   for (let i = 0; i < visibleItems.length; i += 1) {
     const a = visibleItems[i];
-    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     lines.push(
       formatEditorialListItem({
         index: i + 1,
         sourceName: `💎 ${localizeSource(a.source, lang)}`,
-        title: loc.title,
+        title: finTitleOf(a),
         url: buildFinanceRealtimeDeepLink(env, a.id),
         lang,
       }),
@@ -380,11 +386,10 @@ export async function buildFinanceScheduledMessage(
   if (maskedItems.length > 0) {
     lines.push(t(lang, "sectionFinanceMasked", { hidden: combined.length - visibleItems.length }), "");
     for (const a of maskedItems) {
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatMaskedTeaserItem({
           sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          visibleSnippet: extractTeaserPrefix(finTitleOf(a), lang),
           url: buildFinanceVipDeepLink(env, a.id),
           lang,
         })
@@ -540,15 +545,17 @@ export async function buildPublicRealtimeFlashMessage(
     "",
   ];
 
+  const flashTitleMap = await localizeArticlesBatch(env, newsOnly, lang);
+  const flashTitleOf = (a) => flashTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
   for (let i = 0; i < top3.length; i += 1) {
     const a = top3[i];
-    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const badge = a.is_premium ? "💎 " : "";
     lines.push(
       formatEditorialListItem({
         index: i + 1,
         sourceName: `${badge}${localizeSource(a.source, lang)}`,
-        title: loc.title,
+        title: flashTitleOf(a),
         url: buildRealtimeDeepLink(env, a.id),
         lang,
       }),
@@ -559,11 +566,10 @@ export async function buildPublicRealtimeFlashMessage(
   if (rest.length) {
     lines.push(t(lang, "publicFlashMoreHeader"), "");
     for (const a of rest) {
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatMaskedTeaserItem({
           sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          visibleSnippet: extractTeaserPrefix(flashTitleOf(a), lang),
           url: buildRealtimeDeepLink(env, a.id),
           lang,
         })
@@ -757,6 +763,12 @@ export async function buildVipBriefingCard(
         : "⚡ <b>VIP Priority Briefing</b> · Just Updated";
 
   const lines = [header, "<code>────────────────────────</code>", ""];
+  const cardTitleMap = await localizeArticlesBatch(
+    env,
+    [...slice.leadNews, slice.celebPick, slice.otherPick].filter(Boolean),
+    lang
+  );
+  const cardTitleOf = (a) => cardTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
 
   // 1. Primary Focus: News (up to 3 items, paywall first)
   if (slice.leadNews.length) {
@@ -769,13 +781,12 @@ export async function buildVipBriefingCard(
     lines.push(isZh ? `📰 <b>头条资讯</b>${moreNewsTag}` : `📰 <b>Top AI News</b>${moreNewsTag}`, "");
     for (let i = 0; i < slice.leadNews.length; i += 1) {
       const a = slice.leadNews[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       const icon = a.is_premium ? "💎" : "⚡";
       lines.push(
         formatEditorialListItem({
           index: i + 1,
           sourceName: `${icon} ${localizeSource(a.source, lang)}`,
-          title: loc.title,
+          title: cardTitleOf(a),
           url: buildVipArticleDeepLink(env, a.id),
           lang,
         }),
@@ -787,14 +798,14 @@ export async function buildVipBriefingCard(
   // 2. Curated AI Leader (strictly 1 highlight, attached to news only)
   if (slice.celebPick) {
     const a = slice.celebPick;
-    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    const rawT = cardTitleOf(a);
     const handle = escapeHtml(extractCelebHandleLabel(a));
     const url = buildVipArticleDeepLink(env, a.id);
-    const cleanTitle = stripRedundantTweetPrefix(loc.title, {
+    const cleanTitle = stripRedundantTweetPrefix(rawT, {
       name: handle.replace(/^@/, ""),
       handle: handle.startsWith("@") ? handle : "",
     });
-    const conciseTitle = escapeHtml(trimConciseHeadline(cleanTitle || loc.title, isZh ? 58 : 90));
+    const conciseTitle = escapeHtml(trimConciseHeadline(cleanTitle || rawT, isZh ? 58 : 90));
     const moreTag =
       slice.totalCelebs > 1
         ? isZh

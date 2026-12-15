@@ -76,7 +76,7 @@ import {
   sendVideo,
 } from "./telegram.js";
 import { rankAndDisperseNews } from "./ranker.js";
-import { getLocalizedArticle } from "./translator.js";
+import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
 function parseJsonArray(raw) {
   try {
@@ -115,16 +115,22 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
     lines.push(introText, "");
   }
 
+  const aiTitleMap = await localizeArticlesBatch(
+    env,
+    [...freePremium, ...freeStandard, ...maskedTeasers],
+    lang
+  );
+  const aiTitleOf = (a) => aiTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
   if (freePremium.length) {
     lines.push(t(lang, "sectionPremiumFree", { n: quotas.premium }), "");
     for (let i = 0; i < freePremium.length; i += 1) {
       const a = freePremium[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatEditorialListItem({
           index: i + 1,
           sourceName: localizeSource(a.source, lang),
-          title: loc.title,
+          title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
         }),
@@ -137,13 +143,12 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
     lines.push(t(lang, "sectionStandardFree", { n: quotas.standard }), "");
     for (let i = 0; i < freeStandard.length; i += 1) {
       const a = freeStandard[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       const num = freePremium.length + i + 1;
       lines.push(
         formatEditorialListItem({
           index: num,
           sourceName: localizeSource(a.source, lang),
-          title: loc.title,
+          title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
         }),
@@ -155,16 +160,16 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
   if (maskedTeasers.length) {
     lines.push(vip ? "🔥 <b>VIP FULL FEED</b>  <i>More Today</i>" : t(lang, "sectionMaskedVip"), "");
     for (const a of maskedTeasers) {
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+      const tTitle = aiTitleOf(a);
       const src = localizeSource(a.source, lang);
       const url = buildVipArticleDeepLink(env, a.id);
       if (vip) {
-        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(loc.title)}</a>`);
+        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
       } else {
         lines.push(
           formatMaskedTeaserItem({
             sourceName: src,
-            visibleSnippet: extractTeaserPrefix(loc.title, lang),
+            visibleSnippet: extractTeaserPrefix(tTitle, lang),
             url,
             lang,
           })
@@ -214,16 +219,18 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
     lines.push(introText, "");
   }
 
+  const finDmTitleMap = await localizeArticlesBatch(env, [...freeFinance, ...maskedFinance], lang);
+  const finDmTitleOf = (a) => finDmTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
   if (freeFinance.length) {
     lines.push(t(lang, "sectionFinanceFree", { n: quotas.finance }), "");
     for (let i = 0; i < freeFinance.length; i += 1) {
       const a = freeFinance[i];
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
       lines.push(
         formatEditorialListItem({
           index: i + 1,
           sourceName: `💎 ${localizeSource(a.source, lang)}`,
-          title: loc.title,
+          title: finDmTitleOf(a),
           url: buildFinanceArticleDeepLink(env, a.id),
           lang,
         }),
@@ -237,16 +244,16 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
   if (maskedFinance.length) {
     lines.push(finVip ? "💹 <b>FINANCE VIP FEED</b>  <i>More Market Reports</i>" : t(lang, "sectionMaskedVip"), "");
     for (const a of maskedFinance) {
-      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+      const tTitle = finDmTitleOf(a);
       const src = localizeSource(a.source, lang);
       const url = buildFinanceVipDeepLink(env, a.id);
       if (finVip) {
-        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(loc.title)}</a>`);
+        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
       } else {
         lines.push(
           formatMaskedTeaserItem({
             sourceName: src,
-            visibleSnippet: extractTeaserPrefix(loc.title, lang),
+            visibleSnippet: extractTeaserPrefix(tTitle, lang),
             url,
             lang,
           })
@@ -304,20 +311,21 @@ async function sendPremiumListDm(env, user) {
     "<code>────────────────────────</code>",
     "",
   ];
+  const premTitleMap = await localizeArticlesBatch(env, rows, lang);
   for (let i = 0; i < rows.length; i += 1) {
     const a = rows[i];
-    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    const premTitle = premTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
     const src = localizeSource(a.source, lang);
     const isCurrentFreePrem = freePremIds.has(String(a.id));
     const url = isCurrentFreePrem ? buildArticleDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
     const unlockedPreview = vip || isCurrentFreePrem;
     if (unlockedPreview) {
-      lines.push(formatEditorialListItem({ index: i + 1, sourceName: src, title: loc.title, url, lang }), "");
+      lines.push(formatEditorialListItem({ index: i + 1, sourceName: src, title: premTitle, url, lang }), "");
     } else {
       lines.push(
         formatMaskedTeaserItem({
           sourceName: src,
-          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          visibleSnippet: extractTeaserPrefix(premTitle, lang),
           url,
           lang,
         })

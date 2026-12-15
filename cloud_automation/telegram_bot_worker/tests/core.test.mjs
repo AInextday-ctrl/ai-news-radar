@@ -26,6 +26,7 @@ import {
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
+import { localizeArticlesBatch } from "../src/translator.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { isUserInDndWindow } from "../src/db.js";
@@ -979,6 +980,90 @@ test("admin panel excludes ADMIN_USER_IDS test accounts from all funnel and reve
     assert.ok(sent.includes("AI VIP：<code>1</code>  |  财经 VIP：<code>0</code>"), "Admin VIP must be excluded");
     assert.ok(sent.includes("成交订单：<code>1</code>  |  累计收入：<code>$6.90 USDT</code>"), "Admin order revenue must be excluded");
     assert.ok(sent.includes("zh-hans <code>1</code>(签1) · en <code>1</code>(签0)"));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("localizeArticlesBatch translates all digest headlines in 1 Gemini batch call without tofu headers", async () => {
+  const articles = [
+    { id: "r1", category: "news", source: "Bloomberg", is_premium: 1, published_at: "2026-12-15T05:50:00Z", title_en: "Cloudflare Signs $8.6 Billion Computing Deal With Top AI Lab" },
+    { id: "r2", category: "news", source: "Reuters", is_premium: 0, published_at: "2026-12-15T05:40:00Z", title_en: "CMA orders Meta to allow rival AI agents access to WhatsApp" },
+    { id: "r3", category: "news", source: "Financial Times", is_premium: 1, published_at: "2026-12-15T05:30:00Z", title_en: "Perplexity Valued at $35 Billion in New Round" },
+  ];
+
+  let geminiCalls = 0;
+  const cachedWrites = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).includes("generativelanguage.googleapis.com")) {
+      geminiCalls += 1;
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: "```json\n" + JSON.stringify({
+                      r1: "Cloudflare подписала вычислительную сделку на $8,6 млрд",
+                      r2: "CMA обязала Meta открыть доступ к WhatsApp конкурентным ИИ-агентам",
+                      r3: "Оценка Perplexity достигла $35 млрд в новом раунде",
+                    }) + "\n```",
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200 }
+      );
+    }
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    GEMINI_API_KEY: "test-gemini-key",
+    FREE_PREMIUM_QUOTA: "2",
+    FREE_STANDARD_QUOTA: "5",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async all() {
+            if (sql.includes("FROM article_translations")) return { results: [] };
+            if (sql.includes("GROUP BY source")) return { results: [{ source: "Bloomberg", cnt: 3 }] };
+            if (sql.includes("is_premium = 1")) return { results: articles.filter((a) => a.is_premium === 1) };
+            if (sql.includes("is_premium = 0")) return { results: articles.filter((a) => a.is_premium === 0) };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT INTO article_translations")) {
+              cachedWrites.push({ id: this._args[0], lang: this._args[1], title: this._args[2] });
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    const digest = await buildPublicDigestMessage(mockEnv, { lang: "ru", slotLabel: "2026-12-15 · 06:00 UTC" });
+    assert.equal(geminiCalls, 1, "All 3 headlines must translate in ONE single Gemini batch request");
+    assert.equal(cachedWrites.length, 3, "All 3 translated titles must cache into D1 article_translations");
+    assert.ok(!/[\uD835][\uDC00-\uDFFF]/.test(digest.text), "Must NEVER emit fancy math Unicode tofu characters");
+    assert.ok(digest.text.includes("📡 <b>AI &amp; FINANCE RADAR</b>"));
+    assert.ok(digest.text.includes("ПЛАТНАЯ ПРЕССА"));
+    assert.ok(digest.text.includes("ГЛАВНОЕ В ИИ"));
+    assert.ok(digest.text.includes("Cloudflare подписала вычислительную сделку на $8,6 млрд"));
+    assert.ok(!digest.text.includes("Cloudflare Signs $8.6 Billion"), "English headline must be translated into Russian");
   } finally {
     globalThis.fetch = origFetch;
   }
