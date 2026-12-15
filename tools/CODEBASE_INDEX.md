@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)
 
-> **生成时间**: `2026-12-15 04:33:12 UTC` | **代码文件**: `156` 个 | **索引符号**: `1772` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-15 05:51:53 UTC` | **代码文件**: `157` 个 | **索引符号**: `1778` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -186,6 +186,7 @@
 - [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (11.8 KB): `TestNewIsolatedCrawlersAndPurity`
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (56.3 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
+- [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (9.3 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_free_alternatives_crawler.py`](../tests/test_free_alternatives_crawler.py) (5.0 KB): `TestFreeAlternativesCrawler`
 - [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (8.7 KB): `TestFtCrawler`
@@ -217,24 +218,24 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_products.json`** (`310.8 KB`)
-- **`data/apify_crawler_state.json`** (`413.2 KB`)
-- **`data/archive_celebrity.json`** (`14.56 MB`)
-- **`data/archive_news.json`** (`64.08 MB`)
+- **`data/apify_crawler_state.json`** (`413.9 KB`)
+- **`data/archive_celebrity.json`** (`14.80 MB`)
+- **`data/archive_news.json`** (`64.27 MB`)
 - **`data/curated_column_highlights.json`** (`37.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`118.7 KB`)
 - **`data/indexnow_ledger.json`** (`462.3 KB`)
 - **`data/knowledge_graph.json`** (`88.0 KB`)
-- **`data/latest_news.json`** (`28.45 MB`)
+- **`data/latest_news.json`** (`29.29 MB`)
 - **`data/latest_wechat.json`** (`28.0 KB`)
-- **`data/master_archive.json`** (`82.97 MB`)
-- **`data/processed_news_ledger.json`** (`13.16 MB`)
+- **`data/master_archive.json`** (`83.35 MB`)
+- **`data/processed_news_ledger.json`** (`13.17 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.0 KB`)
-- **`public/data/latest_news.json`** (`592.3 KB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `34` 个文件，合计 `31.32 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, cbsnews, chatbot_arena, cnbc, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`public/data/latest_news.json`** (`625.0 KB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `36` 个文件，合计 `31.86 MB`（anthropic, arstechnica, arxiv, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, forbes, fortune, ft, hackernews, live_prompts, mittr, nineto5mac, nypost, nyt, openai, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

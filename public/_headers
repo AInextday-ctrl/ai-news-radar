@@ -152,3 +152,11 @@ https://:sub.pages.dev/*
 /zh/llms-full.txt
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/fin-desk-9k4x7m
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-cache, must-revalidate
+
+/fin-desk-9k4x7m/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-cache, must-revalidate

@@ -248,6 +248,14 @@
       {
         "source": "/go/**",
         "destination": "/go.html"
+      },
+      {
+        "source": "/fin-desk-9k4x7m",
+        "destination": "/fin-desk-9k4x7m/index.html"
+      },
+      {
+        "source": "/fin-desk-9k4x7m/",
+        "destination": "/fin-desk-9k4x7m/index.html"
       }
     ],
     "headers": [
@@ -631,6 +639,19 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "/fin-desk-9k4x7m/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "private, no-cache, must-revalidate"
           }
         ]
       }

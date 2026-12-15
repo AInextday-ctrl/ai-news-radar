@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#060913" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light dark">
+  <title>Global Finance & Macro Wire Desk</title>
+  <link rel="stylesheet" href="/css/style-v736.min.css">
+  <script src="/js/page_theme.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased relative">
+
+  <div class="global-radar-hud" aria-hidden="true">
+    <div class="global-radar-grid"></div>
+    <div class="global-radar-center">
+      <div class="global-radar-ring gr-ring-1"></div>
+      <div class="global-radar-ring gr-ring-2"></div>
+      <div class="global-radar-ring gr-ring-3"></div>
+      <div class="global-radar-axis-x"></div>
+      <div class="global-radar-axis-y"></div>
+      <div class="global-radar-beam"></div>
+      <div class="global-radar-pulse"></div>
+      <div class="global-radar-core"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#070b16] border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-8 py-3 shadow-sm dark:shadow-xl">
+    <div class="max-w-[1760px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-indigo-600 flex items-center justify-center text-xl shadow-lg shadow-amber-500/25 ring-1 ring-white/20 shrink-0">
+          <span>💹</span>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2 shrink-0">
+            <h1 id="desk-brand-title" class="text-lg font-black tracking-tight bg-gradient-to-r from-indigo-950 via-slate-900 to-amber-700 dark:from-white dark:via-slate-100 dark:to-amber-300 bg-clip-text text-transparent whitespace-nowrap">
+              Finance Wire Desk
+            </h1>
+            <span class="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 tracking-wider whitespace-nowrap">
+              PRIVATE WIRE
+            </span>
+          </div>
+          <p id="desk-brand-sub" class="text-xs text-slate-600 dark:text-slate-400 font-medium hidden lg:block">
+            Premium Macro, Markets &amp; Crypto Desk
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-wrap justify-end">
+        <!-- Search -->
+        <div class="relative w-44 sm:w-64">
+          <input id="fin-search-input" type="search" placeholder="Search ticker, Fed, BTC..." class="w-full px-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/70 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <!-- Language toggle -->
+        <button id="fin-lang-toggle" type="button" onclick="toggleDeskLang()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all cursor-pointer whitespace-nowrap">
+          EN / ZH
+        </button>
+
+        <!-- Theme switch (uses /js/page_theme.js) -->
+        <div class="flex items-center bg-slate-200/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-300 dark:border-slate-700/60 shadow-inner">
+          <button id="theme-btn-light" type="button" onclick="setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 flex items-center cursor-pointer">
+            <span>☀️</span>
+          </button>
+          <button id="theme-btn-dark" type="button" onclick="setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 flex items-center cursor-pointer">
+            <span>🌙</span>
+          </button>
+          <button id="theme-btn-auto" type="button" onclick="setPageTheme('auto')" title="Auto Theme" class="hidden sm:inline-flex items-center px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">
+            <span>⚙️</span>
+          </button>
+        </div>
+
+        <!-- OKX Signals JSON endpoint link -->
+        <a href="/fin-desk-9k4x7m/data/finance_signals_feed.json" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-[11px] font-mono font-bold rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all whitespace-nowrap">
+          OKX JSON ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1760px] w-full mx-auto px-4 sm:px-8 py-6 flex-1 space-y-5 relative z-10">
+
+    <!-- Market Pulse Telemetry Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800/80">
+        <div id="pulse-lbl-total" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">WIRE ARTICLES</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="pulse-val-total" class="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white">--</span>
+          <span id="pulse-updated-at" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">--</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800/80">
+        <div id="pulse-lbl-high" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">HIGH IMPACT ALERTS</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="pulse-val-high" class="text-xl sm:text-2xl font-black font-mono text-amber-600 dark:text-amber-400">--</span>
+          <span id="pulse-val-sources" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">--</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800/80">
+        <div id="pulse-lbl-crypto" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">CRYPTO RELEVANT</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="pulse-val-crypto" class="text-xl sm:text-2xl font-black font-mono text-indigo-600 dark:text-indigo-400">--</span>
+          <span id="pulse-val-crypto-sent" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">--</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800/80">
+        <div id="pulse-lbl-sent" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">MACRO SENTIMENT</div>
+        <div class="mt-1 flex items-baseline justify-between gap-2">
+          <span id="pulse-val-sent" class="text-xl sm:text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">--</span>
+          <span id="pulse-val-assets" class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800/80 space-y-2.5">
+      <div id="fin-sector-filters" class="flex items-center gap-1.5 flex-wrap"></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div id="fin-source-filters" class="flex items-center gap-1.5 flex-wrap"></div>
+        <div id="fin-signal-filters" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Main News Stream Panel (Matches public #news column styling) -->
+    <section class="glass-panel rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between border border-slate-200/80 dark:border-slate-800/80 border-t-2 border-t-amber-500/70">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-3 mb-4 gap-2 flex-wrap">
+        <div class="flex items-center space-x-2.5">
+          <span class="w-3 h-3 rounded-full bg-amber-400 shadow-sm shadow-amber-400/50"></span>
+          <h2 id="desk-stream-title" class="font-bold text-base text-slate-900 dark:text-slate-100">
+            Economic &amp; Financial Wire
+          </h2>
+          <span id="desk-stream-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
+            LIVE
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+          <span id="desk-result-count">0 items</span>
+          <button type="button" onclick="loadFinanceWire(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all cursor-pointer">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <div id="fin-stream-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 content-start">
+        <div class="col-span-full py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading finance wire...</div>
+      </div>
+
+      <div id="fin-pagination" class="hidden mt-5 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-3">
+        <button id="fin-prev-page" type="button" onclick="changeDeskPage(-1)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40">
+          ← Prev
+        </button>
+        <span id="fin-page-info" class="text-xs font-mono text-slate-500 dark:text-slate-400">1 / 1</span>
+        <button id="fin-next-page" type="button" onclick="changeDeskPage(1)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40">
+          Next →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Article & OKX Signal Modal (Matches #ai-news-modal) -->
+  <div id="fin-news-modal" class="fixed inset-0 z-50 bg-black/80 hidden flex items-end sm:items-center justify-center modal-sheet-backdrop p-0 sm:p-4" onclick="if(event.target===this) closeFinanceModal()">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-2xl modal-sheet-dialog overflow-hidden max-w-2xl w-full shadow-2xl relative flex flex-col max-h-[90vh] transition-all duration-200">
+      <div class="p-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center space-x-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <span class="text-base">📰</span>
+          </div>
+          <div class="min-w-0 flex items-center flex-wrap gap-2">
+            <span id="fin-modal-badge" class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 shrink-0">Wire Briefing</span>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <span id="fin-modal-source" class="text-xs font-mono px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 font-semibold truncate">Source</span>
+            <span id="fin-modal-time" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Live</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeFinanceModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-lg shrink-0 cursor-pointer" title="Close">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-slate-700 dark:text-slate-200 leading-relaxed text-sm">
+        <h2 id="fin-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 leading-snug"></h2>
+
+        <!-- OKX Signal Badges Strip -->
+        <div id="fin-modal-signals-bar" class="flex items-center flex-wrap gap-1.5"></div>
+
+        <!-- Cover Image -->
+        <div id="fin-modal-image-wrap" class="hidden">
+          <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900/90 dark:bg-slate-950/80 max-h-[360px] shadow-md flex items-center justify-center p-0.5">
+            <img id="fin-modal-image" src="" alt="News Photo" class="max-w-full max-h-[360px] w-auto h-auto object-contain mx-auto rounded-lg cursor-zoom-in" onclick="window.open(this.src, '_blank')" onerror="document.getElementById('fin-modal-image-wrap').classList.add('hidden')">
+          </div>
+        </div>
+
+        <!-- Section 1: Executive Briefing & Key Facts -->
+        <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center space-x-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 border-b border-slate-200/80 dark:border-slate-800 pb-2">
+            <span>📋</span>
+            <span id="fin-modal-briefing-title">Briefing</span>
+          </div>
+          <p id="fin-modal-summary" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+          <div id="fin-modal-bullets-wrap" class="hidden mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
+            <div id="fin-modal-bullets-title" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">📌 Key Facts</div>
+            <ul id="fin-modal-bullets-list" class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300"></ul>
+          </div>
+        </div>
+
+        <!-- Section 2: Market & OKX Trading Impact -->
+        <div id="fin-modal-impact-card" class="p-4 rounded-xl bg-gradient-to-br from-amber-50/70 via-indigo-50/40 to-slate-50/60 dark:from-amber-950/25 dark:via-indigo-950/20 dark:to-slate-950/40 border border-amber-200/70 dark:border-amber-800/40 space-y-2">
+          <div class="flex items-center space-x-2 text-xs font-bold text-amber-700 dark:text-amber-300">
+            <span>📊</span>
+            <span id="fin-modal-impact-title">Market Impact</span>
+          </div>
+          <p id="fin-modal-impact-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium whitespace-pre-line"></p>
+        </div>
+
+        <!-- Section 3: Full Substantive Coverage -->
+        <div id="fin-modal-original-card" class="hidden p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
+            <div class="flex items-center space-x-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+              <span>📰</span>
+              <span id="fin-modal-original-title">Full Coverage</span>
+            </div>
+            <div class="flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-[11px] font-semibold border border-slate-300/40 dark:border-slate-700/60">
+              <button id="fin-modal-btn-zh" type="button" onclick="setModalBodyLang('zh')" class="px-2 py-0.5 rounded-md cursor-pointer">ZH</button>
+              <button id="fin-modal-btn-en" type="button" onclick="setModalBodyLang('en')" class="px-2 py-0.5 rounded-md cursor-pointer">EN</button>
+            </div>
+          </div>
+          <div id="fin-modal-original-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-3"></div>
+          <div id="fin-modal-expand-wrap" class="hidden pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-center">
+            <button id="fin-modal-expand-btn" type="button" onclick="toggleModalExpand()" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition-all cursor-pointer">
+              Expand
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-100/95 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <button id="fin-modal-copy-json" type="button" onclick="copyCurrentSignalJson()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold transition-all cursor-pointer">
+          Copy Signal JSON
+        </button>
+        <a id="fin-modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all">
+          Original Source ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/fin-desk-9k4x7m/desk.js?v=1"></script>
+</body>
+</html>
