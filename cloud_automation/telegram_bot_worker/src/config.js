@@ -170,10 +170,10 @@ export function getChannelProfile(env) {
   const title = env.CHANNEL_TITLE || "AI & Macro Finance Radar | 前沿AI · 全球财经内参";
   const description =
     env.CHANNEL_DESCRIPTION ||
-    "Bloomberg·WSJ·FT·Reuters | Frontier AI & Global Finance Intel — Macro, Rates & Tech Alpha, Zero Spam, 15 Langs. 彭博/WSJ/FT 前沿AI与全球经济财经 | 签到看AI(2+5)/财经(5篇) · 双料7折免KYC USDT(Base/TRC20)秒开 👉 @AINewsRadarxyBot";
+    "Bloomberg·WSJ·FT·Reuters | AI & Global Macro Finance — 15 Langs · Zero Spam · Zero-KYC USDT(Base/TRC20) | 彭博/WSJ/FT 前沿AI与经济财经 · 签到2+5/5篇 · 双料7折 | ИИ и Финансы · IA y Finanzas · AI・金融 👉 @AINewsRadarxyBot";
   const shortDescription =
     env.BOT_SHORT_DESCRIPTION ||
-    "Bloomberg/WSJ/FT AI & Global Finance | 前沿AI·全球财经内参 · 签到免费读 · 免KYC USDT 7折";
+    "Bloomberg/WSJ/FT AI & Global Finance · 15 Langs | 前沿AI·经济财经 · 签到免费读 · 免KYC USDT 7折";
   const botDescription =
     env.BOT_DESCRIPTION ||
     "⚡ Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
