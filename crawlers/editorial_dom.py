@@ -254,6 +254,41 @@ def is_valid_editorial_image(
     return True
 
 
+def is_valid_editorial_image_bytes(raw_bytes: Optional[bytes], img_url: str = "") -> bool:
+    """Validate downloaded image bytes are genuine editorial photography (reject tiny icons, ribbons, and flat white logos)."""
+    if not raw_bytes or len(raw_bytes) < 8000:
+        return False
+    head = raw_bytes[:64].lstrip()
+    if head.startswith((b"<html", b"<!DOCTYPE", b"<svg", b"{")):
+        return False
+    try:
+        from io import BytesIO
+        from PIL import Image
+
+        with Image.open(BytesIO(raw_bytes)) as im:
+            w, h = im.size
+            if w < 320 or h < 180:
+                return False
+            if img_url and is_ad_or_promo_image(img_url, width=w, height=h):
+                return False
+            ratio = w / float(max(1, h))
+            if ratio > 3.2 or ratio < 0.45:
+                return False
+            bpp = len(raw_bytes) / float(max(1, w * h))
+            if bpp < 0.008:
+                return False
+            if bpp < 0.022 and len(raw_bytes) < 13000:
+                thumb = im.convert("RGB").resize((32, 32))
+                pixels = list(thumb.getdata()) if hasattr(thumb, "getdata") else []
+                if pixels:
+                    near_white = sum(1 for r, g, b in pixels if r > 240 and g > 240 and b > 240) / len(pixels)
+                    if near_white >= 0.72:
+                        return False
+    except Exception:
+        return False
+    return True
+
+
 def localize_cover_image(
     img_url: Optional[str],
     prefix: str,
@@ -275,8 +310,15 @@ def localize_cover_image(
     local_path = os.path.join(PUBLIC_IMAGES_DIR, filename)
     public_url = f"/images/{filename}"
 
-    if os.path.exists(local_path) and os.path.getsize(local_path) > 3000:
-        return public_url
+    if os.path.exists(local_path):
+        try:
+            with open(local_path, "rb") as f:
+                cached_bytes = f.read()
+            if is_valid_editorial_image_bytes(cached_bytes, u):
+                return public_url
+            os.remove(local_path)
+        except Exception:
+            pass
 
     headers = dict(DEFAULT_HEADERS)
     headers["Accept"] = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
@@ -288,7 +330,7 @@ def localize_cover_image(
         for imp in ("chrome124", "safari17_2_ios"):
             try:
                 r = cffi_requests.get(u, impersonate=imp, headers=headers, proxies=proxies, timeout=14, allow_redirects=True)
-                if r.status_code == 200 and len(r.content) > 3000:
+                if r.status_code == 200 and r.content:
                     ct = (r.headers.get("content-type") or "").lower()
                     if "html" not in ct and "xml" not in ct:
                         raw_bytes = r.content
@@ -298,17 +340,16 @@ def localize_cover_image(
     if raw_bytes is None and HAS_REQUESTS:
         try:
             r = requests.get(u, headers=headers, proxies=proxies, timeout=14, allow_redirects=True)
-            if r.status_code == 200 and len(r.content) > 3000:
+            if r.status_code == 200 and r.content:
                 ct = (r.headers.get("content-type") or "").lower()
                 if "html" not in ct and "xml" not in ct:
                     raw_bytes = r.content
         except Exception:
             pass
 
-    if raw_bytes and len(raw_bytes) > 3000:
-        head = raw_bytes[:32].lstrip()
-        if head.startswith((b"<html", b"<!DOCTYPE", b"<svg", b"{")):
-            return u
+    if raw_bytes is not None:
+        if not is_valid_editorial_image_bytes(raw_bytes, u):
+            return None
         try:
             with open(local_path, "wb") as f:
                 f.write(raw_bytes)

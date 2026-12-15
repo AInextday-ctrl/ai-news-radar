@@ -80,6 +80,7 @@ from crawlers.content_filters import (
 from crawlers.editorial_dom import (
     canonicalize_url,
     get_proxies,
+    is_valid_editorial_image_bytes,
     resolve_google_news_url,
 )
 
@@ -721,6 +722,13 @@ def normalize_cover_image(raw_img: Optional[str]) -> str:
         local_path = os.path.join(WORKSPACE_DIR, "public", u.lstrip("/").replace("/", os.sep))
         if not os.path.exists(local_path):
             return DEFAULT_OG_IMAGE
+        if u != DEFAULT_OG_IMAGE:
+            try:
+                with open(local_path, "rb") as f:
+                    if not is_valid_editorial_image_bytes(f.read(), u):
+                        return DEFAULT_OG_IMAGE
+            except Exception:
+                return DEFAULT_OG_IMAGE
     return u
 
 

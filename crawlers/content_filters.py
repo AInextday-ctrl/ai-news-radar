@@ -517,6 +517,8 @@ _BAD_NON_EDITORIAL_IMAGE_MARKERS: Tuple[str, ...] = (
     "static.phemex.com/pubimg/", "bing.com/th?id=onut", "bing.com/aclick",
     "unsplash.com/photo-1620712943543",
     "tg-share", "share-small", "share-icon", "share_icon", "social-share",
+    "e-paper", "epaper", "/static-content/", "cts.businesswire.com/ct",
+    "investing.com/images", "nav-logo", "brand_logo",
 )
 
 _AD_HTML_CONTEXT_RE = re.compile(

@@ -60,6 +60,38 @@ class TestCrawlerPurity(unittest.TestCase):
         self.assertTrue(
             is_ad_or_promo_image("https://chaincatcher.com/_nuxt/img/tg-share-small.b2e7986.png")
         )
+        self.assertTrue(
+            is_ad_or_promo_image("https://www.hindustantimes.com/static-content/1y/ht/e-paper@2x.png")
+        )
+        self.assertTrue(
+            is_ad_or_promo_image("https://cts.businesswire.com/ct/CT?id=bwnews&sty=20261215371433r1")
+        )
+
+    def test_validates_editorial_image_bytes(self) -> None:
+        from io import BytesIO
+        from PIL import Image, ImageDraw
+        from crawlers.editorial_dom import is_valid_editorial_image_bytes
+
+        # 1. Tiny 177x48 header logo must be rejected
+        buf_small = BytesIO()
+        Image.new("RGB", (177, 48), (255, 255, 255)).save(buf_small, format="PNG")
+        self.assertFalse(is_valid_editorial_image_bytes(buf_small.getvalue(), "https://ex.com/logo.png"))
+
+        # 2. Large white-background minimal corporate logo (<13KB, near-white >=72%) must be rejected
+        buf_logo = BytesIO()
+        im_logo = Image.new("RGB", (1200, 630), (255, 255, 255))
+        ImageDraw.Draw(im_logo).rectangle([500, 260, 700, 360], fill=(10, 40, 80))
+        im_logo.save(buf_logo, format="PNG")
+        self.assertFalse(is_valid_editorial_image_bytes(buf_logo.getvalue(), "https://ex.com/reuters_tpe.jpg"))
+
+        # 3. Genuine noisy/detailed photographic frame (>=8KB, 800x450) must be accepted
+        import random
+        buf_photo = BytesIO()
+        rng = random.Random(42)
+        im_photo = Image.new("RGB", (800, 450))
+        im_photo.putdata([(rng.randint(10, 230), rng.randint(10, 230), rng.randint(10, 230)) for _ in range(800 * 450)])
+        im_photo.save(buf_photo, format="JPEG", quality=85)
+        self.assertTrue(is_valid_editorial_image_bytes(buf_photo.getvalue(), "https://ex.com/photo.jpg"))
 
     def test_disk_cache_validator_rejects_poison_and_accepts_clean(self) -> None:
         self.assertFalse(

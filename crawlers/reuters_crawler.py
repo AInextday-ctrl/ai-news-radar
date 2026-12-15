@@ -37,7 +37,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional
 
-from crawlers.content_filters import is_cached_article_valid
+from crawlers.content_filters import is_ad_or_promo_image, is_cached_article_valid
+from crawlers.editorial_dom import is_valid_editorial_image_bytes
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -120,13 +121,15 @@ def _is_valid_cover_image(img_url: Optional[str]) -> bool:
         "pixel", "avatar", "banner", "placeholder", "favicon", "site-logo",
         "unsplash.com", "atlanticcouncil.org", "default-share", "og-default"
     ]
-    return not any(b in low for b in bad_tokens)
+    if any(b in low for b in bad_tokens):
+        return False
+    return not is_ad_or_promo_image(u)
 
 
 def _localize_reuters_image(img_url: str, canonical_url: str, proxies: Optional[Dict[str, str]] = None) -> str:
     """Downloads authentic Reuters wire photo locally to public/images/reuters_<hash>.jpg to prevent hotlink breakage."""
     if not _is_valid_cover_image(img_url):
-        return img_url
+        return ""
     if "ainewsradar.xyz/images/" in img_url or "images.reuters.com/sample_" in img_url:
         return img_url
     try:
@@ -138,8 +141,14 @@ def _localize_reuters_image(img_url: str, canonical_url: str, proxies: Optional[
             "public", "images", filename
         )
         cdn_url = f"https://ainewsradar.xyz/images/{filename}"
-        if os.path.exists(local_path) and os.path.getsize(local_path) > 5000:
-            return cdn_url
+        if os.path.exists(local_path):
+            try:
+                with open(local_path, "rb") as f:
+                    if is_valid_editorial_image_bytes(f.read(), img_url):
+                        return cdn_url
+                os.remove(local_path)
+            except Exception:
+                pass
 
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -149,25 +158,27 @@ def _localize_reuters_image(img_url: str, canonical_url: str, proxies: Optional[
         if HAS_CURL_CFFI:
             try:
                 r = cffi_requests.get(img_url, impersonate="chrome120", headers=headers, proxies=proxies, timeout=12)
-                if r.status_code == 200 and len(r.content) > 5000 and r.headers.get("content-type", "").startswith("image/"):
+                if r.status_code == 200 and r.content and r.headers.get("content-type", "").startswith("image/"):
                     content = r.content
             except Exception:
                 pass
         if not content and HAS_REQUESTS:
             try:
                 r = requests.get(img_url, headers=headers, proxies=proxies, timeout=12)
-                if r.status_code == 200 and len(r.content) > 5000 and r.headers.get("content-type", "").startswith("image/"):
+                if r.status_code == 200 and r.content and r.headers.get("content-type", "").startswith("image/"):
                     content = r.content
             except Exception:
                 pass
-        if content:
+        if content is not None:
+            if not is_valid_editorial_image_bytes(content, img_url):
+                return ""
             os.makedirs(os.path.dirname(local_path), exist_ok=True)
             with open(local_path, "wb") as f:
                 f.write(content)
             return cdn_url
     except Exception:
         pass
-    return img_url
+    return ""
 
 
 def _get_proxies() -> Optional[Dict[str, str]]:

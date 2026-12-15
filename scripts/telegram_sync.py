@@ -35,7 +35,8 @@ WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
 
-from crawlers.content_filters import is_paywall_or_login_noise
+from crawlers.content_filters import is_ad_or_promo_image, is_paywall_or_login_noise
+from crawlers.editorial_dom import is_valid_editorial_image_bytes
 MASTER_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
 FINANCE_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
 LEDGER_PATH = os.path.join(WORKSPACE_DIR, "data", "telegram_pushed_ledger.json")
@@ -355,12 +356,30 @@ def transform_item_for_worker(
         title_en = first_en or title_en.split("\n")[0][:140].strip()
         title_zh = first_zh or title_zh.split("\n")[0][:120].strip()
 
-    cover = normalize_media_url(item.get("cover_image") or item.get("image_url"))
+    def _clean_media_url(raw_u: Any) -> str:
+        u = normalize_media_url(raw_u)
+        if not u:
+            return ""
+        if u.endswith("/images/og-default.jpg") or is_ad_or_promo_image(u):
+            return ""
+        if u.startswith(f"{SITE_BASE_URL}/images/"):
+            rel = u[len(SITE_BASE_URL) + 1:].replace("/", os.sep)
+            local_p = os.path.join(WORKSPACE_DIR, "public", rel)
+            if os.path.exists(local_p):
+                try:
+                    with open(local_p, "rb") as f:
+                        if not is_valid_editorial_image_bytes(f.read(), u):
+                            return ""
+                except Exception:
+                    pass
+        return u
+
+    cover = _clean_media_url(item.get("cover_image") or item.get("image_url"))
     inline_raw = item.get("inline_images")
     inline_images: List[str] = []
     if isinstance(inline_raw, list):
         for img in inline_raw[:4]:
-            u = normalize_media_url(img)
+            u = _clean_media_url(img)
             if u and u != cover:
                 inline_images.append(u)
 
@@ -378,9 +397,6 @@ def transform_item_for_worker(
             return None
 
     if cat == "finance":
-        if cover.endswith("/images/og-default.jpg"):
-            cover = ""
-        inline_images = [u for u in inline_images if not u.endswith("/images/og-default.jpg")]
         clean_bullets_en, clean_bullets_zh = _append_finance_signal_bullets(item, bullets_en, bullets_zh)
         is_paywalled_flag = True
     else:

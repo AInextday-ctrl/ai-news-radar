@@ -182,6 +182,18 @@ class TestTelegramSync(unittest.TestCase):
         assert fin_og_only is not None
         self.assertEqual(fin_og_only["cover_image"], "")
         self.assertEqual(fin_og_only["inline_images"], [])
+
+        fin_bad_icon = transform_item_for_worker(
+            {
+                **fin_raw,
+                "cover_image": "https://www.hindustantimes.com/static-content/1y/ht/e-paper@2x.png",
+                "inline_images": ["https://cts.businesswire.com/ct/CT?id=bwnews&sty=123"],
+            },
+            default_category="finance",
+        )
+        assert fin_bad_icon is not None
+        self.assertEqual(fin_bad_icon["cover_image"], "")
+        self.assertEqual(fin_bad_icon["inline_images"], [])
         self.assertTrue(any("BEARISH" in b and "BTC" in b for b in tx["bullets_en"]))
         self.assertTrue(any("偏空" in b and "BTC" in b for b in tx["bullets_zh"]))
 

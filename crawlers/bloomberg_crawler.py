@@ -40,7 +40,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
-from crawlers.content_filters import is_cached_article_valid
+from crawlers.content_filters import is_ad_or_promo_image, is_cached_article_valid
+from crawlers.editorial_dom import is_valid_editorial_image_bytes
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -399,6 +400,8 @@ def _is_invalid_bloomberg_image(img_url: Optional[str]) -> bool:
         return True
     if low.endswith(".svg") or low.endswith(".gif"):
         return True
+    if is_ad_or_promo_image(img_url):
+        return True
     return False
 
 
@@ -698,8 +701,15 @@ def localize_bloomberg_image(
     os.makedirs(public_img_dir, exist_ok=True)
     local_path = os.path.join(public_img_dir, local_name)
 
-    if os.path.exists(local_path) and os.path.getsize(local_path) > 5000:
-        return f"https://ainewsradar.xyz/images/{local_name}"
+    if os.path.exists(local_path):
+        try:
+            with open(local_path, "rb") as f:
+                cached_bytes = f.read()
+            if is_valid_editorial_image_bytes(cached_bytes, dl_url):
+                return f"https://ainewsradar.xyz/images/{local_name}"
+            os.remove(local_path)
+        except Exception:
+            pass
 
     if proxies is None:
         proxies = _get_proxies()
@@ -714,7 +724,7 @@ def localize_bloomberg_image(
         try:
             r = cffi_requests.get(dl_url, impersonate="chrome120", headers=headers, proxies=proxies, timeout=10)
             ctype = (r.headers.get("content-type") or "").lower()
-            if r.status_code == 200 and len(r.content) > 5000 and ("image/" in ctype or not ctype):
+            if r.status_code == 200 and r.content and ("image/" in ctype or not ctype):
                 data = r.content
         except Exception:
             pass
@@ -723,7 +733,7 @@ def localize_bloomberg_image(
         try:
             r = requests.get(dl_url, headers=headers, proxies=proxies, timeout=10)
             ctype = (r.headers.get("content-type") or "").lower()
-            if r.status_code == 200 and len(r.content) > 5000 and ("image/" in ctype or not ctype):
+            if r.status_code == 200 and r.content and ("image/" in ctype or not ctype):
                 data = r.content
         except Exception:
             pass
@@ -735,22 +745,18 @@ def localize_bloomberg_image(
             with opener.open(req, timeout=10) as resp:
                 ctype = (resp.headers.get("Content-Type") or "").lower()
                 if resp.status == 200 and ("image/" in ctype or not ctype):
-                    raw = resp.read()
-                    if len(raw) > 5000:
-                        data = raw
+                    data = resp.read()
         except Exception:
             pass
 
-    if data:
+    if data is not None:
+        if not is_valid_editorial_image_bytes(data, dl_url):
+            return ""
         with open(local_path, "wb") as f:
             f.write(data)
         return f"https://ainewsradar.xyz/images/{local_name}"
 
-    # Do not leak hotlink-blocked external CDN URLs if local caching failed
-    hotlink_blocked = ("bwbx.io", "yimg.com", "yahoo.com", "mcclatchy-wires.com", "bloomberglaw.com")
-    if any(hb in dl_url.lower() for hb in hotlink_blocked):
-        return ""
-    return dl_url
+    return ""
 
 
 def resolve_bloomberg_image_from_syndication(
