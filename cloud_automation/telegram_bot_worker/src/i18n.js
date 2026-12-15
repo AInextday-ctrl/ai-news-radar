@@ -211,11 +211,11 @@ const EN = {
     "• <b>Flexible VIP Pass</b>: Subscribe separately to <b>AI VIP</b> or <b>Macro Finance VIP</b>, or unlock the <b>AI + Finance Dual Bundle at 30% OFF</b>!\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
-    "📌 <b>Bitcoin · Macro &amp; AI Radar — Channel Quick Navigation</b>\n" +
-    "<i>Bloomberg · WSJ · FT · Reuters | Fed, BTC ETFs, Macro Liquidity &amp; AI — Zero Shills, Zero Spam</i>\n\n" +
+    "📌 <b>AI &amp; Macro Finance Radar — Channel Quick Navigation</b>\n" +
+    "<i>1 Channel Replaces $1,500+/yr of Bloomberg/WSJ/FT/Reuters · Frontier AI + Global Economy · Zero Spam</i>\n\n" +
     "📅 <b>Daily Check-in</b>: Pick free daily quota — <b>AI (2 Paywall + 5 News)</b> or <b>Macro Finance (5 Paid Briefs)</b>\n" +
-    "👆 <b>Direct Read</b>: Tap any headline to read full paywalled reports, trading impact &amp; 15-lang translation in DM\n" +
-    "🪙 <b>Zero-KYC USDT (30% OFF Bundle)</b>: Subscribe separately to AI or Finance, or bundle both via Base/TRC20",
+    "👆 <b>Direct Read</b>: Tap any headline to read full paywalled reports, key data &amp; 15-lang translation in DM\n" +
+    "🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: AI &amp; Finance VIP sold separately or bundled at <b>30% OFF</b> (auto-activates in ~10s)",
   groupNewMemberWelcome:
     "👋 Welcome {name}! Tap any AI or Finance headline in this channel to read in your language, or use the buttons below (no commands needed):",
 
@@ -454,11 +454,11 @@ const ZH_HANS = {
     "• <b>灵活会员体系</b>：<b>AI 情报</b> 与 <b>经济财经</b> 可分开单独订阅，亦可 <b>双料整合 7 折优惠</b> 一次打通！\n\n" +
     "👇 <b>无需记忆任何口令</b>，直接点击下方常驻菜单按钮即可使用！",
   pinnedGroupPanel:
-    "📌 <b>比特币宏观 · AI 情报雷达｜频道快捷导航</b>\n" +
-    "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT · 美联储/BTC ETF 宏观催化 + 前沿 AI · 零喊单不刷屏</i>\n\n" +
+    "📌 <b>AI &amp; 全球经济财经雷达｜频道快捷导航</b>\n" +
+    "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT/路透 · 前沿 AI ＋ 全球宏观财经 · 同题不刷屏</i>\n\n" +
     "📅 <b>每日签到（自选方向）</b>：免费解锁 <b>AI (2付费+5快讯)</b> 或 <b>经济财经 (5篇付费外媒)</b>\n" +
-    "👆 <b>标题直点</b>：点击频道内任意蓝色标题即可直达完整正文、多空情绪信号与 15 语翻译\n" +
-    "🪙 <b>免 KYC USDT 直开（双料 7 折）</b>：支持 Base/TRC20 秒核销，AI 与财经可独立开通或双料 7 折合购",
+    "👆 <b>标题直点</b>：点击频道内任意蓝色标题即可直达完整正文、核心数据与 15 语翻译\n" +
+    "🪙 <b>免 KYC USDT 直开（双料 7 折）</b>：支持 Base/TRC20 链上秒核销，AI 与财经可独立开通或双料 7 折合购",
   groupNewMemberWelcome:
     "👋 欢迎关注 AI &amp; 全球财经雷达！点击频道内任意标题即可查看完整图文，或直接点击下方按钮：",
 

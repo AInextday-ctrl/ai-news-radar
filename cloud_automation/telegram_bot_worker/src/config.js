@@ -167,20 +167,20 @@ export function getQuotas(env) {
 }
 
 export function getChannelProfile(env) {
-  const title = env.CHANNEL_TITLE || "Bitcoin · Macro & AI Radar | 比特币宏观 · AI情报";
+  const title = env.CHANNEL_TITLE || "AI & Macro Finance Radar | 前沿AI · 全球财经内参";
   const description =
     env.CHANNEL_DESCRIPTION ||
-    "Bloomberg·WSJ·FT·Reuters | BTC Macro, Fed/CPI, ETF Flows & AI Signals · Zero Shills · 15 Langs. 彭博/WSJ/FT 比特币宏观·降息·AI内参 · 每日签到看AI(2+5)/财经(5篇) · 双料7折免KYC USDT秒开 👉 @AINewsRadarxyBot";
+    "Bloomberg·WSJ·FT·Reuters | Frontier AI & Global Finance Intel — Macro, Rates & Tech Alpha, Zero Spam, 15 Langs. 彭博/WSJ/FT 前沿AI与全球经济财经 | 签到看AI(2+5)/财经(5篇) · 双料7折免KYC USDT(Base/TRC20)秒开 👉 @AINewsRadarxyBot";
   const shortDescription =
     env.BOT_SHORT_DESCRIPTION ||
-    "Bloomberg/WSJ/FT Bitcoin Macro & AI Intel | 比特币宏观·AI内参 · 签到免费读 · USDT 7折";
+    "Bloomberg/WSJ/FT AI & Global Finance | 前沿AI·全球财经内参 · 签到免费读 · 免KYC USDT 7折";
   const botDescription =
     env.BOT_DESCRIPTION ||
     "⚡ Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
-      "• Bitcoin & Macro Catalysts: Fed rate decisions, CPI/NFP, Treasury yields, Spot BTC ETF flows & market sentiment.\n" +
       "• Frontier AI Intelligence: Deduplicated priority AI news, Silicon Valley X leaders & 24h surging tools.\n" +
+      "• Global Macro & Finance Desk: Rates, Fed/central banks, equities, markets & crypto liquidity catalysts.\n" +
       "• Free Check-in: Pick AI (2+5) or Finance (5 paid briefs) daily in 15 languages.\n" +
-      "• Zero-KYC USDT (Base / TRC20): Separate AI or Finance VIP, or 30% OFF Dual Bundle.";
+      "• Zero-KYC Crypto Payment: Auto-activates via USDT / USDC (Base <$0.01 fee or TRC20) · 30% OFF Dual Bundle.";
   return { title, description, shortDescription, botDescription };
 }
 

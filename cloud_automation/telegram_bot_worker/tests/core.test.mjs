@@ -865,22 +865,25 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
   }
 });
 
-test("channel profile and finance hashtags optimize Telegram Search reach for Bitcoin users within API limits", () => {
+test("channel profile and finance hashtags stay faithful to AI + Global Finance while highlighting zero-KYC USDT", () => {
   const profile = getChannelProfile({});
   assert.ok(profile.title.length <= 128);
   assert.ok(profile.description.length <= 255);
   assert.ok(profile.shortDescription.length <= 120);
   assert.ok(profile.botDescription.length <= 512);
-  assert.ok(profile.title.includes("Bitcoin") && profile.title.includes("比特币"));
-  assert.ok(profile.description.includes("BTC") && profile.description.includes("USDT"));
+  assert.ok(profile.title.includes("AI") && profile.title.includes("Finance") && profile.title.includes("全球财经"));
+  assert.ok(!profile.title.includes("比特币"), "Channel title must stay faithful to AI + Finance content");
+  assert.ok(profile.description.includes("USDT") && profile.description.includes("Base/TRC20"));
 
   const tags = buildMultilingualSeoHashtags([
-    { category: "finance", source: "Bloomberg", title_en: "Fed CPI cools as Bitcoin ETF inflows surge" },
-    { category: "finance", source: "Financial Times", title_en: "Wall Street banks expand crypto custody" },
+    { category: "finance", source: "Bloomberg", title_en: "Fed signals patience on Treasury yields and tariffs" },
+    { category: "finance", source: "Financial Times", title_en: "Eurozone GDP growth slows" },
   ]);
-  assert.ok(tags.includes("#Bitcoin"));
-  assert.ok(tags.includes("#BTC"));
-  assert.ok(tags.includes("#比特币"));
+  assert.ok(tags.includes("#GlobalFinance"));
+  assert.ok(tags.includes("#全球财经"));
+  assert.ok(tags.includes("#Macro"));
   assert.ok(tags.includes("#Bloomberg"));
+  assert.ok(tags.includes("#Fed"));
+  assert.ok(!tags.includes("#Bitcoin"), "General macro posts should not force #Bitcoin tag when unmentioned");
   assert.ok(tags.split(" ").length <= 9, "Keep tags <= 9 to avoid Telegram anti-spam penalty");
 });

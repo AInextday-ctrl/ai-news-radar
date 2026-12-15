@@ -73,15 +73,15 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
   const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
   const prefixMap = {
-    "zh-hans": "📡 比特币宏观 · AI情报雷达｜彭博/WSJ/FT 降息·ETF·BTC流动性与前沿AI（零喊单 · 签到领 AI 2+5 / 财经 5篇 · 免KYC USDT 7折双料）",
-    "zh-hant": "📡 比特幣宏觀 · AI情報雷達｜彭博/WSJ/FT 降息·ETF·BTC流動性與前沿AI（零喊單 · 簽到領 AI 2+5 / 財經 5篇 · 免KYC USDT 7折雙料）",
-    ru: "📡 Bitcoin · Macro & AI Radar | Bloomberg/WSJ/FT по ФРС, BTC ETF и ИИ без шилла (VIP за USDT)",
-    es: "📡 Bitcoin · Macro & AI Radar | Bloomberg/WSJ/FT sobre Fed, BTC ETF e IA sin humo (VIP USDT)",
-    ja: "📡 Bitcoin・マクロ＆AIレーダー｜Bloomberg/WSJ/FTのFRB・BTC ETF・AI速報（煽りゼロ・USDT決済）",
+    "zh-hans": "📡 AI & 全球经济财经雷达｜免墙直读彭博/WSJ/FT AI与宏观财经（同题不刷屏 · 签到自选 AI 2+5 / 财经 5篇 · 免KYC USDT 7折双料）",
+    "zh-hant": "📡 AI & 全球經濟財經雷達｜免牆直讀彭博/WSJ/FT AI與宏觀財經（同題不刷屏 · 簽到自選 AI 2+5 / 財經 5篇 · 免KYC USDT 7折雙料）",
+    ru: "📡 AI & Macro Finance Radar | Bloomberg/WSJ/FT по ИИ и глобальным рынкам (без дублей · оплата USDT без KYC)",
+    es: "📡 AI & Macro Finance Radar | IA y Finanzas Globales de Bloomberg/WSJ/FT (sin spam · VIP USDT sin KYC)",
+    ja: "📡 AI & グローバル金融レーダー｜Bloomberg/WSJ/FTの有料AI・経済金融ニュースを15言語で直読（USDT匿名決済・W割引30%OFF）",
   };
   const prefix =
     prefixMap[lang] ||
-    "📡 Bitcoin · Macro & AI Radar | Bloomberg/WSJ/FT on Fed, BTC ETFs & AI (Zero Shills · Free Check-in · Zero-KYC USDT)";
+    "📡 AI & Macro Finance Radar | Skip $1,500+/yr Bloomberg/WSJ/FT Paywalls (AI + Global Finance · Zero-KYC USDT)";
   const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
   const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
   return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -95,7 +95,7 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
 export function buildMultilingualSeoHashtags(articles = []) {
   const hasFinance = Array.isArray(articles) && articles.some((a) => a?.category === "finance");
   const baseTags = hasFinance
-    ? ["#Bitcoin", "#BTC", "#比特币", "#Macro", "#Fed"]
+    ? ["#GlobalFinance", "#全球财经", "#Macro", "#Bloomberg", "#WSJ"]
     : ["#AINews", "#AI资讯", "#НовостиИИ", "#NoticiasIA", "#AIニュース"];
   const dynamic = new Set();
   const joined = articles
@@ -105,15 +105,14 @@ export function buildMultilingualSeoHashtags(articles = []) {
 
   const entityMap = hasFinance
     ? [
-        ["bloomberg", "#Bloomberg"],
-        ["wall street journal", "#WSJ"],
         ["financial times", "#FinancialTimes"],
         ["reuters", "#Reuters"],
+        ["fed", "#Fed"],
         ["fomc", "#FOMC"],
-        ["etf", "#ETF"],
-        ["crypto", "#Crypto"],
         ["treasury", "#Rates"],
         ["tariff", "#Trade"],
+        ["bitcoin", "#Bitcoin"],
+        ["crypto", "#Crypto"],
         ["nvidia", "#Nvidia"],
       ]
     : [
@@ -639,12 +638,12 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
 
   const text =
     `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文（比特币·宏观·AI）：</b>专抓 <b>Bloomberg / WSJ / FT / 路透</b> 美联储利率、CPI、BTC ETF 与前沿 AI 内参｜拒绝土狗喊单刷屏｜每日签到自选 <b>AI (2+5)</b> 或 <b>财经 (5篇)</b>｜<b>免 KYC USDT 秒开双料 7 折</b>。\n` +
-    `🇷🇺 <b>Русский:</b> Bitcoin-макро (ФРС, CPI, ETF) + ИИ из Bloomberg/WSJ/FT без дублей и рекламы. VIP за USDT без KYC (комбо -30%).\n` +
-    `🇪🇸 <b>Español:</b> Macro Bitcoin (Fed, ETFs) + IA de Bloomberg/WSJ/FT sin spam ni shills. Pase dual -30% por USDT.\n` +
-    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FT発 ビットコイン金利マクロ＆AI速報｜煽りゼロ・15言語翻訳・USDT匿名決済 W割引30%OFF。\n\n` +
+    `🇨🇳 <b>中文：</b>1 个频道融合 <b>前沿 AI 情报</b> ＋ <b>全球经济财经</b>（彭博/WSJ/FT/路透）｜同题去重不刷屏｜每日签到自选 <b>AI (2+5)</b> 或 <b>财经 (5篇)</b>｜<b>支持 Base / TRC20 USDT 免实名秒开</b>（独立或双料 7 折）。\n` +
+    `🇷🇺 <b>Русский:</b> Один канал: ИИ + глобальная макроэкономика (Bloomberg/WSJ/FT) без дублей. Мгновенная оплата USDT без KYC (-30% за комбо).\n` +
+    `🇪🇸 <b>Español:</b> IA + Finanzas Globales de Bloomberg/WSJ/FT sin spam. Suscripción anónima con USDT sin KYC (30% DTO dual).\n` +
+    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI＋世界経済金融インテリジェンスを15言語で直読｜KYC不要USDT即時決済（Wパック30%OFF）。\n\n` +
     `${vipBanner}\n\n` +
-    `#Bitcoin #BTC #比特币 #Macro #Fed #AINews #AI资讯 #Bloomberg #WSJ`;
+    `#AINews #GlobalFinance #AI资讯 #全球财经 #Macro #Bloomberg #WSJ #FinancialTimes`;
 
   const replyMarkup = {
     inline_keyboard: [
