@@ -150,6 +150,35 @@ export async function registerLocalizedBotCommands(env) {
 }
 
 /**
+ * Safely updates public channel title/bio (requires bot admin `can_change_info`)
+ * and bot profile description/short description for dual-track AI + Finance positioning.
+ */
+export async function applyChannelAndBotBranding(env, { title, description } = {}) {
+  const results = {};
+  if (env.TG_PUBLIC_CHAT_ID && title) {
+    results.chatTitle = await tgCall(env, "setChatTitle", {
+      chat_id: env.TG_PUBLIC_CHAT_ID,
+      title: String(title).slice(0, 128),
+    });
+  }
+  if (env.TG_PUBLIC_CHAT_ID && description) {
+    results.chatDescription = await tgCall(env, "setChatDescription", {
+      chat_id: env.TG_PUBLIC_CHAT_ID,
+      description: String(description).slice(0, 255),
+    });
+  }
+  if (description) {
+    results.botShortDesc = await tgCall(env, "setMyShortDescription", {
+      short_description: String(description).slice(0, 120),
+    });
+    results.botDesc = await tgCall(env, "setMyDescription", {
+      description: String(description).slice(0, 512),
+    });
+  }
+  return results;
+}
+
+/**
  * Splits long HTML-safe text into chunks under Telegram's 4096-character message limit.
  */
 export function chunkTextForTelegram(text = "", maxLen = 3800) {

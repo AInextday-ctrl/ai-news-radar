@@ -4,8 +4,8 @@
  * plus automatic manual TxHash verification fallback.
  */
 
-import { ERC20_TRANSFER_TOPIC, TOKEN_CONTRACTS, getPricingPlans } from "./config.js";
-import { getFoundingSoldCount, incrementFoundingSoldCount } from "./db.js";
+import { ERC20_TRANSFER_TOPIC, TOKEN_CONTRACTS, getPricingPlans, normalizeProductLine } from "./config.js";
+import { ensureDualTrackSchema, getFoundingSoldCount, incrementFoundingSoldCount } from "./db.js";
 import { t } from "./i18n.js";
 import { createSingleUseInviteLink, sendMessage } from "./telegram.js";
 
@@ -55,7 +55,8 @@ export async function generateUniquePayAmount(env, network, basePrice) {
   throw new Error("Unable to allocate unique payment amount");
 }
 
-export async function createVipOrder(env, userId, planCode, network) {
+export async function createVipOrder(env, userId, planCode, network, productLine = "ai") {
+  await ensureDualTrackSchema(env);
   const tokenInfo = TOKEN_CONTRACTS[network];
   if (!tokenInfo) throw new Error(`Unsupported network: ${network}`);
 
@@ -64,8 +65,9 @@ export async function createVipOrder(env, userId, planCode, network) {
     return { error: "wallet_not_configured" };
   }
 
+  const track = normalizeProductLine(productLine);
   const foundingSold = await getFoundingSoldCount(env);
-  const { plans } = getPricingPlans(env, foundingSold);
+  const { plans } = getPricingPlans(env, foundingSold, track);
   const plan = plans[planCode];
   if (!plan) throw new Error(`Unsupported plan: ${planCode}`);
 
@@ -81,13 +83,14 @@ export async function createVipOrder(env, userId, planCode, network) {
 
   await env.DB.prepare(
     `INSERT INTO orders
-     (order_id, user_id, plan_code, days, network, base_amount, pay_amount, pay_address, status, created_at, expires_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
+     (order_id, user_id, plan_code, product_line, days, network, base_amount, pay_amount, pay_address, status, created_at, expires_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
   )
     .bind(
       orderId,
       userId,
       plan.code,
+      track,
       plan.days,
       network,
       plan.price,
@@ -100,6 +103,7 @@ export async function createVipOrder(env, userId, planCode, network) {
 
   return {
     orderId,
+    productLine: track,
     plan,
     tokenInfo,
     payAmount,
@@ -244,29 +248,32 @@ export async function finalizePaidOrder(env, order, txHash, verifiedAmountStr) {
     return { alreadyProcessed: true };
   }
 
-  // Extend VIP expiration from max(now, existing vip_until)
+  // Extend VIP expiration from max(now, existing expiry) strictly per product_line
+  const track = normalizeProductLine(order.product_line || "ai");
   const user = await env.DB.prepare("SELECT * FROM users WHERE user_id = ?")
     .bind(order.user_id)
     .first();
 
-  const currentExpiryMs = user?.vip_until ? new Date(user.vip_until).getTime() : 0;
-  const baseMs = Math.max(Date.now(), currentExpiryMs);
-  const newVipUntil = new Date(baseMs + Number(order.days) * 86400 * 1000);
-  const vipUntilIso = newVipUntil.toISOString();
+  const addMs = Number(order.days) * 86400 * 1000;
+  const aiBaseMs = Math.max(Date.now(), user?.vip_until ? new Date(user.vip_until).getTime() : 0);
+  const finBaseMs = Math.max(Date.now(), user?.fin_vip_until ? new Date(user.fin_vip_until).getTime() : 0);
+  const newAiIso = track === "ai" || track === "bundle" ? new Date(aiBaseMs + addMs).toISOString() : user?.vip_until || null;
+  const newFinIso = track === "finance" || track === "bundle" ? new Date(finBaseMs + addMs).toISOString() : user?.fin_vip_until || null;
 
   await env.DB.prepare(
-    "UPDATE users SET vip_until = ?, last_reminded_day = NULL, updated_at = ? WHERE user_id = ?"
+    "UPDATE users SET vip_until = ?, fin_vip_until = ?, last_reminded_day = NULL, updated_at = ? WHERE user_id = ?"
   )
-    .bind(vipUntilIso, nowIso, order.user_id)
+    .bind(newAiIso, newFinIso, nowIso, order.user_id)
     .run();
 
   await incrementFoundingSoldCount(env);
 
   const lang = user?.lang || "en";
   const buttons = [];
+  const primaryUntilIso = track === "finance" ? newFinIso : newAiIso;
 
-  // Optional Private VIP Group one-time approval invite link
-  if (env.TG_VIP_CHAT_ID) {
+  // Optional Private VIP Group one-time approval invite link (for AI or Bundle)
+  if (env.TG_VIP_CHAT_ID && (track === "ai" || track === "bundle")) {
     const invite = await createSingleUseInviteLink(
       env,
       env.TG_VIP_CHAT_ID,
@@ -276,25 +283,36 @@ export async function finalizePaidOrder(env, order, txHash, verifiedAmountStr) {
       buttons.push([{ text: t(lang, "btnJoinVipGroup"), url: invite.result.invite_link }]);
     }
   }
-  buttons.push([{ text: t(lang, "btnToday"), callback_data: "today" }]);
+  const navRow = [];
+  if (track === "ai" || track === "bundle") {
+    navRow.push({ text: t(lang, "btnToday"), callback_data: "today:ai" });
+  }
+  if (track === "finance" || track === "bundle") {
+    navRow.push({ text: t(lang, "btnFinanceToday"), callback_data: "today:finance" });
+  }
+  if (navRow.length) buttons.push(navRow);
+
+  const trackLabel = t(lang, track === "bundle" ? "trackBundleName" : track === "finance" ? "trackFinName" : "trackAiName");
 
   await sendMessage(
     env,
     order.user_id,
     t(lang, "orderPaidSuccess", {
       txHash,
-      vipUntil: vipUntilIso.slice(0, 16).replace("T", " "),
+      trackLabel,
+      vipUntil: String(primaryUntilIso || nowIso).slice(0, 16).replace("T", " "),
     }),
     { reply_markup: { inline_keyboard: buttons } }
   );
 
-  return { ok: true, vipUntil: vipUntilIso };
+  return { ok: true, productLine: track, vipUntil: newAiIso, finVipUntil: newFinIso };
 }
 
 /**
  * Scans all pending orders across TRC20 and Base and automatically confirms matches.
  */
 export async function verifyPendingOrders(env) {
+  await ensureDualTrackSchema(env);
   const nowIso = new Date().toISOString();
 
   // First expire stale orders

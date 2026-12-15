@@ -162,46 +162,101 @@ export function getQuotas(env) {
   return {
     premium: Math.max(1, parseInt(env.FREE_PREMIUM_QUOTA || "2", 10) || 2),
     standard: Math.max(1, parseInt(env.FREE_STANDARD_QUOTA || "5", 10) || 5),
+    finance: Math.max(1, parseInt(env.FINANCE_FREE_QUOTA || "5", 10) || 5),
   };
 }
 
-export function getPricingPlans(env, foundingSold = 0) {
+export function getChannelProfile(env) {
+  return {
+    title: env.CHANNEL_TITLE || "AI & Finance Radar | AI情报 · 全球财经内参",
+    description:
+      env.CHANNEL_DESCRIPTION ||
+      "AI & Global Finance Intel (Bloomberg·WSJ·FT·Reuters) | 前沿AI · 全球财经内参 · 同题去重不刷屏 · 开盘定时速递 · 15语直读 | Free Check-in & 7折双料VIP 👉 @AINewsRadarxyBot",
+  };
+}
+
+export function normalizeProductLine(productLine = "ai") {
+  const clean = String(productLine || "ai").toLowerCase().trim();
+  if (clean === "finance" || clean === "fin") return "finance";
+  if (clean === "bundle" || clean === "dual" || clean === "all") return "bundle";
+  return "ai";
+}
+
+export function getPricingPlans(env, foundingSold = 0, productLine = "ai") {
+  const track = normalizeProductLine(productLine);
   const foundingLimit = parseInt(env.FOUNDING_LIMIT || "100", 10) || 100;
   const isFoundingOpen = foundingSold < foundingLimit;
   const foundingLeft = Math.max(0, foundingLimit - foundingSold);
 
-  const monthPrice = parseFloat(env.PRICE_MONTH_USDT || "6.9");
-  const quarterStandard = parseFloat(env.PRICE_QUARTER_USDT || "16.9");
-  const yearStandard = parseFloat(env.PRICE_YEAR_USDT || "49.9");
-  const quarterFounding = parseFloat(env.FOUNDING_QUARTER_USDT || "12.9");
-  const yearFounding = parseFloat(env.FOUNDING_YEAR_USDT || "39.9");
+  const aiMonth = parseFloat(env.PRICE_MONTH_USDT || "6.9");
+  const aiQuarterStd = parseFloat(env.PRICE_QUARTER_USDT || "16.9");
+  const aiYearStd = parseFloat(env.PRICE_YEAR_USDT || "49.9");
+  const aiQuarterFnd = parseFloat(env.FOUNDING_QUARTER_USDT || "12.9");
+  const aiYearFnd = parseFloat(env.FOUNDING_YEAR_USDT || "39.9");
+
+  const finMonth = parseFloat(env.FIN_PRICE_MONTH_USDT || env.PRICE_MONTH_USDT || "6.9");
+  const finQuarterStd = parseFloat(env.FIN_PRICE_QUARTER_USDT || env.PRICE_QUARTER_USDT || "16.9");
+  const finYearStd = parseFloat(env.FIN_PRICE_YEAR_USDT || env.PRICE_YEAR_USDT || "49.9");
+  const finQuarterFnd = parseFloat(env.FIN_FOUNDING_QUARTER_USDT || env.FOUNDING_QUARTER_USDT || "12.9");
+  const finYearFnd = parseFloat(env.FIN_FOUNDING_YEAR_USDT || env.FOUNDING_YEAR_USDT || "39.9");
+
+  const rawDiscount = parseFloat(env.BUNDLE_DISCOUNT || "0.7");
+  const bundleDiscount = Number.isFinite(rawDiscount) && rawDiscount > 0 && rawDiscount <= 1 ? rawDiscount : 0.7;
+
+  const calc = (aiAmt, finAmt) => {
+    if (track === "finance") return finAmt;
+    if (track === "bundle") return Math.round((aiAmt + finAmt) * bundleDiscount * 100) / 100;
+    return aiAmt;
+  };
+
+  const monthPrice = calc(aiMonth, finMonth);
+  const monthStd = calc(aiMonth, finMonth);
+  const quarterStandard = calc(aiQuarterStd, finQuarterStd);
+  const yearStandard = calc(aiYearStd, finYearStd);
+  const quarterFounding = calc(aiQuarterFnd, finQuarterFnd);
+  const yearFounding = calc(aiYearFnd, finYearFnd);
+
+  const quarterPrice = isFoundingOpen ? quarterFounding : quarterStandard;
+  const yearPrice = isFoundingOpen ? yearFounding : yearStandard;
+
+  const origSumMonth = +(aiMonth + finMonth).toFixed(2);
+  const origSumQuarter = +((isFoundingOpen ? aiQuarterFnd + finQuarterFnd : aiQuarterStd + finQuarterStd)).toFixed(2);
+  const origSumYear = +((isFoundingOpen ? aiYearFnd + finYearFnd : aiYearStd + finYearStd)).toFixed(2);
 
   return {
+    productLine: track,
+    bundleDiscount,
     isFoundingOpen,
     foundingLimit,
     foundingLeft,
     plans: {
       month: {
         code: "month",
+        productLine: track,
         days: 30,
         price: monthPrice,
-        standardPrice: monthPrice,
+        standardPrice: monthStd,
+        bundleOrigSum: origSumMonth,
         monthlyAvg: +(monthPrice / 1).toFixed(2),
       },
       quarter: {
         code: "quarter",
+        productLine: track,
         days: 90,
-        price: isFoundingOpen ? quarterFounding : quarterStandard,
+        price: quarterPrice,
         standardPrice: quarterStandard,
-        monthlyAvg: +((isFoundingOpen ? quarterFounding : quarterStandard) / 3).toFixed(2),
+        bundleOrigSum: origSumQuarter,
+        monthlyAvg: +(quarterPrice / 3).toFixed(2),
         popular: true,
       },
       year: {
         code: "year",
+        productLine: track,
         days: 365,
-        price: isFoundingOpen ? yearFounding : yearStandard,
+        price: yearPrice,
         standardPrice: yearStandard,
-        monthlyAvg: +((isFoundingOpen ? yearFounding : yearStandard) / 12).toFixed(2),
+        bundleOrigSum: origSumYear,
+        monthlyAvg: +(yearPrice / 12).toFixed(2),
         bestValue: true,
       },
     },

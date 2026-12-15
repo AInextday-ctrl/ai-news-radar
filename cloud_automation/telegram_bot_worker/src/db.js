@@ -2,9 +2,41 @@
  * Cloudflare D1 persistence helpers for users, quotas, articles, and dynamic VIP lock stats.
  */
 
-import { getQuotas, getUtcDateStr } from "./config.js";
+import { getQuotas, getUtcDateStr, normalizeProductLine } from "./config.js";
 import { detectLanguage, localizeSource } from "./i18n.js";
 import { areSameStory, rankAndDisperseNews } from "./ranker.js";
+
+const _migratedDbs = new WeakSet();
+
+/**
+ * Idempotently ensures existing production D1 databases receive new columns
+ * (`users.fin_vip_until`, `orders.product_line`) without failing cold boots.
+ */
+export async function ensureDualTrackSchema(env) {
+  if (!env?.DB || typeof env.DB.prepare !== "function") return;
+  if (_migratedDbs.has(env.DB)) return;
+  _migratedDbs.add(env.DB);
+
+  try {
+    const userColsRes = await env.DB.prepare("PRAGMA table_info(users)").all();
+    const userCols = (userColsRes?.results || []).map((c) => String(c.name || "").toLowerCase());
+    if (userCols.length > 0 && !userCols.includes("fin_vip_until")) {
+      await env.DB.prepare("ALTER TABLE users ADD COLUMN fin_vip_until TEXT DEFAULT NULL").run();
+    }
+  } catch {
+    // non-fatal on mock/restricted DB handles
+  }
+
+  try {
+    const orderColsRes = await env.DB.prepare("PRAGMA table_info(orders)").all();
+    const orderCols = (orderColsRes?.results || []).map((c) => String(c.name || "").toLowerCase());
+    if (orderCols.length > 0 && !orderCols.includes("product_line")) {
+      await env.DB.prepare("ALTER TABLE orders ADD COLUMN product_line TEXT NOT NULL DEFAULT 'ai'").run();
+    }
+  } catch {
+    // non-fatal on mock/restricted DB handles
+  }
+}
 
 export function inferDefaultTzOffset(lang) {
   const map = {
@@ -106,6 +138,7 @@ export async function setUserDndSettings(env, userId, { enabled, startHour, endH
 
 export async function upsertUser(env, tgUser) {
   if (!tgUser || !tgUser.id) return null;
+  await ensureDualTrackSchema(env);
   const now = new Date().toISOString();
   const detectedLang = detectLanguage(tgUser.language_code || "");
   const existing = await env.DB.prepare("SELECT * FROM users WHERE user_id = ?")
@@ -166,9 +199,29 @@ export async function setPendingArticle(env, userId, articleId) {
     .run();
 }
 
-export function isUserVip(user) {
+export function isUserAiVip(user) {
   if (!user || !user.vip_until) return false;
   return new Date(user.vip_until).getTime() > Date.now();
+}
+
+export function isUserFinVip(user) {
+  if (!user || !user.fin_vip_until) return false;
+  return new Date(user.fin_vip_until).getTime() > Date.now();
+}
+
+export function isUserAnyVip(user) {
+  return isUserAiVip(user) || isUserFinVip(user);
+}
+
+export function isUserVip(user) {
+  return isUserAiVip(user);
+}
+
+export function isUserVipForArticle(user, article) {
+  if (normalizeProductLine(article?.category === "finance" ? "finance" : "ai") === "finance") {
+    return isUserFinVip(user);
+  }
+  return isUserAiVip(user);
 }
 
 export async function performDailyCheckin(env, userId) {
@@ -219,10 +272,12 @@ export async function getUserDailyQuotaState(env, userId) {
   const reads = readsRes.results || [];
   let premUsed = 0;
   let stdUsed = 0;
+  let finUsed = 0;
   const readIds = new Set();
   for (const r of reads) {
     readIds.add(r.article_id);
-    if (r.tier === "premium") premUsed += 1;
+    if (r.tier === "finance") finUsed += 1;
+    else if (r.tier === "premium") premUsed += 1;
     else stdUsed += 1;
   }
 
@@ -232,18 +287,21 @@ export async function getUserDailyQuotaState(env, userId) {
     streak: checkin?.streak_days || 0,
     premUsed,
     stdUsed,
+    finUsed,
     premMax: quotas.premium,
     stdMax: quotas.standard,
+    finMax: quotas.finance,
     premLeft: Math.max(0, quotas.premium - premUsed),
     stdLeft: Math.max(0, quotas.standard - stdUsed),
+    finLeft: Math.max(0, quotas.finance - finUsed),
     readIds,
   };
 }
 
-export async function recordArticleRead(env, userId, articleId, isPremium) {
+export async function recordArticleRead(env, userId, articleId, isPremium, category = "news") {
   const today = getUtcDateStr();
   const now = new Date().toISOString();
-  const tier = isPremium ? "premium" : "standard";
+  const tier = category === "finance" ? "finance" : isPremium ? "premium" : "standard";
   await env.DB.prepare(
     "INSERT OR IGNORE INTO daily_reads (user_id, read_date, article_id, tier, created_at) VALUES (?, ?, ?, ?, ?)"
   )
@@ -316,6 +374,107 @@ export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardL
   }
 
   return { freePremium, freeStandard, maskedTeasers };
+}
+
+/**
+ * Curates today's 5 free check-in Finance articles (all paid-source) + masked VIP queue.
+ */
+export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, teaserLimit = 8 } = {}) {
+  const sinceIso = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+  const finRes = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE category = 'finance'
+     ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
+     LIMIT 40`
+  )
+    .bind(sinceIso)
+    .all();
+
+  const allFin = finRes.results || [];
+  if (!allFin.length) {
+    return { freeFinance: [], maskedFinance: [], totalAvailable: 0 };
+  }
+
+  const { primaryLeads, followups } = rankAndDisperseNews(allFin);
+  const usedIds = new Set();
+  const freeFinance = [];
+
+  for (const item of primaryLeads) {
+    if (freeFinance.length >= freeLimit) break;
+    if (!usedIds.has(item.id)) {
+      freeFinance.push(item);
+      usedIds.add(item.id);
+    }
+  }
+  if (freeFinance.length < freeLimit) {
+    for (const item of followups) {
+      if (freeFinance.length >= freeLimit) break;
+      if (!usedIds.has(item.id)) {
+        freeFinance.push(item);
+        usedIds.add(item.id);
+      }
+    }
+  }
+
+  const maskedFinance = [];
+  for (const item of [...primaryLeads, ...followups]) {
+    if (maskedFinance.length >= teaserLimit) break;
+    if (!usedIds.has(item.id)) {
+      maskedFinance.push(item);
+      usedIds.add(item.id);
+    }
+  }
+
+  return { freeFinance, maskedFinance, totalAvailable: allFin.length };
+}
+
+export async function getTodayLockedFinanceStats(env, lang = "en") {
+  const quotas = getQuotas(env);
+  const since24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  let windowHours = 24;
+  let rows =
+    (
+      await env.DB.prepare(
+        `SELECT source, COUNT(*) as cnt FROM articles
+         WHERE category = 'finance' AND published_at >= ?
+         GROUP BY source ORDER BY cnt DESC`
+      )
+        .bind(since24h)
+        .all()
+    ).results || [];
+
+  let totalFin = rows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
+  if (totalFin <= quotas.finance) {
+    windowHours = 48;
+    const since48h = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+    rows =
+      (
+        await env.DB.prepare(
+          `SELECT source, COUNT(*) as cnt FROM articles
+           WHERE category = 'finance' AND published_at >= ?
+           GROUP BY source ORDER BY cnt DESC`
+        )
+          .bind(since48h)
+          .all()
+      ).results || [];
+    totalFin = rows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
+  }
+
+  const lockedFinanceCount = Math.max(0, totalFin - quotas.finance);
+  const breakdownParts = [];
+  for (const row of rows.slice(0, 4)) {
+    const cnt = Number(row.cnt || 0);
+    if (cnt > 0) {
+      breakdownParts.push(`${localizeSource(row.source, lang)} <code>${cnt}</code>`);
+    }
+  }
+
+  return {
+    windowHours,
+    totalFinance: totalFin,
+    lockedFinanceCount,
+    breakdownText: breakdownParts.join(" · "),
+  };
 }
 
 /**
@@ -398,12 +557,18 @@ export async function incrementFoundingSoldCount(env) {
   return current + 1;
 }
 
-export async function searchArticles(env, query, limit = 8) {
+export async function searchArticles(env, query, limit = 8, { trackFilter = "all" } = {}) {
   const q = `%${String(query || "").trim()}%`;
+  let catClause = "";
+  if (trackFilter === "finance") {
+    catClause = "AND category = 'finance' ";
+  } else if (trackFilter === "ai") {
+    catClause = "AND category != 'finance' ";
+  }
   const res = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE title_en LIKE ? OR title_zh LIKE ? OR summary_en LIKE ? OR summary_zh LIKE ? OR source LIKE ?
-     ORDER BY is_premium DESC, published_at DESC
+     WHERE (title_en LIKE ? OR title_zh LIKE ? OR summary_en LIKE ? OR summary_zh LIKE ? OR source LIKE ?)
+     ${catClause}ORDER BY is_premium DESC, published_at DESC
      LIMIT ?`
   )
     .bind(q, q, q, q, q, limit)

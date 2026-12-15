@@ -14,6 +14,7 @@ import {
   t,
 } from "../src/i18n.js";
 import {
+  buildFinanceScheduledMessage,
   buildMultilingualSeoHashtags,
   buildPublicDigestMessage,
   buildPublicRealtimeFlashMessage,
@@ -21,10 +22,12 @@ import {
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   curateVipBriefingSlice,
+  pushPublicRealtimeFlash,
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
-import { pickDigestLangForSlot } from "../src/cron.js";
+import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
+import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
@@ -33,7 +36,6 @@ import {
   splitIntoAiryParagraphs,
   stripRedundantTweetPrefix,
 } from "../src/formatter.js";
-import { toMicroUnits } from "../src/payment.js";
 
 test("detectLanguage covers global Telegram languages with English default", () => {
   assert.equal(detectLanguage(""), "en");
@@ -637,4 +639,228 @@ test("channel copy eliminates legacy group/zero-delay wording and highlights ant
   }
   assert.ok(t("en", "vipMenuTitle").includes("$1,500+/yr"));
   assert.ok(t("zh-hans", "vipMenuTitle").includes("39 家顶级信源免墙直读"));
+});
+
+test("dual-track pricing supports single finance pass and exact 30%-off (7折) bundle", () => {
+  const finEarly = getPricingPlans({}, 12, "finance");
+  assert.equal(finEarly.productLine, "finance");
+  assert.equal(finEarly.plans.month.price, 6.9);
+  assert.equal(finEarly.plans.quarter.price, 12.9);
+  assert.equal(finEarly.plans.year.price, 39.9);
+
+  const bundleEarly = getPricingPlans({}, 12, "bundle");
+  assert.equal(bundleEarly.productLine, "bundle");
+  assert.equal(bundleEarly.plans.month.price, 9.66);
+  assert.equal(bundleEarly.plans.quarter.price, 18.06);
+  assert.equal(bundleEarly.plans.year.price, 55.86);
+
+  const bundleStd = getPricingPlans({}, 100, "bundle");
+  assert.equal(bundleStd.plans.month.price, 9.66);
+  assert.equal(bundleStd.plans.quarter.price, 23.66);
+  assert.equal(bundleStd.plans.year.price, 69.86);
+});
+
+test("scheduled finance push shows ALL titles without hiding when <= 5 items (e.g. 3 items), and masks 6+ when > 5", async () => {
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DB: {
+      prepare: () => ({
+        bind: () => ({
+          all: async () => ({ results: [{ source: "Bloomberg", cnt: 6 }] }),
+        }),
+      }),
+    },
+  };
+
+  const threeFin = [
+    { id: "fn_1", category: "finance", source: "Bloomberg", is_premium: 1, published_at: "2026-12-15T13:30:00Z", title_en: "Fed holds rates steady amid stubborn inflation", title_zh: "美联储宣布维持利率不变" },
+    { id: "fn_2", category: "finance", source: "Wall Street Journal", is_premium: 1, published_at: "2026-12-15T13:20:00Z", title_en: "Treasury yields spike past 4.5% after CPI release", title_zh: "CPI公布后美债收益率突破4.5%" },
+    { id: "fn_3", category: "finance", source: "Financial Times", is_premium: 1, published_at: "2026-12-15T13:10:00Z", title_en: "Bitcoin ETFs see $420M net inflow in Asia session", title_zh: "比特币现货ETF亚洲时段净流入4.2亿美元" },
+  ];
+
+  const built3 = await buildFinanceScheduledMessage(mockEnv, threeFin, { lang: "zh-hans", slotLabel: "US Macro" });
+  assert.equal(built3.visibleItems.length, 3);
+  assert.equal(built3.maskedItems.length, 0);
+  assert.ok(!built3.text.includes("░░░░"), "When <= 5 finance items exist (e.g. 3), ZERO titles may be hidden");
+  assert.ok(built3.text.includes("?start=finrt_fn_1"));
+  assert.ok(built3.text.includes("?start=finrt_fn_3"));
+  assert.ok(!built3.text.includes("?start=fin_"), "Channel push detail links must strictly use finrt_ (VIP only)");
+
+  const eightFin = [
+    ...threeFin,
+    { id: "fn_4", category: "finance", source: "Reuters", is_premium: 1, published_at: "2026-12-15T13:05:00Z", title_en: "ECB warns on tariff shock to Eurozone factories", title_zh: "欧洲央行警示关税冲击欧元区制造业" },
+    { id: "fn_5", category: "finance", source: "CNBC", is_premium: 1, published_at: "2026-12-15T13:00:00Z", title_en: "Nvidia margin outlook lifts Nasdaq premarket futures", title_zh: "英伟达利润率预期提振纳指期货" },
+    { id: "fn_6", category: "finance", source: "The New York Times", is_premium: 1, published_at: "2026-12-15T12:50:00Z", title_en: "Japan BOJ signals December bond purchase trim", title_zh: "日本央行释放缩减购债信号" },
+    { id: "fn_7", category: "finance", source: "Fortune", is_premium: 1, published_at: "2026-12-15T12:40:00Z", title_en: "Crude oil slips below $68 on OPEC supply forecast", title_zh: "OPEC供应预期令原油跌破68美元" },
+    { id: "fn_8", category: "finance", source: "CoinDesk", is_premium: 1, published_at: "2026-12-15T12:30:00Z", title_en: "Ethereum staking queue hits 9-month high", title_zh: "以太坊质押队列创九个月新高" },
+  ];
+
+  const built8 = await buildFinanceScheduledMessage(mockEnv, eightFin, { lang: "zh-hans", slotLabel: "US Macro" });
+  assert.equal(built8.visibleItems.length, 5, "Should expose top 5 clear titles");
+  assert.equal(built8.maskedItems.length, 3, "Items 6..8 should move to masked block");
+  assert.ok(built8.text.includes("░░░░"), "Should mask items 6+");
+  for (const vis of built8.visibleItems) {
+    assert.ok(built8.text.includes(`?start=finrt_${vis.id}`), `Visible finance item ${vis.id} must link with finrt_`);
+  }
+  for (const msk of built8.maskedItems) {
+    assert.ok(built8.text.includes(`?start=finvip_${msk.id}`), `Masked finance item ${msk.id} must link with finvip_`);
+  }
+});
+
+test("finance articles never trigger unscheduled real-time flashes and honor scheduled slots", async () => {
+  const finOnly = [
+    { id: "fn_x1", category: "finance", source: "Bloomberg", is_premium: 1, title_en: "Fed minutes", published_at: "2026-12-15T10:00:00Z" },
+  ];
+  const pubFlash = await pushPublicRealtimeFlash({ TG_PUBLIC_CHAT_ID: "@Test" }, finOnly);
+  assert.equal(pubFlash.skipped, "No new news articles");
+  const vipAlert = await pushVipRealtimeAlerts({}, finOnly);
+  assert.equal(vipAlert.skippedNoNews, true);
+
+  assert.equal(pickFinanceProfileForSlot("13:35").lang, "en");
+  assert.equal(pickFinanceProfileForSlot("00:35").lang, "zh-hans");
+
+  const offWindow = await maybePushFinanceDigest(
+    { DIGEST_UTC_SLOTS: "00:30", FINANCE_UTC_SLOTS: "00:35,07:35,13:35,19:00,22:45" },
+    new Date("2026-12-15T14:15:00Z")
+  );
+  assert.equal(offWindow.skipped, true);
+});
+
+test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allows checked-in 5/day self-selection", async () => {
+  const nowIso = new Date().toISOString();
+  const finArts = [1, 2, 3, 4, 5, 6].map((i) => ({
+    id: `fn_f${i}`,
+    category: "finance",
+    source: ["Bloomberg", "Wall Street Journal", "Financial Times", "Reuters", "CNBC", "Fortune"][i - 1],
+    is_premium: 1,
+    published_at: nowIso,
+    title_en: `Macro Headline TokenAlpha${i} Signal ${i}`,
+    title_zh: `宏观财经标题 样本甲${i} 号行情动态`,
+    summary_en: `Summary finance ${i}`,
+    summary_zh: `财经摘要${i}`,
+    bullets_en: `["Point ${i}"]`,
+    bullets_zh: `["财经要点${i}"]`,
+    body_en: `Detailed Finance Body ${i}`,
+    body_zh: `财经完整正文第${i}篇`,
+  }));
+
+  const dailyReads = [];
+  const orders = new Map();
+  const users = new Map([
+    [3001, { user_id: 3001, lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z", fin_vip_until: null }], // AI VIP only!
+    [3002, { user_id: 3002, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: "2028-01-01T00:00:00Z" }], // Finance VIP
+    [3003, { user_id: 3003, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null }], // Free checked-in
+  ]);
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    FINANCE_FREE_QUOTA: "5",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id")) return users.get(this._args[0]) || null;
+            if (sql.includes("FROM articles WHERE id")) return finArts.find((a) => a.id === this._args[0]) || null;
+            if (sql.includes("FROM daily_checkins")) return { streak_days: 2 };
+            if (sql.includes("FROM system_state")) return { value: "0" };
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM daily_reads")) {
+              const uid = this._args[0];
+              return { results: dailyReads.filter((r) => r.user_id === uid) };
+            }
+            if (sql.includes("category = 'finance'") && sql.includes("GROUP BY source")) {
+              return { results: [{ source: "Bloomberg", cnt: 6 }] };
+            }
+            if (sql.includes("category = 'finance'")) return { results: finArts };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT OR IGNORE INTO daily_reads")) {
+              const [user_id, read_date, article_id, tier] = this._args;
+              dailyReads.push({ user_id, read_date, article_id, tier });
+            }
+            if (sql.includes("UPDATE users SET vip_until = ?, fin_vip_until = ?")) {
+              const [vipUntil, finVipUntil, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) {
+                u.vip_until = vipUntil;
+                u.fin_vip_until = finVipUntil;
+              }
+              return { meta: { changes: 1 } };
+            }
+            if (sql.includes("UPDATE orders SET status = 'paid'")) {
+              return { meta: { changes: 1 } };
+            }
+            return { success: true, meta: { changes: 1 } };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. AI-only VIP clicking finrt_fn_f1 -> BLOCKED from finance detail!
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 3001, type: "private" }, from: { id: 3001, language_code: "zh-hans" }, text: "/start finrt_fn_f1" },
+    });
+    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经定时快报详细内容为会员专享")));
+    assert.ok(!tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
+
+    // 2. Finance VIP clicking finrt_fn_f1 -> ALLOWED!
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 3002, type: "private" }, from: { id: 3002, language_code: "zh-hans" }, text: "/start finrt_fn_f1" },
+    });
+    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
+
+    // 3. Free user /checkin -> offers self-selection (AI 2+5 vs Finance 5)
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/checkin" },
+    });
+    const checkinMsg = tgCalls.find((c) => c.method === "sendMessage");
+    assert.ok(checkinMsg.body.text.includes("5/5"));
+    const cbList = JSON.stringify(checkinMsg.body.reply_markup);
+    assert.ok(cbList.includes("today:ai") && cbList.includes("today:finance"));
+
+    // 4. Free checked-in user opening live check-in sample fin_fn_f1 -> opens & records tier='finance'
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/start fin_fn_f1" },
+    });
+    assert.equal(dailyReads.length, 1);
+    assert.equal(dailyReads[0].tier, "finance");
+    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
+
+    // 5. Finalizing a 'bundle' paid order activates BOTH vip_until and fin_vip_until!
+    tgCalls.length = 0;
+    await finalizePaidOrder(
+      mockEnv,
+      { order_id: "ORD1", user_id: 3003, product_line: "bundle", days: 30, network: "base_usdc" },
+      "0xabc123",
+      "9.6601"
+    );
+    assert.ok(users.get(3003).vip_until, "Bundle must set vip_until");
+    assert.ok(users.get(3003).fin_vip_until, "Bundle must set fin_vip_until");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

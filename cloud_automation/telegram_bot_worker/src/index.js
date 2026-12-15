@@ -5,14 +5,15 @@
 import { handleTelegramUpdate } from "./bot.js";
 import {
   publishPinnedGroupPanel,
+  pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
   pushVipRealtimeAlerts,
 } from "./broadcaster.js";
-import { isPremiumSource } from "./config.js";
+import { getChannelProfile, isPremiumSource } from "./config.js";
 import { runScheduledTasks } from "./cron.js";
-import { getSystemState, setSystemState } from "./db.js";
-import { registerLocalizedBotCommands, tgCall } from "./telegram.js";
+import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
+import { applyChannelAndBotBranding, registerLocalizedBotCommands, tgCall } from "./telegram.js";
 
 function jsonResp(body, status = 200) {
   return new Response(JSON.stringify(body, null, 2), {
@@ -31,8 +32,7 @@ async function handleArticleSync(request, env) {
   if (!checkBearerSecret(request, env.SYNC_SECRET)) {
     return jsonResp({ ok: false, error: "Unauthorized" }, 401);
   }
-
-  const body = await request.json().catch(() => null);
+  await ensureDualTrackSchema(env);
   const items = Array.isArray(body?.items) ? body.items : [];
   if (!items.length) {
     return jsonResp({ ok: true, inserted: 0, updated: 0 });
@@ -84,10 +84,11 @@ async function handleArticleSync(request, env) {
       .bind(String(item.id))
       .first();
 
-    const isPrem = isPremiumSource(item.source, Boolean(item.is_paywalled || item.is_premium)) ? 1 : 0;
+    const cat = String(item.category || "news");
+    const isPrem = cat === "finance" || isPremiumSource(item.source, Boolean(item.is_paywalled || item.is_premium)) ? 1 : 0;
     const row = {
       id: String(item.id),
-      category: String(item.category || "news"),
+      category: cat,
       source: String(item.source || "AI Radar"),
       is_premium: isPrem,
       title_en: String(item.title_en || item.title || ""),
@@ -182,7 +183,7 @@ async function handleArticleSync(request, env) {
     const since2h = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
     const waveRes = await env.DB.prepare(
       `SELECT * FROM articles
-       WHERE pushed_vip = 0 AND synced_at >= ?
+       WHERE pushed_vip = 0 AND synced_at >= ? AND category != 'finance'
        ORDER BY is_premium DESC, published_at DESC
        LIMIT 80`
     )
@@ -215,6 +216,11 @@ async function handleArticleSync(request, env) {
     digestRes = await pushPublicScheduledDigest(env, body.slot_label || "AI News Briefing");
   }
 
+  let financeDigestRes = null;
+  if (body?.push_finance_digest) {
+    financeDigestRes = await pushFinanceScheduledDigest(env, body.slot_label || "Global Market Briefing");
+  }
+
   return jsonResp({
     ok: true,
     inserted,
@@ -222,6 +228,7 @@ async function handleArticleSync(request, env) {
     vipPush,
     publicFlash,
     digestRes,
+    financeDigestRes,
   });
 }
 
@@ -229,6 +236,7 @@ async function handleAdminSetup(request, env) {
   if (!checkBearerSecret(request, env.SYNC_SECRET)) {
     return jsonResp({ ok: false, error: "Unauthorized" }, 401);
   }
+  await ensureDualTrackSchema(env);
   const url = new URL(request.url);
   const webhookUrl = `${url.origin}/webhook/telegram`;
 
@@ -240,6 +248,11 @@ async function handleAdminSetup(request, env) {
 
   const cmdRes = await registerLocalizedBotCommands(env);
 
+  let brandRes = null;
+  if ((url.searchParams.get("brand") === "1" || url.searchParams.get("pin") === "1") && env.TG_PUBLIC_CHAT_ID) {
+    brandRes = await applyChannelAndBotBranding(env, getChannelProfile(env));
+  }
+
   let pinRes = null;
   if (url.searchParams.get("pin") === "1" && env.TG_PUBLIC_CHAT_ID) {
     pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID);
@@ -250,6 +263,7 @@ async function handleAdminSetup(request, env) {
     webhookUrl,
     webhookRes,
     localizedCommandsCount: cmdRes.length,
+    brandRes,
     pinRes,
   });
 }

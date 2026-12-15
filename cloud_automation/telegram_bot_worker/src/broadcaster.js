@@ -7,8 +7,10 @@ import { getQuotas } from "./config.js";
 import {
   formatDndWindowLabel,
   getSystemState,
+  getTodayLockedFinanceStats,
   getTodayLockedStats,
   getTodayOrderedBriefing,
+  getTodayOrderedFinanceBriefing,
   getUserDndConfig,
   getUserLocalClock,
   isUserInDndWindow,
@@ -39,6 +41,21 @@ export function buildVipArticleDeepLink(env, articleId) {
   return `https://t.me/${bot}?start=vip_${articleId}`;
 }
 
+export function buildFinanceArticleDeepLink(env, articleId) {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  return `https://t.me/${bot}?start=fin_${articleId}`;
+}
+
+export function buildFinanceRealtimeDeepLink(env, articleId) {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  return `https://t.me/${bot}?start=finrt_${articleId}`;
+}
+
+export function buildFinanceVipDeepLink(env, articleId) {
+  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
+  return `https://t.me/${bot}?start=finvip_${articleId}`;
+}
+
 export function buildActionDeepLink(env, payload) {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
   return `https://t.me/${bot}?start=${payload}`;
@@ -56,15 +73,15 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
   const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
   const prefixMap = {
-    "zh-hans": "📡 AI 情报雷达 · 免墙直读彭博/WSJ/FT 深度 + 硅谷大V + 24h工具榜（同题不刷屏 · 每日免费2+5）",
-    "zh-hant": "📡 AI 情報雷達 · 免牆直讀彭博/WSJ/FT 深度 + 矽谷大V + 24h工具榜（同題不刷屏 · 每日免費2+5）",
-    ru: "📡 AI News Radar · ИИ без пейволлов (Bloomberg/WSJ/FT) + Топ-инструменты 24ч",
-    es: "📡 AI News Radar · IA sin muros de pago (Bloomberg/WSJ/FT) + Top herramientas 24h",
-    ja: "📡 AI News Radar · 有料壁なしでAI速報（Bloomberg/WSJ/FT）＋24h急上昇ツール",
+    "zh-hans": "📡 AI & 全球财经情报雷达 · 免墙直读彭博/WSJ/FT AI与宏观财经（同题不刷屏 · 每日签到领 AI 2+5 / 财经 5篇 · 双料VIP 7折）",
+    "zh-hant": "📡 AI & 全球財經情報雷達 · 免牆直讀彭博/WSJ/FT AI與宏觀財經（同題不刷屏 · 每日簽到領 AI 2+5 / 財經 5篇 · 雙料VIP 7折）",
+    ru: "📡 AI & Finance Radar · Bloomberg/WSJ/FT по ИИ и глобальным рынкам без пейволлов",
+    es: "📡 AI & Finance Radar · IA y finanzas globales (Bloomberg/WSJ/FT) sin muros de pago",
+    ja: "📡 AI & 世界の金融レーダー · Bloomberg/WSJ/FTの有料AI・金融記事を15言語で直読",
   };
   const prefix =
     prefixMap[lang] ||
-    "📡 AI News Radar · Skip $1,500+/yr Bloomberg/WSJ/FT Paywalls · 100% AI Signal (Free Daily 2+5)";
+    "📡 AI & Finance Radar · Skip $1,500+/yr Bloomberg/WSJ/FT Paywalls (AI + Global Macro · Check-in Free Quota)";
   const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
   const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
   return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -76,38 +93,47 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
  * without spamming (>10 tags can trigger anti-spam downranking).
  */
 export function buildMultilingualSeoHashtags(articles = []) {
-  const baseTags = [
-    "#AINews",
-    "#AI资讯",
-    "#НовостиИИ",
-    "#NoticiasIA",
-    "#AIニュース",
-  ];
+  const hasFinance = Array.isArray(articles) && articles.some((a) => a?.category === "finance");
+  const baseTags = hasFinance
+    ? ["#MacroFinance", "#全球财经", "#Markets", "#Bloomberg", "#WSJ"]
+    : ["#AINews", "#AI资讯", "#НовостиИИ", "#NoticiasIA", "#AIニュース"];
   const dynamic = new Set();
   const joined = articles
     .map((a) => `${a.source || ""} ${a.title_en || ""}`)
     .join(" ")
     .toLowerCase();
 
-  const entityMap = [
-    ["bloomberg", "#Bloomberg"],
-    ["wall street journal", "#WSJ"],
-    ["financial times", "#FinancialTimes"],
-    ["openai", "#OpenAI"],
-    ["chatgpt", "#ChatGPT"],
-    ["anthropic", "#Anthropic"],
-    ["claude", "#Claude"],
-    ["gemini", "#Gemini"],
-    ["deepseek", "#DeepSeek"],
-    ["nvidia", "#Nvidia"],
-    ["xai", "#xAI"],
-    ["meta", "#MetaAI"],
-    ["agent", "#AIAgent"],
-    ["open source", "#AITools"],
-  ];
+  const entityMap = hasFinance
+    ? [
+        ["financial times", "#FinancialTimes"],
+        ["reuters", "#Reuters"],
+        ["fed", "#Fed"],
+        ["fomc", "#FOMC"],
+        ["bitcoin", "#Bitcoin"],
+        ["btc", "#Crypto"],
+        ["treasury", "#Rates"],
+        ["tariff", "#Trade"],
+        ["nvidia", "#Nvidia"],
+      ]
+    : [
+        ["bloomberg", "#Bloomberg"],
+        ["wall street journal", "#WSJ"],
+        ["financial times", "#FinancialTimes"],
+        ["openai", "#OpenAI"],
+        ["chatgpt", "#ChatGPT"],
+        ["anthropic", "#Anthropic"],
+        ["claude", "#Claude"],
+        ["gemini", "#Gemini"],
+        ["deepseek", "#DeepSeek"],
+        ["nvidia", "#Nvidia"],
+        ["xai", "#xAI"],
+        ["meta", "#MetaAI"],
+        ["agent", "#AIAgent"],
+        ["open source", "#AITools"],
+      ];
 
   for (const [kw, tag] of entityMap) {
-    if (joined.includes(kw) && dynamic.size < 4) {
+    if (joined.includes(kw) && !baseTags.includes(tag) && dynamic.size < 4) {
       dynamic.add(tag);
     }
   }
@@ -128,6 +154,23 @@ export async function buildVipUnlockBannerHtml(env, lang = "en") {
     );
   }
   blocks.push(t(lang, "vipBannerExtrasLine"));
+  return blocks.join("\n\n");
+}
+
+export async function buildFinVipUnlockBannerHtml(env, lang = "en") {
+  const stats = await getTodayLockedFinanceStats(env, lang);
+  const blocks = [t(lang, "finVipBannerHeader")];
+
+  if (stats.lockedFinanceCount > 0 && stats.breakdownText) {
+    blocks.push(
+      t(lang, "finVipBannerPaywallLine", {
+        count: stats.lockedFinanceCount,
+        hours: stats.windowHours,
+        breakdown: stats.breakdownText,
+      })
+    );
+  }
+  blocks.push(t(lang, "finVipBannerExtrasLine"));
   return blocks.join("\n\n");
 }
 
@@ -248,6 +291,172 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
     reply_markup: built.replyMarkup,
   });
   return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang };
+}
+
+/**
+ * Builds the scheduled Economic & Financial News push for the public channel:
+ * - Strictly scheduled by global market/media release windows (NEVER unscheduled flashes)
+ * - Shows top 5 visible titles (or ALL if total <= 5, e.g. 3 items with ZERO masked lines)
+ * - Masks items 6+ cleanly (`░░░░`) when total > 5
+ * - Every item links via `finrt_<id>` or `finvip_<id>` so full article details are VIP-only
+ */
+export async function buildFinanceScheduledMessage(
+  env,
+  articles = null,
+  { lang = "en", slotLabel = "Global Market Briefing", recentlyPushed = [] } = {}
+) {
+  let pool = Array.isArray(articles) ? articles.filter((a) => a && a.category === "finance") : null;
+  if (!pool) {
+    const since24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const res = await env.DB.prepare(
+      `SELECT * FROM articles
+       WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+       ORDER BY is_premium DESC, published_at DESC
+       LIMIT 36`
+    )
+      .bind(since24h)
+      .all();
+    pool = res.results || [];
+    if (!pool.length) {
+      // Fallback: pick freshest finance stories not yet in recent_pushed_finance_meta (within 18h)
+      const since18h = new Date(Date.now() - 18 * 3600 * 1000).toISOString();
+      const recentIds = new Set((recentlyPushed || []).map((x) => String(x?.id || "")).filter(Boolean));
+      const fbRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE category = 'finance' AND published_at >= ?
+         ORDER BY is_premium DESC, published_at DESC
+         LIMIT 30`
+      )
+        .bind(since18h)
+        .all();
+      pool = (fbRes.results || []).filter((a) => !recentIds.has(String(a.id)));
+    }
+  }
+
+  if (!pool.length) return null;
+
+  const { primaryLeads, followups } = rankAndDisperseNews(pool, { recentlyPushed });
+  const combined = [...primaryLeads];
+  const seen = new Set(combined.map((a) => String(a.id)));
+  for (const f of followups) {
+    if (!seen.has(String(f.id))) {
+      combined.push(f);
+      seen.add(String(f.id));
+    }
+  }
+  if (!combined.length) return null;
+
+  // Dynamic threshold rule:
+  // If total <= 5 (e.g. 3 items), show ALL titles cleanly with 0 hidden/masked lines.
+  // If total > 5, show top 5 visible titles and hide 6+ behind redacted mask bars.
+  const visibleItems = combined.slice(0, 5);
+  const maskedItems = combined.length > 5 ? combined.slice(5, 10) : [];
+  const allShown = [...visibleItems, ...maskedItems];
+
+  const sectionKey = combined.length <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5";
+  const lines = [
+    t(lang, "finDigestHeader", { slotLabel: escapeHtml(slotLabel) }),
+    "<code>────────────────────────</code>",
+    "",
+    t(lang, sectionKey, { visible: visibleItems.length, total: combined.length }),
+    "",
+  ];
+
+  for (let i = 0; i < visibleItems.length; i += 1) {
+    const a = visibleItems[i];
+    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+    lines.push(
+      formatEditorialListItem({
+        index: i + 1,
+        sourceName: `💎 ${localizeSource(a.source, lang)}`,
+        title: loc.title,
+        url: buildFinanceRealtimeDeepLink(env, a.id),
+        lang,
+      }),
+      ""
+    );
+  }
+
+  if (maskedItems.length > 0) {
+    lines.push(t(lang, "sectionFinanceMasked", { hidden: combined.length - visibleItems.length }), "");
+    for (const a of maskedItems) {
+      const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
+      lines.push(
+        formatMaskedTeaserItem({
+          sourceName: localizeSource(a.source, lang),
+          visibleSnippet: extractTeaserPrefix(loc.title, lang),
+          url: buildFinanceVipDeepLink(env, a.id),
+          lang,
+        })
+      );
+    }
+    lines.push("");
+  }
+
+  lines.push("<code>────────────────────────</code>");
+  lines.push(await buildFinVipUnlockBannerHtml(env, lang));
+  lines.push("");
+  lines.push(buildMultilingualSeoHashtags(allShown));
+
+  const leadHint = visibleItems[0]
+    ? (lang.startsWith("zh") ? visibleItems[0].title_zh : visibleItems[0].title_en) || ""
+    : "";
+  const shareLabel = getLocalizedShareLabel(lang, false);
+
+  const replyMarkup = {
+    inline_keyboard: [
+      [
+        { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
+        { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
+      ],
+      [
+        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "finance") },
+        { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
+      ],
+    ],
+  };
+
+  return {
+    text: lines.join("\n"),
+    replyMarkup,
+    visibleItems,
+    maskedItems,
+    totalCount: combined.length,
+  };
+}
+
+export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market Briefing", langOverride = null) {
+  const chatId = env.TG_PUBLIC_CHAT_ID;
+  if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
+
+  const targetLang = langOverride || env.DEFAULT_LANG || "en";
+  const recentFin = await _loadRecentPushedNewsMeta(env, "recent_pushed_finance_meta");
+  const built = await buildFinanceScheduledMessage(env, null, {
+    lang: targetLang,
+    slotLabel,
+    recentlyPushed: recentFin,
+  });
+  if (!built) return { ok: false, skipped: "No new finance articles" };
+
+  const res = await sendMessage(env, chatId, built.text, {
+    reply_markup: built.replyMarkup,
+  });
+  if (res?.ok) {
+    const pushedAll = [...built.visibleItems, ...built.maskedItems];
+    await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_meta", recentFin, pushedAll);
+    for (const a of pushedAll) {
+      if (a?.id) {
+        await env.DB.prepare("UPDATE articles SET pushed_public = 1 WHERE id = ?").bind(a.id).run();
+      }
+    }
+  }
+  return {
+    ok: Boolean(res?.ok),
+    message_id: res?.result?.message_id,
+    lang: targetLang,
+    visible: built.visibleItems.length,
+    masked: built.maskedItems.length,
+  };
 }
 
 async function _loadRecentPushedNewsMeta(env, stateKey) {
@@ -429,25 +638,26 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
 
   const text =
     `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文：</b>1 个频道替代 <b>Bloomberg / WSJ / FT</b> 高价订阅｜同题不刷屏｜点下方按钮每日免费领 2+5 完整图文与 5W1H 要点。\n` +
-    `🇷🇺 <b>Русский:</b> Один канал вместо платных Bloomberg/WSJ/FT — все новости ИИ без дублей, перевод на 15 языков и топ-инструменты.\n` +
-    `🇪🇸 <b>Español:</b> Un canal en lugar de suscripciones a Bloomberg/WSJ/FT — solo IA sin ruido y lectura directa en tu idioma.\n` +
-    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI記事を壁なしで直読｜重複なし・15言語翻訳・毎日2+5無料。\n\n` +
+    `🇨🇳 <b>中文：</b>1 个频道融合 <b>AI 前沿</b> + <b>全球财经</b>（彭博/WSJ/FT/路透）｜同题去重不刷屏｜每日签到自选 <b>AI (2+5)</b> 或 <b>财经 (5篇)</b>，支持单独开通或 <b>双料 VIP 7折</b>。\n` +
+    `🇷🇺 <b>Русский:</b> Один канал: ИИ + глобальные рынки (Bloomberg/WSJ/FT) — без дублей, перевод на 15 языков и скидка 30% на комбо-VIP.\n` +
+    `🇪🇸 <b>Español:</b> Un canal para IA y Finanzas Globales (Bloomberg/WSJ/FT) — sin spam y 30% DTO en pase combinado.\n` +
+    `🇯🇵 <b>日本語：</b>AI＋世界金融インテリジェンス（Bloomberg/WSJ/FT）を15言語で直読｜重複なし・Wパック30%OFF。\n\n` +
     `${vipBanner}\n\n` +
-    `#AINews #AI资讯 #НовостиИИ #NoticiasIA #AIニュース #Bloomberg #WSJ #OpenAI #AITools`;
+    `#AINews #MacroFinance #AI资讯 #全球财经 #Bloomberg #WSJ #FinancialTimes #OpenAI`;
 
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: "📅 Daily Check-in / 每日签到 (2+5)", url: buildActionDeepLink(env, "checkin") },
+        { text: "📅 Check-in / 每日签到 (AI 2+5 / 财经 5)", url: buildActionDeepLink(env, "checkin") },
       ],
       [
-        { text: "📰 Today 2+5 / 今日精选", url: buildActionDeepLink(env, "today") },
-        { text: "🌐 Language / 切换语言", url: buildActionDeepLink(env, "lang") },
+        { text: "🤖 AI Briefing", url: buildActionDeepLink(env, "today") },
+        { text: "💹 Finance Brief", url: buildActionDeepLink(env, "finance") },
       ],
       [
-        { text: "👑 Unlock VIP / 开通 VIP (USDT)", url: buildActionDeepLink(env, "vip") },
-        { text: "📤 Share Channel / 分享频道", url: buildShareGroupUrl(env, "", "en") },
+        { text: "👑 VIP & 7折双料", url: buildActionDeepLink(env, "vip") },
+        { text: "🌐 Language", url: buildActionDeepLink(env, "lang") },
+        { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
       ],
     ],
   };

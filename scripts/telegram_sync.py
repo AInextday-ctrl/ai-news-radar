@@ -25,8 +25,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-from crawlers.content_filters import is_paywall_or_login_noise
-
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -36,7 +34,10 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
+
+from crawlers.content_filters import is_paywall_or_login_noise
 MASTER_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
+FINANCE_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
 LEDGER_PATH = os.path.join(WORKSPACE_DIR, "data", "telegram_pushed_ledger.json")
 SITE_BASE_URL = os.getenv("SITE_BASE_URL", "https://ainewsradar.xyz").rstrip("/")
 
@@ -220,6 +221,9 @@ def is_premium_item(item: Dict[str, Any]) -> bool:
 def build_article_web_url(item: Dict[str, Any]) -> str:
     item_id = str(item.get("id") or "").strip()
     cat = str(item.get("category") or "news").strip()
+    if cat == "finance":
+        # Finance web dashboard stays strictly hidden/isolated from public links
+        return ""
     if not item_id:
         return SITE_BASE_URL
     if cat == "news":
@@ -259,11 +263,55 @@ def extract_body_zh(item: Dict[str, Any]) -> str:
     return content_zh
 
 
-def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    item_id = str(item.get("id") or "").strip()
-    cat = str(item.get("category") or "").strip()
-    if not item_id or cat not in {"news", "celebrity", "tools", "prompts"}:
+def _append_finance_signal_bullets(
+    item: Dict[str, Any],
+    bullets_en: List[Any],
+    bullets_zh: List[Any],
+) -> Tuple[List[str], List[str]]:
+    en_out = [str(b).strip()[:280] for b in bullets_en if str(b).strip()]
+    zh_out = [str(b).strip()[:280] for b in bullets_zh if str(b).strip()]
+
+    signals = item.get("trading_signals") if isinstance(item.get("trading_signals"), dict) else {}
+    sentiment = str(signals.get("sentiment") or "").strip().lower()
+    score = signals.get("sentiment_score")
+    assets = signals.get("related_assets") if isinstance(signals.get("related_assets"), list) else []
+    impact_level = str(signals.get("impact_level") or "").strip().lower()
+
+    if sentiment or assets:
+        sent_en = sentiment.upper() if sentiment else "NEUTRAL"
+        zh_map = {"bullish": "偏多", "bearish": "偏空", "neutral": "中性", "mixed": "多空分歧"}
+        sent_zh = zh_map.get(sentiment, "中性")
+        score_str = f" ({score:+.2f})" if isinstance(score, (int, float)) else ""
+        assets_str = ", ".join(str(a).strip() for a in assets[:4] if str(a).strip())
+        lvl_en = f" · {impact_level.upper()}" if impact_level else ""
+
+        sig_en = f"[Market Signal] Sentiment: {sent_en}{score_str}{lvl_en}"
+        sig_zh = f"【交易信号】情绪：{sent_zh}{score_str}"
+        if assets_str:
+            sig_en += f" · Assets: {assets_str}"
+            sig_zh += f" · 关联标的：{assets_str}"
+        if len(en_out) >= 5:
+            en_out = en_out[:4]
+        if len(zh_out) >= 5:
+            zh_out = zh_out[:4]
+        en_out.append(sig_en[:280])
+        zh_out.append(sig_zh[:280])
+
+    return en_out[:5], zh_out[:5]
+
+
+def transform_item_for_worker(
+    item: Dict[str, Any],
+    default_category: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    raw_id = str(item.get("id") or "").strip()
+    cat = str(default_category or item.get("category") or "").strip()
+    if not raw_id or cat not in {"news", "celebrity", "tools", "prompts", "finance"}:
         return None
+
+    item_id = raw_id
+    if cat == "finance" and not item_id.startswith("fn_"):
+        item_id = f"fn_{item_id}"
 
     title_en = str(item.get("title_en") or item.get("title") or "").strip()
     title_zh = str(item.get("title_zh") or title_en).strip()
@@ -324,22 +372,32 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     summary_zh_val = str(item.get("summary_zh") or "")[:600]
 
     # Never allow paywall/subscription barrier text into Telegram D1!
-    if cat == "news":
+    if cat in {"news", "finance"}:
         probe_texts = [body_en_val, body_zh_val, summary_en_val, summary_zh_val] + [str(b) for b in bullets_en + bullets_zh]
         if any(is_paywall_or_login_noise(t_str) for t_str in probe_texts if t_str):
             return None
+
+    if cat == "finance":
+        cover = ""
+        inline_images = []
+        clean_bullets_en, clean_bullets_zh = _append_finance_signal_bullets(item, bullets_en, bullets_zh)
+        is_paywalled_flag = True
+    else:
+        clean_bullets_en = [str(b).strip()[:280] for b in bullets_en[:5] if str(b).strip()]
+        clean_bullets_zh = [str(b).strip()[:280] for b in bullets_zh[:5] if str(b).strip()]
+        is_paywalled_flag = is_premium_item(item)
 
     return {
         "id": item_id,
         "category": cat,
         "source": source_str,
-        "is_paywalled": is_premium_item(item),
+        "is_paywalled": is_paywalled_flag,
         "title_en": title_en[:240],
         "title_zh": title_zh[:240],
         "summary_en": summary_en_val,
         "summary_zh": summary_zh_val,
-        "bullets_en": [str(b).strip()[:280] for b in bullets_en[:5] if str(b).strip()],
-        "bullets_zh": [str(b).strip()[:280] for b in bullets_zh[:5] if str(b).strip()],
+        "bullets_en": clean_bullets_en,
+        "bullets_zh": clean_bullets_zh,
         "body_en": body_en_val,
         "body_zh": body_zh_val,
         "cover_image": cover,
@@ -426,12 +484,48 @@ def collect_items_to_sync(
     return selected
 
 
+def collect_finance_items_to_sync(
+    finance_path: str = FINANCE_DATA_PATH,
+    synced_ledger: Optional[Dict[str, str]] = None,
+    seed_mode: bool = False,
+    limit: int = 50,
+) -> List[Dict[str, Any]]:
+    if not os.path.exists(finance_path):
+        print(f"ℹ️ [Telegram Sync] Finance file not found (skipping): {finance_path}")
+        return []
+
+    with open(finance_path, "r", encoding="utf-8") as f:
+        fin_data = json.load(f)
+
+    raw_items = fin_data.get("items") or []
+    ledger = synced_ledger or {}
+    sorted_items = sorted(
+        (x for x in raw_items if isinstance(x, dict)),
+        key=lambda x: str(x.get("raw_published_at") or x.get("processed_at") or ""),
+        reverse=True,
+    )
+
+    selected: List[Dict[str, Any]] = []
+    for item in sorted_items[:limit]:
+        raw_id = str(item.get("id") or "").strip()
+        if not raw_id:
+            continue
+        prefixed_id = raw_id if raw_id.startswith("fn_") else f"fn_{raw_id}"
+        if not seed_mode and (prefixed_id in ledger or raw_id in ledger):
+            continue
+        transformed = transform_item_for_worker(item, default_category="finance")
+        if transformed:
+            selected.append(transformed)
+    return selected
+
+
 def sync_to_worker(
     worker_url: str,
     sync_secret: str,
     items: List[Dict[str, Any]],
     skip_realtime_push: bool = False,
     push_public_digest: bool = False,
+    push_finance_digest: bool = False,
     replace_daily_tools: bool = False,
     replace_practical_hub: bool = False,
     replace_celebrity: bool = False,
@@ -456,6 +550,7 @@ def sync_to_worker(
             "mark_seeded_pushed": skip_realtime_push,
             "flush_realtime_push": (not skip_realtime_push) if is_last else False,
             "push_public_digest": push_public_digest if is_last else False,
+            "push_finance_digest": push_finance_digest if is_last else False,
             "replace_daily_tools": replace_daily_tools if is_first else False,
             "replace_practical_hub": replace_practical_hub if is_first else False,
             "replace_celebrity": replace_celebrity if is_first else False,
@@ -478,6 +573,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sync AI News Radar master data to Telegram Bot Cloudflare Worker")
     parser.add_argument("--seed", action="store_true", help="Initial bulk seed (skips VIP real-time DM push)")
     parser.add_argument("--push-digest", action="store_true", help="Also trigger a public group digest after sync")
+    parser.add_argument("--push-finance-digest", action="store_true", help="Also trigger a scheduled finance digest after sync")
     parser.add_argument("--dry-run", action="store_true", help="Inspect items to sync without sending HTTP requests")
     parser.add_argument("--skip-live-tools", action="store_true", help="Skip live 4-source 24h tools fetch")
     args = parser.parse_args()
@@ -487,6 +583,9 @@ def main() -> None:
 
     ledger = load_ledger()
     items = collect_items_to_sync(MASTER_DATA_PATH, ledger, seed_mode=args.seed)
+    fin_items = collect_finance_items_to_sync(FINANCE_DATA_PATH, ledger, seed_mode=args.seed)
+    if fin_items:
+        items = items + fin_items
 
     # Always refresh live 4-source 24-hour surging AI tools (GitHub Daily + HF + Product Hunt + Show HN)
     daily_tools: List[Dict[str, Any]] = []
@@ -524,13 +623,14 @@ def main() -> None:
 
     prem_count = sum(1 for x in items if x["category"] == "news" and x["is_paywalled"])
     std_count = sum(1 for x in items if x["category"] == "news" and not x["is_paywalled"])
+    fin_count = sum(1 for x in items if x["category"] == "finance")
     tools_count = sum(1 for x in items if x["category"] == "tools")
     hub_count = len(hub_items)
     print(
         f"🤖 [Telegram Sync] Prepared {len(items)} items "
-        f"(premium_news={prem_count}, standard_news={std_count}, "
+        f"(premium_news={prem_count}, standard_news={std_count}, finance={fin_count}, "
         f"daily_24h_tools={tools_count}, practical_hub={hub_count}, "
-        f"celebs_prompts={len(items) - prem_count - std_count - tools_count - hub_count})"
+        f"celebs_prompts={len(items) - prem_count - std_count - fin_count - tools_count - hub_count})"
     )
 
     if args.dry_run:
@@ -542,7 +642,7 @@ def main() -> None:
         print("ℹ️ [Telegram Sync] TG_WORKER_URL or TG_SYNC_SECRET not configured; skipping safely.")
         return
 
-    if not items and not args.push_digest:
+    if not items and not args.push_digest and not args.push_finance_digest:
         print("✅ [Telegram Sync] No new incremental items to sync.")
         return
 
@@ -553,6 +653,7 @@ def main() -> None:
         items=items,
         skip_realtime_push=args.seed,
         push_public_digest=args.push_digest,
+        push_finance_digest=args.push_finance_digest,
         replace_daily_tools=bool(daily_tools),
         replace_practical_hub=bool(hub_items),
         replace_celebrity=has_celebs,

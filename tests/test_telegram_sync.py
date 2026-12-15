@@ -85,7 +85,7 @@ class TestTelegramSync(unittest.TestCase):
         )
         self.assertIsNotNone(celeb)
         assert celeb is not None
-        self.assertTrue(celeb["title_en"].startswith("Sam Altman:"))
+        self.assertEqual(celeb["title_en"], "Big day ahead for reasoning models")
         self.assertIn("Second paragraph", celeb["body_en"])
         import json
         from scripts.telegram_sync import _score_celebrity_item
@@ -135,6 +135,61 @@ class TestTelegramSync(unittest.TestCase):
                 # Ensure zero Chinese characters in EN fields
                 self.assertEqual(re.findall(r"[\u4e00-\u9fff]", item["title_en"]), [])
                 self.assertEqual(re.findall(r"[\u4e00-\u9fff]", item["body_en"]), [])
+
+    def test_transform_and_collect_finance_items_stay_isolated(self) -> None:
+        import json
+        import tempfile
+        from scripts.telegram_sync import (
+            build_article_web_url,
+            collect_finance_items_to_sync,
+            transform_item_for_worker,
+        )
+
+        fin_raw = {
+            "id": "fin999abc123",
+            "category": "finance",
+            "source": "Bloomberg",
+            "title_en": "Fed Signals Slower Rate Cuts After Inflation Uptick",
+            "title_zh": "美联储因通胀反弹暗示放缓降息步伐",
+            "summary_en": "Treasury yields surged after the CPI print.",
+            "summary_zh": "CPI 数据公布后美债收益率飙升。",
+            "fact_bullets_en": ["Core CPI +3.3% YoY"],
+            "fact_bullets_zh": ["核心 CPI 同比上涨 3.3%"],
+            "paragraphs": ["Para one macro", "Para two yields"],
+            "paragraphs_zh": ["第一段宏观", "第二段美债"],
+            "cover_image": "https://assets.bwbx.io/img.jpg",
+            "inline_images": ["https://assets.bwbx.io/img2.jpg"],
+            "url": "https://bloomberg.com/news/fed-cpi",
+            "raw_published_at": "2026-12-15T13:30:00+00:00",
+            "trading_signals": {
+                "sentiment": "bearish",
+                "sentiment_score": -0.65,
+                "impact_level": "high",
+                "related_assets": ["BTC", "SPY", "DXY"],
+            },
+        }
+        self.assertEqual(build_article_web_url(fin_raw), "")
+        tx = transform_item_for_worker(fin_raw, default_category="finance")
+        self.assertIsNotNone(tx)
+        assert tx is not None
+        self.assertEqual(tx["id"], "fn_fin999abc123")
+        self.assertEqual(tx["category"], "finance")
+        self.assertTrue(tx["is_paywalled"])
+        self.assertEqual(tx["web_url"], "")
+        self.assertEqual(tx["cover_image"], "")
+        self.assertEqual(tx["inline_images"], [])
+        self.assertTrue(any("BEARISH" in b and "BTC" in b for b in tx["bullets_en"]))
+        self.assertTrue(any("偏空" in b and "BTC" in b for b in tx["bullets_zh"]))
+
+        with tempfile.TemporaryDirectory() as td:
+            fin_path = os.path.join(td, "fin.json")
+            with open(fin_path, "w", encoding="utf-8") as f:
+                json.dump({"items": [fin_raw]}, f)
+            seeded = collect_finance_items_to_sync(fin_path, synced_ledger={"fn_fin999abc123": "2026-12-15"}, seed_mode=False)
+            self.assertEqual(seeded, [])
+            forced = collect_finance_items_to_sync(fin_path, synced_ledger={"fn_fin999abc123": "2026-12-15"}, seed_mode=True)
+            self.assertEqual(len(forced), 1)
+            self.assertEqual(forced[0]["id"], "fn_fin999abc123")
 
 
 if __name__ == "__main__":

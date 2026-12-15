@@ -19,10 +19,13 @@ crons = ["*/1 * * * *"]
 [vars]
 BOT_USERNAME = "AINewsRadarxyBot"
 TG_PUBLIC_CHAT_ID = "@AINewsRadarDaily"
+CHANNEL_TITLE = "AI & Finance Radar | AI情报 · 全球财经内参"
+CHANNEL_DESCRIPTION = "AI & Global Finance Intel (Bloomberg·WSJ·FT·Reuters) | 前沿AI · 全球财经内参 · 同题去重不刷屏 · 开盘定时速递 · 15语直读 | Free Check-in & 7折双料VIP 👉 @AINewsRadarxyBot"
 SITE_BASE_URL = "https://ainewsradar.xyz"
 DEFAULT_LANG = "en"
 FREE_PREMIUM_QUOTA = "2"
 FREE_STANDARD_QUOTA = "5"
+FINANCE_FREE_QUOTA = "5"
 
 # Pricing (USDT) — adjust anytime without modifying code
 PRICE_MONTH_USDT = "6.9"
@@ -31,11 +34,12 @@ PRICE_YEAR_USDT = "49.9"
 FOUNDING_LIMIT = "100"
 FOUNDING_QUARTER_USDT = "12.9"
 FOUNDING_YEAR_USDT = "39.9"
+BUNDLE_DISCOUNT = "0.7"
 
-# Scheduled public group digest times (UTC HH:MM, comma-separated — 5-language timezone rotation)
-# 00:30 UTC (ZH 08:30 Beijing), 03:00 UTC (JA 12:00 Tokyo), 06:00 UTC (RU 09:00 Moscow),
-# 12:30 UTC (EN 08:30 US East), 17:30 UTC (ES 18:30 Madrid / LatAm noon)
+# Scheduled public channel digest times (UTC HH:MM)
 DIGEST_UTC_SLOTS = "00:30,03:00,06:00,12:30,17:30"
+# Scheduled finance channel rhythm (Asia/London/US 08:30 ET/FOMC/Wall St Close — post CI sync)
+FINANCE_UTC_SLOTS = "00:35,07:35,13:35,19:00,22:45"
 
 # Base EVM RPC endpoint (free public endpoint, or replace with Alchemy/QuickNode URL)
 BASE_RPC_URL = "https://mainnet.base.org"
