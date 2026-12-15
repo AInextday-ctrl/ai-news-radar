@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-15 22:12:16 UTC",
+  "generated_at": "2026-12-15 23:10:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-15 22:12:16 UTC",
+      "updated_at": "2026-12-15 23:10:08 UTC",
       "headline_item": {
-        "id": "425a99fa9dffce3a",
-        "tag_zh": "⚡ 职场提效",
-        "tag_en": "⚡ Workplace AI",
-        "title_zh": "谷歌Gemini桌面自动化功能免费开放",
-        "title_en": "Gemini’s computer use is now free on Mac",
-        "source": "The Verge",
-        "author": "Stevie Bonifield",
-        "cover_image": "https://ainewsradar.xyz/images/verge_738af882bb5a1db1.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_738af882bb5a1db1.jpg",
-        "published_at": "2026-12-15T21:45:14+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-        "event_summary_zh": "谷歌在macOS版Gemini应用中免费推出电脑控制功能，支持自动处理文件编辑、表单填写及跨应用任务",
-        "event_summary_en": "Google has expanded its macOS Gemini desktop automation feature to free personal accounts in the US, India, Japan, and Korea, enabling AI to execute cross-app tasks such as data extraction and batch processing. The update integrates Apple’s native application suite and introduces new Windows features, including floating chat windows, to maintain competitiveness in the AI agent space.",
+        "id": "2efc1f4faeec1341",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "谷歌发布Gemini Decision 2决策模型",
+        "title_en": "Gemini Decision 2: A frontier decision model",
+        "source": "Google Blog",
+        "author": "Felix Yu",
+        "cover_image": "/images/googleblog_59e41d76cfcd.jpg",
+        "image_url": "/images/googleblog_59e41d76cfcd.jpg",
+        "published_at": "2026-12-15T22:10:00+00:00",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "event_summary_zh": "谷歌推出Gemini Decision 2决策模型，优化多模态与长上下文推理，实现毫秒级决策评分",
+        "event_summary_en": "Google released Gemini Decision 2, a frontier decision model achieving a score of 79 on the Artificial Analysis Decision Index. By directly outputting probability scores instead of generative text, it optimizes agentic workflows such as compliance auditing and query routing with 256K context windows.",
         "core_facts_zh": [
-          "【核心事件】谷歌（Google）在macOS及Windows端Gemini应用程序：开放免费的桌面自动控制功能及系统级应用集成",
-          "【起因与机理】通过端侧部署的AI代理能力，提升用户在复杂桌面环境下的工作流自动化水平",
-          "【核心事实细节】Gemini桌面自动化功能向指定地区个人账户免费开放。",
-          "【各方立场与态度】Windows版本新增Alt+G悬浮窗与本地文件夹调用功能。"
+          "【核心事件】谷歌公司：发布决策模型Gemini Decision 2，支持多模态输入，端到端延迟降低至120-170毫秒",
+          "【起因与机理】应对AI代理对结构化决策与高性能推理的迫切需求",
+          "【关键数据与实测】谷歌发布Gemini Decision 2，该决策模型在人工智能分析决策指数中获得79分。",
+          "【各方立场与态度】旨在增强AI代理在复杂业务场景下的路由、分级与合规判断能力。"
         ],
         "core_facts_en": [
-          "[Core Event] Google: Launched free desktop automation capabilities and native app integration",
-          "[Root Cause & Mechanism] To increase productivity via on-device AI agents in complex desktop environments",
-          "[Key Technical Spec] Gemini computer use features now free for personal accounts in select regions.",
-          "[Scope & Next Steps] Windows update includes Alt+G floating windows and local folder access."
+          "[Core Event] Google (Google AI Studio): Launched Gemini Decision 2, supporting multimodal inputs with 120-170ms latency",
+          "[Root Cause & Mechanism] To address the need for high-performance, structured decision-making in AI agents",
+          "[Key Metrics] Supports 256K context and multimodal inputs with sub-170ms latency.",
+          "[Key Position & Outlook] Optimized for agentic routing, classification, and compliance auditing."
         ],
-        "industry_impact_zh": "科技巨头正加速通过桌面Agent化将AI从单一对话框推向系统底层，试图通过接管GUI交互来锁定用户操作流程。随着AI模型对桌面指令解析能力的提升，操作系统的交互逻辑将被重塑，开发者需防范大模型平台对应用生态的进一步“去中间化”。",
-        "industry_impact_en": "Tech giants are aggressively transitioning AI from chatbots to desktop-level agents to capture core user workflows by controlling GUI interactions. As models improve in interpretative desktop logic, traditional OS interaction patterns are being reshaped, forcing developers to contend with potential platform-level disintermediation."
+        "industry_impact_zh": "模型范式正从泛化的文本生成向针对特定业务逻辑的结构化输出演进，决策模型通过消除生成过程中的冗余开销，构成了AI代理闭环执行的核心引擎。此举预示着AI应用重心将从对话交互转向高度集成化的任务执行与决策自动化。",
+        "industry_impact_en": "The paradigm is shifting from generalized text generation to structured, task-specific inference, positioning decision models as the execution engine for AI agents. This marks a strategic transition from conversational interfaces to integrated, automated task completion."
       },
       "headlines": [
+        {
+          "id": "2efc1f4faeec1341",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌发布Gemini Decision 2决策模型",
+          "title_en": "Gemini Decision 2: A frontier decision model",
+          "source": "Google Blog",
+          "author": "Felix Yu",
+          "cover_image": "/images/googleblog_59e41d76cfcd.jpg",
+          "image_url": "/images/googleblog_59e41d76cfcd.jpg",
+          "published_at": "2026-12-15T22:10:00+00:00",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "event_summary_zh": "谷歌推出Gemini Decision 2决策模型，优化多模态与长上下文推理，实现毫秒级决策评分",
+          "event_summary_en": "Google released Gemini Decision 2, a frontier decision model achieving a score of 79 on the Artificial Analysis Decision Index. By directly outputting probability scores instead of generative text, it optimizes agentic workflows such as compliance auditing and query routing with 256K context windows.",
+          "core_facts_zh": [
+            "【核心事件】谷歌公司：发布决策模型Gemini Decision 2，支持多模态输入，端到端延迟降低至120-170毫秒",
+            "【起因与机理】应对AI代理对结构化决策与高性能推理的迫切需求",
+            "【关键数据与实测】谷歌发布Gemini Decision 2，该决策模型在人工智能分析决策指数中获得79分。",
+            "【各方立场与态度】旨在增强AI代理在复杂业务场景下的路由、分级与合规判断能力。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google (Google AI Studio): Launched Gemini Decision 2, supporting multimodal inputs with 120-170ms latency",
+            "[Root Cause & Mechanism] To address the need for high-performance, structured decision-making in AI agents",
+            "[Key Metrics] Supports 256K context and multimodal inputs with sub-170ms latency.",
+            "[Key Position & Outlook] Optimized for agentic routing, classification, and compliance auditing."
+          ],
+          "industry_impact_zh": "模型范式正从泛化的文本生成向针对特定业务逻辑的结构化输出演进，决策模型通过消除生成过程中的冗余开销，构成了AI代理闭环执行的核心引擎。此举预示着AI应用重心将从对话交互转向高度集成化的任务执行与决策自动化。",
+          "industry_impact_en": "The paradigm is shifting from generalized text generation to structured, task-specific inference, positioning decision models as the execution engine for AI agents. This marks a strategic transition from conversational interfaces to integrated, automated task completion."
+        },
         {
           "id": "425a99fa9dffce3a",
           "tag_zh": "⚡ 职场提效",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI代理的“决策中枢”正在从通用大模型向专用判别式模型分流，这是AI产业从单纯堆叠参数迈向系统性能优化的关键信号。通过专门的决策模型剥离重复性逻辑，企业能在降低算力成本的同时显著提升任务执行的实时性。",
           "industry_impact_en": "The 'decision-making hub' of AI agents is shifting from general-purpose LLMs to specialized discriminative models, signaling a pivot in the AI industry from mere parameter scaling to architectural efficiency. Offloading repetitive logic to dedicated models reduces compute costs while significantly enhancing task execution latency."
-        },
-        {
-          "id": "1d821e98b598db99",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic呼吁立法强制模型评估",
-          "title_en": "Policy principles for embedding independent evaluators in frontier AI companies",
-          "source": "Anthropic",
-          "author": "Anthropic 官方动态",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_832834645f587d22.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_832834645f587d22.jpg",
-          "published_at": "2026-12-15T21:42:11+00:00",
-          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
-          "event_summary_zh": "Anthropic发布政策原则，呼吁立法强制要求前沿AI公司接入独立外部评估机构，以降低系统性安全风险",
-          "event_summary_en": "Anthropic has released a set of policy principles advocating for mandatory integration of Independent Verification Organizations (IVOs) into frontier AI companies to ensure safety and transparency. They urge policymakers to mandate ongoing external audits for models exceeding specific training compute thresholds, aiming to mitigate catastrophic risks and address the current lack of regulatory oversight.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic在AI前沿技术合规与政府政策领域：提出嵌入式独立评估机制，要求政府立法监管",
-            "【起因与机理】弥补企业自我监管的局限性，缓解公众对前沿AI模型潜在系统性风险的担忧",
-            "【关键技术规格】核心建议：强制前沿AI公司接入独立的第三方验证机构。",
-            "【行业影响与走向】目标：确立透明的风险评估框架，解决商业机密与安全审计的平衡。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic: Proposed embedded independent evaluation framework and urged legislative mandates",
-            "[Root Cause & Mechanism] To address the limitations of corporate self-regulation and systemic AI risks",
-            "[Key Fact Detail] Core proposal: Mandatory integration of independent third-party verification.",
-            "[Industry Impact & Outlook] Objective: Establish transparent risk assessment frameworks balancing trade secrets and security."
-          ],
-          "industry_impact_zh": "Anthropic推动的“嵌入式监管”本质上是通过合规成本构筑护城河，利用立法手段向中小玩家设立技术准入障碍。这种尝试将独立安全评估转化为行业基础设施，未来可能演变为大型AI实验室与监管机构博弈的关键筹码。",
-          "industry_impact_en": "Anthropic’s push for 'embedded regulation' effectively creates a defensive moat via compliance costs, raising entry barriers for smaller players. By formalizing independent safety evaluation as industry infrastructure, these companies are positioning themselves to shape future AI governance frameworks in their favor."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-15 22:12:16 UTC",
+      "updated_at": "2026-12-15 23:10:08 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-15 22:12:16 UTC",
+      "updated_at": "2026-12-15 23:10:08 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "185.8k",
+        "stars": "185.9k",
         "weekly_growth_zh": "本周暴增 +20,076 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+20,076 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "185.8k",
+          "stars": "185.9k",
           "weekly_growth_zh": "本周暴增 +20,076 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+20,076 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "28.2k",
-          "weekly_growth_zh": "本周暴增 +14,984 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,984 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,972 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,972 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,984 Stars (总星标 28,180)",
+            "📈 社区热度指数级飙升：本周新增 +14,972 Stars (总星标 28,245)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,984 stars this week (28,180 total)",
+            "📈 Exponential community momentum: +14,972 stars this week (28,245 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
