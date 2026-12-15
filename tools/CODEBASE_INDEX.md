@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-15 07:58:15 UTC` | **代码文件**: `160` 个 | **索引符号**: `1883` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-15 08:11:11 UTC` | **代码文件**: `160` 个 | **索引符号**: `1884` 个 | **注册信源**: `42` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -141,8 +141,8 @@
 - [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (16.4 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (12.2 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
 - [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (6.5 KB): `escapeHtml, tgCall, sendMessage, editMessageText, sendPhoto...`
-- [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (11.8 KB): `parseJsonArray, localizeArticlesBatch, getLocalizedArticle`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (53.2 KB): `fetch`
+- [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (13.1 KB): `parseJsonArray, getTranslateApiKeys, localizeArticlesBatch, getLocalizedArticle`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (55.0 KB): `fetch`
 
 ### 工程运维与自动化工具链 (DevOps, Index & Catalog Tools)
 *极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。*

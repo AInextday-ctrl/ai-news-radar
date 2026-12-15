@@ -26,7 +26,7 @@ import {
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
-import { localizeArticlesBatch } from "../src/translator.js";
+import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { isUserInDndWindow } from "../src/db.js";
@@ -1064,6 +1064,60 @@ test("localizeArticlesBatch translates all digest headlines in 1 Gemini batch ca
     assert.ok(digest.text.includes("ГЛАВНОЕ В ИИ"));
     assert.ok(digest.text.includes("Cloudflare подписала вычислительную сделку на $8,6 млрд"));
     assert.ok(!digest.text.includes("Cloudflare Signs $8.6 Billion"), "English headline must be translated into Russian");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("getTranslateApiKeys isolates comma-separated TELEGRAM_TRANSLATE_KEY pool and rotates cleanly on 429", async () => {
+  assert.deepEqual(
+    getTranslateApiKeys({
+      TELEGRAM_TRANSLATE_KEY: "key_tg_1, key_tg_2",
+      GEMINI_API_KEY: "main_site_key",
+    }),
+    ["key_tg_1", "key_tg_2"],
+    "Dedicated TELEGRAM_TRANSLATE_KEY must isolate completely from main-site GEMINI_API_KEY"
+  );
+  assert.deepEqual(
+    getTranslateApiKeys({ GEMINI_API_KEY: "fallback_1,fallback_2" }),
+    ["fallback_1", "fallback_2"]
+  );
+
+  const triedKeys = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = new URL(String(url));
+    const k = u.searchParams.get("key");
+    triedKeys.push(k);
+    if (k === "key_tg_1") {
+      return new Response(JSON.stringify({ error: { code: 429, message: "quota" } }), { status: 429 });
+    }
+    return new Response(
+      JSON.stringify({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ x1: "Перевод через второй ключ" }) }] } }],
+      }),
+      { status: 200 }
+    );
+  };
+
+  const mockEnv = {
+    TELEGRAM_TRANSLATE_KEY: "key_tg_1,key_tg_2",
+    GEMINI_API_KEY: "main_site_key",
+    DB: {
+      prepare: () => ({
+        bind: () => ({
+          all: async () => ({ results: [] }),
+          run: async () => ({ success: true }),
+        }),
+      }),
+    },
+  };
+
+  try {
+    const res = await localizeArticlesBatch(mockEnv, [{ id: "x1", title_en: "AI Release" }], "ru");
+    assert.deepEqual(triedKeys, ["key_tg_1", "key_tg_2"]);
+    assert.ok(!triedKeys.includes("main_site_key"), "Must NEVER fall back to main-site GEMINI_API_KEY");
+    assert.equal(res.get("x1")?.title, "Перевод через второй ключ");
   } finally {
     globalThis.fetch = origFetch;
   }

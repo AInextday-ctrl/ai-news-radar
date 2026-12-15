@@ -56,5 +56,6 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 # - ADMIN_USER_IDS            : Comma-separated Telegram numeric user IDs of admins
 # - WALLET_TRC20_ADDRESS      : Your Tron TRC20 cold wallet address (T...)
 # - WALLET_BASE_ADDRESS       : Your Base EVM cold wallet address (0x...)
-# - GEMINI_API_KEY            : (Optional) Gemini API key for on-demand 13-language translation
+# - TELEGRAM_TRANSLATE_KEY    : Dedicated comma-separated Gemini API keys for Telegram 13-lang translation
+# - GEMINI_API_KEY            : (Fallback) Gemini API key for on-demand 13-language translation
 # - TRONGRID_API_KEY          : (Optional) Free TronGrid Pro API key for higher rate limits

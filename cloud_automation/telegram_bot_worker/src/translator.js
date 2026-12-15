@@ -28,7 +28,25 @@ function _mapGtxLang(lang) {
   return String(lang || "en").split("-")[0] || "en";
 }
 
+/**
+ * Extracts dedicated Telegram translation API keys from `TELEGRAM_TRANSLATE_KEY`
+ * (comma-separated supported), falling back to `GEMINI_API_KEY` only when unset.
+ */
+export function getTranslateApiKeys(env) {
+  const dedicatedRaw = String(env?.TELEGRAM_TRANSLATE_KEY || "").trim();
+  const sourceRaw = dedicatedRaw || String(env?.GEMINI_API_KEY || "").trim();
+  if (!sourceRaw) return [];
+  const keys = sourceRaw
+    .split(/[,\s]+/)
+    .map((k) => k.trim())
+    .filter((k) => k && k !== "your_gemini_api_key_here");
+  return [...new Set(keys)];
+}
+
 async function _callGeminiJson(env, prompt, timeoutMs = 15000) {
+  const keys = getTranslateApiKeys(env);
+  if (!keys.length) return null;
+
   const modelChain = [
     ...new Set([
       env.GEMINI_MODEL || "gemini-3.5-flash-lite",
@@ -39,35 +57,49 @@ async function _callGeminiJson(env, prompt, timeoutMs = 15000) {
     ]),
   ];
 
+  const badKeys = new Set();
   for (const model of modelChain) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: "application/json",
-          },
-        }),
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        if (rawText) {
-          return JSON.parse(_stripJsonFences(rawText));
+    for (const apiKey of keys) {
+      if (badKeys.has(apiKey)) continue;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: "application/json",
+            },
+          }),
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (rawText) {
+            return JSON.parse(_stripJsonFences(rawText));
+          }
+          continue;
         }
-      } else if (![404, 429, 500, 502, 503].includes(res.status)) {
-        return null;
+        // Invalid/blocked key -> permanently skip this key for remaining models & try next key
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          badKeys.add(apiKey);
+          continue;
+        }
+        // Rate-limited (429) on this key's GCP project -> immediately try next key on same model
+        if (res.status === 429) {
+          continue;
+        }
+        // Model-level issue (404/500/502/503) -> move to next model in fallback chain
+        break;
+      } catch {
+        clearTimeout(timer);
       }
-    } catch {
-      clearTimeout(timer);
     }
   }
   return null;
@@ -109,6 +141,7 @@ export async function localizeArticlesBatch(env, articles = [], lang = "en") {
   const list = (Array.isArray(articles) ? articles : []).filter((a) => a && a.id);
   if (!list.length) return resultMap;
 
+  const hasTranslateKey = getTranslateApiKeys(env).length > 0;
   const missing = [];
   for (const a of list) {
     const id = String(a.id);
@@ -119,7 +152,7 @@ export async function localizeArticlesBatch(env, articles = [], lang = "en") {
     }
     if (lang === "zh-hans") {
       const zhTitle = String(a.title_zh || "").trim();
-      if (/[\u4e00-\u9fff]/.test(zhTitle) || !env.GEMINI_API_KEY) {
+      if (/[\u4e00-\u9fff]/.test(zhTitle) || !hasTranslateKey) {
         resultMap.set(id, { title: zhTitle || fallbackTitle });
         continue;
       }
@@ -164,7 +197,7 @@ export async function localizeArticlesBatch(env, articles = [], lang = "en") {
     stillMissing.push(...missing);
   }
 
-  if (!stillMissing.length || !env?.GEMINI_API_KEY) {
+  if (!stillMissing.length || !hasTranslateKey) {
     return resultMap;
   }
 
@@ -243,10 +276,12 @@ export async function getLocalizedArticle(env, article, lang = "en", { titleOnly
     };
   }
 
+  const hasTranslateKey = getTranslateApiKeys(env).length > 0;
+
   if (lang === "zh-hans") {
     const rawTitleZh = String(article.title_zh || "").trim();
     const hasCjk = /[\u4e00-\u9fff]/.test(rawTitleZh);
-    if (hasCjk || !env.GEMINI_API_KEY) {
+    if (hasCjk || !hasTranslateKey) {
       return {
         title: rawTitleZh || article.title_en || "",
         summary: article.summary_zh || article.summary_en || "",
@@ -273,7 +308,7 @@ export async function getLocalizedArticle(env, article, lang = "en", { titleOnly
     };
   }
 
-  // Fallback to English cleanly if GEMINI_API_KEY is not configured
+  // Fallback to English cleanly if translation keys are not configured
   const fallback = {
     title: article.title_en || article.title_zh || "",
     summary: article.summary_en || article.summary_zh || "",
@@ -281,7 +316,7 @@ export async function getLocalizedArticle(env, article, lang = "en", { titleOnly
     body: article.body_en || article.summary_en || "",
   };
 
-  if (!env.GEMINI_API_KEY) {
+  if (!hasTranslateKey) {
     return fallback;
   }
 
