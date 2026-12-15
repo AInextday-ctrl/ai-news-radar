@@ -109,4 +109,17 @@
 - `crawlers/politico_crawler.py` (`is_politico_url`, `crawl_politico`)：双向元数据图床提取并剥离 Playbook 订阅广告。
 - `crawlers/theregister_crawler.py` (`is_theregister_url`, `crawl_theregister`)：剥离赞助白皮书推广与评论区并本地化 `regmedia` 配图。
 
+---
+
+## 9. 复用爬虫的混合同步、无图降级与跨层去重守则 (Hybrid Finance / OKX Pipeline)
+
+当非视觉/量化下游（如 `scripts/finance_news_pipeline.py` 与 `scripts/finance_local_feed.py`）复用 `bloomberg`、`wsj`、`ft`、`reuters`、`cnbc`、`coindesk` 等隔离爬虫时：
+1. **A+B 双层混合与本地隔离**：Layer A 优先通过 `If-None-Match (ETag)` 拉取云端信号流（`HTTP 304` 零流量复用）；仅当云端不可达或超期时自动切入 Layer B `--local-lite`，且本地输出严格限定于 `data/finance/local_*`，严禁写入 `public/` 或 `public/images/`。
+2. **零图片下载抑制 (`--local-lite`)**：本地交易降级模式必须透传 `localize_cover=False` 并启用 `_suppress_crawler_image_downloads()` 临时屏蔽锁死爬虫的图片本地化函数（`finally` 保证还原），杜绝无用磁盘图片 I/O。
+3. **四重去重与预解码跳过**：
+   - RSS 抓取启用 `ETag`/`If-Modified-Since` 304 跳过；
+   - **解码前标题预去重**：在调用慢速 `resolve_google_news_url()` 之前先执行 `is_duplicate_story()`（URL/ID/标题指纹/Jaccard ≥ 0.72），命中即跳过 Google News 跳转请求；
+   - 缓存命中且有 ≥ 3 段正文时严禁重爬原站网页（缺译文仅补调 AI 研判）；
+   - 跨层合并经 `merge_deduplicated_signals()` 优先保留含中文研判的富条目。
+
 

@@ -1,7 +1,7 @@
 # AI News Radar 核心架构、数据契约与符号依赖索引 (Architecture & Data Contract Index)
 
-> **版本**：v6.0  
-> **适用范围**：AI News Radar 全栈系统（采集、39 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 23 项 CI 硬门禁）  
+> **版本**：v7.0  
+> **适用范围**：AI News Radar 全栈系统（采集、39 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 独立财经内参/OKX 信号接口 + 23 项 CI 硬门禁）  
 > **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)、[`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)
 
 ---
@@ -36,10 +36,17 @@ flowchart TD
         D3["scripts/telegram_sync.py -> cloud_automation/telegram_bot_worker/ (D1 + ranker.js)"]
     end
 
+    subgraph FinanceSubsystem ["4b. 隔离财经内参与 OKX 本地信号 (Isolated Finance Wire)"]
+        F1["scripts/finance_news_pipeline.py (独立 FINANCE_API_KEY 复用 11 路付费爬虫)"]
+        F2["public/fin-desk-9k4x7m/ (noindex 纯英文 HTML 骨架 + desk.js)"]
+        F3["scripts/finance_local_feed.py (A+B 混合 ETag 同步 + 无图本地降级 + 127.0.0.1:8788)"]
+    end
+
     subgraph QualityGates ["5. 质量防护与防回退门禁 (Quality Gates)"]
         E1["tools/verify_code_integrity.py - 反模式/单测/内容指纹索引/规则预算"]
         E2["tools/audit_source_crawlers.py + tools/safe_sync.py - 爬虫审计与防旧数据回退"]
         E3["tests/test_data_quality_gate.py - 23 项 CI 生产数据硬性断言"]
+        E4["tests/test_finance_news_pipeline.py - 密钥隔离、A+B 去重与 HTML 零中文校验"]
     end
 
     DataProducers --> DataProcessors
@@ -47,6 +54,8 @@ flowchart TD
     DataStorage --> DualRendering
     DualRendering -.-> QualityGates
     DataStorage -.-> QualityGates
+    A3 -.-> FinanceSubsystem
+    FinanceSubsystem -.-> QualityGates
 ```
 
 ---
@@ -79,6 +88,12 @@ flowchart TD
 - 必含字段：`full_text_en`, `full_text_zh`, `author`, `author_handle`, `url`
 - 约束：长推文多段落无损保真（保留 `\n\n`，严禁抹平为单行，中英文段落数对齐）。
 
+### 4. 财经交易信号契约 (`category: "finance"` / `finance_signals_feed.json`)
+
+- 存储隔离：云端/网页数据存 `data/finance/{latest_finance_news,finance_signals_feed}.json` 与 `public/fin-desk-9k4x7m/data/`；本地混合与降级状态存 `.gitignore` 忽略的 `data/finance/local_okx_signals.json`。
+- 信号字段：`id`, `published_at`, `source`, `sector` (`macro|crypto|markets|rates_fx|commodities|deals`), `sentiment` (`bullish|bearish|neutral|mixed`), `sentiment_score` (`-1.0..1.0`), `impact_level` (`high|medium|low`), `crypto_relevance` (`0.0..1.0`), `related_assets`, `macro_events`, `market_impact_en/zh`。
+- 安全约束：独立密钥 `FINANCE_API_KEY` 严格隔离，严禁借用 `GEMINI_API_KEY*`；`public/fin-desk-9k4x7m/index.html` 严禁含中文字符且强制 `noindex, nofollow`。
+
 ---
 
 ## 三、 跨文件关键符号与调用索引表 (Symbol Cross-Reference)
@@ -97,6 +112,7 @@ flowchart TD
 | **推文多段落高保真** | `apify_crawler.py`: `fetch_incremental_tweets()` | `content_publisher.py` 保留 `\n\n` | `public/js/app.js` 弹窗多段渲染 | `tests/test_data_quality_gate.py` (断言 5, 10, 11, 12) |
 | **联盟好物与明暗主题** | `tools/build_affiliate_catalog.py` + `fetch_affiliate_images.py` | `tool_news_publisher.py` (`build_theme_toggle_html`) | `public/js/monetization.js` + `page_theme.js` | `tests/test_data_quality_gate.py` (断言 17, 22) |
 | **上线同步与配额治理** | `tools/safe_sync.py` (含 `updated_at` 护盾) + `prune_firebase_versions.py` | `.github/workflows/update_and_deploy.yml` (`paths-ignore` + Step 11 重试) | **Cloudflare Pages 主站 (`ainewsradar.xyz`)** + Firebase 备站 | `tests/test_data_quality_gate.py` (断言 15, 22, 23) |
+| **独立财经内参与 OKX 接口** | `scripts/finance_news_pipeline.py` (独立 `FINANCE_API_KEY` + 四重去重) | `.github/workflows/update_and_deploy.yml` (隔离 Step) + `public/_headers` + `firebase.json` | `public/fin-desk-9k4x7m/desk.js` (`openFinanceModal`) + `scripts/finance_local_feed.py` (`sync_finance_signals`) | `tests/test_finance_news_pipeline.py` (10 项全绿) + `public/AGENTS.md §5` |
 
 ---
 

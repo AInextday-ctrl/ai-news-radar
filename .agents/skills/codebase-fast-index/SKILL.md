@@ -19,6 +19,7 @@ python tools/fast_index.py symbol <symbol_name>
 ### 2. 查找信源爬虫路由与守则锚点 (Source Registry, <5ms)
 ```bash
 python tools/fast_index.py source <domain_or_name>
+python tools/fast_index.py source list   # 列出全部 42 个已注册信源及路由
 ```
 - 覆盖全部 39 个 `crawlers/*_crawler.py` 隔离爬虫 + YouTube / X (Twitter) / arXiv（共 42 个信源）。
 - 输出：爬虫路径、调度入口、验证单测、本地缓存文件状态、对应 `AGENTS.md` / `crawlers/AGENTS.md` 锚点及功能特性。
@@ -27,11 +28,11 @@ python tools/fast_index.py source <domain_or_name>
 ```bash
 python tools/fast_index.py search <keyword>
 ```
-- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、文件路径与代码符号统一检索。
+- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、数据仓路径、文件路径与代码符号统一检索（符号按精确 > 前缀 > 顶层函数/类排序）。
 
 ### 4. 海量数据仓分级内存直查 (Tiered Data Lookup)
 ```bash
-# 默认优先查热仓（curated_column_highlights / public & data latest_news），精确 ID 命中即停；未命中自动回退归档仓
+# 默认优先查热仓（curated_column_highlights / public & data latest_news / data/finance/ 财经信号仓），精确 ID 命中即停；未命中自动回退归档仓
 python tools/fast_index.py data <id_or_keyword>
 
 # 强制全量扫描含 archive_news.json 与 master_archive.json
@@ -43,7 +44,7 @@ python tools/fast_index.py data <id_or_keyword> --all
 # 查看所有 AGENTS.md 规则体积（24,000 B 截断红线）与本地技能清单
 python tools/fast_index.py rules
 
-# 查看架构分层（crawlers / core / curation / publishing / videos / frontend / telegram_bot / tools / pipeline_scripts / quality_gates / data_stores）
+# 查看架构分层（crawlers / core / curation / publishing / videos / frontend / finance_wire / telegram_bot / tools / pipeline_scripts / quality_gates / data_stores）
 python tools/fast_index.py tier [tier_name]
 ```
 

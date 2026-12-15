@@ -44,3 +44,12 @@
 
 1. 修改 `src/input.css` 或 HTML 中的 Tailwind 类（含 `dark:bg-[#...]` 主题色）后，必须执行 Tailwind 构建并同步覆盖 HTML 与断言 22 引用的版本化 CSS（如 `public/css/style-v736.min.css` / `style-v735.min.css`），核验新样式已编入压缩包；修改 `public/js/app.js` 后，必须使用 `npx --no-install terser public/js/app.js -c -m -o public/js/app-v746.min.js`（并同步 `app.min.js` 及按需对齐 `public/zh/js/app.js`），再重跑 `content_publisher.py` 与双门禁（`python tools/verify_code_integrity.py` + `python tests/test_data_quality_gate.py`）。因 `firebase.json` 对 `**/js/*-v*.min.js` 配置了 1 年 `immutable` 缓存，更新 `app-v746.min.js` 后须保留原文件名满足断言 22，并同步递增 `public/index.html` 与 `public/zh/index.html` 中 `/js/app-v746.min.js?v=<N>` 的查询版本号。
 2. 通过 `python tools/safe_sync.py` 推送上线后，必须对主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages，无限带宽）现场抓包确认 HTTP `200`、最新 `updated_at` 及静态资源生效；备用域名 `https://ai-radar-news.web.app` 受 Firebase Spark 配额限制可能返回 `HTTP 509 Quota Exceeded`，验收与分享以 `ainewsradar.xyz` 为准。全站需同步满足 `tests/test_data_quality_gate.py` 23 项门禁断言。
+
+---
+
+## 5. 不公开独立静态栏目规范 (Unlisted Static Subpaths & Assertion 8 Guard)
+
+凡在 `public/` 下创建不加入公开主导航的独立栏目（如 `public/fin-desk-9k4x7m/`）：
+1. **HTML 零中文硬红线（断言 8 兼容）**：`tests/test_data_quality_gate.py` 断言 8 会全量扫描 `public/zh/` 以外所有 `public/**/*.html` 的中文字符。此类页面的 `index.html` 必须保持纯英文/ASCII 骨架（零 `[\u4e00-\u9fff]`），中文界面文案与双语正文全部由独立脚本（如 `desk.js`）与数据 JSON 水合渲染。
+2. **全链路反收录与零公开曝光**：HTML `<head>` 必须声明 `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">`，并在 `public/_headers` 与 `firebase.json` 为该路径配置 `X-Robots-Tag: noindex, nofollow, noarchive`；**严禁**将其写入 `public/index.html`、`public/zh/index.html`、`robots.txt`、`sitemap.xml`、`news-sitemap.xml`、`feed.*`、`llms*.txt` 或 `indexnow_submitter.py`。
+3. **数据与样式隔离复用**：样式复用 `/css/style-v736.min.css` 与 `/js/page_theme.js`（零 Monetag），数据存放在独立子目录（如 `public/fin-desk-9k4x7m/data/`），严禁混入 `public/data/latest_news.json`（守住 850 KB 体积红线）。

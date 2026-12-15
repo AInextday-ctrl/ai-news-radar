@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AI Codebase Fast Index & Auto-Sync Engine v2.1 (AI 代码与规则极速索引同步系统)
+AI Codebase Fast Index & Auto-Sync Engine v2.2 (AI 代码与规则极速索引同步系统)
 ------------------------------------------------------------------------
 专为 AI 辅助开发与自动化流水线设计的极速索引引擎：
 1. 毫秒级符号与模块倒排索引 (Python AST 含别名 + 核心前端 JS + Telegram Worker ESM 符号提取)
@@ -48,6 +48,7 @@ CORE_JS_FILES: List[str] = [
     "public/js/page_theme.js",
     "public/js/chinese_converter.js",
     "public/m/js/mobile.js",
+    "public/fin-desk-9k4x7m/desk.js",
 ]
 
 # Active production scripts under scripts/ (excluding one-off ad-hoc inspection scripts)
@@ -66,6 +67,8 @@ CORE_PIPELINE_SCRIPTS: List[str] = [
     "scripts/practical_hub_engine.py",
     "scripts/daily_tools_radar.py",
     "scripts/free_alternatives_crawler.py",
+    "scripts/finance_news_pipeline.py",
+    "scripts/finance_local_feed.py",
 ]
 
 # Architectural Tiers
@@ -122,6 +125,15 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
         "title": "前端客户端与单页交互 (Frontend SPA, Theme & Monetization)",
         "files": CORE_JS_FILES,
         "desc": "极速弹窗阅读、分卷按需加载、联盟好物光学混合展示、主题/多语言切换与移动端自适应。",
+    },
+    "finance_wire": {
+        "title": "独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)",
+        "files": [
+            "scripts/finance_news_pipeline.py",
+            "scripts/finance_local_feed.py",
+            "public/fin-desk-9k4x7m/desk.js",
+        ],
+        "desc": "11 路付费财经信源隔离抓取、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。",
     },
     "telegram_bot": {
         "title": "Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)",
@@ -680,12 +692,13 @@ def discover_rules_and_skills() -> Dict[str, Any]:
 
 
 def discover_data_stores() -> Dict[str, List[Dict[str, Any]]]:
-    """Indexes metadata (size only, zero content read) for data/*.json."""
+    """Indexes metadata (size only, zero content read) for data/*.json, finance stores & public snapshots."""
     core_stores: List[Dict[str, Any]] = []
     crawler_caches: List[Dict[str, Any]] = []
+    finance_stores: List[Dict[str, Any]] = []
     data_dir = os.path.join(ROOT_DIR, "data")
     if not os.path.isdir(data_dir):
-        return {"core": core_stores, "caches": crawler_caches}
+        return {"core": core_stores, "caches": crawler_caches, "finance": finance_stores}
 
     for fn in sorted(os.listdir(data_dir)):
         if not fn.endswith(".json"):
@@ -693,17 +706,18 @@ def discover_data_stores() -> Dict[str, List[Dict[str, Any]]]:
         fp = os.path.join(data_dir, fn)
         if not os.path.isfile(fp):
             continue
+        sz = os.path.getsize(fp)
         entry = {
             "file": f"data/{fn}",
-            "size": os.path.getsize(fp),
-            "size_human": _fmt_size(os.path.getsize(fp)),
+            "size": sz,
+            "size_human": _fmt_size(sz),
         }
         if fn.endswith("_cache.json"):
             crawler_caches.append(entry)
         else:
             core_stores.append(entry)
 
-    # Also track public/data/latest_news.json (850 KB CI gate)
+    # Track public/data/latest_news.json (850 KB CI gate)
     pub_latest = os.path.join(ROOT_DIR, "public", "data", "latest_news.json")
     if os.path.isfile(pub_latest):
         sz = os.path.getsize(pub_latest)
@@ -715,7 +729,28 @@ def discover_data_stores() -> Dict[str, List[Dict[str, Any]]]:
             }
         )
 
-    return {"core": core_stores, "caches": crawler_caches}
+    # Track committed Finance / OKX data stores (exclude gitignored volatile local_* files)
+    fin_dirs = [
+        ("data/finance", os.path.join(ROOT_DIR, "data", "finance")),
+        ("public/fin-desk-9k4x7m/data", os.path.join(ROOT_DIR, "public", "fin-desk-9k4x7m", "data")),
+    ]
+    for prefix, fdir in fin_dirs:
+        if os.path.isdir(fdir):
+            for fn in sorted(os.listdir(fdir)):
+                if fn.startswith("local_") or not fn.endswith((".json", ".jsonl")):
+                    continue
+                fp = os.path.join(fdir, fn)
+                if os.path.isfile(fp):
+                    sz = os.path.getsize(fp)
+                    finance_stores.append(
+                        {
+                            "file": f"{prefix}/{fn}",
+                            "size": sz,
+                            "size_human": _fmt_size(sz),
+                        }
+                    )
+
+    return {"core": core_stores, "caches": crawler_caches, "finance": finance_stores}
 
 
 def extract_python_symbols(filepath: str) -> Dict[str, Any]:
@@ -864,7 +899,7 @@ def _hash_file_normalized(filepath: str) -> str:
 def _compute_content_fingerprint(source_files: List[str], rs: Dict[str, Any]) -> str:
     """Computes a deterministic cross-OS fingerprint across all tracked code, rule, and skill files."""
     h = hashlib.sha256()
-    h.update(b"fast_index:2.1.0\n")
+    h.update(b"fast_index:2.2.0\n")
     for dom in sorted(SOURCE_REGISTRY.keys()):
         h.update(f"src:{dom}\n".encode("utf-8"))
     entries: List[str] = []
@@ -924,7 +959,7 @@ def build_codebase_index() -> Dict[str, Any]:
     content_fp = _compute_content_fingerprint(all_target_files, rules_and_skills)
 
     index: Dict[str, Any] = {
-        "version": "2.1.0",
+        "version": "2.2.0",
         "content_fingerprint": content_fp,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
         "total_files": len(all_target_files),
@@ -984,7 +1019,7 @@ def build_codebase_index() -> Dict[str, Any]:
     for tier_key, meta in TIER_MAPPING.items():
         matched_files: List[str] = []
         if meta.get("kind") == "data_json":
-            matched_files = [d["file"] for d in data_stores["core"]]
+            matched_files = [d["file"] for d in data_stores["core"]] + [d["file"] for d in data_stores.get("finance", [])]
         elif "files" in meta:
             matched_files = [
                 f for f in meta["files"] if os.path.exists(os.path.join(ROOT_DIR, f.replace("/", os.sep)))
@@ -1030,7 +1065,7 @@ def generate_markdown_index(index: Dict[str, Any]) -> None:
     data_stores = index.get("data_stores", {"core": [], "caches": []})
 
     lines: List[str] = [
-        "# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.1)",
+        "# AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)",
         "",
         (
             f"> **生成时间**: `{index['updated_at']}` | **代码文件**: `{index['total_files']}` 个 | "
@@ -1083,6 +1118,12 @@ def generate_markdown_index(index: Dict[str, Any]) -> None:
             lines.append("**核心数据仓与公共分发：**")
             for ds in data_stores.get("core", []):
                 lines.append(f"- **`{ds['file']}`** (`{ds['size_human']}`)")
+            fin_ds = data_stores.get("finance", [])
+            if fin_ds:
+                lines.append("")
+                lines.append("**财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**")
+                for ds in fin_ds:
+                    lines.append(f"- **`{ds['file']}`** (`{ds['size_human']}`)")
             caches = data_stores.get("caches", [])
             if caches:
                 total_cache_bytes = sum(c["size"] for c in caches)
@@ -1188,10 +1229,12 @@ def query_symbol(symbol_name: str) -> Tuple[List[Dict[str, Any]], List[str]]:
 
 
 def query_source(domain_or_name: str) -> List[Dict[str, Any]]:
-    """Instant source registry lookup returning all matching registered sources."""
+    """Instant source registry lookup returning all matching registered sources (supports 'list'/'all')."""
     idx = _load_index()
     registry = idx.get("source_registry", SOURCE_REGISTRY)
     low = domain_or_name.lower().strip()
+    if low in ("list", "all", "*"):
+        return [{"domain": domain, **meta} for domain, meta in registry.items()]
     matches: List[Dict[str, Any]] = []
     for domain, meta in registry.items():
         haystack = " ".join(
@@ -1208,13 +1251,14 @@ def query_source(domain_or_name: str) -> List[Dict[str, Any]]:
 
 
 def search_codebase(keyword: str) -> Dict[str, Any]:
-    """Fast keyword search across rules, skills, sources, files, and symbols."""
+    """Fast ranked keyword search across rules, skills, sources, data stores, files, and symbols."""
     idx = _load_index()
     q = keyword.lower().strip()
     results: Dict[str, Any] = {
         "matched_rules": [],
         "matched_skills": [],
         "matched_sources": [],
+        "matched_data_stores": [],
         "matched_files": [],
         "matched_symbols": [],
     }
@@ -1225,25 +1269,41 @@ def search_codebase(keyword: str) -> Dict[str, Any]:
             results["matched_rules"].append(r)
 
     for sk in rs.get("skills", []):
-        if q in sk.get("name", "").lower() or q in sk.get("description", "").lower():
+        if (
+            q in sk.get("name", "").lower()
+            or q in sk.get("description", "").lower()
+            or q in sk.get("file", "").lower()
+        ):
             results["matched_skills"].append(sk)
 
     for domain, meta in idx.get("source_registry", {}).items():
         if q in domain.lower() or q in meta.get("source", "").lower() or q in meta.get("crawler_file", "").lower():
             results["matched_sources"].append({"domain": domain, **meta})
 
+    ds_dict = idx.get("data_stores", {})
+    for bucket in ("core", "finance", "caches"):
+        for ds in ds_dict.get(bucket, []):
+            if q in ds.get("file", "").lower():
+                results["matched_data_stores"].append(ds)
+
     for rel_path in idx.get("file_index", {}).keys():
         if q in rel_path.lower():
             results["matched_files"].append(rel_path)
 
+    ranked_syms: List[Tuple[Tuple[int, int, int, str], Dict[str, Any]]] = []
     for sym_name, entries in idx.get("symbol_lookup", {}).items():
-        if q in sym_name.lower():
+        sl = sym_name.lower()
+        if q in sl:
+            match_tier = 0 if sl == q else (1 if sl.startswith(q) else 2)
+            is_method_qualified = 1 if "." in sym_name else 0
+            is_test = 1 if sl.startswith("test_") or "test" in entries[0].get("file", "").lower() else 0
             for e in entries:
-                results["matched_symbols"].append({"name": sym_name, **e})
-                if len(results["matched_symbols"]) >= 30:
-                    break
-        if len(results["matched_symbols"]) >= 30:
-            break
+                ranked_syms.append(
+                    ((match_tier, is_test, is_method_qualified, sl), {"name": sym_name, **e})
+                )
+
+    ranked_syms.sort(key=lambda pair: pair[0])
+    results["matched_symbols"] = [item for _, item in ranked_syms[:30]]
 
     return results
 
@@ -1255,23 +1315,31 @@ def _item_matches(it: Dict[str, Any], q_raw: str, q_low: str) -> Tuple[bool, boo
         return True, True
     if q_low in str(it.get("url") or "").lower():
         return True, False
-    if q_low in str(it.get("title_zh") or "").lower() or q_low in str(it.get("title") or "").lower():
+    if (
+        q_low in str(it.get("title_zh") or "").lower()
+        or q_low in str(it.get("title_en") or "").lower()
+        or q_low in str(it.get("title") or "").lower()
+    ):
         return True, False
     return False, False
 
 
 def query_data(target_query: str, scan_archives: bool = False) -> List[Dict[str, Any]]:
-    """Tiered in-memory lookup: fast hot stores first, archives on fallback or --all."""
+    """Tiered in-memory lookup: fast hot stores (including finance/OKX feeds) first, archives on fallback."""
     q_raw = target_query.strip()
     q_low = q_raw.lower()
     hot_targets = [
         "data/curated_column_highlights.json",
         "public/data/latest_news.json",
         "data/latest_news.json",
+        "data/finance/local_okx_signals.json",
+        "data/finance/latest_finance_news.json",
+        "public/fin-desk-9k4x7m/data/latest_finance_news.json",
     ]
     archive_targets = [
         "data/archive_news.json",
         "data/master_archive.json",
+        "data/finance/archive_finance_news.json",
     ]
     targets = hot_targets + archive_targets if scan_archives else hot_targets
 
@@ -1312,8 +1380,10 @@ def query_data(target_query: str, scan_archives: bool = False) -> List[Dict[str,
                         if is_exact:
                             exact_id_found = True
 
-        # Check top-level items list
+        # Check top-level items or signals list
         items_list = d.get("items", []) if isinstance(d, dict) else (d if isinstance(d, list) else [])
+        if isinstance(d, dict) and not items_list and isinstance(d.get("signals"), list):
+            items_list = d["signals"]
         for it in items_list:
             if not isinstance(it, dict):
                 continue
@@ -1325,11 +1395,11 @@ def query_data(target_query: str, scan_archives: bool = False) -> List[Dict[str,
                     matches.append(
                         {
                             "file": rel_p,
-                            "type": "item",
+                            "type": "signal" if "signals" in rel_p else "item",
                             "id": it.get("id"),
-                            "title": it.get("title_zh") or it.get("title"),
+                            "title": it.get("title_zh") or it.get("title_en") or it.get("title"),
                             "cover_image": it.get("cover_image") or it.get("image_url"),
-                            "author": it.get("author"),
+                            "author": it.get("author") or it.get("source"),
                         }
                     )
                 if is_exact:
@@ -1390,7 +1460,7 @@ def is_index_stale() -> bool:
     except Exception:
         return True
 
-    if idx.get("version") != "2.1.0":
+    if idx.get("version") != "2.2.0":
         return True
 
     current_files = _collect_target_source_files()
@@ -1477,7 +1547,7 @@ def main() -> None:
     args = sys.argv[1:]
     if not args or args[0] in ["--build", "build"]:
         t0 = time.time()
-        print("🚀 [FastIndex v2.1] Building codebase, rules & skills index...")
+        print("🚀 [FastIndex v2.2] Building codebase, rules & skills index...")
         idx = build_codebase_index()
         dt = time.time() - t0
         json_sz = _fmt_size(os.path.getsize(INDEX_JSON_PATH))
@@ -1541,6 +1611,8 @@ def main() -> None:
             ds = idx.get("data_stores", {})
             for item in ds.get("core", []):
                 print(f"  • {item['file']} ({item['size_human']})")
+            for item in ds.get("finance", []):
+                print(f"  • {item['file']} ({item['size_human']}) [finance]")
             caches = ds.get("caches", [])
             if caches:
                 total_cache_bytes = sum(c["size"] for c in caches)
@@ -1572,19 +1644,24 @@ def main() -> None:
 
     if cmd in ["source", "-c"]:
         if len(args) < 2:
-            print("Usage: python tools/fast_index.py source <domain_or_name>")
+            print("Usage: python tools/fast_index.py source <domain_or_name|list>")
             return
         query = args[1]
         matches = query_source(query)
         if matches:
-            print(f"📰 Found {len(matches)} source match(es) for '{query}':")
-            for res in matches:
-                print(f"  • Source Name : {res.get('source')} ({res.get('domain')})")
-                print(f"    Crawler File: {res.get('crawler_file')} :: {res.get('entrypoint')}")
-                print(f"    Unit Test   : {res.get('test_file', '-')}")
-                print(f"    Cache File  : {res.get('cache_file', '-')} (exists={res.get('cache_exists', False)})")
-                print(f"    Rule Anchor : {res.get('rule_section', '-')}")
-                print(f"    Features    : {', '.join(res.get('features', []))}")
+            if query.lower().strip() in ("list", "all", "*"):
+                print(f"📰 Registered Sources ({len(matches)}):")
+                for res in matches:
+                    print(f"  • {res.get('domain'):22s} | {res.get('source'):26s} | {res.get('crawler_file')}::{res.get('entrypoint')}")
+            else:
+                print(f"📰 Found {len(matches)} source match(es) for '{query}':")
+                for res in matches:
+                    print(f"  • Source Name : {res.get('source')} ({res.get('domain')})")
+                    print(f"    Crawler File: {res.get('crawler_file')} :: {res.get('entrypoint')}")
+                    print(f"    Unit Test   : {res.get('test_file', '-')}")
+                    print(f"    Cache File  : {res.get('cache_file', '-')} (exists={res.get('cache_exists', False)})")
+                    print(f"    Rule Anchor : {res.get('rule_section', '-')}")
+                    print(f"    Features    : {', '.join(res.get('features', []))}")
         else:
             print(f"❌ No registered source crawler found matching '{query}'.")
         return
@@ -1630,6 +1707,10 @@ def main() -> None:
             print(f"  [Sources ({len(res['matched_sources'])})]")
             for s in res["matched_sources"]:
                 print(f"    • {s['source']} ({s['domain']}) -> {s['crawler_file']}::{s['entrypoint']}")
+        if res.get("matched_data_stores"):
+            print(f"  [Data Stores ({len(res['matched_data_stores'])})]")
+            for ds in res["matched_data_stores"][:12]:
+                print(f"    • {ds['file']} ({ds['size_human']})")
         if res["matched_files"]:
             print(f"  [Files ({len(res['matched_files'])})]")
             for f in res["matched_files"][:12]:
@@ -1649,4 +1730,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BrokenPipeError:
+        try:
+            sys.stdout.close()
+        except Exception:
+            pass
