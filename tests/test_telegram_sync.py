@@ -176,8 +176,12 @@ class TestTelegramSync(unittest.TestCase):
         self.assertEqual(tx["category"], "finance")
         self.assertTrue(tx["is_paywalled"])
         self.assertEqual(tx["web_url"], "")
-        self.assertEqual(tx["cover_image"], "")
-        self.assertEqual(tx["inline_images"], [])
+        self.assertEqual(tx["cover_image"], "https://assets.bwbx.io/img.jpg")
+        self.assertEqual(tx["inline_images"], ["https://assets.bwbx.io/img2.jpg"])
+        fin_og_only = transform_item_for_worker({**fin_raw, "cover_image": "/images/og-default.jpg", "inline_images": ["/images/og-default.jpg"]}, default_category="finance")
+        assert fin_og_only is not None
+        self.assertEqual(fin_og_only["cover_image"], "")
+        self.assertEqual(fin_og_only["inline_images"], [])
         self.assertTrue(any("BEARISH" in b and "BTC" in b for b in tx["bullets_en"]))
         self.assertTrue(any("偏空" in b and "BTC" in b for b in tx["bullets_zh"]))
 

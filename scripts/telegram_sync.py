@@ -378,8 +378,9 @@ def transform_item_for_worker(
             return None
 
     if cat == "finance":
-        cover = ""
-        inline_images = []
+        if cover.endswith("/images/og-default.jpg"):
+            cover = ""
+        inline_images = [u for u in inline_images if not u.endswith("/images/og-default.jpg")]
         clean_bullets_en, clean_bullets_zh = _append_finance_signal_bullets(item, bullets_en, bullets_zh)
         is_paywalled_flag = True
     else:

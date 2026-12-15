@@ -22,6 +22,7 @@ import {
   curateVipBriefingSlice,
   getTrackBannerUrls,
   pickLeadAiPhoto,
+  pickLeadFinancePhoto,
   publishPinnedGroupPanel,
   pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
@@ -298,7 +299,7 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
 
   const { financeBanner } = getTrackBannerUrls(env);
   await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
-    photoUrl: financeBanner,
+    photoUrl: pickLeadFinancePhoto(env, [...freeFinance, ...maskedFinance]),
     fallbackPhotoUrl: financeBanner,
     reply_markup: { inline_keyboard: rows },
   });

@@ -1250,6 +1250,25 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(finCard.text.includes("════"));
   assert.ok(finCard.text.includes("🟡 <b>[01]</b>"));
   assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
+  assert.equal(finCard.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
+
+  const finCardWithImg = await buildFinanceScheduledMessage(
+    mockEnv,
+    [
+      {
+        id: "fn_2",
+        category: "finance",
+        source: "Bloomberg",
+        is_premium: 1,
+        title_zh: "美联储利率决议前瞻",
+        cover_image: "/images/bloomberg_macro.jpg",
+        published_at: "2026-12-15T11:30:00Z",
+      },
+    ],
+    { lang: "zh-hans", slotLabel: "2026-12-15" }
+  );
+  assert.equal(finCardWithImg.photoUrl, "https://ainewsradar.xyz/images/bloomberg_macro.jpg");
+  assert.equal(finCardWithImg.fallbackPhotoUrl, "https://ainewsradar.xyz/images/tg-banner-finance.jpg");
 
   // Verify sendRichPhotoOrMessage falls back cleanly from broken primary image -> fallback banner
   const calls = [];

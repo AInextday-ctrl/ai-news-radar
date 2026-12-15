@@ -36,9 +36,9 @@ export function getTrackBannerUrls(env = {}) {
   };
 }
 
-export function pickLeadAiPhoto(env = {}, articles = []) {
+export function pickLeadTrackPhoto(env = {}, articles = [], fallbackBanner = "") {
   const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
-  const { aiBanner } = getTrackBannerUrls(env);
+  const fallback = fallbackBanner || getTrackBannerUrls(env).aiBanner;
   const list = Array.isArray(articles) ? articles : [];
   const candidates = [];
   for (const a of list) {
@@ -50,7 +50,15 @@ export function pickLeadAiPhoto(env = {}, articles = []) {
     candidates.push(url);
   }
   const ownCdn = candidates.find((u) => u.startsWith(base));
-  return ownCdn || candidates[0] || aiBanner;
+  return ownCdn || candidates[0] || fallback;
+}
+
+export function pickLeadAiPhoto(env = {}, articles = []) {
+  return pickLeadTrackPhoto(env, articles, getTrackBannerUrls(env).aiBanner);
+}
+
+export function pickLeadFinancePhoto(env = {}, articles = []) {
+  return pickLeadTrackPhoto(env, articles, getTrackBannerUrls(env).financeBanner);
 }
 
 export function buildArticleDeepLink(env, articleId) {
@@ -458,10 +466,11 @@ export async function buildFinanceScheduledMessage(
   };
 
   const { financeBanner } = getTrackBannerUrls(env);
+  const photoUrl = pickLeadFinancePhoto(env, [...visibleItems, ...maskedItems]);
   return {
     text: lines.join("\n"),
     replyMarkup,
-    photoUrl: financeBanner,
+    photoUrl,
     fallbackPhotoUrl: financeBanner,
     visibleItems,
     maskedItems,
