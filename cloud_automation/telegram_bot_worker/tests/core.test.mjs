@@ -1229,7 +1229,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(vipCard.text.includes("AI 头条资讯"));
   assert.ok(vipCard.text.includes("▰▰▰▰"));
   assert.ok(vipCard.text.includes("🔹 <b>01</b>"));
-  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-ai-v2.jpg");
+  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg");
 
   const finCard = await buildFinanceScheduledMessage(
     mockEnv,
@@ -1249,7 +1249,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(finCard.text.includes("全球经济财经 · 定时内参"));
   assert.ok(finCard.text.includes("════"));
   assert.ok(finCard.text.includes("🟡 <b>[01]</b>"));
-  assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v2.jpg");
+  assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
 
   // Verbose EN finance digest with 10 stories must dynamically trim masked lines to stay <= 995 visible chars
   const verboseFin = Array.from({ length: 10 }, (_, i) => ({
@@ -1278,12 +1278,12 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   try {
     const res = await sendRichPhotoOrMessage(mockEnv, 1001, vipCard.text, {
       photoUrl: "https://broken.example/404.jpg",
-      fallbackPhotoUrl: "https://ainewsradar.xyz/images/tg-banner-ai-v2.jpg",
+      fallbackPhotoUrl: "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg",
     });
     assert.equal(res.ok, true);
     assert.deepEqual(calls, [
       { method: "sendPhoto", photo: "https://broken.example/404.jpg" },
-      { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai-v2.jpg" },
+      { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg" },
     ]);
   } finally {
     globalThis.fetch = origFetch;

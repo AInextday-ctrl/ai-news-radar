@@ -31,8 +31,8 @@ import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 export function getTrackBannerUrls(env = {}) {
   const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
   return {
-    aiBanner: `${base}/images/tg-banner-ai-v2.jpg`,
-    financeBanner: `${base}/images/tg-banner-finance-v2.jpg`,
+    aiBanner: `${base}/images/tg-banner-ai-v3.jpg`,
+    financeBanner: `${base}/images/tg-banner-finance-v3.jpg`,
   };
 }
 
