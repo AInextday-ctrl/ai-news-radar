@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-15 01:08:49 UTC",
+  "generated_at": "2026-12-15 02:07:40 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-15 01:08:49 UTC",
+      "updated_at": "2026-12-15 02:07:40 UTC",
       "headline_item": {
-        "id": "55f098c1685b5960",
+        "id": "dbc3420e012084eb",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "白宫官员介入促成黄仁勋重返英伟达",
-        "title_en": "How the White House Persuaded Nvidia to Bring Back Jensen Huang",
-        "source": "The New York Times",
-        "author": "Michael S. Schmidt and Tripp Mickle",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_fa94c08c61abb443.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_fa94c08c61abb443.jpg",
-        "published_at": "2026-12-15T00:30:05+00:00",
-        "url": "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html",
-        "event_summary_zh": "在美国总统特朗普及白宫高层推动下，国家情报总监与副总统国家安全顾问介入英伟达董事会，消除了黄仁勋因个人丑闻引发的国家安全法律合规顾虑，助其于11月23日复职",
-        "event_summary_en": "Prompted by pressure from Silicon Valley and President Trump amid falling stock prices, U.S. National Intelligence Director Jay Clayton and National Security Advisor Cliff Sims assured Nvidia's board that former CEO Jensen Huang posed no national security threat and faced no DOJ investigation, clearing the path for his reinstatement on Nov. 23.",
+        "title_zh": "OpenAI发布GPT-6.3 Astra：强大的2D与3D动效生成能力",
+        "title_en": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+        "source": "Hacker News",
+        "author": "bigwheels",
+        "cover_image": "https://static.simonwillison.net/static/2026/triptych.jpg",
+        "image_url": "https://static.simonwillison.net/static/2026/triptych.jpg",
+        "published_at": "2026-12-15T00:41:50Z",
+        "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+        "event_summary_zh": "OpenAI推出的GPT-6.3 Astra展现出卓越的动画与3D建模能力，结合代码执行与静态图像生成实现多媒体创作",
+        "event_summary_en": "OpenAI's newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image generation tools with advanced reasoning and code execution, the model efficiently produces complex animated content without relying on standalone video generators.",
         "core_facts_zh": [
-          "【核心事件】美国国家情报总监杰伊·克莱顿、副总统国家安全顾问克利夫·西姆斯与英伟达董事会法律顾问帕特里克·吉布斯在美国华盛顿特区白宫与硅谷英伟达公司总部：白宫高级国家安全官员直接介入企业治理，向英伟达董事会澄清黄仁勋不构成国家安全威胁，扫清其复职的法律与合规障碍",
-          "【起因与机理】因黄仁勋此前卷入个人丑闻辞职导致股价下跌，白宫出于对半导体供应链与国家战略安全的考量，急于恢复其领导地位",
-          "【调查与监管诉求】白宫高级国家安全官员直接向英伟达法律团队通报，确认黄仁勋未受司法部调查。",
-          "【各方立场与态度】黄仁勋于11月23日正式复职，凸显半导体巨头与国家战略安全的深度绑定。"
+          "【核心事件】OpenAI研发团队：发布GPT-6.3 Astra模型，展现其在代码辅助下的高质量2D/3D动画与视频生成能力",
+          "【起因与机理】旨在通过原生多模态与代码逻辑融合，突破传统黑盒视频生成模型的局限",
+          "【关键数据与实测】每月支付 10 美元赞助我，即可获得本月最重要的 LLM 发展的精选电子邮件摘要。",
+          "【行业影响与走向】行业影响：降低了复杂三维动效与多媒体资产的生成门槛，改变创意工作流。"
         ],
         "core_facts_en": [
-          "[Core Event] Director of National Intelligence Jay Clayton, National Security Advisor Cliff Sims, and Nvidia board legal counsel Patrick E. Gibbs (Washington D.C. and Silicon Valley): White House national security officials directly intervened to assure Nvidia's board that Huang posed no national security threat, clearing legal hurdles for his reinstatement",
-          "[Root Cause & Mechanism] Nvidia's pivotal role in national security and falling stock prices drove the administration to ensure stability through Huang's swift return",
-          "[Regulatory & Investigation Focus] White House national security officials assured Nvidia legal counsel that Huang was not under DOJ investigation.",
-          "[Key Position & Outlook] Jensen Huang was reappointed on Nov. 23, highlighting the deep fusion of chip giants with national strategy."
+          "[Core Event] OpenAI R&D Team: Released GPT-6.3 Astra, showcasing advanced code-assisted 2D/3D animation and video generation capabilities",
+          "[Root Cause & Mechanism] To overcome limitations of traditional black-box video generators via native multimodal and logic integration",
+          "[Key Metrics] I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.",
+          "[Industry Impact & Outlook] Market impact: Lowers barriers for complex 3D visual assets, transforming creative workflows."
         ],
-        "industry_impact_zh": "此事件标志着顶尖半导体企业的最高人事决策已完全纳入国家安全与地缘政治的考量框架，白宫史无前例的直接介入打破了传统政企边界。它折射出英伟达在AI算力基础设施中的垄断地位已使其成为国家战略资产，任何领导层动荡都被视为对美国技术霸权的潜在风险。",
-        "industry_impact_en": "This unprecedented White House intervention underscores that top-tier semiconductor firms are treated as critical national security assets rather than private entities. Nvidia's monopoly in AI infrastructure makes leadership stability a matter of direct geopolitical concern for the U.S. government."
+        "industry_impact_zh": "Astra绕过传统黑盒视频大模型、转而通过代码动态驱动静态图像合成的路线，揭示了多模态生成正从‘纯像素拟合’向‘逻辑化具身合成’演进。这种架构极大提升了生成过程的可解释性与微调精细度，为复杂创意工业化工作流提供了高性价比的替代路径。",
+        "industry_impact_en": "Astra's approach of bypassing black-box video models to dynamically drive static image synthesis via code reveals an evolution from pure pixel-fitting to logical embodied synthesis. This architecture enhances interpretability and fine-tuning precision, offering a cost-effective alternative for complex creative industrial workflows."
       },
       "headlines": [
+        {
+          "id": "dbc3420e012084eb",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "OpenAI发布GPT-6.3 Astra：强大的2D与3D动效生成能力",
+          "title_en": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+          "source": "Hacker News",
+          "author": "bigwheels",
+          "cover_image": "https://static.simonwillison.net/static/2026/triptych.jpg",
+          "image_url": "https://static.simonwillison.net/static/2026/triptych.jpg",
+          "published_at": "2026-12-15T00:41:50Z",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "event_summary_zh": "OpenAI推出的GPT-6.3 Astra展现出卓越的动画与3D建模能力，结合代码执行与静态图像生成实现多媒体创作",
+          "event_summary_en": "OpenAI's newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image generation tools with advanced reasoning and code execution, the model efficiently produces complex animated content without relying on standalone video generators.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI研发团队：发布GPT-6.3 Astra模型，展现其在代码辅助下的高质量2D/3D动画与视频生成能力",
+            "【起因与机理】旨在通过原生多模态与代码逻辑融合，突破传统黑盒视频生成模型的局限",
+            "【关键数据与实测】每月支付 10 美元赞助我，即可获得本月最重要的 LLM 发展的精选电子邮件摘要。",
+            "【行业影响与走向】行业影响：降低了复杂三维动效与多媒体资产的生成门槛，改变创意工作流。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI R&D Team: Released GPT-6.3 Astra, showcasing advanced code-assisted 2D/3D animation and video generation capabilities",
+            "[Root Cause & Mechanism] To overcome limitations of traditional black-box video generators via native multimodal and logic integration",
+            "[Key Metrics] I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.",
+            "[Industry Impact & Outlook] Market impact: Lowers barriers for complex 3D visual assets, transforming creative workflows."
+          ],
+          "industry_impact_zh": "Astra绕过传统黑盒视频大模型、转而通过代码动态驱动静态图像合成的路线，揭示了多模态生成正从‘纯像素拟合’向‘逻辑化具身合成’演进。这种架构极大提升了生成过程的可解释性与微调精细度，为复杂创意工业化工作流提供了高性价比的替代路径。",
+          "industry_impact_en": "Astra's approach of bypassing black-box video models to dynamically drive static image synthesis via code reveals an evolution from pure pixel-fitting to logical embodied synthesis. This architecture enhances interpretability and fine-tuning precision, offering a cost-effective alternative for complex creative industrial workflows."
+        },
         {
           "id": "55f098c1685b5960",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "多智能体（Multi-Agent）系统正在成为大模型商业化落地的核心突破口，通过分工协作解决复杂长链条任务。此类行业峰会的密集召开标志着AI应用层正加速向工程化、产品化纵深发展。",
           "industry_impact_en": "Multi-agent systems are emerging as the core breakthrough for LLM commercialization, solving complex long-chain tasks through specialized collaboration. Such summits mark the accelerated maturation of enterprise-grade AI applications."
-        },
-        {
-          "id": "8c009c074204a362",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "Cipher Mining拟发行20亿美元债券以扩建数据中心",
-          "title_en": "Terawulf Offers 5 25 Billion Junk Bond For Anthropic AI Project",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_terawulf-offers-5-25-billion-junk-bond-f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_terawulf-offers-5-25-billion-junk-bond-f.jpg",
-          "published_at": "2026-12-14T23:50:14+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-14/terawulf-offers-5-25-billion-junk-bond-for-anthropic-ai-project",
-          "event_summary_zh": "比特币矿企Cipher Mining通过其子公司Black Pearl发行20亿美元债券，旨在为德州AI数据中心融资",
-          "event_summary_en": "Cipher Mining's AI subsidiary, Black Pearl Compute, has secured $13 billion in orders for a $2 billion junk bond offering to finance its Texas data center. The facility, under a 15-year lease with AWS for 300MW of capacity, highlights the strategic pivot of crypto miners toward high-performance computing infrastructure.",
-          "core_facts_zh": [
-            "【核心事件】Cipher Mining（比特币矿企）及其子公司Black Pearl Compute在美国德克萨斯州：通过发行20亿美元债券融资，用于建设服务于AWS的AI数据中心",
-            "【起因与机理】满足行业对高性能计算基础设施的迫切需求并实现业务多元化",
-            "【关键数据与实测】核心主体：Cipher Mining子公司Black Pearl Compute融资20亿美元。",
-            "【行业影响与走向】行业影响：矿企通过转型AI基础设施实现融资多元化，但需警惕高杠杆带来的财务脆弱性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Cipher Mining and its subsidiary Black Pearl Compute (Texas, USA): Issuing $2 billion in bonds to fund an AI data center leased to AWS",
-            "[Root Cause & Mechanism] Meeting high demand for AI infrastructure and diversifying from crypto mining",
-            "[Key Metrics] Key Actor: Black Pearl Compute (subsidiary of Cipher Mining) raising $2 billion.",
-            "[Industry Impact & Outlook] Impact: Mining firms are diversifying into AI infrastructure, though debt risks remain high."
-          ],
-          "industry_impact_zh": "算力基建的资本博弈已从单纯的电力成本竞争演变为长期租赁合约的金融资产化。矿企通过债券融资将能源运营能力转化为对大模型云厂商的锁定效应，但需警惕此类高杠杆操作在加密资产与AI算力需求波动下的财务抗风险压力。",
-          "industry_impact_en": "Capital strategy in computing infrastructure has shifted from simple energy cost competition to the financialization of long-term cloud service contracts. Crypto firms are leveraging their energy operational capabilities to secure partnerships with hyperscalers, though this high-leverage model remains exposed to volatility in crypto markets and AI demand."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-15 01:08:49 UTC",
+      "updated_at": "2026-12-15 02:07:40 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -178,34 +178,6 @@
           "url": "https://x.com/demishassabis/status/2132537798754267231"
         },
         {
-          "id": "91a8d46f994f8a25",
-          "name": "Yann LeCun",
-          "handle": "@ylecun",
-          "role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/ylecun",
-          "topic_zh": "Yann LeCun 行业前沿观",
-          "topic_en": "Yann LeCun on AI",
-          "event_context_zh": "富综合症的一个症状是退出学位课程。",
-          "event_context_en": "@FutureJurvetson @agihippo We've met. I didn't know you had started a PhD. \nI didn't say that every PhD drop out regrett",
-          "quote_zh": "@FutureJurvetson @agihippo 我们见过面。我不知道你已经开始攻读博士学位。\n我并没有说每个退学的博士生都后悔退学。我说我遇到过很多辍学的人。\n我从未见过后悔毕业的博士毕业生。\n谢尔盖和拉里最终毕业了。\n但突发财富综合症的一个症状是退出学位课程。",
-          "quote_en": "@FutureJurvetson @agihippo We've met. I didn't know you had started a PhD. \nI didn't say that every PhD drop out regretted dropping out. I said I met many drop outs who did.\nI never met PhD graduates who regretted graduating. \nSergey and Larry did graduate eventually. \nBut one symptom of sudden wealth syndrom is dropping out of a degree program.",
-          "thesis_zh": "深入探讨Yann LeCun 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Yann LeCun on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "601",
-            "likes": "2",
-            "comments": "0",
-            "retweets": "0",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-14T01:41:13+00:00",
-          "url": "https://x.com/ylecun/status/2132289776996741578"
-        },
-        {
           "id": "3391546712689a34",
           "name": "Aravind Srinivas",
           "handle": "@AravSrinivas",
@@ -234,7 +206,35 @@
           "url": "https://x.com/AravSrinivas/status/2132619450667212964"
         },
         {
-          "id": "e7bf651eb20fb358",
+          "id": "8875a6209e6b9939",
+          "name": "OpenAI Developers",
+          "handle": "@OpenAIDevs",
+          "role_zh": "OpenAI 开发者官方平台",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/openai",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "pi 在后台完成所有工作\n\n其次，有限保留：将会话配置为在 1 分钟到 30 天不活动期间自动删除\n\n最后，持续的推理努力使您的代理能够长时间地进行研究\n\n这三者都与 6.3 Astra 配合得很好——从周五开始就在 Agents API 中运行！\n\n快乐的建筑🙂‍↕️",
+          "event_context_en": "RT @stevendcoffey: 🗣️ I'm BACK with more Agents API updates:\n\nFirst, outcomes: define a goal and a reviewing agent will ",
+          "quote_zh": "RT @stevendcoffey：🗣️ 我带着更多 Agents API 更新回来了：\n\n首先，结果：定义一个目标，审核代理将检查工作并向主代理发送反馈以进行迭代。\n\n例如，“将此代码库迁移到 Rust，确保所有测试都通过”——让代理 api 在后台完成所有工作\n\n其次，有限保留：将会话配置为在 1 分钟到 30 天不活动期间自动删除\n\n最后，持续的推理努力使您的代理能够长时间地进行研究\n\n这三者都与 6.3 Astra 配合得很好——从周五开始就在 Agents API 中运行！\n\n快乐的建筑🙂‍↕️",
+          "quote_en": "RT @stevendcoffey: 🗣️ I'm BACK with more Agents API updates:\n\nFirst, outcomes: define a goal and a reviewing agent will check the work and send feedback to the main agent to iterate.\n\neg, \"Migrate this codebase to Rust, make sure all tests pass\" – let agents api do all the work in the background\n\nSecond, limited retention: configure sessions to be auto-deleted anywere from 1 minute to 30 days of inactivity\n\nLastly, persistent reasoning effort gives your agents the ability to grind for extended periods of time\n\nAll three work so well with 6.3 Astra – live in Agents API since Friday!\n\nhappy building 🙂‍↕️",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "4.0k",
+            "likes": "31",
+            "comments": "2",
+            "retweets": "7",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-15T01:22:54+00:00",
+          "url": "https://x.com/OpenAIDevs/status/2132647556618260626"
+        },
+        {
+          "id": "6826094c7dd5de6d",
           "name": "Claude Developers",
           "handle": "@ClaudeDevs",
           "role_zh": "Anthropic Claude 官方开发者平台",
@@ -242,24 +242,24 @@
           "avatar": "https://unavatar.io/anthropic",
           "topic_zh": "AI 编程范式变革",
           "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "首先，在您的存储库中运行 /eval-builder。 Claude 找到引入了您后来修复的错误的 PR，并构建了一个测试集。它也可以测试 Claude Approvals 分类器。已通过克劳德订阅进行公开测试。评估计入您的使用量：https://code.claude。",
-          "event_context_en": "To start, run /eval-builder in your repo. Claude finds PRs that introduced a bug you later fixed and builds a test set.\n",
-          "quote_zh": "首先，在您的存储库中运行 /eval-builder。 Claude 找到引入了您后来修复的错误的 PR，并构建了一个测试集。\n\n它也可以测试 Claude Approvals 分类器。\n\n已通过克劳德订阅进行公开测试。评估计入您的使用量：https://code.claude.com/docs/en/eval-builder",
-          "quote_en": "To start, run /eval-builder in your repo. Claude finds PRs that introduced a bug you later fixed and builds a test set.\n\nIt can test Claude Approvals classifiers too.\n\nIn public beta with a Claude subscription. Evals count toward your usage: https://code.claude.com/docs/en/eval-builder",
+          "event_context_zh": "在将其发布给您的团队之前，使用它对您自己的代码进行测试/代码审查。\n\n如果审核遗漏了错误，请将规则添加到 REVIEW.md 并再次运行 eval 以查看该规则是否有帮助。",
+          "event_context_en": "Use it to test /code-review on your own code before you roll it out to your team.\n\nIf the review misses a bug, add a rul",
+          "quote_zh": "在将其发布给您的团队之前，使用它对您自己的代码进行测试/代码审查。\n\n如果审核遗漏了错误，请将规则添加到 REVIEW.md 并再次运行 eval 以查看该规则是否有帮助。",
+          "quote_en": "Use it to test /code-review on your own code before you roll it out to your team.\n\nIf the review misses a bug, add a rule to REVIEW.md and run the eval again to see if the rule helped.",
           "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "7.9k",
-            "likes": "43",
-            "comments": "0",
-            "retweets": "3",
+            "views": "18.0k",
+            "likes": "68",
+            "comments": "1",
+            "retweets": "0",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-15T00:34:32+00:00",
-          "url": "https://x.com/ClaudeDevs/status/2132635383141949778"
+          "url": "https://x.com/ClaudeDevs/status/2132635381321416875"
         },
         {
           "id": "b02964f0e6cffa90",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-15 01:08:49 UTC",
+      "updated_at": "2026-12-15 02:07:40 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "183k",
+        "stars": "183.1k",
         "weekly_growth_zh": "本周暴增 +20,076 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+20,076 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "183k",
+          "stars": "183.1k",
           "weekly_growth_zh": "本周暴增 +20,076 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+20,076 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -391,9 +391,9 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "26.2k",
-          "weekly_growth_zh": "本周暴增 +14,921 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,921 ★ this week · 24H Trending Breakout",
+          "stars": "26.3k",
+          "weekly_growth_zh": "本周暴增 +14,935 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,935 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,921 Stars (总星标 26,193)",
+            "📈 社区热度指数级飙升：本周新增 +14,935 Stars (总星标 26,305)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,921 stars this week (26,193 total)",
+            "📈 Exponential community momentum: +14,935 stars this week (26,305 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],

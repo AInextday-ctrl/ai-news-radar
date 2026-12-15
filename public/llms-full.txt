@@ -1,12 +1,42 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-15 01:11:09Z
+Generated: 2026-12-15 02:10:13Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### GPT-6.3 Astra is a beast at video creation and 3D modeling
+- Canonical URL: https://ainewsradar.xyz/news/dbc3420e012084eb
+- Primary Source: Hacker News (https://simonwillison.net/2026/Dec/13/astra-is-a-beast/)
+- Executive Summary: OpenAI's newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image generation tools with advanced reasoning and code execution, the model efficiently produces complex animated content without relying on standalone video generators.
+- Key Verified Facts:
+* [Core Event] OpenAI R&D Team: Released GPT-6.3 Astra, showcasing advanced code-assisted 2D/3D animation and video generation capabilities
+* [Root Cause & Mechanism] To overcome limitations of traditional black-box video generators via native multimodal and logic integration
+* [Key Metrics] I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.
+* [Industry Impact & Outlook] Market impact: Lowers barriers for complex 3D visual assets, transforming creative workflows.
+- Strategic AI Analysis: {'briefing_zh': 'OpenAIGPT-6.3 Astra2D3D', 'briefing_en': "OpenAI's newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image generation tools with advanced reasoning and code execution, the model efficiently produces complex animated content without relying on standalone video generators.", 'elements_zh': {'who': 'OpenAI', 'where': 'ChatGPT iOS', 'what': 'GPT-6.3 Astra2D/3D', 'why': ''}, 'elements_en': {'who': 'OpenAI R&D Team', 'where': 'ChatGPT iOS and web work session environments', 'what': 'Released GPT-6.3 Astra, showcasing advanced code-assisted 2D/3D animation and video generation capabilities', 'why': 'To overcome limitations of traditional black-box video generators via native multimodal and logic integration'}, 'insight_zh': 'Astra‘’‘’', 'insight_en': "Astra's approach of bypassing black-box video models to dynamically drive static image synthesis via code reveals an evolution from pure pixel-fitting to logical embodied synthesis. This architecture enhances interpretability and fine-tuning precision, offering a cost-effective alternative for complex creative industrial workflows.", 'digest_zh': 'OpenAIGPT-6.3 Astra2D3D', 'digest_en': "OpenAI's newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image generation tools with advanced reasoning and code execution, the model efficiently produces complex animated content without relying on standalone video generators.", 'key_points_zh': ['', '2D/3D', ''], 'key_points_en': ['Core architecture: Deep integration of code logic and static image generation tools', 'Performance: Excellent in 2D/3D animation modeling, surreal narrative, and storyboarding', 'Market impact: Lowers barriers for complex 3D visual assets, transforming creative workflows'], 'takeaway_zh': 'Astra‘’‘’', 'takeaway_en': "Astra's approach of bypassing black-box video models to dynamically drive static image synthesis via code reveals an evolution from pure pixel-fitting to logical embodied synthesis. This architecture enhances interpretability and fine-tuning precision, offering a cost-effective alternative for complex creative industrial workflows."}
+- Substantive Intelligence Report:
+> It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling.
+> I’ll share some of my own experiments and dig into how it achieved these results.
+> Matthew Berman shared his result for the prompt “Make the most AI-slop video you possibly can”. I couldn’t resist trying that exact prompt myself.
+> I ran it using the ChatGPT iOS app, in a fresh “Work” session using GPT-6.3 Astra Ultra. Here’s the resulting abomination:
+> Astra evidently has a masterful understanding of the slop aesthetic. From the reasoning trace:
+> The kitten got zero likes on his birthday and cried hard enough to flood Dubai. I’ve got the opening shots, and I’m bringing in a pelican on a bicycle for the rescue.
+> OpenAI retired their video generation model, Sora, earlier this year. So how did Astra create this animated video?
+> Unsurprisingly, the answer is code, combined with their static image generation model.
+> Astra started out by using the image_gen tool to create several reference images. Annoyingly, that tool doesn’t expose the exact version of the underlying image model, but I expect it’s ChatGPT Images 2.6, which was released on November 4th.
+> I extracted the prompts it sent to the image generator into this markdown file. Some highlights:
+> Almost offensively sentimental hyper-real CGI, detailed, over-saturated orange and teal, blown-out golden rim lights, huge round wet glassy innocent eyes with multiple specular highlights. Pure kitsch, unreal engine maximalism, award winning viral social media slop. [...]
+> Rescuer is an anthropomorphic white pelican with a long orange gular pouch and beak on a professional bodybuilder’s spectacularly jacked physique with white feathers, wearing a bright red tank top and gold chain. Comically muscular, extremely heroic.
+> Why a pelican on a bicycle? For a moment I thought it might have learned about my benchmark from the model weights, but it turned out the ChatGPT memory feature had injected notes about pelicans on bicycles (and an alarmingly long list of other pieces of personal context) invisibly into the conversation without me asking it to. I continue to dislike this feature.
+> It was a deliberate Easter egg for you. I know from previous conversations that a pelican riding a bicycle is your signature AI image-generation benchmark.
+> Making him a ridiculously muscular single father of 47 who cycles across a flooded Dubai seemed like the natural evolution of that benchmark.
+> Astra has a dry sense of humor which I am rather enjoying.
+> I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.
+> Astra is the first model I’ve used which seems keen to us...
 
 ### How the White House Persuaded Nvidia to Bring Back Jensen Huang
 - Canonical URL: https://ainewsradar.xyz/news/55f098c1685b5960
@@ -612,37 +642,6 @@ Canonical: https://ainewsradar.xyz
 > According to ByteDance, Seed3D 3.0 breaks complex objects into parts, each with a watertight surface. You can edit each part separately and fit it precisely back into place. That lets the system use AI agents to add mass, friction, and joints and produce simulation models ready for robot testing. ByteDance says Seed3D 3.0 still struggles with faces, very small text, and models with low polygon counts. The company is working on a feature for generating simple models.
 > You can try Seed3D 3.0 on ByteDance's Jimeng platform. ByteDance didn't list official prices or mention an API of its own. According to ai.lennonsoft.com, an API on ByteDance's cloud platform Volcengine is planned. Third-party providers such as Scenario already list Seed3D 3.0 for API access.
 
-### Make your own phone widgets with Claude
-- Canonical URL: https://ainewsradar.xyz/news/c27c1cec284f55e5
-- Primary Source: Anthropic (https://claude.com/resources/articles/make-widgets)
-- Executive Summary: Anthropic has launched a beta feature allowing users to build personalized mobile home screen widgets powered by Claude. By using natural language prompts, users can configure interactive widgets integrated with connected apps and websites for tasks like meeting prep, countdowns, and order tracking. These widgets refresh automatically in the background, with advanced scrolling and input support on Android.
-- Key Verified Facts:
-* [Core Event] Anthropic: Introduced natural language-driven mobile home screen widgets with auto-refresh and connected app integration
-* [Root Cause & Mechanism] To extend AI touchpoints from chat interfaces into operating system home screens and capture high-frequency user engagement
-* [Key Fact Detail] Anthropic rolled out Claude home screen widgets created via natural language prompts.
-* [Key Position & Outlook] Android version supports list scrolling and direct text input, currently in public beta.
-- Strategic AI Analysis: {'briefing_zh': 'AnthropicAIClaudeClaudeAndroid', 'briefing_en': 'Anthropic has launched a beta feature allowing users to build personalized mobile home screen widgets powered by Claude. By using natural language prompts, users can configure interactive widgets integrated with connected apps and websites for tasks like meeting prep, countdowns, and order tracking. These widgets refresh automatically in the background, with advanced scrolling and input support on Android.', 'elements_zh': {'who': 'Anthropic', 'where': 'ClaudeiOSAndroid', 'what': '', 'why': 'AI'}, 'elements_en': {'who': 'Anthropic', 'where': 'Claude mobile applications (iOS and Android)', 'what': 'Introduced natural language-driven mobile home screen widgets with auto-refresh and connected app integration', 'why': 'To extend AI touchpoints from chat interfaces into operating system home screens and capture high-frequency user engagement'}, 'insight_zh': '“Micro-agents”APIClaudeAppAI', 'insight_en': 'LLM vendors are battling for micro-agent real estate on mobile operating systems. By deeply integrating API calls with home screen widgets, Claude bypasses traditional app UI paradigms, allowing AI to capture fragmented user attention and compute quotas directly at the OS level.', 'digest_zh': 'AnthropicAIClaudeClaudeAndroid', 'digest_en': 'Anthropic has launched a beta feature allowing users to build personalized mobile home screen widgets powered by Claude. By using natural language prompts, users can configure interactive widgets integrated with connected apps and websites for tasks like meeting prep, countdowns, and order tracking. These widgets refresh automatically in the background, with advanced scrolling and input support on Android.', 'key_points_zh': ['AnthropicClaude', 'App', 'Android'], 'key_points_en': ['Anthropic rolled out Claude home screen widgets created via natural language prompts', 'Widgets connect to external apps/websites, auto-refresh in the background, and count toward usage quotas', 'Android version supports list scrolling and direct text input, currently in public beta'], 'takeaway_zh': '“Micro-agents”APIClaudeAppAI', 'takeaway_en': 'LLM vendors are battling for micro-agent real estate on mobile operating systems. By deeply integrating API calls with home screen widgets, Claude bypasses traditional app UI paradigms, allowing AI to capture fragmented user attention and compute quotas directly at the OS level.'}
-- Substantive Intelligence Report:
-> You can now build personal widgets for the things you want to check quickly on your phone, like notes for your next meeting or tasks left before a launch. Tell Claude what you want to see and how it should look. Claude can pull in details from an app you connect, and if you want to change something, just ask. When you’re happy with your widget, add it to your Home Screen alongside the apps you already use.
-> ### Widgets made with Claude
-> Here are a few examples and the prompts we used. You can start with the same prompts, though your widgets may look different.
-> Meeting prep. See what you need to know before your next meeting, with a button to join.
-> “Make me a Home Screen widget with my next meeting, what I need to know for it, and a button to join.”
-> Launch countdown. Count down to your team’s next launch and see what’s left to do.
-> “Make me a Home Screen widget that counts down to our January 14 launch and lists what’s left: QA, the pricing page, and the press kit.”
-> Store orders. On Android, you can scroll through your store’s orders and ask Claude questions about them.
-> “Make me a Home Screen widget with the orders in my store’s spreadsheet where I can ask questions about them.”
-> Pickleball scoreboard. Keep track of your wins and losses on a retro scoreboard.
-> “Make me a Home Screen widget with a retro scoreboard to track my pickleball wins and losses.”
-> ### How widgets work
-> Some widgets need access to your apps or other information, so Claude usually asks for your permission first. Each widget can use one app you’ve connected to Claude, or websites you approve. Widgets can also use Claude, for example to pull out what you need to know for a meeting.
-> Widgets continue to update when the Claude app is closed, usually refreshing every 15 to 60 minutes. If you don’t open the app for seven days, updates from Claude and your connected app will pause until you open it again. Creating widgets counts toward your plan’s usage limits, and so do the widgets’ requests to Claude, even when the app is closed. Past your limit, they use your usage credits if you’ve turned them on.
-> On Android, you can also scroll through lists, type directly into a widget, and match it to your wallpaper.
-> Widgets are in beta, so Claude may not get one right on the first try. You can’t share widgets yet, and most health and finance connectors aren’t supported.
-> ### Getting started
-> Update the Claude app, then ask Claude to make a Home Screen widget. Widgets require iOS 26.4 or later, or Android 12 or later. For more information, see our Help Center articles for iOS (opens in new tab) and Android (opens in new tab).
-> To add one on iPhone, touch and hold your Home Screen, then tap Edit > Add Widget > Claude. Swipe to Widgets and tap Add Widget. Then tap Choose and pick yours.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -651,8 +650,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
 - Official Source: https://github.com/NousResearch/hermes-agent?ref=ainewsradar
 - Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,465 stars this week, 272,301 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +3,465 stars this week (272,301 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,465 stars this week, 272,332 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +3,465 stars this week (272,332 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/NousResearch/hermes-agent.git`
 
@@ -660,8 +659,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/62b715ac2a2ae3dc
 - Official Source: https://github.com/ethanplusai/sellbird?ref=ainewsradar
 - Headline: Sellbird (formerly Harvey): the open-source outreach platform that runs on your
-- Overview: sellbird is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,250 stars this week, 11,289 total). Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies..
-- Features: ['📈 Exponential community momentum: +2,250 stars this week (11,289 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: sellbird is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,250 stars this week, 11,302 total). Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies..
+- Features: ['📈 Exponential community momentum: +2,250 stars this week (11,302 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/ethanplusai/sellbird.git`
 
@@ -669,8 +668,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2f0cdb2317e48191
 - Official Source: https://github.com/tt-a1i/archify?ref=ainewsradar
 - Headline: Turn any idea, plan, or codebase into an interactive diagram or one-page answer:
-- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+5,274 stars this week, 110,346 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
-- Features: ['📈 Exponential community momentum: +5,274 stars this week (110,346 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: archify is a fast-growing open-source AI tool for Video Editing & Generation (+5,274 stars this week, 110,375 total). Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more..
+- Features: ['📈 Exponential community momentum: +5,274 stars this week (110,375 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/tt-a1i/archify.git`
 
@@ -678,8 +677,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
 - Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
 - Headline: Hindsight: Agent Memory That Learns
-- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,313 stars this week, 73,265 total). Hindsight: Agent Memory That Learns.
-- Features: ['📈 Exponential community momentum: +8,313 stars this week (73,265 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,313 stars this week, 73,288 total). Hindsight: Agent Memory That Learns.
+- Features: ['📈 Exponential community momentum: +8,313 stars this week (73,288 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
 
@@ -687,8 +686,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/ff1c7c2dafd2837c
 - Official Source: https://github.com/PurpleDoubleD/locally-uncensored?ref=ainewsradar
 - Headline: The all-in-one local AI studio for your desktop: chat, image and video generatio
-- Overview: locally-uncensored is a fast-growing open-source AI tool for Video Editing & Generation (+3,737 stars this week, 9,071 total). The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required..
-- Features: ['📈 Exponential community momentum: +3,737 stars this week (9,071 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
+- Overview: locally-uncensored is a fast-growing open-source AI tool for Video Editing & Generation (+3,737 stars this week, 9,081 total). The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required..
+- Features: ['📈 Exponential community momentum: +3,737 stars this week (9,081 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/PurpleDoubleD/locally-uncensored.git`
 
@@ -696,8 +695,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/8b9f09b4a71d6731
 - Official Source: https://github.com/Niko1221/Strata?ref=ainewsradar
 - Headline: Big AI models on any consumer hardware: one-click install for Windows / Linux /
-- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,858 stars this week, 63,527 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
-- Features: ['📈 Exponential community momentum: +7,858 stars this week (63,527 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Strata is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,858 stars this week, 63,564 total). Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware..
+- Features: ['📈 Exponential community momentum: +7,858 stars this week (63,564 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/Niko1221/Strata.git`
 
@@ -705,8 +704,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+20,076 stars this week, 182,960 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +20,076 stars this week (182,960 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+20,076 stars this week, 183,146 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +20,076 stars this week (183,146 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -714,8 +713,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/957a8f6c9376c92a
 - Official Source: https://github.com/koala73/worldmonitor?ref=ainewsradar
 - Headline: Open-source real-time global intelligence dashboard, REST API, and MCP server —
-- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,140 stars this week, 94,762 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
-- Features: ['📈 Exponential community momentum: +3,140 stars this week (94,762 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,140 stars this week, 94,785 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
+- Features: ['📈 Exponential community momentum: +3,140 stars this week (94,785 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/koala73/worldmonitor.git`
 
@@ -723,8 +722,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,770 stars this week, 13,959 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +4,770 stars this week (13,959 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,770 stars this week, 14,020 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +4,770 stars this week (14,020 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -732,8 +731,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
 - Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
 - Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,326 stars this week, 12,412 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +4,326 stars this week (12,412 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,326 stars this week, 12,421 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +4,326 stars this week (12,421 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
 
@@ -741,8 +740,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,440 stars this week, 19,656 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +8,440 stars this week (19,656 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,440 stars this week, 19,682 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +8,440 stars this week (19,682 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -750,8 +749,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
 - Official Source: https://omp.sh?ref=ainewsradar
 - Headline: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
-- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,688 stars this week, 41,151 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
-- Features: ['📈 Exponential community momentum: +2,688 stars this week (41,151 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,690 stars this week, 41,155 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
+- Features: ['📈 Exponential community momentum: +2,690 stars this week (41,155 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/oh-my-pi.git`
 
@@ -768,8 +767,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/842e130b146ea650
 - Official Source: https://zword.to/?ref=ainewsradar
 - Headline: The reverse engineering engine built for AI agents. Decompile whole binaries in
-- Overview: zword is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,689 stars this week, 2,979 total). The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes..
-- Features: ['📈 Exponential community momentum: +2,689 stars this week (2,979 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: zword is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,683 stars this week, 2,988 total). The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes..
+- Features: ['📈 Exponential community momentum: +2,683 stars this week (2,988 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/zword.git`
 
@@ -777,8 +776,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/3f0dd0d72612f0c4
 - Official Source: https://github.com/QwinkleTee/fastsh?ref=ainewsradar
 - Headline: Fast native Windows 10/11 command runner, smart web distiller, and MCP server in
-- Overview: fastsh is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,784 stars this week, 2,196 total). Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe.
-- Features: ['📈 Exponential community momentum: +1,784 stars this week (2,196 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: fastsh is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,780 stars this week, 2,202 total). Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe.
+- Features: ['📈 Exponential community momentum: +1,780 stars this week (2,202 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/QwinkleTee/fastsh.git`
 
@@ -786,8 +785,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+14,921 stars this week, 26,193 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +14,921 stars this week (26,193 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+14,935 stars this week, 26,305 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +14,935 stars this week (26,305 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
@@ -795,8 +794,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7a3170ba6d51d19e
 - Official Source: https://vibetrading.wiki/?ref=ainewsradar
 - Headline: "Vibe-Trading: Your Personal Trading Agent"
-- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,175 stars this week, 40,073 total). "Vibe-Trading: Your Personal Trading Agent".
-- Features: ['📈 Exponential community momentum: +2,175 stars this week (40,073 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,176 stars this week, 40,074 total). "Vibe-Trading: Your Personal Trading Agent".
+- Features: ['📈 Exponential community momentum: +2,176 stars this week (40,074 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/Vibe-Trading.git`
 
@@ -804,8 +803,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/bb9ac6458e9aef22
 - Official Source: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
 - Headline: AI turns documents or topics into real, native PowerPoint decks—with native shap
-- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+10,742 stars this week, 84,639 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
-- Features: ['📈 Exponential community momentum: +10,742 stars this week (84,639 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+10,750 stars this week, 84,657 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
+- Features: ['📈 Exponential community momentum: +10,750 stars this week (84,657 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows
 - Quickstart: `git clone https://github.com/ppt-master.git`
 
@@ -822,8 +821,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5b3c521c1eb6c61f
 - Official Source: https://opencli.info/?ref=ainewsradar
 - Headline: Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude
-- Overview: OpenCLI is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,542 stars this week, 33,461 total). Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives..
-- Features: ['📈 Exponential community momentum: +1,542 stars this week (33,461 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: OpenCLI is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,542 stars this week, 33,463 total). Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives..
+- Features: ['📈 Exponential community momentum: +1,542 stars this week (33,463 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/OpenCLI.git`
 
