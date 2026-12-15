@@ -68,8 +68,8 @@
 5. **Git 100 MiB 单文件红线与 72h 增量性能守恒**：
    - `master_archive.json` 与 `archive_*.json` 落盘必须使用 `separators=(',', ':')`，写入前剥除原始草稿大字段（`original_content`、`full_raw_text`、`raw_payload`、`wechat_*`）并按品类滚动封顶、强制执行 `<= 85 MB` 自动修剪护盾，严禁突破 GitHub 100 MiB 推送上限导致 CI 静默回滚。
    - `save_news()` 对超过 72h 的已完备历史归档条目优先本地复用 `full_text_zh` / `summary_zh` / `fact_bullets_*`，严禁反复对数千条历史数据发起阻塞式同步 HTTP 重译；`processor.py` 严禁引用未定义的 `logger`，`fetch_cross_grounding_facts()` 仅限 `category == "news"`，已标记 `_art_extracted` 的条目严禁在 `sanitize_bilingual_item()` 中单线程重复重爬。
-   - 所有 Gemini `genai.Client` 必须显式设置 `http_options=types.HttpOptions(timeout=...)`；`processor.py`、`topic_cluster.py`、`tweet_classifier.py` 与 `wechat_engine.py` 统一采用 5-Key 轮换池（`GEMINI_API_KEY` / `GEMINI_API_KEY_NEWS` / `GEMINI_API_KEY_NEWS2` / `GEMINI_API_KEY_TOPICS` / `GEMINI_API_KEY_2`）及降级链（`gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-flash-lite-latest` -> `gemini-3-flash-preview`）；RSS 采集须检测陈旧停更 Feed 并切换 `fallback_url`；GitHub 原生规则拉取优先 `cdn.jsdelivr.net` 并兼容 `raw.githubusercontent.com`。
-   - **独立业务密钥严格隔离与 `.gitignore` 放行**：独立子系统（如财经/OKX 管线 `scripts/finance_news_pipeline.py`）若启用专属密钥（`FINANCE_API_KEY`），**严禁**调用 `processor.generate_content_with_failover()` 或借用主站 `GEMINI_API_KEY*` 池；CI 中须置于独立 `step` 仅注入专属 secret，失败仅降级确定性规则。仓库 `.gitignore` 启用了 `scripts/*` 过滤：新增生产脚本须在 `.gitignore` 添加 `!scripts/<name>.py` 放行，本地运行态文件（如 `data/finance/local_*.json*`）须保持忽略以免污染 Git。
+   - 所有 Gemini `genai.Client` 必须显式设置 `http_options=types.HttpOptions(timeout=...)`；主站 `processor.py`/`topic_cluster.py`/`tweet_classifier.py`/`wechat_engine.py` 统一走 5-Key 轮换池（`GEMINI_API_KEY*`）及降级链（`gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-flash-lite-latest` -> `gemini-3-flash-preview`）；RSS 陈旧须切 `fallback_url`，GitHub 规则优先 `cdn.jsdelivr.net` 兼容 `raw.githubusercontent.com`。
+   - **独立密钥隔离与 `.gitignore` 放行**：独立子系统（如 `scripts/finance_news_pipeline.py`）若启用专属密钥（`FINANCE_API_KEY`），**严禁**调用 `processor.generate_content_with_failover()` 或借用主站 `GEMINI_API_KEY*` 池；CI 须置于独立 `step` 仅注入专属 secret，失败仅降级确定性规则。新增生产脚本须在 `.gitignore` 添加 `!scripts/<name>.py` 放行，本地运行态文件（`data/finance/local_*.json*`）保持忽略。
 6. **禁慢扫描海量 JSON**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；代码检索优先 `rg` 并排除 `data/*.json`（Windows 本地未安装 `rg` 时改用 `tools/fast_index.py` 或按行过滤扫描源码）。
 7. **极速索引优先与自动同步**：定位函数、类、信源爬虫或前端逻辑前，**必须优先使用 `python tools/fast_index.py`**（`symbol` / `source` / `search` / `data` / `rules` / `tier`）或查阅 `tools/CODEBASE_INDEX.md`；索引通过 `tools/verify_code_integrity.py` 及 `.git/hooks/pre-commit` 自动同步，严禁过期漂移。
 
@@ -97,12 +97,13 @@
 
 ## 9. 线上即时交付、纯现金变现与资产防回退 (Deployment, Cash & Asset Guard)
 
-1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁停留在工作区，必须立即同步推送 `origin main` 触发生产部署，以“生产环境已生效”为完成标准。
-   - **重度抓包云端优先交付**：完整全网采集与 Gemini 总结优先交给 GitHub Actions（`.github/workflows/update_and_deploy.yml`）在云端无代理环境执行，避免本地代理通道 SSL EOF 与 Cloudflare 403 拖慢或阻断；本地修改爬取/渲染代码后先跑导包校验 + `tool_news_publisher.py` / `content_publisher.py` + 双门禁（`verify_code_integrity.py` & `test_data_quality_gate.py`，本地运行须设 `SKIP_INDEXNOW=1` 并核查还原 `auto_heal_dataset` 对无关主库的写盘），再提交干净代码并以 `[crawl]` 配合 `python tools/safe_sync.py` 上线。若仅修改 CI 工作流、规则/技能、索引工具或 `cloud_automation/**`（或云端 `[crawl]` 已在运行），**严禁在本地盲跑会重编译 2,300+ HTML 的 `tool_news_publisher.py`**，改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送。CI `push` 默认忽略 `cloud_automation/**`，Step 11 推送前自动清理 `tools/CODEBASE_INDEX.*` 运行期漂移并执行 `--cached` 提交与 `--autostash` 3 次重试。
+1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁滞留工作区，须立即推送 `origin main` 并以“生产环境已生效”为完成标准。
+   - **云端优先与最小化本地构建**：全网抓包与 Gemini 总结优先由 `.github/workflows/update_and_deploy.yml`（`[crawl]`）在无代理云端完成；改爬取/渲染源码须走导包 + 发布器 + 双门禁后再 `tools/safe_sync.py` 上线；若仅改 CI、规则/技能、索引或 `cloud_automation/**`，**严禁**本地重编译 2,300+ HTML（`tool_news_publisher.py`），改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送（Windows 参数/CI 排障细则见 `.agents/skills/firebase-deploy-and-cache/SKILL.md`）。
+   - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
-4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁依赖易死锁的手动 git 拉推命令，统一由 `python tools/safe_sync.py` 执行——自动清除 `.git/*.lock` / `shallow.lock` / `maintenance.lock`，动态探测本地代理（`127.0.0.1:7890` / `7897`）；内置提交前与推送前 `updated_at` 新鲜度护盾，严禁本地旧 `data/` 或 `public/data/` 覆盖 `origin/main` 较新数据（除非显式 `--allow-stale-data`）；采用 `git pull --rebase -X theirs origin main`（rebase 语义下 `-X theirs` 保留本地提交、`-X ours` 为上游分支）。关键数据同步推送后，须立即以 `git show HEAD:public/data/latest_news.json` 复核 `updated_at` 与目标字段。
-5. **生产域名现场抓包复核**：涉及前端样式、脚本或重要数据交付后，严禁仅凭终端日志宣告完成，必须实测抓取主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages 无限流量），确认 HTTP `200`、最新 `updated_at` 与核心资产可访问（终端抓包优先 `curl_cffi` `chrome124` 拟态并经 `get_proxies()` 动态探测 `7890`/`7897`，避免裸 `requests` 触发 Cloudflare TLS `403`）；`https://ai-radar-news.web.app` 为 Firebase Hosting 备用域名（Spark 免费配额超限时可能返回 `HTTP 509 Quota Exceeded`），验收与分享一律以 `ainewsradar.xyz` 为主。
+4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py` 自动清锁、探测代理、校验 `updated_at` 防旧数据回退（必要时显式 `--allow-stale-data`）并完成变基推流；关键数据推送后须以 `git show HEAD:public/data/latest_news.json` 复核。
+5. **生产域名现场抓包复核**：前端或关键数据交付后须实测访问主站 `https://ainewsradar.xyz`（Cloudflare Pages 无限流量，验收唯一准绳；`ai-radar-news.web.app` 仅作 Firebase 备用），确认 HTTP `200`、最新 `updated_at` 与新资产可读（具体探活与 Cloudflare 缓存细节见 `public/AGENTS.md` §4 与 `firebase-deploy-and-cache/SKILL.md`）。
 
 ---
 
@@ -110,9 +111,9 @@
 
 | 作用范围 | 文件路径 | 用途与触发场景 |
 | :--- | :--- | :--- |
-| **信源爬虫作用域规则** | `crawlers/AGENTS.md` | 39 个隔离爬虫契约（含共享纯化层 `editorial_dom.py`、各权威信源固锁与财经无图降级守则） |
+| **信源爬虫作用域规则** | `crawlers/AGENTS.md` | 39 个隔离爬虫契约（`editorial_dom.py` 图片字节门禁、各权威信源固锁与云端图文/本地零图边界） |
 | **前端与静态页作用域规则** | `public/AGENTS.md` | SPA/移动端双轨同构、弹窗三池穿透、不公开独立栏目规范、CDN 直连与变现/主题防回退 |
-| **Telegram Bot 作用域规则** | `cloud_automation/telegram_bot_worker/AGENTS.md` | 媒体权威度分散排重（`ranker.js`）、跨波次状态隔离、渠道合规与 `wrangler deploy` |
+| **Telegram Bot 作用域规则** | `cloud_automation/telegram_bot_worker/AGENTS.md` | 双轨视觉隔离、统一横幅与可见字长、翻译密钥池、路由单测、媒体分散与 `wrangler deploy` |
 | **极速索引技能** | `.agents/skills/codebase-fast-index/SKILL.md` | `tools/fast_index.py` CLI 检索指南（符号/信源/模糊/数据/规则/层级查询） |
 | **联盟展示与主题技能** | `.agents/skills/affiliate-ui-and-theming/SKILL.md` | `monetization.js`、`page_theme.js`、光学混合商品卡与 Light/Dark/Auto 同步规范 |
 | **部署与缓存排障技能** | `.agents/skills/firebase-deploy-and-cache/SKILL.md` | Cloudflare Pages / Firebase 配额清理、CDN 缓存分层与旧数据回退排查 |

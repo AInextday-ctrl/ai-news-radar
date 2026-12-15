@@ -67,11 +67,15 @@ Even with `retainedReleaseCount` configured, frequent 24x7 deploys can leave orp
 - **Instant invalidation when replacing assets or UI behavior**:
   - Bump query cache-busters (`PHOTO_VER` in `public/js/monetization.js` and `?v=<N>` query params on `monetization.js` / `page_theme.js` in static publishers and HTML).
   - For `public/js/app-v746.min.js` (matched by `**/js/*-v*.min.js` `immutable` 1-year rule, and filename-locked by CI Assertion 22), keep the filename intact and bump `/js/app-v746.min.js?v=<N>` in `public/index.html` and `public/zh/index.html`.
+- **Cloudflare Edge `404` Caching Trap & Versioned Media Assets**:
+  - **Never** probe a newly committed `/images/<asset>.jpg` on `https://ainewsradar.xyz` *before* the GitHub Actions `Deploy to Cloudflare Pages (Unlimited Bandwidth)` step finishes: hitting Cloudflare Edge early causes Edge to cache the temporary `404` response (`cf-cache-status: HIT`), hiding the asset for callers/Telegram fetches even after Pages deployment completes.
+  - When replacing live channel banners or static images (e.g., `/images/tg-banner-*-v3.jpg`), always use an incremented `-v2`/`-v3` filename instead of overwriting an edge-cached path.
 
 ## 4. Cloud CI Diagnostics, `[crawl]` Handoff & Multi-Account Git Auth
 
-1. **Diagnosing CI `cancelled` / `startup_failure` & Silent Stale-Data Loops**:
+1. **Diagnosing CI `cancelled` / `startup_failure`, Queuing & Silent Stale-Data Loops**:
    - **Check `Step 11` push health via `git log origin/main`**: If `Step 12` deploys fresh timestamps to Firebase Hosting yet `origin/main` receives zero `github-actions[bot]` commits, inspect `data/master_archive.json` and `data/archive_news.json` sizes—crossing **100 MiB** triggers GitHub `GH001` push rejections that may be masked by concurrent-push fallback handlers, forcing subsequent runs to re-crawl stale history for 19–30 min and collide with 15-min `workflow_dispatch` schedules (`cancelled` / `startup_failure`).
+   - **Concurrency Queuing & Cloudflare Pages Target**: `.github/workflows/update_and_deploy.yml` sets `concurrency: group: ai-radar-sync, cancel-in-progress: false`, so a manual `[crawl]` dispatch waits in queue behind an active cron run rather than canceling it; Cloudflare Pages deploys `public` to `${CF_PAGES_PROJECT:-ainewsradar-xyz}`.
    - **Keep runs well under the 15-min trigger interval**: Ensure `save_news()` never re-translates historical (>72h) archive entries over HTTP and cap `master_archive.json` `<= 85 MB` compact JSON.
    - **Disable unused GitHub Pages artifact noise**: Keep `Setup/Upload/Deploy GitHub Pages` gated behind `if: success() && vars.ENABLE_GITHUB_PAGES == 'true'` when serving via Firebase Hosting (`Pages API: 404`).
 

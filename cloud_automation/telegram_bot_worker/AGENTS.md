@@ -43,7 +43,19 @@
 
 ---
 
-## 4. 单元测试与独立部署契约
+## 4. 双轨视觉隔离、独立翻译池与商业定位边界
 
-1. 每次修改 `src/*.js` 后，**必须**在本目录执行 `node --test tests/core.test.mjs` 确认全部单测通过，并通过 `npx wrangler deploy`（或 `.\node_modules\.bin\wrangler deploy`）部署生效。
-2. 根目录 GitHub Actions 工作流 `.github/workflows/update_and_deploy.yml` 对 `cloud_automation/**` 配置了 `paths-ignore` 且仅同步数据而不部署 Cloudflare Worker，切勿以为 `git push` 会自动上线 Worker 代码。
+1. **频道内容定位与受众边界**：频道内容始终聚焦 **前沿 AI + 宏观经济财经（15 语种）**，免 KYC USDT（Base/TRC20）仅为跨境无门槛支付工具；严禁擅自将选题改写为币圈交易信号，或擅自缩减既定多语种与独立定价策略。
+2. **汇总卡封面隔离与双轨成套横幅**：
+   - 任何多条汇总卡片（`VIP Briefing` / `Channel Digest` / `Live Flash` / `/today` / `/finance`）**严禁**抽取第 1 篇新闻的 `cover_image` 充当封面（防止高管竖屏自拍等单篇配图误作频道头图）；仅单篇 1 对 1 DM 精读（`sendArticleDm`）可使用经清洗校验的 `article.cover_image`。
+   - 汇总卡固定使用托管于 `/images/` 的双轨配套横幅（如 `tg-banner-ai-v3.jpg` 与 `tg-banner-finance-v3.jpg`），视觉迭代时必须保持双轨**画风、构图、文字框存在与否及版式对称**；文案层须在 `<blockquote>` 轨道头、`formatEditorialListItem` 轨道标记与独立分隔线中明确区隔 AI 科技与宏观财经双轨。
+3. **`sendPhoto` 可见字长预算 (`getVisibleHtmlLength` & `fitDigestLinesForPhoto`)**：Telegram `1024` 字符 Caption 上限按**剥离 HTML 后可见字符数**计算，严禁裸切原始 HTML 字符串破坏 `<a href>` 标签；汇总摘要统一经 `fitDigestLinesForPhoto` 控制在 `<= 995` 可见字符内，保障全语种原生图文推送不退化为纯文本 `sendMessage`。
+4. **独立翻译密钥池 (`TELEGRAM_TRANSLATE_KEY`)**：13 语按需翻译（`src/translator.js` 的 `getTranslateApiKeys(env)`）优先并轮换逗号分隔 `TELEGRAM_TRANSLATE_KEY` 池，仅在配额/限流/鉴权异常时切换下一 Key，严禁混用或耗尽主站 `GEMINI_API_KEY`。
+
+---
+
+## 5. 路由端到端单测、密钥对齐与独立部署契约
+
+1. **核心 HTTP 路由端到端单测**：每次修改 `src/*.js` 后，**必须**在本目录执行 `node --test tests/core.test.mjs` 确认全绿，再运行 `npx wrangler deploy`（或 `.\node_modules\.bin\wrangler deploy`）。`tests/core.test.mjs` 除工具函数外，必须通过 `worker.fetch(new Request(...))` 覆盖核心 HTTP 路由（尤其 `/internal/sync` Bearer 鉴权与 `request.json()` 解析、Webhook 分发），严禁只测纯辅助函数放行 500 回归。
+2. **密钥命名隔离与线上复核**：Worker 侧密钥名为 `SYNC_SECRET`（GitHub Repo Secret 为 `TG_SYNC_SECRET`），Cloudflare User API Token 与 Account `CLOUDFLARE_API_TOKEN` 权限分离；因 CI 同步带 `|| echo` 容错，变更 Secret 或推送后必须运行 `npx wrangler secret list` 与 D1 实查确认（详见 `.agents/skills/telegram-bot-ops/SKILL.md` §5–§6）。
+3. **非自动部署边界**：根目录 `.github/workflows/update_and_deploy.yml` 对 `cloud_automation/**` 配置了 `paths-ignore` 且仅推送新闻数据，切勿以为 `git push` 会自动上线 Worker 代码。

@@ -121,5 +121,9 @@
    - **解码前标题预去重**：在调用慢速 `resolve_google_news_url()` 之前先执行 `is_duplicate_story()`（URL/ID/标题指纹/Jaccard ≥ 0.72），命中即跳过 Google News 跳转请求；
    - 缓存命中且有 ≥ 3 段正文时严禁重爬原站网页（缺译文仅补调 AI 研判）；
    - 跨层合并经 `merge_deduplicated_signals()` 优先保留含中文研判的富条目。
+4. **云端图文保留与 `--local-lite` 严格边界**：仅本地量化 `--local-lite` 启用零图降负；云端发布链路（`run_finance_pipeline()`）与 `scripts/telegram_sync.py` **必须**保留真实 `cover_image` 与 `inline_images`，严禁将本地无图优化误传播至线上 Web 与 Telegram。
+5. **URL 黑名单 + 字节级防伪 + 零外链回退**：
+   - `content_filters.py`（`is_ad_or_promo_image`）、`bloomberg_crawler.py` 与 `reuters_crawler.py` 须拦截 `e-paper@2x.png`、`/static-content/`、`cts.businesswire.com/ct/` 等页眉/追踪链接；全库批处理调用 `is_ad_or_promo_image` 时须显式放行合法 `/assets/tool-previews/...` 工具预览图。
+   - `crawlers/editorial_dom.py`（`is_valid_editorial_image_bytes`）不得仅用 `<3KB/5KB` 阈值兜底，须按宽高比与色块检测拦截极窄页眉、细长丝带横幅与纯白底公司徽标；**图片下载或字节校验失败时严禁回退使用未校验原始外链**，必须直接置空。
 
 
