@@ -9,7 +9,7 @@
  * - USDT (TRC20 / Base USDC & USDT) checkout & instant verification
  */
 
-import { TOKEN_CONTRACTS, getPricingPlans, getQuotas, isAdmin, normalizeProductLine } from "./config.js";
+import { TOKEN_CONTRACTS, getAdminIds, getPricingPlans, getQuotas, isAdmin, normalizeProductLine } from "./config.js";
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
@@ -1636,28 +1636,68 @@ async function sendAdminPanelDm(env, user) {
   const finVip = isUserFinVip(user);
   const today = new Date().toISOString().slice(0, 10);
   const nowIso = new Date().toISOString();
+  const adminIds = getAdminIds(env);
+  const exclSql = adminIds.length ? `user_id NOT IN (${adminIds.map(() => "?").join(", ")})` : "1=1";
+  const exclJoinSql = adminIds.length ? `u.user_id NOT IN (${adminIds.map(() => "?").join(", ")})` : "1=1";
 
-  const totalUsers = (await env.DB.prepare("SELECT COUNT(*) as c FROM users").first())?.c || 0;
+  const totalUsers =
+    (
+      await env.DB.prepare(`SELECT COUNT(*) as c FROM users WHERE ${exclSql}`)
+        .bind(...adminIds)
+        .first()
+    )?.c || 0;
   const activeVips =
-    (await env.DB.prepare("SELECT COUNT(*) as c FROM users WHERE vip_until IS NOT NULL AND vip_until > ?")
-      .bind(nowIso)
-      .first())?.c || 0;
+    (
+      await env.DB.prepare(`SELECT COUNT(*) as c FROM users WHERE ${exclSql} AND vip_until IS NOT NULL AND vip_until > ?`)
+        .bind(...adminIds, nowIso)
+        .first()
+    )?.c || 0;
   const activeFinVips =
-    (await env.DB.prepare("SELECT COUNT(*) as c FROM users WHERE fin_vip_until IS NOT NULL AND fin_vip_until > ?")
-      .bind(nowIso)
-      .first())?.c || 0;
+    (
+      await env.DB.prepare(
+        `SELECT COUNT(*) as c FROM users WHERE ${exclSql} AND fin_vip_until IS NOT NULL AND fin_vip_until > ?`
+      )
+        .bind(...adminIds, nowIso)
+        .first()
+    )?.c || 0;
   const todayCheckins =
-    (await env.DB.prepare("SELECT COUNT(*) as c FROM daily_checkins WHERE checkin_date = ?")
-      .bind(today)
-      .first())?.c || 0;
-  const paidOrders =
-    await env.DB.prepare("SELECT COUNT(*) as c, COALESCE(SUM(base_amount), 0) as rev FROM orders WHERE status = 'paid'").first();
+    (
+      await env.DB.prepare(`SELECT COUNT(*) as c FROM daily_checkins WHERE ${exclSql} AND checkin_date = ?`)
+        .bind(...adminIds, today)
+        .first()
+    )?.c || 0;
+  const paidOrders = await env.DB.prepare(
+    `SELECT COUNT(*) as c, COALESCE(SUM(base_amount), 0) as rev FROM orders WHERE ${exclSql} AND status = 'paid'`
+  )
+    .bind(...adminIds)
+    .first();
   const pendingOrders =
-    (await env.DB.prepare("SELECT COUNT(*) as c FROM orders WHERE status = 'pending' AND expires_at > ?")
-      .bind(nowIso)
-      .first())?.c || 0;
+    (
+      await env.DB.prepare(
+        `SELECT COUNT(*) as c FROM orders WHERE ${exclSql} AND status = 'pending' AND expires_at > ?`
+      )
+        .bind(...adminIds, nowIso)
+        .first()
+    )?.c || 0;
+  const langRows =
+    (
+      await env.DB.prepare(
+        `SELECT u.lang, COUNT(*) as users, COALESCE(SUM(CASE WHEN dc.checkin_date IS NOT NULL THEN 1 ELSE 0 END), 0) as today_ck
+         FROM users u
+         LEFT JOIN daily_checkins dc ON u.user_id = dc.user_id AND dc.checkin_date = ?
+         WHERE ${exclJoinSql}
+         GROUP BY u.lang ORDER BY users DESC LIMIT 6`
+      )
+        .bind(today, ...adminIds)
+        .all()
+    )?.results || [];
   const totalArticles = (await env.DB.prepare("SELECT COUNT(*) as c FROM articles").first())?.c || 0;
-  const totalFinance = (await env.DB.prepare("SELECT COUNT(*) as c FROM articles WHERE category = 'finance'").first())?.c || 0;
+  const totalFinance =
+    (await env.DB.prepare("SELECT COUNT(*) as c FROM articles WHERE category = 'finance'").first())?.c || 0;
+
+  const langBreakdown = langRows.length
+    ? langRows.map((r) => `${escapeHtml(r.lang || "en")} <code>${Number(r.users || 0)}</code>(签${Number(r.today_ck || 0)})`).join(" · ")
+    : "暂无真实外部用户";
 
   const viewLabel =
     aiVip && finVip
@@ -1672,9 +1712,10 @@ async function sendAdminPanelDm(env, user) {
     `🛠️ <b>管理员控制台 &amp; 运营看板</b>\n` +
     `<code>────────────────────────</code>\n\n` +
     `👤 当前测试视角：<b>${viewLabel}</b>\n\n` +
-    `📊 <b>实时运营数据</b>\n` +
-    `• 总用户数：<code>${totalUsers}</code>  |  今日签到：<code>${todayCheckins}</code>\n` +
+    `📊 <b>真实外部用户运营数据</b><i>（已自动排除 ${adminIds.length} 个测试/管理号）</i>\n` +
+    `• 真实用户数：<code>${totalUsers}</code>  |  今日真实签到：<code>${todayCheckins}</code>\n` +
     `• AI VIP：<code>${activeVips}</code>  |  财经 VIP：<code>${activeFinVips}</code>\n` +
+    `• 语种分布：${langBreakdown}\n` +
     `• 总资讯：<code>${totalArticles}</code>  |  财经专库：<code>${totalFinance}</code>\n` +
     `• 成交订单：<code>${paidOrders?.c || 0}</code>  |  累计收入：<code>$${Number(paidOrders?.rev || 0).toFixed(2)} USDT</code>\n` +
     `• 待支付订单：<code>${pendingOrders}</code>\n\n` +

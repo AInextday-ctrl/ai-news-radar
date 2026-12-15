@@ -887,3 +887,99 @@ test("channel profile and finance hashtags stay faithful to AI + Global Finance 
   assert.ok(!tags.includes("#Bitcoin"), "General macro posts should not force #Bitcoin tag when unmentioned");
   assert.ok(tags.split(" ").length <= 9, "Keep tags <= 9 to avoid Telegram anti-spam penalty");
 });
+
+test("admin panel excludes ADMIN_USER_IDS test accounts from all funnel and revenue metrics", async () => {
+  const adminUser = { user_id: 9001, lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z", fin_vip_until: "2028-01-01T00:00:00Z" };
+  const realUsers = [
+    adminUser,
+    { user_id: 4001, lang: "zh-hans", vip_until: "2028-01-01T00:00:00Z", fin_vip_until: null },
+    { user_id: 4002, lang: "en", vip_until: null, fin_vip_until: null },
+  ];
+  const realCheckins = [
+    { user_id: 9001, checkin_date: new Date().toISOString().slice(0, 10) },
+    { user_id: 4001, checkin_date: new Date().toISOString().slice(0, 10) },
+  ];
+  const realOrders = [
+    { user_id: 9001, status: "paid", base_amount: 9.66, expires_at: "2028-01-01T00:00:00Z" },
+    { user_id: 4001, status: "paid", base_amount: 6.9, expires_at: "2028-01-01T00:00:00Z" },
+  ];
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    ADMIN_USER_IDS: "9001,9002",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id =")) return realUsers.find((u) => u.user_id === this._args[0]) || null;
+            if (sql.includes("FROM users WHERE user_id NOT IN")) {
+              const excluded = new Set([this._args[0], this._args[1]]);
+              const filtered = realUsers.filter((u) => !excluded.has(u.user_id));
+              if (sql.includes("fin_vip_until IS NOT NULL")) return { c: filtered.filter((u) => u.fin_vip_until).length };
+              if (sql.includes("vip_until IS NOT NULL")) return { c: filtered.filter((u) => u.vip_until).length };
+              return { c: filtered.length };
+            }
+            if (sql.includes("FROM daily_checkins WHERE user_id NOT IN")) {
+              const excluded = new Set([this._args[0], this._args[1]]);
+              return { c: realCheckins.filter((c) => !excluded.has(c.user_id)).length };
+            }
+            if (sql.includes("FROM orders WHERE user_id NOT IN")) {
+              const excluded = new Set([this._args[0], this._args[1]]);
+              const filtered = realOrders.filter((o) => !excluded.has(o.user_id));
+              if (sql.includes("status = 'paid'")) {
+                return { c: filtered.length, rev: filtered.reduce((s, o) => s + o.base_amount, 0) };
+              }
+              return { c: 0 };
+            }
+            if (sql.includes("FROM articles")) return { c: 10 };
+            return null;
+          },
+          async all() {
+            if (sql.includes("GROUP BY u.lang")) {
+              return {
+                results: [
+                  { lang: "zh-hans", users: 1, today_ck: 1 },
+                  { lang: "en", users: 1, today_ck: 0 },
+                ],
+              };
+            }
+            return { results: [] };
+          },
+          async run() {
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "/admin" },
+    });
+    const sent = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(sent.includes("已自动排除 2 个测试/管理号"), "Header must report excluded admin count");
+    assert.ok(sent.includes("真实用户数：<code>2</code>"), "Admin user 9001 must be excluded from user count");
+    assert.ok(sent.includes("今日真实签到：<code>1</code>"), "Admin check-in must be excluded");
+    assert.ok(sent.includes("AI VIP：<code>1</code>  |  财经 VIP：<code>0</code>"), "Admin VIP must be excluded");
+    assert.ok(sent.includes("成交订单：<code>1</code>  |  累计收入：<code>$6.90 USDT</code>"), "Admin order revenue must be excluded");
+    assert.ok(sent.includes("zh-hans <code>1</code>(签1) · en <code>1</code>(签0)"));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
