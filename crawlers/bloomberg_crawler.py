@@ -40,6 +40,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
+from crawlers.content_filters import is_cached_article_valid
+
 try:
     from curl_cffi import requests as cffi_requests
     HAS_CURL_CFFI = True
@@ -416,16 +418,21 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
+                cand = None
                 if url in data:
-                    return data[url]
-                canon = url.split("?")[0].rstrip("/")
-                if canon in data:
-                    return data[canon]
-                target_slug = extract_bloomberg_slug(url)
-                if target_slug:
-                    for k, v in data.items():
-                        if extract_bloomberg_slug(k) == target_slug:
-                            return v
+                    cand = data[url]
+                else:
+                    canon = url.split("?")[0].rstrip("/")
+                    if canon in data:
+                        cand = data[canon]
+                    else:
+                        target_slug = extract_bloomberg_slug(url)
+                        if target_slug:
+                            for k, v in data.items():
+                                if extract_bloomberg_slug(k) == target_slug:
+                                    cand = v
+                                    break
+                return cand if is_cached_article_valid(cand, url=url) else None
         except Exception:
             pass
     return None

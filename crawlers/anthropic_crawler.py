@@ -33,6 +33,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -40,7 +42,7 @@ import json
 import hashlib
 from urllib.parse import urlparse
 from typing import Dict, Any, List, Optional, Tuple
-from .content_filters import detect_low_value_roundup_or_promo
+from .content_filters import detect_low_value_roundup_or_promo, is_cached_article_valid
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -210,7 +212,8 @@ def _load_disk_cache() -> None:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if isinstance(data, dict):
-                    _ANTHROPIC_CACHE.update(data)
+                    valid_items = {k: v for k, v in data.items() if is_cached_article_valid(v, url=k)}
+                    _ANTHROPIC_CACHE.update(valid_items)
     except Exception:
         pass
 

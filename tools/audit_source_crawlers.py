@@ -116,11 +116,39 @@ def audit_all_crawlers():
             print(f"❌ [{name:16s}] 执行异常: {e}")
             all_passed = False
 
+    import pathlib
+    import re as _re
+
+    crawlers_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "crawlers")
+    for name, _, _, _ in crawler_specs:
+        c_path = pathlib.Path(crawlers_dir) / f"{name}_crawler.py"
+        if not c_path.exists():
+            print(f"❌ [{name:16s}] 缺失独立爬虫文件: {c_path}")
+            all_passed = False
+            continue
+        src_text = c_path.read_text(encoding="utf-8", errors="ignore")
+        if _re.search(r"re\.findall\([^)]*<p[^>]*,\s*html_text\b", src_text):
+            print(f"❌ [{name:16s}] 静态红线违规: 检测到裸全页 <p> 降级 (re.findall '<p>' on html_text)")
+            all_passed = False
+        if _re.search(r"\belse\s+html_text\b", src_text):
+            print(f"❌ [{name:16s}] 静态红线违规: 检测到 `else html_text` 裸兜底")
+            all_passed = False
+        if _re.search(r"soup\.find\([\"']article[\"']\)\s+or\s+soup(?![\.\w])", src_text):
+            print(f"❌ [{name:16s}] 静态红线违规: 检测到 `soup.find('article') or soup` 全页裸兜底")
+            all_passed = False
+        if _re.search(r"\bhtml_text\[:[0-9]{3,4}\]", src_text):
+            print(f"❌ [{name:16s}] 静态红线违规: 检测到 `html_text[:N]` 半截 WAF/拦截检测")
+            all_passed = False
+        if "content_filters" not in src_text and "editorial_dom" not in src_text:
+            print(f"❌ [{name:16s}] 静态红线违规: 未接入 `content_filters` 或 `editorial_dom`")
+            all_passed = False
+
     print("\n============================================================")
     if all_passed:
-        print(f"🎉 全部 {tested_count} 个专属信源爬虫审计 100% 通过！契约固锁稳定，零解析异常。")
+        print(f"🎉 全部 {tested_count} 个专属信源爬虫审计 100% 通过！契约与静态防污染红线达标。")
     else:
         print("⚠️ 存在不合规爬虫，请检查上方报错输出！")
+        sys.exit(1)
     print("============================================================")
 
 if __name__ == '__main__':

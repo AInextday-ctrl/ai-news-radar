@@ -17,12 +17,20 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
 import json
 import hashlib
 from typing import Dict, Any, List, Optional
+
+from crawlers.content_filters import (
+    is_cached_article_valid,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -145,6 +153,8 @@ def _is_noise(text: str) -> bool:
     t = text.strip()
     if len(t) < 20:
         return True
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
+        return True
     low = t.lower()
     return any(p in low for p in WASHSUN_NOISE_PHRASES)
 
@@ -158,7 +168,8 @@ def _load_disk_cache() -> None:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if isinstance(data, dict):
-                    _WASHSUN_CACHE.update(data)
+                    valid_items = {k: v for k, v in data.items() if is_cached_article_valid(v, url=k)}
+                    _WASHSUN_CACHE.update(valid_items)
     except Exception:
         pass
 

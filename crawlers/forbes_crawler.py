@@ -48,6 +48,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
+from crawlers.content_filters import clean_article_paragraphs, is_cached_article_valid
+
 try:
     from curl_cffi import requests as cffi_requests
     HAS_CURL_CFFI = True
@@ -175,7 +177,8 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get(clean_u)
+                cand = data.get(clean_u)
+                return cand if is_cached_article_valid(cand, url=clean_u) else None
         except Exception:
             pass
     return None
@@ -507,11 +510,13 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
             author_meta = soup.find("meta", attrs={"name": "author"})
             if author_meta and author_meta.get("content"):
                 resolved_author = author_meta["content"]
-            article = soup.find("article") or soup
-            for p in article.find_all("p"):
-                txt = p.get_text(strip=True)
-                if txt and len(txt) > 25 and not txt.startswith("By ") and not txt.startswith("Forbes"):
-                    html_paragraphs.append(txt)
+            article = soup.find("article") or soup.find("main")
+            if article:
+                for p in article.find_all("p"):
+                    txt = p.get_text(strip=True)
+                    if txt and len(txt) > 25 and not txt.startswith("By ") and not txt.startswith("Forbes"):
+                        html_paragraphs.append(txt)
+                html_paragraphs = clean_article_paragraphs(html_paragraphs)
         except Exception:
             pass
 
@@ -560,8 +565,10 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
         "source": "Forbes"
     }
 
-    _FORBES_CACHE[clean_u] = result
-    _save_to_disk_cache(clean_u, result)
+    if not raw_html:
+        _FORBES_CACHE[clean_u] = result
+        if result.get("is_substantive") and "sample-ai" not in clean_u:
+            _save_to_disk_cache(clean_u, result)
     return result
 
 

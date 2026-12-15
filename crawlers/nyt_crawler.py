@@ -44,6 +44,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -51,6 +53,12 @@ import json
 import hashlib
 from urllib.parse import urlparse, quote
 from typing import Dict, Any, List, Optional, Tuple
+
+from crawlers.content_filters import (
+    is_cached_article_valid,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -210,6 +218,8 @@ def _is_nyt_noise(text: str) -> bool:
     t = text.strip()
     if len(t) < 20:
         return True
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
+        return True
     low = t.lower()
     if low in ("advertisement", "supported by", "skip advertisement", "continue reading the main story"):
         return True
@@ -231,7 +241,8 @@ def _load_disk_cache() -> None:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if isinstance(data, dict):
-                    _NYT_CACHE.update(data)
+                    valid_items = {k: v for k, v in data.items() if is_cached_article_valid(v, url=k)}
+                    _NYT_CACHE.update(valid_items)
     except Exception:
         pass
 
@@ -674,12 +685,21 @@ def _parse_nyt_dom_fallback(html_text: str) -> Dict[str, Any]:
         except Exception:
             pass
     else:
-        m_sec = re.search(r'<section[^>]+name=["\']articleBody["\'][^>]*>(.*?)</section>', html_text, re.DOTALL | re.I)
-        scope = m_sec.group(1) if m_sec else html_text
-        for m_p in re.finditer(r'<p[^>]*>(.*?)</p>', scope, re.DOTALL | re.I):
-            txt = _clean_text(m_p.group(1))
-            if txt and not _is_nyt_noise(txt) and txt not in out["paragraphs"]:
-                out["paragraphs"].append(txt)
+        m_sec = (
+            re.search(r'<section[^>]+name=["\']articleBody["\'][^>]*>(.*?)</section>', html_text, re.DOTALL | re.I)
+            or re.search(r'<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>', html_text, re.DOTALL | re.I)
+        )
+        if m_sec:
+            scope = re.sub(
+                r'<(?:style|script|noscript|nav|footer|aside)\b[^>]*>.*?</(?:style|script|noscript|nav|footer|aside)>',
+                ' ',
+                m_sec.group(1),
+                flags=re.DOTALL | re.I,
+            )
+            for m_p in re.finditer(r'<p[^>]*>(.*?)</p>', scope, re.DOTALL | re.I):
+                txt = _clean_text(m_p.group(1))
+                if txt and not _is_nyt_noise(txt) and txt not in out["paragraphs"]:
+                    out["paragraphs"].append(txt)
 
     return out
 

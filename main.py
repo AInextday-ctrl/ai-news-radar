@@ -2103,6 +2103,13 @@ def load_existing_items() -> list:
                 except Exception:
                     pass
 
+        from crawlers.content_filters import (
+            has_paywall_or_truncation_noise,
+            is_paywall_or_login_noise,
+            scrub_poisoned_news_item,
+        )
+        base_scrubbed = scrub_poisoned_news_item(it)
+
         # 6.9 金融时报 (Financial Times) 官方真实标题、记者署名、.n-content-body 全量长文与高清原图自愈保真机制 (仅针对近 3 天资讯且限流防超时)
         if "ft.com/" in u_now.lower():
             it["source"] = "Financial Times"
@@ -2115,34 +2122,21 @@ def load_existing_items() -> list:
             img_curr = str(it.get("image_url") or "")
             art_en_curr = str(it.get("article_content") or it.get("article_content_en") or "")
             art_zh_curr = str(it.get("article_content_zh") or "")
-            from crawlers.content_filters import has_paywall_or_truncation_noise, is_paywall_or_login_noise
+            ai_ana_curr = it.get("ai_analysis") if isinstance(it.get("ai_analysis"), dict) else {}
             ft_poisoned = (
-                has_paywall_or_truncation_noise(it.get("paragraphs") or [])
+                base_scrubbed
+                or has_paywall_or_truncation_noise(it.get("paragraphs") or [])
                 or is_paywall_or_login_noise(art_en_curr)
                 or is_paywall_or_login_noise(art_zh_curr)
+                or is_paywall_or_login_noise(str(it.get("content_snippet") or ""))
+                or is_paywall_or_login_noise(str(it.get("summary_zh") or ""))
+                or is_paywall_or_login_noise(str(ai_ana_curr.get("briefing_zh") or ""))
+                or is_paywall_or_login_noise(str(ai_ana_curr.get("briefing_en") or ""))
                 or any(
                     is_paywall_or_login_noise(str(b))
                     for b in (it.get("fact_bullets_zh") or []) + (it.get("fact_bullets_en") or [])
                 )
             )
-            if ft_poisoned:
-                clean_en_p = [p for p in (it.get("paragraphs") or []) if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
-                clean_zh_p = [p for p in (it.get("paragraphs_zh") or []) if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
-                it["paragraphs"] = clean_en_p
-                it["paragraphs_zh"] = clean_zh_p
-                if is_paywall_or_login_noise(art_en_curr) or not clean_en_p:
-                    it["article_content"] = ""
-                    it["article_content_en"] = ""
-                    art_en_curr = ""
-                if is_paywall_or_login_noise(art_zh_curr) or not clean_zh_p:
-                    it["article_content_zh"] = ""
-                    art_zh_curr = ""
-                it["fact_bullets_zh"] = [b for b in (it.get("fact_bullets_zh") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
-                it["fact_bullets_en"] = [b for b in (it.get("fact_bullets_en") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
-                if is_paywall_or_login_noise(str(it.get("summary_en") or "")):
-                    it["summary_en"] = ""
-                if is_paywall_or_login_noise(str(it.get("summary_zh") or "")):
-                    it["summary_zh"] = ""
             needs_ft_fix = (is_recent_ft or ft_poisoned) and ft_live_budget > 0 and (
                 ft_poisoned or
                 ("(" in t_curr and ("financial times" in t_curr.lower() or "/ft)" in t_curr.lower())) or
@@ -2168,7 +2162,8 @@ def load_existing_items() -> list:
                         it["image_url"] = ft_data["cover_image"]
                         it["cover_image"] = ft_data["cover_image"]
                     if ft_data.get("is_substantive") and (ft_poisoned or it.get("is_cross_grounded") or len(ft_data.get("full_text", "")) > len(art_en_curr)):
-                        it["paragraphs"] = ft_data.get("paragraphs", [])
+                        clean_ft_paras = ft_data.get("paragraphs", [])
+                        it["paragraphs"] = clean_ft_paras
                         it["subheadings"] = ft_data.get("subheadings", [])
                         it["article_content"] = ft_data["full_text"]
                         it["article_content_en"] = ft_data["full_text"]
@@ -2179,6 +2174,22 @@ def load_existing_items() -> list:
                             it["is_cross_grounded"] = False
                             it["article_content_zh"] = ""
                             it["paragraphs_zh"] = []
+                            clean_lead = clean_ft_paras[0] if clean_ft_paras else ""
+                            it["lead_paragraph"] = clean_lead
+                            if clean_lead:
+                                it["content_snippet"] = clean_lead[:280]
+                                it["summary_en"] = clean_lead[:260]
+                            else:
+                                it["content_snippet"] = ""
+                                it["summary_en"] = ""
+                            it["summary_zh"] = ""
+                            it["fact_bullets_zh"] = []
+                            it["fact_bullets_en"] = []
+                            if isinstance(it.get("ai_analysis"), dict):
+                                it["ai_analysis"]["briefing_en"] = it["summary_en"]
+                                it["ai_analysis"]["briefing_zh"] = ""
+                                it["ai_analysis"]["insight_zh"] = ""
+                                it["ai_analysis"]["insight_en"] = ""
                         art_en_curr = ft_data["full_text"]
                     if art_en_curr and len(str(it.get("article_content_zh") or "")) < 200:
                         paras_en = [p.strip() for p in art_en_curr.split("\n\n") if len(p.strip()) > 20]

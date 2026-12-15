@@ -377,14 +377,20 @@ def _parse_hn_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
         if len(c_line) >= 40:
             paras.append(c_line)
 
-    # Generic <article> fallback (used by audit_source_crawlers.py & blog links)
+    # Generic <article> fallback (used by audit_source_crawlers.py & blog links; never raw full-page <html>)
     if not paras:
-        art_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
-        scope = art_m.group(1) if art_m else html_text
-        for pm in re.findall(r"<p[^>]*>(.*?)</p>", scope, re.I | re.S):
-            p_clean = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", pm))).strip()
-            if len(p_clean) >= 25:
-                paras.append(p_clean)
+        art_m = re.search(r"<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>", html_text, re.I | re.S)
+        if art_m:
+            scope = re.sub(
+                r"<(?:style|script|noscript|nav|footer|aside)\b[^>]*>.*?</(?:style|script|noscript|nav|footer|aside)>",
+                " ",
+                art_m.group(1),
+                flags=re.I | re.S,
+            )
+            for pm in re.findall(r"<p[^>]*>(.*?)</p>", scope, re.I | re.S):
+                p_clean = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", pm))).strip()
+                if len(p_clean) >= 25:
+                    paras.append(p_clean)
 
     from crawlers.content_filters import is_editorial_noise_or_watermark
     paras = [p for p in clean_article_paragraphs(paras) if not is_editorial_noise_or_watermark(p)]

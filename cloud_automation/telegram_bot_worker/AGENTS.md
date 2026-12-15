@@ -36,6 +36,10 @@
      - `?start=rt_<id>`（`buildRealtimeDeepLink`）：公开频道 `LIVE AI FLASH` 全量条目，非 VIP 一律拦截。
      - `?start=vip_<id>`（`buildVipArticleDeepLink`）：全部 `🔒 VIP 情报预告` 遮挡条、付费第 3+ 篇与 `VIP 焦点快报`（防转发泄漏），严禁混用 `?start=art_<id>`。
    - **服务端校验顺序铁律（`openArticleForUser` & `artpage:`）**：对非 VIP 且非免费样板的 `news`，必须严格按 **① 实时 `2+5` 白名单 / 今日已合法解锁 `readIds` 校验 (`isArticleAllowedForFreeUser`) -> ② 签到检查与 `pending_article_id` -> ③ 额度校验与扣减 (`recordArticleRead`)** 顺序执行；点击遮挡区、历史遗留 `art_<id>` 或超出实时 `2+5` 的条目一律直接拦截弹出 `vipLockedArticleNotice`，严禁扣减额度或写入 `pending_article_id`。
+5. **推文 (`celebrity`) 专属 X 卡片排版与零方块字铁律**：
+   - `celebrity` 推文必须走 `formatTweetCardHtml` / `sendSingleXArticleDm` 专属轻量卡片，严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或重复标题与正文；
+   - 严禁使用易在部分端渲染为豆腐块 `▯` 的数学粗体符号 `𝕏`（`\uD835\uDD4F`），统一归一化为普通 `X` 并剥离重复的 `Author:` / `@handle:` 前缀；
+   - `scripts/telegram_sync.py` 同步推送前须对 `news` 条目二次拦截含付费墙语料的数据。
 
 ---
 

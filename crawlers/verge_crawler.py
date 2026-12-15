@@ -35,12 +35,20 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
 import json
 import hashlib
 from typing import Dict, Any, List, Optional
+
+from crawlers.content_filters import (
+    is_cached_article_valid,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -161,8 +169,10 @@ def _clean_verge_title(raw_title: str) -> str:
 
 
 def _is_verge_noise(text: str) -> bool:
-    """Checks if a paragraph is Verge UI chrome, follow prompt, or legal boilerplate."""
+    """Checks if a paragraph is Verge UI chrome, follow prompt, paywall, or legal boilerplate."""
     if not text or len(text) < 20:
+        return True
+    if is_paywall_or_login_noise(text) or is_newsletter_or_promo_noise(text):
         return True
     low = text.lower()
     return any(np in low for np in VERGE_NOISE_PHRASES)
@@ -173,7 +183,8 @@ def _get_from_disk_cache(canonical_url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get(canonical_url)
+                cand = data.get(canonical_url)
+                return cand if is_cached_article_valid(cand, url=canonical_url) else None
         except Exception:
             pass
     return None
@@ -522,10 +533,18 @@ def crawl_verge(url: str, html_text: Optional[str] = None, force_refresh: bool =
                 if cp and len(cp) >= 25 and not _is_verge_noise(cp) and cp not in paras:
                     paras.append(cp)
         else:
-            for pm in re.findall(r'<p[^>]*>(.*?)</p>', html_text, re.DOTALL | re.I):
-                cp = _clean_html_fragment(pm)
-                if cp and len(cp) >= 25 and not _is_verge_noise(cp) and cp not in paras:
-                    paras.append(cp)
+            scope_m = re.search(r'<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>', html_text, re.DOTALL | re.I)
+            if scope_m:
+                scope_html = re.sub(
+                    r'<(?:style|script|noscript|nav|footer|aside|form)\b[^>]*>.*?</(?:style|script|noscript|nav|footer|aside|form)>',
+                    ' ',
+                    scope_m.group(1),
+                    flags=re.DOTALL | re.I,
+                )
+                for pm in re.findall(r'<p[^>]*>(.*?)</p>', scope_html, re.DOTALL | re.I):
+                    cp = _clean_html_fragment(pm)
+                    if cp and len(cp) >= 25 and not _is_verge_noise(cp) and cp not in paras:
+                        paras.append(cp)
         result["paragraphs"] = paras
 
     # Localize high-res cover photography (skip when mock html_text is supplied in unit tests)

@@ -469,7 +469,11 @@ def run_quality_gate_assertions(payload: dict) -> bool:
     pollution_violations = []
     wire_agency_regex = re.compile(r'By\s+[A-Za-z\s,]+?\((?:Reuters|AFP|AP|Xinhua|Kyodo|Bloomberg)\)\s*[-–]', re.IGNORECASE)
     trailing_trunc_regex = re.compile(r'(?:such as|including|and other|以及|例如)\s*(?:\.{2,3}|…)\s*$', re.IGNORECASE)
-    from crawlers.content_filters import is_paywall_or_login_noise, is_truncated_paragraph
+    from crawlers.content_filters import (
+        is_newsletter_or_promo_noise,
+        is_paywall_or_login_noise,
+        is_truncated_paragraph,
+    )
 
     for it in news:
         nid = it.get("id")
@@ -489,9 +493,9 @@ def run_quality_gate_assertions(payload: dict) -> bool:
             # 悬空截断检测 (如 such as ...)
             if trailing_trunc_regex.search(p_str) or is_truncated_paragraph(p_str):
                 pollution_violations.append((nid, src, f"段落[{idx}]存在未闭合悬空截断", p_str[-40:]))
-            # 付费墙引导与登录提示残留
-            if is_paywall_or_login_noise(p_str):
-                pollution_violations.append((nid, src, f"段落[{idx}]存在付费墙/登录引导残留", p_str[:80]))
+            # 付费墙引导、付费新闻稿与推广广告残留
+            if is_paywall_or_login_noise(p_str) or is_newsletter_or_promo_noise(p_str):
+                pollution_violations.append((nid, src, f"段落[{idx}]存在付费墙/广告推广残留", p_str[:80]))
 
         # 检查中文正文段落
         paras_zh = it.get("paragraphs_zh") or []
@@ -499,21 +503,27 @@ def run_quality_gate_assertions(payload: dict) -> bool:
             p_str = str(p or "").strip()
             if trailing_trunc_regex.search(p_str) or is_truncated_paragraph(p_str):
                 pollution_violations.append((nid, src, f"中文段落[{idx}]存在未闭合悬空截断", p_str[-40:]))
-            if is_paywall_or_login_noise(p_str):
-                pollution_violations.append((nid, src, f"中文段落[{idx}]存在付费墙/登录引导残留", p_str[:80]))
+            if is_paywall_or_login_noise(p_str) or is_newsletter_or_promo_noise(p_str):
+                pollution_violations.append((nid, src, f"中文段落[{idx}]存在付费墙/广告推广残留", p_str[:80]))
 
-        # 检查摘要与核心事实
-        for fld in ("summary_en", "summary_zh", "app_hook"):
+        # 检查摘要、导语与核心事实
+        for fld in ("summary_en", "summary_zh", "app_hook", "content_snippet", "lead_paragraph"):
             val = str(it.get(fld) or "").strip()
             if trailing_trunc_regex.search(val) or is_truncated_paragraph(val):
                 pollution_violations.append((nid, src, f"{fld}存在未闭合悬空截断", val[-40:]))
-            if is_paywall_or_login_noise(val):
-                pollution_violations.append((nid, src, f"{fld}存在付费墙/登录引导残留", val[:80]))
+            if is_paywall_or_login_noise(val) or is_newsletter_or_promo_noise(val):
+                pollution_violations.append((nid, src, f"{fld}存在付费墙/广告推广残留", val[:80]))
         for fld in ("fact_bullets_en", "fact_bullets_zh"):
             for idx, b in enumerate(it.get(fld) or []):
                 b_str = str(b or "").strip()
-                if b_str and is_paywall_or_login_noise(b_str):
-                    pollution_violations.append((nid, src, f"{fld}[{idx}]存在付费墙/登录引导残留", b_str[:80]))
+                if b_str and (is_paywall_or_login_noise(b_str) or is_newsletter_or_promo_noise(b_str)):
+                    pollution_violations.append((nid, src, f"{fld}[{idx}]存在付费墙/广告推广残留", b_str[:80]))
+        ai_ana = it.get("ai_analysis")
+        if isinstance(ai_ana, dict):
+            for ak in ("briefing_en", "briefing_zh", "insight_en", "insight_zh"):
+                aval = str(ai_ana.get(ak) or "").strip()
+                if aval and (is_paywall_or_login_noise(aval) or is_newsletter_or_promo_noise(aval)):
+                    pollution_violations.append((nid, src, f"ai_analysis.{ak}存在付费墙/广告推广残留", aval[:80]))
 
     assert len(pollution_violations) == 0, f"断言 19 失败：检测到 {len(pollution_violations)} 处信源污染、付费墙或悬空截断杂质: {pollution_violations[:3]}"
     print(f"✅ 断言 19 通过: 信源纯正性、零异源污染、零付费墙引导与零悬空截断门禁达标 (0 处污染 / 全站 {len(news)} 篇深度资讯)")

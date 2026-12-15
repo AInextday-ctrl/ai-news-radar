@@ -35,6 +35,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -44,6 +46,14 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional
+
+from crawlers.content_filters import (
+    clean_article_paragraphs,
+    is_cached_article_valid,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+    strip_glued_editorial_prefixes,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -157,6 +167,11 @@ def _clean_wsj_title(raw_title: str) -> str:
     t = re.sub(r'^(?:Exclusive|EXCLUSIVE|WSJ Exclusive|Opinion|Heard on the Street)\s*[|:\-]\s*', '', t, flags=re.I)
     t = re.sub(r'\s*[-|]\s*(?:WSJ|The Wall Street Journal|Wall Street Journal)\s*$', '', t, flags=re.I)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = strip_glued_editorial_prefixes(t)
+    if not t:
+        return ""
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
+        return ""
     return t
 
 
@@ -173,6 +188,11 @@ def _clean_wsj_paragraph(text: str) -> str:
     t = re.sub(r'\.css-[a-z0-9\-_]+\{[^}]*\}', ' ', t, flags=re.I)
     t = re.sub(r'\s+[A-Z]{1,5}\s*[+-]?\d+(?:\.\d+)?%\s*(?:increase|decrease);\s*(?:up|down)\s+pointing\s+triangle', '', t, flags=re.I)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = strip_glued_editorial_prefixes(t)
+    if not t:
+        return ""
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
+        return ""
 
     low = t.lower()
     noise_phrases = [
@@ -197,7 +217,8 @@ def _get_from_disk_cache(canonical_url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get(canonical_url)
+                cand = data.get(canonical_url)
+                return cand if is_cached_article_valid(cand, url=canonical_url) else None
         except Exception:
             pass
     return None
@@ -348,11 +369,19 @@ def _extract_wsj_dom(html_text: str) -> Dict[str, Any]:
                 if _is_valid_wsj_image(cand):
                     out["cover_image"] = cand
         paras = []
-        for pm in re.findall(r'<p[^>]*>(.*?)</p>', html_text, re.DOTALL | re.I):
-            cp = _clean_wsj_paragraph(pm)
-            if cp and len(cp) >= 35 and cp not in paras:
-                paras.append(cp)
-        out["paragraphs"] = paras
+        scope_m = re.search(r'<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>', html_text, re.DOTALL | re.I)
+        if scope_m:
+            scope_html = re.sub(
+                r'<(?:style|script|noscript|nav|footer|aside)\b[^>]*>.*?</(?:style|script|noscript|nav|footer|aside)>',
+                ' ',
+                scope_m.group(1),
+                flags=re.DOTALL | re.I,
+            )
+            for pm in re.findall(r'<p[^>]*>(.*?)</p>', scope_html, re.DOTALL | re.I):
+                cp = _clean_wsj_paragraph(pm)
+                if cp and len(cp) >= 35 and cp not in paras:
+                    paras.append(cp)
+        out["paragraphs"] = clean_article_paragraphs(paras) if paras else []
 
     return out
 

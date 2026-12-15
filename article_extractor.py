@@ -572,16 +572,23 @@ class ArticleExtractor:
             for m in re.finditer(pat, clean_html, flags=re.DOTALL | re.IGNORECASE):
                 candidate_containers.append(m.group(1))
 
-        best_container = clean_html
+        best_container = ""
         best_p_count = 0
         for c in candidate_containers:
             p_cnt = len(re.findall(r'<p[^>]*>', c))
             if p_cnt > best_p_count:
                 best_p_count = p_cnt
                 best_container = c
+        if not best_container:
+            return []
 
         p_pattern = r'<p[^>]*>(.*?)</p>'
         raw_paras = re.findall(p_pattern, best_container, flags=re.DOTALL | re.IGNORECASE)
+        if raw_paras:
+            from crawlers.content_filters import detect_low_value_roundup_or_promo
+            raw_plain = "\n\n".join(re.sub(r"<[^>]+>", " ", html.unescape(x)) for x in raw_paras)
+            if detect_low_value_roundup_or_promo(url=f"https://{domain}", body=raw_plain)[0]:
+                return []
 
         clean_paras = []
         for p_str in raw_paras:
@@ -674,11 +681,96 @@ class ArticleExtractor:
         return None
 
     @classmethod
+    def _finalize_and_sanitize_result(
+        cls,
+        result: Dict[str, Any],
+        url: str = "",
+        html_text: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Central post-extraction purity gate across all 39 isolated crawlers and generic extractors."""
+        if not isinstance(result, dict):
+            return result
+        try:
+            from crawlers.content_filters import (
+                clean_article_paragraphs,
+                detect_low_value_roundup_or_promo,
+                is_ad_or_promo_image,
+                strip_glued_editorial_prefixes,
+            )
+
+            target_url = str(url or result.get("url") or "")
+            raw_paras = result.get("paragraphs")
+            raw_body_text = "\n\n".join(str(p or "") for p in raw_paras) if isinstance(raw_paras, list) and raw_paras else str(result.get("full_text") or result.get("article_content") or "")
+            if html_text:
+                plain_html = re.sub(r"<[^>]+>", " ", html.unescape(html_text))
+                if detect_low_value_roundup_or_promo(title=str(result.get("title") or ""), url=target_url, body=plain_html)[0]:
+                    raw_body_text = f"{raw_body_text}\n{plain_html}"
+            flagged_raw, _ = detect_low_value_roundup_or_promo(
+                title=str(result.get("title") or ""),
+                url=target_url,
+                body=raw_body_text,
+            )
+
+            clean_ps: List[str] = []
+            if not flagged_raw and isinstance(raw_paras, list) and raw_paras:
+                clean_ps = clean_article_paragraphs(
+                    raw_paras,
+                    inline_images=result.get("inline_images"),
+                    cover_caption=result.get("image_caption"),
+                )
+                clean_ps = [strip_glued_editorial_prefixes(p) for p in clean_ps]
+                clean_ps = [p for p in clean_ps if p and len(p) >= 20]
+
+            body_text = "\n\n".join(clean_ps) if clean_ps else raw_body_text
+            flagged = flagged_raw or detect_low_value_roundup_or_promo(
+                title=str(result.get("title") or ""),
+                url=target_url,
+                body=body_text,
+            )[0]
+            if flagged:
+                result["paragraphs"] = []
+                result["full_text"] = ""
+                result["article_content"] = ""
+                result["article_content_en"] = ""
+                result["lead_paragraph"] = ""
+                result["paras_count"] = 0
+                result["is_substantive"] = False
+                result["status"] = "filtered_promo"
+            elif isinstance(raw_paras, list):
+                result["paragraphs"] = clean_ps
+                result["paras_count"] = len(clean_ps)
+                full_body = "\n\n".join(clean_ps)
+                result["full_text"] = full_body
+                if "article_content" in result or clean_ps:
+                    result["article_content"] = full_body
+                if "article_content_en" in result or clean_ps:
+                    result["article_content_en"] = full_body
+                result["lead_paragraph"] = clean_ps[0] if clean_ps else ""
+                result["is_substantive"] = (len(clean_ps) >= 3) or (len(full_body) >= 300)
+                if not clean_ps and result.get("status") == "success":
+                    result["status"] = "failed"
+
+            for imgk in ("cover_image", "image_url"):
+                img_u = result.get(imgk)
+                if isinstance(img_u, str) and img_u.strip():
+                    if not img_u.strip().endswith("/images/og-default.jpg") and is_ad_or_promo_image(img_u.strip()):
+                        result[imgk] = None
+        except Exception:
+            pass
+        return result
+
+    @classmethod
     def extract_article(cls, url: str, html_text: Optional[str] = None) -> Dict[str, Any]:
         """
         深度解构文章，提取段落、小标题、关键引语、数据指标与高清配图。
-        根据信源单一路由，执行专属信源抓取器，杜绝混用。
+        根据信源单一路由，执行专属信源抓取器，并在统一出口进行纯度门禁净化。
         """
+        raw = cls._extract_article_raw(url, html_text=html_text)
+        return cls._finalize_and_sanitize_result(raw, url=url, html_text=html_text)
+
+    @classmethod
+    def _extract_article_raw(cls, url: str, html_text: Optional[str] = None) -> Dict[str, Any]:
+        """Internal router dispatching to per-source isolated crawlers or generic extractor."""
         result = {
             "url": url,
             "status": "failed",
@@ -1321,7 +1413,25 @@ class ArticleExtractor:
                 key_metrics.append(mm_clean)
         result["key_metrics"] = key_metrics[:8]
 
-        from crawlers.content_filters import clean_article_paragraphs, strip_glued_editorial_prefixes
+        from crawlers.content_filters import (
+            clean_article_paragraphs,
+            detect_low_value_roundup_or_promo,
+            strip_glued_editorial_prefixes,
+        )
+        raw_joined = "\n\n".join(str(p or "") for p in clean_paras)
+        is_promo_raw, _ = detect_low_value_roundup_or_promo(
+            title=str(result.get("title") or ""),
+            url=url,
+            body=raw_joined,
+        )
+        if is_promo_raw:
+            result["paragraphs"] = []
+            result["paras_count"] = 0
+            result["full_text"] = ""
+            result["lead_paragraph"] = ""
+            result["is_substantive"] = False
+            result["status"] = "filtered_promo"
+            return result
         clean_paras = clean_article_paragraphs(
             clean_paras,
             inline_images=result.get("inline_images"),

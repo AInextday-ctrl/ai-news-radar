@@ -46,6 +46,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
+from crawlers.content_filters import clean_article_paragraphs, is_cached_article_valid
+
 try:
     import requests
     HAS_REQUESTS = True
@@ -323,7 +325,7 @@ def clean_techeu_paragraphs(paragraphs: List[str]) -> List[str]:
                 break
         if not is_noise:
             cleaned.append(txt)
-    return cleaned
+    return clean_article_paragraphs(cleaned)
 
 
 def download_and_localize_techeu_image(img_url: str, slug: str) -> str:
@@ -369,7 +371,8 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
     try:
         with open(CACHE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            return data.get(url)
+            cand = data.get(url)
+            return cand if is_cached_article_valid(cand, url=url) else None
     except Exception:
         return None
 

@@ -43,6 +43,8 @@ ROUNDUP_BODY_RES = [
     re.compile(r"only\s+available\s+to\s+mit\s+technology\s+review\s+subscribers\.\s*$", re.I),
     re.compile(r"\b(?:sponsored\s+content|paid\s+post|partner\s+content)\b.{0,80}\b(?:produced\s+by|advertiser|brand\s+studio)\b", re.I),
     re.compile(r"\ball\s+claude\s+features,\s*plus\s+more\s+usage\s+than\s+pro\b", re.I),
+    re.compile(r"\bthis\s+is\s+a\s+paid\s+press\s+release\b", re.I),
+    re.compile(r"\bcontact\s+the\s+press\s+release\s+distributor\s+directly\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -163,6 +165,17 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bmore from\s+ndtv\s+profit\b", re.I),
     re.compile(r"\bthe\s+week['’]s\s+biggest\s+stories\s+in\s+tech,\s*gaming\s+and\s+security,\s*in\s+one\s+email\b", re.I),
     re.compile(r"\bin a time of both misinformation and too much information.{0,80}subscrib", re.I),
+    re.compile(r"\bthis\s+is\s+a\s+paid\s+press\s+release\b", re.I),
+    re.compile(r"\bcontact\s+the\s+press\s+release\s+distributor\s+directly\b", re.I),
+    re.compile(r"\bthe\s+above\s+button\s+links\s+to\s+coinbase\b", re.I),
+    re.compile(r"\bcoinbase\s+pays\s+us\s+for\s+certain\s+activity\b", re.I),
+    re.compile(r"\bprices\s+displayed\s+are\s+informational\b", re.I),
+    re.compile(r"\byahoo\s+finance\s+is\s+not\s+a\s+broker-?dealer\b", re.I),
+    re.compile(r"\bour\s+ai\s+stock\s+portfolio\s+is\s+beating\s+the\s+s&p\s*500\b", re.I),
+    re.compile(r"\bexclusive\s+for\s+yahoo\b", re.I),
+    re.compile(r"\bstop\s+chasing\s+stocks\s+after\s+they['’]ve\s+already\s+rallied\b", re.I),
+    re.compile(r"\byahoo!?\s*finance\s+readers\s+get\s+an\s+extra\b", re.I),
+    re.compile(r"\bfind\s+your\s+next\s+investment\s+opportunity\s+with\s+ai\s+stock\s+picks\b", re.I),
     re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问|第一时间获取突发新闻通知|加入我们的频道获取每日精选)"),
 ]
 
@@ -300,6 +313,26 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     # 3. Fused caption + byline + wire share bar: "Caption... | Bloomberg By Author BLOOMBERG NEWS SHARE/SAVE ..."
     t = re.sub(
         r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Email|\s)*)?\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    # 3b. Yahoo Finance glued headline/byline/date/N min read + optional stock ticker pills
+    t = re.sub(
+        r"^.{0,220}?\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},\s+\d{4}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\s+\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    t = re.sub(
+        r"^\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    # 3c. Yahoo Finance leading Trading disclosure prefix when prose follows
+    t = re.sub(
+        r"^Trading\s+disclosure\s+The\s+above\s+button\s+links\s+to\s+Coinbase\.\s*Yahoo\s+Finance\s+is\s+not\s+a\s+broker-?dealer[^.]*(?:\.[^.]*(?:compensation|advice|endorse|broker|transactions)[^.]*)*\.?\s*",
         "",
         t,
         flags=re.I,
@@ -483,6 +516,7 @@ _BAD_NON_EDITORIAL_IMAGE_MARKERS: Tuple[str, ...] = (
     "grey-placeholder", "placeholder", "googleusercontent.com/j6_cofbog",
     "static.phemex.com/pubimg/", "bing.com/th?id=onut", "bing.com/aclick",
     "unsplash.com/photo-1620712943543",
+    "tg-share", "share-small", "share-icon", "share_icon", "social-share",
 )
 
 _AD_HTML_CONTEXT_RE = re.compile(
@@ -612,6 +646,162 @@ def semantic_overlap_ratio(ref_tokens: Set[str], cand_text: str) -> Tuple[float,
         return 0.0, 0
     shared = len(ref_tokens & cand_tokens)
     return shared / float(len(ref_tokens)), shared
+
+
+def is_cached_article_valid(cached: Any, url: str = "") -> bool:
+    """Validate disk-cached crawler entry against paywall, promo, paid-PR, and bad-URL filters."""
+    if not isinstance(cached, dict) or not cached:
+        return False
+    paras = cached.get("paragraphs") or []
+    if not isinstance(paras, list) or not paras:
+        return False
+    if has_paywall_or_truncation_noise(paras):
+        return False
+    title = str(cached.get("title") or "")
+    target_url = str(url or cached.get("url") or "")
+    body = "\n\n".join(str(p or "") for p in paras)
+    if is_low_value_roundup_or_promo(title=title, url=target_url, body=body):
+        return False
+    for p in paras:
+        p_str = str(p or "").strip()
+        if p_str and is_newsletter_or_promo_noise(p_str):
+            return False
+    return True
+
+
+def _is_bad_editorial_text(text: str) -> bool:
+    """Detect paywall, promo, Yahoo disclosure, or paid-PR text in any derived field."""
+    s = str(text or "").strip()
+    if not s:
+        return False
+    return (
+        is_paywall_or_login_noise(s)
+        or is_newsletter_or_promo_noise(s)
+        or is_low_value_roundup_or_promo(body=s)
+    )
+
+
+def scrub_poisoned_news_item(item: Dict[str, Any]) -> bool:
+    """
+    Atomically scrub paywall/promo/paid-PR poison from paragraphs AND all derived fields
+    (content_snippet, lead_paragraph, summary_en/zh, article_content*, fact_bullets_*, ai_analysis, cover_image).
+    Returns True if any contamination was found and scrubbed.
+    """
+    if not isinstance(item, dict):
+        return False
+
+    scrubbed = False
+    inline_imgs = item.get("inline_images")
+    cover_cap = item.get("image_caption")
+
+    raw_en = item.get("paragraphs") if isinstance(item.get("paragraphs"), list) else []
+    raw_en_joined = "\n\n".join(str(p or "") for p in raw_en)
+    whole_doc_flagged, _ = detect_low_value_roundup_or_promo(
+        title=str(item.get("title") or ""),
+        url=str(item.get("url") or ""),
+        body=raw_en_joined or str(item.get("article_content") or item.get("full_text_en") or ""),
+    )
+    if whole_doc_flagged:
+        clean_en = []
+        clean_zh = []
+        item["paragraphs"] = []
+        if isinstance(item.get("paragraphs_zh"), list):
+            item["paragraphs_zh"] = []
+        item["is_substantive"] = False
+        scrubbed = True
+    else:
+        clean_en = clean_article_paragraphs(raw_en, inline_images=inline_imgs, cover_caption=cover_cap)
+        if raw_en and clean_en != [str(p or "").strip() for p in raw_en]:
+            item["paragraphs"] = clean_en
+            scrubbed = True
+
+        raw_zh = item.get("paragraphs_zh") if isinstance(item.get("paragraphs_zh"), list) else []
+        clean_zh = clean_article_paragraphs(raw_zh, inline_images=inline_imgs, cover_caption=cover_cap, is_zh=True)
+        if raw_zh and clean_zh != [str(p or "").strip() for p in raw_zh]:
+            item["paragraphs_zh"] = clean_zh
+            scrubbed = True
+
+    en_changed = bool(whole_doc_flagged) or (bool(raw_en) and clean_en != [str(p or "").strip() for p in raw_en])
+    # Rebuild or clear English long-form text if poisoned or out of sync with cleaned paragraphs
+    for k in ("article_content", "article_content_en", "full_text_en"):
+        val = str(item.get(k) or "").strip()
+        if not val and k == "full_text_en":
+            continue
+        if (val and _is_bad_editorial_text(val)) or (val and en_changed):
+            item[k] = "\n\n".join(clean_en) if clean_en else ""
+            scrubbed = True
+
+    raw_zh = item.get("paragraphs_zh") if isinstance(item.get("paragraphs_zh"), list) else []
+    zh_changed = bool(whole_doc_flagged) or (bool(raw_zh) and clean_zh != [str(p or "").strip() for p in raw_zh])
+    # Rebuild or clear Chinese long-form text if poisoned or paragraphs_zh changed
+    for k in ("article_content_zh", "full_text_zh"):
+        val = str(item.get(k) or "").strip()
+        if not val:
+            continue
+        if _is_bad_editorial_text(val) or zh_changed:
+            if clean_zh:
+                item[k] = "\n\n".join(clean_zh)
+            else:
+                item[k] = ""
+            scrubbed = True
+
+    clean_lead = clean_en[0] if clean_en else ""
+
+    if _is_bad_editorial_text(str(item.get("lead_paragraph") or "")):
+        item["lead_paragraph"] = clean_lead
+        scrubbed = True
+
+    if _is_bad_editorial_text(str(item.get("content_snippet") or "")):
+        item["content_snippet"] = clean_lead[:280] if clean_lead else ""
+        scrubbed = True
+
+    if _is_bad_editorial_text(str(item.get("summary_en") or "")):
+        item["summary_en"] = clean_lead[:260] if clean_lead else ""
+        scrubbed = True
+
+    if _is_bad_editorial_text(str(item.get("app_hook") or "")):
+        item["app_hook"] = ""
+        scrubbed = True
+
+    if _is_bad_editorial_text(str(item.get("summary_zh") or "")):
+        item["summary_zh"] = ""
+        scrubbed = True
+
+    for bk in ("fact_bullets_zh", "fact_bullets_en"):
+        raw_b = item.get(bk)
+        if isinstance(raw_b, list):
+            kept = [b for b in raw_b if str(b or "").strip() and not _is_bad_editorial_text(str(b))]
+            if len(kept) != len(raw_b):
+                item[bk] = kept
+                scrubbed = True
+
+    ai_ana = item.get("ai_analysis")
+    if isinstance(ai_ana, dict):
+        if _is_bad_editorial_text(str(ai_ana.get("briefing_en") or "")):
+            ai_ana["briefing_en"] = str(item.get("summary_en") or clean_lead[:260] or "")
+            scrubbed = True
+        if _is_bad_editorial_text(str(ai_ana.get("briefing_zh") or "")):
+            ai_ana["briefing_zh"] = str(item.get("summary_zh") or "")
+            scrubbed = True
+        for ik in ("insight_en", "insight_zh"):
+            if _is_bad_editorial_text(str(ai_ana.get(ik) or "")):
+                ai_ana[ik] = ""
+                scrubbed = True
+        for ek in ("elements_en", "elements_zh"):
+            el_dict = ai_ana.get(ek)
+            if isinstance(el_dict, dict):
+                for subk, subv in list(el_dict.items()):
+                    if _is_bad_editorial_text(str(subv or "")):
+                        el_dict[subk] = ""
+                        scrubbed = True
+
+    for imgk in ("cover_image", "image_url"):
+        img_val = str(item.get(imgk) or "").strip()
+        if img_val and not img_val.endswith("/images/og-default.jpg") and is_ad_or_promo_image(img_val):
+            item[imgk] = "https://ainewsradar.xyz/images/og-default.jpg"
+            scrubbed = True
+
+    return scrubbed
 
 
 

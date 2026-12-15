@@ -36,7 +36,7 @@ except ImportError:
         strip_chinglish_to_english,
         normalize_ai_terminology_zh,
     )
-from crawlers.content_filters import is_paywall_or_login_noise
+from crawlers.content_filters import is_paywall_or_login_noise, scrub_poisoned_news_item
 
 
 def has_cjk(text: str) -> bool:
@@ -179,6 +179,10 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
             item["summary_en"] = free_translate_en(item.get("content_snippet") or "Trending AI applications and dynamic content")
         return item, fixes
 
+    # 0. 全衍生字段原子清除自愈（防付费墙/广告/付费通稿残毒在 content_snippet / summary_zh / ai_analysis / fact_bullets_zh 中回流）
+    if cat == "news" and scrub_poisoned_news_item(item):
+        fixes.append("news 全衍生字段清除付费墙/广告残毒")
+
     # 1. 标题治理：title_zh 必须为纯正中文，title_en 必须为纯正英文
     title_zh = item.get("title_zh") or ""
     # 剔除机械伪前缀
@@ -255,7 +259,9 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
             item["article_content"] = None
             fixes.append("清理未抓到全文的英文单句导语")
 
-    art_zh = item.get("article_content_zh")
+    art_zh = item.get("article_content_zh") or item.get("full_text_zh")
+    if (not art_zh or len(str(art_zh).strip()) < 50) and item.get("article_content") and len(str(item.get("article_content") or "").strip()) >= 220:
+        art_zh = translate_and_purify_article(str(item.get("article_content") or ""))
     if art_zh and len(str(art_zh).strip()) >= 50:
         # 净化现存的 article_content_zh，过滤掉其中的纯英文或广告段落，保留纯正中文段落
         clean_paras = []
@@ -266,6 +272,8 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
         # 实质中文长文必须具备 80 个以上汉字
         if clean_paras and count_chinese_chars('\n\n'.join(clean_paras)) >= 80:
             item["article_content_zh"] = '\n\n'.join(clean_paras)
+            if item.get("full_text_en") and not str(item.get("full_text_zh") or "").strip():
+                item["full_text_zh"] = item["article_content_zh"]
         else:
             item["article_content_zh"] = None
             fixes.append("清理中文过短单句伪长文")
@@ -285,6 +293,12 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
                 fixes.append("ai_analysis.briefing_zh 纠偏为纯中文摘要")
             else:
                 ai_ana["briefing_zh"] = clean_news_text(b_zh_clean)
+        elif item.get("summary_zh"):
+            ai_ana["briefing_zh"] = item["summary_zh"]
+            fixes.append("ai_analysis.briefing_zh 由纯净摘要重建")
+
+        if not str(ai_ana.get("briefing_en") or "").strip() and item.get("summary_en"):
+            ai_ana["briefing_en"] = item["summary_en"]
                 
         # insight_zh (AI 点评)
         ins_zh = ai_ana.get("insight_zh")

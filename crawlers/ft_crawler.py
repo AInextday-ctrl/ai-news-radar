@@ -34,6 +34,7 @@ from crawlers.content_filters import (
     extract_semantic_tokens,
     has_paywall_or_truncation_noise,
     is_ad_or_promo_image,
+    is_low_value_roundup_or_promo,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     is_photo_caption_or_credit,
@@ -737,8 +738,15 @@ def _extract_generic_article_fields(cand_url: str, html_text: str) -> Dict[str, 
     if not html_text or len(html_text) < 400:
         return out
 
-    low_head = html_text[:4000].lower()
-    if "security verification" in low_head or "just a moment" in low_head or "keep out automated programs" in low_head:
+    low_all = html_text.lower()
+    if any(m in low_all for m in (
+        "security verification",
+        "just a moment",
+        "keep out automated programs",
+        "then $75 per month",
+        "complete digital access to quality ft journalism",
+        "this is a paid press release",
+    )):
         return out
 
     # Headline
@@ -767,34 +775,40 @@ def _extract_generic_article_fields(cand_url: str, html_text: str) -> Dict[str, 
                 out["cover_image"] = img_u
                 break
 
-    # Body container preference: <article> -> <main> -> full html
+    # Body container preference: <article> -> <main> (never raw full-page <html> fallback)
     art_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
     scope_html = art_m.group(1) if art_m and len(art_m.group(1)) > 400 else ""
     if not scope_html:
         main_m = re.search(r"<main[^>]*>(.*?)</main>", html_text, re.I | re.S)
-        scope_html = main_m.group(1) if main_m and len(main_m.group(1)) > 400 else html_text
+        scope_html = main_m.group(1) if main_m and len(main_m.group(1)) > 400 else ""
 
-    # Strip ad/sponsor/svg/form/button/nav/header/footer/aside tags inside scope before extracting image/paragraphs
-    scope_html = strip_ad_and_promo_tags(scope_html)
-    scope_html = re.sub(
-        r"<(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)[^>]*>.*?</(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)>",
-        " ",
-        scope_html,
-        flags=re.I | re.S,
-    )
+    if scope_html:
+        # Strip ad/sponsor/svg/form/button/nav/header/footer/aside tags inside scope before extracting image/paragraphs
+        scope_html = strip_ad_and_promo_tags(scope_html)
+        scope_html = re.sub(
+            r"<(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)[^>]*>.*?</(?:nav|header|footer|aside|script|style|svg|noscript|button|form|template)>",
+            " ",
+            scope_html,
+            flags=re.I | re.S,
+        )
 
-    if not out["cover_image"]:
-        for im_m in re.finditer(r"<img[^>]+(?:src|data-src)=[\"']([^\"'\s]+)[\"'][^>]*>", scope_html, re.I):
-            cand_u = html_lib.unescape(im_m.group(1)).strip()
-            tag_s = im_m.group(0)
-            w_m = re.search(r'\bwidth=["\']?(\d+)', tag_s, re.I)
-            h_m = re.search(r'\bheight=["\']?(\d+)', tag_s, re.I)
-            w_val = int(w_m.group(1)) if w_m else 0
-            h_val = int(h_m.group(1)) if h_m else 0
-            if _is_valid_ft_image(cand_u, context_text=tag_s, width=w_val, height=h_val):
-                out["cover_image"] = cand_u
-                break
-    raw_ps = re.findall(r"<p[^>]*>(.*?)</p>", scope_html, re.I | re.S)
+        if not out["cover_image"]:
+            for im_m in re.finditer(r"<img[^>]+(?:src|data-src)=[\"']([^\"'\s]+)[\"'][^>]*>", scope_html, re.I):
+                cand_u = html_lib.unescape(im_m.group(1)).strip()
+                tag_s = im_m.group(0)
+                w_m = re.search(r'\bwidth=["\']?(\d+)', tag_s, re.I)
+                h_m = re.search(r'\bheight=["\']?(\d+)', tag_s, re.I)
+                w_val = int(w_m.group(1)) if w_m else 0
+                h_val = int(h_m.group(1)) if h_m else 0
+                if _is_valid_ft_image(cand_u, context_text=tag_s, width=w_val, height=h_val):
+                    out["cover_image"] = cand_u
+                    break
+        raw_ps = re.findall(r"<p[^>]*>(.*?)</p>", scope_html, re.I | re.S)
+    else:
+        raw_ps = []
+
+    if is_low_value_roundup_or_promo(title=out["title"], url=cand_url, body="\n".join(raw_ps)):
+        raw_ps = []
 
     clean_ps: List[str] = []
     for rp in raw_ps:
@@ -841,6 +855,8 @@ def _extract_generic_article_fields(cand_url: str, html_text: str) -> Dict[str, 
                 pass
 
     clean_ps = clean_article_paragraphs(clean_ps)
+    if clean_ps and is_low_value_roundup_or_promo(title=out["title"], url=cand_url, body="\n\n".join(clean_ps)):
+        clean_ps = []
     if has_paywall_or_truncation_noise(clean_ps):
         # Drop only trailing truncated paragraphs if core article is rich, else discard
         non_trunc = [p for p in clean_ps if not is_paywall_or_login_noise(p)]

@@ -27,6 +27,14 @@
      python tools/verify_code_integrity.py
      ```
 
+### 1.5 全量爬虫防污染 5 条铁律 (Systemic Anti-Pollution Redlines)
+
+1. **严禁裸降级全页 `<p>` 抽取**：缺失正文容器（`.n-content-body` / `<article>` / `<main>`）时必须判定为付费墙或拦截页并转入二级穿透，严禁回退 `re.findall('<p>', html_text)`、`else html_text` 或 `soup.find("article") or soup`。
+2. **全量 HTML 付费墙/拦截检测**：严禁仅截断 `html_text[:4000]` / `[:6000]` 检测拦截词，必须扫描全文 HTML 与订阅定价壁垒特征。
+3. **统一收敛净化与磁盘缓存入/出库双复检**：所有爬虫及 `article_extractor.py` 统一出口必须经 `crawlers/content_filters.py` 净化，拦截付费定价表、付费新闻稿（`This is a paid press release`）、Yahoo Finance 交易披露/荐股推广（`Trading disclosure` / `Coinbase` / `beating the S&P 500` / 粘连 `N min read` 行情条）、`/pricing` 营销页及分享图标（`tg-share-small`）；所有 `data/*_cache.json` 出库加载时必须调用 `is_cached_article_valid` 复检并自动丢弃脏缓存。
+4. **全衍生字段原子清除自愈（防残毒回流）**：发现污染条目重抓自愈时，必须经 `scrub_poisoned_news_item` 同步清空/重建 `content_snippet`、`lead_paragraph`、`summary_en/zh`、`paragraphs/paragraphs_zh`、`article_content/article_content_zh`、`fact_bullets_en/zh`、`ai_analysis.briefing_en/zh`，严禁只覆盖 `paragraphs`。
+5. **CI 静态红线固锁**：`tools/audit_source_crawlers.py` 静态校验全量爬虫禁止裸 `<p>` 降级、禁止半截 WAF 检测且必须接入 `content_filters`；`tests/test_data_quality_gate.py` 断言 19 同步巡检 `content_snippet`、`lead_paragraph` 与 `ai_analysis`。
+
 ---
 
 ## 2. 福布斯信源固锁守则 (Forbes — Contract Frozen)

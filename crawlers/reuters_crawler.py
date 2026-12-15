@@ -37,6 +37,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional
 
+from crawlers.content_filters import is_cached_article_valid
+
 try:
     from curl_cffi import requests as cffi_requests
     HAS_CURL_CFFI = True
@@ -76,7 +78,8 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get(url)
+                cand = data.get(url)
+                return cand if is_cached_article_valid(cand, url=url) else None
         except Exception:
             pass
     return None

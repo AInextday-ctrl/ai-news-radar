@@ -36,6 +36,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -43,6 +45,13 @@ import json
 import hashlib
 import urllib.parse
 from typing import Dict, Any, List, Optional
+
+from crawlers.content_filters import (
+    clean_article_paragraphs,
+    is_cached_article_valid,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -105,7 +114,8 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
         try:
             with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get(url)
+                cand = data.get(url)
+                return cand if is_cached_article_valid(cand, url=url) else None
         except Exception:
             pass
     return None
@@ -468,6 +478,8 @@ def crawl_fortune(url: str, html_text: str = "", force_refresh: bool = False) ->
     def is_noise(text: str) -> bool:
         if len(text) < 25:
             return True
+        if is_paywall_or_login_noise(text) or is_newsletter_or_promo_noise(text):
+            return True
         for pat in NOISE_PATTERNS:
             if re.search(pat, text, re.I):
                 return True
@@ -510,15 +522,25 @@ def crawl_fortune(url: str, html_text: str = "", force_refresh: bool = False) ->
                         if txt not in substantive_paras:
                             substantive_paras.append(txt)
 
-    # Fallback to regex extraction if selectolax was unavailable or yielded nothing
-    if not substantive_paras:
-        p_matches = re.findall(r'<p[^>]*>(.*?)</p>', html_text, flags=re.DOTALL | re.IGNORECASE)
-        for p_raw in p_matches:
-            clean_p = re.sub(r'<[^>]+>', '', p_raw).strip()
-            clean_p = html.unescape(clean_p)
-            clean_p = re.sub(r'\s+', ' ', clean_p).strip()
-            if not is_noise(clean_p) and clean_p not in substantive_paras:
-                substantive_paras.append(clean_p)
+    # Scoped regex extraction ONLY when selectolax is unavailable (never raw full-page <html> fallback)
+    if not substantive_paras and not HAS_SELECTOLAX:
+        scope_m = re.search(r'<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>', html_text, flags=re.DOTALL | re.IGNORECASE)
+        if scope_m:
+            scope_html = re.sub(
+                r'<(?:style|script|noscript|nav|footer|aside)\b[^>]*>.*?</(?:style|script|noscript|nav|footer|aside)>',
+                ' ',
+                scope_m.group(1),
+                flags=re.DOTALL | re.IGNORECASE,
+            )
+            p_matches = re.findall(r'<p[^>]*>(.*?)</p>', scope_html, flags=re.DOTALL | re.IGNORECASE)
+            for p_raw in p_matches:
+                clean_p = re.sub(r'<[^>]+>', '', p_raw).strip()
+                clean_p = html.unescape(clean_p)
+                clean_p = re.sub(r'\s+', ' ', clean_p).strip()
+                if not is_noise(clean_p) and clean_p not in substantive_paras:
+                    substantive_paras.append(clean_p)
+
+    substantive_paras = clean_article_paragraphs(substantive_paras) if substantive_paras else []
 
     # 6. Assembly & Quality Assurance
     if substantive_paras:

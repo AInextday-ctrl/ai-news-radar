@@ -12,7 +12,7 @@
 3. **真实原厂配图与零无关库存假图**：权威报道严禁误配无人机或机器人坐长椅（Unsplash `photo-1620712943543`）等具象库存假图；默认缺省回退仅能使用官方中性品牌卡（`/images/og-default.jpg`）或纯排版卡（`feed-card-editorial`）。付费墙/风控信源（Bloomberg、WSJ 等）须经二级电讯网络穿透提取高清原图并本地托管至 `/images/...`。
 4. **零图片注释与邮件推广杂质**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化。
 5. **URL/Slug 规范化与检索安全**：提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 剔除首尾连字符与特殊符号；严禁将带前导 `-` 的原始 slug 拼入搜索引擎查询（防触发负向排除符自锁）。
-6. **零付费墙试读与缓存防投毒**：严禁入库/渲染试读残篇与登录诱导语（`Log in to keep reading`、`Bloomberg Law provides`、`Sign in to access`、`登录以继续阅读`、`订阅以解锁` 等），统一经 `is_paywall_or_login_noise` / `has_paywall_or_truncation_noise` 过滤；从任何本地磁盘缓存加载历史条目时必须复检，命中杂质即强制废弃重抓。
+6. **零付费墙试读与缓存防投毒**：严禁入库/渲染试读残篇、登录诱导语、付费新闻稿（`This is a paid press release`）及财经交易披露/荐股广告（`Trading disclosure`、`beating the S&P 500` 等），统一经 `is_paywall_or_login_noise` / `has_paywall_or_truncation_noise` / `is_newsletter_or_promo_noise` 过滤；严禁缺失正文容器时裸降级抽取全页 `<p>`；从任何本地磁盘缓存加载历史条目时必须复检，命中杂质即强制废弃重抓，并经 `scrub_poisoned_news_item` 原子清空重建 `content_snippet`、`summary_en/zh`、`ai_analysis` 与 `fact_bullets_*` 全部衍生字段。
 7. **电讯语义校验与禁泛型头像**：二级电讯穿透必须双向比对标题与核心摘要关键词重合度（≥ 35%），杜绝单点关键词误抓无关文章；严禁收录 `bwrite-generic-profile`、`author-profile`、`avatar`、`width=44`、`headshot` 等小尺寸头像/占位图，无高清原图时仅回退 `/images/og-default.jpg`。
 8. **社媒长推文无损补全与防切片截断**：RSS/Syndication 抓取的 X/Twitter 正文若落入 110–295 字符或含断尾特征/`t.co/` 链接，视为潜在截断，必须经 FxTwitter API（带重试、自动探测代理 `127.0.0.1:7890`、并发 `≤ 6`）或 Apify `noteTweet` 补全完整正文，并在补全后立即重算 `evaluate_dynamic_pinned_status`；`language_sentinel.py` 处理原文参考字段严禁使用 `[:300]`、`[:400]` 等硬切片。
 
