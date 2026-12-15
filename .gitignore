@@ -35,6 +35,12 @@ scripts/*
 !scripts/daily_tools_radar.py
 !scripts/practical_hub_engine.py
 !scripts/free_alternatives_crawler.py
+!scripts/finance_news_pipeline.py
+!scripts/finance_local_feed.py
+
+# Local-only OKX finance sync runtime state
+data/finance/local_*.json
+data/finance/local_*.jsonl
 
 # Node
 node_modules/

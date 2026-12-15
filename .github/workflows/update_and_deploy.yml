@@ -62,6 +62,14 @@ jobs:
           python main.py || (echo "⚠️ main.py 遇到偶发异常，触发缓存自愈静态发布..." && python content_publisher.py)
           python scripts/update_arena_leaderboard.py || echo "⚠️ 天梯榜自动化同步异常，自愈放行"
           python curator_engine.py || echo "⚠️ curator_engine.py 偶发异常，自愈放行"
+
+      - name: Crawl Premium Finance Wire (Isolated FINANCE_API_KEY)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[crawl]')
+        env:
+          FINANCE_API_KEY: ${{ secrets.FINANCE_API_KEY }}
+          GEMINI_MODEL: 'gemini-3.5-flash-lite'
+          PYTHONIOENCODING: 'utf-8'
+        run: |
           python scripts/finance_news_pipeline.py --max-per-source 5 || echo "⚠️ 财经内参抓取异常，安全自愈放行"
 
       - name: Localize Tool Preview Images

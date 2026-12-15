@@ -1,0 +1,1640 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+scripts/finance_news_pipeline.py
+--------------------------------
+Isolated Premium Economic & Financial News Pipeline for:
+1. Local OKX Auto-Trading System (`data/finance/finance_signals_feed.json`,
+   `data/finance/latest_finance_news.json`, `data/finance/finance_signals.jsonl`).
+2. Unlisted Web Finance Desk (`public/fin-desk-9k4x7m/data/`).
+
+Reuses the existing 11 isolated paid/premium crawlers in `crawlers/` without
+touching the public AI News Radar data stores or frontend pages.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import html as html_lib
+import json
+import os
+import re
+import sys
+import threading
+import time
+import traceback
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from typing import Any, Dict, Iterable, Iterator, List, Optional, Set, Tuple
+
+import feedparser
+
+WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if WORKSPACE_DIR not in sys.path:
+    sys.path.insert(0, WORKSPACE_DIR)
+
+try:
+    if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+        sys.stdout.reconfigure(encoding="utf-8")
+    if sys.stderr.encoding and sys.stderr.encoding.lower() != "utf-8":
+        sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+from crawlers import (
+    crawl_bloomberg,
+    crawl_businessinsider,
+    crawl_cnbc,
+    crawl_coindesk,
+    crawl_forbes,
+    crawl_fortune,
+    crawl_ft,
+    crawl_nyt,
+    crawl_reuters,
+    crawl_wapo,
+    crawl_wsj,
+    is_ad_or_promo_image,
+    is_bloomberg_url,
+    is_businessinsider_url,
+    is_cnbc_url,
+    is_coindesk_url,
+    is_forbes_url,
+    is_fortune_url,
+    is_ft_url,
+    is_low_value_roundup_or_promo,
+    is_nyt_url,
+    is_reuters_url,
+    is_wapo_url,
+    is_wsj_url,
+)
+from crawlers.content_filters import (
+    clean_article_paragraphs,
+    has_paywall_or_truncation_noise,
+    is_newsletter_or_promo_noise,
+    is_paywall_or_login_noise,
+)
+from crawlers.editorial_dom import (
+    canonicalize_url,
+    get_proxies,
+    resolve_google_news_url,
+)
+
+try:
+    from curl_cffi import requests as cffi_requests
+    HAS_CURL_CFFI = True
+except ImportError:
+    cffi_requests = None
+    HAS_CURL_CFFI = False
+
+import requests
+
+# Output & cache directories (strictly isolated from public AI News stores)
+DATA_FINANCE_DIR = os.path.join(WORKSPACE_DIR, "data", "finance")
+PUBLIC_DESK_SLUG = "fin-desk-9k4x7m"
+PUBLIC_FINANCE_DATA_DIR = os.path.join(WORKSPACE_DIR, "public", PUBLIC_DESK_SLUG, "data")
+
+LATEST_FINANCE_PATH = os.path.join(DATA_FINANCE_DIR, "latest_finance_news.json")
+SIGNALS_FEED_PATH = os.path.join(DATA_FINANCE_DIR, "finance_signals_feed.json")
+SIGNALS_JSONL_PATH = os.path.join(DATA_FINANCE_DIR, "finance_signals.jsonl")
+ARCHIVE_FINANCE_PATH = os.path.join(DATA_FINANCE_DIR, "archive_finance_news.json")
+FINANCE_LEDGER_PATH = os.path.join(DATA_FINANCE_DIR, "finance_ledger.json")
+
+PUBLIC_LATEST_FINANCE_PATH = os.path.join(PUBLIC_FINANCE_DATA_DIR, "latest_finance_news.json")
+PUBLIC_SIGNALS_FEED_PATH = os.path.join(PUBLIC_FINANCE_DATA_DIR, "finance_signals_feed.json")
+
+# Local-only OKX runtime files (strictly isolated from website & public/ data)
+LOCAL_OKX_SIGNALS_PATH = os.path.join(DATA_FINANCE_DIR, "local_okx_signals.json")
+LOCAL_LITE_LEDGER_PATH = os.path.join(DATA_FINANCE_DIR, "local_lite_ledger.json")
+LOCAL_RSS_ETAG_PATH = os.path.join(DATA_FINANCE_DIR, "local_rss_etag_cache.json")
+
+LOCAL_LITE_SOURCES: Set[str] = {
+    "Bloomberg",
+    "Wall Street Journal",
+    "Financial Times",
+    "Reuters",
+    "CoinDesk",
+    "CNBC",
+}
+
+DEFAULT_OG_IMAGE = "/images/og-default.jpg"
+SCHEMA_VERSION = "1.0"
+
+SOURCE_AUTHORITY: Dict[str, int] = {
+    "Bloomberg": 100,
+    "Wall Street Journal": 99,
+    "Financial Times": 98,
+    "Reuters": 97,
+    "The New York Times": 95,
+    "The Washington Post": 92,
+    "CNBC": 90,
+    "Fortune": 86,
+    "Forbes": 85,
+    "Business Insider": 80,
+    "CoinDesk": 84,
+}
+
+# Economic / Financial / Macro / Crypto discovery feeds mapped strictly to paid/premium crawlers
+FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
+    {
+        "source": "Bloomberg",
+        "urls": [
+            "https://feeds.bloomberg.com/markets/news.rss",
+            "https://feeds.bloomberg.com/economics/news.rss",
+            "https://feeds.bloomberg.com/crypto/news.rss",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                "site:bloomberg.com (markets OR economy OR Fed OR rates OR bitcoin OR crypto OR treasury OR oil) when:3d"
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Wall Street Journal",
+        "urls": [
+            "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+            "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                "site:wsj.com (markets OR economy OR Fed OR inflation OR stocks OR bonds OR crypto OR tariff) when:3d"
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Financial Times",
+        "urls": [
+            "https://www.ft.com/markets?format=rss",
+            "https://www.ft.com/global-economy?format=rss",
+            "https://www.ft.com/currencies?format=rss",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                'site:ft.com (markets OR economy OR "central bank" OR inflation OR crypto OR dollar) when:3d'
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Reuters",
+        "urls": [
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                'site:reuters.com (markets OR economy OR "Federal Reserve" OR inflation OR bitcoin OR crypto OR oil OR gold OR tariff) when:3d'
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "CNBC",
+        "urls": [
+            "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+            "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+            "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
+        ],
+    },
+    {
+        "source": "CoinDesk",
+        "urls": [
+            "https://www.coindesk.com/arc/outboundfeeds/rss/",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:coindesk.com (bitcoin OR ethereum OR solana OR crypto OR etf OR fed OR market) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "The New York Times",
+        "urls": [
+            "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+            "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml",
+        ],
+    },
+    {
+        "source": "Fortune",
+        "urls": [
+            "https://fortune.com/feed/fortune-feeds/?id=3230629",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:fortune.com (markets OR economy OR Fed OR crypto OR finance) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Forbes",
+        "urls": [
+            "https://www.forbes.com/markets/feed/",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:forbes.com (markets OR economy OR bitcoin OR crypto OR Fed OR stocks) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "The Washington Post",
+        "urls": [
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:washingtonpost.com/business (economy OR Fed OR inflation OR markets OR tariff) when:4d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Business Insider",
+        "urls": [
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:businessinsider.com (markets OR economy OR Fed OR stocks OR bitcoin OR recession) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+]
+
+FINANCE_KEYWORDS_STRONG = {
+    "fed", "federal reserve", "fomc", "ecb", "boj", "boe", "pboc", "central bank",
+    "interest rate", "rate cut", "rate hike", "basis points", "bps", "inflation",
+    "cpi", "pce", "ppi", "gdp", "jobs report", "nonfarm", "payroll", "unemployment",
+    "treasury", "bond yield", "yields", "10-year", "2-year", "s&p 500", "nasdaq",
+    "dow jones", "wall street", "stocks", "equities", "bull market", "bear market",
+    "recession", "tariff", "tariffs", "trade war", "currency", "forex", "dollar",
+    "dxy", "yuan", "yen", "euro", "oil", "crude", "brent", "wti", "opec", "gold",
+    "silver", "commodities", "bitcoin", "btc", "ethereum", "eth", "solana", "sol",
+    "crypto", "cryptocurrency", "stablecoin", "usdt", "usdc", "etf", "spot etf",
+    "sec", "cftc", "defi", "tokenization", "exchange", "okx", "coinbase", "binance",
+    "ipo", "merger", "acquisition", "earnings", "revenue", "guidance", "valuation",
+    "hedge fund", "private credit", "liquidity", "quantitative", "stimulus", "debt",
+    "deficit", "bank", "banking", "credit", "mortgage", "imf", "world bank",
+}
+
+FINANCE_NON_RELEVANT_RE = re.compile(
+    r"\b(?:nfl|nba|mlb|nhl|fifa|world cup|premier league|oscars|grammys|emmys|"
+    r"horoscope|crossword|wordle|recipe|restaurant review|celebrity wedding|"
+    r"red carpet|box office|movie review|tv recap|fashion week|dating app)\b",
+    re.I,
+)
+
+ASSET_RULES: List[Tuple[str, re.Pattern[str]]] = [
+    ("BTC", re.compile(r"\b(?:bitcoin|btc)\b", re.I)),
+    ("ETH", re.compile(r"\b(?:ethereum|ether|eth)\b", re.I)),
+    ("SOL", re.compile(r"\b(?:solana|sol)\b", re.I)),
+    ("XRP", re.compile(r"\b(?:ripple|xrp)\b", re.I)),
+    ("OKB", re.compile(r"\b(?:okx|okb)\b", re.I)),
+    ("USDT", re.compile(r"\b(?:tether|usdt|stablecoin)\b", re.I)),
+    ("DXY", re.compile(r"\b(?:u\.?s\.?\s*dollar|greenback|dxy|dollar index)\b", re.I)),
+    ("US10Y", re.compile(r"\b(?:treasury|treasuries|10-year|2-year|bond yield|yields)\b", re.I)),
+    ("SPX", re.compile(r"\b(?:s&p\s*500|spx|wall street|u\.?s\.?\s*stocks|equities)\b", re.I)),
+    ("NDX", re.compile(r"\b(?:nasdaq|ndx|tech stocks|megacap)\b", re.I)),
+    ("GOLD", re.compile(r"\b(?:gold|bullion|xau)\b", re.I)),
+    ("OIL", re.compile(r"\b(?:oil|crude|brent|wti|opec)\b", re.I)),
+    ("EUR", re.compile(r"\b(?:euro|ecb|eurozone)\b", re.I)),
+    ("JPY", re.compile(r"\b(?:yen|jpy|bank of japan|boj)\b", re.I)),
+    ("CNH", re.compile(r"\b(?:yuan|renminbi|rmb|cnh|pboc|china)\b", re.I)),
+]
+
+MACRO_EVENT_RULES: List[Tuple[str, re.Pattern[str]]] = [
+    ("FOMC", re.compile(r"\b(?:fed|fomc|federal reserve|powell|rate cut|rate hike|central bank|ecb|boj)\b", re.I)),
+    ("CPI", re.compile(r"\b(?:cpi|inflation|pce|ppi|consumer prices)\b", re.I)),
+    ("NFP", re.compile(r"\b(?:nonfarm|payroll|jobs report|unemployment|labor market)\b", re.I)),
+    ("TARIFF", re.compile(r"\b(?:tariff|tariffs|trade war|sanctions|export controls)\b", re.I)),
+    ("ETF_FLOW", re.compile(r"\b(?:etf|inflow|outflow|blackrock|fidelity|spot bitcoin)\b", re.I)),
+    ("REGULATION", re.compile(r"\b(?:sec|cftc|regulation|regulatory|lawsuit|antitrust|compliance)\b", re.I)),
+    ("LIQUIDITY", re.compile(r"\b(?:liquidity|qt|qe|balance sheet|treasury auction|repo)\b", re.I)),
+    ("EARNINGS", re.compile(r"\b(?:earnings|quarterly|revenue|eps|guidance|profit)\b", re.I)),
+    ("GEOPOLITICS", re.compile(r"\b(?:middle east|ukraine|russia|iran|china|strait|opec|conflict)\b", re.I)),
+]
+
+BULLISH_TERMS_RE = re.compile(
+    r"\b(?:surge|surges|soar|soars|rally|rallies|gain|gains|jump|jumps|climb|climbs|"
+    r"beat|beats|outperform|upgrade|rate cut|stimulus|inflow|inflows|approval|approved|"
+    r"record high|all-time high|rebound|recovery|boom|bullish|optimism|easing)\b",
+    re.I,
+)
+BEARISH_TERMS_RE = re.compile(
+    r"\b(?:plunge|plunges|slump|slumps|tumble|tumbles|drop|drops|fall|falls|sink|sinks|"
+    r"selloff|sell-off|crash|recession|default|bankruptcy|miss|misses|downgrade|"
+    r"rate hike|hawkish|outflow|outflows|crackdown|ban|tariff|tariffs|sanction|bearish|fear|risk-off)\b",
+    re.I,
+)
+
+SECTOR_LABELS: Dict[str, Tuple[str, str]] = {
+    "macro": ("宏观央行", "Macro & Central Banks"),
+    "crypto": ("加密数字资产", "Crypto & Digital Assets"),
+    "markets": ("股市与大类资产", "Equities & Global Markets"),
+    "rates_fx": ("美债与外汇利率", "Rates, Bonds & FX"),
+    "commodities": ("能源与大宗商品", "Energy & Commodities"),
+    "deals": ("并购财报与资本", "Deals, Earnings & Capital"),
+}
+
+
+def load_env_file() -> None:
+    """Lightweight .env loader so standalone local runs load GEMINI_API_KEY without external deps."""
+    env_path = os.path.join(WORKSPACE_DIR, ".env")
+    if not os.path.exists(env_path):
+        return
+    try:
+        with open(env_path, "r", encoding="utf-8") as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                key = k.strip()
+                val = v.strip().strip('"').strip("'")
+                if key and key not in os.environ and val:
+                    os.environ[key] = val
+    except Exception:
+        pass
+
+
+def atomic_write_json(path: str, payload: Any) -> None:
+    """Atomically write compact JSON (`separators=(',', ':')`)."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp_path, path)
+
+
+def atomic_write_jsonl(path: str, records: List[Dict[str, Any]]) -> None:
+    """Atomically write compact NDJSON records."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+    os.replace(tmp_path, path)
+
+
+def load_json_safe(path: str, default: Any) -> Any:
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def make_finance_id(url: str) -> str:
+    return hashlib.sha256((url or "").strip().encode("utf-8")).hexdigest()[:16]
+
+
+_TITLE_STOPWORDS: Set[str] = {
+    "the", "and", "for", "with", "from", "into", "over", "amid", "after", "that",
+    "this", "says", "said", "will", "about", "more", "than", "have", "been",
+    "what", "when", "where", "how", "why", "new", "its", "are", "was", "were",
+    "has", "had", "not", "but", "all", "out", "can", "could", "would", "should",
+    "may", "might", "also", "other", "report", "reports", "update", "news",
+}
+
+
+def normalize_title_fingerprint(title: str) -> str:
+    """Compact normalized alphanumeric fingerprint for exact/near-exact headline dedup."""
+    cleaned = clean_rss_title(title or "").lower()
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", cleaned)[:72]
+
+
+def title_token_set(title: str) -> Set[str]:
+    """Extract informative lowercase tokens for Jaccard cross-source headline dedup."""
+    cleaned = clean_rss_title(title or "").lower()
+    tokens = re.findall(r"[a-z0-9]{3,}", cleaned)
+    return {tok for tok in tokens if tok not in _TITLE_STOPWORDS}
+
+
+def is_duplicate_story(
+    url: str,
+    title: str,
+    known_ids: Set[str],
+    known_urls: Set[str],
+    known_title_fps: Set[str],
+    known_title_tokens: List[Set[str]],
+) -> bool:
+    """Check if (url, title) matches an already-known article across cloud/local layers."""
+    if url:
+        canon = canonicalize_url(url)
+        if "ft.com" in canon and "?" in canon:
+            canon = canon.split("?", 1)[0]
+        if canon in known_urls or make_finance_id(canon) in known_ids:
+            return True
+    if title:
+        fp = normalize_title_fingerprint(title)
+        if fp and fp in known_title_fps:
+            return True
+        toks = title_token_set(title)
+        if len(toks) >= 4:
+            for existing_toks in known_title_tokens:
+                if len(existing_toks) < 4:
+                    continue
+                inter = len(toks & existing_toks)
+                if inter < 3:
+                    continue
+                union = len(toks | existing_toks)
+                if union and (inter / float(union)) >= 0.72:
+                    return True
+    return False
+
+
+def build_known_dedup_index(records: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
+    """Build in-memory dedup sets from existing signal/ledger records."""
+    known_ids: Set[str] = set()
+    known_urls: Set[str] = set()
+    known_title_fps: Set[str] = set()
+    known_title_tokens: List[Set[str]] = []
+    for rec in records:
+        if not isinstance(rec, dict):
+            continue
+        rid = str(rec.get("id") or "").strip()
+        if rid:
+            known_ids.add(rid)
+        u = str(rec.get("url") or "").strip()
+        if u:
+            cu = canonicalize_url(u)
+            if "ft.com" in cu and "?" in cu:
+                cu = cu.split("?", 1)[0]
+            known_urls.add(cu)
+            known_ids.add(make_finance_id(cu))
+        for tf in (rec.get("title_en"), rec.get("title")):
+            if tf:
+                fp = normalize_title_fingerprint(str(tf))
+                if fp:
+                    known_title_fps.add(fp)
+                toks = title_token_set(str(tf))
+                if len(toks) >= 4:
+                    known_title_tokens.append(toks)
+    return {
+        "ids": known_ids,
+        "urls": known_urls,
+        "title_fps": known_title_fps,
+        "title_tokens": known_title_tokens,
+    }
+
+
+def _record_richness_score(rec: Dict[str, Any]) -> Tuple[int, int, str]:
+    has_zh = 1 if re.search(r"[\u4e00-\u9fff]", str(rec.get("title_zh") or "")) else 0
+    has_impact = 1 if (rec.get("market_impact_zh") or (rec.get("ai_analysis") or {}).get("market_impact_zh")) else 0
+    pub = str(rec.get("published_at") or rec.get("raw_published_at") or "")
+    return (has_zh + has_impact, len(str(rec.get("summary_en") or "")), pub)
+
+
+def merge_deduplicated_signals(
+    primary: List[Dict[str, Any]],
+    secondary: List[Dict[str, Any]],
+    max_items: int = 150,
+) -> List[Dict[str, Any]]:
+    """Merge Layer A (cloud) and Layer B (local) signals with strict cross-layer dedup."""
+    merged: List[Dict[str, Any]] = []
+    idx = build_known_dedup_index([])
+    # Sort combined pool so primary (cloud) precedes secondary on ties, keeping richer entry
+    combined: List[Tuple[int, Dict[str, Any]]] = [(0, r) for r in primary if isinstance(r, dict)] + [
+        (1, r) for r in secondary if isinstance(r, dict)
+    ]
+    for _, rec in combined:
+        u = str(rec.get("url") or "").strip()
+        t = str(rec.get("title_en") or rec.get("title") or "").strip()
+        if not u and not t:
+            continue
+        # Check exact id/url/title or near-duplicate headline
+        matched_pos: Optional[int] = None
+        canon = canonicalize_url(u) if u else ""
+        if "ft.com" in canon and "?" in canon:
+            canon = canon.split("?", 1)[0]
+        rec_id = str(rec.get("id") or (make_finance_id(canon) if canon else "")).strip()
+        fp = normalize_title_fingerprint(t)
+        toks = title_token_set(t)
+
+        for pos, existing in enumerate(merged):
+            ex_u = canonicalize_url(str(existing.get("url") or "")) if existing.get("url") else ""
+            if "ft.com" in ex_u and "?" in ex_u:
+                ex_u = ex_u.split("?", 1)[0]
+            ex_id = str(existing.get("id") or "").strip()
+            ex_t = str(existing.get("title_en") or existing.get("title") or "").strip()
+            ex_fp = normalize_title_fingerprint(ex_t)
+            if (rec_id and ex_id == rec_id) or (canon and ex_u == canon) or (fp and ex_fp == fp):
+                matched_pos = pos
+                break
+            if len(toks) >= 4:
+                ex_toks = title_token_set(ex_t)
+                if len(ex_toks) >= 4:
+                    inter = len(toks & ex_toks)
+                    union = len(toks | ex_toks)
+                    if inter >= 3 and union and (inter / float(union)) >= 0.72:
+                        matched_pos = pos
+                        break
+
+        if matched_pos is not None:
+            if _record_richness_score(rec) > _record_richness_score(merged[matched_pos]):
+                merged[matched_pos] = rec
+        else:
+            merged.append(rec)
+            if rec_id:
+                idx["ids"].add(rec_id)
+            if canon:
+                idx["urls"].add(canon)
+            if fp:
+                idx["title_fps"].add(fp)
+            if len(toks) >= 4:
+                idx["title_tokens"].append(toks)
+
+    merged.sort(key=lambda x: str(x.get("published_at") or x.get("raw_published_at") or ""), reverse=True)
+    return merged[:max_items]
+
+
+def get_finance_api_key() -> Optional[str]:
+    """Return ONLY the dedicated FINANCE_API_KEY. Never falls back to GEMINI_API_KEY*."""
+    key = os.environ.get("FINANCE_API_KEY", "").strip()
+    if not key or "YOUR_" in key.upper() or key.startswith("AIzaSy_placeholder"):
+        return None
+    return key
+
+
+def _call_finance_gemini(prompt: str, timeout_ms: int = 25000) -> Optional[str]:
+    """Execute Gemini generation strictly with FINANCE_API_KEY (zero mixing with main AI News keys)."""
+    api_key = get_finance_api_key()
+    if not api_key:
+        return None
+    try:
+        from google.genai import types
+        from processor import get_gemini_model_chain, make_gemini_client
+
+        client = make_gemini_client(api_key, timeout_ms=timeout_ms)
+        cfg = types.GenerateContentConfig(
+            temperature=0.15,
+            response_mime_type="application/json",
+        )
+        for model_name in get_gemini_model_chain():
+            try:
+                resp = client.models.generate_content(model=model_name, contents=prompt, config=cfg)
+                txt = str(getattr(resp, "text", "") or "").strip()
+                if txt:
+                    return txt
+            except Exception as exc:
+                err_s = str(exc).upper()
+                if "RESOURCE_EXHAUSTED" in err_s or "429" in err_s or "API_KEY_INVALID" in err_s:
+                    return None
+                continue
+    except Exception:
+        return None
+    return None
+
+
+def parse_rss_datetime(entry: Any) -> str:
+    """Parse feedparser entry timestamp into UTC ISO-8601 string."""
+    for key in ("published", "updated", "pubDate"):
+        raw = entry.get(key)
+        if raw:
+            try:
+                dt = parsedate_to_datetime(str(raw))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
+            try:
+                s = str(raw).strip().replace("Z", "+00:00")
+                dt = datetime.fromisoformat(s)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
+    for key in ("published_parsed", "updated_parsed"):
+        st = entry.get(key)
+        if st:
+            try:
+                dt = datetime(*st[:6], tzinfo=timezone.utc)
+                return dt.isoformat()
+            except Exception:
+                pass
+    return datetime.now(timezone.utc).isoformat()
+
+
+def clean_rss_title(title: str) -> str:
+    t = html_lib.unescape(str(title or "")).strip()
+    t = re.sub(
+        r"\s*[-|]\s*(?:Bloomberg|WSJ|The Wall Street Journal|Financial Times|FT|Reuters|"
+        r"The New York Times|NYTimes|Washington Post|The Washington Post|Fortune|Forbes|"
+        r"Business Insider|CNBC|CoinDesk)\s*$",
+        "",
+        t,
+        flags=re.I,
+    )
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def clean_rss_summary(raw_html: str) -> str:
+    txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", str(raw_html or "")))
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def is_financial_economic_article(title: str, summary: str = "", url: str = "") -> bool:
+    """Determine if a discovered entry is genuinely economic, financial, macro, or crypto market news."""
+    combined = f"{title} {summary} {url}".lower()
+    if FINANCE_NON_RELEVANT_RE.search(combined):
+        return False
+    if is_low_value_roundup_or_promo(title):
+        return False
+    hits = 0
+    for kw in FINANCE_KEYWORDS_STRONG:
+        if kw in combined:
+            hits += 1
+            if hits >= 1:
+                return True
+    if any(seg in url.lower() for seg in ["/markets", "/economy", "/finance", "/crypto", "/currencies", "/business", "/investing", "coindesk.com"]):
+        return True
+    return False
+
+
+@contextlib.contextmanager
+def _suppress_crawler_image_downloads() -> Iterator[None]:
+    """Temporarily disable image downloads across locked paid crawlers for zero-image local mode."""
+    import crawlers.bloomberg_crawler as _bb
+    import crawlers.forbes_crawler as _fb
+    import crawlers.fortune_crawler as _ftn
+    import crawlers.ft_crawler as _ft
+    import crawlers.reuters_crawler as _rt
+    import crawlers.wsj_crawler as _wsj
+
+    patches = [
+        (_bb, "localize_bloomberg_image", lambda *a, **kw: None),
+        (_bb, "resolve_bloomberg_image_from_syndication", lambda *a, **kw: None),
+        (_wsj, "_localize_wsj_image", lambda *a, **kw: None),
+        (_ft, "_localize_ft_image", lambda *a, **kw: None),
+        (_rt, "_localize_reuters_image", lambda *a, **kw: None),
+        (_fb, "download_and_localize_forbes_image", lambda *a, **kw: None),
+        (_ftn, "download_and_host_image", lambda *a, **kw: None),
+    ]
+    originals: List[Tuple[Any, str, Any]] = []
+    for mod, attr, noop in patches:
+        if hasattr(mod, attr):
+            originals.append((mod, attr, getattr(mod, attr)))
+            setattr(mod, attr, noop)
+    try:
+        yield
+    finally:
+        for mod, attr, orig in originals:
+            setattr(mod, attr, orig)
+
+
+def route_and_crawl(url: str, title: str = "", localize_cover: bool = True) -> Tuple[str, Optional[Dict[str, Any]]]:
+    """Strictly dispatch URL to its isolated paid/premium crawler module."""
+    if is_bloomberg_url(url):
+        return "Bloomberg", crawl_bloomberg(url, title=title)
+    if is_wsj_url(url):
+        return "Wall Street Journal", crawl_wsj(url, title=title)
+    if is_ft_url(url):
+        return "Financial Times", crawl_ft(url, title=title)
+    if is_reuters_url(url):
+        return "Reuters", crawl_reuters(url, title=title)
+    if is_nyt_url(url):
+        return "The New York Times", crawl_nyt(url, title=title, localize_cover=localize_cover)
+    if is_wapo_url(url):
+        return "The Washington Post", crawl_wapo(url, title=title, localize_cover=localize_cover)
+    if is_fortune_url(url):
+        return "Fortune", crawl_fortune(url)
+    if is_forbes_url(url):
+        return "Forbes", crawl_forbes(url, title=title)
+    if is_businessinsider_url(url):
+        return "Business Insider", crawl_businessinsider(url, title=title, localize_cover=localize_cover)
+    if is_cnbc_url(url):
+        return "CNBC", crawl_cnbc(url, title=title, localize_cover=localize_cover)
+    if is_coindesk_url(url):
+        return "CoinDesk", crawl_coindesk(url, title=title, localize_cover=localize_cover)
+    return "Unknown", None
+
+
+def normalize_cover_image(raw_img: Optional[str]) -> str:
+    """Enforce direct self-hosted or clean CDN cover URLs; zero wsrv.nl, zero ads/avatars."""
+    if not raw_img or not isinstance(raw_img, str):
+        return DEFAULT_OG_IMAGE
+    u = raw_img.strip()
+    if not u or u.lower() in {"none", "null", "undefined"}:
+        return DEFAULT_OG_IMAGE
+    if "wsrv.nl" in u.lower():
+        return DEFAULT_OG_IMAGE
+    if u.startswith("https://ainewsradar.xyz/images/"):
+        u = "/images/" + u.split("https://ainewsradar.xyz/images/", 1)[1]
+    elif u.startswith("http://ainewsradar.xyz/images/"):
+        u = "/images/" + u.split("http://ainewsradar.xyz/images/", 1)[1]
+    if is_ad_or_promo_image(u):
+        return DEFAULT_OG_IMAGE
+    low = u.lower()
+    if any(tok in low for tok in ("bwrite-generic-profile", "author-profile", "avatar", "headshot", "width=44")):
+        return DEFAULT_OG_IMAGE
+    if u.startswith("/images/"):
+        local_path = os.path.join(WORKSPACE_DIR, "public", u.lstrip("/").replace("/", os.sep))
+        if not os.path.exists(local_path):
+            return DEFAULT_OG_IMAGE
+    return u
+
+
+def classify_finance_sector(text: str, source: str = "") -> str:
+    low = f"{text} {source}".lower()
+    if source == "CoinDesk" or any(k in low for k in ("bitcoin", "btc", "ethereum", "eth", "solana", "crypto", "stablecoin", "usdt", "okx", "defi", "tokenization", "spot etf")):
+        return "crypto"
+    if any(k in low for k in ("federal reserve", "fomc", "central bank", "ecb", "boj", "pboc", "inflation", "cpi", "pce", "gdp", "nonfarm", "payroll", "tariff", "recession")):
+        return "macro"
+    if any(k in low for k in ("treasury", "bond yield", "yields", "10-year", "2-year", "dollar", "dxy", "forex", "yen", "yuan", "euro", "currency")):
+        return "rates_fx"
+    if any(k in low for k in ("oil", "crude", "brent", "wti", "opec", "gold", "silver", "copper", "natural gas", "commodit")):
+        return "commodities"
+    if any(k in low for k in ("earnings", "revenue", "ipo", "merger", "acquisition", "buyout", "private credit", "hedge fund", "guidance")):
+        return "deals"
+    return "markets"
+
+
+def extract_rule_based_signals(title: str, full_text: str, source: str) -> Dict[str, Any]:
+    """Deterministic fallback signal extractor when Gemini is skipped or unavailable."""
+    combined = f"{title}\n{full_text[:2500]}"
+    assets: List[str] = []
+    for sym, pat in ASSET_RULES:
+        if pat.search(combined) and sym not in assets:
+            assets.append(sym)
+    if source == "CoinDesk" and "BTC" not in assets:
+        assets.insert(0, "BTC")
+    if not assets:
+        assets.append("SPX")
+
+    events: List[str] = []
+    for ev, pat in MACRO_EVENT_RULES:
+        if pat.search(combined) and ev not in events:
+            events.append(ev)
+
+    bull_hits = len(BULLISH_TERMS_RE.findall(combined))
+    bear_hits = len(BEARISH_TERMS_RE.findall(combined))
+    if bull_hits > bear_hits:
+        sentiment = "bullish"
+        score = min(0.85, round(0.2 + 0.15 * (bull_hits - bear_hits), 2))
+    elif bear_hits > bull_hits:
+        sentiment = "bearish"
+        score = max(-0.85, round(-0.2 - 0.15 * (bear_hits - bull_hits), 2))
+    elif bull_hits > 0 and bear_hits > 0:
+        sentiment = "mixed"
+        score = 0.0
+    else:
+        sentiment = "neutral"
+        score = 0.0
+
+    crypto_hits = sum(1 for a in assets if a in {"BTC", "ETH", "SOL", "XRP", "OKB", "USDT"})
+    crypto_rel = 0.95 if source == "CoinDesk" else min(1.0, round(0.25 * crypto_hits + (0.3 if any(ev in events for ev in ("FOMC", "CPI", "LIQUIDITY", "ETF_FLOW")) else 0.0), 2))
+
+    high_triggers = {"FOMC", "CPI", "NFP", "TARIFF", "ETF_FLOW", "LIQUIDITY"}
+    if any(e in high_triggers for e in events) or SOURCE_AUTHORITY.get(source, 70) >= 97 and abs(score) >= 0.35:
+        impact = "high"
+    elif events or abs(score) >= 0.25 or crypto_rel >= 0.5:
+        impact = "medium"
+    else:
+        impact = "low"
+
+    return {
+        "sentiment": sentiment,
+        "sentiment_score": score,
+        "impact_level": impact,
+        "crypto_relevance": crypto_rel,
+        "related_assets": assets[:6],
+        "macro_events": events[:4],
+    }
+
+
+def _fetch_rss_bytes(
+    url: str,
+    proxies: Optional[Dict[str, str]],
+    session: Optional[requests.Session] = None,
+    etag_entry: Optional[Dict[str, str]] = None,
+) -> Tuple[Optional[bytes], bool, Optional[Dict[str, str]]]:
+    """Fetch RSS bytes with conditional ETag/Last-Modified support. Returns (bytes, not_modified, new_meta)."""
+    headers: Dict[str, str] = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
+    }
+    if etag_entry:
+        if etag_entry.get("etag"):
+            headers["If-None-Match"] = etag_entry["etag"]
+        if etag_entry.get("last_modified"):
+            headers["If-Modified-Since"] = etag_entry["last_modified"]
+
+    def _extract_meta(resp_headers: Any) -> Optional[Dict[str, str]]:
+        et = resp_headers.get("ETag") or resp_headers.get("etag")
+        lm = resp_headers.get("Last-Modified") or resp_headers.get("last-modified")
+        if et or lm:
+            return {"etag": str(et or ""), "last_modified": str(lm or "")}
+        return etag_entry
+
+    if HAS_CURL_CFFI and cffi_requests is not None and session is None:
+        try:
+            resp = cffi_requests.get(
+                url,
+                headers=headers,
+                proxies=proxies,
+                impersonate="chrome124",
+                timeout=12,
+                allow_redirects=True,
+            )
+            if resp.status_code == 304:
+                return None, True, etag_entry
+            if resp.status_code == 200 and resp.content:
+                return resp.content, False, _extract_meta(resp.headers)
+        except Exception:
+            pass
+    try:
+        requester = session if session is not None else requests
+        resp2 = requester.get(url, headers=headers, proxies=proxies, timeout=12, allow_redirects=True)
+        if resp2.status_code == 304:
+            return None, True, etag_entry
+        if resp2.status_code == 200 and resp2.content:
+            return resp2.content, False, _extract_meta(resp2.headers)
+    except Exception:
+        pass
+    return None, False, etag_entry
+
+
+def discover_finance_candidates(
+    max_per_source: int = 5,
+    max_age_days: int = 7,
+    allowed_sources: Optional[Set[str]] = None,
+    known_index: Optional[Dict[str, Any]] = None,
+    etag_cache: Optional[Dict[str, Dict[str, str]]] = None,
+    max_workers: int = 6,
+) -> List[Dict[str, Any]]:
+    """Concurrently discover fresh economic & financial URLs with pre-decode dedup & ETag 304 skipping."""
+    proxies = get_proxies()
+    cutoff_dt = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    etag_lock = threading.Lock()
+    k_ids: Set[str] = set((known_index or {}).get("ids") or set())
+    k_urls: Set[str] = set((known_index or {}).get("urls") or set())
+    k_fps: Set[str] = set((known_index or {}).get("title_fps") or set())
+    k_toks: List[Set[str]] = list((known_index or {}).get("title_tokens") or [])
+
+    feeds_to_scan = [
+        grp for grp in FINANCE_RSS_FEEDS
+        if not allowed_sources or grp["source"] in allowed_sources
+    ]
+
+    def _fetch_source_group(group: Dict[str, Any]) -> Tuple[str, List[Dict[str, Any]], int]:
+        src = group["source"]
+        cands: List[Dict[str, Any]] = []
+        seen_urls: Set[str] = set()
+        seen_titles: Set[str] = set()
+        skipped_dup = 0
+        sess = requests.Session()
+        try:
+            for feed_url in group["urls"]:
+                cached_meta = None
+                if etag_cache is not None:
+                    with etag_lock:
+                        cached_meta = etag_cache.get(feed_url)
+                raw_bytes, not_mod, new_meta = _fetch_rss_bytes(
+                    feed_url, proxies, session=sess if etag_cache is not None else None, etag_entry=cached_meta
+                )
+                if not_mod:
+                    continue
+                if etag_cache is not None and new_meta:
+                    with etag_lock:
+                        etag_cache[feed_url] = new_meta
+                if not raw_bytes:
+                    continue
+                parsed = feedparser.parse(raw_bytes)
+                for entry in parsed.get("entries", [])[:25]:
+                    title = clean_rss_title(entry.get("title") or "")
+                    summary = clean_rss_summary(entry.get("summary") or entry.get("description") or "")
+                    if not title or len(title) < 12:
+                        continue
+                    if not is_financial_economic_article(title, summary, str(entry.get("link") or "")):
+                        continue
+
+                    # Pre-decode dedup by headline BEFORE slow Google News URL resolution!
+                    title_fp = normalize_title_fingerprint(title)
+                    if title_fp in seen_titles:
+                        continue
+                    if is_duplicate_story("", title, k_ids, k_urls, k_fps, k_toks):
+                        skipped_dup += 1
+                        continue
+
+                    raw_link = str(entry.get("link") or "").strip()
+                    if not raw_link:
+                        continue
+                    if "news.google.com" in raw_link:
+                        decoded = resolve_google_news_url(raw_link, proxies=proxies)
+                        if not decoded or "news.google.com" in decoded:
+                            continue
+                        raw_link = decoded
+                    clean_url = canonicalize_url(raw_link)
+                    if "ft.com" in clean_url and "?" in clean_url:
+                        clean_url = clean_url.split("?", 1)[0]
+                    if not clean_url or clean_url in seen_urls:
+                        continue
+                    if is_duplicate_story(clean_url, "", k_ids, k_urls, k_fps, k_toks):
+                        skipped_dup += 1
+                        continue
+
+                    if not any(
+                        fn(clean_url)
+                        for fn in (
+                            is_bloomberg_url, is_wsj_url, is_ft_url, is_reuters_url,
+                            is_nyt_url, is_wapo_url, is_fortune_url, is_forbes_url,
+                            is_businessinsider_url, is_cnbc_url, is_coindesk_url,
+                        )
+                    ):
+                        continue
+
+                    pub_iso = parse_rss_datetime(entry)
+                    try:
+                        pub_dt = datetime.fromisoformat(pub_iso.replace("Z", "+00:00"))
+                        if pub_dt < cutoff_dt:
+                            continue
+                    except Exception:
+                        pass
+
+                    seen_urls.add(clean_url)
+                    if title_fp:
+                        seen_titles.add(title_fp)
+                    cands.append({
+                        "source_hint": src,
+                        "url": clean_url,
+                        "title": title,
+                        "rss_summary": summary,
+                        "published_at": pub_iso,
+                    })
+                    if len(cands) >= max_per_source * 2:
+                        break
+                if len(cands) >= max_per_source * 2:
+                    break
+        finally:
+            sess.close()
+        return src, cands, skipped_dup
+
+    all_candidates: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
+        futures = [pool.submit(_fetch_source_group, grp) for grp in feeds_to_scan]
+        for fut in as_completed(futures):
+            try:
+                src, items, skipped_dup = fut.result()
+                items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+                selected = items[:max_per_source]
+                dup_msg = f" (dedup_skipped={skipped_dup})" if skipped_dup else ""
+                print(f"  [Discovery] {src:20s} -> {len(selected)}/{len(items)} candidates{dup_msg}", flush=True)
+                all_candidates.extend(selected)
+            except Exception as exc:
+                print(f"  [Discovery WARN] {exc}")
+
+    # Interleave sources while preserving recency so no single source dominates
+    all_candidates.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    return all_candidates
+
+
+def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -> Optional[Dict[str, Any]]:
+    url = cand["url"]
+    hint_title = cand.get("title", "")
+    try:
+        src_name, ext = route_and_crawl(url, title=hint_title, localize_cover=localize_cover)
+        if not ext or not isinstance(ext, dict):
+            return None
+
+        title = clean_rss_title(ext.get("title_en") or ext.get("title") or hint_title)
+        if not title or len(title) < 12:
+            return None
+
+        raw_paras = ext.get("paragraphs") or []
+        if not raw_paras and ext.get("full_text"):
+            raw_paras = [p.strip() for p in str(ext["full_text"]).split("\n\n") if p.strip()]
+        paras = clean_article_paragraphs(raw_paras)
+        paras = [
+            p for p in paras
+            if p and not is_paywall_or_login_noise(p) and not is_newsletter_or_promo_noise(p)
+        ]
+
+        if len(paras) < 3 or has_paywall_or_truncation_noise(paras):
+            return None
+
+        full_text = "\n\n".join(paras)
+        if len(full_text) < 320:
+            return None
+
+        if localize_cover:
+            raw_img = ext.get("cover_image") or ext.get("image_url")
+            cover_image = normalize_cover_image(raw_img)
+        else:
+            cover_image = ""
+        pub_at = ext.get("published_at") or cand.get("published_at") or datetime.now(timezone.utc).isoformat()
+        if pub_at and not re.match(r"^\d{4}-\d{2}-\d{2}T", str(pub_at)):
+            pub_at = cand.get("published_at") or datetime.now(timezone.utc).isoformat()
+
+        author = str(ext.get("author") or src_name).strip()
+        if author.lower() in {"none", "null", "unknown", ""}:
+            author = src_name
+
+        canonical = canonicalize_url(ext.get("url") or url)
+        nid = make_finance_id(canonical)
+
+        return {
+            "id": nid,
+            "url": canonical,
+            "source": src_name,
+            "author": author,
+            "raw_published_at": str(pub_at),
+            "title": title,
+            "title_en": title,
+            "image_url": cover_image,
+            "cover_image": cover_image,
+            "paragraphs": paras[:20],
+            "paras_count": len(paras[:20]),
+            "lead_paragraph": paras[0],
+            "full_text": full_text,
+            "article_content": full_text,
+            "article_content_en": full_text,
+            "rss_summary": cand.get("rss_summary", ""),
+            "is_substantive": True,
+            "is_paywalled": False,
+        }
+    except Exception as exc:
+        print(f"  [Crawl WARN] {url[:70]} -> {exc}")
+        return None
+
+
+def enrich_with_gemini_or_fallback(
+    item: Dict[str, Any],
+    skip_gemini: bool = False,
+    signals_only: bool = False,
+) -> Dict[str, Any]:
+    """Enrich crawled article using dedicated FINANCE_API_KEY or deterministic rule fallback."""
+    title_en = item.get("title_en") or item.get("title") or ""
+    paras = item.get("paragraphs") or []
+    full_text = item.get("full_text") or "\n\n".join(paras)
+    source = item.get("source") or "Wire"
+
+    rule_signals = extract_rule_based_signals(title_en, full_text, source)
+    sector = classify_finance_sector(f"{title_en} {full_text[:1200]}", source)
+    sector_zh, sector_en = SECTOR_LABELS.get(sector, ("股市与大类资产", "Equities & Global Markets"))
+
+    summary_en = item.get("rss_summary") or (paras[0][:320] if paras else title_en)
+    fact_bullets_en = [p[:220] for p in paras[:3]]
+    paragraphs_zh: List[str] = list(item.get("paragraphs_zh") or [])
+    title_zh = str(item.get("title_zh") or title_en)
+    summary_zh = str(item.get("summary_zh") or summary_en)
+    fact_bullets_zh = list(item.get("fact_bullets_zh") or fact_bullets_en)
+    briefing_en = summary_en
+    briefing_zh = summary_zh
+    market_impact_en = f"Monitor {', '.join(rule_signals['related_assets'][:3])} price action and macro liquidity reaction."
+    market_impact_zh = f"关注 {', '.join(rule_signals['related_assets'][:3])} 价格波动及流动性传导效应。"
+    signals = dict(rule_signals)
+    ai_enriched = False
+
+    should_call_gemini = (not skip_gemini) and (get_finance_api_key() is not None)
+    if should_call_gemini and signals_only:
+        should_call_gemini = (
+            rule_signals["impact_level"] in {"high", "medium"}
+            or float(rule_signals["crypto_relevance"]) >= 0.3
+        )
+
+    if should_call_gemini:
+        if signals_only:
+            paras_for_tx = paras[:4]
+            prompt = (
+                "You are a macro-financial & crypto quant analyst for an OKX automated trading desk.\n"
+                "Analyze this article and return STRICT valid JSON (no markdown) with these keys:\n"
+                "{\n"
+                '  "title_zh": "Concise Simplified Chinese headline",\n'
+                '  "summary_zh": "1-2 sentence Simplified Chinese summary with numbers/entities",\n'
+                '  "summary_en": "1-2 sentence English summary with numbers/entities",\n'
+                '  "market_impact_zh": "1-2 sentence trading impact in Chinese (equities, yields, USD, crypto/BTC/ETH)",\n'
+                '  "market_impact_en": "1-2 sentence trading impact in English (equities, yields, USD, crypto/BTC/ETH)",\n'
+                '  "sector": "one of: macro | crypto | markets | rates_fx | commodities | deals",\n'
+                '  "sentiment": "one of: bullish | bearish | neutral | mixed",\n'
+                '  "sentiment_score": float between -1.0 and 1.0,\n'
+                '  "impact_level": "one of: high | medium | low",\n'
+                '  "crypto_relevance": float between 0.0 and 1.0,\n'
+                '  "related_assets": ["BTC", "ETH", "SOL", "OKB", "DXY", "US10Y", "SPX", "NDX", "GOLD", "OIL"],\n'
+                '  "macro_events": ["FOMC", "CPI", "NFP", "TARIFF", "ETF_FLOW", "REGULATION", "LIQUIDITY", "EARNINGS", "GEOPOLITICS"]\n'
+                "}\n\n"
+                f"Source: {source}\nTitle: {title_en}\nLead:\n" + json.dumps(paras_for_tx, ensure_ascii=False)
+            )
+        else:
+            paras_for_tx = paras[:8]
+            prompt = (
+                "You are a senior macro-financial & crypto quant analyst supporting an OKX automated trading desk.\n"
+                "Analyze the verified financial news article below and return STRICT valid JSON (no markdown fences) with these exact keys:\n"
+                "{\n"
+                '  "title_zh": "Concise, accurate Simplified Chinese headline",\n'
+                '  "summary_zh": "2-3 sentence objective Simplified Chinese executive summary with concrete numbers/entities",\n'
+                '  "summary_en": "2-3 sentence objective English executive summary with concrete numbers/entities",\n'
+                '  "fact_bullets_zh": ["fact 1 in Chinese", "fact 2 in Chinese", "fact 3 in Chinese"],\n'
+                '  "fact_bullets_en": ["fact 1 in English", "fact 2 in English", "fact 3 in English"],\n'
+                '  "briefing_zh": "Concise 5W1H briefing in Simplified Chinese",\n'
+                '  "briefing_en": "Concise 5W1H briefing in English",\n'
+                '  "market_impact_zh": "1-2 sentence actionable trading/macro impact in Chinese (equities, yields, USD, crypto/BTC/ETH)",\n'
+                '  "market_impact_en": "1-2 sentence actionable trading/macro impact in English (equities, yields, USD, crypto/BTC/ETH)",\n'
+                '  "paragraphs_zh": ["Natural Simplified Chinese translation for each input paragraph in order"],\n'
+                '  "sector": "one of: macro | crypto | markets | rates_fx | commodities | deals",\n'
+                '  "sentiment": "one of: bullish | bearish | neutral | mixed",\n'
+                '  "sentiment_score": float between -1.0 and 1.0,\n'
+                '  "impact_level": "one of: high | medium | low",\n'
+                '  "crypto_relevance": float between 0.0 and 1.0,\n'
+                '  "related_assets": ["tickers like BTC, ETH, SOL, OKB, DXY, US10Y, SPX, NDX, GOLD, OIL"],\n'
+                '  "macro_events": ["tags like FOMC, CPI, NFP, TARIFF, ETF_FLOW, REGULATION, LIQUIDITY, EARNINGS, GEOPOLITICS"]\n'
+                "}\n\n"
+                f"Source: {source}\n"
+                f"Title: {title_en}\n"
+                f"Paragraphs ({len(paras_for_tx)} items):\n"
+                + json.dumps(paras_for_tx, ensure_ascii=False)
+            )
+        raw_txt = _call_finance_gemini(prompt, timeout_ms=25000)
+        if raw_txt:
+            try:
+                raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.I).strip()
+                parsed = json.loads(raw_txt)
+                if isinstance(parsed, dict):
+                    title_zh = str(parsed.get("title_zh") or title_zh).strip()
+                    summary_zh = str(parsed.get("summary_zh") or summary_zh).strip()
+                    summary_en = str(parsed.get("summary_en") or summary_en).strip()
+                    fb_zh = parsed.get("fact_bullets_zh")
+                    fb_en = parsed.get("fact_bullets_en")
+                    if isinstance(fb_zh, list) and len(fb_zh) >= 3:
+                        fact_bullets_zh = [str(x).strip() for x in fb_zh[:4] if str(x).strip()]
+                    if isinstance(fb_en, list) and len(fb_en) >= 3:
+                        fact_bullets_en = [str(x).strip() for x in fb_en[:4] if str(x).strip()]
+                    briefing_zh = str(parsed.get("briefing_zh") or summary_zh).strip()
+                    briefing_en = str(parsed.get("briefing_en") or summary_en).strip()
+                    market_impact_zh = str(parsed.get("market_impact_zh") or market_impact_zh).strip()
+                    market_impact_en = str(parsed.get("market_impact_en") or market_impact_en).strip()
+                    p_zh = parsed.get("paragraphs_zh")
+                    if isinstance(p_zh, list) and p_zh:
+                        paragraphs_zh = [str(x).strip() for x in p_zh if str(x).strip()]
+
+                    cand_sector = str(parsed.get("sector") or "").strip().lower()
+                    if cand_sector in SECTOR_LABELS:
+                        sector = cand_sector
+                        sector_zh, sector_en = SECTOR_LABELS[sector]
+
+                    sent = str(parsed.get("sentiment") or signals["sentiment"]).lower()
+                    if sent in {"bullish", "bearish", "neutral", "mixed"}:
+                        signals["sentiment"] = sent
+                    try:
+                        signals["sentiment_score"] = max(-1.0, min(1.0, round(float(parsed.get("sentiment_score", signals["sentiment_score"])), 2)))
+                    except Exception:
+                        pass
+                    imp = str(parsed.get("impact_level") or signals["impact_level"]).lower()
+                    if imp in {"high", "medium", "low"}:
+                        signals["impact_level"] = imp
+                    try:
+                        signals["crypto_relevance"] = max(0.0, min(1.0, round(float(parsed.get("crypto_relevance", signals["crypto_relevance"])), 2)))
+                    except Exception:
+                        pass
+                    if isinstance(parsed.get("related_assets"), list) and parsed["related_assets"]:
+                        signals["related_assets"] = [str(a).upper().strip() for a in parsed["related_assets"][:6] if str(a).strip()]
+                    if isinstance(parsed.get("macro_events"), list):
+                        signals["macro_events"] = [str(e).upper().strip() for e in parsed["macro_events"][:4] if str(e).strip()]
+                    ai_enriched = True
+            except Exception as exc:
+                print(f"  [FinanceGemini parse fallback] {item['id']} ({source}): {str(exc)[:100]}")
+
+    auth = SOURCE_AUTHORITY.get(source, 75)
+    impact_bonus = {"high": 2, "medium": 1, "low": 0}.get(signals["impact_level"], 0)
+    hot_score = min(5, max(2, (3 if auth >= 95 else 2) + impact_bonus))
+
+    enriched = dict(item)
+    enriched.update({
+        "category": "finance",
+        "sector": sector,
+        "sector_zh": sector_zh,
+        "sector_en": sector_en,
+        "title_zh": title_zh,
+        "title_en": title_en,
+        "summary_zh": summary_zh,
+        "summary_en": summary_en,
+        "content_snippet": summary_en[:280],
+        "content_snippet_zh": summary_zh[:280],
+        "fact_bullets_zh": fact_bullets_zh,
+        "fact_bullets_en": fact_bullets_en,
+        "paragraphs_zh": paragraphs_zh,
+        "article_content_zh": "\n\n".join(paragraphs_zh) if paragraphs_zh else summary_zh,
+        "ai_analysis": {
+            "briefing_zh": briefing_zh,
+            "briefing_en": briefing_en,
+            "market_impact_zh": market_impact_zh,
+            "market_impact_en": market_impact_en,
+        },
+        "trading_signals": signals,
+        "ai_enriched": ai_enriched,
+        "hot_score": hot_score,
+        "is_major_breaking": False,
+        "processed_at": datetime.now(timezone.utc).isoformat(),
+    })
+    return enriched
+
+
+def compute_market_pulse(items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Compute aggregate macro & crypto sentiment metrics for OKX and Web Desk header."""
+    if not items:
+        return {
+            "total_items": 0,
+            "high_impact_count": 0,
+            "crypto_relevant_count": 0,
+            "bullish_count": 0,
+            "bearish_count": 0,
+            "neutral_count": 0,
+            "sentiment_avg": 0.0,
+            "crypto_sentiment_avg": 0.0,
+            "top_assets": [],
+            "sources_breakdown": {},
+        }
+
+    scores: List[float] = []
+    crypto_scores: List[float] = []
+    asset_counts: Dict[str, int] = {}
+    src_counts: Dict[str, int] = {}
+    bull = bear = neut = high_imp = crypto_cnt = 0
+
+    for it in items:
+        sig = it.get("trading_signals") or {}
+        sc = float(sig.get("sentiment_score") or 0.0)
+        scores.append(sc)
+        sent = sig.get("sentiment", "neutral")
+        if sent == "bullish":
+            bull += 1
+        elif sent == "bearish":
+            bear += 1
+        else:
+            neut += 1
+        if sig.get("impact_level") == "high":
+            high_imp += 1
+        if float(sig.get("crypto_relevance") or 0.0) >= 0.4 or it.get("sector") == "crypto":
+            crypto_cnt += 1
+            crypto_scores.append(sc)
+        for asset in sig.get("related_assets") or []:
+            asset_counts[asset] = asset_counts.get(asset, 0) + 1
+        src = it.get("source") or "Unknown"
+        src_counts[src] = src_counts.get(src, 0) + 1
+
+    top_assets = [k for k, _ in sorted(asset_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:10]]
+    return {
+        "total_items": len(items),
+        "high_impact_count": high_imp,
+        "crypto_relevant_count": crypto_cnt,
+        "bullish_count": bull,
+        "bearish_count": bear,
+        "neutral_count": neut,
+        "sentiment_avg": round(sum(scores) / len(scores), 3) if scores else 0.0,
+        "crypto_sentiment_avg": round(sum(crypto_scores) / len(crypto_scores), 3) if crypto_scores else 0.0,
+        "top_assets": top_assets,
+        "sources_breakdown": src_counts,
+    }
+
+
+def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
+    """Build lightweight signal record for OKX auto-trading consumption."""
+    sig = it.get("trading_signals") or {}
+    ai = it.get("ai_analysis") or {}
+    return {
+        "id": it.get("id"),
+        "published_at": it.get("raw_published_at"),
+        "source": it.get("source"),
+        "sector": it.get("sector"),
+        "title_en": it.get("title_en") or it.get("title"),
+        "title_zh": it.get("title_zh"),
+        "summary_en": it.get("summary_en"),
+        "summary_zh": it.get("summary_zh"),
+        "market_impact_en": ai.get("market_impact_en", ""),
+        "market_impact_zh": ai.get("market_impact_zh", ""),
+        "url": it.get("url"),
+        "sentiment": sig.get("sentiment", "neutral"),
+        "sentiment_score": float(sig.get("sentiment_score") or 0.0),
+        "impact_level": sig.get("impact_level", "low"),
+        "crypto_relevance": float(sig.get("crypto_relevance") or 0.0),
+        "related_assets": sig.get("related_assets") or [],
+        "macro_events": sig.get("macro_events") or [],
+    }
+
+
+def build_web_item(it: Dict[str, Any]) -> Dict[str, Any]:
+    """Build web payload item (bounded paragraphs for fast static page load)."""
+    web = dict(it)
+    web["paragraphs"] = (it.get("paragraphs") or [])[:12]
+    web["paragraphs_zh"] = (it.get("paragraphs_zh") or [])[:12]
+    for heavy_key in ("article_content", "article_content_en", "article_content_zh", "full_text", "rss_summary"):
+        web.pop(heavy_key, None)
+    return web
+
+
+def run_finance_pipeline(
+    max_per_source: int = 5,
+    total_limit: int = 45,
+    skip_gemini: bool = False,
+) -> Dict[str, Any]:
+    """Execute end-to-end discovery, locked crawling, enrichment, and dual persistence for website & CI."""
+    load_env_file()
+    os.makedirs(DATA_FINANCE_DIR, exist_ok=True)
+    os.makedirs(PUBLIC_FINANCE_DATA_DIR, exist_ok=True)
+
+    ledger: Dict[str, Dict[str, Any]] = load_json_safe(FINANCE_LEDGER_PATH, {})
+    if not isinstance(ledger, dict):
+        ledger = {}
+
+    known_idx = build_known_dedup_index(ledger.values())
+    print("[FinancePipeline] Discovering economic & financial articles from 11 paid/premium sources...")
+    candidates = discover_finance_candidates(max_per_source=max_per_source, known_index=known_idx)
+    if total_limit > 0:
+        candidates = candidates[:total_limit]
+
+    reused_items: List[Dict[str, Any]] = []
+    re_enrich_items: List[Dict[str, Any]] = []
+    to_crawl: List[Dict[str, Any]] = []
+    has_fin_key = get_finance_api_key() is not None
+    for c in candidates:
+        cid = make_finance_id(canonicalize_url(c["url"]))
+        cached = ledger.get(cid)
+        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("paragraphs") or []) >= 3:
+            # Never re-crawl URL when cached body exists; only re-enrich with FINANCE_API_KEY if missing translation
+            if not skip_gemini and has_fin_key and not cached.get("paragraphs_zh"):
+                re_enrich_items.append(cached)
+            else:
+                reused_items.append(cached)
+        else:
+            to_crawl.append(c)
+
+    print(
+        f"[FinancePipeline] Candidates: {len(candidates)} | Cached: {len(reused_items)} | "
+        f"Re-enrich: {len(re_enrich_items)} | Crawling: {len(to_crawl)}",
+        flush=True,
+    )
+
+    crawled_items: List[Dict[str, Any]] = []
+    if to_crawl:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = [pool.submit(_crawl_single_candidate, c, True) for c in to_crawl]
+            for fut in as_completed(futs):
+                res = fut.result()
+                if res:
+                    crawled_items.append(res)
+                    print(f"  [Crawled] {res['source']:20s} | {res['paras_count']:2d} paras | {res['title'][:55]}", flush=True)
+
+    to_enrich = crawled_items + re_enrich_items
+    enriched_new: List[Dict[str, Any]] = []
+    if to_enrich:
+        print(f"[FinancePipeline] Enriching {len(to_enrich)} articles (FINANCE_API_KEY={'SET' if has_fin_key else 'RULE_ONLY'})...", flush=True)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futs = [pool.submit(enrich_with_gemini_or_fallback, it, skip_gemini, False) for it in to_enrich]
+            for fut in as_completed(futs):
+                try:
+                    enriched = fut.result()
+                    enriched_new.append(enriched)
+                    ledger[enriched["id"]] = enriched
+                except Exception as exc:
+                    print(f"  [Enrich WARN] {exc}", flush=True)
+
+    existing_latest = load_json_safe(LATEST_FINANCE_PATH, {})
+    prev_items = existing_latest.get("items", []) if isinstance(existing_latest, dict) else []
+
+    by_id: Dict[str, Dict[str, Any]] = {}
+    for it in prev_items + reused_items + enriched_new:
+        if isinstance(it, dict) and it.get("id") and len(it.get("paragraphs") or []) >= 3:
+            by_id[it["id"]] = it
+
+    merged_items = sorted(
+        by_id.values(),
+        key=lambda x: str(x.get("raw_published_at") or ""),
+        reverse=True,
+    )[:120]
+
+    now_utc = datetime.now(timezone.utc)
+    marked_breaking = False
+    for it in merged_items:
+        it["is_major_breaking"] = False
+        if not marked_breaking:
+            try:
+                dt = datetime.fromisoformat(str(it.get("raw_published_at") or "").replace("Z", "+00:00"))
+                if (now_utc - dt).total_seconds() <= 86400 and (
+                    (it.get("trading_signals") or {}).get("impact_level") == "high" or it.get("hot_score", 0) >= 4
+                ):
+                    it["is_major_breaking"] = True
+                    marked_breaking = True
+            except Exception:
+                pass
+    if merged_items and not marked_breaking:
+        merged_items[0]["is_major_breaking"] = True
+
+    updated_at = now_utc.isoformat()
+    market_pulse = compute_market_pulse(merged_items)
+
+    latest_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "total_count": len(merged_items),
+        "market_pulse": market_pulse,
+        "items": merged_items,
+    }
+
+    signal_records = [build_okx_signal_record(it) for it in merged_items]
+    signals_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "total_count": len(signal_records),
+        "market_pulse": market_pulse,
+        "signals": signal_records,
+    }
+
+    web_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "total_count": len(merged_items),
+        "market_pulse": market_pulse,
+        "items": [build_web_item(it) for it in merged_items],
+    }
+
+    archive_items = load_json_safe(ARCHIVE_FINANCE_PATH, [])
+    if not isinstance(archive_items, list):
+        archive_items = []
+    arch_map = {it["id"]: it for it in archive_items if isinstance(it, dict) and it.get("id")}
+    for it in merged_items:
+        arch_map[it["id"]] = it
+    archive_sorted = sorted(arch_map.values(), key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:600]
+
+    ledger_sorted_keys = sorted(
+        ledger.keys(),
+        key=lambda k: str((ledger.get(k) or {}).get("raw_published_at") or ""),
+        reverse=True,
+    )[:600]
+    pruned_ledger = {k: ledger[k] for k in ledger_sorted_keys}
+
+    atomic_write_json(LATEST_FINANCE_PATH, latest_payload)
+    atomic_write_json(SIGNALS_FEED_PATH, signals_payload)
+    atomic_write_jsonl(SIGNALS_JSONL_PATH, signal_records[:500])
+    atomic_write_json(ARCHIVE_FINANCE_PATH, archive_sorted)
+    atomic_write_json(FINANCE_LEDGER_PATH, pruned_ledger)
+    atomic_write_json(PUBLIC_LATEST_FINANCE_PATH, web_payload)
+    atomic_write_json(PUBLIC_SIGNALS_FEED_PATH, signals_payload)
+
+    print(
+        f"[FinancePipeline] Done: {len(merged_items)} total items "
+        f"(new={len(enriched_new)}, high_impact={market_pulse['high_impact_count']}, "
+        f"crypto={market_pulse['crypto_relevant_count']})"
+    )
+    return latest_payload
+
+
+def run_local_lite_finance_crawl(
+    max_per_source: int = 3,
+    total_limit: int = 18,
+    skip_gemini: bool = False,
+    allowed_sources: Optional[Set[str]] = None,
+    signals_only: bool = True,
+) -> Dict[str, Any]:
+    """
+    Zero-image, low-CPU local failover crawl for OKX Auto Trader.
+    Strictly isolated from `public/` & `public/images/`, deduplicated across cloud & local stores.
+    """
+    load_env_file()
+    os.makedirs(DATA_FINANCE_DIR, exist_ok=True)
+    target_sources = allowed_sources or LOCAL_LITE_SOURCES
+
+    existing_local = load_json_safe(LOCAL_OKX_SIGNALS_PATH, {})
+    local_signals = list(existing_local.get("signals") or []) if isinstance(existing_local, dict) else []
+    cloud_feed = load_json_safe(SIGNALS_FEED_PATH, {})
+    cloud_signals = list(cloud_feed.get("signals") or []) if isinstance(cloud_feed, dict) else []
+    lite_ledger: Dict[str, Dict[str, Any]] = load_json_safe(LOCAL_LITE_LEDGER_PATH, {})
+    if not isinstance(lite_ledger, dict):
+        lite_ledger = {}
+    etag_cache: Dict[str, Dict[str, str]] = load_json_safe(LOCAL_RSS_ETAG_PATH, {})
+    if not isinstance(etag_cache, dict):
+        etag_cache = {}
+
+    known_idx = build_known_dedup_index(local_signals + cloud_signals + list(lite_ledger.values()))
+    print(f"[LocalLite] Scanning {len(target_sources)} core sources (no images, ETag+Title dedup)...", flush=True)
+    candidates = discover_finance_candidates(
+        max_per_source=max_per_source,
+        max_age_days=3,
+        allowed_sources=target_sources,
+        known_index=known_idx,
+        etag_cache=etag_cache,
+        max_workers=2,
+    )
+    if total_limit > 0:
+        candidates = candidates[:total_limit]
+
+    re_enrich_items: List[Dict[str, Any]] = []
+    to_crawl: List[Dict[str, Any]] = []
+    has_fin_key = get_finance_api_key() is not None
+    for c in candidates:
+        cid = make_finance_id(canonicalize_url(c["url"]))
+        cached = lite_ledger.get(cid)
+        if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("paragraphs") or []) >= 3:
+            if not skip_gemini and has_fin_key and not cached.get("ai_enriched"):
+                re_enrich_items.append(cached)
+        else:
+            to_crawl.append(c)
+
+    print(f"[LocalLite] New candidates: {len(candidates)} | Re-enrich: {len(re_enrich_items)} | Crawling: {len(to_crawl)}", flush=True)
+
+    crawled_items: List[Dict[str, Any]] = []
+    if to_crawl:
+        with _suppress_crawler_image_downloads():
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                futs = [pool.submit(_crawl_single_candidate, c, False) for c in to_crawl]
+                for fut in as_completed(futs):
+                    res = fut.result()
+                    if res:
+                        crawled_items.append(res)
+
+    to_enrich = crawled_items + re_enrich_items
+    new_signals: List[Dict[str, Any]] = []
+    if to_enrich:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futs = [pool.submit(enrich_with_gemini_or_fallback, it, skip_gemini, signals_only) for it in to_enrich]
+            for fut in as_completed(futs):
+                try:
+                    enriched = fut.result()
+                    lite_ledger[enriched["id"]] = enriched
+                    new_signals.append(build_okx_signal_record(enriched))
+                except Exception as exc:
+                    print(f"  [LocalLite Enrich WARN] {exc}", flush=True)
+
+    atomic_write_json(LOCAL_RSS_ETAG_PATH, etag_cache)
+    if to_enrich:
+        pruned_keys = sorted(
+            lite_ledger.keys(),
+            key=lambda k: str((lite_ledger.get(k) or {}).get("raw_published_at") or ""),
+            reverse=True,
+        )[:400]
+        atomic_write_json(LOCAL_LITE_LEDGER_PATH, {k: lite_ledger[k] for k in pruned_keys})
+
+    if not new_signals and os.path.exists(LOCAL_OKX_SIGNALS_PATH):
+        print("[LocalLite] 0 new stories; skipped signal file rewrite.", flush=True)
+        return existing_local if isinstance(existing_local, dict) else {"signals": local_signals}
+
+    merged_signals = merge_deduplicated_signals(local_signals, cloud_signals + new_signals, max_items=150)
+    updated_at = datetime.now(timezone.utc).isoformat()
+    pseudo_items = [
+        {
+            "source": s.get("source"),
+            "sector": s.get("sector"),
+            "trading_signals": {
+                "sentiment": s.get("sentiment"),
+                "sentiment_score": s.get("sentiment_score"),
+                "impact_level": s.get("impact_level"),
+                "crypto_relevance": s.get("crypto_relevance"),
+                "related_assets": s.get("related_assets") or [],
+            },
+        }
+        for s in merged_signals
+    ]
+    payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "sync_source": "local_lite_failover",
+        "total_count": len(merged_signals),
+        "market_pulse": compute_market_pulse(pseudo_items),
+        "signals": merged_signals,
+    }
+    atomic_write_json(LOCAL_OKX_SIGNALS_PATH, payload)
+    print(f"[LocalLite] Saved {len(merged_signals)} deduped signals (new={len(new_signals)}, zero images).", flush=True)
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Crawl paid financial news for local OKX trading & unlisted web desk.")
+    parser.add_argument("--max-per-source", type=int, default=5, help="Max candidates per paid source (default: 5)")
+    parser.add_argument("--total-limit", type=int, default=45, help="Max total candidates to crawl per run (default: 45)")
+    parser.add_argument("--skip-gemini", action="store_true", help="Skip FINANCE_API_KEY Gemini call and use rule-based signals")
+    parser.add_argument("--local-lite", action="store_true", help="Run zero-image low-CPU local failover crawl isolated from public/")
+    parser.add_argument("--signals-only", action="store_true", help="Use compact signal-only prompt (default in --local-lite)")
+    parser.add_argument("--sources", type=str, default="", help="Comma-separated source names filter")
+    parser.add_argument("--watch", action="store_true", help="Run continuously on an interval")
+    parser.add_argument("--interval-minutes", type=float, default=30.0, help="Watch interval in minutes (default: 30)")
+    args = parser.parse_args()
+
+    src_filter = {s.strip() for s in args.sources.split(",") if s.strip()} if args.sources else None
+
+    def _run_once() -> None:
+        if args.local_lite:
+            run_local_lite_finance_crawl(
+                max_per_source=min(args.max_per_source, 3) if args.max_per_source == 5 else args.max_per_source,
+                total_limit=min(args.total_limit, 18) if args.total_limit == 45 else args.total_limit,
+                skip_gemini=args.skip_gemini,
+                allowed_sources=src_filter or LOCAL_LITE_SOURCES,
+                signals_only=True,
+            )
+        else:
+            run_finance_pipeline(
+                max_per_source=args.max_per_source,
+                total_limit=args.total_limit,
+                skip_gemini=args.skip_gemini,
+            )
+
+    if args.watch:
+        interval_sec = max(60.0, float(args.interval_minutes) * 60.0)
+        while True:
+            try:
+                _run_once()
+            except BaseException as exc:
+                print(f"[FinancePipeline WATCH ERROR] {exc}")
+                traceback.print_exc()
+            time.sleep(interval_sec)
+    else:
+        _run_once()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException as exc:
+        print(f"[FinancePipeline FATAL SELF-HEAL] {exc}")
+        traceback.print_exc()
+        sys.exit(0)

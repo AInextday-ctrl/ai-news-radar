@@ -14,13 +14,24 @@ from unittest.mock import patch
 
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-from scripts.finance_local_feed import get_market_sentiment_snapshot, load_finance_signals
+from scripts.finance_local_feed import (
+    get_market_sentiment_snapshot,
+    load_finance_signals,
+    sync_finance_signals,
+)
 from scripts.finance_news_pipeline import (
+    _suppress_crawler_image_downloads,
+    build_known_dedup_index,
     build_okx_signal_record,
     build_web_item,
     classify_finance_sector,
+    discover_finance_candidates,
+    enrich_with_gemini_or_fallback,
     extract_rule_based_signals,
+    get_finance_api_key,
+    is_duplicate_story,
     is_financial_economic_article,
+    merge_deduplicated_signals,
     normalize_cover_image,
     route_and_crawl,
 )
@@ -184,6 +195,120 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             if os.path.exists(p):
                 with open(p, "r", encoding="utf-8", errors="ignore") as f:
                     self.assertNotIn("fin-desk-9k4x7m", f.read(), f"{pub_rel} must not expose unlisted path")
+
+    def test_finance_api_key_strict_isolation(self) -> None:
+        fake_env = {"GEMINI_API_KEY": "AIzaShouldNotBeUsedForFinance", "GEMINI_API_KEY_NEWS": "AIzaAlsoIgnored"}
+        with patch.dict(os.environ, fake_env, clear=True):
+            self.assertIsNone(get_finance_api_key())
+            item = {
+                "id": "iso1",
+                "source": "Bloomberg",
+                "title_en": "Fed holds rates steady",
+                "paragraphs": ["Federal Reserve officials held interest rates steady on Wednesday.", "Yields fell slightly.", "Market awaited guidance."],
+                "full_text": "Federal Reserve officials held interest rates steady on Wednesday. Yields fell slightly. Market awaited guidance.",
+            }
+            with patch("scripts.finance_news_pipeline._call_finance_gemini") as mock_gem:
+                enriched = enrich_with_gemini_or_fallback(item, skip_gemini=False)
+                self.assertFalse(mock_gem.called)
+                self.assertFalse(enriched["ai_enriched"])
+
+        with patch.dict(os.environ, {"FINANCE_API_KEY": "AIzaDedicatedFinanceKey"}, clear=True):
+            self.assertEqual(get_finance_api_key(), "AIzaDedicatedFinanceKey")
+
+    def test_cross_layer_deduplication_and_merge(self) -> None:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        cloud_records = [
+            {
+                "id": "c1",
+                "published_at": now_iso,
+                "url": "https://www.bloomberg.com/news/articles/2026-12-15/fed-rate-cut-outlook",
+                "title_en": "Federal Reserve Signals Measured Rate Cuts Amid Cooling Inflation",
+                "title_zh": "美联储在通胀降温之际释放审慎降息信号",
+                "summary_en": "Full cloud summary.",
+                "market_impact_zh": "利好风险资产。",
+            }
+        ]
+        idx = build_known_dedup_index(cloud_records)
+        # Exact URL match
+        self.assertTrue(is_duplicate_story("https://www.bloomberg.com/news/articles/2026-12-15/fed-rate-cut-outlook", "Other title", idx["ids"], idx["urls"], idx["title_fps"], idx["title_tokens"]))
+        # Near-duplicate headline across different wire / URL
+        self.assertTrue(is_duplicate_story("https://www.reuters.com/markets/fed-signals-rate-cuts-inflation", "Federal Reserve Signals Measured Rate Cuts Amid Cooling Inflation Report", idx["ids"], idx["urls"], idx["title_fps"], idx["title_tokens"]))
+        # Distinct story
+        self.assertFalse(is_duplicate_story("https://www.coindesk.com/markets/btc-etf", "Bitcoin Spot ETF Sees Record $900M Daily Inflow", idx["ids"], idx["urls"], idx["title_fps"], idx["title_tokens"]))
+
+        local_records = [
+            {
+                "id": "l_dup",
+                "published_at": now_iso,
+                "url": "https://www.bloomberg.com/news/articles/2026-12-15/fed-rate-cut-outlook",
+                "title_en": "Federal Reserve Signals Measured Rate Cuts Amid Cooling Inflation",
+                "summary_en": "Short rule summary",
+            },
+            {
+                "id": "l_new",
+                "published_at": now_iso,
+                "url": "https://www.coindesk.com/markets/btc-etf",
+                "title_en": "Bitcoin Spot ETF Sees Record $900M Daily Inflow",
+                "summary_en": "BTC ETF inflow surge.",
+            },
+        ]
+        merged = merge_deduplicated_signals(cloud_records, local_records, max_items=50)
+        self.assertEqual(len(merged), 2)
+        ids = {m["id"] for m in merged}
+        self.assertIn("c1", ids)
+        self.assertIn("l_new", ids)
+
+    def test_pre_decode_title_dedup_skips_google_news_resolution(self) -> None:
+        rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>Reuters</title>
+        <item>
+          <title>Bitcoin surges past $105,000 on spot ETF inflows</title>
+          <link>https://news.google.com/rss/articles/CBMiDummyEncodedUrl</link>
+          <pubDate>Tue, 15 Dec 2026 05:00:00 GMT</pubDate>
+        </item>
+        <item>
+          <title>Federal Reserve Cuts Benchmark Rate by 25 Basis Points</title>
+          <link>https://news.google.com/rss/articles/CBMiNewStoryEncodedUrl</link>
+          <pubDate>Tue, 15 Dec 2026 05:10:00 GMT</pubDate>
+        </item>
+        </channel></rss>"""
+        known = build_known_dedup_index([{"id": "k1", "url": "https://www.reuters.com/btc", "title_en": "Bitcoin surges past $105,000 on spot ETF inflows"}])
+        with patch("scripts.finance_news_pipeline._fetch_rss_bytes", return_value=(rss_xml, False, None)), \
+             patch("scripts.finance_news_pipeline.resolve_google_news_url", return_value="https://www.reuters.com/markets/fed-cuts-25bps") as mock_resolve:
+            cands = discover_finance_candidates(
+                max_per_source=2,
+                allowed_sources={"Reuters"},
+                known_index=known,
+                max_workers=1,
+            )
+            self.assertEqual(len(cands), 1)
+            self.assertEqual(mock_resolve.call_count, 1)
+            self.assertEqual(cands[0]["url"], "https://www.reuters.com/markets/fed-cuts-25bps")
+
+    def test_zero_image_suppression_restores_crawlers(self) -> None:
+        import crawlers.bloomberg_crawler as bb
+        import crawlers.wsj_crawler as wsj
+        orig_bb = bb.localize_bloomberg_image
+        orig_wsj = wsj._localize_wsj_image
+        with _suppress_crawler_image_downloads():
+            self.assertIsNone(bb.localize_bloomberg_image("https://example.com/a.jpg", "slug"))
+            self.assertIsNone(wsj._localize_wsj_image("https://example.com/b.jpg", "slug"))
+        self.assertIs(bb.localize_bloomberg_image, orig_bb)
+        self.assertIs(wsj._localize_wsj_image, orig_wsj)
+
+    def test_hybrid_sync_failover_to_local_lite(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sig_p = os.path.join(tmpdir, "local_okx_signals.json")
+            st_p = os.path.join(tmpdir, "local_okx_state.json")
+            fake_lite = {"updated_at": datetime.now(timezone.utc).isoformat(), "signals": [{"id": "f1"}]}
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(0, None, "", "timeout")), \
+                 patch("scripts.finance_local_feed.run_local_lite_finance_crawl", return_value=fake_lite) as mock_lite:
+                res = sync_finance_signals(max_cloud_age_hours=2.5)
+                self.assertEqual(res["mode"], "local_lite_failover")
+                self.assertEqual(res["failover_reason"], "timeout")
+                self.assertTrue(mock_lite.called)
 
 
 if __name__ == "__main__":

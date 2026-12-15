@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+scripts/finance_local_feed.py
+-----------------------------
+Local OKX Auto-Trading Integration Client, A+B Hybrid Sync Engine & Loopback HTTP Server.
+
+Layer A (Primary, near-zero CPU): Conditional ETag GET of the cloud signal feed
+(`https://ainewsradar.xyz/fin-desk-9k4x7m/data/finance_signals_feed.json`).
+Layer B (Automatic Failover): Zero-image, low-CPU local lite crawl isolated in
+`data/finance/local_okx_signals.json` whenever the website is unreachable or stale.
+
+Usage as Python SDK (from OKX Auto Trader):
+    from scripts.finance_local_feed import (
+        sync_finance_signals,
+        load_finance_signals,
+        get_market_sentiment_snapshot,
+    )
+    sync_finance_signals()
+    signals = load_finance_signals(min_impact="medium", assets=["BTC", "ETH"], since_hours=12)
+    pulse = get_market_sentiment_snapshot(since_hours=12, asset="BTC")
+
+Usage as CLI / Local HTTP Server:
+    python scripts/finance_local_feed.py --sync
+    python scripts/finance_local_feed.py --sync --force-local
+    python scripts/finance_local_feed.py --watch --interval-minutes 10
+    python scripts/finance_local_feed.py --check
+    python scripts/finance_local_feed.py --serve --port 8788
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import mimetypes
+import os
+import sys
+import time
+import traceback
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+import requests
+
+WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if WORKSPACE_DIR not in sys.path:
+    sys.path.insert(0, WORKSPACE_DIR)
+
+try:
+    if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+        sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+from crawlers.editorial_dom import get_proxies
+from scripts.finance_news_pipeline import (
+    SCHEMA_VERSION,
+    atomic_write_json,
+    compute_market_pulse,
+    merge_deduplicated_signals,
+    run_local_lite_finance_crawl,
+)
+
+try:
+    from curl_cffi import requests as cffi_requests
+    HAS_CURL_CFFI = True
+except ImportError:
+    cffi_requests = None
+    HAS_CURL_CFFI = False
+
+REMOTE_SIGNALS_URL = "https://ainewsradar.xyz/fin-desk-9k4x7m/data/finance_signals_feed.json"
+FINANCE_SIGNALS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "finance_signals_feed.json")
+FINANCE_FULL_NEWS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
+LOCAL_OKX_SIGNALS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_signals.json")
+LOCAL_OKX_STATE_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_state.json")
+PUBLIC_DIR = os.path.join(WORKSPACE_DIR, "public")
+
+_IMPACT_RANK: Dict[str, int] = {"low": 1, "medium": 2, "high": 3}
+
+
+def _read_json(path: str) -> Dict[str, Any]:
+    if not path or not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _parse_iso(ts: Any) -> Optional[datetime]:
+    if not ts:
+        return None
+    try:
+        s = str(ts).strip().replace("Z", "+00:00")
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def _resolve_active_signals_path(explicit_path: Optional[str] = None) -> str:
+    """Select explicitly provided path or whichever of local_okx_signals / finance_signals_feed is fresher."""
+    if explicit_path:
+        return explicit_path
+    has_local = os.path.exists(LOCAL_OKX_SIGNALS_PATH)
+    has_main = os.path.exists(FINANCE_SIGNALS_PATH)
+    if has_local and not has_main:
+        return LOCAL_OKX_SIGNALS_PATH
+    if has_main and not has_local:
+        return FINANCE_SIGNALS_PATH
+    if has_local and has_main:
+        dt_local = _parse_iso(_read_json(LOCAL_OKX_SIGNALS_PATH).get("updated_at"))
+        dt_main = _parse_iso(_read_json(FINANCE_SIGNALS_PATH).get("updated_at"))
+        if dt_local and dt_main:
+            return LOCAL_OKX_SIGNALS_PATH if dt_local >= dt_main else FINANCE_SIGNALS_PATH
+        return LOCAL_OKX_SIGNALS_PATH if dt_local else FINANCE_SIGNALS_PATH
+    return LOCAL_OKX_SIGNALS_PATH
+
+
+def _signals_digest(signals: List[Dict[str, Any]]) -> str:
+    raw = json.dumps(signals, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _fetch_remote_signals(url: str, etag: str = "") -> Tuple[int, Optional[Dict[str, Any]], str, str]:
+    """Conditional GET remote signals JSON. Returns (status_code, payload_or_none, new_etag, err_msg)."""
+    proxies = get_proxies()
+    headers: Dict[str, str] = {"Accept": "application/json"}
+    if etag:
+        headers["If-None-Match"] = etag
+
+    if HAS_CURL_CFFI and cffi_requests is not None:
+        try:
+            resp = cffi_requests.get(
+                url,
+                headers=headers,
+                proxies=proxies,
+                impersonate="chrome124",
+                timeout=10,
+                allow_redirects=True,
+            )
+            new_etag = str(resp.headers.get("ETag") or resp.headers.get("etag") or etag or "")
+            if resp.status_code == 304:
+                return 304, None, new_etag, ""
+            if resp.status_code == 200:
+                data = resp.json()
+                if isinstance(data, dict) and isinstance(data.get("signals"), list):
+                    return 200, data, new_etag, ""
+                return 502, None, etag, "invalid_json_schema"
+            return resp.status_code, None, etag, f"http_{resp.status_code}"
+        except Exception as exc:
+            last_err = str(exc)
+    else:
+        last_err = ""
+
+    try:
+        resp2 = requests.get(url, headers=headers, proxies=proxies, timeout=10, allow_redirects=True)
+        new_etag = str(resp2.headers.get("ETag") or resp2.headers.get("etag") or etag or "")
+        if resp2.status_code == 304:
+            return 304, None, new_etag, ""
+        if resp2.status_code == 200:
+            data = resp2.json()
+            if isinstance(data, dict) and isinstance(data.get("signals"), list):
+                return 200, data, new_etag, ""
+            return 502, None, etag, "invalid_json_schema"
+        return resp2.status_code, None, etag, f"http_{resp2.status_code}"
+    except Exception as exc:
+        return 0, None, etag, last_err or str(exc)
+
+
+def sync_finance_signals(
+    max_cloud_age_hours: float = 2.5,
+    force_local: bool = False,
+    max_per_source: int = 3,
+    total_limit: int = 18,
+    skip_gemini: bool = False,
+    remote_url: str = REMOTE_SIGNALS_URL,
+) -> Dict[str, Any]:
+    """
+    A+B Hybrid Sync for OKX Auto Trader:
+    - Layer A: Conditional ETag pull from cloud `finance_signals_feed.json` (low CPU/bandwidth).
+    - Layer B: Automatic failover to zero-image local lite crawl if cloud is unreachable or stale.
+    Always merges & deduplicates across both layers.
+    """
+    state = _read_json(LOCAL_OKX_STATE_PATH)
+    now_utc = datetime.now(timezone.utc)
+    failover_reason = ""
+
+    if not force_local:
+        etag = str(state.get("etag") or "")
+        code, remote_payload, new_etag, err_msg = _fetch_remote_signals(remote_url, etag=etag)
+
+        if code == 304 and os.path.exists(LOCAL_OKX_SIGNALS_PATH):
+            local_doc = _read_json(LOCAL_OKX_SIGNALS_PATH)
+            upd_dt = _parse_iso(local_doc.get("updated_at"))
+            if upd_dt and (now_utc - upd_dt).total_seconds() <= (max_cloud_age_hours * 3600.0):
+                state["last_sync_at"] = now_utc.isoformat()
+                state["last_mode"] = "cloud_304"
+                atomic_write_json(LOCAL_OKX_STATE_PATH, state)
+                return {
+                    "mode": "cloud_304",
+                    "updated_at": local_doc.get("updated_at"),
+                    "total_count": len(local_doc.get("signals") or []),
+                    "new_count": 0,
+                    "wrote_disk": False,
+                }
+            failover_reason = "cloud_304_cache_stale"
+
+        elif code == 200 and remote_payload is not None:
+            cloud_upd = _parse_iso(remote_payload.get("updated_at"))
+            is_cloud_fresh = bool(
+                cloud_upd and (now_utc - cloud_upd).total_seconds() <= (max_cloud_age_hours * 3600.0)
+            )
+            if is_cloud_fresh:
+                existing_local = _read_json(LOCAL_OKX_SIGNALS_PATH)
+                existing_signals = list(existing_local.get("signals") or [])
+                cloud_signals = list(remote_payload.get("signals") or [])
+                merged = merge_deduplicated_signals(cloud_signals, existing_signals, max_items=150)
+
+                prev_digest = _signals_digest(existing_signals) if existing_signals else ""
+                new_digest = _signals_digest(merged)
+                wrote_disk = (new_digest != prev_digest) or (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
+
+                if wrote_disk:
+                    pseudo_items = [
+                        {
+                            "source": s.get("source"),
+                            "sector": s.get("sector"),
+                            "trading_signals": {
+                                "sentiment": s.get("sentiment"),
+                                "sentiment_score": s.get("sentiment_score"),
+                                "impact_level": s.get("impact_level"),
+                                "crypto_relevance": s.get("crypto_relevance"),
+                                "related_assets": s.get("related_assets") or [],
+                            },
+                        }
+                        for s in merged
+                    ]
+                    out_doc = {
+                        "schema_version": SCHEMA_VERSION,
+                        "updated_at": str(remote_payload.get("updated_at") or now_utc.isoformat()),
+                        "sync_source": "cloud_200",
+                        "total_count": len(merged),
+                        "market_pulse": compute_market_pulse(pseudo_items),
+                        "signals": merged,
+                    }
+                    atomic_write_json(LOCAL_OKX_SIGNALS_PATH, out_doc)
+
+                state["etag"] = new_etag
+                state["last_sync_at"] = now_utc.isoformat()
+                state["last_mode"] = "cloud_200"
+                state["last_error"] = ""
+                atomic_write_json(LOCAL_OKX_STATE_PATH, state)
+                return {
+                    "mode": "cloud_200",
+                    "updated_at": remote_payload.get("updated_at"),
+                    "total_count": len(merged),
+                    "new_count": max(0, len(merged) - len(existing_signals)),
+                    "wrote_disk": wrote_disk,
+                }
+            failover_reason = f"cloud_stale_{remote_payload.get('updated_at', 'unknown')}"
+        else:
+            failover_reason = err_msg or f"cloud_http_{code}"
+    else:
+        failover_reason = "forced_local"
+
+    # Layer B: Automatic zero-image local lite failover crawl
+    print(f"[HybridSync] Switching to Layer B Local Lite ({failover_reason})...", flush=True)
+    lite_payload = run_local_lite_finance_crawl(
+        max_per_source=max_per_source,
+        total_limit=total_limit,
+        skip_gemini=skip_gemini,
+        signals_only=True,
+    )
+    state["last_sync_at"] = now_utc.isoformat()
+    state["last_mode"] = "local_lite_failover"
+    state["last_error"] = failover_reason
+    atomic_write_json(LOCAL_OKX_STATE_PATH, state)
+    return {
+        "mode": "local_lite_failover",
+        "failover_reason": failover_reason,
+        "updated_at": lite_payload.get("updated_at"),
+        "total_count": len(lite_payload.get("signals") or []),
+    }
+
+
+def load_finance_signals(
+    min_impact: str = "low",
+    min_crypto_relevance: float = 0.0,
+    assets: Optional[Iterable[str]] = None,
+    sectors: Optional[Iterable[str]] = None,
+    since_hours: float = 24.0,
+    limit: int = 50,
+    signals_path: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Load and filter structured trading signals for local OKX automated strategies."""
+    target_path = _resolve_active_signals_path(signals_path)
+    payload = _read_json(target_path)
+    raw_signals = payload.get("signals") or []
+    if not isinstance(raw_signals, list):
+        return []
+
+    min_rank = _IMPACT_RANK.get(str(min_impact or "low").lower(), 1)
+    asset_filter = {str(a).upper().strip() for a in (assets or []) if str(a).strip()}
+    sector_filter = {str(s).lower().strip() for s in (sectors or []) if str(s).strip()}
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=float(since_hours)) if since_hours > 0 else None
+
+    out: List[Dict[str, Any]] = []
+    for sig in raw_signals:
+        if not isinstance(sig, dict):
+            continue
+        imp = str(sig.get("impact_level") or "low").lower()
+        if _IMPACT_RANK.get(imp, 1) < min_rank:
+            continue
+        crel = float(sig.get("crypto_relevance") or 0.0)
+        if crel < float(min_crypto_relevance):
+            continue
+        if sector_filter and str(sig.get("sector") or "").lower() not in sector_filter:
+            continue
+        if asset_filter:
+            sig_assets = {str(a).upper().strip() for a in (sig.get("related_assets") or [])}
+            if not (sig_assets & asset_filter):
+                continue
+        if cutoff is not None:
+            pub_dt = _parse_iso(sig.get("published_at"))
+            if pub_dt is not None and pub_dt < cutoff:
+                continue
+        out.append(sig)
+
+    out.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
+    return out[:max(1, int(limit))] if limit and limit > 0 else out
+
+
+def get_market_sentiment_snapshot(
+    since_hours: float = 12.0,
+    asset: Optional[str] = None,
+    stale_after_hours: float = 4.0,
+    signals_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Compute real-time aggregated sentiment snapshot & high-impact alerts for OKX."""
+    target_path = _resolve_active_signals_path(signals_path)
+    payload = _read_json(target_path)
+    updated_at = str(payload.get("updated_at") or "")
+    upd_dt = _parse_iso(updated_at)
+    is_stale = True
+    if upd_dt is not None:
+        is_stale = (datetime.now(timezone.utc) - upd_dt).total_seconds() > (stale_after_hours * 3600.0)
+
+    assets = [asset] if asset else None
+    matched = load_finance_signals(
+        min_impact="low",
+        assets=assets,
+        since_hours=since_hours,
+        limit=200,
+        signals_path=target_path,
+    )
+
+    scores: List[float] = []
+    bull_cnt = bear_cnt = neut_cnt = 0
+    high_alerts: List[Dict[str, Any]] = []
+    for s in matched:
+        sc = float(s.get("sentiment_score") or 0.0)
+        scores.append(sc)
+        sent = str(s.get("sentiment") or "neutral").lower()
+        if sent == "bullish":
+            bull_cnt += 1
+        elif sent == "bearish":
+            bear_cnt += 1
+        else:
+            neut_cnt += 1
+        if str(s.get("impact_level") or "").lower() == "high":
+            high_alerts.append({
+                "id": s.get("id"),
+                "published_at": s.get("published_at"),
+                "source": s.get("source"),
+                "title_en": s.get("title_en"),
+                "title_zh": s.get("title_zh"),
+                "sentiment": sent,
+                "sentiment_score": sc,
+                "related_assets": s.get("related_assets") or [],
+                "macro_events": s.get("macro_events") or [],
+            })
+
+    return {
+        "updated_at": updated_at,
+        "sync_source": str(payload.get("sync_source") or "cloud_or_pipeline"),
+        "signals_file": os.path.basename(target_path),
+        "is_stale": is_stale,
+        "window_hours": float(since_hours),
+        "asset_filter": str(asset).upper() if asset else None,
+        "matched_count": len(matched),
+        "bullish_count": bull_cnt,
+        "bearish_count": bear_cnt,
+        "neutral_count": neut_cnt,
+        "sentiment_avg": round(sum(scores) / len(scores), 3) if scores else 0.0,
+        "high_impact_alerts": high_alerts[:15],
+    }
+
+
+def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: str) -> Any:
+    class LocalFinanceHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:
+            return
+
+        def _send_json(self, code: int, obj: Any) -> None:
+            body = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _serve_static(self, rel_path: str) -> None:
+            safe_rel = os.path.normpath(rel_path.lstrip("/")).replace("\\", "/")
+            if safe_rel.startswith(".."):
+                self.send_error(403)
+                return
+            target = os.path.join(public_dir, safe_rel.replace("/", os.sep))
+            if os.path.isdir(target):
+                target = os.path.join(target, "index.html")
+            if not os.path.isfile(target):
+                self.send_error(404)
+                return
+            ctype, _ = mimetypes.guess_type(target)
+            with open(target, "rb") as f:
+                raw = f.read()
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                f"{ctype or 'application/octet-stream'}; charset=utf-8"
+                if (ctype or "").startswith("text/")
+                or (ctype or "").endswith("javascript")
+                or (ctype or "").endswith("json")
+                else (ctype or "application/octet-stream"),
+            )
+            self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:
+            parsed = urllib.parse.urlparse(self.path)
+            path = parsed.path
+            qs = urllib.parse.parse_qs(parsed.query)
+
+            if path == "/health":
+                snap = get_market_sentiment_snapshot(signals_path=signals_path)
+                self._send_json(200, {
+                    "status": "ok",
+                    "updated_at": snap["updated_at"],
+                    "sync_source": snap["sync_source"],
+                    "is_stale": snap["is_stale"],
+                    "signals_count": snap["matched_count"],
+                })
+                return
+
+            if path == "/api/v1/signals":
+                asset_q = [a for a in qs.get("asset", []) if a]
+                sector_q = [s for s in qs.get("sector", []) if s]
+                min_impact = (qs.get("min_impact") or ["low"])[0]
+                min_crypto = float((qs.get("min_crypto") or ["0.0"])[0])
+                hours = float((qs.get("hours") or ["24"])[0])
+                limit = int((qs.get("limit") or ["50"])[0])
+                items = load_finance_signals(
+                    min_impact=min_impact,
+                    min_crypto_relevance=min_crypto,
+                    assets=asset_q or None,
+                    sectors=sector_q or None,
+                    since_hours=hours,
+                    limit=limit,
+                    signals_path=signals_path,
+                )
+                self._send_json(200, {"count": len(items), "signals": items})
+                return
+
+            if path == "/api/v1/pulse":
+                hours = float((qs.get("hours") or ["12"])[0])
+                asset_val = (qs.get("asset") or [None])[0]
+                self._send_json(200, get_market_sentiment_snapshot(since_hours=hours, asset=asset_val, signals_path=signals_path))
+                return
+
+            if path == "/api/v1/news":
+                self._send_json(200, _read_json(full_news_path))
+                return
+
+            self._serve_static(path)
+
+    return LocalFinanceHandler
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Local OKX finance signal feed SDK, A+B hybrid sync & loopback HTTP server.")
+    parser.add_argument("--sync", action="store_true", help="Run one-shot A+B hybrid sync (Cloud ETag -> Local Lite failover)")
+    parser.add_argument("--force-local", action="store_true", help="Force Layer B zero-image local lite crawl")
+    parser.add_argument("--max-cloud-age-hours", type=float, default=2.5, help="Max cloud feed age before local failover (default: 2.5h)")
+    parser.add_argument("--watch", action="store_true", help="Run A+B hybrid sync continuously on an interval")
+    parser.add_argument("--interval-minutes", type=float, default=10.0, help="Hybrid sync watch interval in minutes (default: 10)")
+    parser.add_argument("--check", action="store_true", help="Print current market pulse & sample OKX signals")
+    parser.add_argument("--serve", action="store_true", help="Start loopback HTTP server on 127.0.0.1")
+    parser.add_argument("--port", type=int, default=8788, help="Loopback server port (default: 8788)")
+    args = parser.parse_args()
+
+    if args.watch:
+        interval_sec = max(60.0, float(args.interval_minutes) * 60.0)
+        while True:
+            try:
+                res = sync_finance_signals(
+                    max_cloud_age_hours=args.max_cloud_age_hours,
+                    force_local=args.force_local,
+                )
+                print(json.dumps(res, ensure_ascii=False))
+            except BaseException as exc:
+                print(f"[HybridSync WATCH ERROR] {exc}")
+                traceback.print_exc()
+            time.sleep(interval_sec)
+    elif args.sync or args.force_local:
+        res = sync_finance_signals(
+            max_cloud_age_hours=args.max_cloud_age_hours,
+            force_local=args.force_local,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    elif args.serve:
+        handler = _make_handler(None, FINANCE_FULL_NEWS_PATH, PUBLIC_DIR)
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+        print(f"[FinanceLocalFeed] Listening on http://127.0.0.1:{args.port}")
+        print(f"  - OKX Signals API: http://127.0.0.1:{args.port}/api/v1/signals")
+        print(f"  - Market Pulse:    http://127.0.0.1:{args.port}/api/v1/pulse")
+        print(f"  - Local Web Desk:  http://127.0.0.1:{args.port}/fin-desk-9k4x7m/")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            server.shutdown()
+    else:
+        snap = get_market_sentiment_snapshot(since_hours=72.0)
+        signals = load_finance_signals(since_hours=72.0, limit=5)
+        print(json.dumps({"snapshot": snap, "sample_signals": signals}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
