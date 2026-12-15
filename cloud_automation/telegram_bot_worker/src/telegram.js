@@ -153,7 +153,10 @@ export async function registerLocalizedBotCommands(env) {
  * Safely updates public channel title/bio (requires bot admin `can_change_info`)
  * and bot profile description/short description for dual-track AI + Finance positioning.
  */
-export async function applyChannelAndBotBranding(env, { title, description } = {}) {
+export async function applyChannelAndBotBranding(
+  env,
+  { title, description, shortDescription, botDescription } = {}
+) {
   const results = {};
   if (env.TG_PUBLIC_CHAT_ID && title) {
     results.chatTitle = await tgCall(env, "setChatTitle", {
@@ -167,12 +170,14 @@ export async function applyChannelAndBotBranding(env, { title, description } = {
       description: String(description).slice(0, 255),
     });
   }
-  if (description) {
+  if (shortDescription || description) {
     results.botShortDesc = await tgCall(env, "setMyShortDescription", {
-      short_description: String(description).slice(0, 120),
+      short_description: String(shortDescription || description).slice(0, 120),
     });
+  }
+  if (botDescription || description) {
     results.botDesc = await tgCall(env, "setMyDescription", {
-      description: String(description).slice(0, 512),
+      description: String(botDescription || description).slice(0, 512),
     });
   }
   return results;

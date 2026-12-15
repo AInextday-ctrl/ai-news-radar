@@ -167,12 +167,21 @@ export function getQuotas(env) {
 }
 
 export function getChannelProfile(env) {
-  return {
-    title: env.CHANNEL_TITLE || "AI & Finance Radar | AI情报 · 全球财经内参",
-    description:
-      env.CHANNEL_DESCRIPTION ||
-      "AI & Global Finance Intel (Bloomberg·WSJ·FT·Reuters) | 前沿AI · 全球财经内参 · 同题去重不刷屏 · 开盘定时速递 · 15语直读 | Free Check-in & 7折双料VIP 👉 @AINewsRadarxyBot",
-  };
+  const title = env.CHANNEL_TITLE || "Bitcoin · Macro & AI Radar | 比特币宏观 · AI情报";
+  const description =
+    env.CHANNEL_DESCRIPTION ||
+    "Bloomberg·WSJ·FT·Reuters | BTC Macro, Fed/CPI, ETF Flows & AI Signals · Zero Shills · 15 Langs. 彭博/WSJ/FT 比特币宏观·降息·AI内参 · 每日签到看AI(2+5)/财经(5篇) · 双料7折免KYC USDT秒开 👉 @AINewsRadarxyBot";
+  const shortDescription =
+    env.BOT_SHORT_DESCRIPTION ||
+    "Bloomberg/WSJ/FT Bitcoin Macro & AI Intel | 比特币宏观·AI内参 · 签到免费读 · USDT 7折";
+  const botDescription =
+    env.BOT_DESCRIPTION ||
+    "⚡ Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
+      "• Bitcoin & Macro Catalysts: Fed rate decisions, CPI/NFP, Treasury yields, Spot BTC ETF flows & market sentiment.\n" +
+      "• Frontier AI Intelligence: Deduplicated priority AI news, Silicon Valley X leaders & 24h surging tools.\n" +
+      "• Free Check-in: Pick AI (2+5) or Finance (5 paid briefs) daily in 15 languages.\n" +
+      "• Zero-KYC USDT (Base / TRC20): Separate AI or Finance VIP, or 30% OFF Dual Bundle.";
+  return { title, description, shortDescription, botDescription };
 }
 
 export function normalizeProductLine(productLine = "ai") {

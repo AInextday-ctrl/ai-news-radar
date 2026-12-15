@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getPricingPlans, getSourceAuthorityScore, isPremiumSource } from "../src/config.js";
+import { getChannelProfile, getPricingPlans, getSourceAuthorityScore, isPremiumSource } from "../src/config.js";
 import { areSameStory, rankAndDisperseNews } from "../src/ranker.js";
 import {
   buildLanguageInlineKeyboard,
@@ -863,4 +863,24 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("channel profile and finance hashtags optimize Telegram Search reach for Bitcoin users within API limits", () => {
+  const profile = getChannelProfile({});
+  assert.ok(profile.title.length <= 128);
+  assert.ok(profile.description.length <= 255);
+  assert.ok(profile.shortDescription.length <= 120);
+  assert.ok(profile.botDescription.length <= 512);
+  assert.ok(profile.title.includes("Bitcoin") && profile.title.includes("比特币"));
+  assert.ok(profile.description.includes("BTC") && profile.description.includes("USDT"));
+
+  const tags = buildMultilingualSeoHashtags([
+    { category: "finance", source: "Bloomberg", title_en: "Fed CPI cools as Bitcoin ETF inflows surge" },
+    { category: "finance", source: "Financial Times", title_en: "Wall Street banks expand crypto custody" },
+  ]);
+  assert.ok(tags.includes("#Bitcoin"));
+  assert.ok(tags.includes("#BTC"));
+  assert.ok(tags.includes("#比特币"));
+  assert.ok(tags.includes("#Bloomberg"));
+  assert.ok(tags.split(" ").length <= 9, "Keep tags <= 9 to avoid Telegram anti-spam penalty");
 });
