@@ -251,6 +251,93 @@ export function paginateArticleBody({
 }
 
 /**
+ * Strips redundant leading "Author:", "@handle:", or "X:" prefixes from tweet text/headlines
+ * so the X-style header never repeats the author's name twice.
+ */
+export function stripRedundantTweetPrefix(text = "", { name = "", handle = "" } = {}) {
+  let out = String(text || "")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X")
+    .trim();
+  if (!out) return "";
+  const bareHandle = String(handle || "").replace(/^@/, "").trim();
+  const candidates = [String(name || "").trim(), String(handle || "").trim(), bareHandle].filter(Boolean);
+  for (let pass = 0; pass < 2; pass += 1) {
+    let changed = false;
+    for (const c of candidates) {
+      const escaped = c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`^${escaped}\\s*[:：\\-–—·]\\s*`, "i");
+      if (re.test(out)) {
+        out = out.replace(re, "").trim();
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return out;
+}
+
+/**
+ * Formats an authentic X (Twitter) native-feel post card WITHOUT "▍深度正文" / "▍FULL REPORT"
+ * and WITHOUT duplicate title+body repetition or broken tofu 𝕏 glyphs.
+ */
+export function formatTweetCardHtml({
+  xMeta = {},
+  body = "",
+  pubDate = "",
+  lang = "en",
+  showOriginalEn = false,
+  sampleBanner = "",
+} = {}) {
+  const cjk = isCjkLang(lang);
+  const name = String(xMeta.name || "AI Leader")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X")
+    .trim();
+  const handle = String(xMeta.handle || "").trim();
+  const verifiedBadge = xMeta.verified ? " ☑️" : "";
+  const handleHtml = handle ? `  <code>${escapeHtml(handle)}</code>` : "";
+  const shortDate = String(pubDate || "").slice(5, 16).replace("T", " ").replace(/^\d{4}-/, "");
+  const modeLabel = cjk
+    ? showOriginalEn
+      ? "X 英文原文"
+      : "X 原声精译"
+    : showOriginalEn
+      ? "X Original"
+      : "X Post";
+  const datePart = shortDate ? ` · ${escapeHtml(shortDate)} UTC` : "";
+
+  const headerHtml =
+    `🗣️ <b>${escapeHtml(name)}</b>${verifiedBadge}${handleHtml}\n` +
+    `<code>${modeLabel}${datePart}</code>`;
+
+  const cleanedBody = stripRedundantTweetPrefix(body, { name, handle });
+  const paras = splitIntoAiryParagraphs(cleanedBody, showOriginalEn ? "en" : lang);
+  const bodyHtml = paras.length
+    ? paras.map((p) => escapeHtml(p)).join("\n\n")
+    : escapeHtml(cjk ? applyCjkSpacing(cleanedBody) : cleanedBody);
+
+  const metricParts = [];
+  if (xMeta.likes) metricParts.push(`❤️ ${escapeHtml(xMeta.likes)}`);
+  if (xMeta.retweets) metricParts.push(`🔁 ${escapeHtml(xMeta.retweets)}`);
+  if (xMeta.comments) metricParts.push(`💬 ${escapeHtml(xMeta.comments)}`);
+  if (xMeta.views) metricParts.push(`👁️ ${escapeHtml(xMeta.views)}`);
+  const metricsLine = metricParts.length ? `\n\n<code>────────────────────</code>\n${metricParts.join("   ")}` : "";
+
+  const footerLine = `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "X 原声" : "X Post"}${handle ? ` (${escapeHtml(handle)})` : ""}</i>`;
+  const bannerHtml = sampleBanner ? `\n${sampleBanner.trim()}` : "";
+
+  const fullText = `${headerHtml}\n<code>────────────────────</code>\n\n${bodyHtml}${metricsLine}${bannerHtml}${footerLine}`;
+  return {
+    headerHtml,
+    bodyHtml,
+    metricsLine,
+    footerLine,
+    fullText: fullText.length > 3950 ? `${fullText.slice(0, 3945)}...` : fullText,
+  };
+}
+
+/**
  * Clean Swiss-editorial list entry (whitespace over symbol clutter):
  *   <b>01</b>  华尔街日报
  *   <a href="...">采用人工智能提高工作场所生产力</a>

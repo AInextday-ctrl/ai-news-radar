@@ -50,7 +50,9 @@ import {
   formatArticleCaptionHtml,
   formatEditorialListItem,
   formatMaskedTeaserItem,
+  formatTweetCardHtml,
   paginateArticleBody,
+  stripRedundantTweetPrefix,
 } from "./formatter.js";
 import {
   answerCallbackQuery,
@@ -476,7 +478,9 @@ function parseXMeta(article) {
     const parsed = JSON.parse(article?.author || "{}");
     if (parsed && typeof parsed === "object" && (parsed.name || parsed.handle)) {
       return {
-        name: String(parsed.name || "AI Leader"),
+        name: String(parsed.name || "AI Leader")
+          .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+          .replace(/\uD835\uDD4F/g, "X"),
         handle: String(parsed.handle || ""),
         verified: Boolean(parsed.verified),
         video_url: String(parsed.video_url || ""),
@@ -489,10 +493,16 @@ function parseXMeta(article) {
   } catch {
     // fallback for legacy plain-text author
   }
-  const src = String(article?.source || "");
+  const src = String(article?.source || "")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X");
   const hm = src.match(/@[\w_]+/);
+  const fallbackAuthor = String(article?.author || "")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X")
+    .trim();
   return {
-    name: String(article?.author || (hm ? hm[0] : "AI Leader")),
+    name: fallbackAuthor || (hm ? hm[0].replace(/^@/, "") : "AI Leader"),
     handle: hm ? hm[0] : "",
     verified: true,
     video_url: "",
@@ -550,34 +560,21 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
   const loc = await getLocalizedArticle(env, article, targetLang, { titleOnly: false });
 
   const bodyRaw = (loc.body || loc.summary || loc.title || "").trim();
-  const formattedBody =
-    targetLang === "zh-hans" || targetLang === "zh-hant" ? applyCjkSpacing(bodyRaw) : bodyRaw;
-
-  const shortDate = String(article.published_at || "").slice(5, 16).replace("T", " ");
-  const verifiedBadge = xMeta.verified ? " ☑️" : "";
-  const handleHtml = xMeta.handle ? `  <code>${escapeHtml(xMeta.handle)}</code>` : "";
-
-  const metricParts = [];
-  if (xMeta.likes) metricParts.push(`❤️ ${escapeHtml(xMeta.likes)}`);
-  if (xMeta.retweets) metricParts.push(`🔁 ${escapeHtml(xMeta.retweets)}`);
-  if (xMeta.comments) metricParts.push(`💬 ${escapeHtml(xMeta.comments)}`);
-  if (xMeta.views) metricParts.push(`👁️ ${escapeHtml(xMeta.views)}`);
-  const metricsLine = metricParts.length
-    ? `\n\n<code>────────────────────</code>\n${metricParts.join("   ")}`
-    : "";
-
   const sampleBanner =
     !vip && safeIdx === 0
       ? cjk
-        ? `\n<i>🎁 免费体验第 1 / ${total} 条 · 开通 VIP 畅刷全部硅谷大 V 原声</i>`
-        : `\n<i>🎁 Free preview 1 / ${total} · Upgrade to VIP to browse all leader posts</i>`
+        ? `<i>🎁 免费体验第 1 / ${total} 条 · 开通 VIP 畅刷全部硅谷大 V 原声</i>`
+        : `<i>🎁 Free preview 1 / ${total} · Upgrade to VIP to browse all leader posts</i>`
       : "";
 
-  const headerHtml =
-    `<b>𝕏</b>  <b>${escapeHtml(xMeta.name)}</b>${verifiedBadge}${handleHtml}\n` +
-    `<code>${escapeHtml(shortDate)} UTC</code>`;
-
-  const cardText = `${headerHtml}\n\n${escapeHtml(formattedBody)}${metricsLine}${sampleBanner}`;
+  const card = formatTweetCardHtml({
+    xMeta,
+    body: bodyRaw,
+    pubDate: article.published_at,
+    lang,
+    showOriginalEn,
+    sampleBanner,
+  });
 
   // Build X-style swipe navigation keyboard
   const kbRows = [];
@@ -586,7 +583,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
     if (safeIdx > 0) {
       navRow.push({ text: cjk ? "⬅️ 上一条" : "⬅️ Prev", callback_data: `xfeed:${safeIdx - 1}` });
     }
-    navRow.push({ text: `𝕏 ${safeIdx + 1} / ${total}`, callback_data: "noop" });
+    navRow.push({ text: `X · ${safeIdx + 1} / ${total}`, callback_data: "noop" });
     if (safeIdx < total - 1) {
       navRow.push({ text: cjk ? "下一条 ➡️" : "Next ➡️", callback_data: `xfeed:${safeIdx + 1}` });
     }
@@ -626,7 +623,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
   const replyMarkup = { inline_keyboard: kbRows };
   const videoUrl = normalizeImageUrl(env, xMeta.video_url);
   const coverUrl = normalizeImageUrl(env, article.cover_image);
-  const fitsCaption = cardText.length <= 1000;
+  const fitsCaption = card.fullText.length <= 1000;
 
   let mediaSent = false;
 
@@ -636,7 +633,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
       env,
       user.user_id,
       videoUrl,
-      fitsCaption ? cardText : headerHtml,
+      fitsCaption ? card.fullText : card.headerHtml,
       {
         reply_markup: fitsCaption ? replyMarkup : undefined,
       }
@@ -650,7 +647,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
       env,
       user.user_id,
       coverUrl,
-      fitsCaption ? cardText : headerHtml,
+      fitsCaption ? card.fullText : card.headerHtml,
       {
         reply_markup: fitsCaption ? replyMarkup : undefined,
       }
@@ -660,14 +657,97 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
 
   // 3. Long tweet continuation (or text-only tweet when no media)
   if (!mediaSent) {
-    await sendMessage(env, user.user_id, cardText.slice(0, 3950), {
+    await sendMessage(env, user.user_id, card.fullText, {
       reply_markup: replyMarkup,
     });
   } else if (!fitsCaption) {
-    const restText = `${escapeHtml(formattedBody)}${metricsLine}${sampleBanner}`;
+    const restText = `${card.headerHtml}\n<code>────────────────────</code>\n\n${card.bodyHtml}${card.metricsLine}${sampleBanner ? `\n${sampleBanner}` : ""}${card.footerLine}`;
     await sendMessage(env, user.user_id, restText.slice(0, 3950), {
       reply_markup: replyMarkup,
     });
+  }
+}
+
+/**
+ * Renders a single `celebrity` tweet opened via deep-link / search without `▍深度正文` or duplicated title+body.
+ */
+async function sendSingleXArticleDm(env, user, article, { showOriginalEn = false, editMsg = null } = {}) {
+  const lang = user.lang || "en";
+  const cjk = lang === "zh-hans" || lang === "zh-hant";
+  const xMeta = parseXMeta(article);
+  const targetLang = showOriginalEn ? "en" : lang;
+  const loc = await getLocalizedArticle(env, article, targetLang, { titleOnly: false });
+  const bodyRaw = (loc.body || loc.summary || loc.title || "").trim();
+
+  const card = formatTweetCardHtml({
+    xMeta,
+    body: bodyRaw,
+    pubDate: article.published_at,
+    lang,
+    showOriginalEn,
+  });
+
+  const kbRows = [];
+  const utilRow = [];
+  const origSourceUrl = String(article.source_url || "").trim();
+  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl) && !/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(origSourceUrl)) {
+    utilRow.push({ text: cjk ? "🔗 查看 X 原推" : "🔗 View on X", url: origSourceUrl });
+  }
+  if (lang !== "en") {
+    utilRow.push({
+      text: showOriginalEn ? (cjk ? "🌐 切回中文" : "🌐 Translated") : cjk ? "🔤 看英文原文" : "🔤 Original EN",
+      callback_data: showOriginalEn ? `xart:${article.id}` : `xart:${article.id}:orig`,
+    });
+  }
+  if (utilRow.length) kbRows.push(utilRow);
+  kbRows.push([
+    { text: cjk ? "🗣️ 更多硅谷大V" : "🗣️ More AI Leaders", callback_data: "extras:celebrity" },
+    { text: t(lang, "btnBackToday"), callback_data: "today" },
+  ]);
+  const replyMarkup = { inline_keyboard: kbRows };
+
+  if (editMsg && editMsg.text && !editMsg.photo && !editMsg.video) {
+    await editMessageText(env, editMsg.chat.id, editMsg.message_id, card.fullText, {
+      reply_markup: replyMarkup,
+    });
+    return;
+  }
+
+  const videoUrl = normalizeImageUrl(env, xMeta.video_url);
+  const coverUrl = normalizeImageUrl(env, article.cover_image);
+  const fitsCaption = card.fullText.length <= 1000;
+
+  let mediaSent = false;
+  if (videoUrl) {
+    const vRes = await sendVideo(env, user.user_id, videoUrl, fitsCaption ? card.fullText : card.headerHtml, {
+      reply_markup: fitsCaption ? replyMarkup : undefined,
+    });
+    mediaSent = Boolean(vRes?.ok);
+  }
+  if (!mediaSent && coverUrl) {
+    const pRes = await sendPhoto(env, user.user_id, coverUrl, fitsCaption ? card.fullText : card.headerHtml, {
+      reply_markup: fitsCaption ? replyMarkup : undefined,
+    });
+    mediaSent = Boolean(pRes?.ok);
+  }
+
+  if (!mediaSent) {
+    await sendMessage(env, user.user_id, card.fullText, {
+      reply_markup: replyMarkup,
+    });
+  } else if (!fitsCaption) {
+    const restText = `${card.headerHtml}\n<code>────────────────────</code>\n\n${card.bodyHtml}${card.metricsLine}${card.footerLine}`;
+    await sendMessage(env, user.user_id, restText.slice(0, 3950), {
+      reply_markup: replyMarkup,
+    });
+  }
+
+  const inlineImgs = parseJsonArray(article.inline_images)
+    .map((u) => normalizeImageUrl(env, u))
+    .filter((u) => u && u !== coverUrl)
+    .slice(0, 4);
+  if (inlineImgs.length && !editMsg) {
+    await sendMediaGroup(env, user.user_id, inlineImgs);
   }
 }
 
@@ -881,6 +961,11 @@ async function openArticleForUser(env, user, articleId) {
     }
   }
 
+  // 1.5 Social leader posts (`celebrity`) render as native X cards (never `▍深度正文` or duplicate title+body)
+  if (article.category === "celebrity") {
+    return sendSingleXArticleDm(env, user, article);
+  }
+
   // 2. Fetch localized article (0ms for en / zh-hans / cached; lazy Gemini translate for other 13 langs)
   const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
   const srcName = localizeSource(article.source, lang);
@@ -1092,11 +1177,13 @@ async function handleSearchCommand(env, user, query) {
     const a = results[i];
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const icon = a.is_premium ? "💎" : a.category === "celebrity" ? "🗣️" : a.category === "tools" ? "🛠️" : "⚡";
+    const xMeta = a.category === "celebrity" ? parseXMeta(a) : null;
+    const cleanTitle = xMeta ? stripRedundantTweetPrefix(loc.title, xMeta) : loc.title;
     lines.push(
       formatEditorialListItem({
         index: i + 1,
         sourceName: `${icon} ${localizeSource(a.source, lang)}`,
-        title: loc.title,
+        title: cleanTitle || loc.title,
         url: buildArticleDeepLink(env, a.id),
         lang,
       }),
@@ -1612,6 +1699,22 @@ async function handleCallbackQuery(env, cb) {
     const showOrig = parts[2] === "orig";
     await answerCallbackQuery(env, cb.id);
     return sendXFeedCardDm(env, user, idx, { showOriginalEn: showOrig });
+  }
+
+  if (data.startsWith("xart:")) {
+    const parts = data.split(":");
+    const artId = parts[1] || "";
+    const showOrig = parts[2] === "orig";
+    const article = await env.DB.prepare("SELECT * FROM articles WHERE id = ?").bind(artId).first();
+    if (!article) {
+      return answerCallbackQuery(env, cb.id, "Not found");
+    }
+    if (!isUserVip(user)) {
+      await answerCallbackQuery(env, cb.id, "VIP only", true);
+      return sendVipLockedNotice(env, user);
+    }
+    await answerCallbackQuery(env, cb.id);
+    return sendSingleXArticleDm(env, user, article, { showOriginalEn: showOrig, editMsg: cb.message || null });
   }
 
   if (data === "extras:tools") {

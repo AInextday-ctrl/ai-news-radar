@@ -17,6 +17,7 @@ import {
 import {
   formatEditorialListItem,
   formatMaskedTeaserItem,
+  stripRedundantTweetPrefix,
 } from "./formatter.js";
 import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
 import { rankAndDisperseNews } from "./ranker.js";
@@ -579,7 +580,11 @@ export async function buildVipBriefingCard(
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
     const handle = escapeHtml(extractCelebHandleLabel(a));
     const url = buildVipArticleDeepLink(env, a.id);
-    const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 58 : 90));
+    const cleanTitle = stripRedundantTweetPrefix(loc.title, {
+      name: handle.replace(/^@/, ""),
+      handle: handle.startsWith("@") ? handle : "",
+    });
+    const conciseTitle = escapeHtml(trimConciseHeadline(cleanTitle || loc.title, isZh ? 58 : 90));
     const moreTag =
       slice.totalCelebs > 1
         ? isZh

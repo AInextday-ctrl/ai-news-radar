@@ -25,6 +25,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+from crawlers.content_filters import is_paywall_or_login_noise
+
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -270,11 +272,23 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     # Pack structured X (Twitter) metadata (name, handle, verified, video_url, metrics) for X-style feed rendering!
     author_field = str(item.get("author") or "").strip()
+    source_str = str(item.get("source") or "AI News Radar").strip()
+    source_str = re.sub(r"\U0001d54f\s*\(Twitter\)", "X", source_str, flags=re.I).replace("\U0001d54f", "X")
+
+    def _strip_tweet_prefix(raw_t: str, author_name: str, handle_str: str) -> str:
+        out = str(raw_t or "").strip()
+        for pat in (author_name, handle_str, handle_str.lstrip("@")):
+            if pat:
+                out = re.sub(rf"^{re.escape(pat)}\s*[:：\-–—·]\s*", "", out, flags=re.I).strip()
+        return out
+
     if cat == "celebrity":
         name = str(item.get("author") or item.get("author_handle") or "AI Leader").strip()
         handle = str(item.get("author_handle") or "").strip()
         if handle and not handle.startswith("@"):
             handle = f"@{handle}"
+        if "x.com" in str(item.get("url") or "").lower() or "twitter" in source_str.lower() or source_str.startswith("X"):
+            source_str = f"X · {handle}" if handle else "X"
         metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
         video_url = normalize_media_url(item.get("video_url"))
         x_meta = {
@@ -288,10 +302,10 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "views": str(metrics.get("views") or ""),
         }
         author_field = json.dumps(x_meta, ensure_ascii=False, separators=(",", ":"))
-        first_en = title_en.split("\n")[0][:130].strip()
-        first_zh = title_zh.split("\n")[0][:110].strip()
-        title_en = f"{name}: {first_en}" if name and not first_en.startswith(name) else first_en
-        title_zh = f"{name}: {first_zh}" if name and not first_zh.startswith(name) else first_zh
+        first_en = _strip_tweet_prefix(title_en.split("\n")[0], name, handle)[:140].strip()
+        first_zh = _strip_tweet_prefix(title_zh.split("\n")[0], name, handle)[:120].strip()
+        title_en = first_en or title_en.split("\n")[0][:140].strip()
+        title_zh = first_zh or title_zh.split("\n")[0][:120].strip()
 
     cover = normalize_media_url(item.get("cover_image") or item.get("image_url"))
     inline_raw = item.get("inline_images")
@@ -304,20 +318,30 @@ def transform_item_for_worker(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     bullets_en = item.get("fact_bullets_en") if isinstance(item.get("fact_bullets_en"), list) else []
     bullets_zh = item.get("fact_bullets_zh") if isinstance(item.get("fact_bullets_zh"), list) else []
+    body_en_val = extract_body_en(item)[:8000]
+    body_zh_val = extract_body_zh(item)[:8000]
+    summary_en_val = str(item.get("summary_en") or "")[:600]
+    summary_zh_val = str(item.get("summary_zh") or "")[:600]
+
+    # Never allow paywall/subscription barrier text into Telegram D1!
+    if cat == "news":
+        probe_texts = [body_en_val, body_zh_val, summary_en_val, summary_zh_val] + [str(b) for b in bullets_en + bullets_zh]
+        if any(is_paywall_or_login_noise(t_str) for t_str in probe_texts if t_str):
+            return None
 
     return {
         "id": item_id,
         "category": cat,
-        "source": str(item.get("source") or "AI News Radar").strip(),
+        "source": source_str,
         "is_paywalled": is_premium_item(item),
         "title_en": title_en[:240],
         "title_zh": title_zh[:240],
-        "summary_en": str(item.get("summary_en") or "")[:600],
-        "summary_zh": str(item.get("summary_zh") or "")[:600],
+        "summary_en": summary_en_val,
+        "summary_zh": summary_zh_val,
         "bullets_en": [str(b).strip()[:280] for b in bullets_en[:5] if str(b).strip()],
         "bullets_zh": [str(b).strip()[:280] for b in bullets_zh[:5] if str(b).strip()],
-        "body_en": extract_body_en(item)[:8000],
-        "body_zh": extract_body_zh(item)[:8000],
+        "body_en": body_en_val,
+        "body_zh": body_zh_val,
         "cover_image": cover,
         "inline_images": inline_images,
         "source_url": str(item.get("url") or "").strip(),

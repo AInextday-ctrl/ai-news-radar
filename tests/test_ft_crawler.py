@@ -120,6 +120,31 @@ class TestFtCrawler(unittest.TestCase):
         self.assertEqual(len(res["inline_images"]), 1)
         self.assertIn("8c557039-f6ec-42ed-b50d-76177fa95c49", res["inline_images"][0]["url"])
 
+    def test_ft_pricing_barrier_html_is_rejected(self):
+        from crawlers.content_filters import is_paywall_or_login_noise
+        from crawlers.ft_crawler import _parse_ft_html
+
+        barrier_html = """<!DOCTYPE html>
+        <html>
+        <head><title>Chip-backed AI debt deals surpass $200bn | Financial Times</title></head>
+        <body>
+          <div data-trackable="barrier">
+            <p>Then $75 per month. Complete digital access to quality FT journalism on any device. Cancel or change your plan anytime during your trial.</p>
+            <p>Essential digital access to quality FT journalism on any device. Pay a year upfront and save 20%.</p>
+            <p>Check whether you already have free access via your university or organisation.</p>
+            <p>Digital access for organisations. Includes exclusive features and content.</p>
+          </div>
+        </body>
+        </html>"""
+        parsed = _parse_ft_html("https://www.ft.com/content/5de196b7-e4a3-18f2-9999-111122223333", barrier_html)
+        self.assertTrue(parsed["is_paywalled"])
+        self.assertFalse(parsed["is_substantive"])
+        self.assertEqual(parsed["paragraphs"], [])
+
+        self.assertTrue(is_paywall_or_login_noise("Then $75 per month. Complete digital access to quality FT journalism on any device."))
+        self.assertTrue(is_paywall_or_login_noise("然后每月 75 美元。在任何设备上以数字方式完整访问高质量的《金融时报》新闻。"))
+        self.assertTrue(is_paywall_or_login_noise("检查您是否已经可以通过您的大学或组织免费访问。"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -27,8 +27,10 @@ import { pickDigestLangForSlot } from "../src/cron.js";
 import { isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
+  formatTweetCardHtml,
   paginateArticleBody,
   splitIntoAiryParagraphs,
+  stripRedundantTweetPrefix,
 } from "../src/formatter.js";
 import { toMicroUnits } from "../src/payment.js";
 
@@ -529,6 +531,88 @@ test("handleTelegramUpdate blocks non-VIP users from vip_ and forged art_ links 
       message: { chat: { id: 2002, type: "private" }, from: { id: 2002, language_code: "zh-hans" }, text: "/start vip_masked1" },
     });
     assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("celebrity X posts render crisp X cards without tofu glyph, 深度正文, or duplicate title+body", async () => {
+  assert.equal(localizeSource("\uD835\uDD4F (Twitter) · @Polymarket", "zh-hans"), "X · @Polymarket");
+
+  const card = formatTweetCardHtml({
+    xMeta: { name: "Polymarket", handle: "@Polymarket", verified: true, likes: "1.2K", views: "88K" },
+    body: "Polymarket: 重大事件：AI 代理代表一名学生成功从大学毕业，完成了所有 22 门课程。",
+    pubDate: "2026-12-14T21:20:00Z",
+    lang: "zh-hans",
+  });
+  assert.ok(!card.fullText.includes("\uD835\uDD4F"));
+  assert.ok(!card.fullText.includes("深度正文"));
+  assert.ok(!card.fullText.includes("FULL REPORT"));
+  assert.ok(card.fullText.includes("🗣️ <b>Polymarket</b> ☑️"));
+  assert.ok(!card.fullText.includes("Polymarket: 重大事件"));
+  assert.equal(card.fullText.split("重大事件：AI 代理代表一名学生").length - 1, 1);
+
+  const tweetRow = {
+    id: "tw1",
+    category: "celebrity",
+    source: "\uD835\uDD4F (Twitter) · @Polymarket",
+    is_premium: 0,
+    published_at: "2026-12-14T21:20:00Z",
+    source_url: "https://x.com/Polymarket/status/123",
+    author: JSON.stringify({ name: "Polymarket", handle: "@Polymarket", verified: true }),
+    title_en: "Polymarket: AI agent graduated college",
+    title_zh: "Polymarket: 重大事件：AI 代理从大学毕业",
+    body_en: "Polymarket: Breaking: An AI agent graduated from an accredited US college.",
+    body_zh: "Polymarket: 重大事件：AI 代理代表一名学生成功从大学毕业。",
+  };
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users")) {
+              return { user_id: 2002, lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z" };
+            }
+            if (sql.includes("FROM articles WHERE id")) return tweetRow;
+            return null;
+          },
+          async all() {
+            return { results: [] };
+          },
+          async run() {
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+  try {
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 2002, type: "private" }, from: { id: 2002, language_code: "zh-hans" }, text: "/start vip_tw1" },
+    });
+    assert.equal(tgCalls.length, 1);
+    const sent = tgCalls[0].body.text;
+    assert.ok(!sent.includes("\uD835\uDD4F"), "No tofu 𝕏 symbol allowed");
+    assert.ok(!sent.includes("深度正文"), "Tweets must NEVER render 深度正文 section");
+    assert.ok(sent.includes("🗣️ <b>Polymarket</b> ☑️"));
+    assert.equal(sent.split("AI 代理代表一名学生").length - 1, 1, "Tweet body must appear only once");
+    assert.equal(stripRedundantTweetPrefix("@Polymarket: hello", { name: "Polymarket", handle: "@Polymarket" }), "hello");
   } finally {
     globalThis.fetch = origFetch;
   }

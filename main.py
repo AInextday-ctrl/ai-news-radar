@@ -2115,7 +2115,36 @@ def load_existing_items() -> list:
             img_curr = str(it.get("image_url") or "")
             art_en_curr = str(it.get("article_content") or it.get("article_content_en") or "")
             art_zh_curr = str(it.get("article_content_zh") or "")
-            needs_ft_fix = is_recent_ft and ft_live_budget > 0 and (
+            from crawlers.content_filters import has_paywall_or_truncation_noise, is_paywall_or_login_noise
+            ft_poisoned = (
+                has_paywall_or_truncation_noise(it.get("paragraphs") or [])
+                or is_paywall_or_login_noise(art_en_curr)
+                or is_paywall_or_login_noise(art_zh_curr)
+                or any(
+                    is_paywall_or_login_noise(str(b))
+                    for b in (it.get("fact_bullets_zh") or []) + (it.get("fact_bullets_en") or [])
+                )
+            )
+            if ft_poisoned:
+                clean_en_p = [p for p in (it.get("paragraphs") or []) if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
+                clean_zh_p = [p for p in (it.get("paragraphs_zh") or []) if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
+                it["paragraphs"] = clean_en_p
+                it["paragraphs_zh"] = clean_zh_p
+                if is_paywall_or_login_noise(art_en_curr) or not clean_en_p:
+                    it["article_content"] = ""
+                    it["article_content_en"] = ""
+                    art_en_curr = ""
+                if is_paywall_or_login_noise(art_zh_curr) or not clean_zh_p:
+                    it["article_content_zh"] = ""
+                    art_zh_curr = ""
+                it["fact_bullets_zh"] = [b for b in (it.get("fact_bullets_zh") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
+                it["fact_bullets_en"] = [b for b in (it.get("fact_bullets_en") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
+                if is_paywall_or_login_noise(str(it.get("summary_en") or "")):
+                    it["summary_en"] = ""
+                if is_paywall_or_login_noise(str(it.get("summary_zh") or "")):
+                    it["summary_zh"] = ""
+            needs_ft_fix = (is_recent_ft or ft_poisoned) and ft_live_budget > 0 and (
+                ft_poisoned or
                 ("(" in t_curr and ("financial times" in t_curr.lower() or "/ft)" in t_curr.lower())) or
                 "&#" in t_curr or
                 not img_curr or
@@ -2138,7 +2167,7 @@ def load_existing_items() -> list:
                     if ft_data.get("cover_image") and (str(ft_data["cover_image"]).startswith("http") or str(ft_data["cover_image"]).startswith("/images/")):
                         it["image_url"] = ft_data["cover_image"]
                         it["cover_image"] = ft_data["cover_image"]
-                    if ft_data.get("is_substantive") and (it.get("is_cross_grounded") or len(ft_data.get("full_text", "")) > len(art_en_curr)):
+                    if ft_data.get("is_substantive") and (ft_poisoned or it.get("is_cross_grounded") or len(ft_data.get("full_text", "")) > len(art_en_curr)):
                         it["paragraphs"] = ft_data.get("paragraphs", [])
                         it["subheadings"] = ft_data.get("subheadings", [])
                         it["article_content"] = ft_data["full_text"]
@@ -2146,9 +2175,10 @@ def load_existing_items() -> list:
                         it["inline_images"] = ft_data.get("inline_images", [])
                         it["is_substantive"] = True
                         it["is_paywalled"] = False
-                        if it.get("is_cross_grounded"):
+                        if ft_poisoned or it.get("is_cross_grounded"):
                             it["is_cross_grounded"] = False
                             it["article_content_zh"] = ""
+                            it["paragraphs_zh"] = []
                         art_en_curr = ft_data["full_text"]
                     if art_en_curr and len(str(it.get("article_content_zh") or "")) < 200:
                         paras_en = [p.strip() for p in art_en_curr.split("\n\n") if len(p.strip()) > 20]

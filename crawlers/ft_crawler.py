@@ -129,6 +129,13 @@ _FT_NOISE_RES = [
     re.compile(r"\ball news\s+top stories\s+editors[’']?\s+picks\b", re.I),
     re.compile(r"\bthe latest update follows our earlier article\b", re.I),
     re.compile(r"\bsave items to your mind and share them with any llm\b", re.I),
+    re.compile(r"\bthen\s+[\$£€]\d+(?:\.\d+)?\s+per\s+month\b", re.I),
+    re.compile(r"\b(?:complete|essential)\s+digital\s+access\s+to\s+quality\s+ft\s+journalism\b", re.I),
+    re.compile(r"\bcheck\s+whether\s+you\s+already\s+have\s+(?:free\s+)?access\s+via\s+your\s+university\s+or\s+organi[sz]ation\b", re.I),
+    re.compile(r"\bdigital\s+access\s+for\s+organi[sz]ations\b", re.I),
+    re.compile(r"\bpay\s+a\s+year\s+upfront\s+and\s+save\b", re.I),
+    re.compile(r"\bcancel\s+or\s+change\s+your\s+plan\s+anytime\s+during\s+your\s+trial\b", re.I),
+    re.compile(r"\btry\s+unlimited\s+access\b", re.I),
 ]
 
 _BAD_IMG_PATTERNS = (
@@ -475,8 +482,19 @@ def _parse_ft_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
     if not html_text or len(html_text) < 200:
         return res
 
-    low_html = html_text[:6000].lower()
-    if "security verification | financial times" in low_html or "subscribe to unlock this article" in low_html:
+    low_html = html_text.lower()
+    if any(
+        marker in low_html
+        for marker in (
+            "security verification | financial times",
+            "subscribe to unlock this article",
+            "complete digital access to quality ft journalism",
+            "check whether you already have free access via your university",
+            "digital access for organisations",
+            'data-trackable="barrier"',
+            "data-trackable='barrier'",
+        )
+    ):
         res["is_paywalled"] = True
 
     # 1. Title
@@ -532,7 +550,7 @@ def _parse_ft_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
             res["cover_image"] = cand_img
             res["image_url"] = cand_img
 
-    # 5. Body container (.n-content-body preferred, else <article>)
+    # 5. Body container (.n-content-body preferred, else <article>; never fall back to full barrier page HTML!)
     body_match = re.search(
         r'<div[^>]+class=["\'][^"\']*n-content-body[^"\']*["\'][^>]*>(.*)',
         html_text,
@@ -545,7 +563,10 @@ def _parse_ft_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
             body_html = body_html[: end_m.start()]
     else:
         art_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
-        body_html = art_m.group(1) if art_m else html_text
+        if not art_m:
+            res["is_paywalled"] = True
+            return res
+        body_html = art_m.group(1)
 
     # Extract subheadings inside body
     subheadings: List[str] = []

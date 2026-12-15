@@ -509,6 +509,11 @@ def run_quality_gate_assertions(payload: dict) -> bool:
                 pollution_violations.append((nid, src, f"{fld}存在未闭合悬空截断", val[-40:]))
             if is_paywall_or_login_noise(val):
                 pollution_violations.append((nid, src, f"{fld}存在付费墙/登录引导残留", val[:80]))
+        for fld in ("fact_bullets_en", "fact_bullets_zh"):
+            for idx, b in enumerate(it.get(fld) or []):
+                b_str = str(b or "").strip()
+                if b_str and is_paywall_or_login_noise(b_str):
+                    pollution_violations.append((nid, src, f"{fld}[{idx}]存在付费墙/登录引导残留", b_str[:80]))
 
     assert len(pollution_violations) == 0, f"断言 19 失败：检测到 {len(pollution_violations)} 处信源污染、付费墙或悬空截断杂质: {pollution_violations[:3]}"
     print(f"✅ 断言 19 通过: 信源纯正性、零异源污染、零付费墙引导与零悬空截断门禁达标 (0 处污染 / 全站 {len(news)} 篇深度资讯)")

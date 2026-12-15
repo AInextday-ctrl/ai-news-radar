@@ -30,6 +30,7 @@ ROUNDUP_URL_RES = [
     re.compile(r"/the-download-", re.I),
     re.compile(r"/roundtables?-", re.I),
     re.compile(r"/research-reports/?$", re.I),
+    re.compile(r"/pricing/?$", re.I),
     re.compile(r"/(?:sponsored|partner-content|brand-studio|paid-post|advertorial|webinars?|deals)/", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
 ]
@@ -41,6 +42,7 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\bnot\s+written\s+by\s+.{0,60}editorial\s+staff\b", re.I),
     re.compile(r"only\s+available\s+to\s+mit\s+technology\s+review\s+subscribers\.\s*$", re.I),
     re.compile(r"\b(?:sponsored\s+content|paid\s+post|partner\s+content)\b.{0,80}\b(?:produced\s+by|advertiser|brand\s+studio)\b", re.I),
+    re.compile(r"\ball\s+claude\s+features,\s*plus\s+more\s+usage\s+than\s+pro\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -159,6 +161,7 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bstay updated with notifications for breaking news\b", re.I),
     re.compile(r"\bjoin our channel for the top reads\b", re.I),
     re.compile(r"\bmore from\s+ndtv\s+profit\b", re.I),
+    re.compile(r"\bthe\s+week['’]s\s+biggest\s+stories\s+in\s+tech,\s*gaming\s+and\s+security,\s*in\s+one\s+email\b", re.I),
     re.compile(r"\bin a time of both misinformation and too much information.{0,80}subscrib", re.I),
     re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问|第一时间获取突发新闻通知|加入我们的频道获取每日精选)"),
 ]
@@ -184,6 +187,13 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\bkeep\s+out\s+automated\s+programs\s+that\s+scrape\b", re.I),
     re.compile(r"\byou\s+will\s+be\s+taken\s+there\s+when\s+it\s+finishes\b", re.I),
     re.compile(r"\bwhy\s+did\s+this\s+happen\b.*\bmake\s+sure\s+your\s+browser\s+supports\s+javascript\b", re.I | re.S),
+    re.compile(r"\bthen\s+[\$£€]\d+(?:\.\d+)?\s+per\s+month\b", re.I),
+    re.compile(r"\b(?:complete|essential)\s+digital\s+access\s+to\s+quality\s+ft\s+journalism\b", re.I),
+    re.compile(r"\bpay\s+a\s+year\s+upfront\s+and\s+save\s+\d+%", re.I),
+    re.compile(r"\bcancel\s+or\s+change\s+your\s+plan\s+anytime\s+during\s+your\s+trial\b", re.I),
+    re.compile(r"\bcheck\s+whether\s+you\s+already\s+have\s+(?:free\s+)?access\s+via\s+your\s+university\s+or\s+organi[sz]ation\b", re.I),
+    re.compile(r"\bdigital\s+access\s+for\s+organi[sz]ations\.\s*includes\s+exclusive\s+features\s+and\s+content\b", re.I),
+    re.compile(r"(?:然后每月\s*\d+(?:\.\d+)?\s*美元|在任何设备上以数字方式(?:完整访问|获取)(?:高质量|优质)的?《?金融时报》?新闻|在试用期间随时取消或更改您的计划|预付一年费用可节省\s*\d+%|检查您是否已经可以通过您的大学或组织免费访问|组织的数字访问[。.]\s*包括独家功能和内容)"),
     re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限|继续阅读\s*THE\s*DECODER)"),
 ]
 

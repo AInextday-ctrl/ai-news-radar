@@ -151,7 +151,10 @@ const SOURCE_LOCALIZATION = {
 };
 
 export function localizeSource(source = "", lang = "en") {
-  const s = String(source || "").trim();
+  let s = String(source || "").trim();
+  if (s) {
+    s = s.replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X").replace(/\uD835\uDD4F/g, "X");
+  }
   const map = SOURCE_LOCALIZATION[lang];
   if (map && map[s]) return map[s];
   return s || "AI Radar";

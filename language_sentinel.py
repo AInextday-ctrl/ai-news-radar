@@ -36,6 +36,7 @@ except ImportError:
         strip_chinglish_to_english,
         normalize_ai_terminology_zh,
     )
+from crawlers.content_filters import is_paywall_or_login_noise
 
 
 def has_cjk(text: str) -> bool:
@@ -306,6 +307,27 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
 
     # 4.5. news 新闻六要素与深度事实要点自愈
     if cat == "news":
+        # 剔除混入正文段落与事实要点的付费墙/订阅提示杂质
+        raw_paras = item.get("paragraphs")
+        if isinstance(raw_paras, list):
+            cleaned_paras = [p for p in raw_paras if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
+            if len(cleaned_paras) != len(raw_paras):
+                item["paragraphs"] = cleaned_paras
+                fixes.append("news.paragraphs 清除付费墙/订阅提示残留")
+        raw_paras_zh = item.get("paragraphs_zh")
+        if isinstance(raw_paras_zh, list):
+            cleaned_pzh = [p for p in raw_paras_zh if str(p or "").strip() and not is_paywall_or_login_noise(str(p))]
+            if len(cleaned_pzh) != len(raw_paras_zh):
+                item["paragraphs_zh"] = cleaned_pzh
+                fixes.append("news.paragraphs_zh 清除付费墙/订阅提示残留")
+
+        clean_in_b_zh = [b for b in (item.get("fact_bullets_zh") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
+        clean_in_b_en = [b for b in (item.get("fact_bullets_en") or []) if str(b or "").strip() and not is_paywall_or_login_noise(str(b))]
+        if len(clean_in_b_zh) != len(item.get("fact_bullets_zh") or []) or len(clean_in_b_en) != len(item.get("fact_bullets_en") or []):
+            item["fact_bullets_zh"] = clean_in_b_zh
+            item["fact_bullets_en"] = clean_in_b_en
+            fixes.append("news.fact_bullets 清除付费墙残留")
+
         b_zh = item.get("fact_bullets_zh") or []
         b_en = item.get("fact_bullets_en") or []
         if len(b_zh) < 3 or len(b_en) < 3:
