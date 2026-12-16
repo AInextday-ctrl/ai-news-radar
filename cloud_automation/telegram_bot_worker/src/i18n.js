@@ -164,8 +164,8 @@ export function localizeSource(source = "", lang = "en") {
 const EN = {
   appName: "AI News Radar",
   // Persistent bottom keyboard buttons (zero-command UX)
-  kbCheckin: "📅 Daily Check-in",
-  kbToday: "📰 Today 2+5",
+  kbCheckin: "📅 Check-in (+10 pts)",
+  kbToday: "📰 Today's AI",
   kbPremium: "💎 Paywall Deep",
   kbCelebs: "🗣️ AI Leaders",
   kbTools: "🔥 24h Surging Tools",
@@ -174,10 +174,10 @@ const EN = {
   kbLang: "🌐 Language",
 
   // Inline buttons
-  btnCheckin: "📅 Daily Check-in (AI 2+5 / Fin 5)",
-  btnToday: "🤖 AI Briefing (2+5)",
-  btnFinanceToday: "💹 Finance Desk (5)",
-  btnFinanceCheckin: "📅 Check-in Finance (5/day)",
+  btnCheckin: "📅 Daily Check-in (+10 Credits)",
+  btnToday: "🤖 AI Briefing (1-2 pts)",
+  btnFinanceToday: "💹 Finance Desk (2 pts)",
+  btnFinanceCheckin: "📅 Check-in Finance (+10 pts)",
   btnFinanceVipDetail: "👑 Finance VIP",
   btnBundleSave: "🔥 Dual Bundle (30% OFF)",
   btnPlanTrackAi: "🤖 AI VIP",
@@ -186,8 +186,8 @@ const EN = {
   trackAiName: "AI Intel VIP",
   trackFinName: "Macro Finance VIP",
   trackBundleName: "AI + Finance Dual Bundle (30% OFF)",
-  trackSelectAiTab: "🤖 AI Briefing (2+5)",
-  trackSelectFinTab: "💹 Finance Desk (5)",
+  trackSelectAiTab: "🤖 AI Briefing (1-2 pts)",
+  trackSelectFinTab: "💹 Finance Desk (2 pts)",
   btnVip: "👑 Unlock VIP (USDT)",
   btnLang: "🌐 Switch Language",
   btnChannelTranslate: "🌐 Translate (15 Langs)",
@@ -208,14 +208,14 @@ const EN = {
   welcomeDm:
     "👋 Welcome to <b>AI &amp; Finance Radar</b>!\n\n" +
     "<i>1 unified channel replaces $1,500+/yr of Bloomberg, WSJ, FT &amp; Reuters — covering Frontier AI + Global Macro Finance with zero duplicate spam.</i>\n\n" +
-    "• <b>Free Daily Check-in</b>: Pick your feed freely — <b>2 Paywalled AI + 5 AI Headlines</b> OR <b>5 Paid-Source Global Finance Briefings</b> every day.\n" +
-    "• <b>Flexible VIP Pass</b>: Subscribe separately to <b>AI VIP</b> or <b>Macro Finance VIP</b>, or unlock the <b>AI + Finance Dual Bundle at 30% OFF</b>!\n\n" +
+    "• <b>Daily Check-in Credits (+10 pts/day)</b>: Check in free daily to unlock curated briefings (💎 Paywall AI / Paid Finance <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b> · same-day re-reads <b>0 pts</b>).\n" +
+    "• <b>Flexible VIP Pass</b>: Subscribe separately to <b>AI VIP</b> or <b>Macro Finance VIP</b>, or unlock the <b>AI + Finance Dual Bundle at 30% OFF</b> for unlimited credit-free access!\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
     "📌 <b>AI &amp; Macro Finance Radar — Channel Quick Navigation</b>\n" +
     "<i>1 Channel Replaces $1,500+/yr of Bloomberg/WSJ/FT/Reuters · Frontier AI + Global Economy · Zero Spam</i>\n\n" +
-    "📅 <b>Daily Check-in</b>: Pick free daily quota — <b>AI (2 Paywall + 5 News)</b> or <b>Macro Finance (5 Paid Briefs)</b>\n" +
-    "👆 <b>Direct Read</b>: Tap any headline to read full paywalled reports, key data &amp; 15-lang translation in DM\n" +
+    "📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to unlock AI (💎 2 pts / ⚡ 1 pt) or Paid Macro Finance (💎 2 pts)\n" +
+    "👆 <b>Direct Read</b>: Tap any headline or 🌐 button to read full paywalled reports &amp; 15-lang translation in DM\n" +
     "🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: AI &amp; Finance VIP sold separately or bundled at <b>30% OFF</b> (auto-activates in ~10s)",
   groupNewMemberWelcome:
     "👋 Welcome {name}! Tap any AI or Finance headline in this channel to read in your language, or use the buttons below (no commands needed):",
@@ -223,10 +223,10 @@ const EN = {
   // Guide
   guideText:
     "📖 <b>How to Use AI &amp; Finance Radar (Zero Commands Needed)</b>\n\n" +
-    "1️⃣ <b>Tap Any Headline</b> in the channel or Bot list to open full text + 5W1H takeaways + signals.\n" +
-    "2️⃣ <b>Daily Check-in</b> (📅 button): Choose your feed — <b>AI (2 Paywalled + 5 Standard)</b> or <b>Macro Finance (5 Paid Briefings)</b> free every UTC day.\n" +
-    "3️⃣ <b>Switch Language</b> (🌐 button): Supports 15 global languages with instant translation.\n" +
-    "4️⃣ <b>VIP Membership</b> (👑 button): Unlock AI VIP, Macro Finance VIP, or get <b>30% OFF the Dual Bundle</b> with instant USDT auto-activation.",
+    "1️⃣ <b>Daily Check-in (+10 Credits)</b> (📅 button): Claim <b>10 free credits</b> every UTC day — unlock 💎 Paywall AI / Paid Finance (<b>2 pts</b>) or ⚡ AI Headlines (<b>1 pt</b>); re-reading same day costs 0.\n" +
+    "2️⃣ <b>Tap Any Headline</b> in the channel or Bot list to open full text + 5W1H takeaways + signals.\n" +
+    "3️⃣ <b>Switch Language</b> (🌐 button): Supports 15 global languages with instant 1-click translation.\n" +
+    "4️⃣ <b>VIP Membership</b> (👑 button): Unlimited credit-free access to AI VIP, Macro Finance VIP, or <b>30% OFF Dual Bundle</b> with instant USDT auto-activation.",
 
   // Language picker
   chooseLangTitle: "🌐 <b>Choose your preferred language</b>\n<i>Your choice applies to menus, daily briefings, and full article translations.</i>",
@@ -299,27 +299,27 @@ const EN = {
     "🔒 <b>Live Real-Time Report — VIP Exclusive</b>\n\n" +
     "Full details, 5W1H takeaways &amp; images of live channel flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
     "{vipBanner}\n\n" +
-    "💡 <i>Tip: Free members can still tap 📅 Daily Check-in to read today's 2+5 curated briefing for free!</i>",
+    "💡 <i>Tip: Free members can tap 📅 Daily Check-in to claim +10 free credits and unlock today's curated briefings!</i>",
   vipLockedArticleNotice:
     "🔒 <b>VIP Exclusive Report</b>\n\n" +
-    "This masked or extended report is locked for <b>VIP members</b>.\n" +
-    "Free members who check in can read today's latest curated <b>2 Paywall Deep + 5 AI Headlines</b> in 📰 Today 2+5.\n\n" +
+    "Full text for this extended VIP report is reserved for <b>VIP members</b>.\n" +
+    "Free members can check in daily for <b>+10 credits</b> to unlock today's curated AI &amp; Finance briefings in Bot DM.\n\n" +
     "{vipBanner}",
   finRealtimeVipOnlyNotice:
     "🔒 <b>Market Briefing Detail — Finance VIP Only</b>\n\n" +
     "Full Bloomberg / WSJ / FT / Reuters text, key numbers, and macro/crypto market impact signals from scheduled channel pushes are unlocked exclusively for <b>Finance VIP</b> or <b>AI + Finance Dual Bundle (30% OFF)</b> members.\n\n" +
     "{vipBanner}\n\n" +
-    "💡 <i>Tip: Complete 📅 Daily Check-in to read 5 curated Finance briefings for free in Bot DM!</i>",
+    "💡 <i>Tip: Tap 📅 Daily Check-in to claim +10 free credits (2 pts/report) and unlock curated Finance briefings in Bot DM!</i>",
   finVipLockedArticleNotice:
     "🔒 <b>Finance VIP Exclusive Report</b>\n\n" +
-    "This hidden ranking or extended financial report requires <b>Macro Finance VIP</b> or <b>Dual Bundle</b>.\n" +
-    "Checked-in free members can browse today's <b>5 curated paid-source Finance reports</b> in Bot DM.\n\n" +
+    "Full text for this extended financial report requires <b>Macro Finance VIP</b> or <b>Dual Bundle</b>.\n" +
+    "Checked-in free members can spend daily <b>check-in credits</b> (2 pts/report) on today's curated Finance briefings in Bot DM.\n\n" +
     "{vipBanner}",
 
   // Article detail
   keyTakeaways: "💡 <b>Key Takeaways</b>",
   translatingHint: "🌐 Translating into your language, one moment...",
-  articleNotFound: "⚠️ Article not found or expired. Tap 📰 Today 2+5 for the latest news.",
+  articleNotFound: "⚠️ Article not found or expired. Tap 📰 Today's AI for the latest news.",
   vipActiveBadge: "👑 VIP Active (expires: {date} UTC)",
   vipMenuTitleFin:
     "💹 <b>Macro Finance VIP · Full Bloomberg / WSJ / FT / Reuters Desk</b>\n\n" +
@@ -340,7 +340,7 @@ const EN = {
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>Anonymous Auto-Activation via USDT / USDC</b> (No KYC · Base fee &lt;$0.01):",
-  freeStatusBadge: "🆓 Free · AI: {premLeft}/{premMax}+{stdLeft}/{stdMax} · Finance: {finLeft}/{finMax}",
+  freeStatusBadge: "🆓 Free · 🪙 Credits: <b>{pointsLeft}/{dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)",
 
   // VIP & Payments
   vipMenuTitle:
@@ -417,13 +417,13 @@ const EN = {
     "Tap 👑 VIP below to renew seamlessly without losing real-time alerts!",
   vipExpiredNotice:
     "ℹ️ Your AI News Radar VIP membership has expired.\n" +
-    "You can still use 📅 Daily Check-in for free 2+5 news, or tap 👑 VIP anytime to reactivate immediately!",
+    "You can still use 📅 Daily Check-in (+10 free credits/day), or tap 👑 VIP anytime to reactivate immediately!",
 };
 
 // Native localized overrides for key high-traffic Telegram languages
 const ZH_HANS = {
   appName: "AI & 全球财经雷达",
-  kbCheckin: "📅 每日签到",
+  kbCheckin: "📅 签到领积分",
   kbToday: "📰 今日资讯",
   kbPremium: "💎 付费墙深度",
   kbCelebs: "🗣️ 硅谷大V原声",
@@ -432,10 +432,10 @@ const ZH_HANS = {
   kbVip: "👑 VIP / 状态",
   kbLang: "🌐 切换语言",
 
-  btnCheckin: "📅 每日签到 (AI 2+5 / 财经 5)",
-  btnToday: "🤖 今日 AI (2+5)",
-  btnFinanceToday: "💹 今日财经 (5篇)",
-  btnFinanceCheckin: "📅 签到看财经 (5篇)",
+  btnCheckin: "📅 每日签到领 +10 积分",
+  btnToday: "🤖 AI 资讯 (1-2分/篇)",
+  btnFinanceToday: "💹 经济财经 (2分/篇)",
+  btnFinanceCheckin: "📅 签到领积分 · 财经",
   btnFinanceVipDetail: "👑 开通财经 VIP",
   btnBundleSave: "🔥 双料 7折合购",
   btnPlanTrackAi: "🤖 AI 专享",
@@ -444,8 +444,8 @@ const ZH_HANS = {
   trackAiName: "AI 情报 VIP",
   trackFinName: "经济财经 VIP",
   trackBundleName: "AI + 财经双料 VIP (7折)",
-  trackSelectAiTab: "🤖 AI 资讯 (2+5)",
-  trackSelectFinTab: "💹 经济财经 (5篇)",
+  trackSelectAiTab: "🤖 AI 资讯 (1-2分/篇)",
+  trackSelectFinTab: "💹 经济财经 (2分/篇)",
   btnVip: "👑 开通 VIP (USDT 秒生效)",
   btnLang: "🌐 切换语言 / Language",
   btnChannelTranslate: "🌐 一键翻译 / Translate",
@@ -464,25 +464,25 @@ const ZH_HANS = {
 
   welcomeDm:
     "👋 欢迎来到 <b>AI &amp; 全球财经雷达</b>！\n\n" +
-    "<i>1 个频道替代每年 $1,500+ 的彭博 / WSJ / FT 高价订阅 — 覆盖前沿 AI ＋ 全球宏观财经，权威媒体优先去重不刷屏。</i>\n\n" +
-    "• <b>每日免费签到（自选方向）</b>：签到后可自选收看 <b>AI 资讯（2 篇付费深度 + 5 篇快讯）</b> 或 <b>经济财经（5 篇付费媒体精选）</b>。\n" +
-    "• <b>灵活会员体系</b>：<b>AI 情报</b> 与 <b>经济财经</b> 可分开单独订阅，亦可 <b>双料整合 7 折优惠</b> 一次打通！\n\n" +
-    "👇 <b>无需记忆任何口令</b>，直接点击下方常驻菜单按钮即可使用！",
+    "<i>1 个频道替代每年 $1,500+ 的彭博 / WSJ / FT 高价订阅 — 覆盖前沿 AI ＋ 全球宏观财经，同题去重不刷屏。</i>\n\n" +
+    "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可使用积分解锁精选正文（💎 付费深度 AI / 经济财经 <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b> · 当日重看 0 积分）。\n" +
+    "• <b>灵活会员体系</b>：<b>AI 情报</b> 与 <b>经济财经</b> 可分开单独订阅，亦可 <b>双料整合 7 折优惠</b> 一次打通，免积分无限畅读！\n\n" +
+    "👇 <b>无需记忆任何口令</b>，点击下方菜单即可开始！",
   pinnedGroupPanel:
     "📌 <b>AI &amp; 全球经济财经雷达｜频道快捷导航</b>\n" +
-    "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT/路透 · 前沿 AI ＋ 全球宏观财经 · 同题不刷屏</i>\n\n" +
-    "📅 <b>每日签到（自选方向）</b>：免费解锁 <b>AI (2付费+5快讯)</b> 或 <b>经济财经 (5篇付费外媒)</b>\n" +
-    "👆 <b>标题直点</b>：点击频道内任意蓝色标题即可直达完整正文、核心数据与 15 语翻译\n" +
-    "🪙 <b>免 KYC USDT 直开（双料 7 折）</b>：支持 Base/TRC20 链上秒核销，AI 与财经可独立开通或双料 7 折合购",
+    "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT/路透 · 前沿 AI ＋ 全球宏观财经 · 多信源不扎堆</i>\n\n" +
+    "📅 <b>每日签到领 +10 积分</b>：签完即得当日免费积分，自由解锁 <b>AI 精选（1–2 分/篇）</b> 或 <b>付费经济财经（2 分/篇）</b>\n" +
+    "👆 <b>标题全显直点</b>：点击频道内任意标题或 🌐 按钮，即刻在私聊阅读完整正文与 15 语翻译\n" +
+    "🪙 <b>免 KYC USDT 直开（双料 7 折）</b>：支持 Base/TRC20 链上秒核销，VIP 免积分全量畅读",
   groupNewMemberWelcome:
-    "👋 欢迎关注 AI &amp; 全球财经雷达！点击频道内任意标题即可查看完整图文，或直接点击下方按钮：",
+    "👋 欢迎关注 AI &amp; 全球财经雷达！每日签到即可领取 10 积分解锁精选外媒报道，点击下方按钮立即体验：",
 
   guideText:
-    "📖 <b>AI &amp; 全球财经雷达极速指南（零口令操作）</b>\n\n" +
-    "1️⃣ <b>直接点标题</b>：点击频道或列表中的任意蓝色标题，立即展开高清要点与母语深度正文。\n" +
-    "2️⃣ <b>每日签到（自选方向）</b>：点底部 📅 后自选 <b>AI (2付费+5快讯)</b> 或 <b>经济财经 (5篇付费报道)</b>，当天重看不扣次数。\n" +
-    "3️⃣ <b>定时财经节拍</b>：财经频道仅于亚欧/美盘开盘及央行数据节点定时推送；非会员预览前 5 条标题（不足 5 条时全显不隐藏），详情仅限会员。\n" +
-    "4️⃣ <b>独立 / 双料 7 折 VIP</b>（点 👑）：支持单独开通 AI 或财经 VIP，双料合购直享 <b>7 折</b>。",
+    "📖 <b>AI &amp; 全球财经雷达极速指南（积分制 · 零口令）</b>\n\n" +
+    "1️⃣ <b>每日签到领 +10 积分</b>（点底部 📅）：未签到为 0 积分；签到即领 <b>10 积分</b>，自由解锁 💎 付费深度 / 财经（<b>2 积分/篇</b>）或 ⚡ AI 快讯（<b>1 积分/篇</b>），当日重看免扣。\n" +
+    "2️⃣ <b>直接点标题 / 一键翻译</b>：点击频道内任意标题或 🌐 按钮，立即展开核心要点与 15 语母语正文。\n" +
+    "3️⃣ <b>实时快报 ＋ 定时财经</b>：AI 实时快报含权威头条＋大V洞察＋最新工具且绝不重复；财经按全球开盘节点定时送达，VIP 标题全显。\n" +
+    "4️⃣ <b>独立 / 双料 7 折 VIP</b>（点 👑）：免积分畅读全部付费外媒、大V原声与工具库，双料合购直享 <b>7 折</b>。",
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
@@ -549,30 +549,30 @@ const ZH_HANS = {
   publicFlashMoreHeader: "🔒 <b>更多 VIP 实时情报</b>  <i>（标题全显 · 点击解锁正文）</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>实时快推详情为 VIP 会员专享</b>\n\n" +
-    "频道内每轮实时快推的 5W1H 核心要点与深译正文仅对 <b>VIP 会员</b>开放直读。\n\n" +
+    "频道内每轮实时快推（含突发头条、大V洞察与最新工具）的完整正文仅对 <b>VIP 会员</b>开放直读。\n\n" +
     "{vipBanner}\n\n" +
-    "💡 <i>提示：非会员仍可点击下方「📅 每日签到」免费阅读今日 2+5 精选图文！</i>",
+    "💡 <i>提示：非会员点击下方「📅 每日签到领 +10 积分」，即可用免费积分解锁今日 AI / 财经精选正文！</i>",
   vipLockedArticleNotice:
     "🔒 <b>VIP 专属深度情报</b>\n\n" +
-    "该条属于遮挡或进阶深度报道，仅限 <b>VIP 会员</b>免撞付费墙直接解锁完整图文与正文。\n" +
-    "普通用户每日签到后，可查看 <b>📰 今日资讯</b> 中当前最新整理的 <b>2 篇付费信源 + 5 篇快速资讯</b>，其余资讯保持 VIP 锁定。\n\n" +
+    "该篇进阶深度报道的正文仅限 <b>VIP 会员</b>免积分直接解锁阅读。\n" +
+    "普通用户每日签到领取 <b>+10 积分</b> 后，可在 <b>📰 今日资讯</b> 中消耗积分解锁今日精选（💎 2 分/篇 · ⚡ 1 分/篇）。\n\n" +
     "{vipBanner}",
   finRealtimeVipOnlyNotice:
     "🔒 <b>财经定时快报详细内容为会员专享</b>\n\n" +
     "频道定时推送中彭博 / WSJ / FT / 路透的完整正文、核心数据与宏观/加密市场影响信号，仅对 <b>经济财经 VIP</b> 或 <b>AI+财经双料 VIP（7折）</b> 开放直读。\n\n" +
     "{vipBanner}\n\n" +
-    "💡 <i>提示：普通用户每日完成「📅 每日签到」后，可在私聊自选免费试读今日精选的 <b>5 篇付费财经报道</b>！</i>",
+    "💡 <i>提示：普通用户每日完成「📅 每日签到」领取 <b>+10 积分</b>（2 分/篇），可在私聊免费解锁今日付费财经精选！</i>",
   finVipLockedArticleNotice:
     "🔒 <b>经济财经 VIP 专属情报</b>\n\n" +
-    "该条属于隐藏排位或扩展财经报道，仅限 <b>经济财经 VIP / 双料 VIP</b> 免墙直读。\n" +
-    "普通用户每日签到后，可在私聊免费试读今日最新精选的 <b>5 篇经济财经报道</b>。\n\n" +
+    "该篇扩展财经报道的正文仅限 <b>经济财经 VIP / 双料 VIP</b> 免积分直读。\n" +
+    "普通用户每日签到领取 <b>+10 积分</b> 后，可在私聊消耗积分（2 分/篇）解锁今日精选付费财经报道。\n\n" +
     "{vipBanner}",
 
   keyTakeaways: "💡 <b>核心事实要点</b>",
   translatingHint: "🌐 正在为你实时翻译，请稍候...",
-  articleNotFound: "⚠️ 未找到该资讯或已归档，请点击 📰 今日 2+5 查看最新内容。",
+  articleNotFound: "⚠️ 未找到该资讯或已归档，请点击 📰 今日资讯 查看最新内容。",
   vipActiveBadge: "👑 VIP 会员生效中（到期时间：{date} UTC）",
-  freeStatusBadge: "🆓 免费用户 · 今日剩余：AI {premLeft}/{premMax}+{stdLeft}/{stdMax} · 财经 {finLeft}/{finMax}",
+  freeStatusBadge: "🆓 免费用户 · 🪙 今日积分余额：<b>{pointsLeft}/{dailyPoints}</b>（💎 付费/财经 2 分 · ⚡ 快讯 1 分）",
 
   vipMenuTitle:
     "👑 <b>AI 情报雷达 VIP · 1 份订阅替代 $1,500+/年 付费外媒</b>\n\n" +
@@ -665,13 +665,13 @@ const ZH_HANS = {
     "点击下方 👑 VIP 即可一键续费，保持优先情报推送不中断！",
   vipExpiredNotice:
     "ℹ️ 你的 VIP 会员已到期。\n" +
-    "你仍可继续使用 📅 每日签到免费看 2+5 资讯，随时点击 👑 VIP 即可重新激活全部特权！",
+    "你仍可继续使用 📅 每日签到领取 +10 积分解锁精选资讯，随时点击 👑 VIP 即可重新激活免积分畅读特权！",
 };
 
 const ZH_HANT = {
   ...ZH_HANS,
   appName: "AI & 全球財經雷達",
-  kbCheckin: "📅 每日簽到",
+  kbCheckin: "📅 簽到領積分",
   kbToday: "📰 今日資訊",
   kbPremium: "💎 付費牆深度",
   kbCelebs: "🗣️ 大V與工具",
@@ -679,10 +679,10 @@ const ZH_HANT = {
   kbFreebies: "🆓 免費平替",
   kbVip: "👑 VIP / 狀態",
   kbLang: "🌐 切換語言",
-  btnCheckin: "📅 每日簽到 (AI 2+5 / 財經 5)",
-  btnToday: "🤖 今日 AI (2+5)",
-  btnFinanceToday: "💹 今日財經 (5篇)",
-  btnFinanceCheckin: "📅 簽到看財經 (5篇)",
+  btnCheckin: "📅 每日簽到領 +10 積分",
+  btnToday: "🤖 AI 資訊 (1-2分/篇)",
+  btnFinanceToday: "💹 經濟財經 (2分/篇)",
+  btnFinanceCheckin: "📅 簽到領積分 · 財經",
   btnFinanceVipDetail: "👑 開通財經 VIP",
   btnBundleSave: "🔥 雙料 7折合購",
   btnPlanTrackAi: "🤖 AI 專享",
@@ -691,13 +691,13 @@ const ZH_HANT = {
   trackAiName: "AI 情報 VIP",
   trackFinName: "經濟財經 VIP",
   trackBundleName: "AI + 財經雙料 VIP (7折)",
-  trackSelectAiTab: "🤖 AI 資訊 (2+5)",
-  trackSelectFinTab: "💹 經濟財經 (5篇)",
+  trackSelectAiTab: "🤖 AI 資訊 (1-2分/篇)",
+  trackSelectFinTab: "💹 經濟財經 (2分/篇)",
   aiTrackQuote: "<blockquote>🔵 <b>AI 前沿賽道</b>  ·  大模型 · 晶片算力 · 矽谷大V · 24h 工具</blockquote>",
   finDigestHeader: "📈 <b>【全球經濟財經 · 定時內參】</b>  ·  <code>{slotLabel}</code>",
   finTodayHeader: "🏦 <b>【經濟財經精選 · 今日必讀】</b>  ·  <code>{slotLabel}</code>",
   finTrackQuote: "<blockquote>🟡 <b>全球經濟財經賽道</b>  ·  彭博 / WSJ / FT / 路透全付費源\n💹 央行利率 · 匯率大宗 · 美股與加密關聯信號</blockquote>",
-  sectionFinanceFree: "💎 <b>全付費源財經精選</b>  <i>簽到每日免費看 {n} 篇</i>",
+  sectionFinanceFree: "💎 <b>全付費源財經精選</b>  <i>簽到 2 積分/篇 · 限 {n} 篇</i>",
   sectionFinanceAll: "📰 <b>本期財經要聞（共 {total} 條 · 標題全顯）</b>  <i>詳細內容僅限會員</i>",
   sectionFinanceTop5: "📰 <b>本期前 {visible} 條財經標題</b>  <i>（共 {total} 條 · 詳情僅限會員）</i>",
   sectionFinanceMasked: "🔒 <b>更多 VIP 財經要聞（+{hidden} 條）</b>  <i>標題全顯 · 點擊解鎖全文</i>",
@@ -716,11 +716,12 @@ const ZH_HANT = {
     "🔒 <b>財經定時快報詳細內容為會員專享</b>\n\n" +
     "頻道定時推送中彭博 / WSJ / FT / 路透的完整正文與市場影響信號，僅對 <b>經濟財經 VIP</b> 或 <b>AI+財經雙料 VIP（7折）</b> 開放。\n\n" +
     "{vipBanner}\n\n" +
-    "💡 <i>提示：普通用戶完成「📅 每日簽到」後，可在私聊自選試讀今日精選的 <b>5 篇經濟財經報導</b>！</i>",
+    "💡 <i>提示：普通用戶完成「📅 每日簽到」領取 <b>+10 積分</b>（2 分/篇），即可在私聊解鎖今日精選付費財經報導！</i>",
   finVipLockedArticleNotice:
     "🔒 <b>經濟財經 VIP 專屬情報</b>\n\n" +
-    "該條屬於隱藏排位或擴展財經報導，僅限 <b>經濟財經 VIP / 雙料 VIP</b> 免牆直讀。\n\n" +
+    "該篇擴展財經報導正文僅限 <b>經濟財經 VIP / 雙料 VIP</b> 免積分直讀。\n\n" +
     "{vipBanner}",
+  freeStatusBadge: "🆓 免費會員 · 🪙 今日積分餘額：<b>{pointsLeft}/{dailyPoints}</b>（💎 付費/財經 2 分 · ⚡ 快訊 1 分）",
   btnVip: "👑 開通 VIP (USDT 秒生效)",
   btnLang: "🌐 切換語言 / Language",
   btnChannelTranslate: "🌐 一鍵翻譯 / Translate",
@@ -743,28 +744,28 @@ const ZH_HANT = {
     "💳 <b>免實名 USDT / USDC 鏈上自動核銷</b>（零 KYC · Base 手續費 &lt;$0.01 · 到帳約 10 秒開通）：",
   vipLockedArticleNotice:
     "🔒 <b>VIP 專屬深度情報</b>\n\n" +
-    "該條屬於遮擋或進階深度報導，僅限 <b>VIP 會員</b>解鎖完整圖文與正文。\n" +
-    "普通用戶每日簽到後，可查看 <b>📰 今日 2+5</b> 中當前最新整理的 <b>2 篇付費信源 + 5 篇快速資訊</b>，其餘資訊保持 VIP 鎖定。\n\n" +
+    "該篇進階深度報導正文僅限 <b>VIP 會員</b>免積分解鎖閱讀。\n" +
+    "普通用戶每日簽到領取 <b>+10 積分</b> 後，可在 <b>📰 今日資訊</b> 消耗積分解鎖今日精選（💎 2 分/篇 · ⚡ 1 分/篇）。\n\n" +
     "{vipBanner}",
 };
 
 const RU = {
-  kbCheckin: "📅 Отметка дня",
-  kbToday: "📰 Сегодня 2+5",
+  kbCheckin: "📅 Отметка (+10)",
+  kbToday: "📰 Новости ИИ",
   kbPremium: "💎 Платные СМИ",
   kbExtras: "🗣️ Лидеры и ИИ",
   kbVip: "👑 VIP / Статус",
   kbLang: "🌐 Язык",
-  btnCheckin: "📅 Отметиться (ИИ 2+5 / Фин 5)",
-  btnToday: "🤖 Дайджест ИИ (2+5)",
+  btnCheckin: "📅 Отметка (+10 баллов)",
+  btnToday: "🤖 Дайджест ИИ (1-2б)",
   btnVip: "👑 Открыть VIP (USDT)",
   btnLang: "🌐 Сменить язык",
   btnChannelTranslate: "🌐 Перевод / Translate",
   btnGuide: "❓ Инструкция",
   welcomeDm:
     "👋 Добро пожаловать в <b>AI &amp; Macro Finance Radar</b>!\n\n" +
-    "• <b>Ежедневная отметка</b>: бесплатно <b>ИИ (2+5 статей)</b> или <b>Макроэкономика и финансы (5 обзоров)</b> с переводом.\n" +
-    "• <b>VIP (USDT без KYC)</b>: все платные СМИ (Bloomberg/WSJ/FT/Reuters), приоритетные сводки ИИ и комбо со скидкой 30%.\n\n" +
+    "• <b>Ежедневная отметка (+10 баллов)</b>: отмечайтесь бесплатно каждый день и открывайте подборки ИИ и финансов (💎 платные СМИ <b>2 балла</b> · ⚡ новости ИИ <b>1 балл</b>).\n" +
+    "• <b>VIP (USDT без KYC)</b>: безлимитный доступ без баллов к Bloomberg/WSJ/FT/Reuters, сводкам ИИ и комбо со скидкой 30%.\n\n" +
     "👇 Команды запоминать не нужно — пользуйтесь кнопками ниже!",
   pinnedGroupPanel:
     "📌 <b>AI &amp; Macro Finance Radar — Навигация по каналу</b>\n<i>39+ топ-СМИ (Bloomberg/WSJ/FT) · ИИ и глобальные рынки без дублей · USDT без KYC</i>",
@@ -791,26 +792,26 @@ const RU = {
   finVipBannerHeader: "💹 <b>Finance VIP · Bloomberg/WSJ/FT без пейволлов</b>",
   finVipBannerPaywallLine: "<b>Платные финансы</b>  ещё <b>+{count}</b> отчётов ({hours}ч)\n{breakdown}",
   finVipBannerExtrasLine: "<b>Включено в Finance VIP</b>\nПолные статьи Bloomberg · WSJ · FT · Reuters · Рыночные сигналы · Скидка 30% в пакете ИИ+Финансы (USDT без KYC)",
-  btnFinanceToday: "💹 Финансы (5)",
-  btnFinanceCheckin: "📅 Отметка: Финансы (5)",
+  btnFinanceToday: "💹 Финансы (2б)",
+  btnFinanceCheckin: "📅 Отметка: Финансы (+10)",
   btnFinanceVipDetail: "👑 Finance VIP",
   btnBundleSave: "🔥 Дуэт -30%",
 };
 
 const ES = {
-  kbCheckin: "📅 Check-in",
-  kbToday: "📰 Hoy 2+5",
+  kbCheckin: "📅 Check-in (+10)",
+  kbToday: "📰 Noticias IA",
   kbPremium: "💎 Prensa Pro",
   kbExtras: "🗣️ Líderes / Tools",
   kbVip: "👑 VIP / Estado",
   kbLang: "🌐 Idioma",
-  btnCheckin: "📅 Check-in Diario (IA 2+5 / Fin 5)",
+  btnCheckin: "📅 Check-in (+10 Créditos)",
   btnVip: "👑 Desbloquear VIP (USDT)",
   btnLang: "🌐 Cambiar Idioma",
   btnChannelTranslate: "🌐 Traducir / Translate",
-  btnToday: "🤖 Noticias IA (2+5)",
-  btnFinanceToday: "💹 Finanzas (5)",
-  btnFinanceCheckin: "📅 Check-in Finanzas",
+  btnToday: "🤖 Noticias IA (1-2pt)",
+  btnFinanceToday: "💹 Finanzas (2pt)",
+  btnFinanceCheckin: "📅 Check-in Finanzas (+10)",
   btnFinanceVipDetail: "👑 VIP Finanzas",
   btnBundleSave: "🔥 Dúo -30%",
   chooseLangTitle: "🌐 <b>Elige tu idioma preferido</b>",
@@ -839,19 +840,19 @@ const ES = {
 };
 
 const JA = {
-  kbCheckin: "📅 毎日チェックイン",
-  kbToday: "📰 本日の2+5",
+  kbCheckin: "📅 チェックイン(+10)",
+  kbToday: "📰 本日のAI",
   kbPremium: "💎 有料メディア",
   kbExtras: "🗣️ 識者＆ツール",
   kbVip: "👑 VIP / 状態",
   kbLang: "🌐 言語切替",
-  btnCheckin: "📅 チェックイン (AI 2+5 / 金融 5)",
+  btnCheckin: "📅 毎日チェックイン (+10pt)",
   btnVip: "👑 VIP登録 (USDT)",
   btnLang: "🌐 言語を切り替える",
   btnChannelTranslate: "🌐 翻訳 / Translate",
-  btnToday: "🤖 AI速報 (2+5)",
-  btnFinanceToday: "💹 世界金融 (5本)",
-  btnFinanceCheckin: "📅 金融無料チェックイン",
+  btnToday: "🤖 AI速報 (1-2pt)",
+  btnFinanceToday: "💹 世界金融 (2pt)",
+  btnFinanceCheckin: "📅 金融チェックイン (+10pt)",
   btnFinanceVipDetail: "👑 金融 VIP",
   btnBundleSave: "🔥 セット 30%OFF",
   chooseLangTitle: "🌐 <b>表示・翻訳言語を選択してください</b>",
@@ -880,18 +881,19 @@ const JA = {
 };
 
 const KO = {
-  kbCheckin: "📅 출석 체크",
-  kbToday: "📰 오늘 2+5",
+  kbCheckin: "📅 출석 (+10pt)",
+  kbToday: "📰 오늘의 AI",
   kbPremium: "💎 유료 매체",
   kbExtras: "🗣️ 리더 & 도구",
   kbVip: "👑 VIP / 상태",
   kbLang: "🌐 언어 변경",
-  btnCheckin: "📅 출석체크 (AI 2+5 / 금융 5)",
+  btnCheckin: "📅 출석체크 (+10 포인트)",
   btnVip: "👑 VIP 업그레이드 (USDT)",
   btnLang: "🌐 언어 변경",
   btnChannelTranslate: "🌐 번역 / Translate",
-  btnToday: "🤖 AI 뉴스 (2+5)",
-  btnFinanceToday: "💹 글로벌 금융 (5건)",
+  btnToday: "🤖 AI 뉴스 (1-2pt)",
+  btnFinanceToday: "💹 글로벌 금융 (2pt)",
+  btnFinanceCheckin: "📅 금융 출석 (+10pt)",
   chooseLangTitle: "🌐 <b>사용할 언어를 선택하세요</b>",
   langUpdated: "✅ 언어가 <b>{langName}</b>(으)로 변경되었습니다!",
   channelTranslateReady: "🌐 <i><b>{langName}</b>로 번역되었습니다 · 아래 🌐 에서 15개 언어를 전환하세요.</i>",
@@ -904,88 +906,88 @@ const KO = {
 };
 
 const PT = {
-  kbCheckin: "📅 Check-in",
-  kbToday: "📰 Hoje 2+5",
+  kbCheckin: "📅 Check-in (+10)",
+  kbToday: "📰 IA Hoje",
   kbVip: "👑 VIP / Status",
   kbLang: "🌐 Idioma",
-  btnCheckin: "📅 Check-in Diário (Grátis 2+5)",
+  btnCheckin: "📅 Check-in (+10 Créditos)",
   btnVip: "👑 Assinar VIP (USDT)",
   chooseLangTitle: "🌐 <b>Escolha seu idioma</b>",
   langUpdated: "✅ Idioma alterado para <b>{langName}</b>!",
 };
 
 const FR = {
-  kbCheckin: "📅 Check-in",
-  kbToday: "📰 Aujourd'hui 2+5",
+  kbCheckin: "📅 Check-in (+10)",
+  kbToday: "📰 Actus IA",
   kbVip: "👑 VIP / Statut",
   kbLang: "🌐 Langue",
-  btnCheckin: "📅 Check-in Quotidien (Gratuit 2+5)",
+  btnCheckin: "📅 Check-in (+10 Crédits)",
   btnVip: "👑 Passer VIP (USDT)",
   chooseLangTitle: "🌐 <b>Choisissez votre langue</b>",
   langUpdated: "✅ Langue changée en <b>{langName}</b> !",
 };
 
 const DE = {
-  kbCheckin: "📅 Check-in",
-  kbToday: "📰 Heute 2+5",
+  kbCheckin: "📅 Check-in (+10)",
+  kbToday: "📰 KI Heute",
   kbVip: "👑 VIP / Status",
   kbLang: "🌐 Sprache",
-  btnCheckin: "📅 Täglicher Check-in (Gratis 2+5)",
+  btnCheckin: "📅 Check-in (+10 Punkte)",
   btnVip: "👑 VIP freischalten (USDT)",
   chooseLangTitle: "🌐 <b>Sprache auswählen</b>",
   langUpdated: "✅ Sprache geändert zu <b>{langName}</b>!",
 };
 
 const AR = {
-  kbCheckin: "📅 تسجيل يومي",
-  kbToday: "📰 أخبار اليوم 2+5",
+  kbCheckin: "📅 تسجيل (+10)",
+  kbToday: "📰 أخبار اليوم",
   kbVip: "👑 عضوية VIP",
   kbLang: "🌐 اللغة",
-  btnCheckin: "📅 تسجيل يومي (مجاني 2+5)",
+  btnCheckin: "📅 تسجيل يومي (+10 نقاط)",
   btnVip: "👑 تفعيل VIP (USDT)",
   chooseLangTitle: "🌐 <b>اختر لغتك المفضلة</b>",
   langUpdated: "✅ تم تغيير اللغة إلى <b>{langName}</b>!",
 };
 
 const FA = {
-  kbCheckin: "📅 حضور روزانه",
-  kbToday: "📰 اخبار امروز 2+5",
+  kbCheckin: "📅 حضور (+10)",
+  kbToday: "📰 اخبار امروز",
   kbVip: "👑 عضویت VIP",
   kbLang: "🌐 زبان",
-  btnCheckin: "📅 حضور روزانه (رایگان 2+5)",
+  btnCheckin: "📅 حضور روزانه (+10 امتیاز)",
   btnVip: "👑 ارتقا به VIP (USDT)",
   chooseLangTitle: "🌐 <b>زبان مورد نظر خود را انتخاب کنید</b>",
   langUpdated: "✅ زبان به <b>{langName}</b> تغییر یافت!",
 };
 
 const TR = {
-  kbCheckin: "📅 Günlük Giriş",
-  kbToday: "📰 Bugün 2+5",
+  kbCheckin: "📅 Giriş (+10)",
+  kbToday: "📰 Bugün AI",
   kbVip: "👑 VIP / Durum",
   kbLang: "🌐 Dil",
-  btnCheckin: "📅 Günlük Giriş (Ücretsiz 2+5)",
+  btnCheckin: "📅 Günlük Giriş (+10 Puan)",
   btnVip: "👑 VIP Aç (USDT)",
   chooseLangTitle: "🌐 <b>Tercih ettiğiniz dili seçin</b>",
   langUpdated: "✅ Dil <b>{langName}</b> olarak güncellendi!",
 };
 
 const ID = {
-  kbCheckin: "📅 Check-in Harian",
-  kbToday: "📰 Hari Ini 2+5",
+  kbCheckin: "📅 Check-in (+10)",
+  kbToday: "📰 Berita AI",
   kbVip: "👑 VIP / Status",
   kbLang: "🌐 Bahasa",
-  btnCheckin: "📅 Check-in Harian (Gratis 2+5)",
+  btnCheckin: "📅 Check-in (+10 Poin)",
   btnVip: "👑 Upgrade VIP (USDT)",
   chooseLangTitle: "🌐 <b>Pilih bahasa Anda</b>",
   langUpdated: "✅ Bahasa diubah ke <b>{langName}</b>!",
 };
 
 const VI = {
-  kbCheckin: "📅 Điểm danh",
-  kbToday: "📰 Hôm nay 2+5",
+  kbCheckin: "📅 Điểm danh (+10)",
+  kbToday: "📰 Tin AI",
   kbVip: "👑 VIP / Trạng thái",
   kbLang: "🌐 Ngôn ngữ",
-  btnCheckin: "📅 Điểm danh (Miễn phí 2+5)",
+  btnCheckin: "📅 Điểm danh (+10 Điểm)",
   btnVip: "👑 Nâng cấp VIP (USDT)",
   chooseLangTitle: "🌐 <b>Chọn ngôn ngữ của bạn</b>",
   langUpdated: "✅ Đã chuyển ngôn ngữ sang <b>{langName}</b>!",
@@ -1046,6 +1048,32 @@ const KB_LABEL_MAP = new Map([
   ["🔥 24h Surging & Leaders", "tools"],
   ["💰 实战与搞钱模板", "freebies"],
   ["💰 AI Playbooks", "freebies"],
+  // Legacy persistent keyboard aliases preserved for existing user chats
+  ["📅 Daily Check-in", "checkin"],
+  ["📅 每日签到", "checkin"],
+  ["📅 每日簽到", "checkin"],
+  ["📅 Отметка дня", "checkin"],
+  ["📅 Check-in", "checkin"],
+  ["📅 毎日チェックイン", "checkin"],
+  ["📅 출석 체크", "checkin"],
+  ["📅 تسجيل يومي", "checkin"],
+  ["📅 حضور روزانه", "checkin"],
+  ["📅 Günlük Giriş", "checkin"],
+  ["📅 Check-in Harian", "checkin"],
+  ["📅 Điểm danh", "checkin"],
+  ["📰 Today 2+5", "today"],
+  ["📰 Сегодня 2+5", "today"],
+  ["📰 Hoy 2+5", "today"],
+  ["📰 本日の2+5", "today"],
+  ["📰 오늘 2+5", "today"],
+  ["📰 Hoje 2+5", "today"],
+  ["📰 Aujourd'hui 2+5", "today"],
+  ["📰 Heute 2+5", "today"],
+  ["📰 أخبار اليوم 2+5", "today"],
+  ["📰 اخبار امروز 2+5", "today"],
+  ["📰 Bugün 2+5", "today"],
+  ["📰 Hari Ini 2+5", "today"],
+  ["📰 Hôm nay 2+5", "today"],
 ]);
 for (const dict of Object.values(DICTIONARIES)) {
   for (const [key, action] of Object.entries(KB_KEY_TO_ACTION)) {
@@ -1088,50 +1116,54 @@ export function buildLanguageInlineKeyboard(isGroup = false) {
 
 export const LOCALIZED_COMMANDS = {
   "": [
-    { command: "today", description: "🤖 Today's AI Briefing (2+5)" },
-    { command: "finance", description: "💹 Macro Finance Desk (5 Paid)" },
-    { command: "checkin", description: "📅 Daily Check-in (AI 2+5 / Fin 5)" },
+    { command: "checkin", description: "📅 Daily Check-in (+10 Free Credits)" },
+    { command: "today", description: "🤖 Today's AI Briefing (1-2 pts/art)" },
+    { command: "finance", description: "💹 Macro Finance Desk (2 pts/art)" },
     { command: "vip", description: "👑 AI / Finance / Dual 30% OFF VIP" },
     { command: "lang", description: "🌐 Switch Language (15 Languages)" },
     { command: "search", description: "🔍 Search Archive (VIP)" },
     { command: "help", description: "❓ Quick Guide" },
   ],
   zh: [
-    { command: "today", description: "🤖 今日 AI 精选 (2付费+5快讯)" },
-    { command: "finance", description: "💹 今日经济财经 (5篇全付费源)" },
-    { command: "checkin", description: "📅 每日签到自选方向" },
+    { command: "checkin", description: "📅 每日签到领 +10 积分" },
+    { command: "today", description: "🤖 今日 AI 精选 (1-2积分/篇)" },
+    { command: "finance", description: "💹 今日经济财经 (2积分/篇)" },
     { command: "vip", description: "👑 AI / 财经 / 双料7折 VIP" },
     { command: "lang", description: "🌐 切换语言 (全球15语种)" },
     { command: "search", description: "🔍 搜索历史归档 (VIP)" },
     { command: "help", description: "❓ 零口令使用指南" },
   ],
   ru: [
-    { command: "today", description: "📰 Главные новости ИИ (2+5)" },
-    { command: "checkin", description: "📅 Ежедневная отметка" },
+    { command: "checkin", description: "📅 Ежедневная отметка (+10 баллов)" },
+    { command: "today", description: "📰 Главные новости ИИ (1-2б)" },
+    { command: "finance", description: "💹 Глобальные финансы (2б)" },
     { command: "vip", description: "👑 VIP подписка (USDT)" },
     { command: "lang", description: "🌐 Сменить язык" },
     { command: "search", description: "🔍 Поиск по архиву (VIP)" },
     { command: "help", description: "❓ Инструкция" },
   ],
   es: [
-    { command: "today", description: "📰 Noticias IA de hoy (2+5)" },
-    { command: "checkin", description: "📅 Check-in diario gratis" },
+    { command: "checkin", description: "📅 Check-in diario (+10 créditos)" },
+    { command: "today", description: "📰 Noticias IA de hoy (1-2pt)" },
+    { command: "finance", description: "💹 Finanzas globales (2pt)" },
     { command: "vip", description: "👑 Planes VIP (USDT)" },
     { command: "lang", description: "🌐 Cambiar idioma" },
     { command: "search", description: "🔍 Buscar archivo (VIP)" },
     { command: "help", description: "❓ Guía rápida" },
   ],
   ja: [
-    { command: "today", description: "📰 本日のAIニュース (2+5)" },
-    { command: "checkin", description: "📅 毎日チェックイン" },
+    { command: "checkin", description: "📅 毎日チェックイン (+10pt)" },
+    { command: "today", description: "📰 本日のAIニュース (1-2pt)" },
+    { command: "finance", description: "💹 世界経済・金融 (2pt)" },
     { command: "vip", description: "👑 VIPプラン (USDT)" },
     { command: "lang", description: "🌐 言語を切り替え" },
     { command: "search", description: "🔍 アーカイブ検索 (VIP)" },
     { command: "help", description: "❓ 使い方ガイド" },
   ],
   ko: [
-    { command: "today", description: "📰 오늘의 AI 뉴스 (2+5)" },
-    { command: "checkin", description: "📅 매일 출석체크" },
+    { command: "checkin", description: "📅 매일 출석체크 (+10pt)" },
+    { command: "today", description: "📰 오늘의 AI 뉴스 (1-2pt)" },
+    { command: "finance", description: "💹 글로벌 경제·금융 (2pt)" },
     { command: "vip", description: "👑 VIP 멤버십 (USDT)" },
     { command: "lang", description: "🌐 언어 변경" },
     { command: "search", description: "🔍 아카이브 검색 (VIP)" },

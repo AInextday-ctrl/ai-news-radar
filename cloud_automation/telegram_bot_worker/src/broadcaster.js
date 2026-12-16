@@ -143,8 +143,8 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
   const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
   const prefixMap = {
-    "zh-hans": "📡 AI & 全球经济财经雷达｜免墙直读彭博/WSJ/FT AI与宏观财经（同题不刷屏 · 签到自选 AI 2+5 / 财经 5篇 · 免KYC USDT 7折双料）",
-    "zh-hant": "📡 AI & 全球經濟財經雷達｜免牆直讀彭博/WSJ/FT AI與宏觀財經（同題不刷屏 · 簽到自選 AI 2+5 / 財經 5篇 · 免KYC USDT 7折雙料）",
+    "zh-hans": "📡 AI & 全球经济财经雷达｜免墙直读彭博/WSJ/FT AI与宏观财经（同题不刷屏 · 每日签到领积分读精选 · 免KYC USDT 7折双料）",
+    "zh-hant": "📡 AI & 全球經濟財經雷達｜免牆直讀彭博/WSJ/FT AI與宏觀財經（同題不刷屏 · 每日簽到領積分讀精選 · 免KYC USDT 7折雙料）",
     ru: "📡 AI & Macro Finance Radar | Bloomberg/WSJ/FT по ИИ и глобальным рынкам (без дублей · оплата USDT без KYC)",
     es: "📡 AI & Macro Finance Radar | IA y Finanzas Globales de Bloomberg/WSJ/FT (sin spam · VIP USDT sin KYC)",
     ja: "📡 AI & グローバル金融レーダー｜Bloomberg/WSJ/FTの有料AI・経済金融ニュースを15言語で直読（USDT匿名決済・W割引30%OFF）",
@@ -517,7 +517,7 @@ export async function buildFinanceScheduledMessage(
         { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
       ],
       [
-        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "finance") },
+        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
         { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
       ],
       [
@@ -991,21 +991,21 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
 
   const text =
     `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文：</b>1 个频道融合 <b>前沿 AI 情报</b> ＋ <b>全球经济财经</b>（彭博/WSJ/FT/路透）｜同题去重不刷屏｜每日签到自选 <b>AI (2+5)</b> 或 <b>财经 (5篇)</b>｜<b>支持 Base / TRC20 USDT 免实名秒开</b>（独立或双料 7 折）。\n` +
-    `🇷🇺 <b>Русский:</b> Один канал: ИИ + глобальная макроэкономика (Bloomberg/WSJ/FT) без дублей. Мгновенная оплата USDT без KYC (-30% за комбо).\n` +
-    `🇪🇸 <b>Español:</b> IA + Finanzas Globales de Bloomberg/WSJ/FT sin spam. Suscripción anónima con USDT sin KYC (30% DTO dual).\n` +
-    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI＋世界経済金融インテリジェンスを15言語で直読｜KYC不要USDT即時決済（Wパック30%OFF）。\n\n` +
+    `🇨🇳 <b>中文：</b>1 个频道融合 <b>前沿 AI 情报</b> ＋ <b>全球经济财经</b>（彭博/WSJ/FT/路透）｜同题去重不刷屏｜每日签到领 <b>+10 积分</b>自由解锁精选（💎 2 分/篇 · ⚡ 1 分/篇）｜<b>支持 Base / TRC20 USDT 免实名秒开</b>（独立或双料 7 折）。\n` +
+    `🇷🇺 <b>Русский:</b> Один канал: ИИ + глобальная макроэкономика (Bloomberg/WSJ/FT) без дублей. Ежедневная отметка +10 баллов · оплата USDT без KYC (-30% за комбо).\n` +
+    `🇪🇸 <b>Español:</b> IA + Finanzas Globales de Bloomberg/WSJ/FT sin spam. Check-in diario +10 créditos · VIP USDT sin KYC (30% DTO dual).\n` +
+    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI＋世界経済金融インテリジェンスを15言語で直読｜毎日チェックイン+10pt・KYC不要USDT即時決済（Wパック30%OFF）。\n\n` +
     `${vipBanner}\n\n` +
     `#AINews #GlobalFinance #AI资讯 #全球财经 #Macro #Bloomberg #WSJ #FinancialTimes`;
 
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: "📅 Check-in / 每日签到 (AI 2+5 / 财经 5)", url: buildActionDeepLink(env, "checkin") },
+        { text: "📅 Check-in (+10 pts) / 每日签到领积分", url: buildActionDeepLink(env, "checkin") },
       ],
       [
-        { text: "🤖 AI Briefing", url: buildActionDeepLink(env, "today") },
-        { text: "💹 Finance Brief", url: buildActionDeepLink(env, "finance") },
+        { text: "🤖 AI Briefing (1-2 pts)", url: buildActionDeepLink(env, "today") },
+        { text: "💹 Finance Desk (2 pts)", url: buildActionDeepLink(env, "finance") },
       ],
       [
         { text: "👑 VIP & 7折双料", url: buildActionDeepLink(env, "vip") },

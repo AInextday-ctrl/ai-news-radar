@@ -1631,3 +1631,117 @@ test("public real-time flash includes 1 high-value AI leader + 1 latest tool, un
     globalThis.fetch = origFetch;
   }
 });
+
+test("finance check-in button uses one-step ?start=checkin_fin, VIP menu shows live credits, and legacy keyboard aliases work", async () => {
+  const nowIso = new Date().toISOString();
+  const finArts = [
+    {
+      id: "fn_c1",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      published_at: nowIso,
+      title_en: "BOJ Reviews Yield Curve Stance",
+      title_zh: "日本央行评估收益率曲线立场",
+    },
+  ];
+  const users = new Map([
+    [7001, { user_id: 7001, username: "fin_u1", first_name: "F1", lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }],
+    [7002, { user_id: 7002, username: "fin_u2", first_name: "F2", lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }],
+  ]);
+  const checkins = new Set();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DAILY_CHECKIN_POINTS: "10",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id")) return users.get(this._args[0]) || null;
+            if (sql.includes("FROM daily_checkins")) return checkins.has(this._args[0]) ? { streak_days: 1 } : null;
+            if (sql.includes("FROM system_state")) return { value: "0" };
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM daily_reads")) return { results: [] };
+            if (sql.includes("GROUP BY source")) return { results: [{ source: "Bloomberg", cnt: 3 }] };
+            if (sql.includes("category = 'finance'")) return { results: finArts };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT OR IGNORE INTO daily_checkins")) checkins.add(this._args[0]);
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Finance channel card button links directly to ?start=checkin_fin with credits copy
+    const finCard = await buildFinanceScheduledMessage(mockEnv, finArts, { lang: "zh-hans", slotLabel: "Asia Open" });
+    const markupStr = JSON.stringify(finCard.replyMarkup);
+    assert.ok(markupStr.includes("?start=checkin_fin"), "Finance check-in button must link to ?start=checkin_fin");
+    assert.ok(markupStr.includes("签到领积分"), "Finance check-in button label must reflect credits system");
+    assert.ok(!markupStr.includes("5篇"), "Must not retain legacy 5篇 label on finance check-in button");
+
+    // 2. Un-checked-in user clicking ?start=checkin_fin checks in (+10 credits) AND opens Finance DM in 1 step
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 7001, type: "private" }, from: { id: 7001, language_code: "zh-hans" }, text: "/start checkin_fin" },
+    });
+    assert.ok(checkins.has(7001), "checkin_fin must complete daily check-in");
+    assert.ok(tgCalls.some((c) => (c.body.text || "").includes("+10 积分")));
+    assert.ok(
+      tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("日本央行评估收益率曲线立场")),
+      "checkin_fin must immediately deliver Finance DM briefing after claiming credits"
+    );
+
+    // 3. Un-checked-in user opening /finance gets gated with checkin:fin callback, then 1 tap opens Finance
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 7002, type: "private" }, from: { id: 7002, language_code: "zh-hans" }, text: "/finance" },
+    });
+    const gateMsg = tgCalls.find((c) => (c.body.text || "").includes("当前积分余额：0 积分"));
+    assert.ok(gateMsg, "Un-checked-in /finance must hit 0-credit gate");
+    assert.ok(JSON.stringify(gateMsg.body.reply_markup).includes('"checkin:fin"'));
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_fin_ck", from: { id: 7002, language_code: "zh-hans" }, data: "checkin:fin" },
+    });
+    assert.ok(checkins.has(7002));
+    assert.ok(tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("日本央行评估收益率曲线立场")));
+
+    // 4. /vip status badge displays live credits balance (10/10) instead of legacy 2+5
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 7001, type: "private" }, from: { id: 7001, language_code: "zh-hans" }, text: "/vip" },
+    });
+    const vipText = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(vipText.includes("今日积分余额：<b>10/10</b>"), "VIP status bar must show live credits balance");
+
+    // 5. Legacy reply keyboard labels continue matching cleanly
+    assert.equal(matchKeyboardAction("📰 Today 2+5"), "today");
+    assert.equal(matchKeyboardAction("📅 每日签到"), "checkin");
+    assert.equal(matchKeyboardAction("📅 签到领积分"), "checkin");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

@@ -111,6 +111,7 @@ function resolvePendingTranslationTrack(pendingId) {
 async function sendCheckinPointsGateDm(env, user, track = "ai") {
   const lang = user.lang || "en";
   const quotas = getQuotas(env);
+  const checkinCb = track === "fin" ? "checkin:fin" : "checkin:ai";
   const vipCb = track === "fin" ? "vip:track:finance" : "vip:track:bundle";
   const langCb = track === "fin" ? "menu:lang:fin" : "menu:lang:ai";
   await sendMessage(
@@ -120,7 +121,7 @@ async function sendCheckinPointsGateDm(env, user, track = "ai") {
     {
       reply_markup: {
         inline_keyboard: [
-          [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
+          [{ text: t(lang, "btnCheckin"), callback_data: checkinCb }],
           [
             { text: t(lang, "btnVip"), callback_data: vipCb },
             { text: t(lang, "btnLang"), callback_data: langCb },
@@ -1363,14 +1364,18 @@ async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null
     track === "finance" ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang);
 
   const fmtDate = (iso) => String(iso || "").slice(0, 16).replace("T", " ");
-  const aiStatus = aiVip ? `✅ ${fmtDate(user.vip_until)} UTC` : "🆓 2+5";
-  const finStatus = finVip ? `✅ ${fmtDate(user.fin_vip_until)} UTC` : "🆓 5";
+  const isZhLang = lang === "zh-hans" || lang === "zh-hant";
+  const creditTag = isZhLang ? "🪙 签到积分" : "🪙 Credits";
+  const aiStatus = aiVip ? `✅ ${fmtDate(user.vip_until)} UTC` : creditTag;
+  const finStatus = finVip ? `✅ ${fmtDate(user.fin_vip_until)} UTC` : creditTag;
   let statusLine = "";
   if (anyVip) {
     statusLine = `👑 <b>AI VIP:</b> ${aiStatus}  |  <b>Finance VIP:</b> ${finStatus}\n\n`;
   } else {
     const q = await getUserDailyQuotaState(env, user.user_id);
     statusLine = `${t(lang, "freeStatusBadge", {
+      pointsLeft: q.pointsLeft,
+      dailyPoints: q.dailyPoints,
       premLeft: q.premLeft,
       premMax: q.premMax,
       stdLeft: q.stdLeft,
@@ -1472,7 +1477,7 @@ async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null
   }
 }
 
-async function handleCheckinAction(env, user) {
+async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
   const lang = user.lang || "en";
   const { alreadyCheckedIn, streak } = await performDailyCheckin(env, user.user_id);
   const q = await getUserDailyQuotaState(env, user.user_id);
@@ -1502,7 +1507,13 @@ async function handleCheckinAction(env, user) {
     return;
   }
 
-  // Self-selection between AI (2+5) and Macro Finance (5 paid sources)
+  // One-step track check-in (e.g. clicking "📅 Check-in Finance" button on Finance card or gated Finance/AI DM)
+  if (targetTrack === "fin" || targetTrack === "ai") {
+    await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+    return dispatchTranslatedBriefingDm(env, user, targetTrack);
+  }
+
+  // Generic check-in: self-selection between AI (1-2 pts/art) and Macro Finance (2 pts/art)
   await sendMessage(env, user.user_id, `${summaryMsg}\n\n${t(lang, "checkinPickPrompt")}`, {
     reply_markup: {
       inline_keyboard: [
@@ -1947,6 +1958,8 @@ async function handlePrivateMessage(env, msg) {
     if (payload.startsWith("art_")) {
       return openArticleForUser(env, user, payload.slice(4));
     }
+    if (payload === "checkin_fin") return handleCheckinAction(env, user, { targetTrack: "fin" });
+    if (payload === "checkin_ai") return handleCheckinAction(env, user, { targetTrack: "ai" });
     if (payload === "checkin") return handleCheckinAction(env, user);
     if (payload === "today") return sendTodayBriefingDm(env, user);
     if (payload === "finance") return sendFinanceBriefingDm(env, user);
@@ -2298,9 +2311,10 @@ async function handleCallbackQuery(env, cb) {
     return openArticleForUser(env, user, data.slice(4));
   }
 
-  if (data === "checkin") {
+  if (data === "checkin" || data === "checkin:ai" || data === "checkin:fin") {
     await answerCallbackQuery(env, cb.id);
-    return handleCheckinAction(env, user);
+    const targetTrack = data === "checkin:fin" ? "fin" : data === "checkin:ai" ? "ai" : "";
+    return handleCheckinAction(env, user, { targetTrack });
   }
 
   if (data === "today" || data === "today:ai") {
