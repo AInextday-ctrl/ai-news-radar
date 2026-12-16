@@ -347,7 +347,7 @@ export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardL
 
   const premRes = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE category = 'news' AND is_premium = 1
+     WHERE category = 'news' AND is_premium = 1 AND COALESCE(pushed_public, 0) = 0
      ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
      LIMIT 25`
   )
@@ -356,15 +356,15 @@ export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardL
 
   const stdRes = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE category = 'news' AND is_premium = 0
+     WHERE category = 'news' AND is_premium = 0 AND COALESCE(pushed_public, 0) = 0
      ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
      LIMIT 25`
   )
     .bind(sinceIso)
     .all();
 
-  const allPrem = premRes.results || [];
-  const allStd = stdRes.results || [];
+  const allPrem = (premRes.results || []).filter((item) => Number(item?.pushed_public || 0) !== 1);
+  const allStd = (stdRes.results || []).filter((item) => Number(item?.pushed_public || 0) !== 1);
 
   const { primaryLeads, followups } = rankAndDisperseNews([...allPrem, ...allStd]);
   const usedIds = new Set();
@@ -437,14 +437,14 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
   const sinceIso = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
   const finRes = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE category = 'finance'
+     WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0
      ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, COALESCE(quality_score, 0) DESC, published_at DESC
      LIMIT 80`
   )
     .bind(sinceIso)
     .all();
 
-  const allFin = finRes.results || [];
+  const allFin = (finRes.results || []).filter((item) => Number(item?.pushed_public || 0) !== 1);
   if (!allFin.length) {
     return { freeFinance: [], maskedFinance: [], totalAvailable: 0 };
   }

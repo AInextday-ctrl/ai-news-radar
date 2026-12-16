@@ -32,7 +32,7 @@ import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js
 import { getVisibleHtmlLength, sendRichPhotoOrMessage } from "../src/telegram.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
-import { isUserInDndWindow } from "../src/db.js";
+import { getTodayOrderedBriefing, getTodayOrderedFinanceBriefing, isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
   formatTweetCardHtml,
@@ -2264,6 +2264,239 @@ test("real-user reading UX: DM photo cards fit <=1024 chars without English leak
       tgCalls.some((c) => c.method === "sendPhoto" && c.body.caption.includes("欧洲央行降息")),
       "Already-unlocked credit article must re-open cleanly from library finvip_ link"
     );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=1) via DM briefing, forged art_/fin_/vip_, artpage, or tr_ preview", async () => {
+  const nowIso = new Date().toISOString();
+  const articles = [
+    {
+      id: "rt_ai_1",
+      category: "news",
+      source: "Bloomberg",
+      is_premium: 1,
+      pushed_public: 1,
+      quality_score: 96,
+      published_at: nowIso,
+      title_en: "Realtime Flash: OpenAI Secures Sovereign Chip Deal",
+      title_zh: "实时快讯：OpenAI 敲定主权算力芯片协议",
+      summary_en: "Realtime VIP summary",
+      summary_zh: "实时 VIP 摘要",
+      body_en: "REALTIME_AI_SECRET_BODY",
+      body_zh: "实时突发绝密正文内容",
+    },
+    {
+      id: "free_ai_1",
+      category: "news",
+      source: "Financial Times",
+      is_premium: 1,
+      pushed_public: 0,
+      quality_score: 90,
+      published_at: nowIso,
+      title_en: "Free Checkin Pick: EU AI Compute Subsidies",
+      title_zh: "签到精选：欧盟推出算力补贴计划",
+      summary_en: "Checkin AI summary",
+      summary_zh: "签到精选摘要",
+      body_en: "FREE_CHECKIN_AI_BODY",
+      body_zh: "签到可看正文",
+    },
+    {
+      id: "rt_tool_10",
+      category: "tools",
+      source: "24h Surging · GitHub",
+      is_premium: 0,
+      pushed_public: 1,
+      author: JSON.stringify({ rank: 10, total: 10, sector_en: "Agent", sector_zh: "智能体" }),
+      published_at: nowIso,
+      title_en: "Realtime Flash Tool Rank 10",
+      title_zh: "实时焦点附带飙升工具",
+      body_en: "RT_TOOL_SECRET_BODY",
+      body_zh: "实时工具绝密正文",
+    },
+    {
+      id: "fn_rt_1",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      pushed_public: 1,
+      quality_score: 95,
+      published_at: nowIso,
+      title_en: "Channel Finance Flash: Fed Emergency Liquidity Facility",
+      title_zh: "频道定时财经快报：美联储启动紧急流动性工具",
+      summary_en: "Channel finance summary",
+      summary_zh: "频道财经摘要",
+      body_en: "REALTIME_FINANCE_SECRET_BODY",
+      body_zh: "频道财经绝密正文",
+    },
+    {
+      id: "fn_free_1",
+      category: "finance",
+      source: "Wall Street Journal",
+      is_premium: 1,
+      pushed_public: 0,
+      quality_score: 88,
+      published_at: nowIso,
+      title_en: "DM Finance Free Slot 1",
+      title_zh: "财经签到自选第 1 篇",
+      summary_en: "DM finance free summary",
+      summary_zh: "财经签到自选摘要",
+      body_en: "FREE_FINANCE_BODY",
+      body_zh: "财经自选可看正文",
+    },
+  ];
+
+  const users = new Map([
+    [9501, { user_id: 9501, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: "__search_ai__" }],
+    [9502, { user_id: 9502, lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z", fin_vip_until: null, pending_article_id: null }], // AI-only VIP
+    [9503, { user_id: 9503, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }], // Un-checked-in non-VIP
+  ]);
+  const checkedInUsers = new Set([9501, 9502]);
+  const dailyReads = [
+    // Even if an old pre-fix read record existed for a pushed_public=1 item, server must block re-opening!
+    { user_id: 9501, read_date: new Date().toISOString().slice(0, 10), article_id: "fn_rt_1", tier: "finance" },
+  ];
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    FREE_PREMIUM_QUOTA: "2",
+    FREE_STANDARD_QUOTA: "5",
+    FINANCE_FREE_QUOTA: "5",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            const s = sql.toLowerCase();
+            if (s.includes("from users where user_id")) return users.get(this._args[0]) || null;
+            if (s.includes("from articles where id")) return articles.find((a) => a.id === this._args[0]) || null;
+            if (s.includes("from daily_checkins")) {
+              return checkedInUsers.has(this._args[0]) ? { streak_days: 1 } : null;
+            }
+            if (s.includes("from system_state")) return { value: "0" };
+            return null;
+          },
+          async all() {
+            const s = sql.toLowerCase();
+            if (s.includes("from daily_reads")) {
+              const uid = this._args[0];
+              return { results: dailyReads.filter((r) => r.user_id === uid) };
+            }
+            if (s.includes("category = 'news'") && s.includes("is_premium = 1")) {
+              return { results: articles.filter((a) => a.category === "news" && a.is_premium === 1) };
+            }
+            if (s.includes("category = 'news'") && s.includes("is_premium = 0")) {
+              return { results: articles.filter((a) => a.category === "news" && a.is_premium === 0) };
+            }
+            if (s.includes("category = 'finance'")) {
+              return { results: articles.filter((a) => a.category === "finance") };
+            }
+            return { results: [] };
+          },
+          async run() {
+            const s = sql.toLowerCase();
+            if (s.includes("insert or ignore into daily_reads")) {
+              const [user_id, read_date, article_id, tier] = this._args;
+              dailyReads.push({ user_id, read_date, article_id, tier });
+            }
+            if (s.includes("update users set pending_article_id")) {
+              const [pid, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) u.pending_article_id = pid;
+            }
+            if (s.includes("update users set lang = ?")) {
+              const [nl, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) u.lang = nl;
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Briefing pool selectors exclude all pushed_public=1 articles from free slots
+    const aiPool = await getTodayOrderedBriefing(mockEnv, { premiumLimit: 2, standardLimit: 5, teaserLimit: 4 });
+    assert.ok(!aiPool.freePremium.some((a) => a.id === "rt_ai_1"), "pushed_public=1 AI article must NOT enter freePremium");
+    assert.ok(aiPool.freePremium.some((a) => a.id === "free_ai_1"), "Unpushed AI premium article stays available for check-in");
+
+    const finPool = await getTodayOrderedFinanceBriefing(mockEnv, { freeLimit: 5, teaserLimit: 4 });
+    assert.ok(!finPool.freeFinance.some((a) => a.id === "fn_rt_1"), "pushed_public=1 Finance article must NOT enter freeFinance");
+    assert.ok(finPool.freeFinance.some((a) => a.id === "fn_free_1"), "Unpushed Finance article stays available for 5/day self-selection");
+
+    // 2. Checked-in free user attempting forged /start art_rt_ai_1, /start vip_rt_ai_1, artpage:rt_ai_1, and rt_tool_10 -> ALL BLOCKED!
+    for (const payload of ["/start rt_ai_1", "/start art_rt_ai_1", "/start vip_rt_ai_1", "/start art_rt_tool_10"]) {
+      tgCalls.length = 0;
+      await handleTelegramUpdate(mockEnv, {
+        message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: payload },
+      });
+      assert.ok(
+        !tgCalls.some((c) => JSON.stringify(c.body).includes("实时突发绝密正文内容") || JSON.stringify(c.body).includes("实时工具绝密正文")),
+        `Free user must NEVER open pushed_public=1 article via ${payload}`
+      );
+      assert.ok(
+        tgCalls.some((c) => (c.body?.text || "").includes("实时快讯") || (c.body?.text || "").includes("VIP")),
+        `Should return VIP locked notice for ${payload}`
+      );
+    }
+
+    // 3. Checked-in free user calling artpage: on pushed_public=1 or forging /start fin_fn_rt_1 -> BLOCKED even with stale daily_reads!
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_leak_page", from: { id: 9501, language_code: "zh-hans" }, data: "artpage:rt_ai_1:1", message: { chat: { id: 9501 }, message_id: 99 } },
+    });
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: "/start fin_fn_rt_1" },
+    });
+    assert.ok(
+      !tgCalls.some((c) => JSON.stringify(c.body).includes("频道财经绝密正文") || JSON.stringify(c.body).includes("实时突发绝密正文内容")),
+      "Forcing fin_ or artpage: on pushed_public=1 must ALWAYS be blocked"
+    );
+
+    // 4. Cross-track forgery: AI-only VIP crafting /start vip_fn_free_1 (Finance VIP link on Finance item) must be blocked!
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9502, type: "private" }, from: { id: 9502, language_code: "zh-hans" }, text: "/start vip_fn_free_1" },
+    });
+    assert.ok(
+      !tgCalls.some((c) => JSON.stringify(c.body).includes("财经自选可看正文")),
+      "AI-only VIP crafting vip_<fin_id> must NOT unlock Finance item"
+    );
+
+    // 5. Un-checked-in non-VIP clicking channel ?start=tr_flash_en -> sees check-in CTA & does NOT see rt_ai_1
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: "/start tr_flash_en" },
+    });
+    const trOut = tgCalls.find((c) => c.method === "sendPhoto" || c.method === "sendMessage");
+    const trTxt = trOut?.body?.caption || trOut?.body?.text || "";
+    assert.ok(!trTxt.includes("OpenAI 敲定主权算力芯片协议") && !trTxt.includes("rt_ai_1"), "tr_flash_en preview must NOT leak rt_ai_1");
+    assert.ok(trTxt.includes("尚未签到") && JSON.stringify(trOut?.body?.reply_markup || {}).includes("checkin:ai"), "Un-checked-in tr_ preview must show check-in CTA");
+
+    // 6. Pending __search_ai__ sentinel cleared silently when user switches language without emitting articleNotFound
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_lang_search", from: { id: 9501, language_code: "zh-hans" }, data: "lang:en" },
+    });
+    assert.equal(users.get(9501).pending_article_id, null);
+    assert.ok(!tgCalls.some((c) => (c.body?.text || "").includes("未找到该资讯")), "Must NOT show articleNotFound when pending was __search_ai__");
   } finally {
     globalThis.fetch = origFetch;
   }

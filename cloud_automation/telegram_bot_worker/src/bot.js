@@ -146,13 +146,20 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
   const vip = isUserVip(user);
   const quotas = getQuotas(env);
   let effectiveIntro = introText;
+  let needCheckinAction = false;
   if (!vip) {
     const qState = await getUserDailyQuotaState(env, user.user_id);
     if (!qState.checkedIn && !allowPreview) {
       return sendCheckinPointsGateDm(env, user, "ai");
     }
-    if (!effectiveIntro && qState.checkedIn) {
-      const isZh = lang === "zh-hans" || lang === "zh-hant";
+    const isZh = lang === "zh-hans" || lang === "zh-hant";
+    if (!qState.checkedIn) {
+      needCheckinAction = true;
+      const hint = isZh
+        ? `🪙 <i>尚未签到（0/${qState.dailyPoints} 积分）· 签到领积分后即可点击下方标题解锁</i>`
+        : `🪙 <i>Not checked in (0/${qState.dailyPoints} credits) · Tap Check-in below to unlock reading</i>`;
+      effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
+    } else if (!effectiveIntro && qState.checkedIn) {
       effectiveIntro = isZh
         ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费 2 分/篇 · ⚡ 快讯 1 分/篇）</i>`
         : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)</i>`;
@@ -266,6 +273,7 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
 
   // Mobile-crisp 3-row layout: Track Switch (2) -> AI Zone (2) -> Short Utilities (3, zero truncation!)
   const rows = [
+    ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: "checkin:ai" }]] : []),
     [
       { text: `✓ ${t(lang, "trackSelectAiTab")}`, callback_data: "today:ai" },
       { text: t(lang, "trackSelectFinTab"), callback_data: "today:finance" },
@@ -294,12 +302,19 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
   const finVip = isUserFinVip(user);
   const quotas = getQuotas(env);
   let effectiveIntro = introText;
+  let needCheckinAction = false;
   if (!finVip) {
     const qState = await getUserDailyQuotaState(env, user.user_id);
     if (!qState.checkedIn && !allowPreview) {
       return sendCheckinPointsGateDm(env, user, "fin");
     }
-    if (!effectiveIntro && qState.checkedIn) {
+    if (!qState.checkedIn) {
+      needCheckinAction = true;
+      const hint = isZh
+        ? `🪙 <i>尚未签到（0/${qState.dailyPoints} 积分）· 签到领积分后即可点击下方标题解锁</i>`
+        : `🪙 <i>Not checked in (0/${qState.dailyPoints} credits) · Tap Check-in below to unlock reading</i>`;
+      effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
+    } else if (!effectiveIntro && qState.checkedIn) {
       effectiveIntro = isZh
         ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费财经 2 分/篇）</i>`
         : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts / report)</i>`;
@@ -389,6 +404,7 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
 
   // Mobile-crisp 3-row layout: Track Switch (2) -> Finance Library & Search (2) -> Short Utilities (2-3, zero truncation!)
   const rows = [
+    ...(needCheckinAction ? [[{ text: t(lang, "btnFinanceCheckin"), callback_data: "checkin:fin" }]] : []),
     [
       { text: t(lang, "trackSelectAiTab"), callback_data: "today:ai" },
       { text: `✓ ${t(lang, "trackSelectFinTab")}`, callback_data: "today:finance" },
@@ -1171,10 +1187,11 @@ async function sendVipLockedNotice(env, user, track = "ai", reason = "locked") {
 
   const vipBanner = await buildVipUnlockBannerHtml(env, lang);
   const qState = await getUserDailyQuotaState(env, user.user_id);
+  const noticeKey = reason === "realtime" ? "realtimeVipOnlyNotice" : "vipLockedArticleNotice";
   const secondBtn = qState.checkedIn
     ? { text: t(lang, "btnBackToday"), callback_data: "today" }
     : { text: t(lang, "btnCheckin"), callback_data: "checkin" };
-  await sendMessage(env, user.user_id, t(lang, "vipLockedArticleNotice", { vipBanner }), {
+  await sendMessage(env, user.user_id, t(lang, noticeKey, { vipBanner }), {
     reply_markup: {
       inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }], [secondBtn]],
     },
@@ -1208,10 +1225,15 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   if (article.category === "finance") {
     const finVip = isUserFinVip(user);
     if (!finVip) {
+      // Real-time / channel-pushed items (`pushed_public = 1`) remain strictly VIP-only across all links.
+      if (Number(article.pushed_public || 0) === 1 || mode === "vip_fin_rt") {
+        await sendVipLockedNotice(env, user, "finance", "realtime");
+        return;
+      }
       const qState = await getUserDailyQuotaState(env, user.user_id);
       const alreadyReadToday = qState.readIds.has(article.id);
-      if ((mode === "vip_fin" || mode === "vip_fin_rt") && !alreadyReadToday) {
-        await sendVipLockedNotice(env, user, "finance", mode === "vip_fin_rt" ? "realtime" : "locked");
+      if ((mode === "vip_fin" || mode === "vip_ai") && !alreadyReadToday) {
+        await sendVipLockedNotice(env, user, "finance", "locked");
         return;
       }
       if (!alreadyReadToday) {
@@ -1285,10 +1307,15 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
     const isVipOnlyCategory = article.category !== "news" && !isFreeSample;
 
     // 1. Access & Quota Enforcement for Free Users (AI Track)
+    // Channel real-time flash items (`pushed_public = 1`) stay strictly VIP-only even if they overlap free-sample heuristics.
+    if (!vip && Number(article.pushed_public || 0) === 1) {
+      await sendVipLockedNotice(env, user, "ai", "realtime");
+      return;
+    }
     if (!vip && !isFreeSample) {
       const qState = await getUserDailyQuotaState(env, user.user_id);
       const alreadyReadToday = qState.readIds.has(article.id);
-      if (mode === "vip_ai" && !alreadyReadToday) {
+      if ((mode === "vip_ai" || mode === "vip_fin" || mode === "vip_fin_rt") && !alreadyReadToday) {
         await sendVipLockedNotice(env, user, "ai", "locked");
         return;
       }
@@ -1628,17 +1655,20 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
     finMax: q.finMax,
   });
 
-  // Seamless UX: if user clicked a check-in-eligible headline first, open that article right away!
+  // Seamless UX: if user clicked a check-in-eligible headline or pending translation first, resume it right away!
   if (user.pending_article_id) {
     const targetId = user.pending_article_id;
     await setPendingArticle(env, user.user_id, null);
-    await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
     const trTrack = resolvePendingTranslationTrack(targetId);
     if (trTrack) {
+      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
       return dispatchTranslatedBriefingDm(env, user, trTrack);
     }
-    await openArticleForUser(env, user, targetId);
-    return;
+    if (!String(targetId).startsWith("__")) {
+      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+      await openArticleForUser(env, user, targetId);
+      return;
+    }
   }
 
   // One-step track check-in (e.g. clicking "📅 Check-in Finance" button on Finance card or gated Finance/AI DM)
@@ -2295,6 +2325,7 @@ async function handlePrivateMessage(env, msg) {
       if (isUserFinVip(user)) {
         return openArticleForUser(env, user, artId, { mode: "vip_fin_rt" });
       }
+      await setPendingArticle(env, user.user_id, null);
       return sendVipLockedNotice(env, user, "finance", "realtime");
     }
     if (payload.startsWith("finvip_")) {
@@ -2306,6 +2337,7 @@ async function handlePrivateMessage(env, msg) {
       if (qState.readIds.has(artId)) {
         return openArticleForUser(env, user, artId, { mode: "free_fin" });
       }
+      await setPendingArticle(env, user.user_id, null);
       return sendVipLockedNotice(env, user, "finance", "locked");
     }
     if (payload.startsWith("fin_")) {
@@ -2316,6 +2348,7 @@ async function handlePrivateMessage(env, msg) {
       if (isUserAiVip(user)) {
         return openArticleForUser(env, user, artId, { mode: "vip_ai" });
       }
+      await setPendingArticle(env, user.user_id, null);
       const vipBanner = await buildVipUnlockBannerHtml(env, lang);
       await sendMessage(env, user.user_id, t(lang, "realtimeVipOnlyNotice", { vipBanner }), {
         reply_markup: {
@@ -2339,6 +2372,7 @@ async function handlePrivateMessage(env, msg) {
       if (qState.readIds.has(target)) {
         return openArticleForUser(env, user, target, { mode: "free" });
       }
+      await setPendingArticle(env, user.user_id, null);
       return sendVipLockedNotice(env, user, "ai", "locked");
     }
     if (payload.startsWith("art_")) {
@@ -2656,11 +2690,16 @@ async function handleCallbackQuery(env, cb) {
     if (!article || !cb.message) {
       return answerCallbackQuery(env, cb.id);
     }
-    if (!isUserVipForArticle(user, article) && !isFreeSampleItem(article)) {
+    if (!isUserVipForArticle(user, article) && (Number(article.pushed_public || 0) === 1 || !isFreeSampleItem(article))) {
       const qState = await getUserDailyQuotaState(env, user.user_id);
-      if (!qState.readIds.has(article.id)) {
+      if (Number(article.pushed_public || 0) === 1 || !qState.readIds.has(article.id)) {
         await answerCallbackQuery(env, cb.id, "VIP only", true);
-        return sendVipLockedNotice(env, user, article.category === "finance" ? "finance" : "ai", "locked");
+        return sendVipLockedNotice(
+          env,
+          user,
+          article.category === "finance" ? "finance" : "ai",
+          Number(article.pushed_public || 0) === 1 ? "realtime" : "locked"
+        );
       }
     }
     const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
@@ -2839,7 +2878,9 @@ async function handleCallbackQuery(env, cb) {
         if (trTrack) {
           return dispatchTranslatedBriefingDm(env, user, trTrack, { allowPreview: true });
         }
-        return openArticleForUser(env, user, targetId);
+        if (!String(targetId).startsWith("__")) {
+          return openArticleForUser(env, user, targetId);
+        }
       }
       if (isUserAnyVip(user)) {
         return sendTodayBriefingDm(env, user);
