@@ -294,6 +294,7 @@ def localize_cover_image(
     prefix: str,
     proxies: Optional[Dict[str, str]] = None,
     referer: Optional[str] = None,
+    strict_local: bool = False,
 ) -> Optional[str]:
     """Download external image into `public/images/<prefix>_<hash>.jpg`, returning `/images/...`."""
     if not img_url:
@@ -356,7 +357,7 @@ def localize_cover_image(
             return public_url
         except Exception:
             pass
-    return u
+    return None if strict_local else u
 
 
 def fetch_html_multi_tier(
@@ -847,4 +848,187 @@ def extract_structured_article(
     if inline_videos:
         out["has_video"] = True
         out["video_url"] = inline_videos[0]["url"]
+    return out
+
+
+_SYND_STOPWORDS = {
+    "the", "and", "for", "with", "from", "into", "over", "amid", "after", "that",
+    "this", "says", "said", "will", "plans", "plan", "about", "more", "than",
+    "have", "been", "being", "their", "they", "what", "when", "where", "how",
+    "why", "new", "its", "are", "was", "were", "has", "had", "not", "but", "all",
+    "out", "can", "could", "would", "should", "may", "might", "also", "other",
+    "news", "stock", "stocks", "market", "markets", "report", "update", "opinion",
+    "barrons", "barron", "economist", "marketwatch", "nikkei", "asia", "block",
+}
+
+_WIRE_PREFIX_RE = re.compile(
+    r"^(?:By\s+[^()\n]{2,60}\s*\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]\s*|"
+    r"[A-Z][A-Z\s,/.]{1,35}\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]\s*|"
+    r"\((?:Reuters|Bloomberg|Dow\s+Jones|MarketWatch)\)\s*[-–—:]+\s*)",
+    re.I,
+)
+
+_SYND_OPEN_HOSTS = (
+    "finance.yahoo.com",
+    "yahoo.com",
+    "msn.com",
+    "morningstar.com",
+    "marketscreener.com",
+    "cnbc.com",
+    "investing.com",
+    "tradingview.com",
+    "benzinga.com",
+    "aol.com",
+    "coindesk.com",
+    "theblock.co",
+    "decrypt.co",
+    "apnews.com",
+    "bbc.com",
+    "theguardian.com",
+)
+
+
+def _extract_clean_slug_tokens(url: str, title: str = "") -> List[str]:
+    """Build normalized search tokens from title or URL slug (never keeping leading hyphens)."""
+    text = (title or "").strip()
+    if len(text) < 16 and url:
+        path = urlparse(url).path.rstrip("/")
+        slug = path.split("/")[-1] if path else ""
+        slug = re.sub(r"\.(?:html?|php|aspx)$", "", slug, flags=re.I)
+        slug = re.sub(r"-[a-f0-9]{6,}$", "", slug, flags=re.I)
+        slug = re.sub(r"^-+|-+$", "", slug)
+        text = re.sub(r"[-_]+", " ", slug).strip()
+    raw_words = re.findall(r"[A-Za-z0-9]{3,}", text.lower())
+    out: List[str] = []
+    seen = set()
+    for w in raw_words:
+        if w in _SYND_STOPWORDS or w.isdigit():
+            continue
+        if w not in seen:
+            seen.add(w)
+            out.append(w)
+    return out
+
+
+def fetch_syndication_corroboration(
+    url: str,
+    title: str = "",
+    source_domain: str = "",
+    proxies: Optional[Dict[str, str]] = None,
+    extra_noise_phrases: Tuple[str, ...] = (),
+    bad_image_tokens: Tuple[str, ...] = (),
+    min_overlap: float = 0.35,
+) -> Dict[str, Any]:
+    """
+    Entity-verified syndication/corroboration fallback for metered/hard-paywall finance outlets.
+    - Enforces >= 35% bidirectional keyword overlap (AGENTS.md §1.7)
+    - Strips leading wire agency prefixes (AGENTS.md §1.1)
+    - Strips leading hyphens from slugs before search queries (AGENTS.md §1.5)
+    """
+    out: Dict[str, Any] = {"paragraphs": [], "cover_image": None, "synd_source": "", "synd_url": ""}
+    ref_tokens = _extract_clean_slug_tokens(url, title)
+    if len(ref_tokens) < 3:
+        return out
+
+    query = " ".join(ref_tokens[:7])
+    rss_urls = [
+        f"https://news.google.com/rss/search?q={quote(query)}&hl=en-US&gl=US&ceid=US:en",
+        f"https://www.bing.com/news/search?q={quote(query)}&format=rss",
+    ]
+
+    candidates: List[Tuple[int, str, str]] = []
+    seen_links = set()
+    for rss_u in rss_urls:
+        xml_text: Optional[str] = None
+        if HAS_CURL_CFFI and cffi_requests is not None:
+            try:
+                r = cffi_requests.get(rss_u, impersonate="chrome124", headers=DEFAULT_HEADERS, proxies=proxies, timeout=10)
+                if r.status_code == 200 and len(r.text) > 300:
+                    xml_text = r.text
+            except Exception:
+                pass
+        if not xml_text and HAS_REQUESTS and requests is not None:
+            try:
+                r = requests.get(rss_u, headers=DEFAULT_HEADERS, proxies=proxies, timeout=10)
+                if r.status_code == 200 and len(r.text) > 300:
+                    xml_text = r.text
+            except Exception:
+                pass
+        if not xml_text:
+            continue
+
+        for item_m in re.finditer(r"<item>(.*?)</item>", xml_text, re.DOTALL | re.I):
+            blk = item_m.group(1)
+            tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", blk, re.DOTALL | re.I)
+            lm = re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", blk, re.DOTALL | re.I)
+            if not tm or not lm:
+                continue
+            cand_title = html.unescape(tm.group(1)).strip()
+            cand_link = html.unescape(lm.group(1)).strip()
+            if not cand_link or cand_link in seen_links:
+                continue
+            # Unwrap Bing News redirect wrapper `url=...`
+            if "bing.com/news/apiclick" in cand_link.lower():
+                m_real = re.search(r"[?&]url=([^&]+)", cand_link)
+                if m_real:
+                    from urllib.parse import unquote as _unq
+                    cand_link = _unq(m_real.group(1))
+            if source_domain and source_domain.lower() in cand_link.lower():
+                continue
+
+            cand_tokens = set(_extract_clean_slug_tokens("", cand_title))
+            ref_set = set(ref_tokens)
+            overlap = len(ref_set & cand_tokens)
+            ratio = overlap / max(1, min(len(ref_set), len(cand_tokens) or len(ref_set)))
+            if overlap < 2 or ratio < min_overlap:
+                continue
+
+            host_bonus = 2 if any(h in cand_link.lower() for h in _SYND_OPEN_HOSTS) else 0
+            seen_links.add(cand_link)
+            candidates.append((overlap + host_bonus, cand_title, cand_link))
+
+        if candidates:
+            break
+
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    for _, cand_title, raw_link in candidates[:4]:
+        target_u = resolve_google_news_url(raw_link, proxies=proxies) if "news.google.com" in raw_link else raw_link
+        if not target_u or "news.google.com" in target_u:
+            continue
+        if source_domain and source_domain.lower() in target_u.lower():
+            continue
+
+        page_html, _ = fetch_html_multi_tier(target_u, proxies=proxies, min_len=2500, use_wayback=False)
+        if not page_html:
+            continue
+
+        parsed = extract_structured_article(
+            html_text=page_html,
+            url=target_u,
+            source_name=urlparse(target_u).netloc,
+            domain=urlparse(target_u).netloc,
+            body_selectors=("[itemprop='articleBody']", ".caas-body", ".article-body", "article", "main"),
+            extra_noise_phrases=extra_noise_phrases,
+            bad_image_tokens=bad_image_tokens,
+        )
+        raw_paras = parsed.get("paragraphs") or []
+        cleaned_paras: List[str] = []
+        for p in raw_paras:
+            p2 = _WIRE_PREFIX_RE.sub("", p).strip()
+            if p2 and len(p2) >= 35 and not is_paywall_or_login_noise(p2):
+                cleaned_paras.append(p2)
+        cleaned_paras = clean_article_paragraphs(cleaned_paras)
+        if len(cleaned_paras) < 3 or has_paywall_or_truncation_noise(cleaned_paras):
+            continue
+
+        body_low = " ".join(cleaned_paras).lower()
+        body_hits = sum(1 for tok in ref_tokens if tok in body_low)
+        body_ratio = body_hits / max(1, len(ref_tokens))
+        if body_hits >= min(3, len(ref_tokens)) and body_ratio >= min_overlap:
+            out["paragraphs"] = cleaned_paras[:14]
+            out["cover_image"] = parsed.get("cover_image")
+            out["synd_source"] = urlparse(target_u).netloc
+            out["synd_url"] = target_u
+            return out
+
     return out

@@ -125,5 +125,12 @@
 5. **URL 黑名单 + 字节级防伪 + 零外链回退**：
    - `content_filters.py`（`is_ad_or_promo_image`）、`bloomberg_crawler.py` 与 `reuters_crawler.py` 须拦截 `e-paper@2x.png`、`/static-content/`、`cts.businesswire.com/ct/` 等页眉/追踪链接；全库批处理调用 `is_ad_or_promo_image` 时须显式放行合法 `/assets/tool-previews/...` 工具预览图。
    - `crawlers/editorial_dom.py`（`is_valid_editorial_image_bytes`）不得仅用 `<3KB/5KB` 阈值兜底，须按宽高比与色块检测拦截极窄页眉、细长丝带横幅与纯白底公司徽标；**图片下载或字节校验失败时严禁回退使用未校验原始外链**，必须直接置空。
+6. **新增 5 路独立付费财经爬虫（全库扩展至 44 个隔离爬虫）**：
+   - `crawlers/barrons_crawler.py` (`is_barrons_url`, `crawl_barrons`)：Barron's（道琼斯付费），DOM + Wayback + 电讯三层穿透，剥离道琼斯行情三角噪音。
+   - `crawlers/nikkei_crawler.py` (`is_nikkei_url`, `crawl_nikkei`)：Nikkei Asia（亚盘宏观付费），`__NEXT_DATA__` + DOM + 电讯三层提取。
+   - `crawlers/economist_crawler.py` (`is_economist_url`, `crawl_economist`)：The Economist（全球宏观付费），`__NEXT_DATA__` + Wayback + 电讯穿透。
+   - `crawlers/marketwatch_crawler.py` (`is_marketwatch_url`, `crawl_marketwatch`)：MarketWatch（道琼斯高频数据），剥离行情噪音 + 三层穿透。
+   - `crawlers/theblock_crawler.py` (`is_theblock_url`, `crawl_theblock`)：The Block（机构级加密金融/ETF），JSON-LD/DOM 全文 + 剔除免责声明。
+   - 以上 5 个模块均支持 `localize_cover=False`（`--local-lite` 零图兼容）与 `strict_local=True` 字节级本地封面门禁，并同步复用 `politico_crawler`、`semafor_crawler`、`axios_crawler` 接入财经管线。
 
 

@@ -1190,10 +1190,15 @@ class ArticleExtractor:
         try:
             from crawlers import (
                 crawl_axios, is_axios_url,
+                crawl_barrons, is_barrons_url,
                 crawl_businessinsider, is_businessinsider_url,
+                crawl_economist, is_economist_url,
                 crawl_googleblog, is_googleblog_url,
                 crawl_guardian, is_guardian_url,
+                crawl_marketwatch, is_marketwatch_url,
+                crawl_nikkei, is_nikkei_url,
                 crawl_politico, is_politico_url,
+                crawl_theblock, is_theblock_url,
                 crawl_theregister, is_theregister_url,
                 crawl_venturebeat, is_venturebeat_url,
             )
@@ -1205,6 +1210,11 @@ class ArticleExtractor:
                 (is_businessinsider_url, crawl_businessinsider),
                 (is_politico_url, crawl_politico),
                 (is_theregister_url, crawl_theregister),
+                (is_barrons_url, crawl_barrons),
+                (is_nikkei_url, crawl_nikkei),
+                (is_economist_url, crawl_economist),
+                (is_marketwatch_url, crawl_marketwatch),
+                (is_theblock_url, crawl_theblock),
             )
             for _matcher, _crawler in _new_dispatch:
                 if _matcher(target_u):

@@ -48,6 +48,11 @@ from .googleblog_crawler import crawl_googleblog, is_googleblog_url
 from .businessinsider_crawler import crawl_businessinsider, is_businessinsider_url
 from .politico_crawler import crawl_politico, is_politico_url
 from .theregister_crawler import crawl_theregister, is_theregister_url
+from .barrons_crawler import crawl_barrons, is_barrons_url
+from .nikkei_crawler import crawl_nikkei, is_nikkei_url
+from .economist_crawler import crawl_economist, is_economist_url
+from .marketwatch_crawler import crawl_marketwatch, is_marketwatch_url
+from .theblock_crawler import crawl_theblock, is_theblock_url
 from .content_filters import is_low_value_roundup_or_promo, detect_low_value_roundup_or_promo, is_ad_or_promo_image, strip_ad_and_promo_tags
 
 __all__ = [
@@ -130,6 +135,16 @@ __all__ = [
     "is_politico_url",
     "crawl_theregister",
     "is_theregister_url",
+    "crawl_barrons",
+    "is_barrons_url",
+    "crawl_nikkei",
+    "is_nikkei_url",
+    "crawl_economist",
+    "is_economist_url",
+    "crawl_marketwatch",
+    "is_marketwatch_url",
+    "crawl_theblock",
+    "is_theblock_url",
     "is_low_value_roundup_or_promo",
     "detect_low_value_roundup_or_promo",
     "is_ad_or_promo_image",

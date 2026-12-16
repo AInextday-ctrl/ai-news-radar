@@ -21,6 +21,9 @@ export const PREMIUM_SOURCES = new Set([
   "Business Insider",
   "Fortune",
   "Barron's",
+  "Nikkei Asia",
+  "MarketWatch",
+  "The Block",
   "Forbes",
 ]);
 
@@ -37,6 +40,10 @@ export const SOURCE_AUTHORITY_SCORES = {
   "the economist": 95,
   economist: 95,
   "the information": 95,
+  "barron's": 93,
+  barrons: 93,
+  "nikkei asia": 92,
+  nikkei: 92,
   openai: 94,
   anthropic: 94,
   "google deepmind": 94,
@@ -57,8 +64,8 @@ export const SOURCE_AUTHORITY_SCORES = {
   guardian: 86,
   fortune: 86,
   forbes: 85,
-  "barron's": 85,
-  barrons: 85,
+  marketwatch: 88,
+  "the block": 85,
   "mit technology review": 84,
   "mit tech review": 84,
   nature: 84,
@@ -154,6 +161,9 @@ export function isPremiumSource(source = "", _isPaywalled = false) {
     lower.includes("business insider") ||
     lower.includes("fortune") ||
     lower.includes("barron") ||
+    lower.includes("nikkei") ||
+    lower.includes("marketwatch") ||
+    lower.includes("the block") ||
     lower.includes("forbes")
   );
 }

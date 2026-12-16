@@ -294,6 +294,11 @@ export function normalizeSourceKey(source = "") {
   if (raw.includes("reuters") || raw.includes("路透")) return "reuters";
   if (raw === "nytimes" || raw.includes("new york times")) return "the new york times";
   if (raw.includes("wired")) return "wired";
+  if (raw.includes("barron") || raw.includes("巴伦") || raw.includes("巴倫")) return "barron's";
+  if (raw.includes("nikkei") || raw.includes("日经") || raw.includes("日經")) return "nikkei asia";
+  if (raw.includes("economist") || raw.includes("经济学人") || raw.includes("經濟學人")) return "the economist";
+  if (raw.includes("marketwatch") || raw.includes("市场观察") || raw.includes("市場觀察")) return "marketwatch";
+  if (raw.includes("the block")) return "the block";
   if (raw.includes("cnbc")) return "cnbc";
   if (raw.includes("axios")) return "axios";
   if (raw.includes("decoder")) return "the decoder";

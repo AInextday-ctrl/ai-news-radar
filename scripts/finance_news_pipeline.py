@@ -46,28 +46,44 @@ except Exception:
     pass
 
 from crawlers import (
+    crawl_axios,
+    crawl_barrons,
     crawl_bloomberg,
     crawl_businessinsider,
     crawl_cnbc,
     crawl_coindesk,
+    crawl_economist,
     crawl_forbes,
     crawl_fortune,
     crawl_ft,
+    crawl_marketwatch,
+    crawl_nikkei,
     crawl_nyt,
+    crawl_politico,
     crawl_reuters,
+    crawl_semafor,
+    crawl_theblock,
     crawl_wapo,
     crawl_wsj,
     is_ad_or_promo_image,
+    is_axios_url,
+    is_barrons_url,
     is_bloomberg_url,
     is_businessinsider_url,
     is_cnbc_url,
     is_coindesk_url,
+    is_economist_url,
     is_forbes_url,
     is_fortune_url,
     is_ft_url,
     is_low_value_roundup_or_promo,
+    is_marketwatch_url,
+    is_nikkei_url,
     is_nyt_url,
+    is_politico_url,
     is_reuters_url,
+    is_semafor_url,
+    is_theblock_url,
     is_wapo_url,
     is_wsj_url,
 )
@@ -117,6 +133,9 @@ LOCAL_LITE_SOURCES: Set[str] = {
     "Wall Street Journal",
     "Financial Times",
     "Reuters",
+    "Nikkei Asia",
+    "MarketWatch",
+    "The Block",
     "CoinDesk",
     "CNBC",
 }
@@ -129,16 +148,24 @@ SOURCE_AUTHORITY: Dict[str, int] = {
     "Wall Street Journal": 99,
     "Financial Times": 98,
     "Reuters": 97,
+    "The Economist": 96,
     "The New York Times": 95,
+    "Barron's": 94,
+    "Nikkei Asia": 93,
     "The Washington Post": 92,
     "CNBC": 90,
+    "MarketWatch": 89,
+    "Politico": 88,
+    "Axios": 87,
+    "The Block": 87,
     "Fortune": 86,
+    "Semafor": 86,
     "Forbes": 85,
-    "Business Insider": 80,
     "CoinDesk": 84,
+    "Business Insider": 80,
 }
 
-# Economic / Financial / Macro / Crypto discovery feeds mapped strictly to paid/premium crawlers
+# Economic / Financial / Macro / Crypto discovery feeds mapped strictly to dedicated isolated crawlers
 FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
     {
         "source": "Bloomberg",
@@ -158,6 +185,7 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
         "urls": [
             "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
             "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml",
+            "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed",
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote(
                 "site:wsj.com (markets OR economy OR Fed OR inflation OR stocks OR bonds OR crypto OR tariff) when:3d"
@@ -171,9 +199,60 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
             "https://www.ft.com/markets?format=rss",
             "https://www.ft.com/global-economy?format=rss",
             "https://www.ft.com/currencies?format=rss",
+            "https://www.ft.com/companies?format=rss",
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote(
                 'site:ft.com (markets OR economy OR "central bank" OR inflation OR crypto OR dollar) when:3d'
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Barron's",
+        "urls": [
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                "site:barrons.com (markets OR stocks OR Fed OR bonds OR economy OR earnings OR etf OR crypto) when:3d"
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+            "https://www.bing.com/news/search?q="
+            + urllib.parse.quote("site:barrons.com stocks OR Fed OR markets OR bonds")
+            + "&format=rss",
+        ],
+    },
+    {
+        "source": "Nikkei Asia",
+        "urls": [
+            "https://asia.nikkei.com/rss/feed/nar",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                "site:asia.nikkei.com (economy OR markets OR BOJ OR yen OR China OR bank OR tariff OR chip) when:3d"
+            )
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "The Economist",
+        "urls": [
+            "https://www.economist.com/finance-and-economics/rss.xml",
+            "https://www.economist.com/business/rss.xml",
+        ],
+    },
+    {
+        "source": "MarketWatch",
+        "urls": [
+            "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
+            "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+            "https://feeds.content.dowjones.io/public/rss/mw_realtimeheadlines",
+        ],
+    },
+    {
+        "source": "The Block",
+        "urls": [
+            "https://www.theblock.co/rss.xml",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(
+                "site:theblock.co (bitcoin OR ethereum OR etf OR stablecoin OR sec OR fed OR crypto) when:3d"
             )
             + "&hl=en-US&gl=US&ceid=US:en",
         ],
@@ -203,6 +282,9 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote("site:coindesk.com (bitcoin OR ethereum OR solana OR crypto OR etf OR fed OR market) when:3d")
             + "&hl=en-US&gl=US&ceid=US:en",
+            "https://www.bing.com/news/search?q="
+            + urllib.parse.quote("site:coindesk.com bitcoin OR crypto OR etf OR fed")
+            + "&format=rss",
         ],
     },
     {
@@ -224,7 +306,7 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
     {
         "source": "Forbes",
         "urls": [
-            "https://www.forbes.com/markets/feed/",
+            "https://www.forbes.com/business/feed/",
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote("site:forbes.com (markets OR economy OR bitcoin OR crypto OR Fed OR stocks) when:3d")
             + "&hl=en-US&gl=US&ceid=US:en",
@@ -233,6 +315,7 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
     {
         "source": "The Washington Post",
         "urls": [
+            "https://feeds.washingtonpost.com/rss/business",
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote("site:washingtonpost.com/business (economy OR Fed OR inflation OR markets OR tariff) when:4d")
             + "&hl=en-US&gl=US&ceid=US:en",
@@ -243,6 +326,33 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
         "urls": [
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote("site:businessinsider.com (markets OR economy OR Fed OR stocks OR bitcoin OR recession) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Politico",
+        "urls": [
+            "https://rss.politico.com/economy.xml",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:politico.com (Fed OR tariff OR economy OR crypto OR treasury OR inflation OR SEC) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Semafor",
+        "urls": [
+            "https://www.semafor.com/rss.xml",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:semafor.com/article (markets OR economy OR Wall Street OR Fed OR finance OR crypto OR bank) when:4d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "Axios",
+        "urls": [
+            "https://api.axios.com/feed/",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:axios.com (markets OR economy OR Fed OR inflation OR tariff OR wall street OR crypto) when:3d")
             + "&hl=en-US&gl=US&ceid=US:en",
         ],
     },
@@ -267,7 +377,8 @@ FINANCE_KEYWORDS_STRONG = {
 FINANCE_NON_RELEVANT_RE = re.compile(
     r"\b(?:nfl|nba|mlb|nhl|fifa|world cup|premier league|oscars|grammys|emmys|"
     r"horoscope|crossword|wordle|recipe|restaurant review|celebrity wedding|"
-    r"red carpet|box office|movie review|tv recap|fashion week|dating app)\b",
+    r"red carpet|box office|rotten tomatoes|movie review|tv recap|fashion week|"
+    r"dating app|organ donation|my wife wants to buy|dear moneyist|the moneyist)\b",
     re.I,
 )
 
@@ -609,9 +720,10 @@ def parse_rss_datetime(entry: Any) -> str:
 def clean_rss_title(title: str) -> str:
     t = html_lib.unescape(str(title or "")).strip()
     t = re.sub(
-        r"\s*[-|]\s*(?:Bloomberg|WSJ|The Wall Street Journal|Financial Times|FT|Reuters|"
+        r"\s*[-|–—]\s*(?:Bloomberg|WSJ|The Wall Street Journal|Financial Times|FT|Reuters|"
         r"The New York Times|NYTimes|Washington Post|The Washington Post|Fortune|Forbes|"
-        r"Business Insider|CNBC|CoinDesk)\s*$",
+        r"Business Insider|CNBC|CoinDesk|Barron'?s|Nikkei Asia|The Economist|MarketWatch|"
+        r"The Block|Politico|Semafor|Axios)\s*$",
         "",
         t,
         flags=re.I,
@@ -637,7 +749,20 @@ def is_financial_economic_article(title: str, summary: str = "", url: str = "") 
             hits += 1
             if hits >= 1:
                 return True
-    if any(seg in url.lower() for seg in ["/markets", "/economy", "/finance", "/crypto", "/currencies", "/business", "/investing", "coindesk.com"]):
+    if any(
+        seg in url.lower()
+        for seg in [
+            "/markets",
+            "/economy",
+            "/finance",
+            "/finance-and-economics",
+            "/crypto",
+            "/currencies",
+            "coindesk.com",
+            "theblock.co",
+            "barrons.com/articles",
+        ]
+    ):
         return True
     return False
 
@@ -683,6 +808,16 @@ def route_and_crawl(url: str, title: str = "", localize_cover: bool = True) -> T
         return "Financial Times", crawl_ft(url, title=title)
     if is_reuters_url(url):
         return "Reuters", crawl_reuters(url, title=title)
+    if is_barrons_url(url):
+        return "Barron's", crawl_barrons(url, title=title, localize_cover=localize_cover)
+    if is_nikkei_url(url):
+        return "Nikkei Asia", crawl_nikkei(url, title=title, localize_cover=localize_cover)
+    if is_economist_url(url):
+        return "The Economist", crawl_economist(url, title=title, localize_cover=localize_cover)
+    if is_marketwatch_url(url):
+        return "MarketWatch", crawl_marketwatch(url, title=title, localize_cover=localize_cover)
+    if is_theblock_url(url):
+        return "The Block", crawl_theblock(url, title=title, localize_cover=localize_cover)
     if is_nyt_url(url):
         return "The New York Times", crawl_nyt(url, title=title, localize_cover=localize_cover)
     if is_wapo_url(url):
@@ -697,6 +832,12 @@ def route_and_crawl(url: str, title: str = "", localize_cover: bool = True) -> T
         return "CNBC", crawl_cnbc(url, title=title, localize_cover=localize_cover)
     if is_coindesk_url(url):
         return "CoinDesk", crawl_coindesk(url, title=title, localize_cover=localize_cover)
+    if is_politico_url(url):
+        return "Politico", crawl_politico(url, title=title, localize_cover=localize_cover)
+    if is_semafor_url(url):
+        return "Semafor", crawl_semafor(url, title=title, localize_cover=localize_cover)
+    if is_axios_url(url):
+        return "Axios", crawl_axios(url, title=title, localize_cover=localize_cover)
     return "Unknown", None
 
 
@@ -734,7 +875,7 @@ def normalize_cover_image(raw_img: Optional[str]) -> str:
 
 def classify_finance_sector(text: str, source: str = "") -> str:
     low = f"{text} {source}".lower()
-    if source == "CoinDesk" or any(k in low for k in ("bitcoin", "btc", "ethereum", "eth", "solana", "crypto", "stablecoin", "usdt", "okx", "defi", "tokenization", "spot etf")):
+    if source in {"CoinDesk", "The Block"} or any(k in low for k in ("bitcoin", "btc", "ethereum", "eth", "solana", "crypto", "stablecoin", "usdt", "okx", "defi", "tokenization", "spot etf")):
         return "crypto"
     if any(k in low for k in ("federal reserve", "fomc", "central bank", "ecb", "boj", "pboc", "inflation", "cpi", "pce", "gdp", "nonfarm", "payroll", "tariff", "recession")):
         return "macro"
@@ -920,6 +1061,10 @@ def discover_finance_candidates(
                     raw_link = str(entry.get("link") or "").strip()
                     if not raw_link:
                         continue
+                    if "bing.com/news/apiclick" in raw_link.lower():
+                        m_u = re.search(r"[?&]url=([^&]+)", raw_link)
+                        if m_u:
+                            raw_link = urllib.parse.unquote(m_u.group(1))
                     if "news.google.com" in raw_link:
                         decoded = resolve_google_news_url(raw_link, proxies=proxies)
                         if not decoded or "news.google.com" in decoded:
@@ -938,8 +1083,11 @@ def discover_finance_candidates(
                         fn(clean_url)
                         for fn in (
                             is_bloomberg_url, is_wsj_url, is_ft_url, is_reuters_url,
+                            is_barrons_url, is_nikkei_url, is_economist_url,
+                            is_marketwatch_url, is_theblock_url,
                             is_nyt_url, is_wapo_url, is_fortune_url, is_forbes_url,
                             is_businessinsider_url, is_cnbc_url, is_coindesk_url,
+                            is_politico_url, is_semafor_url, is_axios_url,
                         )
                     ):
                         continue
