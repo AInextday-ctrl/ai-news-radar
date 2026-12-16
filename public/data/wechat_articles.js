@@ -1,26 +1,26 @@
 window.WECHAT_ARTICLES_DATA = {
-  "updated_at": "2026-12-15T23:08:16.413421+00:00",
-  "date": "2026-12-15",
+  "updated_at": "2026-12-16T00:08:20.555284+00:00",
+  "date": "2026-12-16",
   "total_articles": 1,
   "audit_funnel": {
-    "total_candidates": 8746,
+    "total_candidates": 8759,
     "previously_published_excluded": 59,
-    "fresh_candidates_scanned": 8687,
-    "disqualified_count": 8687,
+    "fresh_candidates_scanned": 8700,
+    "disqualified_count": 8700,
     "qualified_count": 3,
     "published_count": 3,
     "pass_rate_percent": 0.0,
     "disqualified_breakdown": {
       "previously_published": 59,
-      "no_authentic_media": 1655,
-      "outdated_baselines": 14,
-      "below_score_threshold": 7023
+      "no_authentic_media": 1651,
+      "outdated_baselines": 15,
+      "below_score_threshold": 7040
     },
     "disqualification_reasons_desc": [
       "历史已发条目排除 (防止重复炒冷饭): 59 篇 (打标永久封存，0 Token 跳过)",
-      "缺少一手真实图文/视频凭证: 1655 篇 (按硬门禁扣40分一票否决)",
-      "引用过时淘汰陈旧基准: 14 篇 (扣20分)",
-      "观点平庸/缺乏硬核架构与落地账本 (<95分): 7023 篇"
+      "缺少一手真实图文/视频凭证: 1651 篇 (按硬门禁扣40分一票否决)",
+      "引用过时淘汰陈旧基准: 15 篇 (扣20分)",
+      "观点平庸/缺乏硬核架构与落地账本 (<95分): 7040 篇"
     ],
     "processed_marking_mode": "全量打标与去重流水线 (Ledger & Anti-Repeat Pipeline 已激活)",
     "token_economy_mode": "极速省Token分级防线: 98.8% 候选在本地规则层 0 Token 拦截，已发布文章永久排除防重复生成"
