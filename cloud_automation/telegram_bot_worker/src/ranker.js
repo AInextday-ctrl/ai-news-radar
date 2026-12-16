@@ -376,6 +376,15 @@ export function interleaveBySource(items = [], { avoidFirstSource = "" } = {}) {
 }
 
 function compareWithinCluster(aMeta, bMeta) {
+  const aHasQ = aMeta.qualityScore > 0;
+  const bHasQ = bMeta.qualityScore > 0;
+  if (aHasQ || bHasQ) {
+    // Pure journalism quality score leads within same-topic clusters;
+    // when within 3 pts (tie band), source authority breaks the tie.
+    if (Math.abs(bMeta.qualityScore - aMeta.qualityScore) >= 3) {
+      return bMeta.qualityScore - aMeta.qualityScore;
+    }
+  }
   if (bMeta.authority !== aMeta.authority) {
     return bMeta.authority - aMeta.authority;
   }
@@ -389,6 +398,10 @@ function compareLeadClusters(aCluster, bCluster) {
   const bLead = bCluster[0];
   const premDiff = Number(bLead.article?.is_premium || 0) - Number(aLead.article?.is_premium || 0);
   if (premDiff !== 0) return premDiff;
+  // When both leads carry quality scores and differ meaningfully (>= 6 pts), prefer the higher-quality story first.
+  if (aLead.qualityScore > 0 && bLead.qualityScore > 0 && Math.abs(bLead.qualityScore - aLead.qualityScore) >= 6) {
+    return bLead.qualityScore - aLead.qualityScore;
+  }
   // Across DIFFERENT stories, rank by recency first (NOT global source authority) so one outlet never dominates all slots.
   const pubDiff = String(bLead.article?.published_at || "").localeCompare(String(aLead.article?.published_at || ""));
   if (pubDiff !== 0) return pubDiff;
@@ -396,20 +409,36 @@ function compareLeadClusters(aCluster, bCluster) {
 }
 
 /**
- * Clusters duplicate/same-event news reports, picks the highest-authority outlet
- * as each cluster's lead headline, disperses secondary perspectives to the tail in
- * reverse order (lowest-to-second-highest authority, reverse cluster order), and
- * suppresses lower/same-authority echoes of recently pushed stories.
+ * Clusters duplicate/same-event news reports, picks the highest-quality (or highest-authority)
+ * report as each cluster's lead headline, enforces optional high-score push gating (`minQualityScore`),
+ * and keeps lower-scoring same-topic duplicates out of `primaryLeads` (never deleting them from DB).
  */
-export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgradeAuthorityDelta = 12 } = {}) {
+export function rankAndDisperseNews(
+  articles = [],
+  {
+    recentlyPushed = [],
+    upgradeAuthorityDelta = 12,
+    upgradeQualityDelta = 10,
+    minQualityScore = 0,
+    excludeFollowups = false,
+  } = {}
+) {
   const valid = (Array.isArray(articles) ? articles : []).filter(Boolean);
   if (!valid.length) {
-    return { ordered: [], primaryLeads: [], followups: [], clusters: [] };
+    return {
+      ordered: [],
+      primaryLeads: [],
+      followups: [],
+      belowThresholdLeads: [],
+      suppressedSameTopic: [],
+      clusters: [],
+    };
   }
 
   const metaList = valid.map((article) => ({
     article,
     authority: getSourceAuthorityScore(article.source, Boolean(article.is_premium)),
+    qualityScore: Number(article?.quality_score || 0) || 0,
     signals: extractStorySignals(article),
   }));
 
@@ -418,6 +447,7 @@ export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgrad
     .map((prev) => ({
       id: prev?.id ? String(prev.id) : "",
       authority: getSourceAuthorityScore(prev?.source, Boolean(prev?.is_premium)),
+      qualityScore: Number(prev?.quality_score || 0) || 0,
       signals: extractStorySignals(prev),
     }));
 
@@ -460,7 +490,11 @@ export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgrad
         break;
       }
       if (areSameStory(lead.signals, prev.signals)) {
-        if (lead.authority < prev.authority + upgradeAuthorityDelta) {
+        const bothScored = lead.qualityScore > 0 && prev.qualityScore > 0;
+        const isUpgrade = bothScored
+          ? lead.qualityScore >= prev.qualityScore + upgradeQualityDelta
+          : lead.authority >= prev.authority + upgradeAuthorityDelta;
+        if (!isUpgrade) {
           isCoveredRecently = true;
           break;
         }
@@ -474,20 +508,37 @@ export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgrad
   }
 
   freshClusters.sort(compareLeadClusters);
-  const premLeadsRaw = freshClusters.filter((c) => Number(c[0].article?.is_premium || 0) === 1).map((c) => c[0].article);
-  const stdLeadsRaw = freshClusters.filter((c) => Number(c[0].article?.is_premium || 0) !== 1).map((c) => c[0].article);
+
+  // Separate high-score push-eligible topic winners from below-threshold topics
+  const qualifiedClusters = [];
+  const belowThresholdClusters = [];
+  const minThreshold = Number(minQualityScore || 0) || 0;
+  for (const comp of freshClusters) {
+    const leadScore = comp[0].qualityScore;
+    if (minThreshold > 0 && leadScore > 0 && leadScore < minThreshold) {
+      belowThresholdClusters.push(comp);
+    } else {
+      qualifiedClusters.push(comp);
+    }
+  }
+
+  const premLeadsRaw = qualifiedClusters.filter((c) => Number(c[0].article?.is_premium || 0) === 1).map((c) => c[0].article);
+  const stdLeadsRaw = qualifiedClusters.filter((c) => Number(c[0].article?.is_premium || 0) !== 1).map((c) => c[0].article);
   const premLeads = interleaveBySource(premLeadsRaw);
   const lastPremSrc = premLeads.length ? premLeads[premLeads.length - 1]?.source || "" : "";
   const stdLeads = interleaveBySource(stdLeadsRaw, { avoidFirstSource: lastPremSrc });
   const primaryLeads = [...premLeads, ...stdLeads];
 
-  // Secondary outlets covering fresh clusters are dispersed to the tail in reverse order
-  // (reverse cluster order + ascending authority, putting 2nd-most-authoritative last).
+  const belowThresholdLeads = interleaveBySource(belowThresholdClusters.map((c) => c[0].article));
+
+  // Secondary outlets covering fresh clusters are dispersed to the tail (or held out of push when excludeFollowups=true)
   const followups = [];
-  for (let i = freshClusters.length - 1; i >= 0; i -= 1) {
-    const secondaries = freshClusters[i].slice(1);
+  const suppressedSameTopic = [];
+  for (let i = qualifiedClusters.length - 1; i >= 0; i -= 1) {
+    const secondaries = qualifiedClusters[i].slice(1);
     for (let k = secondaries.length - 1; k >= 0; k -= 1) {
       followups.push(secondaries[k].article);
+      suppressedSameTopic.push(secondaries[k].article);
     }
   }
 
@@ -499,9 +550,11 @@ export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgrad
   }
 
   return {
-    ordered: [...primaryLeads, ...followups],
+    ordered: excludeFollowups ? [...primaryLeads] : [...primaryLeads, ...followups],
     primaryLeads,
     followups,
-    clusters: freshClusters.map((c) => c.map((m) => m.article)),
+    belowThresholdLeads,
+    suppressedSameTopic,
+    clusters: qualifiedClusters.map((c) => c.map((m) => m.article)),
   };
 }

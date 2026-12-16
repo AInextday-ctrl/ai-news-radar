@@ -3,7 +3,7 @@
  * hard-masked VIP teaser builder, Pinned Navigation Panel, and VIP real-time push engine.
  */
 
-import { getQuotas } from "./config.js";
+import { getQualityConfig, getQuotas } from "./config.js";
 import {
   formatDndWindowLabel,
   getSystemState,
@@ -402,8 +402,8 @@ export async function buildFinanceScheduledMessage(
     const res = await env.DB.prepare(
       `SELECT * FROM articles
        WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
-       ORDER BY is_premium DESC, published_at DESC
-       LIMIT 36`
+       ORDER BY COALESCE(quality_score, 0) DESC, is_premium DESC, published_at DESC
+       LIMIT 60`
     )
       .bind(since24h)
       .all();
@@ -415,8 +415,8 @@ export async function buildFinanceScheduledMessage(
       const fbRes = await env.DB.prepare(
         `SELECT * FROM articles
          WHERE category = 'finance' AND published_at >= ?
-         ORDER BY is_premium DESC, published_at DESC
-         LIMIT 30`
+         ORDER BY COALESCE(quality_score, 0) DESC, is_premium DESC, published_at DESC
+         LIMIT 50`
       )
         .bind(since18h)
         .all();
@@ -426,18 +426,16 @@ export async function buildFinanceScheduledMessage(
 
   if (!pool.length) return null;
 
-  const { primaryLeads, followups } = rankAndDisperseNews(pool, { recentlyPushed });
-  const interleavedLeads = interleaveBySource(primaryLeads);
-  const lastLeadSrc = interleavedLeads.length ? interleavedLeads[interleavedLeads.length - 1]?.source || "" : "";
-  const interleavedFollows = interleaveBySource(followups, { avoidFirstSource: lastLeadSrc });
-  const combined = [...interleavedLeads];
-  const seen = new Set(combined.map((a) => String(a.id)));
-  for (const f of interleavedFollows) {
-    if (!seen.has(String(f.id))) {
-      combined.push(f);
-      seen.add(String(f.id));
-    }
-  }
+  const { financeMinPushScore } = getQualityConfig(env);
+  // Strict high-score-only + #1-per-topic push gate:
+  // Lower-scoring same-topic reports & below-threshold items are NOT pushed,
+  // but stay intact in D1 `articles` so users can still search/browse them anytime.
+  const { primaryLeads, suppressedSameTopic, belowThresholdLeads } = rankAndDisperseNews(pool, {
+    recentlyPushed,
+    minQualityScore: financeMinPushScore,
+    excludeFollowups: true,
+  });
+  const combined = interleaveBySource(primaryLeads);
   if (!combined.length) return null;
 
   // Top 5 featured headlines + remaining VIP titles (FULL unmasked titles, diverse sources interleaved)
@@ -535,6 +533,8 @@ export async function buildFinanceScheduledMessage(
     fallbackPhotoUrl: "",
     visibleItems,
     maskedItems,
+    suppressedSameTopic,
+    belowThresholdCount: belowThresholdLeads.length,
     totalCount: combined.length,
   };
 }
@@ -603,6 +603,7 @@ async function _saveRecentPushedNewsMeta(env, stateKey, existing = [], pushedArt
         id: aid,
         source: a.source || "",
         is_premium: Number(a.is_premium || 0),
+        quality_score: Number(a.quality_score || 0) || 0,
         title_en: String(a.title_en || a.title || "").slice(0, 180),
         title_zh: String(a.title_zh || "").slice(0, 120),
         summary_en: String(a.summary_en || "").slice(0, 180),
@@ -740,14 +741,17 @@ export async function buildPublicRealtimeFlashMessage(
   const candidates = unpushedAll.filter((a) => a.category === "news");
   if (!candidates.length) return null;
 
-  const { primaryLeads, followups } = rankAndDisperseNews(candidates, {
+  const { newsMinPushScore } = getQualityConfig(env);
+  const { primaryLeads } = rankAndDisperseNews(candidates, {
     recentlyPushed,
+    minQualityScore: newsMinPushScore,
+    excludeFollowups: true,
   });
   if (!primaryLeads.length) return null;
 
   const top3 = primaryLeads.slice(0, 3);
   const lastTopSrc = top3.length ? top3[top3.length - 1]?.source || "" : "";
-  const rest = interleaveBySource([...primaryLeads.slice(3), ...followups], {
+  const rest = interleaveBySource(primaryLeads.slice(3), {
     avoidFirstSource: lastTopSrc,
   }).slice(0, 5);
   const newsOnly = [...top3, ...rest];

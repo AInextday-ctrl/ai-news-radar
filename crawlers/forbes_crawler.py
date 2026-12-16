@@ -550,6 +550,19 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
                 resolved_image = local_img
 
     # Build result
+    forbes_inline_images: List[Dict[str, Any]] = []
+    forbes_inline_videos: List[Dict[str, Any]] = []
+    forbes_video_url: Optional[str] = None
+    if raw_html:
+        try:
+            from crawlers.editorial_dom import extract_article_media as _extract_media
+            fb_media = _extract_media(raw_html, clean_u, cover_image=resolved_image)
+            forbes_inline_images = fb_media.get("inline_images") or []
+            forbes_inline_videos = fb_media.get("inline_videos") or []
+            forbes_video_url = fb_media.get("video_url")
+        except Exception:
+            pass
+
     result = {
         "url": clean_u,
         "title": resolved_title or clean_forbes_title(title) or (slug.replace("-", " ").title() if slug else "Forbes Report"),
@@ -557,6 +570,10 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
         "author": resolved_author or "Forbes",
         "published_at": published_at,
         "cover_image": resolved_image,
+        "inline_images": forbes_inline_images,
+        "inline_videos": forbes_inline_videos,
+        "video_url": forbes_video_url,
+        "has_video": bool(forbes_video_url),
         "paragraphs": html_paragraphs if html_paragraphs else ([lead_summary] if lead_summary else []),
         "full_text": "\n\n".join(html_paragraphs) if html_paragraphs else lead_summary,
         "is_substantive": bool(html_paragraphs or (lead_summary and len(lead_summary) >= 100)),

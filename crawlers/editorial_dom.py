@@ -90,6 +90,49 @@ AUDIO_ONLY_IFRAME_DOMAINS = (
     "omny.fm",
     "podcasts.apple.com",
     "soundcloud.com",
+    "art19.com",
+    "acast.com",
+    "stitcher.com",
+)
+
+PLAYABLE_VIDEO_EMBED_PROVIDERS: Tuple[Tuple[str, str], ...] = (
+    ("youtube.com/embed/", "youtube"),
+    ("youtube-nocookie.com/embed/", "youtube"),
+    ("youtube.com/watch", "youtube"),
+    ("youtu.be/", "youtube"),
+    ("player.vimeo.com/video/", "vimeo"),
+    ("vimeo.com/", "vimeo"),
+    ("players.brightcove.net/", "brightcove"),
+    ("cdn.jwplayer.com/", "jwplayer"),
+    ("content.jwplatform.com/", "jwplayer"),
+    ("bloomberg.com/multimedia/api/embed", "bloomberg"),
+    ("video.wsj.com/", "wsj"),
+    ("video-api.wsj.com/", "wsj"),
+    ("video.barrons.com/", "barrons"),
+    ("video.marketwatch.com/", "marketwatch"),
+    ("player.cnbc.com/", "cnbc"),
+    ("vplayer.cnbc.com/", "cnbc"),
+    ("dailymotion.com/embed/video/", "dailymotion"),
+    ("fast.wistia.net/embed/", "wistia"),
+    ("play.vidyard.com/", "vidyard"),
+    ("streamable.com/e/", "streamable"),
+)
+
+_NON_PLAYABLE_VIDEO_NOISE = (
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "taboola.com",
+    "outbrain.com",
+    "amazon-adsystem.com",
+    "preroll",
+    "midroll",
+    "postroll",
+    "/ads/",
+    "ad_break",
+    "bumper",
+    "cookie",
+    "consent",
 )
 
 BAD_COVER_TOKENS = (
@@ -358,6 +401,327 @@ def localize_cover_image(
         except Exception:
             pass
     return None if strict_local else u
+
+
+def _pick_best_srcset_url(srcset_raw: str) -> str:
+    """Return the highest-resolution URL candidate from an HTML srcset attribute."""
+    if not srcset_raw:
+        return ""
+    best_u = ""
+    best_score = -1.0
+    for chunk in str(srcset_raw).split(","):
+        parts = chunk.strip().split()
+        if not parts:
+            continue
+        u = parts[0].strip()
+        if not u or u.startswith("data:"):
+            continue
+        score = 0.0
+        if len(parts) >= 2:
+            desc = parts[1].strip().lower()
+            m_w = re.match(r"^(\d+)w$", desc)
+            m_x = re.match(r"^(\d+(?:\.\d+)?)x$", desc)
+            if m_w:
+                score = float(m_w.group(1))
+            elif m_x:
+                score = float(m_x.group(1)) * 1000.0
+        if score >= best_score:
+            best_score = score
+            best_u = u
+    return best_u
+
+
+def classify_playable_video_url(raw_url: Optional[str], base_url: str = "") -> Optional[Dict[str, str]]:
+    """Validate and classify a genuinely playable video URL (direct MP4/WebM, HLS/DASH stream, or playable embed)."""
+    if not raw_url or not isinstance(raw_url, str):
+        return None
+    cleaned = html.unescape(raw_url).strip()
+    if not cleaned or cleaned.startswith(("data:", "blob:", "javascript:", "about:", "#")):
+        return None
+    if cleaned.startswith("//"):
+        cleaned = f"https:{cleaned}"
+    elif base_url and not cleaned.startswith(("http://", "https://")):
+        cleaned = urljoin(base_url, cleaned)
+    if not cleaned.startswith(("http://", "https://")):
+        return None
+
+    low = cleaned.lower()
+    if any(aud in low for aud in AUDIO_ONLY_IFRAME_DOMAINS):
+        return None
+    if any(bad in low for bad in _NON_PLAYABLE_VIDEO_NOISE):
+        return None
+
+    path_only = urlparse(cleaned).path.lower()
+    if path_only.endswith((".mp4", ".m4v", ".webm")) or "mime=video/mp4" in low or "format=mp4" in low:
+        return {"url": cleaned, "type": "mp4", "provider": "direct"}
+    if path_only.endswith((".m3u8", ".mpd")) or "format=m3u8" in low:
+        return {"url": cleaned, "type": "hls", "provider": "stream"}
+
+    # Normalize YouTube watch/short URLs into clean playable URLs
+    m_yt = re.search(r"(?:youtube\.com/watch\?[^#]*v=|youtu\.be/|youtube(?:-nocookie)?\.com/embed/)([A-Za-z0-9_-]{11})", cleaned, re.I)
+    if m_yt:
+        vid_id = m_yt.group(1)
+        return {
+            "url": f"https://www.youtube.com/watch?v={vid_id}",
+            "embed_url": f"https://www.youtube.com/embed/{vid_id}",
+            "type": "embed",
+            "provider": "youtube",
+        }
+
+    for marker, provider in PLAYABLE_VIDEO_EMBED_PROVIDERS:
+        if marker in low:
+            return {"url": cleaned, "type": "embed", "provider": provider}
+    return None
+
+
+def _extract_videos_from_json_ld(html_text: str, base_url: str) -> List[Dict[str, Any]]:
+    """Extract playable VideoObject entries from JSON-LD scripts (standalone or nested inside NewsArticle)."""
+    found: List[Dict[str, Any]] = []
+    seen: set = set()
+    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.I | re.S):
+        raw_j = (m.group(1) or "").strip()
+        if not raw_j:
+            continue
+        try:
+            parsed = json.loads(raw_j)
+        except Exception:
+            continue
+        for node in _walk_json_ld_nodes(parsed):
+            n_type = node.get("@type")
+            types = [n_type] if isinstance(n_type, str) else (n_type if isinstance(n_type, list) else [])
+            video_nodes: List[Dict[str, Any]] = []
+            if any(t in ("VideoObject", "Clip", "BroadcastEvent") for t in types):
+                video_nodes.append(node)
+            v_field = node.get("video")
+            if isinstance(v_field, dict):
+                video_nodes.append(v_field)
+            elif isinstance(v_field, list):
+                video_nodes.extend(x for x in v_field if isinstance(x, dict))
+
+            for vn in video_nodes:
+                poster = _extract_image_from_ld(vn.get("thumbnailUrl") or vn.get("thumbnail"), base_url) or ""
+                v_title = clean_text_fragment(str(vn.get("name") or ""))[:140]
+                for key in ("contentUrl", "embedUrl", "url"):
+                    raw_u = vn.get(key)
+                    if not isinstance(raw_u, str) or not raw_u.strip():
+                        continue
+                    info = classify_playable_video_url(raw_u, base_url=base_url)
+                    if info and info["url"] not in seen:
+                        seen.add(info["url"])
+                        rec = dict(info)
+                        if poster:
+                            rec["poster"] = poster
+                        if v_title:
+                            rec["title"] = v_title
+                        found.append(rec)
+                        if info["type"] == "mp4":
+                            break
+    return found
+
+
+def extract_article_media(
+    html_text: str,
+    url: str,
+    body_selectors: Tuple[str, ...] = (),
+    bad_image_tokens: Tuple[str, ...] = (),
+    cover_image: Optional[str] = None,
+    max_images: int = 12,
+    max_videos: int = 6,
+) -> Dict[str, Any]:
+    """
+    Universal media extractor for ANY crawler (editorial_dom or legacy dedicated crawlers).
+    Captures ALL valid article images (excluding avatars/logos/ads) AND ALL playable videos
+    (`<video>`/`<source>`, JSON-LD VideoObject, `og:video`, `twitter:player:stream`, playable iframes).
+    """
+    inline_images: List[Dict[str, Any]] = []
+    inline_videos: List[Dict[str, Any]] = []
+    seen_imgs: set = set()
+    seen_vids: set = set()
+
+    if cover_image:
+        seen_imgs.add(str(cover_image).split("?")[0].lower())
+
+    def _add_img(raw_u: str, caption: str = "") -> None:
+        if len(inline_images) >= max_images or not raw_u:
+            return
+        full_u = urljoin(url, html.unescape(raw_u.strip()))
+        if not is_valid_editorial_image(full_u, extra_bad_tokens=bad_image_tokens, context_text=caption):
+            return
+        stem = full_u.split("?")[0].lower()
+        if stem in seen_imgs:
+            return
+        seen_imgs.add(stem)
+        inline_images.append({"url": full_u, "caption": caption[:220] if len(caption) >= 5 else ""})
+
+    def _add_vid(raw_u: str, poster: str = "", title: str = "") -> None:
+        if len(inline_videos) >= max_videos or not raw_u:
+            return
+        info = classify_playable_video_url(raw_u, base_url=url)
+        if not info or info["url"] in seen_vids:
+            return
+        seen_vids.add(info["url"])
+        rec = dict(info)
+        if poster and is_valid_editorial_image(urljoin(url, poster), extra_bad_tokens=bad_image_tokens):
+            rec["poster"] = urljoin(url, poster)
+        if title:
+            rec["title"] = title[:140]
+        inline_videos.append(rec)
+
+    if not html_text:
+        return {"inline_images": [], "inline_videos": [], "video_url": None, "has_video": False}
+
+    # 1. JSON-LD VideoObject & image lists
+    for vrec in _extract_videos_from_json_ld(html_text, url):
+        if len(inline_videos) < max_videos and vrec["url"] not in seen_vids:
+            seen_vids.add(vrec["url"])
+            inline_videos.append(vrec)
+
+    # 2. OpenGraph / Twitter playable video meta tags
+    for meta_k in ("og:video:secure_url", "og:video:url", "og:video", "twitter:player:stream", "twitter:player"):
+        mv = _extract_meta_bidirectional(html_text, meta_k)
+        if mv:
+            _add_vid(mv)
+
+    # 3. DOM extraction scoped to article body (prevents sidebar/related noise!)
+    if HAS_SELECTOLAX and LexborHTMLParser is not None:
+        try:
+            tree = LexborHTMLParser(html_text)
+            container = None
+            for sel in body_selectors:
+                cand = tree.css_first(sel)
+                if cand is not None:
+                    container = cand
+                    break
+            if container is None:
+                container = tree.css_first("article") or tree.css_first("main") or tree.body
+            if container is not None:
+                # Remove ad/related/recirc containers before scanning media
+                for dsel in (
+                    "nav", "footer", "aside", "[class*='related']", "[class*='recirc']",
+                    "[class*='advert']", "[class*='promo']", "[class*='newsletter']",
+                    "[class*='recommend']", "[class*='sidebar']",
+                ):
+                    try:
+                        for bad in container.css(dsel):
+                            if bad != container:
+                                bad.decompose()
+                    except Exception:
+                        continue
+
+                for node in container.css("picture, figure, img, video, iframe"):
+                    tag = (node.tag or "").lower()
+                    if tag == "picture":
+                        src_node = node.css_first("source[srcset]")
+                        img_node = node.css_first("img")
+                        best_u = _pick_best_srcset_url(src_node.attributes.get("srcset") or "") if src_node else ""
+                        alt_txt = clean_text_fragment(img_node.attributes.get("alt") or "") if img_node else ""
+                        if best_u:
+                            _add_img(best_u, alt_txt)
+                    elif tag in ("figure", "img"):
+                        if tag == "img" and node.parent is not None and (node.parent.tag or "").lower() == "picture":
+                            if node.parent.css_first("source[srcset]") is not None:
+                                continue
+                        img_node = node if tag == "img" else node.css_first("img")
+                        if img_node is None:
+                            continue
+                        raw_src = _pick_best_srcset_url(img_node.attributes.get("srcset") or img_node.attributes.get("data-srcset") or "")
+                        if not raw_src:
+                            for attr_k in ("data-src", "data-lazy-src", "data-original", "src"):
+                                val = (img_node.attributes.get(attr_k) or "").strip()
+                                if val and not val.startswith("data:image/"):
+                                    raw_src = val
+                                    break
+                        alt_txt = clean_text_fragment(img_node.attributes.get("alt") or "")
+                        if tag == "figure" and not alt_txt:
+                            fc = node.css_first("figcaption")
+                            if fc:
+                                alt_txt = clean_text_fragment(fc.text(separator=" "))
+                        if raw_src:
+                            _add_img(raw_src, alt_txt)
+                    elif tag == "video":
+                        poster = (node.attributes.get("poster") or "").strip()
+                        vsrc = (node.attributes.get("src") or node.attributes.get("data-src") or "").strip()
+                        if vsrc:
+                            _add_vid(vsrc, poster=poster)
+                        for s_node in node.css("source"):
+                            su = (s_node.attributes.get("src") or s_node.attributes.get("data-src") or "").strip()
+                            if su:
+                                _add_vid(su, poster=poster)
+                    elif tag == "iframe":
+                        isrc = (node.attributes.get("src") or node.attributes.get("data-src") or "").strip()
+                        if isrc:
+                            _add_vid(isrc)
+        except Exception:
+            pass
+
+    # 4. Direct MP4/M3U8 playable stream scan inside structured JSON/video tags (strict noise filter)
+    if len(inline_videos) < max_videos:
+        for vm in re.finditer(r'(?:contentUrl|mp4Url|hlsUrl|videoUrl|streamUrl|src)["\']?\s*[:=]\s*["\'](https?://[^"\'\s<>]+?\.(?:mp4|m3u8)(?:\?[^"\'\s<>]*)?)["\']', html_text, re.I):
+            _add_vid(vm.group(1).replace("\\/", "/"))
+
+    # Prefer direct MP4 -> HLS -> embed when selecting primary video_url
+    type_rank = {"mp4": 0, "hls": 1, "embed": 2}
+    inline_videos.sort(key=lambda v: type_rank.get(str(v.get("type") or "embed"), 9))
+    primary_video = inline_videos[0]["url"] if inline_videos else None
+    return {
+        "inline_images": inline_images[:max_images],
+        "inline_videos": inline_videos[:max_videos],
+        "video_url": primary_video,
+        "has_video": bool(primary_video),
+    }
+
+
+def localize_inline_images(
+    inline_images: Iterable[Any],
+    prefix: str,
+    proxies: Optional[Dict[str, str]] = None,
+    referer: Optional[str] = None,
+    strict_local: bool = True,
+    max_images: int = 10,
+    skip_urls: Optional[Iterable[str]] = None,
+) -> List[Dict[str, Any]]:
+    """Download, byte-validate, and localize ALL valid in-article images into `/images/<prefix>_<hash>.jpg`."""
+    localized: List[Dict[str, Any]] = []
+    seen: set = set()
+    for su in (skip_urls or ()):
+        if su:
+            seen.add(str(su).strip().lower())
+            seen.add(str(su).split("?")[0].strip().lower())
+
+    for entry in (inline_images or ()):
+        if len(localized) >= max_images:
+            break
+        if isinstance(entry, dict):
+            raw_u = str(entry.get("url") or "").strip()
+            caption = str(entry.get("caption") or "").strip()
+            after_para = entry.get("after_para")
+        elif isinstance(entry, str):
+            raw_u = entry.strip()
+            caption = ""
+            after_para = None
+        else:
+            continue
+        if not raw_u:
+            continue
+        stem = raw_u.split("?")[0].lower()
+        if raw_u.lower() in seen or stem in seen:
+            continue
+        hosted = localize_cover_image(raw_u, prefix=prefix, proxies=proxies, referer=referer, strict_local=strict_local)
+        if not hosted:
+            continue
+        h_low = hosted.lower()
+        if h_low in seen:
+            continue
+        seen.add(raw_u.lower())
+        seen.add(stem)
+        seen.add(h_low)
+        rec: Dict[str, Any] = {"url": hosted}
+        if caption:
+            rec["caption"] = caption[:220]
+        if after_para is not None:
+            rec["after_para"] = after_para
+        localized.append(rec)
+    return localized
 
 
 def fetch_html_multi_tier(
@@ -671,7 +1035,8 @@ def extract_structured_article(
                     continue
 
             stopped = False
-            for node in container.css("h2, h3, h4, figure, img, video, iframe, p, blockquote, li"):
+            seen_vid_urls = set()
+            for node in container.css("h2, h3, h4, picture, figure, img, video, iframe, p, blockquote, li"):
                 if stopped:
                     break
                 tag = (node.tag or "").lower()
@@ -686,19 +1051,42 @@ def extract_structured_article(
                     if inside_fig:
                         continue
 
+                if tag == "picture":
+                    src_node = node.css_first("source[srcset]")
+                    img_node = node.css_first("img")
+                    best_u = _pick_best_srcset_url(src_node.attributes.get("srcset") or "") if src_node else ""
+                    if best_u:
+                        full_u = urljoin(url, html.unescape(best_u))
+                        alt_txt = clean_text_fragment(img_node.attributes.get("alt") or "") if img_node else ""
+                        if is_valid_editorial_image(full_u, extra_bad_tokens=bad_image_tokens, context_text=alt_txt):
+                            stem = full_u.split("?")[0].lower()
+                            if stem not in seen_img_urls:
+                                seen_img_urls.add(stem)
+                                if not cover_cand:
+                                    cover_cand = full_u
+                                else:
+                                    inline_images.append(
+                                        {
+                                            "url": full_u,
+                                            "after_para": max(-1, len(paragraphs) - 1),
+                                            "caption": alt_txt[:220] if len(alt_txt) >= 5 else "",
+                                        }
+                                    )
+                    continue
+
                 if tag == "figure" or tag == "img":
+                    if tag == "img" and node.parent is not None and (node.parent.tag or "").lower() == "picture":
+                        if node.parent.css_first("source[srcset]") is not None:
+                            continue
                     img_node = node if tag == "img" else node.css_first("img")
                     if img_node is not None:
-                        raw_src = ""
-                        for attr_k in ("data-src", "data-lazy-src", "data-original", "src"):
-                            val = (img_node.attributes.get(attr_k) or "").strip()
-                            if val and not val.startswith("data:image/"):
-                                raw_src = val
-                                break
-                        if not raw_src and img_node.attributes.get("srcset"):
-                            parts = [p.strip().split()[0] for p in img_node.attributes["srcset"].split(",") if p.strip()]
-                            if parts:
-                                raw_src = parts[-1]
+                        raw_src = _pick_best_srcset_url(img_node.attributes.get("srcset") or img_node.attributes.get("data-srcset") or "")
+                        if not raw_src:
+                            for attr_k in ("data-src", "data-lazy-src", "data-original", "src"):
+                                val = (img_node.attributes.get(attr_k) or "").strip()
+                                if val and not val.startswith("data:image/"):
+                                    raw_src = val
+                                    break
                         if raw_src:
                             full_u = urljoin(url, html.unescape(raw_src))
                             alt_txt = clean_text_fragment(img_node.attributes.get("alt") or "")
@@ -718,15 +1106,35 @@ def extract_structured_article(
                                         )
                     continue
 
+                if tag == "video":
+                    poster = (node.attributes.get("poster") or "").strip()
+                    v_cands: List[str] = []
+                    vsrc = (node.attributes.get("src") or node.attributes.get("data-src") or "").strip()
+                    if vsrc:
+                        v_cands.append(vsrc)
+                    for s_node in node.css("source"):
+                        su = (s_node.attributes.get("src") or s_node.attributes.get("data-src") or "").strip()
+                        if su:
+                            v_cands.append(su)
+                    for vc in v_cands:
+                        vinfo = classify_playable_video_url(vc, base_url=url)
+                        if vinfo and vinfo["url"] not in seen_vid_urls:
+                            seen_vid_urls.add(vinfo["url"])
+                            vrec = dict(vinfo)
+                            vrec["after_para"] = max(-1, len(paragraphs) - 1)
+                            if poster and is_valid_editorial_image(urljoin(url, poster), extra_bad_tokens=bad_image_tokens):
+                                vrec["poster"] = urljoin(url, poster)
+                            inline_videos.append(vrec)
+                    continue
+
                 if tag == "iframe":
                     src = html.unescape((node.attributes.get("src") or node.attributes.get("data-src") or "").strip())
-                    low_src = src.lower()
-                    if any(aud in low_src for aud in AUDIO_ONLY_IFRAME_DOMAINS):
-                        continue
-                    if "youtube.com/embed/" in low_src or "youtube-nocookie.com/embed/" in low_src or "player.vimeo.com/video/" in low_src:
-                        inline_videos.append(
-                            {"url": src, "provider": "iframe", "after_para": max(-1, len(paragraphs) - 1)}
-                        )
+                    vinfo = classify_playable_video_url(src, base_url=url)
+                    if vinfo and vinfo["url"] not in seen_vid_urls:
+                        seen_vid_urls.add(vinfo["url"])
+                        vrec = dict(vinfo)
+                        vrec["after_para"] = max(-1, len(paragraphs) - 1)
+                        inline_videos.append(vrec)
                     continue
 
                 txt = clean_text_fragment(node.text(separator=" "))
@@ -818,6 +1226,22 @@ def extract_structured_article(
         body=full_text,
         summary=resolved_summary,
     )
+
+    # Supplement playable videos from JSON-LD VideoObject & og:video / twitter:player:stream
+    existing_vurls = {str(v.get("url") or "") for v in inline_videos if isinstance(v, dict)}
+    for vrec in _extract_videos_from_json_ld(html_text, url):
+        if vrec["url"] not in existing_vurls and len(inline_videos) < 6:
+            existing_vurls.add(vrec["url"])
+            inline_videos.append(vrec)
+    for meta_k in ("og:video:secure_url", "og:video:url", "og:video", "twitter:player:stream", "twitter:player"):
+        mv = _extract_meta_bidirectional(html_text, meta_k)
+        if mv:
+            vinfo = classify_playable_video_url(mv, base_url=url)
+            if vinfo and vinfo["url"] not in existing_vurls and len(inline_videos) < 6:
+                existing_vurls.add(vinfo["url"])
+                inline_videos.append(vinfo)
+    type_rank = {"mp4": 0, "hls": 1, "embed": 2}
+    inline_videos.sort(key=lambda v: type_rank.get(str(v.get("type") or "embed"), 9))
 
     is_substantive = len(paragraphs) >= 2 and len(full_text) >= 240 and not flagged and not is_paywalled
     out: Dict[str, Any] = {
@@ -1024,9 +1448,16 @@ def fetch_syndication_corroboration(
         body_low = " ".join(cleaned_paras).lower()
         body_hits = sum(1 for tok in ref_tokens if tok in body_low)
         body_ratio = body_hits / max(1, len(ref_tokens))
+        # Reject low-substance generic AI/aggregator summaries (long text with 0 numbers and 0 quotes)
+        has_quant = bool(re.search(r"(?:\$|€|£)\d|\d+(?:\.\d+)?%|\b\d+\s*(?:bps|billion|million|trillion|tons|jobs)\b", body_low, re.I))
+        has_quote = bool(re.search(r'["\u201c][^"\u201d]{15,}["\u201d]', " ".join(cleaned_paras)))
+        if len(body_low) > 2200 and not has_quant and not has_quote:
+            continue
         if body_hits >= min(3, len(ref_tokens)) and body_ratio >= min_overlap:
             out["paragraphs"] = cleaned_paras[:14]
             out["cover_image"] = parsed.get("cover_image")
+            out["inline_images"] = parsed.get("inline_images") or []
+            out["inline_videos"] = parsed.get("inline_videos") or []
             out["synd_source"] = urlparse(target_u).netloc
             out["synd_url"] = target_u
             return out

@@ -995,8 +995,38 @@ async function sendVipExtrasDm(env, user) {
   return sendToolsRankDm(env, user);
 }
 
-function buildArticleActionKeyboard(article, lang, page, totalPages) {
+function extractArticlePlayableVideos(article) {
+  const out = [];
+  const seen = new Set();
+  const pushVid = (raw) => {
+    if (!raw) return;
+    let url = "";
+    let type = "embed";
+    let title = "";
+    if (typeof raw === "string") {
+      url = raw.trim();
+    } else if (typeof raw === "object") {
+      url = String(raw.url || "").trim();
+      type = String(raw.type || "embed").trim().toLowerCase();
+      title = String(raw.title || "").trim();
+    }
+    if (!url || !/^https?:\/\//i.test(url) || seen.has(url)) return;
+    if (type !== "mp4" && /\.mp4(?:\?|$)/i.test(url)) type = "mp4";
+    seen.add(url);
+    out.push({ url, type, title });
+  };
+
+  if (article?.video_url) pushVid(article.video_url);
+  for (const v of parseJsonArray(article?.inline_videos)) {
+    pushVid(v);
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+
+function buildArticleActionKeyboard(article, lang, page, totalPages, { extraVideoLinks = [] } = {}) {
   const actionRows = [];
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
 
   // Clean Kindle-style in-place pagination row for multi-page deep reports
   if (totalPages > 1) {
@@ -1009,6 +1039,23 @@ function buildArticleActionKeyboard(article, lang, page, totalPages) {
       pageRow.push({ text: t(lang, "btnNext"), callback_data: `artpage:${article.id}:${page + 1}` });
     }
     actionRows.push(pageRow);
+  }
+
+  // Playable video links (YouTube/Vimeo/publisher embeds or fallback MP4 links)
+  const vids = Array.isArray(extraVideoLinks) ? extraVideoLinks.slice(0, 3) : [];
+  if (vids.length) {
+    for (let i = 0; i < vids.length; i += 1) {
+      const v = vids[i];
+      const lbl =
+        vids.length > 1
+          ? isZh
+            ? `🎬 播放相关视频 ${i + 1}`
+            : `🎬 Watch Video ${i + 1}`
+          : isZh
+            ? "🎬 播放相关视频"
+            : "🎬 Watch Related Video";
+      actionRows.push([{ text: lbl, url: v.url }]);
+    }
   }
 
   const navRow = [];
@@ -1331,16 +1378,46 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
     includeHeaderHtml: sentPhoto ? "" : captionHtml,
   });
 
+  const playableVideos = extractArticlePlayableVideos(article);
+  let sentDirectVideoUrl = "";
+  const firstMp4 = playableVideos.find((v) => v.type === "mp4");
+  const remainingVideoLinks = playableVideos.filter((v) => v.url !== sentDirectVideoUrl);
+
   await sendMessage(env, user.user_id, paginated.html || captionHtml, {
     protect_content: Boolean(article.is_premium),
-    reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages),
+    reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
+      extraVideoLinks: remainingVideoLinks.filter((v) => !firstMp4 || v.url !== firstMp4.url),
+    }),
   });
 
-  // Send additional inline article images (if any)
+  // Deliver playable MP4 natively inline (with link fallback if Telegram cannot fetch remote stream)
+  if (firstMp4) {
+    const vidCap = `🎬 <b>${escapeHtml(loc.title.slice(0, 120))}</b>`;
+    const vRes = await sendVideo(env, user.user_id, firstMp4.url, vidCap, {
+      protect_content: Boolean(article.is_premium),
+    });
+    if (vRes?.ok) {
+      sentDirectVideoUrl = firstMp4.url;
+    } else {
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      await sendMessage(
+        env,
+        user.user_id,
+        isZh ? "🎬 相关视频直链（点击播放）：" : "🎬 Related playable video:",
+        {
+          reply_markup: {
+            inline_keyboard: [[{ text: isZh ? "🎬 立即播放视频" : "🎬 Watch Video", url: firstMp4.url }]],
+          },
+        }
+      );
+    }
+  }
+
+  // Send ALL additional verified inline article images (up to 10 photos in Telegram media group)
   const inlineImgs = parseJsonArray(article.inline_images)
-    .map((u) => normalizeImageUrl(env, u))
+    .map((u) => normalizeImageUrl(env, typeof u === "object" && u ? u.url : u))
     .filter((u) => u && u !== coverUrl)
-    .slice(0, 4);
+    .slice(0, 10);
   if (inlineImgs.length) {
     await sendMediaGroup(env, user.user_id, inlineImgs, {
       protect_content: Boolean(article.is_premium),
@@ -1549,7 +1626,7 @@ async function handleSearchCommand(env, user, query) {
   }
 
   const trackFilter = aiVip && finVip ? "all" : finVip ? "finance" : "ai";
-  const results = await searchArticles(env, q, 8, { trackFilter });
+  const results = await searchArticles(env, q, 12, { trackFilter });
   if (!results.length) {
     await sendMessage(env, user.user_id, t(lang, "searchNoResults", { query: escapeHtml(q) }));
     return;
@@ -1569,6 +1646,8 @@ async function handleSearchCommand(env, user, query) {
             : a.category === "tools"
               ? "🛠️"
               : "⚡";
+    const qScore = Number(a.quality_score || 0);
+    const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
     const xMeta = a.category === "celebrity" ? parseXMeta(a) : null;
     const cleanTitle = xMeta ? stripRedundantTweetPrefix(loc.title, xMeta) : loc.title;
     const linkUrl =
@@ -1576,7 +1655,7 @@ async function handleSearchCommand(env, user, query) {
     lines.push(
       formatEditorialListItem({
         index: i + 1,
-        sourceName: `${icon} ${localizeSource(a.source, lang)}`,
+        sourceName: `${icon} ${localizeSource(a.source, lang)}${qTag}`,
         title: cleanTitle || loc.title,
         url: linkUrl,
         lang,

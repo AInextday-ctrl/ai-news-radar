@@ -36,7 +36,8 @@ if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
 
 from crawlers.content_filters import is_ad_or_promo_image, is_paywall_or_login_noise
-from crawlers.editorial_dom import is_valid_editorial_image_bytes
+from crawlers.editorial_dom import classify_playable_video_url, is_valid_editorial_image_bytes
+from scripts.news_quality_scorer import score_news_article
 MASTER_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
 FINANCE_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
 LEDGER_PATH = os.path.join(WORKSPACE_DIR, "data", "telegram_pushed_ledger.json")
@@ -60,6 +61,9 @@ PREMIUM_SOURCES = {
     "Business Insider",
     "Fortune",
     "Barron's",
+    "Nikkei Asia",
+    "MarketWatch",
+    "The Block",
     "Forbes",
 }
 
@@ -214,6 +218,9 @@ def is_premium_item(item: Dict[str, Any]) -> bool:
             "business insider",
             "fortune",
             "barron",
+            "nikkei",
+            "marketwatch",
+            "the block",
             "forbes",
         )
     )
@@ -377,11 +384,35 @@ def transform_item_for_worker(
     cover = _clean_media_url(item.get("cover_image") or item.get("image_url"))
     inline_raw = item.get("inline_images")
     inline_images: List[str] = []
+    seen_inline = {cover} if cover else set()
     if isinstance(inline_raw, list):
-        for img in inline_raw[:4]:
-            u = _clean_media_url(img)
-            if u and u != cover:
+        for img in inline_raw[:10]:
+            raw_u = img.get("url") if isinstance(img, dict) else img
+            u = _clean_media_url(raw_u)
+            if u and u not in seen_inline:
+                seen_inline.add(u)
                 inline_images.append(u)
+
+    inline_videos: List[Dict[str, Any]] = []
+    seen_vids = set()
+    raw_vids = item.get("inline_videos")
+    if isinstance(raw_vids, list):
+        for rv in raw_vids[:6]:
+            raw_vu = rv.get("url") if isinstance(rv, dict) else (rv if isinstance(rv, str) else "")
+            vinfo = classify_playable_video_url(raw_vu)
+            if vinfo and vinfo["url"] not in seen_vids:
+                seen_vids.add(vinfo["url"])
+                vrec = dict(vinfo)
+                if isinstance(rv, dict) and rv.get("title"):
+                    vrec["title"] = str(rv["title"])[:140]
+                inline_videos.append(vrec)
+    raw_top_vid = str(item.get("video_url") or "").strip()
+    if raw_top_vid:
+        top_vinfo = classify_playable_video_url(raw_top_vid)
+        if top_vinfo and top_vinfo["url"] not in seen_vids and len(inline_videos) < 6:
+            seen_vids.add(top_vinfo["url"])
+            inline_videos.insert(0, top_vinfo)
+    video_url_val = inline_videos[0]["url"] if inline_videos else ""
 
     bullets_en = item.get("fact_bullets_en") if isinstance(item.get("fact_bullets_en"), list) else []
     bullets_zh = item.get("fact_bullets_zh") if isinstance(item.get("fact_bullets_zh"), list) else []
@@ -396,13 +427,21 @@ def transform_item_for_worker(
         if any(is_paywall_or_login_noise(t_str) for t_str in probe_texts if t_str):
             return None
 
+    # Keep Telegram articles strictly pure news (decoupled from crypto/trading system signals)
+    clean_bullets_en = [str(b).strip()[:280] for b in bullets_en[:5] if str(b).strip()]
+    clean_bullets_zh = [str(b).strip()[:280] for b in bullets_zh[:5] if str(b).strip()]
     if cat == "finance":
-        clean_bullets_en, clean_bullets_zh = _append_finance_signal_bullets(item, bullets_en, bullets_zh)
         is_paywalled_flag = True
     else:
-        clean_bullets_en = [str(b).strip()[:280] for b in bullets_en[:5] if str(b).strip()]
-        clean_bullets_zh = [str(b).strip()[:280] for b in bullets_zh[:5] if str(b).strip()]
         is_paywalled_flag = is_premium_item(item)
+
+    # Pure journalistic quality score (0-100, decoupled from crypto/trading)
+    quality_score_val = float(item.get("quality_score") or 0.0)
+    quality_grade_val = str(item.get("quality_grade") or "").strip()
+    if cat in {"news", "finance"} and quality_score_val <= 0.0:
+        q_meta = score_news_article(item)
+        quality_score_val = float(q_meta["quality_score"])
+        quality_grade_val = str(q_meta["quality_grade"])
 
     return {
         "id": item_id,
@@ -419,6 +458,10 @@ def transform_item_for_worker(
         "body_zh": body_zh_val,
         "cover_image": cover,
         "inline_images": inline_images,
+        "video_url": video_url_val,
+        "inline_videos": inline_videos,
+        "quality_score": round(quality_score_val, 1),
+        "quality_grade": quality_grade_val,
         "source_url": str(item.get("url") or "").strip(),
         "web_url": "",
         "author": author_field,
@@ -505,7 +548,7 @@ def collect_finance_items_to_sync(
     finance_path: str = FINANCE_DATA_PATH,
     synced_ledger: Optional[Dict[str, str]] = None,
     seed_mode: bool = False,
-    limit: int = 50,
+    limit: int = 120,
 ) -> List[Dict[str, Any]]:
     if not os.path.exists(finance_path):
         print(f"ℹ️ [Telegram Sync] Finance file not found (skipping): {finance_path}")

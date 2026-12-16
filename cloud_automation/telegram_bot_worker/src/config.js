@@ -190,6 +190,15 @@ export function getArticlePointCost(article, quotas = null) {
   return Number(article?.is_premium || 0) === 1 ? q.costPremium : q.costStandard;
 }
 
+export function getQualityConfig(env = {}) {
+  const finMin = parseFloat(env?.FINANCE_MIN_PUSH_SCORE || "68");
+  const newsMin = parseFloat(env?.NEWS_MIN_PUSH_SCORE || "65");
+  return {
+    financeMinPushScore: Number.isFinite(finMin) && finMin > 0 ? finMin : 68,
+    newsMinPushScore: Number.isFinite(newsMin) && newsMin > 0 ? newsMin : 65,
+  };
+}
+
 export function getChannelProfile(env) {
   const title = env.CHANNEL_TITLE || "AI & Macro Finance Radar | 前沿AI · 全球财经内参";
   const description =

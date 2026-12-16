@@ -36,6 +36,7 @@ from .editorial_dom import (
     get_proxies,
     load_disk_cache,
     localize_cover_image,
+    localize_inline_images,
     resolve_google_news_url,
     save_disk_cache,
 )
@@ -210,18 +211,35 @@ def crawl_barrons(
                 if not extracted.get("cover_image") and synd.get("cover_image"):
                     extracted["cover_image"] = synd["cover_image"]
                     extracted["image_url"] = synd["cover_image"]
+                if synd.get("inline_images") and not extracted.get("inline_images"):
+                    extracted["inline_images"] = synd["inline_images"]
+                if synd.get("inline_videos") and not extracted.get("inline_videos"):
+                    extracted["inline_videos"] = synd["inline_videos"]
+                    extracted["video_url"] = synd["inline_videos"][0].get("url")
+                    extracted["has_video"] = True
                 tier = f"syndication:{synd.get('synd_source') or 'wire'}"
 
-    if localize_cover and html_text is None and extracted.get("cover_image"):
-        loc = localize_cover_image(
-            extracted["cover_image"],
-            "barrons",
-            proxies=proxies,
-            referer=target_url,
-            strict_local=True,
-        )
-        extracted["cover_image"] = loc
-        extracted["image_url"] = loc
+    if localize_cover and html_text is None:
+        raw_cov = extracted.get("cover_image")
+        if raw_cov:
+            loc = localize_cover_image(
+                raw_cov,
+                "barrons",
+                proxies=proxies,
+                referer=target_url,
+                strict_local=True,
+            )
+            extracted["cover_image"] = loc
+            extracted["image_url"] = loc
+        if extracted.get("inline_images"):
+            extracted["inline_images"] = localize_inline_images(
+                extracted["inline_images"],
+                "barrons",
+                proxies=proxies,
+                referer=target_url,
+                strict_local=True,
+                skip_urls=[raw_cov, extracted.get("cover_image")],
+            )
     elif not localize_cover:
         extracted["cover_image"] = None
         extracted["image_url"] = None

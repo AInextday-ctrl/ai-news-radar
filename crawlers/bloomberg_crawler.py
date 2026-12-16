@@ -1088,6 +1088,23 @@ def resolve_bloomberg_syndicated_fulltext(
             cand_paras = clean_article_paragraphs(cand_paras, inline_images=ext.get('inline_images'))
             if len(cand_paras) < 3 or _has_reuters_contamination(cand_paras):
                 continue
+            cand_joined = " ".join(cand_paras)
+            if len(cand_joined) > 2200:
+                has_q_num = bool(re.search(r'(?:\$|€|£)\d|\d+(?:\.\d+)?%|\b\d+\s*(?:bps|billion|million|trillion|tons|jobs)\b', cand_joined, re.I))
+                has_q_str = bool(re.search(r'["\u201c][^"\u201d]{15,}["\u201d]', cand_joined))
+                if not has_q_num and not has_q_str:
+                    continue
+
+            from crawlers.editorial_dom import extract_article_media as _extract_media
+            cand_media = _extract_media(cand_html, actual_url, cover_image=ext.get('cover_image') or ext.get('image_url'))
+            merged_inline_imgs = list(ext.get('inline_images') or [])
+            seen_in = {str(im.get('url') if isinstance(im, dict) else im).split('?')[0].lower() for im in merged_inline_imgs}
+            for mi in cand_media.get('inline_images') or []:
+                u_mi = str(mi.get('url') or '').split('?')[0].lower()
+                if u_mi and u_mi not in seen_in and not _is_invalid_bloomberg_image(mi.get('url')):
+                    seen_in.add(u_mi)
+                    merged_inline_imgs.append(mi)
+            cand_inline_videos = cand_media.get('inline_videos') or []
 
             cand_img = ext.get('cover_image') or ext.get('image_url')
             if cand_img and cand_img.startswith('/'):
@@ -1132,7 +1149,9 @@ def resolve_bloomberg_syndicated_fulltext(
                 best_candidate = {
                     "paragraphs": cand_paras,
                     "cover_image": cand_img,
-                    "inline_images": ext.get('inline_images', []),
+                    "inline_images": merged_inline_imgs[:12],
+                    "inline_videos": cand_inline_videos[:6],
+                    "video_url": cand_media.get("video_url"),
                     "author": cand_author
                 }
                 if cand_img and len(cand_paras) >= 6:
@@ -1382,6 +1401,14 @@ def crawl_bloomberg(
     # Second: If direct HTML is supplied or accessible with subscriber tokens
     direct_paras = _extract_valid_direct_paras(html_text or "")
     if direct_paras:
+        from crawlers.editorial_dom import extract_article_media as _extract_media
+        dir_media = _extract_media(html_text or "", clean_url, cover_image=result.get("cover_image"))
+        if dir_media.get("inline_images") and not result.get("inline_images"):
+            result["inline_images"] = [im for im in dir_media["inline_images"] if not _is_invalid_bloomberg_image(im.get("url"))]
+        if dir_media.get("inline_videos"):
+            result["inline_videos"] = dir_media["inline_videos"]
+            result["video_url"] = dir_media.get("video_url")
+            result["has_video"] = True
         result["paragraphs"] = direct_paras
         result["paras_count"] = len(direct_paras)
         result["full_text"] = "\n\n".join(direct_paras)
@@ -1433,6 +1460,10 @@ def crawl_bloomberg(
                 result["cover_image"] = synd_res["cover_image"]
             if not result.get("inline_images") and synd_res.get("inline_images"):
                 result["inline_images"] = synd_res["inline_images"]
+            if synd_res.get("inline_videos"):
+                result["inline_videos"] = synd_res["inline_videos"]
+                result["video_url"] = synd_res.get("video_url") or synd_res["inline_videos"][0].get("url")
+                result["has_video"] = True
             if (not result.get("author") or result.get("author") == "Bloomberg News") and synd_res.get("author"):
                 result["author"] = synd_res["author"]
         elif isinstance(synd_res, list):

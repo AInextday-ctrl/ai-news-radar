@@ -176,6 +176,9 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bstop\s+chasing\s+stocks\s+after\s+they['’]ve\s+already\s+rallied\b", re.I),
     re.compile(r"\byahoo!?\s*finance\s+readers\s+get\s+an\s+extra\b", re.I),
     re.compile(r"\bfind\s+your\s+next\s+investment\s+opportunity\s+with\s+ai\s+stock\s+picks\b", re.I),
+    re.compile(r"^\s*(?:additional\s+)?reporting\s+by\b.{0,180}\bediting\s+by\b", re.I),
+    re.compile(r"^\s*write\s+to\s+[^@\n]{2,60}\s+at\s+[\w.+-]+@[\w.-]+\.[a-z]{2,}", re.I),
+    re.compile(r"^\s*(?:watch\s+now|also\s+read|read\s+more|related\s+stories|recommended\s+for\s+you)\s*[:：]\s*.{0,180}$", re.I),
     re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问|第一时间获取突发新闻通知|加入我们的频道获取每日精选)"),
 ]
 
@@ -337,6 +340,8 @@ def strip_glued_editorial_prefixes(text: str) -> str:
         t,
         flags=re.I,
     ).strip()
+    # 3d. Aggregator glued "Key Highlights..." prefix
+    t = re.sub(r"^Key\s+Highlights\s*[:：]?\s*(?=[A-Z\u4e00-\u9fa5])", "", t).strip()
     # 4. Inline Markdown links inside prose -> clean anchor text
     t = re.sub(r"\[([^\]]{2,80})\]\(https?://[^)\s]+\)", r"\1", t)
     return t.strip()

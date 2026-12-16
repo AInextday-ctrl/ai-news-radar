@@ -597,9 +597,18 @@ def _parse_ft_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, 
         cap_m = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", fig_html, re.I | re.S)
         cap = html_lib.unescape(re.sub(r"<[^>]+>", "", cap_m.group(1))).strip() if cap_m else ""
         inline_images.append({"url": img_u, "caption": cap[:160], "alt": cap[:100]})
-        if len(inline_images) >= 4:
+        if len(inline_images) >= 10:
             break
     res["inline_images"] = inline_images
+    try:
+        from crawlers.editorial_dom import extract_article_media as _extract_media
+        ft_media = _extract_media(html_text, url, cover_image=res.get("cover_image"))
+        if ft_media.get("inline_videos"):
+            res["inline_videos"] = ft_media["inline_videos"]
+            res["video_url"] = ft_media.get("video_url")
+            res["has_video"] = True
+    except Exception:
+        pass
 
     # Extract paragraphs
     raw_paras = re.findall(r"<p[^>]*>(.*?)</p>", body_html, re.I | re.S)

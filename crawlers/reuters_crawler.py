@@ -616,6 +616,22 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 matches_topic = any(sw in full_test_str for sw in slug_words) if slug_words else True
 
                 if len(paras) >= 5 and matches_topic:
+                    try:
+                        from crawlers.editorial_dom import extract_article_media as _extract_media
+                        rt_media = _extract_media(synd_html, actual_url, cover_image=cover_img)
+                        if rt_media.get("inline_images"):
+                            seen_rt = {str(im.get("url") or "").split("?")[0].lower() for im in result.get("inline_images") or [] if isinstance(im, dict)}
+                            for rim in rt_media["inline_images"]:
+                                u_r = str(rim.get("url") or "").split("?")[0].lower()
+                                if u_r and u_r not in seen_rt and _is_valid_cover_image(rim.get("url")):
+                                    seen_rt.add(u_r)
+                                    result["inline_images"].append(rim)
+                        if rt_media.get("inline_videos"):
+                            result["inline_videos"] = rt_media["inline_videos"]
+                            result["video_url"] = rt_media.get("video_url")
+                            result["has_video"] = True
+                    except Exception:
+                        pass
                     result["paragraphs"] = paras
                     result["paras_count"] = len(paras)
                     result["full_text"] = "\n\n".join(paras)

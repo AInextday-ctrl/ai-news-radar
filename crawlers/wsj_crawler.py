@@ -666,6 +666,14 @@ def crawl_wsj(url: str, title: Optional[str] = None, html_text: Optional[str] = 
             result["cover_image"] = dom["cover_image"]
             result["image_url"] = dom["cover_image"]
         if len(dom["paragraphs"]) >= 3:
+            from crawlers.editorial_dom import extract_article_media as _extract_media
+            wsj_media = _extract_media(html_text, clean_url, cover_image=result.get("cover_image"))
+            if wsj_media.get("inline_images"):
+                result["inline_images"] = wsj_media["inline_images"]
+            if wsj_media.get("inline_videos"):
+                result["inline_videos"] = wsj_media["inline_videos"]
+                result["video_url"] = wsj_media.get("video_url")
+                result["has_video"] = True
             full_body = "\n\n".join(dom["paragraphs"])
             result["paragraphs"] = dom["paragraphs"]
             result["paras_count"] = len(dom["paragraphs"])

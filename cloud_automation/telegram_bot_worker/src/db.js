@@ -2,7 +2,7 @@
  * Cloudflare D1 persistence helpers for users, quotas, articles, and dynamic VIP lock stats.
  */
 
-import { getQuotas, getUtcDateStr, normalizeProductLine } from "./config.js";
+import { getQualityConfig, getQuotas, getUtcDateStr, normalizeProductLine } from "./config.js";
 import { detectLanguage, localizeSource } from "./i18n.js";
 import { areSameStory, interleaveBySource, rankAndDisperseNews } from "./ranker.js";
 
@@ -32,6 +32,27 @@ export async function ensureDualTrackSchema(env) {
     const orderCols = (orderColsRes?.results || []).map((c) => String(c.name || "").toLowerCase());
     if (orderCols.length > 0 && !orderCols.includes("product_line")) {
       await env.DB.prepare("ALTER TABLE orders ADD COLUMN product_line TEXT NOT NULL DEFAULT 'ai'").run();
+    }
+  } catch {
+    // non-fatal on mock/restricted DB handles
+  }
+
+  try {
+    const artColsRes = await env.DB.prepare("PRAGMA table_info(articles)").all();
+    const artCols = (artColsRes?.results || []).map((c) => String(c.name || "").toLowerCase());
+    if (artCols.length > 0) {
+      if (!artCols.includes("video_url")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN video_url TEXT DEFAULT ''").run();
+      }
+      if (!artCols.includes("inline_videos")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN inline_videos TEXT NOT NULL DEFAULT '[]'").run();
+      }
+      if (!artCols.includes("quality_score")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN quality_score REAL NOT NULL DEFAULT 0").run();
+      }
+      if (!artCols.includes("quality_grade")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN quality_grade TEXT NOT NULL DEFAULT ''").run();
+      }
     }
   } catch {
     // non-fatal on mock/restricted DB handles
@@ -417,8 +438,8 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
   const finRes = await env.DB.prepare(
     `SELECT * FROM articles
      WHERE category = 'finance'
-     ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, published_at DESC
-     LIMIT 40`
+     ORDER BY (CASE WHEN published_at >= ? THEN 1 ELSE 0 END) DESC, COALESCE(quality_score, 0) DESC, published_at DESC
+     LIMIT 80`
   )
     .bind(sinceIso)
     .all();
@@ -428,7 +449,13 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
     return { freeFinance: [], maskedFinance: [], totalAvailable: 0 };
   }
 
-  const { primaryLeads, followups } = rankAndDisperseNews(allFin);
+  const { financeMinPushScore } = getQualityConfig(env);
+  // Push/feature ONLY #1 highest-scoring winner per topic (NEVER same-topic lower-scoring duplicates!).
+  // Lower-scoring same-topic articles remain intact in D1 for library search (`/search`).
+  const { primaryLeads, belowThresholdLeads } = rankAndDisperseNews(allFin, {
+    minQualityScore: financeMinPushScore,
+    excludeFollowups: true,
+  });
   const usedIds = new Set();
   const freeFinance = [];
 
@@ -439,9 +466,10 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
       usedIds.add(item.id);
     }
   }
-  if (freeFinance.length < freeLimit) {
+  // Quiet-day fallback ONLY from distinct topics (never same-topic duplicates)
+  if (freeFinance.length < freeLimit && belowThresholdLeads.length) {
     const lastFreeSrc = freeFinance.length ? freeFinance[freeFinance.length - 1]?.source || "" : "";
-    for (const item of interleaveBySource(followups, { avoidFirstSource: lastFreeSrc })) {
+    for (const item of interleaveBySource(belowThresholdLeads, { avoidFirstSource: lastFreeSrc })) {
       if (freeFinance.length >= freeLimit) break;
       if (!usedIds.has(item.id)) {
         freeFinance.push(item);
@@ -455,9 +483,8 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
     primaryLeads.filter((item) => !usedIds.has(item.id)),
     { avoidFirstSource: lastFinSrc }
   );
-  const remFinFollow = interleaveBySource(followups.filter((item) => !usedIds.has(item.id)));
   const maskedFinance = [];
-  for (const item of [...remFinPrimary, ...remFinFollow]) {
+  for (const item of remFinPrimary) {
     if (maskedFinance.length >= teaserLimit) break;
     if (!usedIds.has(item.id)) {
       maskedFinance.push(item);
@@ -597,7 +624,7 @@ export async function incrementFoundingSoldCount(env) {
   return current + 1;
 }
 
-export async function searchArticles(env, query, limit = 8, { trackFilter = "all" } = {}) {
+export async function searchArticles(env, query, limit = 12, { trackFilter = "all" } = {}) {
   const q = `%${String(query || "").trim()}%`;
   let catClause = "";
   if (trackFilter === "finance") {
@@ -608,7 +635,7 @@ export async function searchArticles(env, query, limit = 8, { trackFilter = "all
   const res = await env.DB.prepare(
     `SELECT * FROM articles
      WHERE (title_en LIKE ? OR title_zh LIKE ? OR summary_en LIKE ? OR summary_zh LIKE ? OR source LIKE ?)
-     ${catClause}ORDER BY is_premium DESC, published_at DESC
+     ${catClause}ORDER BY COALESCE(quality_score, 0) DESC, is_premium DESC, published_at DESC
      LIMIT ?`
   )
     .bind(q, q, q, q, q, limit)

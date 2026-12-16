@@ -714,6 +714,18 @@ def crawl_wapo(
         result["image_url"] = cover
     if direct.get("inline_images"):
         result["inline_images"] = direct["inline_images"]
+    if raw_html:
+        try:
+            from crawlers.editorial_dom import extract_article_media as _extract_media
+            wp_media = _extract_media(raw_html, url, cover_image=cover)
+            if wp_media.get("inline_images") and not result.get("inline_images"):
+                result["inline_images"] = wp_media["inline_images"]
+            if wp_media.get("inline_videos"):
+                result["inline_videos"] = wp_media["inline_videos"]
+                result["video_url"] = wp_media.get("video_url")
+                result["has_video"] = True
+        except Exception:
+            pass
     if direct.get("subheadings"):
         result["subheadings"] = direct["subheadings"]
 

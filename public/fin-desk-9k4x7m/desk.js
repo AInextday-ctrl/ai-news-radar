@@ -257,9 +257,26 @@
     renderGrid();
   }
 
+  function buildQualityBadge(item) {
+    const q = Number(item.quality_score || 0);
+    if (q <= 0) return '';
+    const grade = item.quality_grade || (q >= 80 ? 'S' : q >= 68 ? 'A' : q >= 50 ? 'B' : 'C');
+    const cls = q >= 80
+      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
+      : (q >= 68
+        ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/35'
+        : 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30');
+    return `<span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded border ${cls}">⭐ ${escapeHtml(grade)} ${Math.round(q)}</span>`;
+  }
+
   function buildSignalBadges(item) {
     const t = I18N[deskLang];
     const sig = item.trading_signals || {};
+    const qBadge = buildQualityBadge(item);
+    const hasVid = Boolean(item.video_url || (Array.isArray(item.inline_videos) && item.inline_videos.length));
+    const vidBadge = hasVid
+      ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded border bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30">🎬 VIDEO</span>'
+      : '';
     const sent = sig.sentiment || 'neutral';
     const sentClass = sent === 'bullish'
       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
@@ -276,6 +293,8 @@
     ).join('');
     return `
       <div class="flex items-center gap-1.5 flex-wrap pt-1">
+        ${qBadge}
+        ${vidBadge}
         <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${sentClass}">${escapeHtml(sentLabel)}</span>
         <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${impClass}">${escapeHtml(t.impactMap[imp] || imp)}</span>
         ${assets}
@@ -474,6 +493,66 @@
         imgWrap.classList.remove('hidden');
       } else {
         imgWrap.classList.add('hidden');
+      }
+    }
+
+    const mediaGallery = document.getElementById('fin-modal-media-gallery');
+    if (mediaGallery) {
+      const blocks = [];
+      const vids = Array.isArray(item.inline_videos) && item.inline_videos.length
+        ? item.inline_videos
+        : (item.video_url ? [{ url: item.video_url, type: /\.mp4(\?|$)/i.test(item.video_url) ? 'mp4' : 'embed' }] : []);
+      for (const v of vids.slice(0, 4)) {
+        const vu = typeof v === 'string' ? v : (v && v.url) || '';
+        if (!vu) continue;
+        const vType = (v && v.type) || (/\.mp4(\?|$)/i.test(vu) ? 'mp4' : 'embed');
+        if (vType === 'mp4') {
+          blocks.push(`
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black">
+              <video controls playsinline preload="metadata" class="w-full max-h-[360px]" ${v && v.poster ? `poster="${escapeHtml(v.poster)}"` : ''}>
+                <source src="${escapeHtml(vu)}" type="video/mp4">
+              </video>
+            </div>
+          `);
+        } else {
+          const embedSrc = (v && v.embed_url) || vu;
+          const canIframe = /youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\//i.test(embedSrc);
+          if (canIframe) {
+            blocks.push(`
+              <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black aspect-video">
+                <iframe src="${escapeHtml(embedSrc)}" class="w-full h-full" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+              </div>
+            `);
+          } else {
+            blocks.push(`
+              <a href="${escapeHtml(vu)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-700 dark:text-purple-300 border border-purple-500/30 text-xs font-bold">
+                <span>🎬</span><span>${isZh ? '打开播放相关视频 ↗' : 'Watch Related Video ↗'}</span>
+              </a>
+            `);
+          }
+        }
+      }
+      const inImgs = (Array.isArray(item.inline_images) ? item.inline_images : [])
+        .map((x) => (typeof x === 'string' ? { url: x, caption: '' } : x))
+        .filter((x) => x && isValidImage(x.url) && x.url !== item.image_url)
+        .slice(0, 8);
+      if (inImgs.length) {
+        blocks.push(`
+          <div class="grid grid-cols-2 gap-2">
+            ${inImgs.map((im) => `
+              <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900/80">
+                <img src="${escapeHtml(im.url)}" alt="${escapeHtml(im.caption || 'Article Image')}" class="w-full h-36 object-cover cursor-zoom-in" loading="lazy" onclick="window.open(this.src, '_blank')" onerror="this.onerror=null;this.parentElement.style.display='none';">
+              </div>
+            `).join('')}
+          </div>
+        `);
+      }
+      if (blocks.length) {
+        mediaGallery.innerHTML = blocks.join('');
+        mediaGallery.classList.remove('hidden');
+      } else {
+        mediaGallery.innerHTML = '';
+        mediaGallery.classList.add('hidden');
       }
     }
 

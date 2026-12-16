@@ -324,9 +324,8 @@ test("same-story clustering separates Bloomberg and THE DECODER DeepSeek Flash c
     ["ds-bbg", "ft-hyp", "kr-reu"]
   );
   assert.ok(flash.text.includes("DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips"));
-  const [topSection, maskedTail = ""] = flash.text.split("More Just-In Reports");
-  assert.ok(!topSection.includes("V4.1-Flash-1214"), "Duplicate DECODER DeepSeek headline must NOT sit in top 3");
-  assert.ok(maskedTail.includes("THE DECODER"), "Secondary DECODER coverage should move to the masked tail");
+  assert.ok(!flash.text.includes("V4.1-Flash-1214"), "Lower-ranked same-topic DECODER headline must NOT be pushed");
+  assert.ok(!flash.text.includes("THE DECODER"), "Same-topic secondary outlet must stay in searchable DB, NOT pushed to channel");
 });
 
 test("areSameStory keeps distinct stories about the same company separate", () => {
@@ -1741,6 +1740,246 @@ test("finance check-in button uses one-step ?start=checkin_fin, VIP menu shows l
     assert.equal(matchKeyboardAction("📰 Today 2+5"), "today");
     assert.equal(matchKeyboardAction("📅 每日签到"), "checkin");
     assert.equal(matchKeyboardAction("📅 签到领积分"), "checkin");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("pure news quality_score picks superior report over higher-brand stub, pushes ONLY high-score #1 leads, and retains lower-score/same-topic articles in searchable library", async () => {
+  const nowIso = new Date().toISOString();
+  const finPool = [
+    {
+      id: "fn_williams_reuters",
+      category: "finance",
+      source: "Reuters",
+      is_premium: 1,
+      quality_score: 91.9,
+      quality_grade: "S",
+      title_en: "Fed's Williams says some further policy tightening likely in 2027",
+      title_zh: "纽约联储主席威廉姆斯称2027年可能进一步收紧政策",
+      summary_en: "New York Fed President John Williams cited inflation risks.",
+      summary_zh: "纽约联储主席提及通胀风险。",
+      published_at: nowIso,
+    },
+    {
+      id: "fn_williams_bbg_watch",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 64.0,
+      quality_grade: "B",
+      title_en: "Watch Fed's Williams Says More Tightening Needed to Curb Inflation",
+      title_zh: "视频：美联储威廉姆斯称需进一步收紧政策抑制通胀",
+      summary_en: "Video clip of Williams speaking on policy tightening.",
+      summary_zh: "威廉姆斯讲话视频片段。",
+      published_at: nowIso,
+    },
+    {
+      id: "fn_williams_wsj",
+      category: "finance",
+      source: "Wall Street Journal",
+      is_premium: 1,
+      quality_score: 68.3,
+      quality_grade: "A",
+      title_en: "New York Fed's Williams: Further Tightening Will Likely Be Appropriate in 2027",
+      title_zh: "华尔街日报：威廉姆斯称明年可能适宜进一步收紧",
+      summary_en: "Short wire note on Williams tightening remarks.",
+      summary_zh: "关于威廉姆斯收紧言论的简讯。",
+      published_at: nowIso,
+    },
+    {
+      id: "fn_low_score_stub",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 52.0,
+      quality_grade: "B",
+      title_en: "Watch Ares Executive Discusses Regional Real Estate Trends",
+      title_zh: "视频：Ares 高管讨论区域房地产趋势",
+      summary_en: "Short clip without hard numbers.",
+      summary_zh: "缺少硬数据的视频简讯。",
+      published_at: nowIso,
+    },
+    {
+      id: "fn_rba_ft",
+      category: "finance",
+      source: "Financial Times",
+      is_premium: 1,
+      quality_score: 83.4,
+      quality_grade: "S",
+      title_en: "Australian central bank sells almost half its gold reserves",
+      title_zh: "澳洲央行出售近半黄金储备",
+      summary_en: "Reserve Bank of Australia offloaded 36 metric tons of gold.",
+      summary_zh: "澳洲联储出售36吨黄金。",
+      published_at: nowIso,
+    },
+  ];
+
+  // 1. Same-topic clustering picks Reuters (91.9) over Bloomberg (64.0) & WSJ (68.3)
+  const ranked = rankAndDisperseNews(finPool, { minQualityScore: 68, excludeFollowups: true });
+  const leadIds = ranked.primaryLeads.map((x) => x.id);
+  assert.ok(leadIds.includes("fn_williams_reuters"), "Reuters (91.9) must beat Bloomberg (64.0) & WSJ (68.3) on same topic");
+  assert.ok(leadIds.includes("fn_rba_ft"), "High-score distinct topic FT (83.4) must be included");
+  assert.ok(!leadIds.includes("fn_williams_bbg_watch"), "Lower-score same-topic Bloomberg Watch must NOT be pushed");
+  assert.ok(!leadIds.includes("fn_williams_wsj"), "Lower-score same-topic WSJ must NOT be pushed");
+  assert.ok(!leadIds.includes("fn_low_score_stub"), "Below-threshold standalone (52.0 < 68) must NOT be pushed");
+  assert.equal(ranked.ordered.length, 2, "excludeFollowups=true must keep ONLY high-score #1 leads");
+  assert.ok(ranked.suppressedSameTopic.length >= 2, "Same-topic secondary reports must be tracked cleanly without deletion");
+  assert.equal(ranked.belowThresholdLeads.length, 1, "Below-threshold topic must be tracked cleanly without deletion");
+
+  // 2. Scheduled finance broadcast pushes ONLY the 2 high-score winners, while D1 still retains all 5 for /search
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split("/").pop();
+    const body = init?.body ? JSON.parse(init.body) : {};
+    tgCalls.push({ method, body });
+    return { ok: true, json: async () => ({ ok: true, result: { message_id: 901 } }) };
+  };
+
+  const mockEnv = {
+    TG_BOT_TOKEN: "test-token",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    FINANCE_MIN_PUSH_SCORE: "68",
+    DB: {
+      prepare(sql) {
+        const s = sql.toLowerCase();
+        return {
+          _binds: [],
+          bind(...args) { this._binds = args; return this; },
+          async all() {
+            if (s.includes("from articles") && s.includes("like ?")) {
+              const kw = String(this._binds[0] || "").replace(/%/g, "").toLowerCase();
+              const hits = finPool
+                .filter((a) => `${a.title_en} ${a.title_zh} ${a.source}`.toLowerCase().includes(kw))
+                .sort((a, b) => Number(b.quality_score || 0) - Number(a.quality_score || 0));
+              return { results: hits };
+            }
+            return { results: [] };
+          },
+          async first() {
+            if (s.includes("from users")) {
+              return { user_id: 8001, lang: "zh-hans", fin_vip_until: new Date(Date.now() + 86400000).toISOString() };
+            }
+            if (s.includes("from articles where id =")) {
+              return finPool.find((a) => a.id === this._binds[0]) || null;
+            }
+            return null;
+          },
+          async run() { return { success: true }; },
+        };
+      },
+    },
+  };
+
+  try {
+    const built = await buildFinanceScheduledMessage(mockEnv, finPool, { lang: "zh-hans", slotLabel: "US Open" });
+    assert.ok(built, "Must build finance digest for high-score leads");
+    assert.equal(built.visibleItems.length, 2, "Only 2 high-score distinct topic winners should be pushed");
+    assert.ok(built.text.includes("fn_williams_reuters"), "Reuters #1 lead must appear in channel push");
+    assert.ok(built.text.includes("fn_rba_ft"), "FT #1 lead must appear in channel push");
+    assert.ok(!built.text.includes("fn_williams_bbg_watch"), "Lower-score same-topic Bloomberg must NOT be pushed");
+    assert.ok(!built.text.includes("fn_williams_wsj"), "Lower-score same-topic WSJ must NOT be pushed");
+    assert.ok(!built.text.includes("fn_low_score_stub"), "Below-threshold article must NOT be pushed");
+
+    // 3. /search still finds ALL same-topic versions (Reuters + WSJ + Bloomberg) ordered by quality_score DESC!
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 8001, type: "private" }, from: { id: 8001, language_code: "zh-hans" }, text: "/search Williams" },
+    });
+    const searchMsg = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(searchMsg.includes("fn_williams_reuters"), "Search library must return #1 Reuters report");
+    assert.ok(searchMsg.includes("fn_williams_wsj"), "Search library must retain unpushed same-topic WSJ report");
+    assert.ok(searchMsg.includes("fn_williams_bbg_watch"), "Search library must retain unpushed same-topic Bloomberg report");
+    assert.ok(searchMsg.includes("⭐92"), "Search library must display rounded quality score");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("openArticleForUser delivers full inline_images gallery and playable video (MP4 sendVideo + embed button)", async () => {
+  const richArt = {
+    id: "fn_rich_media_1",
+    category: "finance",
+    source: "Financial Times",
+    is_premium: 1,
+    quality_score: 88.5,
+    quality_grade: "S",
+    title_en: "ECB Cuts Rates by 25 bps as Eurozone Inflation Eases",
+    title_zh: "欧洲央行降息 25 个基点，欧元区通胀回落",
+    summary_en: "ECB lowered its deposit rate by 25 bps to 2.5%.",
+    summary_zh: "欧洲央行将存款利率下调 25 个基点至 2.5%。",
+    bullets_en: JSON.stringify(["Deposit rate cut 25 bps to 2.5%"]),
+    bullets_zh: JSON.stringify(["存款利率下调 25 个基点至 2.5%"]),
+    body_en: "The European Central Bank cut interest rates by 25 basis points on Thursday.\n\nOfficials cited slower wage growth.",
+    body_zh: "欧洲央行周四宣布降息 25 个基点。\n\n官员提及薪资增速放缓。",
+    cover_image: "https://ainewsradar.xyz/images/fin_cover1.jpg",
+    inline_images: JSON.stringify([
+      "https://ainewsradar.xyz/images/fin_chart1.jpg",
+      "https://ainewsradar.xyz/images/fin_chart2.jpg",
+      "https://ainewsradar.xyz/images/fin_chart3.jpg",
+      "https://ainewsradar.xyz/images/fin_chart4.jpg",
+      "https://ainewsradar.xyz/images/fin_chart5.jpg",
+    ]),
+    video_url: "https://cdn.example.com/ecb-press-conference.mp4",
+    inline_videos: JSON.stringify([
+      { url: "https://cdn.example.com/ecb-press-conference.mp4", type: "mp4", provider: "direct" },
+      { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "embed", provider: "youtube" },
+    ]),
+    source_url: "https://www.ft.com/content/test-ecb-rate-cut",
+    published_at: new Date().toISOString(),
+  };
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split("/").pop();
+    const body = init?.body ? JSON.parse(init.body) : {};
+    tgCalls.push({ method, body });
+    return { ok: true, json: async () => ({ ok: true, result: { message_id: 955 } }) };
+  };
+
+  const mockEnv = {
+    TG_BOT_TOKEN: "test-token",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    DB: {
+      prepare(sql) {
+        const s = sql.toLowerCase();
+        return {
+          _binds: [],
+          bind(...args) { this._binds = args; return this; },
+          async first() {
+            if (s.includes("from users")) {
+              return { user_id: 8002, lang: "zh-hans", fin_vip_until: new Date(Date.now() + 86400000).toISOString() };
+            }
+            if (s.includes("from articles where id =")) return richArt;
+            return null;
+          },
+          async all() { return { results: [] }; },
+          async run() { return { success: true }; },
+        };
+      },
+    },
+  };
+
+  try {
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 8002, type: "private" }, from: { id: 8002, language_code: "zh-hans" }, text: "/start finvip_fn_rich_media_1" },
+    });
+    const mediaGroupCall = tgCalls.find((c) => c.method === "sendMediaGroup");
+    assert.ok(mediaGroupCall, "Must send ALL inline images via sendMediaGroup");
+    assert.equal(mediaGroupCall.body.media.length, 5, "Must deliver all 5 inline images (not capped at 4)");
+
+    const videoCall = tgCalls.find((c) => c.method === "sendVideo");
+    assert.ok(videoCall, "Must send direct playable MP4 via sendVideo");
+    assert.equal(videoCall.body.video, "https://cdn.example.com/ecb-press-conference.mp4");
+
+    const bodyMsg = tgCalls.find((c) => c.method === "sendMessage");
+    assert.ok(
+      JSON.stringify(bodyMsg.body.reply_markup).includes("youtube.com/watch?v=dQw4w9WgXcQ"),
+      "Must expose additional playable YouTube embed video button"
+    );
   } finally {
     globalThis.fetch = origFetch;
   }

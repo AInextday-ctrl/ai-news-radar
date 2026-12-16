@@ -95,9 +95,16 @@ from crawlers.content_filters import (
 )
 from crawlers.editorial_dom import (
     canonicalize_url,
+    classify_playable_video_url,
     get_proxies,
     is_valid_editorial_image_bytes,
+    localize_inline_images,
     resolve_google_news_url,
+)
+from scripts.news_quality_scorer import (
+    DEFAULT_MIN_PUSH_SCORE,
+    is_strictly_economic_finance_article,
+    score_news_article,
 )
 
 try:
@@ -737,40 +744,16 @@ def clean_rss_summary(raw_html: str) -> str:
 
 
 def is_financial_economic_article(title: str, summary: str = "", url: str = "") -> bool:
-    """Determine if a discovered entry is genuinely economic, financial, macro, or crypto market news."""
-    combined = f"{title} {summary} {url}".lower()
-    if FINANCE_NON_RELEVANT_RE.search(combined):
-        return False
-    if is_low_value_roundup_or_promo(title):
-        return False
-    hits = 0
-    for kw in FINANCE_KEYWORDS_STRONG:
-        if kw in combined:
-            hits += 1
-            if hits >= 1:
-                return True
-    if any(
-        seg in url.lower()
-        for seg in [
-            "/markets",
-            "/economy",
-            "/finance",
-            "/finance-and-economics",
-            "/crypto",
-            "/currencies",
-            "coindesk.com",
-            "theblock.co",
-            "barrons.com/articles",
-        ]
-    ):
-        return True
-    return False
+    """Strictly validate that a discovered entry is genuine economic/financial/macro/market news."""
+    ok, _ = is_strictly_economic_finance_article(title=title, summary=summary, url=url)
+    return ok
 
 
 @contextlib.contextmanager
 def _suppress_crawler_image_downloads() -> Iterator[None]:
     """Temporarily disable image downloads across locked paid crawlers for zero-image local mode."""
     import crawlers.bloomberg_crawler as _bb
+    import crawlers.editorial_dom as _edom
     import crawlers.forbes_crawler as _fb
     import crawlers.fortune_crawler as _ftn
     import crawlers.ft_crawler as _ft
@@ -785,6 +768,7 @@ def _suppress_crawler_image_downloads() -> Iterator[None]:
         (_rt, "_localize_reuters_image", lambda *a, **kw: None),
         (_fb, "download_and_localize_forbes_image", lambda *a, **kw: None),
         (_ftn, "download_and_host_image", lambda *a, **kw: None),
+        (_edom, "localize_inline_images", lambda *a, **kw: []),
     ]
     originals: List[Tuple[Any, str, Any]] = []
     for mod, attr, noop in patches:
@@ -1165,11 +1149,68 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         if len(full_text) < 320:
             return None
 
+        canonical = canonicalize_url(ext.get("url") or url)
+        # Stage-2 post-crawl purity check (reject off-topic & generic zero-data boilerplate)
+        is_rel, _rel_reason = is_strictly_economic_finance_article(
+            title=title,
+            summary=cand.get("rss_summary", ""),
+            url=canonical,
+            paragraphs=paras,
+        )
+        if not is_rel:
+            return None
+
+        proxies = get_proxies() if localize_cover else None
+        inline_images: List[Dict[str, Any]] = []
         if localize_cover:
             raw_img = ext.get("cover_image") or ext.get("image_url")
             cover_image = normalize_cover_image(raw_img)
+            raw_inlines = ext.get("inline_images") if isinstance(ext.get("inline_images"), list) else []
+            if raw_inlines:
+                inline_images = localize_inline_images(
+                    raw_inlines,
+                    prefix="fin",
+                    proxies=proxies,
+                    referer=canonical,
+                    strict_local=True,
+                    max_images=10,
+                    skip_urls=[raw_img, cover_image, DEFAULT_OG_IMAGE],
+                )
+            if cover_image == DEFAULT_OG_IMAGE and inline_images:
+                # Promote first verified localized article photo to cover image
+                cover_image = inline_images[0]["url"]
+                inline_images = inline_images[1:]
         else:
             cover_image = ""
+
+        # Extract & validate ALL playable article videos (MP4/WebM, HLS, YouTube/Vimeo/publisher embeds)
+        inline_videos: List[Dict[str, Any]] = []
+        seen_vurls: Set[str] = set()
+        raw_vids = ext.get("inline_videos") if isinstance(ext.get("inline_videos"), list) else []
+        for rv in raw_vids:
+            raw_vu = rv.get("url") if isinstance(rv, dict) else (rv if isinstance(rv, str) else "")
+            vinfo = classify_playable_video_url(raw_vu, base_url=canonical)
+            if vinfo and vinfo["url"] not in seen_vurls:
+                seen_vurls.add(vinfo["url"])
+                vrec = dict(vinfo)
+                if isinstance(rv, dict):
+                    if rv.get("poster"):
+                        vrec["poster"] = str(rv["poster"])
+                    if rv.get("title"):
+                        vrec["title"] = str(rv["title"])[:140]
+                inline_videos.append(vrec)
+                if len(inline_videos) >= 6:
+                    break
+        top_v = ext.get("video_url")
+        if isinstance(top_v, str) and top_v.strip():
+            vinfo = classify_playable_video_url(top_v, base_url=canonical)
+            if vinfo and vinfo["url"] not in seen_vurls and len(inline_videos) < 6:
+                seen_vurls.add(vinfo["url"])
+                inline_videos.insert(0, vinfo)
+        type_rank = {"mp4": 0, "hls": 1, "embed": 2}
+        inline_videos.sort(key=lambda v: type_rank.get(str(v.get("type") or "embed"), 9))
+        video_url = inline_videos[0]["url"] if inline_videos else ""
+
         pub_at = ext.get("published_at") or cand.get("published_at") or datetime.now(timezone.utc).isoformat()
         if pub_at and not re.match(r"^\d{4}-\d{2}-\d{2}T", str(pub_at)):
             pub_at = cand.get("published_at") or datetime.now(timezone.utc).isoformat()
@@ -1178,7 +1219,6 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         if author.lower() in {"none", "null", "unknown", ""}:
             author = src_name
 
-        canonical = canonicalize_url(ext.get("url") or url)
         nid = make_finance_id(canonical)
 
         return {
@@ -1191,6 +1231,10 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
             "title_en": title,
             "image_url": cover_image,
             "cover_image": cover_image,
+            "inline_images": inline_images,
+            "inline_videos": inline_videos,
+            "video_url": video_url,
+            "has_video": bool(video_url),
             "paragraphs": paras[:20],
             "paras_count": len(paras[:20]),
             "lead_paragraph": paras[0],
@@ -1374,6 +1418,11 @@ def enrich_with_gemini_or_fallback(
         "is_major_breaking": False,
         "processed_at": datetime.now(timezone.utc).isoformat(),
     })
+    # Attach pure journalistic quality score (0-100, decoupled from crypto/trading)
+    q_meta = score_news_article(enriched)
+    enriched["quality_score"] = q_meta["quality_score"]
+    enriched["quality_grade"] = q_meta["quality_grade"]
+    enriched["quality_breakdown"] = q_meta["quality_breakdown"]
     return enriched
 
 
@@ -1541,14 +1590,27 @@ def run_finance_pipeline(
 
     by_id: Dict[str, Dict[str, Any]] = {}
     for it in prev_items + reused_items + enriched_new:
-        if isinstance(it, dict) and it.get("id") and len(it.get("paragraphs") or []) >= 3:
-            by_id[it["id"]] = it
+        if not isinstance(it, dict) or not it.get("id") or len(it.get("paragraphs") or []) < 3:
+            continue
+        ok_rel, _ = is_strictly_economic_finance_article(
+            title=str(it.get("title_en") or it.get("title") or ""),
+            summary=str(it.get("rss_summary") or it.get("summary_en") or ""),
+            url=str(it.get("url") or ""),
+            paragraphs=it.get("paragraphs") or [],
+        )
+        if not ok_rel:
+            continue
+        q_meta = score_news_article(it)
+        it["quality_score"] = q_meta["quality_score"]
+        it["quality_grade"] = q_meta["quality_grade"]
+        it["quality_breakdown"] = q_meta["quality_breakdown"]
+        by_id[it["id"]] = it
 
     merged_items = sorted(
         by_id.values(),
         key=lambda x: str(x.get("raw_published_at") or ""),
         reverse=True,
-    )[:120]
+    )[:160]
 
     now_utc = datetime.now(timezone.utc)
     marked_breaking = False
