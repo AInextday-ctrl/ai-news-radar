@@ -357,7 +357,10 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
         { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "ai", lang) },
       ],
       [
+        { text: t(lang, "btnAiLibrary"), url: buildActionDeepLink(env, "lib_ai") },
         { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
+      ],
+      [
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -462,10 +465,12 @@ export async function buildFinanceScheduledMessage(
 
   for (let i = 0; i < visibleItems.length; i += 1) {
     const a = visibleItems[i];
+    const qScore = Number(a.quality_score || 0);
+    const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
     lines.push(
       formatEditorialListItem({
         index: i + 1,
-        sourceName: `🏦 ${localizeSource(a.source, lang)}`,
+        sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
         title: finTitleOf(a),
         url: buildFinanceRealtimeDeepLink(env, a.id),
         lang,
@@ -519,6 +524,7 @@ export async function buildFinanceScheduledMessage(
         { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
       ],
       [
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],

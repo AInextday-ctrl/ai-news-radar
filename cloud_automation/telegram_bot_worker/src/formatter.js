@@ -114,13 +114,19 @@ export function formatArticleCaptionHtml({
   bullets = [],
   takeawaysLabel = "💡 <b>Key Takeaways</b>",
   lang = "en",
+  qualityScore = 0,
+  readMinutes = 0,
 }) {
   const cjk = isCjkLang(lang);
   const cleanTitle = cjk ? applyCjkSpacing(title) : String(title || "").trim();
   const shortDate = String(pubDate || "").replace(/^\d{4}-/, "");
+  const qNum = Number(qualityScore || 0);
+  const qPill = qNum > 0 ? ` · ⭐${Math.round(qNum)}` : "";
+  const minNum = Number(readMinutes || 0);
+  const readPill = minNum > 0 ? (cjk ? ` · 约 ${minNum} 分钟` : ` · ${minNum}m read`) : "";
 
   const header =
-    `${badge} <b>${escapeHtml(sourceName)}</b>   <code>${escapeHtml(shortDate)} UTC</code>\n` +
+    `${badge} <b>${escapeHtml(sourceName)}</b><code>${escapeHtml(qPill)}${escapeHtml(readPill)} · ${escapeHtml(shortDate)} UTC</code>\n` +
     `<code>────────────────────</code>\n` +
     `<b>${escapeHtml(cleanTitle)}</b>`;
 

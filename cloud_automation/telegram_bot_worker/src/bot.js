@@ -20,6 +20,7 @@ import {
   buildVipBriefingCard,
   buildVipUnlockBannerHtml,
   curateVipBriefingSlice,
+  fitDigestLinesForPhoto,
   getTrackBannerUrls,
   pickLeadAiPhoto,
   pickLeadFinancePhoto,
@@ -160,9 +161,10 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
   const { freePremium, freeStandard, maskedTeasers } = await getTodayOrderedBriefing(env, {
     premiumLimit: quotas.premium,
     standardLimit: quotas.standard,
-    teaserLimit: vip ? 8 : 5,
+    teaserLimit: vip ? 5 : 4,
   });
 
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
   const todayLabel = new Date().toISOString().slice(0, 10);
   const lines = [
     t(lang, "digestHeader", { slotLabel: todayLabel }),
@@ -185,10 +187,11 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     lines.push(t(lang, "sectionPremiumFree", { n: quotas.premium }), "");
     for (let i = 0; i < freePremium.length; i += 1) {
       const a = freePremium[i];
+      const qTag = Number(a.quality_score || 0) >= 68 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
       lines.push(
         formatEditorialListItem({
           index: i + 1,
-          sourceName: localizeSource(a.source, lang),
+          sourceName: `${localizeSource(a.source, lang)}${qTag}`,
           title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
@@ -204,10 +207,11 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     for (let i = 0; i < freeStandard.length; i += 1) {
       const a = freeStandard[i];
       const num = freePremium.length + i + 1;
+      const qTag = Number(a.quality_score || 0) >= 68 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
       lines.push(
         formatEditorialListItem({
           index: num,
-          sourceName: localizeSource(a.source, lang),
+          sourceName: `${localizeSource(a.source, lang)}${qTag}`,
           title: aiTitleOf(a),
           url: buildArticleDeepLink(env, a.id),
           lang,
@@ -218,34 +222,49 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     }
   }
 
-  if (maskedTeasers.length) {
-    lines.push(vip ? "🔥 <b>VIP FULL FEED</b>  <i>More Today</i>" : t(lang, "sectionMaskedVip"), "");
-    for (const a of maskedTeasers) {
-      const tTitle = aiTitleOf(a);
-      const src = localizeSource(a.source, lang);
-      const url = buildVipArticleDeepLink(env, a.id);
-      if (vip) {
-        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
-      } else {
-        lines.push(
-          formatVipHeadlineItem({
-            sourceName: src,
-            title: tTitle,
-            url,
-            lang,
-            maxLen: isCjkLang(lang) ? 44 : 74,
-          })
-        );
-      }
+  const vipHeaderLines = maskedTeasers.length
+    ? [
+        vip
+          ? isZh
+            ? "🔥 <b>VIP 深度增补</b>  <i>更多高分报道</i>"
+            : "🔥 <b>VIP Extended Feed</b>  <i>More Top Reports</i>"
+          : t(lang, "sectionMaskedVip"),
+        "",
+      ]
+    : [];
+  const vipCap = isCjkLang(lang) ? 38 : 66;
+  const vipItemLines = maskedTeasers.map((a) => {
+    const tTitle = aiTitleOf(a);
+    const src = localizeSource(a.source, lang);
+    const url = buildVipArticleDeepLink(env, a.id);
+    if (vip) {
+      const cleanT = tTitle.length > vipCap ? `${tTitle.slice(0, vipCap - 1).trim()}…` : tTitle;
+      return `▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(cleanT)}</a>`;
     }
-    lines.push("");
-  }
+    return formatVipHeadlineItem({ sourceName: src, title: tTitle, url, lang, maxLen: vipCap });
+  });
 
-  if (!vip) {
-    lines.push(TRACK_DIVIDER_AI, await buildVipUnlockBannerHtml(env, lang));
-  }
+  const suffixLines = vip
+    ? [
+        TRACK_DIVIDER_AI,
+        isZh
+          ? "📚 <i>点下方「AI 资讯库」翻阅全库报道及同主题多信源对比</i>"
+          : "📚 <i>Tap AI Library below to browse the full archive &amp; same-topic reports</i>",
+      ]
+    : [TRACK_DIVIDER_AI, await buildVipUnlockBannerHtml(env, lang)];
+  const compactSuffixLines = vip
+    ? suffixLines
+    : [TRACK_DIVIDER_AI, await buildVipUnlockBannerHtml(env, lang, { compact: true })];
 
-  // Clean 3-zone action bar: Track Switch -> AI Library & Extras -> Quick Tools
+  const captionText = fitDigestLinesForPhoto(
+    lines,
+    vipHeaderLines,
+    vipItemLines,
+    suffixLines,
+    compactSuffixLines
+  );
+
+  // Mobile-crisp 3-row layout: Track Switch (2) -> AI Zone (2) -> Short Utilities (3, zero truncation!)
   const rows = [
     [
       { text: `✓ ${t(lang, "trackSelectAiTab")}`, callback_data: "today:ai" },
@@ -257,13 +276,13 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     ],
     [
       { text: t(lang, "btnSearchAiLib"), callback_data: "libsearch:ai" },
-      { text: t(lang, "btnLang"), callback_data: "menu:lang:ai" },
-      { text: t(lang, "btnVip"), callback_data: "menu:vip" },
+      { text: t(lang, "btnLangShort"), callback_data: "menu:lang:ai" },
+      { text: t(lang, "btnVipShort"), callback_data: "menu:vip" },
     ],
   ];
 
   const { aiBanner } = getTrackBannerUrls(env);
-  await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
+  await sendRichPhotoOrMessage(env, user.user_id, captionText, {
     photoUrl: aiBanner,
     reply_markup: { inline_keyboard: rows },
   });
@@ -271,6 +290,7 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
 
 async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview = false } = {}) {
   const lang = user.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
   const finVip = isUserFinVip(user);
   const quotas = getQuotas(env);
   let effectiveIntro = introText;
@@ -280,7 +300,6 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
       return sendCheckinPointsGateDm(env, user, "fin");
     }
     if (!effectiveIntro && qState.checkedIn) {
-      const isZh = lang === "zh-hans" || lang === "zh-hant";
       effectiveIntro = isZh
         ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费财经 2 分/篇）</i>`
         : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts / report)</i>`;
@@ -288,7 +307,7 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
   }
   const { freeFinance, maskedFinance } = await getTodayOrderedFinanceBriefing(env, {
     freeLimit: quotas.finance,
-    teaserLimit: finVip ? 10 : 5,
+    teaserLimit: finVip ? 5 : 4,
   });
 
   const todayLabel = new Date().toISOString().slice(0, 10);
@@ -309,10 +328,11 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     lines.push(t(lang, "sectionFinanceFree", { n: quotas.finance }), "");
     for (let i = 0; i < freeFinance.length; i += 1) {
       const a = freeFinance[i];
+      const qTag = Number(a.quality_score || 0) >= 68 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
       lines.push(
         formatEditorialListItem({
           index: i + 1,
-          sourceName: `🏦 ${localizeSource(a.source, lang)}`,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
           title: finDmTitleOf(a),
           url: buildFinanceArticleDeepLink(env, a.id),
           lang,
@@ -325,34 +345,49 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     lines.push(t(lang, "articleNotFound"), "");
   }
 
-  if (maskedFinance.length) {
-    lines.push(finVip ? "💹 <b>FINANCE VIP FEED</b>  <i>More Market Reports</i>" : t(lang, "sectionMaskedVip"), "");
-    for (const a of maskedFinance) {
-      const tTitle = finDmTitleOf(a);
-      const src = localizeSource(a.source, lang);
-      const url = buildFinanceVipDeepLink(env, a.id);
-      if (finVip) {
-        lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
-      } else {
-        lines.push(
-          formatVipHeadlineItem({
-            sourceName: src,
-            title: tTitle,
-            url,
-            lang,
-            maxLen: isCjkLang(lang) ? 44 : 74,
-          })
-        );
-      }
+  const finVipHeaderLines = maskedFinance.length
+    ? [
+        finVip
+          ? isZh
+            ? "💹 <b>财经 VIP 增补</b>  <i>更多高分内参</i>"
+            : "💹 <b>Finance VIP Extended</b>  <i>More Top Reports</i>"
+          : t(lang, "sectionMaskedVip"),
+        "",
+      ]
+    : [];
+  const finCap = isCjkLang(lang) ? 38 : 66;
+  const finVipItemLines = maskedFinance.map((a) => {
+    const tTitle = finDmTitleOf(a);
+    const src = localizeSource(a.source, lang);
+    const url = buildFinanceVipDeepLink(env, a.id);
+    if (finVip) {
+      const cleanT = tTitle.length > finCap ? `${tTitle.slice(0, finCap - 1).trim()}…` : tTitle;
+      return `▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(cleanT)}</a>`;
     }
-    lines.push("");
-  }
+    return formatVipHeadlineItem({ sourceName: src, title: tTitle, url, lang, maxLen: finCap });
+  });
 
-  if (!finVip) {
-    lines.push(TRACK_DIVIDER_FINANCE, await buildFinVipUnlockBannerHtml(env, lang));
-  }
+  const finSuffixLines = finVip
+    ? [
+        TRACK_DIVIDER_FINANCE,
+        isZh
+          ? "🏛️ <i>点下方「财经资讯库」翻阅全部经济报道与同题多信源对比</i>"
+          : "🏛️ <i>Tap Finance Library below to browse all macro reports &amp; multi-source coverage</i>",
+      ]
+    : [TRACK_DIVIDER_FINANCE, await buildFinVipUnlockBannerHtml(env, lang)];
+  const finCompactSuffixLines = finVip
+    ? finSuffixLines
+    : [TRACK_DIVIDER_FINANCE, await buildFinVipUnlockBannerHtml(env, lang, { compact: true })];
 
-  // Clean 3-zone action bar: Track Switch -> Finance Library & Search -> VIP/Lang
+  const finCaptionText = fitDigestLinesForPhoto(
+    lines,
+    finVipHeaderLines,
+    finVipItemLines,
+    finSuffixLines,
+    finCompactSuffixLines
+  );
+
+  // Mobile-crisp 3-row layout: Track Switch (2) -> Finance Library & Search (2) -> Short Utilities (2-3, zero truncation!)
   const rows = [
     [
       { text: t(lang, "trackSelectAiTab"), callback_data: "today:ai" },
@@ -365,17 +400,17 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     finVip
       ? [
           { text: t(lang, "btnLang"), callback_data: "menu:lang:fin" },
-          { text: t(lang, "btnVip"), callback_data: "vip:track:finance" },
+          { text: t(lang, "btnVipShort"), callback_data: "vip:track:finance" },
         ]
       : [
-          { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-          { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+          { text: t(lang, "btnFinVipShort"), callback_data: "vip:track:finance" },
+          { text: t(lang, "btnBundleShort"), callback_data: "vip:track:bundle" },
+          { text: t(lang, "btnLangShort"), callback_data: "menu:lang:fin" },
         ],
-    ...(!finVip ? [[{ text: t(lang, "btnLang"), callback_data: "menu:lang:fin" }]] : []),
   ];
 
   const { financeBanner } = getTrackBannerUrls(env);
-  await sendRichPhotoOrMessage(env, user.user_id, lines.join("\n"), {
+  await sendRichPhotoOrMessage(env, user.user_id, finCaptionText, {
     photoUrl: financeBanner,
     reply_markup: { inline_keyboard: rows },
   });
@@ -1172,14 +1207,13 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   // Finance track access & 5/day check-in quota enforcement
   if (article.category === "finance") {
     const finVip = isUserFinVip(user);
-    if ((mode === "vip_fin" || mode === "vip_fin_rt") && !finVip) {
-      await sendVipLockedNotice(env, user, "finance", mode === "vip_fin_rt" ? "realtime" : "locked");
-      return;
-    }
-
     if (!finVip) {
       const qState = await getUserDailyQuotaState(env, user.user_id);
       const alreadyReadToday = qState.readIds.has(article.id);
+      if ((mode === "vip_fin" || mode === "vip_fin_rt") && !alreadyReadToday) {
+        await sendVipLockedNotice(env, user, "finance", mode === "vip_fin_rt" ? "realtime" : "locked");
+        return;
+      }
       if (!alreadyReadToday) {
         const quotas = getQuotas(env);
         const { freeFinance } = await getTodayOrderedFinanceBriefing(env, {
@@ -1250,13 +1284,14 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
     const isFreeSample = isFreeSampleItem(article);
     const isVipOnlyCategory = article.category !== "news" && !isFreeSample;
 
-    if (mode === "vip_ai" && !vip) {
-      await sendVipLockedNotice(env, user, "ai", "locked");
-      return;
-    }
-
     // 1. Access & Quota Enforcement for Free Users (AI Track)
     if (!vip && !isFreeSample) {
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      const alreadyReadToday = qState.readIds.has(article.id);
+      if (mode === "vip_ai" && !alreadyReadToday) {
+        await sendVipLockedNotice(env, user, "ai", "locked");
+        return;
+      }
       if (isVipOnlyCategory) {
         const vipBanner = await buildVipUnlockBannerHtml(env, lang);
         await sendMessage(env, user.user_id, t(lang, "vipOnlyFeature", { vipBanner }), {
@@ -1270,8 +1305,6 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
         return;
       }
 
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      const alreadyReadToday = qState.readIds.has(article.id);
       if (!alreadyReadToday) {
         const quotas = getQuotas(env);
         const { freePremium, freeStandard } = await getTodayOrderedBriefing(env, {
@@ -1363,6 +1396,9 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
             : "⚡";
   const pubDate = String(article.published_at || "").slice(0, 16).replace("T", " ");
 
+  const bodyRaw = loc.body || loc.summary || "";
+  const readMinutes = Math.max(1, Math.round(bodyRaw.length / (isCjkLang(lang) ? 420 : 1100)));
+
   const captionHtml = formatArticleCaptionHtml({
     badge,
     sourceName: srcName,
@@ -1371,11 +1407,13 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
     bullets: loc.bullets,
     takeawaysLabel: t(lang, "keyTakeaways"),
     lang,
+    qualityScore: Number(article.quality_score || 0),
+    readMinutes,
   });
 
   const coverUrl = normalizeImageUrl(env, article.cover_image);
 
-  // Send Cover Photo + Title + Blockquote Key Takeaways card first
+  // Send Cover Photo + Title + Blockquote Key Takeaways card first (single alert tone)
   let sentPhoto = false;
   if (coverUrl) {
     const photoRes = await sendPhoto(env, user.user_id, coverUrl, captionHtml, {
@@ -1385,7 +1423,6 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   }
 
   // Clean white-background Kindle-style pagination (NO pink blockquote wall for long text!)
-  const bodyRaw = loc.body || loc.summary || "";
   const paginated = paginateArticleBody({
     rawBody: bodyRaw,
     lang,
@@ -1395,32 +1432,31 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   });
 
   const playableVideos = extractArticlePlayableVideos(article);
-  let sentDirectVideoUrl = "";
   const firstMp4 = playableVideos.find((v) => v.type === "mp4");
-  const remainingVideoLinks = playableVideos.filter((v) => v.url !== sentDirectVideoUrl);
 
   await sendMessage(env, user.user_id, paginated.html || captionHtml, {
     protect_content: Boolean(article.is_premium),
+    disable_notification: sentPhoto,
     reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
-      extraVideoLinks: remainingVideoLinks.filter((v) => !firstMp4 || v.url !== firstMp4.url),
+      extraVideoLinks: playableVideos.filter((v) => !firstMp4 || v.url !== firstMp4.url),
     }),
   });
 
-  // Deliver playable MP4 natively inline (with link fallback if Telegram cannot fetch remote stream)
+  // Deliver playable MP4 natively inline (silent follow-up so phone chimes only once!)
   if (firstMp4) {
     const vidCap = `🎬 <b>${escapeHtml(loc.title.slice(0, 120))}</b>`;
     const vRes = await sendVideo(env, user.user_id, firstMp4.url, vidCap, {
       protect_content: Boolean(article.is_premium),
+      disable_notification: true,
     });
-    if (vRes?.ok) {
-      sentDirectVideoUrl = firstMp4.url;
-    } else {
+    if (!vRes?.ok) {
       const isZh = lang === "zh-hans" || lang === "zh-hant";
       await sendMessage(
         env,
         user.user_id,
         isZh ? "🎬 相关视频直链（点击播放）：" : "🎬 Related playable video:",
         {
+          disable_notification: true,
           reply_markup: {
             inline_keyboard: [[{ text: isZh ? "🎬 立即播放视频" : "🎬 Watch Video", url: firstMp4.url }]],
           },
@@ -1429,7 +1465,7 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
     }
   }
 
-  // Send ALL additional verified inline article images (up to 10 photos in Telegram media group)
+  // Send ALL additional verified inline article images silently in one grouped album
   const inlineImgs = parseJsonArray(article.inline_images)
     .map((u) => normalizeImageUrl(env, typeof u === "object" && u ? u.url : u))
     .filter((u) => u && u !== coverUrl)
@@ -1437,6 +1473,7 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
   if (inlineImgs.length) {
     await sendMediaGroup(env, user.user_id, inlineImgs, {
       protect_content: Boolean(article.is_premium),
+      disable_notification: true,
     });
   }
 }
@@ -1610,7 +1647,7 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
     return dispatchTranslatedBriefingDm(env, user, targetTrack);
   }
 
-  // Generic check-in: self-selection between AI (1-2 pts/art) and Macro Finance (2 pts/art)
+  // Generic check-in: clean 2x2 self-selection between Daily Briefings & Separated Libraries
   await sendMessage(env, user.user_id, `${summaryMsg}\n\n${t(lang, "checkinPickPrompt")}`, {
     reply_markup: {
       inline_keyboard: [
@@ -1619,8 +1656,8 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
           { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
         ],
         [
-          { text: t(lang, "btnLang"), callback_data: "menu:lang" },
-          { text: t(lang, "btnVip"), callback_data: "vip:track:bundle" },
+          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
         ],
       ],
     },
@@ -1686,12 +1723,14 @@ async function sendArchiveLibraryDm(
       const a = lib.items[i];
       const qScore = Number(a.quality_score || 0);
       const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+      const shortDay = String(a.published_at || "").slice(5, 10);
+      const dayTag = shortDay ? ` · ${shortDay}` : "";
       const icon = isFin ? "🏦" : Number(a.is_premium || 0) === 1 ? "💎" : "⚡";
       const linkUrl = isFin ? buildFinanceVipDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
       lines.push(
         formatEditorialListItem({
           index: offsetBase + i + 1,
-          sourceName: `${icon} ${localizeSource(a.source, lang)}${qTag}`,
+          sourceName: `${icon} ${localizeSource(a.source, lang)}${qTag}${dayTag}`,
           title: titleOf(a),
           url: linkUrl,
           lang,
@@ -2263,6 +2302,10 @@ async function handlePrivateMessage(env, msg) {
       if (isUserFinVip(user)) {
         return openArticleForUser(env, user, artId, { mode: "vip_fin" });
       }
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      if (qState.readIds.has(artId)) {
+        return openArticleForUser(env, user, artId, { mode: "free_fin" });
+      }
       return sendVipLockedNotice(env, user, "finance", "locked");
     }
     if (payload.startsWith("fin_")) {
@@ -2291,6 +2334,10 @@ async function handlePrivateMessage(env, msg) {
       }
       if (isUserAiVip(user)) {
         return openArticleForUser(env, user, target, { mode: "vip_ai" });
+      }
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      if (qState.readIds.has(target)) {
+        return openArticleForUser(env, user, target, { mode: "free" });
       }
       return sendVipLockedNotice(env, user, "ai", "locked");
     }
@@ -2624,9 +2671,13 @@ async function handleCallbackQuery(env, cb) {
       sourceName: srcName,
       page: targetPage,
     });
+    const playableVideos = extractArticlePlayableVideos(article);
+    const firstMp4 = playableVideos.find((v) => v.type === "mp4");
     await answerCallbackQuery(env, cb.id, `📄 ${paginated.page} / ${paginated.totalPages}`);
     await editMessageText(env, cb.message.chat.id, cb.message.message_id, paginated.html, {
-      reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages),
+      reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
+        extraVideoLinks: playableVideos.filter((v) => !firstMp4 || v.url !== firstMp4.url),
+      }),
     });
     return;
   }

@@ -2127,3 +2127,144 @@ test("AI News Library and Finance Library are strictly separated with 1-tap acce
     globalThis.fetch = origFetch;
   }
 });
+
+test("real-user reading UX: DM photo cards fit <=1024 chars without English leakage, single-chime reading, pagination keeps video links, and unlocked library re-reads work", async () => {
+  const nowIso = new Date().toISOString();
+  const longBody = Array.from({ length: 10 }, (_, i) =>
+    `第 ${i + 1} 段：欧洲央行在最新货币政策会议上宣布将存款便利利率下调 25 个基点至 2.5%，并表示核心服务通胀已连续三个季度放缓。`
+  ).join("\n\n");
+  const finArt = {
+    id: "fn_ux_1",
+    category: "finance",
+    source: "Bloomberg",
+    is_premium: 1,
+    quality_score: 93,
+    title_en: "ECB Cuts Rates by 25 bps as Eurozone Inflation Slows",
+    title_zh: "欧洲央行降息 25 个基点，欧元区通胀持续放缓",
+    summary_en: "ECB lowered deposit rate to 2.5%.",
+    summary_zh: "欧洲央行下调利率至 2.5%。",
+    bullets_en: JSON.stringify(["Deposit rate cut 25 bps to 2.5%"]),
+    bullets_zh: JSON.stringify(["存款利率下调 25 个基点至 2.5%"]),
+    body_en: longBody,
+    body_zh: longBody,
+    cover_image: "https://ainewsradar.xyz/images/fin_ux_cover.jpg",
+    inline_images: JSON.stringify(["https://ainewsradar.xyz/images/fin_ux_chart.jpg"]),
+    video_url: "https://cdn.example.com/ecb-clip.mp4",
+    inline_videos: JSON.stringify([
+      { url: "https://cdn.example.com/ecb-clip.mp4", type: "mp4", provider: "direct" },
+      { url: "https://www.youtube.com/watch?v=abc123XYZ00", type: "embed", provider: "youtube" },
+    ]),
+    published_at: nowIso,
+  };
+  const manyFin = Array.from({ length: 12 }, (_, idx) => ({
+    ...finArt,
+    id: idx === 0 ? "fn_ux_1" : `fn_ux_${idx + 1}`,
+    source: ["Bloomberg", "Wall Street Journal", "Financial Times", "Reuters"][idx % 4],
+    title_en: `Distinct Macro Report #${idx + 1} on Central Bank Policy & Yield Curve #${idx + 1}`,
+    title_zh: `独立宏观经济报告第 ${idx + 1} 篇：央行利率与国债收益率深度追踪分析`,
+  }));
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split("/").pop();
+    const body = init?.body ? JSON.parse(init.body) : {};
+    tgCalls.push({ method, body });
+    return { ok: true, json: async () => ({ ok: true, result: { message_id: 777 } }) };
+  };
+
+  let isFinVipFlag = true;
+  const unlockedIds = new Set(["fn_ux_1"]);
+  const mockEnv = {
+    TG_BOT_TOKEN: "test-token",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    DB: {
+      prepare(sql) {
+        const s = sql.toLowerCase();
+        return {
+          _binds: [],
+          bind(...args) { this._binds = args; return this; },
+          async first() {
+            if (s.includes("from users")) {
+              return {
+                user_id: 9101,
+                lang: "zh-hans",
+                vip_until: null,
+                fin_vip_until: isFinVipFlag ? new Date(Date.now() + 86400000).toISOString() : null,
+              };
+            }
+            if (s.includes("from articles where id =")) return finArt;
+            if (s.includes("from daily_checkins")) return { streak_days: 2 };
+            return null;
+          },
+          async all() {
+            if (s.includes("from daily_reads")) {
+              return { results: [...unlockedIds].map((id) => ({ article_id: id, tier: "finance" })) };
+            }
+            if (s.includes("from articles") && s.includes("category = 'finance'")) {
+              return { results: manyFin };
+            }
+            return { results: [] };
+          },
+          async run() { return { success: true }; },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Finance DM card fits <= 1024 visible chars for sendPhoto, zero hardcoded English VIP header, and shows ⭐93
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9101, type: "private" }, from: { id: 9101, language_code: "zh-hans" }, text: "/finance" },
+    });
+    const photoCall = tgCalls.find((c) => c.method === "sendPhoto");
+    assert.ok(photoCall, "Finance DM briefing must render as crisp photo card");
+    assert.ok(!photoCall.body.caption.includes("FINANCE VIP FEED"), "Must not leak hardcoded English header in Chinese UI");
+    assert.ok(photoCall.body.caption.includes("⭐93"), "Finance DM briefing must display quality score pill");
+    assert.ok(getVisibleHtmlLength(photoCall.body.caption) <= 1024, "DM photo caption must stay within Telegram 1024-char limit");
+
+    // 2. Single-chime reading UX: photo chimes once, body/video/media-group are silent; caption includes ⭐93 & reading time
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9101, type: "private" }, from: { id: 9101, language_code: "zh-hans" }, text: "/start finvip_fn_ux_1" },
+    });
+    const artPhoto = tgCalls.find((c) => c.method === "sendPhoto");
+    const artBody = tgCalls.find((c) => c.method === "sendMessage");
+    const artVid = tgCalls.find((c) => c.method === "sendVideo");
+    const artAlbum = tgCalls.find((c) => c.method === "sendMediaGroup");
+    assert.ok(artPhoto.body.caption.includes("⭐93") && artPhoto.body.caption.includes("分钟"), "Article header must show quality score & reading time");
+    assert.equal(artBody.body.disable_notification, true, "Body continuation must be silent");
+    assert.equal(artVid.body.disable_notification, true, "Video attachment must be silent");
+    assert.equal(artAlbum.body.disable_notification, true, "Image gallery attachment must be silent");
+
+    // 3. Flipping to Page 2 via artpage: must preserve playable YouTube video button!
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: {
+        id: "cb_p2",
+        from: { id: 9101, language_code: "zh-hans" },
+        data: "artpage:fn_ux_1:2",
+        message: { chat: { id: 9101 }, message_id: 777 },
+      },
+    });
+    const editCall = tgCalls.find((c) => c.method === "editMessageText");
+    assert.ok(
+      JSON.stringify(editCall.body.reply_markup).includes("youtube.com/watch?v=abc123XYZ00"),
+      "Pagination edit must preserve playable video link button"
+    );
+
+    // 4. Non-VIP free user re-opening an already-unlocked article via library `finvip_` link succeeds without VIP lockout!
+    isFinVipFlag = false;
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9101, type: "private" }, from: { id: 9101, language_code: "zh-hans" }, text: "/start finvip_fn_ux_1" },
+    });
+    assert.ok(
+      tgCalls.some((c) => c.method === "sendPhoto" && c.body.caption.includes("欧洲央行降息")),
+      "Already-unlocked credit article must re-open cleanly from library finvip_ link"
+    );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
