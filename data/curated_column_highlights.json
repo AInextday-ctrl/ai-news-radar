@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-16 02:14:12 UTC",
+  "generated_at": "2026-12-16 02:32:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-16 02:14:12 UTC",
+      "updated_at": "2026-12-16 02:32:08 UTC",
       "headline_item": {
-        "id": "65938248231233de",
+        "id": "2c1d7532db654922",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic发布经济指数：AI赋能行业生产率显著提升",
-        "title_en": "Anthropic Economic Index report: Undercurrents",
-        "source": "Anthropic",
-        "author": "Economics",
-        "cover_image": "https://ainewsradar.xyz/images/anthropic_8cabbe891e6440c5.jpg",
-        "image_url": "https://ainewsradar.xyz/images/anthropic_8cabbe891e6440c5.jpg",
-        "published_at": "2026-12-16T01:25:01+00:00",
-        "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
-        "event_summary_zh": "Anthropic经济指数报告显示，AI高度暴露行业的劳动生产率自2025年起加速增长，但目前对失业率和薪资尚无明显影响",
-        "event_summary_en": "AI research firm Anthropic released its Economic Index report indicating that US industries heavily exposed to AI, such as IT and finance, saw labor productivity growth outpace others by 6 percentage points annually. While macro unemployment and wage metrics remain steady, enrollment in computer science majors at four-year US universities has dropped nearly 20% since 2024, signaling shifts in workforce composition.",
+        "title_zh": "麻省理工科技评论：机器人具身执行与运动控制面临物理瓶颈",
+        "title_en": "Boston Dynamics’ Next Big Bet Goes Beyond ‘Spot’ to Humanoids",
+        "source": "Bloomberg",
+        "author": "Bloomberg News",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
+        "published_at": "2026-12-16T02:25:00+00:00",
+        "url": "https://www.bloomberg.com/news/features/2026-12-15/inside-boston-dynamics-ceo-s-push-for-commercial-humanoids",
+        "event_summary_zh": "麻省理工科技评论分析指出，当前机器人擅长逻辑规划但缺乏快速可靠的物理执行能力，模仿学习与本体训练成为突破口",
+        "event_summary_en": "An analysis by MIT Technology Review highlights that while frontier models have improved high-level semantic planning in robots, physical execution speed and reliability lag significantly behind. Drawing on Nobel laureate Daniel Kahneman's 'System 1 and System 2' framework, the robotics field is shifting from planning reliance to imitation learning and bodily practice to overcome execution bottlenecks.",
         "core_facts_zh": [
-          "【核心事件】Anthropic研究团队（Russell Legate-Yang等）在美国劳动力市场与高校教育体系：发布经济指数报告，揭示AI对IT与金融等高暴露行业劳动生产率的拉动作用及高校计算机专业招生下滑趋势",
-          "【起因与机理】评估大语言模型商业化落地后对宏观经济、生产率及劳动力市场的实际影响",
-          "【关键数据与实测】宏观失业率与薪资水平未受明显扰动，但高校计算机专业招生规模缩减近20%。",
-          "【各方立场与态度】企业内部工作任务分配与职业规划正因AI普及发生结构性转移。"
+          "【核心事件】麻省理工科技评论与具身智能研究员 (MIT Tech Review)：分析机器人“规划与执行”脱节的深层技术原因，指出模仿学习为当前主流攻克方向",
+          "【起因与机理】单纯的语义理解与网络视频数据无法解决机器人实体在物理世界中的肌肉反应与实时控制难题",
+          "【核心事实细节】指出当前机器人擅长逻辑规划但物理执行效率严重不足。",
+          "【各方立场与态度】分析行业转向模仿学习以攻克物理世界实时执行难题的趋势。"
         ],
         "core_facts_en": [
-          "[Core Event] Productivity growth accelerates in AI-exposed sectors",
-          "[Root Cause & Mechanism] Unemployment and wages remain stable while CS enrollment drops by 20%",
-          "[Key Metrics] While macro unemployment and wage metrics remain steady, enrollment in computer science majors at four-year US universities has dropped nearly 20% since 2024, signaling shifts in workforce composition.",
-          "[Key Position & Outlook] Corporate task allocation and career paths undergo structural shifts."
+          "[Core Event] MIT Technology Review and robotics researchers: Analyzed technical causes of the planning-execution gap and pointed to imitation learning as the primary solution",
+          "[Root Cause & Mechanism] Semantic understanding and internet videos alone cannot solve physical muscle reaction and real-time control challenges",
+          "[Key Metrics] The proof is in the procurement: according to data from the Association for Advancing Automation, last year alone, American companies invested $2.",
+          "[Key Position & Outlook] Analyzed the industry shift toward imitation learning to solve real-time physical execution challenges."
         ],
-        "industry_impact_zh": "尽管宏观失业率未现异常波动，但教育端计算机专业招生大幅缩减与企业端劳动力任务重构，预示着劳动力市场正在经历长周期结构性出清。大模型带来的边际效益正加速向知识密集型产业链上游传导，倒逼传统高等教育与企业人才培养模式加速迭代。",
-        "industry_impact_en": "Strategic industry perspective (same as insight_en)"
+        "industry_impact_zh": "机器人从‘规划（Planning）’向‘执行（Execution）’跨越的核心痛点，在于控制层无法仅靠纯文本和视觉多模态大模型进行端到端零样本泛化。必须通过高频率的本体物理交互训练（如强化学习与模仿学习），才能实现类似人类‘系统1’的亚秒级物理反应。",
+        "industry_impact_en": "The core hurdle in transitioning from planning to execution lies in the control layer's inability to achieve zero-shot generalization through text and vision models alone. High-frequency physical bodily interaction training, such as reinforcement and imitation learning, is mandatory to achieve sub-second physical reactions akin to human 'System 1'."
       },
       "headlines": [
+        {
+          "id": "2c1d7532db654922",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "麻省理工科技评论：机器人具身执行与运动控制面临物理瓶颈",
+          "title_en": "Boston Dynamics’ Next Big Bet Goes Beyond ‘Spot’ to Humanoids",
+          "source": "Bloomberg",
+          "author": "Bloomberg News",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
+          "published_at": "2026-12-16T02:25:00+00:00",
+          "url": "https://www.bloomberg.com/news/features/2026-12-15/inside-boston-dynamics-ceo-s-push-for-commercial-humanoids",
+          "event_summary_zh": "麻省理工科技评论分析指出，当前机器人擅长逻辑规划但缺乏快速可靠的物理执行能力，模仿学习与本体训练成为突破口",
+          "event_summary_en": "An analysis by MIT Technology Review highlights that while frontier models have improved high-level semantic planning in robots, physical execution speed and reliability lag significantly behind. Drawing on Nobel laureate Daniel Kahneman's 'System 1 and System 2' framework, the robotics field is shifting from planning reliance to imitation learning and bodily practice to overcome execution bottlenecks.",
+          "core_facts_zh": [
+            "【核心事件】麻省理工科技评论与具身智能研究员 (MIT Tech Review)：分析机器人“规划与执行”脱节的深层技术原因，指出模仿学习为当前主流攻克方向",
+            "【起因与机理】单纯的语义理解与网络视频数据无法解决机器人实体在物理世界中的肌肉反应与实时控制难题",
+            "【核心事实细节】指出当前机器人擅长逻辑规划但物理执行效率严重不足。",
+            "【各方立场与态度】分析行业转向模仿学习以攻克物理世界实时执行难题的趋势。"
+          ],
+          "core_facts_en": [
+            "[Core Event] MIT Technology Review and robotics researchers: Analyzed technical causes of the planning-execution gap and pointed to imitation learning as the primary solution",
+            "[Root Cause & Mechanism] Semantic understanding and internet videos alone cannot solve physical muscle reaction and real-time control challenges",
+            "[Key Metrics] The proof is in the procurement: according to data from the Association for Advancing Automation, last year alone, American companies invested $2.",
+            "[Key Position & Outlook] Analyzed the industry shift toward imitation learning to solve real-time physical execution challenges."
+          ],
+          "industry_impact_zh": "机器人从‘规划（Planning）’向‘执行（Execution）’跨越的核心痛点，在于控制层无法仅靠纯文本和视觉多模态大模型进行端到端零样本泛化。必须通过高频率的本体物理交互训练（如强化学习与模仿学习），才能实现类似人类‘系统1’的亚秒级物理反应。",
+          "industry_impact_en": "The core hurdle in transitioning from planning to execution lies in the control layer's inability to achieve zero-shot generalization through text and vision models alone. High-frequency physical bodily interaction training, such as reinforcement and imitation learning, is mandatory to achieve sub-second physical reactions akin to human 'System 1'."
+        },
         {
           "id": "65938248231233de",
           "tag_zh": "📰 业界动态",
@@ -90,43 +119,14 @@
             "[Key Metrics] Mercor, a $20 billion AI startup, suffered a major cyberattack late last month, prompting Google to suspend its operational partnership with the firm.",
             "[Industry Impact & Outlook] Security audits intensified across the AI supply chain."
           ],
-          "industry_impact_zh": "头部AI初创企业作为大模型生态的重要数据与算力服务枢纽，其自身网络安全防御体系已成为科技巨头供应链风控的薄弱环节。此次事件将进一步收紧AI行业在第三方数据对接、代码托管及API权限管理方面的合规审查标准。",
-          "industry_impact_en": "Strategic industry perspective (same as insight_en)"
-        },
-        {
-          "id": "00c7cefeb4271e24",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "台积电拟斥资226亿美元在美建厂",
-          "title_en": "TSMC Picks Site for $22.6 Billion Chipmaking Plant in Texas",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_tsmc-picks-site-for-22-6-billion-chipmak.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_tsmc-picks-site-for-22-6-billion-chipmak.jpg",
-          "published_at": "2026-12-16T01:00:57+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzM4MTY4NCwiZXhwIjoxNzk3OTg2NDg0LCJhcnRpY2xlSWQiOiJUUTQxVElUOTZPU0gwMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.m9hXcRUl3Y3xZld813OQ4nSK_tH0OvjNWxIL-D3itOI",
-          "event_summary_zh": "台积电向得克萨斯州申请税收减免，拟建设生产2纳米及更先进芯片的大型制造基地",
-          "event_summary_en": "TSMC has filed for tax incentives in Texas for a $22.6 billion semiconductor manufacturing complex. The facility, spanning over 3,200 acres, is planned to produce 2nm and more advanced chips to address the surging demand for AI and high-performance computing infrastructure.",
-          "core_facts_zh": [
-            "【核心事件】台积电 (TSMC)在美国得克萨斯州布拉佐斯县：寻求税收限制优惠，规划建设先进产能制造集群",
-            "【起因与机理】应对AI与高性能计算市场扩容，通过产能全球化分摊地缘政治风险",
-            "【关键数据与实测】核心申请：寻求得克萨斯州税收优惠政策，总投资规模226亿美元。",
-            "【涉及范围与推进】后续节点：项目尚处于选址评估阶段，亚利桑那州工厂仍为替代选项。"
-          ],
-          "core_facts_en": [
-            "[Core Event] TSMC (Brazos County, Texas): Seeking property tax limitations for a massive advanced semiconductor production complex.",
-            "[Root Cause & Mechanism] Scaling capacity for AI and HPC demand while diversifying geographic footprint.",
-            "[Key Metrics] Core proposal: Seeking property tax limitations for a $22.6B investment.",
-            "[Key Position & Outlook] Timeline: Investment commitment remains unsolidified; Texas versus Arizona site evaluation ongoing."
-          ],
-          "industry_impact_zh": "台积电在亚利桑那州产线之外寻求二次布局，本质上是其全球产能重构战略的延续。税收减免政策的博弈结果将直接决定其成本护城河，并进一步验证美政府对尖端制造产能本土化的吸引力溢价。",
-          "industry_impact_en": "TSMC’s move to scout a second US site beyond Arizona is a strategic effort to hedge operational and geopolitical risks. The outcome of the tax incentive negotiations will serve as a key benchmark for the scalability of advanced chip manufacturing in the U.S. under the current fiscal policy landscape."
+          "industry_impact_zh": "顶级AI初创公司由于掌握大量核心训练数据、多模态模型微调管道及大厂API接口权限，正成为黑客渗透头部科技生态的高价值跳板。谷歌的迅速断臂求生反映出科技巨头在面对第三方AI服务商供应链攻击时，正采取严苛的零信任隔离与风险熔断机制。",
+          "industry_impact_en": "Top-tier AI startups possessing vast training datasets, fine-tuning pipelines, and major tech enterprise API credentials have become high-value springboards for threat actors targeting the broader tech ecosystem. Google's swift suspension reflects a strict zero-trust isolation and risk-circuit-breaker posture adopted by tech giants facing third-party AI supply chain breaches."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-16 02:14:12 UTC",
+      "updated_at": "2026-12-16 02:32:09 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -251,9 +251,9 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "1.6k",
-            "likes": "6",
-            "comments": "0",
+            "views": "3.7k",
+            "likes": "32",
+            "comments": "6",
             "retweets": "1",
             "platform": "x",
             "verified": true
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-16 02:14:12 UTC",
+      "updated_at": "2026-12-16 02:32:09 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "186.2k",
+        "stars": "186.3k",
         "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "186.2k",
+          "stars": "186.3k",
           "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
           "license": "MIT",
