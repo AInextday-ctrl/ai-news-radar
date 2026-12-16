@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-16 12:37:52 UTC` | **代码文件**: `173` 个 | **索引符号**: `2280` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-16 14:32:21 UTC` | **代码文件**: `173` 个 | **索引符号**: `2283` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -143,18 +143,18 @@
 *Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
 
 - [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (124.1 KB): `parseJsonArray, normalizeImageUrl, resolvePendingTranslationTrack, sendCheckinPointsGateDm, dispatchTranslatedBriefingDm...`
-- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (63.3 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (71.6 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
 - [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (10.8 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getArticlePointCost, getQualityConfig...`
 - [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (7.4 KB): `processVipExpirations, pickDigestLangForSlot, pickFinanceProfileForSlot, maybePushScheduledDigest, maybePushFinanceDigest...`
 - [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (23.4 KB): `ensureDualTrackSchema, inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow...`
 - [`cloud_automation/telegram_bot_worker/src/formatter.js`](../cloud_automation/telegram_bot_worker/src/formatter.js) (14.2 KB): `applyCjkSpacing, splitIntoAiryParagraphs, formatSingleBulletHtml, formatBodyParagraphHtml, stripRedundantTweetPrefix...`
 - [`cloud_automation/telegram_bot_worker/src/i18n.js`](../cloud_automation/telegram_bot_worker/src/i18n.js) (78.6 KB): `detectLanguage, isCjkLang, extractTeaserPrefix, maskTitleForTeaser, localizeSource...`
-- [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (12.2 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleAdminSetup`
+- [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (12.8 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleAdminSetup`
 - [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (16.4 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (18.1 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
-- [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (8.2 KB): `escapeHtml, tgCall, sendMessage, editMessageText, getVisibleHtmlLength...`
+- [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (9.9 KB): `escapeHtml, tgCall, sendMessage, editMessageText, getVisibleHtmlLength...`
 - [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (13.1 KB): `parseJsonArray, getTranslateApiKeys, localizeArticlesBatch, getLocalizedArticle`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (129.7 KB): `fetch`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (137.0 KB): `fetch`
 
 ### 边缘网关、CI/CD 工作流与主机配置 (Edge Workers, Workflows & Cache Configs)
 *Cloudflare 反爬/路由 Worker、GitHub Actions 全自动更新与选品维护流水线、Firebase 与 Cloudflare Pages 缓存策略配置。*
@@ -191,7 +191,7 @@
 - [`scripts/update_arena_leaderboard.py`](../scripts/update_arena_leaderboard.py) (12.2 KB): `sync_arena_leaderboard, run_daily_scheduler`
 - [`scripts/localize_tool_images.py`](../scripts/localize_tool_images.py) (19.4 KB): `clean_url, is_bad_placeholder, fetch_url_bytes, extract_github_readme_images, make_smart_16_9...`
 - [`scripts/export_archive_volumes.py`](../scripts/export_archive_volumes.py) (8.4 KB): `parse_time_for_sort, clean_item_for_volume, export_all_archive_volumes`
-- [`scripts/telegram_sync.py`](../scripts/telegram_sync.py) (30.1 KB): `normalize_media_url, is_premium_item, build_article_web_url, extract_body_en, extract_body_zh...`
+- [`scripts/telegram_sync.py`](../scripts/telegram_sync.py) (30.2 KB): `normalize_media_url, is_premium_item, build_article_web_url, extract_body_en, extract_body_zh...`
 - [`scripts/practical_hub_engine.py`](../scripts/practical_hub_engine.py) (60.6 KB): `build_practical_hub_records, build_practical_hub_pages`
 - [`scripts/daily_tools_radar.py`](../scripts/daily_tools_radar.py) (21.9 KB): `classify_tool_sector, fetch_github_daily_trending, fetch_hf_trending_spaces, fetch_hn_show_ai_tools, fetch_product_hunt_daily_ai...`
 - [`scripts/free_alternatives_crawler.py`](../scripts/free_alternatives_crawler.py) (40.6 KB): `is_option_a_true_zero_cost, extract_replaces_info, classify_scenario, fetch_github_open_source_alternatives, fetch_hn_alternatives...`

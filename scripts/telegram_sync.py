@@ -623,7 +623,8 @@ def sync_to_worker(
         print(
             f"📡 [Telegram Sync] Batch {i // batch_size + 1}: "
             f"inserted={data.get('inserted', 0)}, updated={data.get('updated', 0)}, "
-            f"vipPush={data.get('vipPush')}"
+            f"vipPush={data.get('vipPush')}, finVipPush={data.get('finVipPush')}, "
+            f"financeBreaking={data.get('financeBreaking')}"
         )
 
     return total_inserted, total_updated

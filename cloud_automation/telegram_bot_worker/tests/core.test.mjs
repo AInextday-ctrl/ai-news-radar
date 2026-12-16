@@ -26,13 +26,15 @@ import {
   curateVipBriefingSlice,
   pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
+  pushFinanceVipAlerts,
   pushPublicRealtimeFlash,
+  pushVipMorningCatchup,
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
 import worker from "../src/index.js";
 import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
-import { getVisibleHtmlLength, sendRichPhotoOrMessage } from "../src/telegram.js";
+import { getVisibleHtmlLength, sendPhoto, sendRichPhotoOrMessage } from "../src/telegram.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
 import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { getTodayOrderedBriefing, getTodayOrderedFinanceBriefing, isUserInDndWindow } from "../src/db.js";
@@ -2700,6 +2702,155 @@ test("finance breaking flash enforces Tier-1 wire, >=88 score, <=6h recency, 90m
     ], { now: new Date("2026-12-16T15:00:00Z") });
     assert.equal(blockedCap.ok, false);
     assert.ok(blockedCap.skipped.includes("Daily cap"));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("sendPhoto automatically falls back to multipart/form-data binary upload when Telegram rejects external image URL", async () => {
+  const calls = [];
+  const origFetch = globalThis.fetch;
+  const fakeJpeg = new Uint8Array(2048);
+  fakeJpeg[0] = 0xff;
+  fakeJpeg[1] = 0xd8;
+
+  globalThis.fetch = async (url, opts = {}) => {
+    const u = String(url);
+    if (u.includes("ainewsradar.xyz/images/tg-banner-finance-v3.jpg")) {
+      calls.push({ kind: "imgFetch", url: u });
+      return new Response(fakeJpeg, { status: 200, headers: { "Content-Type": "image/jpeg" } });
+    }
+    if (u.includes("/sendPhoto")) {
+      const isMultipart = opts.body instanceof FormData;
+      calls.push({ kind: isMultipart ? "tgMultipart" : "tgJson", isMultipart });
+      if (!isMultipart) {
+        return new Response(JSON.stringify({ ok: false, description: "Bad Request: failed to get HTTP URL content" }), { status: 400 });
+      }
+      return new Response(JSON.stringify({ ok: true, result: { message_id: 888 } }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+
+  try {
+    const res = await sendPhoto(
+      { TG_BOT_TOKEN: "test-token" },
+      "@TestChan",
+      "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg",
+      "📈 <b>Finance Banner Test</b>"
+    );
+    assert.equal(res.ok, true);
+    assert.equal(res.result.message_id, 888);
+    assert.deepEqual(
+      calls.map((c) => c.kind),
+      ["tgJson", "imgFetch", "tgMultipart"],
+      "Must retry failed URL sendPhoto via direct multipart FormData upload"
+    );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("VIP private realtime & morning catch-up isolate AI vs Finance tracks and deliver Finance cards to fin_vip_until", async () => {
+  // Choose 2026-12-16T23:05:00Z -> UTC+8 local hour is 07:05 (morning catchup due, outside 23:00-07:00 DND)
+  const now = new Date("2026-12-16T23:05:00Z");
+  const nowIso = now.toISOString();
+  const articles = [
+    { id: "ai_v1", category: "news", source: "Bloomberg", is_premium: 1, quality_score: 90, synced_at: nowIso, published_at: nowIso, title_en: "AI Chip Boom", title_zh: "AI 芯片爆发" },
+    { id: "fn_v1", category: "finance", source: "Wall Street Journal", is_premium: 1, quality_score: 92, synced_at: nowIso, published_at: nowIso, title_en: "Fed Liquidity Shift", title_zh: "美联储流动性转向" },
+    { id: "fn_low", category: "finance", source: "Nikkei Asia", is_premium: 1, quality_score: 20, synced_at: nowIso, published_at: nowIso, title_en: "Minor regional note", title_zh: "低分财经简讯" },
+  ];
+
+  const users = [
+    { user_id: 8101, lang: "zh-hans", vip_until: "2028-01-01T00:00:00Z", fin_vip_until: null, realtime_enabled: 1, dnd_enabled: 1, dnd_start_hour: 23, dnd_end_hour: 7, tz_offset: 8, last_morning_digest_date: null },
+    { user_id: 8102, lang: "zh-hans", vip_until: null, fin_vip_until: "2028-01-01T00:00:00Z", realtime_enabled: 1, dnd_enabled: 1, dnd_start_hour: 23, dnd_end_hour: 7, tz_offset: 8, last_morning_digest_date: null },
+    { user_id: 8103, lang: "zh-hans", vip_until: "2028-01-01T00:00:00Z", fin_vip_until: "2028-01-01T00:00:00Z", realtime_enabled: 1, dnd_enabled: 1, dnd_start_hour: 23, dnd_end_hour: 7, tz_offset: 8, last_morning_digest_date: null },
+  ];
+
+  const stateStore = new Map();
+  const markedVip = new Set();
+  const morningUpdated = new Set();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            const s = sql.toLowerCase();
+            if (s.includes("from system_state")) {
+              const v = stateStore.get(this._args[0]);
+              return v !== undefined ? { value: v } : null;
+            }
+            return null;
+          },
+          async all() {
+            const s = sql.toLowerCase();
+            if (s.includes("from users") && s.includes("last_morning_digest_date")) {
+              return { results: users };
+            }
+            if (s.includes("from users") && s.includes("fin_vip_until is not null")) {
+              return { results: users.filter((u) => Boolean(u.fin_vip_until)) };
+            }
+            if (s.includes("from users") && s.includes("vip_until is not null")) {
+              return { results: users.filter((u) => Boolean(u.vip_until)) };
+            }
+            if (s.includes("from articles")) {
+              return { results: articles };
+            }
+            return { results: [] };
+          },
+          async run() {
+            const s = sql.toLowerCase();
+            if (s.includes("into system_state")) stateStore.set(this._args[0], this._args[1]);
+            if (s.includes("update articles set pushed_vip = 1")) markedVip.add(String(this._args[0]));
+            if (s.includes("update users set last_morning_digest_date")) morningUpdated.add(this._args[1]);
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Real-time Finance VIP push delivers ONLY to Finance VIP (8102) and Bundle VIP (8103), NEVER AI-only (8101) or low-score fn_low!
+    const finAlert = await pushFinanceVipAlerts(mockEnv, articles, { now });
+    assert.equal(finAlert.sentVipDms, 2);
+    assert.ok(!tgCalls.some((c) => c.body.chat_id === 8101), "AI-only VIP must NOT receive Finance VIP alerts");
+    const dm8102 = tgCalls.find((c) => c.body.chat_id === 8102);
+    assert.equal(dm8102.method, "sendPhoto");
+    assert.equal(dm8102.body.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+    assert.ok(dm8102.body.caption.includes("美联储流动性转向") && dm8102.body.caption.includes("finvip_fn_v1"));
+    assert.ok(!dm8102.body.caption.includes("低分财经简讯"), "Below-68 finance report must be withheld for Library search");
+    assert.ok(markedVip.has("fn_v1") && markedVip.has("fn_low"));
+
+    // 2. Morning catch-up delivers track-matched cards (8101=AI only, 8102=Finance only, 8103=Both AI + Finance)
+    tgCalls.length = 0;
+    const morn = await pushVipMorningCatchup(mockEnv, now);
+    assert.equal(morn.sent, 3);
+    const sent8101 = tgCalls.filter((c) => c.body.chat_id === 8101);
+    const sent8102 = tgCalls.filter((c) => c.body.chat_id === 8102);
+    const sent8103 = tgCalls.filter((c) => c.body.chat_id === 8103);
+    assert.equal(sent8101.length, 1);
+    assert.ok(sent8101[0].body.caption.includes("AI 芯片爆发"));
+    assert.equal(sent8102.length, 1);
+    assert.ok(sent8102[0].body.caption.includes("美联储流动性转向"));
+    assert.equal(sent8103.length, 2, "Dual-bundle VIP must receive both AI and Finance morning catch-up cards");
+    assert.ok(morningUpdated.has(8101) && morningUpdated.has(8102) && morningUpdated.has(8103));
   } finally {
     globalThis.fetch = origFetch;
   }

@@ -69,13 +69,52 @@ export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {
     const plain = raw.replace(/<[^>]+>/g, "");
     safeCaption = escapeHtml(plain.length > 1015 ? `${plain.slice(0, 1015)}...` : plain);
   }
-  return tgCall(env, "sendPhoto", {
+  const res = await tgCall(env, "sendPhoto", {
     chat_id: chatId,
     photo: photoUrl,
     caption: safeCaption,
     parse_mode: "HTML",
     ...options,
   });
+  if (res?.ok || !/^https?:\/\//i.test(String(photoUrl || ""))) {
+    return res;
+  }
+
+  // Fallback: fetch image bytes inside Worker and upload via multipart/form-data so
+  // Telegram never fails when its remote crawler encounters CDN/TLS glitches.
+  try {
+    const imgRes = await fetch(photoUrl, { headers: { "User-Agent": "AI-News-Radar-Worker/1.0" } });
+    const ctype = String(imgRes?.headers?.get?.("content-type") || "").toLowerCase();
+    if (!imgRes?.ok || !ctype.startsWith("image/")) {
+      return res;
+    }
+    const bytes = await imgRes.arrayBuffer();
+    if (!bytes || bytes.byteLength < 1024) {
+      return res;
+    }
+
+    const form = new FormData();
+    form.append("chat_id", String(chatId));
+    form.append("caption", safeCaption);
+    form.append("parse_mode", "HTML");
+    for (const [k, v] of Object.entries(options || {})) {
+      if (v === undefined || v === null) continue;
+      form.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
+    }
+    const ext = ctype.includes("png") ? "png" : ctype.includes("webp") ? "webp" : "jpg";
+    form.append("photo", new Blob([bytes], { type: ctype }), `banner.${ext}`);
+
+    const tgUrl = `https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendPhoto`;
+    const upRes = await fetch(tgUrl, { method: "POST", body: form });
+    const upData = await upRes.json().catch(() => ({ ok: false, description: `HTTP ${upRes.status}` }));
+    if (!upData.ok) {
+      console.error("[Telegram API Error] sendPhoto(multipart):", JSON.stringify(upData));
+    }
+    return upData;
+  } catch (err) {
+    console.error("[Telegram sendPhoto multipart fallback error]:", err?.message || err);
+    return res;
+  }
 }
 
 /**

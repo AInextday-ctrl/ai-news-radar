@@ -7,6 +7,7 @@ import {
   publishPinnedGroupPanel,
   pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
+  pushFinanceVipAlerts,
   pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
   pushVipRealtimeAlerts,
@@ -194,6 +195,7 @@ async function handleArticleSync(request, env) {
 
   // Single consolidated VIP briefing & public live flash per sync wave (eliminates multi-batch spam!)
   let vipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  let finVipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
   let publicFlash = null;
   let financeBreaking = null;
   if (body?.flush_realtime_push) {
@@ -217,6 +219,20 @@ async function handleArticleSync(request, env) {
         await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
       }
     }
+
+    const finVipWaveRes = await env.DB.prepare(
+      `SELECT * FROM articles
+       WHERE pushed_vip = 0 AND synced_at >= ? AND category = 'finance'
+       ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+       LIMIT 60`
+    )
+      .bind(since2h)
+      .all();
+    const finVipWave = finVipWaveRes.results || [];
+    if (finVipWave.length) {
+      finVipPush = await pushFinanceVipAlerts(env, finVipWave);
+    }
+
     if (!body?.push_finance_digest) {
       const since6h = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
       const finWaveRes = await env.DB.prepare(
@@ -241,8 +257,11 @@ async function handleArticleSync(request, env) {
       }
       await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
     }
-    if (!body?.push_finance_digest && newlyAdded.some((a) => a.category === "finance")) {
-      financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
+    if (newlyAdded.some((a) => a.category === "finance")) {
+      finVipPush = await pushFinanceVipAlerts(env, newlyAdded);
+      if (!body?.push_finance_digest) {
+        financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
+      }
     }
   }
 
@@ -261,6 +280,7 @@ async function handleArticleSync(request, env) {
     inserted,
     updated,
     vipPush,
+    finVipPush,
     publicFlash,
     financeBreaking,
     digestRes,

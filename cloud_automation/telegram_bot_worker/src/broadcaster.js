@@ -1382,7 +1382,6 @@ export async function buildVipBriefingCard(
         ? "🤖 <b>【AI 科技 · VIP 焦点速递】</b> · <code>刚刚更新</code>"
         : "🤖 <b>[AI TECH · VIP BRIEFING]</b> · <code>Just Updated</code>";
 
-  const lines = [header, TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), ""];
   const cardTitleMap = await localizeArticlesBatch(
     env,
     [...slice.leadNews, slice.celebPick, slice.otherPick].filter(Boolean),
@@ -1390,75 +1389,72 @@ export async function buildVipBriefingCard(
   );
   const cardTitleOf = (a) => cardTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
 
-  // 1. Primary Focus: AI News (up to 3 items, paywall first)
-  if (slice.leadNews.length) {
-    const moreNewsTag =
-      slice.totalNews > slice.leadNews.length
-        ? isZh
-          ? `  · 本次新进 +${slice.totalNews} 条`
-          : `  · +${slice.totalNews} new`
-        : "";
-    lines.push(isZh ? `💠 <b>AI 头条资讯</b>${moreNewsTag}` : `💠 <b>Top AI News</b>${moreNewsTag}`, "");
-    for (let i = 0; i < slice.leadNews.length; i += 1) {
-      const a = slice.leadNews[i];
-      const icon = a.is_premium ? "💎" : "⚡";
+  const moreNewsTag =
+    slice.totalNews > slice.leadNews.length
+      ? isZh
+        ? `  · 本次新进 +${slice.totalNews} 条`
+        : `  · +${slice.totalNews} new`
+      : "";
+  const buildCardParts = (titleCap) => {
+    const lines = [header, TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), ""];
+    if (slice.leadNews.length) {
+      lines.push(isZh ? `💠 <b>AI 头条资讯</b>${moreNewsTag}` : `💠 <b>Top AI News</b>${moreNewsTag}`, "");
+      for (let i = 0; i < slice.leadNews.length; i += 1) {
+        const a = slice.leadNews[i];
+        const icon = a.is_premium ? "💎" : "⚡";
+        lines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: `${icon} ${localizeSource(a.source, lang)}`,
+            title: capDigestHeadline(cardTitleOf(a), titleCap),
+            url: buildVipArticleDeepLink(env, a.id),
+            lang,
+            track: "ai",
+          }),
+          ""
+        );
+      }
+    }
+    if (slice.celebPick) {
+      const a = slice.celebPick;
+      const rawT = cardTitleOf(a);
+      const handle = escapeHtml(extractCelebHandleLabel(a));
+      const url = buildVipArticleDeepLink(env, a.id);
+      const cleanTitle = stripRedundantTweetPrefix(rawT, {
+        name: handle.replace(/^@/, ""),
+        handle: handle.startsWith("@") ? handle : "",
+      });
+      const conciseTitle = escapeHtml(trimConciseHeadline(cleanTitle || rawT, titleCap > 0 ? Math.min(titleCap, isZh ? 50 : 72) : isZh ? 58 : 90));
+      const moreTag =
+        slice.totalCelebs > 1
+          ? isZh
+            ? ` · 共 ${slice.totalCelebs} 条`
+            : ` · ${slice.totalCelebs} new`
+          : "";
       lines.push(
-        formatEditorialListItem({
-          index: i + 1,
-          sourceName: `${icon} ${localizeSource(a.source, lang)}`,
-          title: cardTitleOf(a),
-          url: buildVipArticleDeepLink(env, a.id),
-          lang,
-          track: "ai",
-        }),
+        isZh ? `🗣️ <b>附 · 大V风向 (1条)</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
+        `› <b>${handle}</b> · <a href="${url}">${conciseTitle}</a>`,
         ""
       );
     }
-  }
-
-  // 2. Curated AI Leader (strictly 1 highlight, attached to news only)
-  if (slice.celebPick) {
-    const a = slice.celebPick;
-    const rawT = cardTitleOf(a);
-    const handle = escapeHtml(extractCelebHandleLabel(a));
-    const url = buildVipArticleDeepLink(env, a.id);
-    const cleanTitle = stripRedundantTweetPrefix(rawT, {
-      name: handle.replace(/^@/, ""),
-      handle: handle.startsWith("@") ? handle : "",
-    });
-    const conciseTitle = escapeHtml(trimConciseHeadline(cleanTitle || rawT, isZh ? 58 : 90));
-    const moreTag =
-      slice.totalCelebs > 1
-        ? isZh
-          ? ` · 共 ${slice.totalCelebs} 条`
-          : ` · ${slice.totalCelebs} new`
-        : "";
+    if (slice.otherPick) {
+      const a = slice.otherPick;
+      const badge = getOtherCategoryBadge(a.category, isZh);
+      const url = buildVipArticleDeepLink(env, a.id);
+      const conciseTitle = escapeHtml(trimConciseHeadline(cardTitleOf(a), titleCap > 0 ? Math.min(titleCap, isZh ? 48 : 70) : isZh ? 56 : 86));
+      lines.push(
+        isZh ? `🛠️ <b>附 · 实用精选 (1条)</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,
+        `› <b>${badge}</b> · <a href="${url}">${conciseTitle}</a>`,
+        ""
+      );
+    }
     lines.push(
-      isZh ? `🗣️ <b>附 · 大V风向 (1条)</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
-      `› <b>${handle}</b> · <a href="${url}">${conciseTitle}</a>`,
-      ""
+      isZh
+        ? "其余更新已自动折叠，点击下方按钮按需查看 👇"
+        : "<i>More updates folded below — tap a category to explore 👇</i>"
     );
-  }
-
-  // 3. Curated Practical / Other Update (strictly 1 highlight, attached to news only)
-  if (slice.otherPick) {
-    const a = slice.otherPick;
-    const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
-    const badge = getOtherCategoryBadge(a.category, isZh);
-    const url = buildVipArticleDeepLink(env, a.id);
-    const conciseTitle = escapeHtml(trimConciseHeadline(loc.title, isZh ? 56 : 86));
-    lines.push(
-      isZh ? `🛠️ <b>附 · 实用精选 (1条)</b>` : `🛠️ <b>Practical Pick · 1 Highlight</b>`,
-      `› <b>${badge}</b> · <a href="${url}">${conciseTitle}</a>`,
-      ""
-    );
-  }
-
-  lines.push(
-    isZh
-      ? "其余更新已自动折叠，点击下方按钮按需查看 👇"
-      : "<i>More updates folded below — tap a category to explore 👇</i>"
-  );
+    return { prefixLines: lines };
+  };
 
   // Action buttons beneath the focused card
   const newsCountSuffix = slice.totalNews > 0 ? ` (${slice.totalNews})` : "";
@@ -1524,7 +1520,7 @@ export async function buildVipBriefingCard(
 
   const { aiBanner } = getTrackBannerUrls(env);
   return {
-    text: lines.join("\n"),
+    text: fitTitledDigestForPhoto(buildCardParts, { lang }),
     replyMarkup: { inline_keyboard: inlineKeyboard },
     photoUrl: aiBanner,
     fallbackPhotoUrl: "",
@@ -1581,7 +1577,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
 
   const vipUsers = vipUsersRes.results || [];
   if (vipUsers.length) {
-    const cardByLang = new Map();
+    const cardCache = new Map();
     for (const u of vipUsers) {
       if (isUserInDndWindow(u, now)) {
         skippedDnd += 1;
@@ -1589,27 +1585,229 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
       }
       const lang = u.lang || "en";
       const dndInfo = formatDndWindowLabel(u);
-      const card = await buildVipBriefingCard(env, slice, lang, {
-        mode: "realtime",
-        dndInfo,
-        isChannel: false,
-      });
-      if (!cardByLang.has(lang)) {
-        cardByLang.set(lang, card);
+      const cacheKey = `${lang}|${dndInfo.enabled ? dndInfo.range : "off"}`;
+      let cachedCard = cardCache.get(cacheKey);
+      if (!cachedCard) {
+        cachedCard = await buildVipBriefingCard(env, slice, lang, {
+          mode: "realtime",
+          dndInfo,
+          isChannel: false,
+        });
+        cardCache.set(cacheKey, cachedCard);
       }
-      const cachedCard = cardByLang.get(lang);
       const res = await sendRichPhotoOrMessage(env, u.user_id, cachedCard.text, {
         photoUrl: cachedCard.photoUrl,
         fallbackPhotoUrl: cachedCard.fallbackPhotoUrl,
-        reply_markup: card.replyMarkup,
+        reply_markup: cachedCard.replyMarkup,
         protect_content: true,
       });
       if (res?.ok) sentVipDms += 1;
     }
   }
 
-  // Mark pushed_vip = 1 for ALL articles in this wave so folded items never re-trigger spam!
+  // Mark pushed_vip = 1 for ALL AI articles in this wave so folded items never re-trigger spam!
   for (const a of newArticles) {
+    if (a?.id && a.category !== "finance") {
+      await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();
+    }
+  }
+
+  return { sentVipGroup, sentVipDms, skippedDnd };
+}
+
+export function curateFinanceVipSlice(env, articles = [], { recentlyPushed = [] } = {}) {
+  const { financeMinPushScore } = getQualityConfig(env);
+  const rawFin = (Array.isArray(articles) ? articles : []).filter((a) => a && a.category === "finance");
+  if (!rawFin.length) return { leadFinance: [], followups: [], totalFinance: 0 };
+
+  const { primaryLeads, followups } = rankAndDisperseNews(rawFin, {
+    recentlyPushed,
+    minQualityScore: financeMinPushScore,
+    excludeFollowups: true,
+  });
+  return {
+    leadFinance: interleaveBySource(primaryLeads).slice(0, 3),
+    followups,
+    totalFinance: rawFin.length,
+  };
+}
+
+export async function buildFinanceVipBriefingCard(
+  env,
+  slice,
+  lang = "en",
+  { mode = "realtime", dndInfo = null, isChannel = false } = {}
+) {
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const header =
+    mode === "morning"
+      ? isZh
+        ? "📈☀️ <b>【全球财经 · VIP 早安内参】</b> · <code>隔夜精选</code>"
+        : "📈☀️ <b>[MACRO FINANCE · VIP MORNING]</b> · <code>Overnight</code>"
+      : isZh
+        ? "📈 <b>【全球财经 · VIP 焦点速递】</b> · <code>刚刚更新</code>"
+        : "📈 <b>[MACRO FINANCE · VIP BRIEFING]</b> · <code>Just Updated</code>";
+
+  const cardTitleMap = await localizeArticlesBatch(env, slice.leadFinance || [], lang);
+  const titleOf = (a) => cardTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+  const moreTag =
+    slice.totalFinance > slice.leadFinance.length
+      ? isZh
+        ? `  · 本次新进 +${slice.totalFinance} 篇`
+        : `  · +${slice.totalFinance} new`
+      : "";
+
+  const buildParts = (titleCap) => {
+    const lines = [header, TRACK_DIVIDER_FINANCE, t(lang, "finTrackQuote"), ""];
+    if (slice.leadFinance.length) {
+      lines.push(isZh ? `🏦 <b>高分财经精选</b>${moreTag}` : `🏦 <b>Top Finance Leads</b>${moreTag}`, "");
+      for (let i = 0; i < slice.leadFinance.length; i += 1) {
+        const a = slice.leadFinance[i];
+        const qScore = Number(a.quality_score || 0);
+        const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+        lines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildFinanceVipDeepLink(env, a.id),
+            lang,
+            track: "finance",
+          }),
+          ""
+        );
+      }
+    }
+    lines.push(
+      isZh
+        ? "其余同题多信源报道已自动归档至财经库，点击下方按钮随时翻阅 👇"
+        : "<i>Additional coverage &amp; multi-source comparisons archived below 👇</i>"
+    );
+    return { prefixLines: lines };
+  };
+
+  let inlineKeyboard;
+  if (isChannel) {
+    inlineKeyboard = [
+      [
+        {
+          text: isZh ? `💹 查看全部财经精选` : `💹 All Finance Headlines`,
+          url: buildActionDeepLink(env, "finance"),
+        },
+        {
+          text: t(lang, "btnFinLibrary"),
+          url: buildActionDeepLink(env, "lib_fin"),
+        },
+      ],
+    ];
+  } else {
+    const dndText = dndInfo
+      ? dndInfo.enabled
+        ? isZh
+          ? `🌙 免打扰 ${dndInfo.range}`
+          : `🌙 DND ${dndInfo.range}`
+        : isZh
+          ? "🔔 免打扰：已关闭"
+          : "🔔 DND: Off"
+      : isZh
+        ? "🌙 免打扰设置"
+        : "🌙 Quiet Hours";
+    inlineKeyboard = [
+      [
+        { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
+        { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+      ],
+      [
+        { text: t(lang, "btnSearchFinLib"), callback_data: "libsearch:fin" },
+        { text: dndText, callback_data: "menu:dnd" },
+      ],
+    ];
+  }
+
+  const { financeBanner } = getTrackBannerUrls(env);
+  return {
+    text: fitTitledDigestForPhoto(buildParts, { lang }),
+    replyMarkup: { inline_keyboard: inlineKeyboard },
+    photoUrl: financeBanner,
+    fallbackPhotoUrl: "",
+  };
+}
+
+/**
+ * Delivers Finance VIP Priority Alerts to Finance VIP / Dual-Bundle users (fin_vip_until)
+ * and optionally TG_VIP_CHAT_ID whenever high-score finance reports arrive.
+ */
+export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Date() } = {}) {
+  const finIncoming = (Array.isArray(newArticles) ? newArticles : []).filter((a) => a && a.category === "finance");
+  if (!finIncoming.length) {
+    return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoFinance: true };
+  }
+
+  const recentFinVip = await _loadRecentPushedNewsMeta(env, "recent_pushed_finance_vip_meta");
+  const slice = curateFinanceVipSlice(env, finIncoming, { recentlyPushed: recentFinVip });
+  if (!slice.leadFinance.length) {
+    return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoFinance: true };
+  }
+
+  await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_vip_meta", recentFinVip, slice.leadFinance);
+
+  let sentVipGroup = 0;
+  let sentVipDms = 0;
+  let skippedDnd = 0;
+
+  if (env.TG_VIP_CHAT_ID) {
+    const chLang = env.DEFAULT_LANG || "en";
+    const card = await buildFinanceVipBriefingCard(env, slice, chLang, { mode: "realtime", isChannel: true });
+    const res = await sendRichPhotoOrMessage(env, env.TG_VIP_CHAT_ID, card.text, {
+      photoUrl: card.photoUrl,
+      fallbackPhotoUrl: card.fallbackPhotoUrl,
+      reply_markup: card.replyMarkup,
+      protect_content: true,
+    });
+    if (res?.ok) sentVipGroup = 1;
+  }
+
+  const nowIso = now.toISOString();
+  const finVipUsersRes = await env.DB.prepare(
+    `SELECT user_id, lang, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset
+     FROM users
+     WHERE fin_vip_until IS NOT NULL AND fin_vip_until > ? AND realtime_enabled = 1
+     LIMIT 300`
+  )
+    .bind(nowIso)
+    .all();
+
+  const finVipUsers = finVipUsersRes.results || [];
+  if (finVipUsers.length) {
+    const cardCache = new Map();
+    for (const u of finVipUsers) {
+      if (isUserInDndWindow(u, now)) {
+        skippedDnd += 1;
+        continue;
+      }
+      const lang = u.lang || "en";
+      const dndInfo = formatDndWindowLabel(u);
+      const cacheKey = `${lang}|${dndInfo.enabled ? dndInfo.range : "off"}`;
+      let cachedCard = cardCache.get(cacheKey);
+      if (!cachedCard) {
+        cachedCard = await buildFinanceVipBriefingCard(env, slice, lang, {
+          mode: "realtime",
+          dndInfo,
+          isChannel: false,
+        });
+        cardCache.set(cacheKey, cachedCard);
+      }
+      const res = await sendRichPhotoOrMessage(env, u.user_id, cachedCard.text, {
+        photoUrl: cachedCard.photoUrl,
+        fallbackPhotoUrl: cachedCard.fallbackPhotoUrl,
+        reply_markup: cachedCard.replyMarkup,
+        protect_content: true,
+      });
+      if (res?.ok) sentVipDms += 1;
+    }
+  }
+
+  for (const a of finIncoming) {
     if (a?.id) {
       await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();
     }
@@ -1619,18 +1817,19 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
 }
 
 /**
- * Sends a single crisp Morning Catch-Up Digest when a VIP user's local DND quiet window ends
- * (e.g., at 07:00 local time), summarizing overnight updates that arrived while they slept.
+ * Sends Morning Catch-Up Digests for both AI VIP (`vip_until`) and Finance VIP (`fin_vip_until`)
+ * when a user's local DND quiet window ends (e.g. 07:00 local time).
  */
 export async function pushVipMorningCatchup(env, now = new Date()) {
   const nowIso = now.toISOString();
   const vipRes = await env.DB.prepare(
-    `SELECT user_id, lang, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date
+    `SELECT user_id, lang, vip_until, fin_vip_until, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date
      FROM users
-     WHERE vip_until IS NOT NULL AND vip_until > ? AND realtime_enabled = 1 AND COALESCE(dnd_enabled, 1) = 1
+     WHERE ((vip_until IS NOT NULL AND vip_until > ?) OR (fin_vip_until IS NOT NULL AND fin_vip_until > ?))
+       AND realtime_enabled = 1 AND COALESCE(dnd_enabled, 1) = 1
      LIMIT 300`
   )
-    .bind(nowIso)
+    .bind(nowIso, nowIso)
     .all();
 
   const users = vipRes.results || [];
@@ -1642,7 +1841,12 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
     if (!cfg.enabled || cfg.startHour === cfg.endHour) continue;
     const clock = getUserLocalClock(u, now);
     if (clock.hour === cfg.endHour && clock.minute < 15 && u.last_morning_digest_date !== clock.dateStr) {
-      dueUsers.push({ user: u, dateStr: clock.dateStr });
+      dueUsers.push({
+        user: u,
+        dateStr: clock.dateStr,
+        hasAi: Boolean(u.vip_until && u.vip_until > nowIso),
+        hasFin: Boolean(u.fin_vip_until && u.fin_vip_until > nowIso),
+      });
     }
   }
   if (!dueUsers.length) return { sent: 0 };
@@ -1650,35 +1854,57 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
   const since10h = new Date(now.getTime() - 10 * 3600 * 1000).toISOString();
   const artRes = await env.DB.prepare(
     `SELECT * FROM articles
-     WHERE synced_at >= ? AND category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai')
-     ORDER BY is_premium DESC, published_at DESC
-     LIMIT 60`
+     WHERE synced_at >= ? AND category IN ('news', 'finance', 'celebrity', 'tools', 'freebies', 'consumer_ai')
+     ORDER BY is_premium DESC, COALESCE(quality_score, 0) DESC, published_at DESC
+     LIMIT 90`
   )
     .bind(since10h)
     .all();
 
   const overnight = artRes.results || [];
-  const slice = curateVipBriefingSlice(overnight);
-  if (!slice.leadNews.length) {
+  const aiSlice = curateVipBriefingSlice(overnight);
+  const finSlice = curateFinanceVipSlice(env, overnight);
+  if (!aiSlice.leadNews.length && !finSlice.leadFinance.length) {
     return { sent: 0, noOvernightNews: true };
   }
 
   let sent = 0;
-  for (const { user: u, dateStr } of dueUsers) {
+  for (const { user: u, dateStr, hasAi, hasFin } of dueUsers) {
     const lang = u.lang || "en";
     const dndInfo = formatDndWindowLabel(u);
-    const card = await buildVipBriefingCard(env, slice, lang, {
-      mode: "morning",
-      dndInfo,
-      isChannel: false,
-    });
-    const res = await sendRichPhotoOrMessage(env, u.user_id, card.text, {
-      photoUrl: card.photoUrl,
-      fallbackPhotoUrl: card.fallbackPhotoUrl,
-      reply_markup: card.replyMarkup,
-      protect_content: true,
-    });
-    if (res?.ok) {
+    let deliveredAny = false;
+
+    if (hasAi && aiSlice.leadNews.length) {
+      const card = await buildVipBriefingCard(env, aiSlice, lang, {
+        mode: "morning",
+        dndInfo,
+        isChannel: false,
+      });
+      const res = await sendRichPhotoOrMessage(env, u.user_id, card.text, {
+        photoUrl: card.photoUrl,
+        fallbackPhotoUrl: card.fallbackPhotoUrl,
+        reply_markup: card.replyMarkup,
+        protect_content: true,
+      });
+      if (res?.ok) deliveredAny = true;
+    }
+
+    if (hasFin && finSlice.leadFinance.length) {
+      const finCard = await buildFinanceVipBriefingCard(env, finSlice, lang, {
+        mode: "morning",
+        dndInfo,
+        isChannel: false,
+      });
+      const finRes = await sendRichPhotoOrMessage(env, u.user_id, finCard.text, {
+        photoUrl: finCard.photoUrl,
+        fallbackPhotoUrl: finCard.fallbackPhotoUrl,
+        reply_markup: finCard.replyMarkup,
+        protect_content: true,
+      });
+      if (finRes?.ok) deliveredAny = true;
+    }
+
+    if (deliveredAny) {
       sent += 1;
       await env.DB.prepare("UPDATE users SET last_morning_digest_date = ? WHERE user_id = ?")
         .bind(dateStr, u.user_id)
