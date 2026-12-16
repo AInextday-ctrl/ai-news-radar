@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-16 22:08:22 UTC",
+  "generated_at": "2026-12-16 23:08:09 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-16 22:08:22 UTC",
+      "updated_at": "2026-12-16 23:08:09 UTC",
       "headline_item": {
-        "id": "23afffdcfee81f4d",
+        "id": "9b1cd0848d7305c7",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "SpaceX拟联手博通自研AI芯片以摆脱英伟达依赖",
-        "title_en": "SpaceX developing in-house AI chip with Broadcom, sources say",
-        "source": "Reuters",
-        "author": "Max A. Cherney and Akash Sriram",
-        "cover_image": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
-        "image_url": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
-        "published_at": "2026-12-16T21:45:02+00:00",
-        "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
-        "event_summary_zh": "SpaceX计划与博通合作研发AI芯片，预计2028-2029年投产，并由台积电负责代工以降低对英伟达的依赖",
-        "event_summary_en": "SpaceX is collaborating with Broadcom to design a proprietary AI chip, aiming to reduce reliance on Nvidia, with production potentially starting around 2028 via TSMC's foundry. This move signals a strategic shift toward vertical integration in computing infrastructure.",
+        "title_zh": "Meta 推出了 Muse Video 2（可生成长达 30 秒的同步音频剪辑）和 Muse Image 2（均可在 Muse 中或通过 Meta Model API 获取）",
+        "title_en": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API",
+        "source": "Meta AI",
+        "author": "Meta Newsroom",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-16T22:50:02+00:00",
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "event_summary_zh": "今天，我们将介绍使用 Muse 进行创作的新方法，由 Muse Video 2 和 Muse Image 2 提供支持，这是我们用于创建和编辑视频和图像的最强大的模型。您设定创意方向，Muse 作为创意合作伙伴，使用高级工具帮助您创建和编辑。描述您想要创建的内容，从",
+        "event_summary_en": "Meta has introduced Muse Video 2 and Muse Image 2, its most capable models for video and image generation and editing available via Muse and the Meta Model API. Muse Video 2 can generate individual clips up to 30 seconds long with synchronized audio and stitch multi-scene narratives from a single prompt. The models allow precise frame-by-frame edits, motion consistency, and direct sharing across Meta applications.",
         "core_facts_zh": [
-          "【核心事件】SpaceX（航空航天公司）、博通（芯片设计厂商）、台积电（代工厂）在企业内部算力基础设施布局：合作开发AI定制芯片，计划2028-2029年量产",
-          "【起因与机理】降低对单一供应商英伟达的依赖，提升自主算力把控力",
-          "【核心事实细节】SpaceX联手博通自研AI芯片以降低外部硬件依赖。",
-          "【各方立场与态度】制造路径：由台积电负责晶圆代工，排除特斯拉自有的Terafab工厂。"
+          "【核心事件】Meta公司在Meta平台与Meta Model API：发布Muse Video 2与Muse Image 2模型，支持30秒长视频生成、音画同步及关键帧细粒度编辑",
+          "【起因与机理】满足创作者和中小企业对高效、高质量多模态内容生成与跨场景叙事的商业需求",
+          "【关键数据与实测】[video width=\"960\" height=\"836\" mp4=\"https://about.fb.com/wp-content/uploads/2026/12/01_Carousel-01.mp4\"][/video]。",
+          "【各方立场与态度】部署门槛与开源协议：通过Muse应用端及Meta Model API向创作者和中小企业开放商业化部署。"
         ],
         "core_facts_en": [
-          "[Core Event] SpaceX, Broadcom, TSMC (Corporate computing infrastructure): Co-developing AI custom silicon with production targeted for 2028-2029",
-          "[Root Cause & Mechanism] Diversifying supply chain and reducing reliance on Nvidia",
-          "[Key Fact Detail] SpaceX and Broadcom co-developing AI chips to reduce Nvidia dependence.",
-          "[Key Position & Outlook] Manufacturing: TSMC selected for fabrication, excluding internal Terafab site."
+          "[Core Event] Meta (Meta platform and Meta Model API): Released Muse Video 2 and Muse Image 2 featuring 30-second video generation, synchronized audio, and fine-grained frame editing",
+          "[Root Cause & Mechanism] To meet creators' and small businesses' demand for efficient, high-quality multimodal content generation and multi-scene storytelling",
+          "[Key Metrics] com/wp-content/uploads/2026/12/01_Carousel-01.",
+          "[Key Position & Outlook] Deployment: Accessible via the Muse app and Meta Model API tailored for creators and small businesses."
         ],
-        "industry_impact_zh": "此举揭示了头部AI硬件需求方从“公有云/商用GPU”向“定制化ASIC”转移的趋势，旨在解决大模型推理的边际成本与供应链安全问题。随着博通在定制化芯片领域的统治力增强，其作为“AI军火商”的地位将进一步对英伟达的通用市场造成长尾挤压。",
-        "industry_impact_en": "This indicates a shift among major AI players from commodity GPU clusters to custom ASIC solutions to optimize inference economics and supply chain sovereignty. Broadcom’s role as a primary design partner underscores its growing influence as an 'arms dealer' that potentially disrupts Nvidia's market dominance."
+        "industry_impact_zh": "Meta通过推出Muse Video 2加速了AI视频生成从“单片段炫技”向“完整叙事”的产业化演进，音画原生同步与关键帧控制直接降低了商业广告和短视频的制作门槛。此举进一步加剧了多模态生成赛道与OpenAI及主流视频初创企业的生态竞争，并将AI生产力工具深度嵌入其社交应用矩阵。",
+        "industry_impact_en": "Meta's launch of Muse Video 2 accelerates the shift of AI video generation from isolated clip demonstrations to full-scale narrative production. Native audio-video synchronization and granular keyframe editing lower production barriers for commercial and short-form content, intensifying competition in the multimodal ecosystem."
       },
       "headlines": [
+        {
+          "id": "9b1cd0848d7305c7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Meta 推出了 Muse Video 2（可生成长达 30 秒的同步音频剪辑）和 Muse Image 2（均可在 Muse 中或通过 Meta Model API 获取）",
+          "title_en": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API",
+          "source": "Meta AI",
+          "author": "Meta Newsroom",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-16T22:50:02+00:00",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+          "event_summary_zh": "今天，我们将介绍使用 Muse 进行创作的新方法，由 Muse Video 2 和 Muse Image 2 提供支持，这是我们用于创建和编辑视频和图像的最强大的模型。您设定创意方向，Muse 作为创意合作伙伴，使用高级工具帮助您创建和编辑。描述您想要创建的内容，从",
+          "event_summary_en": "Meta has introduced Muse Video 2 and Muse Image 2, its most capable models for video and image generation and editing available via Muse and the Meta Model API. Muse Video 2 can generate individual clips up to 30 seconds long with synchronized audio and stitch multi-scene narratives from a single prompt. The models allow precise frame-by-frame edits, motion consistency, and direct sharing across Meta applications.",
+          "core_facts_zh": [
+            "【核心事件】Meta公司在Meta平台与Meta Model API：发布Muse Video 2与Muse Image 2模型，支持30秒长视频生成、音画同步及关键帧细粒度编辑",
+            "【起因与机理】满足创作者和中小企业对高效、高质量多模态内容生成与跨场景叙事的商业需求",
+            "【关键数据与实测】[video width=\"960\" height=\"836\" mp4=\"https://about.fb.com/wp-content/uploads/2026/12/01_Carousel-01.mp4\"][/video]。",
+            "【各方立场与态度】部署门槛与开源协议：通过Muse应用端及Meta Model API向创作者和中小企业开放商业化部署。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Meta (Meta platform and Meta Model API): Released Muse Video 2 and Muse Image 2 featuring 30-second video generation, synchronized audio, and fine-grained frame editing",
+            "[Root Cause & Mechanism] To meet creators' and small businesses' demand for efficient, high-quality multimodal content generation and multi-scene storytelling",
+            "[Key Metrics] com/wp-content/uploads/2026/12/01_Carousel-01.",
+            "[Key Position & Outlook] Deployment: Accessible via the Muse app and Meta Model API tailored for creators and small businesses."
+          ],
+          "industry_impact_zh": "Meta通过推出Muse Video 2加速了AI视频生成从“单片段炫技”向“完整叙事”的产业化演进，音画原生同步与关键帧控制直接降低了商业广告和短视频的制作门槛。此举进一步加剧了多模态生成赛道与OpenAI及主流视频初创企业的生态竞争，并将AI生产力工具深度嵌入其社交应用矩阵。",
+          "industry_impact_en": "Meta's launch of Muse Video 2 accelerates the shift of AI video generation from isolated clip demonstrations to full-scale narrative production. Native audio-video synchronization and granular keyframe editing lower production barriers for commercial and short-form content, intensifying competition in the multimodal ecosystem."
+        },
         {
           "id": "23afffdcfee81f4d",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "版权方的法律“围剿”已从简单的下架请求演变为针对基础设施与金融通道的精准打击。随着AI时代对于高质量数据训练源的需求激增，版权方对影子数据库的清理力度将直接决定开源数据生态的法律边界。",
           "industry_impact_en": "Legal enforcement has transitioned from simple takedowns to systematic disruption of infrastructure and financial channels. As AI training demands high-quality datasets, the aggressive clearing of shadow repositories will drastically redefine the legal boundaries of the open data ecosystem."
-        },
-        {
-          "id": "cb853bca7be62171",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Meta在美推出Muse智能眼镜测试版",
-          "title_en": "Meta rolls out Muse in beta on its AI glasses in the US; a few Meta AI features, including some calling, live AI, and navigation, aren't supported yet (Karissa Bell/Engadget)",
-          "source": "Engadget",
-          "author": "Engadget",
-          "cover_image": "https://www.engadget.com/img/gallery/muse-is-starting-to-roll-out-to-metas-smart-glasses-but-it-cant-do-everything-meta-ai-can-do/l-intro-1797453870.jpg",
-          "image_url": "https://www.engadget.com/img/gallery/muse-is-starting-to-roll-out-to-metas-smart-glasses-but-it-cant-do-everything-meta-ai-can-do/l-intro-1797453870.jpg",
-          "published_at": "2026-12-16T21:15:03+00:00",
-          "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
-          "event_summary_zh": "Meta向Ray-Ban Meta与Oakley Meta智能眼镜用户开放Muse AI助手测试版，提供基于交互历史的个性化辅助体验",
-          "event_summary_en": "Meta has rolled out a beta version of Muse AI for its smart glasses in the US, allowing users to opt for a more contextual assistant that leverages interaction history. The release is in early stages with several core features like navigation and communication currently unsupported and some hardware configuration issues reported.",
-          "core_facts_zh": [
-            "【核心事件】元平台公司在美国市场：推出Muse AI助手测试版并支持在智能眼镜上切换使用",
-            "【起因与机理】旨在构建更具上下文感知能力的个性化AI代理体验",
-            "【核心事实细节】支持Ray-Ban与Oakley智能眼镜切换Muse助手。",
-            "【各方立场与态度】当前版本缺失导航、通话等基础功能且存在配置Bug。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Meta Platforms Inc. (United States): Beta rollout of Muse AI assistant for Meta smart glasses",
-            "[Root Cause & Mechanism] To create a highly personalized AI agent with contextual awareness",
-            "[Key Fact Detail] Enabled Muse assistant toggle for Ray-Ban and Oakley smart glasses.",
-            "[Official Stance & Demand] Current beta lacks core features like navigation and calling with reported bugs."
-          ],
-          "industry_impact_zh": "Meta正通过碎片化硬件入口尝试将AI Agent的交互重心从通用问答转向长程上下文记忆。Muse在智能眼镜上的受限表现反映了边缘计算与端侧多模态模型在实时性与功能完备性之间的架构平衡挑战。",
-          "industry_impact_en": "Meta is shifting AI agent interactions toward long-term contextual memory via hardware endpoints. The feature limitations in the Muse beta highlight the inherent architectural trade-offs between edge computing performance and multimodal model capability."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-16 22:08:22 UTC",
+      "updated_at": "2026-12-16 23:08:09 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-16 22:08:22 UTC",
+      "updated_at": "2026-12-16 23:08:09 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "188.6k",
+        "stars": "188.7k",
         "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "188.6k",
+          "stars": "188.7k",
           "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "29.9k",
-          "weekly_growth_zh": "本周暴增 +14,759 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,759 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,730 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,730 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,759 Stars (总星标 29,863)",
+            "📈 社区热度指数级飙升：本周新增 +14,730 Stars (总星标 29,892)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,759 stars this week (29,863 total)",
+            "📈 Exponential community momentum: +14,730 stars this week (29,892 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
@@ -422,9 +422,9 @@
         {
           "name": "freefall",
           "icon": "🤖",
-          "stars": "17.8k",
-          "growth_badge_zh": "本周暴增 +16,348 ★",
-          "growth_badge_en": "+16,348 ★ this week",
+          "stars": "18k",
+          "growth_badge_zh": "本周暴增 +16,538 ★",
+          "growth_badge_en": "+16,538 ★ this week",
           "category_zh": "🤖 自主智能体与协作编排",
           "category_en": "🤖 Autonomous Agent & Fleet",
           "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
