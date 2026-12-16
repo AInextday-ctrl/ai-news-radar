@@ -262,31 +262,46 @@ const EN = {
   checkinSuccess:
     "✅ <b>Daily Check-in Complete!</b> (Streak: <b>{streak}</b> day(s))\n" +
     "🪙 <b>+{dailyPoints} Credits Claimed</b> (Balance: <b>{pointsLeft}/{dailyPoints}</b>)\n" +
-    "• <b>Unlock Cost:</b> 💎 Paywall AI / Paid Finance <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b>\n" +
-    "• <b>Today's Picks:</b> AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · Finance <b>{finLeft}/{finMax}</b>",
+    "• <b>Credit Rules:</b> ALL News &amp; Finance articles unlock with credits (💎/🏦 <b>2 pts</b> · ⚡ <b>1 pt</b> · 0 pts re-read); Tweets &amp; Tools are <b>1 free sample + VIP only</b>\n" +
+    "• <b>Est. Remaining:</b> Up to <b>{finLeft}/{finMax}</b> Paid/Finance or <b>{pointsLeft}</b> Headlines",
   checkinAlready:
     "📅 You already checked in today! (Streak: <b>{streak}</b> day(s))\n" +
-    "🪙 <b>Credits Balance:</b> <b>{pointsLeft}/{dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)\n" +
-    "• <b>Remaining Picks:</b> AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · Finance <b>{finLeft}/{finMax}</b>",
+    "🪙 <b>Credits Balance:</b> <b>{pointsLeft}/{dailyPoints}</b> (💎/🏦 2 pts · ⚡ 1 pt)\n" +
+    "• <b>Est. Remaining:</b> Up to <b>{finLeft}/{finMax}</b> Paid/Finance or <b>{pointsLeft}</b> Headlines (<b>{readCount}</b> unlocked today)",
   checkinPickPrompt:
-    "🧭 <b>Choose which feed to unlock with your credits:</b>\n<i>(Tap either track below — you can switch anytime!)</i>",
+    "🧭 <b>Choose which feed to unlock with your credits:</b>\n<i>(Tap either track below — channel pushes &amp; archive libraries both support credit unlock!)</i>",
   needCheckinFirst:
     "🔒 <b>Check-in Credits Required</b>\n\n" +
     "Unlocking this article costs <b>{cost} credit(s)</b>, and your balance is currently <b>0</b>.\n" +
-    "Tap <b>📅 Daily Check-in</b> below to claim <b>+{dailyPoints} free credits</b> today (re-reading unlocked items costs 0)!",
+    "Tap <b>📅 Daily Check-in</b> below to claim <b>+{dailyPoints} free credits</b>, then confirm credit unlock!",
   needCheckinPointsGate:
     "🔒 <b>Daily Check-in Required · Balance: 0 Credits</b>\n\n" +
-    "Check in free today to claim <b>+{dailyPoints} Credits</b> before opening today's curated AI &amp; Finance briefings:\n" +
+    "Check in free today to claim <b>+{dailyPoints} Credits</b> and unlock News &amp; Finance full articles:\n" +
     "• 💎 Paywall Deep AI / Paid Finance: <b>2 credits / article</b>\n" +
-    "• ⚡ AI Headlines: <b>1 credit / article</b>\n\n" +
-    "👇 Tap below to check in &amp; claim credits, or unlock VIP for unlimited credit-free reading!",
+    "• ⚡ AI Headlines: <b>1 credit / article</b>\n" +
+    "• 🗣️ X Leaders &amp; Tools: <b>1 free sample + VIP Only (credits cannot unlock)</b>\n\n" +
+    "👇 Tap below to claim credits, or unlock VIP for credit-free unlimited reading!",
   quotaReached:
-    "🔒 <b>Not Enough Credits / Daily Limit Reached</b> (Balance: <b>{pointsLeft}/{dailyPoints}</b> · {used}/{max} {tierName})\n\n" +
+    "🔒 <b>Insufficient Credits</b> (Need <b>{cost} pt(s)</b> · Balance: <b>{pointsLeft}/{dailyPoints}</b> · Read today: {used})\n\n" +
     "{vipBanner}\n\n" +
     "⚡ Skip $1,500+/yr paywalls — upgrade via <b>USDT / USDC (Base or TRC20)</b> in ~10s, no KYC required!",
+  creditConfirmCard:
+    "🪙 <b>Confirm Credit Unlock</b>\n" +
+    "<code>────────────────────────</code>\n" +
+    "{badge} <b>{sourceName}</b>{scoreTag}\n" +
+    "📰 <b>{title}</b>\n\n" +
+    "• <b>Unlock Cost:</b> <code>-{cost} pt(s)</code> <i>(VIP members read free)</i>\n" +
+    "• <b>Balance:</b> <b>{pointsLeft}/{dailyPoints}</b> → After unlock: <b>{afterPoints}/{dailyPoints}</b>\n" +
+    "• <b>Same-Day Re-Read:</b> <i>Free once unlocked today</i>",
+  btnConfirmCreditUnlock: "🪙 Spend {cost} pt(s) to Unlock Full Text",
+  creditUnlockReceipt:
+    "✅ <b>Spent -{cost} credit(s) · Remaining: {pointsLeft}/{dailyPoints}</b>\n" +
+    "📖 <i>{title}</i> — unlocked (free same-day re-reads)",
+  creditArticleFooter: "🪙 <i>Unlocked with -{cost} credit(s) · Balance: {pointsLeft}/{dailyPoints} (free same-day re-reads)</i>",
+  creditRereadFooter: "✅ <i>Unlocked today (0 credit charge · Balance: {pointsLeft}/{dailyPoints})</i>",
   vipOnlyFeature:
-    "👑 <b>VIP Exclusive Intelligence</b>\n\n" +
-    "Full Silicon Valley AI Leader threads, 24h Surging AI Tools, Verified Free Alternatives, and Archive Search are unlocked for VIP members.\n\n" +
+    "👑 <b>Paid VIP Required (Credits Cannot Unlock)</b>\n\n" +
+    "Silicon Valley AI Leader threads (X) &amp; Surging AI Tools show <b>only 1 free sample</b>. Unlocking the full list &amp; details requires paid VIP membership and <b>cannot be unlocked with check-in credits</b>.\n\n" +
     "{vipBanner}",
 
   // Tier names
@@ -303,13 +318,13 @@ const EN = {
   sectionPremiumFree: "💎 <b>PAYWALL DEEP</b>  <i>Check-in 2 pts/art · {n}/day</i>",
   sectionStandardFree: "⚡ <b>AI HEADLINES</b>  <i>Check-in 1 pt/art · {n}/day</i>",
   sectionFinanceFree: "💎 <b>PAID FINANCE DESK</b>  <i>Check-in 2 pts/art · {n}/day</i>",
-  sectionFinanceAll: "📰 <b>Market Headlines ({total})</b>  <i>All titles visible · Full report VIP only</i>",
-  sectionFinanceTop5: "📰 <b>Top {visible} Market Headlines</b>  <i>(of {total} · Full report VIP only)</i>",
-  sectionFinanceMasked: "🔒 <b>+{hidden} More VIP Market Reports</b>  <i>Full titles · Tap to unlock</i>",
-  sectionMaskedVip: "🔒 <b>VIP CLASSIFIED</b>  <i>Full titles · Tap to unlock</i>",
-  flashCelebSection: "🗣️ <b>AI Leader Insight</b>  <i>Latest 1 Pick</i>",
-  flashToolSection: "🛠️ <b>New AI Tool</b>  <i>Latest 1 Pick</i>",
-  flashMoreLockedTag: "<i>(+{n} more 🔒 VIP)</i>",
+  sectionFinanceAll: "📰 <b>Market Headlines ({total})</b>  <i>All titles clear · Unlock via Credits or VIP</i>",
+  sectionFinanceTop5: "📰 <b>Top {visible} Market Headlines</b>  <i>(of {total} · Unlock via Credits or VIP)</i>",
+  sectionFinanceMasked: "🔓 <b>+{hidden} More Market Reports</b>  <i>Full titles · Unlock via Credits or VIP</i>",
+  sectionMaskedVip: "🔓 <b>MORE BRIEFINGS</b>  <i>Full titles · Unlock via Credits or VIP</i>",
+  flashCelebSection: "🗣️ <b>AI Leader Insight</b>  <i>Latest 1 Sample (All = VIP Only)</i>",
+  flashToolSection: "🛠️ <b>New AI Tool</b>  <i>Latest 1 Sample (All = VIP Only)</i>",
+  flashMoreLockedTag: "<i>(+{n} more 🔒 VIP Only)</i>",
   vipBannerHeader: "👑 <b>Unlock Full VIP · Skip $1,500+/yr Paywalls</b>",
   vipBannerPaywallLine: "<b>Paywall Deep</b>  <b>+{count}</b> more locked ({hours}h)\n{breakdown}",
   vipBannerExtrasLine: "<b>Included in AI VIP</b>\nDeduplicated Priority Alerts (Custom DND) · AI Leaders on X · 24h Surging Tools &amp; Free Alts · 15-Lang Full Text · Archive Search",
@@ -319,7 +334,7 @@ const EN = {
   vipBannerSimple: "• Replace Bloomberg / WSJ / FT paywalls + deduplicated AI alerts + AI Leaders, 24h Tools & Archive Search",
   vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
   publicFlashHeader: "🤖⚡ <b>[AI TECH · LIVE FLASH]</b>  ·  <code>Just In</code>",
-  publicFlashMoreHeader: "🔒 <b>More Just-In Reports</b>  <i>(Full titles · VIP unlocks full text)</i>",
+  publicFlashMoreHeader: "🔓 <b>More Just-In Reports</b>  <i>(Full titles · Unlock via Credits or VIP)</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>Live Real-Time Report — VIP Exclusive</b>\n\n" +
     "Full details, 5W1H takeaways &amp; images of live channel flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
@@ -528,31 +543,46 @@ const ZH_HANS = {
   checkinSuccess:
     "✅ <b>每日签到成功！</b>（已连续签到 <b>{streak}</b> 天）\n" +
     "🪙 <b>已发放 +{dailyPoints} 积分</b>（当前余额：<b>{pointsLeft}/{dailyPoints}</b> 积分）\n" +
-    "• <b>积分规则：</b>💎 付费深度 / 经济财经 <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b>（当日重看免扣）\n" +
-    "• <b>今日可选：</b>AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> 篇 · 财经 <b>{finLeft}/{finMax}</b> 篇",
+    "• <b>积分规则：</b>全部 AI / 财经资讯详情均可消费积分解锁（💎/🏦 <b>2 积分/篇</b> · ⚡ <b>1 积分/篇</b> · 当日复看免扣）\n" +
+    "• <b>今日可兑：</b>最多 <b>{finLeft}/{finMax}</b> 篇付费/财经，或 <b>{pointsLeft}</b> 篇快讯（推文与工具仅 1 个样板，解锁全部需 VIP）",
   checkinAlready:
     "📅 你今天已经签到过啦！（已连续签到 <b>{streak}</b> 天）\n" +
-    "🪙 <b>当前积分余额：</b><b>{pointsLeft}/{dailyPoints}</b> 积分（💎 2 积分/篇 · ⚡ 1 积分/篇）\n" +
-    "• <b>剩余篇数：</b>AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · 财经 <b>{finLeft}/{finMax}</b> 篇",
+    "🪙 <b>当前积分余额：</b><b>{pointsLeft}/{dailyPoints}</b> 积分（💎/🏦 2 积分/篇 · ⚡ 1 积分/篇）\n" +
+    "• <b>剩余可兑：</b>最多约 <b>{finLeft}/{finMax}</b> 篇付费/财经或 <b>{pointsLeft}</b> 篇快讯（今日已解锁 <b>{readCount}</b> 篇）",
   checkinPickPrompt:
-    "🧭 <b>请自选使用今日积分解锁哪个方向的资讯：</b>\n<i>（点击下方按钮进入对应简报，可随时互切！）</i>",
+    "🧭 <b>请自选进入哪条赛道浏览并用积分解锁：</b>\n<i>（频道推送、每日精选与独立资讯库中的所有资讯文章均支持消耗积分解锁！）</i>",
   needCheckinFirst:
-    "🔒 <b>需要签到积分方可解锁正文</b>\n\n" +
-    "解锁本篇深度报道需消耗 <b>{cost} 积分</b>，您今日尚未签到（当前余额 <b>0 积分</b>）。\n" +
-    "点击下方「📅 每日签到」立即免费领取 <b>+{dailyPoints} 积分</b>，签到后即可解锁阅读！",
+    "🔒 <b>需要签到积分方可解锁全文</b>\n\n" +
+    "解锁本篇资讯详情需消耗 <b>{cost} 积分</b>，您今日尚未签到（当前余额 <b>0 积分</b>）。\n" +
+    "点击下方「📅 每日签到」领取 <b>+{dailyPoints} 积分</b> 后，即可确认扣分解锁！",
   needCheckinPointsGate:
     "🔒 <b>今日尚未签到 · 当前积分余额：0 积分</b>\n\n" +
-    "未签到无法打开免费精选内容，点击下方「📅 每日签到」免费领取 <b>+{dailyPoints} 积分</b> 即可解锁：\n" +
-    "• 💎 付费深度 AI / 全付费源财经：<b>2 积分 / 篇</b>\n" +
-    "• ⚡ AI 热点快讯：<b>1 积分 / 篇</b>\n\n" +
+    "每日免费签到领取 <b>+{dailyPoints} 积分</b> 后，即可消费积分解锁全部 AI 与经济财经报道详情：\n" +
+    "• 💎 付费深度 AI / 🏦 经济财经：<b>2 积分 / 篇</b>\n" +
+    "• ⚡ AI 热点快讯：<b>1 积分 / 篇</b>\n" +
+    "• 🗣️ 硅谷大 V 推文 &amp; 🛠️ 24h 工具：<b>仅开放 1 个免费样板，解锁全部需开通 VIP（不可消耗积分）</b>\n\n" +
     "👇 立即一键签到领积分，或开通 VIP 免积分全量畅读！",
   quotaReached:
-    "🔒 <b>今日积分不足或篇数已达上限</b>（剩余 <b>{pointsLeft}/{dailyPoints}</b> 积分 · 已读 {used}/{max} 篇{tierName}）\n\n" +
+    "🔒 <b>当前积分不足</b>（解锁本篇需 <b>{cost} 积分</b> · 今日剩余 <b>{pointsLeft}/{dailyPoints}</b> 积分 · 已解锁 {used} 篇）\n\n" +
     "{vipBanner}\n\n" +
     "⚡ 告别每年 $1,500+ 外媒高价订阅 —— 支持 <b>USDT / USDC (Base / TRC20)</b> 免实名自动核销，约 10 秒开通！",
+  creditConfirmCard:
+    "🪙 <b>确认消耗积分解锁资讯详情</b>\n" +
+    "<code>────────────────────────</code>\n" +
+    "{badge} <b>{sourceName}</b>{scoreTag}\n" +
+    "📰 <b>{title}</b>\n\n" +
+    "• <b>本次消耗：</b><code>-{cost} 积分</code> <i>（VIP 会员免扣无限读）</i>\n" +
+    "• <b>积分余额：</b><b>{pointsLeft}/{dailyPoints}</b> → 解锁后剩余 <b>{afterPoints}/{dailyPoints}</b> 积分\n" +
+    "• <b>当日复看：</b><i>今日解锁后可无限次免费重看</i>",
+  btnConfirmCreditUnlock: "🪙 确认消耗 {cost} 积分解锁正文",
+  creditUnlockReceipt:
+    "✅ <b>已扣除 -{cost} 积分 · 今日剩余 {pointsLeft}/{dailyPoints} 积分</b>\n" +
+    "📖 <i>{title}</i> 已成功解锁（当日复看免扣分）",
+  creditArticleFooter: "🪙 <i>本次消耗 {cost} 积分 · 今日剩余 {pointsLeft}/{dailyPoints} 积分（当日重看免扣）</i>",
+  creditRereadFooter: "✅ <i>今日已解锁复看（免扣分 · 当前余额 {pointsLeft}/{dailyPoints} 积分）</i>",
   vipOnlyFeature:
-    "👑 <b>VIP 专属情报板块</b>\n\n" +
-    "硅谷 AI 大 V 完整图文/视频原声、24h 飙升 AI 工具榜、严选免费平替以及全库检索为 VIP 会员专享。\n\n" +
+    "👑 <b>VIP 付费专属（无法消耗积分解锁）</b>\n\n" +
+    "硅谷大 V 推文原声与 24h 飙升工具榜<b>仅开放 1 个免费样板体验</b>，解锁全部内容与详情必须加入付费 VIP（<b>不支持使用每日积分兑换</b>）。\n\n" +
     "{vipBanner}",
 
   tierPremium: "付费墙深度",
@@ -567,13 +597,13 @@ const ZH_HANS = {
   sectionPremiumFree: "💎 <b>精选付费深度</b>  <i>签到 2 积分/篇 · 限 {n} 篇</i>",
   sectionStandardFree: "⚡ <b>实时 AI 快讯</b>  <i>签到 1 积分/篇 · 限 {n} 篇</i>",
   sectionFinanceFree: "💎 <b>全付费源财经精选</b>  <i>签到 2 积分/篇 · 限 {n} 篇</i>",
-  sectionFinanceAll: "📰 <b>本期财经要闻（共 {total} 条 · 标题全显）</b>  <i>详细内容仅限会员</i>",
-  sectionFinanceTop5: "📰 <b>本期前 {visible} 条财经标题</b>  <i>（共 {total} 条 · 详情仅限会员）</i>",
-  sectionFinanceMasked: "🔒 <b>更多 VIP 财经要闻（+{hidden} 条）</b>  <i>标题全显 · 点击解锁全文</i>",
-  sectionMaskedVip: "🔒 <b>VIP 情报预告</b>  <i>标题全显 · 点击解锁正文</i>",
-  flashCelebSection: "🗣️ <b>大V价值洞察</b>  <i>（最新 1 条）</i>",
-  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（最新 1 款）</i>",
-  flashMoreLockedTag: "<i>（另有 +{n} 条 🔒 VIP 解锁）</i>",
+  sectionFinanceAll: "📰 <b>本期财经要闻（共 {total} 条 · 标题全显）</b>  <i>消费积分或 VIP 均可解锁详情</i>",
+  sectionFinanceTop5: "📰 <b>本期前 {visible} 条财经标题</b>  <i>（共 {total} 条 · 支持积分或 VIP 解锁）</i>",
+  sectionFinanceMasked: "🔓 <b>更多重点财经要闻（+{hidden} 条）</b>  <i>标题全显 · 支持积分 / VIP 解锁</i>",
+  sectionMaskedVip: "🔓 <b>更多深度资讯（标题全显）</b>  <i>支持消耗积分或 VIP 解锁正文</i>",
+  flashCelebSection: "🗣️ <b>大V价值洞察</b>  <i>（仅显 1 条 · 解锁全部需付费 VIP）</i>",
+  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（仅显 1 款 · 解锁全部需付费 VIP）</i>",
+  flashMoreLockedTag: "<i>（另有 +{n} 条 🔒 仅付费 VIP）</i>",
   vipBannerHeader: "👑 <b>VIP 全量情报 · 免撞付费墙直读</b>",
   vipBannerPaywallLine: "<b>付费深度</b>  还有 <b>+{count}</b> 篇未解锁（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>AI 会员同步解锁</b>\n同题去重优先快报（支持免打扰）· 硅谷大 V X 原声 · 24h 飙升工具与免费平替 · 15 语直读 · 全库检索",
@@ -583,7 +613,7 @@ const ZH_HANS = {
   vipBannerSimple: "• 替代彭博/WSJ/FT 高价订阅 + 同题去重优先快报 + 硅谷大 V 原声、24h 工具榜与全库检索",
   vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
   publicFlashHeader: "🤖⚡ <b>【AI 科技 · 实时快报】</b>  ·  <code>刚刚更新</code>",
-  publicFlashMoreHeader: "🔒 <b>更多 VIP 实时情报</b>  <i>（标题全显 · 点击解锁正文）</i>",
+  publicFlashMoreHeader: "🔓 <b>更多实时焦点报道</b>  <i>（标题全显 · 消费积分或 VIP 解锁正文）</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>实时快推详情为 VIP 会员专享</b>\n\n" +
     "频道内每轮实时快推（含突发头条、大V洞察与最新工具）的完整正文仅对 <b>VIP 会员</b>开放直读。\n\n" +
@@ -747,12 +777,30 @@ const ZH_HANT = {
   finTodayHeader: "🏦 <b>【經濟財經精選 · 今日必讀】</b>  ·  <code>{slotLabel}</code>",
   finTrackQuote: "<blockquote>🟡 <b>全球經濟財經賽道</b>  ·  19 家全球付費財經媒體\n💹 央行利率 · 宏觀經濟 · 股市財報 · 匯率大宗 · 評分精選去重</blockquote>",
   sectionFinanceFree: "💎 <b>全付費源財經精選</b>  <i>簽到 2 積分/篇 · 限 {n} 篇</i>",
-  sectionFinanceAll: "📰 <b>本期財經要聞（共 {total} 條 · 標題全顯）</b>  <i>詳細內容僅限會員</i>",
-  sectionFinanceTop5: "📰 <b>本期前 {visible} 條財經標題</b>  <i>（共 {total} 條 · 詳情僅限會員）</i>",
-  sectionFinanceMasked: "🔒 <b>更多 VIP 財經要聞（+{hidden} 條）</b>  <i>標題全顯 · 點擊解鎖全文</i>",
-  flashCelebSection: "🗣️ <b>大V價值洞察</b>  <i>（最新 1 條）</i>",
-  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（最新 1 款）</i>",
-  flashMoreLockedTag: "<i>（另有 +{n} 條 🔒 VIP 解鎖）</i>",
+  sectionFinanceAll: "📰 <b>本期財經要聞（共 {total} 條 · 標題全顯）</b>  <i>消費積分或 VIP 均可解鎖詳情</i>",
+  sectionFinanceTop5: "📰 <b>本期前 {visible} 條財經標題</b>  <i>（共 {total} 條 · 支援積分或 VIP 解鎖）</i>",
+  sectionFinanceMasked: "🔓 <b>更多重點財經要聞（+{hidden} 條）</b>  <i>標題全顯 · 支援積分 / VIP 解鎖</i>",
+  flashCelebSection: "🗣️ <b>大V價值洞察</b>  <i>（僅顯 1 條 · 解鎖全部需付費 VIP）</i>",
+  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（僅顯 1 款 · 解鎖全部需付費 VIP）</i>",
+  flashMoreLockedTag: "<i>（另有 +{n} 條 🔒 僅付費 VIP）</i>",
+  creditConfirmCard:
+    "🪙 <b>確認消耗積分解鎖資訊詳情</b>\n" +
+    "<code>────────────────────────</code>\n" +
+    "{badge} <b>{sourceName}</b>{scoreTag}\n" +
+    "📰 <b>{title}</b>\n\n" +
+    "• <b>本次消耗：</b><code>-{cost} 積分</code> <i>（VIP 會員免扣無限讀）</i>\n" +
+    "• <b>積分餘額：</b><b>{pointsLeft}/{dailyPoints}</b> → 解鎖後剩餘 <b>{afterPoints}/{dailyPoints}</b> 積分\n" +
+    "• <b>當日複看：</b><i>今日解鎖後可無限次免費重看</i>",
+  btnConfirmCreditUnlock: "🪙 確認消耗 {cost} 積分解鎖正文",
+  creditUnlockReceipt:
+    "✅ <b>已扣除 -{cost} 積分 · 今日剩餘 {pointsLeft}/{dailyPoints} 積分</b>\n" +
+    "📖 <i>{title}</i> 已成功解鎖（當日複看免扣分）",
+  creditArticleFooter: "🪙 <i>本次消耗 {cost} 積分 · 今日剩餘 {pointsLeft}/{dailyPoints} 積分（當日重看免扣）</i>",
+  creditRereadFooter: "✅ <i>今日已解鎖複看（免扣分 · 目前餘額 {pointsLeft}/{dailyPoints} 積分）</i>",
+  vipOnlyFeature:
+    "👑 <b>VIP 付費專屬（無法消耗積分解鎖）</b>\n\n" +
+    "矽谷大 V 推文原聲與 24h 飆升工具榜<b>僅開放 1 個免費樣板體驗</b>，解鎖全部內容與詳情必須加入付費 VIP（<b>不支援使用每日積分兌換</b>）。\n\n" +
+    "{vipBanner}",
   needCheckinPointsGate:
     "🔒 <b>今日尚未簽到 · 目前積分餘額：0 積分</b>\n\n" +
     "請先點擊下方「📅 每日簽到」免費領取 <b>+{dailyPoints} 積分</b>，即可解鎖今日精選內容：\n" +

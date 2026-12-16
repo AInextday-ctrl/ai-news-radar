@@ -415,12 +415,12 @@ test("masked VIP teasers and VIP briefings exclusively emit vip_ deep links (nev
   };
 
   const digest = await buildPublicDigestMessage(mockEnv, { lang: "en", slotLabel: "Test" });
-  const [freePart, maskedPart = ""] = digest.text.split("VIP CLASSIFIED");
+  const [freePart, maskedPart = ""] = digest.text.split("MORE BRIEFINGS");
   assert.ok(freePart.includes("?start=art_p1"));
   assert.ok(freePart.includes("?start=art_p2"));
   assert.ok(freePart.includes("?start=art_s1"));
-  assert.ok(maskedPart.includes("?start=vip_p3"), "Masked VIP teaser must use ?start=vip_<id>");
-  assert.ok(!maskedPart.includes("?start=art_"), "Masked VIP section must NEVER contain ?start=art_");
+  assert.ok(maskedPart.includes("?start=vip_p3"), "Extended briefing item must use ?start=vip_<id>");
+  assert.ok(!maskedPart.includes("?start=art_"), "Extended briefing section must NEVER contain ?start=art_");
 
   const slice = curateVipBriefingSlice(articles);
   const vipCard = await buildVipBriefingCard(mockEnv, slice, "en");
@@ -441,7 +441,7 @@ test("isArticleAllowedForFreeUser strictly restricts free reads to live 2+5 brie
   assert.equal(isArticleAllowedForFreeUser("", { freePremium, freeStandard, readIds }), false);
 });
 
-test("handleTelegramUpdate blocks non-VIP users from vip_ and forged art_ links outside live 2+5 without burning quota", async () => {
+test("handleTelegramUpdate enforces visible credit confirmation & receipt for non-VIPs while VIPs open directly", async () => {
   const nowIso = new Date().toISOString();
   const articles = [
     { id: "fp1", category: "news", source: "Bloomberg", is_premium: 1, published_at: nowIso, title_en: "Alpha chips", title_zh: "芯片突破", summary_en: "Alpha chips detail", summary_zh: "芯片突破摘要", bullets_en: "[\"A\"]", bullets_zh: "[\"要点A\"]", body_en: "Body Alpha", body_zh: "正文甲" },
@@ -508,36 +508,44 @@ test("handleTelegramUpdate blocks non-VIP users from vip_ and forged art_ links 
   };
 
   try {
-    // 1. Free user clicking vip_masked1 -> blocked, zero reads recorded
+    // 1. Checked-in free user clicking vip_masked1 sees Credit Unlock Confirm Card WITHOUT deducting upfront
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start vip_masked1" },
     });
     assert.equal(dailyReads.length, 0);
-    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("VIP 专属深度情报")));
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("确认消耗积分解锁")));
+    assert.ok(!tgCalls.some((c) => (c.body.text || "").includes("正文丙")));
 
-    // 2. Free user submitting forged art_masked1 (outside live 2+5) -> also blocked, zero reads recorded
+    // 2. Confirming unlock:masked1 deducts 2 credits, edits card with receipt, and delivers body
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
-      message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start art_masked1" },
+      callback_query: { id: "cb_u_m1", from: { id: 1001, language_code: "zh-hans" }, data: "unlock:masked1", message: { chat: { id: 1001 }, message_id: 10 } },
     });
-    assert.equal(dailyReads.length, 0);
-    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("VIP 专属深度情报")));
-    assert.ok(!tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙")));
+    assert.equal(dailyReads.length, 1);
+    assert.equal(dailyReads[0].article_id, "masked1");
+    assert.ok(tgCalls.some((c) => c.method === "editMessageText" && c.body.text.includes("已扣除 -2 积分") && c.body.text.includes("8/10")));
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙") && c.body.text.includes("本次消耗 2 积分")));
 
-    // 3. Free checked-in user opening live free item art_fp1 -> allowed and recorded
+    // 3. Checked-in user opening art_fp1 -> confirmation card showing 8/10 -> 6/10, then confirming records read
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 1001, type: "private" }, from: { id: 1001, language_code: "zh-hans" }, text: "/start art_fp1" },
     });
-    assert.equal(dailyReads.length, 1);
-    assert.equal(dailyReads[0].article_id, "fp1");
+    assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("8/10") && c.body.text.includes("6/10")));
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_u_fp1", from: { id: 1001, language_code: "zh-hans" }, data: "unlock:fp1", message: { chat: { id: 1001 }, message_id: 11 } },
+    });
+    assert.equal(dailyReads.length, 2);
+    assert.equal(dailyReads[1].article_id, "fp1");
     assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文甲")));
 
-    // 4. VIP user opening vip_masked1 -> allowed
+    // 4. VIP user opening vip_masked1 -> allowed directly with 0 confirmation and 0 reads recorded
+    const readsBeforeVip = dailyReads.length;
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 2002, type: "private" }, from: { id: 2002, language_code: "zh-hans" }, text: "/start vip_masked1" },
     });
+    assert.equal(dailyReads.length, readsBeforeVip);
     assert.ok(tgCalls.some((c) => c.method === "sendMessage" && c.body.text.includes("正文丙")));
   } finally {
     globalThis.fetch = origFetch;
@@ -823,21 +831,21 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
   };
 
   try {
-    // 1. AI-only VIP clicking finrt_fn_f1 -> BLOCKED from finance detail!
+    // 1. AI-only VIP clicking finrt_fn_f1 -> sees Finance Credit Unlock Confirm Card (NOT AI-VIP free, consumes 2 pts)
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 3001, type: "private" }, from: { id: 3001, language_code: "zh-hans" }, text: "/start finrt_fn_f1" },
     });
-    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经定时快报详细内容为会员专享")));
+    assert.ok(tgCalls.some((c) => c.body.text?.includes("确认消耗积分解锁") && c.body.text?.includes("-2 积分")));
     assert.ok(!tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
 
-    // 2. Finance VIP clicking finrt_fn_f1 -> ALLOWED!
+    // 2. Finance VIP clicking finrt_fn_f1 -> opens directly without credit deduction!
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 3002, type: "private" }, from: { id: 3002, language_code: "zh-hans" }, text: "/start finrt_fn_f1" },
     });
     assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
 
-    // 3. Free user /checkin -> offers self-selection (AI 2+5 vs Finance 5)
+    // 3. Free user /checkin -> offers track selection & 5/5 estimate
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/checkin" },
@@ -847,14 +855,19 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
     const cbList = JSON.stringify(checkinMsg.body.reply_markup);
     assert.ok(cbList.includes("today:ai") && cbList.includes("today:finance"));
 
-    // 4. Free checked-in user opening live check-in sample fin_fn_f1 -> opens & records tier='finance'
+    // 4. Free checked-in user opening fin_fn_f1 -> confirmation -> unlock:fn_f1 -> records tier='finance' & shows receipt
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/start fin_fn_f1" },
     });
+    assert.ok(tgCalls.some((c) => JSON.stringify(c.body.reply_markup || {}).includes("unlock:fn_f1")));
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_fin_1", from: { id: 3003, language_code: "zh-hans" }, data: "unlock:fn_f1", message: { chat: { id: 3003 }, message_id: 50 } },
+    });
     assert.equal(dailyReads.length, 1);
     assert.equal(dailyReads[0].tier, "finance");
-    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
+    assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇") && c.body.text?.includes("本次消耗 2 积分")));
 
     // 5. Finalizing a 'bundle' paid order activates BOTH vip_until and fin_vip_until!
     tgCalls.length = 0;
@@ -1621,7 +1634,7 @@ test("public real-time flash includes 1 high-value AI leader + 1 latest tool, un
     assert.ok(!out.includes("░░░░"), "Real-time VIP titles must NOT be masked with ░░░░");
     assert.ok(out.includes("@karpathy"), "Must select substantive original AI leader insight over RT fluff");
     assert.ok(out.includes("OpenCoder CLI"), "Must include latest AI tool");
-    assert.ok(out.includes("另有 +1 条 🔒 VIP 解锁"), "Extra unpushed items must note VIP unlock");
+    assert.ok(out.includes("另有 +1 条 🔒 仅付费 VIP"), "Extra unpushed items must note paid VIP unlock");
     assert.ok(getVisibleHtmlLength(out) <= 995, "Real-time flash must stay <= 995 visible chars for native sendPhoto");
     assert.ok(markedPushed.has("n1") && markedPushed.has("c_val") && markedPushed.has("t1"));
 
@@ -2269,95 +2282,87 @@ test("real-user reading UX: DM photo cards fit <=1024 chars without English leak
   }
 });
 
-test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=1) via DM briefing, forged art_/fin_/vip_, artpage, or tr_ preview", async () => {
+test("unified credits unlock ALL News & Finance pushes/archives visibly while Tweets & Tools allow only 1 free sample + strict paid VIP", async () => {
   const nowIso = new Date().toISOString();
   const articles = [
-    {
-      id: "rt_ai_1",
+    ...[1, 2, 3, 4, 5, 6].map((i) => ({
+      id: `ai_${i}`,
       category: "news",
-      source: "Bloomberg",
+      source: i % 2 ? "Bloomberg" : "Financial Times",
       is_premium: 1,
-      pushed_public: 1,
-      quality_score: 96,
+      pushed_public: i <= 4 ? 1 : 0,
+      quality_score: 96 - i,
       published_at: nowIso,
-      title_en: "Realtime Flash: OpenAI Secures Sovereign Chip Deal",
-      title_zh: "实时快讯：OpenAI 敲定主权算力芯片协议",
-      summary_en: "Realtime VIP summary",
-      summary_zh: "实时 VIP 摘要",
-      body_en: "REALTIME_AI_SECRET_BODY",
-      body_zh: "实时突发绝密正文内容",
-    },
-    {
-      id: "free_ai_1",
-      category: "news",
-      source: "Financial Times",
-      is_premium: 1,
-      pushed_public: 0,
-      quality_score: 90,
-      published_at: nowIso,
-      title_en: "Free Checkin Pick: EU AI Compute Subsidies",
-      title_zh: "签到精选：欧盟推出算力补贴计划",
-      summary_en: "Checkin AI summary",
-      summary_zh: "签到精选摘要",
-      body_en: "FREE_CHECKIN_AI_BODY",
-      body_zh: "签到可看正文",
-    },
-    {
-      id: "rt_tool_10",
-      category: "tools",
-      source: "24h Surging · GitHub",
-      is_premium: 0,
-      pushed_public: 1,
-      author: JSON.stringify({ rank: 10, total: 10, sector_en: "Agent", sector_zh: "智能体" }),
-      published_at: nowIso,
-      title_en: "Realtime Flash Tool Rank 10",
-      title_zh: "实时焦点附带飙升工具",
-      body_en: "RT_TOOL_SECRET_BODY",
-      body_zh: "实时工具绝密正文",
-    },
+      title_en: `Headline ${i}`,
+      title_zh: `重磅AI资讯标题${i}`,
+      summary_en: `Summary ${i}`,
+      summary_zh: `摘要${i}`,
+      body_en: `Body ${i}`,
+      body_zh: `完整正文内容第${i}篇`,
+    })),
     {
       id: "fn_rt_1",
       category: "finance",
-      source: "Bloomberg",
+      source: "Wall Street Journal",
       is_premium: 1,
       pushed_public: 1,
       quality_score: 95,
       published_at: nowIso,
-      title_en: "Channel Finance Flash: Fed Emergency Liquidity Facility",
-      title_zh: "频道定时财经快报：美联储启动紧急流动性工具",
-      summary_en: "Channel finance summary",
-      summary_zh: "频道财经摘要",
-      body_en: "REALTIME_FINANCE_SECRET_BODY",
-      body_zh: "频道财经绝密正文",
+      title_en: "Finance Flash 1",
+      title_zh: "频道定时财经快报：美债波动",
+      summary_en: "Fin summary",
+      summary_zh: "财经摘要",
+      body_en: "FINANCE_BODY_1",
+      body_zh: "财经完整详文第一篇",
     },
     {
-      id: "fn_free_1",
-      category: "finance",
-      source: "Wall Street Journal",
-      is_premium: 1,
-      pushed_public: 0,
-      quality_score: 88,
+      id: "celeb_1",
+      category: "celebrity",
+      source: "X · @karpathy",
+      author: JSON.stringify({ name: "Andrej Karpathy", handle: "@karpathy" }),
       published_at: nowIso,
-      title_en: "DM Finance Free Slot 1",
-      title_zh: "财经签到自选第 1 篇",
-      summary_en: "DM finance free summary",
-      summary_zh: "财经签到自选摘要",
-      body_en: "FREE_FINANCE_BODY",
-      body_zh: "财经自选可看正文",
+      title_en: "Karpathy post 1",
+      title_zh: "卡帕西观点1",
+      body_zh: "推特自由样板第一条",
+    },
+    {
+      id: "celeb_2",
+      category: "celebrity",
+      source: "X · @sama",
+      author: JSON.stringify({ name: "Sam Altman", handle: "@sama" }),
+      published_at: "2026-12-16T01:00:00Z",
+      title_en: "Altman post 2",
+      title_zh: "奥特曼推文2",
+      body_zh: "CELEB_2_SECRET_VIP_ONLY",
+    },
+    {
+      id: "tool_1",
+      category: "tools",
+      source: "24h Surging · GitHub",
+      author: JSON.stringify({ rank: 1, total: 10, sector_en: "Agent", sector_zh: "智能体" }),
+      published_at: nowIso,
+      title_en: "Top1 Tool",
+      title_zh: "第1名收费VIP工具",
+      body_zh: "TOOL_1_SECRET_VIP_ONLY",
+    },
+    {
+      id: "tool_10",
+      category: "tools",
+      source: "24h Surging · GitHub",
+      author: JSON.stringify({ rank: 10, total: 10, sector_en: "Agent", sector_zh: "智能体" }),
+      published_at: "2026-12-16T00:00:00Z",
+      title_en: "Top10 Free Sample Tool",
+      title_zh: "第10名唯一免费样板工具",
+      body_zh: "TOOL_10_FREE_SAMPLE_BODY",
     },
   ];
 
   const users = new Map([
     [9501, { user_id: 9501, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: "__search_ai__" }],
-    [9502, { user_id: 9502, lang: "zh-hans", lang_manual: 1, vip_until: "2028-01-01T00:00:00Z", fin_vip_until: null, pending_article_id: null }], // AI-only VIP
-    [9503, { user_id: 9503, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }], // Un-checked-in non-VIP
+    [9503, { user_id: 9503, lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }],
   ]);
-  const checkedInUsers = new Set([9501, 9502]);
-  const dailyReads = [
-    // Even if an old pre-fix read record existed for a pushed_public=1 item, server must block re-opening!
-    { user_id: 9501, read_date: new Date().toISOString().slice(0, 10), article_id: "fn_rt_1", tier: "finance" },
-  ];
-
+  const checkedInUsers = new Set([9501]);
+  const dailyReads = [];
   const tgCalls = [];
   const origFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
@@ -2370,9 +2375,7 @@ test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=
   const mockEnv = {
     BOT_USERNAME: "AINewsRadarxyBot",
     TG_BOT_TOKEN: "test-token",
-    FREE_PREMIUM_QUOTA: "2",
-    FREE_STANDARD_QUOTA: "5",
-    FINANCE_FREE_QUOTA: "5",
+    DAILY_CHECKIN_POINTS: "10",
     DB: {
       prepare(sql) {
         return {
@@ -2397,11 +2400,14 @@ test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=
               const uid = this._args[0];
               return { results: dailyReads.filter((r) => r.user_id === uid) };
             }
+            if (s.includes("from articles where category = 'celebrity'")) {
+              return { results: articles.filter((a) => a.category === "celebrity") };
+            }
+            if (s.includes("from articles where category = 'tools'")) {
+              return { results: articles.filter((a) => a.category === "tools") };
+            }
             if (s.includes("category = 'news'") && s.includes("is_premium = 1")) {
               return { results: articles.filter((a) => a.category === "news" && a.is_premium === 1) };
-            }
-            if (s.includes("category = 'news'") && s.includes("is_premium = 0")) {
-              return { results: articles.filter((a) => a.category === "news" && a.is_premium === 0) };
             }
             if (s.includes("category = 'finance'")) {
               return { results: articles.filter((a) => a.category === "finance") };
@@ -2410,9 +2416,14 @@ test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=
           },
           async run() {
             const s = sql.toLowerCase();
+            if (s.includes("insert or ignore into daily_checkins")) {
+              checkedInUsers.add(this._args[0]);
+            }
             if (s.includes("insert or ignore into daily_reads")) {
               const [user_id, read_date, article_id, tier] = this._args;
-              dailyReads.push({ user_id, read_date, article_id, tier });
+              if (!dailyReads.some((r) => r.user_id === user_id && r.read_date === read_date && r.article_id === article_id)) {
+                dailyReads.push({ user_id, read_date, article_id, tier });
+              }
             }
             if (s.includes("update users set pending_article_id")) {
               const [pid, , uid] = this._args;
@@ -2432,71 +2443,96 @@ test("non-VIP users cannot open real-time pushed news (rt_/finrt_/pushed_public=
   };
 
   try {
-    // 1. Briefing pool selectors exclude all pushed_public=1 articles from free slots
-    const aiPool = await getTodayOrderedBriefing(mockEnv, { premiumLimit: 2, standardLimit: 5, teaserLimit: 4 });
-    assert.ok(!aiPool.freePremium.some((a) => a.id === "rt_ai_1"), "pushed_public=1 AI article must NOT enter freePremium");
-    assert.ok(aiPool.freePremium.some((a) => a.id === "free_ai_1"), "Unpushed AI premium article stays available for check-in");
+    // 1. Un-checked-in user tapping channel /start rt_ai_1 -> prompts check-in, then auto-opens Confirm Card upon check-in!
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: "/start rt_ai_1" },
+    });
+    assert.equal(users.get(9503).pending_article_id, "ai_1");
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("<b>2 积分</b>")));
 
-    const finPool = await getTodayOrderedFinanceBriefing(mockEnv, { freeLimit: 5, teaserLimit: 4 });
-    assert.ok(!finPool.freeFinance.some((a) => a.id === "fn_rt_1"), "pushed_public=1 Finance article must NOT enter freeFinance");
-    assert.ok(finPool.freeFinance.some((a) => a.id === "fn_free_1"), "Unpushed Finance article stays available for 5/day self-selection");
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_chk_9503", from: { id: 9503, language_code: "zh-hans" }, data: "checkin:ai" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("确认消耗积分解锁") && JSON.stringify(c.body?.reply_markup || {}).includes("unlock:ai_1")));
 
-    // 2. Checked-in free user attempting forged /start art_rt_ai_1, /start vip_rt_ai_1, artpage:rt_ai_1, and rt_tool_10 -> ALL BLOCKED!
-    for (const payload of ["/start rt_ai_1", "/start art_rt_ai_1", "/start vip_rt_ai_1", "/start art_rt_tool_10"]) {
+    // 2. Double-clicking unlock:ai_1 deducts ONCE (2 pts), delivers receipt & full body, and re-opening costs 0
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_u1", from: { id: 9503, language_code: "zh-hans" }, data: "unlock:ai_1", message: { chat: { id: 9503 }, message_id: 21 } },
+    });
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_u1_dup", from: { id: 9503, language_code: "zh-hans" }, data: "unlock:ai_1", message: { chat: { id: 9503 }, message_id: 21 } },
+    });
+    assert.equal(dailyReads.filter((r) => r.user_id === 9503).length, 1);
+    assert.ok(tgCalls.some((c) => c.method === "editMessageText" && c.body.text.includes("已扣除 -2 积分") && c.body.text.includes("8/10")));
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("完整正文内容第 1 篇") && (c.body?.text || "").includes("本次消耗 2 积分")));
+
+    // Re-opening via /start rt_ai_1 later that day opens directly with 0 credit deduction notice
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: "/start rt_ai_1" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("完整正文内容第 1 篇") && (c.body?.text || "").includes("免扣分")));
+
+    // 3. Checked-in user can spend ALL 10 credits flexibly across channel AI & Finance pushes, then blocks at 0/10
+    for (const id of ["ai_2", "ai_3", "ai_4", "fn_rt_1"]) {
+      await handleTelegramUpdate(mockEnv, {
+        callback_query: { id: `cb_${id}`, from: { id: 9501, language_code: "zh-hans" }, data: `unlock:${id}`, message: { chat: { id: 9501 }, message_id: 30 } },
+      });
+    }
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_5th", from: { id: 9501, language_code: "zh-hans" }, data: "unlock:ai_5", message: { chat: { id: 9501 }, message_id: 31 } },
+    });
+    assert.equal(dailyReads.filter((r) => r.user_id === 9501).length, 5, "User with 10 credits should unlock full 5 x 2-pt articles");
+
+    // 6th article -> insufficient credits!
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: "/start rt_ai_6" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("当前积分不足") && (c.body?.text || "").includes("0/10")));
+
+    // 4. Un-unlocked article pagination (artpage:) must NOT leak body before credit unlock
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_page_lock", from: { id: 9503, language_code: "zh-hans" }, data: "artpage:fn_rt_1:1", message: { chat: { id: 9503 }, message_id: 40 } },
+    });
+    assert.ok(!tgCalls.some((c) => (c.body?.text || "").includes("财经完整详文第一篇")));
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("确认消耗积分解锁")));
+
+    // 5. Tweets (celebrity #2+ / vip_) & Tools (TOP 1-9 / vip_tool) NEVER allow credit unlock even with 8/10 credits, and omit check-in button!
+    for (const payload of ["/start art_celeb_2", "/start vip_celeb_1", "/start art_tool_1", "/start vip_tool_10"]) {
       tgCalls.length = 0;
       await handleTelegramUpdate(mockEnv, {
-        message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: payload },
+        message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: payload },
       });
-      assert.ok(
-        !tgCalls.some((c) => JSON.stringify(c.body).includes("实时突发绝密正文内容") || JSON.stringify(c.body).includes("实时工具绝密正文")),
-        `Free user must NEVER open pushed_public=1 article via ${payload}`
-      );
-      assert.ok(
-        tgCalls.some((c) => (c.body?.text || "").includes("实时快讯") || (c.body?.text || "").includes("VIP")),
-        `Should return VIP locked notice for ${payload}`
-      );
+      const outJson = JSON.stringify(tgCalls);
+      assert.ok(outJson.includes("无法消耗积分解锁"), `Tweets/Tools (${payload}) must strictly require Paid VIP with no credit unlock`);
+      assert.ok(!outJson.includes("TOOL_1_SECRET_VIP_ONLY") && !outJson.includes("CELEB_2_SECRET_VIP_ONLY"));
+      assert.ok(!outJson.includes('"callback_data":"checkin"'), "VIP-only Tweet/Tool notice must NOT show check-in credit button");
     }
 
-    // 3. Checked-in free user calling artpage: on pushed_public=1 or forging /start fin_fn_rt_1 -> BLOCKED even with stale daily_reads!
+    // Only 1 free tool sample (tool_10 via art_tool_10) & 1 free tweet sample (xfeed:0) work for non-VIPs
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
-      callback_query: { id: "cb_leak_page", from: { id: 9501, language_code: "zh-hans" }, data: "artpage:rt_ai_1:1", message: { chat: { id: 9501 }, message_id: 99 } },
+      message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: "/start art_tool_10" },
     });
-    await handleTelegramUpdate(mockEnv, {
-      message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: "/start fin_fn_rt_1" },
-    });
-    assert.ok(
-      !tgCalls.some((c) => JSON.stringify(c.body).includes("频道财经绝密正文") || JSON.stringify(c.body).includes("实时突发绝密正文内容")),
-      "Forcing fin_ or artpage: on pushed_public=1 must ALWAYS be blocked"
-    );
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("TOOL_10_FREE_SAMPLE_BODY")));
 
-    // 4. Cross-track forgery: AI-only VIP crafting /start vip_fn_free_1 (Finance VIP link on Finance item) must be blocked!
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
-      message: { chat: { id: 9502, type: "private" }, from: { id: 9502, language_code: "zh-hans" }, text: "/start vip_fn_free_1" },
+      callback_query: { id: "cb_xf0", from: { id: 9503, language_code: "zh-hans" }, data: "xfeed:0" },
     });
-    assert.ok(
-      !tgCalls.some((c) => JSON.stringify(c.body).includes("财经自选可看正文")),
-      "AI-only VIP crafting vip_<fin_id> must NOT unlock Finance item"
-    );
+    assert.ok(tgCalls.some((c) => (c.body?.caption || c.body?.text || "").includes("推特自由样板第一条")));
 
-    // 5. Un-checked-in non-VIP clicking channel ?start=tr_flash_en -> sees check-in CTA & does NOT see rt_ai_1
-    tgCalls.length = 0;
-    await handleTelegramUpdate(mockEnv, {
-      message: { chat: { id: 9503, type: "private" }, from: { id: 9503, language_code: "zh-hans" }, text: "/start tr_flash_en" },
-    });
-    const trOut = tgCalls.find((c) => c.method === "sendPhoto" || c.method === "sendMessage");
-    const trTxt = trOut?.body?.caption || trOut?.body?.text || "";
-    assert.ok(!trTxt.includes("OpenAI 敲定主权算力芯片协议") && !trTxt.includes("rt_ai_1"), "tr_flash_en preview must NOT leak rt_ai_1");
-    assert.ok(trTxt.includes("尚未签到") && JSON.stringify(trOut?.body?.reply_markup || {}).includes("checkin:ai"), "Un-checked-in tr_ preview must show check-in CTA");
-
-    // 6. Pending __search_ai__ sentinel cleared silently when user switches language without emitting articleNotFound
+    // 6. Pending __search_ai__ sentinel cleared silently when switching language
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       callback_query: { id: "cb_lang_search", from: { id: 9501, language_code: "zh-hans" }, data: "lang:en" },
     });
     assert.equal(users.get(9501).pending_article_id, null);
-    assert.ok(!tgCalls.some((c) => (c.body?.text || "").includes("未找到该资讯")), "Must NOT show articleNotFound when pending was __search_ai__");
+    assert.ok(!tgCalls.some((c) => (c.body?.text || "").includes("未找到该资讯")));
   } finally {
     globalThis.fetch = origFetch;
   }

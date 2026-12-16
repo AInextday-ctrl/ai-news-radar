@@ -161,8 +161,8 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
       effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
     } else if (!effectiveIntro && qState.checkedIn) {
       effectiveIntro = isZh
-        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费 2 分/篇 · ⚡ 快讯 1 分/篇）</i>`
-        : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)</i>`;
+        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费 2 分 · ⚡ 快讯 1 分 · 全库/推送皆可用积分解锁）</i>`
+        : `🪙 <i>Credits: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts · ⚡ 1 pt · Unlocks briefings, pushes &amp; archive)</i>`;
     }
   }
   const { freePremium, freeStandard, maskedTeasers } = await getTodayOrderedBriefing(env, {
@@ -316,8 +316,8 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
       effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
     } else if (!effectiveIntro && qState.checkedIn) {
       effectiveIntro = isZh
-        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费财经 2 分/篇）</i>`
-        : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts / report)</i>`;
+        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（🏦 财经 2 分/篇 · 定时快报/库内皆可积分解锁）</i>`
+        : `🪙 <i>Credits: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (🏦 2 pts · Unlocks briefings, pushes &amp; archive)</i>`;
     }
   }
   const { freeFinance, maskedFinance } = await getTodayOrderedFinanceBriefing(env, {
@@ -1162,253 +1162,126 @@ export function isArticleAllowedForFreeUser(
   return allowedIds.has(id);
 }
 
-async function sendVipLockedNotice(env, user, track = "ai", reason = "locked") {
-  const lang = user.lang || "en";
-  if (track === "finance") {
-    const vipBanner = await buildFinVipUnlockBannerHtml(env, lang);
-    const qState = await getUserDailyQuotaState(env, user.user_id);
-    const noticeKey = reason === "realtime" ? "finRealtimeVipOnlyNotice" : "finVipLockedArticleNotice";
-    const secondBtn = qState.checkedIn
-      ? { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" }
-      : { text: t(lang, "btnCheckin"), callback_data: "checkin" };
-    await sendMessage(env, user.user_id, t(lang, noticeKey, { vipBanner }), {
-      reply_markup: {
-        inline_keyboard: [
-          [
-            { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-            { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-          ],
-          [secondBtn],
-        ],
-      },
-    });
-    return;
-  }
+/**
+ * Returns true if the article category participates in the daily check-in credit unlock system.
+ * Tweets (`celebrity`) and tools/practical extras are strictly 1-free-sample + paid VIP only.
+ */
+function isCreditUnlockableCategory(category) {
+  return category === "news" || category === "finance";
+}
 
+function getStrictVipButtons(lang, article = null) {
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const cat = String(article?.category || "");
+  if (cat === "celebrity") {
+    return [
+      [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+      [{ text: isZh ? "🗣️ 看唯一免费大V样板" : "🗣️ View 1 Free Leader Sample", callback_data: "xfeed:0" }],
+    ];
+  }
+  if (cat === "tools" || cat === "freebies" || cat === "consumer_ai" || cat === "playbooks" || cat === "prompts") {
+    return [
+      [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+      [{ text: isZh ? "🛠️ 看唯一免费工具样板" : "🛠️ View 1 Free Tool Sample", callback_data: "extras:tools" }],
+    ];
+  }
+  return [
+    [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+    [{ text: t(lang, "btnBackToday"), callback_data: "today" }],
+  ];
+}
+
+async function sendStrictVipFeatureNotice(env, user, article = null) {
+  const lang = user.lang || "en";
   const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-  const qState = await getUserDailyQuotaState(env, user.user_id);
-  const noticeKey = reason === "realtime" ? "realtimeVipOnlyNotice" : "vipLockedArticleNotice";
-  const secondBtn = qState.checkedIn
-    ? { text: t(lang, "btnBackToday"), callback_data: "today" }
-    : { text: t(lang, "btnCheckin"), callback_data: "checkin" };
-  await sendMessage(env, user.user_id, t(lang, noticeKey, { vipBanner }), {
+  await sendMessage(env, user.user_id, t(lang, "vipOnlyFeature", { vipBanner }), {
+    reply_markup: { inline_keyboard: getStrictVipButtons(lang, article) },
+  });
+}
+
+async function sendInsufficientCreditsNotice(env, user, article, cost, qState) {
+  const lang = user.lang || "en";
+  const isFin = article.category === "finance";
+  const vipBanner = isFin ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang);
+  const inlineKeyboard = isFin
+    ? [
+        [
+          { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
+          { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+        ],
+        [{ text: t(lang, "btnFinanceToday"), callback_data: "today:finance" }],
+      ]
+    : [
+        [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+        [{ text: t(lang, "btnBackToday"), callback_data: "today:ai" }],
+      ];
+
+  await sendMessage(
+    env,
+    user.user_id,
+    t(lang, "quotaReached", {
+      cost,
+      used: qState.readIds.size,
+      max: qState.dailyPoints,
+      pointsLeft: qState.pointsLeft,
+      dailyPoints: qState.dailyPoints,
+      tierName: t(lang, isFin ? "tierFinance" : article.is_premium ? "tierPremium" : "tierStandard"),
+      vipBanner,
+    }),
+    { reply_markup: { inline_keyboard: inlineKeyboard } }
+  );
+}
+
+async function sendCreditUnlockConfirmDm(env, user, article, cost, qState) {
+  const lang = user.lang || "en";
+  const isFin = article.category === "finance";
+  const loc = await getLocalizedArticle(env, article, lang, { titleOnly: true });
+  const badge = isFin ? "🏦" : Number(article.is_premium || 0) === 1 ? "💎" : "⚡";
+  const srcName = localizeSource(article.source, lang);
+  const qScore = Number(article.quality_score || 0);
+  const scoreTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+  const afterPoints = Math.max(0, qState.pointsLeft - cost);
+
+  const msgText = t(lang, "creditConfirmCard", {
+    badge,
+    sourceName: escapeHtml(srcName),
+    scoreTag,
+    title: escapeHtml(loc.title || article.title_en || article.title_zh || ""),
+    cost,
+    pointsLeft: qState.pointsLeft,
+    dailyPoints: qState.dailyPoints,
+    afterPoints,
+  });
+
+  const vipRow = isFin
+    ? [
+        { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
+        { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+      ]
+    : [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }];
+
+  const backRow = [
+    { text: isFin ? t(lang, "btnFinanceToday") : t(lang, "btnBackToday"), callback_data: isFin ? "today:finance" : "today:ai" },
+  ];
+
+  await sendMessage(env, user.user_id, msgText, {
     reply_markup: {
-      inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }], [secondBtn]],
+      inline_keyboard: [
+        [{ text: t(lang, "btnConfirmCreditUnlock", { cost }), callback_data: `unlock:${article.id}` }],
+        vipRow,
+        backRow,
+      ],
     },
   });
 }
 
-/**
- * Core article reader with photo + bullets + clean white-background paginated full body.
- */
-async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) {
+async function deliverArticleContent(env, user, article, { creditFooterLine = "" } = {}) {
   const lang = user.lang || "en";
-  const article = await env.DB.prepare("SELECT * FROM articles WHERE id = ?")
-    .bind(articleId)
-    .first();
-
-  if (!article) {
-    await sendMessage(env, user.user_id, t(lang, "articleNotFound"), {
-      reply_markup: {
-        inline_keyboard: [
-          [
-            { text: t(lang, "btnToday"), callback_data: "today:ai" },
-            { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
-          ],
-        ],
-      },
-    });
-    return;
-  }
-
-  // Finance track access & 5/day check-in quota enforcement
-  if (article.category === "finance") {
-    const finVip = isUserFinVip(user);
-    if (!finVip) {
-      // Real-time / channel-pushed items (`pushed_public = 1`) remain strictly VIP-only across all links.
-      if (Number(article.pushed_public || 0) === 1 || mode === "vip_fin_rt") {
-        await sendVipLockedNotice(env, user, "finance", "realtime");
-        return;
-      }
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      const alreadyReadToday = qState.readIds.has(article.id);
-      if ((mode === "vip_fin" || mode === "vip_ai") && !alreadyReadToday) {
-        await sendVipLockedNotice(env, user, "finance", "locked");
-        return;
-      }
-      if (!alreadyReadToday) {
-        const quotas = getQuotas(env);
-        const { freeFinance } = await getTodayOrderedFinanceBriefing(env, {
-          freeLimit: quotas.finance,
-          teaserLimit: 0,
-        });
-        if (!isArticleAllowedForFreeUser(article.id, { freeFinance, readIds: qState.readIds })) {
-          await sendVipLockedNotice(env, user, "finance", "locked");
-          return;
-        }
-      }
-
-      const cost = getArticlePointCost(article, getQuotas(env));
-      if (!qState.checkedIn) {
-        await setPendingArticle(env, user.user_id, article.id);
-        await sendMessage(
-          env,
-          user.user_id,
-          t(lang, "needCheckinFirst", { cost, dailyPoints: qState.dailyPoints }),
-          {
-            reply_markup: {
-              inline_keyboard: [
-                [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-                [
-                  { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-                  { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-                ],
-              ],
-            },
-          }
-        );
-        return;
-      }
-
-      if (!alreadyReadToday) {
-        if (qState.finLeft <= 0 || qState.pointsLeft < cost) {
-          const vipBanner = await buildFinVipUnlockBannerHtml(env, lang);
-          await sendMessage(
-            env,
-            user.user_id,
-            t(lang, "quotaReached", {
-              used: qState.finUsed,
-              max: qState.finMax,
-              pointsLeft: qState.pointsLeft,
-              dailyPoints: qState.dailyPoints,
-              tierName: t(lang, "tierFinance"),
-              vipBanner,
-            }),
-            {
-              reply_markup: {
-                inline_keyboard: [
-                  [
-                    { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-                    { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-                  ],
-                  [{ text: t(lang, "btnFinanceToday"), callback_data: "today:finance" }],
-                ],
-              },
-            }
-          );
-          return;
-        }
-        await recordArticleRead(env, user.user_id, article.id, 1, "finance");
-      }
-    }
-  } else {
-    const vip = isUserAiVip(user);
-    const isFreeSample = isFreeSampleItem(article);
-    const isVipOnlyCategory = article.category !== "news" && !isFreeSample;
-
-    // 1. Access & Quota Enforcement for Free Users (AI Track)
-    // Channel real-time flash items (`pushed_public = 1`) stay strictly VIP-only even if they overlap free-sample heuristics.
-    if (!vip && Number(article.pushed_public || 0) === 1) {
-      await sendVipLockedNotice(env, user, "ai", "realtime");
-      return;
-    }
-    if (!vip && !isFreeSample) {
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      const alreadyReadToday = qState.readIds.has(article.id);
-      if ((mode === "vip_ai" || mode === "vip_fin" || mode === "vip_fin_rt") && !alreadyReadToday) {
-        await sendVipLockedNotice(env, user, "ai", "locked");
-        return;
-      }
-      if (isVipOnlyCategory) {
-        const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-        await sendMessage(env, user.user_id, t(lang, "vipOnlyFeature", { vipBanner }), {
-          reply_markup: {
-            inline_keyboard: [
-              [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
-              [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-            ],
-          },
-        });
-        return;
-      }
-
-      if (!alreadyReadToday) {
-        const quotas = getQuotas(env);
-        const { freePremium, freeStandard } = await getTodayOrderedBriefing(env, {
-          premiumLimit: quotas.premium,
-          standardLimit: quotas.standard,
-          teaserLimit: 0,
-        });
-        if (
-          !isArticleAllowedForFreeUser(article.id, {
-            freePremium,
-            freeStandard,
-            readIds: qState.readIds,
-          })
-        ) {
-          await sendVipLockedNotice(env, user, "ai", "locked");
-          return;
-        }
-      }
-
-      const cost = getArticlePointCost(article, getQuotas(env));
-      if (!qState.checkedIn) {
-        // Save this article so clicking "Daily Check-in" immediately unlocks it with newly claimed credits!
-        await setPendingArticle(env, user.user_id, article.id);
-        await sendMessage(
-          env,
-          user.user_id,
-          t(lang, "needCheckinFirst", { cost, dailyPoints: qState.dailyPoints }),
-          {
-            reply_markup: {
-              inline_keyboard: [
-                [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-                [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
-              ],
-            },
-          }
-        );
-        return;
-      }
-
-      if (!alreadyReadToday) {
-        const isPrem = Boolean(article.is_premium);
-        const left = isPrem ? qState.premLeft : qState.stdLeft;
-        if (left <= 0 || qState.pointsLeft < cost) {
-          const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-          await sendMessage(
-            env,
-            user.user_id,
-            t(lang, "quotaReached", {
-              used: isPrem ? qState.premUsed : qState.stdUsed,
-              max: isPrem ? qState.premMax : qState.stdMax,
-              pointsLeft: qState.pointsLeft,
-              dailyPoints: qState.dailyPoints,
-              tierName: t(lang, isPrem ? "tierPremium" : "tierStandard"),
-              vipBanner,
-            }),
-            {
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
-                  [{ text: t(lang, "btnBackToday"), callback_data: "today" }],
-                ],
-              },
-            }
-          );
-          return;
-        }
-        await recordArticleRead(env, user.user_id, article.id, isPrem, article.category);
-      }
-    }
-  }
-
-  // 1.5 Social leader posts (`celebrity`) render as native X cards (never `▍深度正文` or duplicate title+body)
   if (article.category === "celebrity") {
     return sendSingleXArticleDm(env, user, article);
   }
 
-  // 2. Fetch localized article (0ms for en / zh-hans / cached; lazy Gemini translate for other 13 langs)
+  // Fetch localized article (0ms for en / zh-hans / cached; lazy Gemini translate for other 13 langs)
   const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
   const srcName = localizeSource(article.source, lang);
   const badge =
@@ -1460,8 +1333,12 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
 
   const playableVideos = extractArticlePlayableVideos(article);
   const firstMp4 = playableVideos.find((v) => v.type === "mp4");
+  let bodyHtml = paginated.html || captionHtml;
+  if (creditFooterLine && bodyHtml.length + creditFooterLine.length + 12 <= 3950) {
+    bodyHtml = `${bodyHtml}\n\n${creditFooterLine}`;
+  }
 
-  await sendMessage(env, user.user_id, paginated.html || captionHtml, {
+  await sendMessage(env, user.user_id, bodyHtml, {
     protect_content: Boolean(article.is_premium),
     disable_notification: sentPhoto,
     reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
@@ -1503,6 +1380,107 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
       disable_notification: true,
     });
   }
+}
+
+/**
+ * Core article reader:
+ * - News & Finance: Track VIPs read free unlimited; non-VIPs unlock ANY article via visible credit consumption (check-in + confirm + receipt).
+ * - Tweets (`celebrity`) & Tools/Extras: strictly 1 free sample + paid VIP only (credits NEVER accepted).
+ */
+async function openArticleForUser(
+  env,
+  user,
+  articleId,
+  { mode = "free", isVipLink = false, skipConfirm = false } = {}
+) {
+  const lang = user.lang || "en";
+  const article = await env.DB.prepare("SELECT * FROM articles WHERE id = ?")
+    .bind(articleId)
+    .first();
+
+  if (!article) {
+    await sendMessage(env, user.user_id, t(lang, "articleNotFound"), {
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: t(lang, "btnToday"), callback_data: "today:ai" },
+            { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
+          ],
+        ],
+      },
+    });
+    return;
+  }
+
+  // 1. Tweets & Tools / Extras -> strictly 1 free sample + Paid VIP ONLY (NO credits allowed)
+  if (!isCreditUnlockableCategory(article.category)) {
+    const aiVip = isUserAiVip(user);
+    const vipOrigin = isVipLink || mode === "vip_ai" || mode === "vip_fin" || mode === "vip_fin_rt";
+    const allowSample = !vipOrigin && isFreeSampleItem(article);
+    if (!aiVip && !allowSample) {
+      await sendStrictVipFeatureNotice(env, user, article);
+      return;
+    }
+    return deliverArticleContent(env, user, article);
+  }
+
+  // 2. News & Finance -> Track VIP reads free; Non-VIP consumes daily check-in credits transparently
+  const isFin = article.category === "finance";
+  if (isUserVipForArticle(user, article)) {
+    return deliverArticleContent(env, user, article);
+  }
+
+  const qState = await getUserDailyQuotaState(env, user.user_id);
+  const alreadyReadToday = qState.readIds.has(article.id);
+  const cost = getArticlePointCost(article, getQuotas(env));
+
+  if (alreadyReadToday) {
+    const rereadFooter = t(lang, "creditRereadFooter", {
+      pointsLeft: qState.pointsLeft,
+      dailyPoints: qState.dailyPoints,
+    });
+    return deliverArticleContent(env, user, article, { creditFooterLine: rereadFooter });
+  }
+
+  if (!qState.checkedIn) {
+    await setPendingArticle(env, user.user_id, article.id);
+    await sendMessage(
+      env,
+      user.user_id,
+      t(lang, "needCheckinFirst", { cost, dailyPoints: qState.dailyPoints }),
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: isFin ? t(lang, "btnFinanceCheckin") : t(lang, "btnCheckin"), callback_data: isFin ? "checkin:fin" : "checkin:ai" }],
+            isFin
+              ? [
+                  { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
+                  { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+                ]
+              : [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+          ],
+        },
+      }
+    );
+    return;
+  }
+
+  if (qState.pointsLeft < cost) {
+    return sendInsufficientCreditsNotice(env, user, article, cost, qState);
+  }
+
+  if (!skipConfirm) {
+    return sendCreditUnlockConfirmDm(env, user, article, cost, qState);
+  }
+
+  await recordArticleRead(env, user.user_id, article.id, Boolean(article.is_premium), article.category);
+  const newPointsLeft = Math.max(0, qState.pointsLeft - cost);
+  const creditFooterLine = t(lang, "creditArticleFooter", {
+    cost,
+    pointsLeft: newPointsLeft,
+    dailyPoints: qState.dailyPoints,
+  });
+  return deliverArticleContent(env, user, article, { creditFooterLine });
 }
 
 async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null) {
@@ -1643,6 +1621,8 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
   const { alreadyCheckedIn, streak } = await performDailyCheckin(env, user.user_id);
   const q = await getUserDailyQuotaState(env, user.user_id);
 
+  const quotasNow = getQuotas(env);
+  const dynFinLeft = Math.max(0, Math.floor(q.pointsLeft / (quotasNow.costFinance || 2)));
   const summaryMsg = t(lang, alreadyCheckedIn ? "checkinAlready" : "checkinSuccess", {
     streak,
     dailyPoints: q.dailyPoints,
@@ -1651,8 +1631,9 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
     premMax: q.premMax,
     stdLeft: q.stdLeft,
     stdMax: q.stdMax,
-    finLeft: q.finLeft,
+    finLeft: dynFinLeft,
     finMax: q.finMax,
+    readCount: q.readIds.size,
   });
 
   // Seamless UX: if user clicked a check-in-eligible headline or pending translation first, resume it right away!
@@ -1776,8 +1757,8 @@ async function sendArchiveLibraryDm(
     lines.push(
       divider,
       isZh
-        ? `💡 <i>以上展示全库真实标题与评分；开通对应 VIP 即可无限畅读库内全部全文与同题多信源报道。</i>`
-        : `💡 <i>Full archive headlines & scores shown above; unlock VIP for unlimited full-text reading across all sources.</i>`
+        ? `💡 <i>以上展示全库真实标题与评分；点击任意篇目即可消耗签到积分解锁详情（💎/🏦 2 分/篇 · ⚡ 1 分/篇），开通对应 VIP 免积分无限畅读。</i>`
+        : `💡 <i>Full archive headlines &amp; scores shown above; tap any report to unlock via check-in credits (💎/🏦 2 pts · ⚡ 1 pt) or VIP.</i>`
     );
   }
 
@@ -2321,59 +2302,23 @@ async function handlePrivateMessage(env, msg) {
   if (text.startsWith("/start")) {
     const payload = text.split(/\s+/)[1] || "";
     if (payload.startsWith("finrt_")) {
-      const artId = payload.slice(6);
-      if (isUserFinVip(user)) {
-        return openArticleForUser(env, user, artId, { mode: "vip_fin_rt" });
-      }
-      await setPendingArticle(env, user.user_id, null);
-      return sendVipLockedNotice(env, user, "finance", "realtime");
+      return openArticleForUser(env, user, payload.slice(6), { mode: isUserFinVip(user) ? "vip_fin_rt" : "free_fin" });
     }
     if (payload.startsWith("finvip_")) {
-      const artId = payload.slice(7);
-      if (isUserFinVip(user)) {
-        return openArticleForUser(env, user, artId, { mode: "vip_fin" });
-      }
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      if (qState.readIds.has(artId)) {
-        return openArticleForUser(env, user, artId, { mode: "free_fin" });
-      }
-      await setPendingArticle(env, user.user_id, null);
-      return sendVipLockedNotice(env, user, "finance", "locked");
+      return openArticleForUser(env, user, payload.slice(7), { mode: isUserFinVip(user) ? "vip_fin" : "free_fin", isVipLink: true });
     }
     if (payload.startsWith("fin_")) {
       return openArticleForUser(env, user, payload.slice(4), { mode: "free_fin" });
     }
     if (payload.startsWith("rt_")) {
-      const artId = payload.slice(3);
-      if (isUserAiVip(user)) {
-        return openArticleForUser(env, user, artId, { mode: "vip_ai" });
-      }
-      await setPendingArticle(env, user.user_id, null);
-      const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-      await sendMessage(env, user.user_id, t(lang, "realtimeVipOnlyNotice", { vipBanner }), {
-        reply_markup: {
-          inline_keyboard: [
-            [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
-            [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-          ],
-        },
-      });
-      return;
+      return openArticleForUser(env, user, payload.slice(3), { mode: isUserAiVip(user) ? "vip_ai" : "free" });
     }
     if (payload.startsWith("vip_")) {
       const target = payload.slice(4);
       if (target === "finance" || target === "bundle" || target === "ai") {
         return sendVipMenuDm(env, user, target);
       }
-      if (isUserAiVip(user)) {
-        return openArticleForUser(env, user, target, { mode: "vip_ai" });
-      }
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      if (qState.readIds.has(target)) {
-        return openArticleForUser(env, user, target, { mode: "free" });
-      }
-      await setPendingArticle(env, user.user_id, null);
-      return sendVipLockedNotice(env, user, "ai", "locked");
+      return openArticleForUser(env, user, target, { mode: isUserAiVip(user) ? "vip_ai" : "free", isVipLink: true });
     }
     if (payload.startsWith("art_")) {
       return openArticleForUser(env, user, payload.slice(4));
@@ -2683,6 +2628,70 @@ async function handleCallbackQuery(env, cb) {
     }
   }
 
+  if (data.startsWith("unlock:")) {
+    const artId = data.slice(7);
+    const article = await env.DB.prepare("SELECT * FROM articles WHERE id = ?").bind(artId).first();
+    if (!article) {
+      await answerCallbackQuery(env, cb.id, "Not found");
+      return;
+    }
+    if (!isCreditUnlockableCategory(article.category)) {
+      await answerCallbackQuery(env, cb.id, "VIP only", true);
+      return sendStrictVipFeatureNotice(env, user, article);
+    }
+    if (isUserVipForArticle(user, article)) {
+      await answerCallbackQuery(env, cb.id, "👑 VIP Free");
+      return deliverArticleContent(env, user, article);
+    }
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (!qState.checkedIn) {
+      await answerCallbackQuery(env, cb.id, "📅 Check-in first");
+      return openArticleForUser(env, user, artId);
+    }
+    const cost = getArticlePointCost(article, getQuotas(env));
+    if (qState.readIds.has(article.id)) {
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      await answerCallbackQuery(env, cb.id, isZh ? "✅ 今日已解锁（0 扣分）" : "✅ Unlocked today (0 pts)", false);
+      const rereadFooter = t(lang, "creditRereadFooter", {
+        pointsLeft: qState.pointsLeft,
+        dailyPoints: qState.dailyPoints,
+      });
+      return deliverArticleContent(env, user, article, { creditFooterLine: rereadFooter });
+    }
+    if (qState.pointsLeft < cost) {
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      await answerCallbackQuery(env, cb.id, isZh ? "⚠️ 积分不足" : "⚠️ Insufficient credits", true);
+      return sendInsufficientCreditsNotice(env, user, article, cost, qState);
+    }
+    await recordArticleRead(env, user.user_id, article.id, Boolean(article.is_premium), article.category);
+    const newPointsLeft = Math.max(0, qState.pointsLeft - cost);
+    const isZh = lang === "zh-hans" || lang === "zh-hant";
+    await answerCallbackQuery(
+      env,
+      cb.id,
+      isZh
+        ? `✅ 已扣除 -${cost} 积分 · 剩余 ${newPointsLeft}/${qState.dailyPoints}`
+        : `✅ Spent -${cost} pt(s) · ${newPointsLeft}/${qState.dailyPoints} left`,
+      false
+    );
+    const locTitle = await getLocalizedArticle(env, article, lang, { titleOnly: true });
+    if (cb.message?.chat?.id && cb.message?.message_id) {
+      const receiptHtml = t(lang, "creditUnlockReceipt", {
+        cost,
+        pointsLeft: newPointsLeft,
+        dailyPoints: qState.dailyPoints,
+        title: escapeHtml(locTitle.title || article.title_en || article.title_zh || ""),
+      });
+      await editMessageText(env, cb.message.chat.id, cb.message.message_id, receiptHtml);
+    }
+    const footerLine = t(lang, "creditArticleFooter", {
+      cost,
+      pointsLeft: newPointsLeft,
+      dailyPoints: qState.dailyPoints,
+    });
+    return deliverArticleContent(env, user, article, { creditFooterLine: footerLine });
+  }
+
   if (data.startsWith("artpage:")) {
     const [, artId, pageStr] = data.split(":");
     const targetPage = Math.max(1, parseInt(pageStr || "1", 10) || 1);
@@ -2690,16 +2699,17 @@ async function handleCallbackQuery(env, cb) {
     if (!article || !cb.message) {
       return answerCallbackQuery(env, cb.id);
     }
-    if (!isUserVipForArticle(user, article) && (Number(article.pushed_public || 0) === 1 || !isFreeSampleItem(article))) {
-      const qState = await getUserDailyQuotaState(env, user.user_id);
-      if (Number(article.pushed_public || 0) === 1 || !qState.readIds.has(article.id)) {
+    if (!isCreditUnlockableCategory(article.category)) {
+      if (!isUserAiVip(user) && !isFreeSampleItem(article)) {
         await answerCallbackQuery(env, cb.id, "VIP only", true);
-        return sendVipLockedNotice(
-          env,
-          user,
-          article.category === "finance" ? "finance" : "ai",
-          Number(article.pushed_public || 0) === 1 ? "realtime" : "locked"
-        );
+        return sendStrictVipFeatureNotice(env, user, article);
+      }
+    } else if (!isUserVipForArticle(user, article)) {
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      if (!qState.readIds.has(article.id)) {
+        const isZh = lang === "zh-hans" || lang === "zh-hant";
+        await answerCallbackQuery(env, cb.id, isZh ? "请先消费积分解锁正文" : "Unlock with credits first", true);
+        return openArticleForUser(env, user, article.id);
       }
     }
     const loc = await getLocalizedArticle(env, article, lang, { titleOnly: false });
@@ -2739,7 +2749,7 @@ async function handleCallbackQuery(env, cb) {
     }
     if (!isUserVip(user)) {
       await answerCallbackQuery(env, cb.id, "VIP only", true);
-      return sendVipLockedNotice(env, user);
+      return sendStrictVipFeatureNotice(env, user, article);
     }
     await answerCallbackQuery(env, cb.id);
     return sendSingleXArticleDm(env, user, article, { showOriginalEn: showOrig, editMsg: cb.message || null });
