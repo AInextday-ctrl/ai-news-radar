@@ -1,7 +1,7 @@
 # AI News Radar 核心架构、数据契约与符号依赖索引 (Architecture & Data Contract Index)
 
 > **版本**：v7.0  
-> **适用范围**：AI News Radar 全栈系统（采集、39 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 独立财经内参/OKX 信号接口 + 23 项 CI 硬门禁）  
+> **适用范围**：AI News Radar 全栈系统（采集、44 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 独立财经内参/OKX 信号接口 + 23 项 CI 硬门禁）  
 > **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)、[`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)
 
 ---
@@ -10,10 +10,10 @@
 
 ```mermaid
 flowchart TD
-    subgraph DataProducers ["1. 数据采集与隔离爬虫层 (Producers · 42 信源)"]
+    subgraph DataProducers ["1. 数据采集与隔离爬虫层 (Producers · 47 信源)"]
         A1["apify_crawler.py - X (Twitter) 增量抓取"]
         A2["viral_video_engine.py - YouTube / TikTok"]
-        A3["fetcher.py + crawlers/*_crawler.py (39 个隔离信源爬虫 + editorial_dom.py)"]
+        A3["fetcher.py + crawlers/*_crawler.py (44 个隔离信源爬虫 + editorial_dom.py)"]
         A4["daily_tools_radar.py + free_alternatives_crawler.py - 24h 工具与平替"]
     end
 
@@ -102,27 +102,26 @@ flowchart TD
 
 | 核心功能 / 业务域 | 生产 / 计算端 (Producer) | 服务端静态渲染 (SSR) | 客户端动态渲染 (CSR) | 门禁与测试 (CI Gate) |
 | :--- | :--- | :--- | :--- | :--- |
-| **39 权威信源定向抓取** | `crawlers/*_crawler.py` + `editorial_dom.py` (`crawl_*`, `is_*_url`) | `tool_news_publisher.py` | `public/js/app.js` (`openAiNewsModal`) | `tools/audit_source_crawlers.py`<br>`tests/test_data_quality_gate.py` (断言 19, 20, 21) |
+| **44 权威信源定向抓取** | `crawlers/*_crawler.py` + `editorial_dom.py` (`crawl_*`, `is_*_url`) | `content_publisher.py` -> `tool_news_publisher.py` | `public/js/app.js` (`openAiNewsModal`) | `tools/audit_source_crawlers.py`<br>`tests/test_data_quality_gate.py` (断言 19, 20, 21) |
 | **Practical Hub / 24h 工具 / 平替** | `daily_tools_radar.py` + `free_alternatives_crawler.py` + `tool_fusion.py` | `scripts/practical_hub_engine.py` + `tool_news_publisher.py` | `public/js/app.js` (`renderHomeTools`) | `tests/test_data_quality_gate.py` (断言 23 跨渠道零重复) |
-| **Telegram Bot 权威排重与多语** | `scripts/telegram_sync.py` | `cloud_automation/telegram_bot_worker/src/{config,ranker,broadcaster,db}.js` | `@AINewsRadarxyBot` / `@AINewsRadarDaily` (D1) | `node --test tests/core.test.mjs`<br>`wrangler deploy` |
+| **Telegram Bot 权威排重与多语** | `scripts/telegram_sync.py` + `scripts/news_quality_scorer.py` | `cloud_automation/telegram_bot_worker/src/{config,ranker,broadcaster,db}.js` | `@AINewsRadarxyBot` / `@AINewsRadarDaily` (D1) | `node --test tests/core.test.mjs`<br>`wrangler deploy` |
 | **Gemini 5-Key 轮换与模型降级** | `processor.py` + `topic_cluster.py` + `tweet_classifier.py` + `wechat_engine.py` | `.github/workflows/update_and_deploy.yml` (Step 5/8/15) | — | `tests/test_data_quality_gate.py` (断言 1, 8) |
 | **视频时间解析与防伪** | `viral_video_engine.py`: `parse_relative_time_info()` | `content_publisher.py`: `format_static_video_card()` | `public/js/app.js`: `formatVideoTime()` | `tests/test_video_pipeline.py`<br>`tests/test_data_quality_gate.py` (断言 4, 18) |
 | **中英文纯度与语言隔离** | `language_sentinel.py`: `sanitize_item_language()` | `content_publisher.py` + `tool_news_publisher.py` | `public/js/app.js` + `page_language.js` | `tests/test_data_quality_gate.py` (断言 1, 8) |
 | **后端主库与前端分卷** | `main.py` + `scripts/export_archive_volumes.py` | **必须读取 `data/latest_news.json` 与 `data/master_archive.json`** | `public/js/app.js` 读取 `public/data/latest_news.json` + `vol_N.json` | `tests/test_data_quality_gate.py` (断言 14, 20) |
 | **推文多段落高保真** | `apify_crawler.py`: `fetch_incremental_tweets()` | `content_publisher.py` 保留 `\n\n` | `public/js/app.js` 弹窗多段渲染 | `tests/test_data_quality_gate.py` (断言 5, 10, 11, 12) |
-| **联盟好物与明暗主题** | `tools/maintain_affiliate_pool.py` + `build_affiliate_catalog.py` + `fetch_affiliate_images.py` | `tool_news_publisher.py` (`build_theme_toggle_html`) | `public/js/monetization.js` + `page_theme.js` | `tests/test_affiliate_pool.py` + `tests/test_data_quality_gate.py` (断言 17, 22) |
+| **联盟好物与明暗主题** | `tools/maintain_affiliate_pool.py` + `build_affiliate_catalog.py` + `fetch_affiliate_images.py` | `tool_news_publisher.py` (`build_theme_toggle_html`) + `.github/workflows/affiliate_pool_maintenance.yml` | `public/js/monetization.js` + `page_theme.js` + `data/affiliate_lifecycle.json` | `tests/test_affiliate_pool.py` + `tests/test_data_quality_gate.py` (断言 17, 22) |
 | **上线同步与配额治理** | `tools/safe_sync.py` (含 `updated_at` 护盾) + `prune_firebase_versions.py` | `.github/workflows/update_and_deploy.yml` (`paths-ignore` + Step 11 重试) | **Cloudflare Pages 主站 (`ainewsradar.xyz`)** + Firebase 备站 | `tests/test_data_quality_gate.py` (断言 15, 22, 23) |
-| **独立财经内参与 OKX 接口** | `scripts/finance_news_pipeline.py` (独立 `FINANCE_API_KEY` + 四重去重) | `.github/workflows/update_and_deploy.yml` (隔离 Step) + `public/_headers` + `firebase.json` | `public/fin-desk-9k4x7m/desk.js` (`openFinanceModal`) + `scripts/finance_local_feed.py` (`sync_finance_signals`) | `tests/test_finance_news_pipeline.py` (10 项全绿) + `public/AGENTS.md §5` |
+| **独立财经内参与 OKX 接口** | `scripts/finance_news_pipeline.py` (独立 `FINANCE_API_KEY` + `scripts/news_quality_scorer.py` + 四重去重) | `.github/workflows/update_and_deploy.yml` (隔离 Step) + `public/_headers` + `firebase.json` | `public/fin-desk-9k4x7m/desk.js` (`openFinanceModal`) + `scripts/finance_local_feed.py` (`sync_finance_signals`) | `tests/test_finance_news_pipeline.py` (10 项全绿) + `public/AGENTS.md §5` |
 
 ---
 
 ## 四、 双轨渲染同构与零割裂守则 (SSR vs CSR)
 
 1. **后端主库第一数据源**：`content_publisher.py` 与 `tool_news_publisher.py` 必须以 `data/latest_news.json` / `data/master_archive.json` 为第一数据源，严禁读取前端裁剪版 `public/data/latest_news.json`。
-2. **渲染规则与水合时间戳同步**：修改卡片/时间渲染逻辑须同步对齐 `content_publisher.py`、`public/js/app.js` 与 `public/m/js/mobile.js`；前端复用 SSR DOM 前必须强校验 `updated_at` 时间戳。
-3. **发布必重编译与双门禁**：
+2. **渲染规则与水合时间戳同步**：修改卡片/时间渲染逻辑须同步对齐 `content_publisher.py`、`public/js/app.js`（含 `public/zh/js/app.js`）与 `public/m/js/mobile.js`（含 `public/zh/m/js/mobile.js`）；前端复用 SSR DOM 前必须强校验 `updated_at` 时间戳。
+3. **发布必重编译与双门禁**（`content_publisher.py` 已内部调用 `tool_news_publisher.generate_all_landing_pages()`，无需串行双跑）：
    ```bash
-   python tool_news_publisher.py
    python content_publisher.py
    python tools/verify_code_integrity.py
    python tests/test_data_quality_gate.py

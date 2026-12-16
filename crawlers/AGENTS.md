@@ -20,7 +20,7 @@
    - 提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 净化，严禁带前导 `-` 拼入搜索引擎查询。
    - 二级电讯穿透候选文章必须执行标题/摘要语义关键词重合度校验（≥ 35%），严禁盲取首条结果。
 4. **注册表同步与必跑验证**：
-   - 新增或重命名爬虫后，必须同步更新 `crawlers/__init__.py`、`tools/audit_source_crawlers.py`、`tools/fast_index.py`（`SOURCE_REGISTRY`），并依次执行：
+   - 新增或重命名爬虫后，必须同步更新 `crawlers/__init__.py`、`tools/audit_source_crawlers.py`（`crawler_specs` 须覆盖全量 44 个独立爬虫）、`tools/fast_index.py`（`SOURCE_REGISTRY`），并依次执行：
      ```bash
      python tools/audit_source_crawlers.py
      python tools/fast_index.py --sync

@@ -36,13 +36,13 @@
 1. **CDN 直连 (AGENTS.md Rule 4.1)**：图片统一走自托管 `/images/...` 或官方直链（如 `i.ytimg.com`），严禁 `wsrv.nl` 代理；缺省仅回退 `/images/og-default.jpg`。
 2. **加载失败隐藏父容器**：`<img>` 的 `onerror` 须隐藏整个父链接/媒体容器（`this.closest('a')?.style.display='none'`），绝不残留空白占位框。
 3. **零 Monetag 与静态资产完整性**：严禁引入任何 Monetag 脚本、跳转或验证 meta；核心版本化 CSS/JS（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）必须完整存在且非空（受 `tests/test_data_quality_gate.py` 断言 22 硬校验）。
-4. **联盟展示与静态主题同步**：修改 `public/js/monetization.js`、`public/js/page_theme.js` 或商品图时，必须遵循 `.agents/skills/affiliate-ui-and-theming/SKILL.md` 与 `.agents/skills/firebase-deploy-and-cache/SKILL.md`（同步更新 `PHOTO_VER` / `?v=<N>` 缓存破坏参数）。
+4. **联盟展示与静态主题同步**：修改 `public/js/monetization.js`、`public/js/page_theme.js` 或商品图时，必须遵循 `.agents/skills/affiliate-ui-and-theming/SKILL.md` 与 `.agents/skills/firebase-deploy-and-cache/SKILL.md`（同步更新 `PHOTO_VER` / `?v=<N>` 缓存破坏参数，并确保主站 Cloudflare Pages `public/_headers` 与备用 `firebase.json` 缓存规则同步）。
 
 ---
 
 ## 4. 变更交付与双端复核
 
-1. 修改 `src/input.css` 或 HTML 中的 Tailwind 类（含 `dark:bg-[#...]` 主题色）后，必须执行 Tailwind 构建并同步覆盖 HTML 与断言 22 引用的版本化 CSS（如 `public/css/style-v736.min.css` / `style-v735.min.css`），核验新样式已编入压缩包；修改 `public/js/app.js` 后，必须使用 `npx --no-install terser public/js/app.js -c -m -o public/js/app-v746.min.js`（并同步 `app.min.js` 及按需对齐 `public/zh/js/app.js`），再重跑 `content_publisher.py` 与双门禁（`python tools/verify_code_integrity.py` + `python tests/test_data_quality_gate.py`）。因 `firebase.json` 对 `**/js/*-v*.min.js` 配置了 1 年 `immutable` 缓存，更新 `app-v746.min.js` 后须保留原文件名满足断言 22，并同步递增 `public/index.html` 与 `public/zh/index.html` 中 `/js/app-v746.min.js?v=<N>` 的查询版本号。
+1. 修改 `src/input.css` 或 HTML 中的 Tailwind 类（含 `dark:bg-[#...]` 主题色）后，必须执行 Tailwind 构建并同步覆盖 HTML 与断言 22 引用的版本化 CSS（如 `public/css/style-v736.min.css` / `style-v735.min.css`），核验新样式已编入压缩包；修改 `public/js/app.js` 后，必须使用 `npx --no-install terser public/js/app.js -c -m -o public/js/app-v746.min.js`（并同步 `app.min.js` 与中文镜像 `public/zh/js/app.js`、`public/zh/m/js/mobile.js` 的通用交互逻辑），再重跑 `content_publisher.py` 与双门禁（`python tools/verify_code_integrity.py` + `python tests/test_data_quality_gate.py`）。因 `firebase.json` 与 `public/_headers` 对版本化静态资源配置了长缓存，调整任意 `Cache-Control` 规则必须双文件齐改，更新 `app-v746.min.js` 后保留原文件名满足断言 22 并递增 `public/index.html` 与 `public/zh/index.html` 中 `/js/app-v746.min.js?v=<N>` 版本号。
 2. 通过 `python tools/safe_sync.py` 推送上线后，必须对主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages，无限带宽）现场抓包确认 HTTP `200`、最新 `updated_at` 及静态资源生效；备用域名 `https://ai-radar-news.web.app` 受 Firebase Spark 配额限制可能返回 `HTTP 509 Quota Exceeded`，验收与分享以 `ainewsradar.xyz` 为准。全站需同步满足 `tests/test_data_quality_gate.py` 23 项门禁断言。
 
 ---

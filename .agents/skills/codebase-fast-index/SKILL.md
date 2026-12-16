@@ -5,7 +5,7 @@ description: Fast codebase, scoped-rules, and data store indexing for AI News Ra
 
 # Codebase Fast Index & Retrieval Guide
 
-本技能指导 Agent 在 AI News Radar 仓库中使用 `tools/fast_index.py`（v2.1）实现毫秒级符号定位、42 信源路由查询、项目规则预算检查及数据仓直查。
+本技能指导 Agent 在 AI News Radar 仓库中使用 `tools/fast_index.py`（v2.2）实现毫秒级符号定位、47 信源路由查询、项目规则预算检查及数据仓直查。
 
 ## 常用极速检索指令
 
@@ -14,21 +14,21 @@ description: Fast codebase, scoped-rules, and data store indexing for AI News Ra
 python tools/fast_index.py symbol <symbol_name>
 ```
 - 示例：`python tools/fast_index.py symbol crawl_bloomberg`、`python tools/fast_index.py symbol rankAndDisperseNews` 或 `python tools/fast_index.py symbol openAiNewsModal`
-- 特性：O(1) 精确匹配；未命中时自动降级大小写不敏感匹配并输出模糊候选；支持 Python 函数别名（如 `crawl_anthropic`、`crawl_ign`）、核心前端 JS（`app.js`、`monetization.js`、`page_theme.js`、`page_language.js`、`chinese_converter.js`、`mobile.js`）及 `cloud_automation/telegram_bot_worker/` 的 ESM JS 导出符号。
+- 特性：O(1) 精确匹配；未命中时自动降级大小写不敏感匹配并输出模糊候选；支持 Python 函数别名（如 `crawl_anthropic`、`crawl_ign`）、双端核心前端 JS（`public/js/*`、`public/zh/js/*`、`mobile.js`、`desk.js`）及 `cloud_automation/` Worker / 边缘脚本导出符号。
 
 ### 2. 查找信源爬虫路由与守则锚点 (Source Registry, <5ms)
 ```bash
 python tools/fast_index.py source <domain_or_name>
-python tools/fast_index.py source list   # 列出全部 42 个已注册信源及路由
+python tools/fast_index.py source list   # 列出全部 47 个已注册信源及路由
 ```
-- 覆盖全部 39 个 `crawlers/*_crawler.py` 隔离爬虫 + YouTube / X (Twitter) / arXiv（共 42 个信源）。
+- 覆盖全部 44 个 `crawlers/*_crawler.py` 隔离爬虫 + YouTube / X (Twitter) / arXiv（共 47 个信源）。
 - 输出：爬虫路径、调度入口、验证单测、本地缓存文件状态、对应 `AGENTS.md` / `crawlers/AGENTS.md` 锚点及功能特性。
 
 ### 3. 全局模糊关键词检索 (Search, <20ms)
 ```bash
 python tools/fast_index.py search <keyword>
 ```
-- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、数据仓路径、文件路径与代码符号统一检索（符号按精确 > 前缀 > 顶层函数/类排序）。
+- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、工作流与配置清单、数据仓路径、文件路径与代码符号统一检索（Windows 本地未装 `rg` 时，优先用本命令或 `@' ... '@ | python -`，严禁扫描 `data/*.json`）。
 
 ### 4. 海量数据仓分级内存直查 (Tiered Data Lookup)
 ```bash
@@ -44,7 +44,7 @@ python tools/fast_index.py data <id_or_keyword> --all
 # 查看所有 AGENTS.md 规则体积（24,000 B 截断红线）与本地技能清单
 python tools/fast_index.py rules
 
-# 查看架构分层（crawlers / core / curation / publishing / videos / frontend / finance_wire / telegram_bot / tools / pipeline_scripts / quality_gates / data_stores）
+# 查看架构分层（crawlers / core / curation / publishing / videos / frontend / finance_wire / telegram_bot / edge_and_ci / tools / pipeline_scripts / quality_gates / diagnostics / data_stores）
 python tools/fast_index.py tier [tier_name]
 ```
 

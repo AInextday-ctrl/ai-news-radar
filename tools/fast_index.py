@@ -5,7 +5,7 @@ AI Codebase Fast Index & Auto-Sync Engine v2.2 (AI 代码与规则极速索引�
 ------------------------------------------------------------------------
 专为 AI 辅助开发与自动化流水线设计的极速索引引擎：
 1. 毫秒级符号与模块倒排索引 (Python AST 含别名 + 核心前端 JS + Telegram Worker ESM 符号提取)
-2. 全量信源与爬虫路由注册表 (覆盖 39 个隔离爬虫 + YouTube/X/arXiv 共 42 信源，自动校验零漂移)
+2. 全量信源与爬虫路由注册表 (覆盖 44 个隔离爬虫 + YouTube/X/arXiv 共 47 信源，自动校验零漂移)
 3. 项目作用域规则与技能预算监测 (AGENTS.md 24 KB 截断红线 + .agents/skills/* 索引)
 4. 底层数据存储仓元数据索引与分级键值直查 (免全盘慢扫，按需回退归档仓)
 5. 跨平台换行归一化内容指纹校验 (彻底杜绝 CI 检出时间戳误判导致的 index 脏写)
@@ -40,7 +40,7 @@ INDEX_MD_PATH = os.path.join(ROOT_DIR, "tools", "CODEBASE_INDEX.md")
 RULE_MAX_BYTES = 24000
 RULE_WARN_BYTES = 20000
 
-# Active frontend JS files (non-minified source of truth)
+# Active frontend JS files (non-minified EN + ZH mirror + data/wechat_articles)
 CORE_JS_FILES: List[str] = [
     "public/js/app.js",
     "public/js/monetization.js",
@@ -48,27 +48,46 @@ CORE_JS_FILES: List[str] = [
     "public/js/page_theme.js",
     "public/js/chinese_converter.js",
     "public/m/js/mobile.js",
+    "public/zh/js/app.js",
+    "public/zh/js/chinese_converter.js",
+    "public/zh/m/js/mobile.js",
+    "public/data/wechat_articles.js",
+]
+
+# Isolated Finance Wire & OKX feed modules (tracked in finance_wire tier only)
+FINANCE_WIRE_FILES: List[str] = [
+    "scripts/finance_news_pipeline.py",
+    "scripts/finance_local_feed.py",
+    "scripts/news_quality_scorer.py",
     "public/fin-desk-9k4x7m/desk.js",
 ]
 
-# Active production scripts under scripts/ (excluding one-off ad-hoc inspection scripts)
+# Tracked edge workers, JS UI test, and CI/deployment configuration files
+EDGE_JS_FILES: List[str] = [
+    "cloud_automation/cloudflare_worker.js",
+    "cloud_automation/cloudflare_anti_scraper_edge.js",
+    "tests/test_stage3_ui.js",
+]
+
+EDGE_AND_CI_FILES: List[str] = [
+    "cloud_automation/cloudflare_worker.js",
+    "cloud_automation/cloudflare_anti_scraper_edge.js",
+    ".github/workflows/update_and_deploy.yml",
+    ".github/workflows/affiliate_pool_maintenance.yml",
+    "firebase.json",
+    "public/_headers",
+    "tailwind.config.js",
+]
+
+# Active tracked production scripts under scripts/ (finance_* scripts live under FINANCE_WIRE_FILES)
 CORE_PIPELINE_SCRIPTS: List[str] = [
     "scripts/update_arena_leaderboard.py",
     "scripts/localize_tool_images.py",
     "scripts/export_archive_volumes.py",
-    "scripts/push_indexnow.py",
-    "scripts/rebuild_public_data.py",
-    "scripts/purify_language_data.py",
-    "scripts/sync_curated_tools.py",
-    "scripts/enrich_github_tools.py",
-    "scripts/enrich_tool_media.py",
-    "scripts/update_prompt_templates.py",
     "scripts/telegram_sync.py",
     "scripts/practical_hub_engine.py",
     "scripts/daily_tools_radar.py",
     "scripts/free_alternatives_crawler.py",
-    "scripts/finance_news_pipeline.py",
-    "scripts/finance_local_feed.py",
 ]
 
 # Architectural Tiers
@@ -100,8 +119,9 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
             "language_sentinel.py",
             "tweet_classifier.py",
             "tool_fusion.py",
+            "wechat_engine.py",
         ],
-        "desc": "Top 3 今日突破、大V思辨矩阵、5W1H 事实提炼、工具融合与中英语言纯度哨兵。",
+        "desc": "Top 3 今日突破、大V思辨矩阵、5W1H 事实提炼、工具融合、公众号引擎与中英语言纯度哨兵。",
     },
     "publishing": {
         "title": "静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)",
@@ -109,12 +129,14 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
             "content_publisher.py",
             "tool_news_publisher.py",
             "build_flagship_articles.py",
+            "articles_data.py",
+            "curated_tools_data.py",
             "seo_geo_engine.py",
             "indexnow_submitter.py",
             "fix_seo_titles.py",
             "generate_bilingual_compliance.py",
         ],
-        "desc": "单篇静态落地页编译、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。",
+        "desc": "单篇静态落地页编译、旗舰专栏/工具精选数据、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。",
     },
     "videos": {
         "title": "短视频与多模态实战层 (Video & Multimodal Engine)",
@@ -128,32 +150,45 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
     },
     "finance_wire": {
         "title": "独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)",
-        "files": [
-            "scripts/finance_news_pipeline.py",
-            "scripts/finance_local_feed.py",
-            "public/fin-desk-9k4x7m/desk.js",
-        ],
-        "desc": "11 路付费财经信源隔离抓取、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。",
+        "files": FINANCE_WIRE_FILES,
+        "desc": "11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。",
     },
     "telegram_bot": {
         "title": "Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)",
         "pattern": r"^cloud_automation/telegram_bot_worker/(?:src/.*\.js|tests/.*\.mjs)$",
         "desc": "Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。",
     },
+    "edge_and_ci": {
+        "title": "边缘网关、CI/CD 工作流与主机配置 (Edge Workers, Workflows & Cache Configs)",
+        "files": EDGE_AND_CI_FILES,
+        "desc": "Cloudflare 反爬/路由 Worker、GitHub Actions 全自动更新与选品维护流水线、Firebase 与 Cloudflare Pages 缓存策略配置。",
+    },
     "tools": {
         "title": "工程运维与自动化工具链 (DevOps, Index & Catalog Tools)",
-        "pattern": r"^tools/(?!verify_code_integrity\.py$).*\.py$",
-        "desc": "极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理、爬虫审计与联盟商品目录构建。",
+        "pattern": r"^tools/(?!verify_code_integrity\.py$|audit_source_crawlers\.py$).*\.py$",
+        "desc": "极速索引同步、免锁防回退推送（safe_sync）、Firebase 版本清理与亚马逊选品池自动化清洗目录工具。",
     },
     "pipeline_scripts": {
         "title": "流水线核心辅助脚本 (Active Pipeline Scripts)",
         "files": CORE_PIPELINE_SCRIPTS,
-        "desc": "CI/CD 与日常数据同步调用的榜单更新、Telegram 同步、Practical Hub、工具雷达与 IndexNow 推送脚本。",
+        "desc": "CI/CD 与日常数据同步调用的榜单更新、Telegram 同步、Practical Hub、工具雷达与平替抓取脚本。",
     },
     "quality_gates": {
         "title": "工程规范与数据质量门禁 (Quality Gates & Verification)",
-        "pattern": r"^(tests/.*\.py|tools/verify_code_integrity\.py)$",
-        "desc": "23 项数据质量硬性门禁、视频时效单元测试、全量爬虫单测与全工程防回退静态校验。",
+        "pattern": r"^(tests/(?:.*\.py|test_stage3_ui\.js)|tools/(?:verify_code_integrity|audit_source_crawlers)\.py)$",
+        "desc": "23 项数据质量硬性门禁、44 路隔离爬虫契约审计、视频与联盟选品单元测试及全工程防回退静态校验。",
+    },
+    "diagnostics": {
+        "title": "历史诊断与独立探测脚本 (Root Diagnostics & Ad-hoc Probes)",
+        "files": [
+            "diagnose.py",
+            "diagnose_adsense.py",
+            "test_alt_feeds.py",
+            "test_extract_all_images.py",
+            "test_gemini.py",
+            "test_sources.py",
+        ],
+        "desc": "根目录保留的历史连通性与抽取诊断辅助脚本。",
     },
     "data_stores": {
         "title": "底层数据存储仓 (Data Stores & Cache Registries)",
@@ -162,7 +197,7 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
     },
 }
 
-# Full Source Crawler Registry (39 isolated crawlers + 3 platform producers)
+# Full Source Crawler Registry (44 isolated crawlers + 3 platform producers)
 SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
     "bloomberg.com": {
         "source": "Bloomberg",
@@ -724,9 +759,24 @@ def discover_rules_and_skills() -> Dict[str, Any]:
             m_name = re.search(r"^name:\s*(.+)$", txt, re.M)
             if m_name:
                 name = m_name.group(1).strip().strip("\"'")
-            m_desc = re.search(r"^description:\s*(.+)$", txt, re.M)
-            if m_desc:
-                desc = m_desc.group(1).strip().strip("\"'")
+            lines = txt.splitlines()
+            for idx_line, line in enumerate(lines):
+                m_desc = re.match(r"^description:\s*(.*)$", line)
+                if m_desc:
+                    val = m_desc.group(1).strip().strip("\"'")
+                    if val in (">-", ">", "|", "|-"):
+                        collected: List[str] = []
+                        for sub in lines[idx_line + 1 :]:
+                            if sub.startswith((" ", "\t")) and sub.strip():
+                                collected.append(sub.strip())
+                            elif not sub.strip():
+                                continue
+                            else:
+                                break
+                        desc = " ".join(collected)
+                    else:
+                        desc = val
+                    break
         except Exception:
             pass
         skills.append(
@@ -905,7 +955,7 @@ def extract_js_symbols(filepath: str) -> Dict[str, Any]:
 
 
 def _collect_target_source_files() -> List[str]:
-    """Returns deterministic sorted list of all source files tracked by the code index."""
+    """Returns deterministic sorted list of all source and workflow/config files tracked by the code index."""
     py_files = (
         glob.glob(os.path.join(ROOT_DIR, "*.py"))
         + glob.glob(os.path.join(ROOT_DIR, "crawlers", "*.py"))
@@ -914,7 +964,7 @@ def _collect_target_source_files() -> List[str]:
     )
     script_files = [
         os.path.join(ROOT_DIR, rel.replace("/", os.sep))
-        for rel in CORE_PIPELINE_SCRIPTS
+        for rel in (CORE_PIPELINE_SCRIPTS + FINANCE_WIRE_FILES + EDGE_JS_FILES + EDGE_AND_CI_FILES)
         if os.path.exists(os.path.join(ROOT_DIR, rel.replace("/", os.sep)))
     ]
     js_files = [
@@ -1023,13 +1073,19 @@ def build_codebase_index() -> Dict[str, Any]:
         "symbol_lookup": {},
     }
 
-    # 1. Parse and index each source file
+    # 1. Parse and index each source/config file
     for fpath in all_target_files:
         rel = _rel(fpath)
         is_py = fpath.endswith(".py")
+        is_js = fpath.endswith((".js", ".mjs"))
         size = os.path.getsize(fpath)
 
-        syms = extract_python_symbols(fpath) if is_py else extract_js_symbols(fpath)
+        if is_py:
+            syms = extract_python_symbols(fpath)
+        elif is_js:
+            syms = extract_js_symbols(fpath)
+        else:
+            syms = {"classes": {}, "functions": {}, "constants": []}
 
         index["file_index"][rel] = {
             "size": size,

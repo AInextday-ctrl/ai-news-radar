@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Audits all 30 isolated source crawlers in the crawlers/ package.
+Audits all 44 isolated source crawlers in the crawlers/ package.
 Verifies contract integrity, dispatch routing, DOM parsing safety,
 and compliance with Architecture & Quality Gate Rules.
 """
@@ -55,6 +55,11 @@ def audit_all_crawlers():
         ("businessinsider", crawlers.crawl_businessinsider, crawlers.is_businessinsider_url, "https://www.businessinsider.com/sample-ai-story-2026-12"),
         ("politico", crawlers.crawl_politico, crawlers.is_politico_url, "https://www.politico.com/news/2026/12/01/sample-ai-story-0001"),
         ("theregister", crawlers.crawl_theregister, crawlers.is_theregister_url, "https://www.theregister.com/2026/12/01/sample-ai-story/"),
+        ("barrons", crawlers.crawl_barrons, crawlers.is_barrons_url, "https://www.barrons.com/articles/sample-ai-market-2026"),
+        ("nikkei", crawlers.crawl_nikkei, crawlers.is_nikkei_url, "https://asia.nikkei.com/Business/Technology/sample-ai-story"),
+        ("economist", crawlers.crawl_economist, crawlers.is_economist_url, "https://www.economist.com/science-and-technology/2026/12/01/sample-ai-story"),
+        ("marketwatch", crawlers.crawl_marketwatch, crawlers.is_marketwatch_url, "https://www.marketwatch.com/story/sample-ai-market-2026"),
+        ("theblock", crawlers.crawl_theblock, crawlers.is_theblock_url, "https://www.theblock.co/post/330001/sample-ai-etf-story"),
     ]
 
     print("============================================================")

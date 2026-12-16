@@ -119,25 +119,51 @@ def run_sync(
         timeout=120,
     )
 
-    # Pre-commit Guard A: prevent dirty stale local data/ from being committed over newer origin/main
+    # Pre-commit Guard A: prevent dirty stale local news/archive snapshots from overwriting newer origin/main
+    # Scope strictly to core news/archive snapshots so non-news stores (e.g. affiliate_products.json, data/finance/*) are never reverted.
+    news_snapshot_paths = (
+        "data/latest_news.json",
+        "public/data/latest_news.json",
+        "data/master_archive.json",
+        "data/archive_news.json",
+        "data/archive_celebrity.json",
+        "data/processed_news_ledger.json",
+        "data/curated_column_highlights.json",
+        "public/data/archive_news.json",
+        "public/data/archive_celebrity.json",
+        "public/data/archive_prompts.json",
+        "public/data/archive_tools.json",
+        "public/data/archive_videos.json",
+        "public/data/curated_column_highlights.json",
+        "public/data/vol_*.json",
+    )
     status_data = subprocess.run(
-        ["git", "status", "--porcelain", "--", "data/", "public/data/"],
+        ["git", "status", "--porcelain", "--", *news_snapshot_paths],
         cwd=WORKSPACE_DIR,
         capture_output=True,
         text=True,
     )
     if not allow_stale and status_data.stdout.strip():
+        dirty_news_paths = []
+        for raw_line in status_data.stdout.splitlines():
+            if len(raw_line) > 3 and not raw_line.startswith("??"):
+                p = raw_line[3:].strip()
+                if " -> " in p:
+                    p = p.split(" -> ", 1)[1].strip()
+                dirty_news_paths.append(p.strip('"'))
         for rel_path in ("data/latest_news.json", "public/data/latest_news.json"):
+            if rel_path not in dirty_news_paths:
+                continue
             local_dt = _get_file_updated_at(rel_path)
             remote_dt = _get_git_updated_at("origin/main", rel_path)
             if local_dt and remote_dt and local_dt < remote_dt:
                 print(
                     f"🛡️ [SafeSync Guard] Blocked stale {rel_path} "
                     f"({local_dt.isoformat()} < origin/main {remote_dt.isoformat()}); "
-                    "restoring tracked data/ & public/data/ to HEAD..."
+                    f"restoring dirty news snapshots ({len(dirty_news_paths)} files) to HEAD..."
                 )
                 subprocess.run(
-                    ["git", "checkout", "HEAD", "--", "data/", "public/data/"],
+                    ["git", "checkout", "HEAD", "--", *dirty_news_paths],
                     cwd=WORKSPACE_DIR,
                     capture_output=True,
                 )

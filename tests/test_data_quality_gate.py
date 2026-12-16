@@ -15,7 +15,7 @@ from processor import has_chinglish_seams
 
 
 def run_quality_gate_assertions(payload: dict) -> bool:
-    """Run 21 hard assertions against the latest news payload."""
+    """Run 23 hard assertions against the latest news payload."""
     grouped = payload.get("grouped", {})
 
     print("\n" + "=" * 60)

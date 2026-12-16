@@ -27,9 +27,11 @@ description: Guides Amazon Associates showcase visual engineering, optical mix-b
      ```bash
      python tools/maintain_affiliate_pool.py --clean --enrich --audit
      python tools/build_affiliate_catalog.py
+     python -m unittest tests/test_affiliate_pool.py -v
      ```
-   - `tools/maintain_affiliate_pool.py` enforces `data/affiliate_lifecycle.json` blocklists, deduplicates tags, rejects black-box/checkerboard/duplicate-dHash images, prunes orphan `.webp` files, enriches tags from latest news topics, and runs weekly via `.github/workflows/affiliate_pool_maintenance.yml`.
+   - `tools/maintain_affiliate_pool.py` enforces `data/affiliate_lifecycle.json` blocklists, deduplicates tags, rejects black-box/checkerboard/duplicate-dHash images, prunes orphan `.webp` files, enriches tags from latest news topics, and runs weekly via `.github/workflows/affiliate_pool_maintenance.yml` (Mondays 04:30 UTC).
    - `tools/build_affiliate_catalog.py` enforces catalog completeness (>= 100 items), `tag=purrpulse-20`, zero `$` prices, local `.webp` presence & unique dHash, and exports slim runtime JSON to `public/data/affiliate_products.json`.
+   - **Windows JSON & Pillow Pitfalls**: Always write `data/affiliate_products.json` and `public/data/affiliate_products.json` atomically via `.tmp` + `os.replace()` (raw `open(..., "w")` truncation triggers `OSError: [Errno 22] Invalid argument` on Windows). In Pillow image pixel checks, prefer `get_flattened_data()` with fallback to `getdata()` for Pillow 14 compatibility.
 
 ## 3. Static Page Light/Dark/Auto Theme Sync (`page_theme.js` + `tool_news_publisher.py`)
 

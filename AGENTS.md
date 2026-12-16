@@ -14,7 +14,7 @@
 5. **URL/Slug 规范化与检索安全**：提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 剔除首尾连字符与特殊符号；严禁将带前导 `-` 的原始 slug 拼入搜索引擎查询（防触发负向排除符自锁）。
 6. **零付费墙试读与缓存防投毒**：严禁入库/渲染试读残篇、登录诱导语、付费新闻稿（`This is a paid press release`）及财经交易披露/荐股广告（`Trading disclosure`、`beating the S&P 500` 等），统一经 `is_paywall_or_login_noise` / `has_paywall_or_truncation_noise` / `is_newsletter_or_promo_noise` 过滤；严禁缺失正文容器时裸降级抽取全页 `<p>`；从任何本地磁盘缓存加载历史条目时必须复检，命中杂质即强制废弃重抓，并经 `scrub_poisoned_news_item` 原子清空重建 `content_snippet`、`summary_en/zh`、`ai_analysis` 与 `fact_bullets_*` 全部衍生字段。
 7. **电讯语义校验与禁泛型头像**：二级电讯穿透必须双向比对标题与核心摘要关键词重合度（≥ 35%），杜绝单点关键词误抓无关文章；严禁收录 `bwrite-generic-profile`、`author-profile`、`avatar`、`width=44`、`headshot` 等小尺寸头像/占位图，无高清原图时仅回退 `/images/og-default.jpg`。
-8. **社媒长推文无损补全与防切片截断**：RSS/Syndication 抓取的 X/Twitter 正文若落入 110–295 字符或含断尾特征/`t.co/` 链接，视为潜在截断，必须经 FxTwitter API（带重试、自动探测代理 `127.0.0.1:7890`、并发 `≤ 6`）或 Apify `noteTweet` 补全完整正文，并在补全后立即重算 `evaluate_dynamic_pinned_status`；`language_sentinel.py` 处理原文参考字段严禁使用 `[:300]`、`[:400]` 等硬切片。
+8. **社媒长推文无损补全与防切片截断**：RSS/Syndication 抓取的 X/Twitter 正文若落入 110–295 字符或含断尾特征/`t.co/` 链接，视为潜在截断，必须经 FxTwitter API（带重试、自动探测环境变量及本地可用代理端口如 `7897`/`7890`、并发 `≤ 6`）或 Apify `noteTweet` 补全完整正文，并在补全后立即重算 `evaluate_dynamic_pinned_status`；`language_sentinel.py` 处理原文参考字段严禁使用 `[:300]`、`[:400]` 等硬切片。
 
 ---
 
@@ -61,16 +61,16 @@
 1. **Python 3.12 运行时平权 (PEP 563/649)**：凡新建/修改 `.py` 文件，头部必须声明 `from __future__ import annotations`，且所有类型标注符号（`Any`, `List`, `Dict`, `Optional`, `Tuple`, `Union`, `Iterable`, `Set` 等）须 100% 从 `typing` 显式导入，严禁依赖本地 Python 3.14 延迟求值特性。
 2. **底层改动三级验证**：修改 `crawlers/`、`processor.py`、`article_extractor.py` 等公共模块后必须依次执行：
    1. `python -c "import <模块>"`（干净子进程导包校验）；
-   2. `python tool_news_publisher.py` & `python content_publisher.py`（下游发布链路实跑）；
+   2. `python content_publisher.py`（已内置调用 `tool_news_publisher.generate_all_landing_pages()`，严禁与 `python tool_news_publisher.py` 无故串行双跑；仅单改落地页模板/变现组件时可独立运行 `python tool_news_publisher.py`）；
    3. `python tools/verify_code_integrity.py` & `python tests/test_data_quality_gate.py`（双门禁全绿）。
 3. **CI 入口顶级自愈护盾**：CI 核心脚本（`main.py`、`content_publisher.py`、`tool_news_publisher.py`、`curator_engine.py`）的 `__main__` 须具备顶层 `try...except BaseException` 护盾，输出完整堆栈并降级自愈。
-4. **紧凑序列化守恒**：`latest_news.json` 等核心数据文件保持 `separators=(',', ':')` 紧凑格式，严禁无故切换缩进制造海量无意义 diff。
+4. **紧凑序列化守恒与原子写盘**：`latest_news.json` 等核心数据文件保持 `separators=(',', ':')` 紧凑格式，严禁无故切换缩进制造海量无意义 diff；改写 `data/*.json` 与 `public/data/*.json` 须先写 `.tmp` 再 `os.replace()` 原子替换，防止 Windows 直接截断触发 `Errno 22`。
 5. **Git 100 MiB 单文件红线与 72h 增量性能守恒**：
    - `master_archive.json` 与 `archive_*.json` 落盘必须使用 `separators=(',', ':')`，写入前剥除原始草稿大字段（`original_content`、`full_raw_text`、`raw_payload`、`wechat_*`）并按品类滚动封顶、强制执行 `<= 85 MB` 自动修剪护盾，严禁突破 GitHub 100 MiB 推送上限导致 CI 静默回滚。
    - `save_news()` 对超过 72h 的已完备历史归档条目优先本地复用 `full_text_zh` / `summary_zh` / `fact_bullets_*`，严禁反复对数千条历史数据发起阻塞式同步 HTTP 重译；`processor.py` 严禁引用未定义的 `logger`，`fetch_cross_grounding_facts()` 仅限 `category == "news"`，已标记 `_art_extracted` 的条目严禁在 `sanitize_bilingual_item()` 中单线程重复重爬。
    - 所有 Gemini `genai.Client` 必须显式设置 `http_options=types.HttpOptions(timeout=...)`；主站 `processor.py`/`topic_cluster.py`/`tweet_classifier.py`/`wechat_engine.py` 统一走 5-Key 轮换池（`GEMINI_API_KEY*`）及降级链（`gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-flash-lite-latest` -> `gemini-3-flash-preview`）；RSS 陈旧须切 `fallback_url`，GitHub 规则优先 `cdn.jsdelivr.net` 兼容 `raw.githubusercontent.com`。
    - **独立密钥隔离与 `.gitignore` 放行**：独立子系统（如 `scripts/finance_news_pipeline.py`）若启用专属密钥（`FINANCE_API_KEY`），**严禁**调用 `processor.generate_content_with_failover()` 或借用主站 `GEMINI_API_KEY*` 池；CI 须置于独立 `step` 仅注入专属 secret，失败仅降级确定性规则。新增生产脚本须在 `.gitignore` 添加 `!scripts/<name>.py` 放行，本地运行态文件（`data/finance/local_*.json*`）保持忽略。
-6. **禁慢扫描海量 JSON**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；代码检索优先 `rg` 并排除 `data/*.json`（Windows 本地未安装 `rg` 时改用 `tools/fast_index.py` 或按行过滤扫描源码）。
+6. **禁慢扫描海量 JSON 与 PowerShell 安全写法**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；Windows 本地未装 `rg` 时优先用 `tools/fast_index.py` 或按行过滤源码，多行内联 Python 须用 `@' ... '@ | python -` 避免引号与反引号解析错乱。
 7. **极速索引优先与自动同步**：定位函数、类、信源爬虫或前端逻辑前，**必须优先使用 `python tools/fast_index.py`**（`symbol` / `source` / `search` / `data` / `rules` / `tier`）或查阅 `tools/CODEBASE_INDEX.md`；索引通过 `tools/verify_code_integrity.py` 及 `.git/hooks/pre-commit` 自动同步，严禁过期漂移。
 
 ---
@@ -102,7 +102,7 @@
    - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
-4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py` 自动清锁、探测代理、校验 `updated_at` 防旧数据回退（必要时显式 `--allow-stale-data`）并完成变基推流；关键数据推送后须以 `git show HEAD:public/data/latest_news.json` 复核。
+4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py` 自动清锁、探测代理、校验 `updated_at` 防旧数据回退（必要时显式 `--allow-stale-data`）并完成变基推流；修改 `affiliate_products.json` 等非新闻仓前先 `git pull --rebase origin main`（防本地新闻滞后触发 Guard A 误回滚），关键数据推送后须以 `git show HEAD:public/data/latest_news.json` 复核。
 5. **生产域名现场抓包复核**：前端或关键数据交付后须实测访问主站 `https://ainewsradar.xyz`（Cloudflare Pages 无限流量，验收唯一准绳；`ai-radar-news.web.app` 仅作 Firebase 备用），确认 HTTP `200`、最新 `updated_at` 与新资产可读（具体探活与 Cloudflare 缓存细节见 `public/AGENTS.md` §4 与 `firebase-deploy-and-cache/SKILL.md`）。
 
 ---
@@ -111,12 +111,12 @@
 
 | 作用范围 | 文件路径 | 用途与触发场景 |
 | :--- | :--- | :--- |
-| **信源爬虫作用域规则** | `crawlers/AGENTS.md` | 39 个隔离爬虫契约（`editorial_dom.py` 图片字节门禁、各权威信源固锁与云端图文/本地零图边界） |
+| **信源爬虫作用域规则** | `crawlers/AGENTS.md` | 44 个隔离爬虫契约（`editorial_dom.py` 图片字节门禁、各权威信源固锁与云端图文/本地零图边界） |
 | **前端与静态页作用域规则** | `public/AGENTS.md` | SPA/移动端双轨同构、弹窗三池穿透、不公开独立栏目规范、CDN 直连与变现/主题防回退 |
 | **Telegram Bot 作用域规则** | `cloud_automation/telegram_bot_worker/AGENTS.md` | 双轨视觉隔离、统一横幅与可见字长、翻译密钥池、路由单测、媒体分散与 `wrangler deploy` |
 | **极速索引技能** | `.agents/skills/codebase-fast-index/SKILL.md` | `tools/fast_index.py` CLI 检索指南（符号/信源/模糊/数据/规则/层级查询） |
 | **联盟展示与主题技能** | `.agents/skills/affiliate-ui-and-theming/SKILL.md` | `monetization.js`、`page_theme.js`、光学混合商品卡与 Light/Dark/Auto 同步规范 |
 | **部署与缓存排障技能** | `.agents/skills/firebase-deploy-and-cache/SKILL.md` | Cloudflare Pages / Firebase 配额清理、CDN 缓存分层与旧数据回退排查 |
 | **Telegram Worker 运维技能** | `.agents/skills/telegram-bot-ops/SKILL.md` | Cloudflare Worker + D1 部署、单测、频道初始化与 `telegram_sync.py` 操作手册 |
-| **自动化符号与文件索引** | `tools/CODEBASE_INDEX.md` + `tools/codebase_index.json` | AST/ESM 全量符号、42 信源（39 爬虫+3 平台）、Telegram Bot 与脚本索引 |
+| **自动化符号与文件索引** | `tools/CODEBASE_INDEX.md` + `tools/codebase_index.json` | AST/ESM 全量符号、47 信源（44 爬虫+3 平台）、Telegram Bot 与脚本索引 |
 | **架构与数据契约索引** | `docs/CODE_INDEX.md` | 系统数据流图、实体字段契约、跨文件 SSR/CSR 符号依赖矩阵 |

@@ -1,6 +1,6 @@
 ---
 name: firebase-deploy-and-cache
-description: Diagnoses GitHub Actions deployment failures and stale Firebase Hosting rollouts, resolves HTTP 429 Hosting storage quota blocks via version pruning, and manages CDN Cache-Control separation and asset cache busting for AI News Radar. Use when GitHub Actions deploy fails, live pages or images stay stale after CI runs, firebase deploy fails with 429, or modifying firebase.json cache rules.
+description: Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) cache parity, HTTP 429 Hosting storage quota blocks via version pruning, and CDN asset cache busting for AI News Radar. Use when GitHub Actions deploy fails, live pages or images stay stale after CI runs, firebase deploy fails with 429, or modifying _headers or firebase.json cache rules.
 ---
 
 # Firebase Hosting Deploy & Cache Playbook
@@ -13,13 +13,13 @@ When `https://ainewsradar.xyz` or static assets appear unchanged or older than e
    - **Primary production domain**: `https://ainewsradar.xyz` is served via **Cloudflare Pages** (`ainewsradar-xyz`, unlimited bandwidth) and MUST return `HTTP 200` with the latest `updated_at` in `/data/latest_news.json`.
    - **Secondary domain**: `https://ai-radar-news.web.app` is served by Firebase Hosting (Spark plan). If it returns **`HTTP 509 Quota Exceeded`**, Firebase's free monthly bandwidth quota is exhausted; treat `https://ainewsradar.xyz` as the authoritative production endpoint.
    - Because HTML pages (`/`, `/zh`) carry CDN caching headers, append a cache-busting query string (e.g. `https://ainewsradar.xyz/?cb=<ts>` and `https://ainewsradar.xyz/data/latest_news.json?cb=<ts>`) when verifying deploys immediately.
-   - **Cloudflare TLS & PowerShell verification pitfalls**: Raw `requests.get("https://ainewsradar.xyz/...")` may receive `HTTP 403` from Cloudflare's TLS fingerprint check—use `curl_cffi.requests.get(..., impersonate="chrome124", proxies=get_proxies())` instead. In Windows PowerShell 5.1, avoid piping JSON between native executables (`|` can inject a UTF-8 BOM or mangle quotes); use `@' ... '@ | python -` or in-process Python assertions. When running `python tests/test_data_quality_gate.py` locally, set `$env:SKIP_INDEXNOW='1'` and inspect `git status` afterward so `auto_heal_dataset` does not mutate unrelated data before `tools/safe_sync.py`.
+   - **Cloudflare TLS & PowerShell verification pitfalls**: Raw `requests.get("https://ainewsradar.xyz/...")` may receive `HTTP 403` from Cloudflare's TLS fingerprint check—use `curl_cffi.requests.get(..., impersonate="chrome124", proxies=...)` instead. In Windows PowerShell 5.1, avoid piping JSON or backticked multi-line `-c "..."` strings between native executables; use `@' ... '@ | python -`. When editing non-news datasets (`data/affiliate_products.json`, `data/finance/*`), run `git pull --rebase origin main` before running `tests/test_data_quality_gate.py` (`$env:SKIP_INDEXNOW='1'`) or `python tools/safe_sync.py` so stale `latest_news.json` never triggers Guard A rollbacks against unrelated edits.
 2. **Stale-Data Rollback Diagnostics (3-Point Check)**:
    - Compare `updated_at` across local `data/latest_news.json`, `origin/main` (`git show HEAD:public/data/latest_news.json`), and live `https://ainewsradar.xyz/data/latest_news.json`.
    - Inspect Step 11 (`Commit Updated News Data to Repo`) in the last `[crawl]` Actions run: verify `tools/CODEBASE_INDEX.*` did not abort `git pull --rebase` (`Step 11` now resets `tools/CODEBASE_INDEX.*` drift before staging `data/ public/ .nojekyll`, uses `git diff --cached --quiet`, and retries `--autostash` 3 times).
    - Verify `.github/workflows/update_and_deploy.yml` keeps `paths-ignore: ['cloud_automation/**']` so Bot Worker pushes do not re-trigger static HTML builds over fresh crawls, and keep using `python tools/safe_sync.py` whose pre-commit & pre-push freshness guards block older local `data/` from overwriting newer `origin/main` (override only via `--allow-stale-data`).
 3. **Inspect GitHub Actions runs & logs on Windows (no `gh` CLI)**:
-   - `gh` is not installed in this environment. Dynamically probe the active local proxy via `python -c "import urllib.request; print(urllib.request.getproxies())"` (usually `127.0.0.1:7897` or `127.0.0.1:7890`) rather than hardcoding `7890`, and let `requests` honor the system proxy automatically when querying `https://api.github.com/repos/AInextday-ctrl/ai-news-radar/actions/...`.
+   - `gh` is not installed in this environment. Do not hardcode `7890` (often closed when local proxy listens on `7897`) and do not rely solely on `urllib.request.getproxies()` returning non-empty in background PowerShell sessions: probe `(7897, 7890)` via TCP socket or honor env vars before calling `https://api.github.com/repos/AInextday-ctrl/ai-news-radar/actions/...`.
    - Retrieve the GitHub token via `git credential fill` (`protocol=https\nhost=github.com\n\n`).
    - **Pitfall**: Never use `urllib.request` for `/actions/jobs/{job_id}/logs` — GitHub's `302` redirect to Azure Blob Storage rejects forwarded `Authorization` headers with `401`. Always use `requests.get(...)` (which strips `Authorization` cross-origin) and decode via `r.content.decode('utf-8', errors='replace')`.
 4. **Fail loud in CI**:
@@ -51,19 +51,21 @@ Even with `retainedReleaseCount` configured, frequent 24x7 deploys can leave orp
 2. **Pre-deploy CI protection**:
    - `.github/workflows/update_and_deploy.yml` installs `firebase-tools` once into `$RUNNER_TEMP/fbtools`, exports `FIREBASE_TOOLS_AUTH_JS`, and executes `python tools/prune_firebase_versions.py 2` pre-deploy (and `1` on quota retry) in **both** the `SA_KEY` and `FIREBASE_TOKEN` branches.
 3. **Manual fallback deploy**:
-   - After pruning locally (with proxy env vars active if on Windows behind `127.0.0.1:7890`), trigger:
+   - After pruning locally (with proxy env vars active if on Windows behind `(7897 / 7890)`), trigger:
      ```bash
      npx --no-install firebase-tools deploy --only hosting --project ai-radar-news --non-interactive
      ```
 
-## 3. Immutable vs Mutable Asset Caching Rules (`firebase.json`)
+## 3. Immutable vs Mutable Asset Caching Rules (`public/_headers` + `firebase.json`)
 
+- **Maintain strict parity between Cloudflare Pages (`public/_headers`) and `firebase.json`**:
+  - Primary production domain `https://ainewsradar.xyz` reads `public/_headers`; secondary Firebase Hosting reads `firebase.json`. Every cache header change or new asset rule MUST be applied to **both** files.
 - **Do not trap mutable product photos under `immutable` 1-year headers**:
   - `firebase.json` globally applies `max-age=31536000, immutable` to `**/*.webp`, which locks browsers into stale images if an image is replaced under the same filename.
-  - Keep an explicit override for mutable catalog photos in `firebase.json`:
-    - `/images/products/**` -> `Cache-Control: public, max-age=86400, stale-while-revalidate=604800`
-  - Keep scripts/styles revalidated:
-    - `**/*.@(js|css|mjs)` -> `Cache-Control: no-cache, must-revalidate`
+  - Keep explicit overrides for mutable catalog assets in both `public/_headers` and `firebase.json`:
+    - `/images/products/*` (`firebase.json`: `/images/products/**`) -> `Cache-Control: public, max-age=86400, stale-while-revalidate=604800`
+    - Scripts/styles (`/js/*`, `/css/*`, `**/*.@(js|css|mjs)`) -> `Cache-Control: no-cache, must-revalidate`
+- **Publisher Single-Entry Rule**: `content_publisher.py` already calls `tool_news_publisher.generate_all_landing_pages()`; never run both back-to-back locally (~7,876 pages regenerated twice). Offload full ~8,000-page static rebuilds + crawl to CI (`[crawl]`) whenever possible to avoid git rebase races against hourly cron runs.
 - **Instant invalidation when replacing assets or UI behavior**:
   - Bump query cache-busters (`PHOTO_VER` in `public/js/monetization.js` and `?v=<N>` query params on `monetization.js` / `page_theme.js` in static publishers and HTML).
   - For `public/js/app-v746.min.js` (matched by `**/js/*-v*.min.js` `immutable` 1-year rule, and filename-locked by CI Assertion 22), keep the filename intact and bump `/js/app-v746.min.js?v=<N>` in `public/index.html` and `public/zh/index.html`.
