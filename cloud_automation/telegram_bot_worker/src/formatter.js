@@ -358,6 +358,19 @@ export function formatEditorialListItem({ index, sourceName, title, url, lang = 
 }
 
 /**
+ * Full, unmasked VIP headline entry (NO `░░░░` redaction) — clear title + lock badge,
+ * linking straight to VIP unlock/reader deep link.
+ */
+export function formatVipHeadlineItem({ sourceName, title, url, lang = "en", maxLen = 0 }) {
+  const cjk = isCjkLang(lang);
+  let cleanTitle = cjk ? applyCjkSpacing(title) : String(title || "").trim();
+  if (maxLen > 0 && cleanTitle.length > maxLen) {
+    cleanTitle = `${cleanTitle.slice(0, maxLen - 1).trim()}…`;
+  }
+  return `🔒 <b>${escapeHtml(sourceName)}</b> · <a href="${url}">${escapeHtml(cleanTitle)}</a>`;
+}
+
+/**
  * Classified redacted teaser line with crisp chevron and neutral gray monospace bar (`<code>░░░░</code>`).
  */
 export function formatMaskedTeaserItem({ sourceName, visibleSnippet, url, lang = "en" }) {

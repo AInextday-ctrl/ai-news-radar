@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { getChannelProfile, getPricingPlans, getSourceAuthorityScore, isPremiumSource } from "../src/config.js";
-import { areSameStory, rankAndDisperseNews } from "../src/ranker.js";
+import { areSameStory, interleaveBySource, rankAndDisperseNews } from "../src/ranker.js";
 import {
   buildLanguageInlineKeyboard,
   buildPersistentKeyboard,
@@ -664,7 +664,7 @@ test("dual-track pricing supports single finance pass and exact 30%-off (7折) b
   assert.equal(bundleStd.plans.year.price, 69.86);
 });
 
-test("scheduled finance push shows ALL titles without hiding when <= 5 items (e.g. 3 items), and masks 6+ when > 5", async () => {
+test("scheduled finance push shows ALL titles without hiding (zero redaction bars) and interleaves outlets", async () => {
   const mockEnv = {
     BOT_USERNAME: "AINewsRadarxyBot",
     TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
@@ -686,7 +686,7 @@ test("scheduled finance push shows ALL titles without hiding when <= 5 items (e.
   const built3 = await buildFinanceScheduledMessage(mockEnv, threeFin, { lang: "zh-hans", slotLabel: "US Macro" });
   assert.equal(built3.visibleItems.length, 3);
   assert.equal(built3.maskedItems.length, 0);
-  assert.ok(!built3.text.includes("░░░░"), "When <= 5 finance items exist (e.g. 3), ZERO titles may be hidden");
+  assert.ok(!built3.text.includes("░░░░"), "Must NEVER render hidden/redacted bars");
   assert.ok(built3.text.includes("?start=finrt_fn_1"));
   assert.ok(built3.text.includes("?start=finrt_fn_3"));
   assert.ok(!built3.text.includes("?start=fin_"), "Channel push detail links must strictly use finrt_ (VIP only)");
@@ -702,13 +702,14 @@ test("scheduled finance push shows ALL titles without hiding when <= 5 items (e.
 
   const built8 = await buildFinanceScheduledMessage(mockEnv, eightFin, { lang: "zh-hans", slotLabel: "US Macro" });
   assert.equal(built8.visibleItems.length, 5, "Should expose top 5 clear titles");
-  assert.equal(built8.maskedItems.length, 3, "Items 6..8 should move to masked block");
-  assert.ok(built8.text.includes("░░░░"), "Should mask items 6+");
+  assert.equal(built8.maskedItems.length, 3, "Items 6..8 should appear in VIP headline section");
+  assert.ok(!built8.text.includes("░░░░"), "VIP finance headlines must remain clear & unmasked");
+  assert.ok(built8.text.includes("日本央行释放缩减购债信号"), "Item 6 full title must be visible without truncation");
   for (const vis of built8.visibleItems) {
     assert.ok(built8.text.includes(`?start=finrt_${vis.id}`), `Visible finance item ${vis.id} must link with finrt_`);
   }
   for (const msk of built8.maskedItems) {
-    assert.ok(built8.text.includes(`?start=finvip_${msk.id}`), `Masked finance item ${msk.id} must link with finvip_`);
+    assert.ok(built8.text.includes(`?start=finvip_${msk.id}`), `VIP finance item ${msk.id} must link with finvip_`);
   }
 });
 
@@ -1422,6 +1423,210 @@ test("channel posts emit track-aware translate links and support 1-click DM tran
       tgCalls.some((c) => (c.body?.caption || c.body?.text || "").includes("经济财经精选")),
       "Picking target language from finance translate flow must open Finance DM briefing"
     );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("un-checked-in user /start & /today are gated behind check-in credits (no auto-dump of 7 AI items)", async () => {
+  const nowIso = new Date().toISOString();
+  const sampleNews = [
+    { id: "pt_1", category: "news", source: "Bloomberg", is_premium: 1, published_at: nowIso, title_en: "Alpha Chips", title_zh: "芯片新突破", body_zh: "正文内容甲" },
+    { id: "pt_2", category: "news", source: "Financial Times", is_premium: 1, published_at: nowIso, title_en: "Beta Cloud", title_zh: "云端大单", body_zh: "正文内容乙" },
+  ];
+  const users = new Map([
+    [6001, { user_id: 6001, username: "newbie", first_name: "N", lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }],
+  ]);
+  const checkins = new Set();
+  const dailyReads = [];
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "test-token",
+    DAILY_CHECKIN_POINTS: "10",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM users WHERE user_id")) return users.get(this._args[0]) || null;
+            if (sql.includes("FROM daily_checkins")) return checkins.has(this._args[0]) ? { streak_days: 1 } : null;
+            if (sql.includes("FROM articles WHERE id")) return sampleNews.find((a) => a.id === this._args[0]) || null;
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM daily_reads")) return { results: dailyReads.filter((r) => r.user_id === this._args[0]) };
+            if (sql.includes("is_premium = 1")) return { results: sampleNews };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT OR IGNORE INTO daily_checkins")) checkins.add(this._args[0]);
+            if (sql.includes("INSERT OR IGNORE INTO daily_reads")) {
+              const [user_id, read_date, article_id, tier] = this._args;
+              dailyReads.push({ user_id, read_date, article_id, tier });
+            }
+            if (sql.includes("UPDATE users SET pending_article_id")) {
+              const [pid, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) u.pending_article_id = pid;
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Bare /start BEFORE check-in -> sends welcome + 0-credit check-in gate, NEVER dumps AI briefing
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 6001, type: "private" }, from: { id: 6001, language_code: "zh-hans" }, text: "/start" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body.text || "").includes("当前积分余额：0 积分")));
+    assert.ok(!tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("芯片新突破")));
+
+    // 2. /today BEFORE check-in -> gated behind 0 credits
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 6001, type: "private" }, from: { id: 6001, language_code: "zh-hans" }, text: "/today" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body.text || "").includes("当前积分余额：0 积分")));
+    assert.ok(!tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("芯片新突破")));
+
+    // 3. After /checkin -> receives +10 credits, then /today shows briefing with credit balance
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 6001, type: "private" }, from: { id: 6001, language_code: "zh-hans" }, text: "/checkin" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body.text || "").includes("+10 积分")));
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 6001, type: "private" }, from: { id: 6001, language_code: "zh-hans" }, text: "/today" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("芯片新突破")));
+    assert.ok(tgCalls.some((c) => (c.body.caption || c.body.text || "").includes("10/10")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("source interleaving prevents clumping identical outlets across unrelated stories while preserving same-story authority", () => {
+  const stories = [
+    { id: "b1", source: "Bloomberg", is_premium: 1, published_at: "2026-12-16T08:00:00Z", title_en: "Alpha robotics factory opens in Austin" },
+    { id: "b2", source: "Bloomberg", is_premium: 1, published_at: "2026-12-16T07:55:00Z", title_en: "Quantum encryption milestone reached in Zurich" },
+    { id: "b3", source: "Bloomberg", is_premium: 1, published_at: "2026-12-16T07:50:00Z", title_en: "Solar grid batteries cut cloud power bills" },
+    { id: "ft1", source: "Financial Times", is_premium: 1, published_at: "2026-12-16T07:45:00Z", title_en: "London biotech raises series C funding" },
+    { id: "wsj1", source: "Wall Street Journal", is_premium: 1, published_at: "2026-12-16T07:40:00Z", title_en: "Semiconductor tariff talks resume in Geneva" },
+    { id: "nyt1", source: "The New York Times", is_premium: 1, published_at: "2026-12-16T07:35:00Z", title_en: "Medical imaging startup clears FDA trial" },
+  ];
+
+  const ranked = rankAndDisperseNews(stories);
+  const sources = ranked.primaryLeads.map((a) => a.source);
+  for (let i = 1; i < sources.length; i += 1) {
+    assert.notEqual(sources[i], sources[i - 1], `Adjacent items ${i - 1} and ${i} must not share source ${sources[i]}`);
+  }
+  assert.deepEqual(sources.slice(0, 3), ["Bloomberg", "Financial Times", "Wall Street Journal"]);
+
+  const direct = interleaveBySource(stories);
+  assert.notEqual(direct[0].source, direct[1].source);
+});
+
+test("public real-time flash includes 1 high-value AI leader + 1 latest tool, unmasked VIP titles, and strict zero-repeat", async () => {
+  const nowIso = "2026-12-16T08:30:00Z";
+  const wave = [
+    { id: "n1", category: "news", source: "Bloomberg", is_premium: 1, published_at: nowIso, title_en: "OpenAI launches enterprise coding workspace", title_zh: "OpenAI 发布企业级编程工作台", pushed_public: 0 },
+    { id: "n2", category: "news", source: "Bloomberg", is_premium: 1, published_at: "2026-12-16T08:25:00Z", title_en: "Anthropic secures sovereign cloud partnership", title_zh: "Anthropic 达成主权云合作", pushed_public: 0 },
+    { id: "n3", category: "news", source: "Financial Times", is_premium: 1, published_at: "2026-12-16T08:20:00Z", title_en: "ASML ships high-NA lithography units to Japan", title_zh: "ASML 向日本交付高数值孔径光刻机", pushed_public: 0 },
+    { id: "n4", category: "news", source: "Wall Street Journal", is_premium: 1, published_at: "2026-12-16T08:15:00Z", title_en: "Nvidia ramps Rubin wafer allocation at TSMC", title_zh: "英伟达在台积电提升 Rubin 晶圆产能", pushed_public: 0 },
+    { id: "n5", category: "news", source: "Reuters", is_premium: 0, published_at: "2026-12-16T08:10:00Z", title_en: "EU drafts compute transparency rules for labs", title_zh: "欧盟起草算力透明度规则", pushed_public: 0 },
+    { id: "c_rt", category: "celebrity", source: "@random", author: '{"handle":"@random"}', published_at: nowIso, title_en: "RT @someone: cool!", pushed_public: 0 },
+    { id: "c_val", category: "celebrity", source: "@karpathy", author: '{"handle":"@karpathy"}', published_at: "2026-12-16T08:18:00Z", title_en: "Detailed breakdown of reasoning model inference scaling and agent memory benchmarks", title_zh: "推理模型算力缩放与智能体记忆基准深度解析", pushed_public: 0 },
+    { id: "t1", category: "tools", source: "GitHub", published_at: nowIso, title_en: "OpenCoder CLI — Local Multi-Agent Refactoring Engine", title_zh: "OpenCoder CLI — 本地多智能体重构引擎", pushed_public: 0 },
+    { id: "t2", category: "tools", source: "ProductHunt", published_at: "2026-12-16T08:05:00Z", title_en: "VoiceFlow Studio", pushed_public: 0 },
+    { id: "n_old", category: "news", source: "CNBC", is_premium: 0, published_at: nowIso, title_en: "Already pushed breaking item", pushed_public: 1 },
+  ];
+
+  const stateStore = new Map();
+  const markedPushed = new Set();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DEFAULT_LANG: "zh-hans",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM system_state")) {
+              const val = stateStore.get(this._args[0]);
+              return val !== undefined ? { value: val } : null;
+            }
+            return null;
+          },
+          async all() {
+            if (sql.includes("GROUP BY source")) return { results: [{ source: "Bloomberg", cnt: 5 }] };
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("INSERT INTO system_state")) {
+              stateStore.set(this._args[0], this._args[1]);
+            }
+            if (sql.includes("UPDATE articles SET pushed_public = 1")) {
+              markedPushed.add(String(this._args[0]));
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    const res1 = await pushPublicRealtimeFlash(mockEnv, wave);
+    assert.equal(res1.ok, true);
+    assert.equal(res1.hasCeleb, true);
+    assert.equal(res1.hasTool, true);
+
+    const out = tgCalls[0]?.body?.caption || tgCalls[0]?.body?.text || "";
+    assert.ok(!out.includes("Already pushed breaking item"), "Already pushed_public=1 item must be skipped");
+    assert.ok(!out.includes("░░░░"), "Real-time VIP titles must NOT be masked with ░░░░");
+    assert.ok(out.includes("@karpathy"), "Must select substantive original AI leader insight over RT fluff");
+    assert.ok(out.includes("OpenCoder CLI"), "Must include latest AI tool");
+    assert.ok(out.includes("另有 +1 条 🔒 VIP 解锁"), "Extra unpushed items must note VIP unlock");
+    assert.ok(getVisibleHtmlLength(out) <= 995, "Real-time flash must stay <= 995 visible chars for native sendPhoto");
+    assert.ok(markedPushed.has("n1") && markedPushed.has("c_val") && markedPushed.has("t1"));
+
+    // Second wave with exact same items MUST skip completely (strict zero-repeat!)
+    const res2 = await pushPublicRealtimeFlash(mockEnv, wave);
+    assert.equal(res2.ok, false, "Pushed items must NEVER be pushed a second time");
   } finally {
     globalThis.fetch = origFetch;
   }

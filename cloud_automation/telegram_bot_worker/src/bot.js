@@ -9,7 +9,7 @@
  * - USDT (TRC20 / Base USDC & USDT) checkout & instant verification
  */
 
-import { TOKEN_CONTRACTS, getAdminIds, getPricingPlans, getQuotas, isAdmin, normalizeProductLine } from "./config.js";
+import { TOKEN_CONTRACTS, getAdminIds, getArticlePointCost, getPricingPlans, getQuotas, isAdmin, normalizeProductLine } from "./config.js";
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
@@ -51,8 +51,8 @@ import {
   buildLanguageInlineKeyboard,
   buildPersistentKeyboard,
   detectLanguage,
-  extractTeaserPrefix,
   getLangMeta,
+  isCjkLang,
   localizeSource,
   matchKeyboardAction,
   t,
@@ -62,8 +62,8 @@ import {
   applyCjkSpacing,
   formatArticleCaptionHtml,
   formatEditorialListItem,
-  formatMaskedTeaserItem,
   formatTweetCardHtml,
+  formatVipHeadlineItem,
   paginateArticleBody,
   stripRedundantTweetPrefix,
   TRACK_DIVIDER_AI,
@@ -108,17 +108,53 @@ function resolvePendingTranslationTrack(pendingId) {
   return null;
 }
 
-async function dispatchTranslatedBriefingDm(env, user, track = "ai", { introText = "" } = {}) {
-  if (track === "fin") {
-    return sendFinanceBriefingDm(env, user, { introText });
-  }
-  return sendTodayBriefingDm(env, user, { introText });
+async function sendCheckinPointsGateDm(env, user, track = "ai") {
+  const lang = user.lang || "en";
+  const quotas = getQuotas(env);
+  const vipCb = track === "fin" ? "vip:track:finance" : "vip:track:bundle";
+  const langCb = track === "fin" ? "menu:lang:fin" : "menu:lang:ai";
+  await sendMessage(
+    env,
+    user.user_id,
+    t(lang, "needCheckinPointsGate", { dailyPoints: quotas.dailyPoints }),
+    {
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
+          [
+            { text: t(lang, "btnVip"), callback_data: vipCb },
+            { text: t(lang, "btnLang"), callback_data: langCb },
+          ],
+        ],
+      },
+    }
+  );
 }
 
-async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
+async function dispatchTranslatedBriefingDm(env, user, track = "ai", { introText = "", allowPreview = false } = {}) {
+  if (track === "fin") {
+    return sendFinanceBriefingDm(env, user, { introText, allowPreview });
+  }
+  return sendTodayBriefingDm(env, user, { introText, allowPreview });
+}
+
+async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = false } = {}) {
   const lang = user.lang || "en";
   const vip = isUserVip(user);
   const quotas = getQuotas(env);
+  let effectiveIntro = introText;
+  if (!vip) {
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (!qState.checkedIn && !allowPreview) {
+      return sendCheckinPointsGateDm(env, user, "ai");
+    }
+    if (!effectiveIntro && qState.checkedIn) {
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      effectiveIntro = isZh
+        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费 2 分/篇 · ⚡ 快讯 1 分/篇）</i>`
+        : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)</i>`;
+    }
+  }
   const { freePremium, freeStandard, maskedTeasers } = await getTodayOrderedBriefing(env, {
     premiumLimit: quotas.premium,
     standardLimit: quotas.standard,
@@ -132,8 +168,8 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
     t(lang, "aiTrackQuote"),
     "",
   ];
-  if (introText) {
-    lines.push(introText, "");
+  if (effectiveIntro) {
+    lines.push(effectiveIntro, "");
   }
 
   const aiTitleMap = await localizeArticlesBatch(
@@ -190,11 +226,12 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
         lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
       } else {
         lines.push(
-          formatMaskedTeaserItem({
+          formatVipHeadlineItem({
             sourceName: src,
-            visibleSnippet: extractTeaserPrefix(tTitle, lang),
+            title: tTitle,
             url,
             lang,
+            maxLen: isCjkLang(lang) ? 44 : 74,
           })
         );
       }
@@ -225,10 +262,23 @@ async function sendTodayBriefingDm(env, user, { introText = "" } = {}) {
   });
 }
 
-async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
+async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview = false } = {}) {
   const lang = user.lang || "en";
   const finVip = isUserFinVip(user);
   const quotas = getQuotas(env);
+  let effectiveIntro = introText;
+  if (!finVip) {
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (!qState.checkedIn && !allowPreview) {
+      return sendCheckinPointsGateDm(env, user, "fin");
+    }
+    if (!effectiveIntro && qState.checkedIn) {
+      const isZh = lang === "zh-hans" || lang === "zh-hant";
+      effectiveIntro = isZh
+        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（💎 付费财经 2 分/篇）</i>`
+        : `🪙 <i>Credits Balance: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (💎 2 pts / report)</i>`;
+    }
+  }
   const { freeFinance, maskedFinance } = await getTodayOrderedFinanceBriefing(env, {
     freeLimit: quotas.finance,
     teaserLimit: finVip ? 10 : 5,
@@ -241,8 +291,8 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
     t(lang, "finTrackQuote"),
     "",
   ];
-  if (introText) {
-    lines.push(introText, "");
+  if (effectiveIntro) {
+    lines.push(effectiveIntro, "");
   }
 
   const finDmTitleMap = await localizeArticlesBatch(env, [...freeFinance, ...maskedFinance], lang);
@@ -278,11 +328,12 @@ async function sendFinanceBriefingDm(env, user, { introText = "" } = {}) {
         lines.push(`▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(tTitle)}</a>`);
       } else {
         lines.push(
-          formatMaskedTeaserItem({
+          formatVipHeadlineItem({
             sourceName: src,
-            visibleSnippet: extractTeaserPrefix(tTitle, lang),
+            title: tTitle,
             url,
             lang,
+            maxLen: isCjkLang(lang) ? 44 : 74,
           })
         );
       }
@@ -322,6 +373,12 @@ async function sendPremiumListDm(env, user) {
   const lang = user.lang || "en";
   const vip = isUserVip(user);
   const quotas = getQuotas(env);
+  if (!vip) {
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (!qState.checkedIn) {
+      return sendCheckinPointsGateDm(env, user, "ai");
+    }
+  }
   const { freePremium } = await getTodayOrderedBriefing(env, {
     premiumLimit: quotas.premium,
     standardLimit: 0,
@@ -353,11 +410,12 @@ async function sendPremiumListDm(env, user) {
       lines.push(formatEditorialListItem({ index: i + 1, sourceName: src, title: premTitle, url, lang }), "");
     } else {
       lines.push(
-        formatMaskedTeaserItem({
+        formatVipHeadlineItem({
           sourceName: src,
-          visibleSnippet: extractTeaserPrefix(premTitle, lang),
+          title: premTitle,
           url,
           lang,
+          maxLen: isCjkLang(lang) ? 44 : 74,
         })
       );
     }
@@ -1070,24 +1128,30 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
         }
       }
 
+      const cost = getArticlePointCost(article, getQuotas(env));
       if (!qState.checkedIn) {
         await setPendingArticle(env, user.user_id, article.id);
-        await sendMessage(env, user.user_id, t(lang, "needCheckinFirst"), {
-          reply_markup: {
-            inline_keyboard: [
-              [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-              [
-                { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-                { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+        await sendMessage(
+          env,
+          user.user_id,
+          t(lang, "needCheckinFirst", { cost, dailyPoints: qState.dailyPoints }),
+          {
+            reply_markup: {
+              inline_keyboard: [
+                [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
+                [
+                  { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
+                  { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+                ],
               ],
-            ],
-          },
-        });
+            },
+          }
+        );
         return;
       }
 
       if (!alreadyReadToday) {
-        if (qState.finLeft <= 0) {
+        if (qState.finLeft <= 0 || qState.pointsLeft < cost) {
           const vipBanner = await buildFinVipUnlockBannerHtml(env, lang);
           await sendMessage(
             env,
@@ -1095,6 +1159,8 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
             t(lang, "quotaReached", {
               used: qState.finUsed,
               max: qState.finMax,
+              pointsLeft: qState.pointsLeft,
+              dailyPoints: qState.dailyPoints,
               tierName: t(lang, "tierFinance"),
               vipBanner,
             }),
@@ -1161,24 +1227,30 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
         }
       }
 
+      const cost = getArticlePointCost(article, getQuotas(env));
       if (!qState.checkedIn) {
-        // Save this article so clicking "Daily Check-in" immediately opens it!
+        // Save this article so clicking "Daily Check-in" immediately unlocks it with newly claimed credits!
         await setPendingArticle(env, user.user_id, article.id);
-        await sendMessage(env, user.user_id, t(lang, "needCheckinFirst"), {
-          reply_markup: {
-            inline_keyboard: [
-              [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
-              [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
-            ],
-          },
-        });
+        await sendMessage(
+          env,
+          user.user_id,
+          t(lang, "needCheckinFirst", { cost, dailyPoints: qState.dailyPoints }),
+          {
+            reply_markup: {
+              inline_keyboard: [
+                [{ text: t(lang, "btnCheckin"), callback_data: "checkin" }],
+                [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
+              ],
+            },
+          }
+        );
         return;
       }
 
       if (!alreadyReadToday) {
         const isPrem = Boolean(article.is_premium);
         const left = isPrem ? qState.premLeft : qState.stdLeft;
-        if (left <= 0) {
+        if (left <= 0 || qState.pointsLeft < cost) {
           const vipBanner = await buildVipUnlockBannerHtml(env, lang);
           await sendMessage(
             env,
@@ -1186,6 +1258,8 @@ async function openArticleForUser(env, user, articleId, { mode = "free" } = {}) 
             t(lang, "quotaReached", {
               used: isPrem ? qState.premUsed : qState.stdUsed,
               max: isPrem ? qState.premMax : qState.stdMax,
+              pointsLeft: qState.pointsLeft,
+              dailyPoints: qState.dailyPoints,
               tierName: t(lang, isPrem ? "tierPremium" : "tierStandard"),
               vipBanner,
             }),
@@ -1405,6 +1479,8 @@ async function handleCheckinAction(env, user) {
 
   const summaryMsg = t(lang, alreadyCheckedIn ? "checkinAlready" : "checkinSuccess", {
     streak,
+    dailyPoints: q.dailyPoints,
+    pointsLeft: q.pointsLeft,
     premLeft: q.premLeft,
     premMax: q.premMax,
     stdLeft: q.stdLeft,
@@ -1888,6 +1964,7 @@ async function handlePrivateMessage(env, msg) {
           const meta = getLangMeta(lang);
           return dispatchTranslatedBriefingDm(env, user, trTrack, {
             introText: t(lang, "channelTranslateReady", { langName: meta.nativeName }),
+            allowPreview: true,
           });
         }
         await setPendingArticle(env, user.user_id, trTrack === "fin" ? "__tr_fin__" : "__tr_ai__");
@@ -1910,11 +1987,18 @@ async function handlePrivateMessage(env, msg) {
       return;
     }
 
-    // Standard /start: welcome + install persistent bottom menu buttons + show today's briefing
+    // Standard /start: welcome + persistent keyboard; NEVER auto-push 7 AI articles before check-in!
     await sendMessage(env, user.user_id, t(lang, "welcomeDm"), {
       reply_markup: buildPersistentKeyboard(lang),
     });
-    return sendTodayBriefingDm(env, user);
+    if (isUserAnyVip(user)) {
+      return sendTodayBriefingDm(env, user);
+    }
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (qState.checkedIn) {
+      return sendTodayBriefingDm(env, user);
+    }
+    return sendCheckinPointsGateDm(env, user, "ai");
   }
 
   // 3. Slash commands fallback
@@ -2287,11 +2371,18 @@ async function handleCallbackQuery(env, cb) {
         await setPendingArticle(env, user.user_id, null);
         const trTrack = resolvePendingTranslationTrack(targetId);
         if (trTrack) {
-          return dispatchTranslatedBriefingDm(env, user, trTrack);
+          return dispatchTranslatedBriefingDm(env, user, trTrack, { allowPreview: true });
         }
         return openArticleForUser(env, user, targetId);
       }
-      return sendTodayBriefingDm(env, user);
+      if (isUserAnyVip(user)) {
+        return sendTodayBriefingDm(env, user);
+      }
+      const qState = await getUserDailyQuotaState(env, user.user_id);
+      if (qState.checkedIn) {
+        return sendTodayBriefingDm(env, user);
+      }
+      return sendCheckinPointsGateDm(env, user, "ai");
     }
     return;
   }
@@ -2560,7 +2651,11 @@ export async function handleTelegramUpdate(env, update) {
     }
     if (/^\/pushflash(?:@\w+)?\b/i.test(text) && post.chat?.id) {
       const latestRes = await env.DB.prepare(
-        "SELECT * FROM articles WHERE category = 'news' ORDER BY is_premium DESC, published_at DESC LIMIT 20"
+        `SELECT * FROM articles
+         WHERE category IN ('news', 'celebrity', 'tools', 'freebies', 'consumer_ai')
+           AND COALESCE(pushed_public, 0) = 0
+         ORDER BY is_premium DESC, published_at DESC
+         LIMIT 40`
       ).all();
       await pushPublicRealtimeFlash(env, latestRes.results || []);
       return;

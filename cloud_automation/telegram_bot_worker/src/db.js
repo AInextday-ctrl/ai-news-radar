@@ -4,7 +4,7 @@
 
 import { getQuotas, getUtcDateStr, normalizeProductLine } from "./config.js";
 import { detectLanguage, localizeSource } from "./i18n.js";
-import { areSameStory, rankAndDisperseNews } from "./ranker.js";
+import { areSameStory, interleaveBySource, rankAndDisperseNews } from "./ranker.js";
 
 const _migratedDbs = new WeakSet();
 
@@ -281,10 +281,22 @@ export async function getUserDailyQuotaState(env, userId) {
     else stdUsed += 1;
   }
 
+  const dailyPoints = quotas.dailyPoints || 10;
+  const pointsEarned = checkin ? dailyPoints : 0;
+  const pointsUsed =
+    premUsed * (quotas.costPremium || 2) +
+    finUsed * (quotas.costFinance || 2) +
+    stdUsed * (quotas.costStandard || 1);
+  const pointsLeft = Math.max(0, pointsEarned - pointsUsed);
+
   return {
     today,
     checkedIn: Boolean(checkin),
     streak: checkin?.streak_days || 0,
+    dailyPoints,
+    pointsEarned,
+    pointsUsed,
+    pointsLeft,
     premUsed,
     stdUsed,
     finUsed,
@@ -336,36 +348,57 @@ export async function getTodayOrderedBriefing(env, { premiumLimit = 2, standardL
   const { primaryLeads, followups } = rankAndDisperseNews([...allPrem, ...allStd]);
   const usedIds = new Set();
 
+  const premPool = interleaveBySource(
+    [...primaryLeads, ...followups].filter((item) => Number(item.is_premium || 0) === 1)
+  );
   const freePremium = [];
-  for (const item of [...primaryLeads, ...followups]) {
+  for (const item of premPool) {
     if (freePremium.length >= premiumLimit) break;
-    if (Number(item.is_premium || 0) === 1 && !usedIds.has(item.id)) {
+    if (!usedIds.has(item.id)) {
       freePremium.push(item);
       usedIds.add(item.id);
     }
   }
 
+  const lastPremSrc = freePremium.length ? freePremium[freePremium.length - 1]?.source || "" : "";
+  const stdPrimaryPool = interleaveBySource(
+    primaryLeads.filter(
+      (item) => Number(item.is_premium || 0) === 0 && !usedIds.has(item.id) && !freePremium.some((p) => areSameStory(p, item))
+    ),
+    { avoidFirstSource: lastPremSrc }
+  );
   const freeStandard = [];
-  for (const item of primaryLeads) {
+  for (const item of stdPrimaryPool) {
     if (freeStandard.length >= standardLimit) break;
-    if (Number(item.is_premium || 0) !== 0 || usedIds.has(item.id)) continue;
-    if (freePremium.some((p) => areSameStory(p, item))) continue;
-    freeStandard.push(item);
-    usedIds.add(item.id);
+    if (!usedIds.has(item.id)) {
+      freeStandard.push(item);
+      usedIds.add(item.id);
+    }
   }
   if (freeStandard.length < standardLimit) {
-    for (const item of [...primaryLeads, ...followups]) {
+    const stdFallbackPool = interleaveBySource(
+      [...primaryLeads, ...followups].filter((item) => Number(item.is_premium || 0) === 0 && !usedIds.has(item.id)),
+      { avoidFirstSource: freeStandard.length ? freeStandard[freeStandard.length - 1]?.source || "" : lastPremSrc }
+    );
+    for (const item of stdFallbackPool) {
       if (freeStandard.length >= standardLimit) break;
-      if (Number(item.is_premium || 0) === 0 && !usedIds.has(item.id)) {
+      if (!usedIds.has(item.id)) {
         freeStandard.push(item);
         usedIds.add(item.id);
       }
     }
   }
 
-  // Masked teasers prioritize remaining distinct leads first, then reverse-ordered secondary perspectives
+  // VIP headline list: prioritize remaining distinct leads with strict source interleaving (never clump same outlet!)
+  const remainingPrimary = primaryLeads.filter((item) => !usedIds.has(item.id));
+  const remainingFollowups = followups.filter((item) => !usedIds.has(item.id));
+  const lastStdSrc = freeStandard.length ? freeStandard[freeStandard.length - 1]?.source || "" : lastPremSrc;
+  const interleavedVip = [
+    ...interleaveBySource(remainingPrimary, { avoidFirstSource: lastStdSrc }),
+    ...interleaveBySource(remainingFollowups),
+  ];
   const maskedTeasers = [];
-  for (const item of [...primaryLeads, ...followups]) {
+  for (const item of interleavedVip) {
     if (maskedTeasers.length >= teaserLimit) break;
     if (!usedIds.has(item.id)) {
       maskedTeasers.push(item);
@@ -399,7 +432,7 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
   const usedIds = new Set();
   const freeFinance = [];
 
-  for (const item of primaryLeads) {
+  for (const item of interleaveBySource(primaryLeads)) {
     if (freeFinance.length >= freeLimit) break;
     if (!usedIds.has(item.id)) {
       freeFinance.push(item);
@@ -407,7 +440,8 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
     }
   }
   if (freeFinance.length < freeLimit) {
-    for (const item of followups) {
+    const lastFreeSrc = freeFinance.length ? freeFinance[freeFinance.length - 1]?.source || "" : "";
+    for (const item of interleaveBySource(followups, { avoidFirstSource: lastFreeSrc })) {
       if (freeFinance.length >= freeLimit) break;
       if (!usedIds.has(item.id)) {
         freeFinance.push(item);
@@ -416,8 +450,14 @@ export async function getTodayOrderedFinanceBriefing(env, { freeLimit = 5, tease
     }
   }
 
+  const lastFinSrc = freeFinance.length ? freeFinance[freeFinance.length - 1]?.source || "" : "";
+  const remFinPrimary = interleaveBySource(
+    primaryLeads.filter((item) => !usedIds.has(item.id)),
+    { avoidFirstSource: lastFinSrc }
+  );
+  const remFinFollow = interleaveBySource(followups.filter((item) => !usedIds.has(item.id)));
   const maskedFinance = [];
-  for (const item of [...primaryLeads, ...followups]) {
+  for (const item of [...remFinPrimary, ...remFinFollow]) {
     if (maskedFinance.length >= teaserLimit) break;
     if (!usedIds.has(item.id)) {
       maskedFinance.push(item);

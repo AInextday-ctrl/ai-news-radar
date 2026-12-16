@@ -18,13 +18,13 @@ import {
 } from "./db.js";
 import {
   formatEditorialListItem,
-  formatMaskedTeaserItem,
+  formatVipHeadlineItem,
   stripRedundantTweetPrefix,
   TRACK_DIVIDER_AI,
   TRACK_DIVIDER_FINANCE,
 } from "./formatter.js";
-import { extractTeaserPrefix, localizeSource, t } from "./i18n.js";
-import { rankAndDisperseNews } from "./ranker.js";
+import { isCjkLang, localizeSource, t } from "./i18n.js";
+import { interleaveBySource, rankAndDisperseNews } from "./ranker.js";
 import { escapeHtml, getVisibleHtmlLength, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
@@ -318,14 +318,16 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     }
   }
 
-  // Non-VIP masked preview block: neutral gray redacted bar (`<code>░░░░</code>`)
+  // VIP intelligence section: full clear titles (NO `░░░░` hiding!) with strict multi-source dispersion
+  const vipTitleCap = isCjkLang(lang) ? 42 : 70;
   const maskedHeaderLines = maskedTeasers.length ? [t(lang, "sectionMaskedVip"), ""] : [];
   const maskedItemLines = maskedTeasers.map((a) =>
-    formatMaskedTeaserItem({
+    formatVipHeadlineItem({
       sourceName: localizeSource(a.source, lang),
-      visibleSnippet: extractTeaserPrefix(titleOf(a), lang),
+      title: titleOf(a),
       url: buildVipArticleDeepLink(env, a.id),
       lang,
+      maxLen: vipTitleCap,
     })
   );
 
@@ -425,9 +427,12 @@ export async function buildFinanceScheduledMessage(
   if (!pool.length) return null;
 
   const { primaryLeads, followups } = rankAndDisperseNews(pool, { recentlyPushed });
-  const combined = [...primaryLeads];
+  const interleavedLeads = interleaveBySource(primaryLeads);
+  const lastLeadSrc = interleavedLeads.length ? interleavedLeads[interleavedLeads.length - 1]?.source || "" : "";
+  const interleavedFollows = interleaveBySource(followups, { avoidFirstSource: lastLeadSrc });
+  const combined = [...interleavedLeads];
   const seen = new Set(combined.map((a) => String(a.id)));
-  for (const f of followups) {
+  for (const f of interleavedFollows) {
     if (!seen.has(String(f.id))) {
       combined.push(f);
       seen.add(String(f.id));
@@ -435,11 +440,13 @@ export async function buildFinanceScheduledMessage(
   }
   if (!combined.length) return null;
 
-  // Dynamic threshold rule:
-  // If total <= 5 (e.g. 3 items), show ALL titles cleanly with 0 hidden/masked lines.
-  // If total > 5, show top 5 visible titles and hide 6+ behind redacted mask bars.
+  // Top 5 featured headlines + remaining VIP titles (FULL unmasked titles, diverse sources interleaved)
   const visibleItems = combined.slice(0, 5);
-  const maskedItems = combined.length > 5 ? combined.slice(5, 10) : [];
+  const lastVisSrc = visibleItems.length ? visibleItems[visibleItems.length - 1]?.source || "" : "";
+  const maskedItems =
+    combined.length > 5
+      ? interleaveBySource(combined.slice(5, 10), { avoidFirstSource: lastVisSrc })
+      : [];
   const allShown = [...visibleItems, ...maskedItems];
 
   const sectionKey = combined.length <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5";
@@ -470,15 +477,17 @@ export async function buildFinanceScheduledMessage(
     );
   }
 
+  const finTitleCap = isCjkLang(lang) ? 42 : 70;
   const finMaskedHeaderLines = maskedItems.length
     ? [t(lang, "sectionFinanceMasked", { hidden: combined.length - visibleItems.length }), ""]
     : [];
   const finMaskedItemLines = maskedItems.map((a) =>
-    formatMaskedTeaserItem({
+    formatVipHeadlineItem({
       sourceName: localizeSource(a.source, lang),
-      visibleSnippet: extractTeaserPrefix(finTitleOf(a), lang),
+      title: finTitleOf(a),
       url: buildFinanceVipDeepLink(env, a.id),
       lang,
+      maxLen: finTitleCap,
     })
   );
 
@@ -614,22 +623,121 @@ async function _saveRecentPushedNewsMeta(env, stateKey, existing = [], pushedArt
   }
 }
 
+async function _loadRecentPushedIds(env, stateKey = "recent_pushed_public_ids") {
+  if (!env?.DB) return new Set();
+  try {
+    const raw = await getSystemState(env, stateKey, "[]");
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.map((x) => String(x)).filter(Boolean));
+  } catch {
+    return new Set();
+  }
+}
+
+async function _saveRecentPushedIds(env, stateKey, existingSet, newIds = [], maxKeep = 600) {
+  if (!env?.DB || !Array.isArray(newIds) || !newIds.length) return;
+  try {
+    const merged = existingSet instanceof Set ? new Set(existingSet) : new Set();
+    for (const id of newIds) {
+      if (id) merged.add(String(id));
+    }
+    await setSystemState(env, stateKey, JSON.stringify([...merged].slice(-maxKeep)));
+  } catch {
+    // ignore non-fatal state write error
+  }
+}
+
 /**
- * Real-Time Public Group Flash (keeps the newly launched group active every sync wave!):
- * - Ranks stories by media authority and clusters identical breaking events
- * - First 3 items: strictly 3 DISTINCT stories led by the highest-authority outlet
- * - Items 4+: remaining stories + secondary outlets covering the same event in reverse order, hard-masked (`░░░░`)
- * - ALL links use `start=rt_<id>` so ONLY VIP members can view full details when clicking;
- *   non-VIPs are shown a clean VIP upgrade card (+ Free Daily 2+5 Check-in fallback).
+ * Picks 1 highest-value unpushed AI Leader (celebrity) post:
+ * prefers substantive original insights over bare RTs or ultra-short fluff.
+ */
+export function pickValuableCelebForFlash(articles = [], pushedIdSet = new Set()) {
+  const candidates = (Array.isArray(articles) ? articles : []).filter(
+    (a) =>
+      a &&
+      a.category === "celebrity" &&
+      Number(a.pushed_public || 0) !== 1 &&
+      !(a.id && pushedIdSet.has(String(a.id)))
+  );
+  if (!candidates.length) return { pick: null, extraCount: 0 };
+
+  const scoreItem = (a) => {
+    const text = String(a.title_en || a.title_zh || a.summary_en || a.summary_zh || "").trim();
+    const isRt = /^RT\s+@/i.test(text);
+    const len = text.length;
+    let score = 0;
+    if (!isRt) score += 40;
+    if (len >= 45) score += 30;
+    else if (len >= 24) score += 15;
+    if (/\b(model|agent|benchmark|open[- ]source|release|launch|gpu|chip|reasoning|paper|api|inference|training|claude|gpt|gemini|deepseek|llama)\b|模型|智能体|开源|发布|算力|芯片|推理|训练/i.test(text)) {
+      score += 20;
+    }
+    return score;
+  };
+
+  candidates.sort((a, b) => {
+    const diff = scoreItem(b) - scoreItem(a);
+    if (diff !== 0) return diff;
+    return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+  });
+
+  return {
+    pick: candidates[0],
+    extraCount: Math.max(0, candidates.length - 1),
+  };
+}
+
+/**
+ * Picks 1 latest unpushed AI tool / practical utility item (prioritizing `tools` first).
+ */
+export function pickLatestToolForFlash(articles = [], pushedIdSet = new Set()) {
+  const priority = { tools: 0, freebies: 1, consumer_ai: 2 };
+  const candidates = (Array.isArray(articles) ? articles : []).filter(
+    (a) =>
+      a &&
+      a.category in priority &&
+      Number(a.pushed_public || 0) !== 1 &&
+      !(a.id && pushedIdSet.has(String(a.id)))
+  );
+  if (!candidates.length) return { pick: null, extraCount: 0 };
+
+  candidates.sort((a, b) => {
+    const pDiff = (priority[a.category] ?? 9) - (priority[b.category] ?? 9);
+    if (pDiff !== 0) return pDiff;
+    return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+  });
+
+  return {
+    pick: candidates[0],
+    extraCount: Math.max(0, candidates.length - 1),
+  };
+}
+
+/**
+ * Real-Time Public Channel Flash:
+ * - Strict zero-repeat: filters out pushed_public=1 and recent_pushed_public_ids
+ * - Same-story authority ranking + cross-story source interleaving (never clump same outlet)
+ * - Top 3 distinct AI headlines (`rt_<id>`)
+ * - +1 high-value AI Leader insight (`vip_<id>`) & +1 latest AI Tool (`vip_<id>`), extras marked VIP-locked
+ * - Remaining breaking items shown with FULL unmasked titles (`rt_<id>`, NO `░░░░`)
+ * - Dynamically budgeted <= 995 visible chars via fitDigestLinesForPhoto for native sendPhoto banner rendering
  */
 export async function buildPublicRealtimeFlashMessage(
   env,
   articles = [],
-  { lang = "en", recentlyPushed = [] } = {}
+  { lang = "en", recentlyPushed = [], pushedIds = null } = {}
 ) {
-  const candidates = (Array.isArray(articles) ? articles : []).filter(
-    (a) => a && a.category === "news"
+  const pushedIdSet =
+    pushedIds instanceof Set
+      ? pushedIds
+      : new Set(Array.isArray(pushedIds) ? pushedIds.map((x) => String(x)) : []);
+
+  const unpushedAll = (Array.isArray(articles) ? articles : []).filter(
+    (a) => a && Number(a.pushed_public || 0) !== 1 && !(a.id && pushedIdSet.has(String(a.id)))
   );
+
+  const candidates = unpushedAll.filter((a) => a.category === "news");
   if (!candidates.length) return null;
 
   const { primaryLeads, followups } = rankAndDisperseNews(candidates, {
@@ -638,9 +746,17 @@ export async function buildPublicRealtimeFlashMessage(
   if (!primaryLeads.length) return null;
 
   const top3 = primaryLeads.slice(0, 3);
-  const rest = [...primaryLeads.slice(3), ...followups].slice(0, 5);
+  const lastTopSrc = top3.length ? top3[top3.length - 1]?.source || "" : "";
+  const rest = interleaveBySource([...primaryLeads.slice(3), ...followups], {
+    avoidFirstSource: lastTopSrc,
+  }).slice(0, 5);
   const newsOnly = [...top3, ...rest];
 
+  const { pick: celebPick, extraCount: extraCelebs } = pickValuableCelebForFlash(unpushedAll, pushedIdSet);
+  const { pick: toolPick, extraCount: extraTools } = pickLatestToolForFlash(unpushedAll, pushedIdSet);
+
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const cjk = isCjkLang(lang);
   const lines = [
     t(lang, "publicFlashHeader"),
     TRACK_DIVIDER_AI,
@@ -648,7 +764,8 @@ export async function buildPublicRealtimeFlashMessage(
     "",
   ];
 
-  const flashTitleMap = await localizeArticlesBatch(env, newsOnly, lang);
+  const allToLocalize = [...newsOnly, celebPick, toolPick].filter(Boolean);
+  const flashTitleMap = await localizeArticlesBatch(env, allToLocalize, lang);
   const flashTitleOf = (a) => flashTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
 
   for (let i = 0; i < top3.length; i += 1) {
@@ -667,25 +784,59 @@ export async function buildPublicRealtimeFlashMessage(
     );
   }
 
-  if (rest.length) {
-    lines.push(t(lang, "publicFlashMoreHeader"), "");
-    for (const a of rest) {
-      lines.push(
-        formatMaskedTeaserItem({
-          sourceName: localizeSource(a.source, lang),
-          visibleSnippet: extractTeaserPrefix(flashTitleOf(a), lang),
-          url: buildRealtimeDeepLink(env, a.id),
-          lang,
-        })
-      );
-    }
-    lines.push("");
+  if (celebPick) {
+    const rawT = flashTitleOf(celebPick);
+    const handle = escapeHtml(extractCelebHandleLabel(celebPick));
+    const cleanTitle = stripRedundantTweetPrefix(rawT, {
+      name: handle.replace(/^@/, ""),
+      handle: handle.startsWith("@") ? handle : "",
+    });
+    const concise = escapeHtml(trimConciseHeadline(cleanTitle || rawT, cjk ? 44 : 74));
+    const moreBadge = extraCelebs > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraCelebs })}` : "";
+    lines.push(
+      `${t(lang, "flashCelebSection")}${moreBadge}`,
+      `› <b>${handle}</b> · <a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
+      ""
+    );
   }
 
-  lines.push(TRACK_DIVIDER_AI);
-  lines.push(await buildVipUnlockBannerHtml(env, lang));
-  lines.push("");
-  lines.push(buildMultilingualSeoHashtags(newsOnly));
+  if (toolPick) {
+    const rawT = flashTitleOf(toolPick);
+    const badge = escapeHtml(getOtherCategoryBadge(toolPick.category, isZh));
+    const concise = escapeHtml(trimConciseHeadline(rawT, cjk ? 42 : 70));
+    const moreBadge = extraTools > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraTools })}` : "";
+    lines.push(
+      `${t(lang, "flashToolSection")}${moreBadge}`,
+      `› <b>${badge}</b> · <a href="${buildVipArticleDeepLink(env, toolPick.id)}">${concise}</a>`,
+      ""
+    );
+  }
+
+  const vipTitleCap = cjk ? 40 : 66;
+  const moreHeaderLines = rest.length ? [t(lang, "publicFlashMoreHeader"), ""] : [];
+  const moreItemLines = rest.map((a) =>
+    formatVipHeadlineItem({
+      sourceName: localizeSource(a.source, lang),
+      title: flashTitleOf(a),
+      url: buildRealtimeDeepLink(env, a.id),
+      lang,
+      maxLen: vipTitleCap,
+    })
+  );
+
+  const seoTags = buildMultilingualSeoHashtags(newsOnly);
+  const suffixLines = [
+    TRACK_DIVIDER_AI,
+    await buildVipUnlockBannerHtml(env, lang),
+    "",
+    seoTags,
+  ];
+  const compactSuffixLines = [
+    TRACK_DIVIDER_AI,
+    await buildVipUnlockBannerHtml(env, lang, { compact: true }),
+    "",
+    seoTags,
+  ];
 
   const flashHint = top3[0] ? (lang === "zh-hans" ? top3[0].title_zh : top3[0].title_en) || "" : "";
   const shareLabel = getLocalizedShareLabel(lang, true);
@@ -703,14 +854,28 @@ export async function buildPublicRealtimeFlashMessage(
     ],
   };
 
+  const text = fitDigestLinesForPhoto(lines, moreHeaderLines, moreItemLines, suffixLines, compactSuffixLines);
+  const surfacedRest = rest.filter((a) => a?.id && text.includes(`rt_${a.id}`));
+  const pushedOutIds = [
+    ...top3.map((a) => a.id),
+    ...surfacedRest.map((a) => a.id),
+    ...(celebPick?.id ? [celebPick.id] : []),
+    ...(toolPick?.id ? [toolPick.id] : []),
+  ]
+    .filter(Boolean)
+    .map((id) => String(id));
+
   const { aiBanner } = getTrackBannerUrls(env);
   return {
-    text: lines.join("\n"),
+    text,
     replyMarkup,
     photoUrl: aiBanner,
     fallbackPhotoUrl: "",
     count: newsOnly.length,
     leadArticles: top3,
+    celebPick: celebPick || null,
+    toolPick: toolPick || null,
+    pushedIds: [...new Set(pushedOutIds)],
   };
 }
 
@@ -718,16 +883,66 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
-  let candidates = newArticles.filter((a) => a && a.category === "news");
-  if (!candidates.length) {
+  const pushedIdSet = await _loadRecentPushedIds(env, "recent_pushed_public_ids");
+  const incoming = (Array.isArray(newArticles) ? newArticles : []).filter(
+    (a) => a && Number(a.pushed_public || 0) !== 1 && !(a.id && pushedIdSet.has(String(a.id)))
+  );
+
+  const newsCandidates = incoming.filter((a) => a.category === "news");
+  if (!newsCandidates.length) {
     return { ok: false, skipped: "No new news articles" };
+  }
+
+  // Enrich with 1 freshest unpushed AI Leader & 1 freshest unpushed AI Tool from D1 if absent in current wave
+  const merged = [...incoming];
+  const mergedIds = new Set(merged.map((a) => String(a.id)));
+  const hasCeleb = merged.some((a) => a.category === "celebrity");
+  const hasTool = merged.some((a) => a.category === "tools" || a.category === "freebies" || a.category === "consumer_ai");
+
+  if (env.DB && (!hasCeleb || !hasTool)) {
+    const since48h = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+    try {
+      if (!hasCeleb) {
+        const cRes = await env.DB.prepare(
+          `SELECT * FROM articles
+           WHERE category = 'celebrity' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+           ORDER BY published_at DESC LIMIT 12`
+        )
+          .bind(since48h)
+          .all();
+        for (const r of cRes.results || []) {
+          if (r?.id && !mergedIds.has(String(r.id)) && !pushedIdSet.has(String(r.id))) {
+            merged.push(r);
+            mergedIds.add(String(r.id));
+          }
+        }
+      }
+      if (!hasTool) {
+        const tRes = await env.DB.prepare(
+          `SELECT * FROM articles
+           WHERE category IN ('tools', 'freebies', 'consumer_ai') AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+           ORDER BY published_at DESC LIMIT 12`
+        )
+          .bind(since48h)
+          .all();
+        for (const r of tRes.results || []) {
+          if (r?.id && !mergedIds.has(String(r.id)) && !pushedIdSet.has(String(r.id))) {
+            merged.push(r);
+            mergedIds.add(String(r.id));
+          }
+        }
+      }
+    } catch {
+      // non-fatal enrichment fallback
+    }
   }
 
   const recentPublic = await _loadRecentPushedNewsMeta(env, "recent_pushed_public_news_meta");
   const lang = env.DEFAULT_LANG || "en";
-  const built = await buildPublicRealtimeFlashMessage(env, candidates, {
+  const built = await buildPublicRealtimeFlashMessage(env, merged, {
     lang,
     recentlyPushed: recentPublic,
+    pushedIds: pushedIdSet,
   });
   if (!built) return { ok: false, skipped: "Duplicate or empty flash" };
 
@@ -743,8 +958,26 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
       recentPublic,
       built.leadArticles || []
     );
+    const idsToMark = built.pushedIds || [];
+    await _saveRecentPushedIds(env, "recent_pushed_public_ids", pushedIdSet, idsToMark);
+    if (env.DB) {
+      for (const id of idsToMark) {
+        try {
+          await env.DB.prepare("UPDATE articles SET pushed_public = 1 WHERE id = ?").bind(id).run();
+        } catch {
+          // ignore non-fatal DB flag update
+        }
+      }
+    }
   }
-  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, count: built.count };
+  return {
+    ok: Boolean(res?.ok),
+    message_id: res?.result?.message_id,
+    count: built.count,
+    hasCeleb: Boolean(built.celebPick),
+    hasTool: Boolean(built.toolPick),
+    pushedCount: (built.pushedIds || []).length,
+  };
 }
 
 /**

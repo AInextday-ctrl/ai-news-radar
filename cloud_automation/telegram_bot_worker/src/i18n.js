@@ -233,23 +233,30 @@ const EN = {
   langUpdated: "✅ Language switched to <b>{langName}</b>! All menus and articles will now appear in your chosen language.",
   channelTranslateReady: "🌐 <i>Translated into <b>{langName}</b> · Tap 🌐 below to switch among 15 languages.</i>",
 
-  // Check-in & Quotas
+  // Check-in & Credits (Points)
   checkinSuccess:
     "✅ <b>Daily Check-in Complete!</b> (Streak: <b>{streak}</b> day(s))\n" +
-    "🎁 Today's free quota unlocked:\n" +
-    "• <b>AI Feed:</b> <b>{premLeft}/{premMax}</b> Paywall Deep + <b>{stdLeft}/{stdMax}</b> AI Headlines\n" +
-    "• <b>Macro Finance:</b> <b>{finLeft}/{finMax}</b> Paid-Source Briefings",
+    "🪙 <b>+{dailyPoints} Credits Claimed</b> (Balance: <b>{pointsLeft}/{dailyPoints}</b>)\n" +
+    "• <b>Unlock Cost:</b> 💎 Paywall AI / Paid Finance <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b>\n" +
+    "• <b>Today's Picks:</b> AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · Finance <b>{finLeft}/{finMax}</b>",
   checkinAlready:
     "📅 You already checked in today! (Streak: <b>{streak}</b> day(s))\n" +
-    "• <b>AI Remaining:</b> <b>{premLeft}/{premMax}</b> Paywall · <b>{stdLeft}/{stdMax}</b> AI News\n" +
-    "• <b>Finance Remaining:</b> <b>{finLeft}/{finMax}</b> Paid Briefings",
+    "🪙 <b>Credits Balance:</b> <b>{pointsLeft}/{dailyPoints}</b> (💎 2 pts · ⚡ 1 pt)\n" +
+    "• <b>Remaining Picks:</b> AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · Finance <b>{finLeft}/{finMax}</b>",
   checkinPickPrompt:
-    "🧭 <b>Choose which feed to open now:</b>\n<i>(Tap either track below — you can switch anytime!)</i>",
+    "🧭 <b>Choose which feed to unlock with your credits:</b>\n<i>(Tap either track below — you can switch anytime!)</i>",
   needCheckinFirst:
-    "📅 <b>Daily Check-in Required</b>\n\n" +
-    "Tap below to claim today's free quota (<b>AI 2+5</b> or <b>Macro Finance 5</b>) — your selected report opens right after!",
+    "🔒 <b>Check-in Credits Required</b>\n\n" +
+    "Unlocking this article costs <b>{cost} credit(s)</b>, and your balance is currently <b>0</b>.\n" +
+    "Tap <b>📅 Daily Check-in</b> below to claim <b>+{dailyPoints} free credits</b> today (re-reading unlocked items costs 0)!",
+  needCheckinPointsGate:
+    "🔒 <b>Daily Check-in Required · Balance: 0 Credits</b>\n\n" +
+    "Check in free today to claim <b>+{dailyPoints} Credits</b> before opening today's curated AI &amp; Finance briefings:\n" +
+    "• 💎 Paywall Deep AI / Paid Finance: <b>2 credits / article</b>\n" +
+    "• ⚡ AI Headlines: <b>1 credit / article</b>\n\n" +
+    "👇 Tap below to check in &amp; claim credits, or unlock VIP for unlimited credit-free reading!",
   quotaReached:
-    "🔒 <b>Today's Free Quota Used</b> ({used}/{max} {tierName})\n\n" +
+    "🔒 <b>Not Enough Credits / Daily Limit Reached</b> (Balance: <b>{pointsLeft}/{dailyPoints}</b> · {used}/{max} {tierName})\n\n" +
     "{vipBanner}\n\n" +
     "⚡ Skip $1,500+/yr paywalls — upgrade via <b>USDT / USDC (Base or TRC20)</b> in ~10s, no KYC required!",
   vipOnlyFeature:
@@ -268,13 +275,16 @@ const EN = {
   finDigestHeader: "📈 <b>[MACRO FINANCE DESK]</b>  ·  <code>{slotLabel}</code>",
   finTodayHeader: "🏦 <b>[MACRO FINANCE TODAY]</b>  ·  <code>{slotLabel}</code>",
   finTrackQuote: "<blockquote>🟡 <b>MACRO &amp; FINANCE TRACK</b>  ·  Bloomberg · WSJ · FT · Reuters\n💹 Central Banks · Rates · FX &amp; Commodities · Equities &amp; Crypto</blockquote>",
-  sectionPremiumFree: "💎 <b>PAYWALL DEEP</b>  <i>Free {n}/day</i>",
-  sectionStandardFree: "⚡ <b>AI HEADLINES</b>  <i>Free {n}/day</i>",
-  sectionFinanceFree: "💎 <b>PAID FINANCE DESK</b>  <i>Check-in Free {n}/day</i>",
+  sectionPremiumFree: "💎 <b>PAYWALL DEEP</b>  <i>Check-in 2 pts/art · {n}/day</i>",
+  sectionStandardFree: "⚡ <b>AI HEADLINES</b>  <i>Check-in 1 pt/art · {n}/day</i>",
+  sectionFinanceFree: "💎 <b>PAID FINANCE DESK</b>  <i>Check-in 2 pts/art · {n}/day</i>",
   sectionFinanceAll: "📰 <b>Market Headlines ({total})</b>  <i>All titles visible · Full report VIP only</i>",
   sectionFinanceTop5: "📰 <b>Top {visible} Market Headlines</b>  <i>(of {total} · Full report VIP only)</i>",
-  sectionFinanceMasked: "🔒 <b>+{hidden} More Market Reports Hidden</b>  <i>(Finance VIP unlocks all)</i>",
-  sectionMaskedVip: "🔒 <b>VIP CLASSIFIED</b>  <i>Tap to unlock</i>",
+  sectionFinanceMasked: "🔒 <b>+{hidden} More VIP Market Reports</b>  <i>Full titles · Tap to unlock</i>",
+  sectionMaskedVip: "🔒 <b>VIP CLASSIFIED</b>  <i>Full titles · Tap to unlock</i>",
+  flashCelebSection: "🗣️ <b>AI Leader Insight</b>  <i>Latest 1 Pick</i>",
+  flashToolSection: "🛠️ <b>New AI Tool</b>  <i>Latest 1 Pick</i>",
+  flashMoreLockedTag: "<i>(+{n} more 🔒 VIP)</i>",
   vipBannerHeader: "👑 <b>Unlock Full VIP · Skip $1,500+/yr Paywalls</b>",
   vipBannerPaywallLine: "<b>Paywall Deep</b>  <b>+{count}</b> more locked ({hours}h)\n{breakdown}",
   vipBannerExtrasLine: "<b>Included in AI VIP</b>\nDeduplicated Priority Alerts (Custom DND) · AI Leaders on X · 24h Surging Tools &amp; Free Alts · 15-Lang Full Text · Archive Search",
@@ -283,8 +293,8 @@ const EN = {
   finVipBannerExtrasLine: "<b>Included in Finance VIP</b>\nFull Bloomberg · WSJ · FT · Reuters Articles · Macro/Crypto Impact Signals · Scheduled Market Drops · Bundle 30% OFF",
   vipBannerSimple: "• Replace Bloomberg / WSJ / FT paywalls + deduplicated AI alerts + AI Leaders, 24h Tools & Archive Search",
   vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
-  publicFlashHeader: "🤖 <b>[AI TECH · LIVE FLASH]</b>  ·  <code>Just In</code>",
-  publicFlashMoreHeader: "🔒 <b>More Just-In Reports</b>  <i>(VIP only — tap to unlock)</i>",
+  publicFlashHeader: "🤖⚡ <b>[AI TECH · LIVE FLASH]</b>  ·  <code>Just In</code>",
+  publicFlashMoreHeader: "🔒 <b>More Just-In Reports</b>  <i>(Full titles · VIP unlocks full text)</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>Live Real-Time Report — VIP Exclusive</b>\n\n" +
     "Full details, 5W1H takeaways &amp; images of live channel flash alerts are unlocked exclusively for <b>VIP members</b>.\n\n" +
@@ -480,20 +490,27 @@ const ZH_HANS = {
 
   checkinSuccess:
     "✅ <b>每日签到成功！</b>（已连续签到 <b>{streak}</b> 天）\n" +
-    "🎁 今日双轨免费阅读额度已到账：\n" +
-    "• <b>AI 方向：</b><b>{premLeft}/{premMax}</b> 篇付费深度 ＋ <b>{stdLeft}/{stdMax}</b> 篇 AI 快讯\n" +
-    "• <b>财经方向：</b><b>{finLeft}/{finMax}</b> 篇全付费源经济财经精选",
+    "🪙 <b>已发放 +{dailyPoints} 积分</b>（当前余额：<b>{pointsLeft}/{dailyPoints}</b> 积分）\n" +
+    "• <b>积分规则：</b>💎 付费深度 / 经济财经 <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b>（当日重看免扣）\n" +
+    "• <b>今日可选：</b>AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> 篇 · 财经 <b>{finLeft}/{finMax}</b> 篇",
   checkinAlready:
     "📅 你今天已经签到过啦！（已连续签到 <b>{streak}</b> 天）\n" +
-    "• <b>AI 剩余：</b><b>{premLeft}/{premMax}</b> 付费 ＋ <b>{stdLeft}/{stdMax}</b> AI 快讯\n" +
-    "• <b>财经剩余：</b><b>{finLeft}/{finMax}</b> 篇付费财经",
+    "🪙 <b>当前积分余额：</b><b>{pointsLeft}/{dailyPoints}</b> 积分（💎 2 积分/篇 · ⚡ 1 积分/篇）\n" +
+    "• <b>剩余篇数：</b>AI <b>{premLeft}/{premMax}+{stdLeft}/{stdMax}</b> · 财经 <b>{finLeft}/{finMax}</b> 篇",
   checkinPickPrompt:
-    "🧭 <b>请自选今日收看哪个方向的资讯：</b>\n<i>（点击下方按钮直达对应简报，可随时互切！）</i>",
+    "🧭 <b>请自选使用今日积分解锁哪个方向的资讯：</b>\n<i>（点击下方按钮进入对应简报，可随时互切！）</i>",
   needCheckinFirst:
-    "📅 <b>请先一键免费签到</b>\n\n" +
-    "点击下方按钮领取今日免费额度（<b>AI 2+5</b> / <b>经济财经 5 篇</b>），签到后将立即为你打开刚才点击的文章！",
+    "🔒 <b>需要签到积分方可解锁正文</b>\n\n" +
+    "解锁本篇深度报道需消耗 <b>{cost} 积分</b>，您今日尚未签到（当前余额 <b>0 积分</b>）。\n" +
+    "点击下方「📅 每日签到」立即免费领取 <b>+{dailyPoints} 积分</b>，签到后即可解锁阅读！",
+  needCheckinPointsGate:
+    "🔒 <b>今日尚未签到 · 当前积分余额：0 积分</b>\n\n" +
+    "未签到无法打开免费精选内容，点击下方「📅 每日签到」免费领取 <b>+{dailyPoints} 积分</b> 即可解锁：\n" +
+    "• 💎 付费深度 AI / 全付费源财经：<b>2 积分 / 篇</b>\n" +
+    "• ⚡ AI 热点快讯：<b>1 积分 / 篇</b>\n\n" +
+    "👇 立即一键签到领积分，或开通 VIP 免积分全量畅读！",
   quotaReached:
-    "🔒 <b>今日免费额度已用完</b>（已读 {used}/{max} 篇{tierName}）\n\n" +
+    "🔒 <b>今日积分不足或篇数已达上限</b>（剩余 <b>{pointsLeft}/{dailyPoints}</b> 积分 · 已读 {used}/{max} 篇{tierName}）\n\n" +
     "{vipBanner}\n\n" +
     "⚡ 告别每年 $1,500+ 外媒高价订阅 —— 支持 <b>USDT / USDC (Base / TRC20)</b> 免实名自动核销，约 10 秒开通！",
   vipOnlyFeature:
@@ -510,13 +527,16 @@ const ZH_HANS = {
   finDigestHeader: "📈 <b>【全球经济财经 · 定时内参】</b>  ·  <code>{slotLabel}</code>",
   finTodayHeader: "🏦 <b>【经济财经精选 · 今日必读】</b>  ·  <code>{slotLabel}</code>",
   finTrackQuote: "<blockquote>🟡 <b>全球经济财经赛道</b>  ·  彭博 / WSJ / FT / 路透全付费源\n💹 央行利率 · 汇率大宗 · 美股与加密关联信号</blockquote>",
-  sectionPremiumFree: "💎 <b>精选付费深度</b>  <i>签到免费看 {n} 篇</i>",
-  sectionStandardFree: "⚡ <b>实时 AI 快讯</b>  <i>签到免费看 {n} 篇</i>",
-  sectionFinanceFree: "💎 <b>全付费源财经精选</b>  <i>签到每日免费看 {n} 篇</i>",
+  sectionPremiumFree: "💎 <b>精选付费深度</b>  <i>签到 2 积分/篇 · 限 {n} 篇</i>",
+  sectionStandardFree: "⚡ <b>实时 AI 快讯</b>  <i>签到 1 积分/篇 · 限 {n} 篇</i>",
+  sectionFinanceFree: "💎 <b>全付费源财经精选</b>  <i>签到 2 积分/篇 · 限 {n} 篇</i>",
   sectionFinanceAll: "📰 <b>本期财经要闻（共 {total} 条 · 标题全显）</b>  <i>详细内容仅限会员</i>",
   sectionFinanceTop5: "📰 <b>本期前 {visible} 条财经标题</b>  <i>（共 {total} 条 · 详情仅限会员）</i>",
-  sectionFinanceMasked: "🔒 <b>其余 {hidden} 条财经要闻已隐藏</b>  <i>（开通财经 / 双料 VIP 解锁）</i>",
-  sectionMaskedVip: "🔒 <b>VIP 情报预告</b>  <i>点击任意条目解锁</i>",
+  sectionFinanceMasked: "🔒 <b>更多 VIP 财经要闻（+{hidden} 条）</b>  <i>标题全显 · 点击解锁全文</i>",
+  sectionMaskedVip: "🔒 <b>VIP 情报预告</b>  <i>标题全显 · 点击解锁正文</i>",
+  flashCelebSection: "🗣️ <b>大V价值洞察</b>  <i>（最新 1 条）</i>",
+  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（最新 1 款）</i>",
+  flashMoreLockedTag: "<i>（另有 +{n} 条 🔒 VIP 解锁）</i>",
   vipBannerHeader: "👑 <b>VIP 全量情报 · 免撞付费墙直读</b>",
   vipBannerPaywallLine: "<b>付费深度</b>  还有 <b>+{count}</b> 篇未解锁（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>AI 会员同步解锁</b>\n同题去重优先快报（支持免打扰）· 硅谷大 V X 原声 · 24h 飙升工具与免费平替 · 15 语直读 · 全库检索",
@@ -525,8 +545,8 @@ const ZH_HANS = {
   finVipBannerExtrasLine: "<b>财经专享包含</b>\n彭博/WSJ/FT/路透全量全文 · 市场情绪/标的与加密关联信号 · 全球开盘节点定时速递 · AI+财经双料 7 折",
   vipBannerSimple: "• 替代彭博/WSJ/FT 高价订阅 + 同题去重优先快报 + 硅谷大 V 原声、24h 工具榜与全库检索",
   vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
-  publicFlashHeader: "🤖 <b>【AI 科技 · 实时速递】</b>  ·  <code>刚刚入库</code>",
-  publicFlashMoreHeader: "🔒 <b>本轮更多快讯</b>  <i>（仅展示信源与前几字，VIP 解锁详情）</i>",
+  publicFlashHeader: "🤖⚡ <b>【AI 科技 · 实时快报】</b>  ·  <code>刚刚更新</code>",
+  publicFlashMoreHeader: "🔒 <b>更多 VIP 实时情报</b>  <i>（标题全显 · 点击解锁正文）</i>",
   realtimeVipOnlyNotice:
     "🔒 <b>实时快推详情为 VIP 会员专享</b>\n\n" +
     "频道内每轮实时快推的 5W1H 核心要点与深译正文仅对 <b>VIP 会员</b>开放直读。\n\n" +
@@ -680,7 +700,15 @@ const ZH_HANT = {
   sectionFinanceFree: "💎 <b>全付費源財經精選</b>  <i>簽到每日免費看 {n} 篇</i>",
   sectionFinanceAll: "📰 <b>本期財經要聞（共 {total} 條 · 標題全顯）</b>  <i>詳細內容僅限會員</i>",
   sectionFinanceTop5: "📰 <b>本期前 {visible} 條財經標題</b>  <i>（共 {total} 條 · 詳情僅限會員）</i>",
-  sectionFinanceMasked: "🔒 <b>其餘 {hidden} 條財經要聞已隱藏</b>  <i>（開通財經 / 雙料 VIP 解鎖）</i>",
+  sectionFinanceMasked: "🔒 <b>更多 VIP 財經要聞（+{hidden} 條）</b>  <i>標題全顯 · 點擊解鎖全文</i>",
+  flashCelebSection: "🗣️ <b>大V價值洞察</b>  <i>（最新 1 條）</i>",
+  flashToolSection: "🛠️ <b>最新前沿工具</b>  <i>（最新 1 款）</i>",
+  flashMoreLockedTag: "<i>（另有 +{n} 條 🔒 VIP 解鎖）</i>",
+  needCheckinPointsGate:
+    "🔒 <b>今日尚未簽到 · 目前積分餘額：0 積分</b>\n\n" +
+    "請先點擊下方「📅 每日簽到」免費領取 <b>+{dailyPoints} 積分</b>，即可解鎖今日精選內容：\n" +
+    "• 💎 付費深度 AI / 全付費源財經：<b>2 積分 / 篇</b>\n" +
+    "• ⚡ AI 熱點快訊：<b>1 積分 / 篇</b>",
   finVipBannerHeader: "💹 <b>經濟財經 VIP · 免牆直讀彭博 / WSJ / FT / 路透全文</b>",
   finVipBannerPaywallLine: "<b>付費財經</b>  還有 <b>+{count}</b> 篇深度報導（近 {hours}h）\n{breakdown}",
   finVipBannerExtrasLine: "<b>財經專享包含</b>\n彭博/WSJ/FT/路透全量全文 · 市場情緒與加密關聯信號 · 全球開盤定時速遞 · AI+財經雙料 7 折",
@@ -752,8 +780,11 @@ const RU = {
   sectionFinanceFree: "💎 <b>ФИНАНСОВЫЙ ОБЗОР</b>  <i>Бесплатно {n}/день</i>",
   sectionFinanceAll: "📰 <b>Главное на рынках ({total})</b>  <i>Все заголовки видны · Полный текст для VIP</i>",
   sectionFinanceTop5: "📰 <b>Топ-{visible} главных новостей рынков</b>  <i>(из {total} · Детали для VIP)</i>",
-  sectionFinanceMasked: "🔒 <b>Ещё {hidden} закрытых отчётов</b>  <i>(Доступно для Finance VIP)</i>",
-  sectionMaskedVip: "🔒 <b>VIP РАЗДЕЛ</b>  <i>Нажмите, чтобы разблокировать</i>",
+  sectionFinanceMasked: "🔒 <b>Ещё {hidden} отчётов Finance VIP</b>  <i>Заголовки открыты · Полный текст для VIP</i>",
+  sectionMaskedVip: "🔒 <b>VIP РАЗДЕЛ</b>  <i>Заголовки открыты · Нажмите для доступа</i>",
+  flashCelebSection: "🗣️ <b>Инсайт лидера ИИ</b>  <i>1 свежий пост</i>",
+  flashToolSection: "🛠️ <b>Новый ИИ-инструмент</b>  <i>1 новинка</i>",
+  flashMoreLockedTag: "<i>(ещё +{n} 🔒 VIP)</i>",
   vipBannerHeader: "👑 <b>Полный доступ VIP</b>",
   vipBannerPaywallLine: "<b>Платные СМИ</b>  ещё <b>+{count}</b> статей ({hours}ч)\n{breakdown}",
   vipBannerExtrasLine: "<b>Включено в VIP</b>\nПриоритетные сводки ИИ без дублей · Лидеры ИИ в X · Топ-инструменты 24ч · Перевод на 15 языков · Поиск по архиву",
@@ -794,8 +825,11 @@ const ES = {
   sectionFinanceFree: "💎 <b>FINANZAS PRO</b>  <i>Gratis {n}/día</i>",
   sectionFinanceAll: "📰 <b>Mercados ({total})</b>  <i>Todos visibles · Análisis completo solo VIP</i>",
   sectionFinanceTop5: "📰 <b>Top {visible} Noticias de Mercado</b>  <i>(de {total} · Solo VIP)</i>",
-  sectionFinanceMasked: "🔒 <b>+{hidden} Reportes Ocultos</b>  <i>(Exclusivo VIP Finanzas)</i>",
-  sectionMaskedVip: "🔒 <b>CONTENIDO VIP</b>  <i>Toca para desbloquear</i>",
+  sectionFinanceMasked: "🔒 <b>+{hidden} Reportes VIP de Mercado</b>  <i>Titulares completos · Solo VIP</i>",
+  sectionMaskedVip: "🔒 <b>CONTENIDO VIP</b>  <i>Titulares completos · Toca para desbloquear</i>",
+  flashCelebSection: "🗣️ <b>Opinión de Líder IA</b>  <i>1 destacado</i>",
+  flashToolSection: "🛠️ <b>Nueva Herramienta IA</b>  <i>1 novedad</i>",
+  flashMoreLockedTag: "<i>(+{n} más 🔒 VIP)</i>",
   vipBannerHeader: "👑 <b>Acceso Completo VIP</b>",
   vipBannerPaywallLine: "<b>Prensa Premium</b>  <b>+{count}</b> artículos más ({hours}h)\n{breakdown}",
   vipBannerExtrasLine: "<b>Incluido en VIP</b>\nAlertas prioritarias sin duplicados · Líderes IA en X · Herramientas 24h · Traducción a 15 idiomas · Archivo",
@@ -832,8 +866,11 @@ const JA = {
   sectionFinanceFree: "💎 <b>厳選有料金融ニュース</b>  <i>無料 {n}本/日</i>",
   sectionFinanceAll: "📰 <b>マーケット速報 ({total}本)</b>  <i>全タイトル公開 · 本文はVIP限定</i>",
   sectionFinanceTop5: "📰 <b>トップ {visible} 市場ニュース</b>  <i>(全{total}本 · 詳細はVIP限定)</i>",
-  sectionFinanceMasked: "🔒 <b>残り {hidden} 本を非表示</b>  <i>(Finance VIPで全開放)</i>",
-  sectionMaskedVip: "🔒 <b>VIP 限定記事</b>  <i>タップでロック解除</i>",
+  sectionFinanceMasked: "🔒 <b>さらに {hidden} 本の VIP 金融記事</b>  <i>タイトル全公開 · 本文はVIP限定</i>",
+  sectionMaskedVip: "🔒 <b>VIP 限定記事</b>  <i>タイトル全公開 · タップでロック解除</i>",
+  flashCelebSection: "🗣️ <b>AIリーダー注目投稿</b>  <i>最新1件</i>",
+  flashToolSection: "🛠️ <b>最新AIツール</b>  <i>最新1件</i>",
+  flashMoreLockedTag: "<i>(他 +{n}件 🔒 VIP限定)</i>",
   vipBannerHeader: "👑 <b>VIP フルアクセス解放</b>",
   vipBannerPaywallLine: "<b>有料メディア深掘り</b>  残り <b>+{count}</b> 本（{hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>VIP特典</b>\n重複なし優先速報 · シリコンバレーX投稿 · 24h急上昇ツール · 15言語翻訳 · 全文検索",

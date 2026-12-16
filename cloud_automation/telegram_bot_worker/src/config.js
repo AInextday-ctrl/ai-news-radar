@@ -159,11 +159,25 @@ export function isPremiumSource(source = "", _isPaywalled = false) {
 }
 
 export function getQuotas(env) {
+  const premium = Math.max(1, parseInt(env.FREE_PREMIUM_QUOTA || "2", 10) || 2);
+  const standard = Math.max(1, parseInt(env.FREE_STANDARD_QUOTA || "5", 10) || 5);
+  const finance = Math.max(1, parseInt(env.FINANCE_FREE_QUOTA || "5", 10) || 5);
+  const dailyPoints = Math.max(1, parseInt(env.DAILY_CHECKIN_POINTS || "10", 10) || 10);
   return {
-    premium: Math.max(1, parseInt(env.FREE_PREMIUM_QUOTA || "2", 10) || 2),
-    standard: Math.max(1, parseInt(env.FREE_STANDARD_QUOTA || "5", 10) || 5),
-    finance: Math.max(1, parseInt(env.FINANCE_FREE_QUOTA || "5", 10) || 5),
+    premium,
+    standard,
+    finance,
+    dailyPoints,
+    costPremium: 2,
+    costFinance: 2,
+    costStandard: 1,
   };
+}
+
+export function getArticlePointCost(article, quotas = null) {
+  const q = quotas || { costPremium: 2, costFinance: 2, costStandard: 1 };
+  if (article?.category === "finance") return q.costFinance;
+  return Number(article?.is_premium || 0) === 1 ? q.costPremium : q.costStandard;
 }
 
 export function getChannelProfile(env) {

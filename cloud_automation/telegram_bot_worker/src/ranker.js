@@ -285,6 +285,91 @@ export function areSameStory(articleA, articleB) {
   return false;
 }
 
+export function normalizeSourceKey(source = "") {
+  const raw = String(source || "").trim().toLowerCase();
+  if (!raw) return "unknown";
+  if (raw === "wsj" || raw.includes("wall street journal")) return "wall street journal";
+  if (raw === "ft" || raw.includes("financial times")) return "financial times";
+  if (raw.includes("bloomberg") || raw.includes("彭博")) return "bloomberg";
+  if (raw.includes("reuters") || raw.includes("路透")) return "reuters";
+  if (raw === "nytimes" || raw.includes("new york times")) return "the new york times";
+  if (raw.includes("wired")) return "wired";
+  if (raw.includes("cnbc")) return "cnbc";
+  if (raw.includes("axios")) return "axios";
+  if (raw.includes("decoder")) return "the decoder";
+  return raw;
+}
+
+/**
+ * Interleaves unrelated items so identical news sources are NEVER placed adjacent
+ * whenever another distinct source is available, while preserving relative recency
+ * and balancing representation across outlets (round-robin diversity).
+ */
+export function interleaveBySource(items = [], { avoidFirstSource = "" } = {}) {
+  const list = (Array.isArray(items) ? items : []).filter(Boolean);
+  if (list.length <= 1) return [...list];
+
+  const remaining = list.map((item, idx) => ({
+    item,
+    idx,
+    src: normalizeSourceKey(item?.source),
+  }));
+  const remCounts = new Map();
+  for (const entry of remaining) {
+    remCounts.set(entry.src, (remCounts.get(entry.src) || 0) + 1);
+  }
+
+  const picked = [];
+  const usedCounts = new Map();
+  let lastSrc = avoidFirstSource ? normalizeSourceKey(avoidFirstSource) : "";
+
+  while (remaining.length) {
+    // Check pigeonhole threshold: if any source has >= ceil(remaining.length / 2) items left
+    // and isn't blocked by lastSrc, schedule it now so tail collisions never happen.
+    let dominantSrc = "";
+    let maxRem = 0;
+    for (const [src, cnt] of remCounts.entries()) {
+      if (cnt > maxRem) {
+        maxRem = cnt;
+        dominantSrc = src;
+      }
+    }
+
+    let bestPos = -1;
+    if (maxRem * 2 >= remaining.length + 1 && dominantSrc && dominantSrc !== lastSrc) {
+      bestPos = remaining.findIndex((e) => e.src === dominantSrc);
+    }
+
+    if (bestPos === -1) {
+      let bestUsed = Infinity;
+      for (let i = 0; i < remaining.length; i += 1) {
+        const entry = remaining[i];
+        if (entry.src === lastSrc) continue;
+        const used = usedCounts.get(entry.src) || 0;
+        if (used < bestUsed) {
+          bestUsed = used;
+          bestPos = i;
+          if (used === 0) break;
+        }
+      }
+    }
+
+    if (bestPos === -1) {
+      bestPos = 0;
+    }
+
+    const [chosen] = remaining.splice(bestPos, 1);
+    picked.push(chosen.item);
+    usedCounts.set(chosen.src, (usedCounts.get(chosen.src) || 0) + 1);
+    const nextRem = (remCounts.get(chosen.src) || 1) - 1;
+    if (nextRem <= 0) remCounts.delete(chosen.src);
+    else remCounts.set(chosen.src, nextRem);
+    lastSrc = chosen.src;
+  }
+
+  return picked;
+}
+
 function compareWithinCluster(aMeta, bMeta) {
   if (bMeta.authority !== aMeta.authority) {
     return bMeta.authority - aMeta.authority;
@@ -299,10 +384,10 @@ function compareLeadClusters(aCluster, bCluster) {
   const bLead = bCluster[0];
   const premDiff = Number(bLead.article?.is_premium || 0) - Number(aLead.article?.is_premium || 0);
   if (premDiff !== 0) return premDiff;
-  if (bLead.authority !== aLead.authority) {
-    return bLead.authority - aLead.authority;
-  }
-  return String(bLead.article?.published_at || "").localeCompare(String(aLead.article?.published_at || ""));
+  // Across DIFFERENT stories, rank by recency first (NOT global source authority) so one outlet never dominates all slots.
+  const pubDiff = String(bLead.article?.published_at || "").localeCompare(String(aLead.article?.published_at || ""));
+  if (pubDiff !== 0) return pubDiff;
+  return bLead.authority - aLead.authority;
 }
 
 /**
@@ -384,7 +469,12 @@ export function rankAndDisperseNews(articles = [], { recentlyPushed = [], upgrad
   }
 
   freshClusters.sort(compareLeadClusters);
-  const primaryLeads = freshClusters.map((c) => c[0].article);
+  const premLeadsRaw = freshClusters.filter((c) => Number(c[0].article?.is_premium || 0) === 1).map((c) => c[0].article);
+  const stdLeadsRaw = freshClusters.filter((c) => Number(c[0].article?.is_premium || 0) !== 1).map((c) => c[0].article);
+  const premLeads = interleaveBySource(premLeadsRaw);
+  const lastPremSrc = premLeads.length ? premLeads[premLeads.length - 1]?.source || "" : "";
+  const stdLeads = interleaveBySource(stdLeadsRaw, { avoidFirstSource: lastPremSrc });
+  const primaryLeads = [...premLeads, ...stdLeads];
 
   // Secondary outlets covering fresh clusters are dispersed to the tail in reverse order
   // (reverse cluster order + ascending authority, putting 2nd-most-authoritative last).
