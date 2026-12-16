@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-16 04:11:29 UTC",
+  "generated_at": "2026-12-16 05:10:20 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-16 04:11:29 UTC",
+      "updated_at": "2026-12-16 05:10:20 UTC",
       "headline_item": {
-        "id": "1ef7fee5217ba00e",
+        "id": "ec56aae65ddd6968",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美媒披露中国军方通过第三方采购获取英伟达芯片",
-        "title_en": "As Nvidia chips grew in strength, China's military emerged as an eager buyer, records show",
-        "source": "CBS News",
-        "author": "Josh Boswell and Isabel Vincent",
-        "cover_image": "https://ainewsradar.xyz/images/cbsnews_f21384b53a5628d3.jpg",
-        "image_url": "https://ainewsradar.xyz/images/cbsnews_f21384b53a5628d3.jpg",
-        "published_at": "2026-12-16T04:00:14+00:00",
-        "url": "https://www.cbsnews.com/news/nvidia-ai-chips-china-military/",
-        "event_summary_zh": "最新解密的中国政府公开采购记录显示，中国军方自2023年以来通过第三方供应商获取了包括受出口管制的高性能英伟达芯片，用于核武设计及国防情报分析",
-        "event_summary_en": "Newly analyzed Chinese government procurement records reveal that the People's Liberation Army has sought and acquired restricted Nvidia chips through third parties for over 300 projects since 2023, supporting nuclear weapons design and defense intelligence. This comes as the U.S. Justice Department recently indicted individuals involved in smuggling schemes, highlighting persistent loopholes in semiconductor export controls.",
+        "title_zh": "纽约州总检察长针对黄仁勋私人事务展开调查",
+        "title_en": "New York Attorney General Probes Nvidia Over Huang’s Affairs, Megaspeed Dealings",
+        "source": "Wall Street Journal",
+        "author": "Corinne Ramey and Robbie Whelan",
+        "cover_image": "https://ainewsradar.xyz/images/wsj_4f2ce512ebde1a20.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wsj_4f2ce512ebde1a20.jpg",
+        "published_at": "2026-12-16T04:35:16+00:00",
+        "url": "https://www.wsj.com/tech/new-york-attorney-general-probes-nvidia-over-huangs-affairs-megaspeed-dealings-ca6b499e?st=qChqiV&reflink=desktopwebshare_permalink",
+        "event_summary_zh": "纽约州总检察长莱蒂西亚·詹姆斯正调查英伟达董事会对其CEO黄仁勋个人私人关系及涉华芯片交易风险的知情程度",
+        "event_summary_en": "New York Attorney General Letitia James has subpoenaed Nvidia to investigate the board's awareness of CEO Jensen Huang's relationship with a Singaporean tech executive, Alice Huang, whom U.S. intelligence suspects of being a conduit for sensitive AI chip information to China. Despite recent reinstatements following government assurances regarding national security, the regulatory scrutiny over compliance risks and potential executive conduct persists.",
         "core_facts_zh": [
-          "【核心事件】中国人民解放军及相关科研机构、英伟达芯片供应商在中国国防采购项目与国际供应链转口环节：通过第三方与走私网络采购受限的高端英伟达芯片以支持军事科研项目",
-          "【起因与机理】国内自研高端算力短期内难以替代英伟达架构，以支撑AI时代的军事现代化需求",
-          "【关键数据与实测】中国军方自2023年起通过第三方网络采购受限英伟达芯片用于超300个项目。",
-          "【各方立场与态度】美国司法部近期针对芯片走私与情报掮客网络展开密集司法指控。"
+          "【核心事件】纽约州总检察长莱蒂西亚·詹姆斯、英伟达CEO黄仁勋：针对CEO私人关系及芯片出口合规风险展开司法传票调查",
+          "【起因与机理】美国情报部门认为黄仁勋关系网可能威胁国家安全并涉及对华芯片违规出口",
+          "【关键数据与实测】24/7 报道突发新闻和现场活动。",
+          "【行业影响与走向】事件核心在于评估CEO个人行为是否构成国家安全风险及其对董事会知情权的影响。"
         ],
         "core_facts_en": [
-          "[Core Event] People's Liberation Army and third-party procurement networks: Procuring restricted Nvidia high-end chips via smuggling and intermediaries for defense projects",
-          "[Root Cause & Mechanism] Domestic alternatives cannot match Nvidia's high-end performance for AI-driven military modernization",
-          "[Key Fact Detail] PLA procured restricted Nvidia chips through third parties for over 300 projects since 2023.",
-          "[Key Position & Outlook] U.S. DOJ recently launched legal actions against chip smuggling and intelligence brokering networks."
+          "[Core Event] NY AG Letitia James, Nvidia CEO Jensen Huang: Subpoenaed investigation into executive conduct and chip export compliance",
+          "[Root Cause & Mechanism] Intelligence concerns regarding national security and unauthorized chip diversion to China",
+          "[Key Metrics] 24/7 coverage of breaking news and live events.",
+          "[Industry Impact & Outlook] Focus on evaluating national security risks and board-level governance transparency."
         ],
-        "industry_impact_zh": "该事件暴露出以单一企业合规和海关禁令为核心的传统出口管制体系，在面对具备高溢价驱动的跨国转口与地下走私网络时存在结构性失效。随着地缘博弈加剧，美国商务部势必将进一步收紧针对中转国及第三方云算力租赁的穿透式监管，全球半导体供应链的合规审查成本将呈指数级上升。",
-        "industry_impact_en": "This incident exposes the structural vulnerabilities of traditional export controls relying solely on corporate compliance and destination bans when facing high-margin smuggling networks. As geopolitical friction intensifies, tightening secondary sanctions and loophole closures on intermediary transit hubs will significantly drive up compliance costs across the global semiconductor supply chain."
+        "industry_impact_zh": "此事件本质上是美国监管层对半导体巨头权责透明度的极度施压，通过将CEO个人私德问题与供应链合规风险挂钩，旨在建立对英伟达管理层的强力约束。对供应链而言，即便高层通过政治担保留任，英伟达在处理涉华业务时的合规审查成本将进入实质性高压期，且不排除后续出现更严苛的治理结构重组要求。",
+        "industry_impact_en": "This investigation signals a shift toward enforcing extreme transparency and executive accountability within semiconductor giants by conflating personal conduct with supply chain compliance. Nvidia now faces an era of heightened regulatory friction, where political assurances may fail to shield the company from deeper structural oversight if export control violations continue to emerge."
       },
       "headlines": [
+        {
+          "id": "ec56aae65ddd6968",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "纽约州总检察长针对黄仁勋私人事务展开调查",
+          "title_en": "New York Attorney General Probes Nvidia Over Huang’s Affairs, Megaspeed Dealings",
+          "source": "Wall Street Journal",
+          "author": "Corinne Ramey and Robbie Whelan",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_4f2ce512ebde1a20.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_4f2ce512ebde1a20.jpg",
+          "published_at": "2026-12-16T04:35:16+00:00",
+          "url": "https://www.wsj.com/tech/new-york-attorney-general-probes-nvidia-over-huangs-affairs-megaspeed-dealings-ca6b499e?st=qChqiV&reflink=desktopwebshare_permalink",
+          "event_summary_zh": "纽约州总检察长莱蒂西亚·詹姆斯正调查英伟达董事会对其CEO黄仁勋个人私人关系及涉华芯片交易风险的知情程度",
+          "event_summary_en": "New York Attorney General Letitia James has subpoenaed Nvidia to investigate the board's awareness of CEO Jensen Huang's relationship with a Singaporean tech executive, Alice Huang, whom U.S. intelligence suspects of being a conduit for sensitive AI chip information to China. Despite recent reinstatements following government assurances regarding national security, the regulatory scrutiny over compliance risks and potential executive conduct persists.",
+          "core_facts_zh": [
+            "【核心事件】纽约州总检察长莱蒂西亚·詹姆斯、英伟达CEO黄仁勋：针对CEO私人关系及芯片出口合规风险展开司法传票调查",
+            "【起因与机理】美国情报部门认为黄仁勋关系网可能威胁国家安全并涉及对华芯片违规出口",
+            "【关键数据与实测】24/7 报道突发新闻和现场活动。",
+            "【行业影响与走向】事件核心在于评估CEO个人行为是否构成国家安全风险及其对董事会知情权的影响。"
+          ],
+          "core_facts_en": [
+            "[Core Event] NY AG Letitia James, Nvidia CEO Jensen Huang: Subpoenaed investigation into executive conduct and chip export compliance",
+            "[Root Cause & Mechanism] Intelligence concerns regarding national security and unauthorized chip diversion to China",
+            "[Key Metrics] 24/7 coverage of breaking news and live events.",
+            "[Industry Impact & Outlook] Focus on evaluating national security risks and board-level governance transparency."
+          ],
+          "industry_impact_zh": "此事件本质上是美国监管层对半导体巨头权责透明度的极度施压，通过将CEO个人私德问题与供应链合规风险挂钩，旨在建立对英伟达管理层的强力约束。对供应链而言，即便高层通过政治担保留任，英伟达在处理涉华业务时的合规审查成本将进入实质性高压期，且不排除后续出现更严苛的治理结构重组要求。",
+          "industry_impact_en": "This investigation signals a shift toward enforcing extreme transparency and executive accountability within semiconductor giants by conflating personal conduct with supply chain compliance. Nvidia now faces an era of heightened regulatory friction, where political assurances may fail to shield the company from deeper structural oversight if export control violations continue to emerge."
+        },
+        {
+          "id": "021e62fcb92561e6",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "浪潮相关企业向字节跳动供应40亿美元服务器",
+          "title_en": "Shipping records: companies linked to Inspur, a China-owned firm, shipped at least $4B of servers to ByteDance since Washington's 2023 blacklisting of Inspur (Francesco Guarascio/Reuters)",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-16T04:25:00+00:00",
+          "url": "https://www.reuters.com/world/china/inspur-linked-firms-shipped-4-billion-servers-bytedance-after-us-blacklist-2026-12-16/",
+          "event_summary_zh": "物流记录显示，尽管浪潮集团自2023年被美国列入黑名单，但其关联公司仍向字节跳动供应价值超40亿美元的服务器",
+          "event_summary_en": "Shipping logs indicate that entities linked to Inspur Group have supplied over $4 billion in servers to ByteDance since the group was placed on the U.S. export control list in 2023. This volume of trade underscores significant vulnerabilities in the global tech supply chain regarding the enforcement of geopolitical trade restrictions.",
+          "core_facts_zh": [
+            "【核心事件】浪潮集团、字节跳动：在被美列入黑名单后，关联公司仍向字节跳动交付价值40亿美元的服务器",
+            "【起因与机理】浪潮集团被列入黑名单后的供应链绕道与合规监管失效",
+            "【关键数据与实测】交易总额高达40亿美元，涉及字节跳动算力基建。",
+            "【各方立场与态度】凸显出口管制体系中供应链穿透与合规监管的重大漏洞。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Inspur Group, ByteDance: Entities linked to Inspur continued delivering $4B in servers to ByteDance post-blacklisting",
+            "[Root Cause & Mechanism] Regulatory evasion or failure in enforcing entity list restrictions",
+            "[Key Metrics] Cumulative trade value reaches $4B, impacting ByteDance's infrastructure.",
+            "[Industry Impact & Outlook] Demonstrates significant gaps in export control enforcement and supply chain traceability."
+          ],
+          "industry_impact_zh": "此事件直接挑战了美国出口管制体系中‘实体清单’的有效性，表明大型算力平台在面临核心基础设施硬约束时，极易通过复杂的壳公司或供应链穿透实现采购绕行。对于字节跳动而言，依赖黑名单企业作为关键算力基建供应商，将使其在未来的技术合规审计与地缘监管评估中面临极高的运营风险。",
+          "industry_impact_en": "This development highlights the structural limits of U.S. Entity List enforcement, proving that large-scale compute providers can circumvent restrictions through shell entities and opaque supply chains. ByteDance's reliance on blacklisted suppliers for critical infrastructure creates massive exposure for future regulatory and geopolitical audits."
+        },
         {
           "id": "1ef7fee5217ba00e",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "该事件暴露出以单一企业合规和海关禁令为核心的传统出口管制体系，在面对具备高溢价驱动的跨国转口与地下走私网络时存在结构性失效。随着地缘博弈加剧，美国商务部势必将进一步收紧针对中转国及第三方云算力租赁的穿透式监管，全球半导体供应链的合规审查成本将呈指数级上升。",
           "industry_impact_en": "This incident exposes the structural vulnerabilities of traditional export controls relying solely on corporate compliance and destination bans when facing high-margin smuggling networks. As geopolitical friction intensifies, tightening secondary sanctions and loophole closures on intermediary transit hubs will significantly drive up compliance costs across the global semiconductor supply chain."
-        },
-        {
-          "id": "1c36c6bf5f859661",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "特朗普政府向国会申请500亿美元国防AI专项预算",
-          "title_en": "To boost AI capacity, Pentagon requests $50 billion for computing power",
-          "source": "The Washington Post",
-          "author": "Zach Dorfman, Noah Robertson, Warren Strobel, and Nitasha Tiku",
-          "cover_image": "https://ainewsradar.xyz/images/wapo_af555fc68a0ffc50.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wapo_af555fc68a0ffc50.jpg",
-          "published_at": "2026-12-16T03:20:13+00:00",
-          "url": "https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/",
-          "event_summary_zh": "为加速军方与情报网络的人工智能转型，特朗普政府正向国会紧急申请约500亿美元的国防部AI专项算力及研发资金",
-          "event_summary_en": "The Trump administration is asking Congress for roughly $50 billion in additional Department of Defense funding to bridge computing power and financial deficits as the military integrates AI into classified networks. Pentagon research and engineering chief Emil Michael emphasized that the funds will primarily secure compute resources, tokens, and classified data centers amid fierce commercial and geopolitical competition.",
-          "core_facts_zh": [
-            "【核心事件】美国国防部研发负责人埃米尔·迈克尔及行政官员：提议向国防部追加约500亿美元专项AI预算用于算力基础设施与大模型调用",
-            "【起因与机理】应对大模型时代的军事智能转型需求，并解决与私营企业争夺高端半导体算力的资金缺口",
-            "【关键数据与实测】特朗普政府向国会请求追加约500亿美元国防部AI专项资金。",
-            "【各方立场与态度】面临私营企业与外国政府对尖端半导体的激烈竞争，现有防务预算面临通胀压力。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Pentagon R&D chief Emil Michael and administration officials: Proposing ~$50B in additional DoD AI funding for compute infrastructure and model inference",
-            "[Root Cause & Mechanism] To accelerate military AI transformation and compete with private sector demand for high-end silicon",
-            "[Key Metrics] Trump administration requests ~$50B in additional DoD AI funding from Congress.",
-            "[Key Position & Outlook] Defense budgets face inflationary pressures amid fierce commercial competition for cutting-edge silicon."
-          ],
-          "industry_impact_zh": "500亿美元的专项算力采购申请凸显了军事AI正从理论验证迈向高强度算力消耗的工程化部署阶段。由于联邦政府在公开市场上与科技巨头争夺尖端芯片与推理算力，这不仅将进一步推高全球高端半导体的价格泡沫，也将迫使美国军方加速构建独立且高度安全的专属AI算力供应链。",
-          "industry_impact_en": "The $50 billion compute funding request highlights that military AI is shifting from conceptual validation to high-intensity, capital-intensive engineering deployment. As federal agencies compete directly with tech giants for scarce silicon and inference capacity, this trend will further inflate high-end semiconductor demand and compel the military to secure proprietary, hardened AI supply chains."
-        },
-        {
-          "id": "2c1d7532db654922",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "麻省理工科技评论：机器人具身执行与运动控制面临物理瓶颈",
-          "title_en": "Boston Dynamics’ Next Big Bet Goes Beyond ‘Spot’ to Humanoids",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_inside-boston-dynamics-ceo-s-push-for-co.jpg",
-          "published_at": "2026-12-16T02:25:00+00:00",
-          "url": "https://www.bloomberg.com/news/features/2026-12-15/inside-boston-dynamics-ceo-s-push-for-commercial-humanoids",
-          "event_summary_zh": "麻省理工科技评论分析指出，当前机器人擅长逻辑规划但缺乏快速可靠的物理执行能力，模仿学习与本体训练成为突破口",
-          "event_summary_en": "An analysis by MIT Technology Review highlights that while frontier models have improved high-level semantic planning in robots, physical execution speed and reliability lag significantly behind. Drawing on Nobel laureate Daniel Kahneman's 'System 1 and System 2' framework, the robotics field is shifting from planning reliance to imitation learning and bodily practice to overcome execution bottlenecks.",
-          "core_facts_zh": [
-            "【核心事件】麻省理工科技评论与具身智能研究员 (MIT Tech Review)：分析机器人“规划与执行”脱节的深层技术原因，指出模仿学习为当前主流攻克方向",
-            "【起因与机理】单纯的语义理解与网络视频数据无法解决机器人实体在物理世界中的肌肉反应与实时控制难题",
-            "【核心事实细节】指出当前机器人擅长逻辑规划但物理执行效率严重不足。",
-            "【各方立场与态度】分析行业转向模仿学习以攻克物理世界实时执行难题的趋势。"
-          ],
-          "core_facts_en": [
-            "[Core Event] MIT Technology Review and robotics researchers: Analyzed technical causes of the planning-execution gap and pointed to imitation learning as the primary solution",
-            "[Root Cause & Mechanism] Semantic understanding and internet videos alone cannot solve physical muscle reaction and real-time control challenges",
-            "[Key Metrics] The proof is in the procurement: according to data from the Association for Advancing Automation, last year alone, American companies invested $2.",
-            "[Key Position & Outlook] Analyzed the industry shift toward imitation learning to solve real-time physical execution challenges."
-          ],
-          "industry_impact_zh": "机器人从‘规划（Planning）’向‘执行（Execution）’跨越的核心痛点，在于控制层无法仅靠纯文本和视觉多模态大模型进行端到端零样本泛化。必须通过高频率的本体物理交互训练（如强化学习与模仿学习），才能实现类似人类‘系统1’的亚秒级物理反应。",
-          "industry_impact_en": "The core hurdle in transitioning from planning to execution lies in the control layer's inability to achieve zero-shot generalization through text and vision models alone. High-frequency physical bodily interaction training, such as reinforcement and imitation learning, is mandatory to achieve sub-second physical reactions akin to human 'System 1'."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-16 04:11:29 UTC",
+      "updated_at": "2026-12-16 05:10:20 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -195,10 +195,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
+            "views": "152.0k",
+            "likes": "38.2k",
+            "comments": "2.1k",
+            "retweets": "5.6k",
             "platform": "x",
             "verified": true
           },
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-16 04:11:29 UTC",
+      "updated_at": "2026-12-16 05:10:20 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "186.5k",
+        "stars": "186.6k",
         "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "186.5k",
+          "stars": "186.6k",
           "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -391,9 +391,9 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "28.6k",
-          "weekly_growth_zh": "本周暴增 +14,922 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,922 ★ this week · 24H Trending Breakout",
+          "stars": "28.7k",
+          "weekly_growth_zh": "本周暴增 +14,912 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,912 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,922 Stars (总星标 28,596)",
+            "📈 社区热度指数级飙升：本周新增 +14,912 Stars (总星标 28,663)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,922 stars this week (28,596 total)",
+            "📈 Exponential community momentum: +14,912 stars this week (28,663 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
