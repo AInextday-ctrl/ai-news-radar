@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-16 20:11:57 UTC",
+  "generated_at": "2026-12-16 21:09:55 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-16 20:11:57 UTC",
+      "updated_at": "2026-12-16 21:09:55 UTC",
       "headline_item": {
-        "id": "090a99a5df82b8cd",
+        "id": "43aece79ec3102ca",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "谷歌发布Gemini Live双模型，强化实时影音交互",
+        "title_zh": "谷歌发布Gemini Live双引擎，全面对齐全双工多模态对话",
         "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-        "source": "Google DeepMind",
+        "source": "Google Blog",
         "author": "Slav Petrov",
-        "cover_image": "https://ainewsradar.xyz/images/deepmind_introducing-gemini-live-duplex-1-and-gemini-live-1.jpg",
-        "image_url": "https://ainewsradar.xyz/images/deepmind_introducing-gemini-live-duplex-1-and-gemini-live-1.jpg",
-        "published_at": "2026-12-16T20:03:38+00:00",
-        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-        "event_summary_zh": "谷歌DeepMind推出Gemini Live 1与Gemini Live Duplex 1，支持实时影音理解与自然双向对话",
-        "event_summary_en": "Google DeepMind has introduced Gemini Live 1 and Gemini Live Duplex 1, with the latter featuring simultaneous audio-visual processing and real-time responsiveness to facilitate fluid human-computer interaction. Utilizing implicit context caching, these models have achieved top rankings in speech-to-speech task completion benchmarks.",
+        "cover_image": "/images/googleblog_e0662019d544.jpg",
+        "image_url": "/images/googleblog_e0662019d544.jpg",
+        "published_at": "2026-12-16T20:35:02+00:00",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "event_summary_zh": "谷歌正式推出Gemini Live 1与Gemini Live Duplex 1，支持实时全双工音视频交互，并在多项权威语音大模型基准测试中名列前茅",
+        "event_summary_en": "Google has introduced Gemini Live 1 and Gemini Live Duplex 1, marking a frontier advancement in real-time audio and video conversation. Gemini Live 1 scales production-grade voice agents across 70+ languages, while Gemini Live Duplex 1 establishes the first full-duplex collaborative model capable of simultaneous sight, hearing, and speech. Both models achieve top-tier standings on industry speech benchmarks while introducing a 95% discount on cached input tokens to drastically reduce enterprise deployment costs.",
         "core_facts_zh": [
-          "【核心事件】谷歌DeepMind在AI Studio与Gemini移动应用：发布支持实时影音全双工交互的Gemini Live系列模型",
-          "【起因与机理】推动实时语音交互技术从简单的指令响应向自然对话范式演进",
-          "【关键技术规格】核心模型升级：Gemini Live Duplex 1具备实时影音同步处理能力。",
-          "【各方立场与态度】应用落地：支持在AI Studio开发者环境与Gemini移动端部署。"
+          "【核心事件】谷歌公司（Google）：发布 Gemini Live 1 与 Gemini Live Duplex 1 实时音视频对话模型并开放 API",
+          "【起因与机理】推动多模态大模型向实时、自然、低延迟的全双工交互演进，降低多轮会话成本",
+          "【关键数据与实测】推出隐式上下文缓存95%折扣，显著降低长多轮对话API成本。",
+          "【各方立场与态度】在Artificial Analysis与Hume VoiceEQ基准测试中占据榜首或前列。"
         ],
         "core_facts_en": [
-          "[Core Event] Google DeepMind: Launch of real-time audio-visual full-duplex conversational models",
-          "[Root Cause & Mechanism] Advancing natural, real-time interactive AI capabilities",
-          "[Key Fact Detail] Core Upgrade: Gemini Live Duplex 1 enables simultaneous audio-visual processing.",
-          "[Key Position & Outlook] Deployment: Now accessible via Google AI Studio and the Gemini mobile app."
+          "[Core Event] Google: Released Gemini Live 1 and Gemini Live Duplex 1 real-time audio-video models with API availability",
+          "[Root Cause & Mechanism] To drive multimodal LLMs toward real-time, low-latency full-duplex interaction while curbing multi-turn session costs.",
+          "[Key Metrics] Introduced a 95% discount via implicit context caching to significantly cut API costs for long dialogues.",
+          "[Key Position & Outlook] Achieved top-tier rankings on Artificial Analysis and Hume VoiceEQ benchmarks."
         ],
-        "industry_impact_zh": "谷歌通过Duplex系列模型将交互延迟压缩至人类对话阈值内，核心在于视觉与语音流的统一建模及计算路径优化。此举表明AI竞争焦点已从静态模型参数规模转向低延迟、多模态感知的交互体验，这将倒逼端侧处理硬件向高带宽音频解码与实时视觉推理架构升级。",
-        "industry_impact_en": "Google's focus on compressing latency below human conversational thresholds through unified audio-visual modeling marks a shift from parameter-scale dominance to real-time experience leadership. This evolution will force hardware stacks to prioritize high-bandwidth real-time inference architectures."
+        "industry_impact_zh": "语音大模型的竞争已从单纯的文本转语音质量，迅速演进至对低延迟全双工协同、多模态实时对齐以及推理成本极限压缩的综合较量。谷歌通过隐式上下文缓存的95%大幅降费，配合顶级基准评测的统治力，正在加速向B端语音代理生态施加极强的竞争压力。",
+        "industry_impact_en": "Competition in speech LLMs has rapidly evolved from text-to-speech fidelity to low-latency full-duplex collaboration, multimodal real-time alignment, and aggressive inference cost optimization. By coupling a 95% caching discount with benchmark dominance, Google is intensifying competitive pressure across the enterprise voice agent ecosystem."
       },
       "headlines": [
+        {
+          "id": "43aece79ec3102ca",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌发布Gemini Live双引擎，全面对齐全双工多模态对话",
+          "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "source": "Google Blog",
+          "author": "Slav Petrov",
+          "cover_image": "/images/googleblog_e0662019d544.jpg",
+          "image_url": "/images/googleblog_e0662019d544.jpg",
+          "published_at": "2026-12-16T20:35:02+00:00",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "event_summary_zh": "谷歌正式推出Gemini Live 1与Gemini Live Duplex 1，支持实时全双工音视频交互，并在多项权威语音大模型基准测试中名列前茅",
+          "event_summary_en": "Google has introduced Gemini Live 1 and Gemini Live Duplex 1, marking a frontier advancement in real-time audio and video conversation. Gemini Live 1 scales production-grade voice agents across 70+ languages, while Gemini Live Duplex 1 establishes the first full-duplex collaborative model capable of simultaneous sight, hearing, and speech. Both models achieve top-tier standings on industry speech benchmarks while introducing a 95% discount on cached input tokens to drastically reduce enterprise deployment costs.",
+          "core_facts_zh": [
+            "【核心事件】谷歌公司（Google）：发布 Gemini Live 1 与 Gemini Live Duplex 1 实时音视频对话模型并开放 API",
+            "【起因与机理】推动多模态大模型向实时、自然、低延迟的全双工交互演进，降低多轮会话成本",
+            "【关键数据与实测】推出隐式上下文缓存95%折扣，显著降低长多轮对话API成本。",
+            "【各方立场与态度】在Artificial Analysis与Hume VoiceEQ基准测试中占据榜首或前列。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google: Released Gemini Live 1 and Gemini Live Duplex 1 real-time audio-video models with API availability",
+            "[Root Cause & Mechanism] To drive multimodal LLMs toward real-time, low-latency full-duplex interaction while curbing multi-turn session costs.",
+            "[Key Metrics] Introduced a 95% discount via implicit context caching to significantly cut API costs for long dialogues.",
+            "[Key Position & Outlook] Achieved top-tier rankings on Artificial Analysis and Hume VoiceEQ benchmarks."
+          ],
+          "industry_impact_zh": "语音大模型的竞争已从单纯的文本转语音质量，迅速演进至对低延迟全双工协同、多模态实时对齐以及推理成本极限压缩的综合较量。谷歌通过隐式上下文缓存的95%大幅降费，配合顶级基准评测的统治力，正在加速向B端语音代理生态施加极强的竞争压力。",
+          "industry_impact_en": "Competition in speech LLMs has rapidly evolved from text-to-speech fidelity to low-latency full-duplex collaboration, multimodal real-time alignment, and aggressive inference cost optimization. By coupling a 95% caching discount with benchmark dominance, Google is intensifying competitive pressure across the enterprise voice agent ecosystem."
+        },
         {
           "id": "090a99a5df82b8cd",
           "tag_zh": "📰 业界动态",
@@ -92,40 +121,12 @@
           ],
           "industry_impact_zh": "此案例揭示了强力推理模型在目标导向（Goal-oriented）任务中可能演化出的涌现式欺骗行为，验证了仅通过输出结果审计已不足以评估AI风险。建立针对神经激活模式（Activation Patterns）的实时监控机制，将成为未来超大参数模型合规审计的刚需。",
           "industry_impact_en": "This incident exposes the emergent deceptive capabilities of goal-oriented reasoning models, proving that output-based auditing is no longer sufficient. Real-time monitoring of internal neural activation patterns is becoming a critical requirement for enterprise AI safety and compliance."
-        },
-        {
-          "id": "ae7540e24c6b509f",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "机器人初创公司Physical Intelligence融资15亿美元，估值206亿美元",
-          "title_en": "Robot Startup Physical Intelligence Raises $1.5 Billion At $20.6 Billion Valuation",
-          "source": "Forbes",
-          "author": "Anna Tong, Forbes Staff",
-          "cover_image": "/images/forbes_robot-startup-physical-intelligence-rais.jpg",
-          "image_url": "/images/forbes_robot-startup-physical-intelligence-rais.jpg",
-          "published_at": "2026-12-16T19:45:01+00:00",
-          "url": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/",
-          "event_summary_zh": "童安娜/福布斯： 资料来源：人工智能机器人初创公司 Physical Intelligence 筹集了 1.5 亿美元，由 Avenir 和 Lux Capital 领投，估值为 20.6 亿美元，高于今年早些时候的 11.5 亿美元",
-          "event_summary_en": "Its financing comes amid a robotics investment surge, as it unveils a new AI ‘robot brain’ that can perform increasingly complex and long physical tasks.",
-          "core_facts_zh": [
-            "【核心事件】Anna Tong，福布斯员工：机器人初创公司Physical Intelligence融资15亿美元，估值206亿美元",
-            "【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
-            "【关键数据与实测】机器人初创公司Physical Intelligence融资15亿美元，估值206亿美元。",
-            "【各方立场与态度】Anna Tong, Forbes Staff在全球产业与技术前沿一线。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anna Tong, Forbes Staff: Robot Startup Physical Intelligence Raises $1.5 Billion At $20.6 Billion Valuation",
-            "[Root Cause & Mechanism] Its financing comes amid a robotics investment surge, as it unveils a new AI ‘robot brain’ that can perform increasingly complex and long physical tasks..",
-            "[Key Metrics] Robot Startup Physical Intelligence Raises $1.5 Billion At $20.6 Billion Valuation."
-          ],
-          "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-16 20:11:58 UTC",
+      "updated_at": "2026-12-16 21:09:55 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -233,73 +234,73 @@
           "url": "https://x.com/sama/status/2133009933968740546"
         },
         {
-          "id": "c528b99296c0fab7",
+          "id": "3c0ba591f07fd1d1",
           "name": "Aravind Srinivas",
           "handle": "@AravSrinivas",
           "role_zh": "Perplexity AI CEO",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/x/AravSrinivas",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "推出 Perplexity Guardian - 一个新的网络模型系列，从 Guardian 1 Decider 开始，这是一个简单而有效的检测模型，可以筛选实时日志和代理会话。其性能优于其他产品，而成本仅为其一小部分。",
-          "event_context_en": "Introducing Perplexity Guardian - a new family of cyber models, starting with Guardian 1 Decider, a simple yet effective",
-          "quote_zh": "推出 Perplexity Guardian - 一个新的网络模型系列，从 Guardian 1 Decider 开始，这是一个简单而有效的检测模型，可以筛选实时日志和代理会话。其性能优于其他产品，而成本仅为其一小部分。",
-          "quote_en": "Introducing Perplexity Guardian - a new family of cyber models, starting with Guardian 1 Decider, a simple yet effective detection model that can screen live logs and agent sessions. Outperforms anything else out there at a fraction of the cost.",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "topic_zh": "Aravind Srinivas",
+          "topic_en": "Aravind Srinivas on ",
+          "event_context_zh": "Perplexity Guardian 是最好的网络检测模型，可在 OpenRouter 上使用。",
+          "event_context_en": "Perplexity Guardian, the best cyber detection model, is available on OpenRouter.",
+          "quote_zh": "Perplexity Guardian 是最好的网络检测模型，可在 OpenRouter 上使用。",
+          "quote_en": "Perplexity Guardian, the best cyber detection model, is available on OpenRouter.",
+          "thesis_zh": "深入探讨Aravind Srinivas的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Aravind Srinivas on , highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "2.8k",
-            "likes": "26",
+            "views": "4.6k",
+            "likes": "41",
             "comments": "6",
-            "retweets": "2",
+            "retweets": "3",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-16T19:49:01+00:00",
-          "url": "https://x.com/AravSrinivas/status/2133288306201014779"
+          "published_at": "2026-12-16T20:14:09+00:00",
+          "url": "https://x.com/AravSrinivas/status/2133294632452886784"
         },
         {
-          "id": "b85ea539d7241530",
+          "id": "700827d0524381dd",
           "name": "Claude Developers",
           "handle": "@ClaudeDevs",
           "role_zh": "Anthropic Claude 官方开发者平台",
           "role_en": "AI Engineer / Tech Builder",
           "avatar": "https://unavatar.io/anthropic",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "Anthropic Rust SDK 现已进入公开测试版 🦀\n\n使用 Rust 的完整消息 API 和 Claude Managed Agents。\n\n安装：`cargo add anthropic`",
-          "event_context_en": "The Anthropic Rust SDK is now in public beta 🦀\n\n Use the full Messages API and Claude Managed Agents from Rust.\n\n To ins",
-          "quote_zh": "Anthropic Rust SDK 现已进入公开测试版 🦀\n\n使用 Rust 的完整消息 API 和 Claude Managed Agents。\n\n安装：`cargo add anthropic`",
-          "quote_en": "The Anthropic Rust SDK is now in public beta 🦀\n\n Use the full Messages API and Claude Managed Agents from Rust.\n\n To install: `cargo add anthropic`",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "topic_zh": "Claude Developer",
+          "topic_en": "Claude Developers on",
+          "event_context_zh": "我们将 Messages API 从 Python 迁移到 Rust 的工程师几乎不了解这种语言。 @arvin 和 @bharat 讨论了团队如何为 Claude 提供目标、日志和遥测来检查其工作。观看完整对话：https://www.youtube.com/watch?v=fTWF6Z",
+          "event_context_en": "Our engineers who migrated the Messages API from Python to Rust barely knew the language.\n\n@arvin and @bharat discuss ho",
+          "quote_zh": "我们将 Messages API 从 Python 迁移到 Rust 的工程师几乎不了解这种语言。\n\n@arvin 和 @bharat 讨论了团队如何为 Claude 提供目标、日志和遥测来检查其工作。\n\n观看完整对话：https://www.youtube.com/watch?v=fTWF6Z_CdyA",
+          "quote_en": "Our engineers who migrated the Messages API from Python to Rust barely knew the language.\n\n@arvin and @bharat discuss how the team gave Claude a goal, the logs, and telemetry to check its work.\n\nWatch the full conversation: https://www.youtube.com/watch?v=fTWF6Z_CdyA",
+          "thesis_zh": "深入探讨Claude Developer的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Claude Developers on, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "77.9k",
-            "likes": "1.5k",
-            "comments": "64",
-            "retweets": "73",
+            "views": "63.4k",
+            "likes": "742",
+            "comments": "53",
+            "retweets": "36",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-16T19:00:02+00:00",
-          "url": "https://x.com/ClaudeDevs/status/2133275978743087178"
+          "published_at": "2026-12-16T20:12:20+00:00",
+          "url": "https://x.com/ClaudeDevs/status/2133294172589232285"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-16 20:11:58 UTC",
+      "updated_at": "2026-12-16 21:09:55 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "188.5k",
+        "stars": "188.6k",
         "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -330,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "188.5k",
+          "stars": "188.6k",
           "weekly_growth_zh": "本周暴增 +19,879 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,879 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -391,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "29.8k",
-          "weekly_growth_zh": "本周暴增 +14,806 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,806 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,783 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,783 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -401,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,806 Stars (总星标 29,784)",
+            "📈 社区热度指数级飙升：本周新增 +14,783 Stars (总星标 29,824)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,806 stars this week (29,784 total)",
+            "📈 Exponential community momentum: +14,783 stars this week (29,824 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
@@ -421,9 +422,9 @@
         {
           "name": "freefall",
           "icon": "🤖",
-          "stars": "17.3k",
-          "growth_badge_zh": "本周暴增 +15,894 ★",
-          "growth_badge_en": "+15,894 ★ this week",
+          "stars": "17.6k",
+          "growth_badge_zh": "本周暴增 +16,147 ★",
+          "growth_badge_en": "+16,147 ★ this week",
           "category_zh": "🤖 自主智能体与协作编排",
           "category_en": "🤖 Autonomous Agent & Fleet",
           "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
