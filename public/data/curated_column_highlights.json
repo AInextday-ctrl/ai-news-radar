@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-16 21:26:19 UTC",
+  "generated_at": "2026-12-16 22:08:22 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-16 21:26:19 UTC",
+      "updated_at": "2026-12-16 22:08:22 UTC",
       "headline_item": {
-        "id": "cb853bca7be62171",
+        "id": "23afffdcfee81f4d",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Meta在美推出Muse智能眼镜测试版",
-        "title_en": "Meta rolls out Muse in beta on its AI glasses in the US; a few Meta AI features, including some calling, live AI, and navigation, aren't supported yet (Karissa Bell/Engadget)",
-        "source": "Engadget",
-        "author": "Engadget",
-        "cover_image": "https://www.engadget.com/img/gallery/muse-is-starting-to-roll-out-to-metas-smart-glasses-but-it-cant-do-everything-meta-ai-can-do/l-intro-1797453870.jpg",
-        "image_url": "https://www.engadget.com/img/gallery/muse-is-starting-to-roll-out-to-metas-smart-glasses-but-it-cant-do-everything-meta-ai-can-do/l-intro-1797453870.jpg",
-        "published_at": "2026-12-16T21:15:03+00:00",
-        "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
-        "event_summary_zh": "Meta向Ray-Ban Meta与Oakley Meta智能眼镜用户开放Muse AI助手测试版，提供基于交互历史的个性化辅助体验",
-        "event_summary_en": "Meta has rolled out a beta version of Muse AI for its smart glasses in the US, allowing users to opt for a more contextual assistant that leverages interaction history. The release is in early stages with several core features like navigation and communication currently unsupported and some hardware configuration issues reported.",
+        "title_zh": "SpaceX拟联手博通自研AI芯片以摆脱英伟达依赖",
+        "title_en": "SpaceX developing in-house AI chip with Broadcom, sources say",
+        "source": "Reuters",
+        "author": "Max A. Cherney and Akash Sriram",
+        "cover_image": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
+        "image_url": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
+        "published_at": "2026-12-16T21:45:02+00:00",
+        "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
+        "event_summary_zh": "SpaceX计划与博通合作研发AI芯片，预计2028-2029年投产，并由台积电负责代工以降低对英伟达的依赖",
+        "event_summary_en": "SpaceX is collaborating with Broadcom to design a proprietary AI chip, aiming to reduce reliance on Nvidia, with production potentially starting around 2028 via TSMC's foundry. This move signals a strategic shift toward vertical integration in computing infrastructure.",
         "core_facts_zh": [
-          "【核心事件】元平台公司在美国市场：推出Muse AI助手测试版并支持在智能眼镜上切换使用",
-          "【起因与机理】旨在构建更具上下文感知能力的个性化AI代理体验",
-          "【核心事实细节】支持Ray-Ban与Oakley智能眼镜切换Muse助手。",
-          "【各方立场与态度】当前版本缺失导航、通话等基础功能且存在配置Bug。"
+          "【核心事件】SpaceX（航空航天公司）、博通（芯片设计厂商）、台积电（代工厂）在企业内部算力基础设施布局：合作开发AI定制芯片，计划2028-2029年量产",
+          "【起因与机理】降低对单一供应商英伟达的依赖，提升自主算力把控力",
+          "【核心事实细节】SpaceX联手博通自研AI芯片以降低外部硬件依赖。",
+          "【各方立场与态度】制造路径：由台积电负责晶圆代工，排除特斯拉自有的Terafab工厂。"
         ],
         "core_facts_en": [
-          "[Core Event] Meta Platforms Inc. (United States): Beta rollout of Muse AI assistant for Meta smart glasses",
-          "[Root Cause & Mechanism] To create a highly personalized AI agent with contextual awareness",
-          "[Key Fact Detail] Enabled Muse assistant toggle for Ray-Ban and Oakley smart glasses.",
-          "[Official Stance & Demand] Current beta lacks core features like navigation and calling with reported bugs."
+          "[Core Event] SpaceX, Broadcom, TSMC (Corporate computing infrastructure): Co-developing AI custom silicon with production targeted for 2028-2029",
+          "[Root Cause & Mechanism] Diversifying supply chain and reducing reliance on Nvidia",
+          "[Key Fact Detail] SpaceX and Broadcom co-developing AI chips to reduce Nvidia dependence.",
+          "[Key Position & Outlook] Manufacturing: TSMC selected for fabrication, excluding internal Terafab site."
         ],
-        "industry_impact_zh": "Meta正通过碎片化硬件入口尝试将AI Agent的交互重心从通用问答转向长程上下文记忆。Muse在智能眼镜上的受限表现反映了边缘计算与端侧多模态模型在实时性与功能完备性之间的架构平衡挑战。",
-        "industry_impact_en": "Meta is shifting AI agent interactions toward long-term contextual memory via hardware endpoints. The feature limitations in the Muse beta highlight the inherent architectural trade-offs between edge computing performance and multimodal model capability."
+        "industry_impact_zh": "此举揭示了头部AI硬件需求方从“公有云/商用GPU”向“定制化ASIC”转移的趋势，旨在解决大模型推理的边际成本与供应链安全问题。随着博通在定制化芯片领域的统治力增强，其作为“AI军火商”的地位将进一步对英伟达的通用市场造成长尾挤压。",
+        "industry_impact_en": "This indicates a shift among major AI players from commodity GPU clusters to custom ASIC solutions to optimize inference economics and supply chain sovereignty. Broadcom’s role as a primary design partner underscores its growing influence as an 'arms dealer' that potentially disrupts Nvidia's market dominance."
       },
       "headlines": [
+        {
+          "id": "23afffdcfee81f4d",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "SpaceX拟联手博通自研AI芯片以摆脱英伟达依赖",
+          "title_en": "SpaceX developing in-house AI chip with Broadcom, sources say",
+          "source": "Reuters",
+          "author": "Max A. Cherney and Akash Sriram",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
+          "published_at": "2026-12-16T21:45:02+00:00",
+          "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
+          "event_summary_zh": "SpaceX计划与博通合作研发AI芯片，预计2028-2029年投产，并由台积电负责代工以降低对英伟达的依赖",
+          "event_summary_en": "SpaceX is collaborating with Broadcom to design a proprietary AI chip, aiming to reduce reliance on Nvidia, with production potentially starting around 2028 via TSMC's foundry. This move signals a strategic shift toward vertical integration in computing infrastructure.",
+          "core_facts_zh": [
+            "【核心事件】SpaceX（航空航天公司）、博通（芯片设计厂商）、台积电（代工厂）在企业内部算力基础设施布局：合作开发AI定制芯片，计划2028-2029年量产",
+            "【起因与机理】降低对单一供应商英伟达的依赖，提升自主算力把控力",
+            "【核心事实细节】SpaceX联手博通自研AI芯片以降低外部硬件依赖。",
+            "【各方立场与态度】制造路径：由台积电负责晶圆代工，排除特斯拉自有的Terafab工厂。"
+          ],
+          "core_facts_en": [
+            "[Core Event] SpaceX, Broadcom, TSMC (Corporate computing infrastructure): Co-developing AI custom silicon with production targeted for 2028-2029",
+            "[Root Cause & Mechanism] Diversifying supply chain and reducing reliance on Nvidia",
+            "[Key Fact Detail] SpaceX and Broadcom co-developing AI chips to reduce Nvidia dependence.",
+            "[Key Position & Outlook] Manufacturing: TSMC selected for fabrication, excluding internal Terafab site."
+          ],
+          "industry_impact_zh": "此举揭示了头部AI硬件需求方从“公有云/商用GPU”向“定制化ASIC”转移的趋势，旨在解决大模型推理的边际成本与供应链安全问题。随着博通在定制化芯片领域的统治力增强，其作为“AI军火商”的地位将进一步对英伟达的通用市场造成长尾挤压。",
+          "industry_impact_en": "This indicates a shift among major AI players from commodity GPU clusters to custom ASIC solutions to optimize inference economics and supply chain sovereignty. Broadcom’s role as a primary design partner underscores its growing influence as an 'arms dealer' that potentially disrupts Nvidia's market dominance."
+        },
+        {
+          "id": "0b5e0f4b2e0906f1",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "影印图书馆Anna's Archive宣告停止运营",
+          "title_en": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected enforcement action (Alex Lekander/CyberInsider)",
+          "source": "CyberInsider",
+          "author": "CyberInsider",
+          "cover_image": "https://cyberinsider.com/wp-content/uploads/2026/12/Annas-Archive-shuts-down-following-suspected-enforcement-action.jpeg",
+          "image_url": "https://cyberinsider.com/wp-content/uploads/2026/12/Annas-Archive-shuts-down-following-suspected-enforcement-action.jpeg",
+          "published_at": "2026-12-16T21:25:01+00:00",
+          "url": "https://cyberinsider.com/annas-archive-shuts-down-following-suspected-enforcement-action/",
+          "event_summary_zh": "全球最大影子图书馆之一Anna's Archive因服务器被查封及资金流失，宣布永久停止运营",
+          "event_summary_en": "Anna's Archive, one of the world's largest shadow libraries, has ceased operations following severe legal judgments and the loss of server access. The platform had long faced intense scrutiny and massive default judgments for hosting pirated academic and media content.",
+          "core_facts_zh": [
+            "【核心事件】Anna's Archive志愿者团队在国际数字版权监管与法律诉讼环境：宣布终止所有运营活动，资金与服务器被冻结",
+            "【起因与机理】遭遇版权方（如Spotify、Elsevier等）大规模诉讼及巨额缺席判决导致财务崩溃",
+            "【关键数据与实测】此前遭Spotify及多家出版商起诉，累计被判赔金额超3.4亿美元。",
+            "【行业影响与走向】行业影响：影子图书馆资产清算，数字文献资源保护模式面临生存挑战。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anna's Archive volunteer team: Ceasing all operations and loss of assets",
+            "[Root Cause & Mechanism] Legal pressure and massive default judgments from rights holders",
+            "[Key Metrics] Background: Over $340 million in default judgments from copyright holders.",
+            "[Key Position & Outlook] Outlook: Collapse of major shadow repository underscores shift in copyright enforcement."
+          ],
+          "industry_impact_zh": "版权方的法律“围剿”已从简单的下架请求演变为针对基础设施与金融通道的精准打击。随着AI时代对于高质量数据训练源的需求激增，版权方对影子数据库的清理力度将直接决定开源数据生态的法律边界。",
+          "industry_impact_en": "Legal enforcement has transitioned from simple takedowns to systematic disruption of infrastructure and financial channels. As AI training demands high-quality datasets, the aggressive clearing of shadow repositories will drastically redefine the legal boundaries of the open data ecosystem."
+        },
         {
           "id": "cb853bca7be62171",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "Meta正通过碎片化硬件入口尝试将AI Agent的交互重心从通用问答转向长程上下文记忆。Muse在智能眼镜上的受限表现反映了边缘计算与端侧多模态模型在实时性与功能完备性之间的架构平衡挑战。",
           "industry_impact_en": "Meta is shifting AI agent interactions toward long-term contextual memory via hardware endpoints. The feature limitations in the Muse beta highlight the inherent architectural trade-offs between edge computing performance and multimodal model capability."
-        },
-        {
-          "id": "43aece79ec3102ca",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌发布Gemini Live 1与Duplex 1模型",
-          "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-          "source": "Google Blog",
-          "author": "Slav Petrov",
-          "cover_image": "/images/googleblog_e0662019d544.jpg",
-          "image_url": "/images/googleblog_e0662019d544.jpg",
-          "published_at": "2026-12-16T20:35:02+00:00",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-          "event_summary_zh": "谷歌推出实时音频与视频对话模型Gemini Live 1及全双工模型Duplex 1，强化多模态交互能力",
-          "event_summary_en": "Google has introduced Gemini Live 1 and Gemini Live Duplex 1, built on the Gemini 4 foundation. The former focuses on multilingual task execution, while the latter is a full-duplex collaborator capable of real-time audio and video synthesis; both are now available via Google AI Studio and API.",
-          "core_facts_zh": [
-            "【核心事件】Google AI在Google AI Studio及API平台：发布两款新一代实时多模态对话模型，并引入隐含上下文缓存机制",
-            "【起因与机理】旨在提升语音助手的实时响应质量与多任务处理能力",
-            "【关键技术规格】Gemini Live 1提升多语言与多步任务调用效率。",
-            "【各方立场与态度】支持隐含上下文缓存，大幅降低长会话成本。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google AI (Google AI Studio and API): Launched two frontier real-time conversational models with implicit context caching",
-            "[Root Cause & Mechanism] To improve real-time responsiveness and multi-step task completion for voice agents",
-            "[Key Fact Detail] Gemini Live 1 optimizes multilingual and multi-step tool calls.",
-            "[Key Position & Outlook] Implicit context caching reduces costs for long-session voice agents."
-          ],
-          "industry_impact_zh": "隐含上下文缓存机制的引入标志着AI Agent在处理长时程语音交互时，正从单纯的算力堆砌向成本优化型架构过渡。谷歌在全双工领域的突破旨在确立其在Agent交互标准中的主导地位，以此对抗各垂直领域Agent产品的侵蚀。",
-          "industry_impact_en": "The introduction of implicit context caching marks a strategic pivot from brute-force compute to cost-optimized architectures for long-horizon AI agent interactions. Google’s push into full-duplex capabilities aims to set the standard for agent-based interaction, countering fragmenting vertical agent offerings."
-        },
-        {
-          "id": "090a99a5df82b8cd",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌发布Gemini Live双模型，强化实时影音交互",
-          "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-          "source": "Google DeepMind",
-          "author": "Slav Petrov",
-          "cover_image": "https://ainewsradar.xyz/images/deepmind_introducing-gemini-live-duplex-1-and-gemini-live-1.jpg",
-          "image_url": "https://ainewsradar.xyz/images/deepmind_introducing-gemini-live-duplex-1-and-gemini-live-1.jpg",
-          "published_at": "2026-12-16T20:03:38+00:00",
-          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-          "event_summary_zh": "谷歌DeepMind推出Gemini Live 1与Gemini Live Duplex 1，支持实时影音理解与自然双向对话",
-          "event_summary_en": "Google DeepMind has introduced Gemini Live 1 and Gemini Live Duplex 1, with the latter featuring simultaneous audio-visual processing and real-time responsiveness to facilitate fluid human-computer interaction. Utilizing implicit context caching, these models have achieved top rankings in speech-to-speech task completion benchmarks.",
-          "core_facts_zh": [
-            "【核心事件】谷歌DeepMind在AI Studio与Gemini移动应用：发布支持实时影音全双工交互的Gemini Live系列模型",
-            "【起因与机理】推动实时语音交互技术从简单的指令响应向自然对话范式演进",
-            "【关键技术规格】核心模型升级：Gemini Live Duplex 1具备实时影音同步处理能力。",
-            "【各方立场与态度】应用落地：支持在AI Studio开发者环境与Gemini移动端部署。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google DeepMind: Launch of real-time audio-visual full-duplex conversational models",
-            "[Root Cause & Mechanism] Advancing natural, real-time interactive AI capabilities",
-            "[Key Fact Detail] Core Upgrade: Gemini Live Duplex 1 enables simultaneous audio-visual processing.",
-            "[Key Position & Outlook] Deployment: Now accessible via Google AI Studio and the Gemini mobile app."
-          ],
-          "industry_impact_zh": "谷歌通过Duplex系列模型将交互延迟压缩至人类对话阈值内，核心在于视觉与语音流的统一建模及计算路径优化。此举表明AI竞争焦点已从静态模型参数规模转向低延迟、多模态感知的交互体验，这将倒逼端侧处理硬件向高带宽音频解码与实时视觉推理架构升级。",
-          "industry_impact_en": "Google's focus on compressing latency below human conversational thresholds through unified audio-visual modeling marks a shift from parameter-scale dominance to real-time experience leadership. This evolution will force hardware stacks to prioritize high-bandwidth real-time inference architectures."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-16 21:26:19 UTC",
+      "updated_at": "2026-12-16 22:08:22 UTC",
       "author": "Demis Hassabis",
       "author_handle": "@demishassabis",
       "author_role_zh": "Google DeepMind CEO / 诺贝尔化学奖得主",
@@ -279,10 +279,10 @@
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "63.4k",
-            "likes": "742",
-            "comments": "53",
-            "retweets": "36",
+            "views": "96.7k",
+            "likes": "1.1k",
+            "comments": "69",
+            "retweets": "53",
             "platform": "x",
             "verified": true
           },
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-16 21:26:19 UTC",
+      "updated_at": "2026-12-16 22:08:22 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
@@ -391,9 +391,9 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "29.8k",
-          "weekly_growth_zh": "本周暴增 +14,778 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,778 ★ this week · 24H Trending Breakout",
+          "stars": "29.9k",
+          "weekly_growth_zh": "本周暴增 +14,759 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,759 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,778 Stars (总星标 29,836)",
+            "📈 社区热度指数级飙升：本周新增 +14,759 Stars (总星标 29,863)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,778 stars this week (29,836 total)",
+            "📈 Exponential community momentum: +14,759 stars this week (29,863 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
@@ -422,9 +422,9 @@
         {
           "name": "freefall",
           "icon": "🤖",
-          "stars": "17.6k",
-          "growth_badge_zh": "本周暴增 +16,215 ★",
-          "growth_badge_en": "+16,215 ★ this week",
+          "stars": "17.8k",
+          "growth_badge_zh": "本周暴增 +16,348 ★",
+          "growth_badge_en": "+16,348 ★ this week",
           "category_zh": "🤖 自主智能体与协作编排",
           "category_en": "🤖 Autonomous Agent & Fleet",
           "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
