@@ -14,6 +14,7 @@ import {
   getUserDndConfig,
   getUserLocalClock,
   isUserInDndWindow,
+  saveChannelWaveSnapshot,
   setSystemState,
 } from "./db.js";
 import {
@@ -163,11 +164,19 @@ export function buildFinanceVipDeepLink(env, articleId) {
   return `https://t.me/${bot}?start=finvip_${articleId}`;
 }
 
-export function buildTranslateDeepLink(env, track = "ai", sourceLang = "en") {
+export function createChannelWaveId() {
+  const tsPart = Math.floor(Date.now() / 1000).toString(36);
+  const randPart = Math.random().toString(36).slice(2, 6).padEnd(4, "0");
+  return `${tsPart}${randPart}`.replace(/[^A-Za-z0-9]/g, "").slice(0, 14);
+}
+
+export function buildTranslateDeepLink(env, track = "ai", sourceLang = "en", waveId = "") {
   const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
   const cleanTrack = track === "fin" || track === "flash" ? track : "ai";
   const cleanLang = String(sourceLang || "en").replace(/[^A-Za-z0-9-]/g, "") || "en";
-  return `https://t.me/${bot}?start=tr_${cleanTrack}_${cleanLang}`;
+  const cleanWave = String(waveId || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
+  const waveSuffix = cleanWave ? `_${cleanWave}` : "";
+  return `https://t.me/${bot}?start=tr_${cleanTrack}_${cleanLang}${waveSuffix}`;
 }
 
 export function buildActionDeepLink(env, payload) {
@@ -394,12 +403,13 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     ? (lang === "zh-hans" ? (freePremium[0] || freeStandard[0]).title_zh : (freePremium[0] || freeStandard[0]).title_en) || ""
     : "";
   const shareLabel = getLocalizedShareLabel(lang, false);
+  const waveId = createChannelWaveId();
 
   const replyMarkup = {
     inline_keyboard: [
       [
         { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "ai", lang) },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "ai", lang, waveId) },
       ],
       [
         { text: t(lang, "btnAiLibrary"), url: buildActionDeepLink(env, "lib_ai") },
@@ -413,7 +423,20 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
 
   const { aiBanner } = getTrackBannerUrls(env);
   const text = fitTitledDigestForPhoto(buildAiParts, { lang });
-  return { text, replyMarkup, photoUrl: aiBanner, fallbackPhotoUrl: "" };
+  const surfacedVip = maskedTeasers.filter((a) => a?.id && text.includes(`vip_${a.id}`));
+  const waveSnapshot = {
+    v: 1,
+    waveId,
+    kind: "ai_digest",
+    track: "ai",
+    sourceLang: lang,
+    slotLabel,
+    leadIds: freePremium.map((a) => String(a.id)),
+    stdIds: freeStandard.map((a) => String(a.id)),
+    vipIds: surfacedVip.map((a) => String(a.id)),
+    createdAt: new Date().toISOString(),
+  };
+  return { text, replyMarkup, photoUrl: aiBanner, fallbackPhotoUrl: "", waveId, waveSnapshot };
 }
 
 export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null) {
@@ -429,7 +452,10 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
     fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
-  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang };
+  if (res?.ok && built.waveSnapshot) {
+    await saveChannelWaveSnapshot(env, built.waveSnapshot);
+  }
+  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang, waveId: built.waveId };
 }
 
 /**
@@ -565,6 +591,7 @@ export async function buildFinanceScheduledMessage(
     ? (lang.startsWith("zh") ? visibleItems[0].title_zh : visibleItems[0].title_en) || ""
     : "";
   const shareLabel = getLocalizedShareLabel(lang, false);
+  const waveId = createChannelWaveId();
 
   const replyMarkup = {
     inline_keyboard: [
@@ -574,7 +601,7 @@ export async function buildFinanceScheduledMessage(
       ],
       [
         { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
       ],
       [
         { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
@@ -585,6 +612,21 @@ export async function buildFinanceScheduledMessage(
 
   const { financeBanner } = getTrackBannerUrls(env);
   const text = fitTitledDigestForPhoto(buildFinanceParts, { lang });
+  const surfacedMaskedIds = maskedItems
+    .filter((a) => a?.id && text.includes(`finvip_${a.id}`))
+    .map((a) => String(a.id));
+  const waveSnapshot = {
+    v: 1,
+    waveId,
+    kind: "fin_digest",
+    track: "fin",
+    sourceLang: lang,
+    slotLabel,
+    totalCount: combined.length,
+    leadIds: visibleItems.map((a) => String(a.id)),
+    vipIds: surfacedMaskedIds,
+    createdAt: new Date().toISOString(),
+  };
   return {
     text,
     replyMarkup,
@@ -595,6 +637,8 @@ export async function buildFinanceScheduledMessage(
     suppressedSameTopic,
     belowThresholdCount: belowThresholdLeads.length,
     totalCount: combined.length,
+    waveId,
+    waveSnapshot,
   };
 }
 
@@ -617,6 +661,9 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
+    if (built.waveSnapshot) {
+      await saveChannelWaveSnapshot(env, built.waveSnapshot);
+    }
     const surfacedMasked = built.maskedItems.filter((a) => a?.id && built.text.includes(`finvip_${a.id}`));
     const pushedAll = [...built.visibleItems, ...surfacedMasked];
     await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_meta", recentFin, pushedAll);
@@ -736,6 +783,7 @@ export async function buildFinanceBreakingFlashMessage(
     ? (lang.startsWith("zh") ? selected[0].title_zh : selected[0].title_en) || ""
     : "";
   const shareLabel = getLocalizedShareLabel(lang, false);
+  const waveId = createChannelWaveId();
   const replyMarkup = {
     inline_keyboard: [
       [
@@ -744,7 +792,7 @@ export async function buildFinanceBreakingFlashMessage(
       ],
       [
         { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
       ],
       [
         { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
@@ -755,13 +803,26 @@ export async function buildFinanceBreakingFlashMessage(
 
   const { financeBanner } = getTrackBannerUrls(env);
   const text = fitTitledDigestForPhoto(buildParts, { lang });
+  const leadIds = selected.map((a) => String(a.id)).filter(Boolean);
+  const waveSnapshot = {
+    v: 1,
+    waveId,
+    kind: "fin_breaking",
+    track: "fin",
+    sourceLang: lang,
+    slotLabel: "BREAKING",
+    leadIds,
+    createdAt: new Date().toISOString(),
+  };
   return {
     text,
     replyMarkup,
     photoUrl: financeBanner,
     fallbackPhotoUrl: "",
     leadArticles: selected,
-    pushedIds: selected.map((a) => String(a.id)).filter(Boolean),
+    pushedIds: leadIds,
+    waveId,
+    waveSnapshot,
   };
 }
 
@@ -817,6 +878,9 @@ export async function pushFinanceBreakingFlash(env, newArticles = [], { now = ne
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
+    if (built.waveSnapshot) {
+      await saveChannelWaveSnapshot(env, built.waveSnapshot);
+    }
     await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_meta", recentFin, built.leadArticles);
     await _saveRecentPushedIds(env, "recent_pushed_finance_ids", finIdSet, built.pushedIds);
     await setSystemState(env, "last_finance_channel_push_at", nowObj.toISOString());
@@ -1109,6 +1173,7 @@ export async function buildPublicRealtimeFlashMessage(
 
   const flashHint = top3[0] ? (lang === "zh-hans" ? top3[0].title_zh : top3[0].title_en) || "" : "";
   const shareLabel = getLocalizedShareLabel(lang, true);
+  const waveId = createChannelWaveId();
 
   const replyMarkup = {
     inline_keyboard: [
@@ -1117,7 +1182,7 @@ export async function buildPublicRealtimeFlashMessage(
         { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
       ],
       [
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "flash", lang) },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "flash", lang, waveId) },
         { text: shareLabel, url: buildShareGroupUrl(env, flashHint, lang) },
       ],
     ],
@@ -1134,6 +1199,21 @@ export async function buildPublicRealtimeFlashMessage(
     .filter(Boolean)
     .map((id) => String(id));
 
+  const waveSnapshot = {
+    v: 1,
+    waveId,
+    kind: "ai_flash",
+    track: "flash",
+    sourceLang: lang,
+    leadIds: top3.map((a) => String(a.id)),
+    celebId: celebPick?.id ? String(celebPick.id) : "",
+    extraCelebs,
+    toolId: toolPick?.id ? String(toolPick.id) : "",
+    extraTools,
+    restIds: surfacedRest.map((a) => String(a.id)),
+    createdAt: new Date().toISOString(),
+  };
+
   const { aiBanner } = getTrackBannerUrls(env);
   return {
     text,
@@ -1145,6 +1225,8 @@ export async function buildPublicRealtimeFlashMessage(
     celebPick: celebPick || null,
     toolPick: toolPick || null,
     pushedIds: [...new Set(pushedOutIds)],
+    waveId,
+    waveSnapshot,
   };
 }
 
@@ -1221,6 +1303,9 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
+    if (built.waveSnapshot) {
+      await saveChannelWaveSnapshot(env, built.waveSnapshot);
+    }
     await _saveRecentPushedNewsMeta(
       env,
       "recent_pushed_public_news_meta",
@@ -1296,19 +1381,19 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
   return sent;
 }
 
-function trimConciseHeadline(text, maxChars = 76) {
+export function trimConciseHeadline(text, maxChars = 76) {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if (clean.length <= maxChars) return clean;
   return `${clean.slice(0, maxChars - 1).trim()}…`;
 }
 
-function getOtherCategoryBadge(cat, isZh) {
+export function getOtherCategoryBadge(cat, isZh) {
   if (cat === "tools") return isZh ? "🔥 24h 飙升工具" : "🔥 24h Surging Tool";
   if (cat === "freebies") return isZh ? "🆓 免费平替" : "🆓 Free Alternative";
   return isZh ? "✨ 零门槛神器" : "✨ Zero-Code AI";
 }
 
-function extractCelebHandleLabel(article) {
+export function extractCelebHandleLabel(article) {
   const rawAuthor = String(article?.author || "").trim();
   if (rawAuthor.startsWith("{")) {
     try {

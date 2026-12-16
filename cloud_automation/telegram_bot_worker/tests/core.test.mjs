@@ -2855,3 +2855,239 @@ test("VIP private realtime & morning catch-up isolate AI vs Finance tracks and d
     globalThis.fetch = origFetch;
   }
 });
+
+test("channel wave snapshots translate the exact pushed channel post even after articles are marked pushed_public = 1", async () => {
+  const nowIso = new Date().toISOString();
+  const articles = [
+    {
+      id: "fn_wave_1",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 92,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "Fed Signals Patient Rate Cut Path Into Q3",
+      title_zh: "美联储释放三季度稳健降息信号",
+    },
+    {
+      id: "fn_wave_2",
+      category: "finance",
+      source: "Financial Times",
+      is_premium: 1,
+      quality_score: 88,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "Eurozone Bond Yields Dip After Inflation Miss",
+      title_zh: "通胀低于预期后欧元区国债收益率回落",
+    },
+    {
+      id: "ai_flash_lead",
+      category: "news",
+      source: "Reuters",
+      is_premium: 1,
+      quality_score: 90,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "DeepSeek Unveils Next-Gen Inference Kernel",
+      title_zh: "DeepSeek 发布新一代推理内核",
+    },
+    {
+      id: "ai_celeb_pick",
+      category: "celebrity",
+      source: "X (@ylecun)",
+      author: JSON.stringify({ handle: "@ylecun" }),
+      is_premium: 0,
+      quality_score: 82,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "World models need structured energy minimization",
+      title_zh: "世界模型需要结构化能量最小化",
+    },
+    {
+      id: "ai_tool_pick",
+      category: "tools",
+      source: "GitHub",
+      is_premium: 0,
+      quality_score: 85,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "OpenRouter Local Proxy v2 for Edge GPUs",
+      title_zh: "面向边缘 GPU 的 OpenRouter 本地代理 v2",
+    },
+    {
+      id: "ai_backlog_other",
+      category: "news",
+      source: "TechCrunch",
+      is_premium: 0,
+      quality_score: 75,
+      pushed_public: 0,
+      published_at: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+      title_en: "Unpushed Older AI Backlog Story",
+      title_zh: "未被本条快报推送的积压旧闻",
+    },
+  ];
+
+  const users = new Map([
+    [9101, { user_id: 9101, username: "u_zh", first_name: "Z", lang: "zh-hans", lang_manual: 1, pending_article_id: null }],
+    [9102, { user_id: 9102, username: "u_en", first_name: "E", lang: "en", lang_manual: 1, pending_article_id: null }],
+  ]);
+  const stateStore = new Map();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body ? JSON.parse(opts.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    DEFAULT_LANG: "en",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            const s = sql.toLowerCase();
+            if (s.includes("from users where user_id")) return users.get(this._args[0]) || null;
+            if (s.includes("from article_translations")) return null;
+            if (s.includes("from daily_checkins")) return { streak_days: 1 };
+            if (s.includes("from system_state")) {
+              const v = stateStore.get(this._args[0]);
+              return v !== undefined ? { value: v } : null;
+            }
+            return null;
+          },
+          async all() {
+            const s = sql.toLowerCase();
+            if (s.includes("from article_translations")) return { results: [] };
+            if (s.includes("from daily_reads")) return { results: [] };
+            if (s.includes("where id in")) {
+              const idSet = new Set(this._args.map(String));
+              return { results: articles.filter((a) => idSet.has(String(a.id))) };
+            }
+            if (s.includes("category = 'finance'")) {
+              return { results: articles.filter((a) => a.category === "finance" && Number(a.pushed_public || 0) === 0) };
+            }
+            if (s.includes("category = 'news'")) {
+              return { results: articles.filter((a) => a.category === "news" && Number(a.pushed_public || 0) === 0) };
+            }
+            if (s.includes("category = 'celebrity'")) {
+              return { results: articles.filter((a) => a.category === "celebrity" && Number(a.pushed_public || 0) === 0) };
+            }
+            if (s.includes("category in ('tools'")) {
+              return { results: articles.filter((a) => a.category === "tools" && Number(a.pushed_public || 0) === 0) };
+            }
+            return { results: [] };
+          },
+          async run() {
+            const s = sql.toLowerCase();
+            if (s.includes("into system_state")) stateStore.set(this._args[0], this._args[1]);
+            if (s.includes("update articles set pushed_public = 1")) {
+              const target = articles.find((a) => a.id === this._args[0]);
+              if (target) target.pushed_public = 1;
+            }
+            if (s.includes("update users set pending_article_id = ?")) {
+              const [pid, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) u.pending_article_id = pid;
+            }
+            if (s.includes("update users set lang = ?, lang_manual = 1")) {
+              const [newLang, , uid] = this._args;
+              const u = users.get(uid);
+              if (u) {
+                u.lang = newLang;
+                u.lang_manual = 1;
+              }
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Scheduled Finance channel push marks articles pushed_public = 1 and embeds tr_fin_en_<waveId>
+    const finPush = await pushFinanceScheduledDigest(mockEnv, "London Open · 欧盘速递", "en");
+    assert.equal(finPush.ok, true);
+    const finChanMsg = tgCalls[0];
+    const finTrBtnUrl = JSON.stringify(finChanMsg.body.reply_markup).match(/\?start=(tr_fin_en_[A-Za-z0-9]+)/)?.[1];
+    assert.ok(finTrBtnUrl, "Finance channel post translate link must include waveId");
+    assert.equal(articles[0].pushed_public, 1);
+    assert.equal(articles[1].pushed_public, 1);
+
+    // Add a later unpushed finance article that would hijack a non-wave briefing query
+    articles.push({
+      id: "fn_unpushed_other",
+      category: "finance",
+      source: "Reuters",
+      is_premium: 1,
+      quality_score: 79,
+      pushed_public: 0,
+      published_at: nowIso,
+      title_en: "Different Unpushed Finance Story",
+      title_zh: "另一条未被推送的财经报道",
+    });
+
+    // User 9101 (zh-hans) taps channel translate link -> receives exact channel post in Chinese (NOT fn_unpushed_other!)
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9101, type: "private" }, from: { id: 9101, language_code: "zh-hans" }, text: `/start ${finTrBtnUrl}` },
+    });
+    const finDm = tgCalls.find((c) => c.method === "sendPhoto" || c.method === "sendMessage");
+    const finCaption = finDm?.body?.caption || finDm?.body?.text || "";
+    assert.ok(finCaption.includes("美联储释放三季度稳健降息信号") && finCaption.includes("finrt_fn_wave_1"));
+    assert.ok(finCaption.includes("通胀低于预期后欧元区国债收益率回落") && finCaption.includes("finrt_fn_wave_2"));
+    assert.ok(!finCaption.includes("另一条未被推送的财经报道"), "Wave translation must render exact pushed post, not other unpushed rows");
+
+    // 2. AI Realtime Flash push marks lead news, X celeb, and tool as pushed_public = 1 & embeds tr_flash_en_<waveId>
+    tgCalls.length = 0;
+    const aiPush = await pushPublicRealtimeFlash(mockEnv, [articles[2], articles[3], articles[4]]);
+    assert.equal(aiPush.ok, true);
+    const flashChanMsg = tgCalls[0];
+    const flashTrBtnUrl = JSON.stringify(flashChanMsg.body.reply_markup).match(/\?start=(tr_flash_en_[A-Za-z0-9]+)/)?.[1];
+    assert.ok(flashTrBtnUrl, "AI flash channel post translate link must include waveId");
+    const flashWaveId = flashTrBtnUrl.split("_")[3];
+    assert.equal(articles[2].pushed_public, 1);
+    assert.equal(articles[3].pushed_public, 1);
+    assert.equal(articles[4].pushed_public, 1);
+
+    // Same-language user 9102 taps tr_flash_en_<waveId> -> picks zh-hans -> receives exact AI Flash (lead + celeb + tool), NOT ai_backlog_other
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9102, type: "private" }, from: { id: 9102, language_code: "en" }, text: `/start ${flashTrBtnUrl}` },
+    });
+    assert.equal(users.get(9102).pending_article_id, `__tr_flash_${flashWaveId}__`);
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_wave_zh", from: { id: 9102, language_code: "en" }, data: "lang:zh-hans" },
+    });
+    const flashDm = tgCalls.find((c) => c.method === "sendPhoto");
+    const flashCaption = flashDm?.body?.caption || "";
+    assert.ok(flashCaption.includes("DeepSeek 发布新一代推理内核") && flashCaption.includes("rt_ai_flash_lead"));
+    assert.ok(flashCaption.includes("世界模型需要结构化能量最小化") && flashCaption.includes("vip_ai_celeb_pick"));
+    assert.ok(flashCaption.includes("OpenRouter 本地代理 v2") && flashCaption.includes("vip_ai_tool_pick"));
+    assert.ok(!flashCaption.includes("未被本条快报推送的积压旧闻"));
+    assert.ok(JSON.stringify(flashDm?.body?.reply_markup || {}).includes(`menu:langw:${flashWaveId}`));
+
+    // Tapping Switch Language on the wave DM re-arms __tr_flash_<waveId>__ cleanly
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_relang_wave", from: { id: 9102, language_code: "zh-hans" }, data: `menu:langw:${flashWaveId}` },
+    });
+    assert.equal(users.get(9102).pending_article_id, `__tr_flash_${flashWaveId}__`);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

@@ -613,6 +613,48 @@ export async function setSystemState(env, key, value) {
     .run();
 }
 
+export async function saveChannelWaveSnapshot(env, snapshot) {
+  const waveId = String(snapshot?.waveId || "").replace(/[^A-Za-z0-9]/g, "");
+  if (!env?.DB || !waveId) return false;
+  try {
+    const payload = JSON.stringify({ ...snapshot, waveId });
+    await setSystemState(env, `ch_wave_${waveId}`, payload);
+    const cutoffIso = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+    await env.DB.prepare("DELETE FROM system_state WHERE key LIKE 'ch_wave_%' AND updated_at < ?")
+      .bind(cutoffIso)
+      .run();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getChannelWaveSnapshot(env, waveId) {
+  const cleanId = String(waveId || "").replace(/[^A-Za-z0-9]/g, "");
+  if (!env?.DB || !cleanId) return null;
+  try {
+    const raw = await getSystemState(env, `ch_wave_${cleanId}`, "");
+    if (!raw || raw[0] !== "{") return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.kind) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export async function getArticlesByIds(env, ids = []) {
+  if (!env?.DB || !Array.isArray(ids) || !ids.length) return [];
+  const uniqueIds = [...new Set(ids.map((x) => String(x || "").trim()).filter(Boolean))].slice(0, 40);
+  if (!uniqueIds.length) return [];
+  const placeholders = uniqueIds.map(() => "?").join(", ");
+  const res = await env.DB.prepare(`SELECT * FROM articles WHERE id IN (${placeholders})`)
+    .bind(...uniqueIds)
+    .all();
+  const byId = new Map((res.results || []).map((row) => [String(row.id), row]));
+  return uniqueIds.map((id) => byId.get(id)).filter(Boolean);
+}
+
 export async function getFoundingSoldCount(env) {
   const raw = await getSystemState(env, "founding_sold_count", "0");
   return parseInt(raw, 10) || 0;
