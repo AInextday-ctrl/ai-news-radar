@@ -20,6 +20,12 @@
 
 1. **公开与 VIP 状态严格隔离**：公开频道快讯必须读写 D1 `system_state` 独立键 `recent_pushed_public_news_meta`，VIP 推送独立读写 `recent_pushed_vip_news_meta`。严禁共用同一状态键导致 `pushVipRealtimeAlerts` 误抑制 `pushPublicRealtimeFlash`。
 2. **低权威静默与高权威晋升**：48 小时内已推送事件的低权威或同级跟进报道不再重复推送；若后续出现显著更高权威媒体（权威分高出 `>= 12`），允许晋升补推。
+3. **财经分级混合推送与共享冷却 (`pushFinanceScheduledDigest` & `pushFinanceBreakingFlash`)**：
+   - 财经（`category='finance'`）日产出与高分密度远高于 AI，严禁照搬 AI 波次无条件实时推流。采用 **5 档开盘定时**（`00:35 / 07:35 / 13:35 / 19:00 / 22:45 UTC`）为主，叠加**条件式高分突发**（可通过 `FINANCE_BREAKING_MIN_SCORE`、`FINANCE_BREAKING_COOLDOWN_MINS`、`FINANCE_BREAKING_DAILY_CAP` 调参）：
+     - 仅限一线电讯（`Bloomberg` / `WSJ` / `Financial Times` / `Reuters`）、`quality_score >= 88`、且 `published_at <= 6h`（自动隔离集中补库历史旧稿）；
+     - 距上一轮**定时或突发**财经频道推送须满 `90` 分钟冷却（共享 `system_state.last_finance_channel_push_at`），UTC 单日突发封顶 `4` 轮（`finance_breaking_daily_count`）。
+   - **仅标记实际落卡条目**：无论是 `pushPublicRealtimeFlash` 还是 `pushFinanceScheduledDigest`，仅允许将**链接真实出现在最终 `built.text` 中**的条目置 `pushed_public = 1`，避免被 `fitDigestLinesForPhoto` 裁掉的条目被误标已推送。
+4. **双轨独立资讯库全量保留**：AI 资讯库（`lib:ai` / `/search_ai`）与财经资讯库（`lib:fin` / `/search_fin`）严格隔离，保留全部已抓取稿件（含未推送的低分稿与同题多信源报道），仅将评分居首的高分报道推送至公开频道。
 
 ---
 
@@ -30,12 +36,15 @@
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。
    - 严禁虚假承诺（如「0 延迟」、不可持续的「每日必更 20+ 工具」等），表述须与真实同步频率一致。
-4. **三层深链分区与服务端鉴权铁律 (`art_` / `rt_` / `vip_` + 实时 2+5 白名单)**：
-   - **深链严格分区**：
-     - `?start=art_<id>`（`buildArticleDeepLink`）：**仅限** `getTodayOrderedBriefing` 当前最新整理的 `2` 篇付费信源 + `5` 篇快速资讯及榜单免费样板；`sendPremiumListDm` 列表前 2 篇必须同源读取 `getTodayOrderedBriefing` 的 `freePremium`，严禁各自独立排序产生分叉。
-     - `?start=rt_<id>`（`buildRealtimeDeepLink`）：公开频道 `LIVE AI FLASH` 全量条目，非 VIP 一律拦截。
-     - `?start=vip_<id>`（`buildVipArticleDeepLink`）：全部 `🔒 VIP 情报预告` 遮挡条、付费第 3+ 篇与 `VIP 焦点快报`（防转发泄漏），严禁混用 `?start=art_<id>`。
-   - **服务端校验顺序铁律（`openArticleForUser` & `artpage:`）**：对非 VIP 且非免费样板的 `news`，必须严格按 **① 实时 `2+5` 白名单 / 今日已合法解锁 `readIds` 校验 (`isArticleAllowedForFreeUser`) -> ② 签到检查与 `pending_article_id` -> ③ 额度校验与扣减 (`recordArticleRead`)** 顺序执行；点击遮挡区、历史遗留 `art_<id>` 或超出实时 `2+5` 的条目一律直接拦截弹出 `vipLockedArticleNotice`，严禁扣减额度或写入 `pending_article_id`。
+4. **无遮罩统一积分确认解锁与推文/工具纯付费隔离 (`openArticleForUser` & `unlock:`)**：
+   - **全资讯统一积分制（`category IN ('news', 'finance')`）**：频道实时快报（`rt_` / `finrt_`）、无遮罩扩展标题清单（`vip_` / `finvip_`）、私信精选（`art_` / `fin_`）、AI/财经资讯库及搜索全部取消 `░░░░` 标题遮罩，**一律开放每日签到积分解锁**（`10` 积分/日；`💎` 付费 AI / `🏦` 财经 `2` 积分/篇 · `⚡` 普通 AI `1` 积分/篇 · 同日复看 `0` 积分）。取消人为 `2+5` 篇数壁垒，以实时剩余积分（`pointsLeft >= cost`）作为唯一消费上限。
+   - **显式二步确认闭环（防静默扣分）**：
+     - 对应赛道有效 VIP（AI 认 `isUserAiVip`，财经认 `isUserFinVip`）**直接秒开，零确认弹窗、零积分扣减**；
+     - 非对应赛道 VIP 首次打开未解锁文章时，严格按 **① 未签到写入 `pending_article_id` 并引导签到 → ② 已签到发送 `sendCreditUnlockConfirmDm` 展示消耗/前后余额及 `unlock:<id>` 按钮 → ③ 点击后原子写入 `daily_reads`、弹出扣分 Toast、原位 `editMessageText` 更新消费回执并下发正文与底注** 执行；`artpage:` 翻页校验禁止跳过解锁确认。
+     - `isAdmin` **绝不**豁免 VIP 或积分校验。
+   - **推文与工具严格纯付费（`celebrity` / `tools` / `freebies` / `consumer_ai` / `playbooks` / `prompts`）**：
+     - 仅保留 **1 个免费样板**（`xfeed:0`、`tools` TOP 10、`freebies`/`consumer_ai` 末位样板；经频道 `vip_` 深链进入时因 `isVipLink: true` 同样不放行）；其余全部强锁为 AI VIP 专属，**即使账户满积分也无法兑换**，锁定卡片（`sendStrictVipFeatureNotice`）严禁附带签到领积分误导按钮。
+   - **状态哨兵与深链单测注意**：`handleCheckinAction` 与 `lang:` 回调处理 `pending_article_id` 时须跳过 `__` 前缀非文章哨兵（如 `__search_ai__` / `__search_fin__`）；因 `rt_` 深链按 `payload.slice(3)` 解析，编写测试 mock ID 时勿重复加 `rt_` 前缀。
 5. **推文 (`celebrity`) 专属 X 卡片排版与零方块字铁律**：
    - `celebrity` 推文必须走 `formatTweetCardHtml` / `sendSingleXArticleDm` 专属轻量卡片，严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或重复标题与正文；
    - 严禁使用易在部分端渲染为豆腐块 `▯` 的数学粗体符号 `𝕏`（`\uD835\uDD4F`），统一归一化为普通 `X` 并剥离重复的 `Author:` / `@handle:` 前缀；
@@ -49,7 +58,7 @@
 2. **汇总卡封面隔离与双轨成套横幅**：
    - 任何多条汇总卡片（`VIP Briefing` / `Channel Digest` / `Live Flash` / `/today` / `/finance`）**严禁**抽取第 1 篇新闻的 `cover_image` 充当封面（防止高管竖屏自拍等单篇配图误作频道头图）；仅单篇 1 对 1 DM 精读（`sendArticleDm`）可使用经清洗校验的 `article.cover_image`。
    - 汇总卡固定使用托管于 `/images/` 的双轨配套横幅（如 `tg-banner-ai-v3.jpg` 与 `tg-banner-finance-v3.jpg`），视觉迭代时必须保持双轨**画风、构图、文字框存在与否及版式对称**；文案层须在 `<blockquote>` 轨道头、`formatEditorialListItem` 轨道标记与独立分隔线中明确区隔 AI 科技与宏观财经双轨。
-3. **`sendPhoto` 可见字长预算 (`getVisibleHtmlLength` & `fitDigestLinesForPhoto`)**：Telegram `1024` 字符 Caption 上限按**剥离 HTML 后可见字符数**计算，严禁裸切原始 HTML 字符串破坏 `<a href>` 标签；汇总摘要统一经 `fitDigestLinesForPhoto` 控制在 `<= 995` 可见字符内，保障全语种原生图文推送不退化为纯文本 `sendMessage`。
+3. **`sendPhoto` 可见字长预算与渐进控长 (`getVisibleHtmlLength` & `fitTitledDigestForPhoto`)**：Telegram `1024` 字符 Caption 上限按**剥离 HTML 后可见字符数**计算，严禁裸切原始 HTML 标签。由于纯裁减扩展条目仍可能因 5 条英文长标题超出上限（退化为纯文本且裸 `.jpg` `link_preview` 经常不渲染），多条汇总卡（`buildPublicDigestMessage`、`buildFinanceScheduledMessage`、`buildFinanceBreakingFlashMessage`）统一经 `fitTitledDigestForPhoto` 在必要时按词边界逐级收紧可见标题上限，确保 `<= 995` 可见字符走原生 `sendPhoto` 必现头图。
 4. **独立翻译密钥池 (`TELEGRAM_TRANSLATE_KEY`)**：13 语按需翻译（`src/translator.js` 的 `getTranslateApiKeys(env)`）优先并轮换逗号分隔 `TELEGRAM_TRANSLATE_KEY` 池，仅在配额/限流/鉴权异常时切换下一 Key，严禁混用或耗尽主站 `GEMINI_API_KEY`。
 
 ---

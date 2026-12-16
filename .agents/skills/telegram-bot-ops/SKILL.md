@@ -56,10 +56,10 @@ python scripts/telegram_sync.py --seed --push-digest
 
 Exact core schema column names (from `schema.sql` — do **not** guess `last_checkin_date`, `is_premium`, or `read_at` on checkins/reads tables):
 - `users(user_id, username, first_name, lang, lang_manual, vip_until, fin_vip_until, realtime_enabled, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date, last_reminded_day, pending_article_id, created_at, updated_at)`
-- `articles(id, category, source, is_premium, title_en, title_zh, summary_en, summary_zh, bullets_en, bullets_zh, body_en, body_zh, cover_image, inline_images, source_url, web_url, author, published_at, synced_at, pushed_public, pushed_vip)`
+- `articles(id, category, source, is_premium, title_en, title_zh, summary_en, summary_zh, bullets_en, bullets_zh, body_en, body_zh, cover_image, inline_images, video_url, inline_videos, quality_score, quality_grade, source_url, web_url, author, published_at, synced_at, pushed_public, pushed_vip)`
 - `orders(order_id, user_id, plan_code, product_line, days, network, base_amount, pay_amount, pay_address, status, tx_hash, created_at, expires_at, paid_at)` (`product_line` separates AI / Finance / dual-track bundle)
 - `daily_checkins(user_id, checkin_date, streak_days, created_at)`
-- `daily_reads(user_id, read_date, article_id, tier, created_at)` (`tier IN ('premium', 'standard')`)
+- `daily_reads(user_id, read_date, article_id, tier, created_at)` (`tier IN ('premium', 'standard', 'finance')`)
 
 Use Wrangler D1 remote queries to verify live sync freshness, zero-bad-image health, dual-track schedules (`DIGEST_UTC_SLOTS`, `FINANCE_UTC_SLOTS`), VIP status, and isolated cross-wave anti-repetition state (never trust CI green or `/health` alone when `telegram_sync.py` wraps errors cleanly):
 
@@ -68,8 +68,11 @@ cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 # 1) Verify article sync freshness by track & zero poisoned/ad cover images (target bad_cnt = 0):
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT category, COUNT(*) AS cnt, MAX(synced_at) AS latest_sync FROM articles GROUP BY category; SELECT COUNT(*) AS bad_cnt FROM articles WHERE cover_image LIKE '%static-content%' OR cover_image LIKE '%e-paper%' OR cover_image LIKE '%cts.businesswire.com%'"
 
-# 2) Cross-wave anti-repetition state & digest slots:
-.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT key, substr(value, 1, 180) AS preview, updated_at FROM system_state ORDER BY updated_at DESC LIMIT 12"
+# 2) Cross-wave anti-repetition, finance breaking cooldown/cap & digest slots:
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT key, substr(value, 1, 180) AS preview, updated_at FROM system_state ORDER BY updated_at DESC LIMIT 15"
+
+# 2b) Inspect 24h finance volume, high-score (>=88 breaking / >=68 scheduled) distribution by source:
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT source, COUNT(*) AS cnt_24h, SUM(CASE WHEN COALESCE(quality_score,0)>=68 THEN 1 ELSE 0 END) AS s68, SUM(CASE WHEN COALESCE(quality_score,0)>=88 THEN 1 ELSE 0 END) AS s88 FROM articles WHERE category='finance' AND published_at >= datetime('now','-24 hours') GROUP BY source ORDER BY cnt_24h DESC;"
 
 # 3) Inspect users (AI + Finance VIP expiry), checkins, orders, and reads:
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT user_id, username, first_name, lang, vip_until, fin_vip_until FROM users LIMIT 10; SELECT * FROM daily_checkins ORDER BY checkin_date DESC LIMIT 10; SELECT * FROM daily_reads ORDER BY created_at DESC LIMIT 15"
@@ -80,11 +83,15 @@ cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 
 Note:
 - `recent_pushed_public_news_meta` and `recent_pushed_vip_news_meta` MUST stay separate in `src/broadcaster.js` so VIP alerts never suppress public flashes.
+- Finance breaking state uses `last_finance_channel_push_at` (shared 90m cooldown across scheduled & breaking pushes), `finance_breaking_daily_count` (`YYYY-MM-DD:count`, default cap 4), `recent_pushed_finance_ids`, and `recent_pushed_finance_meta`.
+- After editing any broadcast card builder, verify `getVisibleHtmlLength(built.text) <= 995` against realistic long English headlines so `sendRichPhotoOrMessage` delivers via native `sendPhoto` (never bare `.jpg` `link_preview`).
+- **Admin/VIP test perspective check**: `ADMIN_USER_IDS` never bypasses credit confirmation or VIP locks. When debugging "why didn't I see credit confirmation?", inspect `users.vip_until` and `users.fin_vip_until` in D1 first (toggle off with `/adminvip off` if testing non-VIP UX).
 
 ## 6. Secrets Checklist & Token Verification
 
 - **Cloudflare Worker Secrets** (`wrangler secret put` — exact Worker names from `wrangler.toml`): `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`, `SYNC_SECRET` (note: **not** `TG_SYNC_SECRET` on the Worker side), `TG_VIP_CHAT_ID`, `ADMIN_USER_IDS`, `WALLET_TRC20_ADDRESS`, `WALLET_BASE_ADDRESS`, `TELEGRAM_TRANSLATE_KEY` (dedicated comma-separated multi-key Gemini pool for 13-language translation), `GEMINI_API_KEY` (fallback), `TRONGRID_API_KEY`.
 - **GitHub Repository Secrets** (for `Sync Latest AI News to Telegram Bot Worker` & `Sync Dedicated TELEGRAM_TRANSLATE_KEY to Cloudflare Worker` in `update_and_deploy.yml`): `TG_WORKER_URL`, `TG_SYNC_SECRET` (paired with Worker `SYNC_SECRET`), `TELEGRAM_TRANSLATE_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- **Optional Worker Env Vars** (`src/config.js` `getQualityConfig`): `FINANCE_MIN_PUSH_SCORE` (default `68`), `NEWS_MIN_PUSH_SCORE` (default `65`), `FINANCE_BREAKING_MIN_SCORE` (default `88`), `FINANCE_BREAKING_COOLDOWN_MINS` (default `90`), `FINANCE_BREAKING_DAILY_CAP` (default `4`).
 - **Cloudflare Token Scope & Secret Verification**:
   - Cloudflare **User API Tokens** (`dash.cloudflare.com/profile/api-tokens`) are separate from Account API Tokens (`CLOUDFLARE_API_TOKEN`); if CI's token lacks `Workers Scripts:Edit`, `Sync Dedicated TELEGRAM_TRANSLATE_KEY to Cloudflare Worker` falls through its `|| echo` guard softly without failing the workflow.
   - Always verify deployed Worker secret keys directly after changes:
