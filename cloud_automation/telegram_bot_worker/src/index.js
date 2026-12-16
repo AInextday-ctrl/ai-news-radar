@@ -5,6 +5,7 @@
 import { handleTelegramUpdate } from "./bot.js";
 import {
   publishPinnedGroupPanel,
+  pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
@@ -194,6 +195,7 @@ async function handleArticleSync(request, env) {
   // Single consolidated VIP briefing & public live flash per sync wave (eliminates multi-batch spam!)
   let vipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
   let publicFlash = null;
+  let financeBreaking = null;
   if (body?.flush_realtime_push) {
     const since2h = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
     const waveRes = await env.DB.prepare(
@@ -215,6 +217,21 @@ async function handleArticleSync(request, env) {
         await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
       }
     }
+    if (!body?.push_finance_digest) {
+      const since6h = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
+      const finWaveRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+         ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+         LIMIT 30`
+      )
+        .bind(since6h)
+        .all();
+      const finWave = finWaveRes.results || [];
+      if (finWave.length) {
+        financeBreaking = await pushFinanceBreakingFlash(env, finWave);
+      }
+    }
   } else if (newlyAdded.length && !body?.skip_realtime_push) {
     vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
     publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
@@ -223,6 +240,9 @@ async function handleArticleSync(request, env) {
         if (w?.id) pushedIdSet.add(String(w.id));
       }
       await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
+    }
+    if (!body?.push_finance_digest && newlyAdded.some((a) => a.category === "finance")) {
+      financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
     }
   }
 
@@ -242,6 +262,7 @@ async function handleArticleSync(request, env) {
     updated,
     vipPush,
     publicFlash,
+    financeBreaking,
     digestRes,
     financeDigestRes,
   });

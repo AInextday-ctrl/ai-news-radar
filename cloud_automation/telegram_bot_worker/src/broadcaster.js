@@ -3,7 +3,7 @@
  * hard-masked VIP teaser builder, Pinned Navigation Panel, and VIP real-time push engine.
  */
 
-import { getQualityConfig, getQuotas } from "./config.js";
+import { getQualityConfig, getQuotas, getUtcDateStr } from "./config.js";
 import {
   formatDndWindowLabel,
   getSystemState,
@@ -83,6 +83,50 @@ export function fitDigestLinesForPhoto(
     if (getVisibleHtmlLength(candidate) <= maxVisible) return candidate;
   }
   return candidate;
+}
+
+export function capDigestHeadline(title = "", maxLen = 0) {
+  const raw = String(title || "").trim();
+  if (!maxLen || maxLen <= 0 || raw.length <= maxLen) return raw;
+  const cut = raw.slice(0, maxLen - 1).trim();
+  const wsIdx = cut.lastIndexOf(" ");
+  const clean = wsIdx >= Math.floor(maxLen * 0.55) ? cut.slice(0, wsIdx).trim() : cut;
+  return `${clean}…`;
+}
+
+/**
+ * Fits a photo-headed digest/flash within Telegram's 1024-char sendPhoto limit (<=995 target)
+ * by shedding extra list items first and progressively tightening visible headline caps only if needed.
+ */
+export function fitTitledDigestForPhoto(
+  buildPartsFn,
+  { lang = "en", maxVisible = 995 } = {}
+) {
+  const cjk = isCjkLang(lang);
+  const caps = [0, cjk ? 44 : 74, cjk ? 36 : 62, cjk ? 30 : 52, cjk ? 24 : 42];
+  let best = "";
+  for (const cap of caps) {
+    const {
+      prefixLines,
+      maskedHeaderLines = [],
+      maskedItemLines = [],
+      suffixLines = [],
+      compactSuffixLines = null,
+    } = buildPartsFn(cap);
+    const candidate = fitDigestLinesForPhoto(
+      prefixLines,
+      maskedHeaderLines,
+      maskedItemLines,
+      suffixLines,
+      compactSuffixLines,
+      maxVisible
+    );
+    best = candidate;
+    if (getVisibleHtmlLength(candidate) <= maxVisible) {
+      return candidate;
+    }
+  }
+  return best;
 }
 
 export function pickLeadFinancePhoto(env = {}, articles = []) {
@@ -268,55 +312,12 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     return null;
   }
 
-  const lines = [
-    t(lang, "digestHeader", { slotLabel: escapeHtml(slotLabel) }),
-    TRACK_DIVIDER_AI,
-    t(lang, "aiTrackQuote"),
-    "",
-  ];
-
   const titleMap = await localizeArticlesBatch(
     env,
     [...freePremium, ...freeStandard, ...maskedTeasers],
     lang
   );
   const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
-
-  if (freePremium.length) {
-    lines.push(t(lang, "sectionPremiumFree", { n: quotas.premium }), "");
-    for (let i = 0; i < freePremium.length; i += 1) {
-      const a = freePremium[i];
-      lines.push(
-        formatEditorialListItem({
-          index: i + 1,
-          sourceName: localizeSource(a.source, lang),
-          title: titleOf(a),
-          url: buildArticleDeepLink(env, a.id),
-          lang,
-          track: "ai",
-        }),
-        ""
-      );
-    }
-  }
-
-  if (freeStandard.length) {
-    lines.push(t(lang, "sectionStandardFree", { n: quotas.standard }), "");
-    for (let i = 0; i < freeStandard.length; i += 1) {
-      const a = freeStandard[i];
-      lines.push(
-        formatEditorialListItem({
-          index: freePremium.length + i + 1,
-          sourceName: localizeSource(a.source, lang),
-          title: titleOf(a),
-          url: buildArticleDeepLink(env, a.id),
-          lang,
-          track: "ai",
-        }),
-        ""
-      );
-    }
-  }
 
   // VIP intelligence section: full clear titles (NO `░░░░` hiding!) with strict multi-source dispersion
   const vipTitleCap = isCjkLang(lang) ? 42 : 70;
@@ -345,6 +346,50 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
     seoTags,
   ];
 
+  const buildAiParts = (titleCap) => {
+    const prefixLines = [
+      t(lang, "digestHeader", { slotLabel: escapeHtml(slotLabel) }),
+      TRACK_DIVIDER_AI,
+      t(lang, "aiTrackQuote"),
+      "",
+    ];
+    if (freePremium.length) {
+      prefixLines.push(t(lang, "sectionPremiumFree", { n: quotas.premium }), "");
+      for (let i = 0; i < freePremium.length; i += 1) {
+        const a = freePremium[i];
+        prefixLines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: localizeSource(a.source, lang),
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildArticleDeepLink(env, a.id),
+            lang,
+            track: "ai",
+          }),
+          ""
+        );
+      }
+    }
+    if (freeStandard.length) {
+      prefixLines.push(t(lang, "sectionStandardFree", { n: quotas.standard }), "");
+      for (let i = 0; i < freeStandard.length; i += 1) {
+        const a = freeStandard[i];
+        prefixLines.push(
+          formatEditorialListItem({
+            index: freePremium.length + i + 1,
+            sourceName: localizeSource(a.source, lang),
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildArticleDeepLink(env, a.id),
+            lang,
+            track: "ai",
+          }),
+          ""
+        );
+      }
+    }
+    return { prefixLines, maskedHeaderLines, maskedItemLines, suffixLines, compactSuffixLines };
+  };
+
   const leadHint = (freePremium[0] || freeStandard[0])
     ? (lang === "zh-hans" ? (freePremium[0] || freeStandard[0]).title_zh : (freePremium[0] || freeStandard[0]).title_en) || ""
     : "";
@@ -367,7 +412,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   };
 
   const { aiBanner } = getTrackBannerUrls(env);
-  const text = fitDigestLinesForPhoto(lines, maskedHeaderLines, maskedItemLines, suffixLines, compactSuffixLines);
+  const text = fitTitledDigestForPhoto(buildAiParts, { lang });
   return { text, replyMarkup, photoUrl: aiBanner, fallbackPhotoUrl: "" };
 }
 
@@ -451,34 +496,8 @@ export async function buildFinanceScheduledMessage(
   const allShown = [...visibleItems, ...maskedItems];
 
   const sectionKey = combined.length <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5";
-  const lines = [
-    t(lang, "finDigestHeader", { slotLabel: escapeHtml(slotLabel) }),
-    TRACK_DIVIDER_FINANCE,
-    t(lang, "finTrackQuote"),
-    "",
-    t(lang, sectionKey, { visible: visibleItems.length, total: combined.length }),
-    "",
-  ];
-
   const finTitleMap = await localizeArticlesBatch(env, allShown, lang);
   const finTitleOf = (a) => finTitleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
-
-  for (let i = 0; i < visibleItems.length; i += 1) {
-    const a = visibleItems[i];
-    const qScore = Number(a.quality_score || 0);
-    const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
-    lines.push(
-      formatEditorialListItem({
-        index: i + 1,
-        sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
-        title: finTitleOf(a),
-        url: buildFinanceRealtimeDeepLink(env, a.id),
-        lang,
-        track: "finance",
-      }),
-      ""
-    );
-  }
 
   const finTitleCap = isCjkLang(lang) ? 42 : 70;
   const finMaskedHeaderLines = maskedItems.length
@@ -508,6 +527,40 @@ export async function buildFinanceScheduledMessage(
     finSeoTags,
   ];
 
+  const buildFinanceParts = (titleCap) => {
+    const prefixLines = [
+      t(lang, "finDigestHeader", { slotLabel: escapeHtml(slotLabel) }),
+      TRACK_DIVIDER_FINANCE,
+      t(lang, "finTrackQuote"),
+      "",
+      t(lang, sectionKey, { visible: visibleItems.length, total: combined.length }),
+      "",
+    ];
+    for (let i = 0; i < visibleItems.length; i += 1) {
+      const a = visibleItems[i];
+      const qScore = Number(a.quality_score || 0);
+      const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+      prefixLines.push(
+        formatEditorialListItem({
+          index: i + 1,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+          title: capDigestHeadline(finTitleOf(a), titleCap),
+          url: buildFinanceRealtimeDeepLink(env, a.id),
+          lang,
+          track: "finance",
+        }),
+        ""
+      );
+    }
+    return {
+      prefixLines,
+      maskedHeaderLines: finMaskedHeaderLines,
+      maskedItemLines: finMaskedItemLines,
+      suffixLines: finSuffixLines,
+      compactSuffixLines: finCompactSuffixLines,
+    };
+  };
+
   const leadHint = visibleItems[0]
     ? (lang.startsWith("zh") ? visibleItems[0].title_zh : visibleItems[0].title_en) || ""
     : "";
@@ -531,7 +584,7 @@ export async function buildFinanceScheduledMessage(
   };
 
   const { financeBanner } = getTrackBannerUrls(env);
-  const text = fitDigestLinesForPhoto(lines, finMaskedHeaderLines, finMaskedItemLines, finSuffixLines, finCompactSuffixLines);
+  const text = fitTitledDigestForPhoto(buildFinanceParts, { lang });
   return {
     text,
     replyMarkup,
@@ -564,8 +617,17 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
     reply_markup: built.replyMarkup,
   });
   if (res?.ok) {
-    const pushedAll = [...built.visibleItems, ...built.maskedItems];
+    const surfacedMasked = built.maskedItems.filter((a) => a?.id && built.text.includes(`finvip_${a.id}`));
+    const pushedAll = [...built.visibleItems, ...surfacedMasked];
     await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_meta", recentFin, pushedAll);
+    await setSystemState(env, "last_finance_channel_push_at", new Date().toISOString());
+    const finIdSet = await _loadRecentPushedIds(env, "recent_pushed_finance_ids");
+    await _saveRecentPushedIds(
+      env,
+      "recent_pushed_finance_ids",
+      finIdSet,
+      pushedAll.map((a) => a?.id).filter(Boolean)
+    );
     for (const a of pushedAll) {
       if (a?.id) {
         await env.DB.prepare("UPDATE articles SET pushed_public = 1 WHERE id = ?").bind(a.id).run();
@@ -578,6 +640,203 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
     lang: targetLang,
     visible: built.visibleItems.length,
     masked: built.maskedItems.length,
+  };
+}
+
+export function isTier1FinanceWire(source = "") {
+  const s = String(source || "").trim().toLowerCase();
+  if (!s) return false;
+  return (
+    s === "ft" ||
+    s === "wsj" ||
+    s.includes("bloomberg") ||
+    s.includes("wall street journal") ||
+    s.includes("financial times") ||
+    s.includes("reuters")
+  );
+}
+
+/**
+ * Conditional High-Score Finance Breaking Flash:
+ * - Only fires for genuinely recent (<= 6h) Tier-1 wire stories (Bloomberg / WSJ / FT / Reuters)
+ *   with `quality_score >= financeBreakingMinScore` (default 88).
+ * - Suppresses same-topic duplicates against 12h pushed history (`recent_pushed_finance_meta`).
+ * - Limits to Top 1-3 distinct interleaved items and stays <= 995 visible chars so `financeBanner` always renders via `sendPhoto`.
+ */
+export async function buildFinanceBreakingFlashMessage(
+  env,
+  articles = [],
+  { lang = "en", recentlyPushed = [], pushedIds = null, now = new Date() } = {}
+) {
+  const { financeBreakingMinScore } = getQualityConfig(env);
+  const cutoffMs = (now instanceof Date ? now : new Date(now)).getTime() - 6 * 3600 * 1000;
+  const pushedIdSet =
+    pushedIds instanceof Set
+      ? pushedIds
+      : new Set(Array.isArray(pushedIds) ? pushedIds.map((x) => String(x)) : []);
+
+  const candidates = (Array.isArray(articles) ? articles : []).filter((a) => {
+    if (!a || a.category !== "finance") return false;
+    if (Number(a.pushed_public || 0) === 1) return false;
+    if (a.id && pushedIdSet.has(String(a.id))) return false;
+    if (!isTier1FinanceWire(a.source)) return false;
+    if (Number(a.quality_score || 0) < financeBreakingMinScore) return false;
+    const pubMs = Date.parse(String(a.published_at || ""));
+    if (!Number.isFinite(pubMs) || pubMs < cutoffMs) return false;
+    return true;
+  });
+
+  if (!candidates.length) return null;
+
+  const { primaryLeads } = rankAndDisperseNews(candidates, {
+    recentlyPushed,
+    minQualityScore: financeBreakingMinScore,
+    excludeFollowups: true,
+  });
+  if (!primaryLeads.length) return null;
+
+  const selected = interleaveBySource(primaryLeads).slice(0, 3);
+  const titleMap = await localizeArticlesBatch(env, selected, lang);
+  const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
+  const seoTags = buildMultilingualSeoHashtags(selected);
+  const suffixLines = [
+    TRACK_DIVIDER_FINANCE,
+    await buildFinVipUnlockBannerHtml(env, lang, { compact: true }),
+    "",
+    seoTags,
+  ];
+
+  const buildParts = (titleCap) => {
+    const prefixLines = [
+      t(lang, "finBreakingHeader"),
+      TRACK_DIVIDER_FINANCE,
+      t(lang, "finTrackQuote"),
+      "",
+    ];
+    for (let i = 0; i < selected.length; i += 1) {
+      const a = selected[i];
+      const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
+      prefixLines.push(
+        formatEditorialListItem({
+          index: i + 1,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+          title: capDigestHeadline(titleOf(a), titleCap),
+          url: buildFinanceRealtimeDeepLink(env, a.id),
+          lang,
+          track: "finance",
+        }),
+        ""
+      );
+    }
+    return { prefixLines, suffixLines, compactSuffixLines: suffixLines };
+  };
+
+  const leadHint = selected[0]
+    ? (lang.startsWith("zh") ? selected[0].title_zh : selected[0].title_en) || ""
+    : "";
+  const shareLabel = getLocalizedShareLabel(lang, false);
+  const replyMarkup = {
+    inline_keyboard: [
+      [
+        { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
+        { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
+      ],
+      [
+        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang) },
+      ],
+      [
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
+        { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
+      ],
+    ],
+  };
+
+  const { financeBanner } = getTrackBannerUrls(env);
+  const text = fitTitledDigestForPhoto(buildParts, { lang });
+  return {
+    text,
+    replyMarkup,
+    photoUrl: financeBanner,
+    fallbackPhotoUrl: "",
+    leadArticles: selected,
+    pushedIds: selected.map((a) => String(a.id)).filter(Boolean),
+  };
+}
+
+/**
+ * Triggers a high-score (88+) breaking finance flash only when:
+ * - Elapsed time since last scheduled/breaking finance push >= cooldown (default 90 mins)
+ * - Daily breaking finance flashes sent today < daily cap (default 4)
+ */
+export async function pushFinanceBreakingFlash(env, newArticles = [], { now = new Date() } = {}) {
+  const chatId = env.TG_PUBLIC_CHAT_ID;
+  if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
+
+  const nowObj = now instanceof Date ? now : new Date(now);
+  const nowMs = nowObj.getTime();
+  const todayStr = getUtcDateStr(nowObj);
+  const { financeBreakingCooldownMins, financeBreakingDailyCap } = getQualityConfig(env);
+
+  // 1. Check daily breaking cap
+  const rawDaily = await getSystemState(env, "finance_breaking_daily_count", "");
+  const [savedDay, savedCountStr] = String(rawDaily || "").split(":");
+  const dailyCount = savedDay === todayStr ? parseInt(savedCountStr || "0", 10) || 0 : 0;
+  if (dailyCount >= financeBreakingDailyCap) {
+    return { ok: false, skipped: `Daily cap (${financeBreakingDailyCap}) reached` };
+  }
+
+  // 2. Check cooldown since last scheduled or breaking finance channel push
+  const lastPushIso = await getSystemState(env, "last_finance_channel_push_at", "");
+  if (lastPushIso) {
+    const lastMs = Date.parse(lastPushIso);
+    const cooldownMs = financeBreakingCooldownMins * 60 * 1000;
+    if (Number.isFinite(lastMs) && nowMs - lastMs < cooldownMs) {
+      return { ok: false, skipped: `Cooldown active (${financeBreakingCooldownMins}m)` };
+    }
+  }
+
+  const finIdSet = await _loadRecentPushedIds(env, "recent_pushed_finance_ids");
+  const recentFin = await _loadRecentPushedNewsMeta(env, "recent_pushed_finance_meta");
+  const targetLang = env.DEFAULT_LANG || "en";
+
+  const built = await buildFinanceBreakingFlashMessage(env, newArticles, {
+    lang: targetLang,
+    recentlyPushed: recentFin,
+    pushedIds: finIdSet,
+    now: nowObj,
+  });
+  if (!built) {
+    return { ok: false, skipped: "No qualifying 88+ breaking finance items" };
+  }
+
+  const res = await sendRichPhotoOrMessage(env, chatId, built.text, {
+    photoUrl: built.photoUrl,
+    fallbackPhotoUrl: built.fallbackPhotoUrl,
+    reply_markup: built.replyMarkup,
+  });
+  if (res?.ok) {
+    await _saveRecentPushedNewsMeta(env, "recent_pushed_finance_meta", recentFin, built.leadArticles);
+    await _saveRecentPushedIds(env, "recent_pushed_finance_ids", finIdSet, built.pushedIds);
+    await setSystemState(env, "last_finance_channel_push_at", nowObj.toISOString());
+    await setSystemState(env, "finance_breaking_daily_count", `${todayStr}:${dailyCount + 1}`);
+    if (env.DB) {
+      for (const id of built.pushedIds) {
+        try {
+          await env.DB.prepare("UPDATE articles SET pushed_public = 1 WHERE id = ?").bind(id).run();
+        } catch {
+          // ignore non-fatal DB flag update
+        }
+      }
+    }
+  }
+  return {
+    ok: Boolean(res?.ok),
+    message_id: res?.result?.message_id,
+    lang: targetLang,
+    pushedCount: built.pushedIds.length,
+    dailyCount: res?.ok ? dailyCount + 1 : dailyCount,
   };
 }
 

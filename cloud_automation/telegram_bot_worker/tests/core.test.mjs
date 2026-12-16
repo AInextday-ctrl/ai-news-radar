@@ -14,6 +14,7 @@ import {
   t,
 } from "../src/i18n.js";
 import {
+  buildFinanceBreakingFlashMessage,
   buildFinanceScheduledMessage,
   buildMultilingualSeoHashtags,
   buildPublicDigestMessage,
@@ -23,6 +24,8 @@ import {
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   curateVipBriefingSlice,
+  pushFinanceBreakingFlash,
+  pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
@@ -2533,6 +2536,170 @@ test("unified credits unlock ALL News & Finance pushes/archives visibly while Tw
     });
     assert.equal(users.get(9501).pending_article_id, null);
     assert.ok(!tgCalls.some((c) => (c.body?.text || "").includes("未找到该资讯")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("finance scheduled digest caps ultra-long English titles to fit <= 995 visible chars so native sendPhoto banner always renders", async () => {
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    TG_BOT_TOKEN: "test-token",
+    DB: {
+      prepare: () => ({
+        bind: () => ({
+          all: async () => ({
+            results: [
+              { source: "Bloomberg", cnt: 24 },
+              { source: "Wall Street Journal", cnt: 12 },
+              { source: "CNBC", cnt: 9 },
+            ],
+          }),
+        }),
+      }),
+    },
+  };
+
+  const longFin = [1, 2, 3, 4, 5, 6, 7].map((i) => ({
+    id: `fn_long_${i}`,
+    category: "finance",
+    source: ["Bloomberg", "Wall Street Journal", "Financial Times", "Reuters", "CNBC", "Bloomberg", "Fortune"][i - 1],
+    is_premium: 1,
+    quality_score: 95 - i,
+    published_at: "2026-12-16T07:30:00Z",
+    title_en: `Extremely Detailed Macroeconomic Market Dispatch Number ${i}: Global Bond Yields Surge Across Major G7 Desk Trading Sessions Amid Sticky Services Inflation`,
+  }));
+
+  const built = await buildFinanceScheduledMessage(mockEnv, longFin, {
+    lang: "en",
+    slotLabel: "London Open & Europe Macro · 欧盘速递 · 07:35 UTC",
+  });
+  const visLen = getVisibleHtmlLength(built.text);
+  assert.ok(visLen <= 995, `Finance digest must fit <= 995 visible chars for sendPhoto (got ${visLen})`);
+  assert.equal(built.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    tgCalls.push({ method, body: opts?.body ? JSON.parse(opts.body) : {} });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+  try {
+    const res = await sendRichPhotoOrMessage(mockEnv, "@AINewsRadarDaily", built.text, {
+      photoUrl: built.photoUrl,
+      reply_markup: built.replyMarkup,
+    });
+    assert.equal(res.ok, true);
+    assert.equal(tgCalls[0]?.method, "sendPhoto", "Must deliver via native sendPhoto, NEVER fallback to text-only");
+    assert.equal(tgCalls[0]?.body?.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("finance breaking flash enforces Tier-1 wire, >=88 score, <=6h recency, 90m cooldown, and daily cap = 4", async () => {
+  const now = new Date("2026-12-16T10:00:00Z");
+  const recentIso = "2026-12-16T09:15:00Z";
+  const staleIso = "2026-12-15T20:00:00Z";
+
+  const candidateWave = [
+    { id: "fb_low", category: "finance", source: "Bloomberg", is_premium: 1, quality_score: 82, published_at: recentIso, title_en: "Sub-threshold 82 score item", title_zh: "低于88分财经报道" },
+    { id: "fb_nont1", category: "finance", source: "Semafor", is_premium: 1, quality_score: 94, published_at: recentIso, title_en: "Non-Tier1 94 score item", title_zh: "非一线电讯高分报道" },
+    { id: "fb_stale", category: "finance", source: "Bloomberg", is_premium: 1, quality_score: 95, published_at: staleIso, title_en: "Backfilled 14h old Bloomberg report", title_zh: "回补陈旧历史报道" },
+    { id: "fb_bbg", category: "finance", source: "Bloomberg", is_premium: 1, quality_score: 93, published_at: recentIso, title_en: "Fed Signals Emergency Swap Line Expansion Across G10", title_zh: "美联储宣布扩大 G10 紧急美元互换额度" },
+    { id: "fb_wsj", category: "finance", source: "Wall Street Journal", is_premium: 1, quality_score: 90, published_at: "2026-12-16T09:05:00Z", title_en: "US Treasury Auctions 30Y Bonds at Record Tail Yield", title_zh: "美债 30 年期标售收益率创十年新高尾差" },
+  ];
+
+  const stateStore = new Map();
+  const markedPushed = new Set();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    tgCalls.push({ method, body: opts?.body ? JSON.parse(opts.body) : {} });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    TG_BOT_TOKEN: "test-token",
+    DEFAULT_LANG: "zh-hans",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            const s = sql.toLowerCase();
+            if (s.includes("from system_state")) {
+              const v = stateStore.get(this._args[0]);
+              return v !== undefined ? { value: v } : null;
+            }
+            return null;
+          },
+          async all() {
+            const s = sql.toLowerCase();
+            if (s.includes("group by source")) return { results: [{ source: "Bloomberg", cnt: 5 }] };
+            return { results: [] };
+          },
+          async run() {
+            const s = sql.toLowerCase();
+            if (s.includes("into system_state")) {
+              stateStore.set(this._args[0], this._args[1]);
+            }
+            if (s.includes("update articles set pushed_public = 1")) {
+              markedPushed.add(String(this._args[0]));
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Builder keeps ONLY fresh (<=6h), >=88, Tier-1 items via sendPhoto <=995
+    const built = await buildFinanceBreakingFlashMessage(mockEnv, candidateWave, { lang: "zh-hans", now });
+    assert.ok(built, "Qualifying 88+ Tier-1 breaking news must produce message");
+    assert.deepEqual(built.pushedIds, ["fb_bbg", "fb_wsj"]);
+    assert.ok(!built.text.includes("低于88分") && !built.text.includes("非一线电讯") && !built.text.includes("回补陈旧"));
+    assert.ok(getVisibleHtmlLength(built.text) <= 995, "Breaking finance flash must fit <= 995 visible chars");
+
+    // 2. First breaking push succeeds with sendPhoto and sets cooldown + daily count=1
+    const push1 = await pushFinanceBreakingFlash(mockEnv, candidateWave, { now });
+    assert.equal(push1.ok, true);
+    assert.equal(push1.pushedCount, 2);
+    assert.equal(push1.dailyCount, 1);
+    assert.equal(tgCalls[0]?.method, "sendPhoto");
+    assert.ok(markedPushed.has("fb_bbg") && markedPushed.has("fb_wsj"));
+
+    // 3. Another 95-pt Bloomberg headline 30 mins later is blocked by 90-min cooldown!
+    const extraHot = [
+      { id: "fb_hot3", category: "finance", source: "Reuters", is_premium: 1, quality_score: 96, published_at: "2026-12-16T10:25:00Z", title_en: "ECB Calls Extraordinary Governing Council Session", title_zh: "欧洲央行紧急召开特别管委会会议" },
+    ];
+    const blockedCooldown = await pushFinanceBreakingFlash(mockEnv, extraHot, { now: new Date("2026-12-16T10:30:00Z") });
+    assert.equal(blockedCooldown.ok, false);
+    assert.ok(blockedCooldown.skipped.includes("Cooldown"));
+
+    // 4. After cooldown (95 mins later), flash #2 succeeds; reaching daily cap = 4 blocks #5!
+    const push2 = await pushFinanceBreakingFlash(mockEnv, extraHot, { now: new Date("2026-12-16T11:35:00Z") });
+    assert.equal(push2.ok, true);
+    assert.equal(push2.dailyCount, 2);
+
+    stateStore.set("finance_breaking_daily_count", "2026-12-16:4");
+    const blockedCap = await pushFinanceBreakingFlash(mockEnv, [
+      { id: "fb_hot4", category: "finance", source: "Financial Times", is_premium: 1, quality_score: 97, published_at: "2026-12-16T14:55:00Z", title_en: "BOJ Intervenes in Yen Spot Market", title_zh: "日本央行入场干预日元汇率" },
+    ], { now: new Date("2026-12-16T15:00:00Z") });
+    assert.equal(blockedCap.ok, false);
+    assert.ok(blockedCap.skipped.includes("Daily cap"));
   } finally {
     globalThis.fetch = origFetch;
   }

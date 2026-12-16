@@ -193,9 +193,15 @@ export function getArticlePointCost(article, quotas = null) {
 export function getQualityConfig(env = {}) {
   const finMin = parseFloat(env?.FINANCE_MIN_PUSH_SCORE || "68");
   const newsMin = parseFloat(env?.NEWS_MIN_PUSH_SCORE || "65");
+  const finBreakMin = parseFloat(env?.FINANCE_BREAKING_MIN_SCORE || "88");
+  const finBreakCooldown = Math.max(15, parseInt(env?.FINANCE_BREAKING_COOLDOWN_MINS || "90", 10) || 90);
+  const finBreakDailyCap = Math.max(1, parseInt(env?.FINANCE_BREAKING_DAILY_CAP || "4", 10) || 4);
   return {
     financeMinPushScore: Number.isFinite(finMin) && finMin > 0 ? finMin : 68,
     newsMinPushScore: Number.isFinite(newsMin) && newsMin > 0 ? newsMin : 65,
+    financeBreakingMinScore: Number.isFinite(finBreakMin) && finBreakMin > 0 ? finBreakMin : 88,
+    financeBreakingCooldownMins: finBreakCooldown,
+    financeBreakingDailyCap: finBreakDailyCap,
   };
 }
 
