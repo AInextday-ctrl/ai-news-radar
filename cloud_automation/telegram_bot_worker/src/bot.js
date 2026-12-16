@@ -30,6 +30,7 @@ import {
 } from "./broadcaster.js";
 import {
   formatDndWindowLabel,
+  getArchiveLibraryPage,
   getFoundingSoldCount,
   getTodayOrderedBriefing,
   getTodayOrderedFinanceBriefing,
@@ -244,13 +245,18 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     lines.push(TRACK_DIVIDER_AI, await buildVipUnlockBannerHtml(env, lang));
   }
 
-  // Clean track switcher + minimalist action bar
+  // Clean 3-zone action bar: Track Switch -> AI Library & Extras -> Quick Tools
   const rows = [
     [
       { text: `✓ ${t(lang, "trackSelectAiTab")}`, callback_data: "today:ai" },
       { text: t(lang, "trackSelectFinTab"), callback_data: "today:finance" },
     ],
     [
+      { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+      { text: t(lang, "btnExtrasShort"), callback_data: "extras:celebrity" },
+    ],
+    [
+      { text: t(lang, "btnSearchAiLib"), callback_data: "libsearch:ai" },
       { text: t(lang, "btnLang"), callback_data: "menu:lang:ai" },
       { text: t(lang, "btnVip"), callback_data: "menu:vip" },
     ],
@@ -346,10 +352,15 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     lines.push(TRACK_DIVIDER_FINANCE, await buildFinVipUnlockBannerHtml(env, lang));
   }
 
+  // Clean 3-zone action bar: Track Switch -> Finance Library & Search -> VIP/Lang
   const rows = [
     [
       { text: t(lang, "trackSelectAiTab"), callback_data: "today:ai" },
       { text: `✓ ${t(lang, "trackSelectFinTab")}`, callback_data: "today:finance" },
+    ],
+    [
+      { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+      { text: t(lang, "btnSearchFinLib"), callback_data: "libsearch:fin" },
     ],
     finVip
       ? [
@@ -1070,11 +1081,16 @@ function buildArticleActionKeyboard(article, lang, page, totalPages, { extraVide
   navRow.push({ text: t(lang, "btnLang"), callback_data: `langart:${article.id}` });
   actionRows.push(navRow);
 
-  const backCallback = article.category === "finance" ? "today:finance" : "today";
-  const vipCallback = article.category === "finance" ? "vip:track:finance" : "menu:vip";
+  const isFinArt = article.category === "finance";
+  const backCallback = isFinArt ? "today:finance" : "today:ai";
+  const libCallback = isFinArt ? "lib:fin:1:latest" : "lib:ai:1:latest";
+  const libLabel = isFinArt ? t(lang, "btnFinLibrary") : t(lang, "btnAiLibrary");
+  const backLabel = isFinArt
+    ? isZh ? "💹 返回财经精选" : "💹 Finance Desk"
+    : isZh ? "🤖 返回 AI 精选" : "🤖 AI Briefing";
   actionRows.push([
-    { text: t(lang, "btnBackToday"), callback_data: backCallback },
-    { text: t(lang, "btnVip"), callback_data: vipCallback },
+    { text: libLabel, callback_data: libCallback },
+    { text: backLabel, callback_data: backCallback },
   ]);
 
   return { inline_keyboard: actionRows };
@@ -1536,8 +1552,12 @@ async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null
         callback_data: "menu:dnd",
       },
     ]);
-    rows.push([{ text: t(lang, "btnSearch"), callback_data: "menu:search" }]);
+    rows.push([
+      { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+      { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+    ]);
   }
+  rows.push([{ text: t(lang, "btnLang"), callback_data: "menu:lang" }]);
 
   if (isAdmin(env, user.user_id)) {
     rows.push([{ text: "🛠️ 管理员面板（一键切换 VIP / 免费视角）", callback_data: "admin:stats" }]);
@@ -1607,64 +1627,301 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
   });
 }
 
-async function handleSearchCommand(env, user, query) {
+/**
+ * Strictly separated, interactive Full Archive Library for AI (`category='news'`)
+ * and Economic/Finance (`category='finance'`).
+ * Shows ALL stored reports — including unpushed same-topic multi-source versions
+ * and lower-scoring articles — with in-place pagination, sort toggle & 1-step search.
+ */
+async function sendArchiveLibraryDm(
+  env,
+  user,
+  track = "ai",
+  { page = 1, sort = "latest", editMsg = null } = {}
+) {
   const lang = user.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const isFin = track === "finance" || track === "fin";
+  const trackCode = isFin ? "fin" : "ai";
+  const safeSort = sort === "score" ? "score" : "latest";
+
+  const lib = await getArchiveLibraryPage(env, {
+    track: isFin ? "finance" : "ai",
+    page,
+    pageSize: 8,
+    sort: safeSort,
+  });
+
+  const divider = isFin ? TRACK_DIVIDER_FINANCE : TRACK_DIVIDER_AI;
+  const header = isFin
+    ? isZh
+      ? `🏛️ <b>【经济财经资讯库 · 全库档案】</b>`
+      : `🏛️ <b>[MACRO FINANCE LIBRARY · Full Archive]</b>`
+    : isZh
+      ? `📚 <b>【AI 资讯库 · 全库档案】</b>`
+      : `📚 <b>[AI NEWS LIBRARY · Full Archive]</b>`;
+
+  const sortLabel =
+    safeSort === "score"
+      ? isZh ? "⭐ 按评分优先" : "⭐ Top Score"
+      : isZh ? "🕒 按最新发布" : "🕒 Latest First";
+
+  const quoteNote = isFin
+    ? isZh
+      ? `<blockquote>🟡 <b>独立财经全库</b> · 收录全部已抓取的经济财经报道（含未推送的同题多信源与低分稿，永不删除）\n📊 共 <code>${lib.total}</code> 篇  ·  ${sortLabel}  ·  第 <code>${lib.page}/${lib.totalPages}</code> 页</blockquote>`
+      : `<blockquote>🟡 <b>Dedicated Finance Archive</b> · All crawled macro/finance reports (including unpushed same-topic & lower-score reports, never deleted)\n📊 <code>${lib.total}</code> items  ·  ${sortLabel}  ·  Page <code>${lib.page}/${lib.totalPages}</code></blockquote>`
+    : isZh
+      ? `<blockquote>🔵 <b>独立 AI 全库</b> · 收录全部已抓取的前沿 AI 报道（含未推送的同题多信源与低分稿，永不删除）\n📊 共 <code>${lib.total}</code> 篇  ·  ${sortLabel}  ·  第 <code>${lib.page}/${lib.totalPages}</code> 页</blockquote>`
+      : `<blockquote>🔵 <b>Dedicated AI Archive</b> · All crawled AI reports (including unpushed same-topic & lower-score reports, never deleted)\n📊 <code>${lib.total}</code> items  ·  ${sortLabel}  ·  Page <code>${lib.page}/${lib.totalPages}</code></blockquote>`;
+
+  const lines = [header, divider, quoteNote, ""];
+
+  if (!lib.items.length) {
+    lines.push(isZh ? "<i>该资讯库暂无已入库文章，请稍后刷新。</i>" : "<i>No archived items in this library yet.</i>");
+  } else {
+    const titleMap = await localizeArticlesBatch(env, lib.items, lang);
+    const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+    const offsetBase = (lib.page - 1) * lib.pageSize;
+    for (let i = 0; i < lib.items.length; i += 1) {
+      const a = lib.items[i];
+      const qScore = Number(a.quality_score || 0);
+      const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+      const icon = isFin ? "🏦" : Number(a.is_premium || 0) === 1 ? "💎" : "⚡";
+      const linkUrl = isFin ? buildFinanceVipDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
+      lines.push(
+        formatEditorialListItem({
+          index: offsetBase + i + 1,
+          sourceName: `${icon} ${localizeSource(a.source, lang)}${qTag}`,
+          title: titleOf(a),
+          url: linkUrl,
+          lang,
+          track: isFin ? "finance" : "ai",
+        }),
+        ""
+      );
+    }
+  }
+
+  const hasVipAccess = isFin ? isUserFinVip(user) : isUserAiVip(user);
+  if (!hasVipAccess) {
+    lines.push(
+      divider,
+      isZh
+        ? `💡 <i>以上展示全库真实标题与评分；开通对应 VIP 即可无限畅读库内全部全文与同题多信源报道。</i>`
+        : `💡 <i>Full archive headlines & scores shown above; unlock VIP for unlimited full-text reading across all sources.</i>`
+    );
+  }
+
+  // Clean 3-row functional controls (in-place pagination, sort+search, separated library switch)
+  const navRows = [];
+  if (lib.totalPages > 1) {
+    const pageRow = [];
+    if (lib.page > 1) {
+      pageRow.push({
+        text: isZh ? "⬅️ 上一页" : "⬅️ Prev",
+        callback_data: `lib:${trackCode}:${lib.page - 1}:${safeSort}`,
+      });
+    }
+    pageRow.push({ text: `📄 ${lib.page} / ${lib.totalPages}`, callback_data: "noop" });
+    if (lib.page < lib.totalPages) {
+      pageRow.push({
+        text: isZh ? "下一页 ➡️" : "Next ➡️",
+        callback_data: `lib:${trackCode}:${lib.page + 1}:${safeSort}`,
+      });
+    }
+    navRows.push(pageRow);
+  }
+
+  const nextSort = safeSort === "latest" ? "score" : "latest";
+  const sortToggleLabel =
+    safeSort === "latest"
+      ? isZh ? "⭐ 切为按评分排序" : "⭐ Sort by Score"
+      : isZh ? "🕒 切为按最新排序" : "🕒 Sort by Latest";
+  const searchBtnLabel = isFin
+    ? isZh ? "🔍 搜财经库" : "🔍 Search Finance"
+    : isZh ? "🔍 搜 AI 库" : "🔍 Search AI";
+  navRows.push([
+    { text: sortToggleLabel, callback_data: `lib:${trackCode}:1:${nextSort}` },
+    { text: searchBtnLabel, callback_data: `libsearch:${trackCode}` },
+  ]);
+
+  navRows.push(
+    isFin
+      ? [
+          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+          { text: isZh ? "💹 今日财经精选" : "💹 Finance Desk", callback_data: "today:finance" },
+        ]
+      : [
+          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+          { text: isZh ? "🤖 今日 AI 精选" : "🤖 AI Briefing", callback_data: "today:ai" },
+        ]
+  );
+
+  if (!hasVipAccess) {
+    navRows.push([
+      {
+        text: isFin ? t(lang, "btnFinanceVipDetail") : t(lang, "btnVip"),
+        callback_data: isFin ? "vip:track:finance" : "menu:vip",
+      },
+      { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
+    ]);
+  }
+
+  const text = lines.join("\n").slice(0, 3950);
+  if (editMsg) {
+    await editMessageText(env, editMsg.chat.id, editMsg.message_id, text, {
+      reply_markup: { inline_keyboard: navRows },
+    });
+  } else {
+    await sendMessage(env, user.user_id, text, {
+      reply_markup: { inline_keyboard: navRows },
+    });
+  }
+}
+
+async function promptLibrarySearchDm(env, user, track = "ai") {
+  const lang = user.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const isFin = track === "finance" || track === "fin";
+  const trackCode = isFin ? "fin" : "ai";
+  await setPendingArticle(env, user.user_id, isFin ? "__search_fin__" : "__search_ai__");
+
+  const promptText = isFin
+    ? isZh
+      ? `🔍 <b>经济财经资讯库 · 一键检索</b>\n\n请直接发送任意关键词（如：<code>美联储</code>、<code>黄金</code>、<code>关税</code>、<code>WSJ</code>），系统将<b>仅在财经资讯库</b>内检索全部已入库报道（含未推送的同题低分稿）：`
+      : `🔍 <b>Finance Library Search</b>\n\nReply with any keyword (e.g. <code>Fed</code>, <code>Gold</code>, <code>Tariff</code>, <code>WSJ</code>) to search <b>ONLY the Finance Library</b> (including unpushed same-topic reports):`
+    : isZh
+      ? `🔍 <b>AI 资讯库 · 一键检索</b>\n\n请直接发送任意关键词（如：<code>OpenAI</code>、<code>DeepSeek</code>、<code>英伟达</code>、<code>Claude</code>），系统将<b>仅在 AI 资讯库</b>内检索全部已入库报道（含未推送的同题低分稿）：`
+      : `🔍 <b>AI News Library Search</b>\n\nReply with any keyword (e.g. <code>OpenAI</code>, <code>DeepSeek</code>, <code>Nvidia</code>) to search <b>ONLY the AI Library</b> (including unpushed same-topic reports):`;
+
+  await sendMessage(env, user.user_id, promptText, {
+    reply_markup: {
+      inline_keyboard: [
+        [
+          {
+            text: isFin
+              ? isZh ? "🏛️ 返回财经资讯库" : "🏛️ Back to Finance Library"
+              : isZh ? "📚 返回 AI 资讯库" : "📚 Back to AI Library",
+            callback_data: `lib:${trackCode}:1:latest`,
+          },
+          { text: isZh ? "❌ 取消" : "❌ Cancel", callback_data: "libsearch:cancel" },
+        ],
+      ],
+    },
+  });
+}
+
+async function handleSearchCommand(env, user, query, { track = "" } = {}) {
+  const lang = user.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
   const aiVip = isUserAiVip(user);
   const finVip = isUserFinVip(user);
-  if (!aiVip && !finVip) {
-    const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-    await sendMessage(env, user.user_id, t(lang, "vipOnlyFeature", { vipBanner }), {
-      reply_markup: { inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }]] },
-    });
-    return;
-  }
 
+  const explicitTrack = track === "finance" || track === "fin" ? "finance" : track === "ai" ? "ai" : "";
   const q = String(query || "").trim();
+
+  // If no explicit track and no query -> show clean separated library picker!
   if (!q) {
-    await sendMessage(env, user.user_id, t(lang, "searchPrompt"));
+    if (explicitTrack) {
+      return promptLibrarySearchDm(env, user, explicitTrack);
+    }
+    await sendMessage(
+      env,
+      user.user_id,
+      isZh
+        ? `🔍 <b>请选择要检索的独立资讯库</b>\n\nAI 资讯库与经济财经资讯库完全独立存储，点击下方按钮即可直接输入关键词检索：`
+        : `🔍 <b>Choose Which Library to Search</b>\n\nAI and Finance libraries are strictly separated — pick a library below:`,
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: t(lang, "btnSearchAiLib"), callback_data: "libsearch:ai" },
+              { text: t(lang, "btnSearchFinLib"), callback_data: "libsearch:fin" },
+            ],
+            [
+              { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+              { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+            ],
+          ],
+        },
+      }
+    );
     return;
   }
 
-  const trackFilter = aiVip && finVip ? "all" : finVip ? "finance" : "ai";
+  // Strictly scope search per track (AI vs Finance never mixed!)
+  const trackFilter = explicitTrack || (finVip && !aiVip ? "finance" : "ai");
+  const isFin = trackFilter === "finance";
   const results = await searchArticles(env, q, 12, { trackFilter });
+  const trackTitle = isFin
+    ? isZh ? "🏛️ 财经资讯库" : "🏛️ Finance Library"
+    : isZh ? "📚 AI 资讯库" : "📚 AI Library";
+
   if (!results.length) {
-    await sendMessage(env, user.user_id, t(lang, "searchNoResults", { query: escapeHtml(q) }));
+    await sendMessage(
+      env,
+      user.user_id,
+      `${trackTitle} · ${t(lang, "searchNoResults", { query: escapeHtml(q) })}`,
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: isZh ? "🔍 换词再搜" : "🔍 Try Another Keyword", callback_data: isFin ? "libsearch:fin" : "libsearch:ai" },
+              {
+                text: isFin ? t(lang, "btnAiLibrary") : t(lang, "btnFinLibrary"),
+                callback_data: isFin ? "lib:ai:1:latest" : "lib:fin:1:latest",
+              },
+            ],
+          ],
+        },
+      }
+    );
     return;
   }
 
-  const lines = [t(lang, "searchResultsHeader", { query: escapeHtml(q) }), ""];
+  const headerLine = isZh
+    ? `${trackTitle} · 搜索「<b>${escapeHtml(q)}</b>」（共 ${results.length} 篇，按质量分排序）`
+    : `${trackTitle} · Results for "<b>${escapeHtml(q)}</b>" (${results.length} items, ranked by score)`;
+  const lines = [headerLine, isFin ? TRACK_DIVIDER_FINANCE : TRACK_DIVIDER_AI, ""];
   for (let i = 0; i < results.length; i += 1) {
     const a = results[i];
     const loc = await getLocalizedArticle(env, a, lang, { titleOnly: true });
-    const icon =
-      a.category === "finance"
-        ? "💹"
-        : a.is_premium
-          ? "💎"
-          : a.category === "celebrity"
-            ? "🗣️"
-            : a.category === "tools"
-              ? "🛠️"
-              : "⚡";
+    const icon = isFin ? "🏦" : Number(a.is_premium || 0) === 1 ? "💎" : "⚡";
     const qScore = Number(a.quality_score || 0);
     const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
-    const xMeta = a.category === "celebrity" ? parseXMeta(a) : null;
-    const cleanTitle = xMeta ? stripRedundantTweetPrefix(loc.title, xMeta) : loc.title;
-    const linkUrl =
-      a.category === "finance" ? buildFinanceVipDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
+    const linkUrl = isFin ? buildFinanceVipDeepLink(env, a.id) : buildVipArticleDeepLink(env, a.id);
     lines.push(
       formatEditorialListItem({
         index: i + 1,
         sourceName: `${icon} ${localizeSource(a.source, lang)}${qTag}`,
-        title: cleanTitle || loc.title,
+        title: loc.title,
         url: linkUrl,
         lang,
+        track: isFin ? "finance" : "ai",
       }),
       ""
     );
   }
 
-  await sendMessage(env, user.user_id, lines.join("\n"));
+  await sendMessage(env, user.user_id, lines.join("\n"), {
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: isZh ? "🔍 继续搜本库" : "🔍 Search Again", callback_data: isFin ? "libsearch:fin" : "libsearch:ai" },
+          {
+            text: isFin ? t(lang, "btnFinLibrary") : t(lang, "btnAiLibrary"),
+            callback_data: isFin ? "lib:fin:1:latest" : "lib:ai:1:latest",
+          },
+        ],
+        [
+          {
+            text: isFin ? t(lang, "btnSearchAiLib") : t(lang, "btnSearchFinLib"),
+            callback_data: isFin ? "libsearch:ai" : "libsearch:fin",
+          },
+        ],
+      ],
+    },
+  });
 }
 
 async function handleGroupMessage(env, msg) {
@@ -1976,6 +2233,9 @@ async function handlePrivateMessage(env, msg) {
   const kbAction = matchKeyboardAction(text);
   if (kbAction === "checkin") return handleCheckinAction(env, user);
   if (kbAction === "today") return sendTodayBriefingDm(env, user);
+  if (kbAction === "finance") return sendFinanceBriefingDm(env, user);
+  if (kbAction === "lib_ai") return sendArchiveLibraryDm(env, user, "ai", { page: 1, sort: "latest" });
+  if (kbAction === "lib_fin") return sendArchiveLibraryDm(env, user, "finance", { page: 1, sort: "latest" });
   if (kbAction === "premium") return sendPremiumListDm(env, user);
   if (kbAction === "celebs") return sendCategoryExtrasDm(env, user, "celebrity");
   if (kbAction === "tools" || kbAction === "extras") return sendToolsRankDm(env, user);
@@ -2042,6 +2302,8 @@ async function handlePrivateMessage(env, msg) {
     if (payload === "checkin") return handleCheckinAction(env, user);
     if (payload === "today") return sendTodayBriefingDm(env, user);
     if (payload === "finance") return sendFinanceBriefingDm(env, user);
+    if (payload === "lib_ai") return sendArchiveLibraryDm(env, user, "ai", { page: 1, sort: "latest" });
+    if (payload === "lib_fin") return sendArchiveLibraryDm(env, user, "finance", { page: 1, sort: "latest" });
     if (payload === "vip") return sendVipMenuDm(env, user, "bundle");
     if (payload === "extras") return sendCategoryExtrasDm(env, user, "celebrity");
     if (payload === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
@@ -2126,6 +2388,20 @@ async function handlePrivateMessage(env, msg) {
       reply_markup: buildPersistentKeyboard(lang),
     });
     return;
+  }
+  if (text.startsWith("/ai_lib") || text.startsWith("/library_ai")) {
+    return sendArchiveLibraryDm(env, user, "ai", { page: 1, sort: "latest" });
+  }
+  if (text.startsWith("/fin_lib") || text.startsWith("/library_fin")) {
+    return sendArchiveLibraryDm(env, user, "finance", { page: 1, sort: "latest" });
+  }
+  if (text.startsWith("/search_ai")) {
+    const query = text.replace(/^\/search_ai\s*/i, "").trim();
+    return handleSearchCommand(env, user, query, { track: "ai" });
+  }
+  if (text.startsWith("/search_fin")) {
+    const query = text.replace(/^\/search_fin\s*/i, "").trim();
+    return handleSearchCommand(env, user, query, { track: "finance" });
   }
   if (text.startsWith("/search")) {
     const query = text.replace(/^\/search\s*/i, "").trim();
@@ -2213,6 +2489,17 @@ async function handlePrivateMessage(env, msg) {
       await sendMessage(env, user.user_id, t(lang, "txVerifyFailed"));
     }
     return;
+  }
+
+  // 4.5 1-step pending library search (user tapped "🔍 搜 AI 库" or "🔍 搜财经库" and typed keyword directly!)
+  if (
+    text &&
+    !text.startsWith("/") &&
+    (user.pending_article_id === "__search_ai__" || user.pending_article_id === "__search_fin__")
+  ) {
+    const targetTrack = user.pending_article_id === "__search_fin__" ? "finance" : "ai";
+    await setPendingArticle(env, user.user_id, null);
+    return handleSearchCommand(env, user, text, { track: targetTrack });
   }
 
   // 5. Any unknown message -> friendly persistent menu reminder instead of dead silence
@@ -2428,10 +2715,45 @@ async function handleCallbackQuery(env, cb) {
     return;
   }
 
+  if (data.startsWith("lib:")) {
+    const [, trackCode, pageStr, sortMode] = data.split(":");
+    const targetTrack = trackCode === "fin" || trackCode === "finance" ? "finance" : "ai";
+    const targetPage = Math.max(1, parseInt(pageStr || "1", 10) || 1);
+    const targetSort = sortMode === "score" ? "score" : "latest";
+    await answerCallbackQuery(env, cb.id);
+    return sendArchiveLibraryDm(env, user, targetTrack, {
+      page: targetPage,
+      sort: targetSort,
+      editMsg: cb.message && !cb.message.photo ? cb.message : null,
+    });
+  }
+
+  if (data === "libsearch:ai" || data === "libsearch:fin") {
+    await answerCallbackQuery(env, cb.id);
+    return promptLibrarySearchDm(env, user, data === "libsearch:fin" ? "finance" : "ai");
+  }
+
+  if (data === "libsearch:cancel") {
+    await setPendingArticle(env, user.user_id, null);
+    await answerCallbackQuery(env, cb.id, "✅");
+    if (cb.message) {
+      await editMessageText(env, cb.message.chat.id, cb.message.message_id, "👌 已取消检索。", {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+              { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+            ],
+          ],
+        },
+      });
+    }
+    return;
+  }
+
   if (data === "menu:search") {
     await answerCallbackQuery(env, cb.id);
-    await sendMessage(env, user.user_id, t(lang, "searchPrompt"));
-    return;
+    return handleSearchCommand(env, user, "");
   }
 
   if (data.startsWith("langart:")) {

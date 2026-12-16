@@ -1008,8 +1008,12 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
         { text: "📅 Check-in (+10 pts) / 每日签到领积分", url: buildActionDeepLink(env, "checkin") },
       ],
       [
-        { text: "🤖 AI Briefing (1-2 pts)", url: buildActionDeepLink(env, "today") },
-        { text: "💹 Finance Desk (2 pts)", url: buildActionDeepLink(env, "finance") },
+        { text: "🤖 AI Briefing", url: buildActionDeepLink(env, "today") },
+        { text: "💹 Finance Desk", url: buildActionDeepLink(env, "finance") },
+      ],
+      [
+        { text: "📚 AI Library · AI 资讯库", url: buildActionDeepLink(env, "lib_ai") },
+        { text: "🏛️ Finance Library · 财经资讯库", url: buildActionDeepLink(env, "lib_fin") },
       ],
       [
         { text: "👑 VIP & 7折双料", url: buildActionDeepLink(env, "vip") },

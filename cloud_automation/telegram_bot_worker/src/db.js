@@ -624,13 +624,54 @@ export async function incrementFoundingSoldCount(env) {
   return current + 1;
 }
 
+export async function getArchiveLibraryPage(
+  env,
+  { track = "ai", page = 1, pageSize = 8, sort = "latest" } = {}
+) {
+  const isFinance = track === "finance" || track === "fin";
+  const safeTrack = isFinance ? "finance" : "ai";
+  const whereSql = isFinance ? "category = 'finance'" : "category = 'news'";
+  const safeSize = Math.min(12, Math.max(4, Number(pageSize) || 8));
+
+  const countRow = await env.DB.prepare(`SELECT COUNT(*) as c FROM articles WHERE ${whereSql}`).first();
+  const total = Number(countRow?.c || 0);
+  const totalPages = Math.max(1, Math.ceil(total / safeSize));
+  const safePage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+  const offset = (safePage - 1) * safeSize;
+
+  const safeSort = sort === "score" ? "score" : "latest";
+  const orderSql =
+    safeSort === "score"
+      ? "COALESCE(quality_score, 0) DESC, published_at DESC"
+      : "published_at DESC, COALESCE(quality_score, 0) DESC";
+
+  const rowsRes = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE ${whereSql}
+     ORDER BY ${orderSql}
+     LIMIT ? OFFSET ?`
+  )
+    .bind(safeSize, offset)
+    .all();
+
+  return {
+    track: safeTrack,
+    sort: safeSort,
+    page: safePage,
+    pageSize: safeSize,
+    total,
+    totalPages,
+    items: rowsRes.results || [],
+  };
+}
+
 export async function searchArticles(env, query, limit = 12, { trackFilter = "all" } = {}) {
   const q = `%${String(query || "").trim()}%`;
   let catClause = "";
   if (trackFilter === "finance") {
     catClause = "AND category = 'finance' ";
   } else if (trackFilter === "ai") {
-    catClause = "AND category != 'finance' ";
+    catClause = "AND category = 'news' ";
   }
   const res = await env.DB.prepare(
     `SELECT * FROM articles

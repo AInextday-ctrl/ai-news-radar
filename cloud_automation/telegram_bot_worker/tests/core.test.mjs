@@ -75,15 +75,17 @@ test("persistent keyboard buttons map cleanly back to actions across languages",
   for (const lang of ["en", "zh-hans", "zh-hant", "ru", "ja", "ko", "es"]) {
     const kb = buildPersistentKeyboard(lang);
     assert.equal(kb.is_persistent, true);
-    assert.equal(matchKeyboardAction(kb.keyboard[0][0].text), "checkin");
-    assert.equal(matchKeyboardAction(kb.keyboard[0][1].text), "today");
-    assert.equal(matchKeyboardAction(kb.keyboard[1][0].text), "premium");
-    assert.equal(matchKeyboardAction(kb.keyboard[1][1].text), "celebs");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "tools");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "freebies");
-    assert.equal(matchKeyboardAction(kb.keyboard[3][0].text), "vip");
-    assert.equal(matchKeyboardAction(kb.keyboard[3][1].text), "lang");
+    assert.equal(kb.keyboard.length, 3, "Streamlined 3x2 functional menu must have exactly 3 rows");
+    assert.equal(matchKeyboardAction(kb.keyboard[0][0].text), "today");
+    assert.equal(matchKeyboardAction(kb.keyboard[0][1].text), "finance");
+    assert.equal(matchKeyboardAction(kb.keyboard[1][0].text), "lib_ai");
+    assert.equal(matchKeyboardAction(kb.keyboard[1][1].text), "lib_fin");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "checkin");
+    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "vip");
   }
+  // Legacy reply keyboard labels continue resolving cleanly
+  assert.equal(matchKeyboardAction("💎 付费墙深度"), "premium");
+  assert.equal(matchKeyboardAction("🌐 切换语言"), "lang");
   const langKb = buildLanguageInlineKeyboard(false);
   assert.equal(langKb.inline_keyboard.flat().length, 15);
 });
@@ -1980,6 +1982,147 @@ test("openArticleForUser delivers full inline_images gallery and playable video 
       JSON.stringify(bodyMsg.body.reply_markup).includes("youtube.com/watch?v=dQw4w9WgXcQ"),
       "Must expose additional playable YouTube embed video button"
     );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("AI News Library and Finance Library are strictly separated with 1-tap access, in-place sort, and 1-step keyword search", async () => {
+  const nowIso = new Date().toISOString();
+  const dbArticles = [
+    {
+      id: "ai_art_1",
+      category: "news",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 88,
+      title_en: "OpenAI Unveils Next-Gen Coding Agent",
+      title_zh: "OpenAI 发布新一代编程智能体",
+      published_at: nowIso,
+    },
+    {
+      id: "fin_art_1",
+      category: "finance",
+      source: "Reuters",
+      is_premium: 1,
+      quality_score: 92,
+      title_en: "Fed Williams Signals 2027 Tightening",
+      title_zh: "美联储威廉姆斯释放 2027 收紧信号",
+      published_at: nowIso,
+    },
+    {
+      id: "fin_art_2",
+      category: "finance",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 64,
+      title_en: "Watch Fed Williams Inflation Clip",
+      title_zh: "视频：美联储威廉姆斯通胀表态",
+      published_at: nowIso,
+    },
+  ];
+  const userState = {
+    user_id: 9001,
+    lang: "zh-hans",
+    vip_until: new Date(Date.now() + 86400000).toISOString(),
+    fin_vip_until: new Date(Date.now() + 86400000).toISOString(),
+    pending_article_id: null,
+  };
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split("/").pop();
+    const body = init?.body ? JSON.parse(init.body) : {};
+    tgCalls.push({ method, body });
+    return { ok: true, json: async () => ({ ok: true, result: { message_id: 999 } }) };
+  };
+
+  const mockEnv = {
+    TG_BOT_TOKEN: "test-token",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    DB: {
+      prepare(sql) {
+        const s = sql.toLowerCase();
+        return {
+          _binds: [],
+          bind(...args) { this._binds = args; return this; },
+          async first() {
+            if (s.includes("from users")) return { ...userState };
+            if (s.includes("select count(*) as c from articles where category = 'news'")) {
+              return { c: dbArticles.filter((a) => a.category === "news").length };
+            }
+            if (s.includes("select count(*) as c from articles where category = 'finance'")) {
+              return { c: dbArticles.filter((a) => a.category === "finance").length };
+            }
+            return null;
+          },
+          async all() {
+            if (s.includes("from articles") && s.includes("like ?")) {
+              const kw = String(this._binds[0] || "").replace(/%/g, "").toLowerCase();
+              const wantFin = s.includes("category = 'finance'");
+              const wantAi = s.includes("category = 'news'");
+              return {
+                results: dbArticles
+                  .filter((a) => (!wantFin || a.category === "finance") && (!wantAi || a.category === "news"))
+                  .filter((a) => `${a.title_en} ${a.title_zh} ${a.source}`.toLowerCase().includes(kw))
+                  .sort((a, b) => Number(b.quality_score || 0) - Number(a.quality_score || 0)),
+              };
+            }
+            if (s.includes("from articles") && s.includes("where category = 'news'")) {
+              return { results: dbArticles.filter((a) => a.category === "news") };
+            }
+            if (s.includes("from articles") && s.includes("where category = 'finance'")) {
+              return { results: dbArticles.filter((a) => a.category === "finance") };
+            }
+            return { results: [] };
+          },
+          async run() {
+            if (s.includes("update users set pending_article_id =")) {
+              userState.pending_article_id = this._binds[0];
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  try {
+    // 1. Tap persistent keyboard "📚 AI 资讯库" -> shows ONLY AI articles (never finance)
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "📚 AI 资讯库" },
+    });
+    const aiLibMsg = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(aiLibMsg.includes("AI 资讯库"), "Must display AI Library header");
+    assert.ok(aiLibMsg.includes("ai_art_1"), "AI Library must contain AI article");
+    assert.ok(!aiLibMsg.includes("fin_art_1"), "AI Library must NEVER leak finance articles");
+
+    // 2. Tap persistent keyboard "🏛️ 财经资讯库" -> shows ONLY finance articles (including lower-score same-topic!)
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "🏛️ 财经资讯库" },
+    });
+    const finLibMsg = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(finLibMsg.includes("经济财经资讯库"), "Must display Finance Library header");
+    assert.ok(finLibMsg.includes("fin_art_1") && finLibMsg.includes("fin_art_2"), "Finance Library must show ALL finance versions including lower-score same-topic");
+    assert.ok(!finLibMsg.includes("ai_art_1"), "Finance Library must NEVER leak AI articles");
+
+    // 3. 1-step Finance Library search: tap libsearch:fin -> send plain keyword "威廉姆斯" (no slash command!)
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_sf", from: { id: 9001, language_code: "zh-hans" }, data: "libsearch:fin" },
+    });
+    assert.equal(userState.pending_article_id, "__search_fin__");
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "威廉姆斯" },
+    });
+    const searchRes = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.equal(userState.pending_article_id, null, "Pending search state must clear after searching");
+    assert.ok(searchRes.includes("财经资讯库") && searchRes.includes("fin_art_1") && searchRes.includes("fin_art_2"));
+    assert.ok(!searchRes.includes("ai_art_1"), "Finance library search must stay strictly scoped to finance");
   } finally {
     globalThis.fetch = origFetch;
   }
