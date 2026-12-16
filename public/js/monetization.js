@@ -116,6 +116,14 @@
     ai: 1, tech: 1, news: 1, digital: 1, smart: 1, pro: 1, video: 1,
     audio: 1, mobile: 1, voice: 1, desk: 1, travel: 1, creator: 1,
     gaming: 1, hardware: 1, office: 1, studio: 1, wireless: 1, usb: 1,
+    github: 1, 'open source': 1, 'open-source': 1, startup: 1, app: 1,
+    api: 1, eval: 1, engineering: 1, workflow: 1, gemini: 1, claude: 1,
+    openai: 1, gpt: 1, anthropic: 1, deepseek: 1, llm: 1, llms: 1,
+    agent: 1, agents: 1, rag: 1, coding: 1, developer: 1, programming: 1,
+    nvidia: 1, mac: 1, linux: 1, windows: 1, python: 1, automation: 1,
+    robot: 1, robotics: 1, security: 1, server: 1, cloud: 1, energy: 1,
+    assistant: 1, wearable: 1, glasses: 1, laptop: 1, workstation: 1,
+    model: 1, models: 1, inference: 1, training: 1,
     '智能': 1, '数码': 1, '科技': 1, '办公': 1, 'ai硬件': 1
   };
 
@@ -157,8 +165,11 @@
   function scoreProduct(prod, signals, seed) {
     var score = 0;
     var tags = prod.tags || [];
+    var seenTag = {};
     for (var i = 0; i < tags.length; i++) {
-      var t = String(tags[i] || '').toLowerCase();
+      var t = String(tags[i] || '').trim().toLowerCase();
+      if (!t || seenTag[t]) continue;
+      seenTag[t] = 1;
       var w = WEAK_GENERIC_TAGS[t] ? 0.25 : 1.0;
       if (containsTag(signals.tags, t)) score += 12 * w;
       if (containsTag(signals.title, t)) score += 9 * w;
@@ -402,7 +413,7 @@
     return raw;
   }
 
-  var PHOTO_VER = 'v4';
+  var PHOTO_VER = 'v5-f02c97f3';
 
   function photoUrl(p) {
     var base = p.image || ('/images/products/' + p.id + '.webp');
@@ -417,7 +428,7 @@
     return (
       '<a class="ainr-pcard" ' + linkAttrs(p) + ' title="' + esc(p.name) + '">' +
         '<div class="ainr-photo-wrap">' +
-          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" decoding="async" onerror="this.style.opacity=\'0.25\'">' +
+          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" decoding="async" onerror="var c=this.closest(\'a\');if(c)c.style.display=\'none\';">' +
         '</div>' +
         '<div class="ainr-pbody">' +
           '<h4 class="ainr-pname">' + esc(p.name) + '</h4>' +
@@ -440,7 +451,7 @@
     return (
       '<a class="ainr-spot" ' + linkAttrs(p) + ' title="' + esc(p.name) + '">' +
         '<div class="ainr-spot-imgwrap">' +
-          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" decoding="async" onerror="this.style.opacity=\'0.25\'">' +
+          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" decoding="async" onerror="var c=this.closest(\'a\');if(c)c.style.display=\'none\';">' +
         '</div>' +
         '<div class="ainr-spot-body">' +
           '<div class="ainr-spot-top">' +
@@ -491,7 +502,7 @@
       var imgCls = p.category === 'book' ? 'ainr-photo ainr-photo-book' : 'ainr-photo';
       heroHtml =
         '<div class="ainr-bhero ainr-bhero-stage">' +
-          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0.25\'">' +
+          '<img class="' + imgCls + '" src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" onerror="var c=this.closest(\'a\');if(c)c.style.display=\'none\';">' +
         '</div>';
     }
     return (
@@ -534,7 +545,7 @@
       return Promise.resolve(PRODUCT_POOL);
     }
     if (_poolPromise) return _poolPromise;
-    _poolPromise = fetch('/data/affiliate_products.json?v=47', { cache: 'default' })
+    _poolPromise = fetch('/data/affiliate_products.json?v=48-f02c97f3', { cache: 'default' })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (items) {
         if (Array.isArray(items) && items.length) {
@@ -604,7 +615,7 @@
     if (slotType === 'article-bottom' || slotType === 'tool-native') {
       items = pickRelevantProducts(3, {
         diverseCategories: true,
-        minScore: 1.5,
+        minScore: slotType === 'tool-native' ? 1.5 : 8.0,
         allowWeakFallback: slotType === 'tool-native'
       });
       el.style.minHeight = '0';
@@ -657,7 +668,7 @@
       el.style.minHeight = '0';
       return;
     }
-    items = pickRelevantProducts(1, { minScore: 10, allowWeakFallback: false });
+    items = pickRelevantProducts(1, { minScore: 14, allowWeakFallback: false });
     if (!items.length) {
       el.style.display = 'none';
       el.style.minHeight = '0';

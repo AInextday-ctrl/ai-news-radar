@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "last_audit_at": "2026-12-16T08:30:07.403073+00:00",
+  "last_enrich_at": "2026-12-16T08:29:49.789995+00:00",
+  "blocked_ids": [
+    "hw-flipper-zero",
+    "ai-even-g1-glasses",
+    "hw-framework-16",
+    "hw-leap-motion-ultraleap",
+    "hw-unitree-go2-quadruped",
+    "hw-coral-usb-tpu",
+    "hw-rtx-4090-4080s",
+    "ai-rayban-meta-skyler",
+    "hw-msi-titan-workstation",
+    "hw-nvidia-dgx-spark-cable",
+    "hw-anker-soundcore-boom2",
+    "hw-seagate-exos-24tb",
+    "digital-iphone-16-pro",
+    "hw-apple-mac-mini-m4",
+    "hw-apple-macbook-pro-14",
+    "hw-samsung-990pro-2tb",
+    "hw-crucial-ddr5-32gb"
+  ],
+  "blocked_keywords": [
+    "flipper zero",
+    "even realities",
+    "even g1",
+    "even g2",
+    "framework laptop",
+    "framework desktop",
+    "ultraleap",
+    "leap motion",
+    "unitree go2",
+    "factory recertified",
+    "wsrv.nl",
+    "monetag"
+  ],
+  "superseded_patterns": {
+    "rtx 4090": "NVIDIA GeForce RTX 5090",
+    "rtx 4080": "NVIDIA GeForce RTX 5080",
+    "iphone 16 pro": "Apple iPad Pro M5 / Mac / AirPods Pro 3",
+    "pixel 9 pro": "Google Pixel 11 Pro",
+    "galaxy s25 ultra": "Samsung Galaxy S26 Ultra",
+    "galaxy tab s10": "Samsung Galaxy Tab S11 Ultra",
+    "apple watch series 10": "Apple Watch Series 12",
+    "apple watch ultra 2": "Apple Watch Ultra 3",
+    "airpods pro 2": "Apple AirPods Pro 3",
+    "wh-1000xm5": "Sony WH-1000XM6",
+    "wf-1000xm5": "Sony WF-1000XM6",
+    "mx master 3s": "Logitech MX Master 4",
+    "caldigit ts4": "CalDigit TS5",
+    "insta360 x4": "Insta360 X5",
+    "dji mic 2": "DJI Mic 3",
+    "osmo action 5": "DJI Osmo Action 6",
+    "note air4 c": "BOOX Note Air 5C",
+    "palma 2 pocket": "BOOX Palma 2 Pro",
+    "threadripper 7960x": "AMD Ryzen Threadripper 9960X",
+    "dreame x40": "Dreame X50 Ultra",
+    "roborock s8": "Roborock Saros 10R"
+  },
+  "retired_history": [
+    {
+      "id": "hw-flipper-zero",
+      "reason": "Restricted/banned on Amazon US marketplace; search results returned unrelated multitool knives",
+      "replaced_by": "hw-yubikey-bio",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "ai-even-g1-glasses",
+      "reason": "Direct-to-consumer only at evenrealities.com, not stocked on Amazon",
+      "replaced_by": "ai-oakley-meta-vanguard",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-framework-16",
+      "reason": "Framework sells direct-only via frame.work and does not sell laptops/desktops on Amazon",
+      "replaced_by": "hw-gmktec-evo-x2",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-leap-motion-ultraleap",
+      "reason": "Discontinued/unavailable on Amazon; search returned unrelated webcam image",
+      "replaced_by": "edge-waveshare-ugv-rover",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-unitree-go2-quadruped",
+      "reason": "No reliable first-party Amazon listing; gray-market importers only",
+      "replaced_by": "edge-recomputer-jetson-orin",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-coral-usb-tpu",
+      "reason": "Legacy 2019 Edge TPU with erratic scalped stock; superseded by Jetson Orin Nano Super & Hailo",
+      "replaced_by": "edge-recomputer-jetson-orin",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-rtx-4090-4080s",
+      "reason": "Discontinued Ada generation superseded by RTX 5090 / 5080 / 5070 Ti",
+      "replaced_by": "hw-rtx-5090",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "ai-rayban-meta-skyler",
+      "reason": "Redundant with Ray-Ban Meta Gen 2; cached photo showed clip-on safety side shields",
+      "replaced_by": "ai-oakley-meta-vanguard",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-msi-titan-workstation",
+      "reason": "Black-box studio image broke optical blending and broad search query",
+      "replaced_by": "hw-asus-rog-flow-z13",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-nvidia-dgx-spark-cable",
+      "reason": "Misnamed product ID mixing DGX Spark and Jetson Orin NX",
+      "replaced_by": "hw-nvidia-dgx-spark",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-anker-soundcore-boom2",
+      "reason": "Mismatched ID/title and duplicate Motion 300 photo",
+      "replaced_by": "hw-anker-soundcore-motion-x600",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "hw-seagate-exos-24tb",
+      "reason": "Photo showed Factory Recertified drive",
+      "replaced_by": "hw-seagate-ironwolf-24tb",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    },
+    {
+      "id": "digital-iphone-16-pro",
+      "reason": "Superseded 2024 model; factory-unlocked current flagship iPhones rarely stocked first-party on Amazon",
+      "replaced_by": "hw-ipad-pro-m5",
+      "retired_at": "2026-12-16T08:00:00+00:00"
+    }
+  ],
+  "last_stats": {
+    "total_products": 297,
+    "categories": {
+      "speaker": 18,
+      "earbuds": 26,
+      "recorder": 11,
+      "glasses": 18,
+      "creator": 36,
+      "gpu": 20,
+      "memory": 29,
+      "computer": 23,
+      "edge": 39,
+      "gear": 49,
+      "book": 28
+    },
+    "coverage": {
+      "news": {
+        "total": 30,
+        "avg_top_score": 25.5,
+        "below_8": 2,
+        "below_14": 5
+      },
+      "tools": {
+        "total": 25,
+        "avg_top_score": 23.2,
+        "below_8": 0,
+        "below_14": 6
+      }
+    }
+  }
+}

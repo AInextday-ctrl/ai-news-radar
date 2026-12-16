@@ -1,0 +1,102 @@
+name: AI Radar - Weekly Affiliate Pool Maintenance
+
+on:
+  schedule:
+    # Weekly Monday 04:30 UTC (12:30 Beijing Time)
+    - cron: '30 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: 'Use Gemini to discover new products for uncovered news topics'
+        required: false
+        default: 'true'
+      max_add:
+        description: 'Max new candidates to admit per run'
+        required: false
+        default: '5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-radar-sync
+  cancel-in-progress: false
+
+jobs:
+  maintain-affiliate-pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Clean, Enrich & Audit Affiliate Product Pool
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_TOPICS: ${{ secrets.GEMINI_API_KEY_TOPICS }}
+          GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
+          GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_MODEL: 'gemini-3.5-flash-lite'
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          DISCOVER_FLAG=""
+          if [ "${{ github.event.inputs.discover || 'true' }}" = "true" ]; then
+            DISCOVER_FLAG="--discover"
+          fi
+          MAX_ADD="${{ github.event.inputs.max_add || '5' }}"
+          python tools/maintain_affiliate_pool.py --clean --enrich $DISCOVER_FLAG --max-add "$MAX_ADD" --audit
+          python tools/build_affiliate_catalog.py
+          python tools/maintain_affiliate_pool.py --check-only
+
+      - name: Run Affiliate Pool Unit Tests & Code Integrity
+        run: |
+          python -m unittest tests/test_affiliate_pool.py -v
+          python tools/verify_code_integrity.py
+
+      - name: Commit & Push Updated Affiliate Pool
+        id: git_sync
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -- tools/CODEBASE_INDEX.md tools/codebase_index.json 2>/dev/null || true
+          git add data/affiliate_products.json data/affiliate_lifecycle.json public/data/affiliate_products.json public/images/products/ public/js/monetization.js
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "🛍️ 自动清洗与增量完善亚马逊选品池 [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash -X theirs origin main || true
+              if git push origin main; then
+                echo "✅ [Affiliate Sync] Pushed updated catalog to origin/main"
+                break
+              fi
+              sleep 3
+            done
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ Affiliate catalog already clean and up-to-date."
+          fi
+
+      - name: Deploy Updated Static Assets to Cloudflare Pages
+        if: success() && steps.git_sync.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            PROJECT="${CF_PAGES_PROJECT:-ainewsradar-xyz}"
+            npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true
+          fi

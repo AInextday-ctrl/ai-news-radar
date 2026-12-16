@@ -369,7 +369,7 @@ ZH_INDEX_FILE = os.path.join(ZH_DIR, "index.html")
 ZH_DAILY_DIR = os.path.join(ZH_DIR, "daily")
 ZH_ARTICLES_DIR = os.path.join(ZH_DIR, "articles")
 
-ADSENSE_SCRIPT = """<script defer src="/js/monetization.js?v=47"></script>"""
+ADSENSE_SCRIPT = """<script defer src="/js/monetization.js?v=48"></script>"""
 CLARITY_SCRIPT = """<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -3712,6 +3712,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             print(f"⚠️ [content_publisher] Final guard stripped {len(residual_zh)} residual Chinese characters in index.html")
             en_content = re.sub(r'[\u4e00-\u9fff]+', '', en_content)
 
+        en_content = re.sub(r'/js/monetization\.js\?v=\d+', '/js/monetization.js?v=48', en_content)
         with open(INDEX_FILE, "w", encoding="utf-8") as f:
             f.write(en_content)
 
@@ -4302,6 +4303,7 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
         # 专栏置顶卡片保持纯净容器，由前端 JS 根据当前激活专栏精准挂载，避免静态多重闭合标签破坏 DOM
         pass
 
+        zh_content = re.sub(r'/js/monetization\.js\?v=\d+', '/js/monetization.js?v=48', zh_content)
         with open(ZH_INDEX_FILE, "w", encoding="utf-8") as f:
             f.write(zh_content)
 

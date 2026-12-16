@@ -22,12 +22,14 @@ description: Guides Amazon Associates showcase visual engineering, optical mix-b
 2. **Distinct Placement Archetypes**:
    - **Mid-article Spotlight (`article-native`, `.ainr-spot`)**: Render **at most 1** horizontal editorial spotlight card strictly aligned with the article topic. Score using ASCII word boundaries (`containsTag`), downweight generic brand/broad terms (`WEAK_GENERIC_TAGS` at `0.25x`), and enforce `minScore: 14`; if nothing qualifies, hide the container cleanly with zero height rather than showing an off-topic product.
    - **Bottom / Tool / Homepage Shelves (`article-bottom`, `tool-native`, `home-mid-leaderboard`, `home-bottom-native`)**: Render 6-card showcases with page-wide deduplication so the same product never repeats across placements on one page.
-3. **Catalog Validation & Sync**:
+3. **Catalog Validation, Lifecycle Cleaning & Sync**:
    - After editing `data/affiliate_products.json`, run:
      ```bash
+     python tools/maintain_affiliate_pool.py --clean --enrich --audit
      python tools/build_affiliate_catalog.py
      ```
-   - Enforces catalog completeness (>= 100 items), `tag=purrpulse-20`, zero `$` prices, local `.webp` presence, and syncs `PRODUCT_POOL` into `public/js/monetization.js`.
+   - `tools/maintain_affiliate_pool.py` enforces `data/affiliate_lifecycle.json` blocklists, deduplicates tags, rejects black-box/checkerboard/duplicate-dHash images, prunes orphan `.webp` files, enriches tags from latest news topics, and runs weekly via `.github/workflows/affiliate_pool_maintenance.yml`.
+   - `tools/build_affiliate_catalog.py` enforces catalog completeness (>= 100 items), `tag=purrpulse-20`, zero `$` prices, local `.webp` presence & unique dHash, and exports slim runtime JSON to `public/data/affiliate_products.json`.
 
 ## 3. Static Page Light/Dark/Auto Theme Sync (`page_theme.js` + `tool_news_publisher.py`)
 
