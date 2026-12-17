@@ -6,13 +6,19 @@
 import { getQualityConfig, getQuotas, getUtcDateStr, getWorkerTrackMode } from "./config.js";
 import {
   formatDndWindowLabel,
+  getArticlesByIds,
+  getChannelMirrorSubscribers,
   getSystemState,
   getTodayLockedFinanceStats,
   getTodayLockedStats,
   getTodayOrderedBriefing,
   getTodayOrderedFinanceBriefing,
+  getUserDailyQuotaState,
   getUserDndConfig,
   getUserLocalClock,
+  isUserAiVip,
+  isUserChannelMirrorEnabled,
+  isUserFinVip,
   isUserInDndWindow,
   saveChannelWaveSnapshot,
   setSystemState,
@@ -24,7 +30,7 @@ import {
   TRACK_DIVIDER_AI,
   TRACK_DIVIDER_FINANCE,
 } from "./formatter.js";
-import { isCjkLang, localizeSource, t } from "./i18n.js";
+import { getLangMeta, isCjkLang, localizeSource, t } from "./i18n.js";
 import { interleaveBySource, rankAndDisperseNews } from "./ranker.js";
 import { editMessageText, escapeHtml, getVisibleHtmlLength, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
@@ -450,7 +456,7 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   return { text, replyMarkup, photoUrl: aiBanner, fallbackPhotoUrl: "", waveId, waveSnapshot };
 }
 
-export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null) {
+export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Briefing", langOverride = null, { now = new Date() } = {}) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
@@ -463,10 +469,12 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
     fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
+  let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok && built.waveSnapshot) {
     await saveChannelWaveSnapshot(env, built.waveSnapshot);
+    mirror = await broadcastChannelWaveMirror(env, built.waveSnapshot, { now });
   }
-  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang, waveId: built.waveId };
+  return { ok: Boolean(res?.ok), message_id: res?.result?.message_id, lang: targetLang, waveId: built.waveId, mirror };
 }
 
 /**
@@ -655,7 +663,7 @@ export async function buildFinanceScheduledMessage(
   };
 }
 
-export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market Briefing", langOverride = null) {
+export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market Briefing", langOverride = null, { now = new Date() } = {}) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
@@ -673,6 +681,7 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
     fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
+  let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok) {
     if (built.waveSnapshot) {
       await saveChannelWaveSnapshot(env, built.waveSnapshot);
@@ -693,6 +702,9 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
         await env.DB.prepare("UPDATE articles SET pushed_public = 1 WHERE id = ?").bind(a.id).run();
       }
     }
+    if (built.waveSnapshot) {
+      mirror = await broadcastChannelWaveMirror(env, built.waveSnapshot, { now });
+    }
   }
   return {
     ok: Boolean(res?.ok),
@@ -700,6 +712,7 @@ export async function pushFinanceScheduledDigest(env, slotLabel = "Global Market
     lang: targetLang,
     visible: built.visibleItems.length,
     masked: built.maskedItems.length,
+    mirror,
   };
 }
 
@@ -846,7 +859,11 @@ export async function buildFinanceBreakingFlashMessage(
  * - Elapsed time since last scheduled/breaking finance push >= cooldown (default 90 mins)
  * - Daily breaking finance flashes sent today < daily cap (default 4)
  */
-export async function pushFinanceBreakingFlash(env, newArticles = [], { now = new Date() } = {}) {
+export async function pushFinanceBreakingFlash(
+  env,
+  newArticles = [],
+  { now = new Date(), excludeMirrorUserIds = [] } = {}
+) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
@@ -892,6 +909,7 @@ export async function pushFinanceBreakingFlash(env, newArticles = [], { now = ne
     fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
+  let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok) {
     if (built.waveSnapshot) {
       await saveChannelWaveSnapshot(env, built.waveSnapshot);
@@ -909,6 +927,12 @@ export async function pushFinanceBreakingFlash(env, newArticles = [], { now = ne
         }
       }
     }
+    if (built.waveSnapshot) {
+      mirror = await broadcastChannelWaveMirror(env, built.waveSnapshot, {
+        excludeUserIds: excludeMirrorUserIds,
+        now: nowObj,
+      });
+    }
   }
   return {
     ok: Boolean(res?.ok),
@@ -916,6 +940,7 @@ export async function pushFinanceBreakingFlash(env, newArticles = [], { now = ne
     lang: targetLang,
     pushedCount: built.pushedIds.length,
     dailyCount: res?.ok ? dailyCount + 1 : dailyCount,
+    mirror,
   };
 }
 
@@ -1247,7 +1272,11 @@ export async function buildPublicRealtimeFlashMessage(
   };
 }
 
-export async function pushPublicRealtimeFlash(env, newArticles = []) {
+export async function pushPublicRealtimeFlash(
+  env,
+  newArticles = [],
+  { now = new Date(), excludeMirrorUserIds = [] } = {}
+) {
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
@@ -1319,6 +1348,7 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
     fallbackPhotoUrl: built.fallbackPhotoUrl,
     reply_markup: built.replyMarkup,
   });
+  let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok) {
     if (built.waveSnapshot) {
       await saveChannelWaveSnapshot(env, built.waveSnapshot);
@@ -1340,6 +1370,12 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
         }
       }
     }
+    if (built.waveSnapshot) {
+      mirror = await broadcastChannelWaveMirror(env, built.waveSnapshot, {
+        excludeUserIds: excludeMirrorUserIds,
+        now,
+      });
+    }
   }
   return {
     ok: Boolean(res?.ok),
@@ -1348,6 +1384,7 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
     hasCeleb: Boolean(built.celebPick),
     hasTool: Boolean(built.toolPick),
     pushedCount: (built.pushedIds || []).length,
+    mirror,
   };
 }
 
@@ -1732,6 +1769,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
     .all();
 
   const vipUsers = vipUsersRes.results || [];
+  const sentUserIds = [];
   if (vipUsers.length) {
     const cardCache = new Map();
     for (const u of vipUsers) {
@@ -1757,7 +1795,10 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
         reply_markup: cachedCard.replyMarkup,
         protect_content: true,
       });
-      if (res?.ok) sentVipDms += 1;
+      if (res?.ok) {
+        sentVipDms += 1;
+        sentUserIds.push(String(u.user_id));
+      }
     }
   }
 
@@ -1768,7 +1809,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
     }
   }
 
-  return { sentVipGroup, sentVipDms, skippedDnd };
+  return { sentVipGroup, sentVipDms, skippedDnd, sentUserIds };
 }
 
 export function curateFinanceVipSlice(env, articles = [], { recentlyPushed = [] } = {}) {
@@ -1933,6 +1974,7 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
     .bind(nowIso)
     .all();
 
+  const sentUserIds = [];
   const finVipUsers = finVipUsersRes.results || [];
   if (finVipUsers.length) {
     const cardCache = new Map();
@@ -1959,7 +2001,10 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
         reply_markup: cachedCard.replyMarkup,
         protect_content: true,
       });
-      if (res?.ok) sentVipDms += 1;
+      if (res?.ok) {
+        sentVipDms += 1;
+        sentUserIds.push(String(u.user_id));
+      }
     }
   }
 
@@ -1969,7 +2014,395 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
     }
   }
 
-  return { sentVipGroup, sentVipDms, skippedDnd };
+  return { sentVipGroup, sentVipDms, skippedDnd, sentUserIds };
+}
+
+function formatWaveSecondaryLine(article, { title, url, isTrackVip, lang, maxLen }) {
+  const src = localizeSource(article.source, lang);
+  if (isTrackVip) {
+    const clipped = capDigestHeadline(title, maxLen);
+    return `▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(clipped)}</a>`;
+  }
+  return formatVipHeadlineItem({ sourceName: src, title, url, lang, maxLen });
+}
+
+export function buildWaveReplyMarkup(env, user, wave, { needCheckinAction = false } = {}) {
+  const lang = user?.lang || "en";
+  const isFin = wave?.track === "fin";
+  const trackKey = isFin ? "fin" : "ai";
+  const mirrorEnabled = isUserChannelMirrorEnabled(user, isFin ? "finance" : "ai");
+  const rows = [
+    ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: `checkinw:${wave.waveId}` }]] : []),
+    [
+      {
+        text: t(lang, mirrorEnabled ? "btnMirrorOn" : "btnMirrorOff"),
+        callback_data: `mirror:toggle:${trackKey}:${wave.waveId}`,
+      },
+    ],
+    isFin
+      ? [
+          { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
+          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+        ]
+      : [
+          { text: t(lang, "btnToday"), callback_data: "today:ai" },
+          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+        ],
+    [
+      { text: t(lang, "btnLangShort"), callback_data: `menu:langw:${wave.waveId}` },
+      { text: t(lang, "btnVipShort"), callback_data: isFin ? "vip:track:finance" : "menu:vip" },
+    ],
+  ];
+  return { inline_keyboard: rows };
+}
+
+export async function buildChannelWaveDmPayload(
+  env,
+  user,
+  wave,
+  { introText = "", allowPreview = false, autoMirror = false, rowById = null, prelocalizedMap = null } = {}
+) {
+  if (!wave || !wave.kind) return null;
+
+  const orderedIds = [
+    ...(wave.leadIds || []),
+    ...(wave.stdIds || []),
+    ...(wave.vipIds || []),
+    ...(wave.restIds || []),
+    wave.celebId,
+    wave.toolId,
+  ].filter(Boolean);
+  let resolvedRowById = rowById;
+  if (!resolvedRowById) {
+    const loadedRows = await getArticlesByIds(env, orderedIds);
+    resolvedRowById = new Map(loadedRows.map((a) => [String(a.id), a]));
+  }
+  if (!resolvedRowById || !resolvedRowById.size) return null;
+
+  const pickList = (ids = []) => (Array.isArray(ids) ? ids : []).map((id) => resolvedRowById.get(String(id))).filter(Boolean);
+  const lang = user?.lang || "en";
+  const isZh = lang === "zh-hans" || lang === "zh-hant";
+  const cjk = isCjkLang(lang);
+  const isFin = wave.track === "fin";
+  const isTrackVip = isFin ? isUserFinVip(user) : isUserAiVip(user);
+
+  let effectiveIntro = introText;
+  if (autoMirror && !effectiveIntro) {
+    const meta = getLangMeta(lang);
+    effectiveIntro = t(lang, "mirrorAutoPushHeader", { langName: meta.nativeName });
+  }
+  let needCheckinAction = false;
+  if (!isTrackVip) {
+    const qState = await getUserDailyQuotaState(env, user.user_id);
+    if (!qState.checkedIn && !allowPreview) {
+      return { needCheckinGate: true, track: isFin ? "fin" : "ai" };
+    }
+    if (!qState.checkedIn) {
+      needCheckinAction = true;
+      const hint = isZh
+        ? `🪙 <i>尚未签到（0/${qState.dailyPoints} 积分）· 签到领积分后即可点击下方标题解锁</i>`
+        : `🪙 <i>Not checked in (0/${qState.dailyPoints} credits) · Tap Check-in below to unlock reading</i>`;
+      effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
+    } else if (autoMirror || !effectiveIntro) {
+      const creditHint = isZh
+        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（点击任意新闻标题确认解锁）</i>`
+        : `🪙 <i>Credits: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (Tap any headline to confirm unlock)</i>`;
+      effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${creditHint}` : creditHint;
+    }
+  }
+
+  const titleMap = prelocalizedMap || (await localizeArticlesBatch(env, [...resolvedRowById.values()], lang));
+  const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
+
+  const divider = isFin ? TRACK_DIVIDER_FINANCE : TRACK_DIVIDER_AI;
+  const suffixLines = isTrackVip
+    ? [
+        divider,
+        isZh
+          ? isFin
+            ? "🏛️ <i>点下方「财经资讯库」翻阅全库宏观报道与同题对比</i>"
+            : "📚 <i>点下方「AI 资讯库」翻阅全库报道与同题对比</i>"
+          : isFin
+            ? "🏛️ <i>Tap Finance Library below to browse all macro coverage</i>"
+            : "📚 <i>Tap AI Library below to browse full coverage</i>",
+      ]
+    : [
+        divider,
+        isFin ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang),
+      ];
+  const compactSuffixLines = isTrackVip
+    ? suffixLines
+    : [
+        divider,
+        isFin
+          ? await buildFinVipUnlockBannerHtml(env, lang, { compact: true })
+          : await buildVipUnlockBannerHtml(env, lang, { compact: true }),
+      ];
+
+  const todayLabel = new Date().toISOString().slice(0, 10);
+  const secCap = cjk ? 40 : 68;
+  const leadItems = pickList(wave.leadIds);
+
+  const buildWaveParts = (titleCap) => {
+    const prefixLines = [];
+    let maskedHeaderLines = [];
+    let maskedItemLines = [];
+
+    if (wave.kind === "fin_breaking") {
+      prefixLines.push(t(lang, "finBreakingHeader"), TRACK_DIVIDER_FINANCE, t(lang, "finTrackQuote"), "");
+      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
+      leadItems.forEach((a, i) => {
+        const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
+        prefixLines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildFinanceRealtimeDeepLink(env, a.id),
+            lang,
+            track: "finance",
+          }),
+          ""
+        );
+      });
+    } else if (wave.kind === "fin_digest") {
+      const slot = escapeHtml(wave.slotLabel || todayLabel);
+      const total = Math.max(leadItems.length, Number(wave.totalCount || 0));
+      prefixLines.push(
+        t(lang, "finDigestHeader", { slotLabel: slot }),
+        TRACK_DIVIDER_FINANCE,
+        t(lang, "finTrackQuote"),
+        ""
+      );
+      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
+      prefixLines.push(t(lang, total <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5", { visible: leadItems.length, total }), "");
+      leadItems.forEach((a, i) => {
+        const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
+        prefixLines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildFinanceRealtimeDeepLink(env, a.id),
+            lang,
+            track: "finance",
+          }),
+          ""
+        );
+      });
+      const vipItems = pickList(wave.vipIds);
+      if (vipItems.length) {
+        maskedHeaderLines = [
+          t(lang, "sectionFinanceMasked", { hidden: Math.max(vipItems.length, total - leadItems.length) }),
+          "",
+        ];
+        maskedItemLines = vipItems.map((a) =>
+          formatWaveSecondaryLine(a, {
+            title: titleOf(a),
+            url: buildFinanceVipDeepLink(env, a.id),
+            isTrackVip,
+            lang,
+            maxLen: secCap,
+          })
+        );
+      }
+    } else if (wave.kind === "ai_flash") {
+      prefixLines.push(t(lang, "publicFlashHeader"), TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), "");
+      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
+      leadItems.forEach((a, i) => {
+        const badge = a.is_premium ? "💎 " : "";
+        prefixLines.push(
+          formatEditorialListItem({
+            index: i + 1,
+            sourceName: `${badge}${localizeSource(a.source, lang)}`,
+            title: capDigestHeadline(titleOf(a), titleCap),
+            url: buildRealtimeDeepLink(env, a.id),
+            lang,
+            track: "ai",
+          }),
+          ""
+        );
+      });
+      const celebPick = wave.celebId ? resolvedRowById.get(String(wave.celebId)) : null;
+      if (celebPick) {
+        const rawT = titleOf(celebPick);
+        const handle = escapeHtml(extractCelebHandleLabel(celebPick));
+        const cleanTitle = stripRedundantTweetPrefix(rawT, {
+          name: handle.replace(/^@/, ""),
+          handle: handle.startsWith("@") ? handle : "",
+        });
+        const concise = escapeHtml(trimConciseHeadline(cleanTitle || rawT, cjk ? 44 : 74));
+        const extraCelebs = Number(wave.extraCelebs || 0);
+        const moreBadge = extraCelebs > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraCelebs })}` : "";
+        prefixLines.push(
+          `${t(lang, "flashCelebSection")}${moreBadge}`,
+          `› <b>${handle}</b> · <a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
+          ""
+        );
+      }
+      const toolPick = wave.toolId ? resolvedRowById.get(String(wave.toolId)) : null;
+      if (toolPick) {
+        const badge = escapeHtml(getOtherCategoryBadge(toolPick.category, isZh));
+        const concise = escapeHtml(trimConciseHeadline(titleOf(toolPick), cjk ? 42 : 70));
+        const extraTools = Number(wave.extraTools || 0);
+        const moreBadge = extraTools > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraTools })}` : "";
+        prefixLines.push(
+          `${t(lang, "flashToolSection")}${moreBadge}`,
+          `› <b>${badge}</b> · <a href="${buildVipArticleDeepLink(env, toolPick.id)}">${concise}</a>`,
+          ""
+        );
+      }
+      const restItems = pickList(wave.restIds);
+      if (restItems.length) {
+        maskedHeaderLines = [t(lang, "publicFlashMoreHeader"), ""];
+        maskedItemLines = restItems.map((a) =>
+          formatWaveSecondaryLine(a, {
+            title: titleOf(a),
+            url: buildRealtimeDeepLink(env, a.id),
+            isTrackVip,
+            lang,
+            maxLen: secCap,
+          })
+        );
+      }
+    } else {
+      const slot = escapeHtml(wave.slotLabel || todayLabel);
+      prefixLines.push(t(lang, "digestHeader", { slotLabel: slot }), TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), "");
+      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
+      if (leadItems.length) {
+        prefixLines.push(t(lang, "sectionPremiumFree", { n: leadItems.length }), "");
+        leadItems.forEach((a, i) => {
+          prefixLines.push(
+            formatEditorialListItem({
+              index: i + 1,
+              sourceName: localizeSource(a.source, lang),
+              title: capDigestHeadline(titleOf(a), titleCap),
+              url: buildArticleDeepLink(env, a.id),
+              lang,
+              track: "ai",
+            }),
+            ""
+          );
+        });
+      }
+      const stdItems = pickList(wave.stdIds);
+      if (stdItems.length) {
+        prefixLines.push(t(lang, "sectionStandardFree", { n: stdItems.length }), "");
+        stdItems.forEach((a, i) => {
+          prefixLines.push(
+            formatEditorialListItem({
+              index: leadItems.length + i + 1,
+              sourceName: localizeSource(a.source, lang),
+              title: capDigestHeadline(titleOf(a), titleCap),
+              url: buildArticleDeepLink(env, a.id),
+              lang,
+              track: "ai",
+            }),
+            ""
+          );
+        });
+      }
+      const vipItems = pickList(wave.vipIds);
+      if (vipItems.length) {
+        maskedHeaderLines = [t(lang, "sectionMaskedVip"), ""];
+        maskedItemLines = vipItems.map((a) =>
+          formatWaveSecondaryLine(a, {
+            title: titleOf(a),
+            url: buildVipArticleDeepLink(env, a.id),
+            isTrackVip,
+            lang,
+            maxLen: secCap,
+          })
+        );
+      }
+    }
+
+    return { prefixLines, maskedHeaderLines, maskedItemLines, suffixLines, compactSuffixLines };
+  };
+
+  const captionText = fitTitledDigestForPhoto(buildWaveParts, { lang });
+  const replyMarkup = buildWaveReplyMarkup(env, user, wave, { needCheckinAction });
+  const { aiBanner, financeBanner } = getTrackBannerUrls(env);
+  return {
+    text: captionText,
+    replyMarkup,
+    photoUrl: isFin ? financeBanner : aiBanner,
+    fallbackPhotoUrl: "",
+    needCheckinAction,
+  };
+}
+
+/**
+ * Automatically delivers 1:1 localized DM copies of a public channel wave
+ * to non-English users who previously activated channel translation (auto-mirror),
+ * skipping users in DND or VIPs who already received a simultaneous VIP DM in this wave.
+ */
+export async function broadcastChannelWaveMirror(
+  env,
+  wave,
+  { excludeUserIds = [], now = new Date(), limit = 20 } = {}
+) {
+  if (!env?.DB || !wave?.waveId) return { sentMirror: 0, skippedMirror: 0 };
+  const track = wave.track === "fin" ? "finance" : "ai";
+  const subscribers = await getChannelMirrorSubscribers(env, track, limit);
+  if (!subscribers.length) return { sentMirror: 0, skippedMirror: 0 };
+
+  const excluded = new Set((Array.isArray(excludeUserIds) ? excludeUserIds : []).map((id) => String(id)));
+  const orderedIds = [
+    ...(wave.leadIds || []),
+    ...(wave.stdIds || []),
+    ...(wave.vipIds || []),
+    ...(wave.restIds || []),
+    wave.celebId,
+    wave.toolId,
+  ].filter(Boolean);
+  const loadedRows = await getArticlesByIds(env, orderedIds);
+  const rowById = new Map(loadedRows.map((a) => [String(a.id), a]));
+  if (!rowById.size) return { sentMirror: 0, skippedMirror: 0 };
+
+  const titleMapByLang = new Map();
+  let sentMirror = 0;
+  let skippedMirror = 0;
+
+  for (const u of subscribers) {
+    const uid = String(u?.user_id || "");
+    if (!uid || excluded.has(uid)) {
+      skippedMirror += 1;
+      continue;
+    }
+    const lang = String(u.lang || "en");
+    if (lang.toLowerCase() === "en" || isUserInDndWindow(u, now)) {
+      skippedMirror += 1;
+      continue;
+    }
+    let titleMap = titleMapByLang.get(lang);
+    if (!titleMap) {
+      titleMap = await localizeArticlesBatch(env, [...rowById.values()], lang);
+      titleMapByLang.set(lang, titleMap);
+    }
+    const payload = await buildChannelWaveDmPayload(env, u, wave, {
+      allowPreview: true,
+      autoMirror: true,
+      rowById,
+      prelocalizedMap: titleMap,
+    });
+    if (!payload || payload.needCheckinGate) {
+      skippedMirror += 1;
+      continue;
+    }
+    const res = await sendRichPhotoOrMessage(env, u.user_id, payload.text, {
+      photoUrl: payload.photoUrl,
+      fallbackPhotoUrl: payload.fallbackPhotoUrl,
+      reply_markup: payload.replyMarkup,
+    });
+    if (res?.ok) {
+      sentMirror += 1;
+    } else {
+      skippedMirror += 1;
+    }
+  }
+
+  return { sentMirror, skippedMirror };
 }
 
 /**

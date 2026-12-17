@@ -28,6 +28,7 @@ import {
   pushFinanceScheduledDigest,
   pushFinanceVipAlerts,
   pushPublicRealtimeFlash,
+  pushPublicScheduledDigest,
   pushVipMorningCatchup,
   pushVipRealtimeAlerts,
 } from "../src/broadcaster.js";
@@ -37,7 +38,13 @@ import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js
 import { getVisibleHtmlLength, sendPhoto, sendRichPhotoOrMessage } from "../src/telegram.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot, runScheduledTasks } from "../src/cron.js";
 import { createVipOrder, finalizePaidOrder, toMicroUnits } from "../src/payment.js";
-import { getTodayOrderedBriefing, getTodayOrderedFinanceBriefing, isUserInDndWindow } from "../src/db.js";
+import {
+  ensureDualTrackSchema,
+  getTodayOrderedBriefing,
+  getTodayOrderedFinanceBriefing,
+  isUserChannelMirrorEnabled,
+  isUserInDndWindow,
+} from "../src/db.js";
 import {
   formatArticleCaptionHtml,
   formatTweetCardHtml,
@@ -3376,6 +3383,328 @@ test("dual-worker split isolates AI (@AINewsRadarDaily) vs Finance (@GlobalMacro
     const brandCronRepeat = await runScheduledTasks({ ...aiEnv, AUTO_BRANDING_TAG: "v-split-test" }, new Date("2026-12-17T07:37:00Z"));
     assert.equal(brandCronRepeat.brandingStats?.skipped, true);
     assert.equal(tgCalls.filter((c) => c.method === "setChatTitle").length, 0);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("first-tap channel translate enables auto-mirror DM subscription across future flashes & digests with 1-tap toggle", async () => {
+  const origFetch = globalThis.fetch;
+  const tgCalls = [];
+  const stateStore = new Map();
+  const articles = [
+    {
+      id: "fn_m1",
+      category: "finance",
+      source: "Wall Street Journal",
+      title_en: "Fed Signals Patient Rate Path Amid Cooling Services Inflation",
+      title_zh: "美联储在服务业通胀降温之际释放耐心降息信号",
+      summary_en: "Policymakers noted calmer wage growth.",
+      summary_zh: "决策者指出薪资增速趋缓。",
+      url: "https://example.com/fn_m1",
+      published_at: "2026-12-17T10:00:00Z",
+      synced_at: "2026-12-17T10:01:00Z",
+      quality_score: 94.2,
+      is_premium: 1,
+      pushed_public: 0,
+      pushed_vip: 0,
+    },
+    {
+      id: "fn_m2",
+      category: "finance",
+      source: "Bloomberg",
+      title_en: "ECB Holds Deposit Rate Steady While Raising 2027 Growth Forecast",
+      title_zh: "欧洲央行维持存款利率不变并上调2027年增长预期",
+      summary_en: "Eurozone yields slipped after the press conference.",
+      summary_zh: "新闻发布会后欧元区国债收益率小幅下行。",
+      url: "https://example.com/fn_m2",
+      published_at: "2026-12-17T13:00:00Z",
+      synced_at: "2026-12-17T13:01:00Z",
+      quality_score: 92.8,
+      is_premium: 1,
+      pushed_public: 0,
+      pushed_vip: 0,
+    },
+    {
+      id: "ai_m1",
+      category: "news",
+      source: "Bloomberg",
+      title_en: "Anthropic Expands Enterprise Agent Guardrails With Real-Time Audit Logs",
+      title_zh: "Anthropic 扩展企业级 Agent 护栏与实时审计日志",
+      summary_en: "Large banks can trace autonomous tool invocations.",
+      summary_zh: "大型银行可追踪自主工具调用轨迹。",
+      url: "https://example.com/ai_m1",
+      published_at: "2026-12-17T12:00:00Z",
+      synced_at: "2026-12-17T12:01:00Z",
+      quality_score: 93,
+      is_premium: 1,
+      pushed_public: 0,
+      pushed_vip: 0,
+    },
+  ];
+  const users = new Map([
+    [
+      "9001",
+      {
+        user_id: "9001",
+        username: "reader_cn",
+        first_name: "Ming",
+        lang: "zh-hans",
+        lang_manual: 1,
+        vip_until: null,
+        fin_vip_until: null,
+        ai_mirror_enabled: 0,
+        fin_mirror_enabled: 0,
+        dnd_enabled: 1,
+        dnd_start_hour: 23,
+        dnd_end_hour: 7,
+        tz_offset: 8,
+        pending_article_id: null,
+      },
+    ],
+    [
+      "9002",
+      {
+        user_id: "9002",
+        username: "vip_cn",
+        first_name: "VIP",
+        lang: "zh-hans",
+        lang_manual: 1,
+        vip_until: "2027-12-30T00:00:00Z",
+        fin_vip_until: "2027-12-30T00:00:00Z",
+        ai_mirror_enabled: 1,
+        fin_mirror_enabled: 1,
+        dnd_enabled: 1,
+        dnd_start_hour: 23,
+        dnd_end_hour: 7,
+        tz_offset: 8,
+        pending_article_id: null,
+      },
+    ],
+    [
+      "9003",
+      {
+        user_id: "9003",
+        username: "reader_en",
+        first_name: "Alex",
+        lang: "en",
+        lang_manual: 1,
+        vip_until: null,
+        fin_vip_until: null,
+        ai_mirror_enabled: 0,
+        fin_mirror_enabled: 0,
+        dnd_enabled: 1,
+        dnd_start_hour: 23,
+        dnd_end_hour: 7,
+        tz_offset: 0,
+        pending_article_id: null,
+      },
+    ],
+  ]);
+
+  let simulatePreMigrationCols = false;
+  let sawOneTimeMirrorBackfill = false;
+
+  const mockDb = {
+    prepare(sql) {
+      let bound = [];
+      const stmt = {
+        bind(...args) {
+          bound = args;
+          return stmt;
+        },
+        async run() {
+          const s = sql.toLowerCase();
+          if (s.includes("alter table users add column ai_mirror_enabled")) {
+            simulatePreMigrationCols = false;
+            return { success: true };
+          }
+          if (s.includes("set ai_mirror_enabled = 1, fin_mirror_enabled = 1")) {
+            sawOneTimeMirrorBackfill = true;
+            for (const u of users.values()) {
+              if (String(u.lang || "en").toLowerCase() !== "en") {
+                u.ai_mirror_enabled = 1;
+                u.fin_mirror_enabled = 1;
+              }
+            }
+            return { success: true };
+          }
+          if (s.includes("into system_state") || s.includes("update system_state")) {
+            stateStore.set(String(bound[0]), String(bound[1] ?? ""));
+          } else if (s.includes("update articles set pushed_public = 1")) {
+            const art = articles.find((a) => a.id === String(bound[0]));
+            if (art) art.pushed_public = 1;
+          } else if (s.includes("update users set fin_mirror_enabled =")) {
+            const u = users.get(String(bound[2]));
+            if (u) u.fin_mirror_enabled = Number(bound[0]);
+          } else if (s.includes("update users set ai_mirror_enabled =")) {
+            const u = users.get(String(bound[2]));
+            if (u) u.ai_mirror_enabled = Number(bound[0]);
+          } else if (s.includes("update users set pending_article_id")) {
+            const u = users.get(String(bound[2]));
+            if (u) u.pending_article_id = bound[0];
+          }
+          return { success: true };
+        },
+        async first() {
+          const s = sql.toLowerCase();
+          if (s.includes("from system_state")) {
+            const k = String(bound[0]);
+            return stateStore.has(k) ? { key: k, value: stateStore.get(k) } : null;
+          }
+          if (s.includes("from users where user_id")) {
+            return users.get(String(bound[0])) || null;
+          }
+          if (s.includes("from daily_checkins")) {
+            return null;
+          }
+          if (s.includes("count(*)") && s.includes("from articles")) {
+            return { cnt: 0 };
+          }
+          return null;
+        },
+        async all() {
+          const s = sql.toLowerCase();
+          if (s.includes("pragma table_info(users)")) {
+            const baseCols = [
+              { name: "user_id" },
+              { name: "fin_vip_until" },
+              { name: "last_fin_morning_date" },
+            ];
+            if (!simulatePreMigrationCols) {
+              baseCols.push({ name: "ai_mirror_enabled" }, { name: "fin_mirror_enabled" });
+            }
+            return { results: baseCols };
+          }
+          if (s.includes("pragma table_info(orders)")) {
+            return { results: [{ name: "order_id" }, { name: "bot_track" }] };
+          }
+          if (s.includes("from articles") && s.includes("id in")) {
+            const idSet = new Set(bound.map(String));
+            return { results: articles.filter((a) => idSet.has(String(a.id))) };
+          }
+          if (s.includes("from articles")) {
+            return { results: [...articles] };
+          }
+          if (s.includes("from users") && (s.includes("ai_mirror_enabled") || s.includes("fin_mirror_enabled"))) {
+            return { results: [...users.values()] };
+          }
+          return { results: [] };
+        },
+      };
+      return stmt;
+    },
+  };
+
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    if (u.startsWith("https://api.telegram.org/")) {
+      const method = u.split("/").pop();
+      let body = {};
+      if (typeof init.body === "string") {
+        body = JSON.parse(init.body);
+      }
+      tgCalls.push({ method, body });
+      return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length + 100 } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+
+  try {
+    const envBase = {
+      DB: mockDb,
+      TG_BOT_TOKEN: "test-tok",
+      DEFAULT_LANG: "en",
+      SITE_BASE_URL: "https://ainewsradar.xyz",
+    };
+    const finEnv = {
+      ...envBase,
+      TRACK_MODE: "finance",
+      TG_BOT_USERNAME: "MacroFinanceRadarBot",
+      TG_PUBLIC_CHAT_ID: "@GlobalMacroRadar",
+    };
+    const aiEnv = {
+      ...envBase,
+      TRACK_MODE: "ai",
+      TG_BOT_USERNAME: "AINewsRadarxyBot",
+      TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    };
+
+    // 1. Pre-migration D1 adds mirror columns & enables mirroring once for existing non-EN users
+    simulatePreMigrationCols = true;
+    await ensureDualTrackSchema(finEnv);
+    assert.equal(sawOneTimeMirrorBackfill, true);
+    assert.equal(isUserChannelMirrorEnabled(users.get("9001"), "finance"), true);
+    assert.equal(isUserChannelMirrorEnabled(users.get("9003"), "finance"), false);
+
+    // Reset 9001 manually to 0 to verify fresh opt-in on first tap of 🌐 EN -> 🤖 Translate
+    users.get("9001").fin_mirror_enabled = 0;
+
+    // 2. First Finance Breaking Flash emits snapshot & mirrors to 9002 (not excluded)
+    tgCalls.length = 0;
+    const flash1 = await pushFinanceBreakingFlash(finEnv, [articles[0]], {
+      now: new Date("2026-12-17T10:05:00Z"), // 18:05 UTC+8 (awake)
+    });
+    assert.equal(flash1.ok, true);
+    assert.equal(flash1.mirror.sentMirror, 1); // only 9002 so far
+    const chPost = tgCalls.find((c) => c.body.chat_id === "@GlobalMacroRadar");
+    const trUrl = JSON.stringify(chPost.body.reply_markup).match(/tr_fin_en_[A-Za-z0-9]+/)?.[0];
+    assert.ok(trUrl);
+    const waveId = trUrl.replace("tr_fin_en_", "");
+
+    // 3. Free ZH reader 9001 clicks 🌐 Translate once -> turns on fin_mirror_enabled = 1 + shows toggle button
+    tgCalls.length = 0;
+    await handleTelegramUpdate(finEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: `/start ${trUrl}` },
+    });
+    assert.equal(users.get("9001").fin_mirror_enabled, 1);
+    const manualDm = tgCalls.find((c) => String(c.body.chat_id) === "9001");
+    assert.ok(manualDm);
+    assert.ok((manualDm.body.caption || "").includes("频道自动转译"));
+    assert.ok(JSON.stringify(manualDm.body.reply_markup).includes(`mirror:toggle:fin:${waveId}`));
+
+    // 4. Subsequent Finance Breaking Flash (>90m later) automatically mirrors to 9001 WITHOUT clicking again,
+    //    while skipping VIP 9002 when excludeMirrorUserIds contains "9002" (already got VIP alert DM).
+    tgCalls.length = 0;
+    const flash2 = await pushFinanceBreakingFlash(finEnv, [articles[1]], {
+      now: new Date("2026-12-17T13:05:00Z"), // 21:05 UTC+8 (awake)
+      excludeMirrorUserIds: ["9002"],
+    });
+    assert.equal(flash2.ok, true);
+    assert.equal(flash2.mirror.sentMirror, 1);
+    const autoDm9001 = tgCalls.find((c) => String(c.body.chat_id) === "9001");
+    assert.ok(autoDm9001, "Expected 9001 to automatically receive 2nd breaking flash DM");
+    assert.ok((autoDm9001.body.caption || "").includes("频道实时转译同步"));
+    assert.ok((autoDm9001.body.caption || "").includes("欧洲央行维持存款利率不变"));
+    assert.equal(tgCalls.some((c) => String(c.body.chat_id) === "9002"), false);
+
+    // 5. Scheduled AI Digest has no simultaneous VIP DM -> mirrors automatically to BOTH 9001 & 9002!
+    tgCalls.length = 0;
+    const aiDigest = await pushPublicScheduledDigest(aiEnv, "Asia Open & AI Daily", "en", {
+      now: new Date("2026-12-17T12:30:00Z"), // 20:30 UTC+8
+    });
+    assert.equal(aiDigest.ok, true);
+    assert.equal(aiDigest.mirror.sentMirror, 2);
+    assert.ok(tgCalls.some((c) => String(c.body.chat_id) === "9001"));
+    assert.ok(tgCalls.some((c) => String(c.body.chat_id) === "9002"));
+    assert.equal(tgCalls.some((c) => String(c.body.chat_id) === "9003"), false);
+
+    // 6. Tapping mirror:toggle pauses auto-mirror for 9001 & updates inline markup in-place
+    tgCalls.length = 0;
+    await handleTelegramUpdate(finEnv, {
+      callback_query: {
+        id: "cb_mirror_off",
+        from: { id: 9001, language_code: "zh-hans" },
+        message: { chat: { id: 9001, type: "private" }, message_id: 222 },
+        data: `mirror:toggle:fin:${waveId}`,
+      },
+    });
+    assert.equal(users.get("9001").fin_mirror_enabled, 0);
+    const editKbCall = tgCalls.find((c) => c.method === "editMessageReplyMarkup");
+    assert.ok(editKbCall && JSON.stringify(editKbCall.body.reply_markup).includes(t("zh-hans", "btnMirrorOff")));
   } finally {
     globalThis.fetch = origFetch;
   }

@@ -31,7 +31,7 @@
 
 ## 3. 频道架构、外链隔离与文案合规红线
 
-1. **渠道分工与纯英文公开基准推流**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本；公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言图标按钮（`🌐 EN ➔ 🤖`）一键唤起对应 Bot 按波次快照 1:1 精确转译为 15 语；VIP 优先速递推至私信（尊重 DND）。
+1. **渠道分工与纯英文公开基准推流**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本；公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言按钮（`🌐 EN ➔ 🤖`）首次点击后按波次快照（`saveChannelWaveSnapshot`）1:1 精确转译并**自动订阅该赛道频道自动转译镜像**（`users.ai_mirror_enabled` / `fin_mirror_enabled = 1`），后续每次频道快讯与定时早晚报经 `broadcastChannelWaveMirror` 自动将 1:1 译本推至已订阅非英语用户私信（跳过同波次已收 VIP DM 避免重复打扰，并尊重 DND 与 `mirror:toggle:` 一键暂停/恢复）。
 2. **原始权威外链隔离**：卡片与正文阅读链接须指向原始权威信源或站内付费解锁视图，严禁在免费导流卡片中直接暴露无付费墙主站直链。
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。

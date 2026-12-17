@@ -216,7 +216,9 @@ async function handleArticleSync(request, env) {
       const waveItems = waveRes.results || [];
       if (waveItems.length) {
         vipPush = await pushVipRealtimeAlerts(env, waveItems);
-        publicFlash = await pushPublicRealtimeFlash(env, waveItems);
+        publicFlash = await pushPublicRealtimeFlash(env, waveItems, {
+          excludeMirrorUserIds: vipPush?.sentUserIds || [],
+        });
         if (!vipPush?.skippedNoNews) {
           for (const w of waveItems) {
             if (w?.id) pushedIdSet.add(String(w.id));
@@ -252,14 +254,18 @@ async function handleArticleSync(request, env) {
           .all();
         const finWave = finWaveRes.results || [];
         if (finWave.length) {
-          financeBreaking = await pushFinanceBreakingFlash(env, finWave);
+          financeBreaking = await pushFinanceBreakingFlash(env, finWave, {
+            excludeMirrorUserIds: finVipPush?.sentUserIds || [],
+          });
         }
       }
     }
   } else if (newlyAdded.length && !body?.skip_realtime_push) {
     if (runAiTrack) {
       vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
-      publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
+      publicFlash = await pushPublicRealtimeFlash(env, newlyAdded, {
+        excludeMirrorUserIds: vipPush?.sentUserIds || [],
+      });
       if (!vipPush?.skippedNoNews) {
         for (const w of newlyAdded) {
           if (w?.id) pushedIdSet.add(String(w.id));
@@ -270,7 +276,9 @@ async function handleArticleSync(request, env) {
     if (runFinTrack && newlyAdded.some((a) => a.category === "finance")) {
       finVipPush = await pushFinanceVipAlerts(env, newlyAdded);
       if (!body?.push_finance_digest) {
-        financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
+        financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded, {
+          excludeMirrorUserIds: finVipPush?.sentUserIds || [],
+        });
       }
     }
   }

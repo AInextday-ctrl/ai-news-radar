@@ -26,6 +26,20 @@ export async function ensureDualTrackSchema(env) {
     if (userCols.length > 0 && !userCols.includes("last_fin_morning_date")) {
       await env.DB.prepare("ALTER TABLE users ADD COLUMN last_fin_morning_date TEXT DEFAULT NULL").run();
     }
+    let mirrorColsAdded = false;
+    if (userCols.length > 0 && !userCols.includes("ai_mirror_enabled")) {
+      await env.DB.prepare("ALTER TABLE users ADD COLUMN ai_mirror_enabled INTEGER NOT NULL DEFAULT 0").run();
+      mirrorColsAdded = true;
+    }
+    if (userCols.length > 0 && !userCols.includes("fin_mirror_enabled")) {
+      await env.DB.prepare("ALTER TABLE users ADD COLUMN fin_mirror_enabled INTEGER NOT NULL DEFAULT 0").run();
+      mirrorColsAdded = true;
+    }
+    if (mirrorColsAdded) {
+      await env.DB.prepare(
+        "UPDATE users SET ai_mirror_enabled = 1, fin_mirror_enabled = 1 WHERE lang IS NOT NULL AND LOWER(lang) != 'en'"
+      ).run();
+    }
   } catch {
     // non-fatal on mock/restricted DB handles
   }
@@ -217,6 +231,51 @@ export async function setUserLanguage(env, userId, langCode) {
   )
     .bind(langCode, now, userId)
     .run();
+}
+
+export function isUserChannelMirrorEnabled(user, track = "ai") {
+  const col = String(track || "").toLowerCase() === "finance" ? "fin_mirror_enabled" : "ai_mirror_enabled";
+  return Boolean(user && Number(user[col] || 0) === 1);
+}
+
+export async function setUserChannelMirror(env, userId, track = "ai", enabled = true) {
+  await ensureDualTrackSchema(env);
+  const col = String(track || "").toLowerCase() === "finance" ? "fin_mirror_enabled" : "ai_mirror_enabled";
+  const flag = enabled ? 1 : 0;
+  const now = new Date().toISOString();
+  try {
+    await env.DB.prepare(`UPDATE users SET ${col} = ?, updated_at = ? WHERE user_id = ?`)
+      .bind(flag, now, userId)
+      .run();
+  } catch (e) {
+    console.error("[DB] setUserChannelMirror failed:", e?.message || e);
+  }
+}
+
+export async function getChannelMirrorSubscribers(env, track = "ai", limit = 28) {
+  await ensureDualTrackSchema(env);
+  const isFin = String(track || "").toLowerCase() === "finance";
+  const col = isFin ? "fin_mirror_enabled" : "ai_mirror_enabled";
+  const cap = Math.max(1, Math.min(50, Number(limit) || 28));
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT user_id, username, first_name, lang, vip_until, fin_vip_until, ai_mirror_enabled, fin_mirror_enabled, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset
+       FROM users
+       WHERE COALESCE(${col}, 0) = 1
+         AND lang IS NOT NULL
+         AND LOWER(lang) != 'en'
+       ORDER BY updated_at DESC
+       LIMIT ?`
+    )
+      .bind(cap)
+      .all();
+    return (results || []).filter(
+      (u) => u && Number(u[col] || 0) === 1 && String(u.lang || "en").toLowerCase() !== "en"
+    );
+  } catch (e) {
+    console.error("[DB] getChannelMirrorSubscribers failed:", e?.message || e);
+    return [];
+  }
 }
 
 export async function setPendingArticle(env, userId, articleId) {

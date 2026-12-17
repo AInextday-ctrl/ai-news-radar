@@ -22,6 +22,7 @@ import {
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
+  buildChannelWaveDmPayload,
   buildFinanceArticleDeepLink,
   buildFinanceRealtimeDeepLink,
   buildFinanceVipDeepLink,
@@ -30,6 +31,7 @@ import {
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   buildVipUnlockBannerHtml,
+  buildWaveReplyMarkup,
   capDigestHeadline,
   curateVipBriefingSlice,
   extractCelebHandleLabel,
@@ -56,6 +58,7 @@ import {
   getUserDailyQuotaState,
   isUserAiVip,
   isUserAnyVip,
+  isUserChannelMirrorEnabled,
   isUserFinVip,
   isUserVip,
   isUserVipForArticle,
@@ -63,6 +66,7 @@ import {
   recordArticleRead,
   searchArticles,
   setPendingArticle,
+  setUserChannelMirror,
   setUserDndSettings,
   setUserLanguage,
   upsertUser,
@@ -94,6 +98,7 @@ import {
   approveJoinRequest,
   createSingleUseInviteLink,
   declineJoinRequest,
+  editMessageReplyMarkup,
   editMessageText,
   escapeHtml,
   sendMediaGroup,
@@ -153,15 +158,6 @@ function parseTranslateStartPayload(payload = "") {
   };
 }
 
-function formatWaveSecondaryLine(article, { title, url, isTrackVip, lang, maxLen }) {
-  const src = localizeSource(article.source, lang);
-  if (isTrackVip) {
-    const clipped = capDigestHeadline(title, maxLen);
-    return `▸ <b>${escapeHtml(src)}</b> · <a href="${url}">${escapeHtml(clipped)}</a>`;
-  }
-  return formatVipHeadlineItem({ sourceName: src, title, url, lang, maxLen });
-}
-
 async function sendChannelWaveTranslatedDm(
   env,
   user,
@@ -169,286 +165,21 @@ async function sendChannelWaveTranslatedDm(
   { fallbackTrack = "ai", introText = "", allowPreview = false } = {}
 ) {
   const wave = await getChannelWaveSnapshot(env, waveId);
-  if (!wave || !wave.kind) {
+  const payload = wave
+    ? await buildChannelWaveDmPayload(env, user, wave, { introText, allowPreview })
+    : null;
+  if (!payload) {
     return fallbackTrack === "fin"
       ? sendFinanceBriefingDm(env, user, { introText, allowPreview })
       : sendTodayBriefingDm(env, user, { introText, allowPreview });
   }
-
-  const orderedIds = [
-    ...(wave.leadIds || []),
-    ...(wave.stdIds || []),
-    ...(wave.vipIds || []),
-    ...(wave.restIds || []),
-    wave.celebId,
-    wave.toolId,
-  ].filter(Boolean);
-  const loadedRows = await getArticlesByIds(env, orderedIds);
-  const rowById = new Map(loadedRows.map((a) => [String(a.id), a]));
-  if (!rowById.size) {
-    return fallbackTrack === "fin"
-      ? sendFinanceBriefingDm(env, user, { introText, allowPreview })
-      : sendTodayBriefingDm(env, user, { introText, allowPreview });
+  if (payload.needCheckinGate) {
+    return sendCheckinPointsGateDm(env, user, payload.track);
   }
-
-  const pickList = (ids = []) => (Array.isArray(ids) ? ids : []).map((id) => rowById.get(String(id))).filter(Boolean);
-  const lang = user.lang || "en";
-  const isZh = lang === "zh-hans" || lang === "zh-hant";
-  const cjk = isCjkLang(lang);
-  const isFin = wave.track === "fin";
-  const isTrackVip = isFin ? isUserFinVip(user) : isUserAiVip(user);
-
-  let effectiveIntro = introText;
-  let needCheckinAction = false;
-  if (!isTrackVip) {
-    const qState = await getUserDailyQuotaState(env, user.user_id);
-    if (!qState.checkedIn && !allowPreview) {
-      return sendCheckinPointsGateDm(env, user, isFin ? "fin" : "ai");
-    }
-    if (!qState.checkedIn) {
-      needCheckinAction = true;
-      const hint = isZh
-        ? `🪙 <i>尚未签到（0/${qState.dailyPoints} 积分）· 签到领积分后即可点击下方标题解锁</i>`
-        : `🪙 <i>Not checked in (0/${qState.dailyPoints} credits) · Tap Check-in below to unlock reading</i>`;
-      effectiveIntro = effectiveIntro ? `${effectiveIntro}\n${hint}` : hint;
-    } else if (!effectiveIntro) {
-      effectiveIntro = isZh
-        ? `🪙 <i>今日剩余积分：<b>${qState.pointsLeft}/${qState.dailyPoints}</b>（点击任意新闻标题确认解锁）</i>`
-        : `🪙 <i>Credits: <b>${qState.pointsLeft}/${qState.dailyPoints}</b> (Tap any headline to confirm unlock)</i>`;
-    }
-  }
-
-  const titleMap = await localizeArticlesBatch(env, [...rowById.values()], lang);
-  const titleOf = (a) => titleMap.get(String(a.id))?.title || a.title_en || a.title_zh || "";
-
-  const divider = isFin ? TRACK_DIVIDER_FINANCE : TRACK_DIVIDER_AI;
-  const suffixLines = isTrackVip
-    ? [
-        divider,
-        isZh
-          ? isFin
-            ? "🏛️ <i>点下方「财经资讯库」翻阅全库宏观报道与同题对比</i>"
-            : "📚 <i>点下方「AI 资讯库」翻阅全库报道与同题对比</i>"
-          : isFin
-            ? "🏛️ <i>Tap Finance Library below to browse all macro coverage</i>"
-            : "📚 <i>Tap AI Library below to browse full coverage</i>",
-      ]
-    : [
-        divider,
-        isFin ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang),
-      ];
-  const compactSuffixLines = isTrackVip
-    ? suffixLines
-    : [
-        divider,
-        isFin
-          ? await buildFinVipUnlockBannerHtml(env, lang, { compact: true })
-          : await buildVipUnlockBannerHtml(env, lang, { compact: true }),
-      ];
-
-  const todayLabel = new Date().toISOString().slice(0, 10);
-  const secCap = cjk ? 40 : 68;
-  const leadItems = pickList(wave.leadIds);
-
-  const buildWaveParts = (titleCap) => {
-    const prefixLines = [];
-    let maskedHeaderLines = [];
-    let maskedItemLines = [];
-
-    if (wave.kind === "fin_breaking") {
-      prefixLines.push(t(lang, "finBreakingHeader"), TRACK_DIVIDER_FINANCE, t(lang, "finTrackQuote"), "");
-      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
-      leadItems.forEach((a, i) => {
-        const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
-        prefixLines.push(
-          formatEditorialListItem({
-            index: i + 1,
-            sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
-            title: capDigestHeadline(titleOf(a), titleCap),
-            url: buildFinanceRealtimeDeepLink(env, a.id),
-            lang,
-            track: "finance",
-          }),
-          ""
-        );
-      });
-    } else if (wave.kind === "fin_digest") {
-      const slot = escapeHtml(wave.slotLabel || todayLabel);
-      const total = Math.max(leadItems.length, Number(wave.totalCount || 0));
-      prefixLines.push(
-        t(lang, "finDigestHeader", { slotLabel: slot }),
-        TRACK_DIVIDER_FINANCE,
-        t(lang, "finTrackQuote"),
-        ""
-      );
-      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
-      prefixLines.push(t(lang, total <= 5 ? "sectionFinanceAll" : "sectionFinanceTop5", { visible: leadItems.length, total }), "");
-      leadItems.forEach((a, i) => {
-        const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
-        prefixLines.push(
-          formatEditorialListItem({
-            index: i + 1,
-            sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
-            title: capDigestHeadline(titleOf(a), titleCap),
-            url: buildFinanceRealtimeDeepLink(env, a.id),
-            lang,
-            track: "finance",
-          }),
-          ""
-        );
-      });
-      const vipItems = pickList(wave.vipIds);
-      if (vipItems.length) {
-        maskedHeaderLines = [
-          t(lang, "sectionFinanceMasked", { hidden: Math.max(vipItems.length, total - leadItems.length) }),
-          "",
-        ];
-        maskedItemLines = vipItems.map((a) =>
-          formatWaveSecondaryLine(a, {
-            title: titleOf(a),
-            url: buildFinanceVipDeepLink(env, a.id),
-            isTrackVip,
-            lang,
-            maxLen: secCap,
-          })
-        );
-      }
-    } else if (wave.kind === "ai_flash") {
-      prefixLines.push(t(lang, "publicFlashHeader"), TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), "");
-      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
-      leadItems.forEach((a, i) => {
-        const badge = a.is_premium ? "💎 " : "";
-        prefixLines.push(
-          formatEditorialListItem({
-            index: i + 1,
-            sourceName: `${badge}${localizeSource(a.source, lang)}`,
-            title: capDigestHeadline(titleOf(a), titleCap),
-            url: buildRealtimeDeepLink(env, a.id),
-            lang,
-            track: "ai",
-          }),
-          ""
-        );
-      });
-      const celebPick = wave.celebId ? rowById.get(String(wave.celebId)) : null;
-      if (celebPick) {
-        const rawT = titleOf(celebPick);
-        const handle = escapeHtml(extractCelebHandleLabel(celebPick));
-        const cleanTitle = stripRedundantTweetPrefix(rawT, {
-          name: handle.replace(/^@/, ""),
-          handle: handle.startsWith("@") ? handle : "",
-        });
-        const concise = escapeHtml(trimConciseHeadline(cleanTitle || rawT, cjk ? 44 : 74));
-        const extraCelebs = Number(wave.extraCelebs || 0);
-        const moreBadge = extraCelebs > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraCelebs })}` : "";
-        prefixLines.push(
-          `${t(lang, "flashCelebSection")}${moreBadge}`,
-          `› <b>${handle}</b> · <a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
-          ""
-        );
-      }
-      const toolPick = wave.toolId ? rowById.get(String(wave.toolId)) : null;
-      if (toolPick) {
-        const badge = escapeHtml(getOtherCategoryBadge(toolPick.category, isZh));
-        const concise = escapeHtml(trimConciseHeadline(titleOf(toolPick), cjk ? 42 : 70));
-        const extraTools = Number(wave.extraTools || 0);
-        const moreBadge = extraTools > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraTools })}` : "";
-        prefixLines.push(
-          `${t(lang, "flashToolSection")}${moreBadge}`,
-          `› <b>${badge}</b> · <a href="${buildVipArticleDeepLink(env, toolPick.id)}">${concise}</a>`,
-          ""
-        );
-      }
-      const restItems = pickList(wave.restIds);
-      if (restItems.length) {
-        maskedHeaderLines = [t(lang, "publicFlashMoreHeader"), ""];
-        maskedItemLines = restItems.map((a) =>
-          formatWaveSecondaryLine(a, {
-            title: titleOf(a),
-            url: buildRealtimeDeepLink(env, a.id),
-            isTrackVip,
-            lang,
-            maxLen: secCap,
-          })
-        );
-      }
-    } else {
-      const slot = escapeHtml(wave.slotLabel || todayLabel);
-      prefixLines.push(t(lang, "digestHeader", { slotLabel: slot }), TRACK_DIVIDER_AI, t(lang, "aiTrackQuote"), "");
-      if (effectiveIntro) prefixLines.push(effectiveIntro, "");
-      if (leadItems.length) {
-        prefixLines.push(t(lang, "sectionPremiumFree", { n: leadItems.length }), "");
-        leadItems.forEach((a, i) => {
-          prefixLines.push(
-            formatEditorialListItem({
-              index: i + 1,
-              sourceName: localizeSource(a.source, lang),
-              title: capDigestHeadline(titleOf(a), titleCap),
-              url: buildArticleDeepLink(env, a.id),
-              lang,
-              track: "ai",
-            }),
-            ""
-          );
-        });
-      }
-      const stdItems = pickList(wave.stdIds);
-      if (stdItems.length) {
-        prefixLines.push(t(lang, "sectionStandardFree", { n: stdItems.length }), "");
-        stdItems.forEach((a, i) => {
-          prefixLines.push(
-            formatEditorialListItem({
-              index: leadItems.length + i + 1,
-              sourceName: localizeSource(a.source, lang),
-              title: capDigestHeadline(titleOf(a), titleCap),
-              url: buildArticleDeepLink(env, a.id),
-              lang,
-              track: "ai",
-            }),
-            ""
-          );
-        });
-      }
-      const vipItems = pickList(wave.vipIds);
-      if (vipItems.length) {
-        maskedHeaderLines = [t(lang, "sectionMaskedVip"), ""];
-        maskedItemLines = vipItems.map((a) =>
-          formatWaveSecondaryLine(a, {
-            title: titleOf(a),
-            url: buildVipArticleDeepLink(env, a.id),
-            isTrackVip,
-            lang,
-            maxLen: secCap,
-          })
-        );
-      }
-    }
-
-    return { prefixLines, maskedHeaderLines, maskedItemLines, suffixLines, compactSuffixLines };
-  };
-
-  const captionText = fitTitledDigestForPhoto(buildWaveParts, { lang });
-  const rows = [
-    ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: `checkinw:${wave.waveId}` }]] : []),
-    isFin
-      ? [
-          { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
-          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
-        ]
-      : [
-          { text: t(lang, "btnToday"), callback_data: "today:ai" },
-          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-        ],
-    [
-      { text: t(lang, "btnLangShort"), callback_data: `menu:langw:${wave.waveId}` },
-      { text: t(lang, "btnVipShort"), callback_data: isFin ? "vip:track:finance" : "menu:vip" },
-    ],
-  ];
-
-  const { aiBanner, financeBanner } = getTrackBannerUrls(env);
-  await sendRichPhotoOrMessage(env, user.user_id, captionText, {
-    photoUrl: isFin ? financeBanner : aiBanner,
-    reply_markup: { inline_keyboard: rows },
+  await sendRichPhotoOrMessage(env, user.user_id, payload.text, {
+    photoUrl: payload.photoUrl,
+    fallbackPhotoUrl: payload.fallbackPhotoUrl,
+    reply_markup: payload.replyMarkup,
   });
 }
 
@@ -2693,10 +2424,14 @@ async function handlePrivateMessage(env, msg) {
       const trParsed = parseTranslateStartPayload(payload);
       if (trParsed) {
         if (trParsed.srcLang && lang !== trParsed.srcLang) {
+          const mirrorTrack = trParsed.track === "fin" ? "finance" : "ai";
+          const mirrorCol = mirrorTrack === "finance" ? "fin_mirror_enabled" : "ai_mirror_enabled";
+          await setUserChannelMirror(env, user.user_id, mirrorTrack, true);
+          user[mirrorCol] = 1;
           await setPendingArticle(env, user.user_id, null);
           const meta = getLangMeta(lang);
           return dispatchTranslatedBriefingDm(env, user, trParsed.track, {
-            introText: t(lang, "channelTranslateReady", { langName: meta.nativeName }),
+            introText: `${t(lang, "channelTranslateReady", { langName: meta.nativeName })}\n${t(lang, "mirrorAutoEnabledLine", { langName: meta.nativeName })}`,
             allowPreview: true,
             waveId: trParsed.waveId,
           });
@@ -3172,6 +2907,29 @@ async function handleCallbackQuery(env, cb) {
     });
   }
 
+  if (data.startsWith("mirror:toggle:")) {
+    const [, , trackKey, rawWaveId] = data.split(":");
+    const targetTrack = trackKey === "fin" ? "finance" : "ai";
+    const col = targetTrack === "finance" ? "fin_mirror_enabled" : "ai_mirror_enabled";
+    const nextEnabled = !isUserChannelMirrorEnabled(user, targetTrack);
+    await setUserChannelMirror(env, user.user_id, targetTrack, nextEnabled);
+    user[col] = nextEnabled ? 1 : 0;
+    await answerCallbackQuery(env, cb.id, t(lang, nextEnabled ? "mirrorToggleNoticeOn" : "mirrorToggleNoticeOff"), false);
+    const waveId = String(rawWaveId || "").replace(/[^A-Za-z0-9]/g, "");
+    if (cb.message && waveId) {
+      const wave = await getChannelWaveSnapshot(env, waveId);
+      if (wave) {
+        const isTrackVip = targetTrack === "finance" ? isUserFinVip(user) : isUserAiVip(user);
+        const qState = isTrackVip ? null : await getUserDailyQuotaState(env, user.user_id);
+        const newMarkup = buildWaveReplyMarkup(env, user, wave, {
+          needCheckinAction: Boolean(qState && !qState.checkedIn),
+        });
+        await editMessageReplyMarkup(env, cb.message.chat.id, cb.message.message_id, newMarkup);
+      }
+    }
+    return;
+  }
+
   if (data === "today" || data === "today:ai") {
     await answerCallbackQuery(env, cb.id);
     return sendTodayBriefingDm(env, user);
@@ -3290,7 +3048,16 @@ async function handleCallbackQuery(env, cb) {
         await setPendingArticle(env, user.user_id, null);
         const trMeta = resolvePendingTranslationMeta(targetId);
         if (trMeta) {
+          const mirrorTrack = trMeta.track === "fin" ? "finance" : "ai";
+          const mirrorCol = mirrorTrack === "finance" ? "fin_mirror_enabled" : "ai_mirror_enabled";
+          const enableMirror = newLang !== "en";
+          await setUserChannelMirror(env, user.user_id, mirrorTrack, enableMirror);
+          user[mirrorCol] = enableMirror ? 1 : 0;
+          const introText = enableMirror
+            ? `${t(newLang, "channelTranslateReady", { langName: meta.nativeName })}\n${t(newLang, "mirrorAutoEnabledLine", { langName: meta.nativeName })}`
+            : "";
           return dispatchTranslatedBriefingDm(env, user, trMeta.track, {
+            introText,
             allowPreview: true,
             waveId: trMeta.waveId,
           });

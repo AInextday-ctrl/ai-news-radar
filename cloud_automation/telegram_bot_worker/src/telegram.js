@@ -51,6 +51,14 @@ export async function editMessageText(env, chatId, messageId, text, options = {}
   });
 }
 
+export async function editMessageReplyMarkup(env, chatId, messageId, replyMarkup) {
+  return tgCall(env, "editMessageReplyMarkup", {
+    chat_id: chatId,
+    message_id: messageId,
+    reply_markup: replyMarkup,
+  });
+}
+
 export function getVisibleHtmlLength(html = "") {
   return String(html || "")
     .replace(/<[^>]+>/g, "")

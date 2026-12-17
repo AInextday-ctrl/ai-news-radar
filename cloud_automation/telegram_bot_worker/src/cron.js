@@ -210,7 +210,9 @@ export async function executeFinanceWaveTrigger(env, { skipRealtime = false, pus
         .all();
       const finWave = finWaveRes.results || [];
       if (finWave.length) {
-        financeBreaking = await pushFinanceBreakingFlash(env, finWave);
+        financeBreaking = await pushFinanceBreakingFlash(env, finWave, {
+          excludeMirrorUserIds: finVipPush?.sentUserIds || [],
+        });
       }
     }
   }

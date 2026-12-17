@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS users (
   tz_offset INTEGER DEFAULT NULL,
   last_morning_digest_date TEXT DEFAULT NULL,
   last_fin_morning_date TEXT DEFAULT NULL,
+  ai_mirror_enabled INTEGER NOT NULL DEFAULT 0,
+  fin_mirror_enabled INTEGER NOT NULL DEFAULT 0,
   last_reminded_day TEXT DEFAULT NULL,
   pending_article_id TEXT DEFAULT NULL,
   created_at TEXT NOT NULL,

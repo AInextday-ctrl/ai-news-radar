@@ -267,6 +267,15 @@ const EN = {
   channelTranslateReady:
     "🌐 <b>1:1 Translated Channel Post ({langName})</b>\n" +
     "<i>Exact translation of the English channel post — tap any headline below to unlock details, or 🌐 below to switch among 15 languages.</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>Auto-Translated Channel Mirror ({langName})</b>\n" +
+    "<i>Future channel updates arrive here automatically. Tap any headline to unlock, or tap 🔕 below to pause.</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>Auto-Translate Mirror is ON — future channel posts will arrive automatically in {langName}.</i>",
+  btnMirrorOn: "🔔 Auto-Translate: ON",
+  btnMirrorOff: "🔕 Auto-Translate: OFF",
+  mirrorToggleNoticeOn: "🔔 Auto-Translate enabled! Future channel posts will DM you in your selected language.",
+  mirrorToggleNoticeOff: "🔕 Auto-Translate paused. Tap 🌐 on any channel post anytime to resume.",
 
   // Check-in & Credits (Points)
   checkinSuccess:
@@ -558,6 +567,15 @@ const ZH_HANS = {
   channelTranslateReady:
     "🌐 <b>已自动为您翻译为 {langName}（频道原帖 1:1 译本）</b>\n" +
     "<i>点击下方任意标题即可用积分或 VIP 解锁全文，或点 🌐 切换 15 种语言。</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>频道实时转译同步（{langName}）</b>\n" +
+    "<i>本频道最新推送已自动同步翻译送达；点击标题解锁详情，或点下方按钮随时暂停。</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>已为您开启「频道自动转译」：后续本频道实时快讯与早晚报都会自动翻译为{langName}私信发送，无需每次手动点击。</i>",
+  btnMirrorOn: "🔔 自动转译：已开启",
+  btnMirrorOff: "🔕 自动转译：已关闭",
+  mirrorToggleNoticeOn: "🔔 已开启频道自动转译！后续本频道每条新推送都会自动翻译私信送达。",
+  mirrorToggleNoticeOff: "🔕 已暂停频道自动转译。点频道 🌐 或再次点此按钮即可随时恢复。",
 
   checkinSuccess:
     "✅ <b>每日签到成功！</b>（已连续签到 <b>{streak}</b> 天）\n" +
@@ -849,6 +867,15 @@ const ZH_HANT = {
   channelTranslateReady:
     "🌐 <b>已自動為您翻譯為 {langName}（頻道原帖 1:1 譯本）</b>\n" +
     "<i>點擊下方任意標題即可解鎖全文，或點 🌐 切換 15 種語言。</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>頻道即時轉譯同步（{langName}）</b>\n" +
+    "<i>本頻道最新推播已自動同步翻譯送達；點擊標題解鎖詳情，或點下方按鈕隨時暫停。</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>已為您開啟「頻道自動轉譯」：後續本頻道即時快訊與早晚報都會自動翻譯為{langName}私訊發送，無需每次手動點擊。</i>",
+  btnMirrorOn: "🔔 自動轉譯：已開啟",
+  btnMirrorOff: "🔕 自動轉譯：已關閉",
+  mirrorToggleNoticeOn: "🔔 已開啟頻道自動轉譯！後續本頻道每則新推播都會自動翻譯私訊送達。",
+  mirrorToggleNoticeOff: "🔕 已暫停頻道自動轉譯。點頻道 🌐 或再次點此按鈕即可隨時恢復。",
   vipBannerHeader: "👑 <b>VIP 全量情報 · 免撞付費牆直讀</b>",
   vipBannerPaywallLine: "<b>付費深度</b>  還有 <b>+{count}</b> 篇未解鎖（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>1 份 VIP 同步解鎖</b>\n同題去重優先快報（支援免打擾）· 矽谷大 V X 原聲 · 24h 飆升工具與免費平替 · 15 語直讀 · 全庫檢索",
@@ -894,6 +921,15 @@ const RU = {
   channelTranslateReady:
     "🌐 <b>Точный перевод поста канала ({langName})</b>\n" +
     "<i>Нажмите на любой заголовок ниже, чтобы открыть полный текст, или 🌐 для выбора из 15 языков.</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>Автоперевод поста канала ({langName})</b>\n" +
+    "<i>Нажмите на заголовок для чтения или 🔕 ниже для паузы автоперевода.</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>Автоперевод канала включён — новые посты будут автоматически приходить на языке {langName}.</i>",
+  btnMirrorOn: "🔔 Автоперевод: ВКЛ",
+  btnMirrorOff: "🔕 Автоперевод: ВЫКЛ",
+  mirrorToggleNoticeOn: "🔔 Автоперевод включён! Новые посты канала будут приходить автоматически.",
+  mirrorToggleNoticeOff: "🔕 Автоперевод приостановлен. Нажмите 🌐 в канале для возобновления.",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>ТРЕК ИИ И ТЕХНОЛОГИЙ</b>  ·  Модели · Чипы · Лидеры ИИ</blockquote>",
   finDigestHeader: "📈 <b>[ГЛОБАЛЬНЫЕ ФИНАНСЫ]</b>  ·  <code>{slotLabel}</code>",
@@ -941,6 +977,15 @@ const ES = {
   channelTranslateReady:
     "🌐 <b>Traducción 1:1 del canal ({langName})</b>\n" +
     "<i>Toca cualquier titular abajo para leer el artículo completo, o 🌐 para elegir entre 15 idiomas.</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>Copia traducida automática ({langName})</b>\n" +
+    "<i>Toca cualquier titular para abrirlo o pulsa 🔕 abajo para pausar el autoenvío.</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>Auto-traducción activada — los próximos envíos del canal llegarán en {langName}.</i>",
+  btnMirrorOn: "🔔 Auto-traducción: ON",
+  btnMirrorOff: "🔕 Auto-traducción: OFF",
+  mirrorToggleNoticeOn: "🔔 ¡Auto-traducción activada! Recibirás los próximos envíos en tu idioma.",
+  mirrorToggleNoticeOff: "🔕 Auto-traducción pausada. Toca 🌐 en el canal para reanudarla.",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>CANAL IA Y TECH</b>  ·  Modelos · Chips · Líderes IA</blockquote>",
   finDigestHeader: "📈 <b>[FINANZAS GLOBALES]</b>  ·  <code>{slotLabel}</code>",
@@ -984,6 +1029,15 @@ const JA = {
   channelTranslateReady:
     "🌐 <b>チャンネル投稿を {langName} に1:1翻訳しました</b>\n" +
     "<i>下の見出しをタップして全文を表示、または 🌐 から15言語へ切替できます。</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>チャンネル自動翻訳ミラー ({langName})</b>\n" +
+    "<i>見出しタップで全文へ、下の 🔕 でいつでも一時停止できます。</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>自動翻訳ミラーがONです — 今後の投稿は自動で{langName}でお届けします。</i>",
+  btnMirrorOn: "🔔 自動翻訳: ON",
+  btnMirrorOff: "🔕 自動翻訳: OFF",
+  mirrorToggleNoticeOn: "🔔 自動翻訳をONにしました！今後のチャンネル投稿を自動送信します。",
+  mirrorToggleNoticeOff: "🔕 自動翻訳を一時停止しました。再開するには 🌐 を押してください。",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>AIテクノロジー枠</b>  ·  最先端AI · 半導体 · 有識者動向</blockquote>",
   finDigestHeader: "📈 <b>[グローバル金融デスク]</b>  ·  <code>{slotLabel}</code>",
@@ -1025,6 +1079,15 @@ const KO = {
   channelTranslateReady:
     "🌐 <b>채널 게시물을 {langName}로 1:1 번역했습니다</b>\n" +
     "<i>아래 제목을 눌러 전체 기사를 확인하거나 🌐 에서 15개 언어로 전환하세요.</i>",
+  mirrorAutoPushHeader:
+    "🔔 <b>채널 자동 번역 미러 ({langName})</b>\n" +
+    "<i>제목을 눌러 열거나 아래 🔕 버튼으로 언제든 일시중지할 수 있습니다.</i>",
+  mirrorAutoEnabledLine:
+    "🔔 <i>채널 자동 번역이 켜졌습니다 — 앞으로 게시물이 {langName}로 자동 전송됩니다.</i>",
+  btnMirrorOn: "🔔 자동 번역: ON",
+  btnMirrorOff: "🔕 자동 번역: OFF",
+  mirrorToggleNoticeOn: "🔔 채널 자동 번역이 켜졌습니다! 앞으로 새 소식을 자동 전달합니다.",
+  mirrorToggleNoticeOff: "🔕 채널 자동 번역이 일시중지되었습니다. 채널의 🌐 버튼으로 다시 켤 수 있습니다.",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   sectionPremiumFree: "💎 <b>유료 매체 심층</b>  <i>무료 {n}건/일</i>",
   sectionStandardFree: "⚡ <b>핵심 AI 뉴스</b>  <i>무료 {n}건/일</i>",
