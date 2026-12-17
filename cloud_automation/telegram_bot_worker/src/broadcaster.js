@@ -419,14 +419,14 @@ export async function buildPublicDigestMessage(env, { lang = "en", slotLabel = "
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
         { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "ai", lang, waveId) },
       ],
       [
-        { text: t(lang, "btnAiLibrary"), url: buildActionDeepLink(env, "lib_ai") },
+        { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin_ai") },
         { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
       ],
       [
+        { text: t(lang, "btnAiLibrary"), url: buildActionDeepLink(env, "lib_ai") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -607,15 +607,17 @@ export async function buildFinanceScheduledMessage(
   const replyMarkup = {
     inline_keyboard: [
       [
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
+      ],
+      [
+        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
+      ],
+      [
         { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
         { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
       ],
       [
-        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
-      ],
-      [
-        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -798,15 +800,17 @@ export async function buildFinanceBreakingFlashMessage(
   const replyMarkup = {
     inline_keyboard: [
       [
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
+      ],
+      [
+        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
+      ],
+      [
         { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
         { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
       ],
       [
-        { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "fin", lang, waveId) },
-      ],
-      [
-        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -1189,11 +1193,13 @@ export async function buildPublicRealtimeFlashMessage(
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
-        { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin") },
+        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "flash", lang, waveId) },
       ],
       [
-        { text: t(lang, "btnChannelTranslate"), url: buildTranslateDeepLink(env, "flash", lang, waveId) },
+        { text: t(lang, "btnVip"), url: buildActionDeepLink(env, "vip") },
+        { text: t(lang, "btnCheckin"), url: buildActionDeepLink(env, "checkin_ai") },
+      ],
+      [
         { text: shareLabel, url: buildShareGroupUrl(env, flashHint, lang) },
       ],
     ],

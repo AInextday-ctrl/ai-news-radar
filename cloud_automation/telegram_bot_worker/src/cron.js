@@ -93,27 +93,22 @@ async function processVipExpirations(env) {
   return { reminded, removed, trackMode };
 }
 
-export function pickDigestLangForSlot(hmStr, defaultLang = "en") {
-  const slotMap = {
-    "00:30": "zh-hans",
-    "03:00": "ja",
-    "06:00": "ru",
-    "12:30": "en",
-    "17:30": "es",
-  };
-  return slotMap[hmStr] || defaultLang || "en";
+export function pickDigestLangForSlot(_hmStr, defaultLang = "en") {
+  return defaultLang || "en";
 }
 
 const FINANCE_SLOT_PROFILES = {
-  "00:35": { lang: "zh-hans", label: "Asia Open & US Overnight · 亚盘开盘" },
-  "07:35": { lang: "en", label: "London Open & Europe Macro · 欧盘速递" },
+  "00:35": { lang: "en", label: "Asia Open & US Overnight" },
+  "07:35": { lang: "en", label: "London Open & Europe Macro" },
   "13:35": { lang: "en", label: "US 08:30 ET Macro & Pre-Market" },
-  "19:00": { lang: "zh-hans", label: "Fed / FOMC & US Afternoon · 美盘午后" },
-  "22:45": { lang: "zh-hans", label: "Wall St Close & Crypto Flows · 美股收盘" },
+  "19:00": { lang: "en", label: "Fed / FOMC & US Afternoon" },
+  "22:45": { lang: "en", label: "Wall St Close & Flows" },
 };
 
 export function pickFinanceProfileForSlot(hmStr, defaultLang = "en") {
-  return FINANCE_SLOT_PROFILES[hmStr] || { lang: defaultLang || "en", label: "Global Market Briefing" };
+  const prof = FINANCE_SLOT_PROFILES[hmStr];
+  if (prof) return { lang: defaultLang || prof.lang || "en", label: prof.label };
+  return { lang: defaultLang || "en", label: "Global Market Briefing" };
 }
 
 function _parseHmMins(hmStr) {

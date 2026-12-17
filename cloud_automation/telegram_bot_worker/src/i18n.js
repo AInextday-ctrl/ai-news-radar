@@ -215,7 +215,7 @@ const EN = {
   btnBundleShort: "🔥 -30% Dual",
   btnVip: "👑 Unlock VIP (USDT)",
   btnLang: "🌐 Switch Language",
-  btnChannelTranslate: "🌐 Translate (15 Langs)",
+  btnChannelTranslate: "🌐 EN ➔ 🤖 Translate · 🇪🇸🇷🇺🇯🇵🇰🇷🇦🇪🇫🇷 (+9)",
   btnGuide: "❓ Quick Guide",
   btnSearch: "🔍 Search Archive",
   btnPaidCheck: "✅ I've Paid — Verify Now",
@@ -260,9 +260,13 @@ const EN = {
     "4️⃣ <b>VIP Membership</b> (👑 button): Unlimited credit-free access to AI VIP, Macro Finance VIP, or <b>30% OFF Dual Bundle</b> with instant USDT auto-activation.",
 
   // Language picker
-  chooseLangTitle: "🌐 <b>Choose your preferred language</b>\n<i>Your choice applies to menus, daily briefings, and full article translations.</i>",
+  chooseLangTitle:
+    "🌐 <b>Choose your preferred language · Язык · Idioma · にほんご · اللغة</b>\n" +
+    "<i>Tap any flag below — 🤖 Bot sends a 1:1 translation of that post &amp; all future briefings:</i>",
   langUpdated: "✅ Language switched to <b>{langName}</b>! All menus and articles will now appear in your chosen language.",
-  channelTranslateReady: "🌐 <i>Translated into <b>{langName}</b> · Tap 🌐 below to switch among 15 languages.</i>",
+  channelTranslateReady:
+    "🌐 <b>1:1 Translated Channel Post ({langName})</b>\n" +
+    "<i>Exact translation of the English channel post — tap any headline below to unlock details, or 🌐 below to switch among 15 languages.</i>",
 
   // Check-in & Credits (Points)
   checkinSuccess:
@@ -551,7 +555,9 @@ const ZH_HANS = {
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
-  channelTranslateReady: "🌐 <i>已自动为您翻译为 <b>{langName}</b> · 点击下方 🌐 可随时切换 15 种语言。</i>",
+  channelTranslateReady:
+    "🌐 <b>已自动为您翻译为 {langName}（频道原帖 1:1 译本）</b>\n" +
+    "<i>点击下方任意标题即可用积分或 VIP 解锁全文，或点 🌐 切换 15 种语言。</i>",
 
   checkinSuccess:
     "✅ <b>每日签到成功！</b>（已连续签到 <b>{streak}</b> 天）\n" +
@@ -840,7 +846,9 @@ const ZH_HANT = {
   btnGuide: "❓ 使用指南",
   chooseLangTitle: "🌐 <b>請選擇你的對話與閱讀語言</b>\n<i>切換後，選單、每日推送與文章圖文都將自動使用你的語言。</i>",
   langUpdated: "✅ 已將語言切換為 <b>{langName}</b>！",
-  channelTranslateReady: "🌐 <i>已自動為您翻譯為 <b>{langName}</b> · 點擊下方 🌐 可隨時切換 15 種語言。</i>",
+  channelTranslateReady:
+    "🌐 <b>已自動為您翻譯為 {langName}（頻道原帖 1:1 譯本）</b>\n" +
+    "<i>點擊下方任意標題即可解鎖全文，或點 🌐 切換 15 種語言。</i>",
   vipBannerHeader: "👑 <b>VIP 全量情報 · 免撞付費牆直讀</b>",
   vipBannerPaywallLine: "<b>付費深度</b>  還有 <b>+{count}</b> 篇未解鎖（近 {hours}h）\n{breakdown}",
   vipBannerExtrasLine: "<b>1 份 VIP 同步解鎖</b>\n同題去重優先快報（支援免打擾）· 矽谷大 V X 原聲 · 24h 飆升工具與免費平替 · 15 語直讀 · 全庫檢索",
@@ -883,7 +891,9 @@ const RU = {
     "📌 <b>AI &amp; Macro Finance Radar — Навигация по каналу</b>\n<i>39+ топ-СМИ (Bloomberg/WSJ/FT) · ИИ и глобальные рынки без дублей · USDT без KYC</i>",
   chooseLangTitle: "🌐 <b>Выберите ваш язык</b>",
   langUpdated: "✅ Язык изменён на <b>{langName}</b>!",
-  channelTranslateReady: "🌐 <i>Переведено на <b>{langName}</b> · Нажмите 🌐 ниже для выбора из 15 языков.</i>",
+  channelTranslateReady:
+    "🌐 <b>Точный перевод поста канала ({langName})</b>\n" +
+    "<i>Нажмите на любой заголовок ниже, чтобы открыть полный текст, или 🌐 для выбора из 15 языков.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>ТРЕК ИИ И ТЕХНОЛОГИЙ</b>  ·  Модели · Чипы · Лидеры ИИ</blockquote>",
   finDigestHeader: "📈 <b>[ГЛОБАЛЬНЫЕ ФИНАНСЫ]</b>  ·  <code>{slotLabel}</code>",
@@ -928,7 +938,9 @@ const ES = {
   btnBundleSave: "🔥 Dúo -30%",
   chooseLangTitle: "🌐 <b>Elige tu idioma preferido</b>",
   langUpdated: "✅ Idioma cambiado a <b>{langName}</b>!",
-  channelTranslateReady: "🌐 <i>Traducido a <b>{langName}</b> · Toca 🌐 abajo para elegir entre 15 idiomas.</i>",
+  channelTranslateReady:
+    "🌐 <b>Traducción 1:1 del canal ({langName})</b>\n" +
+    "<i>Toca cualquier titular abajo para leer el artículo completo, o 🌐 para elegir entre 15 idiomas.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>CANAL IA Y TECH</b>  ·  Modelos · Chips · Líderes IA</blockquote>",
   finDigestHeader: "📈 <b>[FINANZAS GLOBALES]</b>  ·  <code>{slotLabel}</code>",
@@ -969,7 +981,9 @@ const JA = {
   btnBundleSave: "🔥 セット 30%OFF",
   chooseLangTitle: "🌐 <b>表示・翻訳言語を選択してください</b>",
   langUpdated: "✅ 言語を <b>{langName}</b> に変更しました！",
-  channelTranslateReady: "🌐 <i><b>{langName}</b> に翻訳しました · 下の 🌐 から15言語へ切替可能です。</i>",
+  channelTranslateReady:
+    "🌐 <b>チャンネル投稿を {langName} に1:1翻訳しました</b>\n" +
+    "<i>下の見出しをタップして全文を表示、または 🌐 から15言語へ切替できます。</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   aiTrackQuote: "<blockquote>🔵 <b>AIテクノロジー枠</b>  ·  最先端AI · 半導体 · 有識者動向</blockquote>",
   finDigestHeader: "📈 <b>[グローバル金融デスク]</b>  ·  <code>{slotLabel}</code>",
@@ -1008,7 +1022,9 @@ const KO = {
   btnFinanceCheckin: "📅 금융 출석 (+10pt)",
   chooseLangTitle: "🌐 <b>사용할 언어를 선택하세요</b>",
   langUpdated: "✅ 언어가 <b>{langName}</b>(으)로 변경되었습니다!",
-  channelTranslateReady: "🌐 <i><b>{langName}</b>로 번역되었습니다 · 아래 🌐 에서 15개 언어를 전환하세요.</i>",
+  channelTranslateReady:
+    "🌐 <b>채널 게시물을 {langName}로 1:1 번역했습니다</b>\n" +
+    "<i>아래 제목을 눌러 전체 기사를 확인하거나 🌐 에서 15개 언어로 전환하세요.</i>",
   digestHeader: "📡 <b>AI &amp; FINANCE RADAR</b>  ·  <code>{slotLabel}</code>",
   sectionPremiumFree: "💎 <b>유료 매체 심층</b>  <i>무료 {n}건/일</i>",
   sectionStandardFree: "⚡ <b>핵심 AI 뉴스</b>  <i>무료 {n}건/일</i>",
@@ -1026,6 +1042,9 @@ const PT = {
   btnVip: "👑 Assinar VIP (USDT)",
   chooseLangTitle: "🌐 <b>Escolha seu idioma</b>",
   langUpdated: "✅ Idioma alterado para <b>{langName}</b>!",
+  channelTranslateReady:
+    "🌐 <b>Tradução 1:1 do canal ({langName})</b>\n" +
+    "<i>Toque em qualquer manchete abaixo para ler o artigo completo, ou 🌐 para trocar entre 15 idiomas.</i>",
 };
 
 const FR = {
@@ -1037,6 +1056,9 @@ const FR = {
   btnVip: "👑 Passer VIP (USDT)",
   chooseLangTitle: "🌐 <b>Choisissez votre langue</b>",
   langUpdated: "✅ Langue changée en <b>{langName}</b> !",
+  channelTranslateReady:
+    "🌐 <b>Traduction 1:1 du canal ({langName})</b>\n" +
+    "<i>Appuyez sur un titre ci-dessous pour lire l'article complet, ou 🌐 pour changer de langue.</i>",
 };
 
 const DE = {
@@ -1048,6 +1070,9 @@ const DE = {
   btnVip: "👑 VIP freischalten (USDT)",
   chooseLangTitle: "🌐 <b>Sprache auswählen</b>",
   langUpdated: "✅ Sprache geändert zu <b>{langName}</b>!",
+  channelTranslateReady:
+    "🌐 <b>1:1-Übersetzung des Kanalbeitrags ({langName})</b>\n" +
+    "<i>Tippen Sie unten auf eine Schlagzeile für den Volltext, oder 🌐 für 15 Sprachen.</i>",
 };
 
 const AR = {
@@ -1059,6 +1084,9 @@ const AR = {
   btnVip: "👑 تفعيل VIP (USDT)",
   chooseLangTitle: "🌐 <b>اختر لغتك المفضلة</b>",
   langUpdated: "✅ تم تغيير اللغة إلى <b>{langName}</b>!",
+  channelTranslateReady:
+    "🌐 <b>ترجمة 1:1 لمنشور القناة ({langName})</b>\n" +
+    "<i>اضغط على أي عنوان أدناه لقراءة التقرير الكامل، أو 🌐 لتبديل اللغة.</i>",
 };
 
 const FA = {
@@ -1070,6 +1098,9 @@ const FA = {
   btnVip: "👑 ارتقا به VIP (USDT)",
   chooseLangTitle: "🌐 <b>زبان مورد نظر خود را انتخاب کنید</b>",
   langUpdated: "✅ زبان به <b>{langName}</b> تغییر یافت!",
+  channelTranslateReady:
+    "🌐 <b>ترجمه ۱:۱ پست کانال ({langName})</b>\n" +
+    "<i>برای خواندن متن کامل روی هر تیتر بزنید یا از 🌐 زبان را تغییر دهید.</i>",
 };
 
 const TR = {
@@ -1081,6 +1112,9 @@ const TR = {
   btnVip: "👑 VIP Aç (USDT)",
   chooseLangTitle: "🌐 <b>Tercih ettiğiniz dili seçin</b>",
   langUpdated: "✅ Dil <b>{langName}</b> olarak güncellendi!",
+  channelTranslateReady:
+    "🌐 <b>Kanal gönderisinin 1:1 çevirisi ({langName})</b>\n" +
+    "<i>Tam metin için aşağıdaki başlıklara veya dil için 🌐 simgesine dokunun.</i>",
 };
 
 const ID = {
@@ -1092,6 +1126,9 @@ const ID = {
   btnVip: "👑 Upgrade VIP (USDT)",
   chooseLangTitle: "🌐 <b>Pilih bahasa Anda</b>",
   langUpdated: "✅ Bahasa diubah ke <b>{langName}</b>!",
+  channelTranslateReady:
+    "🌐 <b>Terjemahan 1:1 postingan kanal ({langName})</b>\n" +
+    "<i>Ketuk judul di bawah untuk baca lengkap, atau 🌐 untuk ganti bahasa.</i>",
 };
 
 const VI = {
@@ -1103,6 +1140,9 @@ const VI = {
   btnVip: "👑 Nâng cấp VIP (USDT)",
   chooseLangTitle: "🌐 <b>Chọn ngôn ngữ của bạn</b>",
   langUpdated: "✅ Đã chuyển ngôn ngữ sang <b>{langName}</b>!",
+  channelTranslateReady:
+    "🌐 <b>Bản dịch 1:1 từ kênh ({langName})</b>\n" +
+    "<i>Chạm vào tiêu đề bên dưới để xem toàn văn, hoặc 🌐 để đổi ngôn ngữ.</i>",
 };
 
 const DICTIONARIES = {

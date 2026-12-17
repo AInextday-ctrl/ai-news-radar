@@ -229,12 +229,15 @@ test("VIP push strictly requires at least 1 new AI News article (never pushes to
   assert.equal(res.sentVipDms, 0);
 });
 
-test("TG-SEO UTC 5-language digest rotation and share deep-link work cleanly", () => {
-  assert.equal(pickDigestLangForSlot("00:30"), "zh-hans");
-  assert.equal(pickDigestLangForSlot("03:00"), "ja");
-  assert.equal(pickDigestLangForSlot("06:00"), "ru");
+test("TG-SEO English-first scheduled slots and share deep-link work cleanly", () => {
+  assert.equal(pickDigestLangForSlot("00:30"), "en");
+  assert.equal(pickDigestLangForSlot("03:00"), "en");
+  assert.equal(pickDigestLangForSlot("06:00"), "en");
   assert.equal(pickDigestLangForSlot("12:30"), "en");
-  assert.equal(pickDigestLangForSlot("17:30"), "es");
+  assert.equal(pickDigestLangForSlot("17:30"), "en");
+  assert.ok(!/[\u4e00-\u9fff]/.test(t("en", "btnChannelTranslate")), "English channel translate button must NOT contain Chinese characters");
+  assert.ok(!/[\u4e00-\u9fff]/.test(t("en", "chooseLangTitle")), "English language picker header must NOT contain Chinese characters");
+  assert.ok(t("en", "btnChannelTranslate").includes("EN ➔ 🤖"));
   const shareUrl = buildShareGroupUrl({ TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily" }, "OpenAI launch", "ru");
   assert.ok(shareUrl.startsWith("https://t.me/share/url?url="));
   assert.ok(shareUrl.includes("AINewsRadarDaily"));
@@ -737,7 +740,8 @@ test("finance articles never trigger unscheduled real-time flashes and honor sch
   assert.equal(vipAlert.skippedNoNews, true);
 
   assert.equal(pickFinanceProfileForSlot("13:35").lang, "en");
-  assert.equal(pickFinanceProfileForSlot("00:35").lang, "zh-hans");
+  assert.equal(pickFinanceProfileForSlot("00:35").lang, "en");
+  assert.ok(!/[\u4e00-\u9fff]/.test(pickFinanceProfileForSlot("00:35").label), "Channel slot labels stay clean English");
 
   const offWindow = await maybePushFinanceDigest(
     { DIGEST_UTC_SLOTS: "00:30", FINANCE_UTC_SLOTS: "00:35,07:35,13:35,19:00,22:45" },
@@ -3025,6 +3029,8 @@ test("channel wave snapshots translate the exact pushed channel post even after 
     const finPush = await pushFinanceScheduledDigest(mockEnv, "London Open · 欧盘速递", "en");
     assert.equal(finPush.ok, true);
     const finChanMsg = tgCalls[0];
+    assert.equal(finChanMsg.body.reply_markup.inline_keyboard[0].length, 1, "Translate button must occupy full-width Row 1");
+    assert.ok(finChanMsg.body.reply_markup.inline_keyboard[0][0].text.includes("EN ➔ 🤖"));
     const finTrBtnUrl = JSON.stringify(finChanMsg.body.reply_markup).match(/\?start=(tr_fin_en_[A-Za-z0-9]+)/)?.[1];
     assert.ok(finTrBtnUrl, "Finance channel post translate link must include waveId");
     assert.equal(articles[0].pushed_public, 1);
@@ -3091,6 +3097,51 @@ test("channel wave snapshots translate the exact pushed channel post even after 
       callback_query: { id: "cb_relang_wave", from: { id: 9102, language_code: "zh-hans" }, data: `menu:langw:${flashWaveId}` },
     });
     assert.equal(users.get(9102).pending_article_id, `__tr_flash_${flashWaveId}__`);
+
+    // Un-checked-in user 9103 tapping translate gets translated wave + checkinw:<waveId> button keeping exact wave on check-in
+    users.set(9103, { user_id: 9103, username: "u_new", first_name: "N", lang: "es", lang_manual: 1, pending_article_id: null });
+    let u9103Checked = false;
+    mockEnv.DB = (() => {
+      const baseDb = mockEnv.DB;
+      return {
+        prepare(sql) {
+          const st = baseDb.prepare(sql);
+          const origFirst = st.first.bind(st);
+          const origRun = st.run.bind(st);
+          return {
+            bind(...args) {
+              st.bind(...args);
+              return this;
+            },
+            async first() {
+              if (sql.toLowerCase().includes("from daily_checkins")) {
+                return u9103Checked ? { streak_days: 1 } : null;
+              }
+              return origFirst();
+            },
+            all: () => st.all(),
+            async run() {
+              if (sql.toLowerCase().includes("into daily_checkins")) u9103Checked = true;
+              return origRun();
+            },
+          };
+        },
+      };
+    })();
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9103, type: "private" }, from: { id: 9103, language_code: "es" }, text: `/start ${flashTrBtnUrl}` },
+    });
+    const esPreview = tgCalls.find((c) => c.method === "sendPhoto");
+    assert.ok(esPreview.body.caption.includes("Traducción 1:1 del canal"));
+    assert.ok(JSON.stringify(esPreview.body.reply_markup).includes(`checkinw:${flashWaveId}`));
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: { id: "cb_checkin_w", from: { id: 9103, language_code: "es" }, data: `checkinw:${flashWaveId}` },
+    });
+    const esPostCheckin = tgCalls.find((c) => c.method === "sendPhoto");
+    assert.ok(esPostCheckin.body.caption.includes("+10") && esPostCheckin.body.caption.includes("rt_ai_flash_lead"));
   } finally {
     globalThis.fetch = origFetch;
   }

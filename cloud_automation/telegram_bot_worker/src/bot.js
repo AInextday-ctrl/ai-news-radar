@@ -429,7 +429,7 @@ async function sendChannelWaveTranslatedDm(
 
   const captionText = fitTitledDigestForPhoto(buildWaveParts, { lang });
   const rows = [
-    ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: isFin ? "checkin:fin" : "checkin:ai" }]] : []),
+    ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: `checkinw:${wave.waveId}` }]] : []),
     isFin
       ? [
           { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
@@ -3144,6 +3144,32 @@ async function handleCallbackQuery(env, cb) {
     await answerCallbackQuery(env, cb.id);
     const targetTrack = data === "checkin:fin" ? "fin" : data === "checkin:ai" ? "ai" : "";
     return handleCheckinAction(env, user, { targetTrack });
+  }
+
+  if (data.startsWith("checkinw:")) {
+    const waveId = data.slice(9).replace(/[^A-Za-z0-9]/g, "");
+    await answerCallbackQuery(env, cb.id, "✅ +10");
+    const { alreadyCheckedIn, streak } = await performDailyCheckin(env, user.user_id);
+    const q = await getUserDailyQuotaState(env, user.user_id);
+    const quotasNow = getQuotas(env);
+    const dynFinLeft = Math.max(0, Math.floor(q.pointsLeft / (quotasNow.costFinance || 2)));
+    const summaryMsg = t(lang, alreadyCheckedIn ? "checkinAlready" : "checkinSuccess", {
+      streak,
+      dailyPoints: q.dailyPoints,
+      pointsLeft: q.pointsLeft,
+      premLeft: q.premLeft,
+      premMax: q.premMax,
+      stdLeft: q.stdLeft,
+      stdMax: q.stdMax,
+      finLeft: dynFinLeft,
+      finMax: q.finMax,
+      readCount: q.readIds.size,
+    });
+    return sendChannelWaveTranslatedDm(env, user, waveId, {
+      fallbackTrack: getWorkerTrackMode(env) === "finance" ? "fin" : "ai",
+      introText: summaryMsg,
+      allowPreview: true,
+    });
   }
 
   if (data === "today" || data === "today:ai") {
