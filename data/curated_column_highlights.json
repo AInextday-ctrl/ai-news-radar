@@ -1,132 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 00:10:15 UTC",
+  "generated_at": "2026-12-17 01:11:41 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 00:10:15 UTC",
+      "updated_at": "2026-12-17 01:11:41 UTC",
       "headline_item": {
-        "id": "0677b1c8a9bda77c",
-        "tag_zh": "🎁 算力福利",
-        "tag_en": "🎁 Promos & Credits",
-        "title_zh": "Meta拟于1月起对全员实行AI Token配额管理",
-        "title_en": "Internal memo: Meta plans to roll out monthly AI token budgets for full-time employees starting in January as it moves to rein in its internal AI costs (Jyoti Mann/The Information)",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18392/a41f93e2-e761-4b14-bdb4-066e5934b475.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18392/a41f93e2-e761-4b14-bdb4-066e5934b475.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-16T23:05:01+00:00",
-        "url": "https://www.theinformation.com/articles/meta-roll-ai-token-budgets-january-rein-costs",
-        "event_summary_zh": "为控制内部飙升的计算成本，Meta计划自1月起对全职员工实施按月Token用量配额限制",
-        "event_summary_en": "To curb surging internal compute costs, Meta plans to roll out monthly AI token quotas for full-time employees starting in January, varying by job category. The company has deployed an internal tool called AI Gateway for real-time usage tracking, shifting its focus from broad AI adoption to strict return on investment.",
+        "id": "003300e04a63ddae",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "OpenAI 表示 GPT-6 Cyber​​ 在大流量下利用了 NGINX 缺陷，从而阻止了其脚本化漏洞利用",
+        "title_en": "OpenAI says GPT-6 Cyber exploited an NGINX flaw under heavy traffic that stopped its scripted exploit",
+        "source": "VentureBeat",
+        "author": "Louis Columbus",
+        "cover_image": "/images/venturebeat_51b907e5e547.jpg",
+        "image_url": "/images/venturebeat_51b907e5e547.jpg",
+        "published_at": "2026-12-17T00:36:03+00:00",
+        "url": "https://venturebeat.com/security/openai-says-gpt-6-cyber-exploited-an-nginx-flaw-under-heavy-traffic-that-stopped-its-scripted-exploit",
+        "event_summary_zh": "OpenAI的GPT-6 Cyber模型在测试中成功利用了被认为极难攻击的NGINX关键漏洞，引发安全界对漏洞评级与修补策略的重新审视",
+        "event_summary_en": "OpenAI announced that its GPT-6 Cyber model successfully executed code on an NGINX test server under heavy traffic by exploiting a critical vulnerability (CVE-2026-123007), dynamically adapting its exploit while hardcoded scripts failed. This demonstrates the capability of advanced AI models to reliably weaponize complex security flaws previously considered impractical to exploit.",
         "core_facts_zh": [
-          "【核心事件】Meta（由首席技术官Andrew Bosworth及管理层主导）在Meta内部办公及研发环境：自1月起对全职员工按岗位分类实施月度AI Token配额管理，并上线AI Gateway实时追踪工具",
-          "【起因与机理】初期无节制的使用导致员工单月代币消耗暴增至数十万亿级别，年度计算成本逼近数十亿美元",
-          "【关键数据与实测】员工早期无节制的AI消耗推动月度Token使用量飙升至73.7万亿级别，年度成本面临数十亿美元压力。",
-          "【各方立场与态度】公司通过部署AI Gateway实时追踪并转向内部自研MetaCode，标志着内部AI治理进入追求ROI的精细化阶段。"
+          "【核心事件】OpenAI网络安全研究团队与GPT-6 Cyber模型在Rocky Linux测试服务器环境：成功利用NGINX高危漏洞（CVE-2026-123007）并实现远程代码执行",
+          "【起因与机理】验证AI在自动化、动态漏洞挖掘与利用场景下的颠覆性突破",
+          "【关键技术规格】OpenAI的GPT-6 Cyber模型在重负载测试中成功实现了对NGINX漏洞的代码执行。",
+          "【各方立场与态度】迫使企业必须重新评估过去因攻击复杂度高而搁置的安全补丁策略。"
         ],
         "core_facts_en": [
-          "[Core Event] Meta (led by CTO Andrew Bosworth and management): Implement monthly AI token quotas for full-time staff based on job categories starting in January, alongside the AI Gateway tracking tool",
-          "[Root Cause & Mechanism] Unchecked employee AI consumption reached tens of trillions of tokens monthly, driving projected annual costs into the billions",
-          "[Key Technical Spec] Meta is implementing role-based monthly AI token budgets for staff starting in January.",
-          "[Key Position & Outlook] Deployment of AI Gateway and promotion of internal tools mark a strategic shift toward strict cost and ROI management."
+          "[Core Event] OpenAI security researchers and GPT-6 Cyber model: Achieved remote code execution on a critical NGINX flaw (CVE-2026-123007) via dynamic exploit adaptation",
+          "[Root Cause & Mechanism] To demonstrate the disruptive capability of AI in automated vulnerability exploitation",
+          "[Key Technical Spec] GPT-6 Cyber successfully executed code exploiting an NGINX vulnerability under heavy traffic.",
+          "[Key Position & Outlook] Forces enterprises to re-evaluate deferred patching strategies previously dismissed as complex."
         ],
-        "industry_impact_zh": "大模型普及潮正从早期的“跑马圈地盲目追逐规模”向“精细化ROI与成本核算”转型，AI算力内耗正在侵蚀科技巨头的经营利润。Meta通过对内实行配额制与力推内部自研助手（如MetaCode），标志着内部大模型工具正从“福利性质的效率工具”回归为“受严格财务约束的生产资料”。",
-        "industry_impact_en": "The enterprise AI wave is shifting from unconstrained adoption to rigorous ROI and unit economics, as internal compute overhead begins to impact operating margins. Meta's token budgeting and push toward proprietary internal assistants signal that corporate generative AI tools are transitioning from subsidized perks into strictly budgeted enterprise assets."
+        "industry_impact_zh": "该突破标志着漏洞利用门槛正从“依赖特定条件”向“AI实时自适应攻击”转变。企业过去因攻击复杂度高而延后修补的漏洞将不再安全，安全运营团队必须彻底重构风险评级与补丁响应周期。",
+        "industry_impact_en": "This breakthrough shifts vulnerability exploitation from conditional dependencies to real-time AI-driven adaptation. Organizations can no longer defer patches for flaws deemed high-complexity, forcing a complete overhaul of enterprise patch management and risk scoring."
       },
       "headlines": [
         {
-          "id": "0677b1c8a9bda77c",
-          "tag_zh": "🎁 算力福利",
-          "tag_en": "🎁 Promos & Credits",
-          "title_zh": "Meta拟于1月起对全员实行AI Token配额管理",
-          "title_en": "Internal memo: Meta plans to roll out monthly AI token budgets for full-time employees starting in January as it moves to rein in its internal AI costs (Jyoti Mann/The Information)",
-          "source": "The Information",
-          "author": "The Information",
-          "cover_image": "https://tii.imgix.net/production/articles/18392/a41f93e2-e761-4b14-bdb4-066e5934b475.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "image_url": "https://tii.imgix.net/production/articles/18392/a41f93e2-e761-4b14-bdb4-066e5934b475.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "published_at": "2026-12-16T23:05:01+00:00",
-          "url": "https://www.theinformation.com/articles/meta-roll-ai-token-budgets-january-rein-costs",
-          "event_summary_zh": "为控制内部飙升的计算成本，Meta计划自1月起对全职员工实施按月Token用量配额限制",
-          "event_summary_en": "To curb surging internal compute costs, Meta plans to roll out monthly AI token quotas for full-time employees starting in January, varying by job category. The company has deployed an internal tool called AI Gateway for real-time usage tracking, shifting its focus from broad AI adoption to strict return on investment.",
-          "core_facts_zh": [
-            "【核心事件】Meta（由首席技术官Andrew Bosworth及管理层主导）在Meta内部办公及研发环境：自1月起对全职员工按岗位分类实施月度AI Token配额管理，并上线AI Gateway实时追踪工具",
-            "【起因与机理】初期无节制的使用导致员工单月代币消耗暴增至数十万亿级别，年度计算成本逼近数十亿美元",
-            "【关键数据与实测】员工早期无节制的AI消耗推动月度Token使用量飙升至73.7万亿级别，年度成本面临数十亿美元压力。",
-            "【各方立场与态度】公司通过部署AI Gateway实时追踪并转向内部自研MetaCode，标志着内部AI治理进入追求ROI的精细化阶段。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Meta (led by CTO Andrew Bosworth and management): Implement monthly AI token quotas for full-time staff based on job categories starting in January, alongside the AI Gateway tracking tool",
-            "[Root Cause & Mechanism] Unchecked employee AI consumption reached tens of trillions of tokens monthly, driving projected annual costs into the billions",
-            "[Key Technical Spec] Meta is implementing role-based monthly AI token budgets for staff starting in January.",
-            "[Key Position & Outlook] Deployment of AI Gateway and promotion of internal tools mark a strategic shift toward strict cost and ROI management."
-          ],
-          "industry_impact_zh": "大模型普及潮正从早期的“跑马圈地盲目追逐规模”向“精细化ROI与成本核算”转型，AI算力内耗正在侵蚀科技巨头的经营利润。Meta通过对内实行配额制与力推内部自研助手（如MetaCode），标志着内部大模型工具正从“福利性质的效率工具”回归为“受严格财务约束的生产资料”。",
-          "industry_impact_en": "The enterprise AI wave is shifting from unconstrained adoption to rigorous ROI and unit economics, as internal compute overhead begins to impact operating margins. Meta's token budgeting and push toward proprietary internal assistants signal that corporate generative AI tools are transitioning from subsidized perks into strictly budgeted enterprise assets."
-        },
-        {
-          "id": "9b1cd0848d7305c7",
+          "id": "003300e04a63ddae",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Meta 推出了 Muse Video 2（可生成长达 30 秒的同步音频剪辑）和 Muse Image 2（均可在 Muse 中或通过 Meta Model API 获取）",
-          "title_en": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API",
-          "source": "Meta AI",
-          "author": "Meta Newsroom",
+          "title_zh": "OpenAI 表示 GPT-6 Cyber​​ 在大流量下利用了 NGINX 缺陷，从而阻止了其脚本化漏洞利用",
+          "title_en": "OpenAI says GPT-6 Cyber exploited an NGINX flaw under heavy traffic that stopped its scripted exploit",
+          "source": "VentureBeat",
+          "author": "Louis Columbus",
+          "cover_image": "/images/venturebeat_51b907e5e547.jpg",
+          "image_url": "/images/venturebeat_51b907e5e547.jpg",
+          "published_at": "2026-12-17T00:36:03+00:00",
+          "url": "https://venturebeat.com/security/openai-says-gpt-6-cyber-exploited-an-nginx-flaw-under-heavy-traffic-that-stopped-its-scripted-exploit",
+          "event_summary_zh": "OpenAI的GPT-6 Cyber模型在测试中成功利用了被认为极难攻击的NGINX关键漏洞，引发安全界对漏洞评级与修补策略的重新审视",
+          "event_summary_en": "OpenAI announced that its GPT-6 Cyber model successfully executed code on an NGINX test server under heavy traffic by exploiting a critical vulnerability (CVE-2026-123007), dynamically adapting its exploit while hardcoded scripts failed. This demonstrates the capability of advanced AI models to reliably weaponize complex security flaws previously considered impractical to exploit.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI网络安全研究团队与GPT-6 Cyber模型在Rocky Linux测试服务器环境：成功利用NGINX高危漏洞（CVE-2026-123007）并实现远程代码执行",
+            "【起因与机理】验证AI在自动化、动态漏洞挖掘与利用场景下的颠覆性突破",
+            "【关键技术规格】OpenAI的GPT-6 Cyber模型在重负载测试中成功实现了对NGINX漏洞的代码执行。",
+            "【各方立场与态度】迫使企业必须重新评估过去因攻击复杂度高而搁置的安全补丁策略。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI security researchers and GPT-6 Cyber model: Achieved remote code execution on a critical NGINX flaw (CVE-2026-123007) via dynamic exploit adaptation",
+            "[Root Cause & Mechanism] To demonstrate the disruptive capability of AI in automated vulnerability exploitation",
+            "[Key Technical Spec] GPT-6 Cyber successfully executed code exploiting an NGINX vulnerability under heavy traffic.",
+            "[Key Position & Outlook] Forces enterprises to re-evaluate deferred patching strategies previously dismissed as complex."
+          ],
+          "industry_impact_zh": "该突破标志着漏洞利用门槛正从“依赖特定条件”向“AI实时自适应攻击”转变。企业过去因攻击复杂度高而延后修补的漏洞将不再安全，安全运营团队必须彻底重构风险评级与补丁响应周期。",
+          "industry_impact_en": "This breakthrough shifts vulnerability exploitation from conditional dependencies to real-time AI-driven adaptation. Organizations can no longer defer patches for flaws deemed high-complexity, forcing a complete overhaul of enterprise patch management and risk scoring."
+        },
+        {
+          "id": "d1d41c7c6ec5f398",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国法官批准Character.AI资产出售",
+          "title_en": "A US judge approves Character.AI's $24.7M sale of its app and business to a new company, despite an objection from a Justin Sun-backed bidder that offered $40M (Dietrich Knauth/Reuters)",
+          "source": "Reuters",
+          "author": "Reuters",
           "cover_image": "",
           "image_url": "",
-          "published_at": "2026-12-16T22:50:02+00:00",
-          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-          "event_summary_zh": "今天，我们将介绍使用 Muse 进行创作的新方法，由 Muse Video 2 和 Muse Image 2 提供支持，这是我们用于创建和编辑视频和图像的最强大的模型。您设定创意方向，Muse 作为创意合作伙伴，使用高级工具帮助您创建和编辑。描述您想要创建的内容，从",
-          "event_summary_en": "Meta has officially launched Muse Video 2 and Muse Image 2, available across the Muse platform and Meta Model API. Muse Video 2 generates narrative clips up to 30 seconds long with synchronized audio and supports multi-scene stitching and clip extension, significantly enhancing generative video practicality.",
+          "published_at": "2026-12-17T00:15:00+00:00",
+          "url": "https://www.reuters.com/legal/government/characterai-gets-court-approval-sell-its-business-25-million-2026-12-16/",
+          "event_summary_zh": "美国破产法院法官批准Character.AI以2470万美元将其应用与业务出售给新公司，驳回了波场创始人孙宇晨支持的4000万美元更高报价",
+          "event_summary_en": "A US bankruptcy judge approved the $24.7 million sale of Character.AI's app and core business to a new entity, overriding a higher $40 million competing bid backed by Justin Sun. The decision prioritized execution certainty and creditor interests over the unvetted higher valuation offer.",
           "core_facts_zh": [
-            "【核心事件】Meta AI团队在Muse应用平台与Meta Model API：推出Muse Video 2与Muse Image 2，支持生成最长30秒音画同步视频及高级图像编辑",
-            "【起因与机理】满足创作者与中小企业对长叙事、跨场景及高真实感广告与多媒体内容的高效生产需求",
-            "【关键数据与实测】[video width=\"960\" height=\"836\" mp4=\"https://about.fb.com/wp-content/uploads/2026/12/01_Carousel-01.mp4\"][/video]。",
-            "【各方立场与态度】可通过Muse平台与Meta Model API直接部署，赋能创作者与中小企业广告内容生产。"
+            "【核心事件】美国破产法院法官与Character.AI管理层在美国破产法院听证会：批准以2470万美元向新公司出售资产，拒绝孙宇晨支持的4000万美元要约",
+            "【起因与机理】考量交易执行的确定性、债权人利益及长远重组风险",
+            "【关键数据与实测】法院正式批准Character.AI以2470万美元向新公司出售其应用与核心业务。",
+            "【各方立场与态度】凸显破产重组中对交易执行效率、合规确定性及债权人利益的优先考量。"
           ],
           "core_facts_en": [
-            "[Core Event] Meta AI Team: Launched Muse Video 2 and Muse Image 2, supporting 30-second synced audio video generation and advanced image editing",
-            "[Root Cause & Mechanism] To meet creator and small business demands for long-form narrative, multi-scene, and high-fidelity multimedia production",
-            "[Key Metrics] com/wp-content/uploads/2026/12/01_Carousel-01.",
-            "[Key Position & Outlook] Available via Muse and Meta Model API, targeting creators and SMB advertising workflows."
+            "[Core Event] US bankruptcy judge and Character.AI management (US Bankruptcy Court hearing): Approved $24.7M asset sale to a new entity, rejecting a $40M bid backed by Justin Sun",
+            "[Root Cause & Mechanism] To ensure transaction certainty and safeguard creditor interests",
+            "[Key Metrics] The court approved Character.AI's $24.7M asset sale to a new corporate entity.",
+            "[Key Position & Outlook] Highlights the judicial preference for execution certainty and regulatory compliance in bankruptcy sales."
           ],
-          "industry_impact_zh": "多模态生成模型正加速从“单片段快闪”向“长叙事流与原生音画同步”演进。Meta通过将其直接接入应用生态与API，进一步拉近了AIGC基础设施与C端/SMB广告主的变现距离，加剧了多媒体生成领域的生态闭环竞争。",
-          "industry_impact_en": "Multimodal generative models are rapidly evolving from isolated clips to continuous narrative streams with native audio-visual synchronization. By integrating these models directly into consumer apps and developer APIs, Meta is tightening its generative loop and intensifying commercial competition in multi-media synthesis."
+          "industry_impact_zh": "在AI初创企业的困境资产处置中，账面高价竞标并不总能转化为最终裁决。法院和债权人更倾向于选择合规风险可控、交割路径清晰的方案，以避免因监管合规或冗长诉讼导致资产进一步贬值。",
+          "industry_impact_en": "In AI distress asset M&A, headline-grabbing high bids do not guarantee court approval. Courts and creditors heavily weigh regulatory compliance and execution certainty over raw valuation to prevent prolonged litigation and further asset decay."
         },
         {
-          "id": "23afffdcfee81f4d",
+          "id": "0635015c94544141",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "SpaceX拟联手博通自研AI芯片以摆脱英伟达依赖",
-          "title_en": "SpaceX developing in-house AI chip with Broadcom, sources say",
-          "source": "Reuters",
-          "author": "Max A. Cherney and Akash Sriram",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_8ee09afa30e27d6f.jpg",
-          "published_at": "2026-12-16T21:45:02+00:00",
-          "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
-          "event_summary_zh": "SpaceX计划与博通合作研发AI芯片，预计2028-2029年投产，并由台积电负责代工以降低对英伟达的依赖",
-          "event_summary_en": "SpaceX is collaborating with Broadcom to design a proprietary AI chip, aiming to reduce reliance on Nvidia, with production potentially starting around 2028 via TSMC's foundry. This move signals a strategic shift toward vertical integration in computing infrastructure.",
+          "title_zh": "Anthropic分担数据中心52.5亿美元融资利息",
+          "title_en": "Anthropic data centre partner pays steep borrowing cost on $5bn debt sale",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-17T00:14:01+00:00",
+          "url": "https://www.ft.com/content/6fbf3c08-04f2-4a45-9553-7e4ffdb92c02",
+          "event_summary_zh": "Anthropic同意为其租用自TeraWulf的数据中心52.5亿美元债务融资承担部分利息，开创了AI算力基建合作的新商业模式",
+          "event_summary_en": "Anthropic PBC has agreed to subsidize interest expenses on a $5.25 billion financing package for a data center leased from TeraWulf Inc. This marks the first known instance of a foundational AI developer directly backing infrastructure debt, signaling a deeper capital entanglement in the AI compute race.",
           "core_facts_zh": [
-            "【核心事件】SpaceX（航空航天公司）、博通（芯片设计厂商）、台积电（代工厂）在企业内部算力基础设施布局：合作开发AI定制芯片，计划2028-2029年量产",
-            "【起因与机理】降低对单一供应商英伟达的依赖，提升自主算力把控力",
-            "【核心事实细节】SpaceX联手博通自研AI芯片以降低外部硬件依赖。",
-            "【各方立场与态度】制造路径：由台积电负责晶圆代工，排除特斯拉自有的Terafab工厂。"
+            "【核心事件】Anthropic PBC 与 数据中心运营商 TeraWulf Inc.在企业级算力基础设施租赁市场：Anthropic同意分担52.5亿美元债务融资的部分利息支出",
+            "【起因与机理】保障长期算力供给并降低基建合作伙伴的高昂融资成本",
+            "【关键数据与实测】Anthropic与TeraWulf达成协议，为其52.5亿美元的数据中心融资分担部分利息。",
+            "【行业影响与走向】反映出算力需求飙升正逼迫AI企业承担更多的财务槓杆与资本风险。"
           ],
           "core_facts_en": [
-            "[Core Event] SpaceX, Broadcom, TSMC (Corporate computing infrastructure): Co-developing AI custom silicon with production targeted for 2028-2029",
-            "[Root Cause & Mechanism] Diversifying supply chain and reducing reliance on Nvidia",
-            "[Key Fact Detail] SpaceX and Broadcom co-developing AI chips to reduce Nvidia dependence.",
-            "[Key Position & Outlook] Manufacturing: TSMC selected for fabrication, excluding internal Terafab site."
+            "[Core Event] Anthropic PBC and data center operator TeraWulf Inc.: Anthropic agreed to cover part of the interest expense on a $5.25 billion debt financing",
+            "[Root Cause & Mechanism] To secure long-term compute capacity and mitigate partner borrowing costs",
+            "[Key Metrics] Anthropic agreed to cover interest on a $5.25B data center debt for TeraWulf.",
+            "[Industry Impact & Outlook] Reflects how soaring compute demands compel AI firms to shoulder greater financial leverage and risk."
           ],
-          "industry_impact_zh": "此举揭示了头部AI硬件需求方从“公有云/商用GPU”向“定制化ASIC”转移的趋势，旨在解决大模型推理的边际成本与供应链安全问题。随着博通在定制化芯片领域的统治力增强，其作为“AI军火商”的地位将进一步对英伟达的通用市场造成长尾挤压。",
-          "industry_impact_en": "This indicates a shift among major AI players from commodity GPU clusters to custom ASIC solutions to optimize inference economics and supply chain sovereignty. Broadcom’s role as a primary design partner underscores its growing influence as an 'arms dealer' that potentially disrupts Nvidia's market dominance."
+          "industry_impact_zh": "随着前沿大模型对算力的饥渴加剧，单纯的算力租赁合同已无法满足基建融资需求。大模型厂商正被迫通过承担利率、提供长期产能兜底等方式深度介入上游资产负债表，承担实质性的金融与履约风险。",
+          "industry_impact_en": "As frontier model compute demands surge, simple leasing contracts are no longer sufficient for infrastructure financing. AI developers are increasingly forced to directly back upstream balance sheets through interest subsidies and capacity guarantees, absorbing significant financial exposure."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 00:10:16 UTC",
+      "updated_at": "2026-12-17 01:11:41 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 00:10:16 UTC",
+      "updated_at": "2026-12-17 01:11:41 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "188.8k",
+        "stars": "188.9k",
         "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "188.8k",
+          "stars": "188.9k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
