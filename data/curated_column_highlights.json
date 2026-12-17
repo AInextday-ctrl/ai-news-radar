@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 22:11:35 UTC",
+  "generated_at": "2026-12-17 23:11:42 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 22:11:35 UTC",
+      "updated_at": "2026-12-17 23:11:42 UTC",
       "headline_item": {
-        "id": "6d6aa820951b1ddc",
+        "id": "8fe277a2e84e8b22",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美商务部长卢特尼克陷芯片走私听证风波",
-        "title_en": "Congress found a guy they’re madder at than Jensen Huang",
-        "source": "The Verge",
-        "author": "Lauren Feiner",
-        "cover_image": "https://ainewsradar.xyz/images/verge_771c21f4910963f9.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_771c21f4910963f9.jpg",
-        "published_at": "2026-12-17T21:56:23+00:00",
-        "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
-        "event_summary_zh": "美商务部长卢特尼克因监管不力导致英伟达芯片流入中国，在参议院听证会上遭受两党议员的严厉质询",
-        "event_summary_en": "Commerce Secretary Howard Lutnick faced intense bipartisan scrutiny in the Senate Banking Committee regarding the smuggling of advanced Nvidia chips to China via entities like Megaspeed. Senators questioned his effectiveness and the delayed enforcement of export control list entries, while Lutnick attempted to deflect responsibility by citing inter-agency coordination challenges.",
+        "title_zh": "支付巨头Block承认洗钱违规并达成和解",
+        "title_en": "Block agrees to pay $964.4 million, admits Cash App anti-money laundering failures",
+        "source": "Reuters",
+        "author": "Reuters",
+        "cover_image": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
+        "image_url": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
+        "published_at": "2026-12-17T22:30:01+00:00",
+        "url": "https://www.reuters.com/legal/government/payments-firm-block-agrees-964-million-us-settlement-over-cash-app-2026-12-17/",
+        "event_summary_zh": "Block就Cash App反洗钱违规与美国司法部达成三年延期起诉协议，同意支付9.644亿美元罚金",
+        "event_summary_en": "Block, the operator of Cash App, has entered a three-year deferred prosecution agreement with the US Department of Justice, admitting willful violations of the Bank Secrecy Act and anti-money laundering controls between November 2019 and March 2023. The company agreed to pay $964.4 million in total forfeitures and criminal penalties, with $200 million credited from prior 2025 regulatory resolutions. The scrutiny stems from a March 2023 short-seller report by Hindenburg Research that exposed severe vulnerabilities in duplicate accounts and fraud prevention.",
         "core_facts_zh": [
-          "【核心事件】霍华德·卢特尼克（美国商务部长）在美国参议院银行委员会听证会：就芯片非法走私至中国的监管缺位进行辩解，并遭到议员质疑其管理能力",
-          "【起因与机理】针对针对英伟达先进芯片流入中国的安全担忧及出口管制列表执行滞后的问责",
-          "【调查与监管诉求】卢特尼克因英伟达芯片非法流入中国面临国会问责。",
-          "【核心诉求与态度】国会对其个人能力及商务部执行效能表示强烈不满。"
+          "【核心事件】美国司法部与支付技术公司Block（Cash App运营方）：Block承认违反《银行保密法》并签署三年延期起诉协议，同意支付9.644亿美元的没收金与刑事罚金",
+          "【起因与机理】2019至2023年期间平台反洗钱内控失效、客户身份验证（KYC）不足及无限账户开设漏洞遭到做空机构及联邦调查",
+          "【关键数据与实测】罚金总额达9.644亿美元，包含没收金与刑事罚金，允许抵扣前期2亿美元和解款。",
+          "【各方立场与态度】公司需彻底重组反洗钱合规项目并按年向司法部提交整改报告。"
         ],
         "core_facts_en": [
-          "[Core Event] Howard Lutnick (US Secretary of Commerce) (Senate Banking Committee hearing): Defending agency performance amid allegations of lax enforcement against illegal chip smuggling to China",
-          "[Root Cause & Mechanism] Concerns over national security risks posed by the illicit transfer of advanced AI hardware to foreign adversaries",
-          "[Regulatory & Investigation Focus] Lutnick faces intense Congressional scrutiny over Nvidia chip smuggling to China.",
-          "[Key Position & Outlook] Legislators express profound dissatisfaction with the Secretary's performance and management accountability."
+          "[Core Event] US Department of Justice and Block (operator of Cash App): Block admitted Bank Secrecy Act violations, entered a 3-year deferred prosecution agreement, and agreed to pay $964.4 million in penalties",
+          "[Root Cause & Mechanism] Systemic failures in anti-money laundering controls, inadequate KYC, and unlimited account creation from 2019 to 2023 exposed by Hindenburg Research",
+          "[Key Metrics] Total financial penalties reached $964.4 million with credits from prior resolutions.",
+          "[Key Position & Outlook] Mandatory complete overhaul of AML programs and annual reporting to the DOJ."
         ],
-        "industry_impact_zh": "此事件反映出美国政府在AI芯片出口管制上的部门割裂与执行乏力，同时也暗示了未来美国将进一步强化针对AI研发人员的背景审核，试图以更激进的安全合规手段补齐供应链防御缺口。",
-        "industry_impact_en": "This incident exposes bureaucratic friction and enforcement gaps within US export controls. It signals a move toward more intrusive personnel security vetting for AI researchers as a desperate measure to tighten the supply chain defense perimeter."
+        "industry_impact_zh": "此次巨额罚单与延期起诉协议标志着美国监管机构对金融科技（Fintech）平台合规漏洞的零容忍态度正全面向传统银行看齐。随着合规整改成本的陡增和第三方独立审计的常态化，依靠无序扩张获取流量的灰产套利空间已被彻底压缩，合规能力将成为决定支付与加密初创企业生死存亡的核心护城河。",
+        "industry_impact_en": "This massive settlement signals a definitive end to the regulatory arbitrage that fueled early fintech growth, holding digital financial platforms to traditional banking standards. As compliance and mandatory annual reporting become existential overheads, robust internal controls will permanently replace aggressive user acquisition as the primary metric of enterprise valuation."
       },
       "headlines": [
+        {
+          "id": "8fe277a2e84e8b22",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "支付巨头Block承认洗钱违规并达成和解",
+          "title_en": "Block agrees to pay $964.4 million, admits Cash App anti-money laundering failures",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
+          "published_at": "2026-12-17T22:30:01+00:00",
+          "url": "https://www.reuters.com/legal/government/payments-firm-block-agrees-964-million-us-settlement-over-cash-app-2026-12-17/",
+          "event_summary_zh": "Block就Cash App反洗钱违规与美国司法部达成三年延期起诉协议，同意支付9.644亿美元罚金",
+          "event_summary_en": "Block, the operator of Cash App, has entered a three-year deferred prosecution agreement with the US Department of Justice, admitting willful violations of the Bank Secrecy Act and anti-money laundering controls between November 2019 and March 2023. The company agreed to pay $964.4 million in total forfeitures and criminal penalties, with $200 million credited from prior 2025 regulatory resolutions. The scrutiny stems from a March 2023 short-seller report by Hindenburg Research that exposed severe vulnerabilities in duplicate accounts and fraud prevention.",
+          "core_facts_zh": [
+            "【核心事件】美国司法部与支付技术公司Block（Cash App运营方）：Block承认违反《银行保密法》并签署三年延期起诉协议，同意支付9.644亿美元的没收金与刑事罚金",
+            "【起因与机理】2019至2023年期间平台反洗钱内控失效、客户身份验证（KYC）不足及无限账户开设漏洞遭到做空机构及联邦调查",
+            "【关键数据与实测】罚金总额达9.644亿美元，包含没收金与刑事罚金，允许抵扣前期2亿美元和解款。",
+            "【各方立场与态度】公司需彻底重组反洗钱合规项目并按年向司法部提交整改报告。"
+          ],
+          "core_facts_en": [
+            "[Core Event] US Department of Justice and Block (operator of Cash App): Block admitted Bank Secrecy Act violations, entered a 3-year deferred prosecution agreement, and agreed to pay $964.4 million in penalties",
+            "[Root Cause & Mechanism] Systemic failures in anti-money laundering controls, inadequate KYC, and unlimited account creation from 2019 to 2023 exposed by Hindenburg Research",
+            "[Key Metrics] Total financial penalties reached $964.4 million with credits from prior resolutions.",
+            "[Key Position & Outlook] Mandatory complete overhaul of AML programs and annual reporting to the DOJ."
+          ],
+          "industry_impact_zh": "此次巨额罚单与延期起诉协议标志着美国监管机构对金融科技（Fintech）平台合规漏洞的零容忍态度正全面向传统银行看齐。随着合规整改成本的陡增和第三方独立审计的常态化，依靠无序扩张获取流量的灰产套利空间已被彻底压缩，合规能力将成为决定支付与加密初创企业生死存亡的核心护城河。",
+          "industry_impact_en": "This massive settlement signals a definitive end to the regulatory arbitrage that fueled early fintech growth, holding digital financial platforms to traditional banking standards. As compliance and mandatory annual reporting become existential overheads, robust internal controls will permanently replace aggressive user acquisition as the primary metric of enterprise valuation."
+        },
         {
           "id": "6d6aa820951b1ddc",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此举标志着大城市针对平台经济物流末端的监管进入精细化约束阶段，亚马逊面临的不仅是人力成本上升，更是其高度集权的物流调度网络必须向合规化、分布式管理进行范式转型。",
           "industry_impact_en": "This development signifies a shift toward granular regulation of the logistics tail in the platform economy. Amazon faces not just increased labor costs, but a necessary paradigm shift for its highly centralized logistics network toward compliance-driven, distributed management."
-        },
-        {
-          "id": "3d0b825cbf4a755c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Perplexity推出面向工程研发的AI代理",
-          "title_en": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task",
-          "source": "Perplexity",
-          "author": "Perplexity",
-          "cover_image": "https://cdn.sanity.io/images/aqo64vfr/production/8b9e8cffb32fe3bb0f7a0f8c8f364b864c84217c-2160x1080.png?rect=52,0,2057,1080&w=1200&h=630&fm=jpg&q=80&fit=crop",
-          "image_url": "https://cdn.sanity.io/images/aqo64vfr/production/8b9e8cffb32fe3bb0f7a0f8c8f364b864c84217c-2160x1080.png?rect=52,0,2057,1080&w=1200&h=630&fm=jpg&q=80&fit=crop",
-          "published_at": "2026-12-17T21:20:00+00:00",
-          "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
-          "event_summary_zh": "Perplexity推出“Perplexity for Engineering”，支持跨环境代码开发及多模型灵活调用",
-          "event_summary_en": "Perplexity launched 'Perplexity for Engineering,' a coding agent designed to streamline multi-environment development across local, remote, and cloud setups. It allows developers to switch between various frontier models mid-task within a single workflow and utilizes 'Perplexity Teammates' for persistent, long-running processes, significantly reducing friction in complex coding tasks.",
-          "core_facts_zh": [
-            "【核心事件】Perplexity在企业开发者工具市场：推出支持多环境部署、模型自由切换与持久化任务的AI编程代理",
-            "【起因与机理】满足软件工程师在复杂环境下并行处理多功能开发的需求",
-            "【关键技术规格】支持跨本地、远程及云端的代码部署。",
-            "【各方立场与态度】引入持久化代理以执行离线长周期任务。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Perplexity (Enterprise developer tool market): Launched an AI coding agent with multi-environment support, model switching, and persistent task handling",
-            "[Root Cause & Mechanism] To address the needs of software engineers working across complex parallel development environments",
-            "[Key Metrics] Computer achieves this at cost parity with Antigravity, 21% lower API cost than Codex, and 28% lower API cost than Claude Code.",
-            "[Key Position & Outlook] Introduces persistent agents for long-running workflows."
-          ],
-          "industry_impact_zh": "AI编程工具正在从简单的“代码补全”向“多模型编排”转型。Perplexity此举旨在占据开发者工作流的控制枢纽，通过允许任务级模型切换，降低对单一模型供应商的深度绑定，形成灵活的模型中立平台生态。",
-          "industry_impact_en": "AI programming tools are transforming from simple \"code completion\" to \"multi-model orchestration\". Perplexity's move aims to occupy the control hub of developer workflows, reduce deep binding to a single model supplier by allowing task-level model switching, and form a flexible model-neutral platform ecosystem."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 22:11:35 UTC",
+      "updated_at": "2026-12-17 23:11:42 UTC",
       "author": "Yann LeCun",
       "author_handle": "@ylecun",
       "author_role_zh": "Meta 首席AI科学家 / 深度学习三巨头 / 图灵奖得主",
@@ -176,34 +176,6 @@
           },
           "published_at": "2026-12-17T21:05:26+00:00",
           "url": "https://x.com/ylecun/status/2133669923964833979"
-        },
-        {
-          "id": "4708142a4bc35287",
-          "name": "Sam Altman",
-          "handle": "@sama",
-          "role_zh": "OpenAI CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/sama",
-          "topic_zh": "Sam Altman 行业前沿观",
-          "topic_en": "Sam Altman on AI",
-          "event_context_zh": "据 𝕏 (Twitter) 报道（技术焦点：硅谷焦点推文）：（以及您信用卡上数百美元的零件、电机等支出授权），更多技术实测与行业影响持续跟踪。",
-          "event_context_en": "(And several hundred dollars of spend authorization on your credit card for parts, motors, etc.)",
-          "quote_zh": "（以及您信用卡上数百美元的零件、电机等支出授权）",
-          "quote_en": "(And several hundred dollars of spend authorization on your credit card for parts, motors, etc.)",
-          "thesis_zh": "深入探讨Sam Altman 行业前沿观的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Sam Altman on AI, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "",
-            "likes": "",
-            "comments": "",
-            "retweets": "",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-16T23:07:22+00:00",
-          "url": "https://x.com/sama/status/2133338224638742597"
         },
         {
           "id": "5765f0fec8eb89bb",
@@ -262,6 +234,34 @@
           "url": "https://x.com/DarioAmodei/status/2133656852638634030"
         },
         {
+          "id": "9f3fc48f885a9329",
+          "name": "OpenAI Developers",
+          "handle": "@OpenAIDevs",
+          "role_zh": "OpenAI 开发者官方平台",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/openai",
+          "topic_zh": "OpenAI Developer",
+          "topic_en": "OpenAI Developers on",
+          "event_context_zh": "GPT-Astra 6.3，可能是机器人技术的 GPT 时刻。",
+          "event_context_en": "GPT-Astra 6.3, might be the GPT moment for robotics.",
+          "quote_zh": "GPT-Astra 6.3，可能是机器人技术的 GPT 时刻。",
+          "quote_en": "GPT-Astra 6.3, might be the GPT moment for robotics.",
+          "thesis_zh": "深入探讨OpenAI Developer的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in OpenAI Developers on, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "6.2k",
+            "likes": "87",
+            "comments": "10",
+            "retweets": "4",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-17T22:17:42+00:00",
+          "url": "https://x.com/OpenAIDevs/status/2133688112195006774"
+        },
+        {
           "id": "2a47c8ce7e108698",
           "name": "Claude Developers",
           "handle": "@ClaudeDevs",
@@ -293,16 +293,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 22:11:35 UTC",
+      "updated_at": "2026-12-17 23:11:42 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "25.4k",
-        "weekly_growth_zh": "本周暴增 +23,377 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+23,377 ★ this week · 24H Trending Breakout",
+        "stars": "25.6k",
+        "weekly_growth_zh": "本周暴增 +23,530 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+23,530 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -311,12 +311,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +23,377 Stars (总星标 25,410)",
+          "📈 社区热度指数级飙升：本周新增 +23,530 Stars (总星标 25,576)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +23,377 stars this week (25,410 total)",
+          "📈 Exponential community momentum: +23,530 stars this week (25,576 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -331,9 +331,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "25.4k",
-          "weekly_growth_zh": "本周暴增 +23,377 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+23,377 ★ this week · 24H Trending Breakout",
+          "stars": "25.6k",
+          "weekly_growth_zh": "本周暴增 +23,530 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+23,530 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -342,12 +342,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +23,377 Stars (总星标 25,410)",
+            "📈 社区热度指数级飙升：本周新增 +23,530 Stars (总星标 25,576)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +23,377 stars this week (25,410 total)",
+            "📈 Exponential community momentum: +23,530 stars this week (25,576 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -361,7 +361,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "191.7k",
+          "stars": "191.8k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
