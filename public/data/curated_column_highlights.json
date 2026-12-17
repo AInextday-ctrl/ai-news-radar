@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 20:09:22 UTC",
+  "generated_at": "2026-12-17 20:43:38 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 20:09:22 UTC",
+      "updated_at": "2026-12-17 20:43:39 UTC",
       "headline_item": {
-        "id": "07c1eceeef720628",
-        "tag_zh": "⚡ 职场提效",
-        "tag_en": "⚡ Workplace AI",
-        "title_zh": "Meta公布2027年AI路线图：聚焦Muse、设备及WhatsApp智能体",
-        "title_en": "Internal memo: Chief Product Officer Chris Cox lays out Meta's 2027 AI agenda, including Muse for large companies in H1, new AI devices, and WhatsApp AI agents (Jyoti Mann/The Information)",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18400/2f806646-21e4-47fe-a772-2e2db5ba8478.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18400/2f806646-21e4-47fe-a772-2e2db5ba8478.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-17T19:45:01+00:00",
-        "url": "https://www.theinformation.com/articles/meta-plans-enterprise-version-muse-assistant-first-half-2027",
-        "event_summary_zh": "Meta首席产品官Chris Cox在内部备忘录中披露了2027年AI战略，计划于上半年面向大企业推出Muse助手、新款AI硬件及WhatsApp AI智能体",
-        "event_summary_en": "Meta Chief Product Officer Chris Cox outlined the company's 2027 AI agenda in an internal memo, detailing plans to launch the Muse AI assistant for large enterprises in the first half of the year, alongside new AI-powered hardware devices and integrated WhatsApp AI agents.",
+        "id": "4e8e18611ed5b4ee",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "AT&T因泄露数千万用户数据被罚5900万美元",
+        "title_en": "AT&T to Pay $59 Million to Settle Allegations It Failed to Protect Customer Data",
+        "source": "Wall Street Journal",
+        "author": "Elias Schisgall",
+        "cover_image": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
+        "published_at": "2026-12-17T20:20:01+00:00",
+        "url": "https://www.wsj.com/business/telecom/at-t-to-pay-59-million-to-settle-allegations-it-failed-to-protect-customer-data-f5ec1254",
+        "event_summary_zh": "AT&T同意支付5900万美元达成数据泄露和解，并将收紧安全合规实践",
+        "event_summary_en": "AT&T agreed to a $59 million settlement led by a coalition of 43 state attorneys general, spearheaded by New York Attorney General Letitia James, over allegations of failing to protect customer personal data in major breaches. Investigations revealed that vulnerabilities exposed tens of millions of records and that the company delayed timely notifications to affected users.",
         "core_facts_zh": [
-          "【核心事件】Meta首席产品官Chris Cox：披露2027年AI议程，涵盖上半年面向大企业的Muse助手、新型AI设备及WhatsApp AI智能体",
-          "【起因与机理】巩固其在消费级与企业级AI应用市场的生态闭环与变现能力",
-          "【核心事实细节】核心主体与高管动向：Meta CPO Chris Cox发布2027年AI战略路线图。",
-          "【行业影响与走向】行业影响与战略意图：打通社交流量与终端硬件，抢占企业级与消费级AI应用高地。"
+          "【核心事件】AT&T 与由纽约州总检察长莱蒂蒂亚·詹姆斯领衔的43个州总检察长联盟：AT&T同意支付5900万美元罚金并大幅收紧事件响应、数据防泄漏及第三方供应商管理等安全合规实践",
+          "【起因与机理】公司在2019至2024年间发生多起严重数据泄露与凭证滥用事件，导致数千万敏感客户记录遭窃并流向暗网且未及时通报",
+          "【关键数据与实测】43个州总检察长联盟指控AT&T未能保护数千万客户数据并隐瞒泄露事实。",
+          "【各方立场与态度】暴露了企业在第三方云平台权限配置疏漏及未启用多因子认证等合规死角。"
         ],
         "core_facts_en": [
-          "[Core Event] Chris Cox, Chief Product Officer at Meta (Internal corporate strategic memo): Laid out the 2027 AI agenda including enterprise Muse in H1, new AI hardware devices, and WhatsApp AI agents",
-          "[Root Cause & Mechanism] To solidify monetization pipelines and ecosystem lock-in across consumer and enterprise AI applications",
-          "[Key Technical Spec] Core action & key actor: Meta CPO Chris Cox unveiled the 2027 AI roadmap.",
-          "[Industry Impact & Outlook] Impact & outlook: Bridging social traffic and hardware to capture enterprise and consumer AI markets."
+          "[Core Event] AT&T and a coalition of 43 state attorneys general led by New York AG Letitia James: AT&T agreed to a $59 million penalty and mandated stricter security practices including incident response and vendor management",
+          "[Root Cause & Mechanism] Multiple data breaches between 2019 and 2024 exposed tens of millions of sensitive customer records without timely disclosure",
+          "[Key Metrics] AT&T agreed to a $59 million settlement and mandated security practice overhauls.",
+          "[Scope & Next Steps] Exposed critical compliance flaws including third-party cloud misconfigurations and lack of MFA."
         ],
-        "industry_impact_zh": "Meta通过将Muse企业级工具与WhatsApp庞大通信网络深度耦合，正试图绕过传统云厂商的中间环节，直接在垂直社交与办公场景构建低获客成本的闭环生态。这种“端侧硬件+高频社交流量”的组合拳，逼迫竞争对手必须加快从单一模型向全栈生态交付转型的步伐。",
-        "industry_impact_en": "By coupling enterprise tools like Muse with WhatsApp's vast communication network, Meta is bypassing traditional cloud intermediaries to build low-acquisition-cost closed ecosystems in high-frequency social and workspace scenarios. This combination of edge hardware and social traffic forces competitors to accelerate their transition from standalone models to full-stack ecosystem delivery."
+        "industry_impact_zh": "多州总检察长联合执法的常态化显著抬高了电信与数字基础设施运营商的合规成本，强制多因子认证与供应链安全审计已成硬性监管红线。此次事件凸显出传统巨头在云端第三方工作区权限管理和内部凭证治理上的严重短板，预计未来针对基础设施供应链的安全问责将更为严厉。",
+        "industry_impact_en": "Multi-state coalition enforcement significantly raises compliance costs for telecommunications and digital infrastructure operators, turning MFA and security audits into hard regulatory baselines. This case exposes severe vulnerabilities in cloud workspace privilege management and internal credential governance among legacy giants, pointing toward stricter accountability for infrastructure supply chains."
       },
       "headlines": [
+        {
+          "id": "4e8e18611ed5b4ee",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AT&T因泄露数千万用户数据被罚5900万美元",
+          "title_en": "AT&T to Pay $59 Million to Settle Allegations It Failed to Protect Customer Data",
+          "source": "Wall Street Journal",
+          "author": "Elias Schisgall",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
+          "published_at": "2026-12-17T20:20:01+00:00",
+          "url": "https://www.wsj.com/business/telecom/at-t-to-pay-59-million-to-settle-allegations-it-failed-to-protect-customer-data-f5ec1254",
+          "event_summary_zh": "AT&T同意支付5900万美元达成数据泄露和解，并将收紧安全合规实践",
+          "event_summary_en": "AT&T agreed to a $59 million settlement led by a coalition of 43 state attorneys general, spearheaded by New York Attorney General Letitia James, over allegations of failing to protect customer personal data in major breaches. Investigations revealed that vulnerabilities exposed tens of millions of records and that the company delayed timely notifications to affected users.",
+          "core_facts_zh": [
+            "【核心事件】AT&T 与由纽约州总检察长莱蒂蒂亚·詹姆斯领衔的43个州总检察长联盟：AT&T同意支付5900万美元罚金并大幅收紧事件响应、数据防泄漏及第三方供应商管理等安全合规实践",
+            "【起因与机理】公司在2019至2024年间发生多起严重数据泄露与凭证滥用事件，导致数千万敏感客户记录遭窃并流向暗网且未及时通报",
+            "【关键数据与实测】43个州总检察长联盟指控AT&T未能保护数千万客户数据并隐瞒泄露事实。",
+            "【各方立场与态度】暴露了企业在第三方云平台权限配置疏漏及未启用多因子认证等合规死角。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AT&T and a coalition of 43 state attorneys general led by New York AG Letitia James: AT&T agreed to a $59 million penalty and mandated stricter security practices including incident response and vendor management",
+            "[Root Cause & Mechanism] Multiple data breaches between 2019 and 2024 exposed tens of millions of sensitive customer records without timely disclosure",
+            "[Key Metrics] AT&T agreed to a $59 million settlement and mandated security practice overhauls.",
+            "[Scope & Next Steps] Exposed critical compliance flaws including third-party cloud misconfigurations and lack of MFA."
+          ],
+          "industry_impact_zh": "多州总检察长联合执法的常态化显著抬高了电信与数字基础设施运营商的合规成本，强制多因子认证与供应链安全审计已成硬性监管红线。此次事件凸显出传统巨头在云端第三方工作区权限管理和内部凭证治理上的严重短板，预计未来针对基础设施供应链的安全问责将更为严厉。",
+          "industry_impact_en": "Multi-state coalition enforcement significantly raises compliance costs for telecommunications and digital infrastructure operators, turning MFA and security audits into hard regulatory baselines. This case exposes severe vulnerabilities in cloud workspace privilege management and internal credential governance among legacy giants, pointing toward stricter accountability for infrastructure supply chains."
+        },
+        {
+          "id": "94111efe2f0a6da6",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic推出全平台桌面端AI听写功能",
+          "title_en": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_b3269226c99e1b3f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_b3269226c99e1b3f.jpg",
+          "published_at": "2026-12-17T20:02:05+00:00",
+          "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
+          "event_summary_zh": "Anthropic发布桌面端听写功能Quick Write，支持多平台和数十种语言",
+          "event_summary_en": "Anthropic has launched a beta dictation feature named 'Quick Write' for its Claude desktop app, enabling users to dictate directly into nearly any desktop application or website via keyboard shortcuts on Mac, Windows, and Linux. The AI automatically cleans up transcribed text, operating only while hotkeys are held without capturing screenshots, available across free and premium tiers.",
+          "core_facts_zh": [
+            "【核心事件】人工智能企业 Anthropic：推出支持快捷键调用的AI实时听写与文本清洗功能Quick Write",
+            "【起因与机理】满足用户在桌面各应用场景中对高效语音交互与文本无缝流转的刚性需求",
+            "【核心事实细节】Anthropic在Claude桌面端推出Quick Write语音听写测试功能。",
+            "【涉及范围与推进】强调隐私合规控制，不持久化存储音频，覆盖多层级付费订阅用户。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI company Anthropic: Launched 'Quick Write' dictation feature driven by hotkeys with automated text refinement",
+            "[Root Cause & Mechanism] To address growing user demand for seamless, high-efficiency voice-to-text integration across desktop environments",
+            "[Key Fact Detail] Anthropic introduced Quick Write dictation in beta for the Claude desktop app.",
+            "[Key Position & Outlook] Emphasizes privacy controls without audio persistence, available across major subscription tiers."
+          ],
+          "industry_impact_zh": "AI桌面端工具正从“被动侧边栏对话”加速演变为“操作系统级侵入式协同”。Anthropic通过绕过剪贴板与直接应用层注入，显著缩短了生成式AI与日常生产力工具的交互链路，逼迫操作系统原生功能面临被替代压力。",
+          "industry_impact_en": "AI desktop tools are rapidly evolving from passive sidebar chat interfaces into OS-level intrusive collaborative layers. By bypassing traditional clipboard workflows and injecting text directly at the application layer, Anthropic shortens the interaction loop between generative AI and daily productivity suites, placing native OS functionalities under replacement pressure."
+        },
         {
           "id": "07c1eceeef720628",
           "tag_zh": "⚡ 职场提效",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "Meta通过将Muse企业级工具与WhatsApp庞大通信网络深度耦合，正试图绕过传统云厂商的中间环节，直接在垂直社交与办公场景构建低获客成本的闭环生态。这种“端侧硬件+高频社交流量”的组合拳，逼迫竞争对手必须加快从单一模型向全栈生态交付转型的步伐。",
           "industry_impact_en": "By coupling enterprise tools like Muse with WhatsApp's vast communication network, Meta is bypassing traditional cloud intermediaries to build low-acquisition-cost closed ecosystems in high-frequency social and workspace scenarios. This combination of edge hardware and social traffic forces competitors to accelerate their transition from standalone models to full-stack ecosystem delivery."
-        },
-        {
-          "id": "b52506449b1c1adb",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美股强势反弹：Lutnick听证会未引发严重丑闻，Nvidia大涨超10%",
-          "title_en": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders conclude Lutnick's testimony did not intensify the scandal (Matt Egan/CNN)",
-          "source": "CNN",
-          "author": "CNN",
-          "cover_image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2310181263.jpg?c=16x9&q=w_800,c_fill",
-          "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2310181263.jpg?c=16x9&q=w_800,c_fill",
-          "published_at": "2026-12-17T19:35:01+00:00",
-          "url": "https://cnn.com/2026/12/17/investing/dow-nvidia-lutnick-stocks",
-          "event_summary_zh": "交易员认为商务部长Lutnick国会听证会未加剧Nvidia丑闻，市场情绪回暖推动Nvidia股价飙升逾10%，创CEO黄仁勋复职以来最佳表现",
-          "event_summary_en": "Following the bipartisan Senate Banking Committee grilling of Commerce Secretary Howard Lutnick, traders concluded the hearing did not intensify the Nvidia scandal, prompting a 10%+ stock surge and driving a broader market rally across major indices.",
-          "core_facts_zh": [
-            "【核心事件】美国商务部长Howard Lutnick与Nvidia CEO黄仁勋：市场消化听证会博弈结果，认为未出现致命违规证据，推动Nvidia股价暴涨超10%",
-            "【起因与机理】此前市场过度担忧监管清查对Nvidia及AI供应链的毁灭性打击，听证会后不确定性阶段性落地",
-            "【关键数据与实测】核心涉案与合规细节：市场判定听证会未出现致命“确凿证据”，属于政治对峙的阶段性僵局，Nvidia市值单日回血约3000亿美元。",
-            "【涉及范围与推进】关键时间节点与后续：黄仁勋短期CEO地位稳固，但资本市场对AI供应链宏观宏观宏观信心的修复仍需更多实质性证据支撑。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Commerce Secretary Howard Lutnick and Nvidia CEO Jensen Huang: Market interpreted testimony as lacking a 'smoking gun,' pushing Nvidia shares up over 10%",
-            "[Root Cause & Mechanism] Alleviation of extreme regulatory fears regarding supply chain compliance and CEO stability",
-            "[Key Metrics] Detailed factual evidence: Market consensus found no 'smoking gun' evidence, adding ~$300B in market value to Nvidia in a single day.",
-            "[Industry Impact & Outlook] Impact & timeline: Jensen Huang's CEO position remains secure for now, though broader market confidence requires sustained evidence."
-          ],
-          "industry_impact_zh": "此次资本市场的剧烈波动清晰表明，当前AI板块的估值中枢高度绑定地缘政治与出口管制的合规预期。听证会展现出的“政治对峙但无实质杀手锏证据”的胶着状态，暂时解除了Nvidia的最高级别合规警报，但长期来看，美国商务部对芯片流向的穿透式监管将进一步推高全球云厂商的合规摩擦成本。",
-          "industry_impact_en": "This capital market surge demonstrates that AI sector valuations remain tightly tethered to geopolitical and export control compliance expectations. While the stalemate in the hearing temporarily lifted the highest-level compliance alarm for Nvidia, aggressive Washington oversight will permanently inflate compliance friction costs for global cloud providers."
-        },
-        {
-          "id": "1e4d88266d3d1a5d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic发布Claude桌面端新功能：支持快速语音输入与实时翻译",
-          "title_en": "Talk instead of type with Claude in more apps and languages",
-          "source": "Anthropic",
-          "author": "Claude",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_856c2b8f75597d2e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_856c2b8f75597d2e.jpg",
-          "published_at": "2026-12-17T19:25:02+00:00",
-          "url": "https://claude.com/resources/articles/talk-instead-of-type",
-          "event_summary_zh": "Anthropic在Claude桌面端推出测试版“快速写作”与“实时翻译”功能，扩展语音模式至多达50-60种语言，提升跨应用办公效率",
-          "event_summary_en": "Anthropic has launched beta features 'quick write' and 'live translation' in the Claude desktop app, significantly expanding voice mode and dictation support across up to 60 languages for seamless cross-application productivity.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic研发团队：推出快速写作、实时翻译测试版，并将听写和语音模式分别扩展至支持60种和50种语言",
-            "【起因与机理】降低用户在日常办公、邮件撰写及跨语言交流中的输入门槛，提升多模态交互黏性",
-            "【关键技术规格】核心架构与模型参数：桌面端引入系统级快捷键语音采集与流式文本转换管道。",
-            "【各方立场与态度】部署门槛与开源协议：面向Free、Pro、Max及Ultra全系个人订阅计划开放测试（暂未登陆Team与Enterprise企业版）。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic R&D team: Released beta quick write, live translation, and expanded voice dictation support to 60 languages",
-            "[Root Cause & Mechanism] To lower friction in daily workflows, email drafting, and cross-lingual communication, enhancing multimodal stickiness",
-            "[Key Technical Spec] Core architecture: System-level shortcut voice capture and streaming text conversion pipeline.",
-            "[Key Position & Outlook] Deployment & protocol: Available in beta for Free, Pro, Max, and Ultra plans, excluding Team/Enterprise for now."
-          ],
-          "industry_impact_zh": "Anthropic将语音输入和实时翻译能力直接嵌入操作系统各应用边界，标志着AI助手正在从“独立网页端聊天框”向“全系统悬浮交互层”演进。这种绕过传统剪贴板、直接在第三方软件中进行流式文本清洗的模式，大幅贴近了高频办公场景的人机直觉，对抢占桌面端生产力入口具有战略价值。",
-          "industry_impact_en": "level application boundaries, Anthropic is shifting AI assistants from isolated browser tabs to systemic floating interaction layers. This bypasses traditional clipboard frictions to stream-clean text directly inside third-party software, representing a crucial tactical push for desktop productivity dominance."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 20:09:22 UTC",
+      "updated_at": "2026-12-17 20:43:39 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -178,6 +178,34 @@
           "url": "https://x.com/sama/status/2133338224638742597"
         },
         {
+          "id": "dc26b198fb579e72",
+          "name": "Dario Amodei",
+          "handle": "@DarioAmodei",
+          "role_zh": "Anthropic CEO.",
+          "role_en": "Anthropic CEO. https://t.co/qXHIf42jTl",
+          "avatar": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_normal.jpg",
+          "topic_zh": "智能体架构与协同",
+          "topic_en": "Agentic Workflows",
+          "event_context_zh": "法。我们的生命科学团队一直在与 Claude 智能体合作挖掘 DNA 和其他数据，他们发现了数以万计的新想法供科学家探索。今天我们将分享一些最受支持（并且可能有影响力）的猜想，即克劳德猜想。\n\n所有这些想法仍然需要确认，通常是通过实验室实验。我们已经开始在自己的实验室测试其中的一些，但我们希望科学界加入我们。因此，我们将提供高达 1 亿美元的资助和克劳德学分，以支持科学家独立探索这些猜想。\n\n克劳德猜想项目本身就是一个实验。我们不确定这是否是与科学界合作的正确方式，但我们非常愿意接受反馈，告诉我们如何以最终带来更好科学的方式做到这一点。\n\n在我的文章《慈爱的机器》中，我写了一些发现如何对科学进步产生不成比例的影响，例如那些使我们能够灵活而精确地干预生物系统的发现，例如基因编辑。我们今天分享的一些猜想有可能成为此类技术。其中之一是一种新的RNA引导酶家族，可以切割DNA（我们的研究人员将其命名为FRIDGE）——在克劳德特工描述它之后，我们的团队在短短两周内就通过实验验证了它。我们还不知道这是否是一个有用的工具，但这项工作表明克劳德可以帮助我们快速识别和表征这些系统。\n\n对我来说，生物学是人工智能可以为人类带来重大利益的最明显领域。它已经被应用于研究过程的几个阶段（从帮助撰写资助申请到操作实验室机器），但到目前为止，它只为产生研究想法做出了有限的贡献。现在还处于早期阶段，但我们希望阅读《克劳德猜想》能让科学家们相信这种情况已经开始改变。",
+          "event_context_en": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting pa",
+          "quote_zh": "在我过去的生物学职业生涯中，我惊讶地发现，如果我们能够更好地发现科学家收集的大量生物数据中的模式，我们就能取得更大的进步。\n\n人工智能使这种模式发现变得更加容易——事实上，它现在已经达到了足够擅长发现模式的程度，可以为科学研究得出真正好的想法。我们的生命科学团队一直在与 Claude 智能体合作挖掘 DNA 和其他数据，他们发现了数以万计的新想法供科学家探索。今天我们将分享一些最受支持（并且可能有影响力）的猜想，即克劳德猜想。\n\n所有这些想法仍然需要确认，通常是通过实验室实验。我们已经开始在自己的实验室测试其中的一些，但我们希望科学界加入我们。因此，我们将提供高达 1 亿美元的资助和克劳德学分，以支持科学家独立探索这些猜想。\n\n克劳德猜想项目本身就是一个实验。我们不确定这是否是与科学界合作的正确方式，但我们非常愿意接受反馈，告诉我们如何以最终带来更好科学的方式做到这一点。\n\n在我的文章《慈爱的机器》中，我写了一些发现如何对科学进步产生不成比例的影响，例如那些使我们能够灵活而精确地干预生物系统的发现，例如基因编辑。我们今天分享的一些猜想有可能成为此类技术。其中之一是一种新的RNA引导酶家族，可以切割DNA（我们的研究人员将其命名为FRIDGE）——在克劳德特工描述它之后，我们的团队在短短两周内就通过实验验证了它。我们还不知道这是否是一个有用的工具，但这项工作表明克劳德可以帮助我们快速识别和表征这些系统。\n\n对我来说，生物学是人工智能可以为人类带来重大利益的最明显领域。它已经被应用于研究过程的几个阶段（从帮助撰写资助申请到操作实验室机器），但到目前为止，它只为产生研究想法做出了有限的贡献。现在还处于早期阶段，但我们希望阅读《克劳德猜想》能让科学家们相信这种情况已经开始改变。",
+          "quote_en": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. \n\nAI has made this pattern-spotting far easier—in fact, it has now reached a point where it is good enough at spotting patterns that it can arrive at genuinely good ideas for scientific research. Our life sciences team has been working with Claude agents to dig through DNA and other data, and they’ve uncovered tens of thousands of new ideas for scientists to explore. We’re sharing some of the most well-supported (and potentially impactful) ones today as Claude Conjectures.\n\nAll of these ideas still need confirmation, usually by lab experiment. We’ve started testing a few of them in our own lab, but we want the scientific community to join us. So we’re providing up to $100 million in grants and Claude credits to support scientists to explore these conjectures independently.\n\nThe Claude Conjectures project is itself an experiment. We don’t know for sure if this is the right way to work with the scientific community, and we’re very open to feedback on how we could do it in ways that would, ultimately, lead to better science.\n\nIn my essay Machines of Loving Grace, I wrote about how some discoveries have had a disproportionate impact on scientific progress—for example, those that allow us to flexibly yet precisely intervene in biological systems, such as gene editing. Some of the conjectures we’re sharing today have the potential to be such techniques. One is a new family of RNA-guided enzymes that cut DNA (which our researchers have named FRIDGE)—after the Claude agents described it, our team experimentally validated it in just two weeks. We don’t yet know if this will be a useful tool, but this work shows that Claude can help us identify and characterize these systems quickly.\n\nBiology is, to me, the most obvious area where AI can have major benefits for humanity. It is already being applied to several stages of the research process (from helping write grant applications to operating lab machinery), but until now it has only made modest contributions to generating research ideas. These are early days, but we hope that reading Claude Conjectures will convince scientists that this has begun to change.",
+          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "53.1k",
+            "likes": "1.3k",
+            "comments": "164",
+            "retweets": "145",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-17T20:13:29+00:00",
+          "url": "https://x.com/DarioAmodei/status/2133656852638634030"
+        },
+        {
           "id": "ff3c2b6eeaed69b5",
           "name": "Aravind Srinivas",
           "handle": "@AravSrinivas",
@@ -206,7 +234,35 @@
           "url": "https://x.com/AravSrinivas/status/2133648796253040959"
         },
         {
-          "id": "7471e42bdfbf732c",
+          "id": "faf8b2de57527554",
+          "name": "OpenAI 官方",
+          "handle": "@OpenAI",
+          "role_zh": "OpenAI 官方发布与模型前沿",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/openai",
+          "topic_zh": "OpenAI 官方 行业前沿观察",
+          "topic_en": "OpenAI 官方 on AI",
+          "event_context_zh": "RT @OpenAI：这不是屏幕截图。。",
+          "event_context_en": "RT @OpenAI: This is not a screenshot. https://t.co/WU8clgJQMa",
+          "quote_zh": "RT @OpenAI：这不是屏幕截图。",
+          "quote_en": "RT @OpenAI: This is not a screenshot. https://t.co/WU8clgJQMa",
+          "thesis_zh": "深入探讨OpenAI 官方 行业前沿观察的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in OpenAI 官方 on AI, highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "7.5M",
+            "likes": "16.4k",
+            "comments": "1.4k",
+            "retweets": "855",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-17T20:31:55+00:00",
+          "url": "https://x.com/OpenAI/status/2133661492436177183"
+        },
+        {
+          "id": "1afe88afe3f788e1",
           "name": "Claude Developers",
           "handle": "@ClaudeDevs",
           "role_zh": "Anthropic Claude 官方开发者平台",
@@ -214,95 +270,39 @@
           "avatar": "https://unavatar.io/anthropic",
           "topic_zh": "AI 编程范式变革",
           "topic_en": "AI Coding & Engineering",
-          "event_context_zh": "Claude Code 团队使用工件来测试假设、确定设计决策、跟踪实时 KPI 并运行自我更新的审核队列。我们编写了示例，以及如何决定保留哪些工件：https://claude.com/resources/articles/how-the-claude-",
-          "event_context_en": "The Claude Code team uses artifacts to test hypotheses, settle design decisions, track live KPIs, and run a review queue",
-          "quote_zh": "Claude Code 团队使用工件来测试假设、确定设计决策、跟踪实时 KPI 并运行自我更新的审核队列。\n\n我们编写了示例，以及我们如何决定保留哪些工件：\n\nhttps://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
-          "quote_en": "The Claude Code team uses artifacts to test hypotheses, settle design decisions, track live KPIs, and run a review queue that updates itself.\n\nWe wrote up examples, and how we decide which artifacts to keep:\n\nhttps://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+          "event_context_zh": "桌面上的 Claude Code 现在可以在运行时回复您的消息。\n\n询问进展如何或添加请求，克劳德会快速回复，而不会中断任务。\n\n现在推出，请确保更新应用程序。",
+          "event_context_en": "Claude Code on desktop can now answer your messages while it's still working.\n\nAsk how it's going or add a request, and ",
+          "quote_zh": "桌面上的 Claude Code 现在可以在运行时回复您的消息。\n\n询问进展如何或添加请求，克劳德会快速回复，而不会中断任务。\n\n现在推出，请确保更新应用程序。",
+          "quote_en": "Claude Code on desktop can now answer your messages while it's still working.\n\nAsk how it's going or add a request, and Claude replies quickly without interrupting the task.\n\nRolling out now, make sure to update the app.",
           "thesis_zh": "深入探讨AI 编程范式变革的关键演进，直指核心工程落地与技术范式转移。",
           "thesis_en": "Dissecting crucial inflection points in AI Coding & Engineering, highlighting system trade-offs and engineering shifts.",
           "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
           "debate_en": "Global developer community actively debates the broader industry implications.",
           "metrics": {
-            "views": "50.1k",
-            "likes": "647",
-            "comments": "41",
-            "retweets": "37",
+            "views": "43.5k",
+            "likes": "1.3k",
+            "comments": "106",
+            "retweets": "52",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-17T19:07:00+00:00",
-          "url": "https://x.com/ClaudeDevs/status/2133640119160598638"
-        },
-        {
-          "id": "37fb67877abe4667",
-          "name": "OpenAI Developers",
-          "handle": "@OpenAIDevs",
-          "role_zh": "OpenAI 开发者官方平台",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/openai",
-          "topic_zh": "OpenAI Developer",
-          "topic_en": "OpenAI Developers on",
-          "event_context_zh": "The entire human body, by 6.3 astra https://the-human-atlas.openai.chatgpt.site。",
-          "event_context_en": "The entire human body, by 6.3 astra\n\nhttps://the-human-atlas.openai.chatgpt.site",
-          "quote_zh": "The entire human body, by 6.3 astra https://the-human-atlas.openai.chatgpt.site。",
-          "quote_en": "The entire human body, by 6.3 astra\n\nhttps://the-human-atlas.openai.chatgpt.site",
-          "thesis_zh": "深入探讨OpenAI Developer的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in OpenAI Developers on, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "5.6k",
-            "likes": "113",
-            "comments": "7",
-            "retweets": "14",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-17T16:34:41+00:00",
-          "url": "https://x.com/OpenAIDevs/status/2133601790025474501"
-        },
-        {
-          "id": "93015a4e476f6b4d",
-          "name": "Swyx (Shawn Wang)",
-          "handle": "@swyx",
-          "role_zh": "AI Engineer Foundation / Latent Space 主理人",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/swyx",
-          "topic_zh": "Swyx (Shawn Wang",
-          "topic_en": "Swyx (Shawn Wang) on",
-          "event_context_zh": "天哪，谢尔盖在 GDM 上疯了创始人模式",
-          "event_context_en": "holy shit, sergey went insane founder mode on GDM",
-          "quote_zh": "天哪，谢尔盖在 GDM 上疯了创始人模式",
-          "quote_en": "holy shit, sergey went insane founder mode on GDM",
-          "thesis_zh": "深入探讨Swyx (Shawn Wang的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Swyx (Shawn Wang) on, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "2.5k",
-            "likes": "22",
-            "comments": "10",
-            "retweets": "0",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-17T16:33:23+00:00",
-          "url": "https://x.com/swyx/status/2133601461502419140"
+          "published_at": "2026-12-17T20:13:17+00:00",
+          "url": "https://x.com/ClaudeDevs/status/2133656801111679125"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 20:09:22 UTC",
-      "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 视觉设计与3D",
-      "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Visual Design",
+      "updated_at": "2026-12-17 20:43:39 UTC",
+      "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
+      "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "25k",
-        "weekly_growth_zh": "本周暴增 +23,039 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+23,039 ★ this week · 24H Trending Breakout",
+        "stars": "25.2k",
+        "weekly_growth_zh": "本周暴增 +23,144 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+23,144 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -311,12 +311,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +23,039 Stars (总星标 25,042)",
+          "📈 社区热度指数级飙升：本周新增 +23,144 Stars (总星标 25,156)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +23,039 stars this week (25,042 total)",
+          "📈 Exponential community momentum: +23,144 stars this week (25,156 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -331,9 +331,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "25k",
-          "weekly_growth_zh": "本周暴增 +23,039 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+23,039 ★ this week · 24H Trending Breakout",
+          "stars": "25.2k",
+          "weekly_growth_zh": "本周暴增 +23,144 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+23,144 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -342,12 +342,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +23,039 Stars (总星标 25,042)",
+            "📈 社区热度指数级飙升：本周新增 +23,144 Stars (总星标 25,156)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +23,039 stars this week (25,042 total)",
+            "📈 Exponential community momentum: +23,144 stars this week (25,156 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -361,7 +361,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "191.6k",
+          "stars": "191.7k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -388,34 +388,34 @@
           "url": "https://github.com/stablyai/orca?ref=ainewsradar"
         },
         {
-          "id": "sculta",
-          "name": "sculta",
-          "icon": "🎨",
-          "stars": "31.2k",
-          "weekly_growth_zh": "本周暴增 +14,462 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,462 ★ this week · 24H Trending Breakout",
+          "id": "agent-desktop",
+          "name": "agent-desktop",
+          "icon": "🌐",
+          "stars": "25.1k",
+          "weekly_growth_zh": "本周暴增 +13,858 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+13,858 ★ this week · 24H Trending Breakout",
           "license": "MIT",
-          "category_tag_zh": "🎨 视觉设计与3D生成",
-          "category_tag_en": "🎨 Visual Design & 3D Gen",
-          "one_liner_zh": "用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器",
-          "one_liner_en": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ",
-          "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
-          "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
+          "category_tag_zh": "🌐 浏览器自主操作与智能爬虫",
+          "category_tag_en": "🌐 Web Agent & Browser Automation",
+          "one_liner_zh": "计算机使用 CLI 进行 AI 代理",
+          "one_liner_en": "Computer use CLI for AI agents",
+          "pain_point_zh": "大模型原生缺乏实时动态穿透互联网能力，无法自动化执行跨平台社交检索、动态渲染抓取与免凭证信息聚合。",
+          "pain_point_en": "Frontier models lack direct dynamic web access, unable to seamlessly retrieve real-time cross-platform content.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,462 Stars (总星标 31,156)",
-            "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
-            "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
+            "📈 社区热度指数级飙升：本周新增 +3,817 Stars (总星标 25,128)",
+            "🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装",
+            "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,462 stars this week (31,156 total)",
-            "🎯 Specialized engineering for Image, Design & 3D/CAD",
-            "⚡ Native support for Local GPU Execution"
+            "📈 Exponential community momentum: +3,817 stars this week (25,128 total)",
+            "🎯 Specialized engineering for Web Search & Browser Automation",
+            "⚡ Native support for CLI & 1-Click Run"
           ],
-          "quickstart_zh": "git clone https://github.com/wrong-nebula/sculta.git",
-          "quickstart_en": "git clone https://github.com/wrong-nebula/sculta.git",
-          "best_for_zh": "适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队",
-          "best_for_en": "Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows",
-          "url": "https://github.com/wrong-nebula/sculta?ref=ainewsradar"
+          "quickstart_zh": "git clone https://github.com/vercel-labs/agent-desktop.git",
+          "quickstart_en": "git clone https://github.com/vercel-labs/agent-desktop.git",
+          "best_for_zh": "适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队",
+          "best_for_en": "Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows",
+          "url": "https://github.com/vercel-labs/agent-desktop?ref=ainewsradar"
         }
       ],
       "alternative_tools": [
