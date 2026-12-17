@@ -214,13 +214,13 @@ export function getChannelProfile(env = {}) {
   const trackMode = getWorkerTrackMode(env);
   const siteBase = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
   if (trackMode === "finance") {
-    const title = env.CHANNEL_TITLE || "Macro & Finance Radar | 全球经济金融财经内参";
+    const title = env.CHANNEL_TITLE || "Macro & Finance Radar | Global Markets & Economy";
     const description =
       env.CHANNEL_DESCRIPTION ||
-      "Bloomberg·WSJ·FT·Reuters | Central Banks, Rates, Markets & Macro Catalysts — 15 Langs · Scored & Deduplicated · Zero-KYC USDT | 彭博/WSJ/FT全球财经 · 每日签到看精选 · Финансы · Finanzas 👉 @MacroFinanceRadarBot";
+      "Bloomberg·WSJ·FT·Reuters | Central Banks, Rates, Markets & Macro Catalysts — 15-Lang Bot Translation · Zero-KYC USDT (Base/TRC20) 👉 @MacroFinanceRadarBot";
     const shortDescription =
       env.BOT_SHORT_DESCRIPTION ||
-      "Bloomberg·WSJ·FT·Reuters Global Macro & Finance · 15 Langs | 彭博/WSJ/FT全球财经内参 · 签到免费读 · 免KYC USDT";
+      "Bloomberg·WSJ·FT·Reuters Global Macro & Finance · 15-Lang Bot Translation · Zero-KYC USDT";
     const botDescription =
       env.BOT_DESCRIPTION ||
       "📈 Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
@@ -232,13 +232,13 @@ export function getChannelProfile(env = {}) {
     return { trackMode, title, description, shortDescription, botDescription, avatarUrl };
   }
 
-  const title = env.CHANNEL_TITLE || "AI Tech Radar | 前沿AI · 硅谷大V · 工具";
+  const title = env.CHANNEL_TITLE || "AI Tech Radar | Frontier AI · X Leaders · Tools";
   const description =
     env.CHANNEL_DESCRIPTION ||
-    "Bloomberg·FT·NYT·The Information | Frontier AI, Chips, Silicon Valley X & 24h Tools — 15 Langs · Zero-KYC USDT(Base/TRC20) | 彭博/FT前沿AI与硅谷一手动态 · 每日签到看精选 · ИИ · IA · AIニュース 👉 @AINewsRadarxyBot";
+    "Bloomberg·FT·NYT·The Information | Frontier AI, Chips, Silicon Valley X & 24h Tools — 15-Lang Bot Translation · Zero-KYC USDT (Base/TRC20) 👉 @AINewsRadarxyBot";
   const shortDescription =
     env.BOT_SHORT_DESCRIPTION ||
-    "Frontier AI, Chips, X Leaders & 24h Tools · 15 Langs | 彭博/FT前沿AI与工具 · 签到领积分免费读 · 免KYC USDT";
+    "Frontier AI, Chips, Silicon Valley X & 24h Tools · Bloomberg/FT · 15-Lang Bot Translation · Zero-KYC USDT";
   const botDescription =
     env.BOT_DESCRIPTION ||
     "🤖 Skip $1,500+/yr paywalls on Bloomberg, FT, NYT & The Information.\n\n" +

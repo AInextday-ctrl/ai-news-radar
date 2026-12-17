@@ -13,7 +13,7 @@ import {
   pushVipRealtimeAlerts,
 } from "./broadcaster.js";
 import { getChannelProfile, getWorkerTrackMode, isPremiumSource } from "./config.js";
-import { runScheduledTasks } from "./cron.js";
+import { executeFinanceWaveTrigger, runScheduledTasks } from "./cron.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { applyChannelAndBotBranding, registerLocalizedBotCommands, tgCall } from "./telegram.js";
 
@@ -285,6 +285,24 @@ async function handleArticleSync(request, env) {
     financeDigestRes = await pushFinanceScheduledDigest(env, body.slot_label || "Global Market Briefing");
   }
 
+  // Cross-worker D1 handoff: allow Finance Worker Cron to pick up newly synced finance items within 60s
+  // without requiring shared GitHub/Worker SYNC_SECRET alignment.
+  const hasFinanceBatch = items.some((x) => String(x?.category || "") === "finance");
+  let financeHandoffQueued = false;
+  if (runAiTrack && (body?.flush_realtime_push || body?.push_finance_digest || (hasFinanceBatch && !body?.skip_realtime_push))) {
+    await setSystemState(
+      env,
+      "pending_finance_trigger",
+      JSON.stringify({
+        skipRealtime: Boolean(body?.mark_seeded_pushed || (body?.skip_realtime_push && !body?.flush_realtime_push)),
+        pushDigest: Boolean(body?.push_finance_digest),
+        slotLabel: String(body?.slot_label || "Global Market Briefing"),
+        at: nowIso,
+      })
+    );
+    financeHandoffQueued = true;
+  }
+
   return jsonResp({
     ok: true,
     trackMode,
@@ -296,6 +314,7 @@ async function handleArticleSync(request, env) {
     financeBreaking,
     digestRes,
     financeDigestRes,
+    financeHandoffQueued,
   });
 }
 
@@ -305,47 +324,11 @@ async function handleFinanceTrigger(request, env) {
   }
   await ensureDualTrackSchema(env);
   const body = await request.json().catch(() => ({}));
-  const skipRealtime = Boolean(body?.skip_realtime_push);
-
-  let finVipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
-  let financeBreaking = null;
-  let financeDigestRes = null;
-
-  if (!skipRealtime) {
-    const since3h = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
-    const finVipWaveRes = await env.DB.prepare(
-      `SELECT * FROM articles
-       WHERE pushed_vip = 0 AND synced_at >= ? AND category = 'finance'
-       ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
-       LIMIT 60`
-    )
-      .bind(since3h)
-      .all();
-    const finVipWave = finVipWaveRes.results || [];
-    if (finVipWave.length) {
-      finVipPush = await pushFinanceVipAlerts(env, finVipWave);
-    }
-
-    if (!body?.push_finance_digest) {
-      const since6h = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
-      const finWaveRes = await env.DB.prepare(
-        `SELECT * FROM articles
-         WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
-         ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
-         LIMIT 30`
-      )
-        .bind(since6h)
-        .all();
-      const finWave = finWaveRes.results || [];
-      if (finWave.length) {
-        financeBreaking = await pushFinanceBreakingFlash(env, finWave);
-      }
-    }
-  }
-
-  if (body?.push_finance_digest) {
-    financeDigestRes = await pushFinanceScheduledDigest(env, body.slot_label || "Global Market Briefing");
-  }
+  const { finVipPush, financeBreaking, financeDigestRes } = await executeFinanceWaveTrigger(env, {
+    skipRealtime: Boolean(body?.skip_realtime_push),
+    pushFinanceDigest: Boolean(body?.push_finance_digest),
+    slotLabel: String(body?.slot_label || "Global Market Briefing"),
+  });
 
   return jsonResp({
     ok: true,
@@ -379,7 +362,8 @@ async function handleAdminSetup(request, env) {
 
   let pinRes = null;
   if (url.searchParams.get("pin") === "1" && env.TG_PUBLIC_CHAT_ID) {
-    pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID);
+    const editExisting = url.searchParams.get("edit") === "1";
+    pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID, { editExisting });
   }
 
   return jsonResp({

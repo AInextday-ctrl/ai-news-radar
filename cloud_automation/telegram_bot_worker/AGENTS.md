@@ -31,7 +31,7 @@
 
 ## 3. 频道架构、外链隔离与文案合规红线
 
-1. **渠道分工与全英文基准推流**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本；公开频道正文统一**全英文机构简报**发送（禁止在频道译文按钮附中文汉字），Row 1 通栏跨语言图标按钮（`🌐 EN ➔ 🤖`）一键唤起对应 Bot 按波次快照 1:1 精确转译为 15 语，另配 5 语置顶导航卡与尾部分类多语 SEO 标签；VIP 优先速递推至私信（尊重 DND）。
+1. **渠道分工与纯英文公开基准推流**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本；公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言图标按钮（`🌐 EN ➔ 🤖`）一键唤起对应 Bot 按波次快照 1:1 精确转译为 15 语；VIP 优先速递推至私信（尊重 DND）。
 2. **原始权威外链隔离**：卡片与正文阅读链接须指向原始权威信源或站内付费解锁视图，严禁在免费导流卡片中直接暴露无付费墙主站直链。
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。
@@ -66,5 +66,5 @@
 ## 5. 路由端到端单测、密钥对齐与独立部署契约
 
 1. **核心 HTTP 路由端到端单测**：每次修改 `src/*.js` 后，**必须**在本目录执行 `node --test tests/core.test.mjs` 确认全绿，再运行 `npx wrangler deploy`（或 `.\node_modules\.bin\wrangler deploy`）。`tests/core.test.mjs` 除工具函数外，必须通过 `worker.fetch(new Request(...))` 覆盖核心 HTTP 路由（尤其 `/internal/sync` Bearer 鉴权与 `request.json()` 解析、Webhook 分发），严禁只测纯辅助函数放行 500 回归。
-2. **密钥命名隔离与线上复核**：Worker 侧密钥名为 `SYNC_SECRET`（GitHub Repo Secret 为 `TG_SYNC_SECRET`），Cloudflare User API Token 与 Account `CLOUDFLARE_API_TOKEN` 权限分离；因 CI 同步带 `|| echo` 容错，变更 Secret 或推送后必须运行 `npx wrangler secret list` 与 D1 实查确认（详见 `.agents/skills/telegram-bot-ops/SKILL.md` §5–§6）。
+2. **密钥命名隔离与跨 Worker D1 协同**：AI 主 Worker (`SYNC_SECRET` ↔ GitHub `TG_SYNC_SECRET`) 与财经 Worker (`macro-finance-radar-bot`) 密钥彼此独立；主 Worker `/internal/sync` 落库后向共享 D1 写入 `pending_finance_trigger` 队列并由财经 Worker `*/1 * * * *` Cron 60s 内自主消费触发，同时借版本化的 `AUTO_BRANDING_TAG` 在 Cron 内单次自愈刷新频道标题/头像与置顶导航。变更 Secret 或推送后须实查 `npx wrangler secret list [--env finance]` 与 D1 状态（详见 `.agents/skills/telegram-bot-ops/SKILL.md` §5–§6）。
 3. **非自动部署边界**：根目录 `.github/workflows/update_and_deploy.yml` 对 `cloud_automation/**` 配置了 `paths-ignore` 且仅推送新闻数据，切勿以为 `git push` 会自动上线 Worker 代码。

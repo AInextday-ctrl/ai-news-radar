@@ -133,10 +133,9 @@ test("multilingual Telegram SEO hashtags stay concise and include dynamic entiti
     { source: "Financial Times", title_en: "DeepSeek releases reasoning paper" },
   ]);
   assert.ok(tags.includes("#AINews"));
-  assert.ok(tags.includes("#AI资讯"));
-  assert.ok(tags.includes("#НовостиИИ"));
   assert.ok(tags.includes("#Bloomberg"));
   assert.ok(tags.includes("#OpenAI"));
+  assert.ok(!/[\u4e00-\u9fff]/.test(tags), "Channel hashtags must stay pure English without Chinese characters");
   assert.ok(tags.split(" ").length <= 9, "Keep tags <= 9 to avoid Telegram anti-spam penalty");
 });
 
@@ -901,18 +900,20 @@ test("channel profile and finance hashtags stay faithful to AI + Global Finance 
     assert.ok(profile.description.length <= 255);
     assert.ok(profile.shortDescription.length <= 120);
     assert.ok(profile.botDescription.length <= 512);
-    assert.ok(!profile.title.includes("比特币"), "Channel title must stay faithful to AI + Finance content");
+    assert.ok(!/[\u4e00-\u9fff]/.test(profile.title), "Public channel title must stay pure English without Chinese");
+    assert.ok(!/[\u4e00-\u9fff]/.test(profile.description), "Public channel description must stay pure English without Chinese");
+    assert.ok(!/[\u4e00-\u9fff]/.test(profile.shortDescription), "Bot short description must stay pure English without Chinese");
     assert.ok(profile.description.includes("USDT"));
   }
-  assert.ok(aiProfile.title.includes("AI") && aiProfile.description.includes("Base/TRC20"));
-  assert.ok(finProfile.title.includes("Finance") && finProfile.title.includes("全球经济金融财经"));
+  assert.ok(aiProfile.title.includes("AI Tech Radar") && aiProfile.description.includes("Base/TRC20"));
+  assert.ok(finProfile.title.includes("Macro & Finance Radar") && finProfile.title.includes("Global Markets"));
 
   const tags = buildMultilingualSeoHashtags([
     { category: "finance", source: "Bloomberg", title_en: "Fed signals patience on Treasury yields and tariffs" },
     { category: "finance", source: "Financial Times", title_en: "Eurozone GDP growth slows" },
   ]);
   assert.ok(tags.includes("#GlobalFinance"));
-  assert.ok(tags.includes("#全球财经"));
+  assert.ok(!/[\u4e00-\u9fff]/.test(tags), "Finance hashtags must stay pure English without Chinese");
   assert.ok(tags.includes("#Macro"));
   assert.ok(tags.includes("#Bloomberg"));
   assert.ok(tags.includes("#Fed"));
@@ -2753,6 +2754,36 @@ test("sendPhoto automatically falls back to multipart/form-data binary upload wh
       ["tgJson", "imgFetch", "tgMultipart"],
       "Must retry failed URL sendPhoto via direct multipart FormData upload"
     );
+
+    // Verify 403 on primary domain transparently falls back to jsDelivr mirror AND trims token newlines
+    calls.length = 0;
+    const mirrorJpg = new Uint8Array(2048);
+    globalThis.fetch = async (url, opts = {}) => {
+      const u = String(url);
+      if (u.startsWith("https://api.telegram.org/")) {
+        assert.ok(!u.includes("%0A") && !u.includes("\n") && !u.includes("\r"), "Bot token must be trimmed cleanly");
+      }
+      if (u.includes("ainewsradar.xyz/images/")) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      if (u.includes("cdn.jsdelivr.net/gh/AInextday-ctrl/ai-news-radar@main/public/images/")) {
+        return new Response(mirrorJpg, { status: 200, headers: { "Content-Type": "image/jpeg" } });
+      }
+      if (u.includes("/sendPhoto")) {
+        return opts.body instanceof FormData
+          ? new Response(JSON.stringify({ ok: true, result: { message_id: 999 } }), { status: 200 })
+          : new Response(JSON.stringify({ ok: false, description: "URL blocked" }), { status: 400 });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    };
+    const resMirror = await sendPhoto(
+      { TG_BOT_TOKEN: "test-token\r\n" },
+      "@TestChan",
+      "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg",
+      "📈 <b>Mirror Fallback Test</b>"
+    );
+    assert.equal(resMirror.ok, true);
+    assert.equal(resMirror.result.message_id, 999);
   } finally {
     globalThis.fetch = origFetch;
   }
@@ -3287,26 +3318,34 @@ test("dual-worker split isolates AI (@AINewsRadarDaily) vs Finance (@GlobalMacro
     const syncJson = await syncRes.json();
     assert.equal(syncJson.trackMode, "ai");
     assert.equal(syncJson.financeBreaking, null);
+    assert.equal(syncJson.financeHandoffQueued, true);
+    assert.ok(stateStore.get("pending_finance_trigger"));
     assert.ok(tgCalls.some((c) => c.url.includes("/botai-tok/") && c.body.chat_id === "@AINewsRadarDaily"));
     assert.ok(!tgCalls.some((c) => c.body.chat_id === "@GlobalMacroRadar"));
 
-    // 2. /internal/trigger-finance on Finance Worker pushes ONLY to @GlobalMacroRadar with @MacroFinanceRadarBot links
+    // 2. Finance Worker Cron autonomously consumes pending_finance_trigger via shared D1 (even with separate SYNC_SECRET!)
+    tgCalls.length = 0;
+    const finCronFromD1 = await runScheduledTasks(finEnv, new Date("2026-12-17T06:00:00Z"));
+    assert.equal(finCronFromD1.digestStats?.skipped, true);
+    assert.equal(finCronFromD1.financeHandoffStats?.financeBreaking?.ok, true);
+    assert.equal(stateStore.get("pending_finance_trigger"), "");
+    const finPost = tgCalls.find((c) => c.body.chat_id === "@GlobalMacroRadar");
+    assert.ok(finPost && finPost.url.includes("/botfin-tok/"));
+    assert.ok((finPost.body.caption || "").includes("https://t.me/MacroFinanceRadarBot?start=finrt_dual_fin_1"));
+
+    // 2b. /internal/trigger-finance direct endpoint still honors Bearer SYNC_SECRET
     tgCalls.length = 0;
     const finTrigRes = await worker.fetch(
       new Request("https://fin.example/internal/trigger-finance", {
         method: "POST",
         headers: { Authorization: "Bearer sync-sec", "Content-Type": "application/json" },
-        body: JSON.stringify({ skip_realtime_push: false }),
+        body: JSON.stringify({ skip_realtime_push: true }),
       }),
       finEnv,
       { waitUntil() {} }
     );
     const finTrigJson = await finTrigRes.json();
     assert.equal(finTrigJson.trackMode, "finance");
-    assert.equal(finTrigJson.financeBreaking?.ok, true);
-    const finPost = tgCalls.find((c) => c.body.chat_id === "@GlobalMacroRadar");
-    assert.ok(finPost && finPost.url.includes("/botfin-tok/"));
-    assert.ok((finPost.body.caption || "").includes("https://t.me/MacroFinanceRadarBot?start=finrt_dual_fin_1"));
 
     // 3. Bare /start on Finance Bot shows Finance welcome + Finance check-in gate (`checkin:fin`), while tagging orders bot_track='finance'
     tgCalls.length = 0;
@@ -3320,11 +3359,23 @@ test("dual-worker split isolates AI (@AINewsRadarDaily) vs Finance (@GlobalMacro
     assert.ok(ord.orderId);
     assert.equal(insertedOrders[0]?.args[4], "finance");
 
-    // 4. Cron tracks strictly skip opposite channel digests
+    // 4. Cron tracks strictly skip opposite channel digests & AUTO_BRANDING_TAG silently updates existing pinned panel once
     const aiCronAtFinSlot = await runScheduledTasks(aiEnv, new Date("2026-12-17T07:35:00Z"));
     assert.equal(aiCronAtFinSlot.financeDigestStats?.skipped, true);
-    const finCronAtAiSlot = await runScheduledTasks(finEnv, new Date("2026-12-17T06:00:00Z"));
-    assert.equal(finCronAtAiSlot.digestStats?.skipped, true);
+
+    stateStore.set("pinned_panel_@AINewsRadarDaily", "2");
+    tgCalls.length = 0;
+    const brandCron = await runScheduledTasks({ ...aiEnv, AUTO_BRANDING_TAG: "v-split-test" }, new Date("2026-12-17T07:36:00Z"));
+    assert.equal(brandCron.brandingStats?.ok, true);
+    assert.equal(stateStore.get("branding_tag_ai"), "v-split-test");
+    assert.ok(tgCalls.some((c) => c.method === "setChatTitle" && c.body.chat_id === "@AINewsRadarDaily"));
+    assert.ok(tgCalls.some((c) => c.method === "editMessageText" && c.body.message_id === 2));
+
+    // Re-running same tag is a 0-call no-op
+    tgCalls.length = 0;
+    const brandCronRepeat = await runScheduledTasks({ ...aiEnv, AUTO_BRANDING_TAG: "v-split-test" }, new Date("2026-12-17T07:37:00Z"));
+    assert.equal(brandCronRepeat.brandingStats?.skipped, true);
+    assert.equal(tgCalls.filter((c) => c.method === "setChatTitle").length, 0);
   } finally {
     globalThis.fetch = origFetch;
   }

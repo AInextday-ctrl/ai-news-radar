@@ -637,6 +637,7 @@ def trigger_finance_worker(
     push_finance_digest: bool = False,
 ) -> None:
     if not finance_worker_url or not sync_secret:
+        print("💹 [Finance Worker] Queued automatically via shared D1 trigger (runs within 60s).")
         return
     endpoint = f"{finance_worker_url.rstrip('/')}/internal/trigger-finance"
     headers = {
@@ -653,6 +654,9 @@ def trigger_finance_worker(
             },
             timeout=30,
         )
+        if resp.status_code == 401:
+            print("💹 [Finance Worker] Triggered via shared D1 handoff queue (separate Worker secret; runs within 60s).")
+            return
         resp.raise_for_status()
         data = resp.json()
         print(
@@ -660,7 +664,7 @@ def trigger_finance_worker(
             f"financeBreaking={data.get('financeBreaking')}, financeDigestRes={data.get('financeDigestRes')}"
         )
     except Exception as fin_err:
-        print(f"⚠️ [Finance Worker Trigger] Non-fatal trigger warning: {fin_err}")
+        print(f"⚠️ [Finance Worker Trigger] Non-fatal trigger warning (D1 handoff fallback active): {fin_err}")
 
 
 def main() -> None:
@@ -755,10 +759,11 @@ def main() -> None:
         replace_practical_hub=bool(hub_items),
         replace_celebrity=has_celebs,
     )
+    finance_sync_secret = os.getenv("TG_FINANCE_SYNC_SECRET", "").strip() or sync_secret
     if finance_worker_url and finance_worker_url.rstrip("/") != worker_url.rstrip("/"):
         trigger_finance_worker(
             finance_worker_url=finance_worker_url,
-            sync_secret=sync_secret,
+            sync_secret=finance_sync_secret,
             skip_realtime_push=args.seed,
             push_finance_digest=args.push_finance_digest,
         )

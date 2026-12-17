@@ -7,15 +7,20 @@
  */
 
 import {
+  publishPinnedGroupPanel,
+  pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
+  pushFinanceVipAlerts,
+  pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
   pushVipMorningCatchup,
+  pushVipRealtimeAlerts,
 } from "./broadcaster.js";
-import { getUtcDateStr, getWorkerTrackMode } from "./config.js";
+import { getChannelProfile, getUtcDateStr, getWorkerTrackMode } from "./config.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { t } from "./i18n.js";
 import { verifyPendingOrders } from "./payment.js";
-import { kickWithoutPermanentBan, sendMessage } from "./telegram.js";
+import { applyChannelAndBotBranding, kickWithoutPermanentBan, registerLocalizedBotCommands, sendMessage } from "./telegram.js";
 
 async function processVipExpirations(env) {
   await ensureDualTrackSchema(env);
@@ -169,8 +174,108 @@ export async function maybePushFinanceDigest(env, now = new Date()) {
   return res;
 }
 
+/**
+ * Executes Finance track alerts/breaking flashes or scheduled digest cleanly.
+ * Shared by `/internal/trigger-finance` HTTP endpoint AND shared-D1 Cron handoff.
+ */
+export async function executeFinanceWaveTrigger(env, { skipRealtime = false, pushFinanceDigest = false, slotLabel = "Global Market Briefing" } = {}) {
+  let finVipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  let financeBreaking = null;
+  let financeDigestRes = null;
+
+  if (!skipRealtime) {
+    const since3h = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
+    const finVipWaveRes = await env.DB.prepare(
+      `SELECT * FROM articles
+       WHERE pushed_vip = 0 AND synced_at >= ? AND category = 'finance'
+       ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+       LIMIT 60`
+    )
+      .bind(since3h)
+      .all();
+    const finVipWave = finVipWaveRes.results || [];
+    if (finVipWave.length) {
+      finVipPush = await pushFinanceVipAlerts(env, finVipWave);
+    }
+
+    if (!pushFinanceDigest) {
+      const since6h = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
+      const finWaveRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+         ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+         LIMIT 30`
+      )
+        .bind(since6h)
+        .all();
+      const finWave = finWaveRes.results || [];
+      if (finWave.length) {
+        financeBreaking = await pushFinanceBreakingFlash(env, finWave);
+      }
+    }
+  }
+
+  if (pushFinanceDigest) {
+    financeDigestRes = await pushFinanceScheduledDigest(env, slotLabel);
+  }
+
+  return { finVipPush, financeBreaking, financeDigestRes };
+}
+
+async function maybeConsumePendingFinanceTrigger(env) {
+  if (getWorkerTrackMode(env) !== "finance" || !env?.DB) return { skipped: true };
+  try {
+    const raw = await getSystemState(env, "pending_finance_trigger", "");
+    if (!raw || raw[0] !== "{") return { skipped: true };
+    const parsed = JSON.parse(raw);
+    await setSystemState(env, "pending_finance_trigger", "");
+    return executeFinanceWaveTrigger(env, {
+      skipRealtime: Boolean(parsed?.skipRealtime),
+      pushFinanceDigest: Boolean(parsed?.pushDigest),
+      slotLabel: String(parsed?.slotLabel || "Global Market Briefing"),
+    });
+  } catch {
+    return { skipped: true };
+  }
+}
+
+async function maybeAutoSyncBranding(env, now = new Date()) {
+  const tag = String(env?.AUTO_BRANDING_TAG || "").trim();
+  if (!tag || !env?.TG_BOT_TOKEN || !env?.TG_PUBLIC_CHAT_ID || !env?.DB) return { skipped: true };
+  const trackMode = getWorkerTrackMode(env);
+  const stateKey = `branding_tag_${trackMode}`;
+  const done = await getSystemState(env, stateKey, "");
+  if (done === tag) return { skipped: true };
+  if (done === `${tag}:pending_admin` && (now instanceof Date ? now : new Date()).getUTCMinutes() % 2 !== 0) {
+    return { skipped: true, waitingAdmin: true };
+  }
+
+  // Record tag immediately; downgrade to throttled retry only if bot still lacks channel admin rights (403)
+  await setSystemState(env, stateKey, tag);
+  try {
+    const cmdRes = await registerLocalizedBotCommands(env);
+    const brandRes = await applyChannelAndBotBranding(env, getChannelProfile(env));
+    const pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID, { editExisting: true });
+    const needsAdmin =
+      Number(brandRes?.chatTitle?.error_code) === 403 || Number(pinRes?.error_code) === 403;
+    if (needsAdmin) {
+      await setSystemState(env, stateKey, `${tag}:pending_admin`);
+    }
+    await setSystemState(
+      env,
+      `branding_last_result_${trackMode}`,
+      JSON.stringify({ tag, at: new Date().toISOString(), needsAdmin, cmdCount: cmdRes.length, brandRes, pinRes }).slice(0, 1500)
+    );
+    return { ok: !needsAdmin, needsAdmin, tag, brandRes, pinRes };
+  } catch (err) {
+    return { ok: false, error: err?.message || String(err) };
+  }
+}
+
 export async function runScheduledTasks(env, now = new Date()) {
   const trackMode = getWorkerTrackMode(env);
+  const brandingStats = await maybeAutoSyncBranding(env, now);
+  const financeHandoffStats = await maybeConsumePendingFinanceTrigger(env);
   const paymentStats = await verifyPendingOrders(env);
   const digestStats =
     trackMode === "ai" ? await maybePushScheduledDigest(env, now) : { skipped: true, trackMode };
@@ -183,5 +288,14 @@ export async function runScheduledTasks(env, now = new Date()) {
     expiryStats = await processVipExpirations(env);
   }
 
-  return { trackMode, paymentStats, digestStats, financeDigestStats, morningStats, expiryStats };
+  return {
+    trackMode,
+    brandingStats,
+    financeHandoffStats,
+    paymentStats,
+    digestStats,
+    financeDigestStats,
+    morningStats,
+    expiryStats,
+  };
 }

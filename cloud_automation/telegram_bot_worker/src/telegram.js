@@ -13,7 +13,7 @@ export function escapeHtml(str = "") {
 }
 
 export async function tgCall(env, method, payload = {}) {
-  const token = env.TG_BOT_TOKEN;
+  const token = String(env.TG_BOT_TOKEN || "").trim();
   if (!token) {
     throw new Error("TG_BOT_TOKEN secret is not configured");
   }
@@ -62,7 +62,46 @@ export function getVisibleHtmlLength(html = "") {
     .length;
 }
 
+function buildImageCdnCandidates(photoUrl = "") {
+  const primary = String(photoUrl || "").trim();
+  if (!primary) return [];
+  const out = [primary];
+  const imgMatch = primary.match(/\/images\/([A-Za-z0-9_.\-/]+?)(?:\?.*)?$/);
+  if (imgMatch && imgMatch[1]) {
+    const rel = imgMatch[1].replace(/^\/+/, "");
+    out.push(`https://cdn.jsdelivr.net/gh/AInextday-ctrl/ai-news-radar@main/public/images/${rel}`);
+    out.push(`https://raw.githubusercontent.com/AInextday-ctrl/ai-news-radar/main/public/images/${rel}`);
+  }
+  return [...new Set(out)];
+}
+
+async function fetchImageBytesWithCdnFallback(photoUrl = "") {
+  const candidates = buildImageCdnCandidates(photoUrl);
+  let lastStatus = 0;
+  for (const url of candidates) {
+    try {
+      const imgRes = await fetch(url, {
+        headers: {
+          Accept: "image/*",
+          "User-Agent": "Mozilla/5.0 (compatible; AINewsRadarWorker/1.0)",
+        },
+      });
+      lastStatus = Number(imgRes?.status || 0);
+      const ctype = String(imgRes?.headers?.get?.("content-type") || "").toLowerCase();
+      if (!imgRes?.ok || !ctype.startsWith("image/")) continue;
+      const bytes = await imgRes.arrayBuffer();
+      if (bytes && bytes.byteLength >= 1024) {
+        return { bytes, contentType: ctype, url };
+      }
+    } catch {
+      // try next CDN mirror
+    }
+  }
+  return { bytes: null, contentType: "", status: lastStatus };
+}
+
 export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {}) {
+  const token = String(env.TG_BOT_TOKEN || "").trim();
   const raw = String(caption || "");
   let safeCaption = raw;
   if (getVisibleHtmlLength(raw) > 1020) {
@@ -80,16 +119,11 @@ export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {
     return res;
   }
 
-  // Fallback: fetch image bytes inside Worker and upload via multipart/form-data so
-  // Telegram never fails when its remote crawler encounters CDN/TLS glitches.
+  // Fallback: fetch image bytes inside Worker (with jsDelivr/GitHub raw mirror fallback on CDN 403)
+  // and upload via multipart/form-data so Telegram never fails on external URL fetch.
   try {
-    const imgRes = await fetch(photoUrl, { headers: { "User-Agent": "AI-News-Radar-Worker/1.0" } });
-    const ctype = String(imgRes?.headers?.get?.("content-type") || "").toLowerCase();
-    if (!imgRes?.ok || !ctype.startsWith("image/")) {
-      return res;
-    }
-    const bytes = await imgRes.arrayBuffer();
-    if (!bytes || bytes.byteLength < 1024) {
+    const fetched = await fetchImageBytesWithCdnFallback(photoUrl);
+    if (!fetched?.bytes || !token) {
       return res;
     }
 
@@ -101,10 +135,10 @@ export async function sendPhoto(env, chatId, photoUrl, caption = "", options = {
       if (v === undefined || v === null) continue;
       form.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
     }
-    const ext = ctype.includes("png") ? "png" : ctype.includes("webp") ? "webp" : "jpg";
-    form.append("photo", new Blob([bytes], { type: ctype }), `banner.${ext}`);
+    const ext = fetched.contentType.includes("png") ? "png" : fetched.contentType.includes("webp") ? "webp" : "jpg";
+    form.append("photo", new Blob([fetched.bytes], { type: fetched.contentType }), `banner.${ext}`);
 
-    const tgUrl = `https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendPhoto`;
+    const tgUrl = `https://api.telegram.org/bot${token}/sendPhoto`;
     const upRes = await fetch(tgUrl, { method: "POST", body: form });
     const upData = await upRes.json().catch(() => ({ ok: false, description: `HTTP ${upRes.status}` }));
     if (!upData.ok) {
@@ -268,25 +302,21 @@ export async function applyChannelAndBotBranding(
       description: String(description).slice(0, 255),
     });
   }
-  if (env.TG_PUBLIC_CHAT_ID && avatarUrl && env.TG_BOT_TOKEN) {
+  const token = String(env.TG_BOT_TOKEN || "").trim();
+  if (env.TG_PUBLIC_CHAT_ID && avatarUrl && token) {
     try {
-      const imgResp = await fetch(String(avatarUrl), { headers: { Accept: "image/*" } });
-      if (imgResp.ok) {
-        const blob = await imgResp.blob();
-        if (blob && blob.size > 1000) {
-          const form = new FormData();
-          form.append("chat_id", String(env.TG_PUBLIC_CHAT_ID));
-          form.append("photo", blob, "avatar.jpg");
-          const tgResp = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/setChatPhoto`, {
-            method: "POST",
-            body: form,
-          });
-          results.chatPhoto = await tgResp.json().catch(() => ({ ok: tgResp.ok }));
-        } else {
-          results.chatPhoto = { ok: false, skipped: "avatar_too_small_or_empty" };
-        }
+      const fetched = await fetchImageBytesWithCdnFallback(avatarUrl);
+      if (fetched?.bytes) {
+        const form = new FormData();
+        form.append("chat_id", String(env.TG_PUBLIC_CHAT_ID));
+        form.append("photo", new Blob([fetched.bytes], { type: fetched.contentType || "image/jpeg" }), "avatar.jpg");
+        const tgResp = await fetch(`https://api.telegram.org/bot${token}/setChatPhoto`, {
+          method: "POST",
+          body: form,
+        });
+        results.chatPhoto = await tgResp.json().catch(() => ({ ok: tgResp.ok }));
       } else {
-        results.chatPhoto = { ok: false, status: imgResp.status };
+        results.chatPhoto = { ok: false, status: fetched?.status || 0 };
       }
     } catch (err) {
       results.chatPhoto = { ok: false, error: err?.message || String(err) };

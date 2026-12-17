@@ -26,7 +26,7 @@ import {
 } from "./formatter.js";
 import { isCjkLang, localizeSource, t } from "./i18n.js";
 import { interleaveBySource, rankAndDisperseNews } from "./ranker.js";
-import { escapeHtml, getVisibleHtmlLength, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
+import { editMessageText, escapeHtml, getVisibleHtmlLength, pinChatMessage, sendMessage, sendRichPhotoOrMessage } from "./telegram.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
 export function getTrackBannerUrls(env = {}) {
@@ -229,8 +229,8 @@ export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
 export function buildMultilingualSeoHashtags(articles = []) {
   const hasFinance = Array.isArray(articles) && articles.some((a) => a?.category === "finance");
   const baseTags = hasFinance
-    ? ["#GlobalFinance", "#全球财经", "#Macro", "#Bloomberg", "#WSJ"]
-    : ["#AINews", "#AI资讯", "#НовостиИИ", "#NoticiasIA", "#AIニュース"];
+    ? ["#GlobalFinance", "#Macro", "#Markets", "#Bloomberg", "#WSJ"]
+    : ["#AINews", "#ArtificialIntelligence", "#Tech", "#AITools", "#SiliconValley"];
   const dynamic = new Set();
   const joined = articles
     .map((a) => `${a.source || ""} ${a.title_en || ""}`)
@@ -1355,7 +1355,11 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
  * Publishes and pins a permanent zero-command Quick Navigation & Multilingual SEO Panel
  * in the public group so members NEVER forget how to check in, switch languages, or open VIP.
  */
-export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_ID) {
+export async function publishPinnedGroupPanel(
+  env,
+  chatId = env.TG_PUBLIC_CHAT_ID,
+  { editExisting = false } = {}
+) {
   if (!chatId) return { ok: false, error: "chatId required" };
   const lang = env.DEFAULT_LANG || "en";
   const isFin = getWorkerTrackMode(env) === "finance";
@@ -1363,81 +1367,87 @@ export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_I
     env.SISTER_CHANNEL_URL || (isFin ? "https://t.me/AINewsRadarDaily" : "https://t.me/GlobalMacroRadar")
   ).trim();
 
+  let text;
+  let replyMarkup;
   if (isFin) {
     const finBanner = await buildFinVipUnlockBannerHtml(env, lang);
-    const text =
-      `📌 <b>Macro &amp; Finance Radar — Global Finance Quick Navigation</b>\n` +
-      `<i>Skip $1,500+/yr of Bloomberg · WSJ · FT · Reuters · Quality-Scored &amp; Deduplicated Macro Wire</i>\n\n` +
-      `🇨🇳 <b>中文：</b>专注 <b>全球经济与金融市场内参</b>（彭博/WSJ/FT/路透）｜仅推高分主报道不刷屏｜每日签到领 <b>+10 积分</b>自由解锁精选（🏦 2 分/篇）｜<b>Base / TRC20 USDT 免实名秒开</b>（可单独开通或双料 7 折）。\n` +
-      `🇷🇺 <b>Русский:</b> Макроэкономика и финансы (Bloomberg/WSJ/FT/Reuters) без дублей. Отметка +10 баллов · оплата USDT без KYC (-30% за комбо с ИИ).\n` +
-      `🇪🇸 <b>Español:</b> Finanzas Globales, bancos centrales y mercados sin spam. Check-in +10 créditos · VIP USDT sin KYC.\n` +
-      `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの世界経済・金融マーケット速報を15言語で直読｜毎日+10pt・KYC不要USDT。\n\n` +
+    text =
+      `📌 <b>Macro &amp; Finance Radar — Quick Navigation</b>\n` +
+      `<i>Skip $1,500+/yr of Bloomberg · WSJ · FT · Reuters · Quality-Scored &amp; Deduplicated Global Finance</i>\n\n` +
+      `📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to read paid market briefings (🏦 2 pts/article)\n` +
+      `🌐 <b>15-Language Bot Translation</b>: Tap the 🌐 Translate button on any post for instant 1:1 translation (🇪🇸 🇷🇺 🇯🇵 🇰🇷 🇦🇪 🇫🇷 +9)\n` +
+      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited Finance VIP or <b>30% OFF AI + Finance Dual Bundle</b>\n\n` +
       `${finBanner}\n\n` +
-      `#GlobalFinance #Macro #全球财经 #Bloomberg #WSJ #FinancialTimes #Reuters`;
+      `#GlobalFinance #Macro #Markets #Bloomberg #WSJ #FinancialTimes #Reuters`;
 
-    const replyMarkup = {
+    replyMarkup = {
       inline_keyboard: [
         [
-          { text: "📅 Check-in Finance (+10 pts) / 签到看财经", url: buildActionDeepLink(env, "checkin_fin") },
+          { text: "📅 Check-in Finance (+10 pts)", url: buildActionDeepLink(env, "checkin_fin") },
         ],
         [
-          { text: "💹 Finance Desk · 财经精选", url: buildActionDeepLink(env, "finance") },
-          { text: "🏛️ Finance Library · 全量库", url: buildActionDeepLink(env, "lib_fin") },
+          { text: "💹 Finance Desk", url: buildActionDeepLink(env, "finance") },
+          { text: "🏛️ Finance Library", url: buildActionDeepLink(env, "lib_fin") },
         ],
         [
-          { text: "👑 Finance VIP & 7折双料", url: buildActionDeepLink(env, "vip_finance") },
-          { text: "🤖 AI Tech Channel · AI 频道", url: sisterUrl },
+          { text: "👑 Finance VIP & Dual -30%", url: buildActionDeepLink(env, "vip_finance") },
+          { text: "🤖 AI Tech Channel", url: sisterUrl },
         ],
         [
-          { text: "🌐 Language", url: buildActionDeepLink(env, "lang") },
+          { text: "🌐 EN ➔ 🤖 15 Langs", url: buildActionDeepLink(env, "lang") },
           { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
         ],
       ],
     };
+  } else {
+    const vipBanner = await buildVipUnlockBannerHtml(env, lang);
+    text =
+      `📌 <b>AI Tech Radar — Quick Navigation</b>\n` +
+      `<i>Skip $1,500+/yr of Bloomberg · FT · NYT · The Information · Frontier AI + Silicon Valley X + 24h Tools</i>\n\n` +
+      `📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to read AI briefings (💎 2 pts · ⚡ 1 pt)\n` +
+      `🌐 <b>15-Language Bot Translation</b>: Tap the 🌐 Translate button on any post for instant 1:1 translation (🇪🇸 🇷🇺 🇯🇵 🇰🇷 🇦🇪 🇫🇷 +9)\n` +
+      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited AI VIP or <b>30% OFF AI + Finance Dual Bundle</b>\n\n` +
+      `${vipBanner}\n\n` +
+      `#AINews #ArtificialIntelligence #OpenAI #Anthropic #Bloomberg #FinancialTimes`;
 
-    const sent = await sendMessage(env, chatId, text, { reply_markup: replyMarkup });
-    if (sent?.ok && sent.result?.message_id) {
-      await pinChatMessage(env, chatId, sent.result.message_id, true);
-      await setSystemState(env, `pinned_panel_${chatId}`, String(sent.result.message_id));
-    }
-    return sent;
+    replyMarkup = {
+      inline_keyboard: [
+        [
+          { text: "📅 Check-in AI (+10 pts)", url: buildActionDeepLink(env, "checkin_ai") },
+        ],
+        [
+          { text: "🤖 AI Briefing", url: buildActionDeepLink(env, "today") },
+          { text: "📚 AI Library", url: buildActionDeepLink(env, "lib_ai") },
+        ],
+        [
+          { text: "👑 AI VIP & Dual -30%", url: buildActionDeepLink(env, "vip") },
+          { text: "📈 Macro Finance Channel", url: sisterUrl },
+        ],
+        [
+          { text: "🌐 EN ➔ 🤖 15 Langs", url: buildActionDeepLink(env, "lang") },
+          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
+        ],
+      ],
+    };
   }
 
-  const vipBanner = await buildVipUnlockBannerHtml(env, lang);
-  const text =
-    `📌 <b>AI Tech Radar — Channel Quick Navigation</b>\n` +
-    `<i>Skip $1,500+/yr of Bloomberg · FT · NYT · The Information · Frontier AI + Silicon Valley X + 24h Tools</i>\n\n` +
-    `🇨🇳 <b>中文：</b>专注 <b>前沿 AI 科技与算力情报</b>（彭博/FT/The Information + 硅谷大V + 24h 飙升工具）｜同题去重不刷屏｜每日签到领 <b>+10 积分</b>自由解锁深度（💎 2 分/篇 · ⚡ 1 分/篇）｜<b>Base / TRC20 USDT 免实名秒开</b>（可单独开通或双料 7 折）。\n` +
-    `🇷🇺 <b>Русский:</b> Фронтир ИИ, чипы, лидеры X и инструменты (Bloomberg/FT) без дублей. Отметка +10 баллов · USDT без KYC (-30% за комбо).\n` +
-    `🇪🇸 <b>Español:</b> IA de frontera, chips, líderes X y herramientas sin spam. Check-in +10 créditos · VIP USDT sin KYC.\n` +
-    `🇯🇵 <b>日本語：</b>Bloomberg/FTの最先端AI・Xインサイト・24hツールを15言語で直読｜毎日+10pt・KYC不要USDT。\n\n` +
-    `${vipBanner}\n\n` +
-    `#AINews #AI资讯 #НовостиИИ #NoticiasIA #AIニュース #Bloomberg #OpenAI #Anthropic`;
-
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        { text: "📅 Check-in AI (+10 pts) / 每日签到领积分", url: buildActionDeepLink(env, "checkin_ai") },
-      ],
-      [
-        { text: "🤖 AI Briefing · 今日 AI", url: buildActionDeepLink(env, "today") },
-        { text: "📚 AI Library · AI 资讯库", url: buildActionDeepLink(env, "lib_ai") },
-      ],
-      [
-        { text: "👑 AI VIP & 7折双料", url: buildActionDeepLink(env, "vip") },
-        { text: "📈 Macro Finance · 财经频道", url: sisterUrl },
-      ],
-      [
-        { text: "🌐 Language", url: buildActionDeepLink(env, "lang") },
-        { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
-      ],
-    ],
-  };
+  const stateKey = `pinned_panel_${chatId}`;
+  if (editExisting && env?.DB) {
+    const existingIdRaw = await getSystemState(env, stateKey, "");
+    const existingId = parseInt(String(existingIdRaw || ""), 10);
+    if (Number.isFinite(existingId) && existingId > 0) {
+      const edited = await editMessageText(env, chatId, existingId, text, { reply_markup: replyMarkup });
+      const desc = String(edited?.description || "").toLowerCase();
+      if (edited?.ok || desc.includes("message is not modified")) {
+        return { ok: true, edited: true, message_id: existingId };
+      }
+    }
+  }
 
   const sent = await sendMessage(env, chatId, text, { reply_markup: replyMarkup });
   if (sent?.ok && sent.result?.message_id) {
     await pinChatMessage(env, chatId, sent.result.message_id, true);
-    await setSystemState(env, `pinned_panel_${chatId}`, String(sent.result.message_id));
+    await setSystemState(env, stateKey, String(sent.result.message_id));
   }
   return sent;
 }
