@@ -12,7 +12,7 @@ import {
   pushPublicScheduledDigest,
   pushVipRealtimeAlerts,
 } from "./broadcaster.js";
-import { getChannelProfile, isPremiumSource } from "./config.js";
+import { getChannelProfile, getWorkerTrackMode, isPremiumSource } from "./config.js";
 import { runScheduledTasks } from "./cron.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { applyChannelAndBotBranding, registerLocalizedBotCommands, tgCall } from "./telegram.js";
@@ -193,40 +193,133 @@ async function handleArticleSync(request, env) {
     }
   }
 
-  // Single consolidated VIP briefing & public live flash per sync wave (eliminates multi-batch spam!)
+  const trackMode = getWorkerTrackMode(env);
+  const runAiTrack = trackMode === "ai";
+  const runFinTrack = trackMode === "finance";
+
+  // Single consolidated VIP briefing & public live flash per sync wave, strictly scoped to this Worker's track
   let vipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
   let finVipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
   let publicFlash = null;
   let financeBreaking = null;
   if (body?.flush_realtime_push) {
     const since2h = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
-    const waveRes = await env.DB.prepare(
-      `SELECT * FROM articles
-       WHERE pushed_vip = 0 AND synced_at >= ? AND category != 'finance'
-       ORDER BY is_premium DESC, published_at DESC
-       LIMIT 80`
-    )
-      .bind(since2h)
-      .all();
-    const waveItems = waveRes.results || [];
-    if (waveItems.length) {
-      vipPush = await pushVipRealtimeAlerts(env, waveItems);
-      publicFlash = await pushPublicRealtimeFlash(env, waveItems);
+    if (runAiTrack) {
+      const waveRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE pushed_vip = 0 AND synced_at >= ? AND category != 'finance'
+         ORDER BY is_premium DESC, published_at DESC
+         LIMIT 80`
+      )
+        .bind(since2h)
+        .all();
+      const waveItems = waveRes.results || [];
+      if (waveItems.length) {
+        vipPush = await pushVipRealtimeAlerts(env, waveItems);
+        publicFlash = await pushPublicRealtimeFlash(env, waveItems);
+        if (!vipPush?.skippedNoNews) {
+          for (const w of waveItems) {
+            if (w?.id) pushedIdSet.add(String(w.id));
+          }
+          await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
+        }
+      }
+    }
+
+    if (runFinTrack) {
+      const finVipWaveRes = await env.DB.prepare(
+        `SELECT * FROM articles
+         WHERE pushed_vip = 0 AND synced_at >= ? AND category = 'finance'
+         ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+         LIMIT 60`
+      )
+        .bind(since2h)
+        .all();
+      const finVipWave = finVipWaveRes.results || [];
+      if (finVipWave.length) {
+        finVipPush = await pushFinanceVipAlerts(env, finVipWave);
+      }
+
+      if (!body?.push_finance_digest) {
+        const since6h = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
+        const finWaveRes = await env.DB.prepare(
+          `SELECT * FROM articles
+           WHERE category = 'finance' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
+           ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
+           LIMIT 30`
+        )
+          .bind(since6h)
+          .all();
+        const finWave = finWaveRes.results || [];
+        if (finWave.length) {
+          financeBreaking = await pushFinanceBreakingFlash(env, finWave);
+        }
+      }
+    }
+  } else if (newlyAdded.length && !body?.skip_realtime_push) {
+    if (runAiTrack) {
+      vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
+      publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
       if (!vipPush?.skippedNoNews) {
-        for (const w of waveItems) {
+        for (const w of newlyAdded) {
           if (w?.id) pushedIdSet.add(String(w.id));
         }
         await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
       }
     }
+    if (runFinTrack && newlyAdded.some((a) => a.category === "finance")) {
+      finVipPush = await pushFinanceVipAlerts(env, newlyAdded);
+      if (!body?.push_finance_digest) {
+        financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
+      }
+    }
+  }
 
+  let digestRes = null;
+  if (runAiTrack && body?.push_public_digest) {
+    digestRes = await pushPublicScheduledDigest(env, body.slot_label || "AI News Briefing");
+  }
+
+  let financeDigestRes = null;
+  if (runFinTrack && body?.push_finance_digest) {
+    financeDigestRes = await pushFinanceScheduledDigest(env, body.slot_label || "Global Market Briefing");
+  }
+
+  return jsonResp({
+    ok: true,
+    trackMode,
+    inserted,
+    updated,
+    vipPush,
+    finVipPush,
+    publicFlash,
+    financeBreaking,
+    digestRes,
+    financeDigestRes,
+  });
+}
+
+async function handleFinanceTrigger(request, env) {
+  if (!checkBearerSecret(request, env.SYNC_SECRET)) {
+    return jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  }
+  await ensureDualTrackSchema(env);
+  const body = await request.json().catch(() => ({}));
+  const skipRealtime = Boolean(body?.skip_realtime_push);
+
+  let finVipPush = { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0 };
+  let financeBreaking = null;
+  let financeDigestRes = null;
+
+  if (!skipRealtime) {
+    const since3h = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
     const finVipWaveRes = await env.DB.prepare(
       `SELECT * FROM articles
        WHERE pushed_vip = 0 AND synced_at >= ? AND category = 'finance'
        ORDER BY COALESCE(quality_score, 0) DESC, published_at DESC
        LIMIT 60`
     )
-      .bind(since2h)
+      .bind(since3h)
       .all();
     const finVipWave = finVipWaveRes.results || [];
     if (finVipWave.length) {
@@ -248,42 +341,17 @@ async function handleArticleSync(request, env) {
         financeBreaking = await pushFinanceBreakingFlash(env, finWave);
       }
     }
-  } else if (newlyAdded.length && !body?.skip_realtime_push) {
-    vipPush = await pushVipRealtimeAlerts(env, newlyAdded);
-    publicFlash = await pushPublicRealtimeFlash(env, newlyAdded);
-    if (!vipPush?.skippedNoNews) {
-      for (const w of newlyAdded) {
-        if (w?.id) pushedIdSet.add(String(w.id));
-      }
-      await setSystemState(env, "recent_pushed_vip_ids", JSON.stringify([...pushedIdSet].slice(-500)));
-    }
-    if (newlyAdded.some((a) => a.category === "finance")) {
-      finVipPush = await pushFinanceVipAlerts(env, newlyAdded);
-      if (!body?.push_finance_digest) {
-        financeBreaking = await pushFinanceBreakingFlash(env, newlyAdded);
-      }
-    }
   }
 
-  let digestRes = null;
-  if (body?.push_public_digest) {
-    digestRes = await pushPublicScheduledDigest(env, body.slot_label || "AI News Briefing");
-  }
-
-  let financeDigestRes = null;
   if (body?.push_finance_digest) {
     financeDigestRes = await pushFinanceScheduledDigest(env, body.slot_label || "Global Market Briefing");
   }
 
   return jsonResp({
     ok: true,
-    inserted,
-    updated,
-    vipPush,
+    trackMode: getWorkerTrackMode(env),
     finVipPush,
-    publicFlash,
     financeBreaking,
-    digestRes,
     financeDigestRes,
   });
 }
@@ -331,7 +399,10 @@ export default {
     if (request.method === "GET" && url.pathname === "/health") {
       return jsonResp({
         ok: true,
-        service: "ai-news-radar-telegram-bot",
+        service: getWorkerTrackMode(env) === "finance" ? "macro-finance-radar-bot" : "ai-news-radar-telegram-bot",
+        trackMode: getWorkerTrackMode(env),
+        botUsername: env.BOT_USERNAME || "",
+        publicChatId: env.TG_PUBLIC_CHAT_ID || "",
         timestamp: new Date().toISOString(),
       });
     }
@@ -350,6 +421,10 @@ export default {
 
     if (request.method === "POST" && url.pathname === "/internal/sync") {
       return handleArticleSync(request, env);
+    }
+
+    if (request.method === "POST" && url.pathname === "/internal/trigger-finance") {
+      return handleFinanceTrigger(request, env);
     }
 
     if (request.method === "POST" && url.pathname === "/admin/setup") {

@@ -253,7 +253,7 @@ export async function registerLocalizedBotCommands(env) {
  */
 export async function applyChannelAndBotBranding(
   env,
-  { title, description, shortDescription, botDescription } = {}
+  { title, description, shortDescription, botDescription, avatarUrl } = {}
 ) {
   const results = {};
   if (env.TG_PUBLIC_CHAT_ID && title) {
@@ -267,6 +267,30 @@ export async function applyChannelAndBotBranding(
       chat_id: env.TG_PUBLIC_CHAT_ID,
       description: String(description).slice(0, 255),
     });
+  }
+  if (env.TG_PUBLIC_CHAT_ID && avatarUrl && env.TG_BOT_TOKEN) {
+    try {
+      const imgResp = await fetch(String(avatarUrl), { headers: { Accept: "image/*" } });
+      if (imgResp.ok) {
+        const blob = await imgResp.blob();
+        if (blob && blob.size > 1000) {
+          const form = new FormData();
+          form.append("chat_id", String(env.TG_PUBLIC_CHAT_ID));
+          form.append("photo", blob, "avatar.jpg");
+          const tgResp = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/setChatPhoto`, {
+            method: "POST",
+            body: form,
+          });
+          results.chatPhoto = await tgResp.json().catch(() => ({ ok: tgResp.ok }));
+        } else {
+          results.chatPhoto = { ok: false, skipped: "avatar_too_small_or_empty" };
+        }
+      } else {
+        results.chatPhoto = { ok: false, status: imgResp.status };
+      }
+    } catch (err) {
+      results.chatPhoto = { ok: false, error: err?.message || String(err) };
+    }
   }
   if (shortDescription || description) {
     results.botShortDesc = await tgCall(env, "setMyShortDescription", {

@@ -205,22 +205,49 @@ export function getQualityConfig(env = {}) {
   };
 }
 
-export function getChannelProfile(env) {
-  const title = env.CHANNEL_TITLE || "AI & Macro Finance Radar | 前沿AI · 全球财经内参";
+export function getWorkerTrackMode(env = {}) {
+  const clean = String(env?.TRACK_MODE || "ai").toLowerCase().trim();
+  return clean === "finance" || clean === "fin" ? "finance" : "ai";
+}
+
+export function getChannelProfile(env = {}) {
+  const trackMode = getWorkerTrackMode(env);
+  const siteBase = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
+  if (trackMode === "finance") {
+    const title = env.CHANNEL_TITLE || "Macro & Finance Radar | 全球经济金融财经内参";
+    const description =
+      env.CHANNEL_DESCRIPTION ||
+      "Bloomberg·WSJ·FT·Reuters | Central Banks, Rates, Markets & Macro Catalysts — 15 Langs · Scored & Deduplicated · Zero-KYC USDT | 彭博/WSJ/FT全球财经 · 每日签到看精选 · Финансы · Finanzas 👉 @MacroFinanceRadarBot";
+    const shortDescription =
+      env.BOT_SHORT_DESCRIPTION ||
+      "Bloomberg·WSJ·FT·Reuters Global Macro & Finance · 15 Langs | 彭博/WSJ/FT全球财经内参 · 签到免费读 · 免KYC USDT";
+    const botDescription =
+      env.BOT_DESCRIPTION ||
+      "📈 Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
+        "• Global Macro & Finance Desk: Central banks, rates, equities, trade, commodities & market catalysts — quality-scored and deduplicated.\n" +
+        "• Scheduled Market Sessions + 88+ Tier-1 Breaking Wire Flashes across global opens.\n" +
+        "• Daily Check-in Credits (+10 pts): Unlock paid global finance reports in 15 languages.\n" +
+        "• Zero-KYC Crypto Payment: Auto-activates via USDT / USDC (Base <$0.01 or TRC20) · 30% OFF AI + Finance Bundle.";
+    const avatarUrl = env.CHANNEL_AVATAR_URL || `${siteBase}/images/tg-avatar-finance.jpg`;
+    return { trackMode, title, description, shortDescription, botDescription, avatarUrl };
+  }
+
+  const title = env.CHANNEL_TITLE || "AI Tech Radar | 前沿AI · 硅谷大V · 工具";
   const description =
     env.CHANNEL_DESCRIPTION ||
-    "Bloomberg·WSJ·FT·Reuters | AI & Global Macro Finance — 15 Langs · Zero Spam · Zero-KYC USDT(Base/TRC20) | 彭博/WSJ/FT 前沿AI与经济财经 · 每日签到领积分 · 双料7折 | ИИ и Финансы · IA y Finanzas · AI・金融 👉 @AINewsRadarxyBot";
+    "Bloomberg·FT·NYT·The Information | Frontier AI, Chips, Silicon Valley X & 24h Tools — 15 Langs · Zero-KYC USDT(Base/TRC20) | 彭博/FT前沿AI与硅谷一手动态 · 每日签到看精选 · ИИ · IA · AIニュース 👉 @AINewsRadarxyBot";
   const shortDescription =
     env.BOT_SHORT_DESCRIPTION ||
-    "Bloomberg/WSJ/FT AI & Global Finance · 15 Langs | 前沿AI·经济财经 · 签到领积分免费读 · 免KYC USDT 7折";
+    "Frontier AI, Chips, X Leaders & 24h Tools · 15 Langs | 彭博/FT前沿AI与工具 · 签到领积分免费读 · 免KYC USDT";
   const botDescription =
     env.BOT_DESCRIPTION ||
-    "⚡ Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT & Reuters.\n\n" +
+    "🤖 Skip $1,500+/yr paywalls on Bloomberg, FT, NYT & The Information.\n\n" +
       "• Frontier AI Intelligence: Deduplicated priority AI news, Silicon Valley X leaders & 24h surging tools.\n" +
-      "• Global Macro & Finance Desk: Rates, Fed/central banks, equities, markets & crypto liquidity catalysts.\n" +
-      "• Daily Check-in Credits (+10 pts): Unlock curated AI (1-2 pts) or paid Finance (2 pts) daily in 15 languages.\n" +
+      "• Daily Check-in Credits (+10 pts): Unlock curated AI articles (1-2 pts) daily in 15 languages.\n" +
+      "• Sister Channel: Global Macro & Finance at @GlobalMacroRadar (@MacroFinanceRadarBot).\n" +
       "• Zero-KYC Crypto Payment: Auto-activates via USDT / USDC (Base <$0.01 fee or TRC20) · 30% OFF Dual Bundle.";
-  return { title, description, shortDescription, botDescription };
+  const avatarUrl = env.CHANNEL_AVATAR_URL || `${siteBase}/images/tg-avatar-ai.jpg`;
+  return { trackMode, title, description, shortDescription, botDescription, avatarUrl };
 }
 
 export function normalizeProductLine(productLine = "ai") {

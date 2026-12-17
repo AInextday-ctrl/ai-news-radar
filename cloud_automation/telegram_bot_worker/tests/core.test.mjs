@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getChannelProfile, getPricingPlans, getSourceAuthorityScore, isPremiumSource } from "../src/config.js";
+import { getChannelProfile, getPricingPlans, getSourceAuthorityScore, getWorkerTrackMode, isPremiumSource } from "../src/config.js";
 import { areSameStory, interleaveBySource, rankAndDisperseNews } from "../src/ranker.js";
 import {
   buildLanguageInlineKeyboard,
@@ -35,8 +35,8 @@ import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js
 import worker from "../src/index.js";
 import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
 import { getVisibleHtmlLength, sendPhoto, sendRichPhotoOrMessage } from "../src/telegram.js";
-import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot } from "../src/cron.js";
-import { finalizePaidOrder, toMicroUnits } from "../src/payment.js";
+import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot, runScheduledTasks } from "../src/cron.js";
+import { createVipOrder, finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import { getTodayOrderedBriefing, getTodayOrderedFinanceBriefing, isUserInDndWindow } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
@@ -890,14 +890,18 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
 });
 
 test("channel profile and finance hashtags stay faithful to AI + Global Finance while highlighting zero-KYC USDT", () => {
-  const profile = getChannelProfile({});
-  assert.ok(profile.title.length <= 128);
-  assert.ok(profile.description.length <= 255);
-  assert.ok(profile.shortDescription.length <= 120);
-  assert.ok(profile.botDescription.length <= 512);
-  assert.ok(profile.title.includes("AI") && profile.title.includes("Finance") && profile.title.includes("全球财经"));
-  assert.ok(!profile.title.includes("比特币"), "Channel title must stay faithful to AI + Finance content");
-  assert.ok(profile.description.includes("USDT") && profile.description.includes("Base/TRC20"));
+  const aiProfile = getChannelProfile({ TRACK_MODE: "ai" });
+  const finProfile = getChannelProfile({ TRACK_MODE: "finance" });
+  for (const profile of [aiProfile, finProfile]) {
+    assert.ok(profile.title.length <= 128);
+    assert.ok(profile.description.length <= 255);
+    assert.ok(profile.shortDescription.length <= 120);
+    assert.ok(profile.botDescription.length <= 512);
+    assert.ok(!profile.title.includes("比特币"), "Channel title must stay faithful to AI + Finance content");
+    assert.ok(profile.description.includes("USDT"));
+  }
+  assert.ok(aiProfile.title.includes("AI") && aiProfile.description.includes("Base/TRC20"));
+  assert.ok(finProfile.title.includes("Finance") && finProfile.title.includes("全球经济金融财经"));
 
   const tags = buildMultilingualSeoHashtags([
     { category: "finance", source: "Bloomberg", title_en: "Fed signals patience on Treasury yields and tariffs" },
@@ -3087,6 +3091,189 @@ test("channel wave snapshots translate the exact pushed channel post even after 
       callback_query: { id: "cb_relang_wave", from: { id: 9102, language_code: "zh-hans" }, data: `menu:langw:${flashWaveId}` },
     });
     assert.equal(users.get(9102).pending_article_id, `__tr_flash_${flashWaveId}__`);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("dual-worker split isolates AI (@AINewsRadarDaily) vs Finance (@GlobalMacroRadar) channels, orders, cron, and DM defaults", async () => {
+  assert.equal(getWorkerTrackMode({ TRACK_MODE: "ai" }), "ai");
+  assert.equal(getWorkerTrackMode({ TRACK_MODE: "finance" }), "finance");
+  const aiProf = getChannelProfile({ TRACK_MODE: "ai", SITE_BASE_URL: "https://ainewsradar.xyz" });
+  const finProf = getChannelProfile({ TRACK_MODE: "finance", SITE_BASE_URL: "https://ainewsradar.xyz" });
+  assert.ok(aiProf.title.includes("AI Tech Radar") && aiProf.avatarUrl.endsWith("/tg-avatar-ai.jpg"));
+  assert.ok(finProf.title.includes("Macro & Finance Radar") && finProf.avatarUrl.endsWith("/tg-avatar-finance.jpg"));
+
+  const nowIso = new Date().toISOString();
+  const articles = [
+    {
+      id: "dual_ai_1",
+      category: "news",
+      source: "Bloomberg",
+      is_premium: 1,
+      quality_score: 90,
+      pushed_public: 0,
+      pushed_vip: 0,
+      published_at: nowIso,
+      synced_at: nowIso,
+      title_en: "Anthropic Launches Next Compute Region",
+      title_zh: "Anthropic 启用新算力集群",
+    },
+    {
+      id: "dual_fin_1",
+      category: "finance",
+      source: "Wall Street Journal",
+      is_premium: 1,
+      quality_score: 93,
+      pushed_public: 0,
+      pushed_vip: 0,
+      published_at: nowIso,
+      synced_at: nowIso,
+      title_en: "Fed Signals Patient Rate Cut Path Ahead of CPI",
+      title_zh: "CPI 前夕美联储释放稳健降息信号",
+    },
+  ];
+  const users = new Map([
+    [9501, { user_id: 9501, username: "u9501", first_name: "F", lang: "zh-hans", lang_manual: 1, vip_until: null, fin_vip_until: null, pending_article_id: null }],
+  ]);
+  const insertedOrders = [];
+  const stateStore = new Map();
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const method = String(url).split("/").pop();
+    const body = opts?.body && typeof opts.body === "string" ? JSON.parse(opts.body) : {};
+    tgCalls.push({ url: String(url), method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+
+  function makeDb() {
+    return {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            const s = sql.toLowerCase();
+            if (s.includes("from users where user_id")) return users.get(this._args[0]) || null;
+            if (s.includes("from article_translations")) return null;
+            if (s.includes("from daily_checkins")) return null;
+            if (s.includes("from system_state")) {
+              const v = stateStore.get(this._args[0]);
+              return v !== undefined ? { value: v } : null;
+            }
+            if (s.includes("from articles where id = ?")) {
+              return articles.find((a) => a.id === this._args[0]) || null;
+            }
+            return null;
+          },
+          async all() {
+            const s = sql.toLowerCase();
+            if (s.includes("from article_translations") || s.includes("from daily_reads") || s.includes("from orders")) {
+              return { results: [] };
+            }
+            if (s.includes("pragma table_info")) return { results: [] };
+            if (s.includes("category = 'finance'")) {
+              return { results: articles.filter((a) => a.category === "finance") };
+            }
+            if (s.includes("category != 'finance'") || s.includes("category = 'news'")) {
+              return { results: articles.filter((a) => a.category !== "finance") };
+            }
+            if (s.includes("from articles")) return { results: articles };
+            return { results: [] };
+          },
+          async run() {
+            const s = sql.toLowerCase();
+            if (s.includes("insert into orders")) {
+              insertedOrders.push({ sql, args: this._args });
+            }
+            if (s.includes("into system_state")) stateStore.set(this._args[0], this._args[1]);
+            return { success: true, meta: { changes: 1 } };
+          },
+        };
+      },
+    };
+  }
+
+  const aiEnv = {
+    TRACK_MODE: "ai",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_PUBLIC_CHAT_ID: "@AINewsRadarDaily",
+    SISTER_CHANNEL_URL: "https://t.me/GlobalMacroRadar",
+    SYNC_SECRET: "sync-sec",
+    TG_BOT_TOKEN: "ai-tok",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    WALLET_TRC20_ADDRESS: "TTestWallet123",
+    DB: makeDb(),
+  };
+  const finEnv = {
+    TRACK_MODE: "finance",
+    BOT_USERNAME: "MacroFinanceRadarBot",
+    TG_PUBLIC_CHAT_ID: "@GlobalMacroRadar",
+    SISTER_CHANNEL_URL: "https://t.me/AINewsRadarDaily",
+    SYNC_SECRET: "sync-sec",
+    TG_BOT_TOKEN: "fin-tok",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    WALLET_TRC20_ADDRESS: "TTestWallet123",
+    DB: makeDb(),
+  };
+
+  try {
+    // 1. /internal/sync on AI Worker persists all items but NEVER pushes Finance to @AINewsRadarDaily
+    tgCalls.length = 0;
+    const syncRes = await worker.fetch(
+      new Request("https://ai.example/internal/sync", {
+        method: "POST",
+        headers: { Authorization: "Bearer sync-sec", "Content-Type": "application/json" },
+        body: JSON.stringify({ items: articles, flush_realtime_push: true }),
+      }),
+      aiEnv,
+      { waitUntil() {} }
+    );
+    const syncJson = await syncRes.json();
+    assert.equal(syncJson.trackMode, "ai");
+    assert.equal(syncJson.financeBreaking, null);
+    assert.ok(tgCalls.some((c) => c.url.includes("/botai-tok/") && c.body.chat_id === "@AINewsRadarDaily"));
+    assert.ok(!tgCalls.some((c) => c.body.chat_id === "@GlobalMacroRadar"));
+
+    // 2. /internal/trigger-finance on Finance Worker pushes ONLY to @GlobalMacroRadar with @MacroFinanceRadarBot links
+    tgCalls.length = 0;
+    const finTrigRes = await worker.fetch(
+      new Request("https://fin.example/internal/trigger-finance", {
+        method: "POST",
+        headers: { Authorization: "Bearer sync-sec", "Content-Type": "application/json" },
+        body: JSON.stringify({ skip_realtime_push: false }),
+      }),
+      finEnv,
+      { waitUntil() {} }
+    );
+    const finTrigJson = await finTrigRes.json();
+    assert.equal(finTrigJson.trackMode, "finance");
+    assert.equal(finTrigJson.financeBreaking?.ok, true);
+    const finPost = tgCalls.find((c) => c.body.chat_id === "@GlobalMacroRadar");
+    assert.ok(finPost && finPost.url.includes("/botfin-tok/"));
+    assert.ok((finPost.body.caption || "").includes("https://t.me/MacroFinanceRadarBot?start=finrt_dual_fin_1"));
+
+    // 3. Bare /start on Finance Bot shows Finance welcome + Finance check-in gate (`checkin:fin`), while tagging orders bot_track='finance'
+    tgCalls.length = 0;
+    await handleTelegramUpdate(finEnv, {
+      message: { chat: { id: 9501, type: "private" }, from: { id: 9501, language_code: "zh-hans" }, text: "/start" },
+    });
+    assert.ok(tgCalls.some((c) => (c.body?.text || "").includes("全球财经雷达") && (c.body?.text || "").includes("@GlobalMacroRadar")));
+    assert.ok(tgCalls.some((c) => JSON.stringify(c.body?.reply_markup || {}).includes("checkin:fin")));
+
+    const ord = await createVipOrder(finEnv, 9501, "quarter", "trc20", "finance");
+    assert.ok(ord.orderId);
+    assert.equal(insertedOrders[0]?.args[4], "finance");
+
+    // 4. Cron tracks strictly skip opposite channel digests
+    const aiCronAtFinSlot = await runScheduledTasks(aiEnv, new Date("2026-12-17T07:35:00Z"));
+    assert.equal(aiCronAtFinSlot.financeDigestStats?.skipped, true);
+    const finCronAtAiSlot = await runScheduledTasks(finEnv, new Date("2026-12-17T06:00:00Z"));
+    assert.equal(finCronAtAiSlot.digestStats?.skipped, true);
   } finally {
     globalThis.fetch = origFetch;
   }

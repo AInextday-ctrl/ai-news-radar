@@ -11,7 +11,7 @@ import {
   pushPublicScheduledDigest,
   pushVipMorningCatchup,
 } from "./broadcaster.js";
-import { getUtcDateStr } from "./config.js";
+import { getUtcDateStr, getWorkerTrackMode } from "./config.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { t } from "./i18n.js";
 import { verifyPendingOrders } from "./payment.js";
@@ -19,29 +19,29 @@ import { kickWithoutPermanentBan, sendMessage } from "./telegram.js";
 
 async function processVipExpirations(env) {
   await ensureDualTrackSchema(env);
+  const trackMode = getWorkerTrackMode(env);
+  const isFinWorker = trackMode === "finance";
+  const stateKey = isFinWorker ? "last_fin_expiry_check_date" : "last_expiry_check_date";
   const today = getUtcDateStr();
-  const lastRun = await getSystemState(env, "last_expiry_check_date", "");
-  if (lastRun === today) return { skipped: true };
+  const lastRun = await getSystemState(env, stateKey, "");
+  if (lastRun === today) return { skipped: true, trackMode };
 
   const now = new Date();
   const nowIso = now.toISOString();
   const in3DaysIso = new Date(now.getTime() + 3 * 86400 * 1000).toISOString();
 
-  // 1. Remind AI or Finance VIP users expiring within 1 or 3 days
+  // 1. Remind expiring VIP users on THIS bot's own track so reminders come from the matching bot
+  const col = isFinWorker ? "fin_vip_until" : "vip_until";
   const soonRes = await env.DB.prepare(
-    `SELECT user_id, lang, vip_until, fin_vip_until, last_reminded_day FROM users
-     WHERE (vip_until IS NOT NULL AND vip_until > ? AND vip_until <= ?)
-        OR (fin_vip_until IS NOT NULL AND fin_vip_until > ? AND fin_vip_until <= ?)`
+    `SELECT user_id, lang, ${col} AS exp_ts, last_reminded_day FROM users
+     WHERE ${col} IS NOT NULL AND ${col} > ? AND ${col} <= ?`
   )
-    .bind(nowIso, in3DaysIso, nowIso, in3DaysIso)
+    .bind(nowIso, in3DaysIso)
     .all();
 
   let reminded = 0;
   for (const u of soonRes.results || []) {
-    const candidates = [u.vip_until, u.fin_vip_until]
-      .filter((ts) => ts && ts > nowIso && ts <= in3DaysIso)
-      .sort();
-    const nearest = candidates[0];
+    const nearest = u.exp_ts;
     if (!nearest) continue;
     const daysLeft = Math.max(1, Math.ceil((new Date(nearest).getTime() - now.getTime()) / 86400_000));
     if ((daysLeft === 3 || daysLeft === 1) && u.last_reminded_day !== today) {
@@ -54,7 +54,7 @@ async function processVipExpirations(env) {
           vipUntil: String(nearest).slice(0, 16).replace("T", " "),
         }),
         {
-          reply_markup: { inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }]] },
+          reply_markup: { inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: isFinWorker ? "vip:track:finance" : "menu:vip" }]] },
         }
       );
       await env.DB.prepare("UPDATE users SET last_reminded_day = ? WHERE user_id = ?")
@@ -64,40 +64,33 @@ async function processVipExpirations(env) {
     }
   }
 
-  // 2. Handle expired AI VIP and Finance VIP tracks independently
+  // 2. Handle expired VIP on THIS worker's own track only
   const expiredRes = await env.DB.prepare(
-    `SELECT user_id, lang, vip_until, fin_vip_until FROM users
-     WHERE (vip_until IS NOT NULL AND vip_until <= ?)
-        OR (fin_vip_until IS NOT NULL AND fin_vip_until <= ?)`
+    `SELECT user_id, lang, ${col} AS exp_ts FROM users
+     WHERE ${col} IS NOT NULL AND ${col} <= ?`
   )
-    .bind(nowIso, nowIso)
+    .bind(nowIso)
     .all();
 
   let removed = 0;
   for (const u of expiredRes.results || []) {
-    const aiExpired = Boolean(u.vip_until && u.vip_until <= nowIso);
-    const finExpired = Boolean(u.fin_vip_until && u.fin_vip_until <= nowIso);
-    if (aiExpired && env.TG_VIP_CHAT_ID) {
+    if (env.TG_VIP_CHAT_ID) {
       await kickWithoutPermanentBan(env, env.TG_VIP_CHAT_ID, u.user_id);
     }
     const lang = u.lang || "en";
     await sendMessage(env, u.user_id, t(lang, "vipExpiredNotice"), {
-      reply_markup: { inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: "menu:vip" }]] },
+      reply_markup: { inline_keyboard: [[{ text: t(lang, "btnVip"), callback_data: isFinWorker ? "vip:track:finance" : "menu:vip" }]] },
     });
     await env.DB.prepare(
-      `UPDATE users
-       SET vip_until = CASE WHEN ? THEN NULL ELSE vip_until END,
-           fin_vip_until = CASE WHEN ? THEN NULL ELSE fin_vip_until END,
-           updated_at = ?
-       WHERE user_id = ?`
+      `UPDATE users SET ${col} = NULL, updated_at = ? WHERE user_id = ?`
     )
-      .bind(aiExpired ? 1 : 0, finExpired ? 1 : 0, nowIso, u.user_id)
+      .bind(nowIso, u.user_id)
       .run();
     removed += 1;
   }
 
-  await setSystemState(env, "last_expiry_check_date", today);
-  return { reminded, removed };
+  await setSystemState(env, stateKey, today);
+  return { reminded, removed, trackMode };
 }
 
 export function pickDigestLangForSlot(hmStr, defaultLang = "en") {
@@ -182,9 +175,12 @@ export async function maybePushFinanceDigest(env, now = new Date()) {
 }
 
 export async function runScheduledTasks(env, now = new Date()) {
+  const trackMode = getWorkerTrackMode(env);
   const paymentStats = await verifyPendingOrders(env);
-  const digestStats = await maybePushScheduledDigest(env, now);
-  const financeDigestStats = await maybePushFinanceDigest(env, now);
+  const digestStats =
+    trackMode === "ai" ? await maybePushScheduledDigest(env, now) : { skipped: true, trackMode };
+  const financeDigestStats =
+    trackMode === "finance" ? await maybePushFinanceDigest(env, now) : { skipped: true, trackMode };
   const morningStats = await pushVipMorningCatchup(env, now);
 
   let expiryStats = { skipped: true };
@@ -192,5 +188,5 @@ export async function runScheduledTasks(env, now = new Date()) {
     expiryStats = await processVipExpirations(env);
   }
 
-  return { paymentStats, digestStats, financeDigestStats, morningStats, expiryStats };
+  return { trackMode, paymentStats, digestStats, financeDigestStats, morningStats, expiryStats };
 }

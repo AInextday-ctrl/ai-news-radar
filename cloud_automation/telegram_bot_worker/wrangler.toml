@@ -17,11 +17,15 @@ database_id = "1d0e3040-9fe4-46be-a51d-1bf2c681d0b0"
 crons = ["*/1 * * * *"]
 
 [vars]
+TRACK_MODE = "ai"
 BOT_USERNAME = "AINewsRadarxyBot"
 TG_PUBLIC_CHAT_ID = "@AINewsRadarDaily"
-CHANNEL_TITLE = "AI & Macro Finance Radar | 前沿AI · 全球财经内参"
-CHANNEL_DESCRIPTION = "Bloomberg·WSJ·FT·Reuters | AI & Global Macro Finance — 15 Langs · Zero Spam · Zero-KYC USDT(Base/TRC20) | 彭博/WSJ/FT 前沿AI与经济财经 · 每日签到领积分 · 双料7折 | ИИ и Финансы · IA y Finanzas · AI・金融 👉 @AINewsRadarxyBot"
-BOT_SHORT_DESCRIPTION = "Bloomberg/WSJ/FT AI & Global Finance · 15 Langs | 前沿AI·经济财经 · 签到领积分免费读 · 免KYC USDT 7折"
+SISTER_CHANNEL_URL = "https://t.me/GlobalMacroRadar"
+SISTER_BOT_USERNAME = "MacroFinanceRadarBot"
+CHANNEL_TITLE = "AI Tech Radar | 前沿AI · 硅谷大V · 工具"
+CHANNEL_DESCRIPTION = "Bloomberg·FT·NYT·The Information | Frontier AI, Chips, Silicon Valley X & 24h Tools — 15 Langs · Zero-KYC USDT(Base/TRC20) | 彭博/FT前沿AI与硅谷一手动态 · 每日签到看精选 · ИИ · IA · AIニュース 👉 @AINewsRadarxyBot"
+BOT_SHORT_DESCRIPTION = "Frontier AI, Chips, X Leaders & 24h Tools · 15 Langs | 彭博/FT前沿AI与工具 · 签到领积分免费读 · 免KYC USDT"
+CHANNEL_AVATAR_URL = "https://ainewsradar.xyz/images/tg-avatar-ai.jpg"
 SITE_BASE_URL = "https://ainewsradar.xyz"
 DEFAULT_LANG = "en"
 FREE_PREMIUM_QUOTA = "2"
@@ -44,6 +48,51 @@ DIGEST_UTC_SLOTS = "00:30,03:00,06:00,12:30,17:30"
 FINANCE_UTC_SLOTS = "00:35,07:35,13:35,19:00,22:45"
 
 # Base EVM RPC endpoint (free public endpoint, or replace with Alchemy/QuickNode URL)
+BASE_RPC_URL = "https://mainnet.base.org"
+TRONGRID_BASE_URL = "https://api.trongrid.io"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# =========================================================================
+# Track 02 Dedicated Worker: Macro & Finance Radar (@GlobalMacroRadar / @MacroFinanceRadarBot)
+# Shares the exact same D1 database so Dual Bundle (30% OFF) unlocks both bots cleanly.
+# Deploy with: npx wrangler deploy --env finance
+# =========================================================================
+[env.finance]
+name = "macro-finance-radar-bot"
+
+[[env.finance.d1_databases]]
+binding = "DB"
+database_name = "ai_news_radar_tg"
+database_id = "1d0e3040-9fe4-46be-a51d-1bf2c681d0b0"
+
+[env.finance.triggers]
+crons = ["*/1 * * * *"]
+
+[env.finance.vars]
+TRACK_MODE = "finance"
+BOT_USERNAME = "MacroFinanceRadarBot"
+TG_PUBLIC_CHAT_ID = "@GlobalMacroRadar"
+SISTER_CHANNEL_URL = "https://t.me/AINewsRadarDaily"
+SISTER_BOT_USERNAME = "AINewsRadarxyBot"
+CHANNEL_TITLE = "Macro & Finance Radar | 全球经济金融财经内参"
+CHANNEL_DESCRIPTION = "Bloomberg·WSJ·FT·Reuters | Central Banks, Rates, Markets & Macro Catalysts — 15 Langs · Scored & Deduplicated · Zero-KYC USDT | 彭博/WSJ/FT全球财经 · 每日签到看精选 · Финансы · Finanzas 👉 @MacroFinanceRadarBot"
+BOT_SHORT_DESCRIPTION = "Bloomberg·WSJ·FT·Reuters Global Macro & Finance · 15 Langs | 彭博/WSJ/FT全球财经内参 · 签到免费读 · 免KYC USDT"
+CHANNEL_AVATAR_URL = "https://ainewsradar.xyz/images/tg-avatar-finance.jpg"
+SITE_BASE_URL = "https://ainewsradar.xyz"
+DEFAULT_LANG = "en"
+FREE_PREMIUM_QUOTA = "2"
+FREE_STANDARD_QUOTA = "5"
+FINANCE_FREE_QUOTA = "5"
+DAILY_CHECKIN_POINTS = "10"
+PRICE_MONTH_USDT = "6.9"
+PRICE_QUARTER_USDT = "16.9"
+PRICE_YEAR_USDT = "49.9"
+FOUNDING_LIMIT = "100"
+FOUNDING_QUARTER_USDT = "12.9"
+FOUNDING_YEAR_USDT = "39.9"
+BUNDLE_DISCOUNT = "0.7"
+DIGEST_UTC_SLOTS = "00:30,03:00,06:00,12:30,17:30"
+FINANCE_UTC_SLOTS = "00:35,07:35,13:35,19:00,22:45"
 BASE_RPC_URL = "https://mainnet.base.org"
 TRONGRID_BASE_URL = "https://api.trongrid.io"
 GEMINI_MODEL = "gemini-3.5-flash-lite"

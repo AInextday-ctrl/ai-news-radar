@@ -220,6 +220,7 @@ jobs:
         if: success()
         env:
           TG_WORKER_URL: ${{ secrets.TG_WORKER_URL }}
+          TG_FINANCE_WORKER_URL: ${{ secrets.TG_FINANCE_WORKER_URL }}
           TG_SYNC_SECRET: ${{ secrets.TG_SYNC_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -242,7 +243,9 @@ jobs:
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$TELEGRAM_TRANSLATE_KEY" ]; then
             printf '%s' "$TELEGRAM_TRANSLATE_KEY" | npx --yes wrangler@latest secret put TELEGRAM_TRANSLATE_KEY --config cloud_automation/telegram_bot_worker/wrangler.toml || \
-            echo "⚠️ Worker Secret 同步异常（请确认 CLOUDFLARE_API_TOKEN 具备 Workers Scripts:Edit 权限），安全放行"
+            echo "⚠️ AI Worker Secret 同步异常（请确认 CLOUDFLARE_API_TOKEN 具备 Workers Scripts:Edit 权限），安全放行"
+            printf '%s' "$TELEGRAM_TRANSLATE_KEY" | npx --yes wrangler@latest secret put TELEGRAM_TRANSLATE_KEY --config cloud_automation/telegram_bot_worker/wrangler.toml --env finance || \
+            echo "⚠️ Finance Worker Secret 同步异常，安全放行"
           else
             echo "ℹ️ [Telegram Translate] 未配置 TELEGRAM_TRANSLATE_KEY 或 Cloudflare 凭据，跳过 Worker Secret 同步。"
           fi

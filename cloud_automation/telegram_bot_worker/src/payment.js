@@ -4,7 +4,7 @@
  * plus automatic manual TxHash verification fallback.
  */
 
-import { ERC20_TRANSFER_TOPIC, TOKEN_CONTRACTS, getPricingPlans, normalizeProductLine } from "./config.js";
+import { ERC20_TRANSFER_TOPIC, TOKEN_CONTRACTS, getPricingPlans, getWorkerTrackMode, normalizeProductLine } from "./config.js";
 import { ensureDualTrackSchema, getFoundingSoldCount, incrementFoundingSoldCount } from "./db.js";
 import { t } from "./i18n.js";
 import { createSingleUseInviteLink, sendMessage } from "./telegram.js";
@@ -80,17 +80,19 @@ export async function createVipOrder(env, userId, planCode, network, productLine
   const now = new Date();
   const expires = new Date(now.getTime() + 30 * 60 * 1000);
   const orderId = `VIP${Date.now().toString(36).toUpperCase()}${Math.floor(Math.random() * 90 + 10)}`;
+  const botTrack = getWorkerTrackMode(env);
 
   await env.DB.prepare(
     `INSERT INTO orders
-     (order_id, user_id, plan_code, product_line, days, network, base_amount, pay_amount, pay_address, status, created_at, expires_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
+     (order_id, user_id, plan_code, product_line, bot_track, days, network, base_amount, pay_amount, pay_address, status, created_at, expires_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
   )
     .bind(
       orderId,
       userId,
       plan.code,
       track,
+      botTrack,
       plan.days,
       network,
       plan.price,
@@ -272,8 +274,9 @@ export async function finalizePaidOrder(env, order, txHash, verifiedAmountStr) {
   const buttons = [];
   const primaryUntilIso = track === "finance" ? newFinIso : newAiIso;
 
-  // Optional Private VIP Group one-time approval invite link (for AI or Bundle)
-  if (env.TG_VIP_CHAT_ID && (track === "ai" || track === "bundle")) {
+  // Optional Private VIP Group one-time approval invite link (AI Worker only unless Finance has its own VIP group)
+  const workerTrack = getWorkerTrackMode(env);
+  if (env.TG_VIP_CHAT_ID && (workerTrack === "finance" ? track === "finance" || track === "bundle" : track === "ai" || track === "bundle")) {
     const invite = await createSingleUseInviteLink(
       env,
       env.TG_VIP_CHAT_ID,
@@ -291,6 +294,20 @@ export async function finalizePaidOrder(env, order, txHash, verifiedAmountStr) {
     navRow.push({ text: t(lang, "btnFinanceToday"), callback_data: "today:finance" });
   }
   if (navRow.length) buttons.push(navRow);
+
+  const sisterBot = String(env.SISTER_BOT_USERNAME || "").replace(/^@/, "");
+  if (track === "bundle" && sisterBot) {
+    const isZh = lang === "zh-hans" || lang === "zh-hant";
+    const sisterLabel =
+      workerTrack === "finance"
+        ? isZh
+          ? "🤖 前往 AI 雷达机器人"
+          : "🤖 Open AI Radar Bot"
+        : isZh
+          ? "💹 前往财经雷达机器人"
+          : "💹 Open Finance Radar Bot";
+    buttons.push([{ text: sisterLabel, url: `https://t.me/${sisterBot}?start=${workerTrack === "finance" ? "today" : "finance"}` }]);
+  }
 
   const trackLabel = t(lang, track === "bundle" ? "trackBundleName" : track === "finance" ? "trackFinName" : "trackAiName");
 
@@ -315,16 +332,30 @@ export async function verifyPendingOrders(env) {
   await ensureDualTrackSchema(env);
   const nowIso = new Date().toISOString();
 
-  // First expire stale orders
-  await env.DB.prepare("UPDATE orders SET status = 'expired' WHERE status = 'pending' AND expires_at <= ?")
-    .bind(nowIso)
-    .run();
+  // First expire stale orders (scoped by worker track when configured so dual bots don't collide)
+  const hasTrackMode = Boolean(env?.TRACK_MODE);
+  const botTrack = getWorkerTrackMode(env);
+  if (hasTrackMode) {
+    await env.DB.prepare("UPDATE orders SET status = 'expired' WHERE status = 'pending' AND expires_at <= ? AND COALESCE(bot_track, 'ai') = ?")
+      .bind(nowIso, botTrack)
+      .run();
+  } else {
+    await env.DB.prepare("UPDATE orders SET status = 'expired' WHERE status = 'pending' AND expires_at <= ?")
+      .bind(nowIso)
+      .run();
+  }
 
-  const pendingRes = await env.DB.prepare(
-    "SELECT * FROM orders WHERE status = 'pending' AND expires_at > ? ORDER BY created_at ASC LIMIT 50"
-  )
-    .bind(nowIso)
-    .all();
+  const pendingRes = hasTrackMode
+    ? await env.DB.prepare(
+        "SELECT * FROM orders WHERE status = 'pending' AND expires_at > ? AND COALESCE(bot_track, 'ai') = ? ORDER BY created_at ASC LIMIT 50"
+      )
+        .bind(nowIso, botTrack)
+        .all()
+    : await env.DB.prepare(
+        "SELECT * FROM orders WHERE status = 'pending' AND expires_at > ? ORDER BY created_at ASC LIMIT 50"
+      )
+        .bind(nowIso)
+        .all();
 
   const pending = pendingRes.results || [];
   if (!pending.length) return { checked: 0, paid: 0 };

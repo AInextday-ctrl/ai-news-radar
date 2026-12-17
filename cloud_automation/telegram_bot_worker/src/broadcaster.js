@@ -3,7 +3,7 @@
  * hard-masked VIP teaser builder, Pinned Navigation Panel, and VIP real-time push engine.
  */
 
-import { getQualityConfig, getQuotas, getUtcDateStr } from "./config.js";
+import { getQualityConfig, getQuotas, getUtcDateStr, getWorkerTrackMode } from "./config.js";
 import {
   formatDndWindowLabel,
   getSystemState,
@@ -193,18 +193,29 @@ function getLocalizedShareLabel(lang, isFlash = false) {
 }
 
 export function buildShareGroupUrl(env, headlineHint = "", lang = "en") {
-  const pubHandle = String(env.TG_PUBLIC_CHAT_ID || "@AINewsRadarDaily").replace(/^@/, "");
+  const isFin = getWorkerTrackMode(env) === "finance";
+  const defaultHandle = isFin ? "@GlobalMacroRadar" : "@AINewsRadarDaily";
+  const pubHandle = String(env.TG_PUBLIC_CHAT_ID || defaultHandle).replace(/^@/, "");
   const groupUrl = `https://t.me/${pubHandle}`;
-  const prefixMap = {
-    "zh-hans": "📡 AI & 全球经济财经雷达｜免墙直读彭博/WSJ/FT AI与宏观财经（同题不刷屏 · 每日签到领积分读精选 · 免KYC USDT 7折双料）",
-    "zh-hant": "📡 AI & 全球經濟財經雷達｜免牆直讀彭博/WSJ/FT AI與宏觀財經（同題不刷屏 · 每日簽到領積分讀精選 · 免KYC USDT 7折雙料）",
-    ru: "📡 AI & Macro Finance Radar | Bloomberg/WSJ/FT по ИИ и глобальным рынкам (без дублей · оплата USDT без KYC)",
-    es: "📡 AI & Macro Finance Radar | IA y Finanzas Globales de Bloomberg/WSJ/FT (sin spam · VIP USDT sin KYC)",
-    ja: "📡 AI & グローバル金融レーダー｜Bloomberg/WSJ/FTの有料AI・経済金融ニュースを15言語で直読（USDT匿名決済・W割引30%OFF）",
-  };
-  const prefix =
-    prefixMap[lang] ||
-    "📡 AI & Macro Finance Radar | Skip $1,500+/yr Bloomberg/WSJ/FT Paywalls (AI + Global Finance · Zero-KYC USDT)";
+  const prefixMap = isFin
+    ? {
+        "zh-hans": "📈 Macro & Finance Radar｜免墙直读彭博/WSJ/FT/路透全球宏观经济财经（高分筛选不刷屏 · 每日签到领积分 · 免KYC USDT）",
+        "zh-hant": "📈 Macro & Finance Radar｜免牆直讀彭博/WSJ/FT/路透全球宏觀經濟財經（高分篩選不刷屏 · 每日簽到領積分 · 免KYC USDT）",
+        ru: "📈 Macro & Finance Radar | Bloomberg/WSJ/FT/Reuters по макроэкономике и рынкам (без дублей · оплата USDT без KYC)",
+        es: "📈 Macro & Finance Radar | Finanzas Globales y Mercados de Bloomberg/WSJ/FT (sin spam · VIP USDT sin KYC)",
+        ja: "📈 グローバル金融レーダー｜Bloomberg/WSJ/FT/Reutersの世界経済・金融ニュースを15言語で直読（USDT匿名決済）",
+      }
+    : {
+        "zh-hans": "🤖 AI Tech Radar｜免墙直读彭博/FT 前沿AI、硅谷大V与24h飙升工具（同题不刷屏 · 每日签到领积分 · 免KYC USDT）",
+        "zh-hant": "🤖 AI Tech Radar｜免牆直讀彭博/FT 前沿AI、矽谷大V與24h飆升工具（同題不刷屏 · 每日簽到領積分 · 免KYC USDT）",
+        ru: "🤖 AI Tech Radar | Bloomberg/FT об ИИ, лидерах Кремниевой долины и инструментах (без дублей · USDT без KYC)",
+        es: "🤖 AI Tech Radar | IA de frontera, líderes tech y herramientas de Bloomberg/FT (sin spam · USDT sin KYC)",
+        ja: "🤖 AIテックレーダー｜Bloomberg/FTの最先端AI・Xインサイト・実用ツールを15言語で直読（USDT匿名決済）",
+      };
+  const fallbackEn = isFin
+    ? "📈 Macro & Finance Radar | Skip $1,500+/yr Bloomberg/WSJ/FT Global Finance Paywalls (Zero-KYC USDT)"
+    : "🤖 AI Tech Radar | Skip $1,500+/yr Bloomberg/FT Frontier AI & Tool Paywalls (Zero-KYC USDT)";
+  const prefix = prefixMap[lang] || fallbackEn;
   const cleanHint = String(headlineHint || "").replace(/\s+/g, " ").trim().slice(0, 68);
   const shareText = cleanHint ? `${prefix}\n🔥 ${cleanHint}` : prefix;
   return `https://t.me/share/url?url=${encodeURIComponent(groupUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -1341,32 +1352,76 @@ export async function pushPublicRealtimeFlash(env, newArticles = []) {
 export async function publishPinnedGroupPanel(env, chatId = env.TG_PUBLIC_CHAT_ID) {
   if (!chatId) return { ok: false, error: "chatId required" };
   const lang = env.DEFAULT_LANG || "en";
-  const vipBanner = await buildVipUnlockBannerHtml(env, lang);
+  const isFin = getWorkerTrackMode(env) === "finance";
+  const sisterUrl = String(
+    env.SISTER_CHANNEL_URL || (isFin ? "https://t.me/AINewsRadarDaily" : "https://t.me/GlobalMacroRadar")
+  ).trim();
 
+  if (isFin) {
+    const finBanner = await buildFinVipUnlockBannerHtml(env, lang);
+    const text =
+      `📌 <b>Macro &amp; Finance Radar — Global Finance Quick Navigation</b>\n` +
+      `<i>Skip $1,500+/yr of Bloomberg · WSJ · FT · Reuters · Quality-Scored &amp; Deduplicated Macro Wire</i>\n\n` +
+      `🇨🇳 <b>中文：</b>专注 <b>全球经济与金融市场内参</b>（彭博/WSJ/FT/路透）｜仅推高分主报道不刷屏｜每日签到领 <b>+10 积分</b>自由解锁精选（🏦 2 分/篇）｜<b>Base / TRC20 USDT 免实名秒开</b>（可单独开通或双料 7 折）。\n` +
+      `🇷🇺 <b>Русский:</b> Макроэкономика и финансы (Bloomberg/WSJ/FT/Reuters) без дублей. Отметка +10 баллов · оплата USDT без KYC (-30% за комбо с ИИ).\n` +
+      `🇪🇸 <b>Español:</b> Finanzas Globales, bancos centrales y mercados sin spam. Check-in +10 créditos · VIP USDT sin KYC.\n` +
+      `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの世界経済・金融マーケット速報を15言語で直読｜毎日+10pt・KYC不要USDT。\n\n` +
+      `${finBanner}\n\n` +
+      `#GlobalFinance #Macro #全球财经 #Bloomberg #WSJ #FinancialTimes #Reuters`;
+
+    const replyMarkup = {
+      inline_keyboard: [
+        [
+          { text: "📅 Check-in Finance (+10 pts) / 签到看财经", url: buildActionDeepLink(env, "checkin_fin") },
+        ],
+        [
+          { text: "💹 Finance Desk · 财经精选", url: buildActionDeepLink(env, "finance") },
+          { text: "🏛️ Finance Library · 全量库", url: buildActionDeepLink(env, "lib_fin") },
+        ],
+        [
+          { text: "👑 Finance VIP & 7折双料", url: buildActionDeepLink(env, "vip_finance") },
+          { text: "🤖 AI Tech Channel · AI 频道", url: sisterUrl },
+        ],
+        [
+          { text: "🌐 Language", url: buildActionDeepLink(env, "lang") },
+          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
+        ],
+      ],
+    };
+
+    const sent = await sendMessage(env, chatId, text, { reply_markup: replyMarkup });
+    if (sent?.ok && sent.result?.message_id) {
+      await pinChatMessage(env, chatId, sent.result.message_id, true);
+      await setSystemState(env, `pinned_panel_${chatId}`, String(sent.result.message_id));
+    }
+    return sent;
+  }
+
+  const vipBanner = await buildVipUnlockBannerHtml(env, lang);
   const text =
-    `${t(lang, "pinnedGroupPanel")}\n\n` +
-    `🇨🇳 <b>中文：</b>1 个频道融合 <b>前沿 AI 情报</b> ＋ <b>全球经济财经</b>（彭博/WSJ/FT/路透）｜同题去重不刷屏｜每日签到领 <b>+10 积分</b>自由解锁精选（💎 2 分/篇 · ⚡ 1 分/篇）｜<b>支持 Base / TRC20 USDT 免实名秒开</b>（独立或双料 7 折）。\n` +
-    `🇷🇺 <b>Русский:</b> Один канал: ИИ + глобальная макроэкономика (Bloomberg/WSJ/FT) без дублей. Ежедневная отметка +10 баллов · оплата USDT без KYC (-30% за комбо).\n` +
-    `🇪🇸 <b>Español:</b> IA + Finanzas Globales de Bloomberg/WSJ/FT sin spam. Check-in diario +10 créditos · VIP USDT sin KYC (30% DTO dual).\n` +
-    `🇯🇵 <b>日本語：</b>Bloomberg/WSJ/FTの有料AI＋世界経済金融インテリジェンスを15言語で直読｜毎日チェックイン+10pt・KYC不要USDT即時決済（Wパック30%OFF）。\n\n` +
+    `📌 <b>AI Tech Radar — Channel Quick Navigation</b>\n` +
+    `<i>Skip $1,500+/yr of Bloomberg · FT · NYT · The Information · Frontier AI + Silicon Valley X + 24h Tools</i>\n\n` +
+    `🇨🇳 <b>中文：</b>专注 <b>前沿 AI 科技与算力情报</b>（彭博/FT/The Information + 硅谷大V + 24h 飙升工具）｜同题去重不刷屏｜每日签到领 <b>+10 积分</b>自由解锁深度（💎 2 分/篇 · ⚡ 1 分/篇）｜<b>Base / TRC20 USDT 免实名秒开</b>（可单独开通或双料 7 折）。\n` +
+    `🇷🇺 <b>Русский:</b> Фронтир ИИ, чипы, лидеры X и инструменты (Bloomberg/FT) без дублей. Отметка +10 баллов · USDT без KYC (-30% за комбо).\n` +
+    `🇪🇸 <b>Español:</b> IA de frontera, chips, líderes X y herramientas sin spam. Check-in +10 créditos · VIP USDT sin KYC.\n` +
+    `🇯🇵 <b>日本語：</b>Bloomberg/FTの最先端AI・Xインサイト・24hツールを15言語で直読｜毎日+10pt・KYC不要USDT。\n\n` +
     `${vipBanner}\n\n` +
-    `#AINews #GlobalFinance #AI资讯 #全球财经 #Macro #Bloomberg #WSJ #FinancialTimes`;
+    `#AINews #AI资讯 #НовостиИИ #NoticiasIA #AIニュース #Bloomberg #OpenAI #Anthropic`;
 
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: "📅 Check-in (+10 pts) / 每日签到领积分", url: buildActionDeepLink(env, "checkin") },
+        { text: "📅 Check-in AI (+10 pts) / 每日签到领积分", url: buildActionDeepLink(env, "checkin_ai") },
       ],
       [
-        { text: "🤖 AI Briefing", url: buildActionDeepLink(env, "today") },
-        { text: "💹 Finance Desk", url: buildActionDeepLink(env, "finance") },
-      ],
-      [
+        { text: "🤖 AI Briefing · 今日 AI", url: buildActionDeepLink(env, "today") },
         { text: "📚 AI Library · AI 资讯库", url: buildActionDeepLink(env, "lib_ai") },
-        { text: "🏛️ Finance Library · 财经资讯库", url: buildActionDeepLink(env, "lib_fin") },
       ],
       [
-        { text: "👑 VIP & 7折双料", url: buildActionDeepLink(env, "vip") },
+        { text: "👑 AI VIP & 7折双料", url: buildActionDeepLink(env, "vip") },
+        { text: "📈 Macro Finance · 财经频道", url: sisterUrl },
+      ],
+      [
         { text: "🌐 Language", url: buildActionDeepLink(env, "lang") },
         { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
       ],
@@ -1907,8 +1962,9 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
  */
 export async function pushVipMorningCatchup(env, now = new Date()) {
   const nowIso = now.toISOString();
+  const modeFilter = env?.TRACK_MODE ? getWorkerTrackMode(env) : "dual";
   const vipRes = await env.DB.prepare(
-    `SELECT user_id, lang, vip_until, fin_vip_until, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date
+    `SELECT user_id, lang, vip_until, fin_vip_until, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset, last_morning_digest_date, last_fin_morning_date
      FROM users
      WHERE ((vip_until IS NOT NULL AND vip_until > ?) OR (fin_vip_until IS NOT NULL AND fin_vip_until > ?))
        AND realtime_enabled = 1 AND COALESCE(dnd_enabled, 1) = 1
@@ -1925,12 +1981,21 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
     const cfg = getUserDndConfig(u);
     if (!cfg.enabled || cfg.startHour === cfg.endHour) continue;
     const clock = getUserLocalClock(u, now);
-    if (clock.hour === cfg.endHour && clock.minute < 15 && u.last_morning_digest_date !== clock.dateStr) {
+    if (clock.hour !== cfg.endHour || clock.minute >= 15) continue;
+
+    const rawAi = Boolean(u.vip_until && u.vip_until > nowIso);
+    const rawFin = Boolean(u.fin_vip_until && u.fin_vip_until > nowIso);
+    const wantAi = modeFilter === "finance" ? false : rawAi && u.last_morning_digest_date !== clock.dateStr;
+    const wantFin =
+      modeFilter === "ai"
+        ? false
+        : rawFin && (modeFilter === "finance" ? u.last_fin_morning_date !== clock.dateStr : u.last_morning_digest_date !== clock.dateStr);
+    if (wantAi || wantFin) {
       dueUsers.push({
         user: u,
         dateStr: clock.dateStr,
-        hasAi: Boolean(u.vip_until && u.vip_until > nowIso),
-        hasFin: Boolean(u.fin_vip_until && u.fin_vip_until > nowIso),
+        hasAi: wantAi,
+        hasFin: wantFin,
       });
     }
   }
@@ -1947,8 +2012,8 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
     .all();
 
   const overnight = artRes.results || [];
-  const aiSlice = curateVipBriefingSlice(overnight);
-  const finSlice = curateFinanceVipSlice(env, overnight);
+  const aiSlice = modeFilter === "finance" ? { leadNews: [] } : curateVipBriefingSlice(overnight);
+  const finSlice = modeFilter === "ai" ? { leadFinance: [] } : curateFinanceVipSlice(env, overnight);
   if (!aiSlice.leadNews.length && !finSlice.leadFinance.length) {
     return { sent: 0, noOvernightNews: true };
   }
@@ -1957,7 +2022,8 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
   for (const { user: u, dateStr, hasAi, hasFin } of dueUsers) {
     const lang = u.lang || "en";
     const dndInfo = formatDndWindowLabel(u);
-    let deliveredAny = false;
+    let sentAiOk = false;
+    let sentFinOk = false;
 
     if (hasAi && aiSlice.leadNews.length) {
       const card = await buildVipBriefingCard(env, aiSlice, lang, {
@@ -1971,7 +2037,7 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
         reply_markup: card.replyMarkup,
         protect_content: true,
       });
-      if (res?.ok) deliveredAny = true;
+      if (res?.ok) sentAiOk = true;
     }
 
     if (hasFin && finSlice.leadFinance.length) {
@@ -1986,14 +2052,20 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
         reply_markup: finCard.replyMarkup,
         protect_content: true,
       });
-      if (finRes?.ok) deliveredAny = true;
+      if (finRes?.ok) sentFinOk = true;
     }
 
-    if (deliveredAny) {
+    if (sentAiOk || sentFinOk) {
       sent += 1;
-      await env.DB.prepare("UPDATE users SET last_morning_digest_date = ? WHERE user_id = ?")
-        .bind(dateStr, u.user_id)
-        .run();
+      if (modeFilter === "finance") {
+        await env.DB.prepare("UPDATE users SET last_fin_morning_date = ? WHERE user_id = ?")
+          .bind(dateStr, u.user_id)
+          .run();
+      } else {
+        await env.DB.prepare("UPDATE users SET last_morning_digest_date = ? WHERE user_id = ?")
+          .bind(dateStr, u.user_id)
+          .run();
+      }
     }
   }
 

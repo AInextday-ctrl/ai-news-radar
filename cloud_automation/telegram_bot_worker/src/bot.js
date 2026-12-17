@@ -9,7 +9,16 @@
  * - USDT (TRC20 / Base USDC & USDT) checkout & instant verification
  */
 
-import { TOKEN_CONTRACTS, getAdminIds, getArticlePointCost, getPricingPlans, getQuotas, isAdmin, normalizeProductLine } from "./config.js";
+import {
+  TOKEN_CONTRACTS,
+  getAdminIds,
+  getArticlePointCost,
+  getPricingPlans,
+  getQuotas,
+  getWorkerTrackMode,
+  isAdmin,
+  normalizeProductLine,
+} from "./config.js";
 import {
   buildActionDeepLink,
   buildArticleDeepLink,
@@ -1982,16 +1991,17 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
   });
 
   // Seamless UX: if user clicked a check-in-eligible headline or pending translation first, resume it right away!
+  const kbMode = getWorkerTrackMode(env);
   if (user.pending_article_id) {
     const targetId = user.pending_article_id;
     await setPendingArticle(env, user.user_id, null);
     const trMeta = resolvePendingTranslationMeta(targetId);
     if (trMeta) {
-      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang, kbMode) });
       return dispatchTranslatedBriefingDm(env, user, trMeta.track, { waveId: trMeta.waveId });
     }
     if (!String(targetId).startsWith("__")) {
-      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+      await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang, kbMode) });
       await openArticleForUser(env, user, targetId);
       return;
     }
@@ -1999,7 +2009,7 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
 
   // One-step track check-in (e.g. clicking "📅 Check-in Finance" button on Finance card or gated Finance/AI DM)
   if (targetTrack === "fin" || targetTrack === "ai") {
-    await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang) });
+    await sendMessage(env, user.user_id, summaryMsg, { reply_markup: buildPersistentKeyboard(lang, kbMode) });
     return dispatchTranslatedBriefingDm(env, user, targetTrack);
   }
 
@@ -2635,7 +2645,7 @@ async function handlePrivateMessage(env, msg) {
   if (kbAction === "celebs") return sendCategoryExtrasDm(env, user, "celebrity");
   if (kbAction === "tools" || kbAction === "extras") return sendToolsRankDm(env, user);
   if (kbAction === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
-  if (kbAction === "vip") return sendVipMenuDm(env, user);
+  if (kbAction === "vip") return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
   if (kbAction === "lang") {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
       reply_markup: buildLanguageInlineKeyboard(false),
@@ -2711,30 +2721,34 @@ async function handlePrivateMessage(env, msg) {
     }
     if (payload === "help") {
       await sendMessage(env, user.user_id, t(lang, "guideText"), {
-        reply_markup: buildPersistentKeyboard(lang),
+        reply_markup: buildPersistentKeyboard(lang, getWorkerTrackMode(env)),
       });
       return;
     }
 
-    // Standard /start: welcome + persistent keyboard; NEVER auto-push 7 AI articles before check-in!
-    await sendMessage(env, user.user_id, t(lang, "welcomeDm"), {
-      reply_markup: buildPersistentKeyboard(lang),
+    // Standard /start: welcome + track-matched briefing/gate; NEVER auto-dump 7 AI articles before check-in!
+    const botTrackMode = getWorkerTrackMode(env);
+    const isFinBot = botTrackMode === "finance";
+    await sendMessage(env, user.user_id, t(lang, isFinBot ? "welcomeFinDm" : "welcomeDm"), {
+      reply_markup: buildPersistentKeyboard(lang, botTrackMode),
     });
-    if (isUserAnyVip(user)) {
-      return sendTodayBriefingDm(env, user);
+    if (isFinBot ? isUserFinVip(user) || isUserAiVip(user) : isUserAnyVip(user)) {
+      return isFinBot ? sendFinanceBriefingDm(env, user) : sendTodayBriefingDm(env, user);
     }
     const qState = await getUserDailyQuotaState(env, user.user_id);
     if (qState.checkedIn) {
-      return sendTodayBriefingDm(env, user);
+      return isFinBot ? sendFinanceBriefingDm(env, user) : sendTodayBriefingDm(env, user);
     }
-    return sendCheckinPointsGateDm(env, user, "ai");
+    return sendCheckinPointsGateDm(env, user, isFinBot ? "fin" : "ai");
   }
 
   // 3. Slash commands fallback
-  if (text.startsWith("/checkin")) return handleCheckinAction(env, user);
+  if (text.startsWith("/checkin")) return handleCheckinAction(env, user, { targetTrack: getWorkerTrackMode(env) === "finance" ? "fin" : "" });
   if (text.startsWith("/finance") || text.startsWith("/macro")) return sendFinanceBriefingDm(env, user);
   if (text.startsWith("/today")) return sendTodayBriefingDm(env, user);
-  if (text.startsWith("/vip") || text.startsWith("/status")) return sendVipMenuDm(env, user, "bundle");
+  if (text.startsWith("/vip") || text.startsWith("/status")) {
+    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
+  }
   if (text.startsWith("/dnd") || text.startsWith("/quiet")) {
     const mCustom = text.match(/(\d{1,2})(?::\d{2})?\s*[-–—~到至]\s*(\d{1,2})(?::\d{2})?/);
     if (mCustom) {
@@ -3144,7 +3158,7 @@ async function handleCallbackQuery(env, cb) {
 
   if (data === "menu:vip") {
     await answerCallbackQuery(env, cb.id);
-    return sendVipMenuDm(env, user, "bundle");
+    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
   }
 
   if (data.startsWith("vip:track:")) {
@@ -3237,11 +3251,13 @@ async function handleCallbackQuery(env, cb) {
     await answerCallbackQuery(env, cb.id, `✅ ${meta.nativeName}`, false);
 
     if (!isGroup) {
+      const kbTrackMode = getWorkerTrackMode(env);
+      const isFinBot = kbTrackMode === "finance";
       await sendMessage(
         env,
         user.user_id,
         t(newLang, "langUpdated", { langName: meta.label }),
-        { reply_markup: buildPersistentKeyboard(newLang) }
+        { reply_markup: buildPersistentKeyboard(newLang, kbTrackMode) }
       );
       if (user.pending_article_id) {
         const targetId = user.pending_article_id;
@@ -3258,13 +3274,13 @@ async function handleCallbackQuery(env, cb) {
         }
       }
       if (isUserAnyVip(user)) {
-        return sendTodayBriefingDm(env, user);
+        return isFinBot ? sendFinanceBriefingDm(env, user) : sendTodayBriefingDm(env, user);
       }
       const qState = await getUserDailyQuotaState(env, user.user_id);
       if (qState.checkedIn) {
-        return sendTodayBriefingDm(env, user);
+        return isFinBot ? sendFinanceBriefingDm(env, user) : sendTodayBriefingDm(env, user);
       }
-      return sendCheckinPointsGateDm(env, user, "ai");
+      return sendCheckinPointsGateDm(env, user, isFinBot ? "fin" : "ai");
     }
     return;
   }

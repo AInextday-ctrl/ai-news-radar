@@ -23,6 +23,9 @@ export async function ensureDualTrackSchema(env) {
     if (userCols.length > 0 && !userCols.includes("fin_vip_until")) {
       await env.DB.prepare("ALTER TABLE users ADD COLUMN fin_vip_until TEXT DEFAULT NULL").run();
     }
+    if (userCols.length > 0 && !userCols.includes("last_fin_morning_date")) {
+      await env.DB.prepare("ALTER TABLE users ADD COLUMN last_fin_morning_date TEXT DEFAULT NULL").run();
+    }
   } catch {
     // non-fatal on mock/restricted DB handles
   }
@@ -32,6 +35,9 @@ export async function ensureDualTrackSchema(env) {
     const orderCols = (orderColsRes?.results || []).map((c) => String(c.name || "").toLowerCase());
     if (orderCols.length > 0 && !orderCols.includes("product_line")) {
       await env.DB.prepare("ALTER TABLE orders ADD COLUMN product_line TEXT NOT NULL DEFAULT 'ai'").run();
+    }
+    if (orderCols.length > 0 && !orderCols.includes("bot_track")) {
+      await env.DB.prepare("ALTER TABLE orders ADD COLUMN bot_track TEXT NOT NULL DEFAULT 'ai'").run();
     }
   } catch {
     // non-fatal on mock/restricted DB handles

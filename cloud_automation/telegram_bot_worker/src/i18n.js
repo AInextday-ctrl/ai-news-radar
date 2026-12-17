@@ -231,10 +231,16 @@ const EN = {
 
   // Welcome & pinned channel panel
   welcomeDm:
-    "👋 Welcome to <b>AI &amp; Finance Radar</b>!\n\n" +
-    "<i>1 unified channel replaces $1,500+/yr of Bloomberg, WSJ, FT &amp; Reuters — covering Frontier AI + Global Macro Finance with zero duplicate spam.</i>\n\n" +
-    "• <b>Daily Check-in Credits (+10 pts/day)</b>: Check in free daily to unlock curated briefings (💎 Paywall AI / Paid Finance <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b> · same-day re-reads <b>0 pts</b>).\n" +
-    "• <b>Flexible VIP Pass</b>: Subscribe separately to <b>AI VIP</b> or <b>Macro Finance VIP</b>, or unlock the <b>AI + Finance Dual Bundle at 30% OFF</b> for unlimited credit-free access!\n\n" +
+    "👋 Welcome to <b>AI Tech Radar</b> (@AINewsRadarDaily)!\n\n" +
+    "<i>Dedicated Frontier AI Intelligence — Bloomberg, FT, NYT &amp; The Information + Silicon Valley X Leaders + 24h Surging Tools, deduplicated in 15 languages.</i>\n\n" +
+    "• <b>Daily Check-in Credits (+10 pts/day)</b>: Unlock curated AI reports (💎 Paywall AI <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b> · same-day re-reads <b>0 pts</b>).\n" +
+    "• <b>Flexible VIP Pass</b>: Subscribe to <b>AI VIP</b>, add sister channel <b>@GlobalMacroRadar</b> (<b>Macro Finance VIP</b>), or get the <b>Dual Bundle at 30% OFF</b>!\n\n" +
+    "👇 No commands to memorize — just tap the buttons below anytime!",
+  welcomeFinDm:
+    "👋 Welcome to <b>Macro &amp; Finance Radar</b> (@GlobalMacroRadar)!\n\n" +
+    "<i>Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT &amp; Reuters — Central Banks, Rates, Markets &amp; Global Macro Catalysts, quality-scored and deduplicated.</i>\n\n" +
+    "• <b>Daily Check-in Credits (+10 pts/day)</b>: Unlock paid Finance &amp; Macro briefings (🏦 <b>2 pts/article</b> · same-day re-reads <b>0 pts</b>).\n" +
+    "• <b>Flexible VIP Pass</b>: Subscribe to <b>Macro Finance VIP</b> or bundle with <b>AI Tech (@AINewsRadarDaily)</b> at <b>30% OFF</b>!\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
     "📌 <b>AI &amp; Macro Finance Radar — Channel Quick Navigation</b>\n" +
@@ -516,10 +522,16 @@ const ZH_HANS = {
   btnBackToday: "📋 返回今日清单",
 
   welcomeDm:
-    "👋 欢迎来到 <b>AI &amp; 全球财经雷达</b>！\n\n" +
-    "<i>1 个频道替代每年 $1,500+ 的彭博 / WSJ / FT 高价订阅 — 覆盖前沿 AI ＋ 全球宏观财经，同题去重不刷屏。</i>\n\n" +
-    "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可使用积分解锁精选正文（💎 付费深度 AI / 经济财经 <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b> · 当日重看 0 积分）。\n" +
-    "• <b>灵活会员体系</b>：<b>AI 情报</b> 与 <b>经济财经</b> 可分开单独订阅，亦可 <b>双料整合 7 折优惠</b> 一次打通，免积分无限畅读！\n\n" +
+    "👋 欢迎来到 <b>AI Tech Radar 前沿 AI 雷达</b>（@AINewsRadarDaily）！\n\n" +
+    "<i>专注前沿 AI 科技与算力情报（彭博 / FT / The Information + 硅谷大V + 24h 飙升工具），同题去重不刷屏、15 语母语直读。</i>\n\n" +
+    "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可解锁 AI 精选正文（💎 付费深度 AI <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b> · 当日重看 0 积分）。\n" +
+    "• <b>姊妹财经频道 &amp; 双料 7 折</b>：全球宏观财经已独立分驻 <b>@GlobalMacroRadar</b>（@MacroFinanceRadarBot）；可单买 <b>AI VIP</b>，或 <b>AI + 财经双料 7 折合购</b>一次打通！\n\n" +
+    "👇 <b>无需记忆任何口令</b>，点击下方菜单即可开始！",
+  welcomeFinDm:
+    "👋 欢迎来到 <b>Macro &amp; Finance Radar 全球财经雷达</b>（@GlobalMacroRadar）！\n\n" +
+    "<i>一站直读彭博 / WSJ / FT / 路透宏观经济与金融市场内参，高分主报道精选不刷屏，按全球开盘节点定时送达＋高分突发。</i>\n\n" +
+    "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可解锁全部付费财经报道（🏦 <b>2 积分/篇</b> · 当日重看 0 积分）。\n" +
+    "• <b>独立订阅 &amp; 双料 7 折</b>：可单独开通 <b>财经 VIP</b>，或与姊妹频道 <b>@AINewsRadarDaily（AI 情报）</b>双料整合 <b>7 折</b>一次打通！\n\n" +
     "👇 <b>无需记忆任何口令</b>，点击下方菜单即可开始！",
   pinnedGroupPanel:
     "📌 <b>AI &amp; 全球经济财经雷达｜频道快捷导航</b>\n" +
@@ -1196,13 +1208,20 @@ export function matchKeyboardAction(text = "") {
   return KB_LABEL_MAP.get(String(text || "").trim()) || null;
 }
 
-export function buildPersistentKeyboard(lang) {
+export function buildPersistentKeyboard(lang, trackMode = "ai") {
+  const isFin = trackMode === "finance";
   return {
-    keyboard: [
-      [{ text: t(lang, "kbToday") }, { text: t(lang, "kbFinance") }],
-      [{ text: t(lang, "kbAiLib") }, { text: t(lang, "kbFinLib") }],
-      [{ text: t(lang, "kbCheckin") }, { text: t(lang, "kbVip") }],
-    ],
+    keyboard: isFin
+      ? [
+          [{ text: t(lang, "kbFinance") }, { text: t(lang, "kbFinLib") }],
+          [{ text: t(lang, "kbCheckin") }, { text: t(lang, "kbVip") }],
+          [{ text: t(lang, "kbToday") }, { text: t(lang, "kbAiLib") }],
+        ]
+      : [
+          [{ text: t(lang, "kbToday") }, { text: t(lang, "kbFinance") }],
+          [{ text: t(lang, "kbAiLib") }, { text: t(lang, "kbFinLib") }],
+          [{ text: t(lang, "kbCheckin") }, { text: t(lang, "kbVip") }],
+        ],
     resize_keyboard: true,
     is_persistent: true,
   };

@@ -630,6 +630,39 @@ def sync_to_worker(
     return total_inserted, total_updated
 
 
+def trigger_finance_worker(
+    finance_worker_url: str,
+    sync_secret: str,
+    skip_realtime_push: bool = False,
+    push_finance_digest: bool = False,
+) -> None:
+    if not finance_worker_url or not sync_secret:
+        return
+    endpoint = f"{finance_worker_url.rstrip('/')}/internal/trigger-finance"
+    headers = {
+        "Authorization": f"Bearer {sync_secret}",
+        "Content-Type": "application/json",
+    }
+    try:
+        resp = requests.post(
+            endpoint,
+            headers=headers,
+            json={
+                "skip_realtime_push": skip_realtime_push,
+                "push_finance_digest": push_finance_digest,
+            },
+            timeout=30,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        print(
+            f"💹 [Finance Worker Trigger] finVipPush={data.get('finVipPush')}, "
+            f"financeBreaking={data.get('financeBreaking')}, financeDigestRes={data.get('financeDigestRes')}"
+        )
+    except Exception as fin_err:
+        print(f"⚠️ [Finance Worker Trigger] Non-fatal trigger warning: {fin_err}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sync AI News Radar master data to Telegram Bot Cloudflare Worker")
     parser.add_argument("--seed", action="store_true", help="Initial bulk seed (skips VIP real-time DM push)")
@@ -640,6 +673,9 @@ def main() -> None:
     args = parser.parse_args()
 
     worker_url = os.getenv("TG_WORKER_URL", "").strip()
+    finance_worker_url = os.getenv("TG_FINANCE_WORKER_URL", "").strip()
+    if not finance_worker_url and worker_url:
+        finance_worker_url = "https://macro-finance-radar-bot.ainewsradar.workers.dev"
     sync_secret = os.getenv("TG_SYNC_SECRET", "").strip()
 
     ledger = load_ledger()
@@ -719,6 +755,13 @@ def main() -> None:
         replace_practical_hub=bool(hub_items),
         replace_celebrity=has_celebs,
     )
+    if finance_worker_url and finance_worker_url.rstrip("/") != worker_url.rstrip("/"):
+        trigger_finance_worker(
+            finance_worker_url=finance_worker_url,
+            sync_secret=sync_secret,
+            skip_realtime_push=args.seed,
+            push_finance_digest=args.push_finance_digest,
+        )
 
     now_iso = datetime.now(timezone.utc).isoformat()
     for item in items:
