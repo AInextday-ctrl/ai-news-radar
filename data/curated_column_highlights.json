@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 20:43:38 UTC",
+  "generated_at": "2026-12-17 21:11:02 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 20:43:39 UTC",
+      "updated_at": "2026-12-17 21:11:02 UTC",
       "headline_item": {
-        "id": "4e8e18611ed5b4ee",
+        "id": "e2c470cd7e519329",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AT&T因泄露数千万用户数据被罚5900万美元",
-        "title_en": "AT&T to Pay $59 Million to Settle Allegations It Failed to Protect Customer Data",
-        "source": "Wall Street Journal",
-        "author": "Elias Schisgall",
-        "cover_image": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
-        "image_url": "https://ainewsradar.xyz/images/wsj_5d8d9ad7f344f2cc.jpg",
-        "published_at": "2026-12-17T20:20:01+00:00",
-        "url": "https://www.wsj.com/business/telecom/at-t-to-pay-59-million-to-settle-allegations-it-failed-to-protect-customer-data-f5ec1254",
-        "event_summary_zh": "AT&T同意支付5900万美元达成数据泄露和解，并将收紧安全合规实践",
-        "event_summary_en": "AT&T agreed to a $59 million settlement led by a coalition of 43 state attorneys general, spearheaded by New York Attorney General Letitia James, over allegations of failing to protect customer personal data in major breaches. Investigations revealed that vulnerabilities exposed tens of millions of records and that the company delayed timely notifications to affected users.",
+        "title_zh": "Deel推出离职解雇代理服务，引发合规争议",
+        "title_en": "Deel faces backlash over a new service that negotiates staff exits and covers up to $75K per worker in settlement and legal costs for employer-of-record clients",
+        "source": "CTech",
+        "author": "CTech",
+        "cover_image": "https://pic1.calcalist.co.il/picserver3/crop_images/2025/02/04/r1FSV5yYkl/r1FSV5yYkl_0_0_944_532_0_large.jpg",
+        "image_url": "https://pic1.calcalist.co.il/picserver3/crop_images/2025/02/04/r1FSV5yYkl/r1FSV5yYkl_0_0_944_532_0_large.jpg",
+        "published_at": "2026-12-17T20:45:01+00:00",
+        "url": "https://www.calcalistech.com/ctechnews/article/t29mbzsst",
+        "event_summary_zh": "人力资源技术平台Deel推出离职协商与法律保障服务，为企业处理员工解雇事宜并承担最高7.5万美元的法律赔偿金",
+        "event_summary_en": "Global HR platform Deel has introduced 'Deel Termination Service' to handle employee exits for its Employer of Record (EOR) clients. The service manages departure negotiations and provides up to $75,000 in coverage for legal disputes and settlements, aiming to mitigate cross-border employment legal risks, though the business model has sparked ethical controversy.",
         "core_facts_zh": [
-          "【核心事件】AT&T 与由纽约州总检察长莱蒂蒂亚·詹姆斯领衔的43个州总检察长联盟：AT&T同意支付5900万美元罚金并大幅收紧事件响应、数据防泄漏及第三方供应商管理等安全合规实践",
-          "【起因与机理】公司在2019至2024年间发生多起严重数据泄露与凭证滥用事件，导致数千万敏感客户记录遭窃并流向暗网且未及时通报",
-          "【关键数据与实测】43个州总检察长联盟指控AT&T未能保护数千万客户数据并隐瞒泄露事实。",
-          "【各方立场与态度】暴露了企业在第三方云平台权限配置疏漏及未启用多因子认证等合规死角。"
+          "【核心事件】Deel（全球人力资源技术公司）在跨国雇佣及人力资源管理市场：推出针对EOR客户的离职代理服务，涵盖法律谈判、诉讼及最高7.5万美元的赔偿担保",
+          "【起因与机理】帮助跨国企业应对不同司法管辖区下复杂的劳动法规与诉讼成本",
+          "【关键数据与实测】服务涵盖谈判、法律诉讼与赔偿，单人最高保额为7.5万美元。",
+          "【各方立场与态度】商业模式要求客户为所有EOR员工支付5%年费，而非按需购买。"
         ],
         "core_facts_en": [
-          "[Core Event] AT&T and a coalition of 43 state attorneys general led by New York AG Letitia James: AT&T agreed to a $59 million penalty and mandated stricter security practices including incident response and vendor management",
-          "[Root Cause & Mechanism] Multiple data breaches between 2019 and 2024 exposed tens of millions of sensitive customer records without timely disclosure",
-          "[Key Metrics] AT&T agreed to a $59 million settlement and mandated security practice overhauls.",
-          "[Scope & Next Steps] Exposed critical compliance flaws including third-party cloud misconfigurations and lack of MFA."
+          "[Core Event] Deel (Global HR technology company): Launched an EOR-focused termination service, including legal negotiation, litigation support, and a $75,000 settlement indemnity",
+          "[Root Cause & Mechanism] To help global companies navigate complex labor laws and high litigation costs in foreign jurisdictions",
+          "[Key Metrics] Covers negotiations and litigation with a $75,000 per-employee liability cap.",
+          "[Scope & Next Steps] Mandatory 5% annual fee on total EOR payroll for all covered clients."
         ],
-        "industry_impact_zh": "多州总检察长联合执法的常态化显著抬高了电信与数字基础设施运营商的合规成本，强制多因子认证与供应链安全审计已成硬性监管红线。此次事件凸显出传统巨头在云端第三方工作区权限管理和内部凭证治理上的严重短板，预计未来针对基础设施供应链的安全问责将更为严厉。",
-        "industry_impact_en": "Multi-state coalition enforcement significantly raises compliance costs for telecommunications and digital infrastructure operators, turning MFA and security audits into hard regulatory baselines. This case exposes severe vulnerabilities in cloud workspace privilege management and internal credential governance among legacy giants, pointing toward stricter accountability for infrastructure supply chains."
+        "industry_impact_zh": "Deel此举标志着人力资源SaaS正从单纯的薪酬与合同管理向全生命周期风险管理跨越，其实质是通过将劳动纠纷资产化来增强客户粘性。然而，该业务不仅加剧了劳资双方的权力不对等，还潜藏着在不同劳动保护法框架下被认定为“合谋推卸责任”的监管合规风险。",
+        "industry_impact_en": "Deel's move marks a transition for HR SaaS from payroll management to full-lifecycle risk management, effectively securitizing labor disputes to boost retention. However, this creates an asymmetric power dynamic and invites potential regulatory scrutiny regarding the dilution of corporate responsibility in strict labor jurisdictions."
       },
       "headlines": [
+        {
+          "id": "e2c470cd7e519329",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Deel推出离职解雇代理服务，引发合规争议",
+          "title_en": "Deel faces backlash over a new service that negotiates staff exits and covers up to $75K per worker in settlement and legal costs for employer-of-record clients",
+          "source": "CTech",
+          "author": "CTech",
+          "cover_image": "https://pic1.calcalist.co.il/picserver3/crop_images/2025/02/04/r1FSV5yYkl/r1FSV5yYkl_0_0_944_532_0_large.jpg",
+          "image_url": "https://pic1.calcalist.co.il/picserver3/crop_images/2025/02/04/r1FSV5yYkl/r1FSV5yYkl_0_0_944_532_0_large.jpg",
+          "published_at": "2026-12-17T20:45:01+00:00",
+          "url": "https://www.calcalistech.com/ctechnews/article/t29mbzsst",
+          "event_summary_zh": "人力资源技术平台Deel推出离职协商与法律保障服务，为企业处理员工解雇事宜并承担最高7.5万美元的法律赔偿金",
+          "event_summary_en": "Global HR platform Deel has introduced 'Deel Termination Service' to handle employee exits for its Employer of Record (EOR) clients. The service manages departure negotiations and provides up to $75,000 in coverage for legal disputes and settlements, aiming to mitigate cross-border employment legal risks, though the business model has sparked ethical controversy.",
+          "core_facts_zh": [
+            "【核心事件】Deel（全球人力资源技术公司）在跨国雇佣及人力资源管理市场：推出针对EOR客户的离职代理服务，涵盖法律谈判、诉讼及最高7.5万美元的赔偿担保",
+            "【起因与机理】帮助跨国企业应对不同司法管辖区下复杂的劳动法规与诉讼成本",
+            "【关键数据与实测】服务涵盖谈判、法律诉讼与赔偿，单人最高保额为7.5万美元。",
+            "【各方立场与态度】商业模式要求客户为所有EOR员工支付5%年费，而非按需购买。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Deel (Global HR technology company): Launched an EOR-focused termination service, including legal negotiation, litigation support, and a $75,000 settlement indemnity",
+            "[Root Cause & Mechanism] To help global companies navigate complex labor laws and high litigation costs in foreign jurisdictions",
+            "[Key Metrics] Covers negotiations and litigation with a $75,000 per-employee liability cap.",
+            "[Scope & Next Steps] Mandatory 5% annual fee on total EOR payroll for all covered clients."
+          ],
+          "industry_impact_zh": "Deel此举标志着人力资源SaaS正从单纯的薪酬与合同管理向全生命周期风险管理跨越，其实质是通过将劳动纠纷资产化来增强客户粘性。然而，该业务不仅加剧了劳资双方的权力不对等，还潜藏着在不同劳动保护法框架下被认定为“合谋推卸责任”的监管合规风险。",
+          "industry_impact_en": "Deel's move marks a transition for HR SaaS from payroll management to full-lifecycle risk management, effectively securitizing labor disputes to boost retention. However, this creates an asymmetric power dynamic and invites potential regulatory scrutiny regarding the dilution of corporate responsibility in strict labor jurisdictions."
+        },
         {
           "id": "4e8e18611ed5b4ee",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI桌面端工具正从“被动侧边栏对话”加速演变为“操作系统级侵入式协同”。Anthropic通过绕过剪贴板与直接应用层注入，显著缩短了生成式AI与日常生产力工具的交互链路，逼迫操作系统原生功能面临被替代压力。",
           "industry_impact_en": "AI desktop tools are rapidly evolving from passive sidebar chat interfaces into OS-level intrusive collaborative layers. By bypassing traditional clipboard workflows and injecting text directly at the application layer, Anthropic shortens the interaction loop between generative AI and daily productivity suites, placing native OS functionalities under replacement pressure."
-        },
-        {
-          "id": "07c1eceeef720628",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "Meta公布2027年AI路线图：聚焦Muse、设备及WhatsApp智能体",
-          "title_en": "Internal memo: Chief Product Officer Chris Cox lays out Meta's 2027 AI agenda, including Muse for large companies in H1, new AI devices, and WhatsApp AI agents (Jyoti Mann/The Information)",
-          "source": "The Information",
-          "author": "The Information",
-          "cover_image": "https://tii.imgix.net/production/articles/18400/2f806646-21e4-47fe-a772-2e2db5ba8478.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "image_url": "https://tii.imgix.net/production/articles/18400/2f806646-21e4-47fe-a772-2e2db5ba8478.png?fm=jpg&auto=compress&w=1200&frame=0",
-          "published_at": "2026-12-17T19:45:01+00:00",
-          "url": "https://www.theinformation.com/articles/meta-plans-enterprise-version-muse-assistant-first-half-2027",
-          "event_summary_zh": "Meta首席产品官Chris Cox在内部备忘录中披露了2027年AI战略，计划于上半年面向大企业推出Muse助手、新款AI硬件及WhatsApp AI智能体",
-          "event_summary_en": "Meta Chief Product Officer Chris Cox outlined the company's 2027 AI agenda in an internal memo, detailing plans to launch the Muse AI assistant for large enterprises in the first half of the year, alongside new AI-powered hardware devices and integrated WhatsApp AI agents.",
-          "core_facts_zh": [
-            "【核心事件】Meta首席产品官Chris Cox：披露2027年AI议程，涵盖上半年面向大企业的Muse助手、新型AI设备及WhatsApp AI智能体",
-            "【起因与机理】巩固其在消费级与企业级AI应用市场的生态闭环与变现能力",
-            "【核心事实细节】核心主体与高管动向：Meta CPO Chris Cox发布2027年AI战略路线图。",
-            "【行业影响与走向】行业影响与战略意图：打通社交流量与终端硬件，抢占企业级与消费级AI应用高地。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Chris Cox, Chief Product Officer at Meta (Internal corporate strategic memo): Laid out the 2027 AI agenda including enterprise Muse in H1, new AI hardware devices, and WhatsApp AI agents",
-            "[Root Cause & Mechanism] To solidify monetization pipelines and ecosystem lock-in across consumer and enterprise AI applications",
-            "[Key Technical Spec] Core action & key actor: Meta CPO Chris Cox unveiled the 2027 AI roadmap.",
-            "[Industry Impact & Outlook] Impact & outlook: Bridging social traffic and hardware to capture enterprise and consumer AI markets."
-          ],
-          "industry_impact_zh": "Meta通过将Muse企业级工具与WhatsApp庞大通信网络深度耦合，正试图绕过传统云厂商的中间环节，直接在垂直社交与办公场景构建低获客成本的闭环生态。这种“端侧硬件+高频社交流量”的组合拳，逼迫竞争对手必须加快从单一模型向全栈生态交付转型的步伐。",
-          "industry_impact_en": "By coupling enterprise tools like Muse with WhatsApp's vast communication network, Meta is bypassing traditional cloud intermediaries to build low-acquisition-cost closed ecosystems in high-frequency social and workspace scenarios. This combination of edge hardware and social traffic forces competitors to accelerate their transition from standalone models to full-stack ecosystem delivery."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 20:43:39 UTC",
+      "updated_at": "2026-12-17 21:11:02 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -178,6 +178,34 @@
           "url": "https://x.com/sama/status/2133338224638742597"
         },
         {
+          "id": "5765f0fec8eb89bb",
+          "name": "Aravind Srinivas",
+          "handle": "@AravSrinivas",
+          "role_zh": "Perplexity AI CEO",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://unavatar.io/x/AravSrinivas",
+          "topic_zh": "Aravind Srinivas",
+          "topic_en": "Aravind Srinivas on ",
+          "event_context_zh": "我们写过的最好的博客之一，介绍了我们的安全带，以及为什么即使使用完全相同的模型，它也能击败其他安全带 https://www.perplexity.ai/hub/blog/intelligence-architecture",
+          "event_context_en": "One of the best blogs we’ve written about our harness and why it beats other harnesses even with the exact same model ht",
+          "quote_zh": "我们写过的最好的博客之一，介绍了我们的安全带，以及为什么即使使用完全相同的模型，它也能击败其他安全带 https://www.perplexity.ai/hub/blog/intelligence-architecture",
+          "quote_en": "One of the best blogs we’ve written about our harness and why it beats other harnesses even with the exact same model https://www.perplexity.ai/hub/blog/intelligence-architecture",
+          "thesis_zh": "深入探讨Aravind Srinivas的关键演进，直指核心工程落地与技术范式转移。",
+          "thesis_en": "Dissecting crucial inflection points in Aravind Srinivas on , highlighting system trade-offs and engineering shifts.",
+          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
+          "debate_en": "Global developer community actively debates the broader industry implications.",
+          "metrics": {
+            "views": "2.8k",
+            "likes": "31",
+            "comments": "4",
+            "retweets": "5",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-17T20:51:30+00:00",
+          "url": "https://x.com/AravSrinivas/status/2133666417740300761"
+        },
+        {
           "id": "dc26b198fb579e72",
           "name": "Dario Amodei",
           "handle": "@DarioAmodei",
@@ -204,34 +232,6 @@
           },
           "published_at": "2026-12-17T20:13:29+00:00",
           "url": "https://x.com/DarioAmodei/status/2133656852638634030"
-        },
-        {
-          "id": "ff3c2b6eeaed69b5",
-          "name": "Aravind Srinivas",
-          "handle": "@AravSrinivas",
-          "role_zh": "Perplexity AI CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://unavatar.io/x/AravSrinivas",
-          "topic_zh": "智能体架构与协同",
-          "topic_en": "Agentic Workflows",
-          "event_context_zh": "Perplexity 联合创始人 @randomjohnnyh 撰写的精彩文章，介绍了他如何使用 Perplexity 作为编码代理以及他对软件工程未来的愿景",
-          "event_context_en": "Great article from Perplexity Cofounder @randomjohnnyh on how he uses Perplexity as a coding agent and his vision for th",
-          "quote_zh": "Perplexity 联合创始人 @randomjohnnyh 撰写的精彩文章，介绍了他如何使用 Perplexity 作为编码代理以及他对软件工程未来的愿景",
-          "quote_en": "Great article from Perplexity Cofounder @randomjohnnyh on how he uses Perplexity as a coding agent and his vision for the future of software engineering",
-          "thesis_zh": "深入探讨智能体架构与协同的关键演进，直指核心工程落地与技术范式转移。",
-          "thesis_en": "Dissecting crucial inflection points in Agentic Workflows, highlighting system trade-offs and engineering shifts.",
-          "debate_zh": "全球极客社群就此展开全网大讨论与热烈思辨。",
-          "debate_en": "Global developer community actively debates the broader industry implications.",
-          "metrics": {
-            "views": "3.4k",
-            "likes": "38",
-            "comments": "4",
-            "retweets": "2",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-17T19:41:28+00:00",
-          "url": "https://x.com/AravSrinivas/status/2133648796253040959"
         },
         {
           "id": "faf8b2de57527554",
@@ -293,7 +293,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 20:43:39 UTC",
+      "updated_at": "2026-12-17 21:11:02 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -301,8 +301,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "25.2k",
-        "weekly_growth_zh": "本周暴增 +23,144 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+23,144 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +23,218 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+23,218 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -311,12 +311,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +23,144 Stars (总星标 25,156)",
+          "📈 社区热度指数级飙升：本周新增 +23,218 Stars (总星标 25,237)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +23,144 stars this week (25,156 total)",
+          "📈 Exponential community momentum: +23,218 stars this week (25,237 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -332,8 +332,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "25.2k",
-          "weekly_growth_zh": "本周暴增 +23,144 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+23,144 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +23,218 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+23,218 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -342,12 +342,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +23,144 Stars (总星标 25,156)",
+            "📈 社区热度指数级飙升：本周新增 +23,218 Stars (总星标 25,237)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +23,144 stars this week (25,156 total)",
+            "📈 Exponential community momentum: +23,218 stars this week (25,237 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
