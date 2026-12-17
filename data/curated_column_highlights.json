@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 03:09:08 UTC",
+  "generated_at": "2026-12-17 04:09:30 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 03:09:08 UTC",
+      "updated_at": "2026-12-17 04:09:30 UTC",
       "headline_item": {
-        "id": "f4a560c06de53855",
+        "id": "3b985fe6c36cd1b8",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Meta发布Muse视频模型，全面进军企业广告市场",
-        "title_en": "Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40",
-        "source": "VentureBeat",
-        "author": "Carl Franzen",
-        "cover_image": "/images/venturebeat_c8308eaac8de.jpg",
-        "image_url": "/images/venturebeat_c8308eaac8de.jpg",
-        "published_at": "2026-12-17T02:57:50+00:00",
-        "url": "https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40",
-        "event_summary_zh": "Meta推出Muse Video 2与Image 2模型，以每秒0.08美元的API定价切入商业广告制作领域",
-        "event_summary_en": "Meta has launched Muse Video 2 and Image 2 models, enabling the conversion of images, sketches, or animations into 30-second videos with audio. Integrated via Meta Model API, these tools aim to disrupt commercial ad production by embedding generative capabilities directly into the company's Ads Creative Studio.",
+        "title_zh": "Anthropic与Google暂停与Mercor合作",
+        "title_en": "Anthropic Also Suspended Work With Mercor After Data Labeler Was Hacked",
+        "source": "Forbes",
+        "author": "Richard Nieva, Forbes Staff",
+        "cover_image": "/images/forbes_mercor-anthropic.jpg",
+        "image_url": "/images/forbes_mercor-anthropic.jpg",
+        "published_at": "2026-12-17T04:00:13+00:00",
+        "url": "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/",
+        "event_summary_zh": "由于AI数据标注供应商Mercor在11月下旬遭遇大规模网络攻击，Anthropic与Google已暂停相关业务合作",
+        "event_summary_en": "Following a cyberattack on AI data labeling firm Mercor in late November, Anthropic and Google have suspended their partnerships due to data security and supply chain risk concerns. This incident underscores the vulnerability of large-scale AI model developers regarding security controls over third-party data service providers.",
         "core_facts_zh": [
-          "【核心事件】Meta（社交媒体与广告巨头）在Meta Model API及企业广告生态：发布Muse系列多模态模型，支持长达30秒的视频广告生成",
-          "【起因与机理】通过打通从创意到投放的闭环，深度介入并控制广告创意生产全链路",
-          "【关键数据与实测】定价策略为每秒0.08美元，通过API开放给外部开发者与广告平台。",
-          "【各方立场与态度】Meta意图将广告创意生产纳入平台控制，通过Advantage+工具实现闭环。"
+          "【核心事件】Anthropic、Google与数据标注公司Mercor在企业软件供应链与数据处理流程：暂停双方业务合作以应对数据安全泄露风险",
+          "【起因与机理】Mercor于11月下旬发生网络攻击事件",
+          "【核心事实细节】核心事件：Anthropic与Google暂停与Mercor的合作。",
+          "【行业影响与走向】后续影响：AI企业对供应链准入与第三方数据合规的审计要求将大幅收紧。"
         ],
         "core_facts_en": [
-          "[Core Event] Meta: Launched Muse series models for 30-second commercial video generation",
-          "[Root Cause & Mechanism] To control the end-to-end commercial creative production pipeline",
-          "[Key Metrics] Pricing is set at $0.08 per second via Meta Model API.",
-          "[Key Position & Outlook] Meta aims to integrate generative ad production into its own Advantage+ ecosystem."
+          "[Core Event] Anthropic, Google, and data labeling firm Mercor: Suspension of business partnerships to mitigate data breach risks",
+          "[Root Cause & Mechanism] A cyberattack incident at Mercor in late November",
+          "[Key Fact Detail] Anthropic and Google suspended collaboration with Mercor.",
+          "[Industry Impact & Outlook] Outlook: Auditing requirements for supply chain access and third-party data compliance will tighten significantly."
         ],
-        "industry_impact_zh": "Meta此举意在通过降低创意门槛及成本，将原本由外部第三方广告制作方垄断的预算收归平台生态，实现“广告生成即投放”的效率最大化。该策略将显著削弱传统广告制作公司的定价权，并迫使开发者生态依赖Meta的底层架构。",
-        "industry_impact_en": "Meta's strategy aims to capture creative budgets from third-party agencies by streamlining production directly within the platform. This vertical integration forces the ad-tech ecosystem to rely on Meta's infrastructure, effectively squeezing out independent creators and production firms."
+        "industry_impact_zh": "AI厂商高度依赖的数据标注环节正成为网络防御的新高地，供应商的安全治理能力将成为后续大厂甄选合作伙伴的首要门槛。该事件将倒逼AI产业链加速向私有化数据闭环或更高标准的联邦学习架构转型，以降低供应链侧的安全溢出效应。",
+        "industry_impact_en": "Data labeling, heavily relied upon by AI vendors, has become a high-risk perimeter, making security governance a primary criterion for partner selection. This incident will force the AI value chain to accelerate the shift toward private data loops or higher-standard federated learning architectures to mitigate security spillover risks."
       },
       "headlines": [
+        {
+          "id": "3b985fe6c36cd1b8",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic与Google暂停与Mercor合作",
+          "title_en": "Anthropic Also Suspended Work With Mercor After Data Labeler Was Hacked",
+          "source": "Forbes",
+          "author": "Richard Nieva, Forbes Staff",
+          "cover_image": "/images/forbes_mercor-anthropic.jpg",
+          "image_url": "/images/forbes_mercor-anthropic.jpg",
+          "published_at": "2026-12-17T04:00:13+00:00",
+          "url": "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/",
+          "event_summary_zh": "由于AI数据标注供应商Mercor在11月下旬遭遇大规模网络攻击，Anthropic与Google已暂停相关业务合作",
+          "event_summary_en": "Following a cyberattack on AI data labeling firm Mercor in late November, Anthropic and Google have suspended their partnerships due to data security and supply chain risk concerns. This incident underscores the vulnerability of large-scale AI model developers regarding security controls over third-party data service providers.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic、Google与数据标注公司Mercor在企业软件供应链与数据处理流程：暂停双方业务合作以应对数据安全泄露风险",
+            "【起因与机理】Mercor于11月下旬发生网络攻击事件",
+            "【核心事实细节】核心事件：Anthropic与Google暂停与Mercor的合作。",
+            "【行业影响与走向】后续影响：AI企业对供应链准入与第三方数据合规的审计要求将大幅收紧。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anthropic, Google, and data labeling firm Mercor: Suspension of business partnerships to mitigate data breach risks",
+            "[Root Cause & Mechanism] A cyberattack incident at Mercor in late November",
+            "[Key Fact Detail] Anthropic and Google suspended collaboration with Mercor.",
+            "[Industry Impact & Outlook] Outlook: Auditing requirements for supply chain access and third-party data compliance will tighten significantly."
+          ],
+          "industry_impact_zh": "AI厂商高度依赖的数据标注环节正成为网络防御的新高地，供应商的安全治理能力将成为后续大厂甄选合作伙伴的首要门槛。该事件将倒逼AI产业链加速向私有化数据闭环或更高标准的联邦学习架构转型，以降低供应链侧的安全溢出效应。",
+          "industry_impact_en": "Data labeling, heavily relied upon by AI vendors, has become a high-risk perimeter, making security governance a primary criterion for partner selection. This incident will force the AI value chain to accelerate the shift toward private data loops or higher-standard federated learning architectures to mitigate security spillover risks."
+        },
         {
           "id": "f4a560c06de53855",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此次宕机凸显了餐饮数字化基础设施在应对网络威胁时的脆弱性，对于依赖单一SaaS平台的餐饮业而言，严重制约了节假日期间的营收能力。该事件将引发商业界对SaaS供应商业务连续性协议及多平台备份策略的深度审查。",
           "industry_impact_en": "This incident highlights the fragility of digitized restaurant infrastructure. Dependence on a single SaaS provider poses significant risks to business continuity during peak periods, likely triggering a broader reassessment of enterprise reliance on centralized reservation platforms."
-        },
-        {
-          "id": "1e1eb5a1dcb7dc31",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美商务部长卢特尼克陷出口管制监管争议",
-          "title_en": "Missed Warnings and Lax Oversight Put Lutnick in the Hot Seat",
-          "source": "Wall Street Journal",
-          "author": "Brian Schwartz and Amrith Ramkumar and Gavin Bade and Max Fillion",
-          "cover_image": "https://ainewsradar.xyz/images/wsj_cb88d8389d6466df.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wsj_cb88d8389d6466df.jpg",
-          "published_at": "2026-12-17T02:20:00+00:00",
-          "url": "https://www.wsj.com/politics/national-security/missed-warnings-and-lax-oversight-put-lutnick-in-the-hot-seat-8e63f9db?st=G5vPwT&reflink=desktopwebshare_permalink",
-          "event_summary_zh": "因被指忽视高性能芯片违规出口至中国，美国商务部长卢特尼克面临国会听证与舆论压力",
-          "event_summary_en": "Commerce Secretary Howard Lutnick is under scrutiny after reports surfaced that he ignored internal warnings regarding illegal exports of high-end Nvidia chips to China. Multiple current and former officials allege a lax enforcement regime under his leadership, prompting a scheduled testimony before the Senate Banking Committee.",
-          "core_facts_zh": [
-            "【核心事件】霍华德·卢特尼克（美国商务部长）在美国参议院银行委员会听证会：面临关于高性能芯片出口管制执行不力、导致违规流向中国的指控",
-            "【起因与机理】内部职员举报其忽视警示，且机构内部分流导致监管真空",
-            "【关键数据与实测】多名现任及前任官员指出，其领导下的商务部在过去18个月中削弱了出口管制执行力度，导致关键AI训练资源被中国企业及军方获取，目前卢特尼克正面临参议院银行委员会的质询。",
-            "【行业影响与走向】监管执行层面的“失速”若被证实，将加速美国两党在出口管制权限及行政审查机制上的立法收紧，并可能引发对半导体供应链企业合规审查的全面升级。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Howard Lutnick (U.S. Secretary of Commerce) (Senate Banking Committee hearing): Facing allegations of lax export control enforcement on high-end chips to China",
-            "[Root Cause & Mechanism] Allegations of ignoring internal warnings and staffing issues creating a regulatory vacuum",
-            "[Regulatory & Investigation Focus] Commerce Secretary Howard Lutnick is under scrutiny after reports surfaced that he ignored internal warnings regarding illegal exports of high-end Nvidia chips to China.",
-            "[Industry Impact & Outlook] If proven, the regulatory failure will likely accelerate bipartisan efforts to tighten export control legislation and increase scrutiny on semiconductor supply chain compliance."
-          ],
-          "industry_impact_zh": "此事件标志着美国内部对于AI关键基础设施地缘竞争路线的分歧加剧。监管执行层面的“失速”若被证实，将加速美国两党在出口管制权限及行政审查机制上的立法收紧，并可能引发对半导体供应链企业合规审查的全面升级。",
-          "industry_impact_en": "This incident indicates intensifying internal divergence regarding the execution of high-tech geopolitical strategies. If proven, the regulatory failure will likely accelerate bipartisan efforts to tighten export control legislation and increase scrutiny on semiconductor supply chain compliance."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 03:09:08 UTC",
+      "updated_at": "2026-12-17 04:09:30 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 03:09:08 UTC",
+      "updated_at": "2026-12-17 04:09:30 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "189.3k",
+        "stars": "189.5k",
         "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "189.3k",
+          "stars": "189.5k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -358,42 +358,42 @@
           "url": "https://github.com/stablyai/orca?ref=ainewsradar"
         },
         {
-          "id": "security-audit-skill",
-          "name": "security-audit-skill",
-          "icon": "🛡️",
-          "stars": "72.1k",
-          "weekly_growth_zh": "本周暴增 +16,593 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+16,593 ★ this week · 24H Trending Breakout",
+          "id": "freefall",
+          "name": "freefall",
+          "icon": "🤖",
+          "stars": "19.9k",
+          "weekly_growth_zh": "本周暴增 +18,273 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+18,273 ★ this week · 24H Trending Breakout",
           "license": "MIT",
-          "category_tag_zh": "🛡️ 智能体多阶段代码安全审计",
-          "category_tag_en": "🛡️ Multi-Phase Agent Security Audit",
-          "one_liner_zh": "用于多阶段安全审计的编码代理技能，具有独立验证的机器可读结果",
-          "one_liner_en": "A coding-agent skill for multi-phase security audits with independently verified",
-          "pain_point_zh": "编码代理自主生成代码时常不自觉引入反序列化、注入或权限绕过漏洞，传统人工审计耗时且容易遗漏隐蔽攻击面。",
-          "pain_point_en": "Autonomous coding agents frequently introduce subtle vulnerabilities that manual code reviews miss under tight deadlines.",
+          "category_tag_zh": "🤖 自主智能体与协作编排",
+          "category_tag_en": "🤖 Autonomous Agent & Fleet",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
+          "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
+          "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "多阶段深度独立验证：对生成的代码变更执行威胁建模、动静态污点分析与边界推演",
-            "机器可读结构化报告：输出格式化安全审计建议，允许代理根据报错自动自愈重构",
-            "零云端数据外泄：在本地隔离环境中执行规则检测，保障企业专有代码私密安全"
+            "📈 社区热度指数级飙升：本周新增 +18,273 Stars (总星标 19,862)",
+            "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
+            "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "Multi-Phase Independent Verification: Executes threat modeling, taint analysis, and boundary audits on diffs",
-            "Machine-Readable Audit Evals: Formats findings so coding agents can self-heal vulnerabilities automatically",
-            "Zero Cloud Data Leakage: Runs locally sandboxed rule matching to guarantee proprietary code privacy"
+            "📈 Exponential community momentum: +18,273 stars this week (19,862 total)",
+            "🎯 Specialized engineering for Multi-Agent Workflows",
+            "⚡ Native support for CLI & 1-Click Run"
           ],
-          "quickstart_zh": "git clone https://github.com/cloudflare/security-audit-skill.git",
-          "quickstart_en": "git clone https://github.com/cloudflare/security-audit-skill.git",
+          "quickstart_zh": "git clone https://github.com/walidboulanouar/freefall.git",
+          "quickstart_en": "git clone https://github.com/walidboulanouar/freefall.git",
           "best_for_zh": "适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队",
           "best_for_en": "Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows",
-          "url": "https://github.com/cloudflare/security-audit-skill?ref=ainewsradar"
+          "url": "https://github.com/walidboulanouar/freefall?ref=ainewsradar"
         },
         {
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "30.1k",
-          "weekly_growth_zh": "本周暴增 +14,666 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,666 ★ this week · 24H Trending Breakout",
+          "stars": "30.2k",
+          "weekly_growth_zh": "本周暴增 +14,657 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,657 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,666 Stars (总星标 30,110)",
+            "📈 社区热度指数级飙升：本周新增 +14,657 Stars (总星标 30,180)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,666 stars this week (30,110 total)",
+            "📈 Exponential community momentum: +14,657 stars this week (30,180 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
@@ -420,16 +420,16 @@
       ],
       "alternative_tools": [
         {
-          "name": "freefall",
+          "name": "security-audit-skill",
           "icon": "🤖",
-          "stars": "19.4k",
-          "growth_badge_zh": "本周暴增 +17,869 ★",
-          "growth_badge_en": "+17,869 ★ this week",
+          "stars": "72.1k",
+          "growth_badge_zh": "本周暴增 +16,593 ★",
+          "growth_badge_en": "+16,593 ★ this week",
           "category_zh": "🤖 自主智能体与协作编排",
           "category_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
-          "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
-          "url": "https://github.com/walidboulanouar/freefall?ref=ainewsradar"
+          "one_liner_zh": "用于多阶段安全审计的编码代理技能，具有独立验证的机器可读结果",
+          "one_liner_en": "A coding-agent skill for multi-phase security audits with independently verified",
+          "url": "https://github.com/cloudflare/security-audit-skill?ref=ainewsradar"
         },
         {
           "name": "impeccable",
