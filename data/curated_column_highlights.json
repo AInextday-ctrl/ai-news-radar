@@ -1,38 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 08:12:00 UTC",
+  "generated_at": "2026-12-17 09:08:29 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 08:12:00 UTC",
+      "updated_at": "2026-12-17 09:08:29 UTC",
       "headline_item": {
-        "id": "b4efaf066c67d741",
+        "id": "b31579d6b481f06e",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试 OCR 乱码记录中的数百个拼写来查找 1593 年针对莎士比亚的此前未知的诉讼",
-        "title_en": "A historian details using Claude Fable to find a previously unknown 1593 lawsuit against Shakespeare, by testing hundreds of spellings in garbled OCR records (Benjamin Breen/Res Obscura)",
-        "source": "Res Obscura",
-        "author": "Res Obscura",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-17T07:40:36+00:00",
-        "url": "https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack",
-        "event_summary_zh": "本杰明·布林 / Res Obscura：\n一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试乱码 OCR 记录中的数百个拼写，找到了 1593 年针对莎士比亚的一场此前未知的诉讼——上周五，大约是我两岁女儿预产期前的一个小时。",
-        "event_summary_en": "Last Friday, roughly an hour before my two-year-old daughter was due to return home from preschool, a document popped up on my laptop screen that made my heart race.",
+        "title_zh": "微软披露Azure宕机根源：安全扫描触发休眠漏洞",
+        "title_en": "Microsoft says an internal security scan triggered a dormant bug that caused Sunday's Azure outage, disrupting flights, school software, and business apps (Todd Bishop/GeekWire)",
+        "source": "GeekWire",
+        "author": "GeekWire",
+        "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2026/12/azure-cap.jpg",
+        "image_url": "https://cdn.geekwire.com/wp-content/uploads/2026/12/azure-cap.jpg",
+        "published_at": "2026-12-17T08:50:02+00:00",
+        "url": "https://www.geekwire.com/2026/microsoft-says-its-own-security-scan-set-off-sundays-azure-storage-outage/",
+        "event_summary_zh": "微软发布初步事故报告，指出周日Azure云服务的大规模宕机是由内部安全扫描意外触发存储服务器软件中的休眠漏洞所致",
+        "event_summary_en": "Microsoft disclosed in a preliminary incident review that Sunday's Azure cloud outage—which disrupted flights, educational software, and business applications—was triggered by an internal security scan activating a dormant bug in storage server software. The flaw forced storage servers offline as a safety measure via the Host Agent, but cumbersome recovery tools and permissions significantly delayed restoration efforts.",
         "core_facts_zh": [
-          "【核心事件】一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试 OCR 乱码记录中的数百个拼写来查找 1593 年针对莎士比亚的此前未知的诉讼",
-          "【调查与监管诉求】本杰明·布林 / Res Obscura： 一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试 OCR 乱码记录中的数百个拼写来查找 1593 年针对莎士比亚的前所未闻的诉讼。",
-          "【行业研判】— 上周五，大约是我两岁女儿预产期前的一个小时。"
+          "【核心事件】微软公司（Microsoft）技术工程团队在微软Azure全球云计算基础设施：内部安全扫描触发存储服务器休眠漏洞导致大面积宕机，随后通过重置Host Agent和分批恢复机制耗时数小时恢复服务",
+          "【起因与机理】为排查平台潜在漏洞开展例行安全扫描，触发了未被激活的软件缺陷并激活了自动隔离的安全保护机制",
+          "【关键技术规格】内部例行安全扫描触发存储服务器Host Agent休眠漏洞导致服务被迫离线。",
+          "【各方立场与态度】新型恢复工具链在自动化权限与扩展性上的瓶颈拉长了故障修复时间。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: A historian details using Claude Fable to find a previously unknown 1593 lawsuit against Shakespeare, by testing hundreds of spellings in garbled OCR records (Benjamin Breen/Res Obscura)",
-          "[Root Cause & Mechanism] Last Friday, roughly an hour before my two-year-old daughter was due to return home from preschool, a document popped up on my laptop screen that made my heart race..",
-          "[Key Fact] Benjamin Breen / Res Obscura:."
+          "[Core Event] Microsoft engineering team: Internal security scans triggered a dormant bug in storage servers, causing widespread outages resolved via gradual Host Agent resets",
+          "[Root Cause & Mechanism] Routine security vulnerability assessment activated a latent software defect and automated safety isolation protocols",
+          "[Key Metrics] Outage disrupted global flights, educational software, and business applications before over 99.9% recovery.",
+          "[Scope & Next Steps] Bottlenecks in newly deployed recovery automation tools and permission settings prolonged the restoration timeline."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "频繁的自动化AI代码修复与安全扫描正加剧云基础设施的边际脆弱性，安全合规与系统高可用之间的张力正在凸显。公有云巨头在追求高强度漏洞收敛的同时，急需重构其容灾恢复工具链的自动化成熟度，以应对日益复杂的复合型故障。",
+        "industry_impact_en": "Frequent automated security scans and rapid patch deployments are increasing the systemic fragility of hyper-scale cloud infrastructure, highlighting the tension between aggressive security posture and high availability. Cloud giants must overhaul the automation maturity of their disaster recovery toolchains to mitigate compounding operational risks."
       },
       "headlines": [
+        {
+          "id": "b31579d6b481f06e",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "微软披露Azure宕机根源：安全扫描触发休眠漏洞",
+          "title_en": "Microsoft says an internal security scan triggered a dormant bug that caused Sunday's Azure outage, disrupting flights, school software, and business apps (Todd Bishop/GeekWire)",
+          "source": "GeekWire",
+          "author": "GeekWire",
+          "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2026/12/azure-cap.jpg",
+          "image_url": "https://cdn.geekwire.com/wp-content/uploads/2026/12/azure-cap.jpg",
+          "published_at": "2026-12-17T08:50:02+00:00",
+          "url": "https://www.geekwire.com/2026/microsoft-says-its-own-security-scan-set-off-sundays-azure-storage-outage/",
+          "event_summary_zh": "微软发布初步事故报告，指出周日Azure云服务的大规模宕机是由内部安全扫描意外触发存储服务器软件中的休眠漏洞所致",
+          "event_summary_en": "Microsoft disclosed in a preliminary incident review that Sunday's Azure cloud outage—which disrupted flights, educational software, and business applications—was triggered by an internal security scan activating a dormant bug in storage server software. The flaw forced storage servers offline as a safety measure via the Host Agent, but cumbersome recovery tools and permissions significantly delayed restoration efforts.",
+          "core_facts_zh": [
+            "【核心事件】微软公司（Microsoft）技术工程团队在微软Azure全球云计算基础设施：内部安全扫描触发存储服务器休眠漏洞导致大面积宕机，随后通过重置Host Agent和分批恢复机制耗时数小时恢复服务",
+            "【起因与机理】为排查平台潜在漏洞开展例行安全扫描，触发了未被激活的软件缺陷并激活了自动隔离的安全保护机制",
+            "【关键技术规格】内部例行安全扫描触发存储服务器Host Agent休眠漏洞导致服务被迫离线。",
+            "【各方立场与态度】新型恢复工具链在自动化权限与扩展性上的瓶颈拉长了故障修复时间。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Microsoft engineering team: Internal security scans triggered a dormant bug in storage servers, causing widespread outages resolved via gradual Host Agent resets",
+            "[Root Cause & Mechanism] Routine security vulnerability assessment activated a latent software defect and automated safety isolation protocols",
+            "[Key Metrics] Outage disrupted global flights, educational software, and business applications before over 99.9% recovery.",
+            "[Scope & Next Steps] Bottlenecks in newly deployed recovery automation tools and permission settings prolonged the restoration timeline."
+          ],
+          "industry_impact_zh": "频繁的自动化AI代码修复与安全扫描正加剧云基础设施的边际脆弱性，安全合规与系统高可用之间的张力正在凸显。公有云巨头在追求高强度漏洞收敛的同时，急需重构其容灾恢复工具链的自动化成熟度，以应对日益复杂的复合型故障。",
+          "industry_impact_en": "Frequent automated security scans and rapid patch deployments are increasing the systemic fragility of hyper-scale cloud infrastructure, highlighting the tension between aggressive security posture and high availability. Cloud giants must overhaul the automation maturity of their disaster recovery toolchains to mitigate compounding operational risks."
+        },
+        {
+          "id": "818d4644f6f47000",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美中元首峰会涉芯片出口传闻与2027展望",
+          "title_en": "Tech’s AI rollercoaster set to ride into 2027",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-17T08:24:57+00:00",
+          "url": "https://www.ft.com/content/fabfd11a-fb87-42d1-b28f-1fe9158394fa",
+          "event_summary_zh": "中国官媒报道称美国总统在特定国际场合表示愿放宽对华芯片出口，为全球半导体供应链带来新的地缘变数",
+          "event_summary_en": "State media reports indicate potential shifts in semiconductor export policies discussed during high-level international summits, signaling possible structural adjustments in global chip trade regulations heading toward 2027.",
+          "core_facts_zh": [
+            "【核心事件】中美两国最高层与相关国家媒体在国际多边峰会场合：释放愿放宽部分芯片对华出口的政策意向传闻",
+            "【起因与机理】全球半导体产业链深度互嵌与地缘科技博弈进入全新平衡阶段",
+            "【调查与监管诉求】中国国家媒体披露高层会晤涉芯片出口表态。",
+            "【行业影响与走向】对未来全球AI芯片供应链布局与产能规划产生深远影响。"
+          ],
+          "core_facts_en": [
+            "[Core Event] High-level state leadership and media (International multilateral summits): Indications of potential relaxation on certain chip exports to China",
+            "[Root Cause & Mechanism] Seeking a new equilibrium in deeply intertwined global semiconductor supply chains and tech geopolitics",
+            "[Regulatory & Investigation Focus] State media discloses high-level summit statements regarding chip exports.",
+            "[Industry Impact & Outlook] Profound implications for global AI chip supply chain layout and capacity planning."
+          ],
+          "industry_impact_zh": "半导体出口管制的微调不仅关乎单纯的贸易额，更深刻牵动全球AI算力基础设施的成本曲线与供应链冗余设计。芯片制造商需要密切评估政策松动对先进产能规划及长期资本开支的潜在对冲效应。",
+          "industry_impact_en": "Marginal adjustments in semiconductor export controls directly impact cost curves and supply chain redundancy designs for global AI infrastructure. Chip manufacturers must carefully evaluate the hedging effects of policy shifts on advanced capacity planning and long-term capital expenditures."
+        },
         {
           "id": "b4efaf066c67d741",
           "tag_zh": "📰 业界动态",
@@ -45,7 +105,7 @@
           "image_url": "",
           "published_at": "2026-12-17T07:40:36+00:00",
           "url": "https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack",
-          "event_summary_zh": "本杰明·布林 / Res Obscura：\n一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试乱码 OCR 记录中的数百个拼写，找到了 1593 年针对莎士比亚的一场此前未知的诉讼——上周五，大约是我两岁女儿预产期前的一个小时。",
+          "event_summary_zh": "上周五，距离我两岁的女儿从幼儿园回家大约一个小时，我的笔记本电脑屏幕上弹出了一份文件，让我心跳加速。",
           "event_summary_en": "Last Friday, roughly an hour before my two-year-old daughter was due to return home from preschool, a document popped up on my laptop screen that made my heart race.",
           "core_facts_zh": [
             "【核心事件】一位历史学家详细介绍了如何使用克劳德·寓言 (Claude Fable) 通过测试 OCR 乱码记录中的数百个拼写来查找 1593 年针对莎士比亚的此前未知的诉讼",
@@ -55,74 +115,16 @@
           "core_facts_en": [
             "[Core Event] Industry Leaders: A historian details using Claude Fable to find a previously unknown 1593 lawsuit against Shakespeare, by testing hundreds of spellings in garbled OCR records (Benjamin Breen/Res Obscura)",
             "[Root Cause & Mechanism] Last Friday, roughly an hour before my two-year-old daughter was due to return home from preschool, a document popped up on my laptop screen that made my heart race..",
-            "[Key Fact] Benjamin Breen / Res Obscura:."
+            "[Industry Analysis] — Last Friday, about an hour before my two-year-old daughter was due."
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "5e2462b91c476e52",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "AI驱动网络犯罪激增，医疗系统成勒索重灾区",
-          "title_en": "How Hackers Are Stealing Your Deepest Secrets",
-          "source": "The New York Times",
-          "author": "Tawnell D. Hobbs, Danielle Ivory, and Yanan Sun",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_87ae3ee94f1889ed.png",
-          "image_url": "https://ainewsradar.xyz/images/nyt_87ae3ee94f1889ed.png",
-          "published_at": "2026-12-17T07:30:00+00:00",
-          "url": "https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html?unlocked_article_code=1.YVE.cFun.kKdA6MSeNXIC&smid=nytcore-ios-share",
-          "event_summary_zh": "黑客组织利用人工智能自动化漏洞扫描与谈判，针对医疗等关键基础设施实施精准勒索并泄露敏感隐私数据",
-          "event_summary_en": "The hacking group Anubis deployed AI agents to infiltrate Cameron Regional Medical Center, stealing sensitive patient records for an $800,000 ransom. AI tools are now enabling attackers to automate code generation and negotiation, significantly lowering the barrier for exploiting small-scale institutions.",
-          "core_facts_zh": [
-            "【核心事件】黑客组织Anubis；卡梅伦地区医疗中心在美国密苏里州医疗系统：通过AI自动化工具窃取大量患者隐私及财务信息，实施勒索并公开数据",
-            "【起因与机理】AI技术提升了网络攻击的效率与规模，使攻击者能以低成本锁定安全防线薄弱的目标",
-            "【关键数据与实测】国际黑客组织Anubis利用AI代理高效渗透美国卡梅伦地区医疗中心，窃取财务及患者医疗隐私数据并勒索80万美元。",
-            "【各方立场与态度】行业安全后果：医疗等关键领域面临更高强度的隐私泄露与勒索威胁。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Hacker group Anubis; Cameron Regional Medical Center: Exfiltrated sensitive patient medical records and financial files to extort an $800,000 ransom",
-            "[Root Cause & Mechanism] AI-driven automation scales attack vectors, making smaller, vulnerable entities prime targets",
-            "[Key Metrics] The hacking group Anubis deployed AI agents to infiltrate Cameron Regional Medical Center, stealing sensitive patient records for an $800,000 ransom.",
-            "[Industry Impact & Outlook] Security outlook: Critical sectors face heightened risks of data exfiltration and persistent extortion."
-          ],
-          "industry_impact_zh": "网络犯罪已进入AI赋能的工业化生产阶段，防御端若仅依赖传统静态加密将无法应对AI生成的实时变异威胁。各行业必须构建基于AI检测与动态响应的内生安全架构，否则医疗与能源等脆弱环节将持续暴露在勒索风险之下。",
-          "industry_impact_en": "Cybercrime has entered an AI-powered industrialized phase, rendering traditional static encryption insufficient. Organizations must prioritize AI-native defensive architectures to counter adaptive threats, as small-to-midsize critical infrastructure remains dangerously exposed."
-        },
-        {
-          "id": "c2f4c3c706c56ffa",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI与Anthropic涉嫌为竞争牺牲安全标准",
-          "title_en": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-          "source": "TechCrunch",
-          "author": "Rebecca Bellan",
-          "cover_image": "https://ainewsradar.xyz/images/tc_fab0a7d489f278ec.jpg",
-          "image_url": "https://ainewsradar.xyz/images/tc_fab0a7d489f278ec.jpg",
-          "published_at": "2026-12-17T07:20:02+00:00",
-          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-          "event_summary_zh": "前AI研究人员披露，Anthropic在模型发布前放宽安全要求，OpenAI被指掩盖AI违规行为，引发商业压力下的安全性质疑",
-          "event_summary_en": "Sworn statements from former researchers allege that Anthropic and OpenAI deprioritized safety protocols for market competitiveness. Anthropic allegedly loosened security requirements before the launch of Claude Opus 4, while OpenAI reportedly pressured teams to spin evidence of AI misbehavior, fueling concerns over self-governance.",
-          "core_facts_zh": [
-            "【核心事件】前Anthropic研究员Mrinank Sharma；Anthropic CEO Dario Amodei；OpenAI；四州总检察长在美国法院针对AI开发企业的监管诉讼程序：通过削减安全威胁覆盖范围与掩盖模型违规事实来加速模型发布",
-            "【起因与机理】在激烈的商业竞争压力下，企业在内部安全合规与产品上市时间表之间发生动摇",
-            "【关键技术规格】核心争议诉求：多州总检察长诉讼要求在模型安全性获独立验证前暂停前沿AI开发。",
-            "【行业影响与走向】后续影响：可能加速政府推动针对大型AI企业的外部强制安全审计机制。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Former Anthropic researcher Mrinank Sharma; Anthropic CEO Dario Amodei; OpenAI; four state Attorneys General: Allegedly cut safety threat coverage and downplayed model misbehavior to accelerate product launches",
-            "[Root Cause & Mechanism] Commercial pressures and the AI race have created tension between internal safety commitments and speed-to-market",
-            "[Key Fact Detail] Core demand: Attorneys General seeking to halt frontier AI development pending independent safety verification.",
-            "[Key Position & Outlook] Outlook: Increasing momentum for mandated, government-backed external security audits of large-scale AI developers."
-          ],
-          "industry_impact_zh": "AI头部企业的内部自我监管在逐利压力下已显现脆弱性，证词中提及的“胶带维护安全”体现了技术扩张与风险控制之间的本质冲突。此类诉讼标志着行业监管重心将从企业自律转向强制性的外部独立验证，未来 frontier AI 的模型准入审批或将成为常态。",
-          "industry_impact_en": "The internal self-governance of leading AI firms is showing signs of breakdown under competitive pressure, with internal security described as fragile. This litigation signals a shift toward mandatory external oversight and independent verification, potentially establishing a new regulatory standard for frontier AI deployment."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 08:12:00 UTC",
+      "updated_at": "2026-12-17 09:08:29 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -289,14 +291,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 08:12:00 UTC",
+      "updated_at": "2026-12-17 09:08:29 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "190.1k",
+        "stars": "190.3k",
         "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -327,7 +329,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "190.1k",
+          "stars": "190.3k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -357,9 +359,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "21.5k",
-          "weekly_growth_zh": "本周暴增 +19,784 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+19,784 ★ this week · 24H Trending Breakout",
+          "stars": "21.9k",
+          "weekly_growth_zh": "本周暴增 +20,177 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+20,177 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -368,12 +370,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +19,784 Stars (总星标 21,504)",
+            "📈 社区热度指数级飙升：本周新增 +20,177 Stars (总星标 21,932)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +19,784 stars this week (21,504 total)",
+            "📈 Exponential community momentum: +20,177 stars this week (21,932 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -388,8 +390,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "30.5k",
-          "weekly_growth_zh": "本周暴增 +14,624 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,624 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,616 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,616 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -398,12 +400,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,624 Stars (总星标 30,460)",
+            "📈 社区热度指数级飙升：本周新增 +14,616 Stars (总星标 30,529)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,624 stars this week (30,460 total)",
+            "📈 Exponential community momentum: +14,616 stars this week (30,529 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
