@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 18:11:26 UTC",
+  "generated_at": "2026-12-17 18:33:25 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 18:11:27 UTC",
+      "updated_at": "2026-12-17 18:33:26 UTC",
       "headline_item": {
-        "id": "2552b672c719ee95",
-        "tag_zh": "💼 商业落地",
-        "tag_en": "💼 Business Cases",
-        "title_zh": "微软Copilot付费用户增长显著放缓",
-        "title_en": "Sources: Microsoft ended September with ~38M Microsoft 365 Copilot paid seats, but withheld the number in its October report as growth slowed sharply to 15% QoQ (Aaron Holmes/The Information)",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18399/6f9e03da-1694-4fe9-8e7b-c906a2aea505.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18399/6f9e03da-1694-4fe9-8e7b-c906a2aea505.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-17T17:55:00+00:00",
-        "url": "https://www.theinformation.com/articles/microsoft-withheld-copilot-figure-seat-growth-slowed-sharply",
-        "event_summary_zh": "截至9月底微软365 Copilot付费席位达3800万，但因季度环比增长降至15%，微软在财报中选择隐匿具体数据",
-        "event_summary_en": "Microsoft 365 Copilot reached approximately 38 million paid seats by the end of September, yet Microsoft withheld this figure in its October report as the quarter-over-quarter growth rate slowed sharply to 15%. This omission signals deceleration in the adoption of enterprise-grade AI as the product transitions from early adopters to more conservative corporate segments.",
+        "id": "b8eb5c9f148e9cbf",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "Anthropic Claude桌面端上线速写与多语种语音功能",
+        "title_en": "You can use Claude to dictate text in other apps and websites now",
+        "source": "The Verge",
+        "author": "Stevie Bonifield",
+        "cover_image": "https://ainewsradar.xyz/images/verge_c0926e8e0083197c.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_c0926e8e0083197c.jpg",
+        "published_at": "2026-12-17T18:12:25+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+        "event_summary_zh": "Anthropic在Claude桌面端及移动端推出“速写”内嵌输入测试功能，并大幅扩展了语音模式的多语种支持",
+        "event_summary_en": "Anthropic has introduced a 'quick write' beta feature in the Claude desktop app, enabling users to dictate and have AI type text directly into almost any third-party app or website across Windows, Mac, and Linux. Additionally, the company launched live translation in beta on iOS and Android while expanding voice mode support to 50 languages and dictation to 60 languages. Anthropic stated it will not store audio or use dictated data for model training, with the features now available across Free, Pro, Max, and Ultra tiers.",
         "core_facts_zh": [
-          "【核心事件】微软公司 (Microsoft)在企业级软件市场与财报披露：365 Copilot付费席位达3800万，但因增长率骤降至15%而未在财报中公开",
-          "【起因与机理】AI产品在高渗透率下的边际增长效应递减，市场对投资回报率的评估更加严苛",
-          "【关键数据与实测】微软365 Copilot付费席位存量约3800万。",
-          "【各方立场与态度】企业级AI市场从早期爆发步入存量深耕与转化率验证期。"
+          "【核心事件】人工智能企业Anthropic在Claude桌面端、iOS与Android移动端：推出速写（Quick Write）与实时翻译Beta功能，扩展语音模式与听写语言支持，并承诺不使用转录数据训练模型",
+          "【起因与机理】打破大模型应用壁垒，实现跨应用场景的深度原生集成，提升多语种用户的语音交互效率",
+          "【核心事实细节】桌面端推出速写（Quick Write）功能，支持在第三方应用中直接语音输入与起草文本。",
+          "【各方立场与态度】承诺不存储速写音频或用于模型训练，面向免费至高阶订阅用户全面开放。"
         ],
         "core_facts_en": [
-          "[Core Event] Microsoft: Reached 38M paid seats but withheld disclosure due to a sharp slowdown in growth to 15% QoQ",
-          "[Root Cause & Mechanism] Diminishing marginal growth in AI adoption as market scrutiny on ROI intensifies",
-          "[Key Metrics] QoQ growth slowed to 15%, prompting management to withhold data.",
-          "[Key Position & Outlook] Shift from rapid AI adoption phase to critical ROI validation."
+          "[Core Event] AI company Anthropic: Launched 'quick write' and live translation betas, expanded multilingual voice/dictation support, and guaranteed no training on user audio data",
+          "[Root Cause & Mechanism] To break down platform silos, deepen native integration across desktop and mobile workflows, and enhance multilingual voice productivity",
+          "[Key Fact Detail] Introduced desktop 'quick write' for direct dictation in third-party apps and websites.",
+          "[Key Position & Outlook] Committed to zero audio storage and no model training on user data across tiers."
         ],
-        "industry_impact_zh": "微软通过隐匿增长数据试图平抑市场对AI投入产出比的担忧，这揭示了生成式AI在办公软件领域已跨过“效能红利期”，进入对成本与生产力转化率极度敏感的深水区。后续增长将高度依赖于功能向深度垂直业务流的嵌入，而非简单的席位扩张。",
-        "industry_impact_en": "By withholding growth data, Microsoft aims to temper market concerns over AI ROI, signaling that generative AI in office productivity has moved beyond the 'productivity dividend' phase into a high-sensitivity stage regarding cost-to-output. Future growth will hinge on deep integration into vertical business workflows rather than mere seat expansion."
+        "industry_impact_zh": "Anthropic此次更新标志着AI助手正在从“浏览器标签页中的独立聊天工具”向“操作系统级别的原生交互层”演进。通过将语音和速写能力直接注入第三方应用的输入光标处，大模型厂商正试图争夺操作系统底层的文字输入入口，进一步提升用户的日常交互粘性与生态壁垒。",
+        "industry_impact_en": "Anthropic's latest feature rollout signals the evolution of AI assistants from standalone browser-tab chat tools into operating-system-level native interaction layers. By injecting voice and dictation capabilities directly into third-party input fields, foundational model providers are aggressively vying for control over the primary text-input interfaces, thereby deepening user stickiness and ecosystem moats."
       },
       "headlines": [
+        {
+          "id": "b8eb5c9f148e9cbf",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic Claude桌面端上线速写与多语种语音功能",
+          "title_en": "You can use Claude to dictate text in other apps and websites now",
+          "source": "The Verge",
+          "author": "Stevie Bonifield",
+          "cover_image": "https://ainewsradar.xyz/images/verge_c0926e8e0083197c.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_c0926e8e0083197c.jpg",
+          "published_at": "2026-12-17T18:12:25+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+          "event_summary_zh": "Anthropic在Claude桌面端及移动端推出“速写”内嵌输入测试功能，并大幅扩展了语音模式的多语种支持",
+          "event_summary_en": "Anthropic has introduced a 'quick write' beta feature in the Claude desktop app, enabling users to dictate and have AI type text directly into almost any third-party app or website across Windows, Mac, and Linux. Additionally, the company launched live translation in beta on iOS and Android while expanding voice mode support to 50 languages and dictation to 60 languages. Anthropic stated it will not store audio or use dictated data for model training, with the features now available across Free, Pro, Max, and Ultra tiers.",
+          "core_facts_zh": [
+            "【核心事件】人工智能企业Anthropic在Claude桌面端、iOS与Android移动端：推出速写（Quick Write）与实时翻译Beta功能，扩展语音模式与听写语言支持，并承诺不使用转录数据训练模型",
+            "【起因与机理】打破大模型应用壁垒，实现跨应用场景的深度原生集成，提升多语种用户的语音交互效率",
+            "【核心事实细节】桌面端推出速写（Quick Write）功能，支持在第三方应用中直接语音输入与起草文本。",
+            "【各方立场与态度】承诺不存储速写音频或用于模型训练，面向免费至高阶订阅用户全面开放。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI company Anthropic: Launched 'quick write' and live translation betas, expanded multilingual voice/dictation support, and guaranteed no training on user audio data",
+            "[Root Cause & Mechanism] To break down platform silos, deepen native integration across desktop and mobile workflows, and enhance multilingual voice productivity",
+            "[Key Fact Detail] Introduced desktop 'quick write' for direct dictation in third-party apps and websites.",
+            "[Key Position & Outlook] Committed to zero audio storage and no model training on user data across tiers."
+          ],
+          "industry_impact_zh": "Anthropic此次更新标志着AI助手正在从“浏览器标签页中的独立聊天工具”向“操作系统级别的原生交互层”演进。通过将语音和速写能力直接注入第三方应用的输入光标处，大模型厂商正试图争夺操作系统底层的文字输入入口，进一步提升用户的日常交互粘性与生态壁垒。",
+          "industry_impact_en": "Anthropic's latest feature rollout signals the evolution of AI assistants from standalone browser-tab chat tools into operating-system-level native interaction layers. By injecting voice and dictation capabilities directly into third-party input fields, foundational model providers are aggressively vying for control over the primary text-input interfaces, thereby deepening user stickiness and ecosystem moats."
+        },
+        {
+          "id": "430e2311a58fd4de",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "硬件初创公司Pocket硬件热销并筹备工作流AI代理",
+          "title_en": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+          "source": "TechCrunch",
+          "author": "Ivan Mehta",
+          "cover_image": "https://ainewsradar.xyz/images/tc_eab50718abc50d1d.jpg",
+          "image_url": "https://ainewsradar.xyz/images/tc_eab50718abc50d1d.jpg",
+          "published_at": "2026-12-17T18:10:03+00:00",
+          "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+          "event_summary_zh": "Y Combinator支持的硬件初创公司Pocket宣布设备销量突破60万台，年化营收达2亿美元，并计划推出企业级工作流代理",
+          "event_summary_en": "Y Combinator-backed hardware startup Pocket announced that its credit-card-sized magnetic audio-recording puck has surpassed 600,000 units sold across more than 25 countries, generating an annualized run-rate revenue of $200 million with software accounting for 30% to 40%. CEO Akshay Narisetti stated that over 1,000 teams are currently utilizing their software, and the company plans to unveil an enterprise-focused workflow automation agent at CES next month to handle tasks like email drafting and Slack triage.",
+          "core_facts_zh": [
+            "【核心事件】Pocket首席执行官Akshay Narisetti及Y Combinator支持的Pocket硬件团队在全球25个国家与即将到来的CES展会：宣布设备销量达60万台、年化营收达2亿美元，并计划于下月发布面向企业的工作流AI代理产品",
+            "【起因与机理】为了捕获线下离线对话上下文，并通过构建专属智能与工作流自动化层，防止用户将知识流失至通用聊天机器人",
+            "【关键数据与实测】磁吸式语音记录设备全球销量突破60万台，年化运行率营收达2亿美元。",
+            "【各方立场与态度】计划于下月CES展会推出自动化工作流代理产品，处理邮件与日程等任务。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Pocket CEO Akshay Narisetti and the YC-backed Pocket hardware team: Reported 600k hardware sales and $200M ARR, while announcing an upcoming enterprise workflow agent debut at CES",
+            "[Root Cause & Mechanism] To capture offline conversational context and build a proprietary intelligence and workflow automation layer to prevent user churn to general-purpose LLMs",
+            "[Key Metrics] Magnetic recording puck sales exceeded 600k units with $200M in annualized run-rate revenue.",
+            "[Scope & Next Steps] Planning to unveil an automated workflow agent at CES next month for email and schedule management."
+          ],
+          "industry_impact_zh": "随着大模型对话成本趋近于零，通用聊天机器人正面临严重的“管道化”风险。Pocket通过自有硬件锁定线下离线场景的原始上下文，并进一步向上延伸至自动化工作流代理，展示了垂直硬件厂商通过“硬件切入-系统记录-代理执行”构建闭环生态的商业可行性，构筑了高粘性的企业壁垒。",
+          "industry_impact_en": "As foundation model conversational costs plummet toward zero, general-purpose chatbots face severe commoditization risks. By capturing offline context via dedicated hardware and expanding upward into workflow automation agents, Pocket exemplifies a viable commercial playbook for vertical hardware startups: leveraging device distribution to build proprietary systems of record and capture high-value enterprise software revenue."
+        },
         {
           "id": "2552b672c719ee95",
           "tag_zh": "💼 商业落地",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "微软通过隐匿增长数据试图平抑市场对AI投入产出比的担忧，这揭示了生成式AI在办公软件领域已跨过“效能红利期”，进入对成本与生产力转化率极度敏感的深水区。后续增长将高度依赖于功能向深度垂直业务流的嵌入，而非简单的席位扩张。",
           "industry_impact_en": "By withholding growth data, Microsoft aims to temper market concerns over AI ROI, signaling that generative AI in office productivity has moved beyond the 'productivity dividend' phase into a high-sensitivity stage regarding cost-to-output. Future growth will hinge on deep integration into vertical business workflows rather than mere seat expansion."
-        },
-        {
-          "id": "26294d85b99ff72f",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "司法部部长反驳有关芯片走私案件指控",
-          "title_en": "AG Todd Blanche distances himself from Howard Lutnick's comments that Alice Huang would be indicted \"very soon\", saying \"that's not knowledge I have\" (Avery Lotz/Axios)",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/EcEeJt7r-w-DiGmngjWS6fsty-g=/0x0:5617x3160/1366x768/2026/12/17/1797528493803.jpeg",
-          "image_url": "https://images.axios.com/EcEeJt7r-w-DiGmngjWS6fsty-g=/0x0:5617x3160/1366x768/2026/12/17/1797528493803.jpeg",
-          "published_at": "2026-12-17T17:50:00+00:00",
-          "url": "https://www.axios.com/2026/12/17/blanche-alice-huang-indictment-lutnick-testimony",
-          "event_summary_zh": "司法部部长Todd Blanche公开撇清与商务部长Howard Lutnick关于Alice Huang案件近期起诉言论的关系",
-          "event_summary_en": "Attorney General Todd Blanche has publicly distanced himself from Commerce Secretary Howard Lutnick's testimony before the Senate Banking Committee, in which Lutnick claimed that Alice Huang—linked to Nvidia's CEO—and her partner Kang Wei would be indicted 'very soon.' Blanche clarified that he has no personal knowledge of such an indictment. The friction highlights a notable disconnect between US administrative branches regarding enforcement timelines in semiconductor export control investigations.",
-          "core_facts_zh": [
-            "【核心事件】司法部部长Todd Blanche；商务部长Howard Lutnick在参议院银行委员会听证会与后续媒体采访：Blanche否认掌握Lutnick所称的关于Alice Huang案件的迫在眉睫的起诉信息",
-            "【起因与机理】行政部门在涉及高敏感半导体合规调查的执法节奏与公开透明度上存在矛盾",
-            "【调查与监管诉求】商务部长Howard Lutnick单方面宣布Alice Huang案将近期起诉。",
-            "【各方立场与态度】行政机构间在监管执法步调与信息披露上出现显著裂痕。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Attorney General Todd Blanche; Commerce Secretary Howard Lutnick: Blanche denied possessing knowledge regarding the imminent indictments claimed by Lutnick",
-            "[Root Cause & Mechanism] Contradictions between government agencies regarding enforcement transparency and timing in sensitive semiconductor investigations",
-            "[Regulatory & Investigation Focus] Commerce Secretary Howard Lutnick claimed imminent indictment of Alice Huang.",
-            "[Key Position & Outlook] Significant misalignment in regulatory enforcement and public messaging between agencies."
-          ],
-          "industry_impact_zh": "此轮行政官员间的公开互怼，暴露了美国在实施半导体供应链合规审查时，监管职能与法律执法部门之间的协调缺位。这种非共识行为增加了英伟达等全球化企业的合规预测成本，也预示着针对半导体贸易的“政治化审计”将成为常态。",
-          "industry_impact_en": "The public dispute between administrative officials exposes a lack of coordination between regulatory bodies and legal enforcement in US semiconductor supply chain compliance. This inconsistency increases the regulatory unpredictability for global firms like Nvidia and confirms that 'politicized auditing' of semiconductor trade is becoming the new norm."
-        },
-        {
-          "id": "3eb0c5c51d5caff5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic发布Claude推论科学研究库",
-          "title_en": "Claude Conjectures",
-          "source": "Anthropic",
-          "author": "Anthropic",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_3de233d70e409bfe.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_3de233d70e409bfe.jpg",
-          "published_at": "2026-12-17T17:35:01+00:00",
-          "url": "https://www.anthropic.com/conjectures",
-          "event_summary_zh": "Anthropic利用Claude分析基因组数据产生数百项生物学新发现，并设立1亿美元奖金资助实验验证",
-          "event_summary_en": "Anthropic has launched 'Claude Conjectures,' an open catalog documenting hundreds of biological hypotheses generated by Claude models through analysis of public genomics data. The findings span areas such as novel genetic codes, undiscovered human brain genes, and natural gene-editing enzymes. To bridge the gap between AI generation and empirical proof, Anthropic has committed a $100 million grant program to fund experimental validation by independent researchers.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic分子生物学团队在生物科学领域研究与实验验证：发布数百项生物学研究推论，并提供1亿美元科研资助进行实验验证",
-            "【起因与机理】探索大模型在科学发现中的潜力，并推动从“预测”到“实证”的闭环",
-            "【关键数据与实测】这些发现涵盖了遗传密码规则修正、人脑新基因发现及新型天然基因编辑器等领域，Anthropic为此配套设立了总额高达1亿美元的科研基金，专项资助全球科学家进行实验验证。",
-            "【各方立场与态度】通过提供巨额验证基金，Anthropic成功将Claude模型从纯粹的信息处理者转型为科学发现的策源地，建立了AI辅助科研的新商业闭环。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic Molecular Biology Team: Published a catalog of 'Claude Conjectures' and established a $100M grant for validation",
-            "[Root Cause & Mechanism] To explore the potential of LLMs in scientific discovery and create a feedback loop from AI prediction to experimental proof",
-            "[Key Metrics] To bridge the gap between AI generation and empirical proof, Anthropic has committed a $100 million grant program to fund experimental validation by independent researchers.",
-            "[Scope & Next Steps] By providing substantial validation funding, Anthropic successfully shifts Claude from a passive information processor to a source of scientific discovery, establishing a new business loop for AI-augmented research."
-          ],
-          "industry_impact_zh": "Anthropic此举标志着AI科学发现正从“辅助工具”进化为“协同研究者”，其核心价值在于突破人类既有认知边界。通过提供巨额验证基金，Anthropic成功将Claude模型从纯粹的信息处理者转型为科学发现的策源地，建立了AI辅助科研的新商业闭环。",
-          "industry_impact_en": "Anthropic’s initiative marks the evolution of AI-driven science from 'auxiliary tool' to 'collaborative researcher,' focusing on breaking existing human cognitive boundaries. By providing substantial validation funding, Anthropic successfully shifts Claude from a passive information processor to a source of scientific discovery, establishing a new business loop for AI-augmented research."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 18:11:27 UTC",
+      "updated_at": "2026-12-17 18:33:26 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,16 +293,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 18:11:27 UTC",
+      "updated_at": "2026-12-17 18:33:26 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Visual Design",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "24.6k",
-        "weekly_growth_zh": "本周暴增 +22,635 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+22,635 ★ this week · 24H Trending Breakout",
+        "stars": "24.7k",
+        "weekly_growth_zh": "本周暴增 +22,729 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+22,729 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -311,12 +311,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +22,635 Stars (总星标 24,603)",
+          "📈 社区热度指数级飙升：本周新增 +22,729 Stars (总星标 24,705)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +22,635 stars this week (24,603 total)",
+          "📈 Exponential community momentum: +22,729 stars this week (24,705 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -331,9 +331,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "24.6k",
-          "weekly_growth_zh": "本周暴增 +22,635 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+22,635 ★ this week · 24H Trending Breakout",
+          "stars": "24.7k",
+          "weekly_growth_zh": "本周暴增 +22,729 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+22,729 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -342,12 +342,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +22,635 Stars (总星标 24,603)",
+            "📈 社区热度指数级飙升：本周新增 +22,729 Stars (总星标 24,705)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +22,635 stars this week (24,603 total)",
+            "📈 Exponential community momentum: +22,729 stars this week (24,705 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -392,8 +392,8 @@
           "name": "sculta",
           "icon": "🎨",
           "stars": "31.1k",
-          "weekly_growth_zh": "本周暴增 +14,514 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,514 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +14,505 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,505 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,514 Stars (总星标 31,096)",
+            "📈 社区热度指数级飙升：本周新增 +14,505 Stars (总星标 31,108)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,514 stars this week (31,096 total)",
+            "📈 Exponential community momentum: +14,505 stars this week (31,108 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
