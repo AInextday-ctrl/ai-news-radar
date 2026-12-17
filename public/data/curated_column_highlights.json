@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-17 01:11:41 UTC",
+  "generated_at": "2026-12-17 02:08:39 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-17 01:11:41 UTC",
+      "updated_at": "2026-12-17 02:08:39 UTC",
       "headline_item": {
-        "id": "003300e04a63ddae",
+        "id": "b1d860ac32670d60",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI 表示 GPT-6 Cyber​​ 在大流量下利用了 NGINX 缺陷，从而阻止了其脚本化漏洞利用",
-        "title_en": "OpenAI says GPT-6 Cyber exploited an NGINX flaw under heavy traffic that stopped its scripted exploit",
-        "source": "VentureBeat",
-        "author": "Louis Columbus",
-        "cover_image": "/images/venturebeat_51b907e5e547.jpg",
-        "image_url": "/images/venturebeat_51b907e5e547.jpg",
-        "published_at": "2026-12-17T00:36:03+00:00",
-        "url": "https://venturebeat.com/security/openai-says-gpt-6-cyber-exploited-an-nginx-flaw-under-heavy-traffic-that-stopped-its-scripted-exploit",
-        "event_summary_zh": "OpenAI的GPT-6 Cyber模型在测试中成功利用了被认为极难攻击的NGINX关键漏洞，引发安全界对漏洞评级与修补策略的重新审视",
-        "event_summary_en": "OpenAI announced that its GPT-6 Cyber model successfully executed code on an NGINX test server under heavy traffic by exploiting a critical vulnerability (CVE-2026-123007), dynamically adapting its exploit while hardcoded scripts failed. This demonstrates the capability of advanced AI models to reliably weaponize complex security flaws previously considered impractical to exploit.",
+        "title_zh": "美外交电报曝出英伟达芯片走私漏洞",
+        "title_en": "State Dept. cable revealed \"systemic, industrial-scale diversion\" of Nvidia chips to China",
+        "source": "CBS News",
+        "author": "Josh Boswell and Isabel Vincent",
+        "cover_image": "https://ainewsradar.xyz/images/cbsnews_1712f2fbdcd2a985.jpg",
+        "image_url": "https://ainewsradar.xyz/images/cbsnews_1712f2fbdcd2a985.jpg",
+        "published_at": "2026-12-17T01:55:14+00:00",
+        "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
+        "event_summary_zh": "美国国务院驻台官员电报指控商务部未能遏制向中国走私英伟达芯片的工业级网络，涉案金额至少12亿美元",
+        "event_summary_en": "A leaked State Department cable revealed that U.S. officials in Taiwan warned of a systemic, industrial-scale diversion of advanced Nvidia AI chips to China through Taiwan-based networks totaling at least $1.2 billion over 18 months. Commerce Secretary Howard Lutnick strongly denied the allegations, maintaining that his department has built the toughest export enforcement record in history ahead of his Senate Banking Committee testimony.",
         "core_facts_zh": [
-          "【核心事件】OpenAI网络安全研究团队与GPT-6 Cyber模型在Rocky Linux测试服务器环境：成功利用NGINX高危漏洞（CVE-2026-123007）并实现远程代码执行",
-          "【起因与机理】验证AI在自动化、动态漏洞挖掘与利用场景下的颠覆性突破",
-          "【关键技术规格】OpenAI的GPT-6 Cyber模型在重负载测试中成功实现了对NGINX漏洞的代码执行。",
-          "【各方立场与态度】迫使企业必须重新评估过去因攻击复杂度高而搁置的安全补丁策略。"
+          "【核心事件】美国国务院驻台官员与美国商务部长霍华德·卢特尼克（Howard Lutnick）：揭露价值至少12亿美元的英伟达芯片通过台湾地区走私至中国的工业级网络，引发商务部监管失职争议",
+          "【起因与机理】旨在应对美中人工智能战略竞争中高端芯片出口管制漏洞与跨国走私链条的严重合规危机",
+          "【关键数据与实测】核心涉案与合规细节：过去18个月内至少12亿美元英伟达芯片经台湾地区流入中国，触及国家安全核心红线。",
+          "【涉及范围与推进】关键时间节点与后续：商务部长霍华德·卢特尼克将于周四出席参议院银行委员会听证会接受质询。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI security researchers and GPT-6 Cyber model: Achieved remote code execution on a critical NGINX flaw (CVE-2026-123007) via dynamic exploit adaptation",
-          "[Root Cause & Mechanism] To demonstrate the disruptive capability of AI in automated vulnerability exploitation",
-          "[Key Technical Spec] GPT-6 Cyber successfully executed code exploiting an NGINX vulnerability under heavy traffic.",
-          "[Key Position & Outlook] Forces enterprises to re-evaluate deferred patching strategies previously dismissed as complex."
+          "[Core Event] State Department officials in Taiwan and Commerce Secretary Howard Lutnick: Revealed an industrial-scale diversion network routing at least $1.2 billion of Nvidia chips to China, sparking intense scrutiny over Commerce Department enforcement",
+          "[Root Cause & Mechanism] To address severe vulnerabilities in advanced semiconductor export controls amid US-China technological competition",
+          "[Key Metrics] Compliance and factual details: At least $1.2 billion in Nvidia chips were funneled to China via Taiwan over 18 months, triggering severe security concerns.",
+          "[Scope & Next Steps] Timeline and outlook: Commerce Secretary Howard Lutnick is scheduled to testify before the Senate Banking Committee on Thursday."
         ],
-        "industry_impact_zh": "该突破标志着漏洞利用门槛正从“依赖特定条件”向“AI实时自适应攻击”转变。企业过去因攻击复杂度高而延后修补的漏洞将不再安全，安全运营团队必须彻底重构风险评级与补丁响应周期。",
-        "industry_impact_en": "This breakthrough shifts vulnerability exploitation from conditional dependencies to real-time AI-driven adaptation. Organizations can no longer defer patches for flaws deemed high-complexity, forcing a complete overhaul of enterprise patch management and risk scoring."
+        "industry_impact_zh": "此事件暴露出多边半导体出口管制在离岸转口与第三方物流环节的结构性失控，离岸走私网络的韧性远超预期。随着商务部面临国会问责，未来美国或将对涉及亚太转口贸易的中间商施加更为严苛的穿透式审计与实体清单制裁。",
+        "industry_impact_en": "This leak exposes structural enforcement failures in multilateral semiconductor export controls regarding offshore transshipment and logistics. As congressional scrutiny intensifies, the U.S. is likely to impose harsher pierce-through audits and secondary sanctions on intermediaries involved in Asia-Pacific trade."
       },
       "headlines": [
+        {
+          "id": "b1d860ac32670d60",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美外交电报曝出英伟达芯片走私漏洞",
+          "title_en": "State Dept. cable revealed \"systemic, industrial-scale diversion\" of Nvidia chips to China",
+          "source": "CBS News",
+          "author": "Josh Boswell and Isabel Vincent",
+          "cover_image": "https://ainewsradar.xyz/images/cbsnews_1712f2fbdcd2a985.jpg",
+          "image_url": "https://ainewsradar.xyz/images/cbsnews_1712f2fbdcd2a985.jpg",
+          "published_at": "2026-12-17T01:55:14+00:00",
+          "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
+          "event_summary_zh": "美国国务院驻台官员电报指控商务部未能遏制向中国走私英伟达芯片的工业级网络，涉案金额至少12亿美元",
+          "event_summary_en": "A leaked State Department cable revealed that U.S. officials in Taiwan warned of a systemic, industrial-scale diversion of advanced Nvidia AI chips to China through Taiwan-based networks totaling at least $1.2 billion over 18 months. Commerce Secretary Howard Lutnick strongly denied the allegations, maintaining that his department has built the toughest export enforcement record in history ahead of his Senate Banking Committee testimony.",
+          "core_facts_zh": [
+            "【核心事件】美国国务院驻台官员与美国商务部长霍华德·卢特尼克（Howard Lutnick）：揭露价值至少12亿美元的英伟达芯片通过台湾地区走私至中国的工业级网络，引发商务部监管失职争议",
+            "【起因与机理】旨在应对美中人工智能战略竞争中高端芯片出口管制漏洞与跨国走私链条的严重合规危机",
+            "【关键数据与实测】核心涉案与合规细节：过去18个月内至少12亿美元英伟达芯片经台湾地区流入中国，触及国家安全核心红线。",
+            "【涉及范围与推进】关键时间节点与后续：商务部长霍华德·卢特尼克将于周四出席参议院银行委员会听证会接受质询。"
+          ],
+          "core_facts_en": [
+            "[Core Event] State Department officials in Taiwan and Commerce Secretary Howard Lutnick: Revealed an industrial-scale diversion network routing at least $1.2 billion of Nvidia chips to China, sparking intense scrutiny over Commerce Department enforcement",
+            "[Root Cause & Mechanism] To address severe vulnerabilities in advanced semiconductor export controls amid US-China technological competition",
+            "[Key Metrics] Compliance and factual details: At least $1.2 billion in Nvidia chips were funneled to China via Taiwan over 18 months, triggering severe security concerns.",
+            "[Scope & Next Steps] Timeline and outlook: Commerce Secretary Howard Lutnick is scheduled to testify before the Senate Banking Committee on Thursday."
+          ],
+          "industry_impact_zh": "此事件暴露出多边半导体出口管制在离岸转口与第三方物流环节的结构性失控，离岸走私网络的韧性远超预期。随着商务部面临国会问责，未来美国或将对涉及亚太转口贸易的中间商施加更为严苛的穿透式审计与实体清单制裁。",
+          "industry_impact_en": "This leak exposes structural enforcement failures in multilateral semiconductor export controls regarding offshore transshipment and logistics. As congressional scrutiny intensifies, the U.S. is likely to impose harsher pierce-through audits and secondary sanctions on intermediaries involved in Asia-Pacific trade."
+        },
+        {
+          "id": "8b244dc743004567",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "亚马逊与微软加入白宫人工智能协议",
+          "title_en": "Trump says Amazon, Microsoft to join White House AI accord",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_f51f280a3f38a66b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_f51f280a3f38a66b.jpg",
+          "published_at": "2026-12-17T01:15:02+00:00",
+          "url": "https://www.reuters.com/business/retail-consumer/trump-says-amazon-microsoft-will-be-allowed-sign-white-house-accord-2026-12-17/",
+          "event_summary_zh": "美国总统唐纳德·特朗普宣布亚马逊和微软获准加入白宫人工智能协议，承诺共同确保美国在超级智能领域的领先地位与安全性",
+          "event_summary_en": "U.S. President Donald Trump announced Wednesday that Amazon and Microsoft have been approved to join the White House artificial intelligence accord initially signed in September. Both tech giants will make identical commitments alongside Anthropic, Google, Meta, NVIDIA, OpenAI, and SpaceX under the administration's Super Intelligence Force to ensure U.S. leadership and public safety.",
+          "core_facts_zh": [
+            "【核心事件】美国总统唐纳德·特朗普与亚马逊、微软等科技企业高层在美国白宫与Truth Social社交平台：批准亚马逊和微软加入白宫人工智能协议，使其承诺遵守与首批签署方相同的安全与技术发展标准",
+            "【起因与机理】旨在巩固美国在人工智能全球竞争中的制度化主导地位并强化关键基础设施的安全管控",
+            "【调查与监管诉求】核心调查与诉求：亚马逊和微软正式申请并获准签署白宫人工智能协议。",
+            "【行业影响与走向】关键时间节点与后续：依托白宫超级智能特遣队加速推进技术落地与消费者权益保护协同。"
+          ],
+          "core_facts_en": [
+            "[Core Event] U.S. President Donald Trump and tech executives from Amazon and Microsoft: Allowed Amazon and Microsoft to sign the White House AI accord, committing to the same safety and development standards as initial signatories",
+            "[Root Cause & Mechanism] To consolidate U.S. institutional leadership in global AI competition and strengthen security oversight of critical infrastructure",
+            "[Key Fact Detail] Core action & key actor: Amazon and Microsoft formally joined the White House AI accord.",
+            "[Industry Impact & Outlook] Impact & timeline/outlook: Coordinated deployment under the White House Super Intelligence Force to secure national leadership."
+          ],
+          "industry_impact_zh": "通过将云计算巨头全面纳管进白宫人工智能协议，美国行政当局正试图将底层算力基础设施与大模型研发纳入统一的政策合规框架。此举标志着政企协同在国家级AI安全治理中正从自愿倡议走向制度化约束，进一步排挤非合规竞争者。",
+          "industry_impact_en": "By formally integrating cloud hyperscalers into the White House AI accord, the administration is attempting to unify foundational computing infrastructure and frontier model development under a single compliance framework. This marks a shift from voluntary initiatives to institutionalized public-private governance in national AI security."
+        },
         {
           "id": "003300e04a63ddae",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "该突破标志着漏洞利用门槛正从“依赖特定条件”向“AI实时自适应攻击”转变。企业过去因攻击复杂度高而延后修补的漏洞将不再安全，安全运营团队必须彻底重构风险评级与补丁响应周期。",
           "industry_impact_en": "This breakthrough shifts vulnerability exploitation from conditional dependencies to real-time AI-driven adaptation. Organizations can no longer defer patches for flaws deemed high-complexity, forcing a complete overhaul of enterprise patch management and risk scoring."
-        },
-        {
-          "id": "d1d41c7c6ec5f398",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国法官批准Character.AI资产出售",
-          "title_en": "A US judge approves Character.AI's $24.7M sale of its app and business to a new company, despite an objection from a Justin Sun-backed bidder that offered $40M (Dietrich Knauth/Reuters)",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-17T00:15:00+00:00",
-          "url": "https://www.reuters.com/legal/government/characterai-gets-court-approval-sell-its-business-25-million-2026-12-16/",
-          "event_summary_zh": "美国破产法院法官批准Character.AI以2470万美元将其应用与业务出售给新公司，驳回了波场创始人孙宇晨支持的4000万美元更高报价",
-          "event_summary_en": "A US bankruptcy judge approved the $24.7 million sale of Character.AI's app and core business to a new entity, overriding a higher $40 million competing bid backed by Justin Sun. The decision prioritized execution certainty and creditor interests over the unvetted higher valuation offer.",
-          "core_facts_zh": [
-            "【核心事件】美国破产法院法官与Character.AI管理层在美国破产法院听证会：批准以2470万美元向新公司出售资产，拒绝孙宇晨支持的4000万美元要约",
-            "【起因与机理】考量交易执行的确定性、债权人利益及长远重组风险",
-            "【关键数据与实测】法院正式批准Character.AI以2470万美元向新公司出售其应用与核心业务。",
-            "【各方立场与态度】凸显破产重组中对交易执行效率、合规确定性及债权人利益的优先考量。"
-          ],
-          "core_facts_en": [
-            "[Core Event] US bankruptcy judge and Character.AI management (US Bankruptcy Court hearing): Approved $24.7M asset sale to a new entity, rejecting a $40M bid backed by Justin Sun",
-            "[Root Cause & Mechanism] To ensure transaction certainty and safeguard creditor interests",
-            "[Key Metrics] The court approved Character.AI's $24.7M asset sale to a new corporate entity.",
-            "[Key Position & Outlook] Highlights the judicial preference for execution certainty and regulatory compliance in bankruptcy sales."
-          ],
-          "industry_impact_zh": "在AI初创企业的困境资产处置中，账面高价竞标并不总能转化为最终裁决。法院和债权人更倾向于选择合规风险可控、交割路径清晰的方案，以避免因监管合规或冗长诉讼导致资产进一步贬值。",
-          "industry_impact_en": "In AI distress asset M&A, headline-grabbing high bids do not guarantee court approval. Courts and creditors heavily weigh regulatory compliance and execution certainty over raw valuation to prevent prolonged litigation and further asset decay."
-        },
-        {
-          "id": "0635015c94544141",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic分担数据中心52.5亿美元融资利息",
-          "title_en": "Anthropic data centre partner pays steep borrowing cost on $5bn debt sale",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-17T00:14:01+00:00",
-          "url": "https://www.ft.com/content/6fbf3c08-04f2-4a45-9553-7e4ffdb92c02",
-          "event_summary_zh": "Anthropic同意为其租用自TeraWulf的数据中心52.5亿美元债务融资承担部分利息，开创了AI算力基建合作的新商业模式",
-          "event_summary_en": "Anthropic PBC has agreed to subsidize interest expenses on a $5.25 billion financing package for a data center leased from TeraWulf Inc. This marks the first known instance of a foundational AI developer directly backing infrastructure debt, signaling a deeper capital entanglement in the AI compute race.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic PBC 与 数据中心运营商 TeraWulf Inc.在企业级算力基础设施租赁市场：Anthropic同意分担52.5亿美元债务融资的部分利息支出",
-            "【起因与机理】保障长期算力供给并降低基建合作伙伴的高昂融资成本",
-            "【关键数据与实测】Anthropic与TeraWulf达成协议，为其52.5亿美元的数据中心融资分担部分利息。",
-            "【行业影响与走向】反映出算力需求飙升正逼迫AI企业承担更多的财务槓杆与资本风险。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic PBC and data center operator TeraWulf Inc.: Anthropic agreed to cover part of the interest expense on a $5.25 billion debt financing",
-            "[Root Cause & Mechanism] To secure long-term compute capacity and mitigate partner borrowing costs",
-            "[Key Metrics] Anthropic agreed to cover interest on a $5.25B data center debt for TeraWulf.",
-            "[Industry Impact & Outlook] Reflects how soaring compute demands compel AI firms to shoulder greater financial leverage and risk."
-          ],
-          "industry_impact_zh": "随着前沿大模型对算力的饥渴加剧，单纯的算力租赁合同已无法满足基建融资需求。大模型厂商正被迫通过承担利率、提供长期产能兜底等方式深度介入上游资产负债表，承担实质性的金融与履约风险。",
-          "industry_impact_en": "As frontier model compute demands surge, simple leasing contracts are no longer sufficient for infrastructure financing. AI developers are increasingly forced to directly back upstream balance sheets through interest subsidies and capacity guarantees, absorbing significant financial exposure."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-17 01:11:41 UTC",
+      "updated_at": "2026-12-17 02:08:39 UTC",
       "author": "Sam Altman",
       "author_handle": "@sama",
       "author_role_zh": "OpenAI CEO",
@@ -293,14 +293,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-17 01:11:41 UTC",
+      "updated_at": "2026-12-17 02:08:39 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：代码架构与AST · 自主智能体编排 · 视觉设计与3D",
       "domains_subtitle_en": "Top 3 Distinct Domains: Codebase AST · Agent Fleet · Visual Design",
       "tool_item": {
         "id": "orca",
         "name": "orca",
         "icon": "🤖",
-        "stars": "188.9k",
+        "stars": "189.1k",
         "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -331,7 +331,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "188.9k",
+          "stars": "189.1k",
           "weekly_growth_zh": "本周暴增 +19,863 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,863 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -391,9 +391,9 @@
           "id": "sculta",
           "name": "sculta",
           "icon": "🎨",
-          "stars": "29.9k",
-          "weekly_growth_zh": "本周暴增 +14,703 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+14,703 ★ this week · 24H Trending Breakout",
+          "stars": "30k",
+          "weekly_growth_zh": "本周暴增 +14,668 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+14,668 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🎨 视觉设计与3D生成",
           "category_tag_en": "🎨 Visual Design & 3D Gen",
@@ -402,12 +402,12 @@
           "pain_point_zh": "视觉生成工具依赖繁琐云端算力排队，缺少面向前端工程师和创作者的轻量本地化或可编程生成能力。",
           "pain_point_en": "Creative visual tooling is tied to costly cloud queues without programmable native integration.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +14,703 Stars (总星标 29,923)",
+            "📈 社区热度指数级飙升：本周新增 +14,668 Stars (总星标 30,026)",
             "🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装",
             "⚡ 支持 🟢 本地 GPU 运行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +14,703 stars this week (29,923 total)",
+            "📈 Exponential community momentum: +14,668 stars this week (30,026 total)",
             "🎯 Specialized engineering for Image, Design & 3D/CAD",
             "⚡ Native support for Local GPU Execution"
           ],
@@ -422,9 +422,9 @@
         {
           "name": "freefall",
           "icon": "🤖",
-          "stars": "18.2k",
-          "growth_badge_zh": "本周暴增 +16,742 ★",
-          "growth_badge_en": "+16,742 ★ this week",
+          "stars": "18.9k",
+          "growth_badge_zh": "本周暴增 +17,411 ★",
+          "growth_badge_en": "+17,411 ★ this week",
           "category_zh": "🤖 自主智能体与协作编排",
           "category_en": "🤖 Autonomous Agent & Fleet",
           "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
