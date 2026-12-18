@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-18 01:43:57 UTC",
+  "generated_at": "2026-12-18 02:09:29 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-18 01:43:57 UTC",
+      "updated_at": "2026-12-18 02:09:29 UTC",
       "headline_item": {
-        "id": "3120ef17afe8198d",
+        "id": "27320f3f0dfe88ed",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Thinking Machines 在美国推出了 Inkling Interaction 的免费预览版，这是一种人工智能模型，可以在运行工具和代理的同时实时收听、观看和交谈",
-        "title_en": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents",
-        "source": "Thinking Machines Lab",
-        "author": "Thinking Machines Lab",
-        "cover_image": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg",
-        "image_url": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg",
-        "published_at": "2026-12-18T00:25:03+00:00",
-        "url": "https://thinkingmachines.ai/news/inkling-interaction/",
-        "event_summary_zh": "五月份，我们分享了交互模型的研究预览，该模型基于一个简单的想法：交互性应该是模型本身的一部分，而不是外部支架的一部分。交互模型让我们能够以自然协作的方式与人工智能协作：通过任何方式实时协作。自预览以来，",
-        "event_summary_en": "Thinking Machines Lab has launched a free US preview of Inkling Interaction, an AI model featuring native real-time multimodal capabilities and parallel task execution. The model integrates interaction directly into its architecture, allowing users to collaborate via multiple modalities while the system runs concurrent agentic tasks. Developers can now join the waitlist for the upcoming Interaction API.",
+        "title_zh": "路易斯安那州批准Meta数据中心燃气项目",
+        "title_en": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+        "source": "The Verge",
+        "author": "Justine Calma",
+        "cover_image": "https://ainewsradar.xyz/images/verge_9a38f7538f226857.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_9a38f7538f226857.jpg",
+        "published_at": "2026-12-18T02:01:55+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+        "event_summary_zh": "路易斯安那州公共服务委员会批准Entergy为Meta数据中心新建7座燃气发电厂的提案，引发联邦新法合规争议",
+        "event_summary_en": "The Louisiana Public Service Commission approved Entergy's proposal to build seven new gas-fired power plants to power Meta's planned data center, testing the newly enacted federal Bipartisan American Affordability and Jobs Act. The decision faced fierce pushback from the Sierra Club and dissenting commissioners over whether the agreement adequately protects local residents from absorbing data center infrastructure costs.",
         "core_facts_zh": [
-          "【核心事件】思维机器实验室在美国市场与开发者测试平台：发布Inkling Interaction免费预览版，支持实时全模态交互与并行代理任务处理",
-          "【起因与机理】推动AI交互从外部脚手架转向原生架构，实现类似人类协作的自然实时体验",
-          "【关键技术规格】Thinking Machines Lab在美国推出Inkling Interaction免费预览版。",
-          "【各方立场与态度】开发者可申请加入Interaction API等待列表以获取接口权限。"
+          "【核心事件】路易斯安那州公共服务委员会（LPSC）与公用事业公司 Entergy、Meta在美国路易斯安那州：批准建设七座燃气发电厂以支持Meta数据中心，引发是否违反联邦新法《两党美国经济适用房与就业法案》（BAAJA）的激烈合规争议",
+          "【起因与机理】AI算力基础设施急剧膨胀带来的电力供应缺口，与联邦旨在保护普通居民电费负担的新规之间产生了直接的监管冲突",
+          "【调查与监管诉求】核心调查与诉求：塞拉俱乐部与反对派委员指控LPSC的审批决定违反BAAJA联邦新法，要求推倒重来以防居民承担成本。",
+          "【涉及范围与推进】关键时间节点与后续：该案成为BAAJA生效后的首个州级监管测试，预计将引发长期且复杂的联邦与地方诉讼战。"
         ],
         "core_facts_en": [
-          "[Core Event] Thinking Machines Lab (US market and developer playground): Launched a free preview of Inkling Interaction supporting real-time multimodal collaboration and parallel agent execution",
-          "[Root Cause & Mechanism] To shift AI interaction from external scaffolding to native architecture for natural, human-like real-time collaboration",
-          "[Key Metrics] Inkling Interaction is a model from the Inkling 2 family, with ~410B total and ~11.",
-          "[Key Position & Outlook] Developers can join the waitlist for the upcoming Interaction API access."
+          "[Core Event] Louisiana Public Service Commission (LPSC), Entergy, and Meta (Louisiana, United States): Approved construction of seven gas plants for Meta's data center, triggering legal and regulatory disputes over compliance with the new federal BAAJA law",
+          "[Root Cause & Mechanism] Surging power demands from AI data centers collide with new federal statutory protections intended to prevent utility cost-shifting to residential ratepayers.",
+          "[Key Metrics] As part of the deal, Meta has also agreed to fund community benefits including $3 million annually for bill assistance to other customers.",
+          "[Key Position & Outlook] Timeline & outlook: As the first regulatory test of the new federal law, the decision is poised to trigger extensive legal challenges."
         ],
-        "industry_impact_zh": "将多模态交互直接内嵌于模型底层架构并引入并行输出流，标志着大模型正在从被动响应的问答工具演变为主动介入的实时数字代理。这种架构升级大幅降低了人机协同的延迟，并将彻底重塑教育、医疗辅助和复杂工作流的软件交互范式。",
-        "industry_impact_en": "Embedding multimodal interaction directly into the base architecture and introducing parallel output streams marks a paradigm shift from passive Q&A tools to proactive real-time digital agents. This architectural upgrade significantly reduces latency in human-AI collaboration, reshaping software interfaces across education, clinical assistance, and complex workflows."
+        "industry_impact_zh": "AI产业爆发引发的电力基建狂飙已演变为严重的地方法规博弈，Meta数据中心项目成为检验美国联邦《两党美国经济适用房与就业法案》（BAAJA）防转嫁条款有效性的首个压力测试。随着州级监管机构与环保组织因成本分摊问题对簿公堂，未来科技巨头深度绑定传统公用事业的模式将面临严峻的合规与法律诉讼风险。",
+        "industry_impact_en": "The power infrastructure boom driven by AI scaling has ignited intense regulatory friction, with Meta's project serving as the inaugural stress test for the BAAJA's cost-shifting prohibitions. As state regulators and environmental groups clash over ratepayer protection, big tech's strategy of forging deep-pocketed pacts with local utilities faces escalating legal liabilities."
       },
       "headlines": [
+        {
+          "id": "27320f3f0dfe88ed",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "路易斯安那州批准Meta数据中心燃气项目",
+          "title_en": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+          "source": "The Verge",
+          "author": "Justine Calma",
+          "cover_image": "https://ainewsradar.xyz/images/verge_9a38f7538f226857.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_9a38f7538f226857.jpg",
+          "published_at": "2026-12-18T02:01:55+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+          "event_summary_zh": "路易斯安那州公共服务委员会批准Entergy为Meta数据中心新建7座燃气发电厂的提案，引发联邦新法合规争议",
+          "event_summary_en": "The Louisiana Public Service Commission approved Entergy's proposal to build seven new gas-fired power plants to power Meta's planned data center, testing the newly enacted federal Bipartisan American Affordability and Jobs Act. The decision faced fierce pushback from the Sierra Club and dissenting commissioners over whether the agreement adequately protects local residents from absorbing data center infrastructure costs.",
+          "core_facts_zh": [
+            "【核心事件】路易斯安那州公共服务委员会（LPSC）与公用事业公司 Entergy、Meta在美国路易斯安那州：批准建设七座燃气发电厂以支持Meta数据中心，引发是否违反联邦新法《两党美国经济适用房与就业法案》（BAAJA）的激烈合规争议",
+            "【起因与机理】AI算力基础设施急剧膨胀带来的电力供应缺口，与联邦旨在保护普通居民电费负担的新规之间产生了直接的监管冲突",
+            "【调查与监管诉求】核心调查与诉求：塞拉俱乐部与反对派委员指控LPSC的审批决定违反BAAJA联邦新法，要求推倒重来以防居民承担成本。",
+            "【涉及范围与推进】关键时间节点与后续：该案成为BAAJA生效后的首个州级监管测试，预计将引发长期且复杂的联邦与地方诉讼战。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Louisiana Public Service Commission (LPSC), Entergy, and Meta (Louisiana, United States): Approved construction of seven gas plants for Meta's data center, triggering legal and regulatory disputes over compliance with the new federal BAAJA law",
+            "[Root Cause & Mechanism] Surging power demands from AI data centers collide with new federal statutory protections intended to prevent utility cost-shifting to residential ratepayers.",
+            "[Key Metrics] As part of the deal, Meta has also agreed to fund community benefits including $3 million annually for bill assistance to other customers.",
+            "[Key Position & Outlook] Timeline & outlook: As the first regulatory test of the new federal law, the decision is poised to trigger extensive legal challenges."
+          ],
+          "industry_impact_zh": "AI产业爆发引发的电力基建狂飙已演变为严重的地方法规博弈，Meta数据中心项目成为检验美国联邦《两党美国经济适用房与就业法案》（BAAJA）防转嫁条款有效性的首个压力测试。随着州级监管机构与环保组织因成本分摊问题对簿公堂，未来科技巨头深度绑定传统公用事业的模式将面临严峻的合规与法律诉讼风险。",
+          "industry_impact_en": "The power infrastructure boom driven by AI scaling has ignited intense regulatory friction, with Meta's project serving as the inaugural stress test for the BAAJA's cost-shifting prohibitions. As state regulators and environmental groups clash over ratepayer protection, big tech's strategy of forging deep-pocketed pacts with local utilities faces escalating legal liabilities."
+        },
+        {
+          "id": "d7591bba68df9802",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国银行面临疑似来自中国的高级网络攻击",
+          "title_en": "Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors",
+          "source": "Wall Street Journal",
+          "author": "Gina Heeb",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_79ef109a9a968677.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_79ef109a9a968677.jpg",
+          "published_at": "2026-12-18T01:15:01+00:00",
+          "url": "https://www.wsj.com/finance/banking/banks-facing-ai-fueled-cyberattacks-suspected-from-china-state-actors-043d9930?st=ytPCYW&reflink=desktopwebshare_permalink",
+          "event_summary_zh": "美国大型银行正面临由人工智能赋能的高强度网络攻击，多方内审高度怀疑其背后主使包含中国等国家级黑客行为体",
+          "event_summary_en": "Major U.S. banks are confronting unprecedented cybersecurity threats characterized by AI-enhanced speed and sophistication. According to internal assessments by several megabanks, there is high probability that these advanced persistent threat attacks are orchestrated by China and other state actors targeting critical financial assets.",
+          "core_facts_zh": [
+            "【核心事件】美国各大商业银行管理层与涉嫌国家级黑客行为体（包括中国）在美国金融与银行业基础设施：遭遇具备AI赋能的高速与高复杂度网络攻击，威胁万亿美元金融资产安全",
+            "【起因与机理】地缘政治博弈加剧，金融关键基础设施成为国家级网络对抗的核心高价值靶点",
+            "【调查与监管诉求】核心调查与诉求：美国银行业巨头面对前所未有的高强度网络攻击，急需加强跨机构与联邦层面的防御协同。",
+            "【行业影响与走向】行业影响与后续节点：金融机构亟待升级核心风控与安全架构，地缘政治风险正深度外溢至微观企业数字供应链。"
+          ],
+          "core_facts_en": [
+            "[Core Event] U.S. megabank executives and suspected state-sponsored actors including China (U.S. banking and financial sector): Targeted by AI-supercharged, high-sophistication cyberattacks threatening trillions in assets",
+            "[Root Cause & Mechanism] Escalating geopolitical friction transforms critical financial infrastructure into prime targets for state-backed cyber warfare.",
+            "[Regulatory & Investigation Focus] Core conflict: U.S. megabanks face relentless AI-augmented cyber threats, necessitating enhanced cross-sector and federal defense collaboration.",
+            "[Industry Impact & Outlook] Industry impact: Financial institutions must accelerate cybersecurity modernization as geopolitical hostility deeply permeates enterprise digital supply chains."
+          ],
+          "industry_impact_zh": "生成式AI与自动化攻击工具的普及正在彻底重塑网络战的攻防不对称性，金融机构正成为大国地缘博弈数字前沿的首要承压点。传统基于静态特征的安全防御体系已无法应对AI驱动的多维度渗透，这逼迫华尔街头部机构必须加速向基于大模型的自适应主动防御体系转型。",
+          "industry_impact_en": "The democratization of generative AI and automated offensive tools is fundamentally weaponizing cyber warfare asymmetry, making financial institutions the primary pressure point in digital statecraft. Traditional static defense paradigms are obsolete against AI-driven multi-vector incursions, compelling Wall Street megabanks to rapidly transition to LLM-powered active defense architectures."
+        },
         {
           "id": "3120ef17afe8198d",
           "tag_zh": "📰 业界动态",
@@ -47,7 +105,7 @@
           "image_url": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg",
           "published_at": "2026-12-18T00:25:03+00:00",
           "url": "https://thinkingmachines.ai/news/inkling-interaction/",
-          "event_summary_zh": "五月份，我们分享了交互模型的研究预览，该模型基于一个简单的想法：交互性应该是模型本身的一部分，而不是外部支架的一部分。交互模型让我们能够以自然协作的方式与人工智能协作：通过任何方式实时协作。自预览以来，",
+          "event_summary_zh": "五月份，我们分享了交互模型的研究预览，该模型基于一个简单的想法：交互性应该是模型本身的一部分，而不是外部支架的一部分。交互模型让我们能够以自然协作的方式与人工智能协作：通过任何方式实时协作。自预览以来",
           "event_summary_en": "Thinking Machines Lab has launched a free US preview of Inkling Interaction, an AI model featuring native real-time multimodal capabilities and parallel task execution. The model integrates interaction directly into its architecture, allowing users to collaborate via multiple modalities while the system runs concurrent agentic tasks. Developers can now join the waitlist for the upcoming Interaction API.",
           "core_facts_zh": [
             "【核心事件】思维机器实验室在美国市场与开发者测试平台：发布Inkling Interaction免费预览版，支持实时全模态交互与并行代理任务处理",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "将多模态交互直接内嵌于模型底层架构并引入并行输出流，标志着大模型正在从被动响应的问答工具演变为主动介入的实时数字代理。这种架构升级大幅降低了人机协同的延迟，并将彻底重塑教育、医疗辅助和复杂工作流的软件交互范式。",
           "industry_impact_en": "Embedding multimodal interaction directly into the base architecture and introducing parallel output streams marks a paradigm shift from passive Q&A tools to proactive real-time digital agents. This architectural upgrade significantly reduces latency in human-AI collaboration, reshaping software interfaces across education, clinical assistance, and complex workflows."
-        },
-        {
-          "id": "8fe277a2e84e8b22",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "支付巨头Block承认洗钱违规并达成和解",
-          "title_en": "Block agrees to pay $964.4 million, admits Cash App anti-money laundering failures",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_14d75d7ebb2a8fa6.jpg",
-          "published_at": "2026-12-17T22:30:01+00:00",
-          "url": "https://www.reuters.com/legal/government/payments-firm-block-agrees-964-million-us-settlement-over-cash-app-2026-12-17/",
-          "event_summary_zh": "Block就Cash App反洗钱违规与美国司法部达成三年延期起诉协议，同意支付9.644亿美元罚金",
-          "event_summary_en": "Block, the operator of Cash App, has entered a three-year deferred prosecution agreement with the US Department of Justice, admitting willful violations of the Bank Secrecy Act and anti-money laundering controls between November 2019 and March 2023. The company agreed to pay $964.4 million in total forfeitures and criminal penalties, with $200 million credited from prior 2025 regulatory resolutions. The scrutiny stems from a March 2023 short-seller report by Hindenburg Research that exposed severe vulnerabilities in duplicate accounts and fraud prevention.",
-          "core_facts_zh": [
-            "【核心事件】美国司法部与支付技术公司Block（Cash App运营方）：Block承认违反《银行保密法》并签署三年延期起诉协议，同意支付9.644亿美元的没收金与刑事罚金",
-            "【起因与机理】2019至2023年期间平台反洗钱内控失效、客户身份验证（KYC）不足及无限账户开设漏洞遭到做空机构及联邦调查",
-            "【关键数据与实测】罚金总额达9.644亿美元，包含没收金与刑事罚金，允许抵扣前期2亿美元和解款。",
-            "【各方立场与态度】公司需彻底重组反洗钱合规项目并按年向司法部提交整改报告。"
-          ],
-          "core_facts_en": [
-            "[Core Event] US Department of Justice and Block (operator of Cash App): Block admitted Bank Secrecy Act violations, entered a 3-year deferred prosecution agreement, and agreed to pay $964.4 million in penalties",
-            "[Root Cause & Mechanism] Systemic failures in anti-money laundering controls, inadequate KYC, and unlimited account creation from 2019 to 2023 exposed by Hindenburg Research",
-            "[Key Metrics] Total financial penalties reached $964.4 million with credits from prior resolutions.",
-            "[Key Position & Outlook] Mandatory complete overhaul of AML programs and annual reporting to the DOJ."
-          ],
-          "industry_impact_zh": "此次巨额罚单与延期起诉协议标志着美国监管机构对金融科技（Fintech）平台合规漏洞的零容忍态度正全面向传统银行看齐。随着合规整改成本的陡增和第三方独立审计的常态化，依靠无序扩张获取流量的灰产套利空间已被彻底压缩，合规能力将成为决定支付与加密初创企业生死存亡的核心护城河。",
-          "industry_impact_en": "This massive settlement signals a definitive end to the regulatory arbitrage that fueled early fintech growth, holding digital financial platforms to traditional banking standards. As compliance and mandatory annual reporting become existential overheads, robust internal controls will permanently replace aggressive user acquisition as the primary metric of enterprise valuation."
-        },
-        {
-          "id": "14af5c83eafa0ed5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国商务部拟强制推行芯片定位追踪新规",
-          "title_en": "Lutnick says chip-tracking requirement in the works",
-          "source": "Reuters",
-          "author": "Karen Freifeld and Courtney Rozen",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_0a811ba07b6e5584.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_0a811ba07b6e5584.jpg",
-          "published_at": "2026-12-17T22:05:05+00:00",
-          "url": "https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/",
-          "event_summary_zh": "美国商务部长卢特尼克宣布将出台新规，强制芯片制造商在高端芯片中植入定位追踪软件以防范非法走私",
-          "event_summary_en": "US Commerce Secretary Howard Lutnick announced during a Senate Banking Committee hearing that his department is drafting a regulation requiring chipmakers to embed location verification software into advanced AI chips, with mandatory remote kill-switch capabilities if units are detected in restricted destinations like China. The regulatory push comes in response to reports that vast quantities of Nvidia AI chips were smuggled into China via intermediary entities such as Singapore-based Megaspeed, igniting congressional scrutiny over enforcement gaps in export controls.",
-          "core_facts_zh": [
-            "【核心事件】美国商务部长霍华德·卢特尼克（Howard Lutnick）与参议院银行委员会在美国国会参议院听证会：商务部正起草行政新规，强制要求芯片制造商在高端芯片中内置位置追踪与远程关闭软件",
-            "【起因与机理】应对大量英伟达AI芯片被走私至中国的国家安全危机以及填补现行出口管制的执法漏洞",
-            "【核心事实细节】商务部预计在数周内出台新规，强制AI芯片制造商植入位置验证与远程关闭软件。",
-            "【各方立场与态度】国会正同步推动立法（《芯片安全法》），通过国防授权法案进一步强化硬件追踪。"
-          ],
-          "core_facts_en": [
-            "[Core Event] US Commerce Secretary Howard Lutnick and the Senate Banking Committee: The Commerce Department is drafting a rule to mandate location-tracking and kill-switch software in advanced chips",
-            "[Root Cause & Mechanism] To counter the widespread smuggling of Nvidia AI chips to China and plug enforcement loopholes in export controls",
-            "[Key Fact Detail] Commerce Department to release rule within weeks mandating location verification and remote shutdown in AI chips.",
-            "[Key Position & Outlook] Parallel legislative efforts like the Chip Security Act are being pushed through the National Defense Authorization Act."
-          ],
-          "industry_impact_zh": "将硬件级的地理围栏与位置追踪软件强行嵌入先进制程AI芯片，标志着美国出口管制正从宏观的贸易禁运延伸至微观的技术层级干预。然而，这种技术方案不仅面临绕过（如篡改固件或逆向工程）的巨大物理安全挑战，更将迫使全球半导体供应链在合规成本与芯片架构标准上进行痛苦的碎片化重组。",
-          "industry_impact_en": "Mandating hardware-level geofencing and tracking inside advanced AI accelerators shifts US export controls from macroeconomic trade bans to micro-level architectural interference. While politically attractive to lawmakers, this technical fix introduces severe physical security vulnerabilities like firmware tampering, and risks fracturing global semiconductor design standards under heavy compliance friction."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-18 01:43:58 UTC",
+      "updated_at": "2026-12-18 02:09:30 UTC",
       "author": "Mistral AI",
       "author_handle": "@MistralAI",
       "author_role_zh": "欧洲前沿开源与商业模型实验室",
@@ -160,7 +160,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 175.71,
+          "value_score": 175.41,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133628019755401216/img/VZfS9Q7Pz4Sskgt4.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133628019755401216/img/VZfS9Q7Pz4Sskgt4.jpg"
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 173.88,
+          "value_score": 173.58,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 172.94,
+          "value_score": 172.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133656234612199424/img/qe7rXnef7-pb1Adz.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133656234612199424/img/qe7rXnef7-pb1Adz.jpg"
@@ -271,7 +271,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 170.57,
+          "value_score": 170.27,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133408974728781824/img/IapOz-p0nhGc6U0G.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133408974728781824/img/IapOz-p0nhGc6U0G.jpg"
@@ -308,7 +308,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.89,
+          "value_score": 157.59,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133617952310403072/img/G_S5FlHWFOy4--_l.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133617952310403072/img/G_S5FlHWFOy4--_l.jpg"
@@ -338,16 +338,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-18 01:43:58 UTC",
+      "updated_at": "2026-12-18 02:09:30 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "25.9k",
-        "weekly_growth_zh": "本周暴增 +23,868 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+23,868 ★ this week · 24H Trending Breakout",
+        "stars": "26.2k",
+        "weekly_growth_zh": "本周暴增 +24,092 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+24,092 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -356,12 +356,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +23,868 Stars (总星标 25,944)",
+          "📈 社区热度指数级飙升：本周新增 +24,092 Stars (总星标 26,187)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +23,868 stars this week (25,944 total)",
+          "📈 Exponential community momentum: +24,092 stars this week (26,187 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -376,9 +376,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "25.9k",
-          "weekly_growth_zh": "本周暴增 +23,868 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+23,868 ★ this week · 24H Trending Breakout",
+          "stars": "26.2k",
+          "weekly_growth_zh": "本周暴增 +24,092 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+24,092 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -387,12 +387,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +23,868 Stars (总星标 25,944)",
+            "📈 社区热度指数级飙升：本周新增 +24,092 Stars (总星标 26,187)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +23,868 stars this week (25,944 total)",
+            "📈 Exponential community momentum: +24,092 stars this week (26,187 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -406,7 +406,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "191.9k",
+          "stars": "192.1k",
           "weekly_growth_zh": "本周暴增 +19,640 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,640 ★ this week · 24H Trending Breakout",
           "license": "MIT",
