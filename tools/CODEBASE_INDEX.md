@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-18 06:14:20 UTC` | **代码文件**: `173` 个 | **索引符号**: `2318` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-18 06:28:18 UTC` | **代码文件**: `173` 个 | **索引符号**: `2318` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,9 +9,9 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `18,971 B` | `79.0%` | `OK` |
-| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `12,242 B` | `51.0%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `18,790 B` | `78.3%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `19,788 B` | `82.5%` | `OK` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `12,908 B` | `53.8%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,213 B` | `80.1%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `7,898 B` | `32.9%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -19,7 +19,7 @@
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `4,840 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `3,816 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
 | **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `13,120 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
-| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `9,264 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
+| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `9,849 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
 
@@ -172,7 +172,7 @@
 
 - [`tools/build_affiliate_catalog.py`](../tools/build_affiliate_catalog.py) (8.0 KB): `validate_catalog, sync_into_monetization_js`
 - [`tools/check_seo_descriptions.py`](../tools/check_seo_descriptions.py) (2.6 KB): `check`
-- [`tools/fast_index.py`](../tools/fast_index.py) (77.6 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
+- [`tools/fast_index.py`](../tools/fast_index.py) (77.7 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (21.1 KB): `detect_proxies, compute_dhash, hamming_distance, validate_studio_image, fetch_one_product_image...`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
 - [`tools/maintain_affiliate_pool.py`](../tools/maintain_affiliate_pool.py) (32.9 KB): `load_json, save_json, load_latest_news, audit_pool, clean_pool...`
@@ -197,7 +197,7 @@
 - [`scripts/free_alternatives_crawler.py`](../scripts/free_alternatives_crawler.py) (40.6 KB): `is_option_a_true_zero_cost, extract_replaces_info, classify_scenario, fetch_github_open_source_alternatives, fetch_hn_alternatives...`
 
 ### 工程规范与数据质量门禁 (Quality Gates & Verification)
-*23 项数据质量硬性门禁、44 路隔离爬虫契约审计、视频与联盟选品单元测试及全工程防回退静态校验。*
+*24 项数据质量硬性门禁、44 路隔离爬虫契约审计、视频与联盟选品单元测试及全工程防回退静态校验。*
 
 - [`tests/test_affiliate_pool.py`](../tests/test_affiliate_pool.py) (5.4 KB): `TestAffiliatePoolMaintenance`
 - [`tests/test_anthropic_crawler.py`](../tests/test_anthropic_crawler.py) (5.2 KB): `TestAnthropicCrawler`
@@ -265,14 +265,14 @@
 - **`data/github_stars_history.json`** (`121.7 KB`)
 - **`data/indexnow_ledger.json`** (`475.8 KB`)
 - **`data/knowledge_graph.json`** (`92.5 KB`)
-- **`data/latest_news.json`** (`37.35 MB`)
+- **`data/latest_news.json`** (`35.44 MB`)
 - **`data/latest_wechat.json`** (`35.5 KB`)
 - **`data/master_archive.json`** (`76.09 MB`)
 - **`data/processed_news_ledger.json`** (`14.29 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`22.6 KB`)
-- **`public/data/latest_news.json`** (`714.9 KB`)
+- **`public/data/latest_news.json`** (`729.5 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
 - **`data/finance/archive_finance_news.json`** (`11.88 MB`)
@@ -335,7 +335,7 @@
 | **`marketwatch.com`** (MarketWatch) | [`crawlers/marketwatch_crawler.py`](../crawlers/marketwatch_crawler.py) | `crawl_marketwatch` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
 | **`theblock.co`** (The Block) | [`crawlers/theblock_crawler.py`](../crawlers/theblock_crawler.py) | `crawl_theblock` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
 | **`youtube.com`** (YouTube) | [`viral_video_engine.py`](../viral_video_engine.py) | `fetch_trending_ai_videos` | `tests/test_video_pipeline.py` | `AGENTS.md §3.5 & docs/CODE_INDEX.md (断言 4, 18)` |
-| **`x.com`** (X (Twitter)) | [`apify_crawler.py`](../apify_crawler.py) | `fetch_incremental_tweets` | `tests/test_data_quality_gate.py` | `docs/CODE_INDEX.md (断言 5, 10, 11, 12)` |
+| **`x.com`** (X (Twitter)) | [`apify_crawler.py`](../apify_crawler.py) | `fetch_incremental_tweets` | `tools/audit_source_crawlers.py` | `AGENTS.md §1.8-1.9, crawlers/AGENTS.md §1.5 & docs/CODE_INDEX.md (断言 5, 10, 11, 12)` |
 | **`arxiv.org`** (arXiv) | [`fetcher.py`](../fetcher.py) | `fetch_arxiv_papers` | `tests/test_data_quality_gate.py` | `AGENTS.md §3.5` |
 
 ---

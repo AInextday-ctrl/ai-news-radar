@@ -87,6 +87,7 @@ cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 
 Note:
 - When redirecting `wrangler d1 execute --json > out.json` in Windows PowerShell 5.1, files default to UTF-16LE—open with fallback `("utf-8-sig", "utf-16", "utf-8")` in Python scripts. Whenever updating or deleting polluted rows in `articles`, also run `DELETE FROM article_translations WHERE article_id IN (...)` so cached 13-language translations regenerate cleanly from purified source text.
+- **Safe D1 `celebrity` promo/spam audit pattern**: Always query `SELECT id, source, title_en, body_en, author FROM articles WHERE category='celebrity'` and evaluate `crawlers.content_filters.is_low_value_or_promo_tweet()` against parsed `author` JSON (`handle`/`name`/`views`/`likes`/`retweets`) + `body_en`/`title_en`, deleting **only explicit filter hits** (`DELETE FROM article_translations WHERE article_id IN (...)` then `DELETE FROM articles WHERE id IN (...)`). Never delete historical Tier-1 D1 rows merely because they aged out of the rolling 24h `latest_news.json` window.
 
 Note:
 - `recent_pushed_public_news_meta` and `recent_pushed_vip_news_meta` MUST stay separate in `src/broadcaster.js` so VIP alerts never suppress public flashes.

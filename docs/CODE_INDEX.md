@@ -1,7 +1,7 @@
 # AI News Radar 核心架构、数据契约与符号依赖索引 (Architecture & Data Contract Index)
 
-> **版本**：v7.0  
-> **适用范围**：AI News Radar 全栈系统（采集、44 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 独立财经内参/OKX 信号接口 + 23 项 CI 硬门禁）  
+> **版本**：v7.1  
+> **适用范围**：AI News Radar 全栈系统（采集、44 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + Telegram Bot Worker + 独立财经内参/OKX 信号接口 + 24 项 CI 硬门禁）  
 > **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)、[`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)
 
 ---
@@ -45,7 +45,7 @@ flowchart TD
     subgraph QualityGates ["5. 质量防护与防回退门禁 (Quality Gates)"]
         E1["tools/verify_code_integrity.py - 反模式/单测/内容指纹索引/规则预算"]
         E2["tools/audit_source_crawlers.py + tools/safe_sync.py - 爬虫审计与防旧数据回退"]
-        E3["tests/test_data_quality_gate.py - 23 项 CI 生产数据硬性断言"]
+        E3["tests/test_data_quality_gate.py - 24 项 CI 生产数据硬性断言"]
         E4["tests/test_finance_news_pipeline.py - 密钥隔离、A+B 去重与 HTML 零中文校验"]
     end
 
@@ -86,7 +86,7 @@ flowchart TD
 ### 3. 大V发言实体契约 (`category: "celebrity"`)
 
 - 必含字段：`full_text_en`, `full_text_zh`, `author`, `author_handle`, `url`
-- 约束：长推文多段落无损保真（保留 `\n\n`，严禁抹平为单行，中英文段落数对齐）。
+- 约束：长推文多段落无损保真（保留 `\n\n`，严禁抹平为单行，中英文段落数对齐）；统一经 SSOT `crawlers/content_filters.is_low_value_or_promo_tweet()` + Apify `"Top"`/`minLikes`/`minRetweets` 上游过滤与去 `#标签` AI 实质校验、非 VIP 反 SaaS 获客 CTA/隐性 Crypto 与低点赞/曝光比门禁拦截推广软文。
 
 ### 4. 财经交易信号契约 (`category: "finance"` / `finance_signals_feed.json`)
 
@@ -109,7 +109,7 @@ flowchart TD
 | **视频时间解析与防伪** | `viral_video_engine.py`: `parse_relative_time_info()` | `content_publisher.py`: `format_static_video_card()` | `public/js/app.js`: `formatVideoTime()` | `tests/test_video_pipeline.py`<br>`tests/test_data_quality_gate.py` (断言 4, 18) |
 | **中英文纯度与语言隔离** | `language_sentinel.py`: `sanitize_item_language()` | `content_publisher.py` + `tool_news_publisher.py` | `public/js/app.js` + `page_language.js` | `tests/test_data_quality_gate.py` (断言 1, 8) |
 | **后端主库与前端分卷** | `main.py` + `scripts/export_archive_volumes.py` | **必须读取 `data/latest_news.json` 与 `data/master_archive.json`** | `public/js/app.js` 读取 `public/data/latest_news.json` + `vol_N.json` | `tests/test_data_quality_gate.py` (断言 14, 20) |
-| **推文多段落高保真** | `apify_crawler.py`: `fetch_incremental_tweets()` | `content_publisher.py` 保留 `\n\n` | `public/js/app.js` 弹窗多段渲染 | `tests/test_data_quality_gate.py` (断言 5, 10, 11, 12) |
+| **推文采集、反广告与多段保真** | `apify_crawler.py` + `knowledge_base.py` + `crawlers/content_filters.py` (`detect_low_value_or_promo_tweet`, `is_vip_x_handle`) + `fetcher.py` | `main.py` (`is_meaningful_tweet`, `leader_score`) + `content_publisher.py` + `scripts/telegram_sync.py` (`_score_celebrity_item`) | `public/js/app.js` + `cloud_automation/telegram_bot_worker/src/broadcaster.js` (`isLowValueCelebrityArticle`, `scoreCelebrityArticle`, `pickValuableCelebForFlash`) | `tests/test_telegram_sync.py`<br>`node --test tests/core.test.mjs`<br>`tests/test_data_quality_gate.py` (断言 5, 10, 11, 12) |
 | **联盟好物与明暗主题** | `tools/maintain_affiliate_pool.py` + `build_affiliate_catalog.py` + `fetch_affiliate_images.py` | `tool_news_publisher.py` (`build_theme_toggle_html`) + `.github/workflows/affiliate_pool_maintenance.yml` | `public/js/monetization.js` + `page_theme.js` + `data/affiliate_lifecycle.json` | `tests/test_affiliate_pool.py` + `tests/test_data_quality_gate.py` (断言 17, 22) |
 | **上线同步与配额治理** | `tools/safe_sync.py` (含 `updated_at` 护盾) + `prune_firebase_versions.py` | `.github/workflows/update_and_deploy.yml` (`paths-ignore` + Step 11 重试) | **Cloudflare Pages 主站 (`ainewsradar.xyz`)** + Firebase 备站 | `tests/test_data_quality_gate.py` (断言 15, 22, 23) |
 | **独立财经内参与 OKX 接口** | `scripts/finance_news_pipeline.py` (独立 `FINANCE_API_KEY` + `scripts/news_quality_scorer.py` + 四重去重) | `.github/workflows/update_and_deploy.yml` (隔离 Step) + `public/_headers` + `firebase.json` | `public/fin-desk-9k4x7m/desk.js` (`openFinanceModal`) + `scripts/finance_local_feed.py` (`sync_finance_signals`) | `tests/test_finance_news_pipeline.py` (10 项全绿) + `public/AGENTS.md §5` |
@@ -133,5 +133,5 @@ flowchart TD
 
 1. **极速检索定位**：优先运行 `python tools/fast_index.py symbol/source/search/data/rules`，禁止对 `data/*.json` 执行慢扫描。
 2. **目录作用域合规**：改动 `crawlers/` 时核对 `crawlers/AGENTS.md`，改动 `public/` 时核对 `public/AGENTS.md`。
-3. **三级防回退验证**：干净子进程导包 -> 下游发布器实跑 -> `verify_code_integrity.py`（含跨平台内容指纹索引校验 + 规则 24 KB 预算校验）+ `test_data_quality_gate.py`（23 项断言）。
+3. **三级防回退验证**：干净子进程导包 -> 下游发布器实跑 -> `verify_code_integrity.py`（含跨平台内容指纹索引校验 + 规则 24 KB 预算校验）+ `test_data_quality_gate.py`（24 项断言）。
 4. **安全推送与线上实测**：使用 `python tools/safe_sync.py` 同步推送（内置防旧数据回退护盾），并在主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages）现场抓包验证 HTTP `200` 与最新 `updated_at`。

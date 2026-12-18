@@ -176,7 +176,7 @@ TIER_MAPPING: Dict[str, Dict[str, Any]] = {
     "quality_gates": {
         "title": "工程规范与数据质量门禁 (Quality Gates & Verification)",
         "pattern": r"^(tests/(?:.*\.py|test_stage3_ui\.js)|tools/(?:verify_code_integrity|audit_source_crawlers)\.py)$",
-        "desc": "23 项数据质量硬性门禁、44 路隔离爬虫契约审计、视频与联盟选品单元测试及全工程防回退静态校验。",
+        "desc": "24 项数据质量硬性门禁、44 路隔离爬虫契约审计、视频与联盟选品单元测试及全工程防回退静态校验。",
     },
     "diagnostics": {
         "title": "历史诊断与独立探测脚本 (Root Diagnostics & Ad-hoc Probes)",
@@ -654,10 +654,10 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "crawler_file": "apify_crawler.py",
         "entrypoint": "fetch_incremental_tweets",
         "url_matcher": "",
-        "test_file": "tests/test_data_quality_gate.py",
+        "test_file": "tests/test_telegram_sync.py & tests/test_data_quality_gate.py",
         "cache_file": "data/apify_crawler_state.json",
-        "rule_section": "docs/CODE_INDEX.md (断言 5, 10, 11, 12)",
-        "features": ["顶尖 AI 领袖动态", "多段推文无损排版", "币圈水军过滤"],
+        "rule_section": "AGENTS.md §1.8-1.9, crawlers/AGENTS.md §1.5 & docs/CODE_INDEX.md (断言 5, 10, 11, 12)",
+        "features": ["顶尖 AI 领袖动态", "Apify Top+minLikes 上游降噪", "反 SaaS 广告与低赞高播过滤", "去 #标签正文 AI 实质校验", "多段推文无损排版"],
     },
     "arxiv.org": {
         "source": "arXiv",
