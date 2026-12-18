@@ -45,6 +45,7 @@ import {
   pushFinanceScheduledDigest,
   pushPublicRealtimeFlash,
   pushPublicScheduledDigest,
+  rankCelebrityFeedArticles,
   trimConciseHeadline,
 } from "./broadcaster.js";
 import {
@@ -817,16 +818,19 @@ async function sendPracticalCategoryDm(env, user, category = "freebies") {
 }
 
 function parseXMeta(article) {
+  const topVideoUrl = String(article?.video_url || "").trim();
   try {
     const parsed = JSON.parse(article?.author || "{}");
     if (parsed && typeof parsed === "object" && (parsed.name || parsed.handle)) {
+      const vid = String(parsed.video_url || topVideoUrl || "").trim();
       return {
         name: String(parsed.name || "AI Leader")
           .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
           .replace(/\uD835\uDD4F/g, "X"),
         handle: String(parsed.handle || ""),
         verified: Boolean(parsed.verified),
-        video_url: String(parsed.video_url || ""),
+        video_url: vid,
+        has_video: Boolean(parsed.has_video || vid),
         likes: String(parsed.likes || ""),
         retweets: String(parsed.retweets || ""),
         comments: String(parsed.comments || ""),
@@ -848,7 +852,8 @@ function parseXMeta(article) {
     name: fallbackAuthor || (hm ? hm[0].replace(/^@/, "") : "AI Leader"),
     handle: hm ? hm[0] : "",
     verified: true,
-    video_url: "",
+    video_url: topVideoUrl,
+    has_video: Boolean(topVideoUrl),
     likes: "",
     retweets: "",
     comments: "",
@@ -856,11 +861,78 @@ function parseXMeta(article) {
   };
 }
 
+async function deliverTweetMediaAndCard(
+  env,
+  user,
+  article,
+  xMeta,
+  card,
+  replyMarkup,
+  { showMediaAlbum = true, sampleBanner = "" } = {}
+) {
+  const videoUrl = normalizeImageUrl(env, xMeta.video_url || article?.video_url);
+  const coverUrl = normalizeImageUrl(env, article?.cover_image);
+  const fitsCaption = card.fullText.length <= 1000;
+
+  let mediaSent = false;
+
+  // 1. Native inline MP4 video (falls back cleanly to thumbnail photo if Telegram rejects remote video)
+  if (videoUrl) {
+    const vRes = await sendVideo(
+      env,
+      user.user_id,
+      videoUrl,
+      fitsCaption ? card.fullText : card.headerHtml,
+      {
+        reply_markup: fitsCaption ? replyMarkup : undefined,
+      }
+    );
+    mediaSent = Boolean(vRes?.ok);
+  }
+
+  // 2. HD Tweet Photo (or video thumbnail fallback)
+  if (!mediaSent && coverUrl) {
+    const pRes = await sendPhoto(
+      env,
+      user.user_id,
+      coverUrl,
+      fitsCaption ? card.fullText : card.headerHtml,
+      {
+        reply_markup: fitsCaption ? replyMarkup : undefined,
+      }
+    );
+    mediaSent = Boolean(pRes?.ok);
+  }
+
+  // 3. Long tweet continuation (or text-only tweet when no media)
+  if (!mediaSent) {
+    await sendMessage(env, user.user_id, card.fullText, {
+      reply_markup: replyMarkup,
+    });
+  } else if (!fitsCaption) {
+    const restText = `${card.headerHtml}\n<code>────────────────────</code>\n\n${card.bodyHtml}${card.metricsLine}${sampleBanner ? `\n${sampleBanner}` : ""}${card.footerLine}`;
+    await sendMessage(env, user.user_id, restText.slice(0, 3950), {
+      reply_markup: replyMarkup,
+    });
+  }
+
+  // 4. Full multi-image X gallery (when tweet has 2+ photos/charts)
+  if (showMediaAlbum) {
+    const inlineImgs = parseJsonArray(article?.inline_images)
+      .map((u) => normalizeImageUrl(env, u))
+      .filter((u) => u && u !== coverUrl)
+      .slice(0, 4);
+    if (inlineImgs.length) {
+      await sendMediaGroup(env, user.user_id, inlineImgs);
+    }
+  }
+}
+
 /**
  * X (Twitter)-style native feed card for Silicon Valley AI Leaders:
- * - Plays MP4 videos natively inline (`sendVideo`) or displays HD tweet photos (`sendPhoto`)
- * - Shows authentic X header (Name ☑️ @handle · timestamp), clean body, and ❤️/🔁/💬/👁️ engagement bar
- * - Free users get Tweet #1 as a live free preview; VIPs can swipe through the entire curated leader feed!
+ * - Dynamically ranks each day's highest-value tweets (native videos, multi-image breakdowns, high-engagement AI launches)
+ * - Plays MP4 videos natively inline (`sendVideo`) + renders HD photos & albums (`sendPhoto` + `sendMediaGroup`)
+ * - Free users get today's #1 highest-value visual post as Sample #1; VIPs can browse the full dynamic feed!
  */
 async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } = {}) {
   const lang = user.lang || "en";
@@ -869,9 +941,11 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
 
   const res = await env.DB.prepare(
     `SELECT * FROM articles WHERE category = 'celebrity'
-     ORDER BY published_at DESC LIMIT 25`
+     ORDER BY published_at DESC LIMIT 50`
   ).all();
-  const rows = res.results || [];
+  const rawRows = res.results || [];
+  const rankedRows = rankCelebrityFeedArticles(rawRows);
+  const rows = rankedRows.length ? rankedRows : rawRows;
 
   if (!rows.length) {
     await sendMessage(env, user.user_id, t(lang, "articleNotFound"), {
@@ -906,9 +980,15 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
   const sampleBanner =
     !vip && safeIdx === 0
       ? cjk
-        ? `<i>🎁 免费体验第 1 / ${total} 条 · 开通 VIP 畅刷全部硅谷大 V 原声</i>`
-        : `<i>🎁 Free preview 1 / ${total} · Upgrade to VIP to browse all leader posts</i>`
+        ? `<i>🎁 今日高价值精选 1 / ${total}（动态优先含图视频）· 开通 VIP 畅刷全库</i>`
+        : `<i>🎁 Daily Value Pick 1 / ${total} · Upgrade to VIP for full visual X feed</i>`
       : "";
+
+  const coverUrl = normalizeImageUrl(env, article.cover_image);
+  const inlineImgs = parseJsonArray(article.inline_images)
+    .map((u) => normalizeImageUrl(env, u))
+    .filter((u) => u && u !== coverUrl);
+  const mediaCount = (coverUrl ? 1 : 0) + inlineImgs.length;
 
   const card = formatTweetCardHtml({
     xMeta,
@@ -917,6 +997,8 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
     lang,
     showOriginalEn,
     sampleBanner,
+    hasCover: Boolean(coverUrl),
+    mediaCount,
   });
 
   // Build X-style swipe navigation keyboard
@@ -943,7 +1025,8 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
   const utilRow = [];
   const origSourceUrl = String(article.source_url || "").trim();
   if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl)) {
-    utilRow.push({ text: cjk ? "🔗 X 原推" : "🔗 View on X", url: origSourceUrl });
+    const linkLabel = xMeta.has_video || xMeta.video_url ? (cjk ? "🎬 观看 X 原视频" : "🎬 Watch on X") : (cjk ? "🔗 X 原推" : "🔗 View on X");
+    utilRow.push({ text: linkLabel, url: origSourceUrl });
   }
   if (lang !== "en") {
     utilRow.push({
@@ -964,51 +1047,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
   ]);
 
   const replyMarkup = { inline_keyboard: kbRows };
-  const videoUrl = normalizeImageUrl(env, xMeta.video_url);
-  const coverUrl = normalizeImageUrl(env, article.cover_image);
-  const fitsCaption = card.fullText.length <= 1000;
-
-  let mediaSent = false;
-
-  // 1. Native inline MP4 video (falls back cleanly to thumbnail photo if TG rejects remote video)
-  if (videoUrl) {
-    const vRes = await sendVideo(
-      env,
-      user.user_id,
-      videoUrl,
-      fitsCaption ? card.fullText : card.headerHtml,
-      {
-        reply_markup: fitsCaption ? replyMarkup : undefined,
-      }
-    );
-    mediaSent = Boolean(vRes?.ok);
-  }
-
-  // 2. HD Tweet Photo (or thumbnail fallback when video failed)
-  if (!mediaSent && coverUrl) {
-    const pRes = await sendPhoto(
-      env,
-      user.user_id,
-      coverUrl,
-      fitsCaption ? card.fullText : card.headerHtml,
-      {
-        reply_markup: fitsCaption ? replyMarkup : undefined,
-      }
-    );
-    mediaSent = Boolean(pRes?.ok);
-  }
-
-  // 3. Long tweet continuation (or text-only tweet when no media)
-  if (!mediaSent) {
-    await sendMessage(env, user.user_id, card.fullText, {
-      reply_markup: replyMarkup,
-    });
-  } else if (!fitsCaption) {
-    const restText = `${card.headerHtml}\n<code>────────────────────</code>\n\n${card.bodyHtml}${card.metricsLine}${sampleBanner ? `\n${sampleBanner}` : ""}${card.footerLine}`;
-    await sendMessage(env, user.user_id, restText.slice(0, 3950), {
-      reply_markup: replyMarkup,
-    });
-  }
+  await deliverTweetMediaAndCard(env, user, article, xMeta, card, replyMarkup, { showMediaAlbum: true, sampleBanner });
 }
 
 /**
@@ -1022,19 +1061,27 @@ async function sendSingleXArticleDm(env, user, article, { showOriginalEn = false
   const loc = await getLocalizedArticle(env, article, targetLang, { titleOnly: false });
   const bodyRaw = (loc.body || loc.summary || loc.title || "").trim();
 
+  const coverUrl = normalizeImageUrl(env, article.cover_image);
+  const inlineImgs = parseJsonArray(article.inline_images)
+    .map((u) => normalizeImageUrl(env, u))
+    .filter((u) => u && u !== coverUrl);
+
   const card = formatTweetCardHtml({
     xMeta,
     body: bodyRaw,
     pubDate: article.published_at,
     lang,
     showOriginalEn,
+    hasCover: Boolean(coverUrl),
+    mediaCount: (coverUrl ? 1 : 0) + inlineImgs.length,
   });
 
   const kbRows = [];
   const utilRow = [];
   const origSourceUrl = String(article.source_url || "").trim();
   if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl) && !/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(origSourceUrl)) {
-    utilRow.push({ text: cjk ? "🔗 查看 X 原推" : "🔗 View on X", url: origSourceUrl });
+    const linkLabel = xMeta.has_video || xMeta.video_url ? (cjk ? "🎬 观看 X 原视频" : "🎬 Watch on X") : (cjk ? "🔗 查看 X 原推" : "🔗 View on X");
+    utilRow.push({ text: linkLabel, url: origSourceUrl });
   }
   if (lang !== "en") {
     utilRow.push({
@@ -1056,42 +1103,7 @@ async function sendSingleXArticleDm(env, user, article, { showOriginalEn = false
     return;
   }
 
-  const videoUrl = normalizeImageUrl(env, xMeta.video_url);
-  const coverUrl = normalizeImageUrl(env, article.cover_image);
-  const fitsCaption = card.fullText.length <= 1000;
-
-  let mediaSent = false;
-  if (videoUrl) {
-    const vRes = await sendVideo(env, user.user_id, videoUrl, fitsCaption ? card.fullText : card.headerHtml, {
-      reply_markup: fitsCaption ? replyMarkup : undefined,
-    });
-    mediaSent = Boolean(vRes?.ok);
-  }
-  if (!mediaSent && coverUrl) {
-    const pRes = await sendPhoto(env, user.user_id, coverUrl, fitsCaption ? card.fullText : card.headerHtml, {
-      reply_markup: fitsCaption ? replyMarkup : undefined,
-    });
-    mediaSent = Boolean(pRes?.ok);
-  }
-
-  if (!mediaSent) {
-    await sendMessage(env, user.user_id, card.fullText, {
-      reply_markup: replyMarkup,
-    });
-  } else if (!fitsCaption) {
-    const restText = `${card.headerHtml}\n<code>────────────────────</code>\n\n${card.bodyHtml}${card.metricsLine}${card.footerLine}`;
-    await sendMessage(env, user.user_id, restText.slice(0, 3950), {
-      reply_markup: replyMarkup,
-    });
-  }
-
-  const inlineImgs = parseJsonArray(article.inline_images)
-    .map((u) => normalizeImageUrl(env, u))
-    .filter((u) => u && u !== coverUrl)
-    .slice(0, 4);
-  if (inlineImgs.length && !editMsg) {
-    await sendMediaGroup(env, user.user_id, inlineImgs);
-  }
+  await deliverTweetMediaAndCard(env, user, article, xMeta, card, replyMarkup, { showMediaAlbum: !editMsg });
 }
 
 async function sendCategoryExtrasDm(env, user, category = "celebrity") {

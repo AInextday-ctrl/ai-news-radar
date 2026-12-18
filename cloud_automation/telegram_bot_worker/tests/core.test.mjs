@@ -24,6 +24,7 @@ import {
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   curateVipBriefingSlice,
+  pickValuableCelebForFlash,
   pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
   pushFinanceVipAlerts,
@@ -31,6 +32,7 @@ import {
   pushPublicScheduledDigest,
   pushVipMorningCatchup,
   pushVipRealtimeAlerts,
+  rankCelebrityFeedArticles,
 } from "../src/broadcaster.js";
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
 import worker from "../src/index.js";
@@ -3705,6 +3707,148 @@ test("first-tap channel translate enables auto-mirror DM subscription across fut
     assert.equal(users.get("9001").fin_mirror_enabled, 0);
     const editKbCall = tgCalls.find((c) => c.method === "editMessageReplyMarkup");
     assert.ok(editKbCall && JSON.stringify(editKbCall.body.reply_markup).includes(t("zh-hans", "btnMirrorOff")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("dynamic celebrity curation ranks high-value visual & video posts #1 with adaptive card badges and full media", async () => {
+  // Adaptive formatTweetCardHtml badges based on real carrier + content
+  const vidCard = formatTweetCardHtml({
+    xMeta: { name: "Jonson", handle: "@jonson_coder", verified: true, has_video: true, video_url: "https://video.twimg.com/demo.mp4" },
+    body: "Live Claude agent debugging workflow walkthrough",
+    lang: "zh-hans",
+    hasCover: true,
+    mediaCount: 1,
+  });
+  assert.ok(vidCard.headerHtml.includes("🎬 X 视频实测"));
+
+  const albumCard = formatTweetCardHtml({
+    xMeta: { name: "Ethan Mollick", handle: "@emollick", verified: true },
+    body: "New GPT-6 enterprise study",
+    lang: "zh-hans",
+    hasCover: true,
+    mediaCount: 3,
+  });
+  assert.ok(albumCard.headerHtml.includes("🖼️ X 多图拆解 (3P)"));
+
+  const sampleArticles = [
+    {
+      id: "cel_spam",
+      category: "celebrity",
+      source: "X · @Adi_8xx",
+      author: JSON.stringify({ name: "Adi", handle: "@Adi_8xx" }),
+      published_at: "2026-12-18T00:20:00Z",
+      title_en: "Tung Tung building a house in banana brainrot #ai",
+      body_en: "Tung Tung building a house in banana brainrot #ai",
+      cover_image: "https://pbs.twimg.com/media/spam.jpg",
+      pushed_public: 0,
+    },
+    {
+      id: "cel_text_newest",
+      category: "celebrity",
+      source: "X · @swyx",
+      author: JSON.stringify({ name: "Swyx", handle: "@swyx", likes: "18" }),
+      published_at: "2026-12-18T00:15:00Z",
+      title_en: "@deepfates yes totally interesting point on live chat",
+      body_en: "@deepfates yes totally interesting point on live chat",
+      cover_image: "",
+      inline_images: "[]",
+      pushed_public: 0,
+    },
+    {
+      id: "cel_val_video",
+      category: "celebrity",
+      source: "X · @builder_ai",
+      author: JSON.stringify({
+        name: "AI Builder",
+        handle: "@builder_ai",
+        verified: true,
+        video_url: "https://video.twimg.com/amplify_video/99/vid/demo.mp4",
+        has_video: true,
+        likes: "3.2k",
+        views: "420k",
+      }),
+      published_at: "2026-12-18T00:05:00Z",
+      title_en: "Open-source Claude agent benchmark walkthrough with live execution traces",
+      title_zh: "开源 Claude Agent 基准实测与实时轨迹回放",
+      body_en: "Open-source Claude agent benchmark walkthrough with live execution traces and multi-step memory.",
+      body_zh: "开源 Claude Agent 基准实测与实时轨迹回放。",
+      cover_image: "https://pbs.twimg.com/amplify_video_thumb/99/thumb.jpg",
+      inline_images: JSON.stringify([
+        "https://pbs.twimg.com/media/chart2.png",
+        "https://pbs.twimg.com/media/chart3.png",
+      ]),
+      video_url: "https://video.twimg.com/amplify_video/99/vid/demo.mp4",
+      source_url: "https://x.com/builder_ai/status/99",
+      pushed_public: 0,
+    },
+  ];
+
+  // Dynamic ranking rejects spam and elevates the high-value video/multi-image post over newer text fluff
+  const ranked = rankCelebrityFeedArticles(sampleArticles);
+  assert.equal(ranked.length, 2);
+  assert.equal(ranked[0].id, "cel_val_video");
+
+  const flashPick = pickValuableCelebForFlash(sampleArticles, new Set());
+  assert.equal(flashPick.pick?.id, "cel_val_video");
+
+  const tgCalls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const method = String(url).split("/").pop();
+    const body = typeof init.body === "string" ? JSON.parse(init.body) : {};
+    tgCalls.push({ method, body });
+    return new Response(JSON.stringify({ ok: true, result: { message_id: tgCalls.length } }), { status: 200 });
+  };
+  const mockEnv = {
+    BOT_USERNAME: "AINewsRadarxyBot",
+    SITE_BASE_URL: "https://ainewsradar.xyz",
+    TG_BOT_TOKEN: "test-token",
+    DEFAULT_LANG: "zh-hans",
+    DB: {
+      prepare(sql) {
+        let bound = [];
+        const stmt = {
+          bind(...args) {
+            bound = args;
+            return stmt;
+          },
+          async first() {
+            if (sql.includes("FROM users")) {
+              return { user_id: "777", lang: "zh-hans", vip_until: null, fin_vip_until: null };
+            }
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM articles WHERE category = 'celebrity'")) {
+              return { results: sampleArticles };
+            }
+            return { results: [] };
+          },
+          async run() {
+            return { success: true };
+          },
+        };
+        return stmt;
+      },
+    },
+  };
+
+  try {
+    await handleTelegramUpdate(mockEnv, {
+      callback_query: {
+        id: "cb_dyn_xf0",
+        from: { id: 777, language_code: "zh-hans" },
+        message: { chat: { id: 777, type: "private" }, message_id: 10 },
+        data: "xfeed:0",
+      },
+    });
+    const vidCall = tgCalls.find((c) => c.method === "sendVideo");
+    const albumCall = tgCalls.find((c) => c.method === "sendMediaGroup");
+    assert.ok(vidCall && vidCall.body.video.includes("video.twimg.com/amplify_video/99/vid/demo.mp4"));
+    assert.ok((vidCall.body.caption || "").includes("🎬 X 视频实测"));
+    assert.ok(albumCall && Array.isArray(albumCall.body.media) && albumCall.body.media.length === 2);
   } finally {
     globalThis.fetch = origFetch;
   }

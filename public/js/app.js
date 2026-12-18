@@ -79,7 +79,7 @@
       }
       if (u.startsWith('data:') || u.startsWith('blob:')) return u;
       if (u.includes('images.openai.com/blob') || u.includes('574ebad3-c5b7-4147')) return '';
-      if (u.includes('s0.wp.com') || u.includes('wp.com') || u.includes('youtube.com') || u.includes('ytimg.com') || u.includes('raw.githubusercontent.com') || u.includes('github.com')) {
+      if (u.includes('s0.wp.com') || u.includes('wp.com') || u.includes('youtube.com') || u.includes('ytimg.com') || u.includes('raw.githubusercontent.com') || u.includes('github.com') || u.includes('pbs.twimg.com') || u.includes('twimg.com')) {
         return u;
       }
       if (u.includes('images.unsplash.com')) {
@@ -112,7 +112,7 @@
       }
       if (u.startsWith('data:') || u.startsWith('blob:')) return u;
       if (u.includes('unavatar.io') || u.includes('twimg.com') || u.includes('pbs.twimg.com')) {
-        return `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${size}&h=${size}&fit=cover&output=webp&q=80`;
+        return u;
       }
       return u;
     }
@@ -2808,8 +2808,12 @@ AI资讯雷达=AI News Radar
       const text = (it.full_text_en || it.content_snippet || it.title || '').trim();
       if (!text) return false;
       if (/^https?:\/\/\S+$/i.test(text)) return false;
-      const combinedLower = `${text} ${it.title_zh || ''} ${it.summary_zh || ''}`.toLowerCase();
-      if (/xdcnetwork|concordium|airdrop|memecoin|presale|tokenomics|\$sol|\$eth|\$btc|crypto payment|web3 wallet|whitelist mint/.test(combinedLower)) {
+      const handleClean = String(it.author_handle || it.author || '').toLowerCase().replace(/^@/, '').trim();
+      if (['thelastrefuge2', 'adi_8xx', 'dummerspast39', 'averymonroe_1', 'hwaifu34', 'monicaanan59099', '0sean__', 'dear_autumn0403', 'arabnewspk', 'philippinestar', 'soayeb_0x', 'slash1sol', 'aiden_tech_ai', '2xnmore', 'retrochainer'].includes(handleClean)) {
+        return false;
+      }
+      const combinedLower = `${text} ${it.title_zh || ''} ${it.summary_zh || ''} ${it.author_role || ''}`.toLowerCase();
+      if (/xdcnetwork|concordium|airdrop|memecoin|presale|tokenomics|\$sol|\$eth|\$btc|\$xrp|\$pepe|crypto payment|web3 wallet|whitelist mint|tung tung|brainrot|giveaway|retweet to win|free claude pro|neuro weapons|cognitive warfare|bieng tortured|farming engagement/.test(combinedLower)) {
         return false;
       }
       const substantive = text.replace(/https?:\/\/\S+|@\w+|#[\w-]+/g, '').replace(/\s+/g, ' ').trim();
@@ -5788,25 +5792,38 @@ AI资讯雷达=AI News Radar
         list = list.filter(it => !isCompanyOrBrand(it));
       }
       
-      // 权重优先级 (头部科技机构与前沿核心大V优先置前)
-      const leaderPriority = (it) => {
-        const handle = (it.author_handle || '').toLowerCase();
-        const author = (it.author || '').toLowerCase();
-        if (handle.includes('finkd') || author.includes('zuckerberg') || author.includes('扎克伯格')) return 10;
-        if (handle.includes('satyanadella') || author.includes('nadella') || author.includes('纳德拉')) return 9;
-        if (handle.includes('openaidevs') || handle.includes('openai')) return 8;
-        if (handle.includes('googleai') || handle.includes('googleaistudio')) return 7;
-        if (handle.includes('openrouter')) return 6;
-        return 5;
+      // 动态价值与图视频富媒体排序（每日高价值推文与实操视频优先置前，而非固定白名单绑死）
+      const parseEngNum = (v) => {
+        const s = String(v || '').trim().toLowerCase().replace(/,/g, '');
+        if (!s) return 0;
+        const mult = s.endsWith('m') ? 1e6 : (s.endsWith('k') ? 1e3 : 1);
+        const n = parseFloat(s.replace(/[mk]$/, ''));
+        return Number.isFinite(n) ? n * mult : 0;
       };
-      
+      const valueScore = (it) => {
+        let sc = 0;
+        const hasVid = !!(it.video_url || it.has_video || (it.url && it.url.includes('/video/')));
+        const imgs = Array.isArray(it.media_urls) && it.media_urls.length ? it.media_urls : (it.image_url ? [it.image_url] : []);
+        if (hasVid) sc += 40;
+        if (imgs.length) sc += 22 + Math.min(imgs.length, 4) * 5;
+        const m = it.metrics || {};
+        const likes = parseEngNum(m.likes);
+        const views = parseEngNum(m.views);
+        const isFake = (views === 186500 || views === 152000) && (likes === 45800 || likes === 38200);
+        if (!isFake) sc += Math.log10(1 + likes + views * 0.02) * 14;
+        const handle = String(it.author_handle || '').toLowerCase();
+        if (['@sama', '@karpathy', '@ylecun', '@demishassabis', '@darioamodei', '@drjimfan', '@openaidevs', '@anthropicai', '@openai', '@googledeepmind'].includes(handle)) sc += 16;
+        const txt = String(it.full_text_en || it.title_en || it.title || '').toLowerCase();
+        if (/\b(release|launch|open[- ]source|github|benchmark|agent|reasoning|paper|demo|architecture|claude|gpt|gemini|deepseek)\b/.test(txt)) sc += 16;
+        return sc;
+      };
+
       list.sort((a, b) => {
+        const scoreDiff = valueScore(b) - valueScore(a);
+        if (Math.abs(scoreDiff) >= 5) return scoreDiff;
         const timeA = a.raw_published_at ? new Date(a.raw_published_at).getTime() : 0;
         const timeB = b.raw_published_at ? new Date(b.raw_published_at).getTime() : 0;
-        if (timeA !== timeB) return timeB - timeA;
-        const pA = leaderPriority(a);
-        const pB = leaderPriority(b);
-        return pB - pA;
+        return timeB - timeA;
       });
       
       return list;
@@ -6014,11 +6031,50 @@ AI资讯雷达=AI News Radar
       }
 
       // =========================================================================
-      // 2. 社交雷达 (celebrity) -> 【全球顶级 AI 领袖思辨矩阵 (5大顶尖大V联动)】 (AI Titans Voice & Discourse Forum)
-      // 风格：天空蓝 VIP 视窗，支持 Demis Hassabis, Yann LeCun, Sam Altman, Andrej Karpathy, Jim Fan 5大领袖一键即时切换
+      // 2. 社交雷达 (celebrity) -> 【每日高价值大V与极客现场 (动态筛选 · 图视频直出)】
       // =========================================================================
       if (tab === 'celebrity') {
-        const titans = (colData.titans && colData.titans.length > 0) ? colData.titans : [colData];
+        let titans = (colData.titans && colData.titans.length > 0) ? [...colData.titans] : [colData];
+        const hasFreshCuratedMedia = titans.some(t => {
+          const ts = new Date(t?.published_at || 0).getTime();
+          const fresh = !isNaN(ts) && (Date.now() - ts) <= 48 * 3600 * 1000;
+          const hasM = !!(t?.video_url || t?.image_url || (t?.media_urls && t.media_urls.length));
+          return fresh && hasM;
+        });
+        const liveDynCards = getCelebritySpotlightCards(socialPlatformFilter);
+        if ((!hasFreshCuratedMedia || !titans.length) && liveDynCards.length) {
+          titans = liveDynCards.slice(0, 5).map(it => {
+            const rawM = it.media_urls && it.media_urls.length ? it.media_urls : (it.image_url ? [it.image_url] : []);
+            const hasV = !!(it.video_url || it.has_video || (it.url && it.url.includes('/video/')));
+            const archZh = it.video_url || hasV ? '🎬 视频实测' : (rawM.length > 1 ? `🖼️ ${rawM.length}图` : (rawM.length ? '📸 图文' : '🧠 洞察'));
+            const archEn = it.video_url || hasV ? '🎬 Video Demo' : (rawM.length > 1 ? `🖼️ ${rawM.length}P` : (rawM.length ? '📸 Visual' : '🧠 Insight'));
+            return {
+              id: it.id,
+              name: it.author || it.author_handle || 'AI Leader',
+              handle: it.author_handle || '',
+              role_zh: it.author_role || 'AI 前沿开发者与研究者',
+              role_en: it.author_role_en || it.author_role || 'Frontier AI Builder',
+              avatar: it.author_avatar || '',
+              topic_zh: it.primary_tag_zh || archZh,
+              topic_en: it.primary_tag_en || archEn,
+              archetype_zh: archZh,
+              archetype_en: archEn,
+              image_url: rawM[0] || null,
+              media_urls: rawM,
+              video_url: it.video_url || null,
+              has_video: hasV,
+              quote_zh: it.full_text_zh || it.quote_zh || it.summary_zh || it.title_zh || '',
+              quote_en: it.full_text_en || it.quote_en || it.summary_en || it.title_en || it.title || '',
+              thesis_zh: it.analysis_zh || '',
+              thesis_en: it.analysis_en || '',
+              debate_zh: '',
+              debate_en: '',
+              metrics: it.metrics || {},
+              published_at: it.raw_published_at || it.published_at || '',
+              url: it.url || '#'
+            };
+          });
+        }
         if (!titans || titans.length === 0 || !titans[0]) {
           bannerEl.classList.add('hidden');
           return;
@@ -6027,32 +6083,71 @@ AI资讯雷达=AI News Radar
         const activeIdx = (typeof window._activeTitanIndex === 'number' && window._activeTitanIndex >= 0 && window._activeTitanIndex < titans.length) ? window._activeTitanIndex : 0;
         const titan = titans[activeIdx];
 
-        const author = titan.name || titan.author || 'Demis Hassabis';
-        const handle = titan.handle || titan.author_handle || '@demishassabis';
+        const author = titan.name || titan.author || 'AI Builder';
+        const handle = titan.handle || titan.author_handle || '@leader';
         const role = isZh ? (titan.role_zh || titan.author_role_zh || '') : (titan.role_en || titan.author_role_en || '');
-        const avatar = titan.avatar || titan.author_avatar || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
-        const url = titan.url || 'https://x.com/demishassabis';
+        const avatar = titan.avatar || titan.author_avatar || `https://unavatar.io/x/${handle.replace('@', '')}`;
+        const url = titan.url || 'https://x.com';
         const publishedAt = titan.published_at || '';
         const eventContext = isZh ? (titan.event_context_zh || '') : (titan.event_context_en || titan.event_context_zh || '');
         const quote = isZh ? (titan.quote_zh || titan.quote_en) : (titan.quote_en || titan.quote_zh);
         const quoteEn = titan.quote_en || '';
-        const thesis = isZh ? (titan.thesis_zh || '') : (titan.thesis_en || '');
-        const debate = isZh ? (titan.debate_zh || '') : (titan.debate_en || '');
-        const m = titan.metrics || { replies: '1.8k', retweets: '4.1k', likes: '21k', views: '1.4M' };
+        const rawThesis = isZh ? (titan.thesis_zh || '') : (titan.thesis_en || '');
+        const rawDebate = isZh ? (titan.debate_zh || '') : (titan.debate_en || '');
+        const thesis = /深入探讨.*的关键演进|Dissecting crucial inflection points/i.test(rawThesis) ? '' : rawThesis;
+        const debate = /全球极客社群就此展开全网大讨论|Global developer community actively debates/i.test(rawDebate) ? '' : rawDebate;
+        const m = titan.metrics || {};
 
-        const discussBtnText = isZh ? '在 𝕏 上参与讨论 ↗' : 'Join on 𝕏 ↗';
+        const titanImgs = (Array.isArray(titan.media_urls) && titan.media_urls.length ? titan.media_urls : (titan.image_url ? [titan.image_url] : [])).filter(isValidTweetImageUrl);
+        const titanVideo = titan.video_url || '';
+        const titanHasVideo = !!(titanVideo || titan.has_video || (url && url.includes('/video/')));
+        let titanMediaHtml = '';
+        if (titanVideo) {
+          titanMediaHtml = `
+            <div class="my-3.5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black shadow-md">
+              <video src="${escapeHtml(titanVideo)}" controls poster="${titanImgs[0] ? escapeHtml(titanImgs[0]) : ''}" class="w-full max-h-96 object-contain" preload="metadata"></video>
+            </div>`;
+        } else if (titanHasVideo && titanImgs[0]) {
+          titanMediaHtml = `
+            <div class="my-3.5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative group/media cursor-pointer" onclick="window.open('${escapeHtml(url)}', '_blank')">
+              <img src="${escapeHtml(titanImgs[0])}" referrerpolicy="no-referrer" alt="Tweet video preview" class="w-full max-h-80 object-cover group-hover/media:scale-[1.02] transition-transform duration-300" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+              <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-sky-500/90 text-white flex items-center justify-center shadow-lg">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-white">🎬 ${isZh ? '观看原视频 ↗' : 'Play Video on 𝕏 ↗'}</div>
+            </div>`;
+        } else if (titanImgs.length > 1) {
+          titanMediaHtml = `
+            <div class="my-3.5 grid grid-cols-2 gap-2 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 p-1">
+              ${titanImgs.slice(0, 4).map(uImg => `
+                <div class="relative overflow-hidden aspect-video rounded-xl bg-slate-900 cursor-pointer group/img" onclick="openImageLightbox('${escapeHtml(uImg)}', event)">
+                  <img src="${escapeHtml(uImg)}" referrerpolicy="no-referrer" alt="Tweet media" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+                </div>
+              `).join('')}
+            </div>`;
+        } else if (titanImgs[0]) {
+          titanMediaHtml = `
+            <div class="my-3.5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative group/media cursor-pointer max-h-96" onclick="openImageLightbox('${escapeHtml(titanImgs[0])}', event)">
+              <img src="${escapeHtml(titanImgs[0])}" referrerpolicy="no-referrer" alt="Tweet media" class="w-full max-h-96 object-cover group-hover/media:scale-[1.01] transition-transform duration-300" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+            </div>`;
+        }
 
-        // 5大领袖一键切换导航条
+        const discussBtnText = isZh ? '在 𝕏 上查看原帖 ↗' : 'Open on 𝕏 ↗';
+        const dynBadge = isZh ? (titan.archetype_zh || titan.topic_zh || '✨ 高价值精选') : (titan.archetype_en || titan.topic_en || '✨ Value Pick');
+
+        // 动态精选高价值推文切换条
         const titansTabsHtml = `
           <div class="mb-4 pb-3 border-b border-sky-100 dark:border-slate-800">
             <div class="flex items-center justify-between pb-2 mb-2 flex-wrap gap-2">
               <div class="flex items-center space-x-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 text-xs font-black tracking-wider border border-sky-500/20">
                   <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
-                  ${isZh ? '🌟 今日全球顶尖 AI 领袖思辨矩阵 (5大顶尖大V风向标)' : '🌟 Global AI Titans Discourse Matrix (5 Verified Leaders)'}
+                  ${isZh ? '🔥 今日高价值大V与实战现场 (每日动态筛选)' : '🔥 Today’s High-Value AI Voices & Visual Demos'}
                 </span>
                 <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  ${isZh ? '点击任意领袖即刻切换深度思考与争议论战' : 'Click any Titan to inspect their primary thesis'}
+                  ${isZh ? '优先甄选含实测视频/高清图表与硬核干货推文' : 'Ranked daily by substance, visual demos & engagement'}
                 </span>
               </div>
             </div>
@@ -6061,12 +6156,12 @@ AI资讯雷达=AI News Radar
               ${titans.map((t, idx) => {
                 const isSelected = idx === activeIdx;
                 const tName = t.name || t.author;
-                const tTopic = isZh ? (t.topic_zh || '') : (t.topic_en || '');
+                const tTopic = isZh ? (t.archetype_zh || t.topic_zh || '') : (t.archetype_en || t.topic_en || '');
                 return `
-                  <button type="button" onclick="window.switchActiveTitan(${idx})" class="titan-tab-btn ${isSelected ? 'active' : ''} max-w-[220px]">
+                  <button type="button" onclick="window.switchActiveTitan(${idx})" class="titan-tab-btn ${isSelected ? 'active' : ''} max-w-[230px]">
                     <img src="${optimizeAvatarUrl(t.avatar || t.name, 48)}" width="20" height="20" decoding="async" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ${isSelected ? 'ring-white' : 'ring-sky-400/40'}" onerror="this.src='/assets/avatars/' + (t.handle ? t.handle.replace('@','') : 'karpathy') + '.jpg'">
                     <span class="truncate font-bold shrink-0 max-w-[90px]">${escapeHtml(tName)}</span>
-                    ${tTopic ? `<span class="text-[10px] opacity-80 font-normal truncate max-w-[100px]" title="${escapeHtml(tTopic)}">· ${escapeHtml(tTopic)}</span>` : ''}
+                    ${tTopic ? `<span class="text-[10px] opacity-80 font-normal truncate max-w-[110px]" title="${escapeHtml(tTopic)}">· ${escapeHtml(tTopic)}</span>` : ''}
                   </button>
                 `;
               }).join('')}
@@ -6079,14 +6174,36 @@ AI资讯雷达=AI News Radar
           .replace(/^context[:：]\s*/i, '')
           .trim();
 
+        const insightBoxesHtml = (thesis || debate) ? `
+          <div class="grid grid-cols-1 ${thesis && debate ? 'md:grid-cols-2' : ''} gap-3.5 my-3.5">
+            ${thesis ? `
+              <div class="spotlight-thesis-card text-xs sm:text-sm">
+                <div class="font-black text-amber-900 dark:text-amber-300 mb-1 flex items-center space-x-1">
+                  <span>💡</span>
+                  <span>${isZh ? '核心看点提炼' : 'Key Value Takeaway'}</span>
+                </div>
+                <p class="text-slate-800 dark:text-slate-200 leading-relaxed m-0 font-medium">
+                  ${escapeHtml(thesis)}
+                </p>
+              </div>` : ''}
+            ${debate ? `
+              <div class="spotlight-debate-card text-xs sm:text-sm">
+                <div class="font-black text-purple-900 dark:text-purple-300 mb-1 flex items-center space-x-1">
+                  <span>👥</span>
+                  <span>${isZh ? '极客社群热议' : 'Community Focus'}</span>
+                </div>
+                <p class="text-slate-800 dark:text-slate-200 leading-relaxed m-0 font-medium">
+                  ${escapeHtml(debate)}
+                </p>
+              </div>` : ''}
+          </div>` : '';
+
         bannerEl.className = "mb-6 block";
         bannerEl.innerHTML = `
           <div class="spotlight-card spotlight-card-celebrity p-5 sm:p-6">
             <div class="spotlight-glow-line spotlight-glow-line-celebrity"></div>
-            <!-- 5大领袖切换导航 -->
             ${titansTabsHtml}
 
-            <!-- 当前大V领袖社交身份栏 -->
             <div class="flex items-center justify-between pb-3.5 mb-3 border-b border-sky-100/60 dark:border-slate-800 flex-wrap gap-3">
               <div class="flex items-center space-x-3 min-w-0">
                 <div class="relative shrink-0">
@@ -6094,10 +6211,11 @@ AI资讯雷达=AI News Radar
                   <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-sky-500 text-white flex items-center justify-center text-[9px] font-black ring-2 ring-white dark:ring-slate-900 shadow">✓</span>
                 </div>
                 <div class="min-w-0">
-                  <div class="flex items-center space-x-1.5">
+                  <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
                     <span class="font-black text-base text-slate-900 dark:text-white truncate">${escapeHtml(author)}</span>
                     <span class="text-sky-500 font-bold text-sm" title="Verified AI Leader">✔</span>
                     <span class="text-xs text-slate-400 font-mono truncate">${escapeHtml(handle)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">${escapeHtml(dynBadge)}</span>
                   </div>
                   <div class="text-xs font-semibold text-sky-700 dark:text-sky-300 truncate">${escapeHtml(role)}</div>
                 </div>
@@ -6107,57 +6225,34 @@ AI资讯雷达=AI News Radar
               </a>
             </div>
 
-            <!-- 背景速览 (Context - 彻底修复白底与重复前缀) -->
-            ${cleanContext ? `
+            ${cleanContext && cleanContext !== quote ? `
               <div class="spotlight-context-box my-3">
-                <span class="font-bold text-sky-800 dark:text-sky-300">📌 ${isZh ? '事件背景速览:' : 'Context:'}</span>
+                <span class="font-bold text-sky-800 dark:text-sky-300">📌 ${isZh ? '核心摘要:' : 'Summary:'}</span>
                 <span class="ml-1">${escapeHtml(cleanContext)}</span>
               </div>
             ` : ''}
 
-            <!-- 领袖核心原声引用气泡 (Quote Bubble) -->
             <div class="spotlight-quote-card my-3.5">
               <span class="text-sky-400/80 text-4xl font-serif leading-none select-none absolute top-2 left-3">“</span>
-              <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 leading-relaxed pl-5 mb-1.5">
+              <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 leading-relaxed pl-5 mb-1.5 whitespace-pre-line">
                 ${escapeHtml(quote)}
               </p>
-              ${isZh && quoteEn ? `
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono pl-5 leading-normal m-0 italic">
+              ${isZh && quoteEn && quoteEn !== quote ? `
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono pl-5 leading-normal m-0 italic whitespace-pre-line">
                   ${escapeHtml(quoteEn)}
                 </p>
               ` : ''}
             </div>
 
-            <!-- 领袖核心立论 vs 极客社群争议焦点 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 my-3.5">
-              <div class="spotlight-thesis-card text-xs sm:text-sm">
-                <div class="font-black text-amber-900 dark:text-amber-300 mb-1 flex items-center space-x-1">
-                  <span>🔥</span>
-                  <span>${isZh ? '领袖核心立论' : 'Titan Thesis'}</span>
-                </div>
-                <p class="text-slate-800 dark:text-slate-200 leading-relaxed m-0 font-medium">
-                  ${escapeHtml(thesis)}
-                </p>
-              </div>
+            ${titanMediaHtml}
+            ${insightBoxesHtml}
 
-              <div class="spotlight-debate-card text-xs sm:text-sm">
-                <div class="font-black text-purple-900 dark:text-purple-300 mb-1 flex items-center space-x-1">
-                  <span>👥</span>
-                  <span>${isZh ? '极客社群争议焦点' : 'Developer Debate'}</span>
-                </div>
-                <p class="text-slate-800 dark:text-slate-200 leading-relaxed m-0 font-medium">
-                  ${escapeHtml(debate)}
-                </p>
-              </div>
-            </div>
-
-            <!-- 真实社群互动指标条 -->
             <div class="mt-3.5 pt-3 border-t border-sky-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono flex-wrap gap-2">
               <div class="flex items-center space-x-4">
-                <span>💬 ${escapeHtml(m.replies || '0')}</span>
-                <span>🔁 ${escapeHtml(m.retweets || '0')}</span>
-                <span>❤️ ${escapeHtml(m.likes || '0')}</span>
-                <span>👁️ ${escapeHtml(m.views || '0')}</span>
+                ${m.replies ? `<span>💬 ${escapeHtml(m.replies)}</span>` : ''}
+                ${m.retweets ? `<span>🔁 ${escapeHtml(m.retweets)}</span>` : ''}
+                ${m.likes ? `<span>❤️ ${escapeHtml(m.likes)}</span>` : ''}
+                ${m.views ? `<span>👁️ ${escapeHtml(m.views)}</span>` : ''}
               </div>
               ${publishedAt ? `<div class="font-mono">${escapeHtml(formatTime(publishedAt, currentLang)?.display || publishedAt)}</div>` : ''}
             </div>

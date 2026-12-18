@@ -314,28 +314,105 @@ def _hydrate_tweet_from_fxtwitter(user: str, status_id: str, item: Dict[str, Any
                     item["title_zh"] = zh_full[:120]
             evaluate_dynamic_pinned_status(item)
 
-        media_obj = tw.get("media") or {}
-        if isinstance(media_obj, dict) and (not item.get("image_url") or "pbs.twimg.com" not in str(item.get("image_url") or "")):
-            fx_imgs = []
-            fx_video = None
-            has_vid = False
-            for ph in media_obj.get("photos") or []:
-                if isinstance(ph, dict) and ph.get("url"):
-                    fx_imgs.append(ph["url"])
-            for vd in media_obj.get("videos") or []:
+        tw_author = tw.get("author") if isinstance(tw.get("author"), dict) else {}
+        if tw_author.get("avatar_url") and not str(item.get("author_avatar") or "").startswith("/assets/"):
+            item["author_avatar"] = tw_author["avatar_url"]
+
+        cur_metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
+        is_placeholder_metrics = (
+            cur_metrics.get("views") in ("186.5k", "152.0k")
+            and cur_metrics.get("likes") in ("45.8k", "38.2k")
+        )
+        if not cur_metrics or is_placeholder_metrics or not str(cur_metrics.get("likes") or "").strip():
+            def _fmt_metric(v: Any) -> str:
+                try:
+                    n = int(v)
+                except Exception:
+                    return str(v or "").strip()
+                if n >= 1_000_000:
+                    return f"{n / 1_000_000:.1f}M"
+                if n >= 1_000:
+                    return f"{n / 1_000:.1f}k"
+                return str(n) if n > 0 else ""
+
+            real_likes = _fmt_metric(tw.get("likes"))
+            real_rts = _fmt_metric(tw.get("retweets"))
+            real_reps = _fmt_metric(tw.get("replies"))
+            real_views = _fmt_metric(tw.get("views"))
+            if any([real_likes, real_rts, real_reps, real_views]) or is_placeholder_metrics:
+                item["metrics"] = {
+                    "views": real_views,
+                    "likes": real_likes,
+                    "comments": real_reps,
+                    "retweets": real_rts,
+                    "platform": "x",
+                    "verified": bool(tw_author.get("verified") or cur_metrics.get("verified", True)),
+                }
+
+        def _collect_fx_media(m_dict: Any, imgs_out: List[str], vid_ref: List[Optional[str]]) -> bool:
+            if not isinstance(m_dict, dict):
+                return False
+            found_vid = False
+            for ph in m_dict.get("photos") or []:
+                if isinstance(ph, dict) and ph.get("url") and ph["url"] not in imgs_out:
+                    imgs_out.append(ph["url"])
+            for vd in m_dict.get("videos") or []:
                 if isinstance(vd, dict):
-                    has_vid = True
-                    if vd.get("thumbnail_url"):
-                        fx_imgs.append(vd["thumbnail_url"])
-                    if vd.get("url"):
-                        fx_video = fx_video or vd["url"]
-            if fx_imgs:
-                item["image_url"] = fx_imgs[0]
-                item["media_urls"] = fx_imgs
-            if fx_video:
-                item["video_url"] = fx_video
-            if has_vid:
-                item["has_video"] = True
+                    found_vid = True
+                    if vd.get("thumbnail_url") and vd["thumbnail_url"] not in imgs_out:
+                        imgs_out.append(vd["thumbnail_url"])
+                    cand_v = vd.get("url")
+                    if not cand_v and isinstance(vd.get("variants"), list):
+                        mp4s = [
+                            vr.get("url")
+                            for vr in vd["variants"]
+                            if isinstance(vr, dict)
+                            and "video/mp4" in str(vr.get("content_type") or vr.get("type") or "")
+                            and vr.get("url")
+                        ]
+                        if mp4s:
+                            cand_v = mp4s[-1]
+                    if cand_v and not vid_ref[0]:
+                        vid_ref[0] = cand_v
+            for any_m in m_dict.get("all") or []:
+                if not isinstance(any_m, dict):
+                    continue
+                m_type = str(any_m.get("type") or "").lower()
+                if m_type in ("video", "gif", "animated_gif"):
+                    found_vid = True
+                    if any_m.get("thumbnail_url") and any_m["thumbnail_url"] not in imgs_out:
+                        imgs_out.append(any_m["thumbnail_url"])
+                    if any_m.get("url") and not vid_ref[0] and any(ext in str(any_m.get("url")).lower() for ext in (".mp4", ".mov")):
+                        vid_ref[0] = any_m["url"]
+                elif any_m.get("url") and "pbs.twimg.com" in str(any_m.get("url")) and any_m["url"] not in imgs_out:
+                    imgs_out.append(any_m["url"])
+            return found_vid
+
+        fx_imgs: List[str] = []
+        existing_media_urls = item.get("media_urls") if isinstance(item.get("media_urls"), list) else []
+        for eu in existing_media_urls:
+            if isinstance(eu, str) and "pbs.twimg.com" in eu and "t.co/" not in eu and eu not in fx_imgs:
+                fx_imgs.append(eu)
+        existing_img = str(item.get("image_url") or "")
+        if "pbs.twimg.com" in existing_img and "t.co/" not in existing_img and existing_img not in fx_imgs:
+            fx_imgs.insert(0, existing_img)
+
+        vid_holder: List[Optional[str]] = [str(item.get("video_url") or "").strip() or None]
+        has_vid = _collect_fx_media(tw.get("media"), fx_imgs, vid_holder)
+        # Also pull media from quoted tweet when primary tweet quotes a demo video/chart
+        q_tw = tw.get("quote") if isinstance(tw.get("quote"), dict) else None
+        if q_tw and _collect_fx_media(q_tw.get("media"), fx_imgs, vid_holder):
+            has_vid = True
+
+        if fx_imgs:
+            item["image_url"] = fx_imgs[0]
+            item["media_urls"] = fx_imgs[:8]
+            item["inline_images"] = fx_imgs[:8]
+        if vid_holder[0]:
+            item["video_url"] = vid_holder[0]
+            item["has_video"] = True
+        elif has_vid:
+            item["has_video"] = True
 
         item["fxtwitter_hydrated"] = True
         return True
@@ -383,17 +460,28 @@ def enrich_tweet_media(item: Dict[str, Any], client: Optional[httpx.Client] = No
         not item.get("image_url")
         or "t.co/" in existing_img
         or "pbs.twimg.com" not in existing_img
-        or not item.get("video_url")
+        or not item.get("media_urls")
         or "/video/" in u
-        or "amplify_video_thumb" not in existing_img
+        or (bool(item.get("has_video") or "amplify_video_thumb" in existing_img) and not item.get("video_url"))
     )
     if not needs_text_hydrate and not needs_enrich and item.get("media_urls") and any("pbs.twimg.com" in str(m) for m in item["media_urls"]):
+        if not item.get("inline_images"):
+            item["inline_images"] = list(item["media_urls"])
         return item
 
-    if needs_text_hydrate:
+    if needs_text_hydrate or needs_enrich:
         _hydrate_tweet_from_fxtwitter(user, status_id, item, client)
 
-    if not needs_enrich and item.get("media_urls") and any("pbs.twimg.com" in str(m) for m in item["media_urls"]):
+    refreshed_img = str(item.get("image_url") or "")
+    still_missing_media = (
+        not refreshed_img
+        or "t.co/" in refreshed_img
+        or not item.get("media_urls")
+        or (bool(item.get("has_video") or "/video/" in u or "amplify_video_thumb" in refreshed_img) and not item.get("video_url"))
+    )
+    if not still_missing_media and any("pbs.twimg.com" in str(m) for m in (item.get("media_urls") or [])):
+        if not item.get("inline_images"):
+            item["inline_images"] = list(item["media_urls"])
         return item
 
     close_client = False
@@ -476,6 +564,7 @@ def enrich_tweet_media(item: Dict[str, Any], client: Optional[httpx.Client] = No
             if extracted_images:
                 item["image_url"] = extracted_images[0]
                 item["media_urls"] = extracted_images
+                item["inline_images"] = extracted_images
             if extracted_video_url:
                 item["video_url"] = extracted_video_url
             if has_video:
@@ -521,6 +610,7 @@ def enrich_tweet_media(item: Dict[str, Any], client: Optional[httpx.Client] = No
                 if vx_imgs:
                     item["image_url"] = vx_imgs[0]
                     item["media_urls"] = vx_imgs
+                    item["inline_images"] = vx_imgs
                 if vx_video:
                     item["video_url"] = vx_video
                 if has_video:
@@ -2588,7 +2678,7 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                             "entity_type": entity_type,
                             "platform": "x",
                             "raw_published_at": parse_to_iso(entry.get("published_parsed")),
-                            "metrics": {"views": "186.5k", "likes": "45.8k", "comments": "3.2k", "retweets": "6.2k", "platform": "x", "verified": True},
+                            "metrics": {"views": "", "likes": "", "comments": "", "retweets": "", "platform": "x", "verified": True},
                             "spec_tags": spec_tags,
                             "content_snippet": t_title,
                             "summary_en": t_title,
@@ -2684,7 +2774,7 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                                 "entity_type": entity_type,
                                 "platform": "x",
                                 "raw_published_at": iso_time,
-                                "metrics": {"views": "152.0k", "likes": "38.2k", "comments": "2.1k", "retweets": "5.6k", "platform": "x", "verified": True},
+                                "metrics": {"views": "", "likes": "", "comments": "", "retweets": "", "platform": "x", "verified": True},
                                 "spec_tags": spec_tags,
                                 "content_snippet": cleaned_title,
                                 "summary_en": cleaned_title,

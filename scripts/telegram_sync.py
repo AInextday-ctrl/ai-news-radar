@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -81,7 +82,8 @@ TIER1_AI_LEADERS = {
 
 SPAM_TWEET_RE = re.compile(
     r"(giveaway|win\s+1\s+year|赢得\s*1\s*年|retweet\s+to\s+win|airdrop|drop\s+your\s+wallet|"
-    r"free\s+claude\s+pro|comment\s+['\"]|follow\s+\+\s+rt|memecoin|\$sol\b)",
+    r"free\s+claude\s+pro|comment\s+['\"]|follow\s+\+\s+rt|memecoin|\$sol\b|\$eth\b|\$btc\b|\$xrp\b|\$pepe\b|"
+    r"tung\s+tung|brainrot|neuro\s+weapons|cognitive\s+warfare|bieng\s+tortured|farming\s+engagement)",
     re.I,
 )
 
@@ -89,7 +91,16 @@ LOW_SIGNAL_HANDLES = {
     "@dear_autumn0403", "@arabnewspk", "@philippinestar", "@soayeb_0x",
     "@slash1sol", "@aiden_tech_ai", "@sadcreatortalks", "@retrochainer",
     "@sonofpeace0001", "@joyasweets", "@coolcha41", "@2xnmore",
+    "@thelastrefuge2", "@adi_8xx", "@dummerspast39", "@averymonroe_1",
+    "@hwaifu34", "@monicaanan59099", "@0sean__",
 }
+
+AI_TECH_SUBSTANCE_RE = re.compile(
+    r"\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|"
+    r"mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|copilot|codex|cursor|comfyui|ollama|vllm|"
+    r"gguf|lora|embedding|neural|model|models|benchmark|reasoning|open[- ]source|github|gpu|nvidia|tpu|robotics)\b",
+    re.I,
+)
 
 
 def _parse_metric_number(val: Any) -> float:
@@ -109,13 +120,27 @@ def _parse_metric_number(val: Any) -> float:
         return 0.0
 
 
-def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h: str = "") -> Tuple[int, int, float, str]:
+def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h: str = "") -> Tuple[int, float, float, str]:
     handle = str(item.get("author_handle") or "").strip().lower()
     if handle and not handle.startswith("@"):
         handle = f"@{handle}"
-    text = f"{item.get('title_en', '')} {item.get('title_zh', '')} {item.get('full_text_en', '')}"
+    text = f"{item.get('title_en', '')} {item.get('title_zh', '')} {item.get('full_text_en', '')} {item.get('author_role', '')}"
     if handle in LOW_SIGNAL_HANDLES or SPAM_TWEET_RE.search(text):
-        return (-1, 0, 0.0, "")
+        return (-1, 0.0, 0.0, "")
+
+    is_tier1 = handle in TIER1_AI_LEADERS
+    if not is_tier1 and not AI_TECH_SUBSTANCE_RE.search(text):
+        return (-1, 0.0, 0.0, "")
+
+    raw_en = str(item.get("full_text_en") or item.get("title_en") or "").strip()
+    substantive = re.sub(r"https?://\S+|@\w+|#[\w-]+", "", raw_en)
+    substantive = re.sub(r"\s+", " ", substantive).strip()
+    media_urls = [str(u).strip() for u in (item.get("media_urls") or item.get("inline_images") or []) if str(u).strip()]
+    has_video = bool(item.get("video_url") or item.get("has_video"))
+    has_img = bool(item.get("image_url") or item.get("cover_image") or media_urls)
+    has_media = has_video or has_img
+    if not has_media and len(substantive) < 48:
+        return (-1, 0.0, 0.0, "")
 
     pub = str(item.get("raw_published_at") or "")
     # Freshness bucket: 2 = within 24h (strictly prioritized!), 1 = 24-48h, 0 = older
@@ -129,13 +154,19 @@ def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h
     metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
     likes = _parse_metric_number(metrics.get("likes"))
     views = _parse_metric_number(metrics.get("views"))
+    rts = _parse_metric_number(metrics.get("retweets"))
     verified = bool(metrics.get("verified"))
-    has_media = bool(item.get("video_url") or item.get("image_url") or item.get("cover_image"))
+    is_fake_placeholder = (views in (186_500.0, 152_000.0) and likes in (45_800.0, 38_200.0))
 
-    is_tier1 = handle in TIER1_AI_LEADERS
-    tier = 2 if is_tier1 else (1 if verified and (likes >= 30 or views >= 3_000) else 0)
-    score = likes * 2.0 + views * 0.01 + (400.0 if has_media else 0.0) + (200.0 if item.get("video_url") else 0.0)
-    return (freshness, tier, score, pub)
+    eng_score = 0.0 if is_fake_placeholder else math.log10(1.0 + likes + rts * 2.0 + views * 0.02) * 14.0
+    media_score = (42.0 if has_video else 0.0) + ((24.0 + min(len(media_urls), 4) * 5.0) if has_img else 0.0)
+    tech_bonus = 18.0 if re.search(r"\b(release|launch|open[- ]source|github|benchmark|swe-bench|agent|reasoning|paper|demo|architecture|api|weights|claude|gpt|gemini|deepseek)\b", raw_en, re.I) else 0.0
+    reply_penalty = -22.0 if (raw_en.startswith("@") and not has_media) else 0.0
+    author_boost = 20.0 if is_tier1 else (8.0 if verified and (likes >= 30 or views >= 3_000) else 0.0)
+
+    total_value = round(media_score + eng_score + tech_bonus + author_boost + reply_penalty + (8.0 if len(substantive) >= 160 else 0.0), 2)
+    tier_compat = 2.0 if total_value >= 65.0 else (1.0 if total_value >= 35.0 else 0.0)
+    return (freshness, tier_compat, total_value, pub)
 
 
 def _select_diverse_celebrities(rows: List[Dict[str, Any]], limit: int = 25) -> List[Dict[str, Any]]:
@@ -347,15 +378,19 @@ def transform_item_for_worker(
             source_str = f"X · {handle}" if handle else "X"
         metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
         video_url = normalize_media_url(item.get("video_url"))
+        raw_likes = str(metrics.get("likes") or "")
+        raw_views = str(metrics.get("views") or "")
+        is_fake_m = (raw_views in ("186.5k", "152.0k") and raw_likes in ("45.8k", "38.2k"))
         x_meta = {
             "name": name,
             "handle": handle,
             "verified": bool(metrics.get("verified")),
             "video_url": video_url,
-            "likes": str(metrics.get("likes") or ""),
-            "retweets": str(metrics.get("retweets") or ""),
-            "comments": str(metrics.get("comments") or ""),
-            "views": str(metrics.get("views") or ""),
+            "has_video": bool(item.get("has_video") or video_url),
+            "likes": "" if is_fake_m else raw_likes,
+            "retweets": "" if is_fake_m else str(metrics.get("retweets") or ""),
+            "comments": "" if is_fake_m else str(metrics.get("comments") or ""),
+            "views": "" if is_fake_m else raw_views,
         }
         author_field = json.dumps(x_meta, ensure_ascii=False, separators=(",", ":"))
         first_en = _strip_tweet_prefix(title_en.split("\n")[0], name, handle)[:140].strip()
@@ -381,17 +416,28 @@ def transform_item_for_worker(
                     pass
         return u
 
-    cover = _clean_media_url(item.get("cover_image") or item.get("image_url"))
+    media_list_raw = item.get("media_urls") if isinstance(item.get("media_urls"), list) else []
+    cover = _clean_media_url(
+        item.get("cover_image")
+        or item.get("image_url")
+        or (media_list_raw[0] if media_list_raw else "")
+    )
     inline_raw = item.get("inline_images")
+    inline_candidates: List[Any] = []
+    if isinstance(inline_raw, list):
+        inline_candidates.extend(inline_raw[:10])
+    if media_list_raw:
+        inline_candidates.extend(media_list_raw[:10])
     inline_images: List[str] = []
     seen_inline = {cover} if cover else set()
-    if isinstance(inline_raw, list):
-        for img in inline_raw[:10]:
-            raw_u = img.get("url") if isinstance(img, dict) else img
-            u = _clean_media_url(raw_u)
-            if u and u not in seen_inline:
-                seen_inline.add(u)
-                inline_images.append(u)
+    for img in inline_candidates:
+        raw_u = img.get("url") if isinstance(img, dict) else img
+        u = _clean_media_url(raw_u)
+        if u and u not in seen_inline:
+            seen_inline.add(u)
+            inline_images.append(u)
+            if len(inline_images) >= 8:
+                break
 
     inline_videos: List[Dict[str, Any]] = []
     seen_vids = set()

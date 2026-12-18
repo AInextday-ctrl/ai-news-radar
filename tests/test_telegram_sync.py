@@ -97,8 +97,69 @@ class TestTelegramSync(unittest.TestCase):
             -1,
         )
         self.assertEqual(
-            _score_celebrity_item({"author_handle": "@ylecun", "title_en": "New world model paper", "metrics": {"likes": "2.4k", "verified": True}})[1],
-            2,
+            _score_celebrity_item({"author_handle": "@MonicaAnan59099", "title_en": "Somebody please help stop this torture", "author_role": "Cognitive warfare"})[0],
+            -1,
+        )
+        self.assertGreaterEqual(
+            _score_celebrity_item(
+                {
+                    "author_handle": "@ylecun",
+                    "title_en": "New world model paper and benchmark architecture walkthrough for open weights",
+                    "metrics": {"likes": "2.4k", "verified": True},
+                }
+            )[1],
+            1.0,
+        )
+        # Visual video + AI demo from an open-source builder should score higher than text-only reply even from Tier-1
+        vid_score = _score_celebrity_item(
+            {
+                "author_handle": "@builder_ai",
+                "title_en": "Launched open-source Claude Code agent benchmark demo with live profiler",
+                "video_url": "https://video.twimg.com/amplify_video/1/vid/demo.mp4",
+                "image_url": "https://pbs.twimg.com/amplify_video_thumb/1/img/demo.jpg",
+                "metrics": {"likes": "850", "views": "120k", "verified": True},
+            }
+        )[2]
+        reply_score = _score_celebrity_item(
+            {
+                "author_handle": "@ylecun",
+                "title_en": "@someone Totally agree with this framing on scaling laws.",
+                "metrics": {"likes": "15", "verified": True},
+            }
+        )[2]
+        self.assertGreater(vid_score, reply_score)
+
+        # Verify media_urls album images + video + has_video are preserved & placeholder metrics stripped
+        rich_celeb = transform_item_for_worker(
+            {
+                "id": "tw_rich_1",
+                "category": "celebrity",
+                "source": "𝕏 (Twitter) · @jonson_coder",
+                "author": "Jonson",
+                "author_handle": "@jonson_coder",
+                "title_en": "10 GitHub agent harness repos visual breakdown",
+                "full_text_en": "10 GitHub agent harness repos visual breakdown",
+                "image_url": "https://pbs.twimg.com/media/img1.jpg",
+                "media_urls": [
+                    "https://pbs.twimg.com/media/img1.jpg",
+                    "https://pbs.twimg.com/media/img2.png",
+                    "https://pbs.twimg.com/media/img3.png",
+                ],
+                "video_url": "https://video.twimg.com/amplify_video/1/vid/demo.mp4",
+                "has_video": True,
+                "metrics": {"views": "186.5k", "likes": "45.8k", "verified": True},
+                "url": "https://x.com/jonson_coder/status/123",
+                "raw_published_at": "2026-12-17T09:00:00+00:00",
+            }
+        )
+        assert rich_celeb is not None
+        rich_meta = json.loads(rich_celeb["author"])
+        self.assertTrue(rich_meta["has_video"])
+        self.assertEqual(rich_meta["likes"], "")
+        self.assertEqual(rich_celeb["cover_image"], "https://pbs.twimg.com/media/img1.jpg")
+        self.assertEqual(
+            rich_celeb["inline_images"],
+            ["https://pbs.twimg.com/media/img2.png", "https://pbs.twimg.com/media/img3.png"],
         )
 
     def test_daily_tools_radar_balances_multiple_sources(self) -> None:
@@ -194,8 +255,10 @@ class TestTelegramSync(unittest.TestCase):
         assert fin_bad_icon is not None
         self.assertEqual(fin_bad_icon["cover_image"], "")
         self.assertEqual(fin_bad_icon["inline_images"], [])
-        self.assertTrue(any("BEARISH" in b and "BTC" in b for b in tx["bullets_en"]))
-        self.assertTrue(any("偏空" in b and "BTC" in b for b in tx["bullets_zh"]))
+        self.assertTrue(any("Core CPI" in b for b in tx["bullets_en"]))
+        self.assertTrue(any("核心 CPI" in b for b in tx["bullets_zh"]))
+        # Telegram articles stay purely journalistic (decoupled from trading signals)
+        self.assertFalse(any("BEARISH" in b for b in tx["bullets_en"]))
 
         with tempfile.TemporaryDirectory() as td:
             fin_path = os.path.join(td, "fin.json")

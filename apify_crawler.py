@@ -562,14 +562,22 @@ def fetch_incremental_tweets(
             "crypto", "bitcoin", "eth ", "solana", "memecoin", "airdrop", "nsfw",
             "hentai", "futa", "porn", "giveaway", "follow & rt", "aiart", "dildo",
             "presale", "whitelist", "nft community", "dex", "token", "pump.fun",
-            "free mint", "cashtag", "seed phrase", "blockchain", "web3", "trading bot"
+            "free mint", "cashtag", "seed phrase", "blockchain", "web3", "trading bot",
+            "tung tung", "brainrot", "elon musk, jensen huang", "trump ", "democrats"
         ]
+        slop_handles = {
+            "thelastrefuge2", "adi_8xx", "dummerspast39", "averymonroe_1",
+            "hwaifu34", "dear_autumn0403", "arabnewspk", "philippinestar",
+            "soayeb_0x", "slash1sol", "aiden_tech_ai", "2xnmore"
+        }
         text_lower = tweet_text.lower()
         user_lower = user_name.lower()
         author_name_lower = (author_obj.get("name") or "").lower()
+        if user_lower in slop_handles:
+            continue
         if any(w in text_lower for w in noise_keywords):
             continue
-        if any(w in user_lower or w in author_name_lower for w in ["crypto", "bitcoin", "airdrop", "memecoin", "presale"]):
+        if any(w in user_lower or w in author_name_lower for w in ["crypto", "bitcoin", "airdrop", "memecoin", "presale", "waifu"]):
             continue
 
         # 2. 严格语言门禁：必须以英文为主导 (杜绝非英垃圾推文)
@@ -678,6 +686,7 @@ def fetch_incremental_tweets(
             "url": canonical_url,
             "image_url": image_url,
             "media_urls": media_urls if media_urls else ([] if not image_url else [image_url]),
+            "inline_images": media_urls if media_urls else ([] if not image_url else [image_url]),
             "video_url": video_url,
             "has_video": has_video,
             "source": f"𝕏 (Twitter) · {author_handle}",
@@ -705,7 +714,11 @@ def fetch_incremental_tweets(
             not img_u
             or "t.co/" in img_u
             or "pbs.twimg.com" not in img_u
-            or news_item.get("has_video")
+            or not news_item.get("media_urls")
+            or (
+                (news_item.get("has_video") or "amplify_video_thumb" in img_u or "/video/" in str(news_item.get("url") or ""))
+                and not news_item.get("video_url")
+            )
             or (110 <= len(tweet_text) <= 295)
             or "t.co/" in tweet_text
         ):

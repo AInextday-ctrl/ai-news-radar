@@ -2261,9 +2261,6 @@ def resolve_viral_tweet_tag(it: dict, is_zh: bool) -> tuple:
 def optimize_avatar_url(url: str) -> str:
     if not url:
         return 'https://api.dicebear.com/7.x/bottts/svg?seed=VIP'
-    if 'unavatar.io' in url or 'twimg.com' in url or 'pbs.twimg.com' in url:
-        import urllib.parse
-        return f"https://wsrv.nl/?url={urllib.parse.quote(url)}&w=80&h=80&fit=cover&output=webp&q=80"
     return url
 
 def is_valid_tweet_image_url(url: str) -> bool:
@@ -2377,17 +2374,22 @@ def format_viral_page_card(it: dict, is_zh: bool, card_idx: int = 0) -> str:
 
     tw_img = it.get("image_url") or it.get("media") or ""
     thumb_html = ""
-    if is_valid_tweet_image_url(tw_img):
-        import urllib.parse
-        opt_img = f"https://wsrv.nl/?url={urllib.parse.quote(tw_img)}&w=240&output=webp&q=80"
+    if it.get("video_url") or it.get("has_video"):
+        if is_valid_tweet_image_url(tw_img):
+            thumb_html = f"""
+        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('{u}', '_blank')" title="{'播放原视频演示' if is_zh else 'Play tweet video'}">
+          <img src="{tw_img}" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
+          <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
+        </div>"""
+        else:
+            thumb_html = f"""
+        <div class="tweet-thumb-box shrink-0 flex items-center justify-center rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 w-[72px] h-[52px] max-w-[72px] max-h-[52px]">
+          <span class="text-base">🎬</span>
+        </div>"""
+    elif is_valid_tweet_image_url(tw_img):
         thumb_html = f"""
         <div class="tweet-thumb-box shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="openImageLightbox('{tw_img}', event)" title="{'点击放大高清原图' if is_zh else 'Click to view full image'}">
-          <img src="{opt_img}" alt="Tweet media" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
-        </div>"""
-    elif it.get("has_video") or it.get("video_url"):
-        thumb_html = f"""
-        <div class="tweet-thumb-box shrink-0 flex items-center justify-center rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 w-[72px] h-[52px] max-w-[72px] max-h-[52px]">
-          <span class="text-base">🎥</span>
+          <img src="{tw_img}" referrerpolicy="no-referrer" alt="Tweet media" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
         </div>"""
 
     if is_hl:
@@ -2547,16 +2549,14 @@ def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
     tw_img = it.get("image_url") or it.get("media") or ""
     thumb_html = ""
     if is_valid_tweet_image_url(tw_img):
-        import urllib.parse
-        opt_img = f"https://wsrv.nl/?url={urllib.parse.quote(tw_img)}&w=240&output=webp&q=80"
         thumb_html = f"""
         <div class="tweet-thumb-box shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="openImageLightbox('{tw_img}', event)" title="{'点击放大高清原图' if is_zh else 'Click to view full image'}">
-          <img src="{opt_img}" alt="Tweet media" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" onerror="this.closest('.tweet-thumb-box')?.remove();">
+          <img src="{tw_img}" referrerpolicy="no-referrer" alt="Tweet media" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" onerror="this.closest('.tweet-thumb-box')?.remove();">
         </div>"""
     elif it.get("has_video") or it.get("video_url"):
         thumb_html = f"""
         <div class="tweet-thumb-box shrink-0 flex items-center justify-center rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 w-[72px] h-[52px] max-w-[72px] max-h-[52px]">
-          <span class="text-base">🎥</span>
+          <span class="text-base">🎬</span>
         </div>"""
 
     return f"""

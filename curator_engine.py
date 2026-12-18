@@ -19,9 +19,12 @@ AI Curator Engine (专业栏目差异化精选引擎 v3.3)
    - 严格杜绝 ComfyUI、Ollama 等陈旧烂大街工具
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import json
+import math
 import re
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
@@ -550,45 +553,87 @@ def curate_celebrity_column(items: List[Dict[str, Any]]) -> Dict[str, Any]:
         if ts <= 0:
             continue
 
-        # 计算领袖权重 (Verified Titans 得分更高)
+        # 动态综合价值评分 (真价值 + 原生图视频展示 + 社区互动 + 24h 新鲜度，而非固定白名单绑死)
         clean_h = handle.replace("@", "").strip()
-        score = VERIFIED_TITANS_PRIORITY.get(clean_h, 10)
+        base_author_cred = 22.0 if VERIFIED_TITANS_PRIORITY.get(clean_h, 0) >= 90 else (15.0 if clean_h in VERIFIED_TITANS_PRIORITY else 0.0)
 
-        valid_cands.append((score, ts, it))
+        media_list: List[str] = []
+        for candidate_u in [it.get("image_url"), *(it.get("media_urls") or []), *(it.get("inline_images") or [])]:
+            u_str = str(candidate_u or "").strip()
+            if u_str and u_str.startswith("http") and "t.co/" not in u_str and u_str not in media_list:
+                media_list.append(u_str)
+        vid_url = str(it.get("video_url") or "").strip()
+        if not vid_url or not vid_url.startswith("http"):
+            vid_url = ""
+        has_vid = bool(vid_url or it.get("has_video") or "/video/" in str(it.get("url") or "").lower())
+        img_url = media_list[0] if media_list else ""
 
-    # 优先顶级AI领袖，同级别严格按发布时间倒序排列
-    valid_cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    valid_cands = [(x[1], x[2]) for x in valid_cands]
+        def _parse_cnt(val: Any) -> float:
+            s = str(val or "").strip().lower().replace(",", "")
+            if not s:
+                return 0.0
+            mult = 1_000_000.0 if s.endswith("m") else (1_000.0 if s.endswith("k") else 1.0)
+            s = s.rstrip("mk")
+            try:
+                return float(s) * mult
+            except Exception:
+                return 0.0
 
-    # 24h 过滤
-    cands_24h = [x for x in valid_cands if (now_ts - x[0]) <= 86400 and (now_ts - x[0]) >= -300]
+        m_raw = it.get("metrics") if isinstance(it.get("metrics"), dict) else {}
+        likes_n = _parse_cnt(m_raw.get("likes"))
+        rts_n = _parse_cnt(m_raw.get("retweets"))
+        views_n = _parse_cnt(m_raw.get("views"))
+        is_fake_placeholder = (views_n in (186500.0, 152000.0) and likes_n in (45800.0, 38200.0))
+        eng_score = 0.0 if is_fake_placeholder else math.log10(1.0 + likes_n + rts_n * 2.0 + views_n * 0.02) * 14.0
+
+        media_score = (38.0 if has_vid else 0.0) + (22.0 + min(len(media_list), 4) * 5.0 if media_list else 0.0)
+        is_reply_tweet = bool(it.get("isReply") or str(it.get("full_text_en") or it.get("title_en") or "").strip().startswith("@"))
+        substance_bonus = 0.0
+        if re.search(r'\b(release|launch|open[- ]source|github|benchmark|swe-bench|agent|reasoning|paper|demo|architecture|api|weights|claude|gpt|gemini|deepseek|qwen|llama)\b', tweet_body):
+            substance_bonus += 18.0
+        if len(tweet_body) >= 180:
+            substance_bonus += 8.0
+        if is_reply_tweet and not (has_vid or media_list):
+            substance_bonus -= 22.0
+        fresh_bonus = max(0.0, 24.0 - max(0.0, (now_ts - ts) / 3600.0)) * 0.7
+
+        value_score = round(base_author_cred + media_score + eng_score + substance_bonus + fresh_bonus, 2)
+        valid_cands.append((value_score, ts, it))
+
+    # 严格按每日综合价值分与时间新度动态排序（先圈定 24h/48h 时效池，再择优排序）
+    valid_cands.sort(key=lambda x: x[1], reverse=True)
+    cands_24h = [x for x in valid_cands if (now_ts - x[1]) <= 86400 and (now_ts - x[1]) >= -300]
     if len(cands_24h) >= 5:
         target_pool = cands_24h
     else:
-        cands_48h = [x for x in valid_cands if (now_ts - x[0]) <= 172800 and (now_ts - x[0]) >= -300]
+        cands_48h = [x for x in valid_cands if (now_ts - x[1]) <= 172800 and (now_ts - x[1]) >= -300]
         target_pool = cands_48h if len(cands_48h) >= 5 else valid_cands
+
+    target_pool = sorted(target_pool, key=lambda x: (x[0], x[1]), reverse=True)
 
     selected = []
     seen_authors = set()
-    for ts, it in target_pool:
+    for _val_score, ts, it in target_pool:
         h = (it.get("author_handle") or it.get("author") or "").lower()
         if h in seen_authors:
             continue
-        selected.append(it)
+        selected.append((_val_score, it))
         seen_authors.add(h)
         if len(selected) >= 5:
             break
 
     if len(selected) < 5:
-        for ts, it in target_pool:
-            if it not in selected:
-                selected.append(it)
+        seen_objs = {id(x[1]) for x in selected}
+        for _val_score, ts, it in target_pool:
+            if id(it) not in seen_objs:
+                selected.append((_val_score, it))
+                seen_objs.add(id(it))
                 if len(selected) >= 5:
                     break
 
     titans = []
-    for idx, it in enumerate(selected[:5]):
-        author_name = it.get("author") or "AI Titan"
+    for idx, (val_score, it) in enumerate(selected[:5]):
+        author_name = it.get("author") or "AI Builder"
         handle = it.get("author_handle") or "@leader"
         raw_pub = it.get("raw_published_at") or datetime.fromtimestamp(parse_item_pub_time(it), tz=timezone.utc).isoformat()
         
@@ -599,38 +644,66 @@ def curate_celebrity_column(items: List[Dict[str, Any]]) -> Dict[str, Any]:
         def _get_short_topic(item_obj, author_str, is_zh_mode=True):
             raw = (item_obj.get("full_text_en") or item_obj.get("title_en") or item_obj.get("quote_en") or item_obj.get("title") or "").lower()
             if any(k in raw for k in ["agent", "agents", "agency", "workflow", "autonomous", "hiring"]):
-                return "智能体架构与协同" if is_zh_mode else "Agentic Workflows"
+                return "智能体实战" if is_zh_mode else "Agentic Workflows"
             elif any(k in raw for k in ["scale", "scaling", "compute", "cluster", "datacenter"]):
-                return "Scaling 路线与算力" if is_zh_mode else "Scaling Laws & Compute"
+                return "算力与规模化" if is_zh_mode else "Scaling & Compute"
             elif any(k in raw for k in ["world model", "world models", "ssl", "self-supervised"]):
-                return "世界模型与自监督" if is_zh_mode else "World Models & SSL"
+                return "世界模型" if is_zh_mode else "World Models"
             elif any(k in raw for k in ["reasoning", "thinking", "cot", "o1", "deep research"]):
-                return "推理架构与深度思考" if is_zh_mode else "Reasoning & Deep Search"
+                return "推理架构" if is_zh_mode else "Reasoning"
             elif any(k in raw for k in ["open source", "open weights", "huggingface"]):
-                return "开源模型与权重生态" if is_zh_mode else "Open Weights Ecosystem"
+                return "开源权重" if is_zh_mode else "Open Weights"
             elif any(k in raw for k in ["code", "coding", "cursor", "claude code"]):
-                return "AI 编程范式变革" if is_zh_mode else "AI Coding & Engineering"
+                return "AI 编程工程" if is_zh_mode else "AI Engineering"
             elif any(k in raw for k in ["chip", "gpu", "tpu", "hardware"]):
-                return "硬件基建与芯片架构" if is_zh_mode else "Hardware & Systems"
+                return "硬件与芯片" if is_zh_mode else "AI Hardware"
             elif any(k in raw for k in ["safety", "alignment", "eval", "auditor"]):
-                return "模型安全与对齐" if is_zh_mode else "Model Safety & Alignment"
+                return "安全与评测" if is_zh_mode else "Safety & Evals"
             else:
-                return f"{author_str} 行业前沿观察"[:16] if is_zh_mode else f"{author_str} on AI"[:20]
+                return f"{author_str} 动态"[:16] if is_zh_mode else f"{author_str}"[:20]
 
         topic_zh = _get_short_topic(it, author_name, True)
         topic_en = _get_short_topic(it, author_name, False)
 
-        role_zh = it.get("author_role_zh") or it.get("author_role") or "前沿 AI 实验室与架构领袖"
-        role_en = it.get("author_role_en") or it.get("author_role") or "Frontier AI Lab & Systems Leader"
+        # 完整保留原推图片、相册与视频，绝不丢弃视觉证据
+        t_media = []
+        for candidate_u in [it.get("image_url"), *(it.get("media_urls") or []), *(it.get("inline_images") or [])]:
+            u_str = str(candidate_u or "").strip()
+            if u_str and u_str.startswith("http") and "t.co/" not in u_str and u_str not in t_media:
+                t_media.append(u_str)
+        t_video = str(it.get("video_url") or "").strip()
+        if not t_video or not t_video.startswith("http"):
+            t_video = ""
+        t_has_video = bool(t_video or it.get("has_video") or "/video/" in str(it.get("url") or "").lower())
+        t_img = t_media[0] if t_media else None
 
-        thesis_zh = it.get("analysis_zh") or f"深入探讨{topic_zh}的关键演进，直指核心工程落地与技术范式转移。"
-        thesis_en = it.get("analysis_en") or f"Dissecting crucial inflection points in {topic_en}, highlighting system trade-offs and engineering shifts."
+        # 按推文真实载体与信息密度生成动态卡片形态标签（非固定模板）
+        raw_en_low = quote_en.lower()
+        if t_video or t_has_video:
+            arch_zh, arch_en = "🎬 视频实测演示", "🎬 Video Demo"
+        elif len(t_media) > 1:
+            arch_zh, arch_en = f"🖼️ 多图拆解 ({len(t_media[:6])}P)", f"🖼️ Visual Breakdown ({len(t_media[:6])}P)"
+        elif t_img:
+            arch_zh, arch_en = "📸 现场图文实证", "📸 Visual Showcase"
+        elif any(k in raw_en_low for k in ["release", "launch", "open source", "benchmark", "announcing", "introducing"]):
+            arch_zh, arch_en = "🚀 重磅发布", "🚀 Major Release"
+        else:
+            arch_zh, arch_en = "🧠 深度技术洞察", "🧠 Technical Insight"
 
-        debate_zh = it.get("debate_zh") or "全球极客社群就此展开全网大讨论与热烈思辨。"
-        debate_en = it.get("debate_en") or "Global developer community actively debates the broader industry implications."
+        role_zh = it.get("author_role_zh") or it.get("author_role") or "AI 前沿开发者与研究者"
+        role_en = it.get("author_role_en") or it.get("author_role") or "Frontier AI Researcher & Builder"
 
-        metrics = it.get("metrics") or {"replies": "1.2k", "retweets": "3.5k", "likes": "18.2k", "views": "1.1M"}
-        avatar = it.get("author_avatar") or "/assets/avatars/demishassabis.jpg"
+        # 拒绝千篇一律伪造万金油分析套话：仅透出真实 AI 提炼或留空突出原推图视频内容
+        ai_an = it.get("ai_analysis") if isinstance(it.get("ai_analysis"), dict) else {}
+        thesis_zh = str(it.get("analysis_zh") or ai_an.get("industry_impact_zh") or ai_an.get("core_insight_zh") or "").strip()
+        thesis_en = str(it.get("analysis_en") or ai_an.get("industry_impact_en") or ai_an.get("core_insight_en") or "").strip()
+        debate_zh = str(it.get("debate_zh") or "").strip()
+        debate_en = str(it.get("debate_en") or "").strip()
+
+        raw_m = it.get("metrics") if isinstance(it.get("metrics"), dict) else {}
+        is_fake_m = (raw_m.get("views") in ("186.5k", "152.0k") and raw_m.get("likes") in ("45.8k", "38.2k"))
+        metrics = {} if is_fake_m else {k: v for k, v in raw_m.items() if v}
+        avatar = it.get("author_avatar") or f"https://unavatar.io/x/{handle.replace('@', '')}"
 
         titans.append({
             "id": it.get("id") or f"titan_{idx}",
@@ -641,8 +714,15 @@ def curate_celebrity_column(items: List[Dict[str, Any]]) -> Dict[str, Any]:
             "avatar": avatar,
             "topic_zh": topic_zh,
             "topic_en": topic_en,
-            "event_context_zh": it.get("summary_zh") or it.get("content_snippet") or quote_zh[:120],
-            "event_context_en": it.get("summary_en") or it.get("content_snippet") or quote_en[:120],
+            "archetype_zh": arch_zh,
+            "archetype_en": arch_en,
+            "value_score": val_score,
+            "image_url": t_img,
+            "media_urls": t_media[:6],
+            "video_url": t_video or None,
+            "has_video": t_has_video,
+            "event_context_zh": it.get("summary_zh") or it.get("content_snippet") or "",
+            "event_context_en": it.get("summary_en") or it.get("content_snippet") or "",
             "quote_zh": quote_zh,
             "quote_en": quote_en,
             "thesis_zh": thesis_zh,
@@ -973,7 +1053,7 @@ def run_curator():
         ("archive_celebrity.json", celebrity_items),
         ("archive_tools.json", tools_items)
     ]:
-        for p in [os.path.join(PUBLIC_DATA_DIR, fname), os.path.join(DATA_DIR, fname)]:
+        for p in [os.path.join(DATA_DIR, fname), os.path.join(PUBLIC_DATA_DIR, fname)]:
             if os.path.exists(p):
                 try:
                     with open(p, "r", encoding="utf-8") as f:
@@ -986,9 +1066,9 @@ def run_curator():
                 except Exception as e:
                     print(f"⚠️ 读取 {p} 异常: {e}")
 
-    latest_file = os.path.join(PUBLIC_DATA_DIR, "latest_news.json")
+    latest_file = os.path.join(DATA_DIR, "latest_news.json")
     if not os.path.exists(latest_file):
-        latest_file = os.path.join(DATA_DIR, "latest_news.json")
+        latest_file = os.path.join(PUBLIC_DATA_DIR, "latest_news.json")
     if os.path.exists(latest_file):
         try:
             with open(latest_file, "r", encoding="utf-8") as f:

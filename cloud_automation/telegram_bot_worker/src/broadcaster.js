@@ -1018,9 +1018,112 @@ async function _saveRecentPushedIds(env, stateKey, existingSet, newIds = [], max
   }
 }
 
+function _parseCelebXMeta(article) {
+  let meta = {};
+  try {
+    const parsed = JSON.parse(article?.author || "{}");
+    if (parsed && typeof parsed === "object") meta = parsed;
+  } catch {
+    // plain-text author
+  }
+  let inlineImgs = [];
+  try {
+    const raw = typeof article?.inline_images === "string" ? JSON.parse(article.inline_images || "[]") : article?.inline_images;
+    if (Array.isArray(raw)) inlineImgs = raw.filter(Boolean);
+  } catch {
+    inlineImgs = [];
+  }
+  return {
+    handle: String(meta.handle || article?.source || "").toLowerCase(),
+    videoUrl: String(article?.video_url || meta.video_url || "").trim(),
+    hasVideo: Boolean(article?.video_url || meta.video_url || meta.has_video),
+    coverImage: String(article?.cover_image || "").trim(),
+    inlineCount: inlineImgs.length,
+    likes: String(meta.likes || ""),
+    retweets: String(meta.retweets || ""),
+    views: String(meta.views || ""),
+  };
+}
+
+function _parseMetricNum(raw) {
+  const s = String(raw || "").trim().toLowerCase().replace(/,/g, "");
+  if (!s) return 0;
+  const mult = s.endsWith("m") ? 1e6 : s.endsWith("k") ? 1e3 : 1;
+  const n = parseFloat(s.replace(/[mk]$/, ""));
+  return Number.isFinite(n) ? n * mult : 0;
+}
+
+export function isLowValueCelebrityArticle(a) {
+  if (!a || a.category !== "celebrity") return true;
+  const meta = _parseCelebXMeta(a);
+  if (/(thelastrefuge2|adi_8xx|dummerspast39|averymonroe_1|hwaifu34|monicaanan59099|0sean__|aiden_tech_ai|retrochainer)/i.test(meta.handle)) {
+    return true;
+  }
+  const text = `${a.title_en || ""} ${a.title_zh || ""} ${a.body_en || ""}`;
+  return /(giveaway|win\s+1\s+year|retweet\s+to\s+win|airdrop|memecoin|\$sol\b|\$xrp\b|tung\s+tung|brainrot|neuro\s+weapons|bieng\s+tortured)/i.test(text);
+}
+
+export function scoreCelebrityArticle(a, refMaxMs = 0) {
+  if (!a) return -1000;
+  const meta = _parseCelebXMeta(a);
+  const text = String(a.body_en || a.title_en || a.title_zh || a.summary_en || a.summary_zh || "").trim();
+  const isRt = /^RT\s+@/i.test(text);
+  const isReply = text.startsWith("@");
+  let score = isRt ? -50 : 40;
+  if (isLowValueCelebrityArticle(a)) score -= 80;
+  if (meta.hasVideo) score += 45;
+  if (meta.coverImage || meta.inlineCount > 0) score += 26 + Math.min(meta.inlineCount, 4) * 6;
+  if (text.length >= 45) score += 20;
+  else if (text.length >= 24) score += 10;
+  if (text.length >= 140) score += 10;
+  if (isReply && !meta.hasVideo && !meta.coverImage) score -= 22;
+  if (/\b(model|agent|benchmark|open[- ]source|release|launch|gpu|chip|reasoning|paper|api|inference|training|claude|gpt|gemini|deepseek|llama)\b|模型|智能体|开源|发布|算力|芯片|推理|训练/i.test(text)) {
+    score += 20;
+  }
+  const likes = _parseMetricNum(meta.likes);
+  const rts = _parseMetricNum(meta.retweets);
+  const views = _parseMetricNum(meta.views);
+  const isFake = (views === 186500 || views === 152000) && (likes === 45800 || likes === 38200);
+  if (!isFake && (likes > 0 || views > 0)) {
+    score += Math.log10(1 + likes + rts * 2 + views * 0.02) * 14;
+  }
+  if (refMaxMs > 0 && a.published_at) {
+    const pubMs = Date.parse(a.published_at);
+    if (Number.isFinite(pubMs)) {
+      const ageHrs = Math.max(0, (refMaxMs - pubMs) / 3600000);
+      if (ageHrs <= 24) score += 24;
+      else if (ageHrs <= 48) score += 8;
+    }
+  }
+  return score;
+}
+
+export function rankCelebrityFeedArticles(articles = []) {
+  const valid = (Array.isArray(articles) ? articles : []).filter(
+    (a) => a && a.category === "celebrity" && !isLowValueCelebrityArticle(a)
+  );
+  let maxMs = 0;
+  for (const a of valid) {
+    const tMs = Date.parse(a.published_at || "");
+    if (Number.isFinite(tMs) && tMs > maxMs) maxMs = tMs;
+  }
+  return valid.sort((a, b) => {
+    const diff = scoreCelebrityArticle(b, maxMs) - scoreCelebrityArticle(a, maxMs);
+    if (Math.abs(diff) >= 1) return diff;
+    return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+  });
+}
+
+function getCelebMediaPrefix(article) {
+  const meta = _parseCelebXMeta(article);
+  if (meta.hasVideo) return "🎬 ";
+  if (meta.coverImage || meta.inlineCount > 0) return "🖼️ ";
+  return "";
+}
+
 /**
- * Picks 1 highest-value unpushed AI Leader (celebrity) post:
- * prefers substantive original insights over bare RTs or ultra-short fluff.
+ * Picks 1 highest-value unpushed AI Leader (celebrity) post dynamically:
+ * ranks daily substantive insights + native photos/videos above bare RTs or text-only fluff.
  */
 export function pickValuableCelebForFlash(articles = [], pushedIdSet = new Set()) {
   const candidates = (Array.isArray(articles) ? articles : []).filter(
@@ -1028,27 +1131,19 @@ export function pickValuableCelebForFlash(articles = [], pushedIdSet = new Set()
       a &&
       a.category === "celebrity" &&
       Number(a.pushed_public || 0) !== 1 &&
-      !(a.id && pushedIdSet.has(String(a.id)))
+      !(a.id && pushedIdSet.has(String(a.id))) &&
+      !isLowValueCelebrityArticle(a)
   );
   if (!candidates.length) return { pick: null, extraCount: 0 };
 
-  const scoreItem = (a) => {
-    const text = String(a.title_en || a.title_zh || a.summary_en || a.summary_zh || "").trim();
-    const isRt = /^RT\s+@/i.test(text);
-    const len = text.length;
-    let score = 0;
-    if (!isRt) score += 40;
-    if (len >= 45) score += 30;
-    else if (len >= 24) score += 15;
-    if (/\b(model|agent|benchmark|open[- ]source|release|launch|gpu|chip|reasoning|paper|api|inference|training|claude|gpt|gemini|deepseek|llama)\b|模型|智能体|开源|发布|算力|芯片|推理|训练/i.test(text)) {
-      score += 20;
-    }
-    return score;
-  };
-
+  let maxMs = 0;
+  for (const a of candidates) {
+    const tMs = Date.parse(a.published_at || "");
+    if (Number.isFinite(tMs) && tMs > maxMs) maxMs = tMs;
+  }
   candidates.sort((a, b) => {
-    const diff = scoreItem(b) - scoreItem(a);
-    if (diff !== 0) return diff;
+    const diff = scoreCelebrityArticle(b, maxMs) - scoreCelebrityArticle(a, maxMs);
+    if (Math.abs(diff) >= 1) return diff;
     return String(b.published_at || "").localeCompare(String(a.published_at || ""));
   });
 
@@ -1160,6 +1255,7 @@ export async function buildPublicRealtimeFlashMessage(
   if (celebPick) {
     const rawT = flashTitleOf(celebPick);
     const handle = escapeHtml(extractCelebHandleLabel(celebPick));
+    const mediaTag = getCelebMediaPrefix(celebPick);
     const cleanTitle = stripRedundantTweetPrefix(rawT, {
       name: handle.replace(/^@/, ""),
       handle: handle.startsWith("@") ? handle : "",
@@ -1168,7 +1264,7 @@ export async function buildPublicRealtimeFlashMessage(
     const moreBadge = extraCelebs > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraCelebs })}` : "";
     lines.push(
       `${t(lang, "flashCelebSection")}${moreBadge}`,
-      `› <b>${handle}</b> · <a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
+      `› <b>${handle}</b> · ${mediaTag}<a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
       ""
     );
   }
@@ -1530,14 +1626,17 @@ export function curateVipBriefingSlice(articles = [], { recentlyPushed = [] } = 
   const rawNews = list.filter((a) => a && a.category === "news");
   const { primaryLeads, followups } = rankAndDisperseNews(rawNews, { recentlyPushed });
 
-  const celebAll = list
-    .filter((a) => a && a.category === "celebrity")
-    .sort((a, b) => {
-      const aRt = /\bRT\s+@/i.test(String(a.title_en || a.title_zh || "")) ? 1 : 0;
-      const bRt = /\bRT\s+@/i.test(String(b.title_en || b.title_zh || "")) ? 1 : 0;
-      if (aRt !== bRt) return aRt - bRt;
-      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
-    });
+  const rawCeleb = list.filter((a) => a && a.category === "celebrity");
+  let maxCelebMs = 0;
+  for (const a of rawCeleb) {
+    const tMs = Date.parse(a.published_at || "");
+    if (Number.isFinite(tMs) && tMs > maxCelebMs) maxCelebMs = tMs;
+  }
+  const celebAll = [...rawCeleb].sort((a, b) => {
+    const diff = scoreCelebrityArticle(b, maxCelebMs) - scoreCelebrityArticle(a, maxCelebMs);
+    if (Math.abs(diff) >= 1) return diff;
+    return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+  });
 
   const otherPriority = { tools: 0, freebies: 1, consumer_ai: 2 };
   const otherAll = list
@@ -1612,6 +1711,7 @@ export async function buildVipBriefingCard(
       const a = slice.celebPick;
       const rawT = cardTitleOf(a);
       const handle = escapeHtml(extractCelebHandleLabel(a));
+      const mediaTag = getCelebMediaPrefix(a);
       const url = buildVipArticleDeepLink(env, a.id);
       const cleanTitle = stripRedundantTweetPrefix(rawT, {
         name: handle.replace(/^@/, ""),
@@ -1626,7 +1726,7 @@ export async function buildVipBriefingCard(
           : "";
       lines.push(
         isZh ? `🗣️ <b>附 · 大V风向 (1条)</b>${moreTag}` : `🗣️ <b>AI Leader Pick · 1 of ${slice.totalCelebs}</b>`,
-        `› <b>${handle}</b> · <a href="${url}">${conciseTitle}</a>`,
+        `› <b>${handle}</b> · ${mediaTag}<a href="${url}">${conciseTitle}</a>`,
         ""
       );
     }
@@ -2227,6 +2327,7 @@ export async function buildChannelWaveDmPayload(
       if (celebPick) {
         const rawT = titleOf(celebPick);
         const handle = escapeHtml(extractCelebHandleLabel(celebPick));
+        const mediaTag = getCelebMediaPrefix(celebPick);
         const cleanTitle = stripRedundantTweetPrefix(rawT, {
           name: handle.replace(/^@/, ""),
           handle: handle.startsWith("@") ? handle : "",
@@ -2236,7 +2337,7 @@ export async function buildChannelWaveDmPayload(
         const moreBadge = extraCelebs > 0 ? ` ${t(lang, "flashMoreLockedTag", { n: extraCelebs })}` : "";
         prefixLines.push(
           `${t(lang, "flashCelebSection")}${moreBadge}`,
-          `› <b>${handle}</b> · <a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
+          `› <b>${handle}</b> · ${mediaTag}<a href="${buildVipArticleDeepLink(env, celebPick.id)}">${concise}</a>`,
           ""
         );
       }

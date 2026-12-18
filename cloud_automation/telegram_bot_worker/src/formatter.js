@@ -284,8 +284,9 @@ export function stripRedundantTweetPrefix(text = "", { name = "", handle = "" } 
 }
 
 /**
- * Formats an authentic X (Twitter) native-feel post card WITHOUT "▍深度正文" / "▍FULL REPORT"
- * and WITHOUT duplicate title+body repetition or broken tofu 𝕏 glyphs.
+ * Formats an authentic X (Twitter) native-feel adaptive post card:
+ * - Adapts header badge dynamically to real media & content type (Video Demo / Multi-Photo / Visual / Launch / Insight)
+ * - NEVER emits "▍深度正文" / "▍FULL REPORT", duplicate title+body repetition, or broken tofu 𝕏 glyphs.
  */
 export function formatTweetCardHtml({
   xMeta = {},
@@ -294,6 +295,8 @@ export function formatTweetCardHtml({
   lang = "en",
   showOriginalEn = false,
   sampleBanner = "",
+  hasCover = false,
+  mediaCount = 0,
 } = {}) {
   const cjk = isCjkLang(lang);
   const name = String(xMeta.name || "AI Leader")
@@ -304,13 +307,24 @@ export function formatTweetCardHtml({
   const verifiedBadge = xMeta.verified ? " ☑️" : "";
   const handleHtml = handle ? `  <code>${escapeHtml(handle)}</code>` : "";
   const shortDate = String(pubDate || "").slice(5, 16).replace("T", " ").replace(/^\d{4}-/, "");
-  const modeLabel = cjk
-    ? showOriginalEn
-      ? "X 英文原文"
-      : "X 原声精译"
-    : showOriginalEn
-      ? "X Original"
-      : "X Post";
+
+  const hasVideo = Boolean(xMeta.has_video || xMeta.video_url);
+  const totalPhotos = Math.max(Number(mediaCount) || 0, hasCover ? 1 : 0);
+  const rawBody = String(body || "");
+  const isLaunchOrTech = /\b(release|launch|open[- ]source|github|benchmark|swe-bench|agent|weights|api|claude|gpt|gemini|deepseek)\b|开源|发布|上线|基准/i.test(rawBody);
+
+  let modeLabel = cjk ? "🧠 X 前沿洞察" : "🧠 X Leader Insight";
+  if (showOriginalEn) {
+    modeLabel = cjk ? "🔤 X 英文原文" : "X Original";
+  } else if (hasVideo) {
+    modeLabel = cjk ? "🎬 X 视频实测" : "🎬 X Video Demo";
+  } else if (totalPhotos > 1) {
+    modeLabel = cjk ? `🖼️ X 多图拆解 (${totalPhotos}P)` : `🖼️ X Visual Thread (${totalPhotos}P)`;
+  } else if (totalPhotos === 1) {
+    modeLabel = cjk ? "📸 X 现场图文" : "📸 X Visual Post";
+  } else if (isLaunchOrTech) {
+    modeLabel = cjk ? "🚀 X 重磅实战" : "🚀 X Launch & Tech";
+  }
   const datePart = shortDate ? ` · ${escapeHtml(shortDate)} UTC` : "";
 
   const headerHtml =
@@ -330,7 +344,7 @@ export function formatTweetCardHtml({
   if (xMeta.views) metricParts.push(`👁️ ${escapeHtml(xMeta.views)}`);
   const metricsLine = metricParts.length ? `\n\n<code>────────────────────</code>\n${metricParts.join("   ")}` : "";
 
-  const footerLine = `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "X 原声" : "X Post"}${handle ? ` (${escapeHtml(handle)})` : ""}</i>`;
+  const footerLine = `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "高价值 X 精选" : "Curated X Voice"}${handle ? ` (${escapeHtml(handle)})` : ""}</i>`;
   const bannerHtml = sampleBanner ? `\n${sampleBanner.trim()}` : "";
 
   const fullText = `${headerHtml}\n<code>────────────────────</code>\n\n${bodyHtml}${metricsLine}${bannerHtml}${footerLine}`;

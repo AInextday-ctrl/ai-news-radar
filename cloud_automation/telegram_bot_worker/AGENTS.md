@@ -45,9 +45,9 @@
    - **推文与工具严格纯付费（`celebrity` / `tools` / `freebies` / `consumer_ai` / `playbooks` / `prompts`）**：
      - 仅保留 **1 个免费样板**（`xfeed:0`、`tools` TOP 10、`freebies`/`consumer_ai` 末位样板；经频道 `vip_` 深链进入时因 `isVipLink: true` 同样不放行）；其余全部强锁为 AI VIP 专属，**即使账户满积分也无法兑换**，锁定卡片（`sendStrictVipFeatureNotice`）严禁附带签到领积分误导按钮。
    - **状态哨兵与深链单测注意**：`handleCheckinAction` 与 `lang:` 回调处理 `pending_article_id` 时须跳过 `__` 前缀非文章哨兵（如 `__search_ai__` / `__search_fin__`）；因 `rt_` 深链按 `payload.slice(3)` 解析，编写测试 mock ID 时勿重复加 `rt_` 前缀。
-5. **推文 (`celebrity`) 专属 X 卡片排版与零方块字铁律**：
-   - `celebrity` 推文必须走 `formatTweetCardHtml` / `sendSingleXArticleDm` 专属轻量卡片，严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或重复标题与正文；
-   - 严禁使用易在部分端渲染为豆腐块 `▯` 的数学粗体符号 `𝕏`（`\uD835\uDD4F`），统一归一化为普通 `X` 并剥离重复的 `Author:` / `@handle:` 前缀；
+5. **推文 (`celebrity`) 每日动态择优、自适应卡片与图视频必呈铁律**：
+   - `celebrity` 推文（含 `curator_engine.py`、`scripts/telegram_sync.py`、`broadcaster.js`、`bot.js` `sendXFeedCardDm`）**严禁固定白名单模板或无条件按时间盲排**：每日按 **视频/多图载体权重 + 真实互动量 + AI 核心技术干货 + 24h 新鲜度** 动态筛选最优条目，剔除政治/Meme 脑腐号及虚构占位指标（如 `186.5k`/`152.0k`），并完整透传 `media_urls` → `inline_images` 与 `video_url`；
+   - Telegram 内走 `formatTweetCardHtml` 依据真实多媒体载体与内容动态生成头部徽章（`🎬 X 视频实测` / `🖼️ X 多图拆解` / `📸 X 现场图文` / `🚀 X 重磅实战` / `🧠 X 前沿洞察`），经 `deliverTweetMediaAndCard` 直出 MP4 原生视频（`sendVideo`）、高清图片（`sendPhoto`）与多图相册（`sendMediaGroup`），严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或出现豆腐块 `𝕏`（`\uD835\uDD4F`）；
    - `scripts/telegram_sync.py` 同步推送前须对 `news` 条目二次拦截含付费墙语料的数据。
 
 ---
