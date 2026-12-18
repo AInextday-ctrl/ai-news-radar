@@ -24,6 +24,7 @@ import {
   buildVipArticleDeepLink,
   buildVipBriefingCard,
   curateVipBriefingSlice,
+  isLowValueCelebrityArticle,
   pickValuableCelebForFlash,
   pushFinanceBreakingFlash,
   pushFinanceScheduledDigest,
@@ -3852,4 +3853,62 @@ test("dynamic celebrity curation ranks high-value visual & video posts #1 with a
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("celebrity curation blocks SaaS lead-gen ads, disclosed ads, crypto promos, and promoted low-like videos", () => {
+  const saasPromo = {
+    id: "promo_rox",
+    category: "celebrity",
+    source: "X · @ishanmkh",
+    author: JSON.stringify({ handle: "@ishanmkh", likes: "123", views: "169.4k", retweets: "32", video_url: "https://video.twimg.com/v.mp4", has_video: true }),
+    title_en: "Today, we’re launching @rox_ai: the long-horizon Revenue Agent. Migrate off of Salesforce. Get early access today: http://rox.com/contact",
+    body_en: "What happens if you give an AI agent a $1B quota? Today, we’re launching the next generation of @rox_ai: the long-horizon Revenue Agent. Migrate off of Salesforce. Get early access today: http://rox.com/contact",
+    published_at: "2026-12-17T19:07:45Z",
+  };
+  const disclosedAd = {
+    id: "ad_post",
+    category: "celebrity",
+    source: "X · @devbuilder",
+    author: JSON.stringify({ handle: "@devbuilder", likes: "400", views: "20k", retweets: "20" }),
+    title_en: "Ad: I gave a new coding model one prompt to build a 3D game",
+    body_en: "Ad: I gave a new coding model one prompt to build a 3D game in HTML.",
+    published_at: "2026-12-17T18:00:00Z",
+  };
+  const cryptoAgent = {
+    id: "crypto_sui",
+    category: "celebrity",
+    source: "X · @SuiNetwork",
+    author: JSON.stringify({ handle: "@SuiNetwork", likes: "109", views: "10.6k" }),
+    title_en: "Sui Agent Payments lets blockchain wallets spend on-chain",
+    body_en: "Sui Agent Payments for on-chain memecoin settlement.",
+    published_at: "2026-12-17T18:10:00Z",
+  };
+  const paidVideoLowRatio = {
+    id: "paid_ratio",
+    category: "celebrity",
+    source: "X · @randomstartup",
+    author: JSON.stringify({ handle: "@randomstartup", likes: "59", views: "282.9k", retweets: "12", video_url: "https://video.twimg.com/p.mp4", has_video: true }),
+    title_en: "Introducing Rustify CLI for rewrites",
+    body_en: "Drop in a repo. Rewrite slow parts using any AI agent.",
+    published_at: "2026-12-17T19:00:00Z",
+  };
+  const vipRelease = {
+    id: "vip_bfl",
+    category: "celebrity",
+    source: "X · @bfl_ai",
+    author: JSON.stringify({ handle: "@bfl_ai", likes: "920", views: "95k", retweets: "140", has_video: true }),
+    title_en: "FLUX 3.1 Image and Video weights via FLUX MCP",
+    body_en: "FLUX 3.1 Image and Video are now available via FLUX MCP. P.S. Request early access to FLUX Agent.",
+    published_at: "2026-12-17T17:00:00Z",
+  };
+
+  assert.equal(isLowValueCelebrityArticle(saasPromo), true);
+  assert.equal(isLowValueCelebrityArticle(disclosedAd), true);
+  assert.equal(isLowValueCelebrityArticle(cryptoAgent), true);
+  assert.equal(isLowValueCelebrityArticle(paidVideoLowRatio), true);
+  assert.equal(isLowValueCelebrityArticle(vipRelease), false, "Curated frontier AI labs must not be suppressed");
+
+  const picked = pickValuableCelebForFlash([saasPromo, disclosedAd, cryptoAgent, paidVideoLowRatio, vipRelease]);
+  assert.equal(picked.pick?.id, "vip_bfl");
+  assert.equal(picked.extraCount, 0);
 });

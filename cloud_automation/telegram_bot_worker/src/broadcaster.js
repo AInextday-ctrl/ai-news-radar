@@ -1053,24 +1053,59 @@ function _parseMetricNum(raw) {
   return Number.isFinite(n) ? n * mult : 0;
 }
 
+const VIP_CELEB_HANDLE_RE = /^(?:@)?(sama|karpathy|ylecun|demishassabis|ilyasut|darioamodei|gdb|elonmusk|finkd|satyanadella|sundarpichai|andrewyng|drjimfan|jeffdean|drfeifei|aravsrinivas|arthurmensch|aidangomez|boztank|thsottiaux|polynoamial|officiallogank|swyx|danshipper|levelsio|amasad|fchollet|emollick|simonw|gergelyorosz|omarsar0|addyosmani|snowmaker|openai|openaidevs|anthropicai|claudeai|claudedevs|deepseek_ai|googledeepmind|googleai|googleaistudio|xai|mistralai|cursor_ai|huggingface|metaai|aiatmeta|msftresearch|nvidia|nvidiaai|bfl_ml|bfl_ai|arena|mercor|vercel|rauchg|perplexityai|perplexity_ai)$/i;
+
+const SLOP_CELEB_HANDLE_RE = /(thelastrefuge2|adi_8xx|dummerspast39|averymonroe_1|hwaifu34|monicaanan59099|0sean__|aiden_tech_ai|retrochainer|ishanmkh|rox_ai|suinetwork|lineabuild|glennbeck|kick|albertaradios|latexbunny00|loneloom_|sanrotasu0216|mtslive|jam_etc_art|aftersell|heytoha|code_santrexai|manishkumar_dev|erkamyaman_ng|deitaone|kherah4|collinsmbaka|oglamozda|wisdomofpower1|alwitw2|diademutd|cyrilxbt|mtave0128|0xaminhajj|kengdaica|web3_tech_|blockstercom)/i;
+
+const CELEB_DISCLOSED_AD_RE = /(?:^\s*(?:ad|advertisement|sponsored|promo)\s*[:：\-—]|(?:^|\s)(?:#ad|#sponsored|paid\s+partnership)\b)/im;
+
+const CELEB_SAAS_PROMO_RE = /(?:\b(?:get|request|claim)\s+early\s+access\b|\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|\bjoin\s+(?:the\s+)?waitlist\b|\bstart\s+(?:your\s+)?free\s+trial\b|\buse\s+(?:promo\s+)?code\b|https?:\/\/[^\s]+\/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|\bmigrate\s+off\s+(?:of\s+)?salesforce\b|\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|\benterprise\s+accounts\s+by\s+eoq\b|\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|\bintroducing\s+the\s+aftersell\b|\bsmart\s+ring\s+turn\s+into\b|\$\d+(?:\.\d+)?k\s*\/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b)/i;
+
 export function isLowValueCelebrityArticle(a) {
   if (!a || a.category !== "celebrity") return true;
   const meta = _parseCelebXMeta(a);
-  if (/(thelastrefuge2|adi_8xx|dummerspast39|averymonroe_1|hwaifu34|monicaanan59099|0sean__|aiden_tech_ai|retrochainer)/i.test(meta.handle)) {
+  if (SLOP_CELEB_HANDLE_RE.test(meta.handle)) {
     return true;
   }
-  const text = `${a.title_en || ""} ${a.title_zh || ""} ${a.body_en || ""}`;
-  return /(giveaway|win\s+1\s+year|retweet\s+to\s+win|airdrop|memecoin|\$sol\b|\$xrp\b|tung\s+tung|brainrot|neuro\s+weapons|bieng\s+tortured)/i.test(text);
+  const bodyOrTitle = String(a.body_en || a.title_en || "").trim();
+  const fullText = `${meta.handle} ${a.title_en || ""} ${a.title_zh || ""} ${a.body_en || ""} ${a.author || ""}`;
+  if (/(giveaway|win\s+1\s+year|retweet\s+to\s+win|airdrop|memecoin|\$sol\b|\$eth\b|\$btc\b|\$xrp\b|\$pepe\b|tung\s+tung|brainrot|neuro\s+weapons|bieng\s+tortured|latex\s+fits|#sfxmakeup|#shtwt|\bbl4de\b|\bglobalist\b|\bonlyfans\b|\bll\.b\b|\bll\.m\b|#corporatelaw|#lawyer|no\s+brush\s+engine)/i.test(fullText)) {
+    return true;
+  }
+  if (CELEB_DISCLOSED_AD_RE.test(bodyOrTitle)) {
+    return true;
+  }
+  const cleanHandle = String(meta.handle || "").replace(/^x\s*·\s*/i, "").trim();
+  const isVip = VIP_CELEB_HANDLE_RE.test(cleanHandle);
+  if (!isVip) {
+    if (/(?:\b(?:crypto|web3|blockchain|on[- ]?chain|tokenomics|memecoin|airdrop|presale|whitelist\s+mint|free\s+mint|pump\.fun|make\.fun)\b|\bgive\s+away\b.*\bnft\b|\bgenesis\s+(?:raffle|collection)\b|\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol)\b)/i.test(fullText)) {
+      return true;
+    }
+    const isLongformNotes = bodyOrTitle.length >= 1600 && (bodyOrTitle.includes("00:00") || bodyOrTitle.includes("Timestamps:"));
+    if (!isLongformNotes && CELEB_SAAS_PROMO_RE.test(bodyOrTitle)) {
+      return true;
+    }
+    const views = _parseMetricNum(meta.views);
+    const likes = _parseMetricNum(meta.likes);
+    const isFake = (views === 186500 || views === 152000) && (likes === 45800 || likes === 38200);
+    if (!isFake && views >= 10000 && likes > 0 && likes / views < 0.003 && likes < 350) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function scoreCelebrityArticle(a, refMaxMs = 0) {
   if (!a) return -1000;
   const meta = _parseCelebXMeta(a);
   const text = String(a.body_en || a.title_en || a.title_zh || a.summary_en || a.summary_zh || "").trim();
+  const cleanHandle = String(meta.handle || "").replace(/^x\s*·\s*/i, "").trim();
+  const isVip = VIP_CELEB_HANDLE_RE.test(cleanHandle);
   const isRt = /^RT\s+@/i.test(text);
   const isReply = text.startsWith("@");
   let score = isRt ? -50 : 40;
   if (isLowValueCelebrityArticle(a)) score -= 80;
+  if (isVip) score += 18;
   if (meta.hasVideo) score += 45;
   if (meta.coverImage || meta.inlineCount > 0) score += 26 + Math.min(meta.inlineCount, 4) * 6;
   if (text.length >= 45) score += 20;
@@ -1085,7 +1120,11 @@ export function scoreCelebrityArticle(a, refMaxMs = 0) {
   const views = _parseMetricNum(meta.views);
   const isFake = (views === 186500 || views === 152000) && (likes === 45800 || likes === 38200);
   if (!isFake && (likes > 0 || views > 0)) {
-    score += Math.log10(1 + likes + rts * 2 + views * 0.02) * 14;
+    const cappedViews = Math.min(views, Math.max(likes, 1) * 120);
+    score += Math.log10(1 + likes + rts * 2.5 + cappedViews * 0.015) * 14;
+    if (!isVip && views >= 5000 && likes / views < 0.004) {
+      score -= 45;
+    }
   }
   if (refMaxMs > 0 && a.published_at) {
     const pubMs = Date.parse(a.published_at);

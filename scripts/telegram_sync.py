@@ -38,10 +38,14 @@ if WORKSPACE_DIR not in sys.path:
 
 import copy
 from crawlers.content_filters import (
+    SLOP_X_HANDLES,
+    VIP_X_HANDLES,
     is_ad_or_promo_image,
     is_blocked_syndication_target,
+    is_low_value_or_promo_tweet,
     is_low_value_roundup_or_promo,
     is_paywall_or_login_noise,
+    is_vip_x_handle,
     sanitize_editorial_text_fields,
 )
 from crawlers.editorial_dom import classify_playable_video_url, is_valid_editorial_image_bytes
@@ -75,32 +79,13 @@ PREMIUM_SOURCES = {
     "Forbes",
 }
 
-TIER1_AI_LEADERS = {
-    "@sama", "@elonmusk", "@karpathy", "@ylecun", "@demishassabis", "@sundarpichai",
-    "@satyanadella", "@darioamodei", "@gregbrockman", "@gdb", "@fchollet", "@drjimfan",
-    "@emollick", "@bindureddy", "@rowancheung", "@openai", "@openaidevs", "@anthropicai",
-    "@claudeai", "@googledeepmind", "@googleai", "@xai", "@aiatmeta", "@nvidia",
-    "@huggingface", "@perplexity_ai", "@aravsrinivas", "@cursor_ai", "@jeffdean",
-    "@ilyasut", "@mustafasuleyman", "@timsweeneyepic", "@mattshumer_", "@rohanpaul_ai",
-    "@higgsfield_ai", "@willdepue", "@thsottiaux", "@arena", "@vercel", "@rauchg",
-    "@levelsio", "@swyx", "@simonw", "@amasad", "@bcherny", "@steipete", "@hardmaru",
+TIER1_AI_LEADERS = {f"@{h}" for h in VIP_X_HANDLES} | {
+    "@aiatmeta", "@nvidia", "@perplexity_ai", "@emollick", "@simonw",
+    "@levelsio", "@swyx", "@amasad", "@bcherny", "@steipete", "@hardmaru",
     "@goodfellow_ian", "@lexfridman", "@chamath", "@paulg", "@pmarca", "@balajis",
 }
 
-SPAM_TWEET_RE = re.compile(
-    r"(giveaway|win\s+1\s+year|赢得\s*1\s*年|retweet\s+to\s+win|airdrop|drop\s+your\s+wallet|"
-    r"free\s+claude\s+pro|comment\s+['\"]|follow\s+\+\s+rt|memecoin|\$sol\b|\$eth\b|\$btc\b|\$xrp\b|\$pepe\b|"
-    r"tung\s+tung|brainrot|neuro\s+weapons|cognitive\s+warfare|bieng\s+tortured|farming\s+engagement)",
-    re.I,
-)
-
-LOW_SIGNAL_HANDLES = {
-    "@dear_autumn0403", "@arabnewspk", "@philippinestar", "@soayeb_0x",
-    "@slash1sol", "@aiden_tech_ai", "@sadcreatortalks", "@retrochainer",
-    "@sonofpeace0001", "@joyasweets", "@coolcha41", "@2xnmore",
-    "@thelastrefuge2", "@adi_8xx", "@dummerspast39", "@averymonroe_1",
-    "@hwaifu34", "@monicaanan59099", "@0sean__",
-}
+LOW_SIGNAL_HANDLES = {f"@{h}" for h in SLOP_X_HANDLES}
 
 AI_TECH_SUBSTANCE_RE = re.compile(
     r"\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|"
@@ -132,10 +117,16 @@ def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h
     if handle and not handle.startswith("@"):
         handle = f"@{handle}"
     text = f"{item.get('title_en', '')} {item.get('title_zh', '')} {item.get('full_text_en', '')} {item.get('author_role', '')}"
-    if handle in LOW_SIGNAL_HANDLES or SPAM_TWEET_RE.search(text):
+    is_tier1 = handle in TIER1_AI_LEADERS or is_vip_x_handle(handle)
+    if handle in LOW_SIGNAL_HANDLES:
+        return (-1, 0.0, 0.0, "")
+    if is_low_value_or_promo_tweet(
+        item,
+        is_vip=is_tier1,
+        require_substantive_ai=not is_tier1,
+    ):
         return (-1, 0.0, 0.0, "")
 
-    is_tier1 = handle in TIER1_AI_LEADERS
     if not is_tier1 and not AI_TECH_SUBSTANCE_RE.search(text):
         return (-1, 0.0, 0.0, "")
 
@@ -165,13 +156,15 @@ def _score_celebrity_item(item: Dict[str, Any], cutoff_24h: str = "", cutoff_48h
     verified = bool(metrics.get("verified"))
     is_fake_placeholder = (views in (186_500.0, 152_000.0) and likes in (45_800.0, 38_200.0))
 
-    eng_score = 0.0 if is_fake_placeholder else math.log10(1.0 + likes + rts * 2.0 + views * 0.02) * 14.0
+    capped_views = min(views, max(likes, 1.0) * 120.0)
+    eng_score = 0.0 if is_fake_placeholder else math.log10(1.0 + likes + rts * 2.5 + capped_views * 0.015) * 14.0
+    low_ratio_penalty = -45.0 if (not is_tier1 and views >= 5_000.0 and (likes / views) < 0.004) else 0.0
     media_score = (42.0 if has_video else 0.0) + ((24.0 + min(len(media_urls), 4) * 5.0) if has_img else 0.0)
     tech_bonus = 18.0 if re.search(r"\b(release|launch|open[- ]source|github|benchmark|swe-bench|agent|reasoning|paper|demo|architecture|api|weights|claude|gpt|gemini|deepseek)\b", raw_en, re.I) else 0.0
     reply_penalty = -22.0 if (raw_en.startswith("@") and not has_media) else 0.0
     author_boost = 20.0 if is_tier1 else (8.0 if verified and (likes >= 30 or views >= 3_000) else 0.0)
 
-    total_value = round(media_score + eng_score + tech_bonus + author_boost + reply_penalty + (8.0 if len(substantive) >= 160 else 0.0), 2)
+    total_value = round(media_score + eng_score + tech_bonus + author_boost + reply_penalty + low_ratio_penalty + (8.0 if len(substantive) >= 160 else 0.0), 2)
     tier_compat = 2.0 if total_value >= 65.0 else (1.0 if total_value >= 35.0 else 0.0)
     return (freshness, tier_compat, total_value, pub)
 
@@ -371,6 +364,15 @@ def transform_item_for_worker(
         url=str(item.get("url") or ""),
     ):
         return None
+    if cat == "celebrity":
+        celeb_handle = str(item.get("author_handle") or item.get("author") or "").strip().lstrip("@").lower()
+        is_celeb_vip = f"@{celeb_handle}" in TIER1_AI_LEADERS or is_vip_x_handle(celeb_handle)
+        if is_low_value_or_promo_tweet(
+            item,
+            is_vip=is_celeb_vip,
+            require_substantive_ai=not is_celeb_vip,
+        ):
+            return None
 
     # Pack structured X (Twitter) metadata (name, handle, verified, video_url, metrics) for X-style feed rendering!
     author_field = str(item.get("author") or "").strip()

@@ -1097,4 +1097,223 @@ def scrub_poisoned_news_item(item: Dict[str, Any]) -> bool:
     return scrubbed
 
 
+# =========================================================================
+# Social / X (Twitter) Tweet Anti-Ad, Anti-Crypto & Technical Substance Filter
+# =========================================================================
+
+VIP_X_HANDLES: Set[str] = {
+    # Core lab leaders & scientists
+    "sama", "karpathy", "ylecun", "demishassabis", "ilyasut", "darioamodei",
+    "gdb", "elonmusk", "finkd", "satyanadella", "sundarpichai", "andrewyng",
+    "drjimfan", "jeffdean", "drfeifei", "aravsrinivas", "arthurmensch", "aidangomez",
+    "boztank", "jasonwei", "_jasonwei", "markchen90", "woj_zaremba", "johnschulman2",
+    "amandaaskell", "ch402", "jackclarksf", "percyliang", "pabbeel", "svlevine",
+    "chelseabfinn", "chrmanning", "danqic", "npew", "danhendrycks", "paul_christiano",
+    "janleike", "leopoldasch", "dwarkesh_sp", "tegmark", "esyudkowsky",
+    "clementdelangue", "tunguz", "kantrowitz", "goodfellow_ian", "lexfridman",
+    # Engineers, researchers & top tech chroniclers
+    "thsottiaux", "polynoamial", "officiallogank", "swyx", "danshipper",
+    "aaronlevie", "alliekmiller", "jasonlk", "eladgil", "benthompson", "lennysan",
+    "alexandr_wang", "bindureddy", "svpino", "rowancheung", "samyamiam",
+    "mikeyk", "alexalbert__", "kevin_t_ngo", "hwchase17", "jerryjliu0",
+    "levelsio", "amasad", "emostaque", "fchollet", "emollick", "simonw",
+    "rauchg", "rohanpaul_ai", "higgsfield_ai", "willdepue", "mattshumer_",
+    "bcherny", "steipete", "hardmaru", "mustafasuleyman", "timsweeneyepic",
+    "chamath", "paulg", "pmarca", "balajis", "gergelyorosz", "omarsar0",
+    "addyosmani", "snowmaker",
+    # Official frontier labs & core dev tools
+    "openai", "openaidevs", "anthropicai", "claudeai", "claudedevs",
+    "deepseek_ai", "googledeepmind", "googleai", "googleaistudio", "xai",
+    "mistralai", "cursor_ai", "huggingface", "metaai", "aiatmeta",
+    "msftresearch", "nvidiaai", "nvidia", "alibaba_qwen", "moonshotai",
+    "zhipuai", "minimax_ai", "stepfun_ai", "cohere", "perplexityai",
+    "perplexity_ai", "langchainai", "llama_index", "ollama", "lmstudioai",
+    "vllm_project", "sgl_project", "unslothai", "crewaiinc", "replit", "v0",
+    "vercel", "stackblitz", "codeiumdev", "togethercompute", "groqinc",
+    "bfl_ml", "bfl_ai", "midjourney", "runwayml", "luma_ai", "kling_ai",
+    "hailuo_ai", "suno_ai_", "elevenlabsio", "artificialanlys", "arena",
+    "palantirtech", "snowflakedb", "databricks", "scale_ai",
+}
+
+SLOP_X_HANDLES: Set[str] = {
+    "thelastrefuge2", "adi_8xx", "dummerspast39", "averymonroe_1",
+    "hwaifu34", "dear_autumn0403", "arabnewspk", "philippinestar",
+    "soayeb_0x", "slash1sol", "aiden_tech_ai", "2xnmore", "retrochainer",
+    "sadcreatortalks", "sonofpeace0001", "joyasweets", "coolcha41",
+    "monicaanan59099", "0sean__",
+    # Repeat B2B SaaS ads, crypto promos & off-topic spam handles
+    "ishanmkh", "rox_ai", "suinetwork", "lineabuild", "glennbeck", "kick",
+    "albertaradios", "latexbunny00", "loneloom_", "sanrotasu0216", "mtslive",
+    "jam_etc_art", "aftersell", "heytoha", "code_santrexai", "manishkumar_dev",
+    "erkamyaman_ng", "deitaone", "kherah4", "collinsmbaka", "oglamozda",
+    "wisdomofpower1", "alwitw2", "diademutd", "cyrilxbt", "mtave0128",
+    "0xaminhajj", "kengdaica", "web3_tech_", "blockstercom",
+}
+
+X_DISCLOSED_AD_RE = re.compile(
+    r"(?:^\s*(?:ad|advertisement|sponsored|promo)\s*[:：\-—]|(?:^|\s)(?:#ad|#sponsored|paid\s+partnership)\b)",
+    re.I,
+)
+
+X_SAAS_PROMO_CTA_RE = re.compile(
+    r"(\b(?:get|request|claim)\s+early\s+access\b|"
+    r"\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|"
+    r"\bjoin\s+(?:the\s+)?waitlist\b|"
+    r"\bstart\s+(?:your\s+)?free\s+trial\b|"
+    r"\bsign\s+up\s+(?:today|now)\b|"
+    r"\buse\s+(?:promo\s+)?code\b|"
+    r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b)",
+    re.I,
+)
+
+X_B2B_SALES_PITCH_RE = re.compile(
+    r"(what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|"
+    r"\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|"
+    r"\bmigrate\s+off\s+(?:of\s+)?salesforce\b|"
+    r"\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|"
+    r"\benterprise\s+accounts\s+by\s+eoq\b|"
+    r"\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|"
+    r"\bintroducing\s+the\s+aftersell\b|"
+    r"\bsmart\s+ring\s+turn\s+into\b|"
+    r"\$\d+(?:\.\d+)?k\s*/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|"
+    r"\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b|"
+    r"\bfor\s+just\s+\$\d+(?:\.\d+)?/(?:mo|month)\b)",
+    re.I,
+)
+
+X_CRYPTO_WEB3_RE = re.compile(
+    r"(\b(?:crypto|web3|blockchain|on[- ]?chain|nft|nfts|memecoin|airdrop|tokenomics|"
+    r"presale|whitelist\s+mint|free\s+mint|cashtag|pump\.fun|make\.fun|dex)\b|"
+    r"\$(?:sol|eth|btc|xrp|pepe)\b|"
+    r"\bgive\s+away\b.*\bnft\b|"
+    r"\bgenesis\s+(?:raffle|collection)\b|"
+    r"\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol|teneo_protocol)\b)",
+    re.I,
+)
+
+X_OFFTOPIC_JUNK_RE = re.compile(
+    r"(latex\s+fits|#katiesigmond|#sfxmakeup|#shtwt|\bbl4de\b|\bglobalist\b|\bmaga\b|"
+    r"\bll\.b\b|\bll\.m\b|#corporatelaw|#lawyer|"
+    r"\bsubmit\s+your\s+music\s+to:\b|\bonlyfans\b|\bfansly\b|\bdildo\b|\bhentai\b|\bfuta\b|"
+    r"\btung\s+tung\b|\bbrainrot\b|\bno\s+brush\s+engine\b|"
+    r"\bneuro\s+weapons\b|\bbieng\s+tortured\b|\bretweet\s+to\s+win\b|\bfree\s+claude\s+pro\b|"
+    r"\bwin\s+1\s+year\b|赢得\s*1\s*年|\bgiveaway\b|\bdrop\s+your\s+wallet\b|follow\s+\+\s+rt|"
+    r"\bfarming\s+engagement\b|\bboilerplate\s+internet\s+summary\b)",
+    re.I,
+)
+
+X_STRICT_AI_SUBSTANCE_RE = re.compile(
+    r"\b(ai|artificial\s+intelligence|llm|llms|gpt(?:-\d+(?:\.\d+)?)?|chatgpt|"
+    r"claude|gemini|deepseek|qwen|llama|mistral|grok|astra|flux|sora|kling|wan|muse|"
+    r"openai|anthropic|deepmind|huggingface|agentic|ai\s+agents?|multi-agent|"
+    r"agent\s+(?:harness|loop|framework|sdk|memory|evals?)|"
+    r"mcp|rag|vlm|tts|asr|whisper|copilot|codex|cursor|comfyui|ollama|vllm|gguf|lora|"
+    r"embedding|neural|foundation\s+model|open[- ]weights|"
+    r"open[- ]source\s+(?:model|agent|benchmark|llm)|benchmark|swe-bench|"
+    r"reasoning|transformer|diffusion|robotics|nvidia|gpu|tpu|agi|compute|inference|"
+    r"fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|weights|evals?|prompt(?:s|ing)?|"
+    r"vibe[- ]?cod(?:e|ing)|vibecod(?:e|ing)|attention\s+layer|self-attention|mocap|vggt|"
+    r"github|deep\s+learning|machine\s+learning)\b",
+    re.I,
+)
+
+
+def parse_social_metric_number(val: Any) -> float:
+    """Parse compact social metric counts like '101.6k' or '1.2M' into float."""
+    s = str(val or "").strip().lower().replace(",", "")
+    if not s:
+        return 0.0
+    mult = 1_000_000.0 if s.endswith("m") else (1_000.0 if s.endswith("k") else 1.0)
+    try:
+        return float(s.rstrip("mk")) * mult
+    except ValueError:
+        return 0.0
+
+
+def is_vip_x_handle(handle: str = "") -> bool:
+    """Return True if an X handle belongs to a curated Tier-1 AI leader or flagship lab."""
+    h = str(handle or "").strip().lstrip("@").lower()
+    return bool(h and h in VIP_X_HANDLES)
+
+
+def detect_low_value_or_promo_tweet(
+    item: Optional[Dict[str, Any]] = None,
+    *,
+    text: str = "",
+    title_zh: str = "",
+    author_handle: str = "",
+    author_name: str = "",
+    author_role: str = "",
+    metrics: Optional[Dict[str, Any]] = None,
+    is_vip: Optional[bool] = None,
+    require_substantive_ai: bool = True,
+) -> Tuple[bool, str]:
+    """
+    Detect disclosed ads, B2B SaaS lead-gen pitches, crypto/NFT promos, NSFW/off-topic
+    noise, hashtag-only AI spam, and low-engagement promoted videos on X/Threads posts.
+    """
+    src = item if isinstance(item, dict) else {}
+    h = str(author_handle or src.get("author_handle") or src.get("author") or "").strip().lstrip("@").lower()
+    raw_en = str(
+        text
+        or src.get("full_text_en")
+        or src.get("content_snippet")
+        or src.get("title_en")
+        or src.get("title")
+        or ""
+    ).strip()
+    zh = str(title_zh or src.get("title_zh") or src.get("summary_zh") or "").strip()
+    a_name = str(author_name or src.get("author") or "").strip()
+    a_role = str(author_role or src.get("author_role") or "").strip()
+    m = metrics if isinstance(metrics, dict) else (src.get("metrics") if isinstance(src.get("metrics"), dict) else {})
+
+    vip_flag = is_vip_x_handle(h) if is_vip is None else bool(is_vip)
+
+    if h in SLOP_X_HANDLES:
+        return True, f"slop_handle:{h}"
+
+    if X_DISCLOSED_AD_RE.search(raw_en):
+        return True, "disclosed_ad"
+
+    bio_and_text = f"{h} {a_name} {a_role} {raw_en} {zh}"
+    if X_OFFTOPIC_JUNK_RE.search(bio_and_text):
+        return True, "offtopic_or_nsfw_junk"
+
+    if not vip_flag:
+        if X_CRYPTO_WEB3_RE.search(bio_and_text):
+            return True, "crypto_web3_promo"
+
+        if X_B2B_SALES_PITCH_RE.search(raw_en):
+            return True, "b2b_sales_pitch"
+
+        # Exempt multi-section long-form interview breakdowns (e.g. podcast show notes)
+        is_longform_notes = len(raw_en) >= 1600 and ("00:00" in raw_en or "Timestamps:" in raw_en)
+        if not is_longform_notes and X_SAAS_PROMO_CTA_RE.search(raw_en):
+            return True, "saas_leadgen_cta"
+
+        # Strip #hashtags, @mentions and URLs so unrelated posts cannot slip through via #AI / #LLM tags
+        if require_substantive_ai:
+            sub = re.sub(r"https?://\S+|@\w+|#[\w-]+", "", raw_en)
+            sub = re.sub(r"\s+", " ", sub).strip()
+            if not X_STRICT_AI_SUBSTANCE_RE.search(sub):
+                return True, "no_substantive_ai_topic"
+
+        # Guard against paid Amplify / promoted videos with high impressions but flat organic likes
+        views = parse_social_metric_number(m.get("views"))
+        likes = parse_social_metric_number(m.get("likes"))
+        is_fake_placeholder = views in (186_500.0, 152_000.0) and likes in (45_800.0, 38_200.0)
+        if not is_fake_placeholder and views >= 10_000 and likes > 0:
+            if (likes / views) < 0.003 and likes < 350:
+                return True, f"low_engagement_ratio:{int(likes)}/{int(views)}"
+
+    return False, ""
+
+
+def is_low_value_or_promo_tweet(*args: Any, **kwargs: Any) -> bool:
+    """Boolean wrapper around detect_low_value_or_promo_tweet for streamlined gates."""
+    flagged, _ = detect_low_value_or_promo_tweet(*args, **kwargs)
+    return flagged
+
+
+
 

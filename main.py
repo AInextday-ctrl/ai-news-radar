@@ -26,6 +26,7 @@ from fetcher import fetch_all_sources, get_chatbot_arena_top5, get_arxiv_curated
 from processor import process_items_batch, clean_news_text, generate_smart_fallback_summary, free_translate_zh, free_translate_en
 from config import CATEGORIES, AI_CREATORS
 from viral_video_engine import is_promotional_or_junk, parse_youtube_views, MIN_DYNAMIC_VIDEO_VIEWS, interleave_videos_by_creator
+from crawlers.content_filters import is_low_value_or_promo_tweet, is_vip_x_handle
 
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
@@ -536,50 +537,33 @@ def is_meaningful_tweet(it: dict) -> bool:
     if re.fullmatch(r'https?://\S+', text):
         return False
 
-    # 0. 严厉拦截 Web3 / Crypto 币圈营销、非 AI 政治及低俗AI脑腐短视频噪音
+    # 0. 严厉拦截 Web3 / Crypto 币圈营销、B2B SaaS 引流广告、低俗脑腐与仅靠 #标签 蹭热度的非 AI 杂帖
     handle_clean = str(it.get("author_handle") or it.get("author") or "").lower().lstrip("@").strip()
-    slop_handles = {
-        "thelastrefuge2", "adi_8xx", "dummerspast39", "averymonroe_1",
-        "hwaifu34", "dear_autumn0403", "arabnewspk", "philippinestar",
-        "soayeb_0x", "slash1sol", "aiden_tech_ai", "2xnmore", "retrochainer",
-    }
-    if handle_clean in slop_handles:
-        return False
 
-    text_lower = f"{text} {it.get('title_zh') or ''} {it.get('summary_zh') or ''} {it.get('author_role') or ''}".lower()
-    crypto_spam_keywords = [
-        "xdcnetwork", "concordium", "airdrop", "memecoin", "presale",
-        "tokenomics", "$sol", "$eth", "$btc", "$xrp", "$pepe", "crypto payment",
-        "web3 wallet", "whitelist mint", "tung tung", "brainrot", "giveaway",
-        "retweet to win", "free claude pro", "tortured", "neuro weapons",
-        "cognitive warfare", "farming engagement", "boilerplate internet summary",
-    ]
-    if any(kw in text_lower for kw in crypto_spam_keywords):
-        return False
-    if len(re.findall(r'\$[a-z]{2,8}\b', str(it.get('author_role') or '').lower())) >= 2:
-        return False
-
-    # 剔除链接、@提及 和 #标签 后的实质内容（防止 "red fuji #AI #PS #Adobe" 靠标签刷字数蒙混过关）
-    substantive = re.sub(r'https?://\S+|@\w+|#[\w-]+', '', text)
-    substantive = re.sub(r'\s+', ' ', substantive).strip()
-
-    # 严格 AI 领域相关性校验：仅经核实的白名单领袖博主可免关键词校验；
-    # 严禁将陌生账号默认赋予的 "AI 先锋观察者" 当成白名单放行非 AI 杂帖！
     try:
         from fetcher import match_celebrity_profile
         is_verified_profile = match_celebrity_profile(handle_clean) is not None
     except Exception:
         is_verified_profile = False
+
+    is_vip_author = bool(is_verified_profile or is_vip_x_handle(handle_clean))
     author_role_str = str(it.get("author_role") or "")
     is_trusted_leader = bool(
         is_verified_profile
         and it.get("sub_category") != "viral_post"
         and author_role_str not in ("", "AI 先锋观察者", "AI Frontier Observer")
     )
-    if not is_trusted_leader:
-        ai_match = re.search(r'\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|webgpu|ollama|vllm|gguf|lora|embedding|neural|model|models|chat|assistant|automation|autonomous|skill|skills|harness|aigc|gpu|nvidia|tpu|benchmark)\b', text_lower)
-        if not ai_match:
-            return False
+
+    if is_low_value_or_promo_tweet(
+        it,
+        is_vip=is_vip_author,
+        require_substantive_ai=not is_trusted_leader,
+    ):
+        return False
+
+    # 剔除链接、@提及 和 #标签 后的实质内容（防止 "red fuji #AI #PS #Adobe" 靠标签刷字数蒙混过关）
+    substantive = re.sub(r'https?://\S+|@\w+|#[\w-]+', '', text)
+    substantive = re.sub(r'\s+', ' ', substantive).strip()
     
     # 1. 纯寒暄、无意义感叹或单一短语
     low_value_patterns = [
@@ -677,7 +661,10 @@ def extract_viral_leader_tweets(items: list, now_ts: float = None, exclude_ids: 
         views = _num(m.get("views"))
         rts = _num(m.get("retweets"))
         if not (views in (186500.0, 152000.0) and likes in (45800.0, 38200.0)):
-            score += math.log10(1.0 + likes + rts * 2.0 + views * 0.02) * 18000.0
+            capped_views = min(views, max(likes, 1.0) * 120.0)
+            score += math.log10(1.0 + likes + rts * 2.5 + capped_views * 0.015) * 18000.0
+            if views >= 5000.0 and (likes / views) < 0.004 and not is_vip_x_handle(str(it.get("author_handle") or "")):
+                score -= 40000.0
 
         # 3. 核心技术发布/深度评测/开源/基准关键词加分
         if re.search(r'\b(release|launch|open[- ]source|github|benchmark|swe-bench|agent|reasoning|paper|demo|architecture|api|weights|claude|gpt|gemini|deepseek|qwen|llama)\b', text_lower):

@@ -43,6 +43,7 @@ try:
 except ImportError:
     feedparser = None
 import logging
+from crawlers.content_filters import is_low_value_or_promo_tweet, is_vip_x_handle
 
 logger = logging.getLogger("fetcher")
 try:
@@ -1446,6 +1447,14 @@ def fetch_x_leader_posts(max_items: int = 80) -> List[Dict[str, Any]]:
                     if not live_map.get(canonical_url, True):
                         continue
                     profile = match_celebrity_profile(u_user)
+                    is_vip_author = (profile is not None) or is_vip_x_handle(u_user)
+                    if is_low_value_or_promo_tweet(
+                        text=cleaned_title,
+                        author_handle=u_user,
+                        is_vip=is_vip_author,
+                        require_substantive_ai=not is_vip_author,
+                    ):
+                        continue
                     author_name = profile["name"] if profile else f"@{u_user}"
                     author_handle = profile["handle"] if profile else f"@{u_user}"
                     author_avatar = profile["avatar"] if profile else f"https://unavatar.io/x/{u_user}"
@@ -2745,7 +2754,8 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                                 continue
                             profile = match_celebrity_profile(u_user)
                             is_news_org = u_user.lower() in news_orgs
-                            # Strict AI/tech relevance & non-AI sports/art-promo guard for unprofiled X handles
+                            is_vip_author = (profile is not None) or is_vip_x_handle(u_user)
+                            # Strict AI/tech relevance, anti-promo & non-AI sports/art guard for unprofiled X handles
                             if profile is None and not is_news_org:
                                 low_tw = cleaned_title.lower()
                                 low_usr = u_user.lower()
@@ -2753,12 +2763,13 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                                     continue
                                 if any(bad_kw in low_tw for bad_kw in ("no brush engine", "try @", "quarterback", "touchdown", "playoff", "draft pick")):
                                     continue
-                                if not re.search(
-                                    r"\b(?:ai|llm|gpt|claude|anthropic|openai|gemini|deepseek|qwen|llama|mistral|xai|grok|cursor|mcp|agent|diffusion|flux|sora|kling|comfyui|nvidia|gpu|tpu|robotics|humanoid|neural|transformer)\b",
-                                    low_tw,
-                                    re.I,
-                                ):
-                                    continue
+                            if not is_news_org and is_low_value_or_promo_tweet(
+                                text=cleaned_title,
+                                author_handle=u_user,
+                                is_vip=is_vip_author,
+                                require_substantive_ai=(profile is None and not is_news_org),
+                            ):
+                                continue
                             author_name = profile["name"] if profile else f"@{u_user}"
                             author_handle = profile["handle"] if profile else f"@{u_user}"
                             author_avatar = profile["avatar"] if profile else f"https://unavatar.io/x/{u_user}"

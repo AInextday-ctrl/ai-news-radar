@@ -314,6 +314,58 @@ class TestTelegramSync(unittest.TestCase):
         self.assertFalse(cleaned["summary_en"].endswith("..."))
         self.assertIn("ECB officials see inflation risks.", cleaned["body_en"])
 
+    def test_celebrity_sync_and_scoring_blocks_saas_ads_and_low_ratio_promos(self) -> None:
+        from scripts.telegram_sync import _score_celebrity_item, transform_item_for_worker
+
+        rox_ad = {
+            "id": "rox_promo_1",
+            "category": "celebrity",
+            "author": "@ishanmkh",
+            "author_handle": "@ishanmkh",
+            "title_en": "Today we're launching @rox_ai: Revenue Agent. Migrate off Salesforce. Get early access today: http://rox.com/contact",
+            "full_text_en": "What happens if you give an AI agent a $1B quota? Today we're launching @rox_ai: Revenue Agent. Migrate off Salesforce. Get early access today: http://rox.com/contact",
+            "url": "https://x.com/ishanmkh/status/2133640309267685546",
+            "video_url": "https://video.twimg.com/demo.mp4",
+            "metrics": {"views": "169.4k", "likes": "123", "retweets": "32", "verified": True},
+            "raw_published_at": "2026-12-17T19:07:45+00:00",
+        }
+        self.assertIsNone(transform_item_for_worker(rox_ad, default_category="celebrity"))
+        self.assertEqual(_score_celebrity_item(rox_ad)[0], -1)
+
+        disclosed_ad = {
+            "id": "ad_post_1",
+            "category": "celebrity",
+            "author_handle": "@some_dev",
+            "title_en": "Ad: Testing a new AI coding workflow",
+            "full_text_en": "Ad: I gave a model one prompt to generate a 3D game.",
+            "url": "https://x.com/some_dev/status/123",
+            "metrics": {"views": "20k", "likes": "150", "retweets": "10"},
+        }
+        self.assertIsNone(transform_item_for_worker(disclosed_ad, default_category="celebrity"))
+
+        hashtag_thirst_trap = {
+            "id": "thirst_1",
+            "category": "celebrity",
+            "author_handle": "@random_model",
+            "title_en": "Such a beauty in some cute outfits, just stunning! #AI #LLM",
+            "full_text_en": "Such a beauty in some cute outfits, just stunning! #AI #LLM",
+            "url": "https://x.com/random_model/status/456",
+            "image_url": "https://pbs.twimg.com/media/abc.jpg",
+            "metrics": {"views": "12.5k", "likes": "358"},
+        }
+        self.assertIsNone(transform_item_for_worker(hashtag_thirst_trap, default_category="celebrity"))
+
+        genuine_vip = {
+            "id": "vip_1",
+            "category": "celebrity",
+            "author_handle": "@bfl_ai",
+            "title_en": "FLUX 3.1 Image and Video via FLUX MCP",
+            "full_text_en": "FLUX 3.1 Image and Video are now available via FLUX MCP. P.S. Request early access to FLUX Agent.",
+            "url": "https://x.com/bfl_ai/status/789",
+            "metrics": {"views": "95k", "likes": "920", "retweets": "140", "verified": True},
+        }
+        self.assertIsNotNone(transform_item_for_worker(genuine_vip, default_category="celebrity"))
+
 
 if __name__ == "__main__":
     unittest.main()

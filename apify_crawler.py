@@ -15,6 +15,8 @@ Apify X (Twitter) 真实增量抓取器 (Apify Incremental Twitter Scraper)
    - 仅对比游标时间戳更新的最新推文进行解析、翻译并增量归入库中。
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import json
@@ -23,6 +25,12 @@ import hashlib
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 import httpx
+
+from crawlers.content_filters import (
+    VIP_X_HANDLES,
+    is_low_value_or_promo_tweet,
+    is_vip_x_handle,
+)
 
 # 导入翻译与规格提取器
 try:
@@ -77,8 +85,8 @@ LAB_HANDLES = [
     "stepfun_ai", "Cohere", "PerplexityAI", "LangChainAI", "llama_index",
     "ollama", "LMStudioAI", "vllm_project", "sgl_project", "UnslothAI",
     "crewAIInc", "replit", "v0", "stackblitz", "codeiumdev",
-    "togethercompute", "GroqInc", "bfl_ml", "midjourney", "runwayml",
-    "luma_ai", "Kling_ai", "Hailuo_AI", "suno_ai_", "elevenlabsio", "ArtificialAnlys", "PalantirTech", "SnowflakeDB", "Databricks", "scale_ai"
+    "togethercompute", "GroqInc", "bfl_ml", "bfl_ai", "midjourney", "runwayml",
+    "luma_ai", "Kling_ai", "Hailuo_AI", "suno_ai_", "elevenlabsio", "ArtificialAnlys", "arena", "PalantirTech", "SnowflakeDB", "Databricks", "scale_ai"
 ]
 
 # 引入动态知识库与自适应搜索生成器 (彻底告别写死过时模型名称)
@@ -199,9 +207,18 @@ def parse_twitter_created_at(time_str: str) -> Optional[datetime]:
 _APIFY_CIRCUIT_BROKEN = False
 _EXHAUSTED_APIFY_TOKENS = set()
 
-def _call_apify_actor(tokens: Any, query: str, max_items: int = 35) -> List[Dict[str, Any]]:
+def _call_apify_actor(
+    tokens: Any,
+    query: str,
+    max_items: int = 35,
+    *,
+    query_type: str = "Latest",
+    min_likes: int = 0,
+    min_retweets: int = 0,
+    exclude_replies: bool = False,
+) -> List[Dict[str, Any]]:
     """
-    通过 Apify 执行搜索查询，支持多账号 Token 轮询与自动故障转移
+    通过 Apify 执行搜索查询，支持多账号 Token 轮询、上游互动过滤与自动故障转移
     """
     global _APIFY_CIRCUIT_BROKEN, _EXHAUSTED_APIFY_TOKENS
     if _APIFY_CIRCUIT_BROKEN:
@@ -222,11 +239,17 @@ def _call_apify_actor(tokens: Any, query: str, max_items: int = 35) -> List[Dict
             return []
         masked_tok = token[:6] + "..." + token[-4:] if len(token) > 10 else "***"
         url_xquik = f"https://api.apify.com/v2/acts/xquik~x-tweet-scraper/run-sync-get-dataset-items?token={token}"
-        payload_xquik = {
+        payload_xquik: Dict[str, Any] = {
             "searchTerms": [query],
             "maxItems": max_items,
-            "queryType": "Latest"
+            "queryType": query_type,
         }
+        if min_likes > 0:
+            payload_xquik["minLikes"] = min_likes
+        if min_retweets > 0:
+            payload_xquik["minRetweets"] = min_retweets
+        if exclude_replies:
+            payload_xquik["excludeReplies"] = True
 
         try:
             with httpx.Client(timeout=15) as client:
@@ -253,11 +276,16 @@ def _call_apify_actor(tokens: Any, query: str, max_items: int = 35) -> List[Dict
             print(f"  ⚠️ [xquik] 异常: {e}，尝试备用通道...")
 
         url_apidojo = f"https://api.apify.com/v2/acts/apidojo~tweet-scraper/run-sync-get-dataset-items?token={token}"
-        payload_apidojo = {
+        payload_apidojo: Dict[str, Any] = {
             "searchTerms": [query],
             "maxItems": max_items,
-            "sort": "Latest"
+            "sort": query_type,
+            "tweetLanguage": "en",
         }
+        if min_likes > 0:
+            payload_apidojo["minimumFavorites"] = min_likes
+        if min_retweets > 0:
+            payload_apidojo["minimumRetweets"] = min_retweets
         try:
             with httpx.Client(timeout=15) as client:
                 resp = client.post(url_apidojo, json=payload_apidojo)
@@ -273,7 +301,7 @@ def _call_apify_actor(tokens: Any, query: str, max_items: int = 35) -> List[Dict
                     continue
                 else:
                     all_exhausted = False
-                    print(f"  ⚠️ [apidojo] 备用通道异常: {e}")
+                    print(f"  ⚠️ [apidojo] HTTP {resp.status_code}: {resp.text[:120]}")
         except Exception as e:
             all_exhausted = False
             print(f"  ⚠️ [apidojo] 备用通道异常: {e}")
@@ -350,28 +378,33 @@ def fetch_incremental_tweets(
     print(f"  🚀 [Apify 策略 B 增量采集器] 启动增量抓取 (Token 池: {len(tokens)} 个)...")
 
     # 策略 B 查询合并：核心领袖 + 权威实验室 + 全网 AI 标签高热爆帖 (高内聚并发检索)
+    # 领袖与官方账号用 Latest 保突发时效；全网泛搜启用 Top + 上游点赞/转发硬门槛防低质广告
     all_queries = []
     # 0. 关键焦点领袖极速保底通道（Codex 负责人 Tibo 等）
-    all_queries.append(("from:thsottiaux", 10))
+    all_queries.append(("from:thsottiaux", 10, {}))
 
     # 1. 核心 AI 顶尖领袖 (Top 25 舵手与核心科学家)
     core_leaders = LEADER_HANDLES[:25]
     q_leaders = "(" + " OR ".join([f"from:{h}" for h in core_leaders]) + ")"
-    all_queries.append((q_leaders, 35))
+    all_queries.append((q_leaders, 35, {}))
 
     # 2. 官方核心旗舰实验室 (Top 20 核心模型机构)
     core_labs = LAB_HANDLES[:20]
     q_labs = "(" + " OR ".join([f"from:{h}" for h in core_labs]) + ")"
-    all_queries.append((q_labs, 35))
+    all_queries.append((q_labs, 35, {}))
 
-    # 3. 全网 AI 标签与前沿模型爆款推文 (高热社群共鸣、极客神作、开源爆款与实操技巧)
+    # 3. 全网 AI 标签与前沿模型爆款推文 (上游 Top 排序 + 最小互动过滤，大幅降噪并节省配额)
+    discovery_opts = {"query_type": "Top", "min_likes": 150, "min_retweets": 25, "exclude_replies": True}
     for vq in dynamic_queries[:3]:
-        all_queries.append((vq, 30))
+        all_queries.append((vq, 30, discovery_opts))
 
     raw_items = []
     from concurrent.futures import ThreadPoolExecutor, as_completed
     with ThreadPoolExecutor(max_workers=5) as executor:
-        futures = {executor.submit(_call_apify_actor, tokens, q, max_i): q for q, max_i in all_queries}
+        futures = {
+            executor.submit(_call_apify_actor, tokens, q, max_i, **opts): q
+            for q, max_i, opts in all_queries
+        }
         for future in as_completed(futures):
             try:
                 res = future.result()
@@ -392,6 +425,8 @@ def fetch_incremental_tweets(
     raw_items = [it for it in raw_items if str(it.get("id") or "").strip() not in existing_file_ids]
     
     for it in raw_items:
+        if it.get("isPromoted") or it.get("promoted"):
+            continue
         tweet_id = str(it.get("id") or "").strip()
         if not tweet_id:
             continue
@@ -557,34 +592,11 @@ def fetch_incremental_tweets(
         if media_urls:
             image_url = media_urls[0]
 
-        # 1. 严格过滤垃圾与无关主题 (加密货币/NFT/成人/无营养闲扯)
-        noise_keywords = [
-            "crypto", "bitcoin", "eth ", "solana", "memecoin", "airdrop", "nsfw",
-            "hentai", "futa", "porn", "giveaway", "follow & rt", "aiart", "dildo",
-            "presale", "whitelist", "nft community", "dex", "token", "pump.fun",
-            "free mint", "cashtag", "seed phrase", "blockchain", "web3", "trading bot",
-            "tung tung", "brainrot", "elon musk, jensen huang", "trump ", "democrats"
-        ]
-        slop_handles = {
-            "thelastrefuge2", "adi_8xx", "dummerspast39", "averymonroe_1",
-            "hwaifu34", "dear_autumn0403", "arabnewspk", "philippinestar",
-            "soayeb_0x", "slash1sol", "aiden_tech_ai", "2xnmore"
-        }
-        text_lower = tweet_text.lower()
-        user_lower = user_name.lower()
-        author_name_lower = (author_obj.get("name") or "").lower()
-        if user_lower in slop_handles:
-            continue
-        if any(w in text_lower for w in noise_keywords):
-            continue
-        if any(w in user_lower or w in author_name_lower for w in ["crypto", "bitcoin", "airdrop", "memecoin", "presale", "waifu"]):
-            continue
-
-        # 2. 严格语言门禁：必须以英文为主导 (杜绝非英垃圾推文)
+        # 1. 严格语言门禁：必须以英文为主导 (杜绝非英垃圾推文)
         if not is_primarily_english(tweet_text):
             continue
 
-        # 3. 提取真实互动数值
+        # 2. 提取真实互动数值
         try:
             num_likes = int(likes_raw or 0)
         except Exception:
@@ -594,32 +606,30 @@ def fetch_incremental_tweets(
         except Exception:
             num_rts = 0
 
-        # 4. 双轨身份门禁分流：
+        # 3. 双轨身份门禁分流：
         # 轨道 A: 核心名单领袖大V或官方实验室 (VIP 官方/领袖矩阵，享有直接准入)
-        is_known_handle = user_name.lower() in [h.lower() for h in LEADER_HANDLES + LAB_HANDLES]
+        is_known_handle = user_name.lower() in [h.lower() for h in LEADER_HANDLES + LAB_HANDLES] or is_vip_x_handle(user_name)
         profile = match_celebrity_profile(user_name)
         is_vip = is_known_handle or (profile is not None)
 
+        # 统一复用反广告、反加密引流、反非 AI 杂帖及低赞高播推广识别器
+        if is_low_value_or_promo_tweet(
+            text=tweet_text,
+            author_handle=user_name,
+            author_name=author_obj.get("name") or "",
+            author_role=(author_obj.get("description") or ""),
+            metrics=metrics,
+            is_vip=is_vip,
+            require_substantive_ai=not is_vip,
+        ):
+            continue
+
         # 轨道 B: 全网 AI 标签高热爆文 (独立极客、开源作者、一线研究员)
-        # 必须满足高互动门槛与实质性 AI 核心科技相关性，坚决杜绝低赞或无关水帖
+        # 必须满足高有机互动门槛与实质正文长度，坚决杜绝低赞商业引流帖
         if not is_vip:
-            # 门槛 1: 真实互动量门禁 (点赞 >= 60 或 转发 >= 12)
-            if num_likes < 60 and num_rts < 12:
+            if num_likes < 150 and num_rts < 25:
                 continue
 
-            # 门槛 2: AI 强相关关键词检验 (确保是真正的 AI 领域技术/工具/评测)
-            ai_keywords = [
-                "ai", "llm", "claude", "gpt", "cursor", "deepseek", "vibe coding",
-                "mcp", "model", "agent", "comfyui", "flux", "sora", "kling",
-                "wan", "ollama", "vllm", "weights", "benchmark", "reasoning",
-                "prompt", "inference", "quantiz", "fine-tun", "neural", "lora",
-                "workflow", "coding", "robotics", "transformer", "diffusion", "open source", "enterprise", "in production", "roi", "case study", "customer", "arr", "b2b", "revenue", "cost reduction", "adoption"
-            ]
-            lower_text = tweet_text.lower()
-            if not any(k in lower_text for k in ai_keywords):
-                continue
-
-            # 门槛 3: 实质正文长度不得过短
             if len(substantive_text) < 40 and not has_media:
                 continue
 

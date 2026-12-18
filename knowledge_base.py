@@ -130,17 +130,21 @@ class DynamicKnowledgeStore:
         # 3. 架构突破与工程范式
         breakthrough_subquery = '"Claude Code" OR "Cursor workflow" OR "vibe coding" OR "AI agent" OR "test-time compute" OR "MCP server"'
 
-        # 4. 商业落地与真实企业 ROI 爆款专属检索式 (Enterprise Landing & Real ROI Case Studies)
-        enterprise_landing_subquery = (
-            '("enterprise AI" OR "in production" OR "AI ROI" OR "case study" OR '
-            '"production deployment" OR "B2B AI" OR "enterprise adoption" OR "AI ARR" OR '
-            '"cost reduction" OR "customer deployment")'
+        # 4. 开源工程实战、评测与推理部署 (Technical Deployment & Evals — strip commercial B2B SaaS ad magnets)
+        tech_deployment_subquery = (
+            '("open source" OR "production inference" OR "agent harness" OR '
+            '"postmortem" OR "benchmark" OR "evals" OR "latency" OR "reasoning model")'
+        )
+        negatives = (
+            '-filter:replies -filter:nativeretweets lang:en '
+            '-crypto -web3 -blockchain -airdrop -giveaway -memecoin -#NFT -#memecoin '
+            '-"early access" -"book a demo" -"request access" -"waitlist" -"free trial" -"migrate off"'
         )
 
         return [
-            f"({tag_query}) (min_faves:80 OR min_retweets:15) -filter:replies lang:en -crypto -airdrop -giveaway -#NFT -#memecoin",
-            f"({models_subquery} OR {breakthrough_subquery}) (min_faves:50 OR min_retweets:10) -filter:replies lang:en -crypto -airdrop",
-            f"{enterprise_landing_subquery} (min_faves:40 OR min_retweets:8) -filter:replies lang:en -crypto -airdrop -giveaway"
+            f"({tag_query}) (min_faves:120 OR min_retweets:20) {negatives}",
+            f"({models_subquery} OR {breakthrough_subquery}) (min_faves:100 OR min_retweets:18) {negatives}",
+            f"{tech_deployment_subquery} (min_faves:150 OR min_retweets:25) {negatives}"
         ]
 
     @classmethod
