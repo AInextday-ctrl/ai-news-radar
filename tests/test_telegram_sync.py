@@ -270,6 +270,50 @@ class TestTelegramSync(unittest.TestCase):
             self.assertEqual(len(forced), 1)
             self.assertEqual(forced[0]["id"], "fn_fin999abc123")
 
+    def test_transform_rejects_roundups_and_scrubs_syndication_leaks(self) -> None:
+        from scripts.telegram_sync import transform_item_for_worker
+
+        roundup = {
+            "id": "ft_roundup_1",
+            "category": "finance",
+            "source": "Financial Times",
+            "title_en": "FirstFT: Trump vetoes bill to release more files",
+            "summary_en": "Also in today's newsletter: Fed signals patience.",
+            "paragraphs": ["Para 1", "Para 2", "Para 3"],
+            "url": "https://www.ft.com/content/roundup-1",
+        }
+        self.assertIsNone(transform_item_for_worker(roundup, default_category="finance"))
+
+        noisy_fin = {
+            "id": "fin_noisy_1",
+            "category": "finance",
+            "source": "Bloomberg",
+            "title_en": "ECB Officials Weigh Tightening",
+            "title_zh": "欧洲央行官员权衡进一步紧缩政策",
+            "summary_en": "Officials see inflation risks remaining elevated...",
+            "summary_zh": "欧洲央行维持鹰派立场。免责声明：Seeking Alpha提供的内容仅供信息参考。",
+            "paragraphs": [
+                "BNPP SAN +0.80% Investing.com -- ECB officials see inflation risks.",
+                "We respect your privacy. Unsubscribe anytime.",
+                "Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy.",
+            ],
+            "paragraphs_zh": [
+                "欧洲央行官员关注通胀风险。",
+                "TradersUnion.com网站上的信息仅供参考，不构成投资动机或建议。",
+            ],
+            "url": "https://www.bloomberg.com/news/articles/2026-12-17/ecb-tightening",
+        }
+        cleaned = transform_item_for_worker(noisy_fin, default_category="finance")
+        self.assertIsNotNone(cleaned)
+        assert cleaned is not None
+        self.assertNotIn("Investing.com --", cleaned["body_en"])
+        self.assertNotIn("Unsubscribe anytime", cleaned["body_en"])
+        self.assertNotIn("Disclosure:", cleaned["body_en"])
+        self.assertNotIn("TradersUnion", cleaned["body_zh"])
+        self.assertNotIn("Seeking Alpha", cleaned["summary_zh"])
+        self.assertFalse(cleaned["summary_en"].endswith("..."))
+        self.assertIn("ECB officials see inflation risks.", cleaned["body_en"])
+
 
 if __name__ == "__main__":
     unittest.main()

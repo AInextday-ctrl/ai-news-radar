@@ -286,18 +286,18 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">root@cb3bb851f93f:/workspace# npu-smi info
 +-------------------------------------------------------------------------------------------------+
-| npu-smi 25.7.rc1.6                               Version: 25.7.rc1.6                            |
+| npu-smi 25.7.rc1.6 Version: 25.7.rc1.6 |
 +--------+------------------+---------------+-----------------------------------------------------+
-| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |
-|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |
+| NPU ID | Name | Health | Power(W) Temp(C) Hugepages-Usage(page) |
+| | | Bus-Id | NPU Util(%) Memory-Usage(MB) HBM-Usage(MB) |
 +========+==================+===============+=====================================================+
-| 0      | Ascend950PR      | OK            | 203.3       56                0     / 0             |
-|        |                  | 0000:12:00.0  | 0           0    / 0          5242  / 131072        |
+| 0 | Ascend950PR | OK | 203.3 56 0 / 0 |
+| | | 0000:12:00.0 | 0 0 / 0 5242 / 131072 |
 +========+==================+===============+=====================================================+
 +---------------------------+---------------+-----------------------------------------------------+
-| NPU ID                    | Process id    | Process name             | Process memory(MB)       |
+| NPU ID | Process id | Process name | Process memory(MB) |
 +===========================+===============+=====================================================+
-| No running processes found in NPU 0                                                             |
+| No running processes found in NPU 0 |
 +===========================+===============+=====================================================+Running point chases reading 16 KiB of integer payload per launch, it stays near 134ns through 18 blocks, rises to 182ns at 56, then jumps to 391ns at 64. This is consistent with a second wave beyond 56 Vector cores.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">SemiAnalysisThen by running a scalar pointer-chase probe separately on every Cube and Vector core, recording load timings at matching addresses throughout a 128 MiB chain, we get the following graph. Each cell’s color represents the mean absolute difference between two cores&#x27; address profiles, producing two groups that match the decoded dies.</p>
@@ -333,7 +333,7 @@ frint svei8mm svebf16 i8mm bf16 dgh rng ecvFor this SKU, there are 7 configured,
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note that high FLOPs utilization and bandwidth utilization does not necessarily translate to high MFU/MBU. Training, especially with FSDP, requires collectives, checkpointing, and data moving that can be hard to overlap.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">As we mentioned in our Jalepeno article, a “chip” in benchmarks is just a social construct. Multiple dies can be glue to form a bigger “chip”.  Thus performance per watt or TCO is the best comparison. But for China, watts are far cheaper. We’ll analyze Ascend’s perf per TCO in a future article.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">As we mentioned in our Jalepeno article, a “chip” in benchmarks is just a social construct. Multiple dies can be glue to form a bigger “chip”. Thus performance per watt or TCO is the best comparison. But for China, watts are far cheaper. We’ll analyze Ascend’s perf per TCO in a future article.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">OpenAI Jalapeño: Better Than Nvidia BlackwellBryan Shan, Myron Xie, and 4 others·Aug 25Read full storyHardware raises the ceiling, but software lets you reach that ceiling. Although Huawei’s hardware may be beyond ~5 years behind(compared to A100), the software is right at the frontier.</p>
 
@@ -347,7 +347,7 @@ frint svei8mm svebf16 i8mm bf16 dgh rng ecvFor this SKU, there are 7 configured,
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">TileLang makes Ascend kernels easier to write, but developers still need to account for the hardware. They choose the calculations, tile sizes and where data is stored. The compiler handles much of the coordination between Cube cores, Vector cores and data transfers.</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Digging below the implementation and looking at its performance against CANN and Triton-ascend, it can match and beat CANN at certain cases; the preferred implementation changes with size.  This is a warm-cache simple and naive benchmark.</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Digging below the implementation and looking at its performance against CANN and Triton-ascend, it can match and beat CANN at certain cases; the preferred implementation changes with size. This is a warm-cache simple and naive benchmark.</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">SemiAnalysisAutoSchedule uses data dependencies and estimated execution times to plan which operations can overlap. It also chooses how many buffer slots to use within the available on-chip memory, allowing upcoming data to load while the current tile is being processed. Developers can guide these decisions when the default schedule is not suitable.</p>
           </div>

@@ -36,7 +36,14 @@ WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
 
-from crawlers.content_filters import is_ad_or_promo_image, is_paywall_or_login_noise
+import copy
+from crawlers.content_filters import (
+    is_ad_or_promo_image,
+    is_blocked_syndication_target,
+    is_low_value_roundup_or_promo,
+    is_paywall_or_login_noise,
+    sanitize_editorial_text_fields,
+)
 from crawlers.editorial_dom import classify_playable_video_url, is_valid_editorial_image_bytes
 from scripts.news_quality_scorer import score_news_article
 MASTER_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
@@ -343,10 +350,13 @@ def transform_item_for_worker(
     item: Dict[str, Any],
     default_category: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
+    item = copy.deepcopy(item) if isinstance(item, dict) else {}
     raw_id = str(item.get("id") or "").strip()
     cat = str(default_category or item.get("category") or "").strip()
     if not raw_id or cat not in {"news", "celebrity", "tools", "prompts", "finance"}:
         return None
+
+    sanitize_editorial_text_fields(item)
 
     item_id = raw_id
     if cat == "finance" and not item_id.startswith("fn_"):
@@ -355,6 +365,11 @@ def transform_item_for_worker(
     title_en = str(item.get("title_en") or item.get("title") or "").strip()
     title_zh = str(item.get("title_zh") or title_en).strip()
     if not title_en and not title_zh:
+        return None
+    if cat in {"news", "finance"} and is_low_value_roundup_or_promo(
+        title=title_en or title_zh,
+        url=str(item.get("url") or ""),
+    ):
         return None
 
     # Pack structured X (Twitter) metadata (name, handle, verified, video_url, metrics) for X-style feed rendering!
@@ -467,10 +482,12 @@ def transform_item_for_worker(
     summary_en_val = str(item.get("summary_en") or "")[:600]
     summary_zh_val = str(item.get("summary_zh") or "")[:600]
 
-    # Never allow paywall/subscription barrier text into Telegram D1!
+    # Never allow paywall/subscription barrier text or syndication broker disclaimers into Telegram D1!
     if cat in {"news", "finance"}:
         probe_texts = [body_en_val, body_zh_val, summary_en_val, summary_zh_val] + [str(b) for b in bullets_en + bullets_zh]
         if any(is_paywall_or_login_noise(t_str) for t_str in probe_texts if t_str):
+            return None
+        if is_blocked_syndication_target(str(item.get("url") or ""), str(item.get("synd_source") or "")):
             return None
 
     # Keep Telegram articles strictly pure news (decoupled from crypto/trading system signals)

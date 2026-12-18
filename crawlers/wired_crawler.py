@@ -86,6 +86,10 @@ WIRED_NOISE_PHRASES = [
     "download now",
     "featured video",
     "advertisement",
+    "if you want to subscribe for free to get every episode",
+    "here's how:",
+    "we respect your privacy",
+    "unsubscribe anytime",
 ]
 
 AVATAR_BAD_TOKENS = (
@@ -177,6 +181,12 @@ def _clean_wired_title(raw_title: str) -> str:
 def _is_wired_noise(text: str) -> bool:
     if not text:
         return True
+    from .content_filters import (
+        is_editorial_noise_or_watermark,
+        is_newsletter_or_promo_noise,
+        is_paywall_or_login_noise,
+        is_photo_caption_or_credit,
+    )
     t = text.strip()
     if len(t) < 20:
         return True
@@ -185,6 +195,13 @@ def _is_wired_noise(text: str) -> bool:
         if phrase in low:
             return True
     if re.match(r'^(?:Photograph|Illustration|Photo|Courtesy|Image)\s*:', t, re.I) and len(t) < 140:
+        return True
+    if (
+        is_newsletter_or_promo_noise(t)
+        or is_paywall_or_login_noise(t)
+        or is_photo_caption_or_credit(t)
+        or is_editorial_noise_or_watermark(t)
+    ):
         return True
     return False
 
@@ -492,6 +509,13 @@ def _parse_wired_html(html_text: str) -> Dict[str, Any]:
                 cleaned.append(t)
         if len(cleaned) > len(out["paragraphs"]):
             out["paragraphs"] = cleaned
+
+    if out["paragraphs"]:
+        from .content_filters import clean_article_paragraphs, is_truncated_paragraph
+        filtered_p = clean_article_paragraphs(out["paragraphs"], inline_images=out.get("inline_images"))
+        while filtered_p and is_truncated_paragraph(filtered_p[-1]):
+            filtered_p.pop()
+        out["paragraphs"] = filtered_p
 
     return out
 

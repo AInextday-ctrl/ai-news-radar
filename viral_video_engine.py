@@ -85,16 +85,16 @@ PROMO_AND_JUNK_PATTERNS = [
     r'人工智能导演',
     
     # 3. 割韭菜、广告与网赚噱头 (Get rich quick / Cash cow / Faceless channel / Ads)
-    r'make\s*money\s*with\s*ai',
+    r'mak(?:e|ing)\s+money\s+with\s+ai',
     r'\bdropshipping\b',
-    r'passive\s*income',
+    r'passive\s+income',
     r'faceless\s*(?:youtube|channel|shorts)',
     r'side\s*hustle',
     r'monetize\s*ai',
     r'\bmonetized?\b',
     r'\bmonetization\b',
-    r'product\s*ad\b',
-    r'marketing\s*ad\b',
+    r'product\s*ads?\b',
+    r'marketing\s*ads?\b',
     r'ad\s*maker\b',
     r'\baffiliate\b',
     r'earn\s*\$',
@@ -103,7 +103,9 @@ PROMO_AND_JUNK_PATTERNS = [
     r'躺赚',
     r'零成本变现',
     r'副业月入',
-    r'unlimited\s*video\s*generator',
+    r'unlimited\s+(?:ai\s+)?(?:video|image)?\s*(?:generator|creation)',
+    r'crypto\s+platinum',
+    r'\b1000\s+subscribers\s+story\b',
     r'kaise\s*banaye',
     r'sheru\s*bhai',
     r'stickman',
@@ -394,11 +396,23 @@ def sanitize_video_title_zh(title: str, author: str, sub_type: str = None, is_vi
     return res
 
 def sanitize_video_summary_zh(summary: str, title: str, author: str) -> str:
-    """生成高质量中文摘要"""
+    """生成高质量中文摘要（严格剔除 YouTube 频道广告/外链/Weekly Newsletter 尾巴）"""
     if summary:
-        s = clean_news_text(free_translate_zh(summary[:180]))
-        if re.search(r'[\u4e00-\u9fa5]', s) and not has_chinglish_seams(s):
-            return s
+        raw_clean = re.sub(r'https?://\S+', '', str(summary))
+        raw_clean = re.sub(
+            r'(?:Discover\s+More|Explore\s+AI\s+Tools(?:\s+and\s+News)?|Weekly\s+Newsletter|Newsletter|Socials?|Follow\s+(?:us|me)|Subscribe\s+here)\s*[:：].*$',
+            '',
+            raw_clean,
+            flags=re.I | re.S,
+        )
+        raw_clean = re.sub(r'[\U0001f300-\U0001faff]+', ' ', raw_clean)
+        raw_clean = re.sub(r'\s+', ' ', raw_clean).strip()
+        if len(raw_clean) >= 18 and not is_promotional_or_junk(raw_clean, author):
+            s = clean_news_text(free_translate_zh(raw_clean[:180]))
+            s = re.sub(r'https?://\S+', '', s)
+            s = re.sub(r'(?:发现更多|探索人工智能工具和新闻|每周通讯|社交)\s*[:：].*$', '', s, flags=re.S).strip()
+            if len(s) >= 15 and re.search(r'[\u4e00-\u9fa5]', s) and not has_chinglish_seams(s):
+                return s
     return f"{author} 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。"
 
 def search_youtube_topic(query: str, sp: Optional[str] = None, max_results: int = 4) -> List[Dict[str, Any]]:

@@ -14,11 +14,262 @@ enters or remains in the AI News Radar pipeline.
 import re
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, Union
 
+BLOCKED_SYNDICATION_DOMAINS: Tuple[str, ...] = (
+    "tradersunion.com",
+    "seekingalpha.com",
+    "investing.com",
+    "benzinga.com",
+    "fool.com",
+    "motleyfool.com",
+    "fool.co.uk",
+    "fool.com.au",
+    "247wallst.com",
+    "streetinsider.com",
+    "finviz.com",
+    "zacks.com",
+    "luxtimes.lu",
+    "ceo.com.pl",
+    "cryptopotato.com",
+    "coingape.com",
+    "ambcrypto.com",
+    "newsbtc.com",
+    "watcher.guru",
+    "finbold.com",
+    "coinpedia.org",
+)
+
+BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
+    "tradersunion",
+    "traders union",
+    "seeking alpha",
+    "seekingalpha",
+    "investing.com",
+    "benzinga",
+    "motley fool",
+    "24/7 wall st",
+    "streetinsider",
+    "finviz",
+    "zacks",
+    "luxtimes",
+    "cryptopotato",
+    "coingape",
+    "ambcrypto",
+    "newsbtc",
+    "watcher.guru",
+    "finbold",
+    "coinpedia",
+)
+
+
+def is_blocked_syndication_target(url: str = "", source_name: str = "") -> bool:
+    """Return True if a syndication URL or source name belongs to a noisy broker/promo site."""
+    low_u = str(url or "").strip().lower()
+    low_s = str(source_name or "").strip().lower()
+    if low_u and any(dom in low_u for dom in BLOCKED_SYNDICATION_DOMAINS):
+        return True
+    if low_s and any(src in low_s for src in BLOCKED_SYNDICATION_SOURCES):
+        return True
+    return False
+
+
+def _trim_to_complete_sentence(text: str, max_len: int = 280) -> str:
+    """Trim text within max_len cleanly without leaving hanging ellipses or clipped words."""
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not t:
+        return ""
+    was_ellipsis = bool(re.search(r"(?:\.\.\.|…)\s*$", t))
+    if not was_ellipsis and len(t) <= max_len:
+        return t
+    cand = re.sub(r"(?:\.\.\.|…)+\s*$", "", t[:max_len] if len(t) > max_len else t).strip()
+    # Prefer cutting at the final sentence boundary past 40 chars
+    best_end = -1
+    for m in re.finditer(r"[。！？\.!\?](?=[\s\"”’\)]|$)", cand):
+        if m.end() >= 40:
+            best_end = m.end()
+    if best_end >= 40:
+        return cand[:best_end].strip()
+    if len(cand) >= max_len - 5 and " " in cand and not re.search(r"[\u4e00-\u9fff]$", cand):
+        cand = cand.rsplit(" ", 1)[0].strip()
+    cand = re.sub(r"[\s,;:\-–—]+$", "", cand).strip()
+    cand = re.sub(
+        r"\s+(?:such as|including|and other|or|and|with|for|of|in|on|at|to|from|by)$",
+        "",
+        cand,
+        flags=re.I,
+    ).strip(" ,;:-–—")
+    if cand and cand[-1] not in ".!?。！？\"”’)]":
+        cand += "。" if re.search(r"[\u4e00-\u9fff]", cand) else "."
+    return cand
+
+
+def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -> bool:
+    """Scrub promo/disclaimer/caption/glued-prefix/truncation leaks across item text fields."""
+    if not isinstance(item, dict):
+        return False
+    changed = False
+    cat = str(item.get("category") or "news").strip().lower()
+
+    def _clean_line(raw: str, is_zh: bool = False) -> str:
+        t = str(raw or "").replace("\U0001d54f", "X")
+        if is_zh:
+            t = re.sub(r"𝕏\s*\(Twitter\)", "X", t, flags=re.I).replace("𝕏", "X")
+        t = strip_glued_editorial_prefixes(t)
+        t = re.sub(r"([。！？]){2,}", r"\1", t)
+        return t.strip()
+
+    def _is_noise_para(t: str) -> bool:
+        if not t:
+            return True
+        return (
+            is_newsletter_or_promo_noise(t)
+            or is_paywall_or_login_noise(t)
+            or any(rx.search(t) for rx in PHOTO_CAPTION_INDICATORS)
+            or is_editorial_noise_or_watermark(t)
+        )
+
+    # 1. Clean English & Chinese paragraph arrays
+    clean_en_paras: List[str] = []
+    if isinstance(item.get("paragraphs"), list):
+        orig_en = list(item["paragraphs"])
+        tmp_en: List[str] = []
+        for idx_p, p in enumerate(orig_en):
+            cp = _clean_line(str(p))
+            if _is_noise_para(cp):
+                continue
+            if is_truncated_paragraph(cp) and idx_p >= max(0, len(orig_en) - 2):
+                continue
+            tmp_en.append(cp)
+        clean_en_paras = tmp_en
+        if tmp_en != orig_en:
+            item["paragraphs"] = tmp_en
+            if tmp_en:
+                item["article_content"] = "\n\n".join(tmp_en)
+                if "article_content_en" in item:
+                    item["article_content_en"] = item["article_content"]
+                item["lead_paragraph"] = tmp_en[0]
+            changed = True
+
+    clean_zh_paras: List[str] = []
+    if isinstance(item.get("paragraphs_zh"), list):
+        orig_zh = list(item["paragraphs_zh"])
+        tmp_zh: List[str] = []
+        for idx_p, p in enumerate(orig_zh):
+            cp = _clean_line(str(p), is_zh=True)
+            if _is_noise_para(cp):
+                continue
+            if is_truncated_paragraph(cp) and idx_p >= max(0, len(orig_zh) - 2):
+                continue
+            tmp_zh.append(cp)
+        clean_zh_paras = tmp_zh
+        if tmp_zh != orig_zh:
+            item["paragraphs_zh"] = tmp_zh
+            if tmp_zh:
+                item["article_content_zh"] = "\n\n".join(tmp_zh)
+            changed = True
+
+    # Also clean block body strings when list paragraphs aren't authoritative or still contain noise
+    for body_key, is_zh_k in (
+        ("article_content", False),
+        ("article_content_en", False),
+        ("article_content_zh", True),
+        ("full_text", False),
+        ("full_text_en", False),
+        ("full_text_zh", True),
+    ):
+        raw_b = item.get(body_key)
+        if isinstance(raw_b, str) and raw_b.strip():
+            kept_b: List[str] = []
+            parts_b = [ln.strip() for ln in re.split(r"\n{2,}|\n", raw_b) if ln.strip()]
+            for ln in parts_b:
+                cln = _clean_line(ln, is_zh=is_zh_k)
+                if not _is_noise_para(cln):
+                    kept_b.append(cln)
+            rebuilt_b = "\n\n".join(kept_b)
+            if rebuilt_b != raw_b:
+                item[body_key] = rebuilt_b
+                changed = True
+
+    effective_lead = (clean_en_paras[0] if clean_en_paras else clean_lead) or ""
+    effective_zh_lead = clean_zh_paras[0] if clean_zh_paras else ""
+
+    # 2. Clean titles
+    for tk, is_zh_t in (("title", False), ("title_en", False), ("title_zh", True)):
+        tv = item.get(tk)
+        if isinstance(tv, str) and tv.strip():
+            ctv = _clean_line(tv, is_zh=is_zh_t)
+            if ctv != tv:
+                item[tk] = ctv
+                changed = True
+
+    # 3. Clean summaries & snippet
+    for sk, is_zh_s in (("content_snippet", False), ("summary_en", False), ("summary_zh", True), ("lead_paragraph", False)):
+        sv = item.get(sk)
+        if not isinstance(sv, str) or not sv.strip():
+            continue
+        csv = _clean_line(sv, is_zh=is_zh_s)
+        if cat == "videos":
+            csv = re.sub(r"https?://\S+", "", csv)
+            csv = re.sub(
+                r"(?:分享人工智能的最新新闻和进展\s*)?(?:发现更多|🛠️?\s*探索人工智能工具和新闻|📰?\s*每周通讯|社交|Weekly\s+Newsletter|Follow\s+me)\s*[:：]?.*$",
+                "",
+                csv,
+                flags=re.I | re.S,
+            ).strip()
+            if len(csv) < 12 and is_zh_s:
+                author = str(item.get("author") or "YouTube").strip()
+                csv = f"{author} 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。"
+        bad_trunc = bool(re.search(r"(?:\.\.\.|…)\s*$", csv)) or is_truncated_paragraph(csv)
+        if _is_bad_editorial_text(csv) or _is_noise_para(csv):
+            fb = effective_zh_lead if is_zh_s else effective_lead
+            csv = _trim_to_complete_sentence(fb, 280) if fb else ""
+        elif bad_trunc:
+            fb = (effective_zh_lead if is_zh_s else effective_lead)
+            if fb and not bool(re.search(r"(?:\.\.\.|…)\s*$", fb)) and len(fb) >= 40:
+                csv = _trim_to_complete_sentence(fb, 280)
+            else:
+                csv = _trim_to_complete_sentence(csv, 280)
+        if csv != sv:
+            item[sk] = csv
+            changed = True
+
+    # 4. Clean bullets & ai_analysis
+    for bk, is_zh_b in (("fact_bullets_en", False), ("fact_bullets_zh", True)):
+        blist = item.get(bk)
+        if isinstance(blist, list):
+            new_b: List[str] = []
+            for b in blist:
+                cb = _clean_line(str(b), is_zh=is_zh_b)
+                if cb and not _is_noise_para(cb):
+                    new_b.append(cb)
+            if new_b != blist:
+                item[bk] = new_b
+                changed = True
+
+    ana = item.get("ai_analysis")
+    if isinstance(ana, dict):
+        for ak, is_zh_a in (("briefing_en", False), ("briefing_zh", True), ("insight_en", False), ("insight_zh", True), ("digest_en", False), ("digest_zh", True)):
+            av = ana.get(ak)
+            if isinstance(av, str) and av.strip():
+                cav = _clean_line(av, is_zh=is_zh_a)
+                if _is_bad_editorial_text(cav) or _is_noise_para(cav):
+                    fb = effective_zh_lead if is_zh_a else effective_lead
+                    cav = _trim_to_complete_sentence(fb, 280) if (ak.startswith("briefing") and fb) else ""
+                elif re.search(r"(?:\.\.\.|…)\s*$", cav):
+                    cav = _trim_to_complete_sentence(cav, 280)
+                if cav != av:
+                    ana[ak] = cav
+                    changed = True
+
+    return changed
+
+
 ROUNDUP_TITLE_RES = [
     re.compile(r"^\s*the\s+download\s*:", re.I),
     re.compile(r"^\s*roundtables?\s*:", re.I),
     re.compile(r"^\s*research\s+reports?\s*$", re.I),
     re.compile(r"^\s*(?:morning|evening|daily|weekly)\s+(?:briefing|digest|roundup|wrap|links)\s*:", re.I),
+    re.compile(r"^\s*(?:firstft|morning\s+bid|need\s+to\s+know|term\s+sheet|strictlyvc|axios\s+(?:ai\+|pro\s+rata)|the\s+information\s+briefing)\s*:", re.I),
+    re.compile(r"^\s*also\s+in\s+today[’']s\s+newsletter\s*:", re.I),
     re.compile(r"\b(?:daily|weekly|weekend)\s+(?:link\s+)?(?:roundup|digest|briefing|wrap-?up)\b", re.I),
     re.compile(r"\b(?:what\s+we['’]re\s+reading|the\s+must-?reads|links?\s+we\s+love)\b", re.I),
     re.compile(r"^\s*(?:sponsored|partner\s+content|paid\s+post|advertorial|webinar|live\s+event)\s*:", re.I),
@@ -150,6 +401,8 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"^(?:摄影|供图|来源|制图|图源)[：:]\s*"),
     re.compile(r"^(?:图为|图说|配图|照片显示|肖像照|插图)[：:\s]"),
     re.compile(r"^(?:全屏查看图片|全屏查看图像|查看全屏图片)"),
+    re.compile(r"^\s*[（\(]?\s*(?:图片来源|摄影|图据)\s*[:：].{2,80}[）\)]?\s*$"),
+    re.compile(r"^\s*[（\(]?[^()（）]{2,50}/\s*(?:AFP|Getty Images|Bloomberg|Reuters|AP Photo|Shutterstock|EPA|EyePress|NurPhoto)[^()（）]{0,40}[）\)]\s*$", re.I),
 ]
 
 NEWSLETTER_PROMO_INDICATORS = [
@@ -180,6 +433,21 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"^\s*write\s+to\s+[^@\n]{2,60}\s+at\s+[\w.+-]+@[\w.-]+\.[a-z]{2,}", re.I),
     re.compile(r"^\s*(?:watch\s+now|also\s+read|read\s+more|related\s+stories|recommended\s+for\s+you)\s*[:：]\s*.{0,180}$", re.I),
     re.compile(r"^(?:每周在您的收件箱中获取|订阅我们的通讯|点击订阅|更多报道请关注|本文最初发表于|阅读原文请访问|第一时间获取突发新闻通知|加入我们的频道获取每日精选)"),
+    re.compile(r"we respect your privacy[.\s]+unsubscribe anytime\.?", re.I),
+    re.compile(r"^\s*disclosure\s*:\s*this article was edited by\b", re.I),
+    re.compile(r"for more information on how we create and review content,?\s*see our editorial policy", re.I),
+    re.compile(r"(?:click here to stay updated|want more\s+.{2,60}?\s+stories\?\s*click here|get the latest\s+.{2,50}?\s+in your inbox)", re.I),
+    re.compile(r"tradersunion\.com|traders\s*union\s*\(tradersunion", re.I),
+    re.compile(r"(?:seeking\s*alpha|motley\s*fool)\s*(?:provides content for informational purposes|does not provide|网站上的信息仅供参考|提供的内容仅供信息参考|不构成投资)", re.I),
+    re.compile(r"(?:forex market,?\s*cfd and cryptocurrency trading involves high risks|all the services on the tradersunion\.com website are free|trading in the forex and cfd market)", re.I),
+    re.compile(r"(?:^|[。！？\.\n]\s*)(?:免责声明|disclaimer)\s*[:：]\s*(?:seeking alpha|tradersunion|我们建议投资者|the information on|for informational purposes)", re.I),
+    re.compile(r"\balso in today[’']s newsletter\s*:", re.I),
+    re.compile(r"if you want to subscribe for free to get every episode,\s*here[’']s how\s*:?", re.I),
+    re.compile(r"agree to .{1,40}(?:terms of service|user agreement)\s+and\s+privacy\s+policy\s+including\s+receiving\s+email\s+updates", re.I),
+    re.compile(r"^\s*(?:read more from google\.?|继续阅读|查看更多推荐)\s*$", re.I),
+    re.compile(r"^\s*(?:weekly\s+newsletter|explore\s+ai\s+tools|每周通讯|探索人工智能工具和新闻)\s*[:：]\s*https?://", re.I),
+    re.compile(r"world\s+china\s+japan\s+india\s+south\s+korea(?:\s+indonesia|\s+taiwan)?\b", re.I),
+    re.compile(r"世界\s+中国\s+日本\s+印度\s+韩国\s+(?:印尼|印度尼西亚)"),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -304,8 +572,16 @@ def strip_glued_editorial_prefixes(text: str) -> str:
         t,
         flags=re.I,
     ).strip()
+    t = re.sub(r"\s*\.cls-\d+\s*\{.*$", "", t, flags=re.I).strip()
+    t = re.sub(r"^\s*(?:\.[a-z0-9_-]+\s*\{[^}]{0,200}\}\s*)+", "", t, flags=re.I).strip()
     t = re.sub(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
     t = re.sub(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"^(?:(?:[A-Z0-9=\.\-\^/]{2,14}\s+(?:[A-Z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*", "", t).strip()
+    t = re.sub(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
+    t = re.sub(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
+    t = re.sub(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"^据\s*(?:\U0001d54f|X)\s*(?:\(Twitter\)\s*)?报道(?:（技术焦点：[^）]+）)?\s*[:：]\s*", "", t).strip()
+    t = re.sub(r"[,，]?\s*更多技术实测(?:与行业影响持续跟踪)?[。.]?\s*$", "", t).strip()
     # 2. Wired newsletter header sentence glued before real story: "Welcome to Kernel Panic, a weekly newsletter by ... In this edition:" or trailing sentence
     t = re.sub(
         r"^Welcome\s+to\s+[^.]{3,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\s+[^.]+\.\s*",
@@ -342,9 +618,17 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     ).strip()
     # 3d. Aggregator glued "Key Highlights..." prefix
     t = re.sub(r"^Key\s+Highlights\s*[:：]?\s*(?=[A-Z\u4e00-\u9fa5])", "", t).strip()
-    # 4. Inline Markdown links inside prose -> clean anchor text
+    # 4. Inline Markdown links, glued photo credits & trailing syndication disclaimers
     t = re.sub(r"\[([^\]]{2,80})\]\(https?://[^)\s]+\)", r"\1", t)
-    return t.strip()
+    t = re.sub(r"\s*Photograph\s*:\s*[^.\n]{2,90}?\s*View\s+image\s+in\s+fullscreen\s*", " ", t, flags=re.I)
+    t = re.sub(r"\s*[（\(]\s*(?:图片来源|摄影|Credit|Image|Photo)\s*[:：]\s*[^()（）]{2,90}?[）\)]\s*", " ", t, flags=re.I)
+    t = re.sub(r"\s*[（\(][^()（）]{2,70}?/\s*(?:AFP(?:\s+via\s+Getty\s+Images)?|Getty\s+Images|Bloomberg(?:/Getty\s+Images)?|Reuters|AP\s+Photo|Shutterstock|EPA|NurPhoto)[^()（）]{0,40}?[）\)]\s*", " ", t, flags=re.I)
+    t = re.sub(r"\s*We respect your privacy\.?\s*Unsubscribe anytime\.?\s*$", "", t, flags=re.I)
+    t = re.sub(r"\s*Disclosure:\s*This article was edited by\b.*$", "", t, flags=re.I)
+    t = re.sub(r"\s*Disclaimer:\s*Seeking Alpha provides content.*$", "", t, flags=re.I)
+    t = re.sub(r"\s*(?:Read more from Google\.?|(?:（根据机构意见）\s*)?免责声明[:：]\s*(?:Seeking Alpha|TradersUnion|我们建议投资者).*)$", "", t, flags=re.I)
+    t = re.sub(r"\s*Also in today[’']s newsletter\s*:.*$", "", t, flags=re.I)
+    return re.sub(r"\s{2,}", " ", t).strip()
 
 
 def is_editorial_noise_or_watermark(text: str) -> bool:
@@ -760,6 +1044,7 @@ def scrub_poisoned_news_item(item: Dict[str, Any]) -> bool:
 
     if _is_bad_editorial_text(str(item.get("content_snippet") or "")):
         item["content_snippet"] = clean_lead[:280] if clean_lead else ""
+    if sanitize_editorial_text_fields(item, clean_lead=clean_lead):
         scrubbed = True
 
     if _is_bad_editorial_text(str(item.get("summary_en") or "")):

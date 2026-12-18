@@ -205,11 +205,30 @@ def _clean_paragraph(text: str) -> str:
     """Cleans a single paragraph of text and strips boilerplate noise."""
     if not text:
         return ""
+    from crawlers.content_filters import (
+        is_editorial_noise_or_watermark,
+        is_newsletter_or_promo_noise,
+        is_paywall_or_login_noise,
+        is_photo_caption_or_credit,
+        is_truncated_paragraph,
+        strip_glued_editorial_prefixes,
+    )
     t = html.unescape(text)
     t = re.sub(r'<[^>]+>', ' ', t)
     t = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff\xa0]', ' ', t)
     t = re.sub(r',\s*opens new tab', '', t, flags=re.I)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = strip_glued_editorial_prefixes(t)
+    if not t:
+        return ""
+    if (
+        is_newsletter_or_promo_noise(t)
+        or is_paywall_or_login_noise(t)
+        or is_photo_caption_or_credit(t)
+        or is_editorial_noise_or_watermark(t)
+        or is_truncated_paragraph(t)
+    ):
+        return ""
     
     # Filter boilerplate
     low = t.lower()
@@ -252,6 +271,14 @@ def _clean_paragraph(text: str) -> str:
         'standard marketing',
         'stay updated with notifications for breaking news',
         'join our channel for the top reads',
+        'we respect your privacy',
+        'unsubscribe anytime',
+        'disclosure: this article was edited by',
+        'see our editorial policy',
+        'click here to stay updated',
+        'want more lifestyle and passion stories',
+        'tradersunion.com',
+        'seeking alpha provides content',
         'copyright ©'
     ]
     if any(np in low for np in noise_phrases):
@@ -387,14 +414,18 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 i_url = html.unescape(src_m.group(1)).strip()
                 if any(ext in i_url.lower() for ext in ['.jpg', '.jpeg', '.png', '.webp']):
                     cap_m = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', fig, re.DOTALL | re.I)
-                    cap_txt = _clean_paragraph(cap_m.group(1)) if cap_m else ""
+                    if cap_m:
+                        raw_c = re.sub(r'<[^>]+>', ' ', html.unescape(cap_m.group(1)))
+                        cap_txt = re.sub(r'\s+', ' ', raw_c).strip()
+                    else:
+                        cap_txt = ""
                     result["inline_images"].append({
                         "url": i_url,
                         "caption": cap_txt,
                         "alt": cap_txt
                     })
 
-        if len(paras) >= 3:
+        if len(paras) >= 3 or (html_text is not None and len(paras) >= 2 and len("\n\n".join(paras)) >= 180):
             result["paragraphs"] = paras
             result["paras_count"] = len(paras)
             result["full_text"] = "\n\n".join(paras)
@@ -402,14 +433,15 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
             result["is_substantive"] = True
             result["is_paywalled"] = False
             result["status"] = "success"
-            _REUTERS_CACHE[clean_url] = dict(result)
-            _save_to_disk_cache(clean_url, dict(result))
+            if html_text is None:
+                _REUTERS_CACHE[clean_url] = dict(result)
+                _save_to_disk_cache(clean_url, dict(result))
             return result
 
     # -------------------------------------------------------------------------
     # Tier 2: Syndication Wire Resolver (100% Guaranteed Penetration)
     # -------------------------------------------------------------------------
-    if HAS_GNEWS_DECODER and slug:
+    if html_text is None and HAS_GNEWS_DECODER and slug:
         try:
             # Query Google News RSS for article syndication copies
             search_term = slug.replace('-', ' ')
@@ -447,6 +479,11 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 except Exception:
                     pass
 
+            from crawlers.content_filters import (
+                BLOCKED_SYNDICATION_DOMAINS,
+                BLOCKED_SYNDICATION_SOURCES,
+                is_blocked_syndication_target,
+            )
             # Competitor & aggregator blacklist that publish their own divergent reporting
             COMPETITOR_DOMAINS = [
                 'cnbc.com', 'bloomberg.com', 'wsj.com', 'nytimes.com', 'cnn.com',
@@ -454,14 +491,16 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 'atlanticcouncil.org', 'washingtonpost.com', 'ft.com', 'theverge.com',
                 'techcrunch.com', 'coindesk.com', 'cointelegraph.com', 'foxbusiness.com',
                 'businessinsider.com', 'insider.com', 'barrons.com', 'investors.com',
-                'marketwatch.com', 'apnews.com', 'axios.com', 'fool.com'
+                'marketwatch.com', 'apnews.com', 'axios.com', 'fool.com',
+                *BLOCKED_SYNDICATION_DOMAINS,
             ]
             COMPETITOR_SOURCES = [
                 'cnbc', 'bloomberg', 'wsj', 'wall street journal', 'forbes', 'fortune',
                 'atlantic council', 'the information', 'thestreet', 'cnn',
                 'coindesk', 'cointelegraph', 'barron', 'investor', 'financial times',
                 'new york times', 'washington post', 'techcrunch', 'the verge',
-                'motley fool'
+                'motley fool',
+                *BLOCKED_SYNDICATION_SOURCES,
             ]
 
             # Priority ranking:
@@ -516,7 +555,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 except Exception:
                     continue
 
-                if not dec_url or 'reuters.com' in dec_url:
+                if not dec_url or 'reuters.com' in dec_url or is_blocked_syndication_target(dec_url, s_name):
                     continue
 
                 parsed_domain = urllib.parse.urlparse(dec_url).netloc.lower()
@@ -575,8 +614,14 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                                 cover_img = src
                                 break
 
-                    # Paragraphs
-                    container = tree.css_first('article') or tree.css_first('#article-text') or tree.css_first('.txt-s3') or tree.body
+                    # Paragraphs (never bare tree.body fallback per AGENTS.md §1.6)
+                    container = (
+                        tree.css_first('article')
+                        or tree.css_first('#article-text')
+                        or tree.css_first('.caas-body')
+                        or tree.css_first('.txt-s3')
+                        or tree.css_first('main')
+                    )
                     if container:
                         for p_node in container.css('p'):
                             txt = _clean_paragraph(p_node.text())
@@ -609,6 +654,8 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                         if cp and len(cp) >= 25 and not cp.startswith('Published on') and not cp.startswith('FILE PHOTO:'):
                             if cp not in paras:
                                 paras.append(cp)
+                    from crawlers.content_filters import clean_article_paragraphs
+                    paras = clean_article_paragraphs(paras)
 
                 # Relevance check against slug keywords
                 slug_words = [w for w in slug.split('-') if len(w) > 3 and w not in ['inside', 'drive', 'build', 'native']]

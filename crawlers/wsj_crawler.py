@@ -472,6 +472,7 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
     ))
     min_overlap = max(2, min(4, (len(ref_tokens) + 1) // 2))
 
+    from .content_filters import is_blocked_syndication_target
     scored_candidates = []
     seen_links = set()
     for it in all_items:
@@ -482,6 +483,8 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
             continue
         seen_links.add(link)
         if any(pw in src for pw in ("wsj", "wall street journal", "bloomberg", "financial times", "barron", "new york times", "the information")):
+            continue
+        if is_blocked_syndication_target(link, src):
             continue
         t_words = set(re.findall(r'[a-z0-9]+', t_raw.lower()))
         overlap = sum(1 for w in ref_tokens if w in t_words)
@@ -508,7 +511,7 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
             dec_url = dec.get("decoded_url") if isinstance(dec, dict) else dec
         except Exception:
             continue
-        if not dec_url or any(pw in dec_url.lower() for pw in PAYWALLED_DOMAINS):
+        if not dec_url or any(pw in dec_url.lower() for pw in PAYWALLED_DOMAINS) or is_blocked_syndication_target(dec_url, src):
             continue
 
         page_html = None

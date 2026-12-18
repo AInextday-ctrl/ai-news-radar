@@ -155,8 +155,11 @@ def export_all_archive_volumes():
             "total_volumes": total_volumes,
             "updated_at": now_iso
         }
-        with open(os.path.join(cat_dir, "meta.json"), "w", encoding="utf-8") as f:
+        meta_path = os.path.join(cat_dir, "meta.json")
+        meta_tmp = f"{meta_path}.tmp"
+        with open(meta_tmp, "w", encoding="utf-8") as f:
             json.dump(meta_data, f, ensure_ascii=False, indent=2)
+        os.replace(meta_tmp, meta_path)
 
         # 切片写入分卷 vol_1.json, vol_2.json ...
         for vol_idx in range(total_volumes):
@@ -168,8 +171,10 @@ def export_all_archive_volumes():
             vol_cleaned_slice = [clean_item_for_volume(it, cat) for it in vol_raw_slice]
 
             vol_path = os.path.join(cat_dir, f"vol_{vol_num}.json")
-            with open(vol_path, "w", encoding="utf-8") as f:
+            vol_tmp = f"{vol_path}.tmp"
+            with open(vol_tmp, "w", encoding="utf-8") as f:
                 json.dump(vol_cleaned_slice, f, ensure_ascii=False, separators=(',', ':'))
+            os.replace(vol_tmp, vol_path)
 
         # 清理去重后多余的过期旧分卷，防止陈旧重复分卷残留
         for existing_fn in os.listdir(cat_dir):

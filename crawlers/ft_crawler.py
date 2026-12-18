@@ -30,16 +30,20 @@ import feedparser
 from curl_cffi import requests as cffi_req
 
 from crawlers.content_filters import (
+    BLOCKED_SYNDICATION_DOMAINS,
     clean_article_paragraphs,
     extract_semantic_tokens,
     has_paywall_or_truncation_noise,
     is_ad_or_promo_image,
+    is_blocked_syndication_target,
+    is_editorial_noise_or_watermark,
     is_low_value_roundup_or_promo,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     is_photo_caption_or_credit,
     semantic_overlap_ratio,
     strip_ad_and_promo_tags,
+    strip_glued_editorial_prefixes,
 )
 
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -76,6 +80,7 @@ _BLOCKED_TIER2_DOMAINS = {
     "investing.com",
     "finviz.com",
     "ceo.com.pl",
+    *BLOCKED_SYNDICATION_DOMAINS,
 }
 
 # Reputable journalism / research publishers prioritized during Tier-2 penetration
@@ -93,7 +98,6 @@ _TRUSTED_OPEN_DOMAINS: Dict[str, int] = {
     "bbc.co.uk": 40,
     "theguardian.com": 38,
     "explainx.ai": 28,
-    "tradersunion.com": 18,
     "finance.biggo.com": 15,
     "msn.com": 25,
 }
@@ -330,9 +334,10 @@ def _clean_ft_paragraph(text: str) -> str:
     ).strip()
     # Strip trailing TradersUnion / CMS nav fragments if glued at paragraph start
     t = re.sub(r"^.*?(?:Voiceover\s*-->\s*)+", "", t, flags=re.I).strip()
+    t = strip_glued_editorial_prefixes(t)
     if len(t) < 25:
         return ""
-    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t) or is_photo_caption_or_credit(t):
+    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t) or is_photo_caption_or_credit(t) or is_editorial_noise_or_watermark(t):
         return ""
     if any(rx.search(t) for rx in _FT_NOISE_RES):
         return ""
@@ -952,7 +957,7 @@ def _fetch_ft_open_coverage(
     fetch_queue: List[Tuple[int, str, str, str]] = []
     for cand_u, rss_t, rss_pub, rss_desc in candidates:
         host = (urllib.parse.urlparse(cand_u).netloc or "").lower().removeprefix("www.")
-        if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS):
+        if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS) or is_blocked_syndication_target(cand_u, rss_t):
             continue
         ov, shared = _semantic_overlap_ratio(ref_tokens, f"{rss_t} {rss_desc[:120]}")
         if ov < 0.35 or shared < 2:

@@ -307,6 +307,7 @@ def _hydrate_tweet_from_fxtwitter(user: str, status_id: str, item: Dict[str, Any
             except Exception:
                 zh_full = ""
             if zh_full and re.search(r'[\u4e00-\u9fff]', zh_full):
+                zh_full = re.sub(r"\U0001d54f", "X", zh_full)
                 item["full_text_zh"] = zh_full
                 item["quote_zh"] = zh_full
                 item["summary_zh"] = zh_full
@@ -2743,11 +2744,25 @@ def fetch_live_trending_x_posts(max_items: int = 40) -> List[Dict[str, Any]]:
                             if not live_map.get(canonical_url, True):
                                 continue
                             profile = match_celebrity_profile(u_user)
+                            is_news_org = u_user.lower() in news_orgs
+                            # Strict AI/tech relevance & non-AI sports/art-promo guard for unprofiled X handles
+                            if profile is None and not is_news_org:
+                                low_tw = cleaned_title.lower()
+                                low_usr = u_user.lower()
+                                if any(bad_u in low_usr for bad_u in ("football", "soccer", "basketball", "baseball", "nfl", "nba", "espn", "sports", "ncaa")):
+                                    continue
+                                if any(bad_kw in low_tw for bad_kw in ("no brush engine", "try @", "quarterback", "touchdown", "playoff", "draft pick")):
+                                    continue
+                                if not re.search(
+                                    r"\b(?:ai|llm|gpt|claude|anthropic|openai|gemini|deepseek|qwen|llama|mistral|xai|grok|cursor|mcp|agent|diffusion|flux|sora|kling|comfyui|nvidia|gpu|tpu|robotics|humanoid|neural|transformer)\b",
+                                    low_tw,
+                                    re.I,
+                                ):
+                                    continue
                             author_name = profile["name"] if profile else f"@{u_user}"
                             author_handle = profile["handle"] if profile else f"@{u_user}"
                             author_avatar = profile["avatar"] if profile else f"https://unavatar.io/x/{u_user}"
                             author_role = profile.get("role", "AI 前沿先锋") if profile else "AI 先锋极客"
-                            is_news_org = u_user.lower() in news_orgs
                             entity_type = profile.get("entity_type", "person") if profile else ("company" if is_news_org or any(k in u_user.lower() for k in ["team", "labs", "official", "ai", "tech"]) else "person")
                             is_leader = profile is not None
                             category = "news" if is_news_org else "celebrity"

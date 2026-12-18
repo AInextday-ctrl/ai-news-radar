@@ -90,8 +90,11 @@ from crawlers import (
 from crawlers.content_filters import (
     clean_article_paragraphs,
     has_paywall_or_truncation_noise,
+    is_editorial_noise_or_watermark,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
+    is_photo_caption_or_credit,
+    scrub_poisoned_news_item,
 )
 from crawlers.editorial_dom import (
     canonicalize_url,
@@ -1132,6 +1135,8 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         title = clean_rss_title(ext.get("title_en") or ext.get("title") or hint_title)
         if not title or len(title) < 12:
             return None
+        if is_low_value_roundup_or_promo(title=title, url=url):
+            return None
 
         raw_paras = ext.get("paragraphs") or []
         if not raw_paras and ext.get("full_text"):
@@ -1139,7 +1144,11 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         paras = clean_article_paragraphs(raw_paras)
         paras = [
             p for p in paras
-            if p and not is_paywall_or_login_noise(p) and not is_newsletter_or_promo_noise(p)
+            if p
+            and not is_paywall_or_login_noise(p)
+            and not is_newsletter_or_promo_noise(p)
+            and not is_editorial_noise_or_watermark(p)
+            and not is_photo_caption_or_credit(p)
         ]
 
         if len(paras) < 3 or has_paywall_or_truncation_noise(paras):
@@ -1418,6 +1427,7 @@ def enrich_with_gemini_or_fallback(
         "is_major_breaking": False,
         "processed_at": datetime.now(timezone.utc).isoformat(),
     })
+    scrub_poisoned_news_item(enriched)
     # Attach pure journalistic quality score (0-100, decoupled from crypto/trading)
     q_meta = score_news_article(enriched)
     enriched["quality_score"] = q_meta["quality_score"]

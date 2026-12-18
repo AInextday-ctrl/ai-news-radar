@@ -31,6 +31,7 @@ from .content_filters import (
     detect_low_value_roundup_or_promo,
     has_paywall_or_truncation_noise,
     is_ad_or_promo_image,
+    is_blocked_syndication_target,
     is_editorial_noise_or_watermark,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
@@ -1297,11 +1298,8 @@ _SYND_OPEN_HOSTS = (
     "yahoo.com",
     "msn.com",
     "morningstar.com",
-    "marketscreener.com",
     "cnbc.com",
-    "investing.com",
     "tradingview.com",
-    "benzinga.com",
     "aol.com",
     "coindesk.com",
     "theblock.co",
@@ -1389,6 +1387,8 @@ def fetch_syndication_corroboration(
                 continue
             cand_title = html.unescape(tm.group(1)).strip()
             cand_link = html.unescape(lm.group(1)).strip()
+            sm = re.search(r"<source[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</source>", blk, re.DOTALL | re.I)
+            cand_src = html.unescape(sm.group(1)).strip() if sm else ""
             if not cand_link or cand_link in seen_links:
                 continue
             # Unwrap Bing News redirect wrapper `url=...`
@@ -1397,6 +1397,8 @@ def fetch_syndication_corroboration(
                 if m_real:
                     from urllib.parse import unquote as _unq
                     cand_link = _unq(m_real.group(1))
+            if is_blocked_syndication_target(cand_link, cand_src):
+                continue
             if source_domain and source_domain.lower() in cand_link.lower():
                 continue
 
@@ -1419,6 +1421,8 @@ def fetch_syndication_corroboration(
         target_u = resolve_google_news_url(raw_link, proxies=proxies) if "news.google.com" in raw_link else raw_link
         if not target_u or "news.google.com" in target_u:
             continue
+        if is_blocked_syndication_target(target_u):
+            continue
         if source_domain and source_domain.lower() in target_u.lower():
             continue
 
@@ -1438,8 +1442,9 @@ def fetch_syndication_corroboration(
         raw_paras = parsed.get("paragraphs") or []
         cleaned_paras: List[str] = []
         for p in raw_paras:
-            p2 = _WIRE_PREFIX_RE.sub("", p).strip()
-            if p2 and len(p2) >= 35 and not is_paywall_or_login_noise(p2):
+            p2 = _WIRE_PREFIX_RE.sub("", str(p)).strip()
+            p2 = clean_editorial_paragraph(p2, extra_noise_phrases=extra_noise_phrases)
+            if p2 and len(p2) >= 35:
                 cleaned_paras.append(p2)
         cleaned_paras = clean_article_paragraphs(cleaned_paras)
         if len(cleaned_paras) < 3 or has_paywall_or_truncation_noise(cleaned_paras):

@@ -211,6 +211,73 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
         self.assertNotIn("https://", sample_item["ai_analysis"]["briefing_zh"])
         self.assertTrue(any("\u4e00" <= c <= "\u9fff" for c in sample_item["fact_bullets_zh"][1]))
 
+    def test_audit_discovered_leak_patterns_are_scrubbed(self) -> None:
+        from crawlers.content_filters import (
+            is_blocked_syndication_target,
+            is_low_value_roundup_or_promo,
+            scrub_poisoned_news_item,
+        )
+
+        self.assertTrue(is_blocked_syndication_target("https://tradersunion.com/news/123", ""))
+        self.assertTrue(is_blocked_syndication_target("", "Seeking Alpha"))
+        self.assertTrue(is_blocked_syndication_target("https://www.investing.com/news/foo", ""))
+        self.assertTrue(is_low_value_roundup_or_promo(title="FirstFT: Nasdaq soars as AI optimism returns", url="https://www.ft.com/content/1"))
+
+        poisoned = {
+            "id": "leak_test_1",
+            "category": "news",
+            "title_en": "Source: OpenAI delays hardware speaker",
+            "title_zh": "童安娜/福布斯： 资料来源：机器人初创公司完成融资",
+            "content_snippet": "The timeline is slipping according to staff who asked not to be…",
+            "summary_zh": "据 𝕏 (Twitter) 报道（技术焦点：代码工程）：这是一个测试摘要，更多技术实测与行业影响持续跟踪。",
+            "paragraphs": [
+                "BNPP SAN +0.80% Investing.com -- European Central Bank officials signaled tightening.",
+                "JP225 Investing.com-- Bank of Japan policymakers signaled vigilance on prices.",
+                "Traders Union (TradersUnion.com) shall not be liable for trading decisions.",
+                "UK households are facing rising living costs. Photograph: Bloomberg/Getty Images View image in fullscreen Analysts expect steady rates.",
+                "Share Resize Reprints In this article BTCUSD GLXY MSTR Bitcoin ETF inflows stabilized.",
+                "We respect your privacy. Unsubscribe anytime.",
+                "Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our Editorial Policy.",
+                "Also in today’s newsletter: Philippines’ Sara Duterte removed from vice presidency.",
+                "If you want to subscribe for free to get every episode, here's how:",
+                "World China Japan India South Korea Indonesia Taiwan Thailand US",
+                "Read more from Google.",
+            ],
+            "paragraphs_zh": [
+                "分享调整重印 本文中的 BTCUSD GLXY Bitcoin ETF资金流出的逆转提供了亮点。（图片来源：Jewel Samad / AFP via Getty Images）根据CoinDesk的数据，比特币上涨。",
+                "TradersUnion.com网站上的信息仅供参考，不构成投资动机或建议。",
+                "全球央行官员释放明确信号。免责声明：Seeking Alpha提供的内容仅供信息参考。",
+                "世界 中国 日本 印度 韩国 印尼 台湾 泰国 美国",
+                ".cls-1{fill:#fff} 世界 中国 日本 印度 韩国 印尼 台湾 泰国 美国",
+            ],
+        }
+        scrub_poisoned_news_item(poisoned)
+        joined_en = " ".join(poisoned["paragraphs"])
+        joined_zh = " ".join(poisoned["paragraphs_zh"])
+        self.assertEqual(poisoned["title_en"], "OpenAI delays hardware speaker")
+        self.assertEqual(poisoned["title_zh"], "机器人初创公司完成融资")
+        self.assertNotIn("…", poisoned["content_snippet"])
+        self.assertNotIn("𝕏", poisoned["summary_zh"])
+        self.assertNotIn("据 X", poisoned["summary_zh"])
+        self.assertNotIn("更多技术实测", poisoned["summary_zh"])
+        self.assertNotIn("Investing.com --", joined_en)
+        self.assertNotIn("View image in fullscreen", joined_en)
+        self.assertNotIn("Share Resize Reprints", joined_en)
+        self.assertNotIn("Unsubscribe anytime", joined_en)
+        self.assertNotIn("Disclosure:", joined_en)
+        self.assertNotIn("Also in today", joined_en)
+        self.assertNotIn("subscribe for free", joined_en)
+        self.assertNotIn("Read more from Google", joined_en)
+        self.assertNotIn("World China Japan", joined_en)
+        self.assertNotIn("AFP via Getty Images", joined_zh)
+        self.assertNotIn("TradersUnion", joined_zh)
+        self.assertNotIn("Seeking Alpha", joined_zh)
+        self.assertNotIn("世界 中国 日本", joined_zh)
+        # Preserve substantive journalism sentences when inline noise is stripped
+        self.assertIn("European Central Bank officials signaled tightening.", joined_en)
+        self.assertIn("Analysts expect steady rates.", joined_en)
+        self.assertIn("全球央行官员释放明确信号。", joined_zh)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

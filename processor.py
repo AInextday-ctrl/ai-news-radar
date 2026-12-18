@@ -755,9 +755,12 @@ def clean_news_text(text: str, preserve_paragraphs: bool = True) -> str:
         t = t.replace(cliche, "")
 
     # 2. 移除陈旧模板前缀与多余标识
+    t = t.replace("\U0001d54f", "X")
     t = re.sub(r'^【.*?】\s*', '', t)
     t = re.sub(r'^由\s*.*?\s*(?:权威发布|最新报道)[。：:]\s*', '', t)
-    t = re.sub(r'^据\s*.*?\s*(?:最新报道|报道)[，,：:]\s*', '', t)
+    t = re.sub(r'^据\s*.*?\s*(?:最新报道|报道)(?:（技术焦点：[^）]+）)?[，,：:]\s*', '', t)
+    t = re.sub(r'[,，]?\s*更多技术实测(?:与行业影响持续跟踪)?[。.]?\s*$', '', t)
+    t = re.sub(r'^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*', '', t, flags=re.I)
     t = re.sub(r'^(?:行业关键动向与突破报道|领袖前沿发声与社区论战|开箱即用落地利器与提效神器|实操深度演示与架构解析)[：:]\s*b?\s*', '', t)
     t = re.sub(r'^b([\u4e00-\u9fa5])', r'\1', t)
     t = re.sub(r'^(?:Opinion\s*\|\s*|专栏\s*\|\s*|观点\s*\|\s*)', '', t, flags=re.IGNORECASE)
@@ -1485,15 +1488,17 @@ def generate_smart_fallback_summary(item: Dict[str, Any], title_zh: str) -> str:
                 if len(stripped) >= 15:
                     return normalize_ai_terminology_zh(f"{clean_title}。{stripped}"[:220])
 
-    # 兜底：若原文极短，结合信源与技术标签提供差异化事实陈述，禁止100%纯复读标题
+    # 兜底：若原文极短，提供干净事实陈述（绝不注入带 𝕏 豆腐块或陈旧机械包装模板）
     src = item.get("source", "") or item.get("author", "")
-    specs = item.get("spec_tags") or []
-    spec_str = f"（技术焦点：{specs[0]}）" if specs else ""
     if src:
         clean_src = src.split("·")[0].strip()
+        clean_src = re.sub(r"\U0001d54f\s*\(Twitter\)", "X", clean_src, flags=re.I).replace("\U0001d54f", "X")
+        if clean_src == "X" or str(item.get("category") or "") == "celebrity":
+            handle_or_author = str(item.get("author_handle") or item.get("author") or "X").strip()
+            return f"{handle_or_author}：{clean_title}" if handle_or_author and handle_or_author not in clean_title else clean_title
         if clean_src and clean_src.lower() not in clean_title.lower():
-            return f"据 {clean_src} 报道{spec_str}：{clean_title}，更多技术实测与行业影响持续跟踪。"
-    return f"行业前沿动态{spec_str}：{clean_title}，关键细节已完成第一阶段验证。"
+            return f"据 {clean_src} 报道：{clean_title}。"
+    return f"{clean_title}。"
 
 
 

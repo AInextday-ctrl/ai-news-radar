@@ -697,6 +697,85 @@ def run_quality_gate_assertions(payload: dict) -> bool:
     else:
         print(f"✅ 断言 23 通过: 全站工具跨渠道零重复门禁达标 (首页 {len(grouped.get('tools', []))} 条，0 重复 ID、0 指纹冲突)")
 
+    # ----------------------------------------------------
+    # 断言 24: 零第三方经纪商免责声明/通讯尾巴/图注/导航菜单杂质硬性门禁 (AI + 财经双轨)
+    # ----------------------------------------------------
+    from crawlers.content_filters import is_low_value_roundup_or_promo as _is_roundup
+
+    audit_leak_res = [
+        ("privacy_unsub", re.compile(r"we respect your privacy[.\s]+unsubscribe anytime", re.I)),
+        ("disclosure_edit", re.compile(r"disclosure\s*:\s*this article was edited by\b", re.I)),
+        ("tradersunion", re.compile(r"tradersunion\.com", re.I)),
+        ("seekingalpha_disc", re.compile(r"seeking alpha provides content|免责声明[:：]\s*seeking alpha", re.I)),
+        ("investing_wire", re.compile(r"investing\.com\s*[-–—]+", re.I)),
+        ("fullscreen_photo", re.compile(r"view image in fullscreen", re.I)),
+        ("getty_inline", re.compile(r"\bafp via getty images\b", re.I)),
+        ("dj_share_toolbar", re.compile(r"share resize reprints in this article", re.I)),
+        ("nikkei_nav_zh", re.compile(r"世界\s+中国\s+日本\s+印度\s+韩国\s+印尼")),
+        ("yt_promo_footer", re.compile(r"每周通讯\s*[:：]\s*https?://")),
+        ("x_tofu_wrapper", re.compile(r"据\s*\U0001d54f|\U0001d54f\s*\(Twitter\)")),
+        ("read_more_google", re.compile(r"read more from google\.?$", re.I | re.M)),
+        ("also_in_newsletter", re.compile(r"\balso in today[’']s newsletter\s*:", re.I)),
+    ]
+
+    leak_hits = []
+    # Check AI public items
+    for cat_k, cat_arr in grouped.items():
+        if not isinstance(cat_arr, list):
+            continue
+        for it in cat_arr:
+            if not isinstance(it, dict):
+                continue
+            iid = it.get("id", "unknown")
+            if cat_k == "news" and _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
+                leak_hits.append(f"ai:{iid}[roundup_title]")
+            fields_to_check = [
+                str(it.get("title_zh") or ""),
+                str(it.get("summary_en") or ""),
+                str(it.get("summary_zh") or ""),
+                str(it.get("content_snippet") or ""),
+                " ".join(str(p) for p in (it.get("paragraphs") or [])),
+                " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
+            ]
+            joined = "\n".join(fields_to_check)
+            for tag, rx in audit_leak_res:
+                if tag == "x_tofu_wrapper" and cat_k != "celebrity" and "据" not in joined:
+                    continue
+                if rx.search(joined):
+                    leak_hits.append(f"ai:{iid}[{tag}]")
+                    break
+
+    # Also check Finance desk latest_finance_news.json if present
+    fin_latest_path = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
+    if os.path.exists(fin_latest_path):
+        try:
+            with open(fin_latest_path, "r", encoding="utf-8") as ff:
+                fin_raw = json.load(ff)
+            fin_list = fin_raw.get("items", []) if isinstance(fin_raw, dict) else (fin_raw if isinstance(fin_raw, list) else [])
+            for it in fin_list:
+                if not isinstance(it, dict):
+                    continue
+                fid = it.get("id", "unknown")
+                if _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
+                    leak_hits.append(f"fin:{fid}[roundup_title]")
+                joined = "\n".join([
+                    str(it.get("title_zh") or ""),
+                    str(it.get("summary_en") or ""),
+                    str(it.get("summary_zh") or ""),
+                    str(it.get("content_snippet") or ""),
+                    " ".join(str(p) for p in (it.get("paragraphs") or [])),
+                    " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
+                ])
+                for tag, rx in audit_leak_res:
+                    if rx.search(joined):
+                        leak_hits.append(f"fin:{fid}[{tag}]")
+                        break
+        except Exception:
+            pass
+
+    assert len(leak_hits) == 0, f"断言 24 失败：检测到 {len(leak_hits)} 处广告/免责声明/图注/通讯杂质泄漏: {leak_hits[:8]}"
+    print("✅ 断言 24 通过: AI + 财经双轨零广告免责声明/通讯尾巴/图注/导航菜单/豆腐块前缀泄漏")
+
     print("=" * 60)
     print("🏆 【质量门禁 100% 审计通过】全站数据满足零垃圾、高价值上线标准！")
     print("=" * 60 + "\n")

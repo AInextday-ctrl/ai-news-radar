@@ -568,16 +568,19 @@ def _clean_paragraph(text: str) -> str:
         return ""
     from crawlers.content_filters import (
         clean_guardian_fullscreen_prefix,
+        is_editorial_noise_or_watermark,
         is_newsletter_or_promo_noise,
         is_photo_caption_or_credit,
         is_paywall_or_login_noise,
         is_truncated_paragraph,
+        strip_glued_editorial_prefixes,
     )
     t = html.unescape(text)
     t = re.sub(r'<[^>]+>', ' ', t)
     t = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff\xa0]', ' ', t)
     t = re.sub(r'\s+', ' ', t).strip()
     t = clean_guardian_fullscreen_prefix(t)
+    t = strip_glued_editorial_prefixes(t)
     # Strip fused photo caption prefixes from syndicated wires, e.g. "Operations at Simplexity Robotics' Suzhou campus | Bloomberg "
     t = re.sub(r'^[^\.\n]{5,120}\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\s*', '', t, flags=re.I).strip()
     # Strip fused Byline and social share bars, e.g. "By Saritha Rai Bloomberg SHARE/SAVE X Facebook LinkedIn Red ..."
@@ -607,6 +610,8 @@ def _clean_paragraph(text: str) -> str:
         return ""
     if is_photo_caption_or_credit(t):
         return ""
+    if is_editorial_noise_or_watermark(t):
+        return ""
     
     # Filter Bloomberg specific boilerplate
     low = t.lower()
@@ -614,6 +619,12 @@ def _clean_paragraph(text: str) -> str:
         'bloomberg the company & its products',
         'terms of service',
         'privacy policy',
+        'we respect your privacy',
+        'unsubscribe anytime',
+        'disclosure: this article was edited by',
+        'see our editorial policy',
+        'seeking alpha provides content',
+        'tradersunion.com',
         'are you a robot',
         'please make sure your browser supports javascript',
         'to continue, please click the box below',
@@ -931,21 +942,27 @@ def resolve_bloomberg_syndicated_fulltext(
     from article_extractor import ArticleExtractor
     proxy_url = proxies.get("http") if proxies else None
 
+    from crawlers.content_filters import (
+        BLOCKED_SYNDICATION_DOMAINS,
+        BLOCKED_SYNDICATION_SOURCES,
+        is_blocked_syndication_target,
+    )
     BLOCKED_DOMAINS = (
         'bloomberg.com', 'bloomberg.net', 'bloomberglaw.com', 'reuters.com',
         'reutersagency.com', 'wsj.com', 'ft.com', 'barrons.com', 'nytimes.com',
         'washingtonpost.com', 'economist.com', 'theinformation.com',
         'marketscreener.com', 'zonebourse.com', 'streetinsider.com',
         'investing.com', 'finviz.com', 'seekingalpha.com', 'benzinga.com',
-        '247wallst.com', 'fool.com', 'substack.com'
-    )
+        '247wallst.com', 'fool.com', 'substack.com', 'tradersunion.com',
+    ) + tuple(BLOCKED_SYNDICATION_DOMAINS)
     BLOCKED_SOURCES = (
         'bloomberg.com', 'bloomberg law', 'reuters', 'wsj', 'wall street journal',
         'financial times', 'barron', 'new york times', 'washington post',
         'the economist', 'the information', 'marketscreener', 'zonebourse',
         'streetinsider', 'investing.com', 'finviz', 'seeking alpha', 'benzinga',
-        '24/7 wall st', 'motley fool', 'substack', 'prnewswire', 'business wire'
-    )
+        '24/7 wall st', 'motley fool', 'substack', 'prnewswire', 'business wire',
+        'traders union', 'tradersunion',
+    ) + tuple(BLOCKED_SYNDICATION_SOURCES)
     TRUSTED_SYND_SCORES = {
         'business times': 45, 'businesstimes': 45, 'straitstimes': 40, 'straits times': 40,
         'bnn bloomberg': 40, 'bnnbloomberg': 40, 'business standard': 35, 'business-standard': 35,
@@ -979,7 +996,7 @@ def resolve_bloomberg_syndicated_fulltext(
                         actual_url = urllib.parse.unquote(raw_link.split('url=')[1].split('&')[0])
                     low_src = it_src.lower()
                     low_url = actual_url.lower()
-                    if any(bs in low_src for bs in BLOCKED_SOURCES):
+                    if any(bs in low_src for bs in BLOCKED_SOURCES) or is_blocked_syndication_target(actual_url, it_src):
                         continue
                     if not is_gnews and any(bd in low_url for bd in BLOCKED_DOMAINS):
                         continue
@@ -1030,7 +1047,7 @@ def resolve_bloomberg_syndicated_fulltext(
                 actual_url = dec.get("decoded_url") if isinstance(dec, dict) else dec
             except Exception:
                 continue
-        if not actual_url or any(bd in actual_url.lower() for bd in BLOCKED_DOMAINS):
+        if not actual_url or any(bd in actual_url.lower() for bd in BLOCKED_DOMAINS) or is_blocked_syndication_target(actual_url, rss_src):
             continue
 
         tested += 1
