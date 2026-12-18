@@ -15,7 +15,9 @@ import {
 import { getChannelProfile, getWorkerTrackMode, isPremiumSource } from "./config.js";
 import { executeFinanceWaveTrigger, runScheduledTasks } from "./cron.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
+import { serveReaderHtml, serveReaderJs } from "./reader_page.js";
 import { applyChannelAndBotBranding, registerLocalizedBotCommands, tgCall } from "./telegram.js";
+import { handleWebAppRequest } from "./webapp.js";
 
 function jsonResp(body, status = 200) {
   return new Response(JSON.stringify(body, null, 2), {
@@ -421,6 +423,18 @@ export default {
 
     if (request.method === "POST" && url.pathname === "/admin/setup") {
       return handleAdminSetup(request, env);
+    }
+
+    if (request.method === "GET" && (url.pathname === "/reader" || url.pathname === "/reader/")) {
+      return serveReaderHtml(request, env);
+    }
+
+    if (request.method === "GET" && url.pathname === "/reader.js") {
+      return serveReaderJs(request, env);
+    }
+
+    if (url.pathname.startsWith("/api/webapp/")) {
+      return handleWebAppRequest(request, env);
     }
 
     return jsonResp({ ok: false, error: "Not Found" }, 404);

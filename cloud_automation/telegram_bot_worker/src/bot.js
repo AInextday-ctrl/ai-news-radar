@@ -10,7 +10,7 @@
  */
 
 import {
-  TOKEN_CONTRACTS,
+  buildWebAppReaderUrl,
   getAdminIds,
   getArticlePointCost,
   getPricingPlans,
@@ -18,6 +18,7 @@ import {
   getWorkerTrackMode,
   isAdmin,
   normalizeProductLine,
+  TOKEN_CONTRACTS,
 } from "./config.js";
 import {
   buildActionDeepLink,
@@ -85,11 +86,18 @@ import {
 import { createVipOrder, verifyManualTxHash, verifyPendingOrders } from "./payment.js";
 import {
   applyCjkSpacing,
+  extractArticlePlayableVideos,
   formatArticleCaptionHtml,
   formatEditorialListItem,
   formatTweetCardHtml,
   formatVipHeadlineItem,
+  isCreditUnlockableCategory,
+  isFreeSampleItem,
+  normalizeArticleImageUrl as normalizeImageUrl,
   paginateArticleBody,
+  parseArticleToolMeta as parseItemMeta,
+  parseJsonArray,
+  parseXArticleMeta as parseXMeta,
   stripRedundantTweetPrefix,
   TRACK_DIVIDER_AI,
   TRACK_DIVIDER_FINANCE,
@@ -111,21 +119,22 @@ import {
 import { rankAndDisperseNews } from "./ranker.js";
 import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
-function parseJsonArray(raw) {
-  try {
-    const parsed = JSON.parse(raw || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+function buildMiniAppArticleRows(
+  env,
+  articles = [],
+  { lang = "en", offsetBase = 0, limit = 8, perRow = 4 } = {}
+) {
+  const list = (articles || []).filter((a) => a && a.id).slice(0, limit);
+  const rows = [];
+  for (let i = 0; i < list.length; i += perRow) {
+    rows.push(
+      list.slice(i, i + perRow).map((a, j) => ({
+        text: `📖 ${String(offsetBase + i + j + 1).padStart(2, "0")}`,
+        web_app: { url: buildWebAppReaderUrl(env, { articleId: a.id, lang }) },
+      }))
+    );
   }
-}
-
-function normalizeImageUrl(env, imgUrl) {
-  const s = String(imgUrl || "").trim();
-  if (!s) return "";
-  if (s.startsWith("http://") || s.startsWith("https://")) return s;
-  const base = String(env.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/$/, "");
-  return `${base}${s.startsWith("/") ? "" : "/"}${s}`;
+  return rows;
 }
 
 function resolvePendingTranslationMeta(pendingId) {
@@ -357,9 +366,15 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
     compactSuffixLines
   );
 
-  // Mobile-crisp 3-row layout: Track Switch (2) -> AI Zone (2) -> Short Utilities (3, zero truncation!)
+  // Mobile-crisp layout: Check-in (opt) -> Scheme B Reader Pills -> Track Switch -> AI Zone -> Utilities
+  const readerRows = buildMiniAppArticleRows(env, [...freePremium, ...freeStandard], {
+    lang,
+    limit: 8,
+    perRow: 4,
+  });
   const rows = [
     ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: "checkin:ai" }]] : []),
+    ...readerRows,
     [
       { text: `✓ ${t(lang, "trackSelectAiTab")}`, callback_data: "today:ai" },
       { text: t(lang, "trackSelectFinTab"), callback_data: "today:finance" },
@@ -488,9 +503,11 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     finCompactSuffixLines
   );
 
-  // Mobile-crisp 3-row layout: Track Switch (2) -> Finance Library & Search (2) -> Short Utilities (2-3, zero truncation!)
+  // Mobile-crisp layout: Check-in (opt) -> Scheme B Reader Pills -> Track Switch -> Library & Search -> Utilities
+  const finReaderRows = buildMiniAppArticleRows(env, freeFinance, { lang, limit: 5, perRow: 5 });
   const rows = [
     ...(needCheckinAction ? [[{ text: t(lang, "btnFinanceCheckin"), callback_data: "checkin:fin" }]] : []),
+    ...finReaderRows,
     [
       { text: t(lang, "trackSelectAiTab"), callback_data: "today:ai" },
       { text: `✓ ${t(lang, "trackSelectFinTab")}`, callback_data: "today:finance" },
@@ -586,45 +603,6 @@ async function sendPremiumListDm(env, user) {
   });
 }
 
-function parseItemMeta(article, fallbackRank = 1) {
-  try {
-    const parsed = JSON.parse(article?.author || "{}");
-    if (parsed && typeof parsed === "object") {
-      return {
-        ...parsed,
-        rank: Number(parsed.rank) || fallbackRank,
-        total: Number(parsed.total) || 0,
-        platform: String(parsed.platform || article?.source || "AI Radar").replace(/^24h Surging ·\s*/i, ""),
-        metric_en: String(parsed.metric_en || "24h Surging"),
-        metric_zh: String(parsed.metric_zh || "24h 飙升"),
-        sector_en: String(parsed.sector_en || "AI Tool"),
-        sector_zh: String(parsed.sector_zh || "AI 工具"),
-      };
-    }
-  } catch {
-    // ignore non-JSON author
-  }
-  return {
-    rank: fallbackRank,
-    total: 0,
-    platform: String(article?.source || "GitHub").replace(/^24h Surging ·\s*/i, ""),
-    metric_en: "24h Surging",
-    metric_zh: "24h 飙升",
-    sector_en: "AI Tool",
-    sector_zh: "AI 工具",
-  };
-}
-
-function isFreeSampleItem(article) {
-  if (!article) return false;
-  const meta = parseItemMeta(article, 1);
-  if (article.category === "tools") return meta.rank === 10;
-  if (["freebies", "consumer_ai"].includes(article.category)) {
-    return meta.total > 0 && meta.rank === meta.total;
-  }
-  return false;
-}
-
 function buildExtrasTabKeyboard(lang, activeTab = "tools") {
   const mark = (tab, key) => `${activeTab === tab ? "• " : ""}${t(lang, key)}`;
   return {
@@ -716,8 +694,26 @@ async function sendToolsRankDm(env, user) {
     lines.push("<code>────────────────────────</code>", await buildVipUnlockBannerHtml(env, lang));
   }
 
+  const baseKb = buildExtrasTabKeyboard(lang, "tools");
+  const toolReaderRows = vip
+    ? buildMiniAppArticleRows(
+        env,
+        rows.slice(0, 8).map((r) => r.a),
+        { lang, limit: 8, perRow: 4 }
+      )
+    : freeSampleRow
+      ? [
+          [
+            {
+              text: cjk ? "📖 沉浸阅读 #10 免费样板" : "📖 Read #10 Sample in Reader",
+              web_app: { url: buildWebAppReaderUrl(env, { articleId: freeSampleRow.id, lang }) },
+            },
+          ],
+        ]
+      : [];
+
   await sendMessage(env, user.user_id, lines.join("\n"), {
-    reply_markup: buildExtrasTabKeyboard(lang, "tools"),
+    reply_markup: { inline_keyboard: [...toolReaderRows, ...baseKb.inline_keyboard] },
   });
 }
 
@@ -812,53 +808,27 @@ async function sendPracticalCategoryDm(env, user, category = "freebies") {
     lines.push("<code>────────────────────────</code>", await buildVipUnlockBannerHtml(env, lang));
   }
 
-  await sendMessage(env, user.user_id, lines.join("\n"), {
-    reply_markup: buildExtrasTabKeyboard(lang, category),
-  });
-}
+  const basePracKb = buildExtrasTabKeyboard(lang, category);
+  const pracReaderRows = vip
+    ? buildMiniAppArticleRows(
+        env,
+        rows.slice(0, 8).map((r) => r.a),
+        { lang, limit: 8, perRow: 4 }
+      )
+    : freeSample?.a
+      ? [
+          [
+            {
+              text: cjk ? "📖 沉浸阅读免费样板" : "📖 Read Free Sample in Reader",
+              web_app: { url: buildWebAppReaderUrl(env, { articleId: freeSample.a.id, lang }) },
+            },
+          ],
+        ]
+      : [];
 
-function parseXMeta(article) {
-  const topVideoUrl = String(article?.video_url || "").trim();
-  try {
-    const parsed = JSON.parse(article?.author || "{}");
-    if (parsed && typeof parsed === "object" && (parsed.name || parsed.handle)) {
-      const vid = String(parsed.video_url || topVideoUrl || "").trim();
-      return {
-        name: String(parsed.name || "AI Leader")
-          .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
-          .replace(/\uD835\uDD4F/g, "X"),
-        handle: String(parsed.handle || ""),
-        verified: Boolean(parsed.verified),
-        video_url: vid,
-        has_video: Boolean(parsed.has_video || vid),
-        likes: String(parsed.likes || ""),
-        retweets: String(parsed.retweets || ""),
-        comments: String(parsed.comments || ""),
-        views: String(parsed.views || ""),
-      };
-    }
-  } catch {
-    // fallback for legacy plain-text author
-  }
-  const src = String(article?.source || "")
-    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
-    .replace(/\uD835\uDD4F/g, "X");
-  const hm = src.match(/@[\w_]+/);
-  const fallbackAuthor = String(article?.author || "")
-    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
-    .replace(/\uD835\uDD4F/g, "X")
-    .trim();
-  return {
-    name: fallbackAuthor || (hm ? hm[0].replace(/^@/, "") : "AI Leader"),
-    handle: hm ? hm[0] : "",
-    verified: true,
-    video_url: topVideoUrl,
-    has_video: Boolean(topVideoUrl),
-    likes: "",
-    retweets: "",
-    comments: "",
-    views: "",
-  };
+  await sendMessage(env, user.user_id, lines.join("\n"), {
+    reply_markup: { inline_keyboard: [...pracReaderRows, ...basePracKb.inline_keyboard] },
+  });
 }
 
 async function deliverTweetMediaAndCard(
@@ -1024,7 +994,7 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
 
   const utilRow = [];
   const origSourceUrl = String(article.source_url || "").trim();
-  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl)) {
+  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl) && !/ainewsradar\.xyz|ai-radar-news\.web\.app|pages\.dev/i.test(origSourceUrl)) {
     const linkLabel = xMeta.has_video || xMeta.video_url ? (cjk ? "🎬 观看 X 原视频" : "🎬 Watch on X") : (cjk ? "🔗 X 原推" : "🔗 View on X");
     utilRow.push({ text: linkLabel, url: origSourceUrl });
   }
@@ -1035,6 +1005,12 @@ async function sendXFeedCardDm(env, user, index = 0, { showOriginalEn = false } 
     });
   }
   if (utilRow.length) kbRows.push(utilRow);
+  kbRows.push([
+    {
+      text: cjk ? "📖 沉浸阅读器（图文/视频）" : "📖 Immersive Reader (Gallery & Video)",
+      web_app: { url: buildWebAppReaderUrl(env, { articleId: article.id, lang }) },
+    },
+  ]);
 
   kbRows.push([
     { text: t(lang, "btnToolsTab"), callback_data: "extras:tools" },
@@ -1079,7 +1055,7 @@ async function sendSingleXArticleDm(env, user, article, { showOriginalEn = false
   const kbRows = [];
   const utilRow = [];
   const origSourceUrl = String(article.source_url || "").trim();
-  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl) && !/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(origSourceUrl)) {
+  if (origSourceUrl && /^https?:\/\//i.test(origSourceUrl) && !/ainewsradar\.xyz|ai-radar-news\.web\.app|pages\.dev/i.test(origSourceUrl)) {
     const linkLabel = xMeta.has_video || xMeta.video_url ? (cjk ? "🎬 观看 X 原视频" : "🎬 Watch on X") : (cjk ? "🔗 查看 X 原推" : "🔗 View on X");
     utilRow.push({ text: linkLabel, url: origSourceUrl });
   }
@@ -1090,6 +1066,12 @@ async function sendSingleXArticleDm(env, user, article, { showOriginalEn = false
     });
   }
   if (utilRow.length) kbRows.push(utilRow);
+  kbRows.push([
+    {
+      text: cjk ? "📖 沉浸阅读器（图文/视频）" : "📖 Immersive Reader (Gallery & Video)",
+      web_app: { url: buildWebAppReaderUrl(env, { articleId: article.id, lang }) },
+    },
+  ]);
   kbRows.push([
     { text: cjk ? "🗣️ 更多硅谷大V" : "🗣️ More AI Leaders", callback_data: "extras:celebrity" },
     { text: t(lang, "btnBackToday"), callback_data: "today" },
@@ -1145,8 +1127,13 @@ async function sendCategoryExtrasDm(env, user, category = "celebrity") {
     lines.push("", "<code>────────────────────────</code>", await buildVipUnlockBannerHtml(env, lang));
   }
 
+  const baseCatKb = buildExtrasTabKeyboard(lang, category);
+  const catReaderRows = vip
+    ? buildMiniAppArticleRows(env, rows, { lang, limit: 8, perRow: 4 })
+    : [];
+
   await sendMessage(env, user.user_id, lines.join("\n"), {
-    reply_markup: buildExtrasTabKeyboard(lang, category),
+    reply_markup: { inline_keyboard: [...catReaderRows, ...baseCatKb.inline_keyboard] },
   });
 }
 
@@ -1154,40 +1141,27 @@ async function sendVipExtrasDm(env, user) {
   return sendToolsRankDm(env, user);
 }
 
-function extractArticlePlayableVideos(article) {
-  const out = [];
-  const seen = new Set();
-  const pushVid = (raw) => {
-    if (!raw) return;
-    let url = "";
-    let type = "embed";
-    let title = "";
-    if (typeof raw === "string") {
-      url = raw.trim();
-    } else if (typeof raw === "object") {
-      url = String(raw.url || "").trim();
-      type = String(raw.type || "embed").trim().toLowerCase();
-      title = String(raw.title || "").trim();
-    }
-    if (!url || !/^https?:\/\//i.test(url) || seen.has(url)) return;
-    if (type !== "mp4" && /\.mp4(?:\?|$)/i.test(url)) type = "mp4";
-    seen.add(url);
-    out.push({ url, type, title });
-  };
-
-  if (article?.video_url) pushVid(article.video_url);
-  for (const v of parseJsonArray(article?.inline_videos)) {
-    pushVid(v);
-    if (out.length >= 6) break;
-  }
-  return out;
-}
-
-function buildArticleActionKeyboard(article, lang, page, totalPages, { extraVideoLinks = [] } = {}) {
+function buildArticleActionKeyboard(
+  article,
+  lang,
+  page,
+  totalPages,
+  { extraVideoLinks = [], readerUrl = "" } = {}
+) {
   const actionRows = [];
   const isZh = lang === "zh-hans" || lang === "zh-hant";
 
-  // Clean Kindle-style in-place pagination row for multi-page deep reports
+  // Scheme B 1-tap Mini App Reader upgrade over Scheme A chat fallback
+  if (readerUrl) {
+    actionRows.push([
+      {
+        text: isZh ? "📖 沉浸阅读器（原图集 / 视频 / 字体）" : "📖 Immersive Reader (Gallery & Video)",
+        web_app: { url: readerUrl },
+      },
+    ]);
+  }
+
+  // Clean Kindle-style in-place pagination row for ultra-long (>3,100 chars) fallback reports
   if (totalPages > 1) {
     const pageRow = [];
     if (page > 1) {
@@ -1217,17 +1191,7 @@ function buildArticleActionKeyboard(article, lang, page, totalPages, { extraVide
     }
   }
 
-  const navRow = [];
-  const origSourceUrl = String(article.source_url || "").trim();
-  if (
-    origSourceUrl &&
-    /^https?:\/\//i.test(origSourceUrl) &&
-    !/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(origSourceUrl)
-  ) {
-    navRow.push({ text: t(lang, "btnReadSource"), url: origSourceUrl });
-  }
-  navRow.push({ text: t(lang, "btnLang"), callback_data: `langart:${article.id}` });
-  actionRows.push(navRow);
+  actionRows.push([{ text: t(lang, "btnLang"), callback_data: `langart:${article.id}` }]);
 
   const isFinArt = article.category === "finance";
   const backCallback = isFinArt ? "today:finance" : "today:ai";
@@ -1263,10 +1227,6 @@ export function isArticleAllowedForFreeUser(
  * Returns true if the article category participates in the daily check-in credit unlock system.
  * Tweets (`celebrity`) and tools/practical extras are strictly 1-free-sample + paid VIP only.
  */
-function isCreditUnlockableCategory(category) {
-  return category === "news" || category === "finance";
-}
-
 function getStrictVipButtons(lang, article = null) {
   const isZh = lang === "zh-hans" || lang === "zh-hant";
   const cat = String(article?.category || "");
@@ -1365,6 +1325,15 @@ async function sendCreditUnlockConfirmDm(env, user, article, cost, qState) {
     reply_markup: {
       inline_keyboard: [
         [{ text: t(lang, "btnConfirmCreditUnlock", { cost }), callback_data: `unlock:${article.id}` }],
+        [
+          {
+            text:
+              lang === "zh-hans" || lang === "zh-hant"
+                ? "📖 在沉浸阅读器中解锁阅读"
+                : "📖 Unlock in Immersive Reader",
+            web_app: { url: buildWebAppReaderUrl(env, { articleId: article.id, lang }) },
+          },
+        ],
         vipRow,
         backRow,
       ],
@@ -1440,6 +1409,7 @@ async function deliverArticleContent(env, user, article, { creditFooterLine = ""
     disable_notification: sentPhoto,
     reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
       extraVideoLinks: playableVideos.filter((v) => !firstMp4 || v.url !== firstMp4.url),
+      readerUrl: buildWebAppReaderUrl(env, { articleId: article.id, lang }),
     }),
   });
 
@@ -1860,8 +1830,13 @@ async function sendArchiveLibraryDm(
     );
   }
 
-  // Clean 3-row functional controls (in-place pagination, sort+search, separated library switch)
-  const navRows = [];
+  // Scheme B 1-tap Mini App Reader pills matching numbered list above
+  const navRows = buildMiniAppArticleRows(env, lib.items, {
+    lang,
+    offsetBase: (lib.page - 1) * lib.pageSize,
+    limit: 8,
+    perRow: 4,
+  });
   if (lib.totalPages > 1) {
     const pageRow = [];
     if (lib.page > 1) {
@@ -2051,9 +2026,11 @@ async function handleSearchCommand(env, user, query, { track = "" } = {}) {
     );
   }
 
+  const searchReaderRows = buildMiniAppArticleRows(env, results, { lang, limit: 8, perRow: 4 });
   await sendMessage(env, user.user_id, lines.join("\n"), {
     reply_markup: {
       inline_keyboard: [
+        ...searchReaderRows,
         [
           { text: isZh ? "🔍 继续搜本库" : "🔍 Search Again", callback_data: isFin ? "libsearch:fin" : "libsearch:ai" },
           {
@@ -2836,6 +2813,7 @@ async function handleCallbackQuery(env, cb) {
     await editMessageText(env, cb.message.chat.id, cb.message.message_id, paginated.html, {
       reply_markup: buildArticleActionKeyboard(article, lang, paginated.page, paginated.totalPages, {
         extraVideoLinks: playableVideos.filter((v) => !firstMp4 || v.url !== firstMp4.url),
+        readerUrl: buildWebAppReaderUrl(env, { articleId: article.id, lang }),
       }),
     });
     return;

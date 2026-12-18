@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 
 import { getChannelProfile, getPricingPlans, getSourceAuthorityScore, getWorkerTrackMode, isPremiumSource } from "../src/config.js";
 import { areSameStory, interleaveBySource, rankAndDisperseNews } from "../src/ranker.js";
@@ -23,6 +24,7 @@ import {
   buildTranslateDeepLink,
   buildVipArticleDeepLink,
   buildVipBriefingCard,
+  buildWaveReplyMarkup,
   curateVipBriefingSlice,
   isLowValueCelebrityArticle,
   pickValuableCelebForFlash,
@@ -172,11 +174,15 @@ test("magazine formatter splits dense walls of text into airy paragraphs and exp
   assert.ok(caption.includes("Beacon 获 2000 万"));
   assert.ok(caption.includes("① <b>核心事件</b>｜测试要点一"));
 
-  const longBody = Array(7).fill(denseZh.slice(0, 120)).join("\n\n");
+  const singlePageZh = Array(7).fill(denseZh.slice(0, 120)).join("\n\n");
+  const schemeASingle = paginateArticleBody({ rawBody: singlePageZh, lang: "zh-hans", sourceName: "彭博社", page: 1 });
+  assert.equal(schemeASingle.totalPages, 1, "Scheme A fallback (~840 CJK chars) should fit comfortably in 1 single message");
+  assert.ok(!schemeASingle.html.includes("<blockquote expandable>"), "Should NOT trap full report inside pink blockquote");
+  assert.ok(schemeASingle.html.includes("▎ "), "Chinese lead should use crisp accent bar instead of blurry italic");
+
+  const longBody = Array(32).fill(denseZh.slice(0, 120)).join("\n\n");
   const page1 = paginateArticleBody({ rawBody: longBody, lang: "zh-hans", sourceName: "彭博社", page: 1 });
-  assert.ok(page1.totalPages >= 2, "Long Chinese report should paginate cleanly into >= 2 white-background pages");
-  assert.ok(!page1.html.includes("<blockquote expandable>"), "Should NOT trap full report inside pink blockquote");
-  assert.ok(page1.html.includes("▎ "), "Chinese lead should use crisp accent bar instead of blurry italic");
+  assert.ok(page1.totalPages >= 2, "Ultra-long (>3,100 CJK chars) report should paginate cleanly into >= 2 pages");
   assert.ok(page1.html.includes("1 / "));
   const page2 = paginateArticleBody({ rawBody: longBody, lang: "zh-hans", sourceName: "彭博社", page: 2 });
   assert.equal(page2.page, 2);
@@ -3911,4 +3917,401 @@ test("celebrity curation blocks SaaS lead-gen ads, disclosed ads, crypto promos,
   const picked = pickValuableCelebForFlash([saasPromo, disclosedAd, cryptoAgent, paidVideoLowRatio, vipRelease]);
   assert.equal(picked.pick?.id, "vip_bfl");
   assert.equal(picked.extraCount, 0);
+});
+
+async function signMiniAppInitData(botToken, userObj, startParam = "") {
+  const authDate = String(Math.floor(Date.now() / 1000));
+  const pairs = [
+    ["auth_date", authDate],
+    ["query_id", "AAHdF6IQAAAAAN0XohDhrOrc"],
+    ...(startParam ? [["start_param", startParam]] : []),
+    ["user", JSON.stringify(userObj)],
+  ];
+  pairs.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  const dataCheckString = pairs.map(([k, v]) => `${k}=${v}`).join("\n");
+  const enc = new TextEncoder();
+  const webAppKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode("WebAppData"),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const secretBuf = await crypto.subtle.sign("HMAC", webAppKey, enc.encode(botToken));
+  const dataKey = await crypto.subtle.importKey(
+    "raw",
+    new Uint8Array(secretBuf),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", dataKey, enc.encode(dataCheckString));
+  const hash = [...new Uint8Array(sigBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const qs = new URLSearchParams([...pairs, ["hash", hash]]);
+  return qs.toString();
+}
+
+test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits, strict VIP gates, and 15-lang localization across AI & Finance Workers", async () => {
+  const users = new Map();
+  const checkins = new Set();
+  const reads = new Map();
+  const articles = new Map([
+    [
+      "news_prem_1",
+      {
+        id: "news_prem_1",
+        category: "news",
+        is_premium: 1,
+        source: "Bloomberg",
+        quality_score: 92,
+        published_at: "2026-12-18T05:00:00Z",
+        title_en: "Nvidia Locks TSMC 2nm Capacity for Next-Gen AI Racks",
+        title_zh: "英伟达锁定台积电 2nm 下一代 AI 机柜产能",
+        summary_en: "Nvidia secured priority wafer capacity at TSMC.",
+        summary_zh: "英伟达已锁定台积电 2nm 优先产能配额。",
+        bullets_en: JSON.stringify(["【Core】2nm wafer allocation", "【Impact】2027 ramp"]),
+        bullets_zh: JSON.stringify(["【核心】锁定 2nm 晶圆配额", "【影响】2027 年放量"]),
+        body_en: "First paragraph from Bloomberg detailing wafer volume.\n\nSecond paragraph covering rack cooling architecture.",
+        body_zh: "彭博社披露英伟达锁定台积电 2nm 核心晶圆产能。\n\n第二段深入解析新一代机柜液冷架构与供电演进。",
+        cover_image: "/images/nvda-2nm.jpg",
+        inline_images: JSON.stringify(["https://cdn.example.com/chart1.jpg"]),
+        inline_videos: JSON.stringify([{ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "embed", title: "Keynote Clip" }]),
+        source_url: "https://www.bloomberg.com/news/articles/nvda-2nm",
+      },
+    ],
+    [
+      "fin_rep_1",
+      {
+        id: "fin_rep_1",
+        category: "finance",
+        is_premium: 1,
+        source: "Wall Street Journal",
+        quality_score: 91,
+        published_at: "2026-12-18T06:00:00Z",
+        title_en: "Fed Signals Patient Rate Path as Core Services Ease",
+        title_zh: "核心服务通胀放缓 美联储释放耐心利率路径信号",
+        body_en: "Federal Reserve officials highlighted steady disinflation.\n\nTreasury yields stabilized across the curve.",
+        body_zh: "美联储官员强调核心服务通胀稳步降温。\n\n各期限美债收益率在议息后趋于稳定。",
+        cover_image: "https://cdn.example.com/fed.jpg",
+        inline_images: "[]",
+        inline_videos: "[]",
+        source_url: "https://www.wsj.com/economy/fed-path",
+      },
+    ],
+    [
+      "celeb_top_1",
+      {
+        id: "celeb_top_1",
+        category: "celebrity",
+        is_premium: 1,
+        source: "X · @karpathy",
+        author: JSON.stringify({ handle: "@karpathy", name: "Andrej Karpathy", verified: true, likes: "12k", views: "800k", video_url: "https://video.twimg.com/top.mp4", has_video: true }),
+        published_at: "2026-12-18T07:00:00Z",
+        title_en: "New coding agent workflow notes",
+        title_zh: "编程智能体工作流新笔记",
+        body_en: "Deep breakdown of agentic verification loops.",
+        body_zh: "深度拆解智能体验证闭环设计。",
+        cover_image: "https://pbs.twimg.com/media/top.jpg",
+      },
+    ],
+    [
+      "celeb_vip_2",
+      {
+        id: "celeb_vip_2",
+        category: "celebrity",
+        is_premium: 1,
+        source: "X · @demishassabis",
+        author: JSON.stringify({ handle: "@demishassabis", name: "Demis Hassabis", verified: true, likes: "500", views: "50k", video_url: "https://video.twimg.com/sec.mp4", has_video: true }),
+        published_at: "2026-12-17T22:00:00Z",
+        title_en: "Secret scientific simulation breakthrough coming soon",
+        title_zh: "科学模拟突破即将揭晓全貌",
+        body_en: "Full confidential details of the next AlphaFold simulation wave.",
+        body_zh: "下一代 AlphaFold 科学模拟波次全量详情。",
+        cover_image: "https://pbs.twimg.com/media/sec.jpg",
+        inline_images: JSON.stringify(["https://pbs.twimg.com/media/sec2.jpg"]),
+      },
+    ],
+  ]);
+
+  const sharedDb = {
+    prepare(sql) {
+      return {
+        _args: [],
+        bind(...args) {
+          this._args = args;
+          return this;
+        },
+        async first() {
+          if (sql.includes("FROM users WHERE user_id =")) {
+            return users.get(String(this._args[0])) || null;
+          }
+          if (sql.includes("FROM daily_checkins")) {
+            const key = `${this._args[0]}:${this._args[1]}`;
+            return checkins.has(key) ? { streak_days: 1 } : null;
+          }
+          return null;
+        },
+        async all() {
+          if (sql.includes("PRAGMA table_info")) {
+            return { results: [] };
+          }
+          if (sql.includes("FROM articles WHERE id IN")) {
+            return { results: this._args.map((id) => articles.get(String(id))).filter(Boolean) };
+          }
+          if (sql.includes("FROM daily_reads")) {
+            const list = reads.get(String(this._args[0])) || [];
+            return { results: list };
+          }
+          if (sql.includes("FROM articles WHERE category = 'celebrity'")) {
+            return { results: [articles.get("celeb_top_1"), articles.get("celeb_vip_2")] };
+          }
+          return { results: [] };
+        },
+        async run() {
+          if (sql.includes("INSERT INTO users")) {
+            users.set(String(this._args[0]), {
+              user_id: this._args[0],
+              username: this._args[1],
+              first_name: this._args[2],
+              lang: this._args[3],
+              lang_manual: 0,
+              vip_until: null,
+              fin_vip_until: null,
+            });
+          } else if (sql.includes("UPDATE users SET lang = ?, lang_manual = 1")) {
+            const u = users.get(String(this._args[2]));
+            if (u) {
+              u.lang = this._args[0];
+              u.lang_manual = 1;
+            }
+          } else if (sql.includes("INSERT OR IGNORE INTO daily_checkins")) {
+            checkins.add(`${this._args[0]}:${this._args[1]}`);
+          } else if (sql.includes("INSERT OR IGNORE INTO daily_reads")) {
+            const list = reads.get(String(this._args[0])) || [];
+            const exists = list.some((r) => r.article_id === String(this._args[2]));
+            if (!exists) list.push({ article_id: String(this._args[2]), tier: this._args[3] });
+            reads.set(String(this._args[0]), list);
+          }
+          return { success: true };
+        },
+      };
+    },
+  };
+
+  const aiEnv = {
+    TRACK_MODE: "ai",
+    BOT_USERNAME: "AINewsRadarxyBot",
+    TG_BOT_TOKEN: "111:ai_secret_token",
+    TG_WEBAPP_SHORT_NAME: "read",
+    MINI_APP_BASE_URL: "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev",
+    DB: sharedDb,
+  };
+  const finEnv = {
+    TRACK_MODE: "finance",
+    BOT_USERNAME: "MacroFinanceRadarBot",
+    TG_BOT_TOKEN: "222:fin_secret_token",
+    TG_WEBAPP_SHORT_NAME: "read",
+    MINI_APP_BASE_URL: "https://macro-finance-radar-bot.ainewsradar.workers.dev",
+    DB: sharedDb,
+  };
+
+  // 0. Worker-hosted /reader HTML & /reader.js are valid, noindex, and 100% isolated from public marketing site
+  const htmlResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/reader?bot=ai&id=news_prem_1"),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(htmlResp.status, 200);
+  assert.ok(htmlResp.headers.get("Content-Type")?.includes("text/html"));
+  assert.ok(htmlResp.headers.get("X-Robots-Tag")?.includes("noindex"));
+  const htmlBody = await htmlResp.text();
+  assert.ok(!/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(htmlBody), "Reader HTML must NEVER reference public website");
+
+  const jsResp = await worker.fetch(
+    new Request("https://macro-finance-radar-bot.ainewsradar.workers.dev/reader.js"),
+    finEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(jsResp.status, 200);
+  assert.ok(jsResp.headers.get("Content-Type")?.includes("javascript"));
+  const jsBody = await jsResp.text();
+  assert.ok(!/ainewsradar\.xyz|ai-radar-news\.web\.app/i.test(jsBody), "Reader JS must NEVER reference public website");
+  assert.doesNotThrow(() => new vm.Script(jsBody), "Served /reader.js must parse cleanly with zero syntax errors");
+
+  const badImgResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/img?p=../secret.jpg"),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(badImgResp.status, 400, "Image proxy must reject path traversal");
+
+  // 1. CORS preflight
+  const optResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/article", {
+      method: "OPTIONS",
+      headers: { Origin: "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev" },
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(optResp.status, 204);
+  assert.equal(optResp.headers.get("Access-Control-Allow-Origin"), "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev");
+
+  // 2. Reject missing or cross-bot forged initData
+  const unauthResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ articleId: "news_prem_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(unauthResp.status, 401);
+
+  const freeUserTg = { id: 888001, username: "alice", first_name: "Alice", language_code: "zh-CN" };
+  const wrongTokenInitData = await signMiniAppInitData(finEnv.TG_BOT_TOKEN, freeUserTg, "art_news_prem_1");
+  const crossTokenResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: wrongTokenInitData, startParam: "art_news_prem_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(crossTokenResp.status, 401, "Finance bot initData must NEVER verify on AI bot endpoint");
+
+  // 3. Valid AI bot initData -> un-checked-in user sees need_checkin gate without leaking body
+  const aiInitData = await signMiniAppInitData(aiEnv.TG_BOT_TOKEN, freeUserTg, "art_news_prem_1");
+  const gate1Resp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, startParam: "art_news_prem_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(gate1Resp.status, 200);
+  const gate1 = await gate1Resp.json();
+  assert.equal(gate1.unlocked, false);
+  assert.equal(gate1.gate?.type, "need_checkin");
+  assert.equal(gate1.article?.paragraphs, undefined, "Locked article must NOT leak body paragraphs");
+  assert.equal(gate1.lang, "zh-hans");
+
+  // 4. In-reader daily check-in grants +10 credits and advances to confirm_spend gate
+  const checkinResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/checkin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, startParam: "art_news_prem_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const checkinData = await checkinResp.json();
+  assert.equal(checkinData.ok, true);
+  assert.equal(checkinData.quota.pointsLeft, 10);
+  assert.equal(checkinData.gate?.type, "confirm_spend");
+  assert.equal(checkinData.gate?.cost, 2);
+
+  // 5. Explicit credit unlock spends 2 pts and returns localized body, gallery, & playable video
+  const unlockResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/unlock", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, startParam: "art_news_prem_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const unlockData = await unlockResp.json();
+  assert.equal(unlockData.ok, true);
+  assert.equal(unlockData.unlocked, true);
+  assert.equal(unlockData.spentCost, 2);
+  assert.equal(unlockData.quota.pointsLeft, 8);
+  assert.equal(unlockData.article.coverImage, "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/img?p=images%2Fnvda-2nm.jpg");
+  assert.equal(unlockData.article.sourceUrl, undefined, "Mini App article DTO must NOT expose website sourceUrl button");
+  assert.equal(unlockData.article.inlineImages.length, 1);
+  assert.equal(unlockData.article.videos.length, 1);
+  assert.ok(unlockData.article.paragraphs.some((p) => p.includes("2nm")));
+
+  // 6. Language toggle switches to English & re-reads cost 0 pts
+  const langResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/lang", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, articleId: "news_prem_1", lang: "en" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const langData = await langResp.json();
+  assert.equal(langData.lang, "en");
+  assert.equal(langData.unlocked, true);
+  assert.equal(langData.accessReason, "already_read_today");
+  assert.ok(langData.article.paragraphs.some((p) => p.includes("Bloomberg detailing")));
+
+  // 7. Strict VIP celebrity #2 blocked for credit unlock (403), whereas #1 free sample & AI VIP open cleanly
+  const celebLockedResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/unlock", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, articleId: "celeb_vip_2" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(celebLockedResp.status, 403);
+
+  const celebSampleResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.example.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, articleId: "celeb_top_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const celebSample = await celebSampleResp.json();
+  assert.equal(celebSample.unlocked, true);
+  assert.equal(celebSample.accessReason, "free_sample");
+  assert.equal(celebSample.article.videos[0]?.url, "https://video.twimg.com/top.mp4");
+
+  // 8. Dual-bot Finance Worker track isolation + channel Direct Link Mini App URL check
+  const finInitData = await signMiniAppInitData(finEnv.TG_BOT_TOKEN, { id: 888002, first_name: "Bob", language_code: "en" }, "finvip_fin_rep_1");
+  users.set("888002", {
+    user_id: 888002,
+    username: "bob",
+    first_name: "Bob",
+    lang: "en",
+    lang_manual: 1,
+    vip_until: new Date(Date.now() + 86400_000).toISOString(),
+    fin_vip_until: null,
+  });
+  const aiVipInFinResp = await worker.fetch(
+    new Request("https://macro-finance-radar-bot.example.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: finInitData, startParam: "finvip_fin_rep_1" }),
+    }),
+    finEnv,
+    { waitUntil() {} }
+  );
+  const aiVipInFin = await aiVipInFinResp.json();
+  assert.equal(aiVipInFin.unlocked, false, "AI-only VIP must not bypass Finance Worker paywall");
+  assert.equal(aiVipInFin.track, "finance");
+
+  assert.equal(buildVipArticleDeepLink(aiEnv, "news_prem_1"), "https://t.me/AINewsRadarxyBot/read?startapp=vip_news_prem_1");
+  assert.equal(buildVipArticleDeepLink({ ...aiEnv, TG_WEBAPP_SHORT_NAME: "" }, "news_prem_1"), "https://t.me/AINewsRadarxyBot?start=vip_news_prem_1");
+  const waveMarkup = buildWaveReplyMarkup(finEnv, { lang: "en", fin_mirror_enabled: 1 }, {
+    track: "fin",
+    waveId: "w1",
+    leadIds: ["fin_rep_1"],
+  });
+  assert.equal(
+    waveMarkup.inline_keyboard[0][0].web_app.url,
+    "https://macro-finance-radar-bot.ainewsradar.workers.dev/reader?bot=finance&id=fin_rep_1&lang=en"
+  );
 });

@@ -352,3 +352,67 @@ export function isAdmin(env, userId) {
 export function getUtcDateStr(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
+
+export function getMiniAppConfig(env = {}) {
+  const track = getWorkerTrackMode(env);
+  const defaultMiniAppBase =
+    track === "finance"
+      ? "https://macro-finance-radar-bot.ainewsradar.workers.dev"
+      : "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev";
+  const miniAppBase = String(env?.MINI_APP_BASE_URL || defaultMiniAppBase).replace(/\/+$/, "");
+  const botUsername = String(
+    env?.BOT_USERNAME || (track === "finance" ? "MacroFinanceRadarBot" : "AINewsRadarxyBot")
+  ).replace(/^@/, "");
+  const shortName = String(env?.TG_WEBAPP_SHORT_NAME || "")
+    .trim()
+    .replace(/[^A-Za-z0-9_]/g, "");
+  const mainAppMode = String(env?.TG_MAIN_APP || "").trim().toLowerCase() === "true";
+  return {
+    miniAppBase,
+    readerUrl: `${miniAppBase}/reader`,
+    track,
+    botUsername,
+    shortName,
+    mainAppMode,
+  };
+}
+
+/**
+ * Builds the `web_app.url` for private DM inline keyboards.
+ * Always passes the active Worker's `track` (`bot=ai|finance`) so Telegram WebApp `initData`
+ * is verified against the exact host bot token that opened the Mini App.
+ */
+export function buildWebAppReaderUrl(
+  env = {},
+  { articleId = "", startParam = "", lang = "" } = {}
+) {
+  const cfg = getMiniAppConfig(env);
+  const params = new URLSearchParams();
+  params.set("bot", cfg.track);
+  const cleanId = String(articleId || "").trim();
+  if (cleanId) params.set("id", cleanId);
+  const cleanStart = String(startParam || "").trim();
+  if (cleanStart) params.set("startapp", cleanStart);
+  const cleanLang = String(lang || "").trim();
+  if (cleanLang) params.set("lang", cleanLang);
+  return `${cfg.readerUrl}?${params.toString()}`;
+}
+
+/**
+ * Builds a public-channel article link:
+ * - If `TG_WEBAPP_SHORT_NAME` is configured via @BotFather `/newapp`, emits a Direct Link Mini App URL (`t.me/<bot>/<short>?startapp=...`).
+ * - Else if `TG_MAIN_APP="true"`, emits a Main Mini App URL (`t.me/<bot>?startapp=...`).
+ * - Otherwise preserves `?start=...` DM deep links cleanly without dead Mini App errors.
+ */
+export function buildMiniAppChannelDeepLink(env = {}, payload = "") {
+  const cfg = getMiniAppConfig(env);
+  const cleanPayload = String(payload || "").trim();
+  if (!cleanPayload) return `https://t.me/${cfg.botUsername}`;
+  if (cfg.shortName) {
+    return `https://t.me/${cfg.botUsername}/${cfg.shortName}?startapp=${encodeURIComponent(cleanPayload)}`;
+  }
+  if (cfg.mainAppMode) {
+    return `https://t.me/${cfg.botUsername}?startapp=${encodeURIComponent(cleanPayload)}`;
+  }
+  return `https://t.me/${cfg.botUsername}?start=${encodeURIComponent(cleanPayload)}`;
+}

@@ -3,7 +3,14 @@
  * hard-masked VIP teaser builder, Pinned Navigation Panel, and VIP real-time push engine.
  */
 
-import { getQualityConfig, getQuotas, getUtcDateStr, getWorkerTrackMode } from "./config.js";
+import {
+  buildMiniAppChannelDeepLink,
+  buildWebAppReaderUrl,
+  getQualityConfig,
+  getQuotas,
+  getUtcDateStr,
+  getWorkerTrackMode,
+} from "./config.js";
 import {
   formatDndWindowLabel,
   getArticlesByIds,
@@ -141,33 +148,27 @@ export function pickLeadFinancePhoto(env = {}, articles = []) {
 }
 
 export function buildArticleDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=art_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `art_${articleId}`);
 }
 
 export function buildRealtimeDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=rt_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `rt_${articleId}`);
 }
 
 export function buildVipArticleDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=vip_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `vip_${articleId}`);
 }
 
 export function buildFinanceArticleDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=fin_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `fin_${articleId}`);
 }
 
 export function buildFinanceRealtimeDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=finrt_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `finrt_${articleId}`);
 }
 
 export function buildFinanceVipDeepLink(env, articleId) {
-  const bot = String(env.BOT_USERNAME || "AINewsRadarBot").replace(/^@/, "");
-  return `https://t.me/${bot}?start=finvip_${articleId}`;
+  return buildMiniAppChannelDeepLink(env, `finvip_${articleId}`);
 }
 
 export function createChannelWaveId() {
@@ -2170,8 +2171,22 @@ export function buildWaveReplyMarkup(env, user, wave, { needCheckinAction = fals
   const isFin = wave?.track === "fin";
   const trackKey = isFin ? "fin" : "ai";
   const mirrorEnabled = isUserChannelMirrorEnabled(user, isFin ? "finance" : "ai");
+  const quickIds = [...(wave?.leadIds || []), ...(wave?.stdIds || [])]
+    .map((x) => String(x || "").trim())
+    .filter(Boolean)
+    .slice(0, 8);
+  const readerRows = [];
+  for (let i = 0; i < quickIds.length; i += 4) {
+    readerRows.push(
+      quickIds.slice(i, i + 4).map((id, j) => ({
+        text: `📖 ${String(i + j + 1).padStart(2, "0")}`,
+        web_app: { url: buildWebAppReaderUrl(env, { articleId: id, lang }) },
+      }))
+    );
+  }
   const rows = [
     ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: `checkinw:${wave.waveId}` }]] : []),
+    ...readerRows,
     [
       {
         text: t(lang, mirrorEnabled ? "btnMirrorOn" : "btnMirrorOff"),

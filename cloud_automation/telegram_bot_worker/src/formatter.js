@@ -201,7 +201,10 @@ export function paginateArticleBody({
     return { html: includeHeaderHtml || "", page: 1, totalPages: 1 };
   }
 
-  const pageCharBudget = cjk ? 520 : 1150;
+  // Scheme A chat fallback: maximize single-message readability (~3,100 CJK / ~3,300 EN chars)
+  // before splitting into paginated chunks, minimizing forced Next-Page clicks.
+  const pageCharBudget = cjk ? 3100 : 3300;
+  const maxParagraphsPerPage = 28;
   const pages = [];
   let current = [];
   let currentLen = 0;
@@ -209,7 +212,7 @@ export function paginateArticleBody({
   for (let i = 0; i < paragraphs.length; i += 1) {
     const p = paragraphs[i];
     const pLen = p.length;
-    if (current.length > 0 && (currentLen + pLen > pageCharBudget || current.length >= 5)) {
+    if (current.length > 0 && (currentLen + pLen > pageCharBudget || current.length >= maxParagraphsPerPage)) {
       pages.push(current);
       current = [{ text: p, globalIdx: i }];
       currentLen = pLen;
@@ -398,4 +401,137 @@ export function formatMaskedTeaserItem({ sourceName, visibleSnippet, url, lang =
     ? applyCjkSpacing(visibleSnippet)
     : String(visibleSnippet || "").trim();
   return `› <b>${escapeHtml(sourceName)}</b> · <a href="${url}">${escapeHtml(cleanSnippet)}…</a> <code>░░░░</code>`;
+}
+
+export function parseJsonArray(raw) {
+  try {
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function normalizeArticleImageUrl(env, imgUrl) {
+  const s = String(imgUrl || "").trim();
+  if (!s) return "";
+  if (s.startsWith("http://") || s.startsWith("https://")) return s;
+  const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
+  return `${base}${s.startsWith("/") ? "" : "/"}${s}`;
+}
+
+export function parseArticleToolMeta(article, fallbackRank = 1) {
+  try {
+    const parsed = JSON.parse(article?.author || "{}");
+    if (parsed && typeof parsed === "object") {
+      return {
+        ...parsed,
+        rank: Number(parsed.rank) || fallbackRank,
+        total: Number(parsed.total) || 0,
+        platform: String(parsed.platform || article?.source || "AI Radar").replace(/^24h Surging ·\s*/i, ""),
+        metric_en: String(parsed.metric_en || "24h Surging"),
+        metric_zh: String(parsed.metric_zh || "24h 飙升"),
+        sector_en: String(parsed.sector_en || "AI Tool"),
+        sector_zh: String(parsed.sector_zh || "AI 工具"),
+      };
+    }
+  } catch {
+    // ignore non-JSON author
+  }
+  return {
+    rank: fallbackRank,
+    total: 0,
+    platform: String(article?.source || "GitHub").replace(/^24h Surging ·\s*/i, ""),
+    metric_en: "24h Surging",
+    metric_zh: "24h 飙升",
+    sector_en: "AI Tool",
+    sector_zh: "AI 工具",
+  };
+}
+
+export function isFreeSampleItem(article) {
+  if (!article) return false;
+  const meta = parseArticleToolMeta(article, 1);
+  if (article.category === "tools") return meta.rank === 10;
+  if (["freebies", "consumer_ai"].includes(article.category)) {
+    return meta.total > 0 && meta.rank === meta.total;
+  }
+  return false;
+}
+
+export function isCreditUnlockableCategory(category) {
+  return category === "news" || category === "finance";
+}
+
+export function parseXArticleMeta(article) {
+  const topVideoUrl = String(article?.video_url || "").trim();
+  try {
+    const parsed = JSON.parse(article?.author || "{}");
+    if (parsed && typeof parsed === "object" && (parsed.name || parsed.handle)) {
+      const vid = String(parsed.video_url || topVideoUrl || "").trim();
+      return {
+        name: String(parsed.name || "AI Leader")
+          .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+          .replace(/\uD835\uDD4F/g, "X"),
+        handle: String(parsed.handle || ""),
+        verified: Boolean(parsed.verified),
+        video_url: vid,
+        has_video: Boolean(parsed.has_video || vid),
+        likes: String(parsed.likes || ""),
+        retweets: String(parsed.retweets || ""),
+        comments: String(parsed.comments || ""),
+        views: String(parsed.views || ""),
+      };
+    }
+  } catch {
+    // fallback for legacy plain-text author
+  }
+  const src = String(article?.source || "")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X");
+  const hm = src.match(/@[\w_]+/);
+  const fallbackAuthor = String(article?.author || "")
+    .replace(/\uD835\uDD4F\s*\(Twitter\)/gi, "X")
+    .replace(/\uD835\uDD4F/g, "X")
+    .trim();
+  return {
+    name: fallbackAuthor || (hm ? hm[0].replace(/^@/, "") : "AI Leader"),
+    handle: hm ? hm[0] : "",
+    verified: true,
+    video_url: topVideoUrl,
+    has_video: Boolean(topVideoUrl),
+    likes: "",
+    retweets: "",
+    comments: "",
+    views: "",
+  };
+}
+
+export function extractArticlePlayableVideos(article) {
+  const out = [];
+  const seen = new Set();
+  const pushVid = (raw) => {
+    if (!raw) return;
+    let url = "";
+    let type = "embed";
+    let title = "";
+    if (typeof raw === "string") {
+      url = raw.trim();
+    } else if (typeof raw === "object") {
+      url = String(raw.url || "").trim();
+      type = String(raw.type || "embed").trim().toLowerCase();
+      title = String(raw.title || "").trim();
+    }
+    if (!url || !/^https?:\/\//i.test(url) || seen.has(url)) return;
+    if (type !== "mp4" && /\.mp4(?:\?|$)/i.test(url)) type = "mp4";
+    seen.add(url);
+    out.push({ url, type, title });
+  };
+
+  if (article?.video_url) pushVid(article.video_url);
+  for (const v of parseJsonArray(article?.inline_videos)) {
+    pushVid(v);
+    if (out.length >= 6) break;
+  }
+  return out;
 }
