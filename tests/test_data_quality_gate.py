@@ -905,6 +905,21 @@ def auto_heal_dataset(data: dict, file_path: str) -> bool:
             new_lead["duration"] = "⏱️ 15:00"
             hms["lead_media"] = new_lead
 
+    # 3.8 清理所有栏目中残留的第三方免责声明/图注/导航菜单/通讯尾巴，剔除汇总快报 (FirstFT 等)
+    from crawlers.content_filters import is_low_value_roundup_or_promo as _is_roundup, scrub_poisoned_news_item as _scrub_item
+    for ck in list(grouped.keys()):
+        if not isinstance(grouped[ck], list):
+            continue
+        cleaned_ck = []
+        for it in grouped[ck]:
+            if not isinstance(it, dict):
+                continue
+            if ck == "news" and _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
+                continue
+            _scrub_item(it)
+            cleaned_ck.append(it)
+        grouped[ck] = cleaned_ck
+
     # 4. 消除 Chinglish 机翻拼接缝与万金油要点
     forbidden_zh = ["推动相关工程应用落地", "关键指标与工程规格", "涉及 $"]
     forbidden_en = ["for developer evaluation", "benchmark metrics"]

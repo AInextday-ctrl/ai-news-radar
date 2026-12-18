@@ -574,6 +574,7 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     ).strip()
     t = re.sub(r"\s*\.cls-\d+\s*\{.*$", "", t, flags=re.I).strip()
     t = re.sub(r"^\s*(?:\.[a-z0-9_-]+\s*\{[^}]{0,200}\}\s*)+", "", t, flags=re.I).strip()
+    t = re.sub(r"[（\(]\s*网站分类导航及背景信息略\s*[）\)]\s*", "", t).strip()
     t = re.sub(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
     t = re.sub(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
     t = re.sub(r"^(?:(?:[A-Z0-9=\.\-\^/]{2,14}\s+(?:[A-Z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*", "", t).strip()

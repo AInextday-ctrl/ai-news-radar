@@ -218,7 +218,10 @@ def crawl_nikkei(
             body_selectors=BODY_SELECTORS,
             title_suffix_patterns=TITLE_SUFFIXES,
             extra_noise_phrases=NOISE_PHRASES,
-            decompose_selectors=(".paywall", "[data-trackable='paywall']", ".article-paywall", ".newsletter-box"),
+            decompose_selectors=(
+                ".paywall", "[data-trackable='paywall']", ".article-paywall", ".newsletter-box",
+                "nav", "header", "footer", "svg", "style", "[class*='nav']", "[class*='menu']",
+            ),
             stop_phrases=("subscribe to nikkei asia", "sign up to our newsletters", "read next"),
             bad_image_tokens=BAD_IMAGE_TOKENS,
             extra_paragraphs=next_paras,
