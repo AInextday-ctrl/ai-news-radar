@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-18 12:50:26 UTC",
+  "generated_at": "2026-12-18 13:11:51 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-18 12:50:26 UTC",
+      "updated_at": "2026-12-18 13:11:51 UTC",
       "headline_item": {
-        "id": "a4fe3e357e6cad1b",
+        "id": "2b2dfe3c4f04e661",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Mistral发布开源模型Mistral 5 Flash性能超越多款竞品",
-        "title_en": "Mistral 5 Flash scores 40 on the Intelligence Index, making it the top open model built outside China",
-        "source": "THE DECODER",
-        "author": "Jonathan Kemper",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_21757b7ad45f6fc2.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_21757b7ad45f6fc2.jpg",
-        "published_at": "2026-12-18T11:49:29+00:00",
-        "url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
-        "event_summary_zh": "Mistral发布参数规模较小的开源模型Mistral 5 Flash，在国际评测中表现优异，成为中国境外性能最强的开源模型",
-        "event_summary_en": "Mistral has released a preview of its open-weight models Mistral 5 Nano and Flash, with Flash scoring 40 on the Intelligence Index and establishing itself as the top open model built outside China while maintaining high cost-efficiency.",
+        "title_zh": "Anthropic推出高达1亿美元资助计划，邀人类科学家验证Claude生物学新发现",
+        "title_en": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+        "source": "The Verge",
+        "author": "Robert Hart",
+        "cover_image": "https://ainewsradar.xyz/images/verge_a76f35cf4431a88a.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_a76f35cf4431a88a.jpg",
+        "published_at": "2026-12-18T13:00:03+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+        "event_summary_zh": "Anthropic利用数千个Claude智能体在基因组学数据中生成数万项生物学猜想，并设立高达1亿美元的资助计划邀请全球科学家开展实验室验证",
+        "event_summary_en": "Artificial intelligence company Anthropic announced that its in-house scientists used thousands of Claude agents to analyze public genomics data, generating tens of thousands of potential biological discoveries across genomics and molecular biology. To validate these hypotheses, the company launched a funding initiative offering up to $100 million in grants (including cash and AI compute credits) to encourage human scientists to test these 'Claude Conjectures' in real-world laboratories.",
         "core_facts_zh": [
-          "【核心事件】欧洲人工智能企业Mistral研发团队在全球开源大模型市场与基准评测平台：发布Mistral 5 Nano与Mistral 5 Flash两款新开源模型，Flash在多项评测中展现极高性价比与性能",
-          "【起因与机理】通过优化激活参数与混合架构，大幅提升开源大模型在知识、代码和科学基准测试中的推理效能",
-          "【关键数据与实测】核心架构与模型参数：Mistral 5 Flash拥有4220亿总参数、240亿激活参数，支持100万上下文窗口与图文处理。",
-          "【各方立场与态度】部署门槛与开源协议：API调用成本低至每任务0.83美元，单卡即可部署Nano，持续推动开源高性能生态演进。"
+          "【核心事件】人工智能企业Anthropic与其内部科学家团队：利用数千个Claude智能体挖掘数万项生物学猜想，并设立高达1亿美元的资助计划邀请外部科学家进行实验室验证",
+          "【起因与机理】推动AI从数据文本生成向真实世界科学发现跨越，弥补纯算法预测缺乏湿实验室（Wet Lab）实证的短板",
+          "【关键数据与实测】推出总额高达1亿美元的资助计划，为每个经审核的猜想提供最高12万美元现金及10万美元算力支持。",
+          "【行业影响与走向】通过打通AI推理与湿实验室实证，加速生命科学领域的底层范式变革与商业化布局。"
         ],
         "core_facts_en": [
-          "[Core Event] European AI lab Mistral: Released Mistral 5 Nano and Flash models, with Flash delivering top-tier performance outside China at competitive API costs",
-          "[Root Cause & Mechanism] To maximize reasoning efficiency and parameter utilization in open models while challenging proprietary giants",
-          "[Key Metrics] Core architecture: 422B total / 24B active parameters, 1M token context, text and vision capabilities.",
-          "[Key Position & Outlook] Deployment cost: Highly cost-effective at $0.83 per task via API, advancing efficient open-source deployments."
+          "[Core Event] Anthropic and its in-house scientific team: Generated tens of thousands of biological conjectures using AI agents and established a $100M grant program for experimental validation",
+          "[Root Cause & Mechanism] To bridge the gap between AI-driven hypothesis generation and empirical wet-lab validation in scientific discovery",
+          "[Key Metrics] Launched a $100M grant program providing up to $120k in cash and $100k in credits per validated conjecture.",
+          "[Industry Impact & Outlook] Accelerates paradigm shifts and commercial positioning in life sciences by bridging AI reasoning with wet-lab verification."
         ],
-        "industry_impact_zh": "Mistral 5 Flash的推出证明了稀疏激活架构与高效微架构设计能够显著压缩推理成本，同时在开源阵营中对闭源商业模型形成持续挤压。在当前中美开源竞争白热化的格局下，欧洲本土大模型通过精细化参数控制巩固了其第三极地位。",
-        "industry_impact_en": "The release of Mistral 5 Flash demonstrates that sparse activation architectures can dramatically slash inference costs while maintaining high reasoning benchmarks, cementing Europe's competitive footing in the global open-weights race."
+        "industry_impact_zh": "此举标志着AI大模型在垂直领域的竞争已从单纯的文本生成和代码编写，加速挺进高门槛的“AI+科学”（AI4S）闭环验证深水区。通过自建生物实验室与设立巨额基金绑定全球科研资源，Anthropic正在构建从算法猜想、实验验证到知识产权壁垒的完整生物医药护城河。",
+        "industry_impact_en": "This initiative signals that competition in vertical AI models is rapidly shifting from text and code generation to high-barrier closed-loop AI4S validation. By building proprietary biolabs and establishing massive grant funds to tie in global academic resources, Anthropic is constructing a robust moat spanning algorithmic conjecture, experimental validation, and intellectual property."
       },
       "headlines": [
+        {
+          "id": "2b2dfe3c4f04e661",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic推出高达1亿美元资助计划，邀人类科学家验证Claude生物学新发现",
+          "title_en": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+          "source": "The Verge",
+          "author": "Robert Hart",
+          "cover_image": "https://ainewsradar.xyz/images/verge_a76f35cf4431a88a.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_a76f35cf4431a88a.jpg",
+          "published_at": "2026-12-18T13:00:03+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+          "event_summary_zh": "Anthropic利用数千个Claude智能体在基因组学数据中生成数万项生物学猜想，并设立高达1亿美元的资助计划邀请全球科学家开展实验室验证",
+          "event_summary_en": "Artificial intelligence company Anthropic announced that its in-house scientists used thousands of Claude agents to analyze public genomics data, generating tens of thousands of potential biological discoveries across genomics and molecular biology. To validate these hypotheses, the company launched a funding initiative offering up to $100 million in grants (including cash and AI compute credits) to encourage human scientists to test these 'Claude Conjectures' in real-world laboratories.",
+          "core_facts_zh": [
+            "【核心事件】人工智能企业Anthropic与其内部科学家团队：利用数千个Claude智能体挖掘数万项生物学猜想，并设立高达1亿美元的资助计划邀请外部科学家进行实验室验证",
+            "【起因与机理】推动AI从数据文本生成向真实世界科学发现跨越，弥补纯算法预测缺乏湿实验室（Wet Lab）实证的短板",
+            "【关键数据与实测】推出总额高达1亿美元的资助计划，为每个经审核的猜想提供最高12万美元现金及10万美元算力支持。",
+            "【行业影响与走向】通过打通AI推理与湿实验室实证，加速生命科学领域的底层范式变革与商业化布局。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anthropic and its in-house scientific team: Generated tens of thousands of biological conjectures using AI agents and established a $100M grant program for experimental validation",
+            "[Root Cause & Mechanism] To bridge the gap between AI-driven hypothesis generation and empirical wet-lab validation in scientific discovery",
+            "[Key Metrics] Launched a $100M grant program providing up to $120k in cash and $100k in credits per validated conjecture.",
+            "[Industry Impact & Outlook] Accelerates paradigm shifts and commercial positioning in life sciences by bridging AI reasoning with wet-lab verification."
+          ],
+          "industry_impact_zh": "此举标志着AI大模型在垂直领域的竞争已从单纯的文本生成和代码编写，加速挺进高门槛的“AI+科学”（AI4S）闭环验证深水区。通过自建生物实验室与设立巨额基金绑定全球科研资源，Anthropic正在构建从算法猜想、实验验证到知识产权壁垒的完整生物医药护城河。",
+          "industry_impact_en": "This initiative signals that competition in vertical AI models is rapidly shifting from text and code generation to high-barrier closed-loop AI4S validation. By building proprietary biolabs and establishing massive grant funds to tie in global academic resources, Anthropic is constructing a robust moat spanning algorithmic conjecture, experimental validation, and intellectual property."
+        },
+        {
+          "id": "b9b314aab5faaf6a",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Meta就《在线安全法》分类决定对英国监管机构Ofcom发起法律诉讼",
+          "title_en": "Meta launches legal challenge against UK media regulator over Online Safety Act",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_801de3786c1cf0d6.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_801de3786c1cf0d6.jpg",
+          "published_at": "2026-12-18T12:55:07+00:00",
+          "url": "https://www.reuters.com/world/meta-legal-challenge-against-uk-media-regulator-fails-2026-12-18/",
+          "event_summary_zh": "Meta正式对英国媒体监管机构Ofcom提起诉讼，抗议将旗下WhatsApp和Instagram纳入严厉监管分类及收费体系",
+          "event_summary_en": "Legal counsel for Meta formally filed a legal challenge against Britain's media regulator, Ofcom, protesting the inclusion of WhatsApp and Instagram in categories subject to stricter regulatory obligations under the Online Safety Act. This move marks an escalation in the legal and regulatory standoff between US tech giants and British authorities over implementation rules, global revenue fee structures, and compliance burdens.",
+          "core_facts_zh": [
+            "【核心事件】Meta公司法律团队与英国媒体监管机构Ofcom：对Ofcom将WhatsApp和Instagram纳入加重合规义务分类的决定提起司法复核诉讼",
+            "【起因与机理】抗议严苛的合规透明度要求、非法内容过滤机制以及基于全球营收比例计算的高额运营监管费用",
+            "【关键数据与实测】核心争议点聚焦于Ofcom基于全球营收（QWR）测算监管运营费用的方法论及可能高达10%全球营收的罚款威慑。",
+            "【各方立场与态度】TikTok、X等科技企业亦同步发起类似诉讼，凸显英国数字监管环境正陷入高度诉讼化的对抗僵局。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Meta legal team and UK media regulator Ofcom: Filed a judicial review challenging Ofcom's categorization of WhatsApp and Instagram under heightened compliance duties",
+            "[Root Cause & Mechanism] To push back against stringent transparency mandates, illegal content mitigation, and exorbitant regulatory fees tied to global turnover",
+            "[Key Metrics] Core disputes center on Ofcom's methodology of calculating regulatory fees based on global revenue and up to 10% global turnover penalties.",
+            "[Key Position & Outlook] Similar legal actions by TikTok and X highlight the highly litigious stalemate confronting the UK's digital regulatory framework."
+          ],
+          "industry_impact_zh": "Meta等硅谷巨头密集利用法律手段挑战英国Ofcom，本质上是通过诉讼消耗监管机构的行政资源，以推迟《在线安全法》核心严厉条款的落地并重塑费用计算框架。这种以高额法律战对冲合规成本的策略，反映出跨国科技企业对欧盟及英国日益收紧的数字监管生态的强硬抵抗姿态。",
+          "industry_impact_en": "Silicon Valley giants like Meta leveraging legal challenges against Ofcom aims to exhaust regulatory resources, delay the implementation of stringent Online Safety Act provisions, and reshape fee calculation frameworks. This strategy of countering compliance costs through intense litigation reflects Big Tech's aggressive pushback against tightening digital regulatory regimes in the UK and Europe."
+        },
         {
           "id": "a4fe3e357e6cad1b",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "Mistral 5 Flash的推出证明了稀疏激活架构与高效微架构设计能够显著压缩推理成本，同时在开源阵营中对闭源商业模型形成持续挤压。在当前中美开源竞争白热化的格局下，欧洲本土大模型通过精细化参数控制巩固了其第三极地位。",
           "industry_impact_en": "The release of Mistral 5 Flash demonstrates that sparse activation architectures can dramatically slash inference costs while maintaining high reasoning benchmarks, cementing Europe's competitive footing in the global open-weights race."
-        },
-        {
-          "id": "95bb431dd9192811",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "印度深科技初创企业面临本土风投风险偏好不足困境",
-          "title_en": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-          "source": "TechCrunch",
-          "author": "Jagmeet Singh",
-          "cover_image": "https://ainewsradar.xyz/images/tc_91eb3076a645367f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/tc_91eb3076a645367f.jpg",
-          "published_at": "2026-12-18T11:25:12+00:00",
-          "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
-          "event_summary_zh": "由于印度本土风投缺乏技术专业度与早期风险偏好，电路板设计AI初创企业Copperhead等深科技公司被迫选择将总部和IP迁往美国",
-          "event_summary_en": "Despite a rise in aggregate deep tech funding in India, early-stage startups like circuit-board AI tool maker Copperhead are relocating their IP and headquarters to the U.S. due to domestic VCs' risk aversion and technical blind spots.",
-          "core_facts_zh": [
-            "【核心事件】Copperhead创始人阿尼梅什·乔汉（Animesh Chouhan）及印度本土风险投资机构在印度班加罗尔与美国科技投资市场：因印度本土VC缺乏早期硬科技投资意愿与专业技术认知，Copperhead被迫将公司架构与IP迁往美国",
-            "【起因与机理】印度本土风险资本过度规避早期风险并依赖硅谷验证，导致高门槛深科技企业在本土融资遭遇结构性梗阻",
-            "【关键数据与实测】主体诉求与事件起因：Copperhead寻求早期100万至200万美元种子轮融资，但在印度接连遭到30多家VC拒绝。",
-            "【行业影响与走向】行业影响与后续节点：技术创业者被迫将IP与核心工程团队迁往美国，引发对新兴市场硬科技资本支持体系的深刻反思。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Copperhead founder Animesh Chouhan and Indian venture capital firms: Copperhead is relocating its IP and entity to the U.S. after failing to secure early-stage capital from Indian VCs",
-            "[Root Cause & Mechanism] Domestic VCs exhibit extreme risk aversion and lack technical expertise in hard tech, demanding U.S. validation",
-            "[Key Metrics] Detailed financial facts: Tracxn report shows early deep tech funding deals plummeted 42% with capital highly concentrated.",
-            "[Industry Impact & Outlook] Market impact: Founders relocating IP to the U.S., exposing systemic gaps in emerging market venture ecosystems for hard tech."
-          ],
-          "industry_impact_zh": "这一现象暴露出新兴市场在硬科技与深科技培育上的资本错配难题：当本土风投过度追求模式创新或偏好中后期跟投时，将直接逼迫颠覆性前沿技术企业外迁以寻求硅谷资本的风险承载力。这不仅是印度创投生态的阵痛，也警示了缺乏硬科技耐心资本的地区在构建自主创新链时的系统性短板。",
-          "industry_impact_en": "This migration underscores a structural capital mismatch in emerging tech hubs where risk-averse domestic VCs starve early-stage hard tech, inadvertently forcing foundational innovators to relocate to Silicon Valley to survive."
-        },
-        {
-          "id": "4dfaa2092645b1a5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Meta发布Muse Realtime Voice实时语音模型",
-          "title_en": "Meta's new voice model keeps talking while a text model does the heavy lifting",
-          "source": "THE DECODER",
-          "author": "Jonathan Kemper",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_ea653869099d9be4.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_ea653869099d9be4.jpg",
-          "published_at": "2026-12-18T11:05:32+00:00",
-          "url": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
-          "event_summary_zh": "Meta推出支持全双工交互的实时语音模型Muse Realtime Voice，采用文本大模型分流复杂推理并实现毫秒级响应",
-          "event_summary_en": "Meta has launched Muse Realtime Voice, a speech-to-speech model powering its Muse AI agent, which achieves sub-second latency by offloading complex reasoning to a text language model while maintaining continuous spoken interaction.",
-          "core_facts_zh": [
-            "【核心事件】Meta AI研发团队：发布Muse Realtime Voice实时语音模型，支持语音直接双向交互及后台大模型复杂任务分流",
-            "【起因与机理】满足实时语音助手对超低延迟和多语言高质量会话的工业级部署需求",
-            "【关键数据与实测】基准评测实测数据：在Artificial Analysis语音指数中斩获87分，以Muse Ember为后端成本为每小时输入音频1.41美元。",
-            "【各方立场与态度】部署门槛与开源协议：通过Meta模型API及LiveKit、Pipecat平台全面向开发者开放。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Meta AI engineering team: Launched Muse Realtime Voice for low-latency speech-to-speech interactions with text model task offloading",
-            "[Root Cause & Mechanism] To provide developers with high-performance real-time conversational voice agents supporting over 70 languages",
-            "[Key Metrics] Benchmark scores: Achieved 87 on the Speech-to-Speech Index at an input cost of $1.41 per audio hour.",
-            "[Key Position & Outlook] Deployment availability: Available via Meta Model API, LiveKit, and Pipecat platforms for developers."
-          ],
-          "industry_impact_zh": "Meta通过将语音流与文本大模型解耦并采用“分层异步推理”架构，有效破解了传统语音大模型在复杂语义处理与响应延迟之间的两难困局。这种架构设计不仅树立了全双工语音交互的新工程标准，也将进一步加剧巨头在实时语音AI代理赛道上的生态争夺。",
-          "industry_impact_en": "By decoupling speech streams from heavy text reasoning models via asynchronous layering, Meta has resolved the latency-versus-intelligence tradeoff in real-time voice agents, raising the engineering bar for conversational AI platforms."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-18 12:50:28 UTC",
+      "updated_at": "2026-12-18 13:11:53 UTC",
       "author": "@DarioAmodei",
       "author_handle": "@DarioAmodei",
       "author_role_zh": "AI 先锋观察者",
@@ -142,8 +142,8 @@
       "debate_en": "",
       "metrics": {
         "views": "1.3M",
-        "likes": "16.6k",
-        "comments": "946",
+        "likes": "16.8k",
+        "comments": "949",
         "retweets": "1.8k",
         "platform": "x",
         "verified": true
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 183.47,
+          "value_score": 183.25,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg"
@@ -177,8 +177,8 @@
           "debate_en": "",
           "metrics": {
             "views": "1.3M",
-            "likes": "16.6k",
-            "comments": "946",
+            "likes": "16.8k",
+            "comments": "949",
             "retweets": "1.8k",
             "platform": "x",
             "verified": true
@@ -197,7 +197,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 167.93,
+          "value_score": 167.68,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133628019755401216/img/VZfS9Q7Pz4Sskgt4.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133628019755401216/img/VZfS9Q7Pz4Sskgt4.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 165.16,
+          "value_score": 164.91,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133656234612199424/img/qe7rXnef7-pb1Adz.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133656234612199424/img/qe7rXnef7-pb1Adz.jpg"
@@ -271,7 +271,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 162.79,
+          "value_score": 162.54,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133408974728781824/img/IapOz-p0nhGc6U0G.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133408974728781824/img/IapOz-p0nhGc6U0G.jpg"
@@ -308,7 +308,7 @@
           "topic_en": "Elon Musk",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.4,
+          "value_score": 153.15,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133782333358813184/img/PthBpeklneCh7cJP.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133782333358813184/img/PthBpeklneCh7cJP.jpg"
@@ -338,30 +338,30 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-18 12:50:28 UTC",
+      "updated_at": "2026-12-18 13:11:54 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "28.5k",
-        "weekly_growth_zh": "本周暴增 +26,264 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+26,264 ★ this week · 24H Trending Breakout",
+        "stars": "28.6k",
+        "weekly_growth_zh": "本周暴增 +26,335 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+26,335 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +26,264 Stars (总星标 28,548)",
+          "📈 社区热度指数级飙升：本周新增 +26,335 Stars (总星标 28,625)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +26,264 stars this week (28,548 total)",
+          "📈 Exponential community momentum: +26,335 stars this week (28,625 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -376,23 +376,23 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "28.5k",
-          "weekly_growth_zh": "本周暴增 +26,264 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+26,264 ★ this week · 24H Trending Breakout",
+          "stars": "28.6k",
+          "weekly_growth_zh": "本周暴增 +26,335 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+26,335 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +26,264 Stars (总星标 28,548)",
+            "📈 社区热度指数级飙升：本周新增 +26,335 Stars (总星标 28,625)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +26,264 stars this week (28,548 total)",
+            "📈 Exponential community momentum: +26,335 stars this week (28,625 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -406,7 +406,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "193.6k",
+          "stars": "193.7k",
           "weekly_growth_zh": "本周暴增 +19,640 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,640 ★ this week · 24H Trending Breakout",
           "license": "MIT",
