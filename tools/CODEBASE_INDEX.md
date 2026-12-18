@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-18 06:54:15 UTC` | **代码文件**: `175` 个 | **索引符号**: `2364` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-18 07:00:49 UTC` | **代码文件**: `175` 个 | **索引符号**: `2364` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -152,7 +152,7 @@
 - [`cloud_automation/telegram_bot_worker/src/index.js`](../cloud_automation/telegram_bot_worker/src/index.js) (16.0 KB): `jsonResp, checkBearerSecret, handleArticleSync, snapshotPushed, handleFinanceTrigger...`
 - [`cloud_automation/telegram_bot_worker/src/payment.js`](../cloud_automation/telegram_bot_worker/src/payment.js) (17.9 KB): `toMicroUnits, getWalletAddress, padEvmAddressTopic, generateUniquePayAmount, createVipOrder...`
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (18.1 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
-- [`cloud_automation/telegram_bot_worker/src/reader_page.js`](../cloud_automation/telegram_bot_worker/src/reader_page.js) (46.6 KB): `getStr, escapeHtml, safeHttpUrl, detectClientLang, applyVisualPrefs...`
+- [`cloud_automation/telegram_bot_worker/src/reader_page.js`](../cloud_automation/telegram_bot_worker/src/reader_page.js) (46.7 KB): `getStr, escapeHtml, safeHttpUrl, detectClientLang, applyVisualPrefs...`
 - [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (12.3 KB): `escapeHtml, tgCall, sendMessage, editMessageText, editMessageReplyMarkup...`
 - [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (13.1 KB): `parseJsonArray, getTranslateApiKeys, localizeArticlesBatch, getLocalizedArticle`
 - [`cloud_automation/telegram_bot_worker/src/webapp.js`](../cloud_automation/telegram_bot_worker/src/webapp.js) (24.5 KB): `buildWebAppCorsHeaders, webAppJson, toHex, timingSafeHexEqual, hmacSha256Raw...`

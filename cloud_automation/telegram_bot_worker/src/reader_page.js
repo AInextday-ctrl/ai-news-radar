@@ -333,8 +333,9 @@ const READER_JS = String.raw`(function () {
 
   var qs = new URLSearchParams(window.location.search);
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  var botTrack = qs.get("bot") === "finance" ? "finance" : "ai";
-  var defaultBot = qs.get("bot") === "finance" ? "MacroFinanceRadarBot" : "AINewsRadarxyBot";
+  var hostFin = window.location.hostname.indexOf("macro-finance") >= 0;
+  var botTrack = (qs.get("bot") === "finance" || (!qs.get("bot") && hostFin)) ? "finance" : "ai";
+  var defaultBot = botTrack === "finance" ? "MacroFinanceRadarBot" : "AINewsRadarxyBot";
   var queryId = qs.get("id") || "";
   var queryStartParam = qs.get("startapp") || qs.get("tgWebAppStartParam") || "";
   var startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || queryStartParam || "";
