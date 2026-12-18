@@ -23,11 +23,12 @@ Always run the unit test suite before deploying:
 cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 node --test tests/core.test.mjs
 .\node_modules\.bin\wrangler deploy
+.\node_modules\.bin\wrangler deploy --env finance
 ```
 
 Verification:
 - `node --test tests/core.test.mjs` prints 0 failures.
-- `wrangler deploy` exits 0 and prints a new `Current Version ID` and active `schedule: */1 * * * *` cron trigger.
+- Both AI (`ai-news-radar-telegram-bot`) and Finance (`macro-finance-radar-bot`) `wrangler deploy` commands exit 0 with active `schedule: */1 * * * *` cron triggers.
 
 ## 3. Channel Setup, Webhook & Localized Menus
 
@@ -79,7 +80,13 @@ cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 
 # Reset accidental test quota rows for a user:
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "DELETE FROM daily_reads WHERE user_id = <UID> AND article_id IN ('<ART_ID>')"
+
+# 4) Audit remote D1 for syndication disclaimers, .cls- SVG nav leaks, or roundup headlines:
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --json --command "SELECT id, category, source, title_en, summary_zh, body_en, body_zh FROM articles WHERE body_en LIKE '%.cls-%' OR body_zh LIKE '%.cls-%' OR body_zh LIKE '%TradersUnion%' OR body_zh LIKE '%Seeking Alpha%' OR title_en LIKE 'FirstFT:%'"
 ```
+
+Note:
+- When redirecting `wrangler d1 execute --json > out.json` in Windows PowerShell 5.1, files default to UTF-16LE—open with fallback `("utf-8-sig", "utf-16", "utf-8")` in Python scripts. Whenever updating or deleting polluted rows in `articles`, also run `DELETE FROM article_translations WHERE article_id IN (...)` so cached 13-language translations regenerate cleanly from purified source text.
 
 Note:
 - `recent_pushed_public_news_meta` and `recent_pushed_vip_news_meta` MUST stay separate in `src/broadcaster.js` so VIP alerts never suppress public flashes.

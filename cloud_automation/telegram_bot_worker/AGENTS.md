@@ -48,7 +48,7 @@
 5. **推文 (`celebrity`) 每日动态择优、自适应卡片与图视频必呈铁律**：
    - `celebrity` 推文（含 `curator_engine.py`、`scripts/telegram_sync.py`、`broadcaster.js`、`bot.js` `sendXFeedCardDm`）**严禁固定白名单模板或无条件按时间盲排**：每日按 **视频/多图载体权重 + 真实互动量 + AI 核心技术干货 + 24h 新鲜度** 动态筛选最优条目，剔除政治/Meme 脑腐号及虚构占位指标（如 `186.5k`/`152.0k`），并完整透传 `media_urls` → `inline_images` 与 `video_url`；
    - Telegram 内走 `formatTweetCardHtml` 依据真实多媒体载体与内容动态生成头部徽章（`🎬 X 视频实测` / `🖼️ X 多图拆解` / `📸 X 现场图文` / `🚀 X 重磅实战` / `🧠 X 前沿洞察`），经 `deliverTweetMediaAndCard` 直出 MP4 原生视频（`sendVideo`）、高清图片（`sendPhoto`）与多图相册（`sendMediaGroup`），严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或出现豆腐块 `𝕏`（`\uD835\uDD4F`）；
-   - `scripts/telegram_sync.py` 同步推送前须对 `news` 条目二次拦截含付费墙语料的数据。
+   - `scripts/telegram_sync.py` 在 `transform_item_for_worker()` 入库前须先调用 `sanitize_editorial_text_fields()`，结合 `is_low_value_roundup_or_promo()` 与 `is_blocked_syndication_target()` 拦截汇总快报（如 `FirstFT:`）及高噪渗透/付费墙语料；离线清洗 D1 `articles` 文本后须同步执行 `DELETE FROM article_translations` 失效旧译文缓存。
 
 ---
 

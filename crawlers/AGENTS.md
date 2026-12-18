@@ -14,11 +14,12 @@
 2. **标准返回字段与双轨兼容**：
    - 返回 `dict` 须包含清洗后的 `title`、`author`、`paragraphs`（实质报道段落 ≥ 3 段）、`paras_count`、`cover_image`（本地化 `/images/...` 或官方高清原图，禁止小尺寸头像/库存假图，无图回退 `/images/og-default.jpg`）。
    - 接收 `ArticleExtractor` 等第三方输出时必须双向兼容 `ext.get("cover_image") or ext.get("image_url")`。
-3. **强制过滤与缓存防投毒**：
-   - 必须接入 `crawlers/content_filters.py` 与段落清洗过滤：零配图注释（Caption）、零摄影署名、零邮件推广尾巴、零评论引导语、零付费墙试读文本。
-   - 读取 `data/<source>_cache.json` 持久化缓存时必须校验 `has_paywall_or_truncation_noise`，命中试读或截断即强制废弃重抓。
+3. **强制过滤、共享电讯黑名单与缓存防投毒**：
+   - 必须接入 `crawlers/content_filters.py` 的段落清洗与共享电讯黑名单（`BLOCKED_SYNDICATION_DOMAINS` / `is_blocked_syndication_target()`）：零配图注释（Caption）、零摄影署名、零邮件推广尾巴、零评论引导语、零付费墙试读文本。
+   - **禁止放行高噪经纪/摘要站**：所有带二级渗透能力的爬虫（`editorial_dom`、`bloomberg`、`ft`、`reuters`、`wsj`、`barrons`、`nikkei`、`economist`、`marketwatch`）必须在 RSS 候选（按 `<source>`）及解码后目标域名双阶段拦截 `tradersunion.com`、`seekingalpha.com`、`investing.com`、`benzinga.com`、`fool.com`/`motleyfool.com`、`247wallst.com`、`streetinsider.com`、`finviz.com`、`zacks.com` 等站点（`editorial_dom._SYND_OPEN_HOSTS` 与 `ft._TRUSTED_OPEN_DOMAINS` 严禁白名单列入）。
+   - 读取 `data/<source>_cache.json` 持久化缓存时必须校验 `is_cached_article_valid` 与 `has_paywall_or_truncation_noise`，命中试读或截断即强制废弃重抓。
    - 提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 净化，严禁带前导 `-` 拼入搜索引擎查询。
-   - 二级电讯穿透候选文章必须执行标题/摘要语义关键词重合度校验（≥ 35%），严禁盲取首条结果。
+   - 二级电讯穿透候选文章必须执行标题/摘要语义关键词重合度校验（≥ 35%），严禁盲取首条结果；**当外部显式传入离线 `html_text`（如单测夹具）时必须短路跳过实时二级网络渗透**，且 `<figcaption>` 提取严禁误套用 `is_photo_caption_or_credit` 正文拦截函数。
 4. **注册表同步与必跑验证**：
    - 新增或重命名爬虫后，必须同步更新 `crawlers/__init__.py`、`tools/audit_source_crawlers.py`（`crawler_specs` 须覆盖全量 44 个独立爬虫）、`tools/fast_index.py`（`SOURCE_REGISTRY`），并依次执行：
      ```bash
@@ -31,9 +32,11 @@
 
 1. **严禁裸降级全页 `<p>` 抽取**：缺失正文容器（`.n-content-body` / `<article>` / `<main>`）时必须判定为付费墙或拦截页并转入二级穿透，严禁回退 `re.findall('<p>', html_text)`、`else html_text` 或 `soup.find("article") or soup`。
 2. **全量 HTML 付费墙/拦截检测**：严禁仅截断 `html_text[:4000]` / `[:6000]` 检测拦截词，必须扫描全文 HTML 与订阅定价壁垒特征。
-3. **统一收敛净化与磁盘缓存入/出库双复检**：所有爬虫及 `article_extractor.py` 统一出口必须经 `crawlers/content_filters.py` 净化，拦截付费定价表、付费新闻稿（`This is a paid press release`）、Yahoo Finance 交易披露/荐股推广（`Trading disclosure` / `Coinbase` / `beating the S&P 500` / 粘连 `N min read` 行情条）、`/pricing` 营销页及分享图标（`tg-share-small`）；所有 `data/*_cache.json` 出库加载时必须调用 `is_cached_article_valid` 复检并自动丢弃脏缓存。
-4. **全衍生字段原子清除自愈（防残毒回流）**：发现污染条目重抓自愈时，必须经 `scrub_poisoned_news_item` 同步清空/重建 `content_snippet`、`lead_paragraph`、`summary_en/zh`、`paragraphs/paragraphs_zh`、`article_content/article_content_zh`、`fact_bullets_en/zh`、`ai_analysis.briefing_en/zh`，严禁只覆盖 `paragraphs`。
-5. **CI 静态红线固锁**：`tools/audit_source_crawlers.py` 静态校验全量爬虫禁止裸 `<p>` 降级、禁止半截 WAF 检测且必须接入 `content_filters`；`tests/test_data_quality_gate.py` 断言 19 同步巡检 `content_snippet`、`lead_paragraph` 与 `ai_analysis`。
+3. **统一收敛净化、正则安全边界与社媒/视频纯化**：
+   - 所有爬虫及 `article_extractor.py` 统一出口必须经 `crawlers/content_filters.py` 净化，拦截付费定价表、汇总快报（`FirstFT:` 等）、付费新闻稿（`This is a paid press release`）、经纪商免责声明（TradersUnion/Seeking Alpha）、Yahoo Finance 交易披露/荐股推广（`Trading disclosure` / `Coinbase` / `beating the S&P 500` / 粘连 `N min read` 行情条）、`/pricing` 营销页及分享图标（`tg-share-small`）；所有 `data/*_cache.json` 出库加载时必须调用 `is_cached_article_valid` 复检并自动丢弃脏缓存。
+   - **DOM/Ticker/SVG/字符边界铁律**：Nikkei 等正文字段提取须在 `decompose_selectors` 主动分解 `nav`、`header`、`footer`、`svg`、`style`、`[class*='nav']`、`[class*='menu']`；剥离道琼斯 `Share Resize Reprints In this article ...` 股票代码组严禁加 `re.I`（防止吞食正常首字母大写正文）；`Investing.com --` 前缀需兼容无涨跌幅纯代码（如 `JP225 Investing.com--`）；`.cls-` SVG CSS 碎片、`World China Japan...`/`世界 中国 日本...` 及行内摄影署名（`AFP via Getty Images`、`View image in fullscreen`）按任意位置精确剥离；`processor.py` 与 `fetcher.py` 严禁向正文/摘要写入 `\U0001D54F`（`𝕏`）与 `据 𝕏 报道（技术焦点：...）` 包装语，未收录 X 账号须校 AI 核心词相关性；`viral_video_engine.py` 须先剥离 `media:description` 中的外链/Newsletter/社交尾巴再翻译。
+4. **全衍生字段原子清除自愈（防残毒回流）**：发现污染条目自愈或推送同步前，必须经 `scrub_poisoned_news_item` 与 `sanitize_editorial_text_fields` 同步清空/重建 `content_snippet`、`lead_paragraph`、`summary_en/zh`、`paragraphs/paragraphs_zh`、`article_content/article_content_zh`、`fact_bullets_en/zh`、`ai_analysis`（字段级过滤仅检测 `PHOTO_CAPTION_INDICATORS` 正则而不应套用 `len<5` 短词阈值，摘要截断须经 `_trim_to_complete_sentence` 收敛并禁用悬空 `…`）。
+5. **CI 静态红线固锁**：`tools/audit_source_crawlers.py` 静态校验全量爬虫禁止裸 `<p>` 降级、禁止半截 WAF 检测且必须接入 `content_filters`；`tests/test_data_quality_gate.py` 断言 19、21、24 同步巡检 `content_snippet`、`lead_paragraph`、`ai_analysis` 与 AI/财经全字段纯净度。
 
 ---
 
