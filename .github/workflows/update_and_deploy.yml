@@ -89,6 +89,7 @@ jobs:
           GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
           GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
         run: |
+          python curator_engine.py || echo "⚠️ curator_engine.py 偶发异常，安全放行"
           python content_publisher.py
           python scripts/practical_hub_engine.py || echo "⚠️ Practical Hub 双语静态页生成异常，安全放行"
           python fix_seo_titles.py || echo "⚠️ SEO 标题长度守护异常，自愈放行"
