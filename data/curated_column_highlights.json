@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-19 03:14:29 UTC",
+  "generated_at": "2026-12-19 04:14:16 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-19 03:14:29 UTC",
+      "updated_at": "2026-12-19 04:14:16 UTC",
       "headline_item": {
-        "id": "bcd5cecf29a2ad0b",
+        "id": "8fbb3f2374b3ba14",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic 扩展 AI 研究安全防护网",
-        "title_en": "Expanding our safeguards on AI research",
-        "source": "Anthropic",
-        "author": "Anthropic",
-        "cover_image": "https://ainewsradar.xyz/images/anthropic_358f5287f7aa5634.jpg",
-        "image_url": "https://ainewsradar.xyz/images/anthropic_358f5287f7aa5634.jpg",
-        "published_at": "2026-12-19T01:45:19+00:00",
-        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-        "event_summary_zh": "Anthropic 宣布在其未来的 Opus 模型中阻止大语言模型预训练研究，旨在限制其自主研发与迭代速度",
-        "event_summary_en": "Anthropic announced the expansion of safeguards on Claude, beginning with its next Opus model, to block research assistance on LLM pretraining. This measure is designed to intentionally slow down models' self-improvement in LLM R&D, mitigate existential risks of an uncontainable intelligence explosion, and prevent authoritarian governments from closing the AI capability gap.",
+        "title_zh": "美国联邦航空局局长力推AI接管部分空中交通管制",
+        "title_en": "F.A.A. Officials Privately Push for A.I. to Take Over Some Air Traffic Duties",
+        "source": "The New York Times",
+        "author": "Kate Kelly, Karoun Demirjian, and Nicholas Nehamas",
+        "cover_image": "https://ainewsradar.xyz/images/nyt_8d7e76bd5373e413.jpg",
+        "image_url": "https://ainewsradar.xyz/images/nyt_8d7e76bd5373e413.jpg",
+        "published_at": "2026-12-19T04:05:06+00:00",
+        "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+        "event_summary_zh": "美国联邦航空局局长布赖恩·贝德福德正秘密推动人工智能接管部分高空航行指挥，引发行业对空域安全与监管透明度的激烈争议",
+        "event_summary_en": "Federal Aviation Administration Administrator Bryan Bedford and deputy chief Chris Wilbanks are privately pushing to transition high-altitude aircraft direction to artificial intelligence, with human supervisors acting only by exception. Despite official denials of replacing human controllers, the aggressive modernization effort has already triggered internal whistle-blower complaints and congressional scrutiny over transparency and safety.",
         "core_facts_zh": [
-          "【核心事件】Anthropic 负责扩容与安全官 Sam McCandlish：在新一代 Opus 模型中封禁 LLM 预训练研究功能，主动限制模型在人工智能研发方面的自我优化速度",
-          "【起因与机理】防止 AI 智能出现失控爆炸，并防范地缘政治中敏感大模型技术的扩散风险",
-          "【关键技术规格】Anthropic 在新一代 Opus 模型中推出前沿研究封禁策略，限制 LLM 预训练支持。",
-          "【各方立场与态度】该策略预计将引发部分商业客户的摩擦，标志着行业开始探索安全性与发展速度的平衡。"
+          "【核心事件】美国联邦航空局局长布赖恩·贝德福德与副主管克里斯·威尔班克斯：计划利用人工智能接管高空航行指挥，实现人类仅在紧急情况下干预的“控制豁免”模式",
+          "【起因与机理】面对日益复杂的空域调度压力，FAA寻求通过技术现代化打破现状，但激进路线引发了安全与透明度争议",
+          "【核心事实细节】FAA高层推动AI接管高空航行指挥并实现紧急干预机制。",
+          "【核心诉求与态度】官方澄清无意完全取代人类控制器，但强调维持现状已不可行。"
         ],
         "core_facts_en": [
-          "[Core Event] Sam McCandlish, Co-Founder and Responsible Scaling Officer at Anthropic: Block research on LLM pretraining in the next Opus model and intentionally limit models' self-improvement speed in AI R&D",
-          "[Root Cause & Mechanism] To prevent an uncontainable intelligence explosion and mitigate the risk of advanced AI proliferation to authoritarian regimes",
-          "[Key Technical Spec] Anthropic implements blocks on LLM pretraining research starting with the next Opus model.",
-          "[Key Position & Outlook] Measures are expected to cause friction with enterprise customers as labs balance safety with performance."
+          "[Core Event] FAA Administrator Bryan Bedford and Deputy Chief Chris Wilbanks: Advancing plans to allow AI to direct high-altitude aircraft with human intervention limited to emergencies",
+          "[Root Cause & Mechanism] Urgent need to modernize national airspace capacity, though aggressive automation sparks safety backlash",
+          "[Key Metrics] Last March, a political action committee set up by Air Space Intelligence donated $2,500 to Michael Alfonso, Mr.",
+          "[Official Stance & Demand] Agency denies total controller replacement while asserting urgent need for airspace modernization."
         ],
-        "industry_impact_zh": "此举标志着头部 AI 实验室正从单纯的“能力军备竞赛”转向主动的“技术内卷刹车”，试图通过牺牲局部商业便利来换取监管合规的主动权。然而，这种人为阉割模型研发能力的策略恐将面临商业客户的阻力，并在开源生态的竞争中面临被边缘化的合规阵痛。",
-        "industry_impact_en": "This move signals a strategic shift among frontier AI labs from an unbridled capability arms race toward self-imposed capability caps, trading short-term commercial utility for regulatory compliance and safety preemptions. However, deliberately hobbling model R&D capabilities risks alienating enterprise customers and losing ground to unconstrained open-source alternatives."
+        "industry_impact_zh": "高安全壁垒行业的AI渗透正在从辅助决策向核心控制权跃迁，这将彻底重塑航空运营的责任认定与适航认证标准。面对历史性的空域现代化改造，FAA必须在系统鲁棒性与公众信任之间建立极高的容错红线，否则任何技术冒进都将引发严重的信任危机。",
+        "industry_impact_en": "AI penetration in high-safety critical sectors is shifting from advisory analytics to core operational control, fundamentally challenging liability frameworks and airworthiness certification. Balancing system robustness with public trust remains the ultimate bottleneck for regulatory bodies adopting aggressive automation."
       },
       "headlines": [
+        {
+          "id": "8fbb3f2374b3ba14",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国联邦航空局局长力推AI接管部分空中交通管制",
+          "title_en": "F.A.A. Officials Privately Push for A.I. to Take Over Some Air Traffic Duties",
+          "source": "The New York Times",
+          "author": "Kate Kelly, Karoun Demirjian, and Nicholas Nehamas",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_8d7e76bd5373e413.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_8d7e76bd5373e413.jpg",
+          "published_at": "2026-12-19T04:05:06+00:00",
+          "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+          "event_summary_zh": "美国联邦航空局局长布赖恩·贝德福德正秘密推动人工智能接管部分高空航行指挥，引发行业对空域安全与监管透明度的激烈争议",
+          "event_summary_en": "Federal Aviation Administration Administrator Bryan Bedford and deputy chief Chris Wilbanks are privately pushing to transition high-altitude aircraft direction to artificial intelligence, with human supervisors acting only by exception. Despite official denials of replacing human controllers, the aggressive modernization effort has already triggered internal whistle-blower complaints and congressional scrutiny over transparency and safety.",
+          "core_facts_zh": [
+            "【核心事件】美国联邦航空局局长布赖恩·贝德福德与副主管克里斯·威尔班克斯：计划利用人工智能接管高空航行指挥，实现人类仅在紧急情况下干预的“控制豁免”模式",
+            "【起因与机理】面对日益复杂的空域调度压力，FAA寻求通过技术现代化打破现状，但激进路线引发了安全与透明度争议",
+            "【核心事实细节】FAA高层推动AI接管高空航行指挥并实现紧急干预机制。",
+            "【核心诉求与态度】官方澄清无意完全取代人类控制器，但强调维持现状已不可行。"
+          ],
+          "core_facts_en": [
+            "[Core Event] FAA Administrator Bryan Bedford and Deputy Chief Chris Wilbanks: Advancing plans to allow AI to direct high-altitude aircraft with human intervention limited to emergencies",
+            "[Root Cause & Mechanism] Urgent need to modernize national airspace capacity, though aggressive automation sparks safety backlash",
+            "[Key Metrics] Last March, a political action committee set up by Air Space Intelligence donated $2,500 to Michael Alfonso, Mr.",
+            "[Official Stance & Demand] Agency denies total controller replacement while asserting urgent need for airspace modernization."
+          ],
+          "industry_impact_zh": "高安全壁垒行业的AI渗透正在从辅助决策向核心控制权跃迁，这将彻底重塑航空运营的责任认定与适航认证标准。面对历史性的空域现代化改造，FAA必须在系统鲁棒性与公众信任之间建立极高的容错红线，否则任何技术冒进都将引发严重的信任危机。",
+          "industry_impact_en": "AI penetration in high-safety critical sectors is shifting from advisory analytics to core operational control, fundamentally challenging liability frameworks and airworthiness certification. Balancing system robustness with public trust remains the ultimate bottleneck for regulatory bodies adopting aggressive automation."
+        },
         {
           "id": "bcd5cecf29a2ad0b",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "该突破展示了“AI 赋能 AI 硬件（AI-for-Hardware）”的巨大潜力，通过将原本数月的人工内核工程压缩至数小时，大幅缩短了新芯片从流片到规模化量产的软件适配周期。这将直接对冲由于定制化硅片多样化带来的软件生态碎片化痛点，重塑 AI 算力基础设施的交付效率。",
           "industry_impact_en": "This breakthrough demonstrates the immense potential of AI-for-Hardware paradigms, compressing months of manual kernel engineering into hours and drastically shrinking the software adaptation lifecycle for novel silicon. This capability effectively mitigates software fragmentation across diverse custom accelerators and redefines the deployment velocity of AI compute infrastructure."
-        },
-        {
-          "id": "b8d38f4a304d1b81",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Meta推出Muse AI兴趣共享功能",
-          "title_en": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users (Ina Fried/Axios)",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/HQQbPz0-w85sTvo67sXaetjSt8Y=/0x0:1920x1080/1366x768/2026/12/18/1797637480913.jpg",
-          "image_url": "https://images.axios.com/HQQbPz0-w85sTvo67sXaetjSt8Y=/0x0:1920x1080/1366x768/2026/12/18/1797637480913.jpg",
-          "published_at": "2026-12-19T00:15:00+00:00",
-          "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
-          "event_summary_zh": "Meta推出新功能允许Muse AI向其社交平台分享用户购物偏好，以强化广告变现引擎",
-          "event_summary_en": "Meta's head of AI products Vishal Shah announced a new feature called Interests, allowing the Muse AI agent to share summaries of user interests and shopping preferences with Facebook and Instagram. Enabled by default for new users, this move directly integrates conversational intent data into Meta's core advertising engine while highlighting ongoing tensions between commercial monetization and data privacy.",
-          "core_facts_zh": [
-            "【核心事件】Meta人工智能产品负责人 Vishal Shah：推出Interests功能，默认将Muse AI用户的兴趣与购物偏好同步至Facebook和Instagram",
-            "【起因与机理】利用对话式AI捕获的深层用户意图，持续反哺和加固核心社交广告变现大盘",
-            "【核心事实细节】Meta推出Muse AI的Interests功能，默认向旗下社交平台同步用户购物偏好。",
-            "【各方立场与态度】正在测试对话内容加密的机密版本，平衡隐私合规与商业价值。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Vishal Shah, Head of AI Products at Meta: Launched the Interests feature, defaulting to sync Muse AI user preferences to Facebook and Instagram",
-            "[Root Cause & Mechanism] To leverage deep user intent captured in conversational AI to bolster core social ad monetization",
-            "[Key Fact Detail] Meta launched the Interests feature for Muse AI to sync user preferences with social apps by default.",
-            "[Key Position & Outlook] Testing confidential versions to balance privacy compliance and commercial value."
-          ],
-          "industry_impact_zh": "对话式AI正迅速演变为互联网巨头重塑精准广告闭环的核心基础设施，用户意图数据的实时抓取将彻底打破传统社交图谱的边界。然而，默认开启的数据共享机制势必面临来自全球反垄断与隐私监管机构的深度审视，促使平台未来必须在商业化深度挖掘与差异化隐私订阅模式之间寻找新的平衡点。",
-          "industry_impact_en": "Conversational AI is rapidly evolving into core infrastructure for reshaping precise ad targeting, bypassing traditional social graph limits. However, default data-sharing mechanisms will inevitably invite strict regulatory scrutiny, forcing platforms to balance aggressive monetization with tiered privacy subscription models."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-19 03:14:32 UTC",
+      "updated_at": "2026-12-19 04:14:19 UTC",
       "author": "@qvac",
       "author_handle": "@qvac",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +160,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 169.2,
+          "value_score": 168.5,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133925460379860992/img/JO1Vl99YfRS8v_zl.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133925460379860992/img/JO1Vl99YfRS8v_zl.jpg"
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 165.54,
+          "value_score": 164.85,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133983432481112064/img/k6a3N6qOPuTBv34I.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133983432481112064/img/k6a3N6qOPuTBv34I.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "Intelligence_ai",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.67,
+          "value_score": 160.97,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134002738002526208/img/R1-KzmpwWgghc6yQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134002738002526208/img/R1-KzmpwWgghc6yQ.jpg",
@@ -272,7 +272,7 @@
           "topic_en": "egebese",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.19,
+          "value_score": 159.49,
           "image_url": "https://pbs.twimg.com/media/HZ08dmKXsAAeTkW.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ08dmKXsAAeTkW.jpg?name=orig",
@@ -311,7 +311,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.54,
+          "value_score": 157.84,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2134029920833536001/pu/img/z6Q8zPtRhPNHEPED.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2134029920833536001/pu/img/z6Q8zPtRhPNHEPED.jpg"
@@ -341,16 +341,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-19 03:14:32 UTC",
+      "updated_at": "2026-12-19 04:14:19 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "30.9k",
-        "weekly_growth_zh": "本周暴增 +28,463 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+28,463 ★ this week · 24H Trending Breakout",
+        "stars": "31.1k",
+        "weekly_growth_zh": "本周暴增 +28,592 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+28,592 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +359,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +28,463 Stars (总星标 30,938)",
+          "📈 社区热度指数级飙升：本周新增 +28,592 Stars (总星标 31,078)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +28,463 stars this week (30,938 total)",
+          "📈 Exponential community momentum: +28,592 stars this week (31,078 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -379,9 +379,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "30.9k",
-          "weekly_growth_zh": "本周暴增 +28,463 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+28,463 ★ this week · 24H Trending Breakout",
+          "stars": "31.1k",
+          "weekly_growth_zh": "本周暴增 +28,592 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+28,592 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +390,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +28,463 Stars (总星标 30,938)",
+            "📈 社区热度指数级飙升：本周新增 +28,592 Stars (总星标 31,078)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +28,463 stars this week (30,938 total)",
+            "📈 Exponential community momentum: +28,592 stars this week (31,078 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -409,7 +409,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "194.7k",
+          "stars": "194.8k",
           "weekly_growth_zh": "本周暴增 +19,242 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,242 ★ this week · 24H Trending Breakout",
           "license": "MIT",
