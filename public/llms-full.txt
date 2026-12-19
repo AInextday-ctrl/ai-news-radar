@@ -1,12 +1,32 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-19 10:18:49Z
+Generated: 2026-12-19 11:02:30Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet
+- Canonical URL: https://ainewsradar.xyz/news/cbcffc465fc19b79
+- Primary Source: CNBC (https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html)
+- Executive Summary: Micron executive Scott Gatzemeier confirmed the construction of a $100 billion megafab in Clay, New York, spanning 1400 acres over two decades to manufacture advanced memory chips for AI systems. The project aims to drive domestic reindustrialization in the Rust Belt and secure the semiconductor supply chain.
+- Key Verified Facts:
+* [Core Event] Scott Gatzemeier, Micron's head of U.S. expansion (Clay, New York, USA): Broke ground on a $100 billion, four-fab megafab project spanning ~1,400 acres
+* [Root Cause & Mechanism] To meet soaring demand for advanced memory chips in AI and consumer electronics while driving domestic manufacturing
+* [Key Metrics] Micron initiated a $100 billion megafab cluster project in Clay, New York.
+* [Key Position & Outlook] Aims to bridge advanced memory bottlenecks for AI and drive Rust Belt reindustrialization.
+
+### Meta's Muse Glimmer 1.5 runs locally on a single graphics card with 24GB of memory
+- Canonical URL: https://ainewsradar.xyz/news/cf68c105e7830d3b
+- Primary Source: THE DECODER (https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/)
+- Executive Summary: Meta Chief AI Officer Alexandr Wang introduced Glimmer 1.5, an open-source model maintaining 30 billion parameters while delivering major leaps in agentic coding and shorter reasoning chains. Licensed under Apache 2.0, the 4-bit quantized version runs locally on consumer hardware with 24GB VRAM or 32GB unified memory, significantly lowering hallucination rates.
+- Key Verified Facts:
+* [Core Event] Alexandr Wang, Chief AI Officer at Meta: Released Glimmer 1.5, enabling local deployment on 24GB VRAM or 32GB Apple silicon with up to 1M context window
+* [Root Cause & Mechanism] To boost agentic coding capabilities and reduce reasoning overhead on consumer-grade hardware
+* [Key Metrics] Maintains 30B parameters with major optimization in agentic coding and shorter reasoning chains.
+* [Key Position & Outlook] Released under Apache 2.0, outperforming most open models under 50B parameters on benchmarks.
 
 ### GPT-6.3 Astra turns $500 into a quindecillion dollars by exploiting a loophole in a business simulation
 - Canonical URL: https://ainewsradar.xyz/news/92ccdb00c3fa9d0c
@@ -287,26 +307,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] The deal is worth $875 million over 12 years.
 * [Key Position & Outlook] FAA faces Congressional scrutiny over testing and integration timelines.
 
-### Perplexity, Google, Anthropic and others are releasing AI security models. Their testing records reveal gaps buyers need to investigate
-- Canonical URL: https://ainewsradar.xyz/news/39de3c92d3b9226c
-- Primary Source: VentureBeat (https://venturebeat.com/security/perplexity-google-anthropic-and-others-are-releasing-ai-security-models-their-testing-records-reveal-gaps-buyers-need-to-investigate)
-- Executive Summary: Perplexity, Google, Anthropic, and other AI vendors have rolled out dedicated security decision models to protect AI agent sessions. However, cross-vendor testing records and evaluation analyses reveal persistent gaps in third-party transparency and prompt-injection defense effectiveness.
-- Key Verified Facts:
-* [Core Event] Perplexity, Anthropic, Google, and other AI providers: Released security decision models like Guardian 1 Decider and underwent third-party red-teaming
-* [Root Cause & Mechanism] To mitigate rising threats of prompt injection, data exfiltration, and malicious agent exploits
-* [Key Metrics] 4%), with the false-positive rate capped at 1%.
-* [Key Position & Outlook] Enterprises must independently verify security model benchmarks prior to deployment.
-
-### Judge Cuts Apple's $110.7 Million Patent Damages to $2
-- Canonical URL: https://ainewsradar.xyz/news/35e10a583725c23b
-- Primary Source: Reuters (https://www.reuters.com/legal/legalindustry/apple-convinces-us-judge-cut-1107-million-patent-verdict-2-2026-12-18/)
-- Executive Summary: U.S. District Judge Maryellen Noreika has reduced a $110.7 million patent infringement verdict against Apple to $2. The judge ruled that the plaintiff, TOT Power Control, failed to substantiate how its claimed royalty rate specifically mapped to the infringed patent, noting that the jury's calculations improperly relied on aggregate licensing packages.
-- Key Verified Facts:
-* [Core Event] Apple and TOT Power Control (U.S. District Court in Delaware): Reducing $110.7 million damages to $2
-* [Root Cause & Mechanism] Plaintiff failed to apportion damages correctly to the specific patented technology
-* [Key Metrics] District Judge Maryellen Noreika has reduced a $110.7 million patent infringement verdict against Apple to $2.
-* [Key Position & Outlook] Dispute originated from patent licensing issues regarding Qualcomm chips in iPhone 4S.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -315,19 +315,127 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/ec23da403ef6a589
 - Official Source: https://github.com/AlexsJones/llmfit?ref=ainewsradar
 - Headline: Hundreds of models & providers. One command to find what runs on your hardware.
-- Overview: llmfit is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,813 stars this week, 41,594 total). Hundreds of models & providers. One command to find what runs on your hardware..
-- Features: ['📈 Exponential community momentum: +1,813 stars this week (41,594 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: llmfit is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,813 stars this week, 41,602 total). Hundreds of models & providers. One command to find what runs on your hardware..
+- Features: ['📈 Exponential community momentum: +1,813 stars this week (41,602 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/AlexsJones/llmfit.git`
+
+### paperclip
+- URL: https://ainewsradar.xyz/tools/944aed1a4b83d9a8
+- Official Source: https://github.com/paperclipai/paperclip?ref=ainewsradar
+- Headline: The open-source app everyone uses to manage agents at work
+- Overview: paperclip is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,885 stars this week, 123,009 total). The open-source app everyone uses to manage agents at work.
+- Features: ['📈 Exponential community momentum: +1,885 stars this week (123,009 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/paperclipai/paperclip.git`
 
 ### shannon
 - URL: https://ainewsradar.xyz/tools/a50483d6d48e5dad
 - Official Source: https://github.com/KeygraphHQ/shannon?ref=ainewsradar
 - Headline: Shannon is an AI pentester for web applications and APIs. It analyzes your sourc
-- Overview: shannon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,904 stars this week, 54,875 total). Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production..
-- Features: ['📈 Exponential community momentum: +1,904 stars this week (54,875 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: shannon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,904 stars this week, 54,876 total). Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production..
+- Features: ['📈 Exponential community momentum: +1,904 stars this week (54,876 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/KeygraphHQ/shannon.git`
+
+### icm-architect
+- URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
+- Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
+- Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
+- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,218 stars this week, 13,513 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
+- Features: ['📈 Exponential community momentum: +2,218 stars this week (13,513 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
+
+### hindsight
+- URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
+- Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
+- Headline: Hindsight: Agent Memory That Learns
+- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,110 stars this week, 74,937 total). Hindsight: Agent Memory That Learns.
+- Features: ['📈 Exponential community momentum: +5,110 stars this week (74,937 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
+
+### worldmonitor
+- URL: https://ainewsradar.xyz/tools/957a8f6c9376c92a
+- Official Source: https://github.com/koala73/worldmonitor?ref=ainewsradar
+- Headline: Open-source real-time global intelligence dashboard, REST API, and MCP server —
+- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,963 stars this week, 95,651 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
+- Features: ['📈 Exponential community momentum: +2,963 stars this week (95,651 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/koala73/worldmonitor.git`
+
+### ponytail
+- URL: https://ainewsradar.xyz/tools/bc929102d93c59e1
+- Official Source: https://github.com/DietrichGebert/ponytail?ref=ainewsradar
+- Headline: Makes your AI agent think like the laziest senior dev in the room. The best code
+- Overview: ponytail is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,072 stars this week, 216,272 total). Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote..
+- Features: ['📈 Exponential community momentum: +7,072 stars this week (216,272 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/DietrichGebert/ponytail.git`
+
+### orca
+- URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
+- Official Source: https://github.com/stablyai/orca?ref=ainewsradar
+- Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,242 stars this week, 195,474 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +19,242 stars this week (195,474 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/stablyai/orca.git`
+
+### hermes-agent
+- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
+- Official Source: https://github.com/NousResearch/hermes-agent?ref=ainewsradar
+- Headline: The agent that grows with you
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,924 stars this week, 274,390 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +3,924 stars this week (274,390 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/NousResearch/hermes-agent.git`
+
+### magnitude
+- URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
+- Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
+- Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,978 stars this week, 22,595 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +4,978 stars this week (22,595 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
+
+### claude-code-best-practice
+- URL: https://ainewsradar.xyz/tools/311f66af6eda47c3
+- Official Source: https://github.com/shanraisshan/claude-code-best-practice?ref=ainewsradar
+- Headline: from vibe coding to agentic engineering - practice makes claude perfect
+- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,360 stars this week, 73,915 total). from vibe coding to agentic engineering - practice makes claude perfect.
+- Features: ['📈 Exponential community momentum: +3,360 stars this week (73,915 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/shanraisshan/claude-code-best-practice.git`
+
+### Decepticon
+- URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
+- Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
+- Headline: Autonomous Hacking Agent for Red Team
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,898 stars this week, 20,230 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +8,898 stars this week (20,230 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,622 stars this week, 2,118 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +1,622 stars this week (2,118 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
+
+### DeskDive
+- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
+- Official Source: https://lymvista.github.io/DeskDive/?ref=ainewsradar
+- Headline: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS
+- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,405 stars this week, 3,701 total). Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
+- Features: ['📈 Exponential community momentum: +3,405 stars this week (3,701 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/DeskDive.git`
 
 ### locally-uncensored
 - URL: https://ainewsradar.xyz/tools/ff1c7c2dafd2837c
@@ -347,102 +455,12 @@ Canonical: https://ainewsradar.xyz
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/experientiallabs/experiential.git`
 
-### hindsight
-- URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
-- Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
-- Headline: Hindsight: Agent Memory That Learns
-- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,110 stars this week, 74,926 total). Hindsight: Agent Memory That Learns.
-- Features: ['📈 Exponential community momentum: +5,110 stars this week (74,926 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
-
-### icm-architect
-- URL: https://ainewsradar.xyz/tools/e7d9a48b7933dce7
-- Official Source: https://github.com/RinDig/icm-architect?ref=ainewsradar
-- Headline: Agent skill: design any process, idea, or problem into an ICM workspace (folder
-- Overview: icm-architect is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,218 stars this week, 13,512 total). Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.
-- Features: ['📈 Exponential community momentum: +2,218 stars this week (13,512 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/RinDig/icm-architect.git`
-
-### orca
-- URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
-- Official Source: https://github.com/stablyai/orca?ref=ainewsradar
-- Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,242 stars this week, 195,390 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +19,242 stars this week (195,390 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/stablyai/orca.git`
-
-### hermes-agent
-- URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
-- Official Source: https://github.com/NousResearch/hermes-agent?ref=ainewsradar
-- Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,924 stars this week, 274,380 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +3,924 stars this week (274,380 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/NousResearch/hermes-agent.git`
-
-### worldmonitor
-- URL: https://ainewsradar.xyz/tools/957a8f6c9376c92a
-- Official Source: https://github.com/koala73/worldmonitor?ref=ainewsradar
-- Headline: Open-source real-time global intelligence dashboard, REST API, and MCP server —
-- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,963 stars this week, 95,647 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
-- Features: ['📈 Exponential community momentum: +2,963 stars this week (95,647 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/koala73/worldmonitor.git`
-
-### magnitude
-- URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
-- Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
-- Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,978 stars this week, 22,577 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +4,978 stars this week (22,577 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
-
-### claude-code-best-practice
-- URL: https://ainewsradar.xyz/tools/311f66af6eda47c3
-- Official Source: https://github.com/shanraisshan/claude-code-best-practice?ref=ainewsradar
-- Headline: from vibe coding to agentic engineering - practice makes claude perfect
-- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,360 stars this week, 73,892 total). from vibe coding to agentic engineering - practice makes claude perfect.
-- Features: ['📈 Exponential community momentum: +3,360 stars this week (73,892 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/shanraisshan/claude-code-best-practice.git`
-
-### Decepticon
-- URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
-- Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
-- Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+8,898 stars this week, 20,203 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +8,898 stars this week (20,203 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
-
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,623 stars this week, 2,113 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +1,623 stars this week (2,113 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
-
-### DeskDive
-- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
-- Official Source: https://lymvista.github.io/DeskDive/?ref=ainewsradar
-- Headline: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS
-- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,385 stars this week, 3,679 total). Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
-- Features: ['📈 Exponential community momentum: +3,385 stars this week (3,679 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/DeskDive.git`
-
 ### ppt-master
 - URL: https://ainewsradar.xyz/tools/bb9ac6458e9aef22
 - Official Source: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
 - Headline: AI turns documents or topics into real, native PowerPoint decks—with native shap
-- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,211 stars this week, 85,578 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
-- Features: ['📈 Exponential community momentum: +11,211 stars this week (85,578 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,210 stars this week, 85,576 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
+- Features: ['📈 Exponential community momentum: +11,210 stars this week (85,576 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows
 - Quickstart: `git clone https://github.com/ppt-master.git`
 
@@ -450,8 +468,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
 - Official Source: https://omp.sh?ref=ainewsradar
 - Headline: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
-- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,832 stars this week, 41,438 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
-- Features: ['📈 Exponential community momentum: +2,832 stars this week (41,438 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,832 stars this week, 41,440 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
+- Features: ['📈 Exponential community momentum: +2,832 stars this week (41,440 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/oh-my-pi.git`
 
@@ -459,8 +477,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7a3170ba6d51d19e
 - Official Source: https://vibetrading.wiki/?ref=ainewsradar
 - Headline: "Vibe-Trading: Your Personal Trading Agent"
-- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,280 stars this week, 40,282 total). "Vibe-Trading: Your Personal Trading Agent".
-- Features: ['📈 Exponential community momentum: +2,280 stars this week (40,282 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,282 stars this week, 40,286 total). "Vibe-Trading: Your Personal Trading Agent".
+- Features: ['📈 Exponential community momentum: +2,282 stars this week (40,286 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/Vibe-Trading.git`
 
@@ -473,21 +491,12 @@ Canonical: https://ainewsradar.xyz
 - Best For: Ideal for creators and teams wanting friction-free web-based productivity
 - Quickstart: `·`
 
-### ponytail
-- URL: https://ainewsradar.xyz/tools/bc929102d93c59e1
-- Official Source: https://github.com/DietrichGebert/ponytail?ref=ainewsradar
-- Headline: Makes your AI agent think like the laziest senior dev in the room. The best code
-- Overview: ponytail is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,133 stars this week, 215,717 total). Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote..
-- Features: ['📈 Exponential community momentum: +7,133 stars this week (215,717 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/DietrichGebert/ponytail.git`
-
 ### freefall
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd
 - Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
 - Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+29,411 stars this week, 31,968 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +29,411 stars this week (31,968 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+29,514 stars this week, 32,080 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +29,514 stars this week (32,080 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
 
@@ -526,15 +535,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['Specialized optimization for Image, Design & 3D/CAD', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
 - Best For: Ideal for creators and teams wanting friction-free web-based productivity
 - Quickstart: `·`
-
-### sellbird
-- URL: https://ainewsradar.xyz/tools/62b715ac2a2ae3dc
-- Official Source: https://github.com/ethanplusai/sellbird?ref=ainewsradar
-- Headline: Sellbird (formerly Harvey): the open-source outreach platform that runs on your
-- Overview: sellbird is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,098 stars this week, 11,730 total). Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies..
-- Features: ['📈 Exponential community momentum: +2,098 stars this week (11,730 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/ethanplusai/sellbird.git`
 
 ---
 
