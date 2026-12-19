@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-19 17:15:02 UTC",
+  "generated_at": "2026-12-19 18:13:48 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-19 17:15:02 UTC",
+      "updated_at": "2026-12-19 18:13:48 UTC",
       "headline_item": {
-        "id": "d359e2b681745258",
+        "id": "dd8defa5fcf6f142",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic 计划阻止 Claude 参与法学硕士预训练研究，该计划假定人工智能知识是一种社会风险，并且人工智能比实际情况更接近其结局",
-        "title_en": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
-        "source": "Interconnects AI",
-        "author": "Interconnects AI",
-        "cover_image": "https://substackcdn.com/image/fetch/$s_!v59Q!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb245597-7454-4de0-a306-a13307eae3bc_3182x1790.png",
-        "image_url": "https://substackcdn.com/image/fetch/$s_!v59Q!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb245597-7454-4de0-a306-a13307eae3bc_3182x1790.png",
-        "published_at": "2026-12-19T16:20:01+00:00",
-        "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-        "event_summary_zh": "Anthropic联合创始人Sam McCanless计划阻止Claude模型参与大模型预训练研究，引发业界对其防范社会风险及AI终局判断的讨论",
-        "event_summary_en": "Sam McCanless, Co-Founder and Responsible Scaling Officer at Anthropic, announced plans to restrict Claude from participating in large language model pretraining research. This move reflects the cautious shift of leading AI labs regarding safety governance and the boundaries of recursive self-improvement research, while sparking industry-wide debates over the societal risks of AI knowledge and expectations of the technology's endgame.",
+        "title_zh": "Anthropic 发布了 Rattle，这是一种类似 Rust 的语言，内置了对人工智能编写的代码的形式验证，作为未经审计的研究预览，它将不会维护（Amanda Caswell/The New",
+        "title_en": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
+        "source": "The New Stack",
+        "author": "The New Stack",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-19T17:55:00+00:00",
+        "url": "https://thenewstack.io/anthropic-rattle-verified-language/",
+        "event_summary_zh": "Anthropic 发布了 Rattle，这是一种类似 Rust 的语言，内置了对人工智能编写的代码的形式验证，作为未经审计的研究预览，它将不会维护（Amanda Caswell/The New。",
+        "event_summary_en": "Anthropic has released Rattle, a Rust-like programming language with built-in formal verification for AI-generated code. Released as an unaudited research preview that will not be actively maintained by the company, it aims to address correctness and verification challenges in AI-written software.",
         "core_facts_zh": [
-          "【核心事件】Anthropic联合创始人兼负责任扩展官Sam McCanless：计划阻止Claude模型参与大模型预训练研究",
-          "【起因与机理】防范AI递归自我改进带来的潜在社会风险及对技术发展阶段的战略预判",
-          "【核心事实细节】Anthropic官员提出限制Claude参与预训练研究。",
-          "【行业影响与走向】凸显头部实验室在技术加速与安全防线间的平衡考量。"
+          "【核心事件】人工智能企业Anthropic在开发者与AI研究社区：发布类似Rust且内置形式化验证的实验性编程语言Rattle，定位为不提供长期维护的研究预览版",
+          "【起因与机理】解决大语言模型生成代码时的逻辑正确性与确定性验证痛点",
+          "【关键技术规格】Anthropic发布类Rust实验性语言Rattle。",
+          "【各方立场与态度】作为无官方维护支持的开源研究预览版推出。"
         ],
         "core_facts_en": [
-          "[Core Event] Sam McCanless, Co-Founder and Responsible Scaling Officer at Anthropic: Plan to block Claude from LLM pretraining research",
-          "[Root Cause & Mechanism] Mitigating potential societal risks from AI recursive self-improvement and strategic re-evaluation of technology trajectories",
-          "[Key Fact Detail] Anthropic official proposes restricting Claude from pretraining research.",
-          "[Key Position & Outlook] Highlights balancing acts of top labs between acceleration and safety guardrails."
+          "[Core Event] AI lab Anthropic: Released Rattle, a Rust-like experimental programming language featuring built-in formal verification as an unsupported research preview",
+          "[Root Cause & Mechanism] To tackle logical correctness and verification challenges in LLM-generated code",
+          "[Key Technical Spec] Anthropic launches Rust-like experimental language Rattle.",
+          "[Key Position & Outlook] Released as an unsupported research preview."
         ],
-        "industry_impact_zh": "头部实验室主动限制模型参与自身架构的递归迭代，本质上是对技术失控风险的制度性对冲，但也暴露出行业对算力瓶颈与技术终局认知的不确定性。这种自我约束可能短期内减缓研发效率，却有助于在日益收紧的全球合规监管中争夺话语权。",
-        "industry_impact_en": "Leading labs proactively restricting models from participating in recursive architectural iteration is fundamentally a systemic hedge against runaway risks, while exposing industry uncertainties regarding compute bottlenecks and technological endgames. Such self-imposed constraints may slow short-term R&D velocity but help secure regulatory discourse power amidst tightening global compliance."
+        "industry_impact_zh": "大模型生成代码的幻觉与逻辑漏洞一直是阻碍高可靠系统自主开发的底层卡点。Anthropic推出内置形式化验证的Rattle，标志着AI代码生成正从单纯的语法正确性竞争，加速向数学层面的逻辑完备与安全可证明性演进。",
+        "industry_impact_en": "The logical vulnerabilities in AI-generated code remain a fundamental bottleneck for autonomous high-reliability system development. By introducing Rattle with built-in formal verification, Anthropic is shifting the AI coding paradigm from mere syntactic correctness toward mathematically provable reliability."
       },
       "headlines": [
+        {
+          "id": "dd8defa5fcf6f142",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic 发布了 Rattle，这是一种类似 Rust 的语言，内置了对人工智能编写的代码的形式验证，作为未经审计的研究预览，它将不会维护（Amanda Caswell/The New",
+          "title_en": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
+          "source": "The New Stack",
+          "author": "The New Stack",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-19T17:55:00+00:00",
+          "url": "https://thenewstack.io/anthropic-rattle-verified-language/",
+          "event_summary_zh": "Anthropic 发布了 Rattle，这是一种类似 Rust 的语言，内置了对人工智能编写的代码的形式验证，作为未经审计的研究预览，它将不会维护（Amanda Caswell/The New。",
+          "event_summary_en": "Anthropic has released Rattle, a Rust-like programming language with built-in formal verification for AI-generated code. Released as an unaudited research preview that will not be actively maintained by the company, it aims to address correctness and verification challenges in AI-written software.",
+          "core_facts_zh": [
+            "【核心事件】人工智能企业Anthropic在开发者与AI研究社区：发布类似Rust且内置形式化验证的实验性编程语言Rattle，定位为不提供长期维护的研究预览版",
+            "【起因与机理】解决大语言模型生成代码时的逻辑正确性与确定性验证痛点",
+            "【关键技术规格】Anthropic发布类Rust实验性语言Rattle。",
+            "【各方立场与态度】作为无官方维护支持的开源研究预览版推出。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI lab Anthropic: Released Rattle, a Rust-like experimental programming language featuring built-in formal verification as an unsupported research preview",
+            "[Root Cause & Mechanism] To tackle logical correctness and verification challenges in LLM-generated code",
+            "[Key Technical Spec] Anthropic launches Rust-like experimental language Rattle.",
+            "[Key Position & Outlook] Released as an unsupported research preview."
+          ],
+          "industry_impact_zh": "大模型生成代码的幻觉与逻辑漏洞一直是阻碍高可靠系统自主开发的底层卡点。Anthropic推出内置形式化验证的Rattle，标志着AI代码生成正从单纯的语法正确性竞争，加速向数学层面的逻辑完备与安全可证明性演进。",
+          "industry_impact_en": "The logical vulnerabilities in AI-generated code remain a fundamental bottleneck for autonomous high-reliability system development. By introducing Rattle with built-in formal verification, Anthropic is shifting the AI coding paradigm from mere syntactic correctness toward mathematically provable reliability."
+        },
         {
           "id": "d359e2b681745258",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,39 @@
           "industry_impact_en": "Leading labs proactively restricting models from participating in recursive architectural iteration is fundamentally a systemic hedge against runaway risks, while exposing industry uncertainties regarding compute bottlenecks and technological endgames. Such self-imposed constraints may slow short-term R&D velocity but help secure regulatory discourse power amidst tightening global compliance."
         },
         {
-          "id": "f5f7771a942de189",
+          "id": "247e8b5716aba8d6",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "AI行业年度回顾：从聊天机器人转向智能体应用",
-          "title_en": "The year AI got better, and the backlash got worse",
-          "source": "The Verge",
-          "author": "Nilay Patel",
-          "cover_image": "https://ainewsradar.xyz/images/verge_7266f9ca1ce32b2e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_7266f9ca1ce32b2e.jpg",
-          "published_at": "2026-12-19T15:00:00+00:00",
-          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-          "event_summary_zh": "2026年AI产业完成从对话式交互向智能体模式的跨越，伴随数据中心能耗与科技巨头监管压力的急剧上升",
-          "event_summary_en": "The AI industry shifted from chatbots to agents in 2026, fundamentally altering the roles of leading firms like Anthropic. Concurrently, industry leaders including Nvidia CEO Jensen Huang faced heightened congressional scrutiny, signaling that the sector's rapid expansion has entered a rigorous regulatory compliance phase.",
+          "title_zh": "开源社区推出排他性MITNC-1.0许可证",
+          "title_en": "Mitnc – MIT for everyone except Anthropic license",
+          "source": "Hacker News",
+          "author": "grej",
+          "cover_image": "https://opengraph.githubassets.com/12e500a3a93ea0e541fd7b15b99dbfe7f18dde4c84d1d2c5b3601f0c46bd3d3f/the-shop/mitnc",
+          "image_url": "https://opengraph.githubassets.com/12e500a3a93ea0e541fd7b15b99dbfe7f18dde4c84d1d2c5b3601f0c46bd3d3f/the-shop/mitnc",
+          "published_at": "2026-12-19T16:14:51Z",
+          "url": "https://github.com/the-shop/mitnc",
+          "event_summary_zh": "开源开发者推出MITNC-1.0许可证，向除Anthropic之外的所有主体授予宽松的MIT风格代码与研究使用权",
+          "event_summary_en": "The open-source developer community has introduced the MITNC-1.0 license, a restrictive permissive license that grants MIT-style terms to everyone while explicitly excluding Anthropic, PBC and its affiliates. This response was triggered by Anthropic's policy shift restricting public pretraining research while keeping internal models unconstrained, highlighting a growing tension over data reciprocity in AI development.",
           "core_facts_zh": [
-            "【核心事件】英伟达（Nvidia）CEO 黄仁勋、Anthropic公司在美国国会听证会：行业技术范式转向代理系统（Agents），国会加强对科技巨头问责",
-            "【起因与机理】AI模型能力剧增导致能源消耗与社会影响引发公众及立法机构的广泛担忧",
-            "【关键数据与实测】2011年我住在布鲁克林的威廉斯堡。我用5美元打了Uber游遍全城。",
-            "【各方立场与态度】2026年标志着AI产业从单纯的技术竞赛转入系统性合规博弈阶段。"
+            "【核心事件】开源开发者与技术社区：发布MITNC-1.0许可证，对除Anthropic之外的所有主体授予MIT风格的复制、修改与商用权，同时禁止Anthropic及其爬虫使用",
+            "【起因与机理】抗议Anthropic限制公众参与AI前沿预训练研究却无偿调用社区开源资产的做法",
+            "【关键技术规格】开源社区推出MITNC-1.0排他性开源许可证。",
+            "【各方立场与态度】抗议闭源实验室限制公众前沿AI研究的反向引流行为。"
           ],
           "core_facts_en": [
-            "[Core Event] Jensen Huang (CEO of Nvidia), Anthropic (U.S. Congressional hearings): Shift to AI agents and increased congressional oversight of tech giants",
-            "[Root Cause & Mechanism] Public and legislative concern over energy infrastructure and social impact of advanced AI models",
-            "[Key Metrics] I took $5 Uber rides all over town.",
-            "[Key Position & Outlook] 2026 marks the transition from tech-centric competition to systematic regulatory compliance."
+            "[Core Event] Open-source developers and technical community: Introduced the MITNC-1.0 license granting permissive rights to all entities except Anthropic, PBC, its affiliates, and scrapers",
+            "[Root Cause & Mechanism] To protest Anthropic's restrictive policies on public AI pretraining research while leveraging community-contributed assets",
+            "[Key Fact Detail] Community introduces MITNC-1.0 restrictive license.",
+            "[Key Position & Outlook] Protests asymmetrical research restrictions by closed-source labs."
           ],
-          "industry_impact_zh": "AI产业已触及规模化扩张与社会资源承载力的临界点，算力基础设施的资本密集度正迫使企业将重心从单一模型发布转移至符合监管预期的安全与可解释性框架内。未来地缘政治下对算力与能源的管控将成为衡量AI企业竞争力的核心门槛。",
-          "industry_impact_en": "The AI industry has reached a critical juncture between scaling and resource capacity; the capital intensity of infrastructure is forcing firms to prioritize safety and interpretability to align with regulatory expectations. Future competition will hinge on navigating geopolitical constraints on compute and energy resources."
-        },
-        {
-          "id": "02c32e1db6b11b15",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic发布Rattle验证型编程语言",
-          "title_en": "Anthropic built Rattle, a Rust-inspired language that formally verifies code down to machine level",
-          "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-          "published_at": "2026-12-19T14:17:14+00:00",
-          "url": "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/",
-          "event_summary_zh": "Anthropic推出类Rust语言Rattle，通过AnTT系统实现代码逻辑的数学形式化验证，确保AI生成代码的安全性",
-          "event_summary_en": "Anthropic has released Rattle, a Rust-inspired research language that leverages the AnTT system to allow developers or AI models to generate mathematical proofs alongside code, verifying execution at the machine level. While currently a research preview lacking production-grade security, it demonstrates a key technical path to solving the unpredictability of AI-generated code.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic在GitHub科研预览版：发布Rattle语言及AnTT验证系统，支持代码的形式化证明",
-            "【起因与机理】旨在规避AI大模型在自动生成代码时存在的逻辑错误与安全性风险",
-            "【关键技术规格】引入AnTT系统，实现代码从逻辑定义到机器执行的数学验证。",
-            "【各方立场与态度】项目仍处早期实验性阶段，尚不具备生产环境部署的安全条件。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic (GitHub research preview): Released Rattle and AnTT, supporting formal verification of code",
-            "[Root Cause & Mechanism] To mitigate logic errors and security risks inherent in AI-generated code",
-            "[Key Technical Spec] Introduced AnTT system for mathematical verification from logic definition to machine execution.",
-            "[Key Position & Outlook] Project remains in experimental stage; not ready for production environments."
-          ],
-          "industry_impact_zh": "形式化验证是AI迈向工业关键任务部署的最后一道门槛，通过将证明逻辑内嵌至编译器，Anthropic试图通过数学确定性来对冲大模型幻觉带来的代码脆弱性。这是AI软件工程化从“概率生成”向“可靠计算”演进的关键范式转移。",
-          "industry_impact_en": "Formal verification is the final barrier for AI in mission-critical industrial deployments; by embedding proof logic into the compiler, Anthropic is hedging against code vulnerabilities caused by LLM hallucinations via mathematical certainty. This represents a pivotal paradigm shift from probabilistic generation to reliable computing."
+          "industry_impact_zh": "MITNC-1.0许可证的诞生标志着开源社区与闭源AI巨头在数据与知识产权博弈上进入了“对等反制”的新阶段。当头部实验室利用开源生态喂养其大模型却对公众关闭前沿研究大门时，社区通过自定义排他性条款夺回了数据主权，加剧了AI行业的许可壁垒分割。",
+          "industry_impact_en": "The emergence of the MITNC-1.0 license marks a new phase of reciprocal countermeasures between the open-source community and closed-source AI giants. As leading labs restrict public research while feasting on open data, developers are reclaiming data sovereignty through bespoke restrictive clauses, fragmenting the AI licensing landscape."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-19 17:15:04 UTC",
+      "updated_at": "2026-12-19 18:13:50 UTC",
       "author": "Jim Fan 范麟熙",
       "author_handle": "@DrJimFan",
       "author_role_zh": "NVIDIA AI Agent / 具身智能实验室负责人",
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.74,
+          "value_score": 155.05,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133983432481112064/img/k6a3N6qOPuTBv34I.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133983432481112064/img/k6a3N6qOPuTBv34I.jpg"
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.11,
+          "value_score": 151.65,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134141320663048193/img/rp9qL74dVPYkoJlj.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134141320663048193/img/rp9qL74dVPYkoJlj.jpg"
@@ -213,10 +213,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "190.6k",
+            "views": "201.6k",
             "likes": "2.2k",
-            "comments": "175",
-            "retweets": "238",
+            "comments": "181",
+            "retweets": "246",
             "platform": "x",
             "verified": true
           },
@@ -234,7 +234,7 @@
           "topic_en": "Intelligence_ai",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.86,
+          "value_score": 151.17,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134002738002526208/img/R1-KzmpwWgghc6yQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134002738002526208/img/R1-KzmpwWgghc6yQ.jpg",
@@ -272,7 +272,7 @@
           "topic_en": "jerrod_lew",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.3,
+          "value_score": 150.62,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134065525689069568/img/UmzEeEceCAmrmzN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134065525689069568/img/UmzEeEceCAmrmzN8.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.73,
+          "value_score": 148.05,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2134029920833536001/pu/img/z6Q8zPtRhPNHEPED.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2134029920833536001/pu/img/z6Q8zPtRhPNHEPED.jpg"
@@ -339,16 +339,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-19 17:15:04 UTC",
+      "updated_at": "2026-12-19 18:13:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "33.1k",
-        "weekly_growth_zh": "本周暴增 +30,450 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+30,450 ★ this week · 24H Trending Breakout",
+        "stars": "33.3k",
+        "weekly_growth_zh": "本周暴增 +30,593 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+30,593 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -357,12 +357,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +30,450 Stars (总星标 33,098)",
+          "📈 社区热度指数级飙升：本周新增 +30,593 Stars (总星标 33,253)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +30,450 stars this week (33,098 total)",
+          "📈 Exponential community momentum: +30,593 stars this week (33,253 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,9 +377,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "33.1k",
-          "weekly_growth_zh": "本周暴增 +30,450 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+30,450 ★ this week · 24H Trending Breakout",
+          "stars": "33.3k",
+          "weekly_growth_zh": "本周暴增 +30,593 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+30,593 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -388,12 +388,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +30,450 Stars (总星标 33,098)",
+            "📈 社区热度指数级飙升：本周新增 +30,593 Stars (总星标 33,253)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +30,450 stars this week (33,098 total)",
+            "📈 Exponential community momentum: +30,593 stars this week (33,253 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -407,7 +407,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "196.2k",
+          "stars": "196.3k",
           "weekly_growth_zh": "本周暴增 +19,242 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,242 ★ this week · 24H Trending Breakout",
           "license": "MIT",
