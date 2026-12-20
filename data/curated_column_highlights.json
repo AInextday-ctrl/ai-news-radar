@@ -1,40 +1,95 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 18:21:12 UTC",
+  "generated_at": "2026-12-20 19:18:27 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 18:21:12 UTC",
+      "updated_at": "2026-12-20 19:18:27 UTC",
       "headline_item": {
-        "id": "5726594cd93d3bef",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "美国参议院通过AI芯片出口管制法案",
-        "title_en": "The Senate passes a chip export package of the AI OVERWATCH, MATCH, and Chip Security Acts, which stalled in the defense bill; a House vote is expected Monday (Jake Conley/Yahoo Finance)",
-        "source": "Yahoo Finance",
-        "author": "Yahoo Finance",
-        "cover_image": "https://s.yimg.com/lo/mysterio/api/84f1c686bb0f4a9be55781707442d6c5282a43a676ae35085e7495c76e0d10b9/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F76ace88c-2cbc-4f47-bf50-f957aa33f42f_39d2a952e68f86891e22833f9fc83d857363b6c00ab14413677cdb0f3f432321.jpg",
-        "image_url": "https://s.yimg.com/lo/mysterio/api/84f1c686bb0f4a9be55781707442d6c5282a43a676ae35085e7495c76e0d10b9/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F76ace88c-2cbc-4f47-bf50-f957aa33f42f_39d2a952e68f86891e22833f9fc83d857363b6c00ab14413677cdb0f3f432321.jpg",
-        "published_at": "2026-12-20T17:25:01+00:00",
-        "url": "https://finance.yahoo.com/markets/article/senate-passes-chip-export-control-legislation-sends-package-to-house-162220496.html",
-        "event_summary_zh": "美国参议院紧急通过包含多项法案的芯片出口管制综合包，旨在遏制外国获取前沿人工智能技术",
-        "event_summary_en": "The US Senate passed a package of export control bills combining the AI OVERWATCH, MATCH, and Chip Security Acts in an expedited vote before holiday recess. The legislation aims to restrict foreign access to advanced AI hardware, mandate anti-diversion hardware safeguards, and curb overseas sales of chipmaking machinery. This bipartisan push follows recent congressional hearings highlighting enforcement gaps, and the package now heads to the House for a fast-track vote.",
+        "id": "5a90082841581697",
+        "tag_zh": "💡 实战技巧",
+        "tag_en": "💡 Practical Skills",
+        "title_zh": "Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
+        "title_en": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+        "source": "The New Stack",
+        "author": "The New Stack",
+        "cover_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+        "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+        "published_at": "2026-12-20T18:55:01+00:00",
+        "url": "https://thenewstack.io/bun-javascript-aot-compiler/",
+        "event_summary_zh": "保罗·索沃斯/新堆栈：\n——我们知道它可能会到来，但是 Bun，An 收购的 JavaScript 运行时",
+        "event_summary_en": "We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler.",
         "core_facts_zh": [
-          "【核心事件】美国参议院、新泽西州民主党联邦参议员安迪·金（Andy Kim）在美国华盛顿国会参议院：参议院全票通过打包《AI OVERWATCH法案》、《MATCH法案》与《芯片安全法案》的出口管制综合法案，即将送交众议院表决",
-          "【起因与机理】应对近期国会听证会暴露的先进AI芯片走私漏洞，防止潜在竞争对手获取前沿半导体技术",
-          "【调查与监管诉求】核心涉案与合规细节：打包《AI OVERWATCH法案》、《MATCH法案》与《芯片安全法案》，强制海外高端芯片具备硬件防转移侦测能力并收紧制造设备出口。",
-          "【涉及范围与推进】后续时间节点：参议院全票通过后已移交众议院，预计周一通过快速通道表决并递交总统签署立法。"
+          "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
+          "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+          "【关键数据与实测】Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%。",
+          "【各方立场与态度】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。"
         ],
         "core_facts_en": [
-          "[Core Event] US Senate and Senator Andy Kim (D-N.J.) (US Congress, Washington D.C.): Passed an export control legislative package combining three chip security bills via unanimous consent",
-          "[Root Cause & Mechanism] To close enforcement loopholes regarding advanced AI chip smuggling and protect US technological edge",
-          "[Regulatory & Investigation Focus] Core regulatory details: Packages three acts to mandate hardware anti-diversion safeguards and tighten controls on chipmaking equipment exports.",
-          "[Scope & Next Steps] Timeline and next steps: Passed the Senate and headed to the House for a fast-track vote on Monday before presidential signing."
+          "[Core Event] Industry Leaders: Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+          "[Root Cause & Mechanism] We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler..",
+          "[Key Fact] Paul Sawers / The New Stack:."
         ],
-        "industry_impact_zh": "该法案的快速通过标志着美国对华半导体与AI技术的出口管制正从行政部门的间接施压，加速转向立法层面的系统性、长臂化硬约束。强制在海外高端芯片中植入硬件级侦测防盗机制，不仅是将地缘政治合规压力直接嵌入芯片物理底层，也将彻底重构全球半导体供应链的合规成本与设计规范。随着立法窗口的收窄，美国正试图在关键算力节点上彻底封堵任何技术溢出的灰色空间。",
-        "industry_impact_en": "The expedited passage of this export control package signals a shift toward rigid, legislative-level enforcement in US semiconductor containment strategies. Mandating hardware-level anti-diversion safeguards embeds geopolitical compliance directly into silicon architectures, fundamentally reshaping global semiconductor supply chain economics and compliance overheads."
+        "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
+        {
+          "id": "5a90082841581697",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
+          "title_en": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+          "source": "The New Stack",
+          "author": "The New Stack",
+          "cover_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+          "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+          "published_at": "2026-12-20T18:55:01+00:00",
+          "url": "https://thenewstack.io/bun-javascript-aot-compiler/",
+          "event_summary_zh": "保罗·索沃斯/新堆栈：\n——我们知道它可能会到来，但是 Bun，An 收购的 JavaScript 运行时",
+          "event_summary_en": "We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
+            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+            "【关键数据与实测】Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%。",
+            "【各方立场与态度】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+            "[Root Cause & Mechanism] We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler..",
+            "[Key Fact] Paul Sawers / The New Stack:."
+          ],
+          "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
+        {
+          "id": "25c87f61a97ebe2c",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Jellyfish：Grok 在 Grok Build（以前称为 Cursor）中的使用份额（它成为默认设置）从 8 月份的约 39% 下降到 11 月份的约 19%，因为用户选择了 Claude",
+          "title_en": "Jellyfish: Grok's usage share in Grok Build, formerly Cursor, where it became the default, fell from ~39% in August to ~19% in November as users chose Claude (Aaron Tilley/The Information)",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/production/articles/18405/0d3ddba2-b980-478b-8527-753531823308.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "image_url": "https://tii.imgix.net/production/articles/18405/0d3ddba2-b980-478b-8527-753531823308.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "published_at": "2026-12-20T18:25:01+00:00",
+          "url": "https://www.theinformation.com/articles/spacex-struggles-keep-users-locked-grok-ai-coding-tool",
+          "event_summary_zh": "亚伦·蒂利/信息：\nJellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cursor）中的使用份额从 8 月份的约 39% 下降到 11 月份的约 19%（在 SpaceX 于 6 月份宣布以 600 亿美元收购 Cursor 后），",
+          "event_summary_en": "After SpaceX announced its purchase of Cursor for $60 billion in June, the startup began frequently switching to SpaceX's AI model.",
+          "core_facts_zh": [
+            "【核心事件】Anysphere (Cursor 团队)：Jellyfish：Grok 在 Grok Build（以前称为 Cursor）中的使用份额（它成为默认设置）从 8 月份的约 39% 下降到 11 月份的约 19%，因为用户选择了 Claude",
+            "【起因与机理】亚伦·蒂利/信息：\nJellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cursor）中的使用份额从 8 月份的约 39% 下降到 11 月份的约 19%。",
+            "【关键数据与实测】在 SpaceX 于 6 月份宣布以 600 亿美元收购 Cursor 后。",
+            "【行业影响与走向】开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Jellyfish: Grok's usage share in Grok Build, formerly Cursor, where it became the default, fell from ~39% in August to ~19% in November as users chose Claude (Aaron Tilley/The Information)",
+            "[Context & Motivation] After SpaceX announced its purchase of Cursor for $60 billion in June, the startup began frequently switching to SpaceX's AI model..",
+            "[Key Fact] Aaron Tilley / The Information:."
+          ],
+          "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
         {
           "id": "5726594cd93d3bef",
           "tag_zh": "📰 业界动态",
@@ -63,70 +118,12 @@
           ],
           "industry_impact_zh": "该法案的快速通过标志着美国对华半导体与AI技术的出口管制正从行政部门的间接施压，加速转向立法层面的系统性、长臂化硬约束。强制在海外高端芯片中植入硬件级侦测防盗机制，不仅是将地缘政治合规压力直接嵌入芯片物理底层，也将彻底重构全球半导体供应链的合规成本与设计规范。随着立法窗口的收窄，美国正试图在关键算力节点上彻底封堵任何技术溢出的灰色空间。",
           "industry_impact_en": "The expedited passage of this export control package signals a shift toward rigid, legislative-level enforcement in US semiconductor containment strategies. Mandating hardware-level anti-diversion safeguards embeds geopolitical compliance directly into silicon architectures, fundamentally reshaping global semiconductor supply chain economics and compliance overheads."
-        },
-        {
-          "id": "fdd3dafa1c085673",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Quest Diagnostics 证实发生严重数据泄露",
-          "title_en": "Quest Diagnostics says a breach found in October exposed ~2.45M people's data, which may include SSNs, diagnosis codes, lab test results, and insurance IDs (Lawrence Abrams/BleepingComputer)",
-          "source": "BleepingComputer",
-          "author": "BleepingComputer",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-20T16:40:01+00:00",
-          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-          "event_summary_zh": "临床检验巨头 Quest Diagnostics 确认 10 月发生的数据泄露事件波及约 245 万人，敏感医疗与身份数据外泄",
-          "event_summary_en": "Clinical laboratory giant Quest Diagnostics confirmed that a data breach discovered in October exposed personal data of approximately 2.45 million people, including Social Security numbers, diagnosis codes, lab test results, and insurance IDs. This incident highlights the severe compliance and endpoint security pressures facing the healthcare supply chain.",
-          "core_facts_zh": [
-            "【核心事件】临床检验巨头 Quest Diagnostics在企业核心临床数据库与网络系统：证实 10 月发生的数据泄露波及约 245 万人，外泄敏感医疗与身份信息",
-            "【起因与机理】网络防御漏洞遭到恶意攻击者突破",
-            "【关键数据与实测】约 245 万用户的 SSN、诊断代码及实验室结果外泄。",
-            "【各方立场与态度】医疗行业亟需全面升级零信任防御与数据合规体系。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Clinical laboratory giant Quest Diagnostics: Confirmed a breach discovered in October exposing ~2.45M people's sensitive medical and identity data",
-            "[Root Cause & Mechanism] Cybersecurity vulnerabilities exploited by threat actors",
-            "[Key Metrics] Approx. 2.45M users' SSNs and medical records exposed.",
-            "[Official Stance & Demand] Urgent need for healthcare sector to upgrade zero-trust defense."
-          ],
-          "industry_impact_zh": "医疗健康垂直领域汇聚了高价值的高敏感个人隐私与基因、诊断数据，历来是勒索软件与黑客团伙的高频攻击靶点。此类事故将倒逼美国医疗行业加速落实零信任架构与动态数据加密合规标准，同时面临严厉的联邦隐私监管罚单。",
-          "industry_impact_en": "The healthcare vertical, pooling high-value sensitive personal and diagnostic data, remains a prime target for threat actors, accelerating zero-trust adoption and tightening regulatory enforcement."
-        },
-        {
-          "id": "7790cacfa4f609b7",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "微软 CEO 纳德拉：AI 赋能网络攻击升级",
-          "title_en": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_5f50fd66d891e476.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_5f50fd66d891e476.jpg",
-          "published_at": "2026-12-20T16:38:16+00:00",
-          "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/",
-          "event_summary_zh": "微软首席执行官萨蒂亚·纳德拉警告称 AI 正加速倒向攻击方，呼吁顶级大模型实验室将网络防御优先级置于漏洞挖掘之上",
-          "event_summary_en": "Microsoft CEO Satya Nadella warned in a public post that AI is dangerously tipping the balance in cybersecurity toward attackers, who can break systems faster than defenders can fix them. He urged leading AI labs to shift focus toward automated defense, system isolation, and rapid patching rather than solely advancing offensive capabilities.",
-          "core_facts_zh": [
-            "【核心事件】微软首席执行官萨蒂亚·纳德拉 (Satya Nadella)在全球人工智能与网络安全产业战略舆论场：发文警告 AI 赋能网络攻击的“新物理学”困境，敦促 AI 实验室优先开发防御机制",
-            "【起因与机理】AI 模型自动化寻找安全漏洞的效率呈指数级上升，防御端面临时间窗口迅速缩小的危机",
-            "【核心事实细节】纳德拉警告 AI 正在彻底颠覆传统网络安全的防御逻辑。",
-            "【行业影响与走向】指出开源及低成本大模型正在加速攻击门槛的平权化。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Microsoft CEO Satya Nadella: Warned about the 'new physics of cyber' enabled by AI, urging AI labs to prioritize defense mechanisms",
-            "[Root Cause & Mechanism] Exponential rise in AI-driven vulnerability discovery has dangerously compressed defender response windows",
-            "[Regulatory & Investigation Focus] Nadella warns AI is upending traditional cybersecurity logic.",
-            "[Key Position & Outlook] Highlights how low-cost models democratize offensive capabilities."
-          ],
-          "industry_impact_zh": "纳德拉对网络安全不对称性的警示触及了当前前沿大模型双重用途（Dual-use）治理的核心痛点。随着开源及轻量化模型的快速迭代，攻击门槛被极大地平权化，这迫使产业界必须从底层的芯片架构、操作系统隔离以及多模型协同防御上进行全栈式重构。",
-          "industry_impact_en": "Nadella's warning addresses the core dilemma of dual-use AI governance, forcing a fundamental architectural overhaul of enterprise security stacks and multi-model defense systems."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 18:21:16 UTC",
+      "updated_at": "2026-12-20 19:18:30 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -160,7 +157,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 167.29,
+          "value_score": 166.62,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
@@ -187,6 +184,44 @@
           "url": "https://x.com/NVIDIAAI/status/2134419454968971293"
         },
         {
+          "id": "viral_fc7d0feeb026ed98",
+          "name": "adilinthewild",
+          "handle": "@adilinthewild",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2042947369512374274/4xz_sKwW_200x200.jpg",
+          "topic_zh": "adilinthewild 动态",
+          "topic_en": "adilinthewild",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 165.96,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
+            "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2134691499988463616/vid/avc1/1920x2160/9t9zx-mV7BF9LSJZ.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "性格一致性。请注意克林版本中快速移动期间脸部和手部如何短暂变形\n> 艺术指导。 Anime Studio 中的线条、阴影和灯光感觉更接近传统的手绘动漫\n\n如果您想创作工作室级动画，Higgsfield Anime Studio 就是您的最佳选择\n\n通过 Higgsfield MCP 直接在 Claude 中尝试",
+          "event_context_en": "",
+          "quote_zh": "我通过 Higgsfield Anime Studio 和 Kling 4.5 运行了完全相同的提示，这就是两者的不同之处：\n\n> 摄像工作。 Higgsfield Anime Studio 更加动态地跟踪动作，使每次攻击都更加身临其境\n> 性格一致性。请注意克林版本中快速移动期间脸部和手部如何短暂变形\n> 艺术指导。 Anime Studio 中的线条、阴影和灯光感觉更接近传统的手绘动漫\n\n如果您想创作工作室级动画，Higgsfield Anime Studio 就是您的最佳选择\n\n通过 Higgsfield MCP 直接在 Claude 中尝试",
+          "quote_en": "I ran the exact same prompt through Higgsfield Anime Studio and Kling 4.5 and here’s where the two differ:\n\n> Camera work. Higgsfield Anime Studio follows the action much more dynamically, making every attack feel more immersive\n> Character consistency. Notice how the faces and hands briefly morph during fast movements in the Kling version\n> Art direction. The linework, shading and lighting in Anime Studio feel much closer to traditional hand-drawn anime\n\nIf you’re looking to create studio-grade anime, Higgsfield Anime Studio is the way to go\n\nTry it directly in Claude via Higgsfield MCP",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "81.5k",
+            "likes": "6.4k",
+            "comments": "87",
+            "retweets": "182",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-20T16:45:47+00:00",
+          "url": "https://x.com/adilinthewild/status/2134691743790751893"
+        },
+        {
           "id": "viral_fd197e4a912e4639",
           "name": "azakhary",
           "handle": "@azakhary",
@@ -197,7 +232,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.62,
+          "value_score": 154.95,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg"
@@ -234,7 +269,7 @@
           "topic_en": "ryolu_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.01,
+          "value_score": 154.35,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
@@ -272,7 +307,7 @@
           "topic_en": "FramiaPro",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.28,
+          "value_score": 152.61,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134524942293323776/img/bloxaFjaq-teQARg.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134524942293323776/img/bloxaFjaq-teQARg.jpg"
@@ -297,58 +332,21 @@
           },
           "published_at": "2026-12-20T05:56:44+00:00",
           "url": "https://x.com/FramiaPro/status/2134528406125682704"
-        },
-        {
-          "id": "viral_a1898316f97ea632",
-          "name": "YapayZekaSerisi",
-          "handle": "@YapayZekaSerisi",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2099980819792093184/KgEyzQx__200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 147.38,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2134377923729592320/vid/avc1/3802x2160/-_-L0CCzbrZ0ZUtz.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "Kling 4.5 Preview在处理高速、激烈的旋转运动时，依然能保持出色的流体运动表现与角色一致性。",
-          "event_context_en": "Kling 4.5 Preview demonstrates exceptional physical dynamic continuity and cross-frame character consistency when generating high-speed, fast-paced rotational sequences. This indicates significant advancements in motion prior modeling, spatio-temporal attention mechanisms, and mitigating high-frequency motion blur, driving AI animation toward higher industrial standards.",
-          "quote_zh": "Neo 与 Agent Smith 令人难以置信的是，即使在如此快节奏、激烈的旋转序列中，Kling 4.5 Preview 仍能保持流畅的动作和角色的一致性。 AI动画达到了一个全新的水平！",
-          "quote_en": "Neo vs Agent Smith It’s incredible how Kling 4.5 Preview maintains fluid motion and character consistency even during such fast-paced, intense spinning sequences. AI animation is on a whole new level!",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "77.5k",
-            "likes": "6.8k",
-            "comments": "73",
-            "retweets": "183",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-19T20:05:26+00:00",
-          "url": "https://x.com/YapayZekaSerisi/status/2134379600214143253"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 18:21:16 UTC",
+      "updated_at": "2026-12-20 19:18:30 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "35.7k",
-        "weekly_growth_zh": "本周暴增 +32,841 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,841 ★ this week · 24H Trending Breakout",
+        "stars": "35.8k",
+        "weekly_growth_zh": "本周暴增 +32,904 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,904 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -357,12 +355,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,841 Stars (总星标 35,697)",
+          "📈 社区热度指数级飙升：本周新增 +32,904 Stars (总星标 35,765)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,841 stars this week (35,697 total)",
+          "📈 Exponential community momentum: +32,904 stars this week (35,765 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,9 +375,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "35.7k",
-          "weekly_growth_zh": "本周暴增 +32,841 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,841 ★ this week · 24H Trending Breakout",
+          "stars": "35.8k",
+          "weekly_growth_zh": "本周暴增 +32,904 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,904 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -388,12 +386,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,841 Stars (总星标 35,697)",
+            "📈 社区热度指数级飙升：本周新增 +32,904 Stars (总星标 35,765)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,841 stars this week (35,697 total)",
+            "📈 Exponential community momentum: +32,904 stars this week (35,765 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -407,7 +405,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "198.5k",
+          "stars": "198.6k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
