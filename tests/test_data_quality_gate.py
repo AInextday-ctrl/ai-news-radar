@@ -716,6 +716,11 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("x_tofu_wrapper", re.compile(r"据\s*\U0001d54f|\U0001d54f\s*\(Twitter\)")),
         ("read_more_google", re.compile(r"read more from google\.?$", re.I | re.M)),
         ("also_in_newsletter", re.compile(r"\balso in today[’']s newsletter\s*:", re.I)),
+        ("benzinga_commission", re.compile(r"may\s+earn\s+commission\s+or\s+revenue\s+on\s+some\s+items|benzinga\s+and\s+yahoo\s+finance", re.I)),
+        ("motley_fool_upsell", re.compile(r"should\s+you\s+buy\s+stock\s+in\b.{0,80}\bright\s+now\?|the\s+motley\s+fool\s+stock\s+advisor", re.I)),
+        ("native_ad_zh", re.compile(r"这是原生广告的标题|点击此处阅读更多[。.]?\s*[（\(]赞助[）\)]|免费将\s*stocktwits\s*每日速递发送至您的收件箱", re.I)),
+        ("story_orig_pub", re.compile(r"\bthis\s+story\s+was\s+originally\s+published\b", re.I)),
+        ("the_block_follow", re.compile(r"\bthe\s+block\s+newsletters\s+here\b", re.I)),
     ]
 
     leak_hits = []

@@ -296,6 +296,9 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\ball\s+claude\s+features,\s*plus\s+more\s+usage\s+than\s+pro\b", re.I),
     re.compile(r"\bthis\s+is\s+a\s+paid\s+press\s+release\b", re.I),
     re.compile(r"\bcontact\s+the\s+press\s+release\s+distributor\s+directly\b", re.I),
+    re.compile(r"\b(?:this\s+is\s+the\s+(?:title|headline)\s+of\s+a\s+native\s+ad|这是原生广告的标题)\b", re.I),
+    re.compile(r"\bshould\s+you\s+buy\s+stock\s+in\s+.{2,80}\s+right\s+now\?", re.I),
+    re.compile(r"\bthe\s+motley\s+fool\s+stock\s+advisor\s+analyst\s+team\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -446,8 +449,28 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"agree to .{1,40}(?:terms of service|user agreement)\s+and\s+privacy\s+policy\s+including\s+receiving\s+email\s+updates", re.I),
     re.compile(r"^\s*(?:read more from google\.?|继续阅读|查看更多推荐)\s*$", re.I),
     re.compile(r"^\s*(?:weekly\s+newsletter|explore\s+ai\s+tools|每周通讯|探索人工智能工具和新闻)\s*[:：]\s*https?://", re.I),
+    re.compile(r"^\s*(?:world\s+china\s+japan|世界\s+中国\s+日本)", re.I),
     re.compile(r"world\s+china\s+japan\s+india\s+south\s+korea(?:\s+indonesia|\s+taiwan)?\b", re.I),
     re.compile(r"世界\s+中国\s+日本\s+印度\s+韩国\s+(?:印尼|印度尼西亚)"),
+    # 2026-12-20 hardened ad / commission / newsletter / stock-tip / syndication rules
+    re.compile(r"\bmay\s+earn\s+commission\s+or\s+revenue\s+on\s+some\s+items\b", re.I),
+    re.compile(r"\bbenzinga\s+and\s+yahoo\s+finance\b", re.I),
+    re.compile(r"\b(?:should\s+you\s+buy\s+stock\s+in\b.{0,80}\bright\s+now\?|before\s+you\s+buy\s+stock\s+in\b|the\s+motley\s+fool\s+stock\s+advisor\b)", re.I),
+    re.compile(r"\b(?:explore\s+kitco.{0,60}sponsored\s+by|click\s+here\s+to\s+read\s+more\.?\s*[（\(]sponsored[）\)]|点击此处阅读更多[。.]?\s*[（\(]赞助[）\)])\b", re.I),
+    re.compile(r"(?:这是原生广告的标题|最重要新闻的免费每日摘要|免费将\s*stocktwits\s*每日速递发送至您的收件箱|您现在可以订阅我们的.{0,30}whatsapp\s*频道|追踪\s*sensex\s*和\s*nifty)", re.I),
+    re.compile(r"\bfor\s+more\s+information,?\s*contact\s+sales@[\w.-]+\b", re.I),
+    re.compile(r"\bdelivered\s+to\s+your\s+inbox(?:\s+each\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|week)|\.\s*free\b)", re.I),
+    re.compile(r"\bby\s+signing\s+up,?\s+you\s+will\s+receive\b", re.I),
+    re.compile(r"\bagree\s+to\s+our\s+terms\s+and\s+conditions\s*(?:&|and)\s*privacy\s+policy\b", re.I),
+    re.compile(r"\bsubscribe\s+to\s+(?:get\s+.{0,40}\s+newsletter|our\s+.{0,35}\s+whatsapp\s+channel)\b", re.I),
+    re.compile(r"\bthe\s+block\s+newsletters\s+here\b", re.I),
+    re.compile(r"\bfollow\s+[A-Z][a-zA-Z\s]{1,35}\s+on\s+x\s+(?:at\s+@[\w_]+|for\s+more\s+updates)\b", re.I),
+    re.compile(r"\bthis\s+story\s+was\s+originally\s+published\b", re.I),
+    re.compile(r"\bthis\s+blog\s+post\s+was\s+written\s+by\b", re.I),
+    re.compile(r"\bwritten\s+by\s+our\s+analysts\.\s*both\s+market-?open\s+notes\b", re.I),
+    re.compile(r"\bget\s+the\s+admissions\s+edge\s+with\b", re.I),
+    re.compile(r"\bphoto\s+by\s+[^.\n]{2,60}\s+photography\.\s*visit\s+(?:his|her|their)\s+personal\s+website\b", re.I),
+    re.compile(r"\bcourtesy\s+of\s+[^.\n]{2,60}\.\s*screengrab\s+from\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -577,7 +600,7 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     t = re.sub(r"[（\(]\s*网站分类导航及背景信息略\s*[）\)]\s*", "", t).strip()
     t = re.sub(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
     t = re.sub(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"^(?:(?:[A-Z0-9=\.\-\^/]{2,14}\s+(?:[A-Z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*", "", t).strip()
+    t = re.sub(r"^(?:(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*", "", t).strip()
     t = re.sub(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
     t = re.sub(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
     t = re.sub(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", "", t, flags=re.I).strip()
@@ -629,6 +652,30 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     t = re.sub(r"\s*Disclaimer:\s*Seeking Alpha provides content.*$", "", t, flags=re.I)
     t = re.sub(r"\s*(?:Read more from Google\.?|(?:（根据机构意见）\s*)?免责声明[:：]\s*(?:Seeking Alpha|TradersUnion|我们建议投资者).*)$", "", t, flags=re.I)
     t = re.sub(r"\s*Also in today[’']s newsletter\s*:.*$", "", t, flags=re.I)
+    # 5. Inline glued commission disclosures, republish timestamps, follow CTAs, stock-tip upsells, and photo credits
+    t = re.sub(r"^Benzinga\s+and\s+Yahoo\s+Finance\s+LLC\s+may\s+earn\s+commission\s+or\s+revenue[^.]*\.\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"^Benzinga\s*和\s*Yahoo\s*Finance\s*LLC\s*可能会通过[^。]*。\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*This\s+story\s+was\s+originally\s+published\s+[A-Z][a-z]+\s+\d{1,2},\s*20\d{2}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\.?\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*Follow\s+[A-Z][a-zA-Z\s]{1,35}\s+on\s+X\s+at\s+@[\w_]+.*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*Also,\s*follow\s+The\s+Block(?:\s+and\s+[\w\s]+)?\s+on\s+X\s+for\s+more\s+updates\.?\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*The\s+Block\s+newsletters\s+here\s*\.?\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*(?:###?\s*)?Should\s+you\s+buy\s+stock\s+in\s+.*$", "", t, flags=re.I | re.S).strip()
+    t = re.sub(r"\s*The\s+Motley\s+Fool\s+Stock\s+Advisor\s+analyst\s+team\s+just\s+identified.*$", "", t, flags=re.I | re.S).strip()
+    t = re.sub(r"\s*\(AP\s+Photo/[^)]{2,80}\)\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*Photo\s+by\s+[^.\n]{2,60}\s+Photography\.\s*Visit\s+(?:his|her|their)\s+personal\s+website[^.]*\.?\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*Courtesy\s+of\s+[^.\n]{2,60}\.\s*Screengrab\s+from[^.]*\.?\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*图片来源\s*[:：][^。]{2,50}[。.]\s*", " ", t).strip()
+    t = re.sub(r"\s*这是原生广告的标题[。.]?\s*", " ", t).strip()
+    t = re.sub(r"\s*最重要新闻的免费每日摘要[。.]?\s*", " ", t).strip()
+    t = re.sub(r"\s*免费将\s*Stocktwits\s*每日速递发送至您的收件箱[。.]?\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*（您现在可以订阅我们的[^）]{0,40}WhatsApp\s*频道）\s*(?:（追踪\s*Sensex[^）]{0,80}）)?\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*\(You\s+can\s+now\s+subscribe\s+to\s+our\s+[^)]{0,50}WhatsApp\s+channel\s*\)\s*(?:\(What's\s+moving\s+Sensex[^)]{0,80}\))?\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*阅读更多[，,][^。]{0,90}（20\d{2}年\d+月\d+日[^）]*）[。.]?\s*", " ", t).strip()
+    t = re.sub(r"\s*阅读更多[。.]?\s*[^。]{0,45}·\s*雅虎财经\s*", " ", t).strip()
+    t = re.sub(r"\s*点击此处阅读更多[。.]?[（\(]赞助[）\)]\s*", " ", t).strip()
+    t = re.sub(r"\s*For\s+more\s+information,?\s*contact\s+sales@[\w.-]+\s*\.?\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*(?:Source|资料来源)\s*[:：][^\n.。]{0,90}\[…\]\s*", " ", t, flags=re.I).strip()
+    t = re.sub(r"\s*\[…\]\s*", " ", t).strip()
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
@@ -1162,6 +1209,11 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\bstart\s+(?:your\s+)?free\s+trial\b|"
     r"\bsign\s+up\s+(?:today|now)\b|"
     r"\buse\s+(?:promo\s+)?code\b|"
+    r"\b(?:limited[- ]time|special)\s+offer\b.{0,80}(?:\$\d|\bstarts?\s+at\b|\buntil\b|\b%\s*off\b)|"
+    r"\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?/(?:sec|min|mo|month|hr|hour|1k|token)\b|"
+    r"\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|"
+    r"\bguided\s+switch\s+from\b|"
+    r"https?://hubs\.li/\S+|"
     r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b)",
     re.I,
 )

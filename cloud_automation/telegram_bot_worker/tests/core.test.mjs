@@ -3916,7 +3916,48 @@ test("celebrity curation blocks SaaS lead-gen ads, disclosed ads, crypto promos,
   assert.equal(isLowValueCelebrityArticle(paidVideoLowRatio), true);
   assert.equal(isLowValueCelebrityArticle(vipRelease), false, "Curated frontier AI labs must not be suppressed");
 
-  const picked = pickValuableCelebForFlash([saasPromo, disclosedAd, cryptoAgent, paidVideoLowRatio, vipRelease]);
+  const limitedOfferAd = {
+    id: "offer_dreamina",
+    category: "celebrity",
+    source: "X · @dreamina_ai",
+    author: JSON.stringify({ handle: "@dreamina_ai", likes: "400", views: "20k" }),
+    title_en: "Limited-time offer > Seedance 2.6 starts at $0.053/sec",
+    body_en: "Turn your ideas into videos. Limited-time offer > Seedance 2.6 starts at $0.053/sec, with up to 14 days free.",
+    published_at: "2026-12-19T16:00:00Z",
+  };
+  const specialOfferAd = {
+    id: "offer_kling",
+    category: "celebrity",
+    source: "X · @Parul_Gautam7",
+    author: JSON.stringify({ handle: "@Parul_Gautam7", likes: "250", views: "15k" }),
+    title_en: "Special offer until Dec 21, 24:00: 480p generation starts at just $0.02/sec",
+    body_en: "Special offer until Dec 21, 24:00: 480p generation starts at just $0.02/sec",
+    published_at: "2026-12-19T13:42:00Z",
+  };
+  const hubsLiAd = {
+    id: "hubs_forbes",
+    category: "celebrity",
+    source: "X · @ForbesBizCncl",
+    author: JSON.stringify({ handle: "@ForbesBizCncl", likes: "50", views: "2k" }),
+    title_en: "AI bank agent? https://hubs.li/Q04Jdkk90 Written by Amit Gandhi",
+    body_en: "When a customer's AI agent contacts your bank, who said yes? https://hubs.li/Q04Jdkk90",
+    published_at: "2026-12-18T11:08:00Z",
+  };
+  const guidedSwitchAd = {
+    id: "switch_karri",
+    category: "celebrity",
+    source: "X · @karri_tweets",
+    author: JSON.stringify({ handle: "@karri_tweets", likes: "120", views: "8k" }),
+    title_en: "Unlimited orders (+ a guided switch from triple whale, elevar or converge)",
+    body_en: "6 new integrations (+ a guided switch from triple whale, elevar or converge)",
+    published_at: "2026-12-18T13:32:00Z",
+  };
+  assert.equal(isLowValueCelebrityArticle(limitedOfferAd), true);
+  assert.equal(isLowValueCelebrityArticle(specialOfferAd), true);
+  assert.equal(isLowValueCelebrityArticle(hubsLiAd), true);
+  assert.equal(isLowValueCelebrityArticle(guidedSwitchAd), true);
+
+  const picked = pickValuableCelebForFlash([saasPromo, disclosedAd, cryptoAgent, paidVideoLowRatio, limitedOfferAd, specialOfferAd, hubsLiAd, guidedSwitchAd, vipRelease]);
   assert.equal(picked.pick?.id, "vip_bfl");
   assert.equal(picked.extraCount, 0);
 });
