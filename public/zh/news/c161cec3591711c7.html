@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthropic限制模型预训练研究引发开源界强烈反弹 | AI 资讯雷达</title>
+  <meta name="description" content="IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录">
+  <meta name="ainr-tags" content="📰 Industry News, news, Tejas&#x27;s Blog, Backlash to Anthropic&#x27;s LLM pretraining research block, which exempts its own models: critics say it stifles competition and open science, harms AI safety, more (Tejas Kumar/Tejas&#x27;s Blog), 📰 业界动态, Anthropic限制模型预训练研究引发开源界强烈反弹, 今日要闻">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/c161cec3591711c7">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/c161cec3591711c7">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="Anthropic限制模型预训练研究引发开源界强烈反弹 | AI 资讯雷达">
+  <meta property="og:description" content="IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录">
+  <meta property="og:image" content="https://tej.as/img/og/blog/who-controls-ai.png">
+  <meta property="og:image:secure_url" content="https://tej.as/img/og/blog/who-controls-ai.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anthropic限制模型预训练研究引发开源界强烈反弹">
+  <meta property="og:url" content="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <meta name="twitter:title" content="Anthropic限制模型预训练研究引发开源界强烈反弹 | AI 资讯雷达">
+  <meta name="twitter:description" content="IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录">
+  <meta name="twitter:image" content="https://tej.as/img/og/blog/who-controls-ai.png">
+  <meta property="twitter:image" content="https://tej.as/img/og/blog/who-controls-ai.png">
+  <meta name="twitter:image:alt" content="Anthropic限制模型预训练研究引发开源界强烈反弹">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="Anthropic限制模型预训练研究引发开源界强烈反弹">
+  <meta name="citation_publication_date" content="2026-12-20">
+  <meta name="citation_author" content="Tejas&#x27;s Blog">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/c161cec3591711c7">
+  <meta name="citation_abstract" content="IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/zh/llms.txt" title="Chinese LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/zh/llms-full.txt" title="Chinese Full LLMs.txt">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI 资讯雷达 RSS" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI News Radar",
+          "item": "https://ainewsradar.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 行业快讯",
+          "item": "https://ainewsradar.xyz/zh#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Anthropic限制模型预训练研究引发开源界强烈反弹",
+          "item": "https://ainewsradar.xyz/zh/news/c161cec3591711c7"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "Anthropic限制模型预训练研究引发开源界强烈反弹",
+      "description": "IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录",
+      "image": [
+        "https://tej.as/img/og/blog/who-controls-ai.png"
+      ],
+      "url": "https://ainewsradar.xyz/zh/news/c161cec3591711c7",
+      "datePublished": "2026-12-20T21:05:01+00:00",
+      "dateModified": "2026-12-20T21:05:01+00:00",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/c161cec3591711c7",
+      "articleSection": "Artificial Intelligence",
+      "articleBody": "作者：Tejas Kumar，IBMtej.as/blog/who-controls-ai 的人工智能工程师\n\n如今，少数公司控制着人工智能，因为他们拥有模型、训练模型的芯片，以及（截至本月）对谁获得帮助构建下一个模型的发言权。 2026 年 12 月 18 日，Anthropic 宣布其下一个 Claude Opus 模型将阻止除 Anthropic 自己的研究人员之外的所有人构建大型语言模型 (LLM) 的工作。我认为这是错误的，我不希望它变得正常。这篇文章是我反对它的理由，其中包括 X、黑客新闻和 Reddit 上的 374 条评论对此的评论，以及欧洲核研究组织 (CERN) 在 1993 年对网络所做的事情。\n\n2001 年，我 8 岁，住在卡塔尔多哈，只要走几步，脚踝就会流血（我生来就患有严重的血友病）。我弟弟很健康，所以我父母送他去上计算机课。他每节课回家后都会教我他刚刚学过的内容。有一天，事情是这样的：\n\n步骤一：打开记事本。我们使用的是 Windows 98。 步骤 2：按顺序准确输入。您必须以 <html> 开头。然后换行，按Tab键，写入<head>。然后是<正文>。第三步：最重要的。您必须始终关闭标签。为了。首先是 </body>，然后是 </head>，然后是 </html>。步骤 4：新行是 <br>。\n\n在我哥哥被允许知道之前，没有人问过他是谁。没有人检查卡塔尔的一个生病的孩子长大后是否会与 HTML 的开发者竞争。这是免费知道的，因为 8 年前，CERN 的 2 位主管签署了一份 2 页的声明，泄露了网络软件（我在下面为您提供了扫描件）。从那以后 25 年来我一直在编写代码。\n\n2001 年，斯坦利·库布里克 (Stanley Kubrick) 和阿瑟·C·克拉克 (Arthur C. Clarke) 选择了 HAL 9000，这台计算机可以告诉其工作人员“对不起，戴夫。恐怕我做不到”。我的 2001 年有一台电脑，可以执行 8 岁孩子输入的任何内容。我希望现在 8 岁的人都能做到这一点，这就是为什么我相信我们不能让智力被利润所束缚。\n\n我们不能让情报被利润所把守。\n\n我是以喜欢该产品的客户的身份写这篇文章的。我每月为 Claude’s Ultra 计划支付 200 美元。两个月前，我写了一篇名为“我应该加入人类”的帖子。因此，在我说我认为 Anthropic 的观点有问题的地方之前，我会尽我所能给出最有力的版本。\n\n从下一个 Opus 模型开始，Anthropic 将阻止 Claude 从事 LLM 预训练工作：“在所有模型大小上预训练数据、分词器、模型架构、优化器和扩展。”预训练是构建语言模型的第一个也是最昂贵的阶段，其中模型读取大量文本并学习预测接下来会发生什么（想想：在它成为聊天机器人之前发生的所有事情）。分词器将文本分割成模型读取的片段。架构是网络的布局，优化器是在训练时调整网络的数学，而缩放是当你扩大网络时所有这些的行为方式。\n\n块和训练变化都在那里。你可以看到这个块：向新模型寻求分词器的帮助，然后你会得到一个旧的 Claude。你看不到训练的变化。自 11 月的 Claude Fable 5.2 以来，Anthropic 对其公共模型进行了不同的训练，以便它们在这项工作中改进得更慢。公告称：这些变化“通过限制其所知，减缓了克劳德在这些领域的进步速度”。\n\n与语言模型无关的机器学习（“金融模型、推荐系统或欺诈预防工具”）不是目标。麦坎德利什还表示，“这些阻止不会是完美的，可能会标记一些我们无意阻止的工作”。\n\n他给出的理由被他称为计算乘数：对训练算法的改进，可以用更少的芯片获得相同的模型。他写道，“一个中等规模的计算乘法器可能会将训练模型所需的芯片数量减半”，并且它们会堆叠起来（其中 3 个芯片，每个芯片减半后的费用除以 8）。他担心克劳德越来越擅​​长找到它们：“曾经人类需要一年多才能找到的乘数现在可能可以由最先进的人工智能模型在几个小时内找到。”\n\n我认为麦坎德利什相信他所写的内容。这是我能给出的最好的版本。\n\n人工智能已经在构建人工智能。 Anthropic 在 11 月份表示：“合并到 Anthropic 核心代码库中的更改超过 90% 现在都是由 Claude（在人类指导下）编写的。”我的相机胶卷中有一张 6 月 4 日在布达佩斯举行的工艺会议上的照片，其中一张幻灯片用更大的字母写着同样的事情：",
+      "wordCount": 1857,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Tejas's Blog, Anthropic, Claude, Large Language Model",
+      "isBasedOn": "https://tej.as/blog/who-controls-ai?ref=ainewsradar",
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "Anthropic",
+          "sameAs": "https://en.wikipedia.org/wiki/Anthropic"
+        }
+      ],
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz"
+      },
+      "license": "https://ainewsradar.xyz/editorial-policy",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".executive-summary",
+          "h1",
+          ".article-body",
+          ".fact-card"
+        ]
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AI News Radar Editorial Team",
+        "url": "https://ainewsradar.xyz/zh/about"
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ainewsradar.xyz/favicon.ico"
+        }
+      },
+      "mentions": [
+        {
+          "@type": "Product",
+          "name": "Claude",
+          "sameAs": "https://en.wikipedia.org/wiki/Claude_(language_model)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Large Language Model",
+          "sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Anthropic限制模型预训练研究引发开源界强烈反弹 的核心事实与事件脉络是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IBM AI工程师Tejas Kumar及开源AI社区：批评Anthropic在新版Claude Opus中对外部研究者封锁大语言模型预训练研究，而自身享有特权的封闭策略 少数头部AI厂商试图通过垄断核心模型与训练技术来控制前沿人工智能的演进路径，引发科技界对基础科学私有化的担忧 78% 的人反对，20% 的人不同意，2% 的人支持。 X上90个最喜欢的回复没有一个支持它。 引发对前沿大模型底层研究私有化及阻碍全球AI创新的长远担忧。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "基础模型头部厂商正加速从早期的开源红利期转向封闭的护城河构建，通过服务条款和技术管控将底层训练范式私有化。这种趋势加剧了算力和算法的寡头垄断，迫使开源社区转向构建完全独立的去中心化预训练管线以规避合规与授权风险。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI 资讯雷达</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/zh" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← 返回雷达首页
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="主题切换"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="浅色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="深色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="跟随系统" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="切换全站 31 种多语言版本">
+          <span id="page-lang-flag">🇨🇳</span>
+          <span id="page-lang-text">简体中文</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/news/c161cec3591711c7" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🌐 切换英文 (EN)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://tej.as/img/og/blog/who-controls-ai.png" alt="Anthropic限制模型预训练研究引发开源界强烈反弹" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              权威消息来源: Tejas&#x27;s Blog
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          Anthropic限制模型预训练研究引发开源界强烈反弹
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Tejas&#x27;s Blog</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="核心要点提炼与关键事实" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>核心要点提炼与关键事实</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>IBM AI工程师Tejas Kumar及开源AI社区：批评Anthropic在新版Claude Opus中对外部研究者封锁大语言模型预训练研究，而自身享有特权的封闭策略</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>少数头部AI厂商试图通过垄断核心模型与训练技术来控制前沿人工智能的演进路径，引发科技界对基础科学私有化的担忧</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键数据与实测】</strong>78% 的人反对，20% 的人不同意，2% 的人支持。 X上90个最喜欢的回复没有一个支持它。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>引发对前沿大模型底层研究私有化及阻碍全球AI创新的长远担忧。</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Tejas&#x27;s Blog 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">作者：Tejas Kumar，IBMtej.as/blog/who-controls-ai 的人工智能工程师</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">如今，少数公司控制着人工智能，因为他们拥有模型、训练模型的芯片，以及（截至本月）对谁获得帮助构建下一个模型的发言权。 2026 年 12 月 18 日，Anthropic 宣布其下一个 Claude Opus 模型将阻止除 Anthropic 自己的研究人员之外的所有人构建大型语言模型 (LLM) 的工作。我认为这是错误的，我不希望它变得正常。这篇文章是我反对它的理由，其中包括 X、黑客新闻和 Reddit 上的 374 条评论对此的评论，以及欧洲核研究组织 (CERN) 在 1993 年对网络所做的事情。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">2001 年，我 8 岁，住在卡塔尔多哈，只要走几步，脚踝就会流血（我生来就患有严重的血友病）。我弟弟很健康，所以我父母送他去上计算机课。他每节课回家后都会教我他刚刚学过的内容。有一天，事情是这样的：</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">步骤一：打开记事本。我们使用的是 Windows 98。 步骤 2：按顺序准确输入。您必须以 &lt;html&gt; 开头。然后换行，按Tab键，写入&lt;head&gt;。然后是&lt;正文&gt;。第三步：最重要的。您必须始终关闭标签。为了。首先是 &lt;/body&gt;，然后是 &lt;/head&gt;，然后是 &lt;/html&gt;。步骤 4：新行是 &lt;br&gt;。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在我哥哥被允许知道之前，没有人问过他是谁。没有人检查卡塔尔的一个生病的孩子长大后是否会与 HTML 的开发者竞争。这是免费知道的，因为 8 年前，CERN 的 2 位主管签署了一份 2 页的声明，泄露了网络软件（我在下面为您提供了扫描件）。从那以后 25 年来我一直在编写代码。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">2001 年，斯坦利·库布里克 (Stanley Kubrick) 和阿瑟·C·克拉克 (Arthur C. Clarke) 选择了 HAL 9000，这台计算机可以告诉其工作人员“对不起，戴夫。恐怕我做不到”。我的 2001 年有一台电脑，可以执行 8 岁孩子输入的任何内容。我希望现在 8 岁的人都能做到这一点，这就是为什么我相信我们不能让智力被利润所束缚。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们不能让情报被利润所把守。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我是以喜欢该产品的客户的身份写这篇文章的。我每月为 Claude’s Ultra 计划支付 200 美元。两个月前，我写了一篇名为“我应该加入人类”的帖子。因此，在我说我认为 Anthropic 的观点有问题的地方之前，我会尽我所能给出最有力的版本。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">从下一个 Opus 模型开始，Anthropic 将阻止 Claude 从事 LLM 预训练工作：“在所有模型大小上预训练数据、分词器、模型架构、优化器和扩展。”预训练是构建语言模型的第一个也是最昂贵的阶段，其中模型读取大量文本并学习预测接下来会发生什么（想想：在它成为聊天机器人之前发生的所有事情）。分词器将文本分割成模型读取的片段。架构是网络的布局，优化器是在训练时调整网络的数学，而缩放是当你扩大网络时所有这些的行为方式。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">块和训练变化都在那里。你可以看到这个块：向新模型寻求分词器的帮助，然后你会得到一个旧的 Claude。你看不到训练的变化。自 11 月的 Claude Fable 5.2 以来，Anthropic 对其公共模型进行了不同的训练，以便它们在这项工作中改进得更慢。公告称：这些变化“通过限制其所知，减缓了克劳德在这些领域的进步速度”。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">与语言模型无关的机器学习（“金融模型、推荐系统或欺诈预防工具”）不是目标。麦坎德利什还表示，“这些阻止不会是完美的，可能会标记一些我们无意阻止的工作”。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">他给出的理由被他称为计算乘数：对训练算法的改进，可以用更少的芯片获得相同的模型。他写道，“一个中等规模的计算乘法器可能会将训练模型所需的芯片数量减半”，并且它们会堆叠起来（其中 3 个芯片，每个芯片减半后的费用除以 8）。他担心克劳德越来越擅​​长找到它们：“曾经人类需要一年多才能找到的乘数现在可能可以由最先进的人工智能模型在几个小时内找到。”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我认为麦坎德利什相信他所写的内容。这是我能给出的最好的版本。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">人工智能已经在构建人工智能。 Anthropic 在 11 月份表示：“合并到 Anthropic 核心代码库中的更改超过 90% 现在都是由 Claude（在人类指导下）编写的。”我的相机胶卷中有一张 6 月 4 日在布达佩斯举行的工艺会议上的照片，其中一张幻灯片用更大的字母写着同样的事情：</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">基础模型头部厂商正加速从早期的开源红利期转向封闭的护城河构建，通过服务条款和技术管控将底层训练范式私有化。这种趋势加剧了算力和算法的寡头垄断，迫使开源社区转向构建完全独立的去中心化预训练管线以规避合规与授权风险。</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>分享至</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>复制分享链接</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://tej.as/blog/who-controls-ai?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 阅读原资讯官网报道 ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Tejas&#x27;s Blog</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/zh/news/9cd5626e3c3042d2" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://substackcdn.com/image/fetch/$s_!7jJ6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F630c69aa-6153-4fab-a14d-8882198add26_1671x941.png" alt="分析：中国内蒙古已承诺数据中心容量约 34GW，但交付量仅为约 4GW，因为紧张的电网连接和土地配额减缓了建设速度 (SemiAnalysis)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">SemiAnalysis</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">分析：中国内蒙古已承诺数据中心容量约 34GW，但交付量仅为约 4GW，因为紧张的电网连接和土地配额减缓了建设速度 (SemiAnalysis)</h4>
+            </a>
+            
+            <a href="/zh/news/5a90082841581697" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The New Stack</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%</h4>
+            </a>
+            
+            <a href="/zh/news/25c87f61a97ebe2c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://tii.imgix.net/production/articles/18405/0d3ddba2-b980-478b-8527-753531823308.png?fm=jpg&amp;auto=compress&amp;w=1200&amp;frame=0" alt="Jellyfish：Grok 在 Grok Build（以前称为 Cursor）中的使用份额（它成为默认设置）从 8 月份的约 39% 下降到 11 月份的约 19%，因为用户选择了 Claude" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Information</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Jellyfish：Grok 在 Grok Build（以前称为 Cursor）中的使用份额（它成为默认设置）从 8 月份的约 39% 下降到 11 月份的约 19%，因为用户选择了 Claude</h4>
+            </a>
+            
+            <a href="/zh/news/be7ae5f6ded725cd" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/ft_029b816b1dfa.webp" alt="中国AI产业情绪低迷" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">中国AI产业情绪低迷</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/zh/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">关于我们</a><a href="/zh/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">编辑方针</a><a href="/zh/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">版权与 DMCA 免责</a><a href="/zh/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">服务条款</a><a href="/zh/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">隐私政策</a><a href="/zh/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">联系我们</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; 所有第三方报道版权归原发布机构及作者所有</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "c161cec3591711c7",
+      type: "news",
+      title: "Anthropic限制模型预训练研究引发开源界强烈反弹",
+      snippet: "IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学 — 来自 Tejas&#x27;s Blog 的第一现场报道：Anthropic限制模型预训练研究引发开源界强烈反弹。AI 资讯雷达为您提供全球前沿大模型突破、工程实录",
+      url: window.location.href,
+      image_url: "https://tej.as/img/og/blog/who-controls-ai.png"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "Anthropic限制模型预训练研究引发开源界强烈反弹";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("分享链接已复制到剪贴板！🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
