@@ -1498,11 +1498,17 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     """Build lightweight signal record for OKX auto-trading consumption."""
     sig = it.get("trading_signals") or {}
     ai = it.get("ai_analysis") or {}
+    q_bd = it.get("quality_breakdown") if isinstance(it.get("quality_breakdown"), dict) else {}
+    q_metrics = q_bd.get("metrics") if isinstance(q_bd.get("metrics"), dict) else {}
     return {
         "id": it.get("id"),
         "published_at": it.get("raw_published_at"),
         "source": it.get("source"),
         "sector": it.get("sector"),
+        "quality_score": float(it.get("quality_score") or 0.0),
+        "quality_grade": str(it.get("quality_grade") or ""),
+        "is_major_breaking": bool(it.get("is_major_breaking", False)),
+        "is_watch_stub": bool(q_metrics.get("is_watch_stub", False)),
         "title_en": it.get("title_en") or it.get("title"),
         "title_zh": it.get("title_zh"),
         "summary_en": it.get("summary_en"),
@@ -1616,8 +1622,30 @@ def run_finance_pipeline(
         it["quality_breakdown"] = q_meta["quality_breakdown"]
         by_id[it["id"]] = it
 
-    merged_items = sorted(
+    # Exact normalized-title deduplication: keep higher quality_score -> crypto_relevance -> impact -> body depth
+    _imp_rank = {"high": 3, "medium": 2, "low": 1}
+    by_norm_title: Dict[str, Dict[str, Any]] = {}
+    deduped_items: List[Dict[str, Any]] = []
+    for it in sorted(
         by_id.values(),
+        key=lambda x: (
+            float(x.get("quality_score") or 0.0),
+            float((x.get("trading_signals") or {}).get("crypto_relevance") or 0.0),
+            _imp_rank.get(str((x.get("trading_signals") or {}).get("impact_level") or "low").lower(), 1),
+            len(x.get("paragraphs") or []),
+            str(x.get("raw_published_at") or ""),
+        ),
+        reverse=True,
+    ):
+        t_norm = re.sub(r"\s+", " ", str(it.get("title_en") or it.get("title") or "").strip().lower())
+        if t_norm and t_norm in by_norm_title:
+            continue
+        if t_norm:
+            by_norm_title[t_norm] = it
+        deduped_items.append(it)
+
+    merged_items = sorted(
+        deduped_items,
         key=lambda x: str(x.get("raw_published_at") or ""),
         reverse=True,
     )[:160]

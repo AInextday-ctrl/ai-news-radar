@@ -56,12 +56,18 @@ except Exception:
     pass
 
 from crawlers.editorial_dom import get_proxies
+from crawlers.content_filters import is_low_value_roundup_or_promo
 from scripts.finance_news_pipeline import (
     SCHEMA_VERSION,
     atomic_write_json,
     compute_market_pulse,
     merge_deduplicated_signals,
     run_local_lite_finance_crawl,
+)
+from scripts.news_quality_scorer import (
+    FINANCIAL_OVERRIDE_RE,
+    HARD_OFF_TOPIC_NO_OVERRIDE_RE,
+    OFF_TOPIC_NON_FINANCE_RE,
 )
 
 try:
@@ -122,6 +128,25 @@ def _resolve_active_signals_path(explicit_path: Optional[str] = None) -> str:
             return LOCAL_OKX_SIGNALS_PATH if dt_local >= dt_main else FINANCE_SIGNALS_PATH
         return LOCAL_OKX_SIGNALS_PATH if dt_local else FINANCE_SIGNALS_PATH
     return LOCAL_OKX_SIGNALS_PATH
+
+
+def _is_clean_okx_signal(sig: Dict[str, Any]) -> bool:
+    """Strict noise guard ensuring advertorials, off-topic lifestyle/PR, and promo stubs never enter OKX reads."""
+    if not isinstance(sig, dict) or not sig.get("id"):
+        return False
+    title = str(sig.get("title_en") or sig.get("title_zh") or "").strip()
+    summary = str(sig.get("summary_en") or sig.get("summary_zh") or "").strip()
+    url = str(sig.get("url") or "").strip()
+    if not title:
+        return False
+    if is_low_value_roundup_or_promo(title=title, url=url, summary=summary):
+        return False
+    head_blob = f"{title} {summary}"
+    if HARD_OFF_TOPIC_NO_OVERRIDE_RE.search(head_blob):
+        return False
+    if OFF_TOPIC_NON_FINANCE_RE.search(head_blob) and not FINANCIAL_OVERRIDE_RE.search(title):
+        return False
+    return True
 
 
 def _signals_digest(signals: List[Dict[str, Any]]) -> str:
@@ -220,8 +245,14 @@ def sync_finance_signals(
             )
             if is_cloud_fresh:
                 existing_local = _read_json(LOCAL_OKX_SIGNALS_PATH)
-                existing_signals = list(existing_local.get("signals") or [])
-                cloud_signals = list(remote_payload.get("signals") or [])
+                existing_signals = [
+                    s for s in (existing_local.get("signals") or [])
+                    if _is_clean_okx_signal(s)
+                ]
+                cloud_signals = [
+                    s for s in (remote_payload.get("signals") or [])
+                    if _is_clean_okx_signal(s)
+                ]
                 merged = merge_deduplicated_signals(cloud_signals, existing_signals, max_items=150)
 
                 prev_digest = _signals_digest(existing_signals) if existing_signals else ""
@@ -294,6 +325,8 @@ def sync_finance_signals(
 def load_finance_signals(
     min_impact: str = "low",
     min_crypto_relevance: float = 0.0,
+    min_quality_score: float = 0.0,
+    exclude_watch_stubs: bool = False,
     assets: Optional[Iterable[str]] = None,
     sectors: Optional[Iterable[str]] = None,
     since_hours: float = 24.0,
@@ -308,13 +341,21 @@ def load_finance_signals(
         return []
 
     min_rank = _IMPACT_RANK.get(str(min_impact or "low").lower(), 1)
+    min_q = float(min_quality_score or 0.0)
     asset_filter = {str(a).upper().strip() for a in (assets or []) if str(a).strip()}
     sector_filter = {str(s).lower().strip() for s in (sectors or []) if str(s).strip()}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=float(since_hours)) if since_hours > 0 else None
 
     out: List[Dict[str, Any]] = []
     for sig in raw_signals:
-        if not isinstance(sig, dict):
+        if not _is_clean_okx_signal(sig):
+            continue
+        if exclude_watch_stubs and (
+            bool(sig.get("is_watch_stub"))
+            or str(sig.get("title_en") or "").startswith("Watch ")
+        ):
+            continue
+        if min_q > 0.0 and float(sig.get("quality_score") or 0.0) < min_q:
             continue
         imp = str(sig.get("impact_level") or "low").lower()
         if _IMPACT_RANK.get(imp, 1) < min_rank:
@@ -468,11 +509,15 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
                 sector_q = [s for s in qs.get("sector", []) if s]
                 min_impact = (qs.get("min_impact") or ["low"])[0]
                 min_crypto = float((qs.get("min_crypto") or ["0.0"])[0])
+                min_quality = float((qs.get("min_quality") or ["0.0"])[0])
+                exclude_watch = str((qs.get("exclude_watch") or ["0"])[0]).lower() in ("1", "true", "yes")
                 hours = float((qs.get("hours") or ["24"])[0])
                 limit = int((qs.get("limit") or ["50"])[0])
                 items = load_finance_signals(
                     min_impact=min_impact,
                     min_crypto_relevance=min_crypto,
+                    min_quality_score=min_quality,
+                    exclude_watch_stubs=exclude_watch,
                     assets=asset_q or None,
                     sectors=sector_q or None,
                     since_hours=hours,

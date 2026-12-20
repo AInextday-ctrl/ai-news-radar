@@ -310,6 +310,98 @@ class TestFinanceNewsPipeline(unittest.TestCase):
                 self.assertEqual(res["failover_reason"], "timeout")
                 self.assertTrue(mock_lite.called)
 
+    def test_okx_signal_quality_projection_and_strict_noise_gates(self) -> None:
+        from scripts.finance_news_pipeline import build_okx_signal_record
+        from scripts.finance_local_feed import load_finance_signals
+        from scripts.news_quality_scorer import is_strictly_economic_finance_article
+
+        # Hard off-topic lifestyle / gossip / celebrity PR / Motley Fool must be rejected even with dollar figures
+        for bad_title in (
+            "Sports trends to watch in 2027",
+            "‘You’re fired as a service’: $17.3 billion HR company apologizes for party",
+            "Idris Elba’s Akuna launches creator economy digital platform",
+            "Should you buy stock in Nvidia right now? Motley Fool Stock Advisor",
+            "Watch Can Trump Sustain His Embrace of Xi?",
+            "Republicans rebuke Trump’s Russia overtures at G20",
+        ):
+            ok, _reason = is_strictly_economic_finance_article(bad_title, "Market summary.")
+            self.assertFalse(ok, f"Expected OKX noise gate to reject: {bad_title}")
+
+        # Real macro/rates/crypto news must pass
+        ok_good, _ = is_strictly_economic_finance_article(
+            "Federal Reserve Signals Caution as Core Inflation Stays Above 2% Target",
+            "FOMC officials cited sticky services inflation and elevated Treasury yields.",
+        )
+        self.assertTrue(ok_good)
+
+        # Quality fields projected into lightweight signal record
+        rec_hi = build_okx_signal_record({
+            "id": "sig_hi",
+            "raw_published_at": datetime.now(timezone.utc).isoformat(),
+            "source": "Bloomberg",
+            "sector": "rates_fx",
+            "title_en": "Fed Signals Higher-for-Longer Interest Rates as CPI Rises 3.1%",
+            "summary_en": "FOMC officials flagged persistent inflation risk for bond yields.",
+            "quality_score": 84.5,
+            "quality_grade": "S",
+            "is_major_breaking": True,
+            "quality_breakdown": {"metrics": {"is_watch_stub": False}},
+            "trading_signals": {
+                "sentiment": "bearish",
+                "sentiment_score": -0.45,
+                "impact_level": "high",
+                "crypto_relevance": 0.7,
+                "related_assets": ["BTC", "DXY", "US10Y"],
+                "macro_events": ["FOMC", "CPI"],
+            },
+        })
+        self.assertEqual(rec_hi["quality_score"], 84.5)
+        self.assertEqual(rec_hi["quality_grade"], "S")
+        self.assertTrue(rec_hi["is_major_breaking"])
+        self.assertFalse(rec_hi["is_watch_stub"])
+
+        rec_watch = build_okx_signal_record({
+            "id": "sig_watch",
+            "raw_published_at": datetime.now(timezone.utc).isoformat(),
+            "source": "Bloomberg",
+            "sector": "macro",
+            "title_en": "Watch Goldman Analysts Expect Lower Inflation in 2027",
+            "summary_en": "Economists discuss CPI trends and Federal Reserve policy.",
+            "quality_score": 54.0,
+            "quality_grade": "B",
+            "quality_breakdown": {"metrics": {"is_watch_stub": True}},
+            "trading_signals": {
+                "sentiment": "bullish",
+                "sentiment_score": 0.2,
+                "impact_level": "medium",
+                "crypto_relevance": 0.3,
+                "related_assets": ["BTC", "SPX"],
+            },
+        })
+        rec_noise = {
+            "id": "sig_noise",
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "source": "Financial Times",
+            "title_en": "Sports trends to watch in 2027",
+            "summary_en": "Women's sports infrastructure.",
+            "quality_score": 90.0,
+            "impact_level": "high",
+            "crypto_relevance": 0.9,
+            "related_assets": ["BTC"],
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fp = os.path.join(tmpdir, "signals.json")
+            with open(fp, "w", encoding="utf-8") as f:
+                json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "signals": [rec_hi, rec_watch, rec_noise]}, f)
+            filtered = load_finance_signals(
+                min_quality_score=60.0,
+                exclude_watch_stubs=True,
+                since_hours=24.0,
+                signals_path=fp,
+            )
+            self.assertEqual([x["id"] for x in filtered], ["sig_hi"])
+
 
 if __name__ == "__main__":
     unittest.main()

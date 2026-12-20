@@ -112,7 +112,24 @@ OFF_TOPIC_NON_FINANCE_RE = re.compile(
     r"to\s+be\s+deposed\s+in\s+bbc\s+case|bbc\s+case|"
     r"arrests\s+\w+\s+in\s+bid\s+to\s+free|russia-?linked\s+fugitive|"
     r"diplomatic\s+mission\s+in\s+israel|full\s+embassy\s+status|"
-    r"wall\s+taller\s+than\s+the\s+great\s+wall|gofundme\s+campaigns?)\b"
+    r"wall\s+taller\s+than\s+the\s+great\s+wall|gofundme\s+campaigns?|"
+    r"sports\s+trends\s+to\s+watch|women['’]s\s+sports\s+infrastructure|fan\s+monetization|"
+    r"apologizes?\s+for\s+(?:holiday\s+|christmas\s+|office\s+)?party|you['’]re\s+fired\s+as\s+a\s+service|"
+    r"creator\s+economy\s+digital\s+platform|rebuke\s+trump['’]s\s+russia\s+overtures|"
+    r"can\s+trump\s+sustain\s+his\s+embrace\s+of\s+xi)\b"
+    r")",
+    re.I,
+)
+
+# Hard-block non-trading lifestyle/PR/gossip/stock-tip clickbait even if a dollar figure appears
+HARD_OFF_TOPIC_NO_OVERRIDE_RE = re.compile(
+    r"(?:"
+    r"\b(?:sports\s+trends\s+to\s+watch|apologizes?\s+for\s+(?:holiday\s+|christmas\s+|office\s+)?party|"
+    r"you['’]re\s+fired\s+as\s+a\s+service|creator\s+economy\s+digital\s+platform|"
+    r"should\s+you\s+buy\s+stock\s+in\b.{0,80}\bright\s+now\?|the\s+motley\s+fool\s+stock\s+advisor|"
+    r"missed\s+nvidia\s+in\s+2009\?|rebuke\s+trump['’]s\s+russia\s+overtures|"
+    r"can\s+trump\s+sustain\s+his\s+embrace\s+of\s+xi)\b|"
+    r"2009\s*年错过了英伟达[？?]|错过了\s*2009\s*年的英伟达[？?]"
     r")",
     re.I,
 )
@@ -190,6 +207,8 @@ def is_strictly_economic_finance_article(
         return False, "roundup_or_promo"
 
     head_blob = f"{t} {s}"
+    if HARD_OFF_TOPIC_NO_OVERRIDE_RE.search(head_blob):
+        return False, "hard_off_topic_noise"
     if OFF_TOPIC_NON_FINANCE_RE.search(head_blob):
         # Allow only if headline itself is clearly a hard financial/M&A/market event
         if not FINANCIAL_OVERRIDE_RE.search(t):
