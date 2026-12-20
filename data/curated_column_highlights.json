@@ -1,68 +1,68 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 10:17:30 UTC",
+  "generated_at": "2026-12-20 11:03:32 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 10:17:30 UTC",
+      "updated_at": "2026-12-20 11:03:32 UTC",
       "headline_item": {
-        "id": "6cf460f109bc4d35",
+        "id": "215baa742b0f5ee4",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic安全研究：轻量化AI代理检测逻辑漏洞表现超复杂工具",
-        "title_en": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
+        "title_zh": "世界人工智能合作组织在沪启动",
+        "title_en": "China's \"World AI Cooperation Organization\"officially begins operations in Shanghai",
         "source": "THE DECODER",
-        "author": "Manuel Uth",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_2eb8417abf9cd6cd.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_2eb8417abf9cd6cd.jpg",
-        "published_at": "2026-12-20T10:00:20+00:00",
-        "url": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
-        "event_summary_zh": "Anthropic安全研究人员发现，简化的AI代理在检测软件逻辑漏洞时表现优于复杂分析工具，并成功在macOS、Linux等系统中发现多起未知漏洞",
-        "event_summary_en": "Anthropic security researchers found that simplified AI agents significantly outperformed complex traditional analysis tools, such as sanitizers and fuzzers, in detecting software logic bugs. This streamlined approach successfully uncovered several previously unknown logic flaws in macOS, Linux, the Rust compiler, and the chip security component Caliptra. Because logic bugs depend on program-specific implicit rules that resist traditional automated tools, this achievement marks a substantive breakthrough for AI in deep semantic code auditing.",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_cd2218554f3f3c6b.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_cd2218554f3f3c6b.jpg",
+        "published_at": "2026-12-20T10:35:53+00:00",
+        "url": "https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/",
+        "event_summary_zh": "由中国倡议发起，包括俄罗斯、巴西等国在内的世界人工智能合作组织在上海正式投入运作",
+        "event_summary_en": "The World AI Cooperation Organization held its first council meeting in Shanghai on December 19, 2026, with Vice Foreign Minister Ma Zhaoxu chairing and Chen Jie appointed as the first Secretary-General. The organization aims to provide Global South nations with AI strategy sharing, infrastructure support, and access to the 'Mazu' AI-powered early warning system, positioning Beijing as a central hub for non-Western AI development.",
         "core_facts_zh": [
-          "【核心事件】Anthropic安全研究团队：利用轻量化AI代理成功在macOS、Linux、Rust编译器及Caliptra等核心系统和芯片组件中发现多个未知逻辑漏洞",
-          "【起因与机理】传统自动化工具（如模糊测试器和静态分析器）难以识别依赖于程序特定不变量的逻辑漏洞，传统方式极度依赖人类专家耗时费力的手工审查",
-          "【核心事实细节】Anthropic安全团队利用轻量化AI代理替代复杂分析工具进行逻辑漏洞挖掘。",
-          "【各方立场与态度】验证了AI代理在攻克传统静态分析工具难以应对的程序不变量与深层语义逻辑方面的能力。"
+          "【核心事件】中国外交部副部长马朝旭、新任秘书长陈杰、组织创始成员国（含俄罗斯、巴西等）在中国上海：确立运作规则与财务管理方案，启动针对全球南方的AI培训与技术援助计划",
+          "【起因与机理】构建非西方技术范式的协作平台，对冲西方主导的AI治理规则与出口管制影响",
+          "【调查与监管诉求】核心调查与诉求：建立全球AI合作论坛，推动成员国间的战略共享与人才培养。",
+          "【行业影响与走向】后续节点与影响：构建自主开源生态，推动“妈祖”预警系统在全球范围的部署与应用。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic security research team: Deployed simplified AI agents to discover multiple unknown logic bugs across macOS, Linux, the Rust compiler, and Caliptra",
-          "[Root Cause & Mechanism] Traditional automated tools struggle with logic bugs governed by program-specific invariants, which historically required painstaking manual expert review",
-          "[Regulatory & Investigation Focus] Anthropic security team deployed lightweight AI agents to replace complex tools for logic bug detection.",
-          "[Official Stance & Demand] Validated AI agents' capability to tackle program invariants and deep semantic logic beyond traditional static analyzers."
+          "[Core Event] Chinese Vice Foreign Minister Ma Zhaoxu, Secretary-General Chen Jie, and founding member nations (Shanghai, China): Adoption of operational/financial rules and launch of AI training and technical aid for the Global South",
+          "[Root Cause & Mechanism] To establish a non-Western AI collaboration ecosystem and mitigate the impact of Western-led export controls and governance frameworks",
+          "[Key Fact Detail] Core demand: Establish a global forum to build consensus and expand practical AI collaboration.",
+          "[Key Position & Outlook] Strategic outlook: Development of an independent open-source ecosystem and global deployment of the Mazu AI weather system."
         ],
-        "industry_impact_zh": "这一进展表明，专注于深层语义与规则推理的轻量化AI代理正在重构软件工程的安全审计范式。相比依赖暴力的传统静态分析工具，AI代理通过理解程序不变量直接切入了传统自动化工具的盲区，未来有望大幅降低企业级基础软件和开源生态的供应链安全漏洞率。",
-        "industry_impact_en": "This development indicates that lightweight AI agents focusing on deep semantic and rule-based reasoning are reshaping security auditing paradigms in software engineering. By comprehending program invariants, AI agents penetrate the blind spots of brute-force static analyzers, pointing to a future where supply chain vulnerability rates in enterprise and open-source software are drastically reduced."
+        "industry_impact_zh": "此举标志着全球AI治理版图正式出现“阵营化”裂痕，中国通过输出标准化模型与应用生态，旨在绕过欧美技术封锁，为全球南方提供替代性技术基础设施。该组织将成为中方在国际舞台争取AI话语权及建立自主技术标准的关键抓手，长期将影响全球AI产业链的互操作性与市场准入格局。",
+        "industry_impact_en": "This initiative signals a formal bifurcation in global AI governance, as China leverages standardized models and ecosystem exports to bypass Western restrictions. By positioning itself as a provider of critical infrastructure for the Global South, China is securing strategic leverage to establish autonomous technical standards and influence global market access."
       },
       "headlines": [
         {
-          "id": "6cf460f109bc4d35",
+          "id": "215baa742b0f5ee4",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic安全研究：轻量化AI代理检测逻辑漏洞表现超复杂工具",
-          "title_en": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
+          "title_zh": "世界人工智能合作组织在沪启动",
+          "title_en": "China's \"World AI Cooperation Organization\"officially begins operations in Shanghai",
           "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_2eb8417abf9cd6cd.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_2eb8417abf9cd6cd.jpg",
-          "published_at": "2026-12-20T10:00:20+00:00",
-          "url": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
-          "event_summary_zh": "Anthropic安全研究人员发现，简化的AI代理在检测软件逻辑漏洞时表现优于复杂分析工具，并成功在macOS、Linux等系统中发现多起未知漏洞",
-          "event_summary_en": "Anthropic security researchers found that simplified AI agents significantly outperformed complex traditional analysis tools, such as sanitizers and fuzzers, in detecting software logic bugs. This streamlined approach successfully uncovered several previously unknown logic flaws in macOS, Linux, the Rust compiler, and the chip security component Caliptra. Because logic bugs depend on program-specific implicit rules that resist traditional automated tools, this achievement marks a substantive breakthrough for AI in deep semantic code auditing.",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_cd2218554f3f3c6b.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_cd2218554f3f3c6b.jpg",
+          "published_at": "2026-12-20T10:35:53+00:00",
+          "url": "https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/",
+          "event_summary_zh": "由中国倡议发起，包括俄罗斯、巴西等国在内的世界人工智能合作组织在上海正式投入运作",
+          "event_summary_en": "The World AI Cooperation Organization held its first council meeting in Shanghai on December 19, 2026, with Vice Foreign Minister Ma Zhaoxu chairing and Chen Jie appointed as the first Secretary-General. The organization aims to provide Global South nations with AI strategy sharing, infrastructure support, and access to the 'Mazu' AI-powered early warning system, positioning Beijing as a central hub for non-Western AI development.",
           "core_facts_zh": [
-            "【核心事件】Anthropic安全研究团队：利用轻量化AI代理成功在macOS、Linux、Rust编译器及Caliptra等核心系统和芯片组件中发现多个未知逻辑漏洞",
-            "【起因与机理】传统自动化工具（如模糊测试器和静态分析器）难以识别依赖于程序特定不变量的逻辑漏洞，传统方式极度依赖人类专家耗时费力的手工审查",
-            "【核心事实细节】Anthropic安全团队利用轻量化AI代理替代复杂分析工具进行逻辑漏洞挖掘。",
-            "【各方立场与态度】验证了AI代理在攻克传统静态分析工具难以应对的程序不变量与深层语义逻辑方面的能力。"
+            "【核心事件】中国外交部副部长马朝旭、新任秘书长陈杰、组织创始成员国（含俄罗斯、巴西等）在中国上海：确立运作规则与财务管理方案，启动针对全球南方的AI培训与技术援助计划",
+            "【起因与机理】构建非西方技术范式的协作平台，对冲西方主导的AI治理规则与出口管制影响",
+            "【调查与监管诉求】核心调查与诉求：建立全球AI合作论坛，推动成员国间的战略共享与人才培养。",
+            "【行业影响与走向】后续节点与影响：构建自主开源生态，推动“妈祖”预警系统在全球范围的部署与应用。"
           ],
           "core_facts_en": [
-            "[Core Event] Anthropic security research team: Deployed simplified AI agents to discover multiple unknown logic bugs across macOS, Linux, the Rust compiler, and Caliptra",
-            "[Root Cause & Mechanism] Traditional automated tools struggle with logic bugs governed by program-specific invariants, which historically required painstaking manual expert review",
-            "[Regulatory & Investigation Focus] Anthropic security team deployed lightweight AI agents to replace complex tools for logic bug detection.",
-            "[Official Stance & Demand] Validated AI agents' capability to tackle program invariants and deep semantic logic beyond traditional static analyzers."
+            "[Core Event] Chinese Vice Foreign Minister Ma Zhaoxu, Secretary-General Chen Jie, and founding member nations (Shanghai, China): Adoption of operational/financial rules and launch of AI training and technical aid for the Global South",
+            "[Root Cause & Mechanism] To establish a non-Western AI collaboration ecosystem and mitigate the impact of Western-led export controls and governance frameworks",
+            "[Key Fact Detail] Core demand: Establish a global forum to build consensus and expand practical AI collaboration.",
+            "[Key Position & Outlook] Strategic outlook: Development of an independent open-source ecosystem and global deployment of the Mazu AI weather system."
           ],
-          "industry_impact_zh": "这一进展表明，专注于深层语义与规则推理的轻量化AI代理正在重构软件工程的安全审计范式。相比依赖暴力的传统静态分析工具，AI代理通过理解程序不变量直接切入了传统自动化工具的盲区，未来有望大幅降低企业级基础软件和开源生态的供应链安全漏洞率。",
-          "industry_impact_en": "This development indicates that lightweight AI agents focusing on deep semantic and rule-based reasoning are reshaping security auditing paradigms in software engineering. By comprehending program invariants, AI agents penetrate the blind spots of brute-force static analyzers, pointing to a future where supply chain vulnerability rates in enterprise and open-source software are drastically reduced."
+          "industry_impact_zh": "此举标志着全球AI治理版图正式出现“阵营化”裂痕，中国通过输出标准化模型与应用生态，旨在绕过欧美技术封锁，为全球南方提供替代性技术基础设施。该组织将成为中方在国际舞台争取AI话语权及建立自主技术标准的关键抓手，长期将影响全球AI产业链的互操作性与市场准入格局。",
+          "industry_impact_en": "This initiative signals a formal bifurcation in global AI governance, as China leverages standardized models and ecosystem exports to bypass Western restrictions. By positioning itself as a provider of critical infrastructure for the Global South, China is securing strategic leverage to establish autonomous technical standards and influence global market access."
         },
         {
           "id": "dcdcaf0c66dddbe9",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 10:17:33 UTC",
+      "updated_at": "2026-12-20 11:03:35 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "143.7k",
-        "likes": "3.5k",
-        "comments": "145",
-        "retweets": "436",
+        "views": "178.0k",
+        "likes": "3.7k",
+        "comments": "149",
+        "retweets": "465",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 168.75,
+          "value_score": 168.96,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "143.7k",
-            "likes": "3.5k",
-            "comments": "145",
-            "retweets": "436",
+            "views": "178.0k",
+            "likes": "3.7k",
+            "comments": "149",
+            "retweets": "465",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "@higgsfield",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.58,
+          "value_score": 157.07,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg"
@@ -214,9 +214,9 @@
           "debate_en": "",
           "metrics": {
             "views": "1.5M",
-            "likes": "5.6k",
-            "comments": "260",
-            "retweets": "678",
+            "likes": "5.7k",
+            "comments": "265",
+            "retweets": "682",
             "platform": "x",
             "verified": true
           },
@@ -234,7 +234,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.82,
+          "value_score": 154.28,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
@@ -272,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.02,
+          "value_score": 152.49,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "@peterkang34",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.07,
+          "value_score": 150.53,
           "image_url": "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
@@ -342,16 +342,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 10:17:33 UTC",
+      "updated_at": "2026-12-20 11:03:35 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "34.8k",
-        "weekly_growth_zh": "本周暴增 +32,041 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,041 ★ this week · 24H Trending Breakout",
+        "stars": "34.9k",
+        "weekly_growth_zh": "本周暴增 +32,114 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,114 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -360,12 +360,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,041 Stars (总星标 34,827)",
+          "📈 社区热度指数级飙升：本周新增 +32,114 Stars (总星标 34,907)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,041 stars this week (34,827 total)",
+          "📈 Exponential community momentum: +32,114 stars this week (34,907 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,9 +380,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "34.8k",
-          "weekly_growth_zh": "本周暴增 +32,041 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,041 ★ this week · 24H Trending Breakout",
+          "stars": "34.9k",
+          "weekly_growth_zh": "本周暴增 +32,114 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,114 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -391,12 +391,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,041 Stars (总星标 34,827)",
+            "📈 社区热度指数级飙升：本周新增 +32,114 Stars (总星标 34,907)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,041 stars this week (34,827 total)",
+            "📈 Exponential community momentum: +32,114 stars this week (34,907 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -410,7 +410,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "197.6k",
+          "stars": "197.7k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
