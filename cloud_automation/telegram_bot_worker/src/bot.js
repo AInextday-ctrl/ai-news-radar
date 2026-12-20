@@ -178,7 +178,7 @@ async function sendCheckinPointsGateDm(env, user, track = "ai") {
   const lang = user.lang || "en";
   const quotas = getQuotas(env);
   const checkinCb = track === "fin" ? "checkin:fin" : "checkin:ai";
-  const vipCb = track === "fin" ? "vip:track:finance" : "vip:track:bundle";
+  const vipCb = track === "fin" ? "vip:track:finance" : "vip:track:ai";
   const langCb = track === "fin" ? "menu:lang:fin" : "menu:lang:ai";
   await sendMessage(
     env,
@@ -496,7 +496,6 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
         ]
       : [
           { text: t(lang, "btnFinVipShort"), callback_data: "vip:track:finance" },
-          { text: t(lang, "btnBundleShort"), callback_data: "vip:track:bundle" },
           { text: t(lang, "btnLangShort"), callback_data: "menu:lang:fin" },
         ],
   ];
@@ -1172,10 +1171,7 @@ async function sendInsufficientCreditsNotice(env, user, article, cost, qState) {
   const vipBanner = isFin ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang);
   const inlineKeyboard = isFin
     ? [
-        [
-          { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-          { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-        ],
+        [{ text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" }],
         [{ text: t(lang, "btnFinanceToday"), callback_data: "today:finance" }],
       ]
     : [
@@ -1221,10 +1217,7 @@ async function sendCreditUnlockConfirmDm(env, user, article, cost, qState) {
   });
 
   const vipRow = isFin
-    ? [
-        { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-        { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-      ]
+    ? [{ text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" }]
     : [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }];
 
   const backRow = [
@@ -1420,10 +1413,7 @@ async function openArticleForUser(
           inline_keyboard: [
             [{ text: isFin ? t(lang, "btnFinanceCheckin") : t(lang, "btnCheckin"), callback_data: isFin ? "checkin:fin" : "checkin:ai" }],
             isFin
-              ? [
-                  { text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" },
-                  { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
-                ]
+              ? [{ text: t(lang, "btnFinanceVipDetail"), callback_data: "vip:track:finance" }]
               : [{ text: t(lang, "btnVip"), callback_data: "menu:vip" }],
           ],
         },
@@ -1450,14 +1440,17 @@ async function openArticleForUser(
   return deliverArticleContent(env, user, article, { creditFooterLine });
 }
 
-async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null) {
+async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
   const lang = user.lang || "en";
-  const track = normalizeProductLine(selectedTrack || "bundle");
+  const workerTrack = getWorkerTrackMode(env) === "finance" ? "finance" : "ai";
+  const rawTrack = normalizeProductLine(selectedTrack || workerTrack);
+  // Dual Bundle is retired; always route standalone VIP purchases to single track
+  const track = rawTrack === "bundle" ? workerTrack : rawTrack;
   const aiVip = isUserAiVip(user);
   const finVip = isUserFinVip(user);
   const anyVip = aiVip || finVip;
   const foundingSold = await getFoundingSoldCount(env);
-  const { isFoundingOpen, foundingLimit, foundingLeft, bundleDiscount, plans } = getPricingPlans(
+  const { isFoundingOpen, foundingLimit, foundingLeft, plans } = getPricingPlans(
     env,
     foundingSold,
     track
@@ -1491,8 +1484,7 @@ async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null
     ? t(lang, "foundingOpenText", { left: foundingLeft, limit: foundingLimit })
     : t(lang, "foundingClosedText");
 
-  const titleKey =
-    track === "finance" ? "vipMenuTitleFin" : track === "bundle" ? "vipMenuTitleBundle" : "vipMenuTitle";
+  const titleKey = track === "finance" ? "vipMenuTitleFin" : "vipMenuTitle";
 
   const text =
     statusLine +
@@ -1502,38 +1494,33 @@ async function sendVipMenuDm(env, user, selectedTrack = "bundle", editMsg = null
     });
 
   const markTrack = (candidate, key) => `${track === candidate ? "• " : ""}${t(lang, key)}`;
-  const pctOff = Math.round((1 - (bundleDiscount || 0.7)) * 100) || 30;
-  const bundleOrigTag = (p) => (track === "bundle" && p.bundleOrigSum ? ` (${pctOff}% OFF)` : "");
 
   const rows = [
     [
       { text: markTrack("ai", "btnPlanTrackAi"), callback_data: "vip:track:ai" },
       { text: markTrack("finance", "btnPlanTrackFin"), callback_data: "vip:track:finance" },
-      { text: markTrack("bundle", "btnPlanTrackBundle"), callback_data: "vip:track:bundle" },
     ],
     [
       {
-        text:
-          t(lang, "planQuarterBtn", {
-            price: plans.quarter.price,
-            avg: plans.quarter.monthlyAvg,
-          }) + bundleOrigTag(plans.quarter),
+        text: t(lang, "planQuarterBtn", {
+          price: plans.quarter.price,
+          avg: plans.quarter.monthlyAvg,
+        }),
         callback_data: `plan:${track}:quarter`,
       },
     ],
     [
       {
-        text:
-          t(lang, "planYearBtn", {
-            price: plans.year.price,
-            avg: plans.year.monthlyAvg,
-          }) + bundleOrigTag(plans.year),
+        text: t(lang, "planYearBtn", {
+          price: plans.year.price,
+          avg: plans.year.monthlyAvg,
+        }),
         callback_data: `plan:${track}:year`,
       },
     ],
     [
       {
-        text: t(lang, "planMonthBtn", { price: plans.month.price }) + bundleOrigTag(plans.month),
+        text: t(lang, "planMonthBtn", { price: plans.month.price }),
         callback_data: `plan:${track}:month`,
       },
     ],
@@ -1779,9 +1766,8 @@ async function sendArchiveLibraryDm(
     navRows.push([
       {
         text: isFin ? t(lang, "btnFinanceVipDetail") : t(lang, "btnVip"),
-        callback_data: isFin ? "vip:track:finance" : "menu:vip",
+        callback_data: isFin ? "vip:track:finance" : "vip:track:ai",
       },
-      { text: t(lang, "btnBundleSave"), callback_data: "vip:track:bundle" },
     ]);
   }
 
@@ -2258,7 +2244,7 @@ async function handlePrivateMessage(env, msg) {
   if (kbAction === "celebs") return sendCategoryExtrasDm(env, user, "celebrity");
   if (kbAction === "tools" || kbAction === "extras") return sendToolsRankDm(env, user);
   if (kbAction === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
-  if (kbAction === "vip") return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
+  if (kbAction === "vip") return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "ai");
   if (kbAction === "lang") {
     await sendMessage(env, user.user_id, t(lang, "chooseLangTitle"), {
       reply_markup: buildLanguageInlineKeyboard(false),
@@ -2284,7 +2270,8 @@ async function handlePrivateMessage(env, msg) {
     if (payload.startsWith("vip_")) {
       const target = payload.slice(4);
       if (target === "finance" || target === "bundle" || target === "ai") {
-        return sendVipMenuDm(env, user, target);
+        const mapped = target === "bundle" ? (getWorkerTrackMode(env) === "finance" ? "finance" : "ai") : target;
+        return sendVipMenuDm(env, user, mapped);
       }
       return openArticleForUser(env, user, target, { mode: isUserAiVip(user) ? "vip_ai" : "free", isVipLink: true });
     }
@@ -2298,7 +2285,7 @@ async function handlePrivateMessage(env, msg) {
     if (payload === "finance") return sendFinanceBriefingDm(env, user);
     if (payload === "lib_ai") return sendArchiveLibraryDm(env, user, "ai", { page: 1, sort: "latest" });
     if (payload === "lib_fin") return sendArchiveLibraryDm(env, user, "finance", { page: 1, sort: "latest" });
-    if (payload === "vip") return sendVipMenuDm(env, user, "bundle");
+    if (payload === "vip") return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "ai");
     if (payload === "extras") return sendCategoryExtrasDm(env, user, "celebrity");
     if (payload === "freebies") return sendPracticalCategoryDm(env, user, "freebies");
     if (payload === "dnd") return sendDndSettingsDm(env, user);
@@ -2364,7 +2351,7 @@ async function handlePrivateMessage(env, msg) {
   if (text.startsWith("/finance") || text.startsWith("/macro")) return sendFinanceBriefingDm(env, user);
   if (text.startsWith("/today")) return sendTodayBriefingDm(env, user);
   if (text.startsWith("/vip") || text.startsWith("/status")) {
-    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
+    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "ai");
   }
   if (text.startsWith("/dnd") || text.startsWith("/quiet")) {
     const mCustom = text.match(/(\d{1,2})(?::\d{2})?\s*[-–—~到至]\s*(\d{1,2})(?::\d{2})?/);
@@ -2824,11 +2811,12 @@ async function handleCallbackQuery(env, cb) {
 
   if (data === "menu:vip") {
     await answerCallbackQuery(env, cb.id);
-    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "bundle");
+    return sendVipMenuDm(env, user, getWorkerTrackMode(env) === "finance" ? "finance" : "ai");
   }
 
   if (data.startsWith("vip:track:")) {
-    const track = normalizeProductLine(data.slice(10));
+    const rawT = normalizeProductLine(data.slice(10));
+    const track = rawT === "bundle" ? (getWorkerTrackMode(env) === "finance" ? "finance" : "ai") : rawT;
     await answerCallbackQuery(env, cb.id);
     return sendVipMenuDm(env, user, track, cb.message || null);
   }
@@ -2963,7 +2951,8 @@ async function handleCallbackQuery(env, cb) {
   if (data.startsWith("plan:")) {
     const parts = data.split(":");
     // Supports `plan:<track>:<planCode>` and legacy `plan:<planCode>`
-    const track = parts.length >= 3 ? normalizeProductLine(parts[1]) : "ai";
+    const rawTrack = parts.length >= 3 ? normalizeProductLine(parts[1]) : "ai";
+    const track = rawTrack === "bundle" ? (getWorkerTrackMode(env) === "finance" ? "finance" : "ai") : rawTrack;
     const planCode = parts.length >= 3 ? parts[2] : parts[1];
     const foundingSold = await getFoundingSoldCount(env);
     const { plans } = getPricingPlans(env, foundingSold, track);
@@ -2994,7 +2983,8 @@ async function handleCallbackQuery(env, cb) {
   if (data.startsWith("pay:")) {
     const parts = data.split(":");
     // Supports `pay:<track>:<planCode>:<network>` and legacy `pay:<planCode>:<network>`
-    const track = parts.length >= 4 ? normalizeProductLine(parts[1]) : "ai";
+    const rawTrack = parts.length >= 4 ? normalizeProductLine(parts[1]) : "ai";
+    const track = rawTrack === "bundle" ? (getWorkerTrackMode(env) === "finance" ? "finance" : "ai") : rawTrack;
     const planCode = parts.length >= 4 ? parts[2] : parts[1];
     const network = parts.length >= 4 ? parts[3] : parts[2];
     await answerCallbackQuery(env, cb.id);

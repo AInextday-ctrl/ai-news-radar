@@ -211,7 +211,6 @@ const READER_JS = String.raw`(function () {
       confirmSpendDesc: "Current balance: {left}/{max} pts. After unlock: {after} pts. Same-day re-reads are free (0 pts).",
       unlockBtn: "Unlock & Read (-{cost} pts)",
       vipUpgradeBtn: "Unlock Unlimited VIP (USDT)",
-      bundleBtn: "30% OFF AI + Finance Dual",
       insufficientTitle: "Not Enough Daily Credits ({left}/{max} left)",
       insufficientDesc: "This report requires {cost} credits. Reset at 00:00 UTC daily, or upgrade to VIP for unlimited reading.",
       vipOnlyTitle: "VIP Exclusive Intelligence",
@@ -262,7 +261,6 @@ const READER_JS = String.raw`(function () {
       confirmSpendDesc: "当前可用积分：{left}/{max} 分，解锁后剩余：{after} 分。同一自然日内重复阅读无需再扣分。",
       unlockBtn: "确认解锁并阅读 (-{cost} 分)",
       vipUpgradeBtn: "开通 VIP 免积分畅读 (USDT)",
-      bundleBtn: "AI + 财经双料 7 折",
       insufficientTitle: "今日剩余积分不足（剩余 {left}/{max} 分）",
       insufficientDesc: "本文需要消耗 {cost} 积分。每日 00:00 UTC 自动重置积分，或开通 VIP 无限免积分畅读。",
       vipOnlyTitle: "VIP 会员专享栏目",
@@ -313,7 +311,6 @@ const READER_JS = String.raw`(function () {
       confirmSpendDesc: "剩餘 {left}/{max} 分，解鎖後剩餘 {after} 分。",
       unlockBtn: "確認解鎖 (-{cost} 分)",
       vipUpgradeBtn: "開通 VIP 無限暢讀 (USDT)",
-      bundleBtn: "AI + 財經雙料 7 折",
       insufficientTitle: "今日積分不足（餘 {left}/{max} 分）",
       insufficientDesc: "每日 00:00 UTC 自動重置，或開通 VIP 暢讀。",
       vipOnlyTitle: "VIP 會員專享欄目",
@@ -879,7 +876,7 @@ const READER_JS = String.raw`(function () {
     } else if (g.type === "insufficient_credits") {
       title = getStr(state.lang, "insufficientTitle", { left: q.pointsLeft || 0, max: q.dailyPoints || 10 });
       desc = getStr(state.lang, "insufficientDesc", { cost: g.cost || 2 });
-      buttonsHtml = '<button id="gate-vip-btn" class="btn-primary gold" type="button">👑 ' + escapeHtml(getStr(state.lang, "vipUpgradeBtn")) + '</button><button id="gate-bundle-btn" class="btn-secondary" type="button">🔥 ' + escapeHtml(getStr(state.lang, "bundleBtn")) + "</button>";
+      buttonsHtml = '<button id="gate-vip-btn" class="btn-primary gold" type="button">👑 ' + escapeHtml(getStr(state.lang, "vipUpgradeBtn")) + "</button>";
     } else {
       title = getStr(state.lang, "vipOnlyTitle");
       desc = getStr(state.lang, "vipOnlyDesc");
@@ -923,8 +920,6 @@ const READER_JS = String.raw`(function () {
 
     var vipBtn = document.getElementById("gate-vip-btn");
     if (vipBtn && links.vipUrl) vipBtn.addEventListener("click", function () { openTelegramDeepLink(links.vipUrl); });
-    var bundleBtn = document.getElementById("gate-bundle-btn");
-    if (bundleBtn && links.bundleUrl) bundleBtn.addEventListener("click", function () { openTelegramDeepLink(links.bundleUrl); });
     renderBottomDock(data);
   }
 

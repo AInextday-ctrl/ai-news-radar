@@ -3078,6 +3078,8 @@ test("channel wave snapshots translate the exact pushed channel post even after 
     const finChanMsg = tgCalls[0];
     assert.equal(finChanMsg.body.reply_markup.inline_keyboard[0].length, 1, "Translate button must occupy full-width Row 1");
     assert.ok(finChanMsg.body.reply_markup.inline_keyboard[0][0].text.includes("EN ➔ 🤖"));
+    assert.equal(finChanMsg.body.reply_markup.inline_keyboard.length, 3, "Finance channel card must match AI channel 3-row layout");
+    assert.ok(!JSON.stringify(finChanMsg.body.reply_markup).includes("vip_bundle"), "Finance channel outer card must NOT clutter with Dual Bundle button");
     const finTrBtnUrl = JSON.stringify(finChanMsg.body.reply_markup).match(/\?start=(tr_fin_en_[A-Za-z0-9]+)/)?.[1];
     assert.ok(finTrBtnUrl, "Finance channel post translate link must include waveId");
     assert.equal(articles[0].pushed_public, 1);
@@ -4364,4 +4366,36 @@ test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits
     menuCall?.body.menu_button.web_app.url,
     "https://macro-finance-radar-bot.ainewsradar.workers.dev/reader?bot=finance"
   );
+
+  // 12. Dual Bundle is retired across both Workers, VIP menus, and Reading Hall UI
+  assert.ok(!jsBody.includes("gate-bundle-btn"), "Reading Hall JS must not render Dual Bundle button");
+  assert.ok(!jsBody.includes("bundleBtn"), "Reading Hall JS must not contain Dual Bundle copy");
+  const vipCbCalls = [];
+  globalThis.fetch = async (u, init) => {
+    vipCbCalls.push({ url: String(u), body: init?.body ? JSON.parse(init.body) : {} });
+    return { ok: true, json: async () => ({ ok: true, result: true }) };
+  };
+  try {
+    await handleTelegramUpdate(finEnv, {
+      callback_query: {
+        id: "cb_no_bundle_fin",
+        from: { id: 888002, language_code: "en" },
+        message: { chat: { id: 888002, type: "private" }, message_id: 77 },
+        data: "vip:track:bundle",
+      },
+    });
+    await handleTelegramUpdate(aiEnv, {
+      message: { chat: { id: 888001, type: "private" }, from: { id: 888001, language_code: "en" }, text: "/start vip_bundle" },
+    });
+  } finally {
+    globalThis.fetch = origFetchMenu;
+  }
+  const finVipEdit = vipCbCalls.find((c) => c.url.endsWith("/editMessageText"));
+  assert.ok(finVipEdit, "Legacy vip:track:bundle must safely render standalone VIP menu");
+  assert.ok(!JSON.stringify(finVipEdit.body.reply_markup).includes("vip:track:bundle"), "VIP menu must not offer bundle tab");
+  assert.ok(JSON.stringify(finVipEdit.body.reply_markup).includes("plan:finance:quarter"), "Finance Worker must redirect legacy bundle tap to Finance plan");
+  const aiVipMsg = vipCbCalls.find((c) => c.url.endsWith("/sendMessage"));
+  assert.ok(aiVipMsg, "Legacy /start vip_bundle must safely render standalone VIP menu");
+  assert.ok(!JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:bundle:"), "AI Worker must not emit bundle checkout callbacks");
+  assert.ok(JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:ai:quarter"), "AI Worker must redirect legacy bundle link to AI plan");
 });

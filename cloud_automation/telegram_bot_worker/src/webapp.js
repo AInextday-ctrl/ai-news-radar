@@ -499,7 +499,6 @@ function buildBotDeepLinks(cfg, isFin) {
   return {
     botBase: base,
     vipUrl: `${base}?start=${isFin ? "vip_finance" : "vip"}`,
-    bundleUrl: `${base}?start=vip_bundle`,
     libraryUrl: `${base}?start=${isFin ? "lib_fin" : "lib_ai"}`,
     briefingUrl: `${base}?start=${isFin ? "finance" : "today"}`,
     sampleCelebUrl: `${base}?start=extras`,

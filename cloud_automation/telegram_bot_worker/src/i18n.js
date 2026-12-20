@@ -234,20 +234,20 @@ const EN = {
     "👋 Welcome to <b>AI Tech Radar</b> (@AINewsRadarDaily)!\n\n" +
     "<i>Dedicated Frontier AI Intelligence — Bloomberg, FT, NYT &amp; The Information + Silicon Valley X Leaders + 24h Surging Tools, deduplicated in 15 languages.</i>\n\n" +
     "• <b>Daily Check-in Credits (+10 pts/day)</b>: Unlock curated AI reports (💎 Paywall AI <b>2 pts</b> · ⚡ AI Headlines <b>1 pt</b> · same-day re-reads <b>0 pts</b>).\n" +
-    "• <b>Flexible VIP Pass</b>: Subscribe to <b>AI VIP</b>, add sister channel <b>@GlobalMacroRadar</b> (<b>Macro Finance VIP</b>), or get the <b>Dual Bundle at 30% OFF</b>!\n\n" +
+    "• <b>Flexible VIP Pass</b>: Subscribe to <b>AI VIP</b> directly inside this bot (sister Finance channel: <b>@GlobalMacroRadar</b> / @MacroFinanceRadarBot).\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   welcomeFinDm:
     "👋 Welcome to <b>Macro &amp; Finance Radar</b> (@GlobalMacroRadar)!\n\n" +
     "<i>Skip $1,500+/yr paywalls on Bloomberg, WSJ, FT &amp; Reuters — Central Banks, Rates, Markets &amp; Global Macro Catalysts, quality-scored and deduplicated.</i>\n\n" +
     "• <b>Daily Check-in Credits (+10 pts/day)</b>: Unlock paid Finance &amp; Macro briefings (🏦 <b>2 pts/article</b> · same-day re-reads <b>0 pts</b>).\n" +
-    "• <b>Flexible VIP Pass</b>: Subscribe to <b>Macro Finance VIP</b> or bundle with <b>AI Tech (@AINewsRadarDaily)</b> at <b>30% OFF</b>!\n\n" +
+    "• <b>Flexible VIP Pass</b>: Subscribe to <b>Macro Finance VIP</b> directly inside this bot (sister AI channel: <b>@AINewsRadarDaily</b> / @AINewsRadarxyBot).\n\n" +
     "👇 No commands to memorize — just tap the buttons below anytime!",
   pinnedGroupPanel:
     "📌 <b>AI &amp; Macro Finance Radar — Channel Quick Navigation</b>\n" +
     "<i>1 Channel Replaces $1,500+/yr of Bloomberg/WSJ/FT/Reuters · Frontier AI + Global Economy · Zero Spam</i>\n\n" +
     "📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to unlock AI (💎 2 pts / ⚡ 1 pt) or Paid Macro Finance (💎 2 pts)\n" +
     "👆 <b>Direct Read</b>: Tap any headline or 🌐 button to read full paywalled reports &amp; 15-lang translation in DM\n" +
-    "🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: AI &amp; Finance VIP sold separately or bundled at <b>30% OFF</b> (auto-activates in ~10s)",
+    "🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited credit-free VIP (auto-activates in ~10s)",
   groupNewMemberWelcome:
     "👋 Welcome {name}! Tap any AI or Finance headline in this channel to read in your language, or use the buttons below (no commands needed):",
 
@@ -257,7 +257,7 @@ const EN = {
     "1️⃣ <b>Daily Check-in (+10 Credits)</b> (📅 button): Claim <b>10 free credits</b> every UTC day — unlock 💎 Paywall AI / Paid Finance (<b>2 pts</b>) or ⚡ AI Headlines (<b>1 pt</b>); re-reading same day costs 0.\n" +
     "2️⃣ <b>Tap Any Headline</b> in the channel or Bot list to open full text + 5W1H takeaways + signals.\n" +
     "3️⃣ <b>Switch Language</b> (🌐 button): Supports 15 global languages with instant 1-click translation.\n" +
-    "4️⃣ <b>VIP Membership</b> (👑 button): Unlimited credit-free access to AI VIP, Macro Finance VIP, or <b>30% OFF Dual Bundle</b> with instant USDT auto-activation.",
+    "4️⃣ <b>VIP Membership</b> (👑 button): Unlimited credit-free access with instant USDT auto-activation.",
 
   // Language picker
   chooseLangTitle:
@@ -350,7 +350,7 @@ const EN = {
   vipBannerExtrasLine: "<b>Included in AI VIP</b>\nDeduplicated Priority Alerts (Custom DND) · AI Leaders on X · 24h Surging Tools &amp; Free Alts · 15-Lang Full Text · Archive Search",
   finVipBannerHeader: "💹 <b>Unlock Macro Finance VIP · Full Bloomberg/WSJ/FT Desk</b>",
   finVipBannerPaywallLine: "<b>Paid Finance Desk</b>  <b>+{count}</b> more reports ({hours}h)\n{breakdown}",
-  finVipBannerExtrasLine: "<b>Included in Finance VIP</b>\n19 Paid Global Outlets (Bloomberg/WSJ/FT/Reuters/Economist/Barron's/Nikkei) · High-Score Dedup · Full Archive Library · Bundle 30% OFF",
+  finVipBannerExtrasLine: "<b>Included in Finance VIP</b>\n19 Paid Global Outlets (Bloomberg/WSJ/FT/Reuters/Economist/Barron's/Nikkei) · High-Score Dedup · Full Archive Library",
   vipBannerSimple: "• Replace Bloomberg / WSJ / FT paywalls + deduplicated AI alerts + AI Leaders, 24h Tools & Archive Search",
   vipRealtimeBadge: "🚨 <b>[VIP Priority AI Alert]</b>",
   publicFlashHeader: "🤖⚡ <b>[AI TECH · LIVE FLASH]</b>  ·  <code>Just In</code>",
@@ -367,12 +367,12 @@ const EN = {
     "{vipBanner}",
   finRealtimeVipOnlyNotice:
     "🔒 <b>Market Briefing Detail — Finance VIP Only</b>\n\n" +
-    "Full Bloomberg / WSJ / FT / Reuters / Economist / Barron's text, verified hard data &amp; multi-image/video coverage from scheduled channel pushes are unlocked exclusively for <b>Finance VIP</b> or <b>AI + Finance Dual Bundle (30% OFF)</b> members.\n\n" +
+    "Full Bloomberg / WSJ / FT / Reuters / Economist / Barron's text, verified hard data &amp; multi-image/video coverage from scheduled channel pushes are unlocked exclusively for <b>Finance VIP</b> members.\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>Tip: Tap 📅 Daily Check-in to claim +10 free credits (2 pts/report) and unlock curated Finance briefings in Bot DM!</i>",
   finVipLockedArticleNotice:
     "🔒 <b>Finance VIP Exclusive Report</b>\n\n" +
-    "Full text for this extended financial report requires <b>Macro Finance VIP</b> or <b>Dual Bundle</b>.\n" +
+    "Full text for this extended financial report requires <b>Macro Finance VIP</b>.\n" +
     "Checked-in free members can spend daily <b>check-in credits</b> (2 pts/report) on today's curated Finance briefings in Bot DM.\n\n" +
     "{vipBanner}",
 
@@ -386,8 +386,7 @@ const EN = {
     "<i>Built for macro readers &amp; global markets — zero off-topic noise, pure quality-scored journalism:</i>\n" +
     "• <b>19 Paid Global Outlets</b>: Bloomberg, WSJ, FT, Reuters, The Economist, Barron's, Nikkei Asia, MarketWatch &amp; more full text + media\n" +
     "• <b>Quality-Scored Push + Full Archive</b>: Only top-scoring #1 reports per topic are pushed; browse all same-topic versions anytime in <b>🏛️ Finance Library</b>\n" +
-    "• <b>Market-Timed Delivery</b>: Asia Open · London Open · US 08:30 ET Macro · FOMC · Wall St Close — clean, zero-spam rhythm\n" +
-    "• <b>Dual Bundle Perks</b>: Combine AI + Finance for <b>30% OFF</b> (save on both subscriptions)\n\n" +
+    "• <b>Market-Timed Delivery</b>: Asia Open · London Open · US 08:30 ET Macro · FOMC · Wall St Close — clean, zero-spam rhythm\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>Anonymous Auto-Activation via USDT / USDC</b> (No KYC · Base fee &lt;$0.01):",
@@ -538,20 +537,20 @@ const ZH_HANS = {
     "👋 欢迎来到 <b>AI Tech Radar 前沿 AI 雷达</b>（@AINewsRadarDaily）！\n\n" +
     "<i>专注前沿 AI 科技与算力情报（彭博 / FT / The Information + 硅谷大V + 24h 飙升工具），同题去重不刷屏、15 语母语直读。</i>\n\n" +
     "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可解锁 AI 精选正文（💎 付费深度 AI <b>2 积分/篇</b> · ⚡ AI 快讯 <b>1 积分/篇</b> · 当日重看 0 积分）。\n" +
-    "• <b>姊妹财经频道 &amp; 双料 7 折</b>：全球宏观财经已独立分驻 <b>@GlobalMacroRadar</b>（@MacroFinanceRadarBot）；可单买 <b>AI VIP</b>，或 <b>AI + 财经双料 7 折合购</b>一次打通！\n\n" +
+    "• <b>姊妹财经频道</b>：全球宏观财经已独立分驻 <b>@GlobalMacroRadar</b>（@MacroFinanceRadarBot），两套频道与 VIP 独立运营、互不混推。\n\n" +
     "👇 <b>无需记忆任何口令</b>，点击下方菜单即可开始！",
   welcomeFinDm:
     "👋 欢迎来到 <b>Macro &amp; Finance Radar 全球财经雷达</b>（@GlobalMacroRadar）！\n\n" +
     "<i>一站直读彭博 / WSJ / FT / 路透宏观经济与金融市场内参，高分主报道精选不刷屏，按全球开盘节点定时送达＋高分突发。</i>\n\n" +
     "• <b>每日签到领积分（+10 积分/天）</b>：未签到余额为 0；签到后可解锁全部付费财经报道（🏦 <b>2 积分/篇</b> · 当日重看 0 积分）。\n" +
-    "• <b>独立订阅 &amp; 双料 7 折</b>：可单独开通 <b>财经 VIP</b>，或与姊妹频道 <b>@AINewsRadarDaily（AI 情报）</b>双料整合 <b>7 折</b>一次打通！\n\n" +
+    "• <b>独立订阅</b>：本机器人专责 <b>财经 VIP</b>；AI 前沿情报已独立分驻 <b>@AINewsRadarDaily</b>（@AINewsRadarxyBot），两套频道独立运营、互不混推。\n\n" +
     "👇 <b>无需记忆任何口令</b>，点击下方菜单即可开始！",
   pinnedGroupPanel:
     "📌 <b>AI &amp; 全球经济财经雷达｜频道快捷导航</b>\n" +
     "<i>1 个频道替代 $1,500+/年 彭博/WSJ/FT/路透 · 前沿 AI ＋ 全球宏观财经 · 多信源不扎堆</i>\n\n" +
     "📅 <b>每日签到领 +10 积分</b>：签完即得当日免费积分，自由解锁 <b>AI 精选（1–2 分/篇）</b> 或 <b>付费经济财经（2 分/篇）</b>\n" +
     "👆 <b>标题全显直点</b>：点击频道内任意标题或 🌐 按钮，即刻在私聊阅读完整正文与 15 语翻译\n" +
-    "🪙 <b>免 KYC USDT 直开（双料 7 折）</b>：支持 Base/TRC20 链上秒核销，VIP 免积分全量畅读",
+    "🪙 <b>免 KYC USDT 直开</b>：支持 Base/TRC20 链上秒核销，VIP 免积分全量畅读",
   groupNewMemberWelcome:
     "👋 欢迎关注 AI &amp; 全球财经雷达！每日签到即可领取 10 积分解锁精选外媒报道，点击下方按钮立即体验：",
 
@@ -560,7 +559,7 @@ const ZH_HANS = {
     "1️⃣ <b>每日签到领 +10 积分</b>（点底部 📅）：未签到为 0 积分；签到即领 <b>10 积分</b>，自由解锁 💎 付费深度 / 财经（<b>2 积分/篇</b>）或 ⚡ AI 快讯（<b>1 积分/篇</b>），当日重看免扣。\n" +
     "2️⃣ <b>直接点标题 / 一键翻译</b>：点击频道内任意标题或 🌐 按钮，立即展开核心要点与 15 语母语正文。\n" +
     "3️⃣ <b>实时快报 ＋ 定时财经</b>：AI 实时快报含权威头条＋大V洞察＋最新工具且绝不重复；财经按全球开盘节点定时送达，VIP 标题全显。\n" +
-    "4️⃣ <b>独立 / 双料 7 折 VIP</b>（点 👑）：免积分畅读全部付费外媒、大V原声与工具库，双料合购直享 <b>7 折</b>。",
+    "4️⃣ <b>VIP 会员</b>（点 👑）：免积分畅读本频道全部付费外媒与全库归档，支持 USDT 秒生效。",
 
   chooseLangTitle: "🌐 <b>请选择你的对话与阅读语言</b>\n<i>切换后，菜单、每日推送与文章图文都将自动使用你选择的语言。</i>",
   langUpdated: "✅ 已将语言切换为 <b>{langName}</b>！后续菜单与资讯图文都将按此语言呈现。",
@@ -647,7 +646,7 @@ const ZH_HANS = {
   vipBannerExtrasLine: "<b>AI 会员同步解锁</b>\n同题去重优先快报（支持免打扰）· 硅谷大 V X 原声 · 24h 飙升工具与免费平替 · 15 语直读 · 全库检索",
   finVipBannerHeader: "💹 <b>经济财经 VIP · 免墙直读彭博 / WSJ / FT / 路透全文</b>",
   finVipBannerPaywallLine: "<b>付费财经</b>  还有 <b>+{count}</b> 篇深度报道（近 {hours}h）\n{breakdown}",
-  finVipBannerExtrasLine: "<b>财经专享包含</b>\n19 家全球付费财经全量全文（彭博/WSJ/FT/路透/经济学人/巴伦/日经）· 高分同题去重 · 独立财经资讯库全库翻阅 · 双料 7 折",
+  finVipBannerExtrasLine: "<b>财经专享包含</b>\n19 家全球付费财经全量全文（彭博/WSJ/FT/路透/经济学人/巴伦/日经）· 高分同题去重 · 独立财经资讯库全库翻阅",
   vipBannerSimple: "• 替代彭博/WSJ/FT 高价订阅 + 同题去重优先快报 + 硅谷大 V 原声、24h 工具榜与全库检索",
   vipRealtimeBadge: "🚨 <b>【VIP 优先 AI 快报】</b>",
   publicFlashHeader: "🤖⚡ <b>【AI 科技 · 实时快报】</b>  ·  <code>刚刚更新</code>",
@@ -664,12 +663,12 @@ const ZH_HANS = {
     "{vipBanner}",
   finRealtimeVipOnlyNotice:
     "🔒 <b>财经定时快报详细内容为会员专享</b>\n\n" +
-    "频道定时推送中彭博 / WSJ / FT / 路透 / 经济学人 / 巴伦周刊的完整图文正文与可播放视频，仅对 <b>经济财经 VIP</b> 或 <b>AI+财经双料 VIP（7折）</b> 开放直读。\n\n" +
+    "频道定时推送中彭博 / WSJ / FT / 路透 / 经济学人 / 巴伦周刊的完整图文正文与可播放视频，仅对 <b>经济财经 VIP</b> 开放直读。\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>提示：普通用户每日完成「📅 每日签到」领取 <b>+10 积分</b>（2 分/篇），可在私聊免费解锁今日付费财经精选！</i>",
   finVipLockedArticleNotice:
     "🔒 <b>经济财经 VIP 专属情报</b>\n\n" +
-    "该篇扩展财经报道的正文仅限 <b>经济财经 VIP / 双料 VIP</b> 免积分直读。\n" +
+    "该篇扩展财经报道的正文仅限 <b>经济财经 VIP</b> 免积分直读。\n" +
     "普通用户每日签到领取 <b>+10 积分</b> 后，可在私聊消耗积分（2 分/篇）解锁今日精选付费财经报道。\n\n" +
     "{vipBanner}",
 
@@ -684,8 +683,7 @@ const ZH_HANS = {
     "<i>单家外媒月费 $35–$75 且充斥非 AI 噪音，在这里 1 站直读：</i>\n" +
     "• <b>39 家顶级信源免墙直读</b>：全量解锁彭博社、WSJ、FT、纽约时报、Wired 完整图文与 5W1H 核心要点\n" +
     "• <b>100% AI 垂直降噪 · 同题不刷屏</b>：权威媒体优先主推、同事件自动去重，支持自定义免打扰与晨间汇总\n" +
-    "• <b>硅谷大 V 原声 + 24h 工具库</b>：Altman/Karpathy/Musk 等 X 原声精译、24h 飙升榜、严选免费平替与 <code>/search</code> 全库检索\n" +
-    "• <b>双料整合 7 折</b>：如需同步获取彭博/WSJ/FT 全球经济财经，建议直接切换「🔥 双料 7 折」省 30%！\n\n" +
+    "• <b>硅谷大 V 原声 + 24h 工具库</b>：Altman/Karpathy/Musk 等 X 原声精译、24h 飙升榜、严选免费平替与 <code>/search</code> 全库检索\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>免实名 USDT / USDC 链上自动核销</b>（零 KYC · Base 手续费 &lt;$0.01 · 到账约 10 秒开通）：",
@@ -694,8 +692,7 @@ const ZH_HANS = {
     "<i>专攻宏观政策、全球股市、利率汇率、贸易大宗与企业财报 · 严格去重高分推送：</i>\n" +
     "• <b>19 家全球付费外媒免墙直读</b>：彭博社、WSJ、FT、路透社、经济学人、巴伦周刊、日经亚洲、MarketWatch 等全量图文与视频\n" +
     "• <b>纯新闻评分精选 ＋ 独立财经全库</b>：推送只发同题最高分报道；其余同题多信源版本保留在 <b>🏛️ 财经资讯库</b> 随时翻阅对比\n" +
-    "• <b>开盘节点定时推送</b>：亚盘开盘 · 伦敦欧盘 · 美东 08:30 宏观数据 · FOMC 决议 · 美股收盘，节拍克制不打扰\n" +
-    "• <b>双料合购 7 折优惠</b>：若同时需要 AI 情报，上方切至「🔥 双料 7 折」立省 30%！\n\n" +
+    "• <b>开盘节点定时推送</b>：亚盘开盘 · 伦敦欧盘 · 美东 08:30 宏观数据 · FOMC 决议 · 美股收盘，节拍克制不打扰\n\n" +
     "{foundingLine}\n" +
     "{vipBanner}\n\n" +
     "💳 <b>免实名 USDT / USDC 链上自动核销</b>（零 KYC · Base 手续费 &lt;$0.01）：",
@@ -847,15 +844,15 @@ const ZH_HANT = {
     "• ⚡ AI 熱點快訊：<b>1 積分 / 篇</b>",
   finVipBannerHeader: "💹 <b>經濟財經 VIP · 免牆直讀彭博 / WSJ / FT / 路透全文</b>",
   finVipBannerPaywallLine: "<b>付費財經</b>  還有 <b>+{count}</b> 篇深度報導（近 {hours}h）\n{breakdown}",
-  finVipBannerExtrasLine: "<b>財經專享包含</b>\n彭博/WSJ/FT/路透全量全文 · 市場情緒與加密關聯信號 · 全球開盤定時速遞 · AI+財經雙料 7 折",
+  finVipBannerExtrasLine: "<b>財經專享包含</b>\n彭博/WSJ/FT/路透全量全文 · 市場情緒與加密關聯信號 · 全球開盤定時速遞",
   finRealtimeVipOnlyNotice:
     "🔒 <b>財經定時快報詳細內容為會員專享</b>\n\n" +
-    "頻道定時推送中彭博 / WSJ / FT / 路透的完整正文與市場影響信號，僅對 <b>經濟財經 VIP</b> 或 <b>AI+財經雙料 VIP（7折）</b> 開放。\n\n" +
+    "頻道定時推送中彭博 / WSJ / FT / 路透的完整正文與市場影響信號，僅對 <b>經濟財經 VIP</b> 開放。\n\n" +
     "{vipBanner}\n\n" +
     "💡 <i>提示：普通用戶完成「📅 每日簽到」領取 <b>+10 積分</b>（2 分/篇），即可在私聊解鎖今日精選付費財經報導！</i>",
   finVipLockedArticleNotice:
     "🔒 <b>經濟財經 VIP 專屬情報</b>\n\n" +
-    "該篇擴展財經報導正文僅限 <b>經濟財經 VIP / 雙料 VIP</b> 免積分直讀。\n\n" +
+    "該篇擴展財經報導正文僅限 <b>經濟財經 VIP</b> 免積分直讀。\n\n" +
     "{vipBanner}",
   freeStatusBadge: "🆓 免費會員 · 🪙 今日積分餘額：<b>{pointsLeft}/{dailyPoints}</b>（💎 付費/財經 2 分 · ⚡ 快訊 1 分）",
   btnVip: "👑 開通 VIP (USDT 秒生效)",
@@ -1005,7 +1002,7 @@ const ES = {
   vipBannerExtrasLine: "<b>Incluido en VIP</b>\nAlertas prioritarias sin duplicados · Líderes IA en X · Herramientas 24h · Traducción a 15 idiomas · Archivo",
   finVipBannerHeader: "💹 <b>Finance VIP · Bloomberg/WSJ/FT Sin Muros</b>",
   finVipBannerPaywallLine: "<b>Finanzas Pro</b>  <b>+{count}</b> reportes más ({hours}h)\n{breakdown}",
-  finVipBannerExtrasLine: "<b>Incluye Finance VIP</b>\nBloomberg · WSJ · FT · Reuters completos · Señales macro · 30% DTO paquete dual (USDT sin KYC)",
+  finVipBannerExtrasLine: "<b>Incluye Finance VIP</b>\nBloomberg · WSJ · FT · Reuters completos · Señales macro (USDT sin KYC)",
 };
 
 const JA = {
@@ -1057,7 +1054,7 @@ const JA = {
   vipBannerExtrasLine: "<b>VIP特典</b>\n重複なし優先速報 · シリコンバレーX投稿 · 24h急上昇ツール · 15言語翻訳 · 全文検索",
   finVipBannerHeader: "💹 <b>金融VIP · Bloomberg/WSJ/FT全文</b>",
   finVipBannerPaywallLine: "<b>有料金融レポート</b>  残り <b>+{count}</b> 本（{hours}h）\n{breakdown}",
-  finVipBannerExtrasLine: "<b>金融VIP特典</b>\nBloomberg・WSJ・FT・Reuters全文 · マクロ影響シグナル · AI+金融セット30%OFF（KYC不要USDT）",
+  finVipBannerExtrasLine: "<b>金融VIP特典</b>\nBloomberg・WSJ・FT・Reuters全文 · マクロ影響シグナル（KYC不要USDT）",
 };
 
 const KO = {
@@ -1351,7 +1348,7 @@ export const LOCALIZED_COMMANDS = {
     { command: "finance", description: "💹 Macro Finance Desk (2 pts/art)" },
     { command: "ai_lib", description: "📚 AI News Library (Full Archive)" },
     { command: "fin_lib", description: "🏛️ Finance Library (Full Archive)" },
-    { command: "vip", description: "👑 AI / Finance / Dual 30% OFF VIP" },
+    { command: "vip", description: "👑 VIP Plans (USDT)" },
     { command: "lang", description: "🌐 Switch Language (15 Languages)" },
     { command: "help", description: "❓ Quick Guide" },
   ],
@@ -1361,7 +1358,7 @@ export const LOCALIZED_COMMANDS = {
     { command: "finance", description: "💹 今日经济财经 (2积分/篇)" },
     { command: "ai_lib", description: "📚 AI 资讯库（全库翻阅/同题多源）" },
     { command: "fin_lib", description: "🏛️ 财经资讯库（全库翻阅/同题多源）" },
-    { command: "vip", description: "👑 AI / 财经 / 双料7折 VIP" },
+    { command: "vip", description: "👑 开通 VIP 会员 (USDT)" },
     { command: "lang", description: "🌐 切换语言 (全球15语种)" },
     { command: "help", description: "❓ 零口令使用指南" },
   ],

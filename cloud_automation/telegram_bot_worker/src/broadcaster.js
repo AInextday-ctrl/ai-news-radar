@@ -619,13 +619,10 @@ export async function buildFinanceScheduledMessage(
       ],
       [
         { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
-      ],
-      [
         { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
-        { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
       ],
       [
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -817,13 +814,10 @@ export async function buildFinanceBreakingFlashMessage(
       ],
       [
         { text: t(lang, "btnFinanceCheckin"), url: buildActionDeepLink(env, "checkin_fin") },
-        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
-      ],
-      [
         { text: t(lang, "btnFinanceVipDetail"), url: buildActionDeepLink(env, "vip_finance") },
-        { text: t(lang, "btnBundleSave"), url: buildActionDeepLink(env, "vip_bundle") },
       ],
       [
+        { text: t(lang, "btnFinLibrary"), url: buildActionDeepLink(env, "lib_fin") },
         { text: shareLabel, url: buildShareGroupUrl(env, leadHint, lang) },
       ],
     ],
@@ -1548,7 +1542,7 @@ export async function publishPinnedGroupPanel(
       `<i>Skip $1,500+/yr of Bloomberg · WSJ · FT · Reuters · Quality-Scored &amp; Deduplicated Global Finance</i>\n\n` +
       `📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to read paid market briefings (🏦 2 pts/article)\n` +
       `🌐 <b>15-Language Bot Translation</b>: Tap the 🌐 Translate button on any post for instant 1:1 translation (🇪🇸 🇷🇺 🇯🇵 🇰🇷 🇦🇪 🇫🇷 +9)\n` +
-      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited Finance VIP or <b>30% OFF AI + Finance Dual Bundle</b>\n\n` +
+      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited credit-free <b>Macro Finance VIP</b> (auto-activates in ~10s)\n\n` +
       `${finBanner}\n\n` +
       `#GlobalFinance #Macro #Markets #Bloomberg #WSJ #FinancialTimes #Reuters`;
 
@@ -1562,7 +1556,7 @@ export async function publishPinnedGroupPanel(
           { text: "🏛️ Finance Library", url: buildActionDeepLink(env, "lib_fin") },
         ],
         [
-          { text: "👑 Finance VIP & Dual -30%", url: buildActionDeepLink(env, "vip_finance") },
+          { text: "👑 Finance VIP", url: buildActionDeepLink(env, "vip_finance") },
           { text: "🤖 AI Tech Channel", url: sisterUrl },
         ],
         [
@@ -1578,7 +1572,7 @@ export async function publishPinnedGroupPanel(
       `<i>Skip $1,500+/yr of Bloomberg · FT · NYT · The Information · Frontier AI + Silicon Valley X + 24h Tools</i>\n\n` +
       `📅 <b>Daily Check-in (+10 Credits)</b>: Claim free daily credits to read AI briefings (💎 2 pts · ⚡ 1 pt)\n` +
       `🌐 <b>15-Language Bot Translation</b>: Tap the 🌐 Translate button on any post for instant 1:1 translation (🇪🇸 🇷🇺 🇯🇵 🇰🇷 🇦🇪 🇫🇷 +9)\n` +
-      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited AI VIP or <b>30% OFF AI + Finance Dual Bundle</b>\n\n` +
+      `🪙 <b>Zero-KYC USDT (Base / TRC20)</b>: Unlimited credit-free <b>AI VIP</b> (auto-activates in ~10s)\n\n` +
       `${vipBanner}\n\n` +
       `#AINews #ArtificialIntelligence #OpenAI #Anthropic #Bloomberg #FinancialTimes`;
 
@@ -1592,7 +1586,7 @@ export async function publishPinnedGroupPanel(
           { text: "📚 AI Library", url: buildActionDeepLink(env, "lib_ai") },
         ],
         [
-          { text: "👑 AI VIP & Dual -30%", url: buildActionDeepLink(env, "vip") },
+          { text: "👑 AI VIP", url: buildActionDeepLink(env, "vip") },
           { text: "📈 Macro Finance Channel", url: sisterUrl },
         ],
         [
