@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 13:17:25 UTC",
+  "generated_at": "2026-12-20 14:15:40 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 13:17:25 UTC",
+      "updated_at": "2026-12-20 14:15:40 UTC",
       "headline_item": {
-        "id": "194bf10182da09eb",
+        "id": "d7ae044462556cae",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI宣称利用AI攻克千禧年数学难题",
-        "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-        "source": "The Verge",
-        "author": "Robert Hart",
-        "cover_image": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
-        "published_at": "2026-12-20T11:59:15+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-        "event_summary_zh": "OpenAI科学家Dan Roberts在社交平台宣布，公司利用未公开模型攻克了数学领域的千禧年大奖难题“贝世和斯温纳顿-戴尔猜想”（BSD猜想）",
-        "event_summary_en": "OpenAI scientist Dan Roberts announced that the company has solved the Birch and Swinnerton-Dyer conjecture, a 60-year-old Millennium Prize problem, using an internal frontier AI model and a 900-page computational proof written in Lean. The claim awaits independent peer review and the Clay Mathematics Institute's mandatory two-year public scrutiny period, following similar recent AI-assisted mathematical breakthroughs.",
+        "title_zh": "开发者社区发起封锁Anthropic网络流量行动",
+        "title_en": "Block Anthropic traffic from your websites",
+        "source": "Hacker News",
+        "author": "ashbreaker",
+        "cover_image": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
+        "image_url": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
+        "published_at": "2026-12-20T12:37:23Z",
+        "url": "https://github.com/LEXUGE/robotic",
+        "event_summary_zh": "针对Anthropic宣布限制公开AI研发的政策，开源开发者社区发布了使用nftables与Cloudflare封锁其已知网络爬虫与服务的技术方案",
+        "event_summary_en": "Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous crawlers and services. This retaliation was triggered by Anthropic's policy announcement to restrict public LLM pretraining research on future models while keeping its own internal R&D uncapped, sparking industry backlash over asymmetrical data consumption.",
         "core_facts_zh": [
-          "【核心事件】OpenAI科学家Dan Roberts与内部前沿AI模型在在线数学成果库与学术界：宣称使用AI成功证明了千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想（BSD猜想），并提交了900页基于Lean编程语言的计算证明文稿",
-          "【起因与机理】探索前沿人工智能在复杂抽象数学推理和定理证明极限上的应用潜力",
-          "【关键技术规格】OpenAI宣称由内部大模型解决千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想。",
-          "【各方立场与态度】根据克雷数学研究所规则，方案仍需通过全球数学界至少两年的严格独立验证与公示期。"
+          "【核心事件】开源开发者群体（the-shop项目组）在GitHub及全球开发者服务器环境：发布并推广使用nftables与Cloudflare规则以封锁Anthropic的IP网段与爬虫服务",
+          "【起因与机理】抗议Anthropic限制公众进行LLM前沿预训练研究却无偿获取开源生态成果的策略",
+          "【关键技术规格】开源社区针对Anthropic限制公开AI研究政策发起流量封锁。",
+          "【各方立场与态度】凸显开发者对头部大模型厂商单向汲取开源生态数据的不满情绪。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI scientist Dan Roberts and internal frontier AI models: Claimed a solution to the Birch and Swinnerton-Dyer conjecture with a 900-page computational proof written in the Lean programming language",
-          "[Root Cause & Mechanism] Pushing the boundaries of frontier artificial intelligence in complex abstract mathematical reasoning and formal theorem proving",
-          "[Key Metrics] Russian mathematician Grigori Perelman, who solved the problem in the early 2000s, famously turned down the $1 million prize.",
-          "[Key Position & Outlook] Solution must undergo at least two years of global mathematical scrutiny per Clay Institute rules."
+          "[Core Event] Open-source developer collective (the-shop): Released nftables and Cloudflare configuration rules to block Anthropic's IP blocks and web scrapers",
+          "[Root Cause & Mechanism] Protesting Anthropic's decision to restrict public pretraining research while harvesting open-source contributions",
+          "[Key Fact Detail] Open-source community blocks Anthropic traffic in response to research restrictions.",
+          "[Key Position & Outlook] Highlights developer backlash against asymmetric data harvesting by frontier labs."
         ],
-        "industry_impact_zh": "前沿大模型在形式化数学证明（如Lean语言结合）上的突破，正在将数学从依赖人类直觉的艺术转变为可工业化验证的计算工程。然而，克雷数学研究所对历时两年社区认可的严格要求意味着，AI生成的长篇形式化证明需要应对数学共同体对其“真正理解”而非“过拟合搜索”的深层合法性质疑。",
-        "industry_impact_en": "Frontier large models integrated with formal theorem-proving languages are industrializing mathematical verification, shifting the discipline from intuitive art to automated computation. However, the Clay Mathematics Institute's strict two-year community scrutiny highlights the persistent epistemological challenge of whether AI-generated proofs constitute true mathematical understanding or sophisticated heuristic search."
+        "industry_impact_zh": "这反映出基础大模型商业闭环与开源社区之间的资源掠夺矛盾正在激化，数据主权与流量防御正演变为开发者对抗实验室技术霸权的新手段。随着头部厂商算力护城河的加深，核心语料与开源代码的‘防空洞策略’或将在开发者群体中常态化。",
+        "industry_impact_en": "This friction highlights the escalating tension between proprietary frontier AI labs and the open-source community over asymmetrical data harvesting and closed-door policies. As labs build deeper moats, data sovereignty and IP defensive filtering are becoming standard countermeasures for independent builders."
       },
       "headlines": [
+        {
+          "id": "d7ae044462556cae",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "开发者社区发起封锁Anthropic网络流量行动",
+          "title_en": "Block Anthropic traffic from your websites",
+          "source": "Hacker News",
+          "author": "ashbreaker",
+          "cover_image": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
+          "image_url": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
+          "published_at": "2026-12-20T12:37:23Z",
+          "url": "https://github.com/LEXUGE/robotic",
+          "event_summary_zh": "针对Anthropic宣布限制公开AI研发的政策，开源开发者社区发布了使用nftables与Cloudflare封锁其已知网络爬虫与服务的技术方案",
+          "event_summary_en": "Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous crawlers and services. This retaliation was triggered by Anthropic's policy announcement to restrict public LLM pretraining research on future models while keeping its own internal R&D uncapped, sparking industry backlash over asymmetrical data consumption.",
+          "core_facts_zh": [
+            "【核心事件】开源开发者群体（the-shop项目组）在GitHub及全球开发者服务器环境：发布并推广使用nftables与Cloudflare规则以封锁Anthropic的IP网段与爬虫服务",
+            "【起因与机理】抗议Anthropic限制公众进行LLM前沿预训练研究却无偿获取开源生态成果的策略",
+            "【关键技术规格】开源社区针对Anthropic限制公开AI研究政策发起流量封锁。",
+            "【各方立场与态度】凸显开发者对头部大模型厂商单向汲取开源生态数据的不满情绪。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Open-source developer collective (the-shop): Released nftables and Cloudflare configuration rules to block Anthropic's IP blocks and web scrapers",
+            "[Root Cause & Mechanism] Protesting Anthropic's decision to restrict public pretraining research while harvesting open-source contributions",
+            "[Key Fact Detail] Open-source community blocks Anthropic traffic in response to research restrictions.",
+            "[Key Position & Outlook] Highlights developer backlash against asymmetric data harvesting by frontier labs."
+          ],
+          "industry_impact_zh": "这反映出基础大模型商业闭环与开源社区之间的资源掠夺矛盾正在激化，数据主权与流量防御正演变为开发者对抗实验室技术霸权的新手段。随着头部厂商算力护城河的加深，核心语料与开源代码的‘防空洞策略’或将在开发者群体中常态化。",
+          "industry_impact_en": "This friction highlights the escalating tension between proprietary frontier AI labs and the open-source community over asymmetrical data harvesting and closed-door policies. As labs build deeper moats, data sovereignty and IP defensive filtering are becoming standard countermeasures for independent builders."
+        },
         {
           "id": "194bf10182da09eb",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "大模型切入数学千禧年难题标志着AI推理能力正从常规逻辑推演跨越至高阶符号数学领域。然而，数学本质依赖于概念层面的深度洞察与人类共识，AI生成的长链形式化证明若缺乏基础语义的完全理解，短期内仍难以直接改写基础数学范式，其最大价值在于过程中催生的新算法思路与验证工具。",
           "industry_impact_en": "The entry of LLMs into Millennium Prize Problems marks a shift toward advanced symbolic mathematics. However, since true mathematical progress relies on profound conceptual insight rather than mere syntactic correctness, AI-generated proofs require rigorous human scrutiny, with their primary immediate value lying in the methodological side-discoveries and verification tools developed along the way."
-        },
-        {
-          "id": "b43cdb8cc02345db",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "陈扎克伯格倡议Biohub发布开源蛋白质世界模型",
-          "title_en": "A look at the Chan Zuckerberg Initiative's Biohub, which released an open-source \"world model of protein biology\" in May to advance AI-driven medical research (Harry McCracken/Fast Company)",
-          "source": "Fast Company",
-          "author": "Fast Company",
-          "cover_image": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91659687-priscilla-chan-and-biohub.jpg",
-          "image_url": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91659687-priscilla-chan-and-biohub.jpg",
-          "published_at": "2026-12-20T11:00:16+00:00",
-          "url": "https://www.fastcompany.com/91659687/chan-zuckerberg-biohub",
-          "event_summary_zh": "陈扎克伯格倡议旗下的Biohub发布开源蛋白质生物学世界模型，持续推进AI驱动的医学研究",
-          "event_summary_en": "The Chan Zuckerberg Initiative's (CZI) Biohub has deepened its AI-driven medical research strategy, releasing open-source AI tools for protein researchers, advanced cellular imaging devices, and establishing broad collaborations with government and commercial AI entities to fulfill its long-term biomedical goals.",
-          "core_facts_zh": [
-            "【核心事件】陈扎克伯格倡议（CZI）联席创始人普莉希拉·陈与马克·扎克伯格：发布开源蛋白质世界模型及高精度细胞观测设备，深化AI医疗生态合作",
-            "【起因与机理】兑现本世纪末预防、治愈或管理所有人类疾病的长期慈善与科研愿景",
-            "【关键技术规格】Biohub发布面向蛋白质研究的开源世界模型与高精度细胞观测设备。",
-            "【各方立场与态度】通过平台化运作推动长远生命科学攻坚与产业开源协作。"
-          ],
-          "core_facts_en": [
-            "[Core Event] CZI co-founders Priscilla Chan and Mark Zuckerberg: Released open-source protein world models and high-precision cellular tools",
-            "[Root Cause & Mechanism] To fulfill the long-term philanthropic vision of curing, preventing, or managing all human diseases by the end of the century",
-            "[Key Metrics] In 2021, CZI gave grants totaling $28 million to 14 projects relating to cells and imaging.",
-            "[Key Position & Outlook] Drives long-term life sciences breakthroughs through platform-based open-source collaboration."
-          ],
-          "industry_impact_zh": "CZI将传统慈善机构转向高工程化、平台化的开源AI生物学研究，标志着大模型正在由通用文本和代码加速向底层生命科学渗透。通过联合顶尖学术机构与商业算力力量，此类开源大模型不仅降低了学术界的算力与数据门槛，更在重塑全球生物医药的研发范式与知识共享壁垒。",
-          "industry_impact_en": "CZI's transition from traditional philanthropy to highly engineered, open-source AI biology platforms signals the deep penetration of foundational models into life sciences. By aligning elite academic institutions with commercial compute, such open-source biological world models lower entry barriers and fundamentally reshape global biomedical R&D paradigms."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 13:17:28 UTC",
+      "updated_at": "2026-12-20 14:15:42 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -160,15 +160,15 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 169.57,
+          "value_score": 168.89,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2134418333638569984/vid/avc1/1920x1080/g2GEpGEzhpb_UZld.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
+          "event_context_zh": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
+          "event_context_en": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
           "quote_zh": "开放研究帮助每个人构建更安全的人工智能代理。\n\nNVIDIA 实验室开放计算机代理 (NOCA) 探索了模型之外的五种控件，以帮助代理保持在范围内。它还为开发人员提供了一个开放的框架来测试和改进它们。\n\n请参阅研究：https://nvda.ws/4kqmTvS",
           "quote_en": "Open research helps everyone build safer AI agents.\n\nNVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them.\n\nSee the research: https://nvda.ws/4kqmTvS",
           "thesis_zh": "",
@@ -187,43 +187,6 @@
           "url": "https://x.com/NVIDIAAI/status/2134419454968971293"
         },
         {
-          "id": "c8ba654d60153095",
-          "name": "@higgsfield",
-          "handle": "@higgsfield",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2029949430317637632/6qPl4MTS_200x200.jpg",
-          "topic_zh": "@higgsfield 动态",
-          "topic_en": "@higgsfield",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 156.16,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2134287436653973504/vid/avc1/1920x1080/ZCHqtWpWBGJwkx8Q.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "介绍动漫工作室。构建你的动漫世界：设计角色、塑造故事、指导每个场景。 > 1080p 长达 45 秒，最多 10 个参考 > 30 多种原创动漫风格 > 自定义您的演员阵容 > 专为修复 AI 动漫瑕疵而打造 现在就在 Higgsfield 上尝试",
-          "event_context_en": "",
-          "quote_zh": "介绍动漫工作室。\n\n构建你的动漫世界：设计角色、塑造故事、指导每个场景。\n\n> 1080p 下最长 45 秒，最多 10 个参考\n> 30+原创动漫风格\n> 定制你的演员阵容\n> 专为修复 AI 动漫瑕疵而打造\n\n现在通过 Higgsfield MCP 在 Higgsfield 和 Claude 上尝试一下。",
-          "quote_en": "Introducing Anime Studio.\n\nBuild your anime world: design characters, shape the story, direct each scene.\n\n> Up to 45 sec in 1080p, up to 10 references\n> 30+ original anime styles\n> Customize your cast\n> Built to fix AI anime artifacts\n\nTry it now on Higgsfield and in Claude via Higgsfield MCP.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "1.7M",
-            "likes": "5.9k",
-            "comments": "278",
-            "retweets": "705",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-19T14:03:32+00:00",
-          "url": "https://x.com/higgsfield/status/2134288526623588441"
-        },
-        {
           "id": "viral_74119f97c891e873",
           "name": "axultan",
           "handle": "@axultan",
@@ -234,7 +197,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.72,
+          "value_score": 152.04,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
@@ -272,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.93,
+          "value_score": 150.25,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg"
@@ -309,7 +272,7 @@
           "topic_en": "@peterkang34",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.97,
+          "value_score": 148.29,
           "image_url": "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
@@ -337,21 +300,58 @@
           },
           "published_at": "2026-12-19T19:43:28+00:00",
           "url": "https://x.com/peterkang34/status/2134374074658787384"
+        },
+        {
+          "id": "c5e1df6a64bb2e10",
+          "name": "Sam Altman",
+          "handle": "@sama",
+          "role_zh": "OpenAI CEO",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2046764873200394240/r7BxVezs_200x200.jpg",
+          "topic_zh": "Sam Altman 动态",
+          "topic_en": "Sam Altman",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 147.3,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134027753586356224/img/Yvv846a7awkUhj6m.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2134027753586356224/img/Yvv846a7awkUhj6m.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2134027753586356224/vid/avc1/1080x1080/gHH1x_d3zT0qgwhX.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "OpenAI 首席执行官萨姆·奥特曼宣布推出 Windows 版应用，并在假期期间向 Plus 订阅用户开放部分访问权限。",
+          "event_context_en": "OpenAI CEO Sam Altman announced the release of the Windows desktop application, expanding its generative AI services to the Windows ecosystem while granting holiday access to Plus subscribers.",
+          "quote_zh": "适用于 Windows 的跳伞。 Plus 用户在假期期间还可以享受一些访问权限！",
+          "quote_en": "Skydive for Windows. And some access for Plus users over the holidays!",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "227.2k",
+            "likes": "3.7k",
+            "comments": "512",
+            "retweets": "154",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-19T21:45:50+00:00",
+          "url": "https://x.com/sama/status/2134404866571399541"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 13:17:28 UTC",
+      "updated_at": "2026-12-20 14:15:42 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "35.2k",
-        "weekly_growth_zh": "本周暴增 +32,355 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,355 ★ this week · 24H Trending Breakout",
+        "stars": "35.3k",
+        "weekly_growth_zh": "本周暴增 +32,467 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,467 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -360,12 +360,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,355 Stars (总星标 35,168)",
+          "📈 社区热度指数级飙升：本周新增 +32,467 Stars (总星标 35,290)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,355 stars this week (35,168 total)",
+          "📈 Exponential community momentum: +32,467 stars this week (35,290 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,9 +380,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "35.2k",
-          "weekly_growth_zh": "本周暴增 +32,355 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,355 ★ this week · 24H Trending Breakout",
+          "stars": "35.3k",
+          "weekly_growth_zh": "本周暴增 +32,467 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,467 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -391,12 +391,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,355 Stars (总星标 35,168)",
+            "📈 社区热度指数级飙升：本周新增 +32,467 Stars (总星标 35,290)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,355 stars this week (35,168 total)",
+            "📈 Exponential community momentum: +32,467 stars this week (35,290 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -410,7 +410,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "198k",
+          "stars": "198.1k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
