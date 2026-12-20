@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 11:27:55 UTC",
+  "generated_at": "2026-12-20 12:16:14 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 11:27:55 UTC",
+      "updated_at": "2026-12-20 12:16:14 UTC",
       "headline_item": {
-        "id": "491ca2a6e214f83a",
+        "id": "194bf10182da09eb",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI内部AI模型宣称破解数学千禧年难题",
-        "title_en": "OpenAI claims its internal AI model has cracked another major unsolved problem in mathematics",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_59c7f81b601319c4.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_59c7f81b601319c4.jpg",
-        "published_at": "2026-12-20T11:15:08+00:00",
-        "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/",
-        "event_summary_zh": "OpenAI宣称其内部AI模型已提出针对伯奇-斯温纳顿-戴尔猜想的证明，引发数学界审慎评估",
-        "event_summary_en": "OpenAI claims that one of its internal AI models has proposed a solution to the Birch and Swinnerton-Dyer conjecture, one of the Millennium Prize Problems. The company published a Lean formalization and a natural-language proof on GitHub, though mathematicians emphasize that thorough independent peer review is essential to bridge formal verification and rigorous human understanding.",
+        "title_zh": "OpenAI宣称利用AI攻克千禧年数学难题",
+        "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+        "source": "The Verge",
+        "author": "Robert Hart",
+        "cover_image": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
+        "image_url": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
+        "published_at": "2026-12-20T11:59:15+00:00",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "event_summary_zh": "OpenAI科学家Dan Roberts在社交平台宣布，公司利用未公开模型攻克了数学领域的千禧年大奖难题“贝世和斯温纳顿-戴尔猜想”（BSD猜想）",
+        "event_summary_en": "OpenAI scientist Dan Roberts announced that the company has solved the Birch and Swinnerton-Dyer conjecture, a 60-year-old Millennium Prize problem, using an internal frontier AI model and a 900-page computational proof written in Lean. The claim awaits independent peer review and the Clay Mathematics Institute's mandatory two-year public scrutiny period, following similar recent AI-assisted mathematical breakthroughs.",
         "core_facts_zh": [
-          "【核心事件】OpenAI研发团队：提出数学千禧年难题“伯奇-斯温纳顿-戴尔猜想”的AI证明",
-          "【起因与机理】探索大语言模型在高级形式化数学推理与未解科学问题上的边界",
-          "【关键技术规格】OpenAI内部模型提出伯奇-斯温纳顿-戴尔猜想弱形式证明。",
-          "【核心诉求与态度】克雷数学研究所及学界强调需经严格同行审阅与长期验证。"
+          "【核心事件】OpenAI科学家Dan Roberts与内部前沿AI模型在在线数学成果库与学术界：宣称使用AI成功证明了千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想（BSD猜想），并提交了900页基于Lean编程语言的计算证明文稿",
+          "【起因与机理】探索前沿人工智能在复杂抽象数学推理和定理证明极限上的应用潜力",
+          "【关键技术规格】OpenAI宣称由内部大模型解决千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想。",
+          "【各方立场与态度】根据克雷数学研究所规则，方案仍需通过全球数学界至少两年的严格独立验证与公示期。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI research team: Proposed an AI-generated proof for the Birch and Swinnerton-Dyer conjecture",
-          "[Root Cause & Mechanism] To explore the boundaries of LLMs in advanced formal mathematical reasoning and unsolved scientific problems",
-          "[Key Technical Spec] OpenAI internal model tackles the Birch and Swinnerton-Dyer conjecture.",
-          "[Key Position & Outlook] Mathematical community emphasizes the necessity of rigorous independent peer review."
+          "[Core Event] OpenAI scientist Dan Roberts and internal frontier AI models: Claimed a solution to the Birch and Swinnerton-Dyer conjecture with a 900-page computational proof written in the Lean programming language",
+          "[Root Cause & Mechanism] Pushing the boundaries of frontier artificial intelligence in complex abstract mathematical reasoning and formal theorem proving",
+          "[Key Metrics] Russian mathematician Grigori Perelman, who solved the problem in the early 2000s, famously turned down the $1 million prize.",
+          "[Key Position & Outlook] Solution must undergo at least two years of global mathematical scrutiny per Clay Institute rules."
         ],
-        "industry_impact_zh": "大模型切入数学千禧年难题标志着AI推理能力正从常规逻辑推演跨越至高阶符号数学领域。然而，数学本质依赖于概念层面的深度洞察与人类共识，AI生成的长链形式化证明若缺乏基础语义的完全理解，短期内仍难以直接改写基础数学范式，其最大价值在于过程中催生的新算法思路与验证工具。",
-        "industry_impact_en": "The entry of LLMs into Millennium Prize Problems marks a shift toward advanced symbolic mathematics. However, since true mathematical progress relies on profound conceptual insight rather than mere syntactic correctness, AI-generated proofs require rigorous human scrutiny, with their primary immediate value lying in the methodological side-discoveries and verification tools developed along the way."
+        "industry_impact_zh": "前沿大模型在形式化数学证明（如Lean语言结合）上的突破，正在将数学从依赖人类直觉的艺术转变为可工业化验证的计算工程。然而，克雷数学研究所对历时两年社区认可的严格要求意味着，AI生成的长篇形式化证明需要应对数学共同体对其“真正理解”而非“过拟合搜索”的深层合法性质疑。",
+        "industry_impact_en": "Frontier large models integrated with formal theorem-proving languages are industrializing mathematical verification, shifting the discipline from intuitive art to automated computation. However, the Clay Mathematics Institute's strict two-year community scrutiny highlights the persistent epistemological challenge of whether AI-generated proofs constitute true mathematical understanding or sophisticated heuristic search."
       },
       "headlines": [
+        {
+          "id": "194bf10182da09eb",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "OpenAI宣称利用AI攻克千禧年数学难题",
+          "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+          "source": "The Verge",
+          "author": "Robert Hart",
+          "cover_image": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
+          "published_at": "2026-12-20T11:59:15+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+          "event_summary_zh": "OpenAI科学家Dan Roberts在社交平台宣布，公司利用未公开模型攻克了数学领域的千禧年大奖难题“贝世和斯温纳顿-戴尔猜想”（BSD猜想）",
+          "event_summary_en": "OpenAI scientist Dan Roberts announced that the company has solved the Birch and Swinnerton-Dyer conjecture, a 60-year-old Millennium Prize problem, using an internal frontier AI model and a 900-page computational proof written in Lean. The claim awaits independent peer review and the Clay Mathematics Institute's mandatory two-year public scrutiny period, following similar recent AI-assisted mathematical breakthroughs.",
+          "core_facts_zh": [
+            "【核心事件】OpenAI科学家Dan Roberts与内部前沿AI模型在在线数学成果库与学术界：宣称使用AI成功证明了千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想（BSD猜想），并提交了900页基于Lean编程语言的计算证明文稿",
+            "【起因与机理】探索前沿人工智能在复杂抽象数学推理和定理证明极限上的应用潜力",
+            "【关键技术规格】OpenAI宣称由内部大模型解决千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想。",
+            "【各方立场与态度】根据克雷数学研究所规则，方案仍需通过全球数学界至少两年的严格独立验证与公示期。"
+          ],
+          "core_facts_en": [
+            "[Core Event] OpenAI scientist Dan Roberts and internal frontier AI models: Claimed a solution to the Birch and Swinnerton-Dyer conjecture with a 900-page computational proof written in the Lean programming language",
+            "[Root Cause & Mechanism] Pushing the boundaries of frontier artificial intelligence in complex abstract mathematical reasoning and formal theorem proving",
+            "[Key Metrics] Russian mathematician Grigori Perelman, who solved the problem in the early 2000s, famously turned down the $1 million prize.",
+            "[Key Position & Outlook] Solution must undergo at least two years of global mathematical scrutiny per Clay Institute rules."
+          ],
+          "industry_impact_zh": "前沿大模型在形式化数学证明（如Lean语言结合）上的突破，正在将数学从依赖人类直觉的艺术转变为可工业化验证的计算工程。然而，克雷数学研究所对历时两年社区认可的严格要求意味着，AI生成的长篇形式化证明需要应对数学共同体对其“真正理解”而非“过拟合搜索”的深层合法性质疑。",
+          "industry_impact_en": "Frontier large models integrated with formal theorem-proving languages are industrializing mathematical verification, shifting the discipline from intuitive art to automated computation. However, the Clay Mathematics Institute's strict two-year community scrutiny highlights the persistent epistemological challenge of whether AI-generated proofs constitute true mathematical understanding or sophisticated heuristic search."
+        },
         {
           "id": "491ca2a6e214f83a",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "CZI将传统慈善机构转向高工程化、平台化的开源AI生物学研究，标志着大模型正在由通用文本和代码加速向底层生命科学渗透。通过联合顶尖学术机构与商业算力力量，此类开源大模型不仅降低了学术界的算力与数据门槛，更在重塑全球生物医药的研发范式与知识共享壁垒。",
           "industry_impact_en": "CZI's transition from traditional philanthropy to highly engineered, open-source AI biology platforms signals the deep penetration of foundational models into life sciences. By aligning elite academic institutions with commercial compute, such open-source biological world models lower entry barriers and fundamentally reshape global biomedical R&D paradigms."
-        },
-        {
-          "id": "b60e28285ae49aaa",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "VentureBeat将于1月20日在旧金山举办AI智能体团队大会",
-          "title_en": "AI Agent Teams Event, Jan 20 in SF",
-          "source": "VentureBeat AI",
-          "author": "VentureBeat AI",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-20T10:57:35+00:00",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YZGdmckwwb2pjODJmeHdfWV8yNEYxa2dtZ0VIN1l3bHpGTmRycDVwU2hSb2hUeEFBc0VvMGVZRDBKeUVsaV9UWF9mNnRnT0dFQThvallRZnNua0FmR0RtVA?oc=5",
-          "event_summary_zh": "VentureBeat AI 宣布即将于 1 月 20 日在旧金山举行人工智能代理团队活动，重点关注多代理协作、自动化企业工作流程和实用部署策略。",
-          "event_summary_en": "VentureBeat AI announced the upcoming AI Agent Teams Event scheduled for January 20 in San Francisco, focusing on multi-agent collaboration, automated enterprise workflows, and practical deployment strategies.",
-          "core_facts_zh": [
-            "【核心事件】创投人工智能在美国旧金山：举办AI智能体团队峰会，探讨多智能体协作应用与落地",
-            "【起因与机理】满足行业对智能体从单一对话向多Agent协同演进的技术交流需求",
-            "【核心事实细节】会议将于1月20日在旧金山举行。",
-            "【各方立场与态度】探讨多智能体自动化工作流的最新技术进展。"
-          ],
-          "core_facts_en": [
-            "[Core Event] VentureBeat AI (San Francisco, USA): Hosting the AI Agent Teams Event to discuss multi-agent collaboration and deployment",
-            "[Root Cause & Mechanism] To address industry demand for technical insights on transitioning from single chat interfaces to multi-agent workflows",
-            "[Key Technical Spec] Conference scheduled for January 20 in San Francisco.",
-            "[Key Position & Outlook] Explores latest technical advances in multi-agent automated workflows."
-          ],
-          "industry_impact_zh": "当前AI应用正加速从单点交互的Copilot向具备复杂工作流编排能力的Multi-Agent团队演进。此类行业峰会的密集召开折射出企业级AI需求已转向深度的任务自动化与跨系统协同落地。",
-          "industry_impact_en": "AI applications are rapidly shifting from single-turn Copilots to multi-agent orchestrated enterprise workflows. The proliferation of such industry events reflects robust market demand for deep task automation and cross-system operational synergy."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 11:27:58 UTC",
+      "updated_at": "2026-12-20 12:16:17 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "178.0k",
-        "likes": "3.7k",
-        "comments": "149",
-        "retweets": "465",
+        "views": "247.1k",
+        "likes": "4.2k",
+        "comments": "158",
+        "retweets": "533",
         "platform": "x",
         "verified": true
       },
@@ -160,15 +160,15 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 167.93,
+          "value_score": 169.45,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2134418333638569984/vid/avc1/1920x1080/g2GEpGEzhpb_UZld.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
-          "event_context_en": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
+          "event_context_zh": "",
+          "event_context_en": "",
           "quote_zh": "开放研究帮助每个人构建更安全的人工智能代理。\n\nNVIDIA 实验室开放计算机代理 (NOCA) 探索了模型之外的五种控件，以帮助代理保持在范围内。它还为开发人员提供了一个开放的框架来测试和改进它们。\n\n请参阅研究：https://nvda.ws/4kqmTvS",
           "quote_en": "Open research helps everyone build safer AI agents.\n\nNVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them.\n\nSee the research: https://nvda.ws/4kqmTvS",
           "thesis_zh": "",
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "178.0k",
-            "likes": "3.7k",
-            "comments": "149",
-            "retweets": "465",
+            "views": "247.1k",
+            "likes": "4.2k",
+            "comments": "158",
+            "retweets": "533",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "@higgsfield",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.76,
+          "value_score": 156.56,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134287436653973504/img/ecTfHulfx81hdV6V.jpg"
@@ -205,7 +205,7 @@
           "video_url": "https://video.twimg.com/amplify_video/2134287436653973504/vid/avc1/1920x1080/ZCHqtWpWBGJwkx8Q.mp4?tag=29",
           "has_video": true,
           "event_context_zh": "介绍动漫工作室。构建你的动漫世界：设计角色、塑造故事、指导每个场景。 > 1080p 长达 45 秒，最多 10 个参考 > 30 多种原创动漫风格 > 自定义您的演员阵容 > 专为修复 AI 动漫瑕疵而打造 现在就在 Higgsfield 上尝试",
-          "event_context_en": "Introducing Anime Studio. Build your anime world: design characters, shape the story, direct each scene. > Up to 45 sec in 1080p, up to 10 references\n> 30+ original anime styles\n> Customize your cast\n> Built to fix AI anime artifacts Try it now on Higgsfield and in Claude via Higgsfield MCP.",
+          "event_context_en": "",
           "quote_zh": "介绍动漫工作室。\n\n构建你的动漫世界：设计角色、塑造故事、指导每个场景。\n\n> 1080p 下最长 45 秒，最多 10 个参考\n> 30+原创动漫风格\n> 定制你的演员阵容\n> 专为修复 AI 动漫瑕疵而打造\n\n现在通过 Higgsfield MCP 在 Higgsfield 和 Claude 上尝试一下。",
           "quote_en": "Introducing Anime Studio.\n\nBuild your anime world: design characters, shape the story, direct each scene.\n\n> Up to 45 sec in 1080p, up to 10 references\n> 30+ original anime styles\n> Customize your cast\n> Built to fix AI anime artifacts\n\nTry it now on Higgsfield and in Claude via Higgsfield MCP.",
           "thesis_zh": "",
@@ -213,10 +213,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "1.5M",
-            "likes": "5.7k",
-            "comments": "265",
-            "retweets": "682",
+            "views": "1.6M",
+            "likes": "5.8k",
+            "comments": "275",
+            "retweets": "697",
             "platform": "x",
             "verified": true
           },
@@ -234,7 +234,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.0,
+          "value_score": 153.44,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
@@ -272,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.2,
+          "value_score": 151.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "@peterkang34",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.25,
+          "value_score": 149.68,
           "image_url": "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
@@ -342,30 +342,30 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 11:27:58 UTC",
+      "updated_at": "2026-12-20 12:16:17 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "34.9k",
-        "weekly_growth_zh": "本周暴增 +32,150 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,150 ★ this week · 24H Trending Breakout",
+        "stars": "35k",
+        "weekly_growth_zh": "本周暴增 +32,237 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,237 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,150 Stars (总星标 34,946)",
+          "📈 社区热度指数级飙升：本周新增 +32,237 Stars (总星标 35,040)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,150 stars this week (34,946 total)",
+          "📈 Exponential community momentum: +32,237 stars this week (35,040 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,23 +380,23 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "34.9k",
-          "weekly_growth_zh": "本周暴增 +32,150 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,150 ★ this week · 24H Trending Breakout",
+          "stars": "35k",
+          "weekly_growth_zh": "本周暴增 +32,237 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,237 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,150 Stars (总星标 34,946)",
+            "📈 社区热度指数级飙升：本周新增 +32,237 Stars (总星标 35,040)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,150 stars this week (34,946 total)",
+            "📈 Exponential community momentum: +32,237 stars this week (35,040 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -410,7 +410,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "197.8k",
+          "stars": "197.9k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
