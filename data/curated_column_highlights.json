@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 21:15:37 UTC",
+  "generated_at": "2026-12-20 22:14:24 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 21:15:37 UTC",
+      "updated_at": "2026-12-20 22:14:24 UTC",
       "headline_item": {
-        "id": "c161cec3591711c7",
+        "id": "875e276128c4b4e0",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic限制模型预训练研究引发开源界强烈反弹",
-        "title_en": "Backlash to Anthropic's LLM pretraining research block, which exempts its own models: critics say it stifles competition and open science, harms AI safety, more (Tejas Kumar/Tejas's Blog)",
-        "source": "Tejas's Blog",
-        "author": "Tejas's Blog",
-        "cover_image": "https://tej.as/img/og/blog/who-controls-ai.png",
-        "image_url": "https://tej.as/img/og/blog/who-controls-ai.png",
-        "published_at": "2026-12-20T21:05:01+00:00",
-        "url": "https://tej.as/blog/who-controls-ai",
-        "event_summary_zh": "IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学",
-        "event_summary_en": "IBM AI engineer Tejas Kumar and industry critics have strongly condemned Anthropic's December 18, 2026 announcement to block LLM pretraining research—including data, tokenizers, and architectures—on its upcoming Claude Opus model while exempting its own internal teams. Critics argue this creates an unfair monopoly over foundational AI research, stifling open science and independent academic competition.",
+        "title_zh": "AI网络安全的攻防失衡与系统性重构",
+        "title_en": "AI's \"new physics of cyber\" favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access (sn scratchpad)",
+        "source": "sn scratchpad",
+        "author": "sn scratchpad",
+        "cover_image": "https://snscratchpad.com/images/social.jpg?v=3",
+        "image_url": "https://snscratchpad.com/images/social.jpg?v=3",
+        "published_at": "2026-12-20T22:05:00+00:00",
+        "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+        "event_summary_zh": "前沿AI模型极大地降低了网络攻击门槛，导致攻防双方出现严重失衡，产业界呼吁前沿实验室将重点转向防御技术研发并赋予防御者早期模型访问权",
+        "event_summary_en": "The lowering of cyberattack thresholds by frontier AI models has created an asymmetric crisis where attackers exploit vulnerabilities faster than defenders can patch them. Industry observers argue that frontier labs must pivot their primary efforts from offensive capabilities toward defensive architectures, such as verification by design, while granting defenders early, at-cost access to models.",
         "core_facts_zh": [
-          "【核心事件】IBM AI工程师Tejas Kumar及开源AI社区：批评Anthropic在新版Claude Opus中对外部研究者封锁大语言模型预训练研究，而自身享有特权的封闭策略",
-          "【起因与机理】少数头部AI厂商试图通过垄断核心模型与训练技术来控制前沿人工智能的演进路径，引发科技界对基础科学私有化的担忧",
-          "【关键数据与实测】78% 的人反对，20% 的人不同意，2% 的人支持。 X上90个最喜欢的回复没有一个支持它。",
-          "【各方立场与态度】引发对前沿大模型底层研究私有化及阻碍全球AI创新的长远担忧。"
+          "【核心事件】前沿AI实验室、网络安全防御者与产业分析人士在全球数字基础设施与软件开发领域：呼吁前沿AI实验室加大防御技术投入，改变双用途技术偏向进攻的现状，并赋予防御者早期模型访问权",
+          "【起因与机理】AI赋能的自动化攻击导致网络安全门槛崩塌，攻防时间差被极度压缩，传统安全防护体系面临失效风险",
+          "【核心事实细节】AI使网络攻击门槛大幅降低，攻防时间窗口从数周缩短至数分钟。",
+          "【核心诉求与态度】呼吁前沿实验室转向防御技术研发，并建立设计即安全的数字验证标准。"
         ],
         "core_facts_en": [
-          "[Core Event] Tejas Kumar (AI Engineer at IBM) and open-source AI community: Condemning Anthropic's restriction on LLM pretraining research for external users in Claude Opus while keeping exemptions for itself",
-          "[Root Cause & Mechanism] Growing industry alarm over frontier AI labs gatekeeping foundational research and compromising open science for commercial dominance",
-          "[Key Metrics] I pay $200 a month for Claude’s Ultra plan.",
-          "[Key Position & Outlook] Intensifies debate on how tech consolidation threatens competitive balance and independent AI safety research."
+          "[Core Event] Frontier AI labs, cybersecurity defenders, and industry analysts: Demanding increased defensive R&D from AI labs and early, at-cost model access for defenders to counter automated threats",
+          "[Root Cause & Mechanism] AI-driven attacks have collapsed the security floor and compressed patching windows, rendering legacy defense models inadequate",
+          "[Key Technical Spec] AI lowers attack barriers and compresses remediation windows from weeks to minutes.",
+          "[Official Stance & Demand] Call for frontier labs to prioritize defensive R&D and verification-by-design standards."
         ],
-        "industry_impact_zh": "基础模型头部厂商正加速从早期的开源红利期转向封闭的护城河构建，通过服务条款和技术管控将底层训练范式私有化。这种趋势加剧了算力和算法的寡头垄断，迫使开源社区转向构建完全独立的去中心化预训练管线以规避合规与授权风险。",
-        "industry_impact_en": "Strategic industry perspective (same as insight_en)"
+        "industry_impact_zh": "AI的双用途特性正在将网络安全推向失控的临界点，单纯依靠事后补丁已无法应对机器速度的漏洞利用。未来的核心博弈在于强制推动“设计即安全”的数字底座重构，而谁能率先掌握防御性AI原语，谁就将主导下一代全球合规与安全标准。",
+        "industry_impact_en": "The dual-use nature of AI is pushing cybersecurity toward a systemic crisis where reactive patching is obsolete. The ultimate strategic imperative is shifting toward 'verification by design' digital stacks, making defensive AI primitives the core battleground for future technology standards."
       },
       "headlines": [
+        {
+          "id": "875e276128c4b4e0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI网络安全的攻防失衡与系统性重构",
+          "title_en": "AI's \"new physics of cyber\" favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access (sn scratchpad)",
+          "source": "sn scratchpad",
+          "author": "sn scratchpad",
+          "cover_image": "https://snscratchpad.com/images/social.jpg?v=3",
+          "image_url": "https://snscratchpad.com/images/social.jpg?v=3",
+          "published_at": "2026-12-20T22:05:00+00:00",
+          "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+          "event_summary_zh": "前沿AI模型极大地降低了网络攻击门槛，导致攻防双方出现严重失衡，产业界呼吁前沿实验室将重点转向防御技术研发并赋予防御者早期模型访问权",
+          "event_summary_en": "The lowering of cyberattack thresholds by frontier AI models has created an asymmetric crisis where attackers exploit vulnerabilities faster than defenders can patch them. Industry observers argue that frontier labs must pivot their primary efforts from offensive capabilities toward defensive architectures, such as verification by design, while granting defenders early, at-cost access to models.",
+          "core_facts_zh": [
+            "【核心事件】前沿AI实验室、网络安全防御者与产业分析人士在全球数字基础设施与软件开发领域：呼吁前沿AI实验室加大防御技术投入，改变双用途技术偏向进攻的现状，并赋予防御者早期模型访问权",
+            "【起因与机理】AI赋能的自动化攻击导致网络安全门槛崩塌，攻防时间差被极度压缩，传统安全防护体系面临失效风险",
+            "【核心事实细节】AI使网络攻击门槛大幅降低，攻防时间窗口从数周缩短至数分钟。",
+            "【核心诉求与态度】呼吁前沿实验室转向防御技术研发，并建立设计即安全的数字验证标准。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Frontier AI labs, cybersecurity defenders, and industry analysts: Demanding increased defensive R&D from AI labs and early, at-cost model access for defenders to counter automated threats",
+            "[Root Cause & Mechanism] AI-driven attacks have collapsed the security floor and compressed patching windows, rendering legacy defense models inadequate",
+            "[Key Technical Spec] AI lowers attack barriers and compresses remediation windows from weeks to minutes.",
+            "[Official Stance & Demand] Call for frontier labs to prioritize defensive R&D and verification-by-design standards."
+          ],
+          "industry_impact_zh": "AI的双用途特性正在将网络安全推向失控的临界点，单纯依靠事后补丁已无法应对机器速度的漏洞利用。未来的核心博弈在于强制推动“设计即安全”的数字底座重构，而谁能率先掌握防御性AI原语，谁就将主导下一代全球合规与安全标准。",
+          "industry_impact_en": "The dual-use nature of AI is pushing cybersecurity toward a systemic crisis where reactive patching is obsolete. The ultimate strategic imperative is shifting toward 'verification by design' digital stacks, making defensive AI primitives the core battleground for future technology standards."
+        },
         {
           "id": "c161cec3591711c7",
           "tag_zh": "📰 业界动态",
@@ -92,40 +121,12 @@
           ],
           "industry_impact_zh": "大模型参数狂飙到数万亿之后，AI 的物理对手终于从算法工程师变成了国家电网。算力扩张的终点不是数学极限，而是变压器与输电线路的吞吐上限。谁能锁定长期稳定的清洁能源供给，谁才能在接下来的算力耐力赛中站稳脚跟。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "5a90082841581697",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
-          "title_en": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
-          "source": "The New Stack",
-          "author": "The New Stack",
-          "cover_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
-          "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
-          "published_at": "2026-12-20T18:55:01+00:00",
-          "url": "https://thenewstack.io/bun-javascript-aot-compiler/",
-          "event_summary_zh": "保罗·索沃斯/新堆栈：\n——我们知道它可能会到来，但是 Bun，An 收购的 JavaScript 运行时",
-          "event_summary_en": "We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线：Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%",
-            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
-            "【关键数据与实测】Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%。",
-            "【各方立场与态度】Anthropic (Claude 研发团队)在全球大模型开源社区与技术研发一线。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
-            "[Root Cause & Mechanism] We knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler..",
-            "[Key Metrics & Data] Bun, the open-source JavaScript runtime owned by Anthropic, has released v1.5 with an ahead-of-time compiler that is said to reduce Claude Code's memory and CPU usage by 40% each."
-          ],
-          "industry_impact_zh": "从手写每一行代码到由 AI Agent 自动化生成与重构，软件工程交付范式正在经历质变。开发者的核心竞争力正加速从低阶语法记忆转向高阶架构设计、上下文引导以及边界逻辑的严格审查。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 21:15:39 UTC",
+      "updated_at": "2026-12-20 22:14:26 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -159,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 165.25,
+          "value_score": 164.57,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
@@ -196,7 +197,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 164.59,
+          "value_score": 163.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
@@ -234,7 +235,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.33,
+          "value_score": 154.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134393358315290624/img/ApJJHasaM14kvlGO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134393358315290624/img/ApJJHasaM14kvlGO.jpg"
@@ -271,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.59,
+          "value_score": 152.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg"
@@ -308,7 +309,7 @@
           "topic_en": "ryolu_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.98,
+          "value_score": 152.29,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
@@ -339,16 +340,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 21:15:39 UTC",
+      "updated_at": "2026-12-20 22:14:26 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "35.9k",
-        "weekly_growth_zh": "本周暴增 +33,031 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+33,031 ★ this week · 24H Trending Breakout",
+        "stars": "36k",
+        "weekly_growth_zh": "本周暴增 +33,095 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+33,095 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -357,12 +358,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +33,031 Stars (总星标 35,903)",
+          "📈 社区热度指数级飙升：本周新增 +33,095 Stars (总星标 35,973)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +33,031 stars this week (35,903 total)",
+          "📈 Exponential community momentum: +33,095 stars this week (35,973 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,9 +378,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "35.9k",
-          "weekly_growth_zh": "本周暴增 +33,031 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+33,031 ★ this week · 24H Trending Breakout",
+          "stars": "36k",
+          "weekly_growth_zh": "本周暴增 +33,095 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+33,095 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -388,12 +389,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +33,031 Stars (总星标 35,903)",
+            "📈 社区热度指数级飙升：本周新增 +33,095 Stars (总星标 35,973)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +33,031 stars this week (35,903 total)",
+            "📈 Exponential community momentum: +33,095 stars this week (35,973 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
