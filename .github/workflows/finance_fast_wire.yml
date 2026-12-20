@@ -1,0 +1,114 @@
+name: Finance Fast Wire (OKX Low-Latency Sync)
+
+on:
+  schedule:
+    # Peak EU/US equities, Fed/FOMC, CPI, NFP & crypto volatility window (UTC 12:00-22:59): every 10 min
+    - cron: '*/10 12-22 * * *'
+    # Asia & off-peak hours (UTC 00:00-11:59, 23:00-23:59): every 20 min
+    - cron: '*/20 0-11,23 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [finance-fast-trigger]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finance-fast-wire
+  cancel-in-progress: false
+
+jobs:
+  fast-finance-wire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore Finance RSS ETag Cache
+        uses: actions/cache@v4
+        with:
+          path: data/finance/cloud_rss_etag_cache.json
+          key: finance-etag-v1-${{ github.run_id }}
+          restore-keys: |
+            finance-etag-v1-
+
+      - name: Run Fast Finance Wire (ETag + Mandatory FINANCE_API_KEY Gemini)
+        id: crawl
+        env:
+          FINANCE_API_KEY: ${{ secrets.FINANCE_API_KEY }}
+          GEMINI_MODEL: 'gemini-3.5-flash-lite'
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          python scripts/finance_news_pipeline.py --fast-cloud --max-per-source 4 --total-limit 24
+
+      - name: Commit Fresh Finance Signals (Skip 29MB Archive/Ledger Churn)
+        id: commit
+        if: steps.crawl.outputs.new_count != '0' && steps.crawl.outputs.new_count != ''
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/finance/finance_signals_feed.json data/finance/finance_signals.jsonl data/finance/latest_finance_news.json public/fin-desk-9k4x7m/data/
+          if [ -d public/images ]; then
+            git ls-files --others --exclude-standard public/images/ | xargs -r git add
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "⚡ finance fast wire: sync ${{ steps.crawl.outputs.new_count }} signals [skip ci]"
+            PUSH_OK=0
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash -X theirs origin main || {
+                git rebase --abort || true
+                git pull --no-rebase -X ours origin main --no-edit || true
+              }
+              if git push origin main; then
+                PUSH_OK=1
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              sleep 2
+            done
+            if [ "$PUSH_OK" -ne 1 ]; then
+              echo "::warning::Fast finance wire push failed after 3 attempts; skipping deploy."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy Updated Signals Feed to Cloudflare Pages
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            PROJECT="${CF_PAGES_PROJECT:-ainewsradar-xyz}"
+            npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true || \
+            (sleep 4 && npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true)
+          else
+            echo "ℹ️ Missing CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID; skipped Cloudflare Pages deploy."
+          fi
+
+      - name: Sync Fresh Finance Signals to Telegram Finance Worker
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          TG_WORKER_URL: ${{ secrets.TG_WORKER_URL }}
+          TG_FINANCE_WORKER_URL: ${{ secrets.TG_FINANCE_WORKER_URL }}
+          TG_SYNC_SECRET: ${{ secrets.TG_SYNC_SECRET }}
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          if [ -n "$TG_WORKER_URL" ] && [ -n "$TG_SYNC_SECRET" ]; then
+            python scripts/telegram_sync.py || echo "⚠️ Telegram sync skipped softly"
+          fi

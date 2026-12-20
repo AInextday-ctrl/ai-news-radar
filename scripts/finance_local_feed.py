@@ -58,9 +58,13 @@ except Exception:
 from crawlers.editorial_dom import get_proxies
 from crawlers.content_filters import is_low_value_roundup_or_promo
 from scripts.finance_news_pipeline import (
+    FAST_DIRECT_RSS_SOURCES,
     SCHEMA_VERSION,
+    SECONDARY_WIRE_SOURCES,
     atomic_write_json,
     compute_market_pulse,
+    get_finance_api_key,
+    load_env_file,
     merge_deduplicated_signals,
     run_local_lite_finance_crawl,
 )
@@ -203,6 +207,9 @@ def _fetch_remote_signals(url: str, etag: str = "") -> Tuple[int, Optional[Dict[
 def sync_finance_signals(
     max_cloud_age_hours: float = 2.5,
     force_local: bool = False,
+    fast_local: bool = False,
+    google_news_interval_minutes: float = 10.0,
+    require_gemini_for_local: bool = True,
     max_per_source: int = 3,
     total_limit: int = 18,
     skip_gemini: bool = False,
@@ -211,12 +218,19 @@ def sync_finance_signals(
     """
     A+B Hybrid Sync for OKX Auto Trader:
     - Layer A: Conditional ETag pull from cloud `finance_signals_feed.json` (low CPU/bandwidth).
-    - Layer B: Automatic failover to zero-image local lite crawl if cloud is unreachable or stale.
-    Always merges & deduplicates across both layers.
+    - Layer B Fast-Wire (`fast_local=True`): Actively polls direct official RSS every cycle
+      (and Google News secondary wires every `google_news_interval_minutes`) ONLY when local
+      `FINANCE_API_KEY` is configured (or `require_gemini_for_local=False`), so signals never
+      bypass Gemini unless Gemini is unavailable or fails.
+    - Layer B Failover: Automatic zero-image local lite crawl if cloud is unreachable or stale.
+    Always merges & deduplicates across both layers, preferring Gemini-enriched records.
     """
+    load_env_file()
     state = _read_json(LOCAL_OKX_STATE_PATH)
     now_utc = datetime.now(timezone.utc)
     failover_reason = ""
+    cloud_res: Optional[Dict[str, Any]] = None
+    cloud_is_fresh = False
 
     if not force_local:
         etag = str(state.get("etag") or "")
@@ -229,21 +243,23 @@ def sync_finance_signals(
                 state["last_sync_at"] = now_utc.isoformat()
                 state["last_mode"] = "cloud_304"
                 atomic_write_json(LOCAL_OKX_STATE_PATH, state)
-                return {
+                cloud_is_fresh = True
+                cloud_res = {
                     "mode": "cloud_304",
                     "updated_at": local_doc.get("updated_at"),
                     "total_count": len(local_doc.get("signals") or []),
                     "new_count": 0,
                     "wrote_disk": False,
                 }
-            failover_reason = "cloud_304_cache_stale"
+            else:
+                failover_reason = "cloud_304_cache_stale"
 
         elif code == 200 and remote_payload is not None:
             cloud_upd = _parse_iso(remote_payload.get("updated_at"))
-            is_cloud_fresh = bool(
+            cloud_is_fresh = bool(
                 cloud_upd and (now_utc - cloud_upd).total_seconds() <= (max_cloud_age_hours * 3600.0)
             )
-            if is_cloud_fresh:
+            if cloud_is_fresh:
                 existing_local = _read_json(LOCAL_OKX_SIGNALS_PATH)
                 existing_signals = [
                     s for s in (existing_local.get("signals") or [])
@@ -289,18 +305,59 @@ def sync_finance_signals(
                 state["last_mode"] = "cloud_200"
                 state["last_error"] = ""
                 atomic_write_json(LOCAL_OKX_STATE_PATH, state)
-                return {
+                cloud_res = {
                     "mode": "cloud_200",
                     "updated_at": remote_payload.get("updated_at"),
                     "total_count": len(merged),
                     "new_count": max(0, len(merged) - len(existing_signals)),
                     "wrote_disk": wrote_disk,
                 }
-            failover_reason = f"cloud_stale_{remote_payload.get('updated_at', 'unknown')}"
+            else:
+                failover_reason = f"cloud_stale_{remote_payload.get('updated_at', 'unknown')}"
         else:
             failover_reason = err_msg or f"cloud_http_{code}"
     else:
         failover_reason = "forced_local"
+
+    # Active Fast-Wire mode: poll direct official RSS every cycle (and Google News on throttled interval)
+    if cloud_is_fresh and cloud_res is not None:
+        if not fast_local:
+            return cloud_res
+        has_local_key = get_finance_api_key() is not None
+        if require_gemini_for_local and not skip_gemini and not has_local_key:
+            cloud_res["local_fast_skipped"] = "missing_local_finance_api_key"
+            return cloud_res
+
+        poll_sources = set(FAST_DIRECT_RSS_SOURCES)
+        last_sec_dt = _parse_iso(state.get("last_secondary_poll_at"))
+        due_secondary = (
+            last_sec_dt is None
+            or (now_utc - last_sec_dt).total_seconds() >= (max(1.0, float(google_news_interval_minutes)) * 60.0)
+        )
+        if due_secondary:
+            poll_sources |= set(SECONDARY_WIRE_SOURCES)
+            state["last_secondary_poll_at"] = now_utc.isoformat()
+
+        lite_payload = run_local_lite_finance_crawl(
+            max_per_source=max_per_source,
+            total_limit=total_limit,
+            skip_gemini=skip_gemini,
+            allowed_sources=poll_sources,
+            signals_only=True,
+        )
+        state["last_sync_at"] = now_utc.isoformat()
+        state["last_mode"] = "hybrid_fast"
+        state["last_error"] = ""
+        atomic_write_json(LOCAL_OKX_STATE_PATH, state)
+        return {
+            "mode": "hybrid_fast",
+            "cloud_mode": cloud_res["mode"],
+            "polled_secondary": due_secondary,
+            "sources_polled": sorted(poll_sources),
+            "updated_at": lite_payload.get("updated_at"),
+            "total_count": len(lite_payload.get("signals") or []),
+            "gemini_active": has_local_key and not skip_gemini,
+        }
 
     # Layer B: Automatic zero-image local lite failover crawl
     print(f"[HybridSync] Switching to Layer B Local Lite ({failover_reason})...", flush=True)
@@ -308,6 +365,7 @@ def sync_finance_signals(
         max_per_source=max_per_source,
         total_limit=total_limit,
         skip_gemini=skip_gemini,
+        allowed_sources=FAST_DIRECT_RSS_SOURCES | {"Reuters"},
         signals_only=True,
     )
     state["last_sync_at"] = now_utc.isoformat()
@@ -327,6 +385,7 @@ def load_finance_signals(
     min_crypto_relevance: float = 0.0,
     min_quality_score: float = 0.0,
     exclude_watch_stubs: bool = False,
+    require_gemini: bool = False,
     assets: Optional[Iterable[str]] = None,
     sectors: Optional[Iterable[str]] = None,
     since_hours: float = 24.0,
@@ -349,6 +408,8 @@ def load_finance_signals(
     out: List[Dict[str, Any]] = []
     for sig in raw_signals:
         if not _is_clean_okx_signal(sig):
+            continue
+        if require_gemini and not (bool(sig.get("ai_enriched")) or str(sig.get("signal_source") or "") == "gemini"):
             continue
         if exclude_watch_stubs and (
             bool(sig.get("is_watch_stub"))
@@ -511,6 +572,7 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
                 min_crypto = float((qs.get("min_crypto") or ["0.0"])[0])
                 min_quality = float((qs.get("min_quality") or ["0.0"])[0])
                 exclude_watch = str((qs.get("exclude_watch") or ["0"])[0]).lower() in ("1", "true", "yes")
+                require_gemini = str((qs.get("require_gemini") or ["0"])[0]).lower() in ("1", "true", "yes")
                 hours = float((qs.get("hours") or ["24"])[0])
                 limit = int((qs.get("limit") or ["50"])[0])
                 items = load_finance_signals(
@@ -518,6 +580,7 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
                     min_crypto_relevance=min_crypto,
                     min_quality_score=min_quality,
                     exclude_watch_stubs=exclude_watch,
+                    require_gemini=require_gemini,
                     assets=asset_q or None,
                     sectors=sector_q or None,
                     since_hours=hours,
@@ -545,10 +608,13 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Local OKX finance signal feed SDK, A+B hybrid sync & loopback HTTP server.")
     parser.add_argument("--sync", action="store_true", help="Run one-shot A+B hybrid sync (Cloud ETag -> Local Lite failover)")
+    parser.add_argument("--fast-sync", action="store_true", help="Run one-shot active Fast-Wire sync (direct RSS + throttled secondary + cloud merge)")
+    parser.add_argument("--cloud-only", action="store_true", help="In --watch mode, disable active local RSS polling and only ETag-pull cloud")
+    parser.add_argument("--google-news-interval-minutes", type=float, default=10.0, help="Throttle interval for Google News wires (default: 10m)")
     parser.add_argument("--force-local", action="store_true", help="Force Layer B zero-image local lite crawl")
-    parser.add_argument("--max-cloud-age-hours", type=float, default=2.5, help="Max cloud feed age before local failover (default: 2.5h)")
-    parser.add_argument("--watch", action="store_true", help="Run A+B hybrid sync continuously on an interval")
-    parser.add_argument("--interval-minutes", type=float, default=10.0, help="Hybrid sync watch interval in minutes (default: 10)")
+    parser.add_argument("--max-cloud-age-hours", type=float, default=1.0, help="Max cloud feed age before local failover (default: 1.0h)")
+    parser.add_argument("--watch", action="store_true", help="Run A+B hybrid Fast-Wire sync continuously on an interval")
+    parser.add_argument("--interval-minutes", type=float, default=3.0, help="Hybrid sync watch interval in minutes (default: 3)")
     parser.add_argument("--check", action="store_true", help="Print current market pulse & sample OKX signals")
     parser.add_argument("--serve", action="store_true", help="Start loopback HTTP server on 127.0.0.1")
     parser.add_argument("--port", type=int, default=8788, help="Loopback server port (default: 8788)")
@@ -561,16 +627,20 @@ def main() -> None:
                 res = sync_finance_signals(
                     max_cloud_age_hours=args.max_cloud_age_hours,
                     force_local=args.force_local,
+                    fast_local=not args.cloud_only,
+                    google_news_interval_minutes=args.google_news_interval_minutes,
                 )
-                print(json.dumps(res, ensure_ascii=False))
+                print(json.dumps(res, ensure_ascii=False), flush=True)
             except BaseException as exc:
-                print(f"[HybridSync WATCH ERROR] {exc}")
+                print(f"[HybridSync WATCH ERROR] {exc}", flush=True)
                 traceback.print_exc()
             time.sleep(interval_sec)
-    elif args.sync or args.force_local:
+    elif args.sync or args.fast_sync or args.force_local:
         res = sync_finance_signals(
             max_cloud_age_hours=args.max_cloud_age_hours,
             force_local=args.force_local,
+            fast_local=args.fast_sync,
+            google_news_interval_minutes=args.google_news_interval_minutes,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
     elif args.serve:

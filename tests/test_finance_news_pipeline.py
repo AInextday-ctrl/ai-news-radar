@@ -402,6 +402,110 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             )
             self.assertEqual([x["id"] for x in filtered], ["sig_hi"])
 
+    def test_mandatory_gemini_provenance_and_fast_wire_rules(self) -> None:
+        from scripts.finance_news_pipeline import (
+            _record_richness_score,
+            _rewrite_feed_url_for_fast_mode,
+            build_okx_signal_record,
+            enrich_with_gemini_or_fallback,
+        )
+        from scripts.finance_local_feed import load_finance_signals, sync_finance_signals
+
+        # 1. Google News lookback window tightens to 12h in fast mode
+        gn_url = "https://news.google.com/rss/search?q=site%3Areuters.com+when%3A3d&hl=en-US"
+        self.assertIn("when%3A12h", _rewrite_feed_url_for_fast_mode(gn_url))
+        plain_gn = "https://news.google.com/rss/search?q=site:reuters.com when:4d"
+        self.assertIn("when:12h", _rewrite_feed_url_for_fast_mode(plain_gn))
+        direct_url = "https://feeds.bloomberg.com/markets/news.rss"
+        self.assertEqual(_rewrite_feed_url_for_fast_mode(direct_url), direct_url)
+
+        # 2. signals_only=True MUST still call Gemini even when rule impact is low & crypto_relevance == 0
+        low_rule_item = {
+            "id": "low_rule_1",
+            "source": "Bloomberg",
+            "title_en": "Regional treasury auction sees steady demand",
+            "paragraphs": [
+                "Treasury officials sold $12 billion in notes on Tuesday with steady demand.",
+                "Dealers said pricing came in near expectations ahead of next week's policy meeting.",
+                "Analysts are watching yields closely for signs of broader liquidity shifts.",
+            ],
+        }
+        fake_resp = json.dumps({
+            "title_zh": "地区国债拍卖需求平稳",
+            "summary_zh": "财政部周二顺利标售120亿美元国债。",
+            "summary_en": "Treasury sold $12B in notes with steady demand.",
+            "market_impact_zh": "短端流动性平稳，关注后续美债收益率走势。",
+            "market_impact_en": "Steady liquidity; watch upcoming Treasury yield moves.",
+            "sector": "rates_fx",
+            "sentiment": "neutral",
+            "sentiment_score": 0.05,
+            "impact_level": "medium",
+            "crypto_relevance": 0.25,
+            "related_assets": ["US10Y", "DXY"],
+            "macro_events": ["LIQUIDITY"],
+        })
+        with patch("scripts.finance_news_pipeline.get_finance_api_key", return_value="fake-fin-key"), \
+             patch("scripts.finance_news_pipeline._call_finance_gemini", return_value=fake_resp) as mock_gem:
+            enriched = enrich_with_gemini_or_fallback(low_rule_item, skip_gemini=False, signals_only=True)
+            self.assertEqual(mock_gem.call_count, 1, "signals_only must NOT skip Gemini on low-rule items")
+            self.assertTrue(enriched["ai_enriched"])
+            rec = build_okx_signal_record(enriched)
+            self.assertTrue(rec["ai_enriched"])
+            self.assertEqual(rec["signal_source"], "gemini")
+
+        # 3. Gemini failure gracefully falls back to rule_fallback and ranks BELOW gemini in richness merge
+        with patch("scripts.finance_news_pipeline.get_finance_api_key", return_value="fake-fin-key"), \
+             patch("scripts.finance_news_pipeline._call_finance_gemini", return_value=None):
+            fallback_item = enrich_with_gemini_or_fallback(low_rule_item, skip_gemini=False, signals_only=True)
+            self.assertFalse(fallback_item["ai_enriched"])
+            rec_fb = build_okx_signal_record(fallback_item)
+            self.assertEqual(rec_fb["signal_source"], "rule_fallback")
+        self.assertGreater(_record_richness_score(rec), _record_richness_score(rec_fb))
+
+        # 4. require_gemini=True strictly filters out rule_fallback signals
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fp = os.path.join(tmpdir, "signals.json")
+            now_iso = datetime.now(timezone.utc).isoformat()
+            rec["published_at"] = now_iso
+            rec_fb["published_at"] = now_iso
+            rec_fb["id"] = "fb_1"
+            with open(fp, "w", encoding="utf-8") as f:
+                json.dump({"updated_at": now_iso, "signals": [rec, rec_fb]}, f)
+            only_ai = load_finance_signals(require_gemini=True, since_hours=24.0, signals_path=fp)
+            self.assertEqual([x["id"] for x in only_ai], ["low_rule_1"])
+
+        # 5. fast_local=True skips un-enriched local crawl when local FINANCE_API_KEY is absent & cloud is fresh
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sig_p = os.path.join(tmpdir, "local_okx_signals.json")
+            st_p = os.path.join(tmpdir, "local_okx_state.json")
+            now_iso = datetime.now(timezone.utc).isoformat()
+            with open(sig_p, "w", encoding="utf-8") as f:
+                json.dump({"updated_at": now_iso, "signals": [rec]}, f)
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(304, None, "e1", "")), \
+                 patch("scripts.finance_local_feed.get_finance_api_key", return_value=None), \
+                 patch("scripts.finance_local_feed.run_local_lite_finance_crawl") as mock_lite:
+                r_skip = sync_finance_signals(fast_local=True, max_cloud_age_hours=1.0)
+                self.assertEqual(r_skip.get("local_fast_skipped"), "missing_local_finance_api_key")
+                self.assertFalse(mock_lite.called)
+
+            # When local FINANCE_API_KEY IS set, fast_local polls direct RSS + throttled secondary
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(304, None, "e1", "")), \
+                 patch("scripts.finance_local_feed.get_finance_api_key", return_value="fake-fin-key"), \
+                 patch("scripts.finance_local_feed.run_local_lite_finance_crawl", return_value={"updated_at": now_iso, "signals": [rec]}) as mock_lite2:
+                r_fast = sync_finance_signals(fast_local=True, max_cloud_age_hours=1.0, google_news_interval_minutes=10.0)
+                self.assertEqual(r_fast["mode"], "hybrid_fast")
+                self.assertTrue(r_fast["polled_secondary"])
+                self.assertTrue(mock_lite2.called)
+                # Immediate second run throttles secondary Google News wires
+                r_fast2 = sync_finance_signals(fast_local=True, max_cloud_age_hours=1.0, google_news_interval_minutes=10.0)
+                self.assertFalse(r_fast2["polled_secondary"])
+                self.assertNotIn("Reuters", r_fast2["sources_polled"])
+                self.assertIn("Bloomberg", r_fast2["sources_polled"])
+
 
 if __name__ == "__main__":
     unittest.main()

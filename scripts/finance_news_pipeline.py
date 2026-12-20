@@ -137,18 +137,27 @@ PUBLIC_SIGNALS_FEED_PATH = os.path.join(PUBLIC_FINANCE_DATA_DIR, "finance_signal
 LOCAL_OKX_SIGNALS_PATH = os.path.join(DATA_FINANCE_DIR, "local_okx_signals.json")
 LOCAL_LITE_LEDGER_PATH = os.path.join(DATA_FINANCE_DIR, "local_lite_ledger.json")
 LOCAL_RSS_ETAG_PATH = os.path.join(DATA_FINANCE_DIR, "local_rss_etag_cache.json")
+CLOUD_RSS_ETAG_PATH = os.path.join(DATA_FINANCE_DIR, "cloud_rss_etag_cache.json")
 
-LOCAL_LITE_SOURCES: Set[str] = {
+FAST_DIRECT_RSS_SOURCES: Set[str] = {
     "Bloomberg",
     "Wall Street Journal",
     "Financial Times",
-    "Reuters",
-    "Nikkei Asia",
     "MarketWatch",
+    "CNBC",
     "The Block",
     "CoinDesk",
-    "CNBC",
+    "Nikkei Asia",
 }
+
+SECONDARY_WIRE_SOURCES: Set[str] = {
+    "Reuters",
+    "Barron's",
+    "Business Insider",
+    "Semafor",
+}
+
+LOCAL_LITE_SOURCES: Set[str] = FAST_DIRECT_RSS_SOURCES | {"Reuters"}
 
 DEFAULT_OG_IMAGE = "/images/og-default.jpg"
 SCHEMA_VERSION = "1.0"
@@ -588,11 +597,13 @@ def build_known_dedup_index(records: Iterable[Dict[str, Any]]) -> Dict[str, Any]
     }
 
 
-def _record_richness_score(rec: Dict[str, Any]) -> Tuple[int, int, str]:
+def _record_richness_score(rec: Dict[str, Any]) -> Tuple[int, int, int, int, str]:
+    ai_ok = 1 if bool(rec.get("ai_enriched")) or str(rec.get("signal_source") or "") == "gemini" else 0
+    has_zh_body = 1 if (isinstance(rec.get("paragraphs_zh"), list) and len(rec.get("paragraphs_zh") or []) >= 2) else 0
     has_zh = 1 if re.search(r"[\u4e00-\u9fff]", str(rec.get("title_zh") or "")) else 0
     has_impact = 1 if (rec.get("market_impact_zh") or (rec.get("ai_analysis") or {}).get("market_impact_zh")) else 0
     pub = str(rec.get("published_at") or rec.get("raw_published_at") or "")
-    return (has_zh + has_impact, len(str(rec.get("summary_en") or "")), pub)
+    return (ai_ok, has_zh_body, has_zh + has_impact, len(str(rec.get("summary_en") or "")), pub)
 
 
 def merge_deduplicated_signals(
@@ -983,6 +994,13 @@ def _fetch_rss_bytes(
     return None, False, etag_entry
 
 
+def _rewrite_feed_url_for_fast_mode(feed_url: str) -> str:
+    """Tighten Google News RSS lookback window (`when:3d`/`when:4d` -> `when:12h`) for fast breaking discovery."""
+    if "news.google.com/rss/search" not in feed_url:
+        return feed_url
+    return re.sub(r"when(?:%3A|:)[2-7]d", "when%3A12h" if "%3A" in feed_url else "when:12h", feed_url, flags=re.I)
+
+
 def discover_finance_candidates(
     max_per_source: int = 5,
     max_age_days: int = 7,
@@ -990,6 +1008,7 @@ def discover_finance_candidates(
     known_index: Optional[Dict[str, Any]] = None,
     etag_cache: Optional[Dict[str, Dict[str, str]]] = None,
     max_workers: int = 6,
+    fast_mode: bool = False,
 ) -> List[Dict[str, Any]]:
     """Concurrently discover fresh economic & financial URLs with pre-decode dedup & ETag 304 skipping."""
     proxies = get_proxies()
@@ -1011,9 +1030,24 @@ def discover_finance_candidates(
         seen_urls: Set[str] = set()
         seen_titles: Set[str] = set()
         skipped_dup = 0
+        raw_urls = list(group["urls"])
+        direct_urls = [u for u in raw_urls if "news.google.com" not in u and "bing.com/news" not in u]
+        fallback_urls = [u for u in raw_urls if u not in direct_urls]
+        if fast_mode and direct_urls:
+            ordered_urls = direct_urls
+        else:
+            ordered_urls = raw_urls
         sess = requests.Session()
+        direct_healthy = False
         try:
-            for feed_url in group["urls"]:
+            idx_u = 0
+            while idx_u < len(ordered_urls) or (fast_mode and direct_urls and not direct_healthy and fallback_urls):
+                if idx_u >= len(ordered_urls):
+                    ordered_urls.extend(fallback_urls)
+                    fallback_urls = []
+                feed_url = _rewrite_feed_url_for_fast_mode(ordered_urls[idx_u]) if fast_mode else ordered_urls[idx_u]
+                idx_u += 1
+                is_direct = "news.google.com" not in feed_url and "bing.com/news" not in feed_url
                 cached_meta = None
                 if etag_cache is not None:
                     with etag_lock:
@@ -1022,12 +1056,16 @@ def discover_finance_candidates(
                     feed_url, proxies, session=sess if etag_cache is not None else None, etag_entry=cached_meta
                 )
                 if not_mod:
+                    if is_direct:
+                        direct_healthy = True
                     continue
                 if etag_cache is not None and new_meta:
                     with etag_lock:
                         etag_cache[feed_url] = new_meta
                 if not raw_bytes:
                     continue
+                if is_direct:
+                    direct_healthy = True
                 parsed = feedparser.parse(raw_bytes)
                 for entry in parsed.get("entries", [])[:25]:
                     title = clean_rss_title(entry.get("title") or "")
@@ -1287,12 +1325,8 @@ def enrich_with_gemini_or_fallback(
     signals = dict(rule_signals)
     ai_enriched = False
 
+    # Mandatory Gemini enrichment: NEVER skip valid financial news unless Gemini is missing or fails
     should_call_gemini = (not skip_gemini) and (get_finance_api_key() is not None)
-    if should_call_gemini and signals_only:
-        should_call_gemini = (
-            rule_signals["impact_level"] in {"high", "medium"}
-            or float(rule_signals["crypto_relevance"]) >= 0.3
-        )
 
     if should_call_gemini:
         if signals_only:
@@ -1507,6 +1541,8 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "sector": it.get("sector"),
         "quality_score": float(it.get("quality_score") or 0.0),
         "quality_grade": str(it.get("quality_grade") or ""),
+        "ai_enriched": bool(it.get("ai_enriched", False)),
+        "signal_source": "gemini" if bool(it.get("ai_enriched", False)) else "rule_fallback",
         "is_major_breaking": bool(it.get("is_major_breaking", False)),
         "is_watch_stub": bool(q_metrics.get("is_watch_stub", False)),
         "title_en": it.get("title_en") or it.get("title"),
@@ -1539,6 +1575,10 @@ def run_finance_pipeline(
     max_per_source: int = 5,
     total_limit: int = 45,
     skip_gemini: bool = False,
+    fast_cloud: bool = False,
+    allowed_sources: Optional[Set[str]] = None,
+    signals_only: bool = False,
+    skip_archive_write: bool = False,
 ) -> Dict[str, Any]:
     """Execute end-to-end discovery, locked crawling, enrichment, and dual persistence for website & CI."""
     load_env_file()
@@ -1549,9 +1589,26 @@ def run_finance_pipeline(
     if not isinstance(ledger, dict):
         ledger = {}
 
-    known_idx = build_known_dedup_index(ledger.values())
-    print("[FinancePipeline] Discovering economic & financial articles from 11 paid/premium sources...")
-    candidates = discover_finance_candidates(max_per_source=max_per_source, known_index=known_idx)
+    existing_latest = load_json_safe(LATEST_FINANCE_PATH, {})
+    prev_items = existing_latest.get("items", []) if isinstance(existing_latest, dict) else []
+
+    etag_cache: Optional[Dict[str, Dict[str, str]]] = None
+    if fast_cloud:
+        loaded_etag = load_json_safe(CLOUD_RSS_ETAG_PATH, {})
+        etag_cache = loaded_etag if isinstance(loaded_etag, dict) else {}
+
+    known_idx = build_known_dedup_index(list(ledger.values()) + prev_items)
+    mode_tag = "FAST-CLOUD" if fast_cloud else "FULL"
+    print(f"[FinancePipeline:{mode_tag}] Discovering economic & financial articles (ETag={fast_cloud}, signals_only={signals_only})...")
+    candidates = discover_finance_candidates(
+        max_per_source=max_per_source,
+        max_age_days=2 if fast_cloud else 7,
+        allowed_sources=allowed_sources,
+        known_index=known_idx,
+        etag_cache=etag_cache,
+        max_workers=6,
+        fast_mode=fast_cloud,
+    )
     if total_limit > 0:
         candidates = candidates[:total_limit]
 
@@ -1559,23 +1616,42 @@ def run_finance_pipeline(
     re_enrich_items: List[Dict[str, Any]] = []
     to_crawl: List[Dict[str, Any]] = []
     has_fin_key = get_finance_api_key() is not None
+    prev_by_id = {str(p.get("id")): p for p in prev_items if isinstance(p, dict) and p.get("id")}
     for c in candidates:
         cid = make_finance_id(canonicalize_url(c["url"]))
-        cached = ledger.get(cid)
+        cached = ledger.get(cid) or prev_by_id.get(cid)
         if isinstance(cached, dict) and cached.get("is_substantive") and len(cached.get("paragraphs") or []) >= 3:
-            # Never re-crawl URL when cached body exists; only re-enrich with FINANCE_API_KEY if missing translation
-            if not skip_gemini and has_fin_key and not cached.get("paragraphs_zh"):
+            # Never re-crawl URL when cached body exists; retry Gemini if previously fallback or missing ZH body (full mode)
+            needs_enrich = (not cached.get("ai_enriched")) or (not signals_only and not cached.get("paragraphs_zh"))
+            if not skip_gemini and has_fin_key and needs_enrich:
                 re_enrich_items.append(cached)
             else:
                 reused_items.append(cached)
         else:
             to_crawl.append(c)
 
+    # Also auto-heal recent rule_fallback items sitting in latest_finance_news.json when Gemini is healthy
+    if not skip_gemini and has_fin_key:
+        queued_ids = {str(x.get("id")) for x in re_enrich_items}
+        for p_it in prev_items[:40]:
+            if (
+                isinstance(p_it, dict)
+                and p_it.get("id")
+                and str(p_it["id"]) not in queued_ids
+                and not p_it.get("ai_enriched")
+                and len(p_it.get("paragraphs") or []) >= 3
+            ):
+                re_enrich_items.append(p_it)
+                queued_ids.add(str(p_it["id"]))
+
     print(
-        f"[FinancePipeline] Candidates: {len(candidates)} | Cached: {len(reused_items)} | "
+        f"[FinancePipeline:{mode_tag}] Candidates: {len(candidates)} | Cached: {len(reused_items)} | "
         f"Re-enrich: {len(re_enrich_items)} | Crawling: {len(to_crawl)}",
         flush=True,
     )
+
+    if etag_cache is not None:
+        atomic_write_json(CLOUD_RSS_ETAG_PATH, etag_cache)
 
     crawled_items: List[Dict[str, Any]] = []
     if to_crawl:
@@ -1590,19 +1666,24 @@ def run_finance_pipeline(
     to_enrich = crawled_items + re_enrich_items
     enriched_new: List[Dict[str, Any]] = []
     if to_enrich:
-        print(f"[FinancePipeline] Enriching {len(to_enrich)} articles (FINANCE_API_KEY={'SET' if has_fin_key else 'RULE_ONLY'})...", flush=True)
+        print(f"[FinancePipeline:{mode_tag}] Enriching {len(to_enrich)} articles (FINANCE_API_KEY={'SET' if has_fin_key else 'RULE_ONLY'})...", flush=True)
         with ThreadPoolExecutor(max_workers=6) as pool:
-            futs = [pool.submit(enrich_with_gemini_or_fallback, it, skip_gemini, False) for it in to_enrich]
+            futs = [pool.submit(enrich_with_gemini_or_fallback, it, skip_gemini, signals_only) for it in to_enrich]
             for fut in as_completed(futs):
                 try:
                     enriched = fut.result()
                     enriched_new.append(enriched)
-                    ledger[enriched["id"]] = enriched
+                    existing_led = ledger.get(enriched["id"])
+                    if not isinstance(existing_led, dict) or _record_richness_score(enriched) >= _record_richness_score(existing_led):
+                        ledger[enriched["id"]] = enriched
                 except Exception as exc:
                     print(f"  [Enrich WARN] {exc}", flush=True)
 
-    existing_latest = load_json_safe(LATEST_FINANCE_PATH, {})
-    prev_items = existing_latest.get("items", []) if isinstance(existing_latest, dict) else []
+    if fast_cloud and not enriched_new and os.path.exists(SIGNALS_FEED_PATH) and os.path.exists(LATEST_FINANCE_PATH):
+        print(f"[FinancePipeline:{mode_tag}] 0 new/upgraded articles; skipped file rewrite & deploy.", flush=True)
+        out_unchanged = dict(existing_latest)
+        out_unchanged["new_count"] = 0
+        return out_unchanged
 
     by_id: Dict[str, Dict[str, Any]] = {}
     for it in prev_items + reused_items + enriched_new:
@@ -1620,7 +1701,9 @@ def run_finance_pipeline(
         it["quality_score"] = q_meta["quality_score"]
         it["quality_grade"] = q_meta["quality_grade"]
         it["quality_breakdown"] = q_meta["quality_breakdown"]
-        by_id[it["id"]] = it
+        iid = str(it["id"])
+        if iid not in by_id or _record_richness_score(it) >= _record_richness_score(by_id[iid]):
+            by_id[iid] = it
 
     # Exact normalized-title deduplication: keep higher quality_score -> crypto_relevance -> impact -> body depth
     _imp_rank = {"high": 3, "medium": 2, "low": 1}
@@ -1695,31 +1778,33 @@ def run_finance_pipeline(
         "items": [build_web_item(it) for it in merged_items],
     }
 
-    archive_items = load_json_safe(ARCHIVE_FINANCE_PATH, [])
-    if not isinstance(archive_items, list):
-        archive_items = []
-    arch_map = {it["id"]: it for it in archive_items if isinstance(it, dict) and it.get("id")}
-    for it in merged_items:
-        arch_map[it["id"]] = it
-    archive_sorted = sorted(arch_map.values(), key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:600]
-
-    ledger_sorted_keys = sorted(
-        ledger.keys(),
-        key=lambda k: str((ledger.get(k) or {}).get("raw_published_at") or ""),
-        reverse=True,
-    )[:600]
-    pruned_ledger = {k: ledger[k] for k in ledger_sorted_keys}
-
     atomic_write_json(LATEST_FINANCE_PATH, latest_payload)
     atomic_write_json(SIGNALS_FEED_PATH, signals_payload)
     atomic_write_jsonl(SIGNALS_JSONL_PATH, signal_records[:500])
-    atomic_write_json(ARCHIVE_FINANCE_PATH, archive_sorted)
-    atomic_write_json(FINANCE_LEDGER_PATH, pruned_ledger)
     atomic_write_json(PUBLIC_LATEST_FINANCE_PATH, web_payload)
     atomic_write_json(PUBLIC_SIGNALS_FEED_PATH, signals_payload)
 
+    if not skip_archive_write:
+        archive_items = load_json_safe(ARCHIVE_FINANCE_PATH, [])
+        if not isinstance(archive_items, list):
+            archive_items = []
+        arch_map = {it["id"]: it for it in archive_items if isinstance(it, dict) and it.get("id")}
+        for it in merged_items:
+            arch_map[it["id"]] = it
+        archive_sorted = sorted(arch_map.values(), key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:600]
+
+        ledger_sorted_keys = sorted(
+            ledger.keys(),
+            key=lambda k: str((ledger.get(k) or {}).get("raw_published_at") or ""),
+            reverse=True,
+        )[:600]
+        pruned_ledger = {k: ledger[k] for k in ledger_sorted_keys}
+        atomic_write_json(ARCHIVE_FINANCE_PATH, archive_sorted)
+        atomic_write_json(FINANCE_LEDGER_PATH, pruned_ledger)
+
+    latest_payload["new_count"] = len(enriched_new)
     print(
-        f"[FinancePipeline] Done: {len(merged_items)} total items "
+        f"[FinancePipeline:{mode_tag}] Done: {len(merged_items)} total items "
         f"(new={len(enriched_new)}, high_impact={market_pulse['high_impact_count']}, "
         f"crypto={market_pulse['crypto_relevant_count']})"
     )
@@ -1756,11 +1841,12 @@ def run_local_lite_finance_crawl(
     print(f"[LocalLite] Scanning {len(target_sources)} core sources (no images, ETag+Title dedup)...", flush=True)
     candidates = discover_finance_candidates(
         max_per_source=max_per_source,
-        max_age_days=3,
+        max_age_days=2,
         allowed_sources=target_sources,
         known_index=known_idx,
         etag_cache=etag_cache,
-        max_workers=2,
+        max_workers=3,
+        fast_mode=True,
     )
     if total_limit > 0:
         candidates = candidates[:total_limit]
@@ -1850,7 +1936,8 @@ def main() -> None:
     parser.add_argument("--total-limit", type=int, default=45, help="Max total candidates to crawl per run (default: 45)")
     parser.add_argument("--skip-gemini", action="store_true", help="Skip FINANCE_API_KEY Gemini call and use rule-based signals")
     parser.add_argument("--local-lite", action="store_true", help="Run zero-image low-CPU local failover crawl isolated from public/")
-    parser.add_argument("--signals-only", action="store_true", help="Use compact signal-only prompt (default in --local-lite)")
+    parser.add_argument("--fast-cloud", action="store_true", help="Fast cloud wire mode: ETag RSS + mandatory Gemini signals_only + skip 29MB archive/ledger churn")
+    parser.add_argument("--signals-only", action="store_true", help="Use compact signal-only prompt (default in --local-lite / --fast-cloud)")
     parser.add_argument("--sources", type=str, default="", help="Comma-separated source names filter")
     parser.add_argument("--watch", action="store_true", help="Run continuously on an interval")
     parser.add_argument("--interval-minutes", type=float, default=30.0, help="Watch interval in minutes (default: 30)")
@@ -1867,11 +1954,30 @@ def main() -> None:
                 allowed_sources=src_filter or LOCAL_LITE_SOURCES,
                 signals_only=True,
             )
+        elif args.fast_cloud:
+            res = run_finance_pipeline(
+                max_per_source=min(args.max_per_source, 4) if args.max_per_source == 5 else args.max_per_source,
+                total_limit=min(args.total_limit, 24) if args.total_limit == 45 else args.total_limit,
+                skip_gemini=args.skip_gemini,
+                fast_cloud=True,
+                allowed_sources=src_filter,
+                signals_only=True,
+                skip_archive_write=True,
+            )
+            gh_out = os.environ.get("GITHUB_OUTPUT")
+            if gh_out:
+                try:
+                    with open(gh_out, "a", encoding="utf-8") as gf:
+                        gf.write(f"new_count={int(res.get('new_count') or 0)}\n")
+                except Exception:
+                    pass
         else:
             run_finance_pipeline(
                 max_per_source=args.max_per_source,
                 total_limit=args.total_limit,
                 skip_gemini=args.skip_gemini,
+                allowed_sources=src_filter,
+                signals_only=args.signals_only,
             )
 
     if args.watch:
