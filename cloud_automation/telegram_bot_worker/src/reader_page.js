@@ -735,7 +735,15 @@ const READER_JS = String.raw`(function () {
 
   function renderParagraphsHtml(paragraphs, isFin, isCjk) {
     return (paragraphs || []).map(function (p, idx) {
-      var text = String(p || "").trim();
+      var text = String(p || "")
+        .replace(/\s*[\[\(（]\s*(?:(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源|摄影)\s*[:：]\s*[^\]\)）]{2,90}?\s*[\]\)）]\s*/gi, " ")
+        .replace(/(?:^|[\s.!?])(?:image|photo|picture|illustration)\s*(?:source|credit)\s*[:：]\s*[^.\n;!?]{2,90}?(?:\.|$)\s*/gi, " ")
+        .replace(/\s*(?:图片来源|图片说明|图片署名|图源)\s*[:：]\s*[^。！？\n]{2,60}?(?:[。.]|$)\s*/g, " ")
+        .replace(/\s*Missed\s+Nvidia\s+in\s+2009\?\s*This\s+Rare\s+Signal\s+Is\s+Flashing\s+Again[\s\S]*?(?:Continue\s*[»›]|$)/gi, " ")
+        .replace(/\s*(?:2009\s*年错过了英伟达|错过了\s*2009\s*年的英伟达)[？?][\s\S]*?(?:继续阅读\s*[»›]|$)/gi, " ")
+        .replace(/\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读)[\s\S]*$/gi, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim();
       if (!text) return "";
       var isFirst = idx === 0 && (isCjk ? text.length >= 22 : text.length >= 42);
       var isSubhead = idx > 0 && ((isCjk && text.length <= 32 && !/[。！？!?；;：:]$/.test(text)) || (!isCjk && text.length <= 58 && !/[.!?:;]$/.test(text)));

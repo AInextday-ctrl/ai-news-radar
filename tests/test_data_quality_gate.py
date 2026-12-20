@@ -721,6 +721,9 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("native_ad_zh", re.compile(r"这是原生广告的标题|点击此处阅读更多[。.]?\s*[（\(]赞助[）\)]|免费将\s*stocktwits\s*每日速递发送至您的收件箱", re.I)),
         ("story_orig_pub", re.compile(r"\bthis\s+story\s+was\s+originally\s+published\b", re.I)),
         ("the_block_follow", re.compile(r"\bthe\s+block\s+newsletters\s+here\b", re.I)),
+        ("inline_image_credit", re.compile(r"(?:\b(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片署名|图源)\s*[:：]\s*\S{2,}", re.I)),
+        ("motley_fool_inline_nvidia", re.compile(r"\bmissed\s+nvidia\s+in\s+2009\?\s*this\s+rare\s+signal|2009\s*年错过了英伟达[？?]|错过了\s*2009\s*年的英伟达[？?]", re.I)),
+        ("decoder_plus_upsell", re.compile(r"(?:keep|continue)\s+reading\s+with\s+the\s+decoder\+|使用解码器\+继续阅读", re.I)),
     ]
 
     leak_hits = []

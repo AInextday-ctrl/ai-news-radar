@@ -4440,3 +4440,35 @@ test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits
   assert.ok(!JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:bundle:"), "AI Worker must not emit bundle checkout callbacks");
   assert.ok(JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:ai:quarter"), "AI Worker must redirect legacy bundle link to AI plan");
 });
+
+test("paginateArticleBody strips inline EN/ZH image credits, Motley Fool promos and DECODER+ upsells", () => {
+  const zhRes = paginateArticleBody({
+    rawBody:
+      "美联储主席凯文·沃什正明确其政策优先事项。图片来源：美联储官方照片。核心要点：主要指数创下新高。\n\n" +
+      "2009年错过了英伟达？这个罕见的信号再次闪现。多年来首次，同样的信号正在闪现。继续阅读 »\n\n" +
+      "随后他发表了重要讲话。",
+    lang: "zh",
+    sourceName: "Financial Times",
+    page: 1,
+  });
+  assert.ok(!zhRes.html.includes("图片来源"), "ZH Telegram body must never keep inline 图片来源");
+  assert.ok(!zhRes.html.includes("美联储官方照片"), "ZH Telegram body must strip official photo credit");
+  assert.ok(!zhRes.html.includes("错过了英伟达"), "ZH Telegram body must strip Motley Fool Nvidia upsell");
+  assert.ok(zhRes.html.includes("核心要点"), "Legitimate editorial prose must be preserved");
+  assert.ok(zhRes.html.includes("随后他发表了重要讲话"), "Following paragraph must remain intact");
+
+  const enRes = paginateArticleBody({
+    rawBody:
+      "Fed Chair Kevin Warsh is making priorities clear. Image source: Official Federal Reserve Photo. Stocks hit highs. [Image Credit: Vanguard]\n\n" +
+      "Missed Nvidia in 2009? This Rare Signal Is Flashing Again. Continue »\n\n" +
+      "### Keep reading with THE DECODER+\n\nFinish this article and get full access.",
+    lang: "en",
+    sourceName: "Financial Times",
+    page: 1,
+  });
+  assert.ok(!enRes.html.includes("Image source:"), "EN Telegram body must never keep Image source:");
+  assert.ok(!enRes.html.includes("Image Credit:"), "EN Telegram body must never keep [Image Credit:]");
+  assert.ok(!enRes.html.includes("Missed Nvidia in 2009"), "EN Telegram body must strip Motley Fool promo");
+  assert.ok(!enRes.html.includes("THE DECODER+"), "EN Telegram body must strip DECODER+ paywall upsell");
+  assert.ok(enRes.html.includes("Stocks hit highs."), "Legitimate EN prose must remain intact");
+});

@@ -1534,7 +1534,21 @@ def build_news_html(item: Dict[str, Any], is_zh: bool = False, related_news: Lis
                 "dom_order": img_entry.get("dom_order") if isinstance(img_entry, dict) and isinstance(img_entry.get("dom_order"), int) else None,
             })
 
-        from crawlers.content_filters import clean_article_paragraphs
+        from crawlers.content_filters import clean_article_paragraphs, extract_cover_credit_from_paragraphs
+        if not str(item.get("image_caption") or "").strip():
+            _found_cap_en = extract_cover_credit_from_paragraphs(
+                [p for p in str(item.get("article_content_en") or item.get("article_content") or "").split("\n\n") if p.strip()]
+                or (item.get("paragraphs") if isinstance(item.get("paragraphs"), list) else [])
+            )
+            if _found_cap_en:
+                item["image_caption"] = _found_cap_en
+        if not str(item.get("image_caption_zh") or "").strip():
+            _found_cap_zh = extract_cover_credit_from_paragraphs(
+                [p for p in str(item.get("article_content_zh") or "").split("\n\n") if p.strip()]
+                or (item.get("paragraphs_zh") if isinstance(item.get("paragraphs_zh"), list) else [])
+            )
+            if _found_cap_zh:
+                item["image_caption_zh"] = _found_cap_zh
         paras = clean_article_paragraphs(
             paras,
             inline_images=usable_images,
@@ -1605,6 +1619,21 @@ def build_news_html(item: Dict[str, Any], is_zh: bool = False, related_news: Lis
         """
 
     related_html = ""
+    _hero_cap_raw = (
+        (item.get("image_caption_zh") or item.get("image_caption") or "")
+        if is_zh
+        else (item.get("image_caption") or "")
+    ).strip()
+    if is_zh and not _hero_cap_raw:
+        _hero_cap_raw = str(item.get("image_caption") or "").strip()
+    elif not is_zh and _hero_cap_raw and re.search(r"[\u4e00-\u9fa5]", _hero_cap_raw):
+        _hero_cap_raw = ""
+    _hero_is_dummy = (not _hero_cap_raw) or (_hero_cap_raw.lower() in ("field scene", "article image", "image", "photo", "现场图景", "配图", "资讯原文配图"))
+    hero_cover_caption_html = (
+        f'<figcaption class="px-6 py-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200/70 dark:border-slate-800/70 text-center font-medium leading-snug">📷 {escape(_hero_cap_raw)}</figcaption>'
+        if (image_url and "og-default" not in image_url and not _hero_is_dummy)
+        else ""
+    )
     if related_news:
         cards = []
         for rn in related_news[:4]:
@@ -1906,15 +1935,18 @@ def build_news_html(item: Dict[str, Any], is_zh: bool = False, related_news: Lis
     <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
       
       <!-- Preview Image -->
-      <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-        <img src="{image_url}" alt="{escape(title)}" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-            {source_label}: {escape(source_name)}
-          </span>
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="{image_url}" alt="{escape(title)}" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              {source_label}: {escape(source_name)}
+            </span>
+          </div>
         </div>
-      </div>
+        {hero_cover_caption_html}
+      </figure>
 
       <!-- Info Body -->
       <div class="p-6 sm:p-10 lg:p-12">

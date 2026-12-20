@@ -127,13 +127,24 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
             or is_editorial_noise_or_watermark(t)
         )
 
-    # 1. Clean English & Chinese paragraph arrays
+    # 1. Clean English & Chinese paragraph arrays (migrating inline image credits out of body -> cover caption)
+    def _capture_cover_credit(raw_text: str, is_zh_cap: bool = False) -> str:
+        nonlocal changed
+        cleaned_txt, found_credits = extract_and_strip_image_credits(raw_text)
+        if found_credits:
+            cap_key = "image_caption_zh" if is_zh_cap else "image_caption"
+            existing = str(item.get(cap_key) or "").strip()
+            if not existing:
+                item[cap_key] = found_credits[0]
+            changed = True
+        return cleaned_txt
+
     clean_en_paras: List[str] = []
     if isinstance(item.get("paragraphs"), list):
         orig_en = list(item["paragraphs"])
         tmp_en: List[str] = []
         for idx_p, p in enumerate(orig_en):
-            cp = _clean_line(str(p))
+            cp = _clean_line(_capture_cover_credit(str(p), is_zh_cap=False))
             if _is_noise_para(cp):
                 continue
             if is_truncated_paragraph(cp) and idx_p >= max(0, len(orig_en) - 2):
@@ -154,7 +165,7 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
         orig_zh = list(item["paragraphs_zh"])
         tmp_zh: List[str] = []
         for idx_p, p in enumerate(orig_zh):
-            cp = _clean_line(str(p), is_zh=True)
+            cp = _clean_line(_capture_cover_credit(str(p), is_zh_cap=True), is_zh=True)
             if _is_noise_para(cp):
                 continue
             if is_truncated_paragraph(cp) and idx_p >= max(0, len(orig_zh) - 2):
@@ -471,6 +482,11 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bget\s+the\s+admissions\s+edge\s+with\b", re.I),
     re.compile(r"\bphoto\s+by\s+[^.\n]{2,60}\s+photography\.\s*visit\s+(?:his|her|their)\s+personal\s+website\b", re.I),
     re.compile(r"\bcourtesy\s+of\s+[^.\n]{2,60}\.\s*screengrab\s+from\b", re.I),
+    re.compile(r"\bmissed\s+nvidia\s+in\s+2009\?\s*this\s+rare\s+signal\s+is\s+flashing\s+again\b", re.I),
+    re.compile(r"2009\s*年错过了英伟达[？?]\s*这个罕见的信号再次闪现|错过了\s*2009\s*年的英伟达[？?]", re.I),
+    re.compile(r"\bfor\s+the\s+first\s+time\s+in\s+years,\s*that\s+same\s+[“\"']total\s+conviction[”\"']\s+signal\b", re.I),
+    re.compile(r"在\s*X\s*平台上关注\s*[^。，,\n]{2,50}?\s*(?:，|,)?\s*并在\s*Instagram\s*上关注", re.I),
+    re.compile(r"^\s*follow\s+[^.\n]{2,60}\s+on\s+x\s+@[\w_]+\s+and\s+on\s+instagram\.?\s*$", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -478,10 +494,12 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"^\s*(?:log\s*in|sign\s*in)\s+to\s+(?:keep\s+reading|continue|access)\b", re.I),
     re.compile(r"^\s*(?:subscribe|join\s+now)\s+to\s+(?:keep\s+reading|continue|access|read)\b", re.I),
     re.compile(r"^\s*to\s+continue\s+reading,?\s*(?:please\s+)?(?:log\s*in|subscribe|sign\s*in)\b", re.I),
-    re.compile(r"continue\s+reading\s+with\s+the\s+decoder\+?", re.I),
+    re.compile(r"(?:continue|keep)\s+reading\s+with\s+the\s+decoder\+?", re.I),
+    re.compile(r"^\s*(?:finish\s+this\s+article\s+and\s+get\s+full\s+access|use\s+ask\s+ai\s+to\s+explore\s+different\s+perspectives|join\s+the\s+discussion\s+in\s+the\s+comments|prices\s+are\s+in\s+usd\s+before\s+tax|six\s+issues\s+of\s+frontier\s+radar\s+a\s+year)\b", re.I),
+    re.compile(r"(?:使用解码器\+继续阅读|完成本文并获得对\s*Plus\s*存档的完全访问权限|前沿雷达[：:]?\s*每年\s*六\s*期|前沿雷达[：:]?\s*每年\s*\d+\s*次深潜|使用\s*Ask\s*AI\s*探索不同的观点|价格以税前美元计算)", re.I),
     re.compile(r"^\s*every\s+plus\s+article\s+and\s+the\s+full\s+archive\b", re.I),
     re.compile(r"^\s*frontier\s+radar:\s*\d+\s+deep\s+dives\s+a\s+year\b", re.I),
-    re.compile(r"^(?:#{1,4}\s*)?(?:continue\s+reading\s+with|unlock\s+this\s+article|become\s+a\s+member\s+to\s+read)\b", re.I),
+    re.compile(r"^(?:#{1,4}\s*)?(?:(?:continue|keep)\s+reading\s+with|unlock\s+this\s+article|become\s+a\s+member\s+to\s+read)\b", re.I),
     re.compile(r"\b(?:already a subscriber|already have an account)\??\s+(?:log\s*in|sign\s*in)\b", re.I),
     re.compile(r"\byou have reached your maximum number of saved items\b", re.I),
     re.compile(r"\b(?:you have reached your|reached your)\s+(?:free\s+)?(?:article|reading)\s+limit\b", re.I),
@@ -664,8 +682,12 @@ def strip_glued_editorial_prefixes(text: str) -> str:
     t = re.sub(r"\s*\(AP\s+Photo/[^)]{2,80}\)\s*", " ", t, flags=re.I).strip()
     t = re.sub(r"\s*Photo\s+by\s+[^.\n]{2,60}\s+Photography\.\s*Visit\s+(?:his|her|their)\s+personal\s+website[^.]*\.?\s*$", "", t, flags=re.I).strip()
     t = re.sub(r"\s*Courtesy\s+of\s+[^.\n]{2,60}\.\s*Screengrab\s+from[^.]*\.?\s*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*图片来源\s*[:：][^。]{2,50}[。.]\s*", " ", t).strip()
+    t, _ = extract_and_strip_image_credits(t)
     t = re.sub(r"\s*这是原生广告的标题[。.]?\s*", " ", t).strip()
+    t = re.sub(r"\s*Missed\s+Nvidia\s+in\s+2009\?\s*This\s+Rare\s+Signal\s+Is\s+Flashing\s+Again\.?.*?(?:Continue\s*[»›]|$)", " ", t, flags=re.I | re.S).strip()
+    t = re.sub(r"\s*(?:2009\s*年错过了英伟达|错过了\s*2009\s*年的英伟达)[？?].*?(?:继续阅读\s*[»›]|$)", " ", t, flags=re.I | re.S).strip()
+    t = re.sub(r"\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读).*$", "", t, flags=re.I | re.S).strip()
+    t = re.sub(r"\s*在\s*X\s*平台上关注[^。]{2,60}并在\s*Instagram\s*上关注[。.]?\s*$", "", t, flags=re.I).strip()
     t = re.sub(r"\s*最重要新闻的免费每日摘要[。.]?\s*", " ", t).strip()
     t = re.sub(r"\s*免费将\s*Stocktwits\s*每日速递发送至您的收件箱[。.]?\s*", " ", t, flags=re.I).strip()
     t = re.sub(r"\s*（您现在可以订阅我们的[^）]{0,40}WhatsApp\s*频道）\s*(?:（追踪\s*Sensex[^）]{0,80}）)?\s*", " ", t, flags=re.I).strip()
@@ -697,6 +719,55 @@ def is_newsletter_or_promo_noise(text: str) -> bool:
         return False
     t = text.strip()
     return any(rx.search(t) for rx in NEWSLETTER_PROMO_INDICATORS)
+
+
+INLINE_IMAGE_CREDIT_RES: Tuple[re.Pattern, ...] = (
+    # Bracketed / parenthesized image source or credit (e.g. "[Image Credit: Vanguard]", "(Image credit: Microsoft)", "（图片来源：新华社）")
+    re.compile(r"\s*[\[\(（]\s*((?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源|摄影)\s*[:：]\s*([^\]\)）]{2,90}?)\s*[\]\)）]\s*", re.I),
+    # Bare English sentence credit (e.g. "Image source: Official Federal Reserve Photo.", "Image source: Getty Images.")
+    re.compile(r"(?:^|(?<=[\s.!?]))((?:image|photo|picture|illustration)\s*(?:source|credit))\s*[:：]\s*([^.\n;!?]{2,90}?)(?:\.|(?=$))\s*", re.I),
+    # Bare Chinese sentence credit (e.g. "图片来源：美联储官方照片。")
+    re.compile(r"\s*(图片来源|图片说明|图片署名|图源)\s*[:：]\s*([^。！？\n]{2,60}?)(?:[。.]|(?=$))\s*"),
+)
+
+
+def extract_and_strip_image_credits(text: str) -> Tuple[str, List[str]]:
+    """
+    Extract inline image source/credit attributions from editorial prose and strip them out.
+    Returns (cleaned_text, extracted_credits), where each credit is normalized for <figcaption> display.
+    """
+    if not text:
+        return "", []
+    cleaned = str(text)
+    credits: List[str] = []
+    seen: set = set()
+    for rx in INLINE_IMAGE_CREDIT_RES:
+        def _repl(m: re.Match) -> str:
+            label = re.sub(r"\s+", " ", str(m.group(1) or "").strip())
+            val = re.sub(r"\s+", " ", str(m.group(2) or "").strip().rstrip(".,;。；"))
+            if val and len(val) >= 2:
+                sep = "：" if re.search(r"[\u4e00-\u9fa5]", label) else ": "
+                full = f"{label}{sep}{val}"
+                low = full.lower()
+                if low not in seen:
+                    seen.add(low)
+                    credits.append(full)
+            return " "
+
+        cleaned = rx.sub(_repl, cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+    return cleaned, credits
+
+
+def extract_cover_credit_from_paragraphs(paragraphs: Iterable[Any]) -> str:
+    """Return the first inline image credit found across paragraph text (for website <figcaption>)."""
+    if not paragraphs:
+        return ""
+    for p in paragraphs:
+        _, found = extract_and_strip_image_credits(str(p or ""))
+        if found:
+            return found[0]
+    return ""
 
 
 def is_photo_caption_or_credit(
@@ -1034,6 +1105,18 @@ def scrub_poisoned_news_item(item: Dict[str, Any]) -> bool:
     cover_cap = item.get("image_caption")
 
     raw_en = item.get("paragraphs") if isinstance(item.get("paragraphs"), list) else []
+    raw_zh_pre = item.get("paragraphs_zh") if isinstance(item.get("paragraphs_zh"), list) else []
+    if not str(item.get("image_caption") or "").strip():
+        _cap_en = extract_cover_credit_from_paragraphs(raw_en)
+        if _cap_en:
+            item["image_caption"] = _cap_en
+            scrubbed = True
+    if not str(item.get("image_caption_zh") or "").strip():
+        _cap_zh = extract_cover_credit_from_paragraphs(raw_zh_pre)
+        if _cap_zh:
+            item["image_caption_zh"] = _cap_zh
+            scrubbed = True
+    cover_cap = item.get("image_caption")
     raw_en_joined = "\n\n".join(str(p or "") for p in raw_en)
     whole_doc_flagged, _ = detect_low_value_roundup_or_promo(
         title=str(item.get("title") or ""),

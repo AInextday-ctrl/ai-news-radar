@@ -447,7 +447,15 @@
       btnZh.style.display = parasZh.length ? '' : 'none';
     }
 
-    const visibleParas = modalExpanded ? activeParas : activeParas.slice(0, 4);
+    const stripInlineCredits = (s) => String(s || '')
+      .replace(/\s*[\[\(（]\s*(?:(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源|摄影)\s*[:：]\s*[^\]\)）]{2,90}?\s*[\]\)）]\s*/gi, ' ')
+      .replace(/(?:^|(?<=[\s.!?]))(?:image|photo|picture|illustration)\s*(?:source|credit)\s*[:：]\s*[^.\n;!?]{2,90}?(?:\.|(?=$))\s*/gi, ' ')
+      .replace(/\s*(?:图片来源|图片说明|图片署名|图源)\s*[:：]\s*[^。！？\n]{2,60}?(?:[。.]|(?=$))\s*/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    const visibleParas = (modalExpanded ? activeParas : activeParas.slice(0, 4))
+      .map((p) => stripInlineCredits(p))
+      .filter((p) => p && !/missed\s+nvidia\s+in\s+2009\?|2009\s*年错过了英伟达/i.test(p));
     if (textEl) {
       textEl.innerHTML = visibleParas.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
     }
@@ -487,12 +495,37 @@
 
     const imgWrap = document.getElementById('fin-modal-image-wrap');
     const imgEl = document.getElementById('fin-modal-image');
+    const imgCapEl = document.getElementById('fin-modal-image-caption');
     if (imgWrap && imgEl) {
       if (isValidImage(item.image_url)) {
         imgEl.src = item.image_url;
         imgWrap.classList.remove('hidden');
+        if (imgCapEl) {
+          let coverCap = String((isZh ? (item.image_caption_zh || item.image_caption) : item.image_caption) || '').trim();
+          if (!coverCap) {
+            const probeParas = (isZh ? (item.paragraphs_zh || []).concat(item.paragraphs || []) : (item.paragraphs || []));
+            for (const pp of probeParas) {
+              const mm = String(pp || '').match(/(?:[\[\(（]\s*)?((?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源)\s*[:：]\s*([^\]\)）。！？\n.]{2,80})/i);
+              if (mm) {
+                coverCap = `${mm[1].trim()}${/[\u4e00-\u9fa5]/.test(mm[1]) ? '：' : ': '}${mm[2].trim().replace(/[.,;。；]+$/, '')}`;
+                break;
+              }
+            }
+          }
+          if (coverCap && !/^(?:field scene|article image|image|photo|现场图景|配图|资讯原文配图)$/i.test(coverCap)) {
+            imgCapEl.textContent = `📷 ${coverCap}`;
+            imgCapEl.classList.remove('hidden');
+          } else {
+            imgCapEl.textContent = '';
+            imgCapEl.classList.add('hidden');
+          }
+        }
       } else {
         imgWrap.classList.add('hidden');
+        if (imgCapEl) {
+          imgCapEl.textContent = '';
+          imgCapEl.classList.add('hidden');
+        }
       }
     }
 

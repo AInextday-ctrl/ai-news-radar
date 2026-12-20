@@ -26,12 +26,33 @@ export function applyCjkSpacing(text = "") {
 }
 
 /**
+ * Strips inline image source/credit attributions (EN & ZH) and leaked advertorial/paywall blocks
+ * so Telegram channels, DMs, and paginated cards never show photo credits inside article prose.
+ */
+export function stripInlineImageCreditsAndNoise(text = "") {
+  let s = String(text || "");
+  if (!s) return "";
+  s = s
+    .replace(/\s*[\[\(（]\s*(?:(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源|摄影)\s*[:：]\s*[^\]\)）]{2,90}?\s*[\]\)）]\s*/gi, " ")
+    .replace(/(?:^|(?<=[\s.!?]))(?:image|photo|picture|illustration)\s*(?:source|credit)\s*[:：]\s*[^.\n;!?]{2,90}?(?:\.|(?=$))\s*/gi, " ")
+    .replace(/\s*(?:图片来源|图片说明|图片署名|图源)\s*[:：]\s*[^。！？\n]{2,60}?(?:[。.]|(?=$))\s*/g, " ")
+    .replace(/\s*Missed\s+Nvidia\s+in\s+2009\?\s*This\s+Rare\s+Signal\s+Is\s+Flashing\s+Again\.?.*?(?:Continue\s*[»›]|$)/gis, " ")
+    .replace(/\s*(?:2009\s*年错过了英伟达|错过了\s*2009\s*年的英伟达)[？?].*?(?:继续阅读\s*[»›]|$)/gis, " ")
+    .replace(/\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读)[\s\S]*$/gi, " ")
+    .replace(/\s*在\s*X\s*平台上关注[^。]{2,60}并在\s*Instagram\s*上关注[。.]?\s*/gi, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return s;
+}
+
+/**
  * Splits overly dense paragraphs into airy 2-3 sentence blocks.
  */
 export function splitIntoAiryParagraphs(rawText = "", lang = "en") {
   const normalized = String(rawText || "")
     .replace(/\r\n/g, "\n")
     .replace(/\u3000/g, " ")
+    .replace(/\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读)[\s\S]*$/gi, "")
     .trim();
 
   if (!normalized) return [];
@@ -42,7 +63,7 @@ export function splitIntoAiryParagraphs(rawText = "", lang = "en") {
   const initialBlocks = normalized
     .split(/\n+/)
     .map((p) => {
-      const cleaned = p.replace(/\s+/g, " ").trim();
+      const cleaned = stripInlineImageCreditsAndNoise(p.replace(/\s+/g, " ").trim());
       return cjk ? applyCjkSpacing(cleaned) : cleaned;
     })
     .filter(Boolean);

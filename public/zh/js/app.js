@@ -9687,8 +9687,14 @@ AI资讯雷达=رادار الذكاء الاصطناعي
         return `<p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal">${styledContent}</p>`;
       };
 
-      // 组装段落与正文穿插配图/内嵌视频（过滤返佣/订阅/促销广告段 + 全量配图与视频按精确锚点渲染）
-      const modalPromoParaRe = /(?:when you purchase through links in our articles|we may earn a (?:small )?commission|doesn['’]t affect our editorial independence|income earning auto affiliate links|pay a year upfront|then \$\d+\s*per month|complete digital access|essential digital access|subscribe to .{0,30} newsletter|sign up for .{0,30} newsletter|posts from this topic will be added to your daily email digest|where was nvidia['’]s security team\?|通过我们文章中的链接购买|可能会赚取少量佣金|不影响我们的编辑独立性|联盟链接)/i;
+      // 组装段落与正文穿插配图/内嵌视频（过滤返佣/订阅/促销广告段与内联图片来源 + 全量配图与视频按精确锚点渲染）
+      const modalPromoParaRe = /(?:when you purchase through links in our articles|we may earn a (?:small )?commission|doesn['’]t affect our editorial independence|income earning auto affiliate links|pay a year upfront|then \$\d+\s*per month|complete digital access|essential digital access|subscribe to .{0,30} newsletter|sign up for .{0,30} newsletter|posts from this topic will be added to your daily email digest|where was nvidia['’]s security team\?|missed\s+nvidia\s+in\s+2009\?|2009\s*年错过了英伟达|keep\s+reading\s+with\s+the\s+decoder\+|使用解码器\+继续阅读|通过我们文章中的链接购买|可能会赚取少量佣金|不影响我们的编辑独立性|联盟链接)/i;
+      const stripInlineCreditText = (s) => String(s || '')
+        .replace(/\s*[\[\(（]\s*(?:(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源|摄影)\s*[:：]\s*[^\]\)）]{2,90}?\s*[\]\)）]\s*/gi, ' ')
+        .replace(/(?:^|(?<=[\s.!?]))(?:image|photo|picture|illustration)\s*(?:source|credit)\s*[:：]\s*[^.\n;!?]{2,90}?(?:\.|(?=$))\s*/gi, ' ')
+        .replace(/\s*(?:图片来源|图片说明|图片署名|图源)\s*[:：]\s*[^。！？\n]{2,60}?(?:[。.]|(?=$))\s*/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
       const mapSlot = (rawAp) => {
         if (rawAp < 0) return -1;
         if (isZh && refParaCount > 1 && total > 1 && total !== refParaCount) {
@@ -9772,8 +9778,9 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       const elements = [];
       emitMediaForSlot(-1);
       for (let i = 0; i < rawParas.length; i++) {
-        if (!modalPromoParaRe.test(String(rawParas[i] || ''))) {
-          elements.push(renderPara(rawParas[i], i));
+        const cleanedPara = stripInlineCreditText(rawParas[i]);
+        if (cleanedPara && !modalPromoParaRe.test(cleanedPara)) {
+          elements.push(renderPara(cleanedPara, i));
         }
         emitMediaForSlot(i);
       }
@@ -10062,10 +10069,33 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       });
 
       if (imageWrapEl && imageEl) {
+        const imageCapEl = document.getElementById('ai-modal-image-caption');
         if (validImages.length > 0) {
           imageEl.src = validImages[0];
           imageEl.alt = cleanTitle || '资讯原文配图';
           imageWrapEl.classList.remove('hidden');
+
+          if (imageCapEl) {
+            let heroCap = String((isZh ? (item.image_caption_zh || item.image_caption) : item.image_caption) || '').trim();
+            if (!heroCap) {
+              const probeList = [].concat(isZh ? (item.paragraphs_zh || []) : [], item.paragraphs || []);
+              for (const pp of probeList) {
+                const mm = String(pp || '').match(/(?:[\[\(（]\s*)?((?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片说明|图片署名|图源)\s*[:：]\s*([^\]\)）。！？\n.]{2,80})/i);
+                if (mm) {
+                  heroCap = `${mm[1].trim()}${/[\u4e00-\u9fa5]/.test(mm[1]) ? '：' : ': '}${mm[2].trim().replace(/[.,;。；]+$/, '')}`;
+                  break;
+                }
+              }
+            }
+            const isHeroDummy = !heroCap || /^(?:field scene|article image|image|photo|现场图景|配图|资讯原文配图)$/i.test(heroCap);
+            if (!isHeroDummy) {
+              imageCapEl.textContent = `📷 ${heroCap}`;
+              imageCapEl.classList.remove('hidden');
+            } else {
+              imageCapEl.textContent = '';
+              imageCapEl.classList.add('hidden');
+            }
+          }
 
           if (galleryStripEl) {
             if (validImages.length > 1) {
