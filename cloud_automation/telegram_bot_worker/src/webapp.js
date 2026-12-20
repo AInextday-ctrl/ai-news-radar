@@ -6,6 +6,7 @@
 
 import { getArticlePointCost, getMiniAppConfig, getQuotas, getWorkerTrackMode } from "./config.js";
 import {
+  getArchiveLibraryPage,
   getArticlesByIds,
   getUserDailyQuotaState,
   isUserAiVip,
@@ -13,6 +14,7 @@ import {
   isUserVipForArticle,
   performDailyCheckin,
   recordArticleRead,
+  searchArticles,
   setUserLanguage,
   upsertUser,
 } from "./db.js";
@@ -29,14 +31,13 @@ import {
   extractArticlePlayableVideos,
   isCreditUnlockableCategory,
   isFreeSampleItem,
-  normalizeArticleImageUrl,
   parseArticleToolMeta,
   parseJsonArray,
   parseXArticleMeta,
   splitIntoAiryParagraphs,
 } from "./formatter.js";
 import { rankCelebrityFeedArticles } from "./broadcaster.js";
-import { getLocalizedArticle } from "./translator.js";
+import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 
 const enc = new TextEncoder();
 
@@ -709,7 +710,188 @@ export async function handleWebAppRequest(request, env) {
     return buildArticleResponse(request, env, user, lang, target, cfg);
   }
 
+  // 5. Persistent Reading Hall catalog (`POST /api/webapp/feed`)
+  if (url.pathname === "/api/webapp/feed") {
+    return handleFeedRequest(request, env, user, lang, body || {}, cfg);
+  }
+
   return webAppJson(request, { ok: false, error: "Unknown WebApp endpoint" }, 404);
+}
+
+async function handleFeedRequest(request, env, user, lang, body, cfg) {
+  const defaultTab = getWorkerTrackMode(env) === "finance" ? "finance" : "news";
+  const rawTab = String(body?.tab || defaultTab).toLowerCase().trim();
+  const tab = ["news", "finance", "celebrity", "tools"].includes(rawTab) ? rawTab : defaultTab;
+  const page = Math.max(1, parseInt(String(body?.page || "1"), 10) || 1);
+  const sort = String(body?.sort || "latest").toLowerCase() === "score" ? "score" : "latest";
+  const query = String(body?.query || "").trim().slice(0, 80);
+  const pageSize = 12;
+
+  const quotas = getQuotas(env);
+  const qState = await getUserDailyQuotaState(env, user.user_id);
+  const aiVip = isUserAiVip(user);
+  const finVip = isUserFinVip(user);
+  const isCjk = ["zh-hans", "zh-hant", "ja", "ko"].includes(String(lang || "en").toLowerCase());
+
+  let total = 0;
+  let totalPages = 1;
+  let safePage = 1;
+  let itemsDto = [];
+
+  if (tab === "news" || tab === "finance") {
+    const isFin = tab === "finance";
+    const hasVip = isFin ? finVip : aiVip;
+    let pageItems = [];
+    if (query) {
+      const hits = await searchArticles(env, query, 24, { trackFilter: isFin ? "finance" : "ai" });
+      total = hits.length;
+      totalPages = Math.max(1, Math.ceil(total / pageSize));
+      safePage = Math.min(page, totalPages);
+      pageItems = hits.slice((safePage - 1) * pageSize, safePage * pageSize);
+    } else {
+      const lib = await getArchiveLibraryPage(env, {
+        track: isFin ? "finance" : "ai",
+        page,
+        pageSize,
+        sort,
+      });
+      total = lib.total;
+      totalPages = lib.totalPages;
+      safePage = lib.page;
+      pageItems = lib.items;
+    }
+
+    const titleMap = await localizeArticlesBatch(env, pageItems, lang);
+    itemsDto = pageItems.map((a) => {
+      const id = String(a.id);
+      const alreadyRead = Boolean(qState.readIds && qState.readIds.has(id));
+      const cost = getArticlePointCost(a, quotas);
+      const unlocked = hasVip || alreadyRead;
+      return {
+        id,
+        category: String(a.category || tab),
+        isFin,
+        isPremium: Number(a.is_premium || 0) === 1,
+        sourceLocalized: localizeSource(a.source, lang),
+        qualityScore: Number(a.quality_score || 0),
+        publishedAt: a.published_at || "",
+        title: titleMap.get(id)?.title || a.title_en || a.title_zh || "",
+        cost: unlocked ? 0 : cost,
+        unlocked,
+        alreadyRead,
+        vipRequired: false,
+        redacted: false,
+        thumb: buildSafeReaderMediaUrl(env, a.cover_image),
+      };
+    });
+  } else if (tab === "celebrity") {
+    const res = await env.DB.prepare(
+      "SELECT * FROM articles WHERE category = 'celebrity' ORDER BY published_at DESC LIMIT 50"
+    ).all();
+    const ranked = rankCelebrityFeedArticles(res?.results || []);
+    const sampleId = ranked.length ? String(ranked[0].id) : "";
+    const filtered = query
+      ? ranked.filter((a) => {
+          const ql = query.toLowerCase();
+          return (
+            String(a.title_en || "").toLowerCase().includes(ql) ||
+            String(a.title_zh || "").toLowerCase().includes(ql) ||
+            String(a.source || "").toLowerCase().includes(ql) ||
+            String(a.author || "").toLowerCase().includes(ql)
+          );
+        })
+      : ranked;
+
+    total = filtered.length;
+    totalPages = Math.max(1, Math.ceil(total / pageSize));
+    safePage = Math.min(page, totalPages);
+    const pageItems = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+    const allowedForBatch = pageItems.filter((a) => aiVip || String(a.id) === sampleId);
+    const titleMap = await localizeArticlesBatch(env, allowedForBatch, lang);
+    itemsDto = pageItems.map((a) => {
+      const id = String(a.id);
+      const isSample = Boolean(sampleId && id === sampleId);
+      const unlocked = aiVip || isSample;
+      const xMeta = parseXArticleMeta(a);
+      const rawTitle = a.title_en || a.title_zh || "";
+      const safeTitle = unlocked
+        ? titleMap.get(id)?.title || rawTitle
+        : `${extractTeaserPrefix(rawTitle, lang)}… ░░░░`;
+      return {
+        id,
+        category: "celebrity",
+        isFin: false,
+        isPremium: true,
+        sourceLocalized: xMeta.handle ? `${xMeta.name} (${xMeta.handle})` : localizeSource(a.source, lang),
+        qualityScore: 0,
+        publishedAt: a.published_at || "",
+        title: safeTitle,
+        cost: 0,
+        unlocked,
+        isSample,
+        vipRequired: !unlocked,
+        redacted: !unlocked,
+        thumb: unlocked ? buildSafeReaderMediaUrl(env, a.cover_image) : "",
+        xStats: unlocked && xMeta.likes ? `❤️ ${xMeta.likes}${xMeta.views ? ` · 👁 ${xMeta.views}` : ""}` : "",
+      };
+    });
+  } else if (tab === "tools") {
+    const res = await env.DB.prepare(
+      "SELECT * FROM articles WHERE category = 'tools' ORDER BY published_at DESC LIMIT 12"
+    ).all();
+    const sorted = (res?.results || [])
+      .map((a, idx) => ({ a, meta: parseArticleToolMeta(a, idx + 1) }))
+      .sort((x, y) => x.meta.rank - y.meta.rank)
+      .slice(0, 10);
+
+    total = sorted.length;
+    totalPages = 1;
+    safePage = 1;
+    const allowedTools = sorted.filter((r) => aiVip || isFreeSampleItem(r.a)).map((r) => r.a);
+    const titleMap = await localizeArticlesBatch(env, allowedTools, lang);
+    itemsDto = sorted.map(({ a, meta }) => {
+      const id = String(a.id);
+      const isSample = isFreeSampleItem(a);
+      const unlocked = aiVip || isSample;
+      const sector = isCjk ? meta.sector_zh : meta.sector_en;
+      const metric = isCjk ? meta.metric_zh : meta.metric_en;
+      const rankTag = `#${String(meta.rank).padStart(2, "0")} ${meta.platform}`;
+      const safeTitle = unlocked
+        ? titleMap.get(id)?.title || a.title_en || a.title_zh || ""
+        : `${sector} · ${metric} · ░░░░░░`;
+      return {
+        id,
+        category: "tools",
+        isFin: false,
+        isPremium: true,
+        sourceLocalized: `${rankTag} · ${metric}`,
+        qualityScore: 0,
+        publishedAt: a.published_at || "",
+        title: safeTitle,
+        cost: 0,
+        unlocked,
+        isSample,
+        vipRequired: !unlocked,
+        redacted: !unlocked,
+        thumb: unlocked ? buildSafeReaderMediaUrl(env, a.cover_image) : "",
+      };
+    });
+  }
+
+  return webAppJson(request, {
+    ok: true,
+    ...formatReaderPayloadBase(env, user, lang),
+    tab,
+    page: safePage,
+    totalPages,
+    total,
+    sort,
+    query,
+    items: itemsDto,
+    quota: serializeQuota(qState, quotas),
+    botLinks: buildBotDeepLinks(cfg, tab === "finance"),
+  });
 }
 
 async function buildArticlePayloadData(env, user, lang, target, cfg) {

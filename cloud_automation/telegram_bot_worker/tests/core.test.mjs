@@ -40,7 +40,7 @@ import {
 import { handleTelegramUpdate, isArticleAllowedForFreeUser } from "../src/bot.js";
 import worker from "../src/index.js";
 import { getTranslateApiKeys, localizeArticlesBatch } from "../src/translator.js";
-import { getVisibleHtmlLength, sendPhoto, sendRichPhotoOrMessage } from "../src/telegram.js";
+import { getVisibleHtmlLength, registerBotMenuButton, sendPhoto, sendRichPhotoOrMessage } from "../src/telegram.js";
 import { maybePushFinanceDigest, pickDigestLangForSlot, pickFinanceProfileForSlot, runScheduledTasks } from "../src/cron.js";
 import { createVipOrder, finalizePaidOrder, toMicroUnits } from "../src/payment.js";
 import {
@@ -4303,15 +4303,65 @@ test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits
   assert.equal(aiVipInFin.unlocked, false, "AI-only VIP must not bypass Finance Worker paywall");
   assert.equal(aiVipInFin.track, "finance");
 
-  assert.equal(buildVipArticleDeepLink(aiEnv, "news_prem_1"), "https://t.me/AINewsRadarxyBot/read?startapp=vip_news_prem_1");
+  // 9. Reading Hall feed: celebrity tab shows only #1 sample unlocked; others redacted behind VIP
+  const feedResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, tab: "celebrity" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(feedResp.status, 200);
+  const feed = await feedResp.json();
+  assert.equal(feed.tab, "celebrity");
+  const sampleItem = feed.items.find((it) => it.id === "celeb_top_1");
+  const lockedItem = feed.items.find((it) => it.id === "celeb_vip_2");
+  assert.equal(sampleItem?.unlocked, true);
+  assert.equal(lockedItem?.unlocked, false);
+  assert.equal(lockedItem?.redacted, true);
+  assert.ok(!String(lockedItem?.title || "").includes("breakthrough coming soon"), "Locked X post must not leak full title");
+
+  const finFeedResp = await worker.fetch(
+    new Request("https://macro-finance-radar-bot.ainewsradar.workers.dev/api/webapp/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: "", tab: "finance" }),
+    }),
+    finEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(finFeedResp.status, 401, "Reading Hall feed must also require valid initData");
+
+  // 10. Channel & DM links stay 0-popup native: no short name => ?start=, no per-article web_app buttons in waves
   assert.equal(buildVipArticleDeepLink({ ...aiEnv, TG_WEBAPP_SHORT_NAME: "" }, "news_prem_1"), "https://t.me/AINewsRadarxyBot?start=vip_news_prem_1");
   const waveMarkup = buildWaveReplyMarkup(finEnv, { lang: "en", fin_mirror_enabled: 1 }, {
     track: "fin",
     waveId: "w1",
     leadIds: ["fin_rep_1"],
   });
+  assert.ok(
+    !JSON.stringify(waveMarkup).includes("web_app"),
+    "Wave reply markup must not contain per-article web_app buttons (avoids repeated ToS popup)"
+  );
+
+  // 11. Bot Menu Button registers Reading Hall once per bot
+  const menuCalls = [];
+  const origFetchMenu = globalThis.fetch;
+  globalThis.fetch = async (u, init) => {
+    menuCalls.push({ url: String(u), body: init?.body ? JSON.parse(init.body) : {} });
+    return { ok: true, json: async () => ({ ok: true, result: true }) };
+  };
+  try {
+    await registerBotMenuButton(finEnv);
+  } finally {
+    globalThis.fetch = origFetchMenu;
+  }
+  const menuCall = menuCalls.find((c) => c.url.endsWith("/setChatMenuButton"));
+  assert.equal(menuCall?.body.menu_button.type, "web_app");
   assert.equal(
-    waveMarkup.inline_keyboard[0][0].web_app.url,
-    "https://macro-finance-radar-bot.ainewsradar.workers.dev/reader?bot=finance&id=fin_rep_1&lang=en"
+    menuCall?.body.menu_button.web_app.url,
+    "https://macro-finance-radar-bot.ainewsradar.workers.dev/reader?bot=finance"
   );
 });

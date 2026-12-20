@@ -16,7 +16,12 @@ import { getChannelProfile, getWorkerTrackMode, isPremiumSource } from "./config
 import { executeFinanceWaveTrigger, runScheduledTasks } from "./cron.js";
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { serveReaderHtml, serveReaderJs } from "./reader_page.js";
-import { applyChannelAndBotBranding, registerLocalizedBotCommands, tgCall } from "./telegram.js";
+import {
+  applyChannelAndBotBranding,
+  registerBotMenuButton,
+  registerLocalizedBotCommands,
+  tgCall,
+} from "./telegram.js";
 import { handleWebAppRequest } from "./webapp.js";
 
 function jsonResp(body, status = 200) {
@@ -364,6 +369,7 @@ async function handleAdminSetup(request, env) {
   });
 
   const cmdRes = await registerLocalizedBotCommands(env);
+  const menuRes = await registerBotMenuButton(env);
 
   let brandRes = null;
   if ((url.searchParams.get("brand") === "1" || url.searchParams.get("pin") === "1") && env.TG_PUBLIC_CHAT_ID) {
@@ -381,6 +387,7 @@ async function handleAdminSetup(request, env) {
     webhookUrl,
     webhookRes,
     localizedCommandsCount: cmdRes.length,
+    menuRes,
     brandRes,
     pinRes,
   });

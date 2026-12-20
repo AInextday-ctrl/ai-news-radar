@@ -2,6 +2,7 @@
  * Lightweight Telegram Bot API client for Cloudflare Workers.
  */
 
+import { getMiniAppConfig } from "./config.js";
 import { LOCALIZED_COMMANDS } from "./i18n.js";
 
 export function escapeHtml(str = "") {
@@ -277,6 +278,18 @@ export async function declineJoinRequest(env, chatId, userId) {
 export async function kickWithoutPermanentBan(env, chatId, userId) {
   await tgCall(env, "banChatMember", { chat_id: chatId, user_id: userId });
   await tgCall(env, "unbanChatMember", { chat_id: chatId, user_id: userId, only_if_banned: true });
+}
+
+export async function registerBotMenuButton(env) {
+  const cfg = getMiniAppConfig(env);
+  const isFin = cfg.track === "finance";
+  return tgCall(env, "setChatMenuButton", {
+    menu_button: {
+      type: "web_app",
+      text: isFin ? "🏛️ Reading Hall" : "📚 Reading Hall",
+      web_app: { url: `${cfg.readerUrl}?bot=${cfg.track}` },
+    },
+  });
 }
 
 export async function registerLocalizedBotCommands(env) {

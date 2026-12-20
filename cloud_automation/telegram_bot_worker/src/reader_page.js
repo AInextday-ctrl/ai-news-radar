@@ -1,7 +1,8 @@
 /**
- * Self-contained Telegram Mini App Reader HTML & Client JS served directly from
- * each Cloudflare Worker (`/reader` & `/reader.js`), 100% isolated from the
- * public marketing website (`ainewsradar.xyz`).
+ * Self-contained Telegram Mini App One-Stop Reading Hall & Article Reader (`/reader` & `/reader.js`),
+ * served directly from each Cloudflare Worker (`*.workers.dev`) and 100% isolated from the website.
+ * - Opened once via Bot Menu Button (`setChatMenuButton`), users can browse AI, Finance, X Leaders,
+ *   and 24h Tools continuously without triggering repeated Terms of Service popups.
  */
 
 const READER_HTML = [
@@ -11,7 +12,7 @@ const READER_HTML = [
   '  <meta charset="utf-8" />',
   '  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />',
   '  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />',
-  '  <title>Telegram Reader</title>',
+  '  <title>Telegram Reading Hall</title>',
   '  <script src="https://telegram.org/js/telegram-web-app.js"></script>',
   '  <style>',
   '    :root {',
@@ -21,6 +22,7 @@ const READER_HTML = [
   '      --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.12);',
   '      --gold: #d97706; --gold-soft: rgba(217, 119, 6, 0.14);',
   '      --fin-accent: #0f766e; --fin-soft: rgba(15, 118, 110, 0.12);',
+  '      --ok: #16a34a; --ok-soft: rgba(22, 163, 74, 0.12);',
   '      --reader-font-size: 17px;',
   '      --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);',
   '    }',
@@ -31,30 +33,55 @@ const READER_HTML = [
   '      --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.16);',
   '      --gold: #fbbf24; --gold-soft: rgba(251, 191, 36, 0.16);',
   '      --fin-accent: #2dd4bf; --fin-soft: rgba(45, 212, 191, 0.15);',
+  '      --ok: #4ade80; --ok-soft: rgba(74, 222, 128, 0.15);',
   '    }',
   '    * { box-sizing: border-box; }',
   '    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }',
-  '    body { padding-bottom: calc(88px + var(--safe-bottom)); }',
-  '    .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding-top: var(--safe-top); }',
-  '    .topbar-inner { max-width: 720px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }',
-  '    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }',
-  '    .icon-btn { appearance: none; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); border-radius: 10px; height: 34px; padding: 0 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }',
+  '    body { padding-bottom: calc(84px + var(--safe-bottom)); }',
+  '    .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding-top: var(--safe-top); }',
+  '    .topbar-inner { max-width: 720px; margin: 0 auto; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }',
+  '    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; }',
+  '    .icon-btn { appearance: none; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); border-radius: 10px; height: 33px; padding: 0 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }',
   '    .icon-btn:active { transform: scale(0.96); }',
-  '    .track-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+  '    .track-pill { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
   '    .track-pill.fin { background: var(--fin-soft); color: var(--fin-accent); }',
-  '    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }',
-  '    .quota-chip { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); white-space: nowrap; }',
+  '    .topbar-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }',
+  '    .quota-chip { appearance: none; border: 0; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); white-space: nowrap; cursor: pointer; }',
+  '    .quota-chip.cta { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }',
   '    .progress-rail { height: 2px; width: 100%; background: transparent; overflow: hidden; }',
   '    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #06b6d4); transition: width 0.08s linear; }',
   '    .progress-bar.fin { background: linear-gradient(90deg, var(--fin-accent), var(--gold)); }',
-  '    .reader-wrap { max-width: 720px; margin: 0 auto; padding: 18px 18px 24px; }',
+  '    .reader-wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 24px; }',
+  '    /* Hall tabs & controls */',
+  '    .hall-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }',
+  '    .hall-tab { appearance: none; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-soft); border-radius: 11px; padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+  '    .hall-tab.active { background: var(--accent); color: #fff; border-color: transparent; }',
+  '    .hall-tab.active.fin { background: var(--fin-accent); color: #fff; }',
+  '    .hall-toolbar { display: flex; gap: 7px; margin-bottom: 12px; }',
+  '    .hall-search { flex: 1; min-width: 0; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); padding: 0 11px; font-size: 13.5px; outline: none; }',
+  '    .hall-list { display: flex; flex-direction: column; gap: 10px; }',
+  '    .hall-card { display: flex; gap: 11px; align-items: stretch; padding: 12px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border); cursor: pointer; transition: transform 0.1s ease; }',
+  '    .hall-card:active { transform: scale(0.99); }',
+  '    .hall-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }',
+  '    .hall-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }',
+  '    .hall-card-title { font-size: 15px; font-weight: 700; line-height: 1.42; color: var(--text); word-break: break-word; }',
+  '    .hall-card-title.redacted { color: var(--muted); font-weight: 600; }',
+  '    .hall-thumb { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--bg); }',
+  '    .status-pill { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }',
+  '    .status-pill.ok { background: var(--ok-soft); color: var(--ok); }',
+  '    .status-pill.cost { background: var(--gold-soft); color: var(--gold); }',
+  '    .status-pill.vip { background: var(--accent-soft); color: var(--accent); }',
+  '    .hall-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }',
+  '    .empty-msg { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 14px; background: var(--bg-elev); border-radius: 14px; }',
+  '    /* Skeleton */',
   '    .skel { border-radius: 10px; background: linear-gradient(90deg, var(--bg-elev) 25%, var(--border) 50%, var(--bg-elev) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }',
   '    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }',
-  '    .skel-meta { height: 18px; width: 42%; margin-bottom: 14px; } .skel-title { height: 30px; width: 92%; margin-bottom: 10px; } .skel-title-2 { height: 30px; width: 68%; margin-bottom: 22px; } .skel-hero { height: 210px; width: 100%; margin-bottom: 22px; border-radius: 14px; } .skel-line { height: 16px; width: 100%; margin-bottom: 12px; } .skel-line.short { width: 76%; }',
+  '    .skel-card { height: 84px; width: 100%; border-radius: 14px; margin-bottom: 10px; }',
+  '    /* Article Detail */',
   '    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }',
   '    .badge-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); }',
   '    .badge-chip.score { background: var(--gold-soft); color: var(--gold); border-color: transparent; }',
-  '    .article-title { font-size: clamp(22px, 5vw, 29px); line-height: 1.32; font-weight: 800; margin: 0 0 14px; color: var(--text); word-break: break-word; }',
+  '    .article-title { font-size: clamp(21px, 5vw, 28px); line-height: 1.32; font-weight: 800; margin: 0 0 14px; color: var(--text); word-break: break-word; }',
   '    .x-author-card { display: flex; padding: 12px 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; }',
   '    .x-author-main { display: flex; align-items: center; gap: 10px; }',
   '    .x-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #0ea5e9); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }',
@@ -77,7 +104,7 @@ const READER_HTML = [
   '    .article-body p.subhead-para { font-weight: 700; font-size: calc(var(--reader-font-size) + 2px); margin-top: 24px; margin-bottom: 10px; }',
   '    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 20px 0; }',
   '    .gallery-grid .media-box { margin: 0; } .gallery-grid .media-box img { max-height: 280px; }',
-  '    .gate-card { margin: 24px 0; padding: 22px 20px; border-radius: 16px; background: var(--bg-elev); border: 1px solid var(--border); }',
+  '    .gate-card { margin: 18px 0; padding: 20px 18px; border-radius: 16px; background: var(--bg-elev); border: 1px solid var(--border); }',
   '    .gate-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--gold-soft); color: var(--gold); margin-bottom: 10px; }',
   '    .gate-title { font-size: 19px; font-weight: 800; margin: 0 0 8px; line-height: 1.35; }',
   '    .gate-desc { font-size: 14.5px; color: var(--text-soft); margin: 0 0 18px; line-height: 1.6; }',
@@ -110,11 +137,11 @@ const READER_HTML = [
   '  <header class="topbar">',
   '    <div class="topbar-inner">',
   '      <div class="topbar-left">',
-  '        <button id="btn-close-top" class="icon-btn" type="button" aria-label="Back to Telegram"><span>&larr;</span><span id="lbl-back-top">Back</span></button>',
-  '        <span id="track-pill" class="track-pill">RADAR READER</span>',
+  '        <button id="btn-nav-left" class="icon-btn" type="button" aria-label="Navigation">&larr; <span id="lbl-nav-left">Close</span></button>',
+  '        <span id="track-pill" class="track-pill">READING HALL</span>',
   '      </div>',
   '      <div class="topbar-right">',
-  '        <span id="quota-chip" class="quota-chip hidden"></span>',
+  '        <button id="quota-chip" class="quota-chip hidden" type="button"></button>',
   '        <button id="btn-font-dec" class="icon-btn" type="button">A-</button>',
   '        <button id="btn-font-inc" class="icon-btn" type="button">A+</button>',
   '        <button id="btn-theme" class="icon-btn" type="button">&#9680;</button>',
@@ -124,10 +151,17 @@ const READER_HTML = [
   '    <div class="progress-rail"><div id="progress-bar" class="progress-bar"></div></div>',
   '  </header>',
   '  <main id="reader-root" class="reader-wrap">',
-  '    <div id="skeleton-view">',
-  '      <div class="skel skel-meta"></div><div class="skel skel-title"></div><div class="skel skel-title-2"></div>',
-  '      <div class="skel skel-hero"></div><div class="skel skel-line"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div>',
-  '    </div>',
+  '    <div id="skeleton-view"><div class="skel skel-card"></div><div class="skel skel-card"></div><div class="skel skel-card"></div><div class="skel skel-card"></div></div>',
+  '    <section id="hall-view" class="hidden">',
+  '      <div class="hall-tabs" id="hall-tabs"></div>',
+  '      <div class="hall-toolbar" id="hall-toolbar">',
+  '        <input id="hall-search-input" class="hall-search" type="search" placeholder="Search keyword..." />',
+  '        <button id="hall-search-btn" class="icon-btn" type="button">&#128269;</button>',
+  '        <button id="hall-sort-btn" class="icon-btn" type="button">Latest</button>',
+  '      </div>',
+  '      <div id="hall-list" class="hall-list"></div>',
+  '      <div id="hall-pager" class="hall-pager hidden"></div>',
+  '    </section>',
   '    <article id="article-view" class="hidden"></article>',
   '    <section id="gate-view" class="hidden"></section>',
   '  </main>',
@@ -135,7 +169,7 @@ const READER_HTML = [
   '  <div id="lang-modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-sheet"><div class="modal-header"><div id="lbl-lang-modal-title" class="modal-title">Switch Language (15)</div><button id="btn-close-lang" class="icon-btn" type="button">&times;</button></div><div id="lang-grid" class="lang-grid"></div></div></div>',
   '  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"><img id="lightbox-img" alt="Zoomed visual" /></div>',
   '  <div id="toast" class="toast"></div>',
-  '  <script src="/reader.js?v=2"></script>',
+  '  <script src="/reader.js?v=3"></script>',
   '</body>',
   '</html>',
 ].join('\n');
@@ -145,31 +179,48 @@ const READER_JS = String.raw`(function () {
 
   var UI_I18N = {
     en: {
-      back: "Back",
+      close: "Close",
+      backHall: "Hall",
+      hallTitle: "READING HALL",
       aiTrack: "AI TECH RADAR",
       finTrack: "MACRO FINANCE",
+      tabNews: "🤖 AI News",
+      tabFinance: "💹 Finance",
+      tabCeleb: "🗣️ Leaders",
+      tabTools: "🛠️ Tools",
+      searchPlaceholder: "Search headlines or source...",
+      sortLatest: "🕒 Latest",
+      sortScore: "⭐ Top Score",
+      prevBtn: "← Prev",
+      nextBtn: "Next →",
+      emptyList: "No matching items found.",
+      freeBadge: "Unlocked",
+      rereadShort: "0 pts (Read)",
+      costBadge: "{cost} pts",
+      vipPill: "VIP",
       vipBadge: "VIP",
-      creditsChip: "{left}/{max} pts",
+      checkinHeader: "📅 +10 pts",
+      creditsChip: "🎫 {left}/{max}",
       takeaways: "Key Takeaways & 5W1H",
-      libraryBtn: "Open Library",
-      returnBtn: "Return to Telegram",
+      returnHallBtn: "← Back to Hall",
+      returnBtn: "Close to Telegram",
       needCheckinTitle: "Daily Check-in (+{daily} Free Credits)",
-      needCheckinDesc: "Claim today's {daily} free credits to unlock AI reports (1-2 pts) and Macro Finance reports (2 pts). Re-reading unlocked articles today costs 0 pts.",
+      needCheckinDesc: "Claim today's {daily} free credits to unlock AI reports (1-2 pts) and Macro Finance reports (2 pts). Same-day re-reads cost 0 pts.",
       checkinBtn: "Claim +{daily} Credits Now",
       confirmSpendTitle: "Unlock Full Report for {cost} Credits?",
-      confirmSpendDesc: "Current balance: {left}/{max} pts. After unlock: {after} pts. Same-day re-reads are free (0 pts). VIP subscribers read credit-free.",
+      confirmSpendDesc: "Current balance: {left}/{max} pts. After unlock: {after} pts. Same-day re-reads are free (0 pts).",
       unlockBtn: "Unlock & Read (-{cost} pts)",
       vipUpgradeBtn: "Unlock Unlimited VIP (USDT)",
       bundleBtn: "30% OFF AI + Finance Dual",
       insufficientTitle: "Not Enough Daily Credits ({left}/{max} left)",
-      insufficientDesc: "This report requires {cost} credits. Credits reset automatically every UTC day at 00:00, or upgrade to VIP for unlimited credit-free reading.",
+      insufficientDesc: "This report requires {cost} credits. Reset at 00:00 UTC daily, or upgrade to VIP for unlimited reading.",
       vipOnlyTitle: "VIP Exclusive Intelligence",
-      vipOnlyDesc: "Silicon Valley X leader archives and 24h surging tool rankings are VIP exclusives (1 daily free sample available inside the Bot).",
+      vipOnlyDesc: "Silicon Valley X leader archives and 24h surging tool rankings are VIP exclusives (#1 daily sample is free).",
       freeSampleBtn: "View Daily Free Sample",
       openInTgTitle: "Open Inside Telegram",
-      openInTgDesc: "For subscriber security, this reader authenticates your Telegram session directly inside the Bot.",
+      openInTgDesc: "For subscriber security, this Reading Hall opens directly inside your Telegram Bot menu.",
       openBotBtn: "Open Telegram Bot",
-      loadErrorTitle: "Unable to Load Report",
+      loadErrorTitle: "Unable to Load",
       retryBtn: "Retry",
       langModalTitle: "Choose Reading Language (15)",
       rereadBadge: "Unlocked today (0 pts)",
@@ -179,115 +230,173 @@ const READER_JS = String.raw`(function () {
       langUpdatedToast: "Language updated"
     },
     "zh-hans": {
-      back: "返回",
+      close: "关闭",
+      backHall: "大厅",
+      hallTitle: "双轨阅读大厅",
       aiTrack: "AI 前沿雷达",
       finTrack: "全球财经内参",
+      tabNews: "🤖 AI 资讯",
+      tabFinance: "💹 经济财经",
+      tabCeleb: "🗣️ 硅谷大V",
+      tabTools: "🛠️ 24h 工具",
+      searchPlaceholder: "搜标题 / 机构 / 关键词...",
+      sortLatest: "🕒 按最新",
+      sortScore: "⭐ 按评分",
+      prevBtn: "← 上页",
+      nextBtn: "下页 →",
+      emptyList: "当前筛选下暂无资讯。",
+      freeBadge: "已畅读",
+      rereadShort: "复读 0分",
+      costBadge: "🎫 {cost} 分",
+      vipPill: "👑 VIP",
       vipBadge: "VIP",
-      creditsChip: "余 {left}/{max} 分",
+      checkinHeader: "📅 领10分",
+      creditsChip: "🎫 {left}/{max}",
       takeaways: "5W1H 核心要点",
-      libraryBtn: "返回资讯库",
-      returnBtn: "返回电报",
+      returnHallBtn: "← 返回阅读大厅",
+      returnBtn: "退出回电报",
       needCheckinTitle: "每日签到领 +{daily} 免费积分",
       needCheckinDesc: "每日零门槛领取 {daily} 积分，解锁付费财经报告（2分/篇）与前沿 AI 资讯（1-2分/篇）；当日复读同篇免费（0分）。",
       checkinBtn: "立即签到领取 +{daily} 积分",
       confirmSpendTitle: "确认消耗 {cost} 积分解锁全文？",
-      confirmSpendDesc: "当前可用积分：{left}/{max} 分，解锁后剩余：{after} 分。同一自然日内重复阅读无需再扣分；开通 VIP 全库免积分畅读。",
+      confirmSpendDesc: "当前可用积分：{left}/{max} 分，解锁后剩余：{after} 分。同一自然日内重复阅读无需再扣分。",
       unlockBtn: "确认解锁并阅读 (-{cost} 分)",
       vipUpgradeBtn: "开通 VIP 免积分畅读 (USDT)",
       bundleBtn: "AI + 财经双料 7 折",
       insufficientTitle: "今日剩余积分不足（剩余 {left}/{max} 分）",
-      insufficientDesc: "本文需要消耗 {cost} 积分。每日 00:00 UTC 自动重置积分，或开通 VIP 享受全部深度内参无限免积分畅读。",
+      insufficientDesc: "本文需要消耗 {cost} 积分。每日 00:00 UTC 自动重置积分，或开通 VIP 无限免积分畅读。",
       vipOnlyTitle: "VIP 会员专享栏目",
-      vipOnlyDesc: "硅谷大 V 全量原声与 24h 工具榜属 VIP 专享栏目（Bot 每日提供 1 条免费样板试读）。",
+      vipOnlyDesc: "硅谷大 V 全量原声与 24h 工具榜属 VIP 专享栏目（每日仅第 1 条 / #10 为免费样板）。",
       freeSampleBtn: "查看今日免费样板",
-      openInTgTitle: "请在电报内打开阅读器",
-      openInTgDesc: "为保障正版内容与会员权益，阅读器仅在 Telegram 机器人会话内鉴权启用。",
+      openInTgTitle: "请在电报机器人内打开",
+      openInTgDesc: "为保护正版与会员权益，阅读大厅仅通过 Telegram 机器人左下角菜单鉴权打开。",
       openBotBtn: "前往 Telegram 机器人",
-      loadErrorTitle: "内容加载失败",
-      retryBtn: "重新加载",
+      loadErrorTitle: "加载失败",
+      retryBtn: "重试",
       langModalTitle: "切换阅读语言（全球 15 语种）",
       rereadBadge: "今日已解锁 · 复读免扣分",
       sampleBadge: "每日免费样板",
-      justSpentToast: "已解锁（-{cost} 积分 · 剩余 {left} 分）",
+      justSpentToast: "已解锁（-{cost} 分 · 余 {left} 分）",
       checkinToast: "签到成功！+{daily} 积分",
       langUpdatedToast: "语言已切换"
     },
     "zh-hant": {
-      back: "返回",
+      close: "關閉",
+      backHall: "大廳",
+      hallTitle: "雙軌閱讀大廳",
       aiTrack: "AI 前沿雷達",
       finTrack: "全球財經內參",
+      tabNews: "🤖 AI 資訊",
+      tabFinance: "💹 經濟財經",
+      tabCeleb: "🗣️ 矽谷大V",
+      tabTools: "🛠️ 24h 工具",
+      searchPlaceholder: "搜尋標題 / 機構...",
+      sortLatest: "🕒 最新",
+      sortScore: "⭐ 評分",
+      prevBtn: "← 上頁",
+      nextBtn: "下頁 →",
+      emptyList: "目前無符合項目。",
+      freeBadge: "已暢讀",
+      rereadShort: "重讀 0分",
+      costBadge: "🎫 {cost} 分",
+      vipPill: "👑 VIP",
       vipBadge: "VIP",
-      creditsChip: "餘 {left}/{max} 分",
+      checkinHeader: "📅 領10分",
+      creditsChip: "🎫 {left}/{max}",
       takeaways: "5W1H 核心要點",
-      libraryBtn: "返回資訊庫",
-      returnBtn: "返回電報",
+      returnHallBtn: "← 返回閱讀大廳",
+      returnBtn: "退出回電報",
       needCheckinTitle: "每日簽到領 +{daily} 免費積分",
-      needCheckinDesc: "每日領取 {daily} 積分，解鎖付費財經報告（2分/篇）與 AI 資訊（1-2分/篇）；當日重讀免費。",
-      checkinBtn: "立即簽到領取 +{daily} 積分",
+      needCheckinDesc: "每日領取 {daily} 積分，解鎖財經與 AI 報告；同日重讀免費。",
+      checkinBtn: "立即簽到 +{daily} 積分",
       confirmSpendTitle: "確認消耗 {cost} 積分解鎖全文？",
-      confirmSpendDesc: "目前剩餘：{left}/{max} 分，解鎖後剩餘：{after} 分。同日重讀免扣分；開通 VIP 無限暢讀。",
-      unlockBtn: "確認解鎖並閱讀 (-{cost} 分)",
+      confirmSpendDesc: "剩餘 {left}/{max} 分，解鎖後剩餘 {after} 分。",
+      unlockBtn: "確認解鎖 (-{cost} 分)",
       vipUpgradeBtn: "開通 VIP 無限暢讀 (USDT)",
       bundleBtn: "AI + 財經雙料 7 折",
-      insufficientTitle: "今日剩餘積分不足（剩餘 {left}/{max} 分）",
-      insufficientDesc: "本文需消耗 {cost} 積分。每日 00:00 UTC 自動重置。",
+      insufficientTitle: "今日積分不足（餘 {left}/{max} 分）",
+      insufficientDesc: "每日 00:00 UTC 自動重置，或開通 VIP 暢讀。",
       vipOnlyTitle: "VIP 會員專享欄目",
       vipOnlyDesc: "矽谷大 V 與 24h 工具榜為 VIP 專享內容。",
-      freeSampleBtn: "查看免費樣板",
-      openInTgTitle: "請於 Telegram 內開啟閱讀器",
-      openInTgDesc: "此閱讀器僅於 Telegram 機器人工作階段內安全驗證。",
+      openInTgTitle: "請於 Telegram 內開啟",
       openBotBtn: "前往 Telegram 機器人",
-      loadErrorTitle: "內容載入失敗",
+      loadErrorTitle: "載入失敗",
       retryBtn: "重試",
-      langModalTitle: "切換閱讀語言（15 語種）",
+      langModalTitle: "切換語言（15 語種）",
       rereadBadge: "今日已解鎖 · 重讀免費",
       sampleBadge: "每日免費樣板",
-      justSpentToast: "已解鎖（-{cost} 分 · 剩餘 {left} 分）",
+      justSpentToast: "已解鎖（-{cost} 分 · 餘 {left} 分）",
       checkinToast: "簽到成功！+{daily} 積分",
       langUpdatedToast: "語言已更新"
     },
     ru: {
-      back: "Назад",
-      vipBadge: "VIP",
-      creditsChip: "{left}/{max} б.",
-      takeaways: "Главное (5W1H)",
-      libraryBtn: "Архив",
-      returnBtn: "Вернуться в Telegram",
-      needCheckinTitle: "Отметка (+{daily} баллов)",
-      checkinBtn: "Получить +{daily} баллов",
-      confirmSpendTitle: "Открыть за {cost} б.?",
+      close: "Закрыть",
+      backHall: "Зал",
+      tabNews: "🤖 ИИ Новости",
+      tabFinance: "💹 Финансы",
+      tabCeleb: "🗣️ X Лидеры",
+      tabTools: "🛠️ Топ-10",
+      searchPlaceholder: "Поиск...",
+      returnHallBtn: "← В читальный зал",
+      returnBtn: "Выйти в Telegram",
+      checkinHeader: "📅 +10 б.",
+      freeBadge: "Открыто",
+      costBadge: "🎫 {cost} б.",
+      vipPill: "👑 VIP",
+      checkinBtn: "Получить +{daily} б.",
       unlockBtn: "Открыть (-{cost} б.)",
-      vipUpgradeBtn: "Оформить VIP (USDT)"
+      vipUpgradeBtn: "VIP (USDT)"
     },
     ja: {
-      back: "戻る",
-      vipBadge: "VIP",
-      creditsChip: "残 {left}/{max}",
-      takeaways: "要点まとめ",
-      libraryBtn: "アーカイブ",
+      close: "閉じる",
+      backHall: "一覧",
+      tabNews: "🤖 AIニュース",
+      tabFinance: "💹 金融経済",
+      tabCeleb: "🗣️ X 賢人",
+      tabTools: "🛠️ ツール",
+      searchPlaceholder: "検索...",
+      returnHallBtn: "← 一覧へ戻る",
       returnBtn: "Telegram に戻る",
-      checkinBtn: "+{daily} pt を受け取る",
-      confirmSpendTitle: "{cost} pt で開きますか？",
-      unlockBtn: "開いて読む (-{cost} pt)",
-      vipUpgradeBtn: "VIP プラン (USDT)"
+      checkinHeader: "📅 +10 pt",
+      freeBadge: "閲覧可",
+      costBadge: "🎫 {cost} pt",
+      vipPill: "👑 VIP",
+      checkinBtn: "+{daily} pt 受取",
+      unlockBtn: "開く (-{cost} pt)",
+      vipUpgradeBtn: "VIP (USDT)"
     },
     ko: {
-      back: "뒤로",
-      vipBadge: "VIP",
-      creditsChip: "{left}/{max} pt",
-      takeaways: "핵심 요약",
-      libraryBtn: "아카이브",
-      returnBtn: "Telegram으로 돌아가기",
+      close: "닫기",
+      backHall: "홈",
+      tabNews: "🤖 AI 뉴스",
+      tabFinance: "💹 금융경제",
+      tabCeleb: "🗣️ X 리더",
+      tabTools: "🛠️ 툴 TOP10",
+      searchPlaceholder: "검색...",
+      returnHallBtn: "← 목록으로",
+      returnBtn: "Telegram으로",
+      checkinHeader: "📅 +10 pt",
+      freeBadge: "열람 가능",
+      costBadge: "🎫 {cost} pt",
+      vipPill: "👑 VIP",
       checkinBtn: "+{daily} pt 받기",
-      confirmSpendTitle: "{cost} pt로 여시겠습니까?",
-      unlockBtn: "잠금 해제 (-{cost} pt)",
-      vipUpgradeBtn: "VIP 구독 (USDT)"
+      unlockBtn: "잠금해제 (-{cost} pt)",
+      vipUpgradeBtn: "VIP (USDT)"
     },
     es: {
-      back: "Volver",
-      takeaways: "Puntos clave",
-      libraryBtn: "Archivo",
+      close: "Cerrar",
+      backHall: "Inicio",
+      tabNews: "🤖 IA Noticias",
+      tabFinance: "💹 Finanzas",
+      tabCeleb: "🗣️ Líderes X",
+      tabTools: "🛠️ Top Tools",
+      searchPlaceholder: "Buscar...",
+      returnHallBtn: "← Volver a la sala",
       returnBtn: "Volver a Telegram",
+      checkinHeader: "📅 +10 pts",
+      freeBadge: "Abierto",
+      costBadge: "🎫 {cost} pts",
+      vipPill: "👑 VIP",
       checkinBtn: "Reclamar +{daily} pts",
       unlockBtn: "Desbloquear (-{cost} pts)",
       vipUpgradeBtn: "VIP (USDT)"
@@ -309,11 +418,7 @@ const READER_JS = String.raw`(function () {
   }
 
   function escapeHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function safeHttpUrl(url) {
@@ -341,10 +446,19 @@ const READER_JS = String.raw`(function () {
   var startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || queryStartParam || "";
 
   var state = {
+    view: (queryId || startParam) ? "article" : "hall",
+    tab: botTrack === "finance" ? "finance" : "news",
+    page: 1,
+    sort: "latest",
+    query: "",
+    activeArticleId: queryId,
+    activeStartParam: startParam,
     lang: qs.get("lang") || detectClientLang((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language),
     theme: localStorage.getItem("tg_reader_theme") || (tg && tg.colorScheme === "dark" ? "dark" : "light"),
     fontPx: Math.min(22, Math.max(14, parseInt(localStorage.getItem("tg_reader_font_px") || "17", 10) || 17)),
-    lastResponse: null
+    lastResponse: null,
+    lastFeed: null,
+    hallScrollY: 0
   };
 
   function applyVisualPrefs() {
@@ -355,10 +469,19 @@ const READER_JS = String.raw`(function () {
       var bg = state.theme === "dark" ? "#0f1419" : "#ffffff";
       try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) {}
     }
-    var backLbl = document.getElementById("lbl-back-top");
-    if (backLbl) backLbl.textContent = getStr(state.lang, "back");
+    var navLbl = document.getElementById("lbl-nav-left");
+    if (navLbl) navLbl.textContent = getStr(state.lang, state.view === "article" ? "backHall" : "close");
+    var searchInput = document.getElementById("hall-search-input");
+    if (searchInput) searchInput.placeholder = getStr(state.lang, "searchPlaceholder");
+    var sortBtn = document.getElementById("hall-sort-btn");
+    if (sortBtn) sortBtn.textContent = getStr(state.lang, state.sort === "score" ? "sortScore" : "sortLatest");
     var modalTitle = document.getElementById("lbl-lang-modal-title");
     if (modalTitle) modalTitle.textContent = getStr(state.lang, "langModalTitle");
+    if (tg && tg.BackButton) {
+      var box = document.getElementById("lightbox");
+      if (state.view === "article" || (box && box.classList.contains("open"))) tg.BackButton.show();
+      else tg.BackButton.hide();
+    }
   }
 
   function showToast(msg) {
@@ -367,33 +490,25 @@ const READER_JS = String.raw`(function () {
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(el._timer);
-    el._timer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    el._timer = setTimeout(function () { el.classList.remove("show"); }, 2500);
   }
 
   function closeReaderToTelegram() {
-    if (tg && typeof tg.close === "function") {
-      tg.close();
-      return;
-    }
+    if (tg && typeof tg.close === "function") { tg.close(); return; }
     if (window.history.length > 1) window.history.back();
   }
 
   function openTelegramDeepLink(url) {
     var s = String(url || "").trim();
     if (!/^https:\/\/t\.me\//i.test(s)) return;
-    if (tg && typeof tg.openTelegramLink === "function") {
-      tg.openTelegramLink(s);
-    } else {
-      window.location.href = s;
-    }
+    if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(s);
+    else window.location.href = s;
   }
 
   function extractYouTubeEmbedUrl(url) {
     var s = String(url || "").trim();
     var m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-    if (m && m[1]) {
-      return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m[1]) + "?playsinline=1&rel=0";
-    }
+    if (m && m[1]) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m[1]) + "?playsinline=1&rel=0";
     return "";
   }
 
@@ -401,22 +516,23 @@ const READER_JS = String.raw`(function () {
     var initData = (tg && tg.initData) || "";
     var resp = await fetch(window.location.origin + path, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Telegram-Init-Data": initData
-      },
-      body: JSON.stringify(Object.assign({ initData: initData, articleId: queryId, startParam: startParam }, payload || {}))
+      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData },
+      body: JSON.stringify(Object.assign({ initData: initData }, payload || {}))
     });
     var data = await resp.json().catch(function () { return { ok: false, error: "Invalid server response" }; });
     return { status: resp.status, data: data };
   }
 
   function updateHeaderBar(data) {
-    var isFin = Boolean((data && data.article && data.article.isFin) || (data && data.gate && data.gate.isFin) || (data && data.track === "finance") || botTrack === "finance");
+    var isFin = state.view === "hall"
+      ? state.tab === "finance"
+      : Boolean((data && data.article && data.article.isFin) || (data && data.gate && data.gate.isFin) || botTrack === "finance");
     var trackPill = document.getElementById("track-pill");
     var progBar = document.getElementById("progress-bar");
     if (trackPill) {
-      trackPill.textContent = getStr(state.lang, isFin ? "finTrack" : "aiTrack");
+      trackPill.textContent = state.view === "hall"
+        ? getStr(state.lang, isFin ? "finTrack" : state.tab === "news" ? "aiTrack" : "hallTitle")
+        : getStr(state.lang, isFin ? "finTrack" : "aiTrack");
       trackPill.classList.toggle("fin", isFin);
     }
     if (progBar) progBar.classList.toggle("fin", isFin);
@@ -426,9 +542,15 @@ const READER_JS = String.raw`(function () {
       var hasVip = isFin ? Boolean(data.vip && data.vip.finVip) : Boolean(data.vip && data.vip.aiVip);
       if (hasVip) {
         quotaChip.textContent = "👑 " + getStr(state.lang, "vipBadge");
-        quotaChip.classList.remove("hidden");
+        quotaChip.classList.remove("cta", "hidden");
       } else if (data.quota) {
-        quotaChip.textContent = getStr(state.lang, "creditsChip", { left: data.quota.pointsLeft, max: data.quota.dailyPoints });
+        if (!data.quota.checkedIn) {
+          quotaChip.textContent = getStr(state.lang, "checkinHeader");
+          quotaChip.classList.add("cta");
+        } else {
+          quotaChip.textContent = getStr(state.lang, "creditsChip", { left: data.quota.pointsLeft, max: data.quota.dailyPoints });
+          quotaChip.classList.remove("cta");
+        }
         quotaChip.classList.remove("hidden");
       }
     }
@@ -452,37 +574,6 @@ const READER_JS = String.raw`(function () {
     }).join("");
   }
 
-  function renderParagraphsHtml(paragraphs, isFin, isCjk) {
-    return (paragraphs || []).map(function (p, idx) {
-      var text = String(p || "").trim();
-      if (!text) return "";
-      var isFirst = idx === 0 && (isCjk ? text.length >= 22 : text.length >= 42);
-      var isSubhead = idx > 0 && ((isCjk && text.length <= 32 && !/[。！？!?；;：:]$/.test(text)) || (!isCjk && text.length <= 58 && !/[.!?:;]$/.test(text)));
-      var cls = isFirst ? ("lead-para" + (isFin ? " fin" : "")) : isSubhead ? "subhead-para" : "";
-      return "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + escapeHtml(text) + "</p>";
-    }).join("");
-  }
-
-  function renderBottomDock(data, _isUnlocked) {
-    var dock = document.getElementById("bottom-dock");
-    var inner = document.getElementById("dock-actions");
-    if (!dock || !inner) return;
-    var isFin = Boolean((data && data.article && data.article.isFin) || (data && data.gate && data.gate.isFin) || botTrack === "finance");
-    var links = (data && data.botLinks) || {};
-    var btns = [];
-    if (links.libraryUrl) {
-      btns.push('<button id="dock-library" class="dock-btn" type="button">📚 ' + escapeHtml(getStr(state.lang, "libraryBtn")) + '</button>');
-    }
-    btns.push('<button id="dock-close" class="dock-btn ' + (isFin ? "fin-primary" : "primary") + '" type="button">&larr; ' + escapeHtml(getStr(state.lang, "returnBtn")) + '</button>');
-    inner.innerHTML = btns.join("");
-    dock.classList.remove("hidden");
-
-    var libBtn = document.getElementById("dock-library");
-    if (libBtn && links.libraryUrl) libBtn.addEventListener("click", function () { openTelegramDeepLink(links.libraryUrl); });
-    var closeBtn = document.getElementById("dock-close");
-    if (closeBtn) closeBtn.addEventListener("click", closeReaderToTelegram);
-  }
-
   function wireMediaGuards(rootEl) {
     rootEl.querySelectorAll("img").forEach(function (img) {
       img.addEventListener("error", function () {
@@ -494,12 +585,192 @@ const READER_JS = String.raw`(function () {
     });
   }
 
+  function renderHallView(data) {
+    state.lastFeed = data;
+    state.lastResponse = data;
+    state.view = "hall";
+    if (data.lang) state.lang = data.lang;
+    applyVisualPrefs();
+    updateHeaderBar(data);
+    renderLanguageOptions(data.supportedLangs);
+
+    var skel = document.getElementById("skeleton-view");
+    var artEl = document.getElementById("article-view");
+    var gateEl = document.getElementById("gate-view");
+    var hallEl = document.getElementById("hall-view");
+    var dockEl = document.getElementById("bottom-dock");
+    if (skel) skel.classList.add("hidden");
+    if (artEl) artEl.classList.add("hidden");
+    if (gateEl) gateEl.classList.add("hidden");
+    if (dockEl) dockEl.classList.add("hidden");
+    if (!hallEl) return;
+
+    var tabsEl = document.getElementById("hall-tabs");
+    if (tabsEl) {
+      var tabDefs = [
+        { id: "news", key: "tabNews" },
+        { id: "finance", key: "tabFinance" },
+        { id: "celebrity", key: "tabCeleb" },
+        { id: "tools", key: "tabTools" }
+      ];
+      tabsEl.innerHTML = tabDefs.map(function (td) {
+        var active = state.tab === td.id;
+        var cls = "hall-tab" + (active ? (" active" + (td.id === "finance" ? " fin" : "")) : "");
+        return '<button class="' + cls + '" data-tab="' + td.id + '" type="button">' + escapeHtml(getStr(state.lang, td.key)) + "</button>";
+      }).join("");
+    }
+
+    var toolbar = document.getElementById("hall-toolbar");
+    if (toolbar) toolbar.classList.toggle("hidden", state.tab === "tools");
+    var sortBtn = document.getElementById("hall-sort-btn");
+    if (sortBtn) sortBtn.classList.toggle("hidden", state.tab === "celebrity" || state.tab === "tools");
+
+    var listEl = document.getElementById("hall-list");
+    var items = Array.isArray(data.items) ? data.items : [];
+    if (listEl) {
+      if (!items.length) {
+        listEl.innerHTML = '<div class="empty-msg">' + escapeHtml(getStr(state.lang, "emptyList")) + "</div>";
+      } else {
+        listEl.innerHTML = items.map(function (it) {
+          var badgeIcon = it.isFin ? "🏦" : it.category === "celebrity" ? "🗣️" : it.category === "tools" ? "🛠️" : it.isPremium ? "💎" : "⚡";
+          var statusPill = it.unlocked
+            ? '<span class="status-pill ok">' + escapeHtml(it.alreadyRead ? getStr(state.lang, "rereadShort") : getStr(state.lang, "freeBadge")) + "</span>"
+            : it.vipRequired
+              ? '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipPill")) + "</span>"
+              : '<span class="status-pill cost">' + escapeHtml(getStr(state.lang, "costBadge", { cost: it.cost || 1 })) + "</span>";
+          var scoreTag = it.qualityScore > 0 ? "<span>⭐ " + Math.round(it.qualityScore) + "</span>" : "";
+          var thumbUrl = safeHttpUrl(it.thumb);
+          var thumbHtml = thumbUrl ? '<img class="hall-thumb" src="' + escapeHtml(thumbUrl) + '" alt="" loading="lazy" />' : "";
+          return '<div class="hall-card" data-id="' + escapeHtml(it.id) + '">' +
+            '<div class="hall-card-body">' +
+              '<div class="hall-card-meta"><span>' + badgeIcon + " " + escapeHtml(it.sourceLocalized) + "</span>" + scoreTag + statusPill + "</div>" +
+              '<div class="hall-card-title' + (it.redacted ? " redacted" : "") + '">' + escapeHtml(it.title) + "</div>" +
+              (it.xStats ? '<div class="hall-card-meta">' + escapeHtml(it.xStats) + "</div>" : "") +
+            "</div>" +
+            thumbHtml +
+          "</div>";
+        }).join("");
+        wireMediaGuards(listEl);
+      }
+    }
+
+    var pagerEl = document.getElementById("hall-pager");
+    if (pagerEl) {
+      if ((data.totalPages || 1) > 1) {
+        var prevDis = (data.page || 1) <= 1 ? " disabled" : "";
+        var nextDis = (data.page || 1) >= data.totalPages ? " disabled" : "";
+        pagerEl.innerHTML =
+          '<button id="pager-prev" class="icon-btn"' + prevDis + ' type="button">' + escapeHtml(getStr(state.lang, "prevBtn")) + "</button>" +
+          '<span style="font-size:13px;font-weight:700;color:var(--muted);">' + escapeHtml(data.page + " / " + data.totalPages) + "</span>" +
+          '<button id="pager-next" class="icon-btn"' + nextDis + ' type="button">' + escapeHtml(getStr(state.lang, "nextBtn")) + "</button>";
+        pagerEl.classList.remove("hidden");
+        var prevB = document.getElementById("pager-prev");
+        var nextB = document.getElementById("pager-next");
+        if (prevB) prevB.addEventListener("click", function () { if (state.page > 1) { state.page -= 1; loadHallFeed(); } });
+        if (nextB) nextB.addEventListener("click", function () { if (state.page < data.totalPages) { state.page += 1; loadHallFeed(); } });
+      } else {
+        pagerEl.classList.add("hidden");
+      }
+    }
+
+    hallEl.classList.remove("hidden");
+    window.scrollTo(0, state.hallScrollY || 0);
+  }
+
+  async function loadHallFeed() {
+    var skel = document.getElementById("skeleton-view");
+    var hallEl = document.getElementById("hall-view");
+    var artEl = document.getElementById("article-view");
+    var gateEl = document.getElementById("gate-view");
+    if (artEl) artEl.classList.add("hidden");
+    if (gateEl) gateEl.classList.add("hidden");
+    if (hallEl) hallEl.classList.add("hidden");
+    if (skel) skel.classList.remove("hidden");
+
+    var res = await apiPost("/api/webapp/feed", {
+      tab: state.tab,
+      page: state.page,
+      sort: state.sort,
+      query: state.query
+    });
+    if (res.status === 401 || !res.data || !res.data.ok) {
+      renderSimpleNotice(getStr(state.lang, "loadErrorTitle"), (res.data && res.data.error) || ("HTTP " + res.status), getStr(state.lang, "retryBtn"), loadHallFeed);
+      return;
+    }
+    renderHallView(res.data);
+  }
+
+  async function openHallArticle(articleId, overrideStartParam) {
+    state.hallScrollY = window.scrollY || 0;
+    state.view = "article";
+    state.activeArticleId = articleId || "";
+    state.activeStartParam = overrideStartParam || "";
+    applyVisualPrefs();
+
+    var skel = document.getElementById("skeleton-view");
+    var hallEl = document.getElementById("hall-view");
+    var artEl = document.getElementById("article-view");
+    var gateEl = document.getElementById("gate-view");
+    if (hallEl) hallEl.classList.add("hidden");
+    if (artEl) artEl.classList.add("hidden");
+    if (gateEl) gateEl.classList.add("hidden");
+    if (skel) skel.classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    var res = await apiPost("/api/webapp/article", {
+      articleId: state.activeArticleId,
+      startParam: state.activeStartParam
+    });
+    if (res.status === 401 || !res.data || !res.data.ok) {
+      renderSimpleNotice(getStr(state.lang, "loadErrorTitle"), (res.data && res.data.error) || ("HTTP " + res.status), getStr(state.lang, "returnHallBtn"), returnToHall);
+      return;
+    }
+    handleArticleResponse(res.data);
+  }
+
+  function returnToHall() {
+    state.view = "hall";
+    state.activeArticleId = "";
+    state.activeStartParam = "";
+    applyVisualPrefs();
+    loadHallFeed();
+  }
+
+  function renderParagraphsHtml(paragraphs, isFin, isCjk) {
+    return (paragraphs || []).map(function (p, idx) {
+      var text = String(p || "").trim();
+      if (!text) return "";
+      var isFirst = idx === 0 && (isCjk ? text.length >= 22 : text.length >= 42);
+      var isSubhead = idx > 0 && ((isCjk && text.length <= 32 && !/[。！？!?；;：:]$/.test(text)) || (!isCjk && text.length <= 58 && !/[.!?:;]$/.test(text)));
+      var cls = isFirst ? ("lead-para" + (isFin ? " fin" : "")) : isSubhead ? "subhead-para" : "";
+      return "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + escapeHtml(text) + "</p>";
+    }).join("");
+  }
+
+  function renderBottomDock(data) {
+    var dock = document.getElementById("bottom-dock");
+    var inner = document.getElementById("dock-actions");
+    if (!dock || !inner) return;
+    var isFin = Boolean((data && data.article && data.article.isFin) || (data && data.gate && data.gate.isFin) || botTrack === "finance");
+    inner.innerHTML =
+      '<button id="dock-hall" class="dock-btn" type="button">' + escapeHtml(getStr(state.lang, "returnHallBtn")) + "</button>" +
+      '<button id="dock-close" class="dock-btn ' + (isFin ? "fin-primary" : "primary") + '" type="button">' + escapeHtml(getStr(state.lang, "returnBtn")) + "</button>";
+    dock.classList.remove("hidden");
+
+    var hallBtn = document.getElementById("dock-hall");
+    if (hallBtn) hallBtn.addEventListener("click", returnToHall);
+    var closeBtn = document.getElementById("dock-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeReaderToTelegram);
+  }
+
   function renderUnlockedArticle(data) {
     var skel = document.getElementById("skeleton-view");
     var artEl = document.getElementById("article-view");
     var gateEl = document.getElementById("gate-view");
+    var hallEl = document.getElementById("hall-view");
     if (skel) skel.classList.add("hidden");
     if (gateEl) gateEl.classList.add("hidden");
+    if (hallEl) hallEl.classList.add("hidden");
     if (!artEl) return;
 
     var a = data.article;
@@ -509,9 +780,9 @@ const READER_JS = String.raw`(function () {
     var dateStr = String(a.publishedAt || "").replace("T", " ").slice(0, 16);
 
     var statusBadge = data.accessReason === "already_read_today"
-      ? '<span class="badge-chip">♻️ ' + escapeHtml(getStr(state.lang, "rereadBadge")) + '</span>'
+      ? '<span class="badge-chip">♻️ ' + escapeHtml(getStr(state.lang, "rereadBadge")) + "</span>"
       : data.accessReason === "free_sample"
-        ? '<span class="badge-chip">🎁 ' + escapeHtml(getStr(state.lang, "sampleBadge")) + '</span>'
+        ? '<span class="badge-chip">🎁 ' + escapeHtml(getStr(state.lang, "sampleBadge")) + "</span>"
         : "";
 
     var html = '<div class="meta-row">';
@@ -573,15 +844,17 @@ const READER_JS = String.raw`(function () {
     artEl.innerHTML = html;
     artEl.classList.remove("hidden");
     wireMediaGuards(artEl);
-    renderBottomDock(data, true);
+    renderBottomDock(data);
   }
 
   function renderGateCard(data) {
     var skel = document.getElementById("skeleton-view");
     var artEl = document.getElementById("article-view");
     var gateEl = document.getElementById("gate-view");
+    var hallEl = document.getElementById("hall-view");
     if (skel) skel.classList.add("hidden");
     if (artEl) artEl.classList.add("hidden");
+    if (hallEl) hallEl.classList.add("hidden");
     if (!gateEl) return;
 
     var g = data.gate || {};
@@ -610,7 +883,7 @@ const READER_JS = String.raw`(function () {
     } else {
       title = getStr(state.lang, "vipOnlyTitle");
       desc = getStr(state.lang, "vipOnlyDesc");
-      buttonsHtml = '<button id="gate-vip-btn" class="btn-primary gold" type="button">👑 ' + escapeHtml(getStr(state.lang, "vipUpgradeBtn")) + "</button>" + (links.sampleCelebUrl ? '<button id="gate-sample-btn" class="btn-secondary" type="button">🎁 ' + escapeHtml(getStr(state.lang, "freeSampleBtn")) + "</button>" : "");
+      buttonsHtml = '<button id="gate-vip-btn" class="btn-primary gold" type="button">👑 ' + escapeHtml(getStr(state.lang, "vipUpgradeBtn")) + "</button>";
     }
 
     gateEl.innerHTML = '<div class="meta-row"><span class="badge-chip">' + (isFin ? "🏦" : a.isPremium ? "💎" : "⚡") + " " + escapeHtml(a.sourceLocalized || a.source || "Radar") + "</span>" + (score > 0 ? '<span class="badge-chip score">⭐ ' + Math.round(score) + "</span>" : "") + "</div>" + (a.title ? '<h1 class="article-title">' + escapeHtml(a.title) + "</h1>" : "") + '<div class="gate-card"><div class="gate-badge">' + (g.cost ? "🎫 " + g.cost + " pts" : "👑 VIP") + '</div><h2 class="gate-title">' + escapeHtml(title) + '</h2><p class="gate-desc">' + escapeHtml(desc) + '</p><div class="btn-stack">' + buttonsHtml + "</div></div>";
@@ -620,7 +893,7 @@ const READER_JS = String.raw`(function () {
     if (checkinBtn) {
       checkinBtn.addEventListener("click", async function () {
         checkinBtn.disabled = true;
-        var res = await apiPost("/api/webapp/checkin", {});
+        var res = await apiPost("/api/webapp/checkin", { articleId: state.activeArticleId, startParam: state.activeStartParam });
         checkinBtn.disabled = false;
         if (res.data && res.data.ok) {
           showToast(getStr(state.lang, "checkinToast", { daily: (res.data.quota && res.data.quota.dailyPoints) || 10 }));
@@ -635,7 +908,7 @@ const READER_JS = String.raw`(function () {
     if (unlockBtn) {
       unlockBtn.addEventListener("click", async function () {
         unlockBtn.disabled = true;
-        var res = await apiPost("/api/webapp/unlock", {});
+        var res = await apiPost("/api/webapp/unlock", { articleId: state.activeArticleId, startParam: state.activeStartParam });
         unlockBtn.disabled = false;
         if (res.data && res.data.ok && res.data.unlocked) {
           showToast(getStr(state.lang, "justSpentToast", { cost: res.data.spentCost || g.cost || 1, left: (res.data.quota && res.data.quota.pointsLeft) || 0 }));
@@ -652,15 +925,17 @@ const READER_JS = String.raw`(function () {
     if (vipBtn && links.vipUrl) vipBtn.addEventListener("click", function () { openTelegramDeepLink(links.vipUrl); });
     var bundleBtn = document.getElementById("gate-bundle-btn");
     if (bundleBtn && links.bundleUrl) bundleBtn.addEventListener("click", function () { openTelegramDeepLink(links.bundleUrl); });
-    var sampleBtn = document.getElementById("gate-sample-btn");
-    if (sampleBtn && links.sampleCelebUrl) sampleBtn.addEventListener("click", function () { openTelegramDeepLink(links.sampleCelebUrl); });
-    renderBottomDock(data, false);
+    renderBottomDock(data);
   }
 
   function renderSimpleNotice(title, desc, btnLabel, onClick) {
     var skel = document.getElementById("skeleton-view");
+    var hallEl = document.getElementById("hall-view");
+    var artEl = document.getElementById("article-view");
     var gateEl = document.getElementById("gate-view");
     if (skel) skel.classList.add("hidden");
+    if (hallEl) hallEl.classList.add("hidden");
+    if (artEl) artEl.classList.add("hidden");
     if (!gateEl) return;
     gateEl.innerHTML = '<div class="gate-card"><h2 class="gate-title">' + escapeHtml(title) + '</h2><p class="gate-desc">' + escapeHtml(desc) + '</p><div class="btn-stack"><button id="notice-cta" class="btn-primary" type="button">' + escapeHtml(btnLabel) + "</button></div></div>";
     gateEl.classList.remove("hidden");
@@ -680,11 +955,12 @@ const READER_JS = String.raw`(function () {
   function closeLightbox() {
     var box = document.getElementById("lightbox");
     if (box) box.classList.remove("open");
-    if (tg && tg.BackButton) tg.BackButton.hide();
+    applyVisualPrefs();
   }
 
   function handleArticleResponse(data) {
     state.lastResponse = data;
+    state.view = "article";
     if (data.lang) state.lang = data.lang;
     applyVisualPrefs();
     updateHeaderBar(data);
@@ -695,14 +971,11 @@ const READER_JS = String.raw`(function () {
       closeReaderToTelegram();
       return;
     }
-    if (data.unlocked && data.article) {
-      renderUnlockedArticle(data);
-    } else if (data.gate) {
-      renderGateCard(data);
-    }
+    if (data.unlocked && data.article) renderUnlockedArticle(data);
+    else if (data.gate) renderGateCard(data);
   }
 
-  async function loadInitialArticle() {
+  async function initApp() {
     applyVisualPrefs();
     if (!tg || !tg.initData) {
       var targetPayload = startParam || (queryId ? "art_" + queryId : "");
@@ -713,12 +986,11 @@ const READER_JS = String.raw`(function () {
       return;
     }
 
-    var res = await apiPost("/api/webapp/article", {});
-    if (res.status === 401 || !res.data || !res.data.ok) {
-      renderSimpleNotice(getStr(state.lang, "loadErrorTitle"), (res.data && res.data.error) || ("HTTP " + res.status), getStr(state.lang, "retryBtn"), function () { window.location.reload(); });
-      return;
+    if (state.view === "article") {
+      await openHallArticle(state.activeArticleId, state.activeStartParam);
+    } else {
+      await loadHallFeed();
     }
-    handleArticleResponse(res.data);
   }
 
   function wireControls() {
@@ -730,14 +1002,76 @@ const READER_JS = String.raw`(function () {
           tg.BackButton.onClick(function () {
             var box = document.getElementById("lightbox");
             if (box && box.classList.contains("open")) closeLightbox();
+            else if (state.view === "article") returnToHall();
             else closeReaderToTelegram();
           });
         }
       } catch (e) {}
     }
 
-    var closeTop = document.getElementById("btn-close-top");
-    if (closeTop) closeTop.addEventListener("click", closeReaderToTelegram);
+    var navLeft = document.getElementById("btn-nav-left");
+    if (navLeft) navLeft.addEventListener("click", function () {
+      if (state.view === "article") returnToHall();
+      else closeReaderToTelegram();
+    });
+
+    var quotaChip = document.getElementById("quota-chip");
+    if (quotaChip) quotaChip.addEventListener("click", async function () {
+      if (!quotaChip.classList.contains("cta")) return;
+      var res = await apiPost("/api/webapp/checkin", state.view === "article" ? { articleId: state.activeArticleId, startParam: state.activeStartParam } : {});
+      if (res.data && res.data.ok) {
+        showToast(getStr(state.lang, "checkinToast", { daily: (res.data.quota && res.data.quota.dailyPoints) || 10 }));
+        if (state.view === "article") handleArticleResponse(res.data);
+        else loadHallFeed();
+      }
+    });
+
+    var tabsEl = document.getElementById("hall-tabs");
+    if (tabsEl) tabsEl.addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".hall-tab");
+      if (!btn) return;
+      var tId = btn.getAttribute("data-tab");
+      if (!tId || tId === state.tab) return;
+      state.tab = tId;
+      state.page = 1;
+      state.hallScrollY = 0;
+      loadHallFeed();
+    });
+
+    var listEl = document.getElementById("hall-list");
+    if (listEl) listEl.addEventListener("click", function (ev) {
+      var card = ev.target.closest(".hall-card");
+      if (!card) return;
+      var id = card.getAttribute("data-id");
+      if (id) openHallArticle(id, "");
+    });
+
+    var searchBtn = document.getElementById("hall-search-btn");
+    var searchInput = document.getElementById("hall-search-input");
+    if (searchBtn && searchInput) {
+      searchBtn.addEventListener("click", function () {
+        state.query = searchInput.value.trim();
+        state.page = 1;
+        state.hallScrollY = 0;
+        loadHallFeed();
+      });
+      searchInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          state.query = searchInput.value.trim();
+          state.page = 1;
+          state.hallScrollY = 0;
+          loadHallFeed();
+        }
+      });
+    }
+
+    var sortBtn = document.getElementById("hall-sort-btn");
+    if (sortBtn) sortBtn.addEventListener("click", function () {
+      state.sort = state.sort === "score" ? "latest" : "score";
+      state.page = 1;
+      state.hallScrollY = 0;
+      loadHallFeed();
+    });
 
     var fontDec = document.getElementById("btn-font-dec");
     if (fontDec) fontDec.addEventListener("click", function () {
@@ -777,10 +1111,15 @@ const READER_JS = String.raw`(function () {
       var chosen = btn.getAttribute("data-lang");
       if (!chosen) return;
       if (langModal) langModal.classList.remove("open");
-      var res = await apiPost("/api/webapp/lang", { lang: chosen });
+      var payload = state.view === "article"
+        ? { lang: chosen, articleId: state.activeArticleId, startParam: state.activeStartParam }
+        : { lang: chosen };
+      var res = await apiPost("/api/webapp/lang", payload);
       if (res.data && res.data.ok) {
-        showToast(getStr(res.data.lang || chosen, "langUpdatedToast"));
-        handleArticleResponse(res.data);
+        state.lang = res.data.lang || chosen;
+        showToast(getStr(state.lang, "langUpdatedToast"));
+        if (state.view === "article") handleArticleResponse(res.data);
+        else loadHallFeed();
       } else {
         showToast((res.data && res.data.error) || "Failed to update language");
       }
@@ -790,6 +1129,11 @@ const READER_JS = String.raw`(function () {
     if (lightbox) lightbox.addEventListener("click", closeLightbox);
 
     window.addEventListener("scroll", function () {
+      if (state.view !== "article") {
+        var bar0 = document.getElementById("progress-bar");
+        if (bar0) bar0.style.width = "0%";
+        return;
+      }
       var doc = document.documentElement;
       var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
       var pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
@@ -800,7 +1144,7 @@ const READER_JS = String.raw`(function () {
 
   document.addEventListener("DOMContentLoaded", function () {
     wireControls();
-    loadInitialArticle();
+    initApp();
   });
 })();`;
 

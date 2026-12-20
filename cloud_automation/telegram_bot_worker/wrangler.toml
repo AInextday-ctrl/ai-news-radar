@@ -18,11 +18,11 @@ crons = ["*/1 * * * *"]
 
 [vars]
 TRACK_MODE = "ai"
-AUTO_BRANDING_TAG = "2026-12-17-split-en-v3"
+AUTO_BRANDING_TAG = "2026-12-18-hall-v1"
 BOT_USERNAME = "AINewsRadarxyBot"
 MINI_APP_BASE_URL = "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev"
-# Direct Link Mini App short name configured via @BotFather /newapp ("read")
-TG_WEBAPP_SHORT_NAME = "read"
+# Keep "" so public channel links route cleanly into 0-popup native DM; Reading Hall stays pinned on Bot Menu Button
+TG_WEBAPP_SHORT_NAME = ""
 TG_MAIN_APP = "false"
 TG_PUBLIC_CHAT_ID = "@AINewsRadarDaily"
 SISTER_CHANNEL_URL = "https://t.me/GlobalMacroRadar"
@@ -75,11 +75,11 @@ crons = ["*/1 * * * *"]
 
 [env.finance.vars]
 TRACK_MODE = "finance"
-AUTO_BRANDING_TAG = "2026-12-17-split-en-v3"
+AUTO_BRANDING_TAG = "2026-12-18-hall-v1"
 BOT_USERNAME = "MacroFinanceRadarBot"
 MINI_APP_BASE_URL = "https://macro-finance-radar-bot.ainewsradar.workers.dev"
-# Direct Link Mini App short name configured via @BotFather /newapp ("read")
-TG_WEBAPP_SHORT_NAME = "read"
+# Keep "" so public channel links route cleanly into 0-popup native DM; Reading Hall stays pinned on Bot Menu Button
+TG_WEBAPP_SHORT_NAME = ""
 TG_MAIN_APP = "false"
 TG_PUBLIC_CHAT_ID = "@GlobalMacroRadar"
 SISTER_CHANNEL_URL = "https://t.me/AINewsRadarDaily"

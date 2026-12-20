@@ -20,7 +20,13 @@ import { getChannelProfile, getUtcDateStr, getWorkerTrackMode } from "./config.j
 import { ensureDualTrackSchema, getSystemState, setSystemState } from "./db.js";
 import { t } from "./i18n.js";
 import { verifyPendingOrders } from "./payment.js";
-import { applyChannelAndBotBranding, kickWithoutPermanentBan, registerLocalizedBotCommands, sendMessage } from "./telegram.js";
+import {
+  applyChannelAndBotBranding,
+  kickWithoutPermanentBan,
+  registerBotMenuButton,
+  registerLocalizedBotCommands,
+  sendMessage,
+} from "./telegram.js";
 
 async function processVipExpirations(env) {
   await ensureDualTrackSchema(env);
@@ -256,6 +262,7 @@ async function maybeAutoSyncBranding(env, now = new Date()) {
   await setSystemState(env, stateKey, tag);
   try {
     const cmdRes = await registerLocalizedBotCommands(env);
+    const menuRes = await registerBotMenuButton(env);
     const brandRes = await applyChannelAndBotBranding(env, getChannelProfile(env));
     const pinRes = await publishPinnedGroupPanel(env, env.TG_PUBLIC_CHAT_ID, { editExisting: true });
     const needsAdmin =
@@ -266,7 +273,7 @@ async function maybeAutoSyncBranding(env, now = new Date()) {
     await setSystemState(
       env,
       `branding_last_result_${trackMode}`,
-      JSON.stringify({ tag, at: new Date().toISOString(), needsAdmin, cmdCount: cmdRes.length, brandRes, pinRes }).slice(0, 1500)
+      JSON.stringify({ tag, at: new Date().toISOString(), needsAdmin, cmdCount: cmdRes.length, menuRes, brandRes, pinRes }).slice(0, 1500)
     );
     return { ok: !needsAdmin, needsAdmin, tag, brandRes, pinRes };
   } catch (err) {
