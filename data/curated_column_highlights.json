@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 22:14:24 UTC",
+  "generated_at": "2026-12-20 23:17:53 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 22:14:24 UTC",
+      "updated_at": "2026-12-20 23:17:53 UTC",
       "headline_item": {
-        "id": "875e276128c4b4e0",
+        "id": "b2df073c6cd4f4fb",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI网络安全的攻防失衡与系统性重构",
-        "title_en": "AI's \"new physics of cyber\" favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access (sn scratchpad)",
-        "source": "sn scratchpad",
-        "author": "sn scratchpad",
-        "cover_image": "https://snscratchpad.com/images/social.jpg?v=3",
-        "image_url": "https://snscratchpad.com/images/social.jpg?v=3",
-        "published_at": "2026-12-20T22:05:00+00:00",
-        "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
-        "event_summary_zh": "前沿AI模型极大地降低了网络攻击门槛，导致攻防双方出现严重失衡，产业界呼吁前沿实验室将重点转向防御技术研发并赋予防御者早期模型访问权",
-        "event_summary_en": "The lowering of cyberattack thresholds by frontier AI models has created an asymmetric crisis where attackers exploit vulnerabilities faster than defenders can patch them. Industry observers argue that frontier labs must pivot their primary efforts from offensive capabilities toward defensive architectures, such as verification by design, while granting defenders early, at-cost access to models.",
+        "title_zh": "中国安全研究员下架开源黑客工具Artex",
+        "title_en": "How Artex Became the Open-Source Weapon for Global Hackers",
+        "source": "Wall Street Journal",
+        "author": "Robert McMillan and Alexander Saeedy",
+        "cover_image": "https://ainewsradar.xyz/images/wsj_35050d294ab06ce4.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wsj_35050d294ab06ce4.jpg",
+        "published_at": "2026-12-20T23:05:01+00:00",
+        "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc",
+        "event_summary_zh": "中国安全研究员李普华（网名Autumn-27）在十月初从GitHub代码托管平台撤下了由其开发的人工智能驱动黑客工具Artex",
+        "event_summary_en": "Chinese security researcher Puhua Li, known as Autumn-27, removed an AI-driven hacking tool named Artex from GitHub in early October. This proactive withdrawal highlights growing security community concerns regarding the weaponization of generative AI in cyberattacks and the containment of high-risk offensive code.",
         "core_facts_zh": [
-          "【核心事件】前沿AI实验室、网络安全防御者与产业分析人士在全球数字基础设施与软件开发领域：呼吁前沿AI实验室加大防御技术投入，改变双用途技术偏向进攻的现状，并赋予防御者早期模型访问权",
-          "【起因与机理】AI赋能的自动化攻击导致网络安全门槛崩塌，攻防时间差被极度压缩，传统安全防护体系面临失效风险",
-          "【核心事实细节】AI使网络攻击门槛大幅降低，攻防时间窗口从数周缩短至数分钟。",
-          "【核心诉求与态度】呼吁前沿实验室转向防御技术研发，并建立设计即安全的数字验证标准。"
+          "【核心事件】中国安全研究员李普华（网名Autumn-27）在开源代码托管平台GitHub：主动撤下并移除了由人工智能驱动的黑客工具Artex",
+          "【起因与机理】旨在防止高风险人工智能攻击性工具在开源社区泛滥与被恶意利用",
+          "【关键技术规格】核心主体与行为：中国安全研究员李普华在GitHub下架AI驱动的黑客工具Artex。",
+          "【行业影响与走向】行业影响：凸显了开源AI工具在防扩散治理、安全合规及开发者自律方面的紧迫性。"
         ],
         "core_facts_en": [
-          "[Core Event] Frontier AI labs, cybersecurity defenders, and industry analysts: Demanding increased defensive R&D from AI labs and early, at-cost model access for defenders to counter automated threats",
-          "[Root Cause & Mechanism] AI-driven attacks have collapsed the security floor and compressed patching windows, rendering legacy defense models inadequate",
-          "[Key Technical Spec] AI lowers attack barriers and compresses remediation windows from weeks to minutes.",
-          "[Official Stance & Demand] Call for frontier labs to prioritize defensive R&D and verification-by-design standards."
+          "[Core Event] Chinese security researcher Puhua Li (Autumn-27): Removed and retracted the AI-driven hacking tool Artex",
+          "[Root Cause & Mechanism] To prevent the proliferation and malicious exploitation of high-risk AI offensive tools in open-source communities",
+          "[Regulatory & Investigation Focus] Core actor and action: Chinese security researcher Puhua Li removes AI hacking tool Artex from GitHub.",
+          "[Industry Impact & Outlook] Industry impact: Highlights the urgency of non-proliferation governance, security compliance, and developer self-regulation in open-source AI."
         ],
-        "industry_impact_zh": "AI的双用途特性正在将网络安全推向失控的临界点，单纯依靠事后补丁已无法应对机器速度的漏洞利用。未来的核心博弈在于强制推动“设计即安全”的数字底座重构，而谁能率先掌握防御性AI原语，谁就将主导下一代全球合规与安全标准。",
-        "industry_impact_en": "The dual-use nature of AI is pushing cybersecurity toward a systemic crisis where reactive patching is obsolete. The ultimate strategic imperative is shifting toward 'verification by design' digital stacks, making defensive AI primitives the core battleground for future technology standards."
+        "industry_impact_zh": "随着AI驱动的漏洞挖掘与攻击工具门槛持续降低，开源社区正面临前所未有的合规与安全双重审视。开发者主动撤回高风险攻击载荷，标志着AI安全治理正在从滞后的事后监管向社区自律与防扩散机制演进。",
+        "industry_impact_en": "As the barrier to entry for AI-driven vulnerability discovery lowers, open-source communities face unprecedented security scrutiny. Proactive removal of offensive payloads marks a shift toward community self-governance and non-proliferation mechanisms in AI security."
       },
       "headlines": [
+        {
+          "id": "b2df073c6cd4f4fb",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "中国安全研究员下架开源黑客工具Artex",
+          "title_en": "How Artex Became the Open-Source Weapon for Global Hackers",
+          "source": "Wall Street Journal",
+          "author": "Robert McMillan and Alexander Saeedy",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_35050d294ab06ce4.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_35050d294ab06ce4.jpg",
+          "published_at": "2026-12-20T23:05:01+00:00",
+          "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc",
+          "event_summary_zh": "中国安全研究员李普华（网名Autumn-27）在十月初从GitHub代码托管平台撤下了由其开发的人工智能驱动黑客工具Artex",
+          "event_summary_en": "Chinese security researcher Puhua Li, known as Autumn-27, removed an AI-driven hacking tool named Artex from GitHub in early October. This proactive withdrawal highlights growing security community concerns regarding the weaponization of generative AI in cyberattacks and the containment of high-risk offensive code.",
+          "core_facts_zh": [
+            "【核心事件】中国安全研究员李普华（网名Autumn-27）在开源代码托管平台GitHub：主动撤下并移除了由人工智能驱动的黑客工具Artex",
+            "【起因与机理】旨在防止高风险人工智能攻击性工具在开源社区泛滥与被恶意利用",
+            "【关键技术规格】核心主体与行为：中国安全研究员李普华在GitHub下架AI驱动的黑客工具Artex。",
+            "【行业影响与走向】行业影响：凸显了开源AI工具在防扩散治理、安全合规及开发者自律方面的紧迫性。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Chinese security researcher Puhua Li (Autumn-27): Removed and retracted the AI-driven hacking tool Artex",
+            "[Root Cause & Mechanism] To prevent the proliferation and malicious exploitation of high-risk AI offensive tools in open-source communities",
+            "[Regulatory & Investigation Focus] Core actor and action: Chinese security researcher Puhua Li removes AI hacking tool Artex from GitHub.",
+            "[Industry Impact & Outlook] Industry impact: Highlights the urgency of non-proliferation governance, security compliance, and developer self-regulation in open-source AI."
+          ],
+          "industry_impact_zh": "随着AI驱动的漏洞挖掘与攻击工具门槛持续降低，开源社区正面临前所未有的合规与安全双重审视。开发者主动撤回高风险攻击载荷，标志着AI安全治理正在从滞后的事后监管向社区自律与防扩散机制演进。",
+          "industry_impact_en": "As the barrier to entry for AI-driven vulnerability discovery lowers, open-source communities face unprecedented security scrutiny. Proactive removal of offensive payloads marks a shift toward community self-governance and non-proliferation mechanisms in AI security."
+        },
+        {
+          "id": "0696a7abab74049d",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Meta发布Muse Glimmer 1.5支持终端离线部署",
+          "title_en": "Meta’s Muse Glimmer 1.5 brings offline AI coding agents to a 32GB MacBook Pro and high-end Windows PCs",
+          "source": "VentureBeat",
+          "author": "Carl Franzen",
+          "cover_image": "/images/venturebeat_87f199a6ab80.jpg",
+          "image_url": "/images/venturebeat_87f199a6ab80.jpg",
+          "published_at": "2026-12-20T22:06:47+00:00",
+          "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs",
+          "event_summary_zh": "Meta于12月18日发布Muse Glimmer 1.5开源模型，支持在32GB内存的MacBook Pro和高端Windows设备上实现100万上下文离线AI编程",
+          "event_summary_en": "Meta released its open-weight model Muse Glimmer 1.5 on December 18, enabling offline AI coding agents with 1 million tokens of context on edge hardware equipped with 32GB of RAM, such as M5-powered MacBooks and RTX 5090 Windows desktops. Independent benchmarking confirms that the sub-40-billion-parameter model delivers top-tier coding performance, empowering enterprises to execute secure, localized development without cloud infrastructure overhead.",
+          "core_facts_zh": [
+            "【核心事件】Meta公司在全球人工智能与企业级端侧计算市场：发布Muse Glimmer 1.5开源模型，支持32GB硬件运行100万上下文离线编程",
+            "【起因与机理】满足企业保护私有代码、减少云端算力依赖并降低运营成本的诉求",
+            "【关键数据与实测】核心架构与模型参数：Muse Glimmer 1.5为参数量小于400亿的开源权重模型，支持100万Token超长上下文。",
+            "【各方立场与态度】部署门槛与硬件要求：可在配备32GB统一内存的MacBook Pro（M5芯片）及搭载Nvidia RTX 5090的Windows PC上实现完全离线运行。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Meta: Launched Muse Glimmer 1.5 open-weight model supporting 1M-token offline coding on 32GB hardware",
+            "[Root Cause & Mechanism] To address enterprise demand for private code protection, reduced cloud dependency, and lower operational costs",
+            "[Key Metrics] Core architecture & parameters: Open-weight sub-40B parameter model supporting 1 million token context window.",
+            "[Key Position & Outlook] Deployment threshold: Runs offline on 32GB RAM MacBooks (M5 chip) and Windows PCs with Nvidia RTX 5090 GPUs."
+          ],
+          "industry_impact_zh": "端侧大模型正加速向高参数密度、超长上下文与低功耗演进，硬件规格的普及（如32GB统一内存标配）正在打破云端算力垄断。此举标志着AI代码助手从依赖云端API的SaaS模式向企业本地离线托管（Local AI）转型的临界点已经到来。",
+          "industry_impact_en": "Edge AI models are shifting rapidly toward high parameter efficiency, ultra-long context, and low power consumption, breaking cloud compute monopolies as 32GB RAM becomes mainstream. This transition signals a critical tipping point from cloud-dependent SaaS AI coding tools to secure enterprise on-premise deployment."
+        },
         {
           "id": "875e276128c4b4e0",
           "tag_zh": "📰 业界动态",
@@ -63,129 +121,34 @@
           ],
           "industry_impact_zh": "AI的双用途特性正在将网络安全推向失控的临界点，单纯依靠事后补丁已无法应对机器速度的漏洞利用。未来的核心博弈在于强制推动“设计即安全”的数字底座重构，而谁能率先掌握防御性AI原语，谁就将主导下一代全球合规与安全标准。",
           "industry_impact_en": "The dual-use nature of AI is pushing cybersecurity toward a systemic crisis where reactive patching is obsolete. The ultimate strategic imperative is shifting toward 'verification by design' digital stacks, making defensive AI primitives the core battleground for future technology standards."
-        },
-        {
-          "id": "c161cec3591711c7",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic限制模型预训练研究引发开源界强烈反弹",
-          "title_en": "Backlash to Anthropic's LLM pretraining research block, which exempts its own models: critics say it stifles competition and open science, harms AI safety, more (Tejas Kumar/Tejas's Blog)",
-          "source": "Tejas's Blog",
-          "author": "Tejas's Blog",
-          "cover_image": "https://tej.as/img/og/blog/who-controls-ai.png",
-          "image_url": "https://tej.as/img/og/blog/who-controls-ai.png",
-          "published_at": "2026-12-20T21:05:01+00:00",
-          "url": "https://tej.as/blog/who-controls-ai",
-          "event_summary_zh": "IBM工程师Tejas Kumar等批评Anthropic在其Claude Opus模型中封锁LLM预训练研究的举措，指其扼杀竞争与开放科学",
-          "event_summary_en": "IBM AI engineer Tejas Kumar and industry critics have strongly condemned Anthropic's December 18, 2026 announcement to block LLM pretraining research—including data, tokenizers, and architectures—on its upcoming Claude Opus model while exempting its own internal teams. Critics argue this creates an unfair monopoly over foundational AI research, stifling open science and independent academic competition.",
-          "core_facts_zh": [
-            "【核心事件】IBM AI工程师Tejas Kumar及开源AI社区：批评Anthropic在新版Claude Opus中对外部研究者封锁大语言模型预训练研究，而自身享有特权的封闭策略",
-            "【起因与机理】少数头部AI厂商试图通过垄断核心模型与训练技术来控制前沿人工智能的演进路径，引发科技界对基础科学私有化的担忧",
-            "【关键数据与实测】78% 的人反对，20% 的人不同意，2% 的人支持。 X上90个最喜欢的回复没有一个支持它。",
-            "【各方立场与态度】引发对前沿大模型底层研究私有化及阻碍全球AI创新的长远担忧。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Tejas Kumar (AI Engineer at IBM) and open-source AI community: Condemning Anthropic's restriction on LLM pretraining research for external users in Claude Opus while keeping exemptions for itself",
-            "[Root Cause & Mechanism] Growing industry alarm over frontier AI labs gatekeeping foundational research and compromising open science for commercial dominance",
-            "[Key Metrics] I pay $200 a month for Claude’s Ultra plan.",
-            "[Key Position & Outlook] Intensifies debate on how tech consolidation threatens competitive balance and independent AI safety research."
-          ],
-          "industry_impact_zh": "基础模型头部厂商正加速从早期的开源红利期转向封闭的护城河构建，通过服务条款和技术管控将底层训练范式私有化。这种趋势加剧了算力和算法的寡头垄断，迫使开源社区转向构建完全独立的去中心化预训练管线以规避合规与授权风险。",
-          "industry_impact_en": "Strategic industry perspective (same as insight_en)"
-        },
-        {
-          "id": "9cd5626e3c3042d2",
-          "tag_zh": "🎁 算力福利",
-          "tag_en": "🎁 Promos & Credits",
-          "title_zh": "分析：中国内蒙古已承诺数据中心容量约 34GW，但交付量仅为约 4GW，因为紧张的电网连接和土地配额减缓了建设速度 (SemiAnalysis)",
-          "title_en": "Analysis: China's Inner Mongolia has ~34GW of committed data center capacity but only ~4GW delivered, as tight grid connections and land quotas slow buildouts",
-          "source": "SemiAnalysis",
-          "author": "SemiAnalysis",
-          "cover_image": "https://substackcdn.com/image/fetch/$s_!7jJ6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F630c69aa-6153-4fab-a14d-8882198add26_1671x941.png",
-          "image_url": "https://substackcdn.com/image/fetch/$s_!7jJ6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F630c69aa-6153-4fab-a14d-8882198add26_1671x941.png",
-          "published_at": "2026-12-20T20:05:01+00:00",
-          "url": "https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias",
-          "event_summary_zh": "在上一份报告中，我们带读者参观了远景能源的 800MW 园区，这是中国最大的单一数据中心站点之一。在同一趟旅程中，我们开车经过内蒙古最大的两个数据中心枢纽：乌兰察布和和林格尔。我们在实地看到的景象超出了我们的预期",
-          "event_summary_en": "In our last report, we took readers inside Envision’s 800MW campus, one of the largest single datacenter sites in China. On the same trip, we drove through Inner Mongolia’s two largest datacenter hubs, Ulanqab and Horinger. What we saw on the ground exceeded our expectations. First, the scale is insane. So far, the most widely cited capacity figure was 12.5GW, for Ulanqab alone as of June. By November, our China Datacenter Model put Ulanqab’s committed capacity at ~25GW and Inner Mongolia as a",
-          "core_facts_zh": [
-            "【核心事件】分析：中国内蒙古已承诺数据中心容量约 34GW，但交付量仅为约 4GW，因为紧张的电网连接和土地配额减缓了建设速度 (SemiAnalysis)",
-            "【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
-            "【关键技术规格】分析在算力芯片供应链与云端基础设施。",
-            "【各方立场与态度】谁能锁定长期稳定的清洁能源供给，谁才能在接下来的算力耐力赛中站稳脚跟。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Analysis: China's Inner Mongolia has ~34GW of committed data center capacity but only ~4GW delivered, as tight grid connections and land quotas slow buildouts (SemiAnalysis)",
-            "[Root Cause & Mechanism] So far, the most widely cited capacity figure was 12.5GW, for Ulanqab alone as of June.",
-            "[Key Metrics] The city’s datacenter power use has grown about 6x since 2024, consuming ~9% of the city’s electricity today, over 6x what its households use.",
-            "[Industry Analysis] By November, our China Datacenter Model put Ulanqab’s committed capacity at ~25GW and Inner Mongolia as a."
-          ],
-          "industry_impact_zh": "大模型参数狂飙到数万亿之后，AI 的物理对手终于从算法工程师变成了国家电网。算力扩张的终点不是数学极限，而是变压器与输电线路的吞吐上限。谁能锁定长期稳定的清洁能源供给，谁才能在接下来的算力耐力赛中站稳脚跟。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 22:14:26 UTC",
-      "author": "NVIDIA AI",
-      "author_handle": "@NVIDIAAI",
-      "author_role_zh": "NVIDIA AI 研究与开发者生态",
+      "updated_at": "2026-12-20 23:17:57 UTC",
+      "author": "adilinthewild",
+      "author_handle": "@adilinthewild",
+      "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2055340743552831488/me-KUIug_200x200.png",
-      "url": "https://x.com/NVIDIAAI/status/2134419454968971293",
-      "published_at": "2026-12-19T22:43:48+00:00",
-      "quote_zh": "开放研究帮助每个人构建更安全的人工智能代理。\n\nNVIDIA 实验室开放计算机代理 (NOCA) 探索了模型之外的五种控件，以帮助代理保持在范围内。它还为开发人员提供了一个开放的框架来测试和改进它们。\n\n请参阅研究：https://nvda.ws/4kqmTvS",
-      "quote_en": "Open research helps everyone build safer AI agents.\n\nNVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them.\n\nSee the research: https://nvda.ws/4kqmTvS",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2042947369512374274/4xz_sKwW_200x200.jpg",
+      "url": "https://x.com/adilinthewild/status/2134691743790751893",
+      "published_at": "2026-12-20T16:45:47+00:00",
+      "quote_zh": "我通过 Higgsfield Anime Studio 和 Kling 4.5 运行了完全相同的提示，这就是两者的不同之处：\n\n> 摄像工作。 Higgsfield Anime Studio 更加动态地跟踪动作，使每次攻击都更加身临其境\n> 性格一致性。请注意克林版本中快速移动期间脸部和手部如何短暂变形\n> 艺术指导。 Anime Studio 中的线条、阴影和灯光感觉更接近传统的手绘动漫\n\n如果您想创作工作室级动画，Higgsfield Anime Studio 就是您的最佳选择\n\n通过 Higgsfield MCP 直接在 Claude 中尝试",
+      "quote_en": "I ran the exact same prompt through Higgsfield Anime Studio and Kling 4.5 and here’s where the two differ:\n\n> Camera work. Higgsfield Anime Studio follows the action much more dynamically, making every attack feel more immersive\n> Character consistency. Notice how the faces and hands briefly morph during fast movements in the Kling version\n> Art direction. The linework, shading and lighting in Anime Studio feel much closer to traditional hand-drawn anime\n\nIf you’re looking to create studio-grade anime, Higgsfield Anime Studio is the way to go\n\nTry it directly in Claude via Higgsfield MCP",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "395.8k",
-        "likes": "5.2k",
-        "comments": "194",
-        "retweets": "650",
+        "views": "81.5k",
+        "likes": "6.4k",
+        "comments": "87",
+        "retweets": "182",
         "platform": "x",
         "verified": true
       },
       "titans": [
-        {
-          "id": "bebed2cc25fa19bc",
-          "name": "NVIDIA AI",
-          "handle": "@NVIDIAAI",
-          "role_zh": "NVIDIA AI 研究与开发者生态",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2055340743552831488/me-KUIug_200x200.png",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 164.57,
-          "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2134418333638569984/vid/avc1/1920x1080/g2GEpGEzhpb_UZld.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
-          "event_context_en": "Open research helps everyone build safer AI agents. NVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them. See the research: https://nvda.ws/4kqmTvS",
-          "quote_zh": "开放研究帮助每个人构建更安全的人工智能代理。\n\nNVIDIA 实验室开放计算机代理 (NOCA) 探索了模型之外的五种控件，以帮助代理保持在范围内。它还为开发人员提供了一个开放的框架来测试和改进它们。\n\n请参阅研究：https://nvda.ws/4kqmTvS",
-          "quote_en": "Open research helps everyone build safer AI agents.\n\nNVIDIA-Labs Open Computer Agent (NOCA) explores five controls outside the model to help agents stay within scope. It also gives developers an open framework to test and improve them.\n\nSee the research: https://nvda.ws/4kqmTvS",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "395.8k",
-            "likes": "5.2k",
-            "comments": "194",
-            "retweets": "650",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-19T22:43:48+00:00",
-          "url": "https://x.com/NVIDIAAI/status/2134419454968971293"
-        },
         {
           "id": "viral_fc7d0feeb026ed98",
           "name": "adilinthewild",
@@ -197,7 +160,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.9,
+          "value_score": 163.16,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134691499988463616/img/ZJBwubztJ1yrPkbn.jpg",
@@ -235,7 +198,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.64,
+          "value_score": 153.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134393358315290624/img/ApJJHasaM14kvlGO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134393358315290624/img/ApJJHasaM14kvlGO.jpg"
@@ -272,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.9,
+          "value_score": 152.16,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134632524194168832/img/sNGZkwz4kCtYQZoA.jpg"
@@ -309,7 +272,7 @@
           "topic_en": "ryolu_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.29,
+          "value_score": 151.55,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134499247877955585/img/nikoqVEjc1i_4L-C.jpg",
@@ -335,12 +298,49 @@
           },
           "published_at": "2026-12-20T04:02:43+00:00",
           "url": "https://x.com/ryolu_/status/2134499713105920390"
+        },
+        {
+          "id": "viral_f21dcc551e44611d",
+          "name": "iam_chonchol",
+          "handle": "@iam_chonchol",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1766105344697069568/cBroChO3_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 149.88,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134453231514435585/img/R5pGmTkal1e7D9au.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2134453231514435585/img/R5pGmTkal1e7D9au.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2134453231514435585/vid/avc1/1080x1620/XSWkEjODorUZM8rt.mp4?tag=16",
+          "has_video": true,
+          "event_context_zh": "流程中。\nFlash 版本是另一个亮点：Seedance 2.6 Flash 的成本与 Seedance 2.0 相同！\nDreamina 上的 Seedance 2.6 每代成本比 Higgsfield 低 58%。我的链接为您提供最多 10 代免费 Seedance 2.0 代，无需付费会员资格。 Dreamina 会员通过 Codex 中的 Dreamina CLI 或其他 AI 代理获得 5 个额外的免费 720p Seedance 2.5 代。\n在这里尝试一下：https://dreamina.capcut.com/ai-tool/canvas-home/?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=sd26x&utm_content=seedance26canvas\n#DreaminaAI #Seedance #DreaminaPartner",
+          "event_context_en": "",
+          "quote_zh": "从武术编排到电影动作，这个版本有很多值得探索的地方。\nSeedance 2.6 在 Dreamina 上首次发布，相对 2.5 进行了重大升级。\n我通过 Codex 中的 Dreamina MCP 访问它，将视频生成带入我的 AI 代理工作流程中。\nFlash 版本是另一个亮点：Seedance 2.6 Flash 的成本与 Seedance 2.0 相同！\nDreamina 上的 Seedance 2.6 每代成本比 Higgsfield 低 58%。我的链接为您提供最多 10 代免费 Seedance 2.0 代，无需付费会员资格。 Dreamina 会员通过 Codex 中的 Dreamina CLI 或其他 AI 代理获得 5 个额外的免费 720p Seedance 2.5 代。\n在这里尝试一下：https://dreamina.capcut.com/ai-tool/canvas-home/?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=sd26x&utm_content=seedance26canvas\n#DreaminaAI #Seedance #DreaminaPartner",
+          "quote_en": "From martial arts choreography to cinematic action, there's a lot to explore with this release.\n Seedance 2.6 made its first launch on Dreamina, bringing a major upgrade over 2.5.\n I accessed it through Dreamina MCP in Codex, bringing video generation into my AI-agent workflow.\n The Flash version is another highlight: Seedance 2.6 Flash costs the same as Seedance 2.0!\nSeedance 2.6 costs up to 58% less per generation on Dreamina than on Higgsfield. My link gives you up to 10 free Seedance 2.0 generations, with no paid membership needed. Dreamina members get 5 extra free 720p Seedance 2.5 generations via Dreamina CLI in Codex or another AI agent.\n Try it here: https://dreamina.capcut.com/ai-tool/canvas-home/?ug_camp=cobrand_reward&utm_medium=social&utm_source=x&utm_campaign=sd26x&utm_content=seedance26canvas\n #DreaminaAI #Seedance #DreaminaPartner",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "93.5k",
+            "likes": "10.7k",
+            "comments": "179",
+            "retweets": "341",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-20T00:58:07+00:00",
+          "url": "https://x.com/iam_chonchol/status/2134453259234632077"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 22:14:26 UTC",
+      "updated_at": "2026-12-20 23:17:57 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -348,8 +348,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "36k",
-        "weekly_growth_zh": "本周暴增 +33,095 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+33,095 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +33,149 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+33,149 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -358,12 +358,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +33,095 Stars (总星标 35,973)",
+          "📈 社区热度指数级飙升：本周新增 +33,149 Stars (总星标 36,032)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +33,095 stars this week (35,973 total)",
+          "📈 Exponential community momentum: +33,149 stars this week (36,032 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -379,8 +379,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "36k",
-          "weekly_growth_zh": "本周暴增 +33,095 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+33,095 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +33,149 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+33,149 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -389,12 +389,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +33,095 Stars (总星标 35,973)",
+            "📈 社区热度指数级飙升：本周新增 +33,149 Stars (总星标 36,032)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +33,095 stars this week (35,973 total)",
+            "📈 Exponential community momentum: +33,149 stars this week (36,032 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -408,7 +408,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "198.7k",
+          "stars": "198.8k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
