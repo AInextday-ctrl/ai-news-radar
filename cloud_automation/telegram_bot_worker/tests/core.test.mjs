@@ -4472,3 +4472,84 @@ test("paginateArticleBody strips inline EN/ZH image credits, Motley Fool promos 
   assert.ok(!enRes.html.includes("THE DECODER+"), "EN Telegram body must strip DECODER+ paywall upsell");
   assert.ok(enRes.html.includes("Stocks hit highs."), "Legitimate EN prose must remain intact");
 });
+
+test("Telegram push cooldowns enforce >=30m hard floor across AI/Finance public & VIP tracks without dropping deferred items", async () => {
+  const { getQualityConfig } = await import("../src/config.js");
+  // Hard minimum 30-minute floor even if env vars try to push faster
+  const clamped = getQualityConfig({
+    AI_PUBLIC_FLASH_COOLDOWN_MINS: "5",
+    AI_VIP_COOLDOWN_MINS: "10",
+    FINANCE_BREAKING_COOLDOWN_MINS: "12",
+    FINANCE_VIP_COOLDOWN_MINS: "1",
+  });
+  assert.equal(clamped.aiPublicFlashCooldownMins, 30);
+  assert.equal(clamped.aiVipCooldownMins, 30);
+  assert.equal(clamped.financeBreakingCooldownMins, 30);
+  assert.equal(clamped.financeVipCooldownMins, 30);
+
+  const defaults = getQualityConfig({});
+  assert.equal(defaults.aiPublicFlashCooldownMins, 60);
+  assert.equal(defaults.aiVipCooldownMins, 45);
+  assert.equal(defaults.financeBreakingCooldownMins, 90);
+  assert.equal(defaults.financeVipCooldownMins, 45);
+
+  const now = new Date("2026-12-20T12:00:00Z");
+  const tenMinAgo = new Date(now.getTime() - 10 * 60 * 1000).toISOString();
+  const stateMap = new Map([
+    ["last_ai_public_push_at", tenMinAgo],
+    ["last_ai_vip_push_at", tenMinAgo],
+    ["last_finance_vip_push_at", tenMinAgo],
+  ]);
+  const dbUpdates = [];
+  const mockEnv = {
+    TG_BOT_TOKEN: "123:test",
+    TG_PUBLIC_CHAT_ID: "@TestCh",
+    TG_VIP_CHAT_ID: "-100999",
+    DEFAULT_LANG: "en",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM system_state")) {
+              return stateMap.has(this._args[0]) ? { value: stateMap.get(this._args[0]) } : null;
+            }
+            return null;
+          },
+          async all() {
+            return { results: [] };
+          },
+          async run() {
+            dbUpdates.push({ sql, args: this._args });
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  const aiArt = { id: "ai_cd_1", category: "news", source: "Bloomberg", title_en: "AI Chip Launch", published_at: now.toISOString(), quality_score: 90 };
+  const finArt = { id: "fn_cd_1", category: "finance", source: "Bloomberg", title_en: "Fed Rate Decision", published_at: now.toISOString(), quality_score: 92 };
+
+  const pubRes = await pushPublicRealtimeFlash(mockEnv, [aiArt], { now });
+  assert.equal(pubRes.ok, false);
+  assert.equal(pubRes.skippedCooldown, true);
+
+  const aiVipRes = await pushVipRealtimeAlerts(mockEnv, [aiArt], { now });
+  assert.equal(aiVipRes.skippedCooldown, true);
+  assert.equal(aiVipRes.sentVipGroup, 0);
+
+  const finVipRes = await pushFinanceVipAlerts(mockEnv, [finArt], { now });
+  assert.equal(finVipRes.skippedCooldown, true);
+  assert.equal(finVipRes.sentVipGroup, 0);
+
+  assert.equal(
+    dbUpdates.filter((u) => u.sql.includes("UPDATE articles SET pushed_")).length,
+    0,
+    "Cooldown-deferred articles must NEVER be marked pushed_public/pushed_vip = 1"
+  );
+});

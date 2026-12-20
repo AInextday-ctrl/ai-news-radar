@@ -101,7 +101,7 @@ jobs:
             echo "ℹ️ Missing CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID; skipped Cloudflare Pages deploy."
           fi
 
-      - name: Sync Fresh Finance Signals to Telegram Finance Worker
+      - name: Sync Fresh Finance Library to D1 (No Immediate Push - Respects >=30m TG Cooldowns)
         if: steps.commit.outputs.pushed == 'true'
         env:
           TG_WORKER_URL: ${{ secrets.TG_WORKER_URL }}
@@ -110,5 +110,5 @@ jobs:
           PYTHONIOENCODING: 'utf-8'
         run: |
           if [ -n "$TG_WORKER_URL" ] && [ -n "$TG_SYNC_SECRET" ]; then
-            python scripts/telegram_sync.py || echo "⚠️ Telegram sync skipped softly"
+            python scripts/telegram_sync.py --skip-push --skip-live-tools || echo "⚠️ Telegram library sync skipped softly"
           fi

@@ -735,6 +735,7 @@ def trigger_finance_worker(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sync AI News Radar master data to Telegram Bot Cloudflare Worker")
     parser.add_argument("--seed", action="store_true", help="Initial bulk seed (skips VIP real-time DM push)")
+    parser.add_argument("--skip-push", action="store_true", help="Ingest into D1 library only without triggering immediate Telegram channel/VIP pushes")
     parser.add_argument("--push-digest", action="store_true", help="Also trigger a public group digest after sync")
     parser.add_argument("--push-finance-digest", action="store_true", help="Also trigger a scheduled finance digest after sync")
     parser.add_argument("--dry-run", action="store_true", help="Inspect items to sync without sending HTTP requests")
@@ -813,11 +814,12 @@ def main() -> None:
         return
 
     has_celebs = any(x["category"] == "celebrity" for x in items)
+    suppress_push = bool(args.seed or args.skip_push)
     inserted, updated = sync_to_worker(
         worker_url=worker_url,
         sync_secret=sync_secret,
         items=items,
-        skip_realtime_push=args.seed,
+        skip_realtime_push=suppress_push,
         push_public_digest=args.push_digest,
         push_finance_digest=args.push_finance_digest,
         replace_daily_tools=bool(daily_tools),
@@ -829,7 +831,7 @@ def main() -> None:
         trigger_finance_worker(
             finance_worker_url=finance_worker_url,
             sync_secret=finance_sync_secret,
-            skip_realtime_push=args.seed,
+            skip_realtime_push=suppress_push,
             push_finance_digest=args.push_finance_digest,
         )
 

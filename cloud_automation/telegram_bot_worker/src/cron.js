@@ -129,7 +129,7 @@ function _parseHmMins(hmStr) {
 }
 
 async function maybePushScheduledDigest(env, now = new Date()) {
-  const slots = String(env.DIGEST_UTC_SLOTS || "00:30,03:00,06:00,12:30,17:30")
+  const slots = String(env.DIGEST_UTC_SLOTS || "00:30,05:00,09:00,13:30,18:30")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

@@ -471,6 +471,7 @@ export async function pushPublicScheduledDigest(env, slotLabel = "Daily AI Brief
   });
   let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok && built.waveSnapshot) {
+    await setSystemState(env, "last_ai_public_push_at", now.toISOString());
     await saveChannelWaveSnapshot(env, built.waveSnapshot);
     mirror = await broadcastChannelWaveMirror(env, built.waveSnapshot, { now });
   }
@@ -1409,6 +1410,17 @@ export async function pushPublicRealtimeFlash(
   const chatId = env.TG_PUBLIC_CHAT_ID;
   if (!chatId) return { ok: false, skipped: "TG_PUBLIC_CHAT_ID not set" };
 
+  // Enforce >= 30m anti-spam floor (default 60m shared with scheduled AI digest)
+  const { aiPublicFlashCooldownMins } = getQualityConfig(env);
+  const nowObj = now instanceof Date ? now : new Date(now);
+  if (env?.DB) {
+    const lastPubIso = await getSystemState(env, "last_ai_public_push_at", "");
+    const lastPubMs = lastPubIso ? Date.parse(lastPubIso) : NaN;
+    if (Number.isFinite(lastPubMs) && nowObj.getTime() - lastPubMs < aiPublicFlashCooldownMins * 60 * 1000) {
+      return { ok: false, skippedCooldown: true, skipped: `Cooldown active (${aiPublicFlashCooldownMins}m)` };
+    }
+  }
+
   const pushedIdSet = await _loadRecentPushedIds(env, "recent_pushed_public_ids");
   const incoming = (Array.isArray(newArticles) ? newArticles : []).filter(
     (a) => a && Number(a.pushed_public || 0) !== 1 && !(a.id && pushedIdSet.has(String(a.id)))
@@ -1479,6 +1491,7 @@ export async function pushPublicRealtimeFlash(
   });
   let mirror = { sentMirror: 0, skippedMirror: 0 };
   if (res?.ok) {
+    await setSystemState(env, "last_ai_public_push_at", nowObj.toISOString());
     if (built.waveSnapshot) {
       await saveChannelWaveSnapshot(env, built.waveSnapshot);
     }
@@ -1864,6 +1877,23 @@ export async function buildVipBriefingCard(
 export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
   if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
 
+  // Enforce >= 30m anti-spam floor (default 45m) without marking deferred items pushed_vip = 1
+  const { aiVipCooldownMins } = getQualityConfig(env);
+  const nowObj = now instanceof Date ? now : new Date(now);
+  if (env?.DB) {
+    const lastVipIso = await getSystemState(env, "last_ai_vip_push_at", "");
+    const lastVipMs = lastVipIso ? Date.parse(lastVipIso) : NaN;
+    if (Number.isFinite(lastVipMs) && nowObj.getTime() - lastVipMs < aiVipCooldownMins * 60 * 1000) {
+      return {
+        sentVipGroup: 0,
+        sentVipDms: 0,
+        skippedDnd: 0,
+        skippedCooldown: true,
+        skipped: `Cooldown active (${aiVipCooldownMins}m)`,
+      };
+    }
+  }
+
   const recentVip = await _loadRecentPushedNewsMeta(env, "recent_pushed_vip_news_meta");
   const slice = curateVipBriefingSlice(newArticles, { recentlyPushed: recentVip });
   if (!slice.leadNews.length) {
@@ -1936,6 +1966,9 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
   }
 
   // Mark pushed_vip = 1 for ALL AI articles in this wave so folded items never re-trigger spam!
+  if (sentVipGroup > 0 || sentVipDms > 0) {
+    await setSystemState(env, "last_ai_vip_push_at", nowObj.toISOString());
+  }
   for (const a of newArticles) {
     if (a?.id && a.category !== "finance") {
       await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();
@@ -2073,6 +2106,23 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
     return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoFinance: true };
   }
 
+  // Enforce >= 30m anti-spam floor (default 45m) without marking deferred items pushed_vip = 1
+  const { financeVipCooldownMins } = getQualityConfig(env);
+  const nowObj = now instanceof Date ? now : new Date(now);
+  if (env?.DB) {
+    const lastFinVipIso = await getSystemState(env, "last_finance_vip_push_at", "");
+    const lastFinVipMs = lastFinVipIso ? Date.parse(lastFinVipIso) : NaN;
+    if (Number.isFinite(lastFinVipMs) && nowObj.getTime() - lastFinVipMs < financeVipCooldownMins * 60 * 1000) {
+      return {
+        sentVipGroup: 0,
+        sentVipDms: 0,
+        skippedDnd: 0,
+        skippedCooldown: true,
+        skipped: `Cooldown active (${financeVipCooldownMins}m)`,
+      };
+    }
+  }
+
   const recentFinVip = await _loadRecentPushedNewsMeta(env, "recent_pushed_finance_vip_meta");
   const slice = curateFinanceVipSlice(env, finIncoming, { recentlyPushed: recentFinVip });
   if (!slice.leadFinance.length) {
@@ -2141,6 +2191,9 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
     }
   }
 
+  if (sentVipGroup > 0 || sentVipDms > 0) {
+    await setSystemState(env, "last_finance_vip_push_at", nowObj.toISOString());
+  }
   for (const a of finIncoming) {
     if (a?.id) {
       await env.DB.prepare("UPDATE articles SET pushed_vip = 1 WHERE id = ?").bind(a.id).run();

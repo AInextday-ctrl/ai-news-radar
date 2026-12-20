@@ -226,7 +226,7 @@ async function handleArticleSync(request, env) {
         publicFlash = await pushPublicRealtimeFlash(env, waveItems, {
           excludeMirrorUserIds: vipPush?.sentUserIds || [],
         });
-        if (!vipPush?.skippedNoNews) {
+        if (!vipPush?.skippedNoNews && !vipPush?.skippedCooldown) {
           for (const w of waveItems) {
             if (w?.id) pushedIdSet.add(String(w.id));
           }
@@ -273,7 +273,7 @@ async function handleArticleSync(request, env) {
       publicFlash = await pushPublicRealtimeFlash(env, newlyAdded, {
         excludeMirrorUserIds: vipPush?.sentUserIds || [],
       });
-      if (!vipPush?.skippedNoNews) {
+      if (!vipPush?.skippedNoNews && !vipPush?.skippedCooldown) {
         for (const w of newlyAdded) {
           if (w?.id) pushedIdSet.add(String(w.id));
         }
