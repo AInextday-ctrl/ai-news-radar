@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-20 16:42:44 UTC",
+  "generated_at": "2026-12-20 17:19:57 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-20 16:42:45 UTC",
+      "updated_at": "2026-12-20 17:19:57 UTC",
       "headline_item": {
-        "id": "38159952ed5e7c6f",
+        "id": "fdd3dafa1c085673",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI融资受阻：债权人紧缩贷款期限",
-        "title_en": "Nervous lenders are reportedly closing the door on five-year loans for OpenAI",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_d396bb378e911dc3.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_d396bb378e911dc3.jpg",
-        "published_at": "2026-12-20T16:03:37+00:00",
-        "url": "https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/",
-        "event_summary_zh": "由于对OpenAI偿债能力的担忧加剧，私人信贷机构正收紧其融资条件，要求将贷款期限缩短至三年并全额偿还",
-        "event_summary_en": "Facing mounting skepticism over its creditworthiness without a major rating agency credit score, OpenAI is encountering stiffer terms from private lenders who are pushing for 3-year loan maturities instead of the usual 5-year terms and full debt repayment by lease expiration. As Broadcom backs its custom Jalapeño AI chip financing and projected cash burns reach $45 billion in 2026 and $40 billion in 2027, capital markets are intensifying scrutiny over its astronomical cash drain and monetization timelines.",
+        "title_zh": "Quest Diagnostics 证实发生严重数据泄露",
+        "title_en": "Quest Diagnostics says a breach found in October exposed ~2.45M people's data, which may include SSNs, diagnosis codes, lab test results, and insurance IDs (Lawrence Abrams/BleepingComputer)",
+        "source": "BleepingComputer",
+        "author": "BleepingComputer",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-20T16:40:01+00:00",
+        "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+        "event_summary_zh": "临床检验巨头 Quest Diagnostics 确认 10 月发生的数据泄露事件波及约 245 万人，敏感医疗与身份数据外泄",
+        "event_summary_en": "Clinical laboratory giant Quest Diagnostics confirmed that a data breach discovered in October exposed personal data of approximately 2.45 million people, including Social Security numbers, diagnosis codes, lab test results, and insurance IDs. This incident highlights the severe compliance and endpoint security pressures facing the healthcare supply chain.",
         "core_facts_zh": [
-          "【核心事件】OpenAI与相关私人信贷机构、Broadcom：债权人要求将贷款期限缩短至三年并全额偿还债务，同时应对其数千亿美元级别的现金消耗与定制芯片研发",
-          "【起因与机理】缺乏信用评级导致融资成本高企，且巨额烧钱模式与迟缓的商业回报引发资本市场对其财务健康度与信用风险的深度担忧",
-          "【关键数据与实测】OpenAI缺乏主流评级机构信用背书，且面临2026年450亿与2027年40-45亿美元级别的惊人现金流消耗。",
-          "【行业影响与走向】资本市场对其重资产烧钱模式的耐受度正在见顶，倒逼其加速推进IPO与商业化变现。"
+          "【核心事件】临床检验巨头 Quest Diagnostics在企业核心临床数据库与网络系统：证实 10 月发生的数据泄露波及约 245 万人，外泄敏感医疗与身份信息",
+          "【起因与机理】网络防御漏洞遭到恶意攻击者突破",
+          "【关键数据与实测】约 245 万用户的 SSN、诊断代码及实验室结果外泄。",
+          "【各方立场与态度】医疗行业亟需全面升级零信任防御与数据合规体系。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI, private lenders, and Broadcom: Lenders demand shorter 3-year maturities and full repayment terms, while OpenAI burns tens of billions on custom AI chips and infrastructure",
-          "[Root Cause & Mechanism] Lack of corporate credit ratings, massive cash burn, and growing skepticism over the ROI of heavy AI data center investments",
-          "[Key Metrics] As Broadcom backs its custom Jalapeño AI chip financing and projected cash burns reach $45 billion in 2026 and $40 billion in 2027, capital markets are intensifying scrutiny over its astronomical cash drain and monetization timelines.",
-          "[Key Position & Outlook] Investor patience with heavy CapEx burns is reaching its limit, pressuring timelines toward public market exits."
+          "[Core Event] Clinical laboratory giant Quest Diagnostics: Confirmed a breach discovered in October exposing ~2.45M people's sensitive medical and identity data",
+          "[Root Cause & Mechanism] Cybersecurity vulnerabilities exploited by threat actors",
+          "[Key Metrics] Approx. 2.45M users' SSNs and medical records exposed.",
+          "[Official Stance & Demand] Urgent need for healthcare sector to upgrade zero-trust defense."
         ],
-        "industry_impact_zh": "长周期重资产投入与资本回报周期的错配，正在逼近一级市场的风险容忍极限。缺乏独立信用评级与稳定的现金流基本盘，迫使AI头部企业必须加速向垂直变现或资本化证券市场过渡，以对冲不断收紧的债务杠杆风险。",
-        "industry_impact_en": "The severe mismatch between heavy long-term infrastructure CapEx and monetization horizons is testing the risk limits of private credit markets. The lack of independent credit ratings and predictable cash flow baselines forces AI labs to accelerate commercial scaling or public market exits to hedge against tightening debt leverage risks."
+        "industry_impact_zh": "医疗健康垂直领域汇聚了高价值的高敏感个人隐私与基因、诊断数据，历来是勒索软件与黑客团伙的高频攻击靶点。此类事故将倒逼美国医疗行业加速落实零信任架构与动态数据加密合规标准，同时面临严厉的联邦隐私监管罚单。",
+        "industry_impact_en": "The healthcare vertical, pooling high-value sensitive personal and diagnostic data, remains a prime target for threat actors, accelerating zero-trust adoption and tightening regulatory enforcement."
       },
       "headlines": [
+        {
+          "id": "fdd3dafa1c085673",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Quest Diagnostics 证实发生严重数据泄露",
+          "title_en": "Quest Diagnostics says a breach found in October exposed ~2.45M people's data, which may include SSNs, diagnosis codes, lab test results, and insurance IDs (Lawrence Abrams/BleepingComputer)",
+          "source": "BleepingComputer",
+          "author": "BleepingComputer",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-20T16:40:01+00:00",
+          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+          "event_summary_zh": "临床检验巨头 Quest Diagnostics 确认 10 月发生的数据泄露事件波及约 245 万人，敏感医疗与身份数据外泄",
+          "event_summary_en": "Clinical laboratory giant Quest Diagnostics confirmed that a data breach discovered in October exposed personal data of approximately 2.45 million people, including Social Security numbers, diagnosis codes, lab test results, and insurance IDs. This incident highlights the severe compliance and endpoint security pressures facing the healthcare supply chain.",
+          "core_facts_zh": [
+            "【核心事件】临床检验巨头 Quest Diagnostics在企业核心临床数据库与网络系统：证实 10 月发生的数据泄露波及约 245 万人，外泄敏感医疗与身份信息",
+            "【起因与机理】网络防御漏洞遭到恶意攻击者突破",
+            "【关键数据与实测】约 245 万用户的 SSN、诊断代码及实验室结果外泄。",
+            "【各方立场与态度】医疗行业亟需全面升级零信任防御与数据合规体系。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Clinical laboratory giant Quest Diagnostics: Confirmed a breach discovered in October exposing ~2.45M people's sensitive medical and identity data",
+            "[Root Cause & Mechanism] Cybersecurity vulnerabilities exploited by threat actors",
+            "[Key Metrics] Approx. 2.45M users' SSNs and medical records exposed.",
+            "[Official Stance & Demand] Urgent need for healthcare sector to upgrade zero-trust defense."
+          ],
+          "industry_impact_zh": "医疗健康垂直领域汇聚了高价值的高敏感个人隐私与基因、诊断数据，历来是勒索软件与黑客团伙的高频攻击靶点。此类事故将倒逼美国医疗行业加速落实零信任架构与动态数据加密合规标准，同时面临严厉的联邦隐私监管罚单。",
+          "industry_impact_en": "The healthcare vertical, pooling high-value sensitive personal and diagnostic data, remains a prime target for threat actors, accelerating zero-trust adoption and tightening regulatory enforcement."
+        },
+        {
+          "id": "7790cacfa4f609b7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "微软 CEO 纳德拉：AI 赋能网络攻击升级",
+          "title_en": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_5f50fd66d891e476.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_5f50fd66d891e476.jpg",
+          "published_at": "2026-12-20T16:38:16+00:00",
+          "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/",
+          "event_summary_zh": "微软首席执行官萨蒂亚·纳德拉警告称 AI 正加速倒向攻击方，呼吁顶级大模型实验室将网络防御优先级置于漏洞挖掘之上",
+          "event_summary_en": "Microsoft CEO Satya Nadella warned in a public post that AI is dangerously tipping the balance in cybersecurity toward attackers, who can break systems faster than defenders can fix them. He urged leading AI labs to shift focus toward automated defense, system isolation, and rapid patching rather than solely advancing offensive capabilities.",
+          "core_facts_zh": [
+            "【核心事件】微软首席执行官萨蒂亚·纳德拉 (Satya Nadella)在全球人工智能与网络安全产业战略舆论场：发文警告 AI 赋能网络攻击的“新物理学”困境，敦促 AI 实验室优先开发防御机制",
+            "【起因与机理】AI 模型自动化寻找安全漏洞的效率呈指数级上升，防御端面临时间窗口迅速缩小的危机",
+            "【核心事实细节】纳德拉警告 AI 正在彻底颠覆传统网络安全的防御逻辑。",
+            "【行业影响与走向】指出开源及低成本大模型正在加速攻击门槛的平权化。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Microsoft CEO Satya Nadella: Warned about the 'new physics of cyber' enabled by AI, urging AI labs to prioritize defense mechanisms",
+            "[Root Cause & Mechanism] Exponential rise in AI-driven vulnerability discovery has dangerously compressed defender response windows",
+            "[Regulatory & Investigation Focus] Nadella warns AI is upending traditional cybersecurity logic.",
+            "[Key Position & Outlook] Highlights how low-cost models democratize offensive capabilities."
+          ],
+          "industry_impact_zh": "纳德拉对网络安全不对称性的警示触及了当前前沿大模型双重用途（Dual-use）治理的核心痛点。随着开源及轻量化模型的快速迭代，攻击门槛被极大地平权化，这迫使产业界必须从底层的芯片架构、操作系统隔离以及多模型协同防御上进行全栈式重构。",
+          "industry_impact_en": "Nadella's warning addresses the core dilemma of dual-use AI governance, forcing a fundamental architectural overhaul of enterprise security stacks and multi-model defense systems."
+        },
         {
           "id": "38159952ed5e7c6f",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "长周期重资产投入与资本回报周期的错配，正在逼近一级市场的风险容忍极限。缺乏独立信用评级与稳定的现金流基本盘，迫使AI头部企业必须加速向垂直变现或资本化证券市场过渡，以对冲不断收紧的债务杠杆风险。",
           "industry_impact_en": "The severe mismatch between heavy long-term infrastructure CapEx and monetization horizons is testing the risk limits of private credit markets. The lack of independent credit ratings and predictable cash flow baselines forces AI labs to accelerate commercial scaling or public market exits to hedge against tightening debt leverage risks."
-        },
-        {
-          "id": "d7ae044462556cae",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "开发者社区发起封锁Anthropic网络流量行动",
-          "title_en": "Block Anthropic traffic from your websites",
-          "source": "Hacker News",
-          "author": "ashbreaker",
-          "cover_image": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
-          "image_url": "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic",
-          "published_at": "2026-12-20T12:37:23Z",
-          "url": "https://github.com/LEXUGE/robotic",
-          "event_summary_zh": "针对Anthropic宣布限制公开AI研发的政策，开源开发者社区发布了使用nftables与Cloudflare封锁其已知网络爬虫与服务的技术方案",
-          "event_summary_en": "Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous crawlers and services. This retaliation was triggered by Anthropic's policy announcement to restrict public LLM pretraining research on future models while keeping its own internal R&D uncapped, sparking industry backlash over asymmetrical data consumption.",
-          "core_facts_zh": [
-            "【核心事件】开源开发者群体（the-shop项目组）在GitHub及全球开发者服务器环境：发布并推广使用nftables与Cloudflare规则以封锁Anthropic的IP网段与爬虫服务",
-            "【起因与机理】抗议Anthropic限制公众进行LLM前沿预训练研究却无偿获取开源生态成果的策略",
-            "【关键技术规格】开源社区针对Anthropic限制公开AI研究政策发起流量封锁。",
-            "【各方立场与态度】凸显开发者对头部大模型厂商单向汲取开源生态数据的不满情绪。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Open-source developer collective (the-shop): Released nftables and Cloudflare configuration rules to block Anthropic's IP blocks and web scrapers",
-            "[Root Cause & Mechanism] Protesting Anthropic's decision to restrict public pretraining research while harvesting open-source contributions",
-            "[Key Fact Detail] Open-source community blocks Anthropic traffic in response to research restrictions.",
-            "[Key Position & Outlook] Highlights developer backlash against asymmetric data harvesting by frontier labs."
-          ],
-          "industry_impact_zh": "这反映出基础大模型商业闭环与开源社区之间的资源掠夺矛盾正在激化，数据主权与流量防御正演变为开发者对抗实验室技术霸权的新手段。随着头部厂商算力护城河的加深，核心语料与开源代码的‘防空洞策略’或将在开发者群体中常态化。",
-          "industry_impact_en": "This friction highlights the escalating tension between proprietary frontier AI labs and the open-source community over asymmetrical data harvesting and closed-door policies. As labs build deeper moats, data sovereignty and IP defensive filtering are becoming standard countermeasures for independent builders."
-        },
-        {
-          "id": "194bf10182da09eb",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI宣称利用AI攻克千禧年数学难题",
-          "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-          "source": "The Verge",
-          "author": "Robert Hart",
-          "cover_image": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_e3c49bf4f5297d4e.jpg",
-          "published_at": "2026-12-20T11:59:15+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-          "event_summary_zh": "OpenAI科学家Dan Roberts在社交平台宣布，公司利用未公开模型攻克了数学领域的千禧年大奖难题“贝世和斯温纳顿-戴尔猜想”（BSD猜想）",
-          "event_summary_en": "OpenAI scientist Dan Roberts announced that the company has solved the Birch and Swinnerton-Dyer conjecture, a 60-year-old Millennium Prize problem, using an internal frontier AI model and a 900-page computational proof written in Lean. The claim awaits independent peer review and the Clay Mathematics Institute's mandatory two-year public scrutiny period, following similar recent AI-assisted mathematical breakthroughs.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI科学家Dan Roberts与内部前沿AI模型在在线数学成果库与学术界：宣称使用AI成功证明了千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想（BSD猜想），并提交了900页基于Lean编程语言的计算证明文稿",
-            "【起因与机理】探索前沿人工智能在复杂抽象数学推理和定理证明极限上的应用潜力",
-            "【关键技术规格】OpenAI宣称由内部大模型解决千禧年大奖难题中的贝世和斯温纳顿-戴尔猜想。",
-            "【各方立场与态度】根据克雷数学研究所规则，方案仍需通过全球数学界至少两年的严格独立验证与公示期。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI scientist Dan Roberts and internal frontier AI models: Claimed a solution to the Birch and Swinnerton-Dyer conjecture with a 900-page computational proof written in the Lean programming language",
-            "[Root Cause & Mechanism] Pushing the boundaries of frontier artificial intelligence in complex abstract mathematical reasoning and formal theorem proving",
-            "[Key Metrics] Russian mathematician Grigori Perelman, who solved the problem in the early 2000s, famously turned down the $1 million prize.",
-            "[Key Position & Outlook] Solution must undergo at least two years of global mathematical scrutiny per Clay Institute rules."
-          ],
-          "industry_impact_zh": "前沿大模型在形式化数学证明（如Lean语言结合）上的突破，正在将数学从依赖人类直觉的艺术转变为可工业化验证的计算工程。然而，克雷数学研究所对历时两年社区认可的严格要求意味着，AI生成的长篇形式化证明需要应对数学共同体对其“真正理解”而非“过拟合搜索”的深层合法性质疑。",
-          "industry_impact_en": "Frontier large models integrated with formal theorem-proving languages are industrializing mathematical verification, shifting the discipline from intuitive art to automated computation. However, the Clay Mathematics Institute's strict two-year community scrutiny highlights the persistent epistemological challenge of whether AI-generated proofs constitute true mathematical understanding or sophisticated heuristic search."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-20 16:42:47 UTC",
+      "updated_at": "2026-12-20 17:20:01 UTC",
       "author": "NVIDIA AI",
       "author_handle": "@NVIDIAAI",
       "author_role_zh": "NVIDIA AI 研究与开发者生态",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "440.6k",
-        "likes": "5.6k",
-        "comments": "195",
-        "retweets": "695",
+        "views": "395.8k",
+        "likes": "5.2k",
+        "comments": "194",
+        "retweets": "650",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 168.44,
+          "value_score": 168.0,
           "image_url": "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HZ77RG1asAA-wvF.jpg"
@@ -176,15 +176,52 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "440.6k",
-            "likes": "5.6k",
-            "comments": "195",
-            "retweets": "695",
+            "views": "395.8k",
+            "likes": "5.2k",
+            "comments": "194",
+            "retweets": "650",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-19T22:43:48+00:00",
           "url": "https://x.com/NVIDIAAI/status/2134419454968971293"
+        },
+        {
+          "id": "viral_240e561570ba0c03",
+          "name": "FramiaPro",
+          "handle": "@FramiaPro",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2084194955141242880/nxv0DlF2_200x200.jpg",
+          "topic_zh": "FramiaPro 动态",
+          "topic_en": "FramiaPro",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 154.0,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134524942293323776/img/bloxaFjaq-teQARg.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2134524942293323776/img/bloxaFjaq-teQARg.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2134524942293323776/vid/avc1/1286x720/Pl8-RQ2i7vmYN5Li.mp4?tag=14",
+          "has_video": true,
+          "event_context_zh": "令人惊叹的性能，Seedance 的全新 AI 视频模型 🌱 Seedance 2.6 现已在 @FramiaPro 上提供 主要更新： - 更好的导演控制 - 电影灯光和构图 - 更真实的动作 在您的 ChatGPT 中安装 Framia MCP，Claude 和 Grok，享受吧",
+          "event_context_en": "",
+          "quote_zh": "令人惊叹的性能，Seedance 的全新 AI 视频模型\n\n🌱 Seedance 2.6 现已在 @FramiaPro 上提供\n\n主要更新：\n- 更好的方向控制\n- 电影灯光与合成\n- 更现实的行动\n\n在您的 ChatGPT 中安装 Framia MCP，Claude 和 Grok，享受所有 AI 模型！",
+          "quote_en": "Stunning Performance, Seedance's New AI Video Model\n\n🌱 Seedance 2.6 is Now Available on @FramiaPro\n\nMajor Updates:\n- Greater Directorial Control\n- Cinematic Lighting & Composition\n- More Realistic Action\n\nInstall Framia MCP in Your ChatGPT, Claude and Grok, Enjoy All AI Models!",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "71.5k",
+            "likes": "5.7k",
+            "comments": "97",
+            "retweets": "134",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-20T05:56:44+00:00",
+          "url": "https://x.com/FramiaPro/status/2134528406125682704"
         },
         {
           "id": "viral_74119f97c891e873",
@@ -197,7 +234,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.33,
+          "value_score": 149.89,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134352704193589248/img/UZQeJD9fbjsqXSGG.jpg",
@@ -235,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.53,
+          "value_score": 148.1,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134377923729592320/img/lx2krFR_LNqdA9Ba.jpg"
@@ -272,7 +309,7 @@
           "topic_en": "ideogram_ai",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.3,
+          "value_score": 146.57,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134344489451868160/img/CK3M7jqPu3eaBZV2.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2134344489451868160/img/CK3M7jqPu3eaBZV2.jpg"
@@ -297,89 +334,12 @@
           },
           "published_at": "2026-12-19T17:46:39+00:00",
           "url": "https://x.com/ideogram_ai/status/2134344677268521109"
-        },
-        {
-          "id": "525d6f045558c560",
-          "name": "@peterkang34",
-          "handle": "@peterkang34",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1280333737054670859/4B_YC2Gj_200x200.jpg",
-          "topic_zh": "@peterkang34 动态",
-          "topic_en": "@peterkang34",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 146.57,
-          "image_url": "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
-          "media_urls": [
-            "https://pbs.twimg.com/media/HZ7R4iXXcAAt2aY.jpg?name=orig",
-            "https://pbs.twimg.com/media/HZ7R4idWkAAossn.jpg?name=orig",
-            "https://pbs.twimg.com/media/HZ7R4ioXoAAtkZY.jpg?name=orig",
-            "https://pbs.twimg.com/amplify_video_thumb/2134374042689757184/img/ATPk2Pe6jh90z4T6.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2134374042689757184/vid/avc1/1920x1080/dv2PKZHB8l7WYWN1.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "作游戏到战斗游戏、解谜游戏、实时策略游戏和赛车游戏。\n\n游戏制作完成后，就可以玩游戏并调整游戏玩法、提出编辑建议、添加关卡等。\n\n不管怎样，总的来说，这是一次很棒的经历，随着孩子们更好地写作和描述他们想要的东西，未来会有更多的可能性。",
-          "event_context_en": "",
-          "quote_zh": "今年与孩子们一起使用人工智能制作了很多游戏。\n\n游戏本身就是这样，孩子们玩得很开心，但没什么特别的，你可以称它们为AI slop。\n\n我真正欣赏的是这个过程。让他们把东西写在纸上，画出来，然后看到它变成现实。我们经历了许多类型，从横向卷轴动作游戏到战斗游戏、解谜游戏、实时策略游戏和赛车游戏。\n\n游戏制作完成后，就可以玩游戏并调整游戏玩法、提出编辑建议、添加关卡等。\n\n不管怎样，总的来说，这是一次很棒的经历，随着孩子们更好地写作和描述他们想要的东西，未来会有更多的可能性。",
-          "quote_en": "Made a lot of games using AI with the kids this year. \n\nThe games themselves are whatever, kids have fun playing them, but nothing special, you could call them AI slop.\n\nWhat I do appreciate is the process. Getting them to write stuff down on paper, draw things, and see it come to life. We’ve gone through many genres from side-scroll action to fighting to puzzles to real-time strategy to racing games.\n\nAnd once the games are made, playing them and tweaking game play, suggesting edits, adding levels, etc.\n\nAnyway, been a great experience overall, and more possibilities ahead as kids get better at writing and describing what they want.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "13.9k",
-            "likes": "254",
-            "comments": "40",
-            "retweets": "13",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-19T19:43:28+00:00",
-          "url": "https://x.com/peterkang34/status/2134374074658787384"
-        },
-        {
-          "id": "c5e1df6a64bb2e10",
-          "name": "Sam Altman",
-          "handle": "@sama",
-          "role_zh": "OpenAI CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2046764873200394240/r7BxVezs_200x200.jpg",
-          "topic_zh": "Sam Altman 动态",
-          "topic_en": "Sam Altman",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 145.59,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2134027753586356224/img/Yvv846a7awkUhj6m.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2134027753586356224/img/Yvv846a7awkUhj6m.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2134027753586356224/vid/avc1/1080x1080/gHH1x_d3zT0qgwhX.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "OpenAI 首席执行官萨姆·奥特曼宣布推出 Windows 版应用，并在假期期间向 Plus 订阅用户开放部分访问权限。",
-          "event_context_en": "OpenAI CEO Sam Altman announced the release of the Windows desktop application, expanding its generative AI services to the Windows ecosystem while granting holiday access to Plus subscribers.",
-          "quote_zh": "适用于 Windows 的跳伞。 Plus 用户在假期期间还可以享受一些访问权限！",
-          "quote_en": "Skydive for Windows. And some access for Plus users over the holidays!",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "227.2k",
-            "likes": "3.7k",
-            "comments": "512",
-            "retweets": "154",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-19T21:45:50+00:00",
-          "url": "https://x.com/sama/status/2134404866571399541"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-20 16:42:48 UTC",
+      "updated_at": "2026-12-20 17:20:01 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -387,8 +347,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "35.6k",
-        "weekly_growth_zh": "本周暴增 +32,723 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,723 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +32,760 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,760 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -397,12 +357,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,723 Stars (总星标 35,568)",
+          "📈 社区热度指数级飙升：本周新增 +32,760 Stars (总星标 35,609)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,723 stars this week (35,568 total)",
+          "📈 Exponential community momentum: +32,760 stars this week (35,609 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -418,8 +378,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "35.6k",
-          "weekly_growth_zh": "本周暴增 +32,723 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,723 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +32,760 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,760 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -428,12 +388,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,723 Stars (总星标 35,568)",
+            "📈 社区热度指数级飙升：本周新增 +32,760 Stars (总星标 35,609)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,723 stars this week (35,568 total)",
+            "📈 Exponential community momentum: +32,760 stars this week (35,609 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -447,7 +407,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "198.4k",
+          "stars": "198.5k",
           "weekly_growth_zh": "本周暴增 +19,157 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,157 ★ this week · 24H Trending Breakout",
           "license": "MIT",
