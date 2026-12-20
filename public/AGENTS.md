@@ -37,6 +37,7 @@
 2. **加载失败隐藏父容器**：`<img>` 的 `onerror` 须隐藏整个父链接/媒体容器（`this.closest('a')?.style.display='none'`），绝不残留空白占位框。
 3. **零 Monetag 与静态资产完整性**：严禁引入任何 Monetag 脚本、跳转或验证 meta；核心版本化 CSS/JS（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）必须完整存在且非空（受 `tests/test_data_quality_gate.py` 断言 22 硬校验）。
 4. **联盟展示与静态主题同步**：修改 `public/js/monetization.js`、`public/js/page_theme.js` 或商品图时，必须遵循 `.agents/skills/affiliate-ui-and-theming/SKILL.md` 与 `.agents/skills/firebase-deploy-and-cache/SKILL.md`（同步更新 `PHOTO_VER` / `?v=<N>` 缓存破坏参数，并确保主站 Cloudflare Pages `public/_headers` 与备用 `firebase.json` 缓存规则同步）。
+5. **封面图片来源仅入 `<figcaption>`，严禁滞留正文**：`tool_news_publisher.py` 静态落地页、桌面弹窗（`public/js/app.js`、`public/zh/js/app.js` + `#ai-modal-image-caption`）与独立财经内参弹窗（`public/fin-desk-9k4x7m/desk.js` + `#fin-modal-image-caption`）须将封面图包裹于 `<figure>` 内并仅在图片下方 `<figcaption>` 展示来源/署名；正文渲染器同步兜底剥离历史分卷中残留的内联署名与 `Missed Nvidia` / `THE DECODER+` 推广段。
 
 ---
 

@@ -49,6 +49,10 @@
    - `celebrity` 推文（含 `curator_engine.py`、`scripts/telegram_sync.py`、`broadcaster.js`、`bot.js` `sendXFeedCardDm`）**严禁固定白名单模板或无条件按时间盲排**：每日按 **视频/多图载体权重 + 真实互动量 + AI 核心技术干货 + 24h 新鲜度** 动态筛选最优条目，剔除政治/Meme 脑腐号及虚构占位指标（如 `186.5k`/`152.0k`），并完整透传 `media_urls` → `inline_images` 与 `video_url`；`src/broadcaster.js`（`isLowValueCelebrityArticle`、`scoreCelebrityArticle`）须与 Python 端保持规则对等，拦截披露广告（`Ad:`/`#sponsored`）、限时/专属促销与按秒计费广告（`limited-time/special offer`、`starts at $/sec|mo`、`subscribe to our newsletter`、`hubs.li/` 营销短链）、非 VIP SaaS 获客 CTA（`get early access`/`/contact`/`migrate off`/`guided switch from`）、作者简介隐性 Crypto/Web3 及 `views>=10,000 && likes/views<0.003 && likes<350` 低口碑推广视频（`VIP_CELEB_HANDLE_RE` 豁免旗舰实验室），且热度公式须对播放量按 `Math.min(views, Math.max(likes, 1) * 120)` 封顶并对非 VIP 低赞高播（`<0.4%`）施加 `-45` 罚分；改动后须通过 `node --test tests/core.test.mjs` 并同步执行 `wrangler deploy` 与 `wrangler deploy --env finance`；
    - Telegram 内走 `formatTweetCardHtml` 依据真实多媒体载体与内容动态生成头部徽章（`🎬 X 视频实测` / `🖼️ X 多图拆解` / `📸 X 现场图文` / `🚀 X 重磅实战` / `🧠 X 前沿洞察`），经 `deliverTweetMediaAndCard` 直出 MP4 原生视频（`sendVideo`）、高清图片（`sendPhoto`）与多图相册（`sendMediaGroup`），严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或出现豆腐块 `𝕏`（`\uD835\uDD4F`）；
    - `scripts/telegram_sync.py` 在 `transform_item_for_worker()` 入库前须先调用 `sanitize_editorial_text_fields()`，结合 `is_low_value_roundup_or_promo()` 与 `is_blocked_syndication_target()` 拦截汇总快报（如 `FirstFT:`）及高噪渗透/付费墙语料；离线清洗 D1 `articles` 文本后须同步执行 `DELETE FROM article_translations` 失效旧译文缓存。
+6. **正文零图片来源、逐段清洗与财经 `fn_` 前缀**：
+   - 频道、私信卡片（`src/formatter.js` `stripInlineImageCreditsAndNoise`）与 Reading Hall（`src/reader_page.js` `renderParagraphsHtml`）必须彻底去掉中英文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）、Motley Fool 内联软文（`Missed Nvidia in 2009?...`）与 `THE DECODER+` 付费尾巴；
+   - **逐段清洗守则**：正则压缩多空格（`.replace(/\s{2,}/g, " ")`）只能在 `.split(/\n+/)` **之后逐段执行**，严禁对整篇多段文本先行压缩导致换行分段丢失；
+   - 离线删除/清洗远端 D1 财经条目时必须带齐 **`fn_`** ID 前缀（如 `fn_13d4b1ec202789a8`），避免漏删。
 
 ---
 
