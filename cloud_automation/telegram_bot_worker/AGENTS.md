@@ -31,7 +31,7 @@
 
 ## 3. 频道架构、外链隔离与文案合规红线
 
-1. **渠道分工与纯英文公开基准推流**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本；公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言按钮（`🌐 EN ➔ 🤖`）首次点击后按波次快照（`saveChannelWaveSnapshot`）1:1 精确转译并**自动订阅该赛道频道自动转译镜像**（`users.ai_mirror_enabled` / `fin_mirror_enabled = 1`），后续每次频道快讯与定时早晚报经 `broadcastChannelWaveMirror` 自动将 1:1 译本推至已订阅非英语用户私信（跳过同波次已收 VIP DM 避免重复打扰，并尊重 DND 与 `mirror:toggle:` 一键暂停/恢复）。
+1. **渠道分工、独立双轨与彻底下线 Dual Bundle**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本，但**推送与定价严格独立**（已彻底下线 `bundle` / 双料 7 折合购；频道卡片保持对称 **3 行按钮**：`翻译` / `签到 + VIP` / `资讯库 + 分享`，严禁在频道/私聊/置顶卡/阅读大厅再挂 `Dual Bundle` 按钮；历史旧链 `vip_bundle` / `vip:track:bundle` / `plan:bundle:*` / `pay:bundle:*` 安全重定向至当前 Bot 单轨套餐，仅保留 `payment.js` 对历史已建订单结算兼容）。公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言按钮（`🌐 EN ➔ 🤖`）首次点击后按波次快照（`saveChannelWaveSnapshot`）1:1 精确转译并**自动订阅该赛道频道自动转译镜像**（`users.ai_mirror_enabled` / `fin_mirror_enabled = 1`），后续每次频道快讯与定时早晚报经 `broadcastChannelWaveMirror` 自动将 1:1 译本推至已订阅非英语用户私信（跳过同波次已收 VIP DM 避免重复打扰，并尊重 DND 与 `mirror:toggle:` 一键暂停/恢复）。
 2. **原始权威外链隔离**：卡片与正文阅读链接须指向原始权威信源或站内付费解锁视图，严禁在免费导流卡片中直接暴露无付费墙主站直链。
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。
@@ -46,7 +46,7 @@
      - 仅保留 **1 个免费样板**（`xfeed:0`、`tools` TOP 10、`freebies`/`consumer_ai` 末位样板；经频道 `vip_` 深链进入时因 `isVipLink: true` 同样不放行）；其余全部强锁为 AI VIP 专属，**即使账户满积分也无法兑换**，锁定卡片（`sendStrictVipFeatureNotice`）严禁附带签到领积分误导按钮。
    - **状态哨兵与深链单测注意**：`handleCheckinAction` 与 `lang:` 回调处理 `pending_article_id` 时须跳过 `__` 前缀非文章哨兵（如 `__search_ai__` / `__search_fin__`）；因 `rt_` 深链按 `payload.slice(3)` 解析，编写测试 mock ID 时勿重复加 `rt_` 前缀。
 5. **推文 (`celebrity`) 每日动态择优、自适应卡片与图视频必呈铁律**：
-   - `celebrity` 推文（含 `curator_engine.py`、`scripts/telegram_sync.py`、`broadcaster.js`、`bot.js` `sendXFeedCardDm`）**严禁固定白名单模板或无条件按时间盲排**：每日按 **视频/多图载体权重 + 真实互动量 + AI 核心技术干货 + 24h 新鲜度** 动态筛选最优条目，剔除政治/Meme 脑腐号及虚构占位指标（如 `186.5k`/`152.0k`），并完整透传 `media_urls` → `inline_images` 与 `video_url`；`src/broadcaster.js`（`isLowValueCelebrityArticle`、`scoreCelebrityArticle`）须与 Python 端保持规则对等，拦截披露广告（`Ad:`/`#sponsored`）、非 VIP SaaS 获客 CTA（`get early access`/`/contact`/`migrate off`）、作者简介隐性 Crypto/Web3 及 `views>=10,000 && likes/views<0.003 && likes<350` 低口碑推广视频（`VIP_CELEB_HANDLE_RE` 豁免旗舰实验室），且热度公式须对播放量按 `Math.min(views, Math.max(likes, 1) * 120)` 封顶并对非 VIP 低赞高播（`<0.4%`）施加 `-45` 罚分；改动后须通过 `node --test tests/core.test.mjs` 并同步执行 `wrangler deploy` 与 `wrangler deploy --env finance`；
+   - `celebrity` 推文（含 `curator_engine.py`、`scripts/telegram_sync.py`、`broadcaster.js`、`bot.js` `sendXFeedCardDm`）**严禁固定白名单模板或无条件按时间盲排**：每日按 **视频/多图载体权重 + 真实互动量 + AI 核心技术干货 + 24h 新鲜度** 动态筛选最优条目，剔除政治/Meme 脑腐号及虚构占位指标（如 `186.5k`/`152.0k`），并完整透传 `media_urls` → `inline_images` 与 `video_url`；`src/broadcaster.js`（`isLowValueCelebrityArticle`、`scoreCelebrityArticle`）须与 Python 端保持规则对等，拦截披露广告（`Ad:`/`#sponsored`）、限时/专属促销与按秒计费广告（`limited-time/special offer`、`starts at $/sec|mo`、`subscribe to our newsletter`、`hubs.li/` 营销短链）、非 VIP SaaS 获客 CTA（`get early access`/`/contact`/`migrate off`/`guided switch from`）、作者简介隐性 Crypto/Web3 及 `views>=10,000 && likes/views<0.003 && likes<350` 低口碑推广视频（`VIP_CELEB_HANDLE_RE` 豁免旗舰实验室），且热度公式须对播放量按 `Math.min(views, Math.max(likes, 1) * 120)` 封顶并对非 VIP 低赞高播（`<0.4%`）施加 `-45` 罚分；改动后须通过 `node --test tests/core.test.mjs` 并同步执行 `wrangler deploy` 与 `wrangler deploy --env finance`；
    - Telegram 内走 `formatTweetCardHtml` 依据真实多媒体载体与内容动态生成头部徽章（`🎬 X 视频实测` / `🖼️ X 多图拆解` / `📸 X 现场图文` / `🚀 X 重磅实战` / `🧠 X 前沿洞察`），经 `deliverTweetMediaAndCard` 直出 MP4 原生视频（`sendVideo`）、高清图片（`sendPhoto`）与多图相册（`sendMediaGroup`），严禁套用长文模板输出 `▍深度正文` / `▍FULL REPORT` 或出现豆腐块 `𝕏`（`\uD835\uDD4F`）；
    - `scripts/telegram_sync.py` 在 `transform_item_for_worker()` 入库前须先调用 `sanitize_editorial_text_fields()`，结合 `is_low_value_roundup_or_promo()` 与 `is_blocked_syndication_target()` 拦截汇总快报（如 `FirstFT:`）及高噪渗透/付费墙语料；离线清洗 D1 `articles` 文本后须同步执行 `DELETE FROM article_translations` 失效旧译文缓存。
 
@@ -68,3 +68,12 @@
 1. **核心 HTTP 路由端到端单测**：每次修改 `src/*.js` 后，**必须**在本目录执行 `node --test tests/core.test.mjs` 确认全绿，再运行 `npx wrangler deploy`（或 `.\node_modules\.bin\wrangler deploy`）。`tests/core.test.mjs` 除工具函数外，必须通过 `worker.fetch(new Request(...))` 覆盖核心 HTTP 路由（尤其 `/internal/sync` Bearer 鉴权与 `request.json()` 解析、Webhook 分发），严禁只测纯辅助函数放行 500 回归。
 2. **密钥命名隔离与跨 Worker D1 协同**：AI 主 Worker (`SYNC_SECRET` ↔ GitHub `TG_SYNC_SECRET`) 与财经 Worker (`macro-finance-radar-bot`) 密钥彼此独立；主 Worker `/internal/sync` 落库后向共享 D1 写入 `pending_finance_trigger` 队列并由财经 Worker `*/1 * * * *` Cron 60s 内自主消费触发，同时借版本化的 `AUTO_BRANDING_TAG` 在 Cron 内单次自愈刷新频道标题/头像与置顶导航。变更 Secret 或推送后须实查 `npx wrangler secret list [--env finance]` 与 D1 状态（详见 `.agents/skills/telegram-bot-ops/SKILL.md` §5–§6）。
 3. **非自动部署边界**：根目录 `.github/workflows/update_and_deploy.yml` 对 `cloud_automation/**` 配置了 `paths-ignore` 且仅推送新闻数据，切勿以为 `git push` 会自动上线 Worker 代码。
+4. **Wrangler 临时目录卫生**：严禁将 `.wrangler/tmp/` 等构建临时产物提交入库，统一由根 `.gitignore` 的 `.wrangler/` 规则拦截。
+
+---
+
+## 6. Mini App 阅读大厅物理隔离、零弹窗与 HMAC 鉴权契约 (`src/reader_page.js` & `src/webapp.js`)
+
+1. **物理隔离官网（零外跳）**：阅读大厅（`src/reader_page.js` + `src/webapp.js`）必须由双 Worker 原生直出（`/reader`、`/reader.js`、`/api/webapp/*`），**严禁**托管于公开官网 `public/` 目录或在阅读器内保留官网/原文外跳按钮；本地图片一律经 `/api/webapp/img?p=images/...` 代理（阻断 `..` 路径穿越并回退 `cdn.jsdelivr.net` → `raw.githubusercontent.com`）。
+2. **零重复 ToS 弹窗双轨策略**：因 Telegram 对内联 `web_app` 按钮与频道 Direct Link 强制反复弹出条款确认框，**保持 `TG_WEBAPP_SHORT_NAME = ""`**，频道与私聊单篇走 **0 弹窗原生直读**（`paginateArticleBody` 单页上限提高至 `3100` CJK / `3300` EN，最多 `28` 段）；一站式四页签阅读大厅（`AI 资讯 / 经济财经 / 硅谷大V / 24h 工具`）仅绑定 Bot 左下角常驻菜单按钮（`registerBotMenuButton` / `setChatMenuButton`），确认一次即可连续翻阅全库。
+3. **严格 `initData` HMAC-SHA256 鉴权**：所有 `/api/webapp/*` 路由（含 `/feed`、`/article`、`/checkin`、`/unlock`、`/lang`）按当前 Worker 自身的 `TG_BOT_TOKEN` 验签，未鉴权或跨 Bot 伪造统一返回 `401`；未解锁严禁泄露正文，大 V 与工具榜维持单样板脱敏与 VIP 硬锁。

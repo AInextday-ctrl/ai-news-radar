@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-20 01:21:36 UTC` | **代码文件**: `175` 个 | **索引符号**: `2369` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-20 01:27:10 UTC` | **代码文件**: `175` 个 | **索引符号**: `2369` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,9 +9,9 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `19,788 B` | `82.5%` | `OK` |
-| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `12,908 B` | `53.8%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,213 B` | `80.1%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `20,185 B` | `84.1%` | `WARN` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `15,135 B` | `63.1%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,454 B` | `81.1%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `7,898 B` | `32.9%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -129,7 +129,7 @@
 - [`public/zh/js/app.js`](../public/zh/js/app.js) (747.2 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/zh/js/chinese_converter.js`](../public/zh/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/zh/m/js/mobile.js`](../public/zh/m/js/mobile.js) (101.1 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
-- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (33.8 KB): `WECHAT_ARTICLES_DATA`
+- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (28.0 KB): `WECHAT_ARTICLES_DATA`
 
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
@@ -259,32 +259,32 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`323.4 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.25 MB`)
-- **`data/archive_news.json`** (`72.71 MB`)
-- **`data/curated_column_highlights.json`** (`38.5 KB`)
+- **`data/archive_celebrity.json`** (`19.32 MB`)
+- **`data/archive_news.json`** (`72.80 MB`)
+- **`data/curated_column_highlights.json`** (`38.9 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/github_stars_history.json`** (`124.1 KB`)
 - **`data/indexnow_ledger.json`** (`475.8 KB`)
 - **`data/knowledge_graph.json`** (`95.0 KB`)
-- **`data/latest_news.json`** (`28.77 MB`)
-- **`data/latest_wechat.json`** (`33.7 KB`)
-- **`data/master_archive.json`** (`86.39 MB`)
-- **`data/processed_news_ledger.json`** (`14.73 MB`)
+- **`data/latest_news.json`** (`28.84 MB`)
+- **`data/latest_wechat.json`** (`28.0 KB`)
+- **`data/master_archive.json`** (`86.44 MB`)
+- **`data/processed_news_ledger.json`** (`14.74 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`23.1 KB`)
-- **`public/data/latest_news.json`** (`655.0 KB`)
+- **`data/topic_focus.json`** (`23.3 KB`)
+- **`public/data/latest_news.json`** (`661.3 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
 - **`data/finance/archive_finance_news.json`** (`13.93 MB`)
 - **`data/finance/finance_ledger.json`** (`13.97 MB`)
-- **`data/finance/finance_signals.jsonl`** (`273.6 KB`)
-- **`data/finance/finance_signals_feed.json`** (`274.1 KB`)
+- **`data/finance/finance_signals.jsonl`** (`273.4 KB`)
+- **`data/finance/finance_signals_feed.json`** (`273.8 KB`)
 - **`data/finance/latest_finance_news.json`** (`3.40 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`274.1 KB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`273.8 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.44 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `44` 个文件，合计 `46.52 MB`（anthropic, arstechnica, arxiv, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `44` 个文件，合计 `46.53 MB`（anthropic, arstechnica, arxiv, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 
