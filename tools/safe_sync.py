@@ -233,6 +233,9 @@ def run_sync(
 
 if __name__ == "__main__":
     raw_args = sys.argv[1:]
+    if "-h" in raw_args or "--help" in raw_args:
+        print("Usage: python tools/safe_sync.py [commit_msg] [--allow-stale-data]")
+        sys.exit(0)
     allow_flag = "--allow-stale-data" in raw_args
     pos_args = [a for a in raw_args if a != "--allow-stale-data"]
     msg_arg = pos_args[0] if pos_args else "chore: automated safe sync baseline [skip ci]"

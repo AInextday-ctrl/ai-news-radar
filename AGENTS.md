@@ -9,13 +9,13 @@
 
 1. **零异源通讯社污染**：严禁将第三方通讯社（如 Reuters）电讯稿摘要拼接到另一主流媒体（如 Bloomberg）正文中；跨信源兜底（`fetch_cross_grounding_facts`）必须正则切除 `By ... (Reuters) -`、`BEIJING (Reuters) -` 等署名前缀。
 2. **零悬空截断与原厂实录忠实**：正文段落末尾严禁出现 `such as ...`、`including ...`、`and other ...` 或悬空省略号 `...`；段落须标点完整；主流特稿必须忠实保留第一现场原文字句，严禁用粗糙合成段落替代。
-3. **真实原厂配图与零无关库存假图**：权威报道严禁误配无人机或机器人坐长椅（Unsplash `photo-1620712943543`）等具象库存假图；默认缺省回退仅能使用官方中性品牌卡（`/images/og-default.jpg`）或纯排版卡（`feed-card-editorial`）。付费墙/风控信源（Bloomberg、WSJ 等）须经二级电讯网络穿透提取高清原图并本地托管至 `/images/...`。
+3. **真实原厂配图与零无关库存假图**：权威报道严禁误配具象库存假图（如 Unsplash `photo-1620712943543`）；`fetcher.get_smart_cover_url()` 始终返回 `None`，缺省仅回退 `/images/og-default.jpg` 或纯排版卡。付费墙信源须经二级穿透提取高清原图本地托管至 `/images/...`。
 4. **零图片注释与邮件推广杂质**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化；正文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）严禁留在正文中：须经 `extract_and_strip_image_credits` **在 Telegram 端彻底去掉，在网站端迁至 `image_caption`/`<figcaption>` 展示**。
 5. **URL/Slug 规范化与检索安全**：提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 剔除首尾连字符与特殊符号；严禁将带前导 `-` 的原始 slug 拼入搜索引擎查询（防触发负向排除符自锁）。
-6. **零付费墙试读、汇总快报与缓存防投毒**：严禁入库/渲染试读残篇、登录诱导语、早报汇总（`FirstFT:`、`Morning Bid:`、`Need to Know:`、`Term Sheet:`、`StrictlyVC:`）、付费新闻稿（`This is a paid press release`）、第三高噪站点（`TradersUnion`、`Seeking Alpha`、`Investing.com`、`Benzinga`、`Motley Fool` 等）、财经交易披露/荐股软文（`Should you buy stock in`、Benzinga/Yahoo 佣金披露）、原生广告标题（`这是原生广告的标题`）、WhatsApp/新闻通讯导流及小写 ticker `Investing.com --` 前缀，统一经 `crawlers/content_filters.py`（`is_paywall_or_login_noise` / `has_paywall_or_truncation_noise` / `is_newsletter_or_promo_noise` / `is_low_value_roundup_or_promo`）过滤并受断言 24 强校验；严禁缺失正文容器时裸降级抽取全页 `<p>`；从任何本地磁盘缓存加载历史条目时必须经 `is_cached_article_valid` 复检，命中杂质即废弃重抓，并经 `scrub_poisoned_news_item` 与 `sanitize_editorial_text_fields` 原子清理/重建全部衍生字段（字段级清洗检查 `PHOTO_CAPTION_INDICATORS` 正则时勿混用 `is_photo_caption_or_credit` 的 `len<5` 短词误杀分支，SVG `.cls-` 与 `\U0001D54F` 须全局清零）。
-7. **电讯语义校验与禁泛型头像**：二级电讯穿透必须双向比对标题与核心摘要关键词重合度（≥ 35%），杜绝单点关键词误抓无关文章；严禁收录 `bwrite-generic-profile`、`author-profile`、`avatar`、`width=44`、`headshot` 等小尺寸头像/占位图，无高清原图时仅回退 `/images/og-default.jpg`。
+6. **零付费墙试读、汇总快报与缓存防投毒**：严禁入库试读残篇、登录诱导语、汇总早报、付费新闻稿、高噪经纪/荐股软文、原生广告及导流尾巴（全量正则细则见 `crawlers/AGENTS.md` §1.5，统一由 `crawlers/content_filters.py` 过滤并受断言 24 含 `article_content*` 强校验）；严禁缺失正文容器时裸抽全页 `<p>`；缓存出库必经 `is_cached_article_valid` 复检，污染条目经 `scrub_poisoned_news_item` 与 `sanitize_editorial_text_fields` 原子清洗（SVG `.cls-` 与 `\U0001D54F` 清零）。
+7. **电讯整词语义校验与禁徽标/头像**：二级电讯穿透必须经 `content_filters.is_article_relevant_to_title` 执行**≥ 50% 整词语义双校验**（标题+首段，`ft` 体内 ≥ 55%），杜绝跨文错配；严禁收录头像、`380px` 模糊图、方形白边 Logo 与白底单色媒体横幅（`>= 440×240`），无图仅回退 `/images/og-default.jpg`。
 8. **社媒长推文无损补全与防切片截断**：RSS/Syndication 抓取的 X/Twitter 正文若落入 110–295 字符或含断尾特征/`t.co/` 链接，视为潜在截断，必须经 FxTwitter API（带重试、自动探测环境变量及本地可用代理端口如 `7897`/`7890`、并发 `≤ 6`）或 Apify `noteTweet` 补全完整正文，并在补全后立即重算 `evaluate_dynamic_pinned_status`；`language_sentinel.py` 处理原文参考字段严禁使用 `[:300]`、`[:400]` 等硬切片。
-9. **社媒反 SaaS 广告、隐性 Crypto 与互动率红线**：非 VIP 推文必须统一经 `crawlers/content_filters.is_low_value_or_promo_tweet`（并与 Worker `isLowValueCelebrityArticle` 镜像对齐）过滤：严禁子串 `"ai" in text` 匹配，须在剥离 `#标签`/`@提及`/URL 后检验整词 AI 相关性，拦截 `Ad:` 商业赞助、限时/专属促销与按秒计费广告（`limited-time/special offer`、`starts at $/sec|mo`）、`hubs.li/` 营销短链、非 VIP SaaS 引流 CTA（`get early access`、`/contact`、`migrate off`、`guided switch from`）、作者简介隐性 Crypto/Web3 及 `views>=10,000 && likes/views<0.003 && likes<350` 推广视频（`VIP_X_HANDLES` 旗舰发布豁免）；Apify 泛搜须禁 `"B2B AI"`/`"AI ARR"` 等商业词并启用 `"Top"` + 上游互动门槛。
+9. **社媒反 SaaS 广告、隐性 Crypto 与互动率红线**：非 VIP 推文统一经 `crawlers/content_filters.is_low_value_or_promo_tweet`（镜像对齐 Worker `isLowValueCelebrityArticle`）过滤：剥离 `#标签`/`@提及`/URL 后检验整词 AI 相关性，拦截商业赞助、促销折扣、关注抽奖、`$TICKER` 喊单、`hubs.li/`、非 VIP SaaS CTA、隐性 Crypto/Web3 及低赞播比推广视频（`VIP_X_HANDLES` 豁免）；Apify 泛搜禁商业词并启用 `"Top"` + 互动门槛。
 
 ---
 
@@ -33,7 +33,7 @@
 1. **按需分卷加载**：历史内容按分类切片 96 条/卷（`vol_{N}.json`），按页加载，严禁回退为单体大归档拉取；Page 1 须由 `cachedData.grouped[tab]` 0ms 直出。
 2. **公共数据体积红线**：`public/data/latest_news.json` 必须严格 ≤ 850 KB（CI 断言 14 阻断），剔除与 `paragraphs` 重复的 `article_content_en` 等冗余字段。
 3. **后端主库第一源与双轨兜底**：服务端静态编译（`tool_news_publisher.py`、`content_publisher.py`）必须以完整后端主库（`data/latest_news.json`、`data/master_archive.json`）为第一数据源，严禁倒挂读取前端精简版 `public/data/latest_news.json`；正文渲染须优先读完整长文，为空时无缝降级拼接 `paragraphs` / `paragraphs_zh`。
-4. **全容器原子同步与前端精简库显式重建**：`language_sentinel.py` 与 `content_publisher.py` 不会自动将 `data/latest_news.json` 的改动派生覆盖 `public/data/latest_news.json`。凡更新或回填条目，必须先按 `id` 去重并同步刷新 `data/latest_news.json`（含 `items`、`grouped[cat]`、`viral_ticker_tweets`）、`data/master_archive.json`、`data/archive_news.json` 与 `vol_{N}.json`，**显式重建精简版 `public/data/latest_news.json`（≤ 850 KB：严禁直接全量浅拷 `data/latest_news.json`，须剔除 `items`/`celebrity`/`leader_opinions`/`viral_posts` 并按前端白名单字段投影）**，再同步保持 `paragraphs`/`paragraphs_zh`、`article_content`/`article_content_zh`/`original_content`、`lead_paragraph` 一致后执行哨兵与静态发布器。
+4. **全容器原子同步与精简库重建**：更新/回填条目后必须先按 `id` 与新闻规范化标题去重，同步刷新 `data/latest_news.json`、`master_archive.json`、`archive_news.json` 与 `vol_{N}.json`，再显式按前端白名单重建精简版 `public/data/latest_news.json`（≤ 850 KB，剔除 `items`/`celebrity`/`leader_opinions` 并保留 `grouped.viral_posts`），对齐正文字段后跑哨兵与发布器。
 5. **首页零割裂与双轨同构**：
    - **幂等 SSR 容器替换**：`content_publisher.py` 注入 `stream-news/videos/prompts/tools/arxiv` 严禁依赖一次性注释占位符，须使用基于边界锚点的无状态全覆盖替换。
    - **水合时间戳强校验**：`public/js/app.js` 复用 SSR DOM 前必须校验 `ssrUpdated && data.updated_at && ssrUpdated === data.updated_at`，版本变更立即强制 `renderUI()`。
@@ -53,7 +53,7 @@
 
 ## 5. 质量门禁一票否决制 (CI Quality Gate)
 
-- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，含断言 24 跨 AI/财经零经纪商免责声明/SVG 导航/通讯尾巴巡检）；任一失败即视为不可发布缺陷。
+- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，断言 24 覆盖 AI/财经全字段及 `article_content*`）；若复检退出码为 `0` 但含断言 10 `::warning` 软警报（会跳过断言 11–24），必须补齐截断源并重跑至 **24/24 全部 `✅`**。
 
 ---
 
@@ -71,8 +71,8 @@
    - `save_news()` 对超过 72h 的已完备历史归档条目优先本地复用 `full_text_zh` / `summary_zh` / `fact_bullets_*`，严禁反复对数千条历史数据发起阻塞式同步 HTTP 重译；`processor.py` 严禁引用未定义的 `logger`，`fetch_cross_grounding_facts()` 仅限 `category == "news"`，已标记 `_art_extracted` 的条目严禁在 `sanitize_bilingual_item()` 中单线程重复重爬。
    - 所有 Gemini `genai.Client` 必须显式设置 `http_options=types.HttpOptions(timeout=...)`；主站 `processor.py`/`topic_cluster.py`/`tweet_classifier.py`/`wechat_engine.py` 统一走 5-Key 轮换池（`GEMINI_API_KEY*`）及降级链（`gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-flash-lite-latest` -> `gemini-3-flash-preview`）；RSS 陈旧须切 `fallback_url`，GitHub 规则优先 `cdn.jsdelivr.net` 兼容 `raw.githubusercontent.com`。
    - **独立密钥隔离与 `.gitignore` 放行**：独立子系统（如 `scripts/finance_news_pipeline.py`）若启用专属密钥（`FINANCE_API_KEY`），**严禁**调用 `processor.generate_content_with_failover()` 或借用主站 `GEMINI_API_KEY*` 池；CI 须置于独立 `step` 仅注入专属 secret，失败仅降级确定性规则。新增生产脚本须在 `.gitignore` 添加 `!scripts/<name>.py` 放行，本地运行态文件（`data/finance/local_*.json*`）保持忽略。
-6. **禁慢扫描海量 JSON 与 PowerShell 安全写法**：严禁对 `data/*.json`（50MB+ 归档仓）运行 PowerShell `Select-String` 或无过滤全文扫描；数据查询必须用 `python tools/fast_index.py data <id>` 或轻量 Python 内存哈希查表；Windows 本地未装 `rg` 时优先用 `tools/fast_index.py` 或按行过滤源码，多行内联 Python 须用 `@' ... '@ | python -` 避免引号与反引号解析错乱。
-7. **极速索引优先与自动同步**：定位函数、类、信源爬虫或前端逻辑前，**必须优先使用 `python tools/fast_index.py`**（`symbol` / `source` / `search` / `data` / `rules` / `tier`）或查阅 `tools/CODEBASE_INDEX.md`；索引通过 `tools/verify_code_integrity.py` 及 `.git/hooks/pre-commit` 自动同步，严禁过期漂移。
+6. **禁慢扫描、预编译正则与 PowerShell 安全写法**：严禁对 `data/*.json` 运行 `Select-String` 全文扫描；批量清洗脚本必用 `python -u` 输出进度并用轻量预筛避免静默卡顿；`content_filters.py` 正则须预编译并带子串卫语句；多行内联 Python 用 `@' ... '@ | python -`。
+7. **极速索引与修复后自动同步（强制闭环）**：定位函数/类/信源/规则前必用 `python tools/fast_index.py`。**每次执行优化或修复后，推送前必须自动执行**：① `python tools/fast_index.py --sync`；② 若改动涉及契约、阈值、过滤规则或跨文件依赖，同步精炼更新对应 `AGENTS.md`（严守 `<24 KB`）与 `docs/CODE_INDEX.md`；③ `python tools/verify_code_integrity.py` 校验索引指纹与规则预算。
 
 ---
 
@@ -103,7 +103,7 @@
    - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
-4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py` 自动清锁、探测代理、校验 `updated_at` 防旧数据回退（必要时显式 `--allow-stale-data`）并完成变基推流；修改非新闻仓前先 `git pull --rebase origin main`（防 Guard A 误回滚）；若本地慢速审计/构建期间远端小时级 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再轻量化重洗与同步清理 D1 新增条目，关键数据推送后须以 `git show HEAD:public/data/latest_news.json` 复核。
+4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py "<commit msg>"`（可选 `--allow-stale-data`，支持 `-h`/`--help`）自动清锁、探测代理、校验 `updated_at` 并变基推流；若慢速审计/构建期间远端 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再重洗，推送后以 `git show HEAD:public/data/latest_news.json` 复核。
 5. **生产域名现场抓包复核**：前端或关键数据交付后须实测访问主站 `https://ainewsradar.xyz`（Cloudflare Pages 无限流量，验收唯一准绳；`ai-radar-news.web.app` 仅作 Firebase 备用），确认 HTTP `200`、最新 `updated_at` 与新资产可读（具体探活与 Cloudflare 缓存细节见 `public/AGENTS.md` §4 与 `firebase-deploy-and-cache/SKILL.md`）。
 
 ---

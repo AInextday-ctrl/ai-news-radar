@@ -60,6 +60,15 @@ python tools/fast_index.py --sync
 python tools/fast_index.py build
 ```
 
+### 7. 优化修复后的自动同步闭环 (Post-Fix Checklist)
+每次完成代码、爬虫、过滤器或门禁优化后，推送前按顺序自动执行：
+1. `python tools/fast_index.py --sync`（刷新 `tools/codebase_index.json` 与 `tools/CODEBASE_INDEX.md`）。
+2. 核对是否变更了契约/阈值/黑名单/符号依赖：
+   - 变更则同步精炼更新对应作用域 `AGENTS.md`（优先压缩冗余，严守 `<= 24,000 B`）及 `docs/CODE_INDEX.md`；
+   - 仅改数据或内部实现则无需强行改动规则文件。
+3. 运行 `python tools/verify_code_integrity.py`（自动校验内容指纹索引、规则 24 KB 预算及 `test_video_pipeline.py`）。
+4. 批量清洗 `data/*.json` / `*_cache.json` 时固定使用 `python -u` 输出进度 + 轻量关键词预筛，避免长时间静默；`tests/test_data_quality_gate.py` 须确认 **24/24 全部 `✅`**（不可忽略断言 10 `::warning` 软警报）。
+
 ## 相关架构索引与作用域规则
 - 全局守则：`AGENTS.md`（目录级补充：`crawlers/AGENTS.md`、`public/AGENTS.md`、`cloud_automation/telegram_bot_worker/AGENTS.md`）
 - 自动化符号与信源清单：`tools/CODEBASE_INDEX.md`
