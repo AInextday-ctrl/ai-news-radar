@@ -413,7 +413,7 @@
     return raw;
   }
 
-  var PHOTO_VER = 'v5-f02c97f3';
+  var PHOTO_VER = 'v5-58f8ebc9';
 
   function photoUrl(p) {
     var base = p.image || ('/images/products/' + p.id + '.webp');
@@ -545,7 +545,7 @@
       return Promise.resolve(PRODUCT_POOL);
     }
     if (_poolPromise) return _poolPromise;
-    _poolPromise = fetch('/data/affiliate_products.json?v=48-f02c97f3', { cache: 'default' })
+    _poolPromise = fetch('/data/affiliate_products.json?v=48-58f8ebc9', { cache: 'default' })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (items) {
         if (Array.isArray(items) && items.length) {
