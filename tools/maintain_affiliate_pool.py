@@ -510,7 +510,8 @@ Return ONLY a valid JSON array of objects matching this exact schema:
 ]"""
 
     try:
-        raw = generate_content_with_failover(prompt, response_mime_type="application/json")
+        resp = generate_content_with_failover(prompt, response_mime_type="application/json")
+        raw = str(getattr(resp, "text", "") or resp or "").strip()
         if not raw:
             return []
         m = re.search(r"\[[\s\S]*\]", raw)

@@ -1045,22 +1045,29 @@ test("localizeArticlesBatch translates all digest headlines in 1 Gemini batch ca
   const origFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
     if (String(url).includes("generativelanguage.googleapis.com")) {
+      assert.equal(String(url), "https://generativelanguage.googleapis.com/v1/interactions");
+      assert.equal(opts?.headers?.["Api-Revision"], "2026-05-20");
+      assert.ok(opts?.headers?.["x-goog-api-key"], "Must pass API key via x-goog-api-key header");
+      const reqBody = JSON.parse(opts?.body || "{}");
+      assert.equal(reqBody.store, false);
+      assert.equal(reqBody.response_format?.[0]?.mime_type, "application/json");
       geminiCalls += 1;
       return new Response(
         JSON.stringify({
-          candidates: [
+          status: "completed",
+          steps: [
             {
-              content: {
-                parts: [
-                  {
-                    text: "```json\n" + JSON.stringify({
-                      r1: "Cloudflare подписала вычислительную сделку на $8,6 млрд",
-                      r2: "CMA обязала Meta открыть доступ к WhatsApp конкурентным ИИ-агентам",
-                      r3: "Оценка Perplexity достигла $35 млрд в новом раунде",
-                    }) + "\n```",
-                  },
-                ],
-              },
+              type: "model_output",
+              content: [
+                {
+                  type: "text",
+                  text: "```json\n" + JSON.stringify({
+                    r1: "Cloudflare подписала вычислительную сделку на $8,6 млрд",
+                    r2: "CMA обязала Meta открыть доступ к WhatsApp конкурентным ИИ-агентам",
+                    r3: "Оценка Perplexity достигла $35 млрд в новом раунде",
+                  }) + "\n```",
+                },
+              ],
             },
           ],
         }),
@@ -1133,16 +1140,22 @@ test("getTranslateApiKeys isolates comma-separated TELEGRAM_TRANSLATE_KEY pool a
 
   const triedKeys = [];
   const origFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    const u = new URL(String(url));
-    const k = u.searchParams.get("key");
+  globalThis.fetch = async (url, opts) => {
+    assert.equal(String(url), "https://generativelanguage.googleapis.com/v1/interactions");
+    const k = opts?.headers?.["x-goog-api-key"] || new URL(String(url)).searchParams.get("key");
     triedKeys.push(k);
     if (k === "key_tg_1") {
       return new Response(JSON.stringify({ error: { code: 429, message: "quota" } }), { status: 429 });
     }
     return new Response(
       JSON.stringify({
-        candidates: [{ content: { parts: [{ text: JSON.stringify({ x1: "Перевод через второй ключ" }) }] } }],
+        status: "completed",
+        steps: [
+          {
+            type: "model_output",
+            content: [{ type: "text", text: JSON.stringify({ x1: "Перевод через второй ключ" }) }],
+          },
+        ],
       }),
       { status: 200 }
     );

@@ -11,7 +11,6 @@ import { getLangMeta } from "./i18n.js";
 const DEFAULT_GEMINI_MODEL_CHAIN = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-flash-lite-latest",
   "gemini-helium",
   "gemini-3.6-flash",
 ];
@@ -19,6 +18,7 @@ const BLOCKED_GEMINI_MODELS = new Set([
   "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
   "gemini-flash-latest",
+  "gemini-flash-lite-latest",
   "gemini-3-flash-preview",
   "gemini-3.5-flash",
   "gemini-3.7-flash",
@@ -114,37 +114,59 @@ export function getTranslateApiKeys(env) {
   return [...new Set(keys)];
 }
 
-async function _callGeminiJson(env, prompt, timeoutMs = 15000) {
+function _extractInteractionText(data) {
+  if (!data || typeof data !== "object") return "";
+  if (typeof data.output_text === "string" && data.output_text.trim()) {
+    return data.output_text.trim();
+  }
+  const parts = [];
+  for (const step of Array.isArray(data.steps) ? data.steps : []) {
+    if (step?.type === "model_output") {
+      for (const c of Array.isArray(step.content) ? step.content : []) {
+        if (c?.type === "text" && c.text) {
+          parts.push(String(c.text));
+        }
+      }
+    }
+  }
+  if (parts.length) return parts.join("").trim();
+  return String(data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+}
+
+async function _callGeminiJson(env, prompt, timeoutMs = 22000) {
   const keys = getTranslateApiKeys(env);
   if (!keys.length) return null;
 
   const modelChain = await getGeminiModelChain(env);
+  const endpoint = "https://generativelanguage.googleapis.com/v1/interactions";
 
   const badKeys = new Set();
   for (const model of modelChain) {
     let modelNotFound = false;
     for (const apiKey of keys) {
       if (badKeys.has(apiKey)) continue;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+            "Api-Revision": "2026-05-20",
+          },
           signal: controller.signal,
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: "application/json",
-            },
+            model,
+            input: prompt,
+            response_format: [{ type: "text", mime_type: "application/json" }],
+            store: false,
           }),
         });
         clearTimeout(timer);
         if (res.ok) {
           const data = await res.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const rawText = _extractInteractionText(data);
           if (rawText) {
             return JSON.parse(_stripJsonFences(rawText));
           }

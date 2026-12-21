@@ -20,6 +20,7 @@ import os
 import re
 import json
 import logging
+from types import SimpleNamespace
 from typing import List, Dict, Any, Optional, Set, Tuple
 import httpx
 
@@ -40,7 +41,6 @@ GEMINI_API_KEY = (
 GEMINI_MODEL_CHAIN = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-flash-lite-latest",
     "gemini-helium",
     "gemini-3.6-flash",
 ]
@@ -48,6 +48,7 @@ _UNSTABLE_OR_DEPRECATED_MODELS: Set[str] = {
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "gemini-flash-latest",
+    "gemini-flash-lite-latest",
     "gemini-3-flash-preview",
     "gemini-3.5-flash",
     "gemini-3.7-flash",
@@ -169,18 +170,90 @@ def make_gemini_client(api_key: str, timeout_ms: int = 20000) -> Any:
         return genai.Client(api_key=api_key)
 
 
+def extract_interaction_text(interaction: Any) -> str:
+    """Extract assistant output text from a Gemini Interactions API response (SDK or dict)."""
+    if interaction is None:
+        return ""
+    if isinstance(interaction, dict):
+        out_txt = interaction.get("output_text")
+        if isinstance(out_txt, str) and out_txt.strip():
+            return out_txt.strip()
+        parts: List[str] = []
+        for step in interaction.get("steps") or []:
+            if isinstance(step, dict) and step.get("type") == "model_output":
+                for c in step.get("content") or []:
+                    if isinstance(c, dict) and c.get("type") == "text" and c.get("text"):
+                        parts.append(str(c["text"]))
+        return "".join(parts).strip()
+
+    out_txt = getattr(interaction, "output_text", None)
+    if isinstance(out_txt, str) and out_txt.strip():
+        return out_txt.strip()
+    parts = []
+    for step in getattr(interaction, "steps", None) or []:
+        if getattr(step, "type", None) == "model_output":
+            for c in getattr(step, "content", None) or []:
+                c_txt = getattr(c, "text", None)
+                if getattr(c, "type", None) == "text" and c_txt:
+                    parts.append(str(c_txt))
+    if parts:
+        return "".join(parts).strip()
+    legacy_txt = getattr(interaction, "text", None)
+    return str(legacy_txt).strip() if legacy_txt else ""
+
+
+def _build_response_format(
+    response_format: Optional[List[Dict[str, Any]]] = None,
+    response_mime_type: Optional[str] = None,
+    response_schema: Any = None,
+    config: Any = None,
+) -> Optional[List[Dict[str, Any]]]:
+    """Normalize structured output options into Interactions API top-level `response_format`."""
+    if response_format:
+        return response_format
+    mime = response_mime_type
+    schema = response_schema
+    if config is not None:
+        if not mime:
+            mime = getattr(config, "response_mime_type", None)
+            if mime is None and isinstance(config, dict):
+                mime = config.get("response_mime_type")
+        if schema is None:
+            schema = getattr(config, "response_schema", None)
+            if schema is None and isinstance(config, dict):
+                schema = config.get("response_schema")
+    if schema is not None:
+        if hasattr(schema, "model_json_schema"):
+            schema = schema.model_json_schema()
+        spec: Dict[str, Any] = {"type": "text", "mime_type": mime or "application/json", "schema": schema}
+        return [spec]
+    if mime:
+        return [{"type": "text", "mime_type": mime}]
+    return None
+
+
 def generate_content_with_failover(
     contents: Any,
     preferred_vars: Optional[Tuple[str, ...]] = None,
     preferred_model: Optional[str] = None,
     config: Any = None,
     timeout_ms: int = 20000,
+    response_format: Optional[List[Dict[str, Any]]] = None,
+    response_mime_type: Optional[str] = None,
+    response_schema: Any = None,
 ) -> Any:
-    """Execute generate_content across rotated API keys and verified Gemini models."""
+    """Execute v1 Interactions API across rotated API keys and daily-verified Gemini models."""
     keys = get_gemini_api_keys(preferred_vars=preferred_vars)
     if not keys:
         raise RuntimeError("No valid Gemini API keys configured")
     models = get_gemini_model_chain(preferred_model)
+    rf = _build_response_format(
+        response_format=response_format,
+        response_mime_type=response_mime_type,
+        response_schema=response_schema,
+        config=config,
+    )
+    timeout_s = max(5.0, float(timeout_ms) / 1000.0)
     last_err: Optional[Exception] = None
     for api_key in keys:
         try:
@@ -190,12 +263,24 @@ def generate_content_with_failover(
             continue
         for model_name in models:
             try:
-                kwargs: Dict[str, Any] = {"model": model_name, "contents": contents}
-                if config is not None:
-                    kwargs["config"] = config
-                resp = client.models.generate_content(**kwargs)
-                if resp and getattr(resp, "text", None):
-                    return resp
+                kwargs: Dict[str, Any] = {
+                    "model": model_name,
+                    "input": contents,
+                    "store": False,
+                    "timeout": timeout_s,
+                }
+                if rf is not None:
+                    kwargs["response_format"] = rf
+                interaction = client.interactions.create(**kwargs)
+                txt = extract_interaction_text(interaction)
+                if txt:
+                    return SimpleNamespace(
+                        text=txt,
+                        output_text=txt,
+                        interaction_id=getattr(interaction, "id", None),
+                        steps=getattr(interaction, "steps", None),
+                        raw=interaction,
+                    )
             except Exception as exc:
                 last_err = exc
                 if mark_gemini_model_unhealthy(model_name, exc):

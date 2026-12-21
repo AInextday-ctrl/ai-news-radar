@@ -21,28 +21,31 @@ def test_gemini():
         print("💡 请先在项目根目录的 .env 文件中填入从 https://aistudio.google.com/ 获取的 Key。")
         return False
 
-    from processor import get_gemini_model_chain, make_gemini_client
+    from processor import extract_interaction_text, get_gemini_model_chain, make_gemini_client
 
     preferred_model = os.getenv("GEMINI_MODEL", "auto")
     models_to_try = get_gemini_model_chain()
 
-    print(f"🔑 正在使用 API Key 测试连接 Google Gemini (优先: {preferred_model} -> 实际链路: {models_to_try})...")
+    print(f"🔑 正在使用 API Key 测试连接 Google Gemini v1 Interactions API (优先: {preferred_model} -> 实际链路: {models_to_try})...")
 
     try:
-        client = make_gemini_client(api_key, timeout_ms=15000)
-        
+        client = make_gemini_client(api_key, timeout_ms=20000)
+
         last_error = None
         for m in models_to_try:
             try:
                 print(f"  👉 正在尝试调用模型: {m} ...")
-                response = client.models.generate_content(
+                interaction = client.interactions.create(
                     model=m,
-                    contents="用中文简短回答一句话：你是谁，你能帮AI资讯雷达网站做什么？"
+                    input="用中文简短回答一句话：你是谁，你能帮AI资讯雷达网站做什么？",
+                    store=False,
+                    timeout=20.0,
                 )
-                if response and response.text:
-                    print(f"\n✅ Gemini 响应成功 (成功模型: {m})：")
+                txt = extract_interaction_text(interaction)
+                if txt:
+                    print(f"\n✅ Gemini Interactions API 响应成功 (成功模型: {m})：")
                     print("-" * 40)
-                    print(response.text.strip())
+                    print(txt)
                     print("-" * 40)
                     return True
             except Exception as e:

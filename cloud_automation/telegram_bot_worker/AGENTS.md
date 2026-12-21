@@ -63,7 +63,7 @@
    - 任何多条汇总卡片（`VIP Briefing` / `Channel Digest` / `Live Flash` / `/today` / `/finance`）**严禁**抽取第 1 篇新闻的 `cover_image` 充当封面（防止高管竖屏自拍等单篇配图误作频道头图）；仅单篇 1 对 1 DM 精读（`sendArticleDm`）可使用经清洗校验的 `article.cover_image`。
    - 汇总卡固定使用托管于 `/images/` 的双轨配套横幅（如 `tg-banner-ai-v3.jpg` 与 `tg-banner-finance-v3.jpg`），视觉迭代时必须保持双轨**画风、构图、文字框存在与否及版式对称**；文案层须在 `<blockquote>` 轨道头、`formatEditorialListItem` 轨道标记与独立分隔线中明确区隔 AI 科技与宏观财经双轨。
 3. **`sendPhoto` 可见字长预算与渐进控长 (`getVisibleHtmlLength` & `fitTitledDigestForPhoto`)**：Telegram `1024` 字符 Caption 上限按**剥离 HTML 后可见字符数**计算，严禁裸切原始 HTML 标签。由于纯裁减扩展条目仍可能因 5 条英文长标题超出上限（退化为纯文本且裸 `.jpg` `link_preview` 经常不渲染），多条汇总卡（`buildPublicDigestMessage`、`buildFinanceScheduledMessage`、`buildFinanceBreakingFlashMessage`）统一经 `fitTitledDigestForPhoto` 在必要时按词边界逐级收紧可见标题上限，确保 `<= 995` 可见字符走原生 `sendPhoto` 必现头图。
-4. **独立翻译密钥池 (`TELEGRAM_TRANSLATE_KEY`) 与模型链自动同步**：13 语按需翻译（`src/translator.js` 的 `getTranslateApiKeys(env)`）优先并轮换逗号分隔 `TELEGRAM_TRANSLATE_KEY` 池，仅在配额/限流/鉴权异常时切换下一 Key，严禁混用或耗尽主站 `GEMINI_API_KEY`；模型链经 `getGeminiModelChain(env)` 从共享 D1 `system_state.gemini_model_config` 读取（`/internal/sync` 自动下发、5 分钟隔离缓存、遇 `404` 运行期熔断），`wrangler.toml` 设 `GEMINI_MODEL = "auto"` 以免硬编码覆盖新模型。
+4. **独立翻译密钥池 (`TELEGRAM_TRANSLATE_KEY`) 与 `v1 /interactions` 自动同步**：13 语按需翻译（`src/translator.js` 的 `getTranslateApiKeys(env)`）优先并轮换逗号分隔 `TELEGRAM_TRANSLATE_KEY` 池，仅在配额/限流/鉴权异常时切换下一 Key，严禁混用主站 `GEMINI_API_KEY`；统一调用 `POST /v1/interactions`（`x-goog-api-key` + `Api-Revision: 2026-05-20` + `store: false` + `response_format`），模型链经 `getGeminiModelChain(env)` 从共享 D1 `system_state.gemini_model_config` 读取（`/internal/sync` 自动下发、5 分钟隔离缓存、遇 `404` 运行期熔断），`wrangler.toml` 设 `GEMINI_MODEL = "auto"`。
 
 ---
 

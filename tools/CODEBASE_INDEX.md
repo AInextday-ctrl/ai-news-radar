@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-21 07:12:38 UTC` | **代码文件**: `175` 个 | **索引符号**: `2388` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-21 07:27:58 UTC` | **代码文件**: `175` 个 | **索引符号**: `2391` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,8 +9,8 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `19,136 B` | `79.7%` | `OK` |
-| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `16,183 B` | `67.4%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `19,297 B` | `80.4%` | `OK` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `16,281 B` | `67.8%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,267 B` | `80.3%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `8,411 B` | `35.0%` | `OK` |
 
@@ -80,7 +80,7 @@
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
 - [`main.py`](../main.py) (264.9 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
-- [`processor.py`](../processor.py) (126.2 KB): `mark_gemini_model_unhealthy, get_gemini_model_chain, get_gemini_api_keys, make_gemini_client, generate_content_with_failover...`
+- [`processor.py`](../processor.py) (129.7 KB): `mark_gemini_model_unhealthy, get_gemini_model_chain, get_gemini_api_keys, make_gemini_client, extract_interaction_text...`
 - [`fetcher.py`](../fetcher.py) (240.7 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (67.2 KB): `ArticleExtractor, extract_article_substantive`
 - [`apify_crawler.py`](../apify_crawler.py) (42.2 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
@@ -94,7 +94,7 @@
 - [`curator_engine.py`](../curator_engine.py) (58.6 KB): `parse_item_pub_time, curate_news_column, curate_celebrity_column, is_blacklisted_tool, detect_tool_domain...`
 - [`topic_cluster.py`](../topic_cluster.py) (69.1 KB): `get_gemini_client, generate_24h_topic_focus, build_topic_focus_html, load_latest_topic_focus`
 - [`language_sentinel.py`](../language_sentinel.py) (34.6 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, sanitize_item_language...`
-- [`tweet_classifier.py`](../tweet_classifier.py) (14.5 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
+- [`tweet_classifier.py`](../tweet_classifier.py) (14.3 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
 - [`tool_fusion.py`](../tool_fusion.py) (23.5 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
 - [`wechat_engine.py`](../wechat_engine.py) (252.4 KB): `SOTAModelRegistry, ProcessedNewsLedger, get_gemini_client, sync_processed_marks_to_datasets, scan_wechat_sensitive_words...`
 
@@ -134,7 +134,7 @@
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
 
-- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (87.8 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
+- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (88.0 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
 - [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (28.7 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
 - [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (19.8 KB): `is_strictly_economic_finance_article, score_news_article`
 - [`public/fin-desk-9k4x7m/desk.js`](../public/fin-desk-9k4x7m/desk.js) (36.1 KB): `escapeHtml, formatTime, isValidImage, applyStaticLabels, setTxt...`
@@ -154,9 +154,9 @@
 - [`cloud_automation/telegram_bot_worker/src/ranker.js`](../cloud_automation/telegram_bot_worker/src/ranker.js) (18.1 KB): `tokenizeEn, extractZhBigrams, countOverlap, extractStorySignals, areSameStory...`
 - [`cloud_automation/telegram_bot_worker/src/reader_page.js`](../cloud_automation/telegram_bot_worker/src/reader_page.js) (63.8 KB): `getStr, escapeHtml, safeHttpUrl, detectClientLang, applyVisualPrefs...`
 - [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (12.7 KB): `escapeHtml, tgCall, sendMessage, editMessageText, editMessageReplyMarkup...`
-- [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (15.8 KB): `getGeminiModelChain, resetGeminiModelCacheForTests, parseJsonArray, getTranslateApiKeys, localizeArticlesBatch...`
+- [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (16.4 KB): `getGeminiModelChain, resetGeminiModelCacheForTests, parseJsonArray, getTranslateApiKeys, localizeArticlesBatch...`
 - [`cloud_automation/telegram_bot_worker/src/webapp.js`](../cloud_automation/telegram_bot_worker/src/webapp.js) (32.1 KB): `buildWebAppCorsHeaders, webAppJson, toHex, timingSafeHexEqual, hmacSha256Raw...`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (213.2 KB): `fetch, makeDb, signMiniAppInitData`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (213.9 KB): `fetch, makeDb, signMiniAppInitData`
 
 ### 边缘网关、CI/CD 工作流与主机配置 (Edge Workers, Workflows & Cache Configs)
 *Cloudflare 反爬/路由 Worker、GitHub Actions 全自动更新与选品维护流水线、Firebase 与 Cloudflare Pages 缓存策略配置。*
@@ -177,7 +177,7 @@
 - [`tools/fast_index.py`](../tools/fast_index.py) (77.7 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (21.1 KB): `detect_proxies, compute_dhash, hamming_distance, validate_studio_image, fetch_one_product_image...`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (6.4 KB): `optimize_oversized_images, ensure_thumbnails`
-- [`tools/maintain_affiliate_pool.py`](../tools/maintain_affiliate_pool.py) (32.9 KB): `load_json, save_json, load_latest_news, audit_pool, clean_pool...`
+- [`tools/maintain_affiliate_pool.py`](../tools/maintain_affiliate_pool.py) (33.0 KB): `load_json, save_json, load_latest_news, audit_pool, clean_pool...`
 - [`tools/prune_firebase_versions.py`](../tools/prune_firebase_versions.py) (6.7 KB): `prune_old_versions`
 - [`tools/safe_sync.py`](../tools/safe_sync.py) (9.7 KB): `clean_git_locks, setup_proxy, run_sync`
 - [`tools/sync_forbes_data.py`](../tools/sync_forbes_data.py) (4.3 KB): `patch_item, sync_file`
@@ -210,7 +210,7 @@
 - [`tests/test_cnbc_crawler.py`](../tests/test_cnbc_crawler.py) (4.3 KB): `TestCnbcCrawler`
 - [`tests/test_coindesk_crawler.py`](../tests/test_coindesk_crawler.py) (5.3 KB): `TestCoinDeskCrawler`
 - [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (11.3 KB): `TestCrawlerPurity`
-- [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (18.8 KB): `TestNewIsolatedCrawlersAndPurity`
+- [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (20.4 KB): `TestNewIsolatedCrawlersAndPurity`
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (64.2 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (27.6 KB): `TestFinanceNewsPipeline`
@@ -249,7 +249,7 @@
 - [`diagnose_adsense.py`](../diagnose_adsense.py) (3.4 KB): `get_html_lang`
 - [`test_alt_feeds.py`](../test_alt_feeds.py) (1.1 KB): `No exported symbols`
 - [`test_extract_all_images.py`](../test_extract_all_images.py) (1.4 KB): `No exported symbols`
-- [`test_gemini.py`](../test_gemini.py) (2.1 KB): `test_gemini`
+- [`test_gemini.py`](../test_gemini.py) (2.3 KB): `test_gemini`
 - [`test_sources.py`](../test_sources.py) (1.4 KB): `test_all`
 
 ### 底层数据存储仓 (Data Stores & Cache Registries)
@@ -259,33 +259,33 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`323.4 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.61 MB`)
-- **`data/archive_news.json`** (`72.43 MB`)
-- **`data/curated_column_highlights.json`** (`50.7 KB`)
+- **`data/archive_celebrity.json`** (`19.51 MB`)
+- **`data/archive_news.json`** (`73.46 MB`)
+- **`data/curated_column_highlights.json`** (`52.3 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
-- **`data/gemini_models.json`** (`1.6 KB`)
+- **`data/gemini_models.json`** (`929 B`)
 - **`data/github_stars_history.json`** (`125.2 KB`)
 - **`data/indexnow_ledger.json`** (`488.7 KB`)
 - **`data/knowledge_graph.json`** (`96.6 KB`)
-- **`data/latest_news.json`** (`22.93 MB`)
+- **`data/latest_news.json`** (`25.82 MB`)
 - **`data/latest_wechat.json`** (`35.7 KB`)
-- **`data/master_archive.json`** (`87.02 MB`)
-- **`data/processed_news_ledger.json`** (`14.97 MB`)
+- **`data/master_archive.json`** (`86.94 MB`)
+- **`data/processed_news_ledger.json`** (`15.00 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`23.6 KB`)
-- **`public/data/latest_news.json`** (`632.7 KB`)
+- **`data/topic_focus.json`** (`33.3 KB`)
+- **`public/data/latest_news.json`** (`663.5 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`13.62 MB`)
+- **`data/finance/archive_finance_news.json`** (`13.64 MB`)
 - **`data/finance/finance_ledger.json`** (`13.95 MB`)
-- **`data/finance/finance_signals.jsonl`** (`297.8 KB`)
-- **`data/finance/finance_signals_feed.json`** (`293.9 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.35 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`293.9 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.39 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `45` 个文件，合计 `46.12 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/finance_signals.jsonl`** (`297.4 KB`)
+- **`data/finance/finance_signals_feed.json`** (`297.9 KB`)
+- **`data/finance/latest_finance_news.json`** (`3.52 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`297.9 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.44 MB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `45` 个文件，合计 `46.32 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

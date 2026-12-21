@@ -297,8 +297,9 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
         ]
         v1beta = v1 + ["gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-decision-2"]
         fast, fallback = classify_candidate_tiers(v1, v1beta)
-        self.assertEqual(fast, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"])
+        self.assertEqual(fast, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
         self.assertEqual(fallback[0], "gemini-helium")
+        self.assertNotIn("gemini-flash-lite-latest", fast + fallback)
         self.assertNotIn("gemini-2.5-flash", fast + fallback)
         self.assertNotIn("gemini-4-argon", fast + fallback)
         self.assertNotIn("gemini-3-flash-preview", fast + fallback)
@@ -309,10 +310,44 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
         self.assertTrue(is_cache_fresh({"checked_at": (now - timedelta(hours=2)).isoformat(), "active_chain": ["gemini-3.5-flash-lite"]}, ttl_hours=24.0, now_utc=now))
         self.assertFalse(is_cache_fresh({"checked_at": (now - timedelta(hours=25)).isoformat(), "active_chain": ["gemini-3.5-flash-lite"]}, ttl_hours=24.0, now_utc=now))
 
+        # Verify Interactions API extractor & failover call contract (`store=False`, `response_format`)
+        from types import SimpleNamespace
+        fake_ix = SimpleNamespace(
+            id="ix_123",
+            output_text="",
+            steps=[
+                SimpleNamespace(type="thought", content=[]),
+                SimpleNamespace(type="model_output", content=[SimpleNamespace(type="text", text='{"ok":true}')]),
+            ],
+        )
+        self.assertEqual(processor.extract_interaction_text(fake_ix), '{"ok":true}')
+        captured = {}
+
+        class _FakeClient:
+            class interactions:
+                @staticmethod
+                def create(**kwargs):
+                    captured.update(kwargs)
+                    return fake_ix
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "fake-unit-key", "GEMINI_MODEL": "auto"}, clear=False), \
+             patch("processor.make_gemini_client", return_value=_FakeClient()):
+            res = processor.generate_content_with_failover(
+                contents="Return JSON",
+                response_mime_type="application/json",
+                timeout_ms=12000,
+            )
+            self.assertEqual(res.text, '{"ok":true}')
+            self.assertEqual(captured["store"], False)
+            self.assertEqual(captured["input"], "Return JSON")
+            self.assertEqual(captured["response_format"], [{"type": "text", "mime_type": "application/json"}])
+            self.assertEqual(captured["timeout"], 12.0)
+
         try:
             with patch.dict(os.environ, {"GEMINI_MODEL": "auto"}, clear=False):
                 chain_before = processor.get_gemini_model_chain()
                 self.assertEqual(chain_before[0], "gemini-3.5-flash-lite")
+                self.assertNotIn("gemini-flash-lite-latest", chain_before)
                 self.assertNotIn("gemini-3-flash-preview", chain_before)
                 self.assertTrue(processor.mark_gemini_model_unhealthy("gemini-3.1-flash-lite", RuntimeError("HTTP 404 NOT_FOUND")))
                 self.assertNotIn("gemini-3.1-flash-lite", processor.get_gemini_model_chain())

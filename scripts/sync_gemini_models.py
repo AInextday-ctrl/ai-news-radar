@@ -54,7 +54,6 @@ DEFAULT_TTL_HOURS = 24.0
 FALLBACK_ACTIVE_CHAIN: List[str] = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-flash-lite-latest",
     "gemini-helium",
     "gemini-3.6-flash",
 ]
@@ -91,6 +90,7 @@ _KNOWN_RETIRED_OR_UNSTABLE: Set[str] = {
     "gemini-2.5-flash-lite",
     "gemini-2.5-pro",
     "gemini-flash-latest",
+    "gemini-flash-lite-latest",
     "gemini-pro-latest",
     "gemini-3-flash-preview",
     "gemini-3.5-flash",
@@ -285,20 +285,37 @@ def classify_candidate_tiers(v1_models: List[str], v1beta_models: List[str]) -> 
     return fast_candidates, fallback_candidates
 
 
+def _extract_interaction_text_dict(body: Dict[str, Any]) -> str:
+    out_txt = body.get("output_text")
+    if isinstance(out_txt, str) and out_txt.strip():
+        return out_txt.strip()
+    parts: List[str] = []
+    for step in body.get("steps") or []:
+        if isinstance(step, dict) and step.get("type") == "model_output":
+            for c in step.get("content") or []:
+                if isinstance(c, dict) and c.get("type") == "text" and c.get("text"):
+                    parts.append(str(c["text"]))
+    return "".join(parts).strip()
+
+
 def probe_model(
     api_key: str,
     model_name: str,
-    use_v1: bool = False,
-    timeout_s: float = 10.0,
+    use_v1: bool = True,
+    timeout_s: float = 15.0,
 ) -> Dict[str, Any]:
-    """Run a tiny live generateContent ping and classify status cleanly."""
+    """Run a tiny live v1 Interactions API ping (`store=False`) and classify status cleanly."""
     ver = "v1" if use_v1 else "v1beta"
-    url = f"https://generativelanguage.googleapis.com/{ver}/models/{model_name}:generateContent"
-    payload = json.dumps({"contents": [{"parts": [{"text": "Reply with OK"}]}]}).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/{ver}/interactions"
+    payload = json.dumps({"model": model_name, "input": "Reply with OK", "store": False}).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+            "Api-Revision": "2026-05-20",
+        },
         method="POST",
     )
     t0 = time.monotonic()
@@ -306,10 +323,8 @@ def probe_model(
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         latency_ms = int((time.monotonic() - t0) * 1000)
-        txt = str(
-            ((body.get("candidates") or [{}])[0].get("content", {}).get("parts") or [{}])[0].get("text", "")
-        ).strip()
-        mv = str(body.get("modelVersion") or model_name).strip()
+        txt = _extract_interaction_text_dict(body)
+        mv = str(body.get("model") or model_name).strip()
         if txt:
             return {
                 "status": "ok",
@@ -432,10 +447,10 @@ def run_daily_sync(
     quota_zero_models: Set[str] = set()
     seen_fallback_versions: Set[str] = set()
 
-    # Probe Fast Tier (cap 4 candidates, stop after 3 healthy)
+    # Probe Fast Tier strictly on stable v1 Interactions API (cap 4 candidates, stop after 3 healthy)
     healthy_fast: List[str] = []
     for m in fast_candidates[:4]:
-        res = probe_model(api_key, m, use_v1=(m in v1_set), timeout_s=8.0)
+        res = probe_model(api_key, m, use_v1=True, timeout_s=10.0)
         probes[m] = res
         if res["status"] == "ok":
             healthy_fast.append(m)
@@ -446,13 +461,13 @@ def run_daily_sync(
         elif res["status"] == "quota_zero":
             quota_zero_models.add(m)
 
-    # Probe General GA Fallback Tier (cap 5 candidates, stop after 2 healthy distinct modelVersions)
+    # Probe General GA Fallback Tier strictly on stable v1 Interactions API (stop after 2 distinct models)
     healthy_fallback: List[str] = []
     for m in fallback_candidates[:5]:
         # Skip alias if canonical name already passed with same modelVersion (e.g. gemini-helium -> gemini-4-helium)
         if m == "gemini-4-helium" and "gemini-helium" in seen_fallback_versions:
             continue
-        res = probe_model(api_key, m, use_v1=False, timeout_s=12.0)
+        res = probe_model(api_key, m, use_v1=True, timeout_s=20.0)
         probes[m] = res
         if res["status"] == "ok":
             mv = str(res.get("model_version") or m)

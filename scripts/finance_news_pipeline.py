@@ -683,18 +683,20 @@ def _call_finance_gemini(prompt: str, timeout_ms: int = 25000) -> Optional[str]:
     if not api_key:
         return None
     try:
-        from google.genai import types
-        from processor import get_gemini_model_chain, make_gemini_client, mark_gemini_model_unhealthy
+        from processor import extract_interaction_text, get_gemini_model_chain, make_gemini_client, mark_gemini_model_unhealthy
 
         client = make_gemini_client(api_key, timeout_ms=timeout_ms)
-        cfg = types.GenerateContentConfig(
-            temperature=0.15,
-            response_mime_type="application/json",
-        )
+        timeout_s = max(5.0, float(timeout_ms) / 1000.0)
         for model_name in get_gemini_model_chain():
             try:
-                resp = client.models.generate_content(model=model_name, contents=prompt, config=cfg)
-                txt = str(getattr(resp, "text", "") or "").strip()
+                interaction = client.interactions.create(
+                    model=model_name,
+                    input=prompt,
+                    response_format=[{"type": "text", "mime_type": "application/json"}],
+                    store=False,
+                    timeout=timeout_s,
+                )
+                txt = extract_interaction_text(interaction)
                 if txt:
                     return txt
             except Exception as exc:
