@@ -36,6 +36,15 @@ BLOCKED_SYNDICATION_DOMAINS: Tuple[str, ...] = (
     "watcher.guru",
     "finbold.com",
     "coinpedia.org",
+    "securities.io",
+    "livemint.com",
+    "insidermonkey.com",
+    "kitco.com",
+    "economictimes.indiatimes.com",
+    "scroll.in",
+    "bgnes.com",
+    "bgnes.eu",
+    "etmarkets.com",
 )
 
 BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
@@ -58,6 +67,15 @@ BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
     "watcher.guru",
     "finbold",
     "coinpedia",
+    "securities.io",
+    "livemint",
+    "mint premium",
+    "insider monkey",
+    "kitco",
+    "economic times",
+    "etmarkets",
+    "scroll.in",
+    "bgnes",
 )
 
 
@@ -192,7 +210,7 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
             kept_b: List[str] = []
             parts_b = [ln.strip() for ln in re.split(r"\n{2,}|\n", raw_b) if ln.strip()]
             for ln in parts_b:
-                cln = _clean_line(ln, is_zh=is_zh_k)
+                cln = _clean_line(_capture_cover_credit(ln, is_zh_cap=is_zh_k), is_zh=is_zh_k)
                 if not _is_noise_para(cln):
                     kept_b.append(cln)
             rebuilt_b = "\n\n".join(kept_b)
@@ -286,6 +304,7 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"^\s*(?:sponsored|partner\s+content|paid\s+post|advertorial|webinar|live\s+event)\s*:", re.I),
     re.compile(r"\b(?:cyber\s+(?:monday|sale)|black\s+friday|prime\s+day)\b.*\b(?:deal|deals|sale|save|off|discount)\b", re.I),
     re.compile(r"^\s*best\s+.{0,60}\bdeals?\b", re.I),
+    re.compile(r"\bevent,\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s+in\s+[A-Z]", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -307,7 +326,8 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\ball\s+claude\s+features,\s*plus\s+more\s+usage\s+than\s+pro\b", re.I),
     re.compile(r"\bthis\s+is\s+a\s+paid\s+press\s+release\b", re.I),
     re.compile(r"\bcontact\s+the\s+press\s+release\s+distributor\s+directly\b", re.I),
-    re.compile(r"\b(?:this\s+is\s+the\s+(?:title|headline)\s+of\s+a\s+native\s+ad|这是原生广告的标题)\b", re.I),
+    re.compile(r"\b(?:this\s+is\s+the\s+(?:title|headline)\s+(?:of|for)\s+(?:a|the)\s+native\s+ad|这是原生广告的标题)\b", re.I),
+    re.compile(r"\bwe\s+may\s+earn\s+revenue\s+from\s+the\s+products\s+available\s+on\s+this\s+page\b", re.I),
     re.compile(r"\bshould\s+you\s+buy\s+stock\s+in\s+.{2,80}\s+right\s+now\?", re.I),
     re.compile(r"\bthe\s+motley\s+fool\s+stock\s+advisor\s+analyst\s+team\b", re.I),
 ]
@@ -487,6 +507,32 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bfor\s+the\s+first\s+time\s+in\s+years,\s*that\s+same\s+[“\"']total\s+conviction[”\"']\s+signal\b", re.I),
     re.compile(r"在\s*X\s*平台上关注\s*[^。，,\n]{2,50}?\s*(?:，|,)?\s*并在\s*Instagram\s*上关注", re.I),
     re.compile(r"^\s*follow\s+[^.\n]{2,60}\s+on\s+x\s+@[\w_]+\s+and\s+on\s+instagram\.?\s*$", re.I),
+    # 2026-12-21 live crawl audit hardening: native ads, Mint Premium gift, newsletter/email/telegram promos, AI disclaimers, bios & comments headers
+    re.compile(r"\bthis\s+is\s+the\s+title\s+for\s+the\s+native\s+ad\b", re.I),
+    re.compile(r"\ba\s+free\s+daily\s+digest\s+of\s+the\s+news\s+that\s+matters\s+most\b", re.I),
+    re.compile(r"\bthis\s+is\s+a\s+mint\s+premium\s+article\s+gifted\s+to\s+you\b|\bsubscribe\s+to\s+enjoy\s+similar\s+stories\b", re.I),
+    re.compile(r"这是赠送给您的\s*mint\s*premium\s*文章|订阅以享受类似的故事", re.I),
+    re.compile(r"\bthe\s+following\s+article\s+is\s+adapted\s+from\s+the\s+block['’]s\s+newsletter\b", re.I),
+    re.compile(r"^\s*in\s+today['’]s\s+newsletter,\s+", re.I),
+    re.compile(r"^\s*happy\s+(?:monday|tuesday|wednesday|thursday|friday)!\s+.{0,80}(?:trading|bitcoin|ether|market)", re.I),
+    re.compile(r"\bsubscribe\s+to\s+the\s+[\w\s\-]{2,30}\s+email\s+briefing\b", re.I),
+    re.compile(r"\bquestions\s+or\s+comments\?\s*hit\s+us\s+up\s+at\b|\bwe\s+really\s+do\s+read\s+every\s+email!\b", re.I),
+    re.compile(r"\bspotted\s+something\s+we\s+should\s+include\s+next\s+week\?\s*let\s+us\s+know\s+at\b", re.I),
+    re.compile(r"\bthis\s+is\s+an\s+edition\s+of\s+[^.\n]{3,90}\s+newsletter\.\s*read\s+previous\s+newsletters\s+here\b", re.I),
+    re.compile(r"\bfor\s+all\s+the\s+latest\s+headlines,?\s*follow\s+our\s+google\s+news\s+channel\b", re.I),
+    re.compile(r"获取最新头条新闻[，,]\s*请在线或通过应用程序关注我们的谷歌新闻频道"),
+    re.compile(r"\bsubscribe\s+to\s+our\s+telegram\s+feeds\b|\bsubscribe\s+to\s+et\s+prime\b|\blisten\s+to\s+this\s+article\s+in\s+summarized\s+format\b", re.I),
+    re.compile(r"阅读全文\s*→\s*免费阅读|每个工作日提供欧盟和美国市场开盘简报"),
+    re.compile(r"\bare\s+ai-generated\s+and\s+reviewed\s+by\s+[^.\n]{2,40}\s+editorial\s+team\b|\bfor\s+educational\s+purposes\s+and\s+does\s+not\s+constitute\s+investment\s+advice\b", re.I),
+    re.compile(r"由\s*ai\s*生成并由[^。]{2,35}编辑团队审核|内容仅供教育目的[，,]并不构成投资建议", re.I),
+    re.compile(r"\binsider\s+monkey['’]s\s+quarterly\s+newsletter\s+strategy\b", re.I),
+    re.compile(r"^\s*sponsored\s+by\s+[A-Z]", re.I),
+    re.compile(r"\bwe\s+may\s+earn\s+revenue\s+from\s+the\s+products\s+available\s+on\s+this\s+page\b", re.I),
+    re.compile(r"加入我们的\s*whatsapp\s*频道", re.I),
+    re.compile(r"^\s*###\s*comments\s+on\s+", re.I),
+    re.compile(r"\bmore\s+than\s+\d+\s+years\s+of\s+experience\s+in\s+tech\s+journalism\b", re.I),
+    re.compile(r"\bread\s+everything\s+else\s+i\s+have\s+written\b", re.I),
+    re.compile(r"\b(?:technology|senior|executive|managing)\s+(?:editor|writer|reporter)\s+(?:for|of|at)\s+[^.\n]{2,40},\s*based\s+in\s+(?:san\s+francisco|new\s+york|nyc|london|berlin)\.", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -542,8 +588,7 @@ def is_paywall_or_login_noise(text: str) -> bool:
     """Detects paywall prompts, subscription walls, or login gates."""
     if not text:
         return False
-    t = text.strip()
-    return any(rx.search(t) for rx in PAYWALL_LOGIN_NOISE_INDICATORS)
+    return bool(_PAYWALL_LOGIN_UNION.search(text.strip()))
 
 
 def is_truncated_paragraph(text: str) -> bool:
@@ -598,107 +643,110 @@ def clean_guardian_fullscreen_prefix(text: str) -> str:
     return t
 
 
+_GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
+    (re.compile(r"^[A-Z][a-zA-Z\.\-']+(?:\s+[A-Z][a-zA-Z\.\-']+){0,4}\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}.*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", re.I), "", "guardian"),
+    (re.compile(r"\s*\.cls-\d+\s*\{.*$", re.I), "", ".cls-"),
+    (re.compile(r"^\s*(?:\.[a-z0-9_-]+\s*\{[^}]{0,200}\}\s*)+", re.I), "", "{"),
+    (re.compile(r"[（\(]\s*网站分类导航及背景信息略\s*[）\)]\s*"), "", "网站分类导航"),
+    (re.compile(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", re.I), "", "guardian"),
+    (re.compile(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", re.I), "", "guardian"),
+    (re.compile(r"^(?:(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*"), "", "investing.com"),
+    (re.compile(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "in this article"),
+    (re.compile(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "本文中的"),
+    (re.compile(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", re.I), "", None),
+    (re.compile(r"^据\s*(?:\U0001d54f|X)\s*(?:\(Twitter\)\s*)?报道(?:（技术焦点：[^）]+）)?\s*[:：]\s*"), "", "报道"),
+    (re.compile(r"[,，]?\s*更多技术实测(?:与行业影响持续跟踪)?[。.]?\s*$"), "", "更多技术实测"),
+    (re.compile(r"^Welcome\s+to\s+[^.]{3,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\s+[^.]+\.\s*", re.I), "", "newsletter"),
+    (re.compile(r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Email|\s)*)?\s*", re.I), "", "|"),
+    (re.compile(r"^.{0,220}?\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},\s+\d{4}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\s+\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*", re.I), "", "min read"),
+    (re.compile(r"^\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*", re.I), "", "min read"),
+    (re.compile(r"^Trading\s+disclosure\s+The\s+above\s+button\s+links\s+to\s+Coinbase\.\s*Yahoo\s+Finance\s+is\s+not\s+a\s+broker-?dealer[^.]*(?:\.[^.]*(?:compensation|advice|endorse|broker|transactions)[^.]*)*\.?\s*", re.I), "", "coinbase"),
+    (re.compile(r"^Key\s+Highlights\s*[:：]?\s*(?=[A-Z\u4e00-\u9fa5])"), "", "key highlights"),
+    (re.compile(r"\[([^\]]{2,80})\]\(https?://[^)\s]+\)"), r"\1", "]("),
+    (re.compile(r"\s*Photograph\s*:\s*[^.\n]{2,90}?\s*View\s+image\s+in\s+fullscreen\s*", re.I), " ", "fullscreen"),
+    (re.compile(r"\s*[（\(]\s*(?:图片来源|摄影|Credit|Image|Photo)\s*[:：]\s*[^()（）]{2,90}?[）\)]\s*", re.I), " ", None),
+    (re.compile(r"\s*[（\(][^()（）]{2,70}?/\s*(?:AFP(?:\s+via\s+Getty\s+Images)?|Getty\s+Images|Bloomberg(?:/Getty\s+Images)?|Reuters|AP\s+Photo|Shutterstock|EPA|NurPhoto)[^()（）]{0,40}?[）\)]\s*", re.I), " ", "/"),
+    (re.compile(r"\s*We respect your privacy\.?\s*Unsubscribe anytime\.?\s*$", re.I), "", "unsubscribe"),
+    (re.compile(r"\s*Disclosure:\s*This article was edited by\b.*$", re.I), "", "disclosure:"),
+    (re.compile(r"\s*Disclaimer:\s*Seeking Alpha provides content.*$", re.I), "", "seeking alpha"),
+    (re.compile(r"\s*(?:Read more from Google\.?|(?:（根据机构意见）\s*)?免责声明[:：]\s*(?:Seeking Alpha|TradersUnion|我们建议投资者).*)$", re.I), "", None),
+    (re.compile(r"\s*Also in today[’']s newsletter\s*:.*$", re.I), "", "newsletter"),
+    (re.compile(r"^Benzinga\s+and\s+Yahoo\s+Finance\s+LLC\s+may\s+earn\s+commission\s+or\s+revenue[^.]*\.\s*", re.I), "", "benzinga"),
+    (re.compile(r"^Benzinga\s*和\s*Yahoo\s*Finance\s*LLC\s*可能会通过[^。]*。\s*", re.I), "", "benzinga"),
+    (re.compile(r"\s*This\s+story\s+was\s+originally\s+published\s+[A-Z][a-z]+\s+\d{1,2},\s*20\d{2}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\.?\s*$", re.I), "", "originally published"),
+    (re.compile(r"\s*Follow\s+[A-Z][a-zA-Z\s]{1,35}\s+on\s+X\s+at\s+@[\w_]+.*$", re.I), "", "on x at @"),
+    (re.compile(r"\s*Also,\s*follow\s+The\s+Block(?:\s+and\s+[\w\s]+)?\s+on\s+X\s+for\s+more\s+updates\.?\s*", re.I), " ", "the block"),
+    (re.compile(r"\s*The\s+Block\s+newsletters\s+here\s*\.?\s*", re.I), " ", "newsletters here"),
+    (re.compile(r"\s*(?:###?\s*)?Should\s+you\s+buy\s+stock\s+in\s+.*$", re.I | re.S), "", "buy stock in"),
+    (re.compile(r"\s*The\s+Motley\s+Fool\s+Stock\s+Advisor\s+analyst\s+team\s+just\s+identified.*$", re.I | re.S), "", "motley fool"),
+    (re.compile(r"\s*\(AP\s+Photo/[^)]{2,80}\)\s*", re.I), " ", "ap photo/"),
+    (re.compile(r"\s*Photo\s+by\s+[^.\n]{2,60}\s+Photography\.\s*Visit\s+(?:his|her|their)\s+personal\s+website[^.]*\.?\s*$", re.I), "", "photography"),
+    (re.compile(r"\s*Courtesy\s+of\s+[^.\n]{2,60}\.\s*Screengrab\s+from[^.]*\.?\s*$", re.I), "", "screengrab"),
+    (re.compile(r"\s*这是原生广告的标题[。.]?\s*"), " ", "原生广告"),
+    (re.compile(r"\s*Missed\s+Nvidia\s+in\s+2009\?\s*This\s+Rare\s+Signal\s+Is\s+Flashing\s+Again\.?.*?(?:Continue\s*[»›]|$)", re.I | re.S), " ", "missed nvidia"),
+    (re.compile(r"\s*(?:2009\s*年错过了英伟达|错过了\s*2009\s*年的英伟达)[？?].*?(?:继续阅读\s*[»›]|$)", re.I | re.S), " ", "错过了"),
+    (re.compile(r"\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读).*$", re.I | re.S), "", "decoder"),
+    (re.compile(r"\s*在\s*X\s*平台上关注[^。]{2,60}并在\s*Instagram\s*上关注[。.]?\s*$", re.I), "", "instagram"),
+    (re.compile(r"\s*最重要新闻的免费每日摘要[。.]?\s*"), " ", "免费每日摘要"),
+    (re.compile(r"\s*免费将\s*Stocktwits\s*每日速递发送至您的收件箱[。.]?\s*", re.I), " ", "stocktwits"),
+    (re.compile(r"\s*（您现在可以订阅我们的[^）]{0,40}WhatsApp\s*频道）\s*(?:（追踪\s*Sensex[^）]{0,80}）)?\s*", re.I), " ", "whatsapp"),
+    (re.compile(r"\s*\(You\s+can\s+now\s+subscribe\s+to\s+our\s+[^)]{0,50}WhatsApp\s+channel\s*\)\s*(?:\(What's\s+moving\s+Sensex[^)]{0,80}\))?\s*", re.I), " ", "whatsapp"),
+    (re.compile(r"\s*阅读更多[，,][^。]{0,90}（20\d{2}年\d+月\d+日[^）]*）[。.]?\s*"), " ", "阅读更多"),
+    (re.compile(r"\s*阅读更多[。.]?\s*[^。]{0,45}·\s*雅虎财经\s*"), " ", "雅虎财经"),
+    (re.compile(r"\s*点击此处阅读更多[。.]?[（\(]赞助[）\)]\s*"), " ", "点击此处"),
+    (re.compile(r"\s*For\s+more\s+information,?\s*contact\s+sales@[\w.-]+\s*\.?\s*$", re.I), "", "sales@"),
+    (re.compile(r"\s*(?:Source|资料来源)\s*[:：][^\n.。]{0,90}\[…\]\s*", re.I), " ", "[…]"),
+    (re.compile(r"\s*\[…\]\s*"), " ", "[…]"),
+    (re.compile(r"\s*\|\s*BGNES\s*$", re.I), "", "bgnes"),
+    (re.compile(r"\s*[\(（]\s*Unsplash\s*[\)）]\s*(?:Summary\s+)?", re.I), " ", "unsplash"),
+    (re.compile(r"\s*\(\s*Photo\s+by\s+[^)]{2,60}\)\s*", re.I), " ", "photo by"),
+    (re.compile(r"\s*\(\s*AFP\s+via\s+Getty\s+Images[^)]{0,30}\)\s*", re.I), " ", "afp via"),
+    (re.compile(r"\s*（\s*[^）]{2,12}摄\s*）\s*"), " ", "摄）"),
+    (re.compile(r"\s*This\s+is\s+a\s+Mint\s+Premium\s+article\s+gifted\s+to\s+you\.?\s*Subscribe\s+to\s+enjoy\s+similar\s+stories\.?\s*", re.I), " ", "mint premium"),
+    (re.compile(r"\s*这是赠送给您的\s*Mint\s*Premium\s*文章[。.]?\s*订阅以享受类似的故事[。.]?\s*", re.I), " ", "mint premium"),
+    (re.compile(r"\s*加入我们的\s*WhatsApp\s*频道[^。\n]*[。.]?\s*", re.I), " ", "whatsapp"),
+    (re.compile(r"\s*This\s+is\s+the\s+title\s+for\s+the\s+native\s+ad\.?\s*", re.I), " ", "native ad"),
+    (re.compile(r"\s*A\s+free\s+daily\s+digest\s+of\s+the\s+news\s+that\s+matters\s+most\.?\s*", re.I), " ", "daily digest"),
+    (re.compile(r"\s*\(What['’]s\s+moving\s+Sensex[^)]{0,180}\)\s*", re.I), " ", "sensex"),
+)
+
+_CREDIT_KEY_HINT_RE = re.compile(r"(?:image|photo|picture|illustration|图片来源|图片说明|图片署名|图源|摄影)", re.I)
+_MULTI_SPACE_RE = re.compile(r"\s{2,}")
+
+
 def strip_glued_editorial_prefixes(text: str) -> str:
     """
     Strip glued site navigation / byline / timestamp / wire-caption prefixes while
-    preserving any real journalistic sentence that follows.
+    preserving any real journalistic sentence that follows. Uses precompiled regexes
+    with fast substring guards to stay O(n) on huge archives.
     """
     if not text:
         return ""
     t = str(text).strip()
-    # 1. Guardian glued header: "AuthorSun 13 Dec 2026 10.00 ESTLast modified ...Share Prefer the Guardian on Google <Real lead>"
-    t = re.sub(
-        r"^[A-Z][a-zA-Z\.\-']+(?:\s+[A-Z][a-zA-Z\.\-']+){0,4}\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}.*?Prefer\s+the\s+Guardian\s+on\s+Google\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    t = re.sub(r"\s*\.cls-\d+\s*\{.*$", "", t, flags=re.I).strip()
-    t = re.sub(r"^\s*(?:\.[a-z0-9_-]+\s*\{[^}]{0,200}\}\s*)+", "", t, flags=re.I).strip()
-    t = re.sub(r"[（\(]\s*网站分类导航及背景信息略\s*[）\)]\s*", "", t).strip()
-    t = re.sub(r"^.*?Last\s+modified\s+on\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun).*?Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"^(?:(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*", "", t).strip()
-    t = re.sub(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
-    t = re.sub(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}", "", t).strip()
-    t = re.sub(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"^据\s*(?:\U0001d54f|X)\s*(?:\(Twitter\)\s*)?报道(?:（技术焦点：[^）]+）)?\s*[:：]\s*", "", t).strip()
-    t = re.sub(r"[,，]?\s*更多技术实测(?:与行业影响持续跟踪)?[。.]?\s*$", "", t).strip()
-    # 2. Wired newsletter header sentence glued before real story: "Welcome to Kernel Panic, a weekly newsletter by ... In this edition:" or trailing sentence
-    t = re.sub(
-        r"^Welcome\s+to\s+[^.]{3,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\s+[^.]+\.\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    # 3. Fused caption + byline + wire share bar: "Caption... | Bloomberg By Author BLOOMBERG NEWS SHARE/SAVE ..."
-    t = re.sub(
-        r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Email|\s)*)?\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    # 3b. Yahoo Finance glued headline/byline/date/N min read + optional stock ticker pills
-    t = re.sub(
-        r"^.{0,220}?\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},\s+\d{4}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\s+\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    t = re.sub(
-        r"^\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    # 3c. Yahoo Finance leading Trading disclosure prefix when prose follows
-    t = re.sub(
-        r"^Trading\s+disclosure\s+The\s+above\s+button\s+links\s+to\s+Coinbase\.\s*Yahoo\s+Finance\s+is\s+not\s+a\s+broker-?dealer[^.]*(?:\.[^.]*(?:compensation|advice|endorse|broker|transactions)[^.]*)*\.?\s*",
-        "",
-        t,
-        flags=re.I,
-    ).strip()
-    # 3d. Aggregator glued "Key Highlights..." prefix
-    t = re.sub(r"^Key\s+Highlights\s*[:：]?\s*(?=[A-Z\u4e00-\u9fa5])", "", t).strip()
-    # 4. Inline Markdown links, glued photo credits & trailing syndication disclaimers
-    t = re.sub(r"\[([^\]]{2,80})\]\(https?://[^)\s]+\)", r"\1", t)
-    t = re.sub(r"\s*Photograph\s*:\s*[^.\n]{2,90}?\s*View\s+image\s+in\s+fullscreen\s*", " ", t, flags=re.I)
-    t = re.sub(r"\s*[（\(]\s*(?:图片来源|摄影|Credit|Image|Photo)\s*[:：]\s*[^()（）]{2,90}?[）\)]\s*", " ", t, flags=re.I)
-    t = re.sub(r"\s*[（\(][^()（）]{2,70}?/\s*(?:AFP(?:\s+via\s+Getty\s+Images)?|Getty\s+Images|Bloomberg(?:/Getty\s+Images)?|Reuters|AP\s+Photo|Shutterstock|EPA|NurPhoto)[^()（）]{0,40}?[）\)]\s*", " ", t, flags=re.I)
-    t = re.sub(r"\s*We respect your privacy\.?\s*Unsubscribe anytime\.?\s*$", "", t, flags=re.I)
-    t = re.sub(r"\s*Disclosure:\s*This article was edited by\b.*$", "", t, flags=re.I)
-    t = re.sub(r"\s*Disclaimer:\s*Seeking Alpha provides content.*$", "", t, flags=re.I)
-    t = re.sub(r"\s*(?:Read more from Google\.?|(?:（根据机构意见）\s*)?免责声明[:：]\s*(?:Seeking Alpha|TradersUnion|我们建议投资者).*)$", "", t, flags=re.I)
-    t = re.sub(r"\s*Also in today[’']s newsletter\s*:.*$", "", t, flags=re.I)
-    # 5. Inline glued commission disclosures, republish timestamps, follow CTAs, stock-tip upsells, and photo credits
-    t = re.sub(r"^Benzinga\s+and\s+Yahoo\s+Finance\s+LLC\s+may\s+earn\s+commission\s+or\s+revenue[^.]*\.\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"^Benzinga\s*和\s*Yahoo\s*Finance\s*LLC\s*可能会通过[^。]*。\s*", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*This\s+story\s+was\s+originally\s+published\s+[A-Z][a-z]+\s+\d{1,2},\s*20\d{2}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\.?\s*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*Follow\s+[A-Z][a-zA-Z\s]{1,35}\s+on\s+X\s+at\s+@[\w_]+.*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*Also,\s*follow\s+The\s+Block(?:\s+and\s+[\w\s]+)?\s+on\s+X\s+for\s+more\s+updates\.?\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*The\s+Block\s+newsletters\s+here\s*\.?\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*(?:###?\s*)?Should\s+you\s+buy\s+stock\s+in\s+.*$", "", t, flags=re.I | re.S).strip()
-    t = re.sub(r"\s*The\s+Motley\s+Fool\s+Stock\s+Advisor\s+analyst\s+team\s+just\s+identified.*$", "", t, flags=re.I | re.S).strip()
-    t = re.sub(r"\s*\(AP\s+Photo/[^)]{2,80}\)\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*Photo\s+by\s+[^.\n]{2,60}\s+Photography\.\s*Visit\s+(?:his|her|their)\s+personal\s+website[^.]*\.?\s*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*Courtesy\s+of\s+[^.\n]{2,60}\.\s*Screengrab\s+from[^.]*\.?\s*$", "", t, flags=re.I).strip()
-    t, _ = extract_and_strip_image_credits(t)
-    t = re.sub(r"\s*这是原生广告的标题[。.]?\s*", " ", t).strip()
-    t = re.sub(r"\s*Missed\s+Nvidia\s+in\s+2009\?\s*This\s+Rare\s+Signal\s+Is\s+Flashing\s+Again\.?.*?(?:Continue\s*[»›]|$)", " ", t, flags=re.I | re.S).strip()
-    t = re.sub(r"\s*(?:2009\s*年错过了英伟达|错过了\s*2009\s*年的英伟达)[？?].*?(?:继续阅读\s*[»›]|$)", " ", t, flags=re.I | re.S).strip()
-    t = re.sub(r"\s*(?:###\s*)?(?:Keep\s+reading\s+with\s+THE\s+DECODER\+|使用解码器\+继续阅读).*$", "", t, flags=re.I | re.S).strip()
-    t = re.sub(r"\s*在\s*X\s*平台上关注[^。]{2,60}并在\s*Instagram\s*上关注[。.]?\s*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*最重要新闻的免费每日摘要[。.]?\s*", " ", t).strip()
-    t = re.sub(r"\s*免费将\s*Stocktwits\s*每日速递发送至您的收件箱[。.]?\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*（您现在可以订阅我们的[^）]{0,40}WhatsApp\s*频道）\s*(?:（追踪\s*Sensex[^）]{0,80}）)?\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*\(You\s+can\s+now\s+subscribe\s+to\s+our\s+[^)]{0,50}WhatsApp\s+channel\s*\)\s*(?:\(What's\s+moving\s+Sensex[^)]{0,80}\))?\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*阅读更多[，,][^。]{0,90}（20\d{2}年\d+月\d+日[^）]*）[。.]?\s*", " ", t).strip()
-    t = re.sub(r"\s*阅读更多[。.]?\s*[^。]{0,45}·\s*雅虎财经\s*", " ", t).strip()
-    t = re.sub(r"\s*点击此处阅读更多[。.]?[（\(]赞助[）\)]\s*", " ", t).strip()
-    t = re.sub(r"\s*For\s+more\s+information,?\s*contact\s+sales@[\w.-]+\s*\.?\s*$", "", t, flags=re.I).strip()
-    t = re.sub(r"\s*(?:Source|资料来源)\s*[:：][^\n.。]{0,90}\[…\]\s*", " ", t, flags=re.I).strip()
-    t = re.sub(r"\s*\[…\]\s*", " ", t).strip()
-    return re.sub(r"\s{2,}", " ", t).strip()
+    if not t:
+        return ""
+    low = t.lower()
+    for rx, repl, hint in _GLUED_PREFIX_SUBS:
+        if hint is not None and hint not in low:
+            continue
+        new_t = rx.sub(repl, t)
+        if new_t != t:
+            t = new_t.strip()
+            if not t:
+                return ""
+            low = t.lower()
+    if _CREDIT_KEY_HINT_RE.search(t):
+        t, _ = extract_and_strip_image_credits(t)
+    return _MULTI_SPACE_RE.sub(" ", t).strip()
+
+
+def _compile_union(patterns: Iterable[re.Pattern]) -> re.Pattern:
+    return re.compile("|".join(f"(?:{p.pattern})" for p in patterns), re.I)
+
+
+_NEWSLETTER_PROMO_UNION = _compile_union(NEWSLETTER_PROMO_INDICATORS)
+_PAYWALL_LOGIN_UNION = _compile_union(PAYWALL_LOGIN_NOISE_INDICATORS)
+_WATERMARK_CLI_UNION = _compile_union(WATERMARK_OR_CLI_NOISE_INDICATORS)
 
 
 def is_editorial_noise_or_watermark(text: str) -> bool:
@@ -706,19 +754,18 @@ def is_editorial_noise_or_watermark(text: str) -> bool:
     if not text:
         return False
     t = text.strip()
-    if any(rx.search(t) for rx in WATERMARK_OR_CLI_NOISE_INDICATORS):
-        return True
-    if is_paywall_or_login_noise(t) or is_newsletter_or_promo_noise(t):
-        return True
-    return False
+    return bool(
+        _WATERMARK_CLI_UNION.search(t)
+        or _PAYWALL_LOGIN_UNION.search(t)
+        or _NEWSLETTER_PROMO_UNION.search(t)
+    )
 
 
 def is_newsletter_or_promo_noise(text: str) -> bool:
     """Detects whether text is an email newsletter signup footer or promo link."""
     if not text:
         return False
-    t = text.strip()
-    return any(rx.search(t) for rx in NEWSLETTER_PROMO_INDICATORS)
+    return bool(_NEWSLETTER_PROMO_UNION.search(text.strip()))
 
 
 INLINE_IMAGE_CREDIT_RES: Tuple[re.Pattern, ...] = (
@@ -1296,6 +1343,15 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?/(?:sec|min|mo|month|hr|hour|1k|token)\b|"
     r"\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|"
     r"\bguided\s+switch\s+from\b|"
+    r"\bget\s+\d+%\s+off\s+all\b.{0,40}\bmodels\b|"
+    r"\bchristmas\s+came\s+early\s+to\b.{0,40}\bgateway\b|"
+    r"\bfollow\s+us\s+and\s+reply\s+below\b|"
+    r"\bfirst\s+\d+\s+.{0,40}\b(?:receive|win)\s+[\d,]+\s+(?:creation\s+)?credits\b|"
+    r"关注我们并在下面回复|"
+    r"\bmy\s+bullish\s+conviction\s+on\s+\$[a-z]{2,6}\b|"
+    r"\badding\s+more\s+to\s+my\s+position\b|"
+    r"\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|"
+    r"\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|"
     r"https?://hubs\.li/\S+|"
     r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b)",
     re.I,
@@ -1448,6 +1504,48 @@ def is_low_value_or_promo_tweet(*args: Any, **kwargs: Any) -> bool:
     """Boolean wrapper around detect_low_value_or_promo_tweet for streamlined gates."""
     flagged, _ = detect_low_value_or_promo_tweet(*args, **kwargs)
     return flagged
+
+
+def clean_techmeme_title(title: str) -> str:
+    """Strip Techmeme aggregator suffixes like '(Author Name/Source)' and leading 'Report:'/'Filing:' prefixes."""
+    if not title:
+        return ""
+    t = str(title).strip()
+    t = re.sub(r"\s*\([^()/]{2,60}/[^()/]{2,45}\)\s*$", "", t).strip()
+    t = re.sub(r"^(?:Report|Filing|Scoop|Source|Exclusive)\s*:\s*", "", t, flags=re.I).strip()
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def is_article_relevant_to_title(
+    title: str,
+    paragraphs: Iterable[Any],
+    cand_title: str = "",
+    min_ratio: float = 0.40,
+    min_shared: int = 2,
+) -> bool:
+    """
+    Verify using whole-word normalized semantic tokens that an extracted/syndicated
+    article actually corresponds to the target headline (prevents cross-article mismatches).
+    """
+    clean_t = clean_techmeme_title(title or "")
+    ref_tokens = extract_semantic_tokens(clean_t)
+    if len(ref_tokens) < 3:
+        return True
+    p_list = [str(p or "").strip() for p in (paragraphs or []) if str(p or "").strip()]
+    if not p_list:
+        return False
+    lead_sample = " ".join(p_list[:4])
+    ov_body, shared_body = semantic_overlap_ratio(ref_tokens, f"{cand_title} {lead_sample}")
+    req_shared = min(min_shared, len(ref_tokens))
+    if shared_body < req_shared or ov_body < min_ratio:
+        return False
+    if cand_title:
+        ov_title, shared_title = semantic_overlap_ratio(ref_tokens, cand_title)
+        if len(ref_tokens) >= 4 and shared_title < 2 and ov_title < 0.30:
+            return False
+    return True
+
 
 
 

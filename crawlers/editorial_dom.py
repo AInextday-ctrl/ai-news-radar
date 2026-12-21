@@ -29,13 +29,16 @@ from urllib.parse import quote, urljoin, urlparse
 from .content_filters import (
     clean_article_paragraphs,
     detect_low_value_roundup_or_promo,
+    extract_semantic_tokens,
     has_paywall_or_truncation_noise,
     is_ad_or_promo_image,
+    is_article_relevant_to_title,
     is_blocked_syndication_target,
     is_editorial_noise_or_watermark,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     is_photo_caption_or_credit,
+    semantic_overlap_ratio,
     strip_glued_editorial_prefixes,
 )
 
@@ -299,7 +302,7 @@ def is_valid_editorial_image(
 
 
 def is_valid_editorial_image_bytes(raw_bytes: Optional[bytes], img_url: str = "") -> bool:
-    """Validate downloaded image bytes are genuine editorial photography (reject tiny icons, ribbons, and flat white logos)."""
+    """Validate downloaded image bytes are genuine editorial photography (reject tiny thumbnails, icons, ribbons, and flat white publisher logos)."""
     if not raw_bytes or len(raw_bytes) < 8000:
         return False
     head = raw_bytes[:64].lstrip()
@@ -311,9 +314,9 @@ def is_valid_editorial_image_bytes(raw_bytes: Optional[bytes], img_url: str = ""
 
         with Image.open(BytesIO(raw_bytes)) as im:
             w, h = im.size
-            if w < 320 or h < 180:
+            if w < 440 or h < 240:
                 return False
-            if img_url and is_ad_or_promo_image(img_url, width=w, height=h):
+            if img_url and img_url.startswith(("http://", "https://", "/images/")) and is_ad_or_promo_image(img_url, width=w, height=h):
                 return False
             ratio = w / float(max(1, h))
             if ratio > 3.2 or ratio < 0.45:
@@ -321,13 +324,28 @@ def is_valid_editorial_image_bytes(raw_bytes: Optional[bytes], img_url: str = ""
             bpp = len(raw_bytes) / float(max(1, w * h))
             if bpp < 0.008:
                 return False
-            if bpp < 0.022 and len(raw_bytes) < 13000:
-                thumb = im.convert("RGB").resize((32, 32))
-                pixels = list(thumb.getdata()) if hasattr(thumb, "getdata") else []
-                if pixels:
-                    near_white = sum(1 for r, g, b in pixels if r > 240 and g > 240 and b > 240) / len(pixels)
-                    if near_white >= 0.72:
-                        return False
+            thumb = im.convert("RGB").resize((64, 64))
+            pixels = list(thumb.get_flattened_data()) if hasattr(thumb, "get_flattened_data") else list(thumb.getdata())
+            if pixels:
+                n_px = float(len(pixels))
+                near_white = sum(1 for r, g, b in pixels if r > 238 and g > 238 and b > 238) / n_px
+                border = (
+                    pixels[:64]
+                    + pixels[63 * 64 :]
+                    + [pixels[y * 64] for y in range(64)]
+                    + [pixels[y * 64 + 63] for y in range(64)]
+                )
+                border_white = sum(1 for r, g, b in border if r > 238 and g > 238 and b > 238) / float(len(border))
+                sat_ratio = sum(1 for r, g, b in pixels if (max(r, g, b) - min(r, g, b)) > 35) / n_px
+                # Reject tiny-bpp mostly white banners
+                if bpp < 0.022 and len(raw_bytes) < 13000 and near_white >= 0.72:
+                    return False
+                # Reject square white-bordered corporate logos (e.g. MarineLink 1050x1050 logo)
+                if 0.85 <= ratio <= 1.18 and near_white >= 0.65 and border_white >= 0.90:
+                    return False
+                # Reject wide pure-white monochrome publisher banners/wordmarks (e.g. WSJ masthead, Bloomberg Tax/Gov/Law)
+                if near_white >= 0.88 and border_white >= 0.95 and sat_ratio < 0.008:
+                    return False
     except Exception:
         return False
     return True
@@ -1339,7 +1357,7 @@ def fetch_syndication_corroboration(
     proxies: Optional[Dict[str, str]] = None,
     extra_noise_phrases: Tuple[str, ...] = (),
     bad_image_tokens: Tuple[str, ...] = (),
-    min_overlap: float = 0.35,
+    min_overlap: float = 0.50,
 ) -> Dict[str, Any]:
     """
     Entity-verified syndication/corroboration fallback for metered/hard-paywall finance outlets.
@@ -1450,15 +1468,23 @@ def fetch_syndication_corroboration(
         if len(cleaned_paras) < 3 or has_paywall_or_truncation_noise(cleaned_paras):
             continue
 
-        body_low = " ".join(cleaned_paras).lower()
-        body_hits = sum(1 for tok in ref_tokens if tok in body_low)
-        body_ratio = body_hits / max(1, len(ref_tokens))
+        cand_tokens = extract_semantic_tokens(" ".join(cleaned_paras[:4]) + " " + str(parsed.get("title") or ""))
+        ref_sem_tokens = extract_semantic_tokens(title or " ".join(ref_tokens))
+        if not ref_sem_tokens:
+            ref_sem_tokens = set(ref_tokens)
+        body_hits = len(ref_sem_tokens & cand_tokens)
+        body_ratio = body_hits / max(1, len(ref_sem_tokens))
         # Reject low-substance generic AI/aggregator summaries (long text with 0 numbers and 0 quotes)
+        body_low = " ".join(cleaned_paras).lower()
         has_quant = bool(re.search(r"(?:\$|€|£)\d|\d+(?:\.\d+)?%|\b\d+\s*(?:bps|billion|million|trillion|tons|jobs)\b", body_low, re.I))
         has_quote = bool(re.search(r'["\u201c][^"\u201d]{15,}["\u201d]', " ".join(cleaned_paras)))
         if len(body_low) > 2200 and not has_quant and not has_quote:
             continue
-        if body_hits >= min(3, len(ref_tokens)) and body_ratio >= min_overlap:
+        # Enforce whole-word title + opening-body semantic alignment
+        parsed_title = str(parsed.get("title") or cand_title or "")
+        if not is_article_relevant_to_title(title or " ".join(ref_tokens), cleaned_paras, cand_title=parsed_title, min_ratio=min_overlap, min_shared=3):
+            continue
+        if body_hits >= min(3, len(ref_sem_tokens)) and body_ratio >= min_overlap:
             out["paragraphs"] = cleaned_paras[:14]
             out["cover_image"] = parsed.get("cover_image")
             out["inline_images"] = parsed.get("inline_images") or []

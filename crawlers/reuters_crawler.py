@@ -37,8 +37,13 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional
 
-from crawlers.content_filters import is_ad_or_promo_image, is_cached_article_valid
-from crawlers.editorial_dom import is_valid_editorial_image_bytes
+from crawlers.content_filters import (
+    extract_semantic_tokens,
+    is_ad_or_promo_image,
+    is_article_relevant_to_title,
+    is_cached_article_valid,
+)
+from crawlers.editorial_dom import is_valid_editorial_image_bytes, save_disk_cache
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -88,14 +93,17 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
 
 def _save_to_disk_cache(url: str, data: Dict[str, Any]) -> None:
     try:
-        os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
-        current = {}
+        current: Dict[str, Any] = {}
         if os.path.exists(_DISK_CACHE_FILE):
-            with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
-                current = json.load(f)
+            try:
+                with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    current = loaded
+            except Exception:
+                current = {}
         current[url] = data
-        with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(current, f, ensure_ascii=False, indent=2)
+        save_disk_cache(_DISK_CACHE_FILE, current, max_entries=1200)
     except Exception:
         pass
 
@@ -279,6 +287,10 @@ def _clean_paragraph(text: str) -> str:
         'want more lifestyle and passion stories',
         'tradersunion.com',
         'seeking alpha provides content',
+        'subscribe to our telegram',
+        'et prime',
+        'sensex and nifty',
+        'follow our google news channel',
         'copyright ©'
     ]
     if any(np in low for np in noise_phrases):
@@ -606,14 +618,6 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                         if _is_valid_cover_image(cand_img):
                             cover_img = cand_img
 
-                    # Fallback to article image if meta image is missing
-                    if not cover_img:
-                        for img in tree.css('img'):
-                            src = (img.attributes.get('src') or img.attributes.get('data-src') or '').strip()
-                            if any(ext in src.lower() for ext in ['.jpg', '.jpeg', '.png', '.webp']) and _is_valid_cover_image(src):
-                                cover_img = src
-                                break
-
                     # Paragraphs (never bare tree.body fallback per AGENTS.md §1.6)
                     container = (
                         tree.css_first('article')
@@ -622,6 +626,13 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                         or tree.css_first('.txt-s3')
                         or tree.css_first('main')
                     )
+                    # Fallback to article-scoped image if meta image is missing (never scan nav/header logos)
+                    if not cover_img and container:
+                        for img in container.css('img'):
+                            src = (img.attributes.get('src') or img.attributes.get('data-src') or '').strip()
+                            if any(ext in src.lower() for ext in ['.jpg', '.jpeg', '.png', '.webp']) and _is_valid_cover_image(src):
+                                cover_img = src
+                                break
                     if container:
                         for p_node in container.css('p'):
                             txt = _clean_paragraph(p_node.text())
@@ -657,10 +668,17 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                     from crawlers.content_filters import clean_article_paragraphs
                     paras = clean_article_paragraphs(paras)
 
-                # Relevance check against slug keywords
-                slug_words = [w for w in slug.split('-') if len(w) > 3 and w not in ['inside', 'drive', 'build', 'native']]
-                full_test_str = " ".join(paras).lower()
-                matches_topic = any(sw in full_test_str for sw in slug_words) if slug_words else True
+                # Whole-word semantic relevance check against slug/title keywords (prevents single-word contamination)
+                ref_headline = (title or slug.replace('-', ' ')).strip()
+                ref_sem = extract_semantic_tokens(ref_headline)
+                cand_sem = extract_semantic_tokens(str(result.get("title") or "") + " " + " ".join(paras[:4]))
+                shared_sem = len(ref_sem & cand_sem) if ref_sem else 0
+                ov_sem = (shared_sem / float(len(ref_sem))) if ref_sem else 1.0
+                req_sem = 3 if len(ref_sem) >= 4 else max(1, len(ref_sem))
+                matches_topic = (
+                    (shared_sem >= req_sem and ov_sem >= 0.50)
+                    and is_article_relevant_to_title(ref_headline, paras, cand_title=str(result.get("title") or ""), min_ratio=0.50, min_shared=req_sem)
+                ) if ref_sem else True
 
                 if len(paras) >= 5 and matches_topic:
                     try:

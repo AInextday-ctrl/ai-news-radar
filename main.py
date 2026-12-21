@@ -4231,6 +4231,25 @@ def save_news(items: list):
     try:
         from language_sentinel import run_pipeline_language_audit
         recent_final, _ = run_pipeline_language_audit(recent_final)
+        # 严格按 ID 与新闻规范化标题去重，杜绝 grouped.celebrity / items 重复及 Google News 镜像重录
+        deduped_recent = []
+        seen_rf_ids = set()
+        seen_news_titles = set()
+        for it in recent_final:
+            iid = str(it.get("id") or "").strip()
+            if iid and iid in seen_rf_ids:
+                continue
+            if it.get("category") == "news":
+                nt = re.sub(r"\W+", " ", str(it.get("title") or "").lower()).strip()
+                if len(nt) >= 20 and nt in seen_news_titles:
+                    continue
+                if len(nt) >= 20:
+                    seen_news_titles.add(nt)
+            if iid:
+                seen_rf_ids.add(iid)
+            deduped_recent.append(it)
+        recent_final = deduped_recent
+        latest_payload["total_count"] = len(recent_final)
         # 同步更新 latest_payload 中的分类列表与全网爆帖列表
         for cat_k in CATEGORIES:
             cat_items = [it for it in recent_final if it.get("category") == cat_k]
@@ -4351,9 +4370,11 @@ def save_news(items: list):
         "categories": CATEGORIES
     }
 
-    # 写入 latest_news.json (后端完整数据持久化至 data/)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    # 写入 latest_news.json (后端完整数据原子持久化至 data/)
+    _tmp_out = f"{OUTPUT_FILE}.tmp"
+    with open(_tmp_out, "w", encoding="utf-8") as f:
         json.dump(latest_payload, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(_tmp_out, OUTPUT_FILE)
 
     # 生成面向前端的轻量化分发版 latest_news.json (完整保留 30 条核心新闻的深度结构化解构与长文实录)
     category_caps = {"news": 30, "celebrity": 30, "tools": 25, "videos": 24, "prompts": 15, "viral_posts": 15}

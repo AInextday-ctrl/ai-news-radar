@@ -122,16 +122,20 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
 
 
 def _save_to_disk_cache(url: str, data: Dict[str, Any]) -> None:
-    """Saves Fortune crawl result to disk cache."""
+    """Saves Fortune crawl result atomically to disk cache."""
     try:
-        os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
-        current = {}
+        from crawlers.editorial_dom import save_disk_cache
+        current: Dict[str, Any] = {}
         if os.path.exists(_DISK_CACHE_FILE):
-            with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
-                current = json.load(f)
+            try:
+                with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    current = loaded
+            except Exception:
+                current = {}
         current[url] = data
-        with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(current, f, ensure_ascii=False, indent=2)
+        save_disk_cache(_DISK_CACHE_FILE, current, max_entries=1200)
     except Exception:
         pass
 

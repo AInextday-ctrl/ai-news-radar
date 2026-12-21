@@ -177,36 +177,10 @@ TOPIC_HD_COVERS = {
 
 def get_smart_cover_url(title: str, category: str = "news", source: str = "") -> Optional[str]:
     """
-    Return authentic high-resolution topic cover images so all news cards
-    maintain rich, immersive, 1200px+ visual hierarchy without blank placeholders.
+    Per AGENTS.md §1.3 & §4.1: Never attach unrelated Unsplash stock photos or recycled
+    article images to news stories when the authentic publisher cover image is missing.
+    Returns None so the UI renders the clean neutral brand/editorial card.
     """
-    # 严格限制：仅允许 news 分类使用主题配图，推文 (celebrity) 坚决不使用任何 Unsplash 假图
-    if category != "news":
-        return None
-    # 遵循质量准则 1.3：权威媒体与通讯社（Bloomberg/Reuters/WSJ/FT/Forbes 等）严禁被打上无关 Unsplash 库存图
-    src_low = str(source or "").lower()
-    if any(auth in src_low for auth in ("bloomberg", "reuters", "wsj", "wall street journal", "financial times", "forbes", "tech.eu", "deepmind", "nytimes", "new york times", "washington post")):
-        return None
-    full = f"{title} {source}".lower()
-    if any(k in full for k in ["misalignment", "misbehavior", "cheating", "concerning", "令人担忧", "作弊", "openai"]):
-        return TOPIC_HD_COVERS["openai_safety"]
-    elif any(k in full for k in ["king charles", "charles", "查尔斯"]):
-        return TOPIC_HD_COVERS["king_charles"]
-    elif any(k in full for k in ["beauty", "face", "hair", "qoves", "美容", "面部"]):
-        return TOPIC_HD_COVERS["beauty_ai"]
-    elif any(k in full for k in ["war", "weapon", "demolition", "israel", "军事", "武器"]):
-        return TOPIC_HD_COVERS["ai_warfare"]
-    elif any(k in full for k in ["chip", "memory", "hardware", "inference", "芯片", "内存"]):
-        return TOPIC_HD_COVERS["chip_hardware"]
-    elif any(k in full for k in ["climate", "innovator", "气候"]):
-        return TOPIC_HD_COVERS["climate_tech"]
-    elif any(k in full for k in ["politics", "political", "政治"]):
-        return TOPIC_HD_COVERS["politics_ai"]
-    elif any(k in full for k in ["data center", "datacenter", "cloud", "数据中心", "算力"]):
-        return TOPIC_HD_COVERS["cloud_datacenter"]
-    elif any(k in full for k in ["robot", "humanoid", "embodied", "机器人", "具身"]):
-        return TOPIC_HD_COVERS["robotics_embodied"]
-    # 严禁返回通用假渐变占位图！无真实新闻配图时严格返回 None，以纯文字排版展示
     return None
 
 
@@ -3295,7 +3269,7 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                                     url = h.replace("&amp;", "&")
                                     break
                         
-                        # 提取真实发稿媒体 (如 (Mark Gurman/Bloomberg) -> Bloomberg)
+                        # 提取真实发稿媒体并净化 Techmeme 聚合前后缀 (如 (Mark Gurman/Bloomberg)、Report:)
                         m_source = re.search(r'\((?:[^)]+?/)?([^)/]+)\)\s*$', title)
                         if m_source:
                             author = m_source.group(1).strip()
@@ -3303,6 +3277,13 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                             m_cite = re.search(r'/\s*<a[^>]*>([^<]+)</a>\s*:', raw_summary)
                             if m_cite:
                                 author = m_cite.group(1).strip()
+                        try:
+                            from crawlers.content_filters import clean_techmeme_title
+                            cleaned_tm_t = clean_techmeme_title(title)
+                            if cleaned_tm_t and len(cleaned_tm_t) >= 12:
+                                title = cleaned_tm_t
+                        except Exception:
+                            pass
 
                     # 针对 Google News 优化标题与信源识别
                     is_gnews_entry = ("google" in source_key.lower()) or used_fallback or ("news.google.com" in (entry.get("link") or ""))
@@ -3541,12 +3522,26 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                     if not img_url and source_display not in NO_STOCK_COVER_SOURCES:
                         img_url = get_smart_cover_url(title, category, source_display or cfg["name"])
 
+                    # 若为 Techmeme / 非专有站点长文，执行统一段落纯化并同步 paragraphs 列表
+                    clean_paras_list = []
+                    if article_text_en:
+                        try:
+                            from crawlers.content_filters import clean_article_paragraphs as _cap
+                            raw_split = [ln.strip() for ln in re.split(r'\n{2,}|\n', article_text_en) if ln.strip()]
+                            clean_paras_list = _cap(raw_split)
+                            if clean_paras_list:
+                                article_text_en = "\n\n".join(clean_paras_list)
+                        except Exception:
+                            pass
+
                     items.append({
                         "id": make_id(url, title),
                         "title": title,
                         "title_en": title,
                         "url": url,
                         "image_url": img_url,
+                        "cover_image": img_url,
+                        "paragraphs": clean_paras_list,
                         "inline_images": media_assets.get("inline_images", []),
                         "has_video": media_assets.get("has_video", False),
                         "video_url": media_assets.get("video_url"),

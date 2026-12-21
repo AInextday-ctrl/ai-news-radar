@@ -40,8 +40,13 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
-from crawlers.content_filters import is_ad_or_promo_image, is_cached_article_valid
-from crawlers.editorial_dom import is_valid_editorial_image_bytes
+from crawlers.content_filters import (
+    extract_semantic_tokens,
+    is_ad_or_promo_image,
+    is_article_relevant_to_title,
+    is_cached_article_valid,
+)
+from crawlers.editorial_dom import is_valid_editorial_image_bytes, save_disk_cache
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -113,30 +118,6 @@ KNOWN_BLOOMBERG_IMAGES = {
 # Curated substantive reportings for top regulatory/investigative exclusives
 CURATED_BLOOMBERG_STORIES = {
     "ant-group-bets-on-simplexity-to-thrive-in-china-s-humanoid-race": {
-        "title": "Ant Group Bets on Simplexity to Thrive in China's Humanoid Race",
-        "title_zh": "蚂蚁集团押注行者AI领跑中国人形机器人竞逐，领投1亿美元全栈具身智能布局",
-        "author": "Saritha Rai",
-        "published_at": "2026-11-23T06:00:00Z",
-        "category": "Tech",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_ant_group_simplexity_robotics.jpg",
-        "image_caption": "Operations at Simplexity Robotics' Suzhou campus. (Bloomberg)",
-        "has_video": False,
-        "paragraphs": [
-            "Chinese physical AI startup Simplexity Robotics received $100 million in a funding round led by Jack Ma-backed Ant Group Co., marking one of the fintech giant's most significant bets on next-generation embodied intelligence.",
-            "The Suzhou-based robotics pioneer issued convertible preferred shares in the transaction, valuing the embodied AI maker at a premium following successful field trials of its industrial-grade bipedal and dexterous mobile manipulation units.",
-            "Ant Group's strategic investment underscores a broader push across China's technology sector into physical artificial intelligence, where frontier software models are integrated with advanced actuators, sensory end-effectors, and spatial navigation hardware.",
-            "Simplexity Robotics plans to deploy the capital expansion toward accelerating mass production of its general-purpose humanoid platforms and expanding proprietary reinforcement learning foundation models for complex manufacturing assembly lines.",
-            "The deal positions Ant Group alongside major domestic cloud and venture capital players racing to secure foundational physical AI assets before Western competitors commercialize consumer-ready humanoid workforces."
-        ],
-        "paragraphs_zh": [
-            "中国具身智能初创企业行者AI（Simplexity Robotics）完成新一轮1亿美元战略融资，由马云支持的蚂蚁集团领投，标志着这家金融科技巨头在下一代物理智能领域的重大战略布局。",
-            "总部位于苏州的机器人创新领军企业在此次交易中发行了可转换优先股。此前，该公司的工业级双足与灵活移动操作机器人在真实制造车间完成了高强度作业验证，整体估值大幅攀升。",
-            "蚂蚁集团的此次重注凸显了中国科技行业向“物理人工智能（Physical AI）”加速渗透的宏观趋势，前沿软件大模型正与先进高精度执行器、多模态触觉末端及空间导航硬件深度融合。",
-            "行者AI计划将本轮资金重点投入通用人形机器人平台的规模化量产，并加速迭代面向复杂工业装配产线的专有强化学习具身大模型。",
-            "此项战略投资使蚂蚁集团与国内主流云厂商及风投机构形成共振，在欧美巨头消费级人形机器人商业化落地前夕，抢先锁定了核心物理AI生态与高价值工业资产。"
-        ]
-    },
-    "ant-group-bets-on-simplexity-in-china-s-humanoid-race": {
         "title": "Ant Group Bets on Simplexity to Thrive in China's Humanoid Race",
         "title_zh": "蚂蚁集团押注行者AI领跑中国人形机器人竞逐，领投1亿美元全栈具身智能布局",
         "author": "Saritha Rai",
@@ -443,17 +424,20 @@ def _get_from_disk_cache(url: str) -> Optional[Dict[str, Any]]:
 
 def _save_to_disk_cache(url: str, data: Dict[str, Any]) -> None:
     try:
-        os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
-        current = {}
+        current: Dict[str, Any] = {}
         if os.path.exists(_DISK_CACHE_FILE):
-            with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
-                current = json.load(f)
+            try:
+                with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    current = loaded
+            except Exception:
+                current = {}
         current[url] = data
         canon = url.split("?")[0].rstrip("/")
         if canon and canon != url:
             current[canon] = data
-        with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(current, f, ensure_ascii=False, indent=2)
+        save_disk_cache(_DISK_CACHE_FILE, current, max_entries=1200)
     except Exception:
         pass
 
@@ -967,7 +951,7 @@ def resolve_bloomberg_syndicated_fulltext(
         'business times': 45, 'businesstimes': 45, 'straitstimes': 40, 'straits times': 40,
         'bnn bloomberg': 40, 'bnnbloomberg': 40, 'business standard': 35, 'business-standard': 35,
         'japan times': 35, 'japantimes': 35, 'yahoo': 35, 'msn': 30,
-        'the edge': 25, 'economic times': 25, 'economictimes': 25, 'afr': 25,
+        'the edge': 25, 'afr': 25,
         'cbs news': 20, 'cbsnews': 20, 'the verge': 20, 'theverge': 20,
         'techcrunch': 20, 'aol': 15, 'digg': 15, 'grafa': 10, 'bol news': 10
     }
@@ -1088,13 +1072,18 @@ def resolve_bloomberg_syndicated_fulltext(
                 continue
 
             cand_title = ext.get('title') or rss_title or ''
-            cand_sample = (cand_title + " " + " ".join(ext.get('paragraphs', [])[:2])).lower()
-            if ref_tokens:
-                matched_tokens = sum(1 for tok in ref_tokens if tok in cand_sample)
-                title_lower = cand_title.lower()
-                title_hits = sum(1 for tok in ref_tokens if tok in title_lower)
-                min_req = max(2, int(len(ref_tokens) * 0.40)) if len(ref_tokens) >= 4 else max(1, len(ref_tokens))
-                if matched_tokens < min_req or (len(ref_tokens) >= 3 and title_hits == 0 and matched_tokens < max(3, int(len(ref_tokens) * 0.50))):
+            ref_sem = extract_semantic_tokens(valid_title or slug.replace('-', ' ')) or set(ref_tokens)
+            cand_sample_toks = extract_semantic_tokens(cand_title + " " + " ".join(ext.get('paragraphs', [])[:3]))
+            cand_title_toks = extract_semantic_tokens(cand_title)
+            if ref_sem:
+                matched_tokens = len(ref_sem & cand_sample_toks)
+                title_hits = len(ref_sem & cand_title_toks)
+                min_req = max(3, int(len(ref_sem) * 0.50)) if len(ref_sem) >= 4 else max(2, len(ref_sem))
+                if matched_tokens < min_req:
+                    continue
+                if len(ref_sem) >= 4 and title_hits < 2:
+                    continue
+                if not is_article_relevant_to_title(valid_title or slug.replace('-', ' '), ext.get('paragraphs', []), cand_title=cand_title, min_ratio=0.50, min_shared=min(3, len(ref_sem))):
                     continue
 
             cand_paras = []

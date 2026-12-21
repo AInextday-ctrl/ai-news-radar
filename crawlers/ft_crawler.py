@@ -35,6 +35,7 @@ from crawlers.content_filters import (
     extract_semantic_tokens,
     has_paywall_or_truncation_noise,
     is_ad_or_promo_image,
+    is_article_relevant_to_title,
     is_blocked_syndication_target,
     is_editorial_noise_or_watermark,
     is_low_value_roundup_or_promo,
@@ -45,6 +46,7 @@ from crawlers.content_filters import (
     strip_ad_and_promo_tags,
     strip_glued_editorial_prefixes,
 )
+from crawlers.editorial_dom import is_valid_editorial_image_bytes, save_disk_cache
 
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _PUBLIC_IMG_DIR = os.path.join(_PROJECT_ROOT, "public", "images")
@@ -298,13 +300,11 @@ def _save_disk_cache(key: str, entry: Dict[str, Any]) -> None:
     with _CACHE_LOCK:
         _FT_MEMORY_CACHE[key] = entry
         try:
-            os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
             serializable: Dict[str, Any] = {}
             for k, v in list(_FT_MEMORY_CACHE.items())[-120:]:
                 if isinstance(v, dict) and v.get("is_substantive"):
                     serializable[k] = v
-            with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-                json.dump(serializable, f, ensure_ascii=False, separators=(",", ":"))
+            save_disk_cache(_DISK_CACHE_FILE, serializable, max_entries=120)
         except Exception:
             pass
 
@@ -433,8 +433,10 @@ def _localize_ft_image(img_url: str, slug_hint: str = "") -> Optional[str]:
 
     ct = (resp.headers.get("content-type") or "").lower()
     data = resp.content
-    # Reject HTML error pages or SVG icons
+    # Reject HTML error pages, SVG icons, tiny thumbnails, square white logos, or white publisher banners
     if "html" in ct or "svg" in ct or data[:15].lstrip().startswith(b"<"):
+        return None
+    if not is_valid_editorial_image_bytes(data, img_url):
         return None
 
     digest = hashlib.md5(f"{slug_hint}:{img_url}".encode("utf-8")).hexdigest()[:12]
@@ -992,10 +994,13 @@ def _fetch_ft_open_coverage(
         if has_paywall_or_truncation_noise(paras):
             continue
 
-        # Verify actual article headline & opening paragraphs align >= 35% with FT headline tokens
-        verify_text = f"{ext['title'] or rss_t} {' '.join(paras[:2])}"
+        # Verify actual article headline & opening paragraphs strictly align with FT headline tokens
+        verify_text = f"{ext['title'] or rss_t} {' '.join(paras[:3])}"
         ov_body, shared_body = _semantic_overlap_ratio(ref_tokens, verify_text)
-        if ov_body < 0.35 or shared_body < 2:
+        req_shared = 3 if len(ref_tokens) >= 4 else 2
+        if ov_body < 0.55 or shared_body < req_shared:
+            continue
+        if not is_article_relevant_to_title(clean_title, paras, cand_title=(ext["title"] or rss_t), min_ratio=0.50, min_shared=req_shared):
             continue
 
         score = base_prior

@@ -48,12 +48,17 @@ import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional
 
 from crawlers.content_filters import (
+    BLOCKED_SYNDICATION_DOMAINS,
     clean_article_paragraphs,
+    extract_semantic_tokens,
+    is_ad_or_promo_image,
+    is_article_relevant_to_title,
     is_cached_article_valid,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     strip_glued_editorial_prefixes,
 )
+from crawlers.editorial_dom import is_valid_editorial_image_bytes, save_disk_cache
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -146,7 +151,9 @@ def _is_valid_wsj_image(img_url: Optional[str]) -> bool:
         "tradingview.com/static", "promo_area", "wsj-logo", "dj_logo",
         "1x1", "spacer", "fallback/", "twitter_ms_", "web-assets/images/editorial"
     ]
-    return not any(b in low for b in bad_tokens)
+    if any(b in low for b in bad_tokens):
+        return False
+    return not is_ad_or_promo_image(u)
 
 
 def _strip_wayback_prefix(url: str) -> str:
@@ -202,7 +209,8 @@ def _clean_wsj_paragraph(text: str) -> str:
         "write to ", "newsletter sign-up", "get the latest", "listen to article",
         "terms of use", "privacy notice", "cookie notice", "do not sell",
         "advertisement", "sponsored content", "our standards: the thomson reuters",
-        "want more tech news", "sign up for", "techcrunch event", "disrupt 2026"
+        "want more tech news", "sign up for", "techcrunch event", "disrupt 2026",
+        "native ad", "free daily digest of the news that matters most",
     ]
     if any(np in low for np in noise_phrases):
         if len(t) < 350:
@@ -226,14 +234,17 @@ def _get_from_disk_cache(canonical_url: str) -> Optional[Dict[str, Any]]:
 
 def _save_to_disk_cache(canonical_url: str, data: Dict[str, Any]) -> None:
     try:
-        os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
-        current = {}
+        current: Dict[str, Any] = {}
         if os.path.exists(_DISK_CACHE_FILE):
-            with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
-                current = json.load(f)
+            try:
+                with open(_DISK_CACHE_FILE, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    current = loaded
+            except Exception:
+                current = {}
         current[canonical_url] = data
-        with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(current, f, ensure_ascii=False, indent=2)
+        save_disk_cache(_DISK_CACHE_FILE, current, max_entries=1200)
     except Exception:
         pass
 
@@ -242,7 +253,7 @@ def _localize_wsj_image(img_url: str, canonical_url: str, proxies: Optional[Dict
     """Downloads authentic WSJ/editorial photography locally as JPEG to public/images/wsj_<hash>.jpg."""
     clean_img = _strip_wayback_prefix(img_url)
     if not _is_valid_wsj_image(clean_img):
-        return clean_img
+        return ""
     if "ainewsradar.xyz/images/" in clean_img or "images.wsj.net/sample_" in clean_img:
         return clean_img
 
@@ -260,8 +271,14 @@ def _localize_wsj_image(img_url: str, canonical_url: str, proxies: Optional[Dict
             "public", "images", filename
         )
         cdn_url = f"https://ainewsradar.xyz/images/{filename}"
-        if os.path.exists(local_path) and os.path.getsize(local_path) > 5000:
-            return cdn_url
+        if os.path.exists(local_path):
+            try:
+                with open(local_path, "rb") as f:
+                    if is_valid_editorial_image_bytes(f.read(), download_url):
+                        return cdn_url
+                os.remove(local_path)
+            except Exception:
+                pass
 
         # Request JPEG/PNG explicitly (avoid AVIF so social OG crawlers and all browsers render cleanly)
         headers = {
@@ -285,13 +302,15 @@ def _localize_wsj_image(img_url: str, canonical_url: str, proxies: Optional[Dict
             except Exception:
                 pass
         if content:
+            if not is_valid_editorial_image_bytes(content, download_url):
+                return ""
             os.makedirs(os.path.dirname(local_path), exist_ok=True)
             with open(local_path, "wb") as f:
                 f.write(content)
             return cdn_url
     except Exception:
         pass
-    return clean_img
+    return ""
 
 
 def _extract_wsj_dom(html_text: str) -> Dict[str, Any]:
@@ -453,7 +472,8 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
 
     PAYWALLED_DOMAINS = (
         "wsj.com", "ft.com", "bloomberg.com", "theinformation.com", "barrons.com",
-        "nytimes.com", "washingtonpost.com", "economist.com", "businessinsider.com"
+        "nytimes.com", "washingtonpost.com", "economist.com", "businessinsider.com",
+        *BLOCKED_SYNDICATION_DOMAINS,
     )
     TRUSTED_OPEN_SOURCES = {
         "marketscreener": 100, "yahoo": 95, "techcrunch": 92, "cnbc": 90,
@@ -560,10 +580,22 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
                 if cp and len(cp) >= 35 and cp not in paras:
                     paras.append(cp)
 
-        # Verify body relevance against ref_tokens
-        body_low = " ".join(paras).lower()
-        body_hits = sum(1 for w in ref_tokens if w in body_low)
-        if len(paras) >= 5 and body_hits >= min(3, len(ref_tokens)):
+        # Verify whole-word title & opening-body relevance against official WSJ headline/slug tokens
+        cand_headline = t_raw
+        if HAS_SELECTOLAX:
+            m_ht = tree.css_first('meta[property="og:title"]')
+            if m_ht and m_ht.attributes.get("content"):
+                cand_headline = m_ht.attributes["content"].strip()
+        ref_sem = extract_semantic_tokens(out["wsj_title"] or search_phrase) or set(ref_tokens)
+        body_sem = extract_semantic_tokens(cand_headline + " " + " ".join(paras[:4]))
+        body_hits = len(ref_sem & body_sem)
+        req_hits = 3 if len(ref_sem) >= 4 else max(2, len(ref_sem))
+        if (
+            len(paras) >= 5
+            and body_hits >= req_hits
+            and (body_hits / float(max(1, len(ref_sem)))) >= 0.50
+            and is_article_relevant_to_title(out["wsj_title"] or search_phrase, paras, cand_title=cand_headline, min_ratio=0.50, min_shared=req_hits)
+        ):
             out["paragraphs"] = paras
             out["cover_image"] = cand_img
             out["synd_source"] = src

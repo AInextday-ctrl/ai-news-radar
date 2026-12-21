@@ -724,6 +724,13 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("inline_image_credit", re.compile(r"(?:\b(?:image|photo|picture|illustration)\s*(?:source|credit)|图片来源|图片署名|图源)\s*[:：]\s*\S{2,}", re.I)),
         ("motley_fool_inline_nvidia", re.compile(r"\bmissed\s+nvidia\s+in\s+2009\?\s*this\s+rare\s+signal|2009\s*年错过了英伟达[？?]|错过了\s*2009\s*年的英伟达[？?]", re.I)),
         ("decoder_plus_upsell", re.compile(r"(?:keep|continue)\s+reading\s+with\s+the\s+decoder\+|使用解码器\+继续阅读", re.I)),
+        ("native_ad_en", re.compile(r"\bthis\s+is\s+the\s+title\s+for\s+the\s+native\s+ad\b|\ba\s+free\s+daily\s+digest\s+of\s+the\s+news\s+that\s+matters\s+most\b", re.I)),
+        ("mint_premium_gift", re.compile(r"\bthis\s+is\s+a\s+mint\s+premium\s+article\s+gifted\s+to\s+you\b|这是赠送给您的\s*mint\s*premium\s*文章", re.I)),
+        ("newsletter_boilerplate", re.compile(r"\badapted\s+from\s+the\s+block['’]s\s+newsletter\b|\bsubscribe\s+to\s+the\s+[\w\s\-]{2,30}\s+email\s+briefing\b|\bquestions\s+or\s+comments\?\s*hit\s+us\s+up\s+at\b|\bread\s+previous\s+newsletters\s+here\b", re.I)),
+        ("telegram_gnews_cta", re.compile(r"\bsubscribe\s+to\s+our\s+telegram\s+feeds\b|\bsubscribe\s+to\s+et\s+prime\b|\bfor\s+all\s+the\s+latest\s+headlines,?\s*follow\s+our\s+google\s+news\s+channel\b|加入我们的\s*whatsapp\s*频道", re.I)),
+        ("ai_investment_disc", re.compile(r"\breviewed\s+by\s+securities\.io['’]s\s+editorial\b|\bdoes\s+not\s+constitute\s+investment\s+advice\b|内容仅供教育目的[，,]并不构成投资建议|\binsider\s+monkey['’]s\s+quarterly\s+newsletter\s+strategy\b|\bwe\s+may\s+earn\s+revenue\s+from\s+the\s+products\s+available\s+on\s+this\s+page\b", re.I)),
+        ("inline_photo_tag", re.compile(r"\(\s*unsplash\s*\)|\(\s*photo\s+by\s+[^)]{2,60}\)|（\s*[^）]{2,12}摄\s*）", re.I)),
+        ("comments_bgnes_tail", re.compile(r"^\s*###\s*comments\s+on\s+|\|\s*bgnes\s*$", re.I | re.M)),
     ]
 
     leak_hits = []
@@ -742,6 +749,8 @@ def run_quality_gate_assertions(payload: dict) -> bool:
                 str(it.get("summary_en") or ""),
                 str(it.get("summary_zh") or ""),
                 str(it.get("content_snippet") or ""),
+                str(it.get("article_content") or ""),
+                str(it.get("article_content_zh") or ""),
                 " ".join(str(p) for p in (it.get("paragraphs") or [])),
                 " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
             ]
@@ -771,6 +780,8 @@ def run_quality_gate_assertions(payload: dict) -> bool:
                     str(it.get("summary_en") or ""),
                     str(it.get("summary_zh") or ""),
                     str(it.get("content_snippet") or ""),
+                    str(it.get("article_content") or ""),
+                    str(it.get("article_content_zh") or ""),
                     " ".join(str(p) for p in (it.get("paragraphs") or [])),
                     " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
                 ])

@@ -29,6 +29,8 @@ Separation of Concerns:
 =============================================================================
 """
 
+from __future__ import annotations
+
 import os
 import re
 import html
@@ -1001,7 +1003,8 @@ def _parse_openai_html(html_text: str) -> Dict[str, Any]:
     h1 = tree.css_first("article h1") or tree.css_first("main h1") or tree.css_first("h1")
     if h1:
         h1_txt = _clean_openai_title(h1.text(separator=" "))
-        if len(h1_txt) >= 6:
+        has_spaced_anim = bool(re.search(r"\b[a-z]\s+[a-z]\s+[a-z]\s+[a-z]\b", h1_txt)) or ("→" in h1_txt and out.get("title") and "→" not in str(out["title"]))
+        if len(h1_txt) >= 6 and (not out["title"] or not has_spaced_anim):
             out["title"] = h1_txt
 
     if not out["published_at"]:
