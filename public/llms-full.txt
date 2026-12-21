@@ -1,14 +1,34 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-21 00:01:57Z
+Generated: 2026-12-21 00:24:57Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
 
-### How Artex Became The Open Source Weapon For Global Hackers
+### Widening Cracks Threaten AI-Driven Fundraising Boom in Taiwan
+- Canonical URL: https://ainewsradar.xyz/news/e4e02548c9e3f017
+- Primary Source: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-19/widening-cracks-threaten-ai-driven-fundraising-boom-in-taiwan)
+- Executive Summary: Driven by shifting sentiment on AI investment returns and tighter local short-selling curbs, Taiwan's equity and convertible bond markets are experiencing significant volatility. Despite recent mega-deal issuances by firms like Hon Hai and MediaTek's strategic bond placement backed by Nvidia, investors are adopting a much more cautious stance as market valuations reprice.
+- Key Verified Facts:
+* [Core Event] Frank Chen (Head of Investment Banking in Taiwan, Goldman Sachs) and regional ECM heads: Tech-driven fundraising boom faces headwinds amid stock corrections and tighter short-selling curbs, though major chip deals continue
+* [Root Cause & Mechanism] Growing market skepticism over AI ROI sustainability and hedging constraints
+* [Key Metrics] Taiwan’s Taiex has dropped 23% from an October high and has been one of the world’s worst performing major equity indexes this month.
+* [Key Position & Outlook] Investment banks turn cautious as market appetite hinges strictly on AI trade execution.
+
+### How to cut AI agent costs without switching models or renegotiating contracts
+- Canonical URL: https://ainewsradar.xyz/news/aea458ed68b4f704
+- Primary Source: VentureBeat (https://venturebeat.com/orchestration/how-to-cut-ai-agent-costs-without-switching-models-or-renegotiating-contracts)
+- Executive Summary: As enterprise AI platforms shift from per-seat subscriptions to metered credit-based billing for Agent actions, inefficient architectural design has become a major cost driver. Redundant API calls, fragmented data retrieval, and default reasoning models inflate token and credit consumption, forcing organizations to optimize agent workflows to control operational expenses.
+- Key Verified Facts:
+* [Core Event] Enterprise architects, AI platform developers, and SaaS users: Analyze how metered billing for agent actions drives up costs due to structural redundancy and propose lean design solutions
+* [Root Cause & Mechanism] The shift from per-seat to usage-based pricing exposes the economic inefficiencies of chatty API integrations
+* [Key Metrics] Salesforce sells its Agentforce agents through Flex Credits , at $500 per 100,000 credits, with one agent action consuming 20 credits, or 10¢.
+* [Key Position & Outlook] Optimization path: Streamline agent design, eliminate redundant reasoning, and use traditional code for deterministic tasks.
+
+### How Artex Became the Open-Source Weapon for Global Hackers
 - Canonical URL: https://ainewsradar.xyz/news/b2df073c6cd4f4fb
 - Primary Source: Wall Street Journal (https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc)
 - Executive Summary: Chinese security researcher Puhua Li, known as Autumn-27, removed an AI-driven hacking tool named Artex from GitHub in early October. This proactive withdrawal highlights growing security community concerns regarding the weaponization of generative AI in cyberattacks and the containment of high-risk offensive code.
@@ -61,12 +81,12 @@ Canonical: https://ainewsradar.xyz
 ### I got a live feed of everyone's Gemini chat titles
 - Canonical URL: https://ainewsradar.xyz/news/510de46d61f1dc65
 - Primary Source: Hacker News (https://paul.koeck.dev/writeups/gemini-chat-titles)
-- Executive Summary: Security researchers discovered a severe access control flaw in Google's Gemini application during IDOR checks, allowing unauthenticated attackers to intercept real-time chat title updates from other users by bypassing Punctual session filters.
+- Executive Summary: A security researcher discovered a critical IDOR and access control flaw in Google Gemini's web application. By exploiting the real-time Punctual WebChannel notification framework, an unauthenticated attacker without cookies or OAuth tokens could
 - Key Verified Facts:
-* [Core Event] Independent security researcher and Google Gemini dev team: Bypassed authentication filters to stream real-time chat titles of other users without logging in
-* [Root Cause & Mechanism] Backend Punctual notification objects misconfigured owner permissions as is_public without validating client ownership on subscription requests
-* [Key Fact Detail] Researcher identified filtering flaws in real-time task update channels via IDOR testing on gemini.google.com.
-* [Key Position & Outlook] Backend Punctual service misconfigured user notifications as is_public, lacking proper ownership validation.
+* [Core Event] Security researcher and Google Gemini engineering/security teams: Identified and verified a vulnerability allowing unauthenticated streaming of global user chat titles, subsequently patched by Google
+* [Root Cause & Mechanism] Improper object ownership enforcement and overly permissive event subscriptions in the notification layer
+* [Key Fact Detail] Vulnerability cause: Backend real-time notification framework lacked strict ownership checks for unauthenticated sessions.
+* [Official Stance & Demand] Resolution: The security flaw was responsibly disclosed and patched by Google.
 
 ### Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)
 - Canonical URL: https://ainewsradar.xyz/news/5a90082841581697
@@ -285,26 +305,6 @@ Canonical: https://ainewsradar.xyz
 * [Regulatory & Investigation Focus] Anthropic security team deployed lightweight AI agents to replace complex tools for logic bug detection.
 * [Official Stance & Demand] Validated AI agents' capability to tackle program invariants and deep semantic logic beyond traditional static analyzers.
 
-### India’s data centre backlash
-- Canonical URL: https://ainewsradar.xyz/news/dcdcaf0c66dddbe9
-- Primary Source: Financial Times (https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf)
-- Executive Summary: Following 18 months of breakneck growth, India's data-centre sector is heading toward a more measured and consolidated phase in 2027, driven by power infrastructure bottlenecks, environmental blockades, and intense competition.
-- Key Verified Facts:
-* [Core Event] Top data centre executives in India (Indian market): Navigating power shortages, environmental hurdles, and market consolidation in 2027
-* [Root Cause & Mechanism] Rapid capital deployment over 18 months outstripping grid capacity and regulatory readiness
-* [Key Fact Detail] Unprecedented capital deployment over the past 18 months.
-* [Key Position & Outlook] Transition from capital commitments to physical builds and market consolidation.
-
-### Terray Therapeutics, which uses AI to accelerate small-molecule drug development, raised a $157M Series C led by Apandion, with participation from Nvidia (Michael Gibney/Fierce Biotech)
-- Canonical URL: https://ainewsradar.xyz/news/f4460d70bceaec4f
-- Primary Source: Fierce Biotech (https://www.fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts)
-- Executive Summary: Los Angeles-based Terray Therapeutics has secured a $157 million Series C round led by Apandion with backing from Nvidia to scale its AI platform and advance its preclinical small-molecule drug pipeline.
-- Key Verified Facts:
-* [Core Event] Terray Therapeutics CEO Jacob Berlin and investors led by Apandion (Los Angeles, USA): Raised $157M Series C to scale its proprietary AI molecular screening platform and pipeline
-* [Root Cause & Mechanism] To accelerate AI-driven small-molecule drug discovery toward clinical trials
-* [Key Metrics] $157M Series C financing led by Apandion with Nvidia participation.
-* [Key Position & Outlook] Advancing lead CNS pipeline toward Phase 1 trials and expanding pharma partnerships.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -313,8 +313,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/ec23da403ef6a589
 - Official Source: https://github.com/AlexsJones/llmfit?ref=ainewsradar
 - Headline: Hundreds of models & providers. One command to find what runs on your hardware.
-- Overview: llmfit is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,896 stars this week, 41,735 total). Hundreds of models & providers. One command to find what runs on your hardware..
-- Features: ['📈 Exponential community momentum: +1,896 stars this week (41,735 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: llmfit is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,707 stars this week, 41,736 total). Hundreds of models & providers. One command to find what runs on your hardware..
+- Features: ['📈 Exponential community momentum: +1,707 stars this week (41,736 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/AlexsJones/llmfit.git`
 
@@ -322,17 +322,26 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/a50483d6d48e5dad
 - Official Source: https://github.com/KeygraphHQ/shannon?ref=ainewsradar
 - Headline: Shannon is an AI pentester for web applications and APIs. It analyzes your sourc
-- Overview: shannon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,915 stars this week, 54,966 total). Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production..
-- Features: ['📈 Exponential community momentum: +1,915 stars this week (54,966 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: shannon is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,771 stars this week, 54,968 total). Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production..
+- Features: ['📈 Exponential community momentum: +1,771 stars this week (54,968 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/KeygraphHQ/shannon.git`
+
+### AiToEarn
+- URL: https://ainewsradar.xyz/tools/b03d5512468ad6bb
+- Official Source: https://github.com/yikart/AiToEarn?ref=ainewsradar
+- Headline: Let's use AI to Earn!
+- Overview: AiToEarn is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,518 stars this week, 30,645 total). Let's use AI to Earn!.
+- Features: ['📈 Exponential community momentum: +1,518 stars this week (30,645 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/yikart/AiToEarn.git`
 
 ### worldmonitor
 - URL: https://ainewsradar.xyz/tools/957a8f6c9376c92a
 - Official Source: https://github.com/koala73/worldmonitor?ref=ainewsradar
 - Headline: Open-source real-time global intelligence dashboard, REST API, and MCP server —
-- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,563 stars this week, 95,868 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
-- Features: ['📈 Exponential community momentum: +2,563 stars this week (95,868 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: worldmonitor is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,992 stars this week, 95,868 total). Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk..
+- Features: ['📈 Exponential community momentum: +1,992 stars this week (95,868 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/koala73/worldmonitor.git`
 
@@ -340,17 +349,26 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dc3e46e4e947984c
 - Official Source: https://github.com/hindsightai/hindsight?ref=ainewsradar
 - Headline: Hindsight: Agent Memory That Learns
-- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,527 stars this week, 75,371 total). Hindsight: Agent Memory That Learns.
-- Features: ['📈 Exponential community momentum: +4,527 stars this week (75,371 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hindsight is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,602 stars this week, 75,373 total). Hindsight: Agent Memory That Learns.
+- Features: ['📈 Exponential community momentum: +3,602 stars this week (75,373 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/hindsightai/hindsight.git`
+
+### hexstrike-ai
+- URL: https://ainewsradar.xyz/tools/860331592eed9cd9
+- Official Source: https://github.com/0x4m4/hexstrike-ai?ref=ainewsradar
+- Headline: HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, G
+- Overview: hexstrike-ai is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,683 stars this week, 16,149 total). HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities..
+- Features: ['📈 Exponential community momentum: +1,683 stars this week (16,149 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/0x4m4/hexstrike-ai.git`
 
 ### orca
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,157 stars this week, 198,792 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +19,157 stars this week (198,792 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,558 stars this week, 198,827 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +19,558 stars this week (198,827 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -358,8 +376,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/60ff2010aa4a95f7
 - Official Source: https://github.com/NousResearch/hermes-agent?ref=ainewsradar
 - Headline: The agent that grows with you
-- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,944 stars this week, 274,864 total). The agent that grows with you.
-- Features: ['📈 Exponential community momentum: +3,944 stars this week (274,864 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hermes-agent is a fast-growing open-source AI tool for Multi-Agent Workflows (+3,706 stars this week, 274,870 total). The agent that grows with you.
+- Features: ['📈 Exponential community momentum: +3,706 stars this week (274,870 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/NousResearch/hermes-agent.git`
 
@@ -367,8 +385,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,755 stars this week, 23,380 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +4,755 stars this week (23,380 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,510 stars this week, 23,389 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +4,510 stars this week (23,389 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -376,8 +394,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e21d2d70afbdb63c
 - Official Source: https://github.com/Leonxlnx/cinetic?ref=ainewsradar
 - Headline: Cinematic launch films and motion design from code, directed by your coding agen
-- Overview: cinetic is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,162 stars this week, 6,814 total). Cinematic launch films and motion design from code, directed by your coding agent..
-- Features: ['📈 Exponential community momentum: +3,162 stars this week (6,814 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: cinetic is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,287 stars this week, 6,840 total). Cinematic launch films and motion design from code, directed by your coding agent..
+- Features: ['📈 Exponential community momentum: +4,287 stars this week (6,840 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/Leonxlnx/cinetic.git`
 
@@ -385,8 +403,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/311f66af6eda47c3
 - Official Source: https://github.com/shanraisshan/claude-code-best-practice?ref=ainewsradar
 - Headline: from vibe coding to agentic engineering - practice makes claude perfect
-- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,166 stars this week, 74,424 total). from vibe coding to agentic engineering - practice makes claude perfect.
-- Features: ['📈 Exponential community momentum: +4,166 stars this week (74,424 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,495 stars this week, 74,433 total). from vibe coding to agentic engineering - practice makes claude perfect.
+- Features: ['📈 Exponential community momentum: +4,495 stars this week (74,433 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/shanraisshan/claude-code-best-practice.git`
 
@@ -394,8 +412,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,188 stars this week, 21,082 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +9,188 stars this week (21,082 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+9,491 stars this week, 21,100 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +9,491 stars this week (21,100 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -403,8 +421,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
 - Official Source: https://futureagi.com?ref=ainewsradar
 - Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,630 stars this week, 2,487 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +1,630 stars this week (2,487 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,627 stars this week, 2,487 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +1,627 stars this week (2,487 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/omega.git`
 
@@ -412,8 +430,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/fe2cb26e6766533f
 - Official Source: https://omp.sh?ref=ainewsradar
 - Headline: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
-- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,896 stars this week, 41,568 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
-- Features: ['📈 Exponential community momentum: +2,896 stars this week (41,568 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: oh-my-pi is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,898 stars this week, 41,571 total). ⌥ Coding agent with the IDE wired in. Built by Stencil Labs..
+- Features: ['📈 Exponential community momentum: +2,898 stars this week (41,571 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/oh-my-pi.git`
 
@@ -421,8 +439,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/5b3c521c1eb6c61f
 - Official Source: https://opencli.info/?ref=ainewsradar
 - Headline: Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude
-- Overview: OpenCLI is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,638 stars this week, 33,653 total). Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives..
-- Features: ['📈 Exponential community momentum: +1,638 stars this week (33,653 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: OpenCLI is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,638 stars this week, 33,654 total). Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives..
+- Features: ['📈 Exponential community momentum: +1,638 stars this week (33,654 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/OpenCLI.git`
 
@@ -439,8 +457,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
 - Official Source: https://lymvista.github.io/DeskDive/?ref=ainewsradar
 - Headline: Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & ma
-- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,140 stars this week, 4,500 total). Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
-- Features: ['📈 Exponential community momentum: +4,140 stars this week (4,500 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,146 stars this week, 4,507 total). Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
+- Features: ['📈 Exponential community momentum: +4,146 stars this week (4,507 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/DeskDive.git`
 
@@ -448,8 +466,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7a3170ba6d51d19e
 - Official Source: https://vibetrading.wiki/?ref=ainewsradar
 - Headline: "Vibe-Trading: Your Personal Trading Agent"
-- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,655 stars this week, 41,033 total). "Vibe-Trading: Your Personal Trading Agent".
-- Features: ['📈 Exponential community momentum: +2,655 stars this week (41,033 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,657 stars this week, 41,037 total). "Vibe-Trading: Your Personal Trading Agent".
+- Features: ['📈 Exponential community momentum: +2,657 stars this week (41,037 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/Vibe-Trading.git`
 
@@ -484,8 +502,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/bb9ac6458e9aef22
 - Official Source: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
 - Headline: AI turns documents or topics into real, native PowerPoint decks—with native shap
-- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,332 stars this week, 85,820 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
-- Features: ['📈 Exponential community momentum: +11,332 stars this week (85,820 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,332 stars this week, 85,821 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
+- Features: ['📈 Exponential community momentum: +11,332 stars this week (85,821 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows
 - Quickstart: `git clone https://github.com/ppt-master.git`
 
@@ -515,24 +533,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +1,935 stars this week (9,864 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/PurpleDoubleD/locally-uncensored.git`
-
-### experiential
-- URL: https://ainewsradar.xyz/tools/7e527bdc9dba1f57
-- Official Source: https://github.com/experientiallabs/experiential?ref=ainewsradar
-- Headline: Experiential is the open source, zero markup gateway for BYOK, self-hosted and 1
-- Overview: experiential is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,345 stars this week, 24,432 total). Experiential is the open source, zero markup gateway for BYOK, self-hosted and 1000+ marketplace models. It learns from your traffic to cut costs, recommend better models, and train a specialized model you own..
-- Features: ['📈 Exponential community momentum: +2,345 stars this week (24,432 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/experientiallabs/experiential.git`
-
-### HeyGen Identity Vault
-- URL: https://ainewsradar.xyz/tools/070a8ba12f842aa0
-- Official Source: https://www.producthunt.com/products/heygen?ref=ainewsradar
-- Headline: Protect your likeness from unauthorized AI avatar
-- Overview: HeyGen Identity Vault is an innovative practical tool designed for Multi-Agent Workflows. Protect your likeness from unauthorized AI avatar .
-- Features: ['Specialized optimization for Multi-Agent Workflows', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
-- Best For: Ideal for creators and teams wanting friction-free web-based productivity
-- Quickstart: `·`
 
 ---
 

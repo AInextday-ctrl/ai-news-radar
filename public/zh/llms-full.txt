@@ -1,12 +1,32 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2026-12-21 00:01:57Z
+生成时间: 2026-12-21 00:24:57Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### 台湾AI资本热潮面临波动，巨额外债融资与短线抛售承压
+- 落地页链接: https://ainewsradar.xyz/zh/news/e4e02548c9e3f017
+- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-19/widening-cracks-threaten-ai-driven-fundraising-boom-in-taiwan)
+- 核心摘要: 由于AI投资可持续性存疑与短线限售收紧，台湾资本市场近期可转债发行与股市大盘遭遇震荡回调
+- 核验事实清单:
+  * 【核心事件】高盛投资银行台湾主管Frank Chen、花旗及瑞银等机构高管：台股及可转债发行受AI热潮降温与融券新规影响出现波动，但芯片巨头相关大额融资与战略投资仍在推进
+  * 【起因与机理】市场对AI基础设施高昂投入的实际变现能力产生担忧，加之监管收紧对冲工具
+  * 【商业与财务细节】台湾AI相关企业可转债与大盘受热潮降温及融券新规双重夹击。
+  * 【行业影响与走向】国际投行对后续资本市场条款审核趋严，板块走势高度依赖AI实单兑现。
+
+### 计量定价下AI Agent的架构设计优化与成本控制
+- 落地页链接: https://ainewsradar.xyz/zh/news/aea458ed68b4f704
+- 原始信源: VentureBeat (https://venturebeat.com/orchestration/how-to-cut-ai-agent-costs-without-switching-models-or-renegotiating-contracts)
+- 核心摘要: 在按动作计费的AI Agent生态中，冗余的API调用和默认的大模型选择正导致企业成本失控，架构精简成为降本关键
+- 核验事实清单:
+  * 【核心事件】企业架构师、AI软件开发商与SaaS平台用户：分析基于动作计费的AI Agent因架构冗余导致成本激增的现象，并提出优化设计方案
+  * 【起因与机理】计费模式从按席位转向按API/动作计量，暴露出传统软件集成方式在AI时代的经济低效
+  * 【关键技术规格】计费变革：计量计费将Agent成本直接绑定至动作执行频次而非用户席位。
+  * 【各方立场与态度】降本路径：通过剥离不必要的推理、优化API集成与回归传统确定性代码来控制开销。
 
 ### 中国安全研究员下架开源黑客工具Artex
 - 落地页链接: https://ainewsradar.xyz/zh/news/b2df073c6cd4f4fb
@@ -58,15 +78,15 @@
   * 【关键技术规格】分析在算力芯片供应链与云端基础设施。
   * 【各方立场与态度】谁能锁定长期稳定的清洁能源供给，谁才能在接下来的算力耐力赛中站稳脚跟。
 
-### 谷歌Gemini聊天标题越权访问漏洞曝光
+### Google Gemini曝出越权漏洞，未授权状态下可实时窃取全网聊天标题
 - 落地页链接: https://ainewsradar.xyz/zh/news/510de46d61f1dc65
 - 原始信源: Hacker News (https://paul.koeck.dev/writeups/gemini-chat-titles)
-- 核心摘要: 研究人员发现谷歌Gemini存在IDOR与访问控制缺陷，未授权用户可实时监听全网聊天标题更新
+- 核心摘要: 研究人员发现Google Gemini存在严重越权安全漏洞，允许未经验证的外部用户通过Punctual服务监听全局聊天标题流
 - 核验事实清单:
-  * 【核心事件】独立安全研究人员与谷歌Gemini开发团队：通过移除账户过滤参数，成功在未登录状态下获取其他用户的Gemini实时聊天标题更新
-  * 【起因与机理】Punctual实时通知后端将每用户事件的所有者权限误设为公开（is_public），且未对客户端订阅请求进行严格的身份所有权校验
-  * 【核心事实细节】研究人员在gemini.google.com利用IDOR机制发现实时任务更新通道存在过滤缺陷。
-  * 【各方立场与态度】后端Punctual服务将用户通知错误配置为is_public属性，导致缺乏有效的所有权验证。
+  * 【核心事件】安全研究员与Google Gemini工程与安全团队：发现并验证了未授权状态下可截获全球其他用户实时聊天标题更新的严重漏洞，随后谷歌完成修复
+  * 【起因与机理】后端通知系统在分配对象所有权时未对未认证会话进行严格的权限过滤（is_public配置失误）
+  * 【核心事实细节】漏洞成因：Gemini后端实时通知服务（Punctual）未对未登录会话做严格对象所有权过滤。
+  * 【涉及范围与推进】后续进展：漏洞已被安全研究员上报并经谷歌官方确认修复。
 
 ### Anthropic 拥有的开源 JavaScript 运行时 Bun 发布了 v1.5，带有一个提前编译器，据说可以将 Claude Code 的内存和 CPU 使用量各减少 40%
 - 落地页链接: https://ainewsradar.xyz/zh/news/5a90082841581697
@@ -289,26 +309,6 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
   * 【核心事实细节】Anthropic安全团队利用轻量化AI代理替代复杂分析工具进行逻辑漏洞挖掘。
   * 【各方立场与态度】验证了AI代理在攻克传统静态分析工具难以应对的程序不变量与深层语义逻辑方面的能力。
 
-### 印度数据中心高速增长迎分水岭
-- 落地页链接: https://ainewsradar.xyz/zh/news/dcdcaf0c66dddbe9
-- 原始信源: Financial Times (https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf)
-- 核心摘要: 经过18个月的爆发式增长，印度数据中心产业在2027年将面临电力瓶颈、环保诉讼与市场整合的严峻现实
-- 核验事实清单:
-  * 【核心事件】印度数据中心运营商及头部企业高管在印度市场：评估2027年行业从资本扩张向实体建设、电力保障及市场出清过渡的转型挑战
-  * 【起因与机理】前期资本疯狂涌入引发对电力供应、合规诉讼与投资回报周期的现实担忧
-  * 【商业与财务细节】前期超千亿美元投资推动数据中心产能极速扩张。
-  * 【各方立场与态度】行业将由资本承诺期转向基础设施实建与头部洗牌阶段。
-
-### Terray获1.57亿美元C轮融资
-- 落地页链接: https://ainewsradar.xyz/zh/news/f4460d70bceaec4f
-- 原始信源: Fierce Biotech (https://www.fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts)
-- 核心摘要: AI小分子药物研发企业Terray Therapeutics完成1.57亿美元C轮融资，由Apandion领投，Nvidia参投
-- 核验事实清单:
-  * 【核心事件】Terray Therapeutics公司首席执行官Jacob Berlin及投资方Apandion、Nvidia在美国洛杉矶：完成1.57亿美元C轮融资以扩展其专属分子化学数据集与代理式AI筛选平台
-  * 【起因与机理】加速AI驱动的小分子药物从早期计算筛选向临床试验阶段的转化
-  * 【关键数据与实测】C轮融资金额达1.57亿美元，由Apandion领投并获Nvidia支持。
-  * 【行业影响与走向】核心CNS管线正加速向临床一期推进，并深化与大型药企合作。
-
 ---
 
 ## 第二部分：开发者落地工具全量评测
@@ -317,8 +317,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/ec23da403ef6a589
 - 官方/开源地址: https://github.com/AlexsJones/llmfit?ref=ainewsradar
 - 一句话亮点: 数百个模型和提供商。一个命令即可查找您的硬件上运行的内容。
-- 核心概览: llmfit 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,896 Stars，总计 41,735 Stars）。数百个模型和提供商。一个命令即可查找您的硬件上运行的内容。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,896 Stars (总星标 41,735)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: llmfit 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,707 Stars，总计 41,736 Stars）。数百个模型和提供商。一个命令即可查找您的硬件上运行的内容。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,707 Stars (总星标 41,736)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/AlexsJones/llmfit.git`
 
@@ -326,35 +326,53 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/a50483d6d48e5dad
 - 官方/开源地址: https://github.com/KeygraphHQ/shannon?ref=ainewsradar
 - 一句话亮点: Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员。它分析您的源代码，识别攻击向量，并执行真实的漏洞利用来证明漏洞
-- 核心概览: shannon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,915 Stars，总计 54,966 Stars）。Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员。它分析您的源代码，识别攻击向量，并执行真实的漏洞利用来证明漏洞，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,915 Stars (总星标 54,966)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: shannon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,771 Stars，总计 54,968 Stars）。Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员。它分析您的源代码，识别攻击向量，并执行真实的漏洞利用来证明漏洞，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,771 Stars (总星标 54,968)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/KeygraphHQ/shannon.git`
+
+### AiToEarn
+- 落地页链接: https://ainewsradar.xyz/zh/tools/b03d5512468ad6bb
+- 官方/开源地址: https://github.com/yikart/AiToEarn?ref=ainewsradar
+- 一句话亮点: 让我们用AI来赚钱吧！
+- 核心概览: AiToEarn 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,518 Stars，总计 30,645 Stars）。让我们用AI来赚钱吧！，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,518 Stars (总星标 30,645)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/yikart/AiToEarn.git`
 
 ### worldmonitor
 - 落地页链接: https://ainewsradar.xyz/zh/tools/957a8f6c9376c92a
 - 官方/开源地址: https://github.com/koala73/worldmonitor?ref=ainewsradar
 - 一句话亮点: 开源实时全球情报仪表板、REST API 和 MCP 服务器 — 实时地缘政治、冲突、运输瓶颈、市场和国家风险。
-- 核心概览: worldmonitor 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,563 Stars，总计 95,868 Stars）。开源实时全球情报仪表板、REST API 和 MCP 服务器 — 实时地缘政治、冲突、运输瓶颈、市场和国家风险。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,563 Stars (总星标 95,868)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: worldmonitor 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,992 Stars，总计 95,868 Stars）。开源实时全球情报仪表板、REST API 和 MCP 服务器 — 实时地缘政治、冲突、运输瓶颈、市场和国家风险。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,992 Stars (总星标 95,868)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/koala73/worldmonitor.git`
 
 ### hindsight
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dc3e46e4e947984c
 - 官方/开源地址: https://github.com/hindsightai/hindsight?ref=ainewsradar
-- 一句话亮点: 事后诸葛亮：代理记忆可以学习
-- 核心概览: hindsight 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,527 Stars，总计 75,371 Stars）。事后诸葛亮：代理记忆可以学习，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,527 Stars (总星标 75,371)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 一句话亮点: 事后诸葛亮：智能体的学习记忆
+- 核心概览: hindsight 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,602 Stars，总计 75,373 Stars）。事后诸葛亮：智能体的学习记忆，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,602 Stars (总星标 75,373)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/hindsightai/hindsight.git`
+
+### hexstrike-ai
+- 落地页链接: https://ainewsradar.xyz/zh/tools/860331592eed9cd9
+- 官方/开源地址: https://github.com/0x4m4/hexstrike-ai?ref=ainewsradar
+- 一句话亮点: HexStrike AI MCP Agents 是一款先进的 MCP 服务器，可让 AI 代理（Claude、GPT、Copilot 等）自主运行 150 多个
+- 核心概览: hexstrike-ai 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,683 Stars，总计 16,149 Stars）。HexStrike AI MCP Agents 是一款先进的 MCP 服务器，可让 AI 代理（Claude、GPT、Copilot 等）自主运行 150 多个网络安全工具，以实现自动化连接，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,683 Stars (总星标 16,149)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/0x4m4/hexstrike-ai.git`
 
 ### orca
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6c89713cdc5e36bb
 - 官方/开源地址: https://github.com/stablyai/orca?ref=ainewsradar
 - 一句话亮点: Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。
-- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +19,157 Stars，总计 198,792 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +19,157 Stars (总星标 198,792)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: orca 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +19,558 Stars，总计 198,827 Stars）。Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +19,558 Stars (总星标 198,827)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/stablyai/orca.git`
 
@@ -362,8 +380,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/60ff2010aa4a95f7
 - 官方/开源地址: https://github.com/NousResearch/hermes-agent?ref=ainewsradar
 - 一句话亮点: 与您共同成长的代理商
-- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,944 Stars，总计 274,864 Stars）。与您共同成长的代理商，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,944 Stars (总星标 274,864)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: hermes-agent 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +3,706 Stars，总计 274,870 Stars）。与您共同成长的代理商，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,706 Stars (总星标 274,870)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/NousResearch/hermes-agent.git`
 
@@ -371,8 +389,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/dfc8bd812481c2fd
 - 官方/开源地址: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - 一句话亮点: 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、A
-- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,755 Stars，总计 23,380 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,755 Stars (总星标 23,380)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: magnitude 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,510 Stars，总计 23,389 Stars）。开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel、，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,510 Stars (总星标 23,389)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -380,8 +398,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/e21d2d70afbdb63c
 - 官方/开源地址: https://github.com/Leonxlnx/cinetic?ref=ainewsradar
 - 一句话亮点: 在您的编码代理的指导下，通过代码进行电影放映和动作设计。
-- 核心概览: cinetic 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,162 Stars，总计 6,814 Stars）。在您的编码代理的指导下，通过代码进行电影放映和动作设计。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,162 Stars (总星标 6,814)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: cinetic 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +4,287 Stars，总计 6,840 Stars）。在您的编码代理的指导下，通过代码进行电影放映和动作设计。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,287 Stars (总星标 6,840)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Leonxlnx/cinetic.git`
 
@@ -389,8 +407,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/311f66af6eda47c3
 - 官方/开源地址: https://github.com/shanraisshan/claude-code-best-practice?ref=ainewsradar
 - 一句话亮点: 从氛围编码到代理工程 - 实践使克劳德变得完美
-- 核心概览: claude-code-best-practice 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +4,166 Stars，总计 74,424 Stars）。从氛围编码到代理工程 - 实践使克劳德变得完美，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,166 Stars (总星标 74,424)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: claude-code-best-practice 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +4,495 Stars，总计 74,433 Stars）。从氛围编码到代理工程 - 实践使克劳德变得完美，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,495 Stars (总星标 74,433)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/shanraisshan/claude-code-best-practice.git`
 
@@ -398,8 +416,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/512e025f705d6a7c
 - 官方/开源地址: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - 一句话亮点: 红队自主黑客代理
-- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +9,188 Stars，总计 21,082 Stars）。红队自主黑客代理，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +9,188 Stars (总星标 21,082)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
+- 核心概览: Decepticon 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +9,491 Stars，总计 21,100 Stars）。红队自主黑客代理，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +9,491 Stars (总星标 21,100)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -407,8 +425,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6023b4e32cecd07e
 - 官方/开源地址: https://futureagi.com?ref=ainewsradar
 - 一句话亮点: 用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)
-- 核心概览: omega 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,630 Stars，总计 2,487 Stars）。用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,630 Stars (总星标 2,487)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: omega 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +1,627 Stars，总计 2,487 Stars）。用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,627 Stars (总星标 2,487)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/omega.git`
 
@@ -416,8 +434,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/fe2cb26e6766533f
 - 官方/开源地址: https://omp.sh?ref=ainewsradar
 - 一句话亮点: ⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。
-- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,896 Stars，总计 41,568 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,896 Stars (总星标 41,568)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: oh-my-pi 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,898 Stars，总计 41,571 Stars）。⌥ 连接 IDE 的编码代理。由 Stencil Labs 构建。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,898 Stars (总星标 41,571)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/oh-my-pi.git`
 
@@ -425,8 +443,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/5b3c521c1eb6c61f
 - 官方/开源地址: https://opencli.info/?ref=ainewsradar
 - 一句话亮点: 让任何网站成为您的 CLI 并为 AI 代理（Claude Code、Cursor、MCP）自动化您登录的 Chrome。 170 多个内置站点适配器 + 通用
-- 核心概览: OpenCLI 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,638 Stars，总计 33,653 Stars）。让任何网站成为您的 CLI 并为 AI 代理（Claude Code、Cursor、MCP）自动化您登录的 Chrome。 170 多个内置站点适配器 + 通用浏览器原语。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,638 Stars (总星标 33,653)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: OpenCLI 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +1,638 Stars，总计 33,654 Stars）。让任何网站成为您的 CLI 并为 AI 代理（Claude Code、Cursor、MCP）自动化您登录的 Chrome。 170 多个内置站点适配器 + 通用浏览器原语。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,638 Stars (总星标 33,654)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/OpenCLI.git`
 
@@ -443,8 +461,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0965d6bbae64e97a
 - 官方/开源地址: https://lymvista.github.io/DeskDive/?ref=ainewsradar
 - 一句话亮点: 适用于 Linux、Windows 和 macOS 的 OpenAI Skydive 开源约 10-14 MB Rust 替代方案。 <6 毫秒捕获，DeepS
-- 核心概览: DeskDive 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,140 Stars，总计 4,500 Stars）。适用于 Linux、Windows 和 macOS 的 OpenAI Skydive 开源约 10-14 MB Rust 替代方案。 <6 毫秒捕获，DeepSeek / Gemini Live / Ollama / 任何型号 + stdio MCP。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,140 Stars (总星标 4,500)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: DeskDive 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +4,146 Stars，总计 4,507 Stars）。适用于 Linux、Windows 和 macOS 的 OpenAI Skydive 开源约 10-14 MB Rust 替代方案。 <6 毫秒捕获，DeepSeek / Gemini Live / Ollama / 任何型号 + stdio MCP。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +4,146 Stars (总星标 4,507)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/DeskDive.git`
 
@@ -452,8 +470,8 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 落地页链接: https://ainewsradar.xyz/zh/tools/7a3170ba6d51d19e
 - 官方/开源地址: https://vibetrading.wiki/?ref=ainewsradar
 - 一句话亮点: “Vibe-Trading：您的个人交易代理”
-- 核心概览: Vibe-Trading 是一款专注于 💼 金融看盘·求职与生活 的开源 AI 工具（本周新增 +2,655 Stars，总计 41,033 Stars）。“Vibe-Trading：您的个人交易代理”，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,655 Stars (总星标 41,033)', '🎯 针对 💼 金融看盘·求职与生活 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: Vibe-Trading 是一款专注于 💼 金融看盘·求职与生活 的开源 AI 工具（本周新增 +2,657 Stars，总计 41,037 Stars）。“Vibe-Trading：您的个人交易代理”，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,657 Stars (总星标 41,037)', '🎯 针对 💼 金融看盘·求职与生活 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💼 金融看盘·求职与生活 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/Vibe-Trading.git`
 
@@ -487,9 +505,9 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 ### ppt-master
 - 落地页链接: https://ainewsradar.xyz/zh/tools/bb9ac6458e9aef22
 - 官方/开源地址: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
-- 一句话亮点: AI 将文档或主题转化为真实的原生 PowerPoint 演示文稿，具有原生形状、过渡和动画、按需提供数据支持的图表和表格、音频和
-- 核心概览: ppt-master 是一款专注于 📊 办公文档与 PPT 的开源 AI 工具（本周新增 +11,332 Stars，总计 85,820 Stars）。AI 将文档或主题转化为真实的原生 PowerPoint 演示文稿，具有原生形状、过渡和动画、按需提供数据支持的图表和表格、音频和，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +11,332 Stars (总星标 85,820)', '🎯 针对 📊 办公文档与 PPT 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 一句话亮点: AI 将文档或主题转化为真实的原生 PowerPoint 演示文稿 — 具有原生形状、过渡和动画、按需提供数据支持的图表和表格、音频和
+- 核心概览: ppt-master 是一款专注于 📊 办公文档与 PPT 的开源 AI 工具（本周新增 +11,332 Stars，总计 85,821 Stars）。AI 将文档或主题转化为真实的原生 PowerPoint 演示文稿 — 具有原生形状、过渡和动画、按需提供数据支持的图表和表格、音频和，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +11,332 Stars (总星标 85,821)', '🎯 针对 📊 办公文档与 PPT 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 📊 办公文档与 PPT 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/ppt-master.git`
 
@@ -519,24 +537,6 @@ Jellyfish：由于用户选择了 Claude，Grok 在 Grok Build（以前称为 Cu
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,935 Stars (总星标 9,864)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，开箱即用']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/PurpleDoubleD/locally-uncensored.git`
-
-### experiential
-- 落地页链接: https://ainewsradar.xyz/zh/tools/7e527bdc9dba1f57
-- 官方/开源地址: https://github.com/experientiallabs/experiential?ref=ainewsradar
-- 一句话亮点: Experiential 是适用于 BYOK、自托管和 1000 多个市场模型的开源、零加价网关。它会从您的流量中学习以降低成本，推荐投注
-- 核心概览: experiential 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +2,345 Stars，总计 24,432 Stars）。Experiential 是适用于 BYOK、自托管和 1000 多个市场模型的开源、零加价网关。它会从您的流量中学习以降低成本，推荐投注，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,345 Stars (总星标 24,432)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，开箱即用']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/experientiallabs/experiential.git`
-
-### HeyGen Identity Vault
-- 落地页链接: https://ainewsradar.xyz/zh/tools/070a8ba12f842aa0
-- 官方/开源地址: https://www.producthunt.com/products/heygen?ref=ainewsradar
-- 一句话亮点: 保护您的肖像免受未经授权的人工智能头像的侵害
-- 核心概览: HeyGen Identity Vault 是一款专注于 🤖 智能体工作流编排 的创新 AI 神器。保护您的肖像免受未经授权的人工智能头像的侵害，旨在通过生成式 AI 大幅提升工作与创作流转效率。
-- 功能矩阵: ['针对 🤖 智能体工作流编排 场景深度调优与工程封装', '支持 🟡 在线免安装试玩，开箱即用', '结构化操作界面，极简人机交互体验']
-- 适用人群与场景: 适合追求极致开箱即用体验、直接在 Web 端运行的创作者与企业团队
-- 快速启动指令: `免安装 · 点击官网直接在线运行`
 
 ---
 

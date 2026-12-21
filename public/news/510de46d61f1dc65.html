@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>I got a live feed of everyone&#x27;s Gemini chat… | AI News Radar</title>
-  <meta name="description" content="Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to">
+  <meta name="description" content="A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC">
   <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, I got a live feed of everyone&#x27;s Gemini chat titles,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="I got a live feed of everyone&#x27;s Gemini chat… | AI News Radar">
-  <meta property="og:description" content="Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to">
+  <meta property="og:description" content="A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC">
   <meta property="og:image" content="https://paul.koeck.dev/og/gemini-chat-titles.png">
   <meta property="og:image:secure_url" content="https://paul.koeck.dev/og/gemini-chat-titles.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/510de46d61f1dc65">
   <meta name="twitter:title" content="I got a live feed of everyone&#x27;s Gemini chat… | AI News Radar">
-  <meta name="twitter:description" content="Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to">
+  <meta name="twitter:description" content="A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC">
   <meta name="twitter:image" content="https://paul.koeck.dev/og/gemini-chat-titles.png">
   <meta property="twitter:image" content="https://paul.koeck.dev/og/gemini-chat-titles.png">
   <meta name="twitter:image:alt" content="I got a live feed of everyone&#x27;s Gemini chat titles">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="Hacker News">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/510de46d61f1dc65">
-  <meta name="citation_abstract" content="Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to">
+  <meta name="citation_abstract" content="A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "I got a live feed of everyone&#x27;s Gemini chat titles",
-"description": "Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to",
+"description": "A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC",
 "image": [
 "https://paul.koeck.dev/og/gemini-chat-titles.png"
 ],
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "If Gemini sent a title update for your chat over this feed, it could show up in my browser. I didnât need your user ID, a link to your chat, or even a Google account.\n\nSay I know the ID of one of your Gemini chats. Can I do anything with it?\n\nThatâs roughly what I was trying to figure out. I was poking around gemini.google.com, Googleâs AI chat app, doing some pretty standard IDOR checks.\n\nTurns out I could skip the whole âsay I know the IDâ bit.\n\nGemini would happily send it to me. And it would throw in the title of the chat while the task was still running.\n\nSome things you ask Gemini to do take a while. You can go off and do something else, and when the task finishes, the browser gets an update.\n\nWhat caught my eye was how Gemini described the updates it wanted. Every change has an object path, basically a list of typed values. A watch can match just the beginning of that path. And right there, in the bit my browser was asking for, was my own user ID.\n\nWhich got me wondering. Was I only seeing my own updates because those were the only ones I was allowed to see? Or were they just the only ones my browser had asked for?\n\nI left out the filter for my account. I figured Iâd get an error.\n\nThe watch opened just fine. Then updates started coming in for chats that werenât mine.\n\nOkay, so how much of this was tied to my Google account? I tried the same thing signed out. No cookies, no OAuth token.\n\nThere were four HTTP requests in my proof of concept. The first two set up a Punctual session and opened a WebChannel. I got a session token and a channel ID back, which sounds a lot more reassuring than it was. All Iâd established at that point was that I was the same client across requests. I was still signed out.\n\nAnd that distinction ended up being pretty useful when I went back to check the fix.\n\nIt was there. I got to see it work.\n\nPunctual gives each object an owner. When I asked for private objects while signed out, I got exactly what Iâd expected earlier.\n\n[16] UNAUTHENTICATED But Geminiâs per-user notifications had their owner set to is_public. My user ID was part of the path Punctual used to match events. It didnât make those events private.\n\nI also wanted to rule out the service just echoing something Iâd sent it. Hereâs how the controls in my report played out.\n\nI used a script to count incoming events. I didnât read through anyone elseâs titles or open their chats.\n\nIâd expect a task update to tell me which chat changed. Maybe a conversation ID, a turn ID and a new status.\n\nHave a look at objectPath.parts[2].string in the example below. Thatâs the actual text of the chat title Gemini generated from the prompt. It was already there when the task was still marked in_progress.\n\nPick a row to see its JSON, or hit Replay. I made up the titles, IDs and timings. The field names, types and order of the path components come from the masked event in my report. The trace is abbreviated, just like it was there.\n\nThereâs quite a bit more in there. changeTimeMicros tells you when the change happened. You get a version, flags for direct delivery and replay, and even timestamps for when Spanner committed a write and a tailer picked it up.\n\nBut the field Iâd really like you to look at is parts[0].\n\nIf you saw Vienna to Zurich by Train in someoneâs Gemini sidebar, you might ask when theyâre going on holiday.\n\nNow scroll back up and click Zurich Salary After Tax. Then Notice Period in Austria. Check the first value in the path each time.\n\nAt this point you might be wondering whether theyâre coming back.\n\nThat first value was a stable pseudonymous identifier. It didnât give me a name, but it did tell me I could leave the basil plant out of the story.\n\nTo be clear, the events didnât contain full prompts or Geminiâs replies. I couldnât pull up someoneâs entire chat history from this feed. But think about why Gemini gives your chats titles in the first place. Youâre supposed to be able to tell what you talked about without opening them.\n\nGoogle marked the bug as fixed on November 19. On November 28, I ran my original test again, still signed out.\n\nSo far, exactly what Iâd seen before the fix. Then I waited. No conversation events came through. The other Gemini topics Iâd reported stayed quiet too.\n\nI donât know what Google changed internally. If I were writing the regression test for this, though, Iâd want one more browser open. The chat ownerâs.\n\nLeak The owner gets the update. So do both unintended recipients.\n\nInconclusive The signed-out client sees nothing. Neither does the owner. We have no evidence the update was ever delivered.\n\nPass The owner receives the expected event. Both other clients stay quiet.\n\nTry switching from Offline to Owner only. From the signed-out browser, those look exactly the same. You need to see the owner get the update to know youâve actually tested the access check.\n\nI went into this wondering who could open a Gemini chat. Next time, Iâm checking who gets told it changed.\n\nGoogle accepted the report and filed a bug with the product team.\n\nI confirmed the fix with my original test.\n\nGoogleâs Vulnerability Reward Program confirmed the reward.\n\nI let Google know I planned to publish this write-up.\n\nIâm a security researcher and developer in Vienna. When Iâm not looking for bugs in other peopleâs software, Iâm busy putting them in my own.\n\nLeave your name blank to post as Anonymous. Comments with links go to review. LogSnag sends your message to the author, including posts awaiting review. Privacy",
 "wordCount": 999,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google, Amazon",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google, Meta",
 "isBasedOn": "https://paul.koeck.dev/writeups/gemini-chat-titles?ref=ainewsradar",
 "about": [
 {
@@ -165,8 +165,8 @@
 "mentions": [
 {
 "@type": "Organization",
-"name": "Amazon",
-"sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
+"name": "Meta",
+"sameAs": "https://en.wikipedia.org/wiki/Meta_Platforms"
 },
 {
 "@type": "Thing",
@@ -183,7 +183,7 @@
 "name": "What are the key facts regarding I got a live feed of everyone's Gemini chat titles?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Independent security researcher and Google Gemini dev team: Bypassed authentication filters to stream real-time chat titles of other users without logging in Backend Punctual notification objects misconfigured owner permissions as is_public without validating client ownership on subscription requests Researcher identified filtering flaws in real-time task update channels via IDOR testing on gemini.google.com. Backend Punctual service misconfigured user notifications as is_public, lacking proper ownership validation."
+"text": "Security researcher and Google Gemini engineering/security teams: Identified and verified a vulnerability allowing unauthenticated streaming of global user chat titles, subsequently patched by Google Improper object ownership enforcement and overly permissive event subscriptions in the notification layer Vulnerability cause: Backend real-time notification framework lacked strict ownership checks for unauthenticated sessions. Resolution: The security flaw was responsibly disclosed and patched by Google."
 }
 },
 {
@@ -191,7 +191,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "AI service providers implementing low-latency bidirectional streaming architectures frequently introduce authorization vulnerabilities due to a disconnect between multi-tenant state synchronization and object-level access control. This incident highlights that cloud-based AI platforms often prioritize streaming responsiveness over rigorous multi-tenant privilege isolation."
+"text": "This incident highlights how rapid architectural shifts toward asynchronous, real-time event streaming in AI platforms often introduce critical access control blind spots in underlying middleware. As AI applications process sensitive user metadata at scale, rigorous authorization auditing for live notification channels is paramount."
 }
 }
 ]
@@ -260,7 +260,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to intercept real-time chat title updates from other users by bypassing Punctual session filters.
+            A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebChannel notification framework, an unauthenticated attacker without cookies or OAuth tokens could
           </p>
         </div>
 
@@ -270,7 +270,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Independent security researcher and Google Gemini dev team: Bypassed authentication filters to stream real-time chat titles of other users without logging in</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Backend Punctual notification objects misconfigured owner permissions as is_public without validating client ownership on subscription requests</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Researcher identified filtering flaws in real-time task update channels via IDOR testing on gemini.google.com.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Backend Punctual service misconfigured user notifications as is_public, lacking proper ownership validation.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Security researcher and Google Gemini engineering/security teams: Identified and verified a vulnerability allowing unauthenticated streaming of global user chat titles, subsequently patched by Google</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Improper object ownership enforcement and overly permissive event subscriptions in the notification layer</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Fact Detail]</strong> Vulnerability cause: Backend real-time notification framework lacked strict ownership checks for unauthenticated sessions.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Resolution: The security flaw was responsibly disclosed and patched by Google.</li>
           </ul>
         </section>
         
@@ -382,7 +382,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">AI service providers implementing low-latency bidirectional streaming architectures frequently introduce authorization vulnerabilities due to a disconnect between multi-tenant state synchronization and object-level access control. This incident highlights that cloud-based AI platforms often prioritize streaming responsiveness over rigorous multi-tenant privilege isolation.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This incident highlights how rapid architectural shifts toward asynchronous, real-time event streaming in AI platforms often introduce critical access control blind spots in underlying middleware. As AI applications process sensitive user metadata at scale, rigorous authorization auditing for live notification channels is paramount.</p>
         </div>
         
 
@@ -480,7 +480,7 @@
       id: "510de46d61f1dc65",
       type: "news",
       title: "I got a live feed of everyone&#x27;s Gemini chat titles",
-      snippet: "Security researchers discovered a severe access control flaw in Google&#x27;s Gemini application during IDOR checks, allowing unauthenticated attackers to",
+      snippet: "A security researcher discovered a critical IDOR and access control flaw in Google Gemini&#x27;s web application. By exploiting the real-time Punctual WebC",
       url: window.location.href,
       image_url: "https://paul.koeck.dev/og/gemini-chat-titles.png"
     };
