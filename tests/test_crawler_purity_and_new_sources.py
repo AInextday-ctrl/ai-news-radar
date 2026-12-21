@@ -356,6 +356,18 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
             processor._RUNTIME_DEAD_MODELS.discard("gemini-3.1-flash-lite")
             processor._RUNTIME_DEAD_MODELS.discard("gemini-helium")
 
+    def test_finance_newsletter_roundup_and_telegram_cta_blocked(self) -> None:
+        from crawlers.content_filters import is_low_value_roundup_or_promo, is_newsletter_or_promo_noise
+
+        self.assertTrue(
+            is_low_value_roundup_or_promo(
+                title="Bitcoin quantum plan",
+                url="https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan",
+            )
+        )
+        self.assertTrue(is_newsletter_or_promo_noise("ETMarkets.com is now on Telegram. For fastest news alerts..."))
+        self.assertTrue(is_newsletter_or_promo_noise("For all the latest headlines, follow our Google News channel online or via the app."))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

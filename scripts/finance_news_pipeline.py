@@ -1693,7 +1693,15 @@ def run_finance_pipeline(
 
     by_id: Dict[str, Dict[str, Any]] = {}
     for it in prev_items + reused_items + enriched_new:
-        if not isinstance(it, dict) or not it.get("id") or len(it.get("paragraphs") or []) < 3:
+        if not isinstance(it, dict) or not it.get("id"):
+            continue
+        if is_low_value_roundup_or_promo(
+            title=str(it.get("title_en") or it.get("title") or ""),
+            url=str(it.get("url") or ""),
+        ):
+            continue
+        scrub_poisoned_news_item(it)
+        if len(it.get("paragraphs") or []) < 3:
             continue
         ok_rel, _ = is_strictly_economic_finance_article(
             title=str(it.get("title_en") or it.get("title") or ""),
@@ -1794,7 +1802,19 @@ def run_finance_pipeline(
         archive_items = load_json_safe(ARCHIVE_FINANCE_PATH, [])
         if not isinstance(archive_items, list):
             archive_items = []
-        arch_map = {it["id"]: it for it in archive_items if isinstance(it, dict) and it.get("id")}
+        arch_map: Dict[str, Dict[str, Any]] = {}
+        for it in archive_items:
+            if not isinstance(it, dict) or not it.get("id"):
+                continue
+            if is_low_value_roundup_or_promo(
+                title=str(it.get("title_en") or it.get("title") or ""),
+                url=str(it.get("url") or ""),
+            ):
+                continue
+            scrub_poisoned_news_item(it)
+            if len(it.get("paragraphs") or []) < 3:
+                continue
+            arch_map[it["id"]] = it
         for it in merged_items:
             arch_map[it["id"]] = it
         archive_sorted = sorted(arch_map.values(), key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:600]

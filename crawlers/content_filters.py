@@ -138,11 +138,11 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
     def _is_noise_para(t: str) -> bool:
         if not t:
             return True
-        return (
-            is_newsletter_or_promo_noise(t)
-            or is_paywall_or_login_noise(t)
+        return bool(
+            _NEWSLETTER_PROMO_UNION.search(t)
+            or _PAYWALL_LOGIN_UNION.search(t)
+            or _WATERMARK_CLI_UNION.search(t)
             or any(rx.search(t) for rx in PHOTO_CAPTION_INDICATORS)
-            or is_editorial_noise_or_watermark(t)
         )
 
     # 1. Clean English & Chinese paragraph arrays (migrating inline image credits out of body -> cover caption)
@@ -313,6 +313,7 @@ ROUNDUP_URL_RES = [
     re.compile(r"/research-reports/?$", re.I),
     re.compile(r"/pricing/?$", re.I),
     re.compile(r"/(?:sponsored|partner-content|brand-studio|paid-post|advertorial|webinars?|deals)/", re.I),
+    re.compile(r"theblock\.co/newsletters/", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
 ]
 
@@ -521,7 +522,7 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bthis\s+is\s+an\s+edition\s+of\s+[^.\n]{3,90}\s+newsletter\.\s*read\s+previous\s+newsletters\s+here\b", re.I),
     re.compile(r"\bfor\s+all\s+the\s+latest\s+headlines,?\s*follow\s+our\s+google\s+news\s+channel\b", re.I),
     re.compile(r"获取最新头条新闻[，,]\s*请在线或通过应用程序关注我们的谷歌新闻频道"),
-    re.compile(r"\bsubscribe\s+to\s+our\s+telegram\s+feeds\b|\bsubscribe\s+to\s+et\s+prime\b|\blisten\s+to\s+this\s+article\s+in\s+summarized\s+format\b", re.I),
+    re.compile(r"\bsubscribe\s+to\s+our\s+telegram\s+feeds\b|\betmarkets\.com\s+is\s+now\s+on\s+telegram\b|\bsubscribe\s+to\s+et\s+prime\b|\blisten\s+to\s+this\s+article\s+in\s+summarized\s+format\b", re.I),
     re.compile(r"阅读全文\s*→\s*免费阅读|每个工作日提供欧盟和美国市场开盘简报"),
     re.compile(r"\bare\s+ai-generated\s+and\s+reviewed\s+by\s+[^.\n]{2,40}\s+editorial\s+team\b|\bfor\s+educational\s+purposes\s+and\s+does\s+not\s+constitute\s+investment\s+advice\b", re.I),
     re.compile(r"由\s*ai\s*生成并由[^。]{2,35}编辑团队审核|内容仅供教育目的[，,]并不构成投资建议", re.I),
