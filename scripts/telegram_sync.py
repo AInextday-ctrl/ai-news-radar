@@ -53,7 +53,28 @@ from scripts.news_quality_scorer import score_news_article
 MASTER_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
 FINANCE_DATA_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
 LEDGER_PATH = os.path.join(WORKSPACE_DIR, "data", "telegram_pushed_ledger.json")
+GEMINI_MODELS_CONFIG_PATH = os.path.join(WORKSPACE_DIR, "data", "gemini_models.json")
 SITE_BASE_URL = os.getenv("SITE_BASE_URL", "https://ainewsradar.xyz").rstrip("/")
+
+
+def load_gemini_models_payload() -> Optional[Dict[str, Any]]:
+    """Read compact daily-probed Gemini model manifest for Worker D1 auto-sync."""
+    if not os.path.exists(GEMINI_MODELS_CONFIG_PATH):
+        return None
+    try:
+        with open(GEMINI_MODELS_CONFIG_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        chain = [str(m).strip() for m in (data.get("active_chain") or []) if str(m).strip()]
+        if not chain:
+            return None
+        return {
+            "checked_at": str(data.get("checked_at") or ""),
+            "active_chain": chain[:8],
+            "retired_models": [str(m).strip() for m in (data.get("retired_models") or []) if str(m).strip()],
+            "quota_zero_models": [str(m).strip() for m in (data.get("quota_zero_models") or []) if str(m).strip()],
+        }
+    except Exception:
+        return None
 
 PREMIUM_SOURCES = {
     "Bloomberg",
@@ -664,6 +685,17 @@ def sync_to_worker(
 
     total_inserted = 0
     total_updated = 0
+    gemini_models_payload = load_gemini_models_payload()
+    if not items and gemini_models_payload:
+        resp = requests.post(
+            endpoint,
+            headers=headers,
+            json={"items": [], "gemini_models": gemini_models_payload},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        print(f"🤖 [Telegram Sync] Synced Gemini model config only: {gemini_models_payload['active_chain']}")
+        return 0, 0
     for i in range(0, len(items), batch_size):
         batch = items[i : i + batch_size]
         is_first = i == 0
@@ -680,6 +712,8 @@ def sync_to_worker(
             "replace_practical_hub": replace_practical_hub if is_first else False,
             "replace_celebrity": replace_celebrity if is_first else False,
         }
+        if is_first and gemini_models_payload:
+            payload["gemini_models"] = gemini_models_payload
         resp = requests.post(endpoint, headers=headers, json=payload, timeout=30)
         resp.raise_for_status()
         data = resp.json()
@@ -809,7 +843,7 @@ def main() -> None:
         print("ℹ️ [Telegram Sync] TG_WORKER_URL or TG_SYNC_SECRET not configured; skipping safely.")
         return
 
-    if not items and not args.push_digest and not args.push_finance_digest:
+    if not items and not args.push_digest and not args.push_finance_digest and not load_gemini_models_payload():
         print("✅ [Telegram Sync] No new incremental items to sync.")
         return
 

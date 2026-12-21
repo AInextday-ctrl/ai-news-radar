@@ -58,7 +58,7 @@ pip install -r requirements.txt
 复制 `.env.example` 为 `.env`：
 ```env
 GEMINI_API_KEY=你的Gemini_API_Key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 > 可前往 [Google AI Studio](https://aistudio.google.com/) 免费创建 API Key。
 

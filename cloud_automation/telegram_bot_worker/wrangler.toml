@@ -60,7 +60,7 @@ FINANCE_VIP_COOLDOWN_MINS = "45"
 # Base EVM RPC endpoint (free public endpoint, or replace with Alchemy/QuickNode URL)
 BASE_RPC_URL = "https://mainnet.base.org"
 TRONGRID_BASE_URL = "https://api.trongrid.io"
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = "auto"
 
 # =========================================================================
 # Track 02 Dedicated Worker: Macro & Finance Radar (@GlobalMacroRadar / @MacroFinanceRadarBot)
@@ -114,7 +114,7 @@ FINANCE_BREAKING_COOLDOWN_MINS = "90"
 FINANCE_VIP_COOLDOWN_MINS = "45"
 BASE_RPC_URL = "https://mainnet.base.org"
 TRONGRID_BASE_URL = "https://api.trongrid.io"
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = "auto"
 
 # Required Secrets (set via `npx wrangler secret put <NAME>`):
 # - TG_BOT_TOKEN              : Bot token from @BotFather

@@ -278,6 +278,49 @@ class TestNewIsolatedCrawlersAndPurity(unittest.TestCase):
         self.assertIn("Analysts expect steady rates.", joined_en)
         self.assertIn("全球央行官员释放明确信号。", joined_zh)
 
+    def test_daily_gemini_model_sync_and_circuit_breaker(self) -> None:
+        from datetime import datetime, timedelta, timezone
+        from unittest.mock import patch
+        import processor
+        from scripts.sync_gemini_models import classify_candidate_tiers, is_cache_fresh
+
+        v1 = [
+            "gemini-2.5-flash",
+            "gemini-3.1-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash",
+            "gemini-4-argon",
+            "gemini-4-helium",
+            "gemini-4-hydrogen",
+            "gemini-helium",
+            "gemini-2.5-flash-image",
+        ]
+        v1beta = v1 + ["gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-decision-2"]
+        fast, fallback = classify_candidate_tiers(v1, v1beta)
+        self.assertEqual(fast, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"])
+        self.assertEqual(fallback[0], "gemini-helium")
+        self.assertNotIn("gemini-2.5-flash", fast + fallback)
+        self.assertNotIn("gemini-4-argon", fast + fallback)
+        self.assertNotIn("gemini-3-flash-preview", fast + fallback)
+        self.assertNotIn("gemini-2.5-flash-image", fast + fallback)
+        self.assertNotIn("gemini-decision-2", fast + fallback)
+
+        now = datetime.now(timezone.utc)
+        self.assertTrue(is_cache_fresh({"checked_at": (now - timedelta(hours=2)).isoformat(), "active_chain": ["gemini-3.5-flash-lite"]}, ttl_hours=24.0, now_utc=now))
+        self.assertFalse(is_cache_fresh({"checked_at": (now - timedelta(hours=25)).isoformat(), "active_chain": ["gemini-3.5-flash-lite"]}, ttl_hours=24.0, now_utc=now))
+
+        try:
+            with patch.dict(os.environ, {"GEMINI_MODEL": "auto"}, clear=False):
+                chain_before = processor.get_gemini_model_chain()
+                self.assertEqual(chain_before[0], "gemini-3.5-flash-lite")
+                self.assertNotIn("gemini-3-flash-preview", chain_before)
+                self.assertTrue(processor.mark_gemini_model_unhealthy("gemini-3.1-flash-lite", RuntimeError("HTTP 404 NOT_FOUND")))
+                self.assertNotIn("gemini-3.1-flash-lite", processor.get_gemini_model_chain())
+                self.assertFalse(processor.mark_gemini_model_unhealthy("gemini-helium", RuntimeError("HTTP 503 high demand")))
+        finally:
+            processor._RUNTIME_DEAD_MODELS.discard("gemini-3.1-flash-lite")
+            processor._RUNTIME_DEAD_MODELS.discard("gemini-helium")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

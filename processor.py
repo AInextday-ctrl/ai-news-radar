@@ -20,7 +20,7 @@ import os
 import re
 import json
 import logging
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any, Optional, Set, Tuple
 import httpx
 
 logger = logging.getLogger(__name__)
@@ -41,31 +41,103 @@ GEMINI_MODEL_CHAIN = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest",
-    "gemini-3-flash-preview",
+    "gemini-helium",
     "gemini-3.6-flash",
-    "gemini-3.5-flash",
 ]
-_UNSTABLE_OR_DEPRECATED_MODELS = {
+_UNSTABLE_OR_DEPRECATED_MODELS: Set[str] = {
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "gemini-flash-latest",
+    "gemini-3-flash-preview",
     "gemini-3.5-flash",
-    "gemini-3.6-flash",
     "gemini-3.7-flash",
     "gemini-3.8-flash",
+    "gemini-4-argon",
 }
 MODEL_NAME = "gemini-3.5-flash-lite"
+GEMINI_MODELS_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "gemini_models.json")
+_GEMINI_MODELS_CACHE: Dict[str, Any] = {"mtime": -1.0, "chain": [], "retired": set()}
+_RUNTIME_DEAD_MODELS: Set[str] = set()
+
+
+def _load_dynamic_gemini_models() -> Tuple[List[str], Set[str]]:
+    """Load daily-probed Gemini model chain from `data/gemini_models.json` (zero-overhead mtime cache)."""
+    try:
+        mtime = os.path.getmtime(GEMINI_MODELS_CONFIG_PATH)
+    except OSError:
+        return [], set()
+    if mtime == _GEMINI_MODELS_CACHE.get("mtime"):
+        return list(_GEMINI_MODELS_CACHE.get("chain") or []), set(_GEMINI_MODELS_CACHE.get("retired") or set())
+    try:
+        with open(GEMINI_MODELS_CONFIG_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        chain = [str(m).strip() for m in (data.get("active_chain") or []) if str(m).strip()]
+        retired = {
+            str(m).strip()
+            for m in list(data.get("retired_models") or []) + list(data.get("quota_zero_models") or [])
+            if str(m).strip()
+        }
+        _GEMINI_MODELS_CACHE["mtime"] = mtime
+        _GEMINI_MODELS_CACHE["chain"] = chain
+        _GEMINI_MODELS_CACHE["retired"] = retired
+        return list(chain), set(retired)
+    except Exception:
+        return [], set()
+
+
+def mark_gemini_model_unhealthy(model_name: str, exc_or_msg: Any) -> bool:
+    """Circuit-break permanently retired (404 / NOT_FOUND) models for this process."""
+    m = str(model_name or "").strip()
+    if not m:
+        return False
+    code = getattr(exc_or_msg, "code", None) or getattr(exc_or_msg, "status_code", None)
+    msg = str(exc_or_msg or "").upper()
+    if (
+        code == 404
+        or "NOT_FOUND" in msg
+        or "NO LONGER AVAILABLE" in msg
+        or "HTTP 404" in msg
+        or "404 NOT" in msg
+        or bool(re.search(r"\b404\b", msg))
+    ):
+        _RUNTIME_DEAD_MODELS.add(m)
+        return True
+    return False
 
 
 def get_gemini_model_chain(preferred: Optional[str] = None) -> List[str]:
-    """Return ordered deduplicated Gemini models prioritizing live verified 200-OK Flash-Lite tiers."""
-    pref = (preferred or os.getenv("GEMINI_MODEL") or MODEL_NAME).strip()
-    if preferred is None and pref in _UNSTABLE_OR_DEPRECATED_MODELS:
-        pref = MODEL_NAME
+    """Return ordered deduplicated Gemini models combining daily probed config + safe static fallback."""
+    dynamic_chain, dynamic_retired = _load_dynamic_gemini_models()
+    blocked = _UNSTABLE_OR_DEPRECATED_MODELS | dynamic_retired | _RUNTIME_DEAD_MODELS
+
+    pref = ""
+    if preferred is not None:
+        raw_pref = str(preferred).strip()
+        if raw_pref and raw_pref.lower() != "auto":
+            pref = raw_pref
+    else:
+        env_pref = os.getenv("GEMINI_MODEL", "").strip()
+        if env_pref and env_pref.lower() != "auto" and env_pref not in blocked:
+            pref = env_pref
+
+    candidates: List[str] = []
+    if pref:
+        candidates.append(pref)
+    candidates.extend(dynamic_chain)
+    candidates.extend(GEMINI_MODEL_CHAIN)
+
     ordered: List[str] = []
-    for m in [pref] + GEMINI_MODEL_CHAIN:
-        if m and m not in ordered and (m == preferred or m not in _UNSTABLE_OR_DEPRECATED_MODELS):
+    for m in candidates:
+        if not m or m in ordered:
+            continue
+        if preferred is not None and m == pref:
             ordered.append(m)
+            continue
+        if m not in blocked:
+            ordered.append(m)
+
+    if not ordered:
+        return list(GEMINI_MODEL_CHAIN)
     return ordered
 
 
@@ -126,7 +198,12 @@ def generate_content_with_failover(
                     return resp
             except Exception as exc:
                 last_err = exc
+                if mark_gemini_model_unhealthy(model_name, exc):
+                    continue
                 err_s = str(exc).upper()
+                # Zero quota for this specific model on free tier -> try next model on same key
+                if "LIMIT: 0" in err_s or "LIMIT:0" in err_s:
+                    continue
                 # Quota exhausted on this project key -> switch immediately to next API key
                 if "RESOURCE_EXHAUSTED" in err_s or "429" in err_s:
                     break

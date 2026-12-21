@@ -684,7 +684,7 @@ def _call_finance_gemini(prompt: str, timeout_ms: int = 25000) -> Optional[str]:
         return None
     try:
         from google.genai import types
-        from processor import get_gemini_model_chain, make_gemini_client
+        from processor import get_gemini_model_chain, make_gemini_client, mark_gemini_model_unhealthy
 
         client = make_gemini_client(api_key, timeout_ms=timeout_ms)
         cfg = types.GenerateContentConfig(
@@ -698,7 +698,11 @@ def _call_finance_gemini(prompt: str, timeout_ms: int = 25000) -> Optional[str]:
                 if txt:
                     return txt
             except Exception as exc:
+                if mark_gemini_model_unhealthy(model_name, exc):
+                    continue
                 err_s = str(exc).upper()
+                if "LIMIT: 0" in err_s or "LIMIT:0" in err_s:
+                    continue
                 if "RESOURCE_EXHAUSTED" in err_s or "429" in err_s or "API_KEY_INVALID" in err_s:
                     return None
                 continue

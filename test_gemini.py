@@ -21,26 +21,15 @@ def test_gemini():
         print("💡 请先在项目根目录的 .env 文件中填入从 https://aistudio.google.com/ 获取的 Key。")
         return False
 
-    preferred_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    candidates = [
-        preferred_model,
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite",
-        "gemini-flash-lite-latest",
-        "gemini-3-flash-preview",
-        "gemini-3.6-flash",
-    ]
-    # Deduplicate while preserving order
-    models_to_try = []
-    for m in candidates:
-        if m not in models_to_try:
-            models_to_try.append(m)
+    from processor import get_gemini_model_chain, make_gemini_client
 
-    print(f"🔑 正在使用 API Key 测试连接 Google Gemini (优先: {preferred_model})...")
-    
+    preferred_model = os.getenv("GEMINI_MODEL", "auto")
+    models_to_try = get_gemini_model_chain()
+
+    print(f"🔑 正在使用 API Key 测试连接 Google Gemini (优先: {preferred_model} -> 实际链路: {models_to_try})...")
+
     try:
-        from google import genai
-        client = genai.Client(api_key=api_key)
+        client = make_gemini_client(api_key, timeout_ms=15000)
         
         last_error = None
         for m in models_to_try:

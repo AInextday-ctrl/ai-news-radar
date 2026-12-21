@@ -4553,3 +4553,71 @@ test("Telegram push cooldowns enforce >=30m hard floor across AI/Finance public 
     "Cooldown-deferred articles must NEVER be marked pushed_public/pushed_vip = 1"
   );
 });
+
+test("/internal/sync persists daily Gemini model config to D1 and translator honors auto dynamic chain", async () => {
+  const { getGeminiModelChain, resetGeminiModelCacheForTests } = await import("../src/translator.js");
+  resetGeminiModelCacheForTests();
+  const stateMap = new Map();
+  const mockEnv = {
+    SYNC_SECRET: "unit-sync-secret",
+    GEMINI_MODEL: "auto",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) {
+            this._args = args;
+            return this;
+          },
+          async first() {
+            if (sql.includes("FROM system_state")) {
+              return stateMap.has(this._args[0]) ? { value: stateMap.get(this._args[0]) } : null;
+            }
+            return null;
+          },
+          async all() {
+            return { results: [] };
+          },
+          async run() {
+            if (sql.includes("system_state")) {
+              stateMap.set(this._args[0], this._args[1]);
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+
+  const req = new Request("https://bot.example/internal/sync", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer unit-sync-secret",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      items: [],
+      gemini_models: {
+        checked_at: "2026-12-21T05:00:00Z",
+        active_chain: ["gemini-4-flash-lite", "gemini-3.5-flash-lite", "gemini-helium"],
+        retired_models: ["gemini-3.1-flash-lite"],
+        quota_zero_models: ["gemini-4-neon"],
+      },
+    }),
+  });
+
+  const resp = await worker.fetch(req, mockEnv);
+  assert.equal(resp.status, 200);
+  const body = await resp.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.geminiModelsSynced, true);
+  assert.ok(stateMap.has("gemini_model_config"));
+
+  const chain = await getGeminiModelChain(mockEnv);
+  assert.equal(chain[0], "gemini-4-flash-lite");
+  assert.ok(chain.includes("gemini-helium"));
+  assert.ok(!chain.includes("gemini-3.1-flash-lite"), "Retired model from D1 must be filtered out");
+  assert.ok(!chain.includes("gemini-3-flash-preview"), "Deprecated preview model must be excluded");
+  assert.ok(!chain.includes("auto"), "'auto' sentinel must never be passed as a model ID");
+  resetGeminiModelCacheForTests();
+});

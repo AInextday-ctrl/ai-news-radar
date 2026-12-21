@@ -5,7 +5,78 @@
  *   and cached permanently in D1 `article_translations(article_id, lang)`.
  */
 
+import { getSystemState } from "./db.js";
 import { getLangMeta } from "./i18n.js";
+
+const DEFAULT_GEMINI_MODEL_CHAIN = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-helium",
+  "gemini-3.6-flash",
+];
+const BLOCKED_GEMINI_MODELS = new Set([
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-flash-latest",
+  "gemini-3-flash-preview",
+  "gemini-3.5-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-4-argon",
+]);
+const MODEL_CONFIG_TTL_MS = 5 * 60 * 1000;
+let _modelConfigCache = { fetchedAt: 0, chain: [], retired: new Set() };
+const _runtimeDeadModels = new Set();
+
+export async function getGeminiModelChain(env) {
+  const now = Date.now();
+  let dynamicChain = _modelConfigCache.chain;
+  let dynamicRetired = _modelConfigCache.retired;
+
+  if (env?.DB && typeof env.DB.prepare === "function" && now - _modelConfigCache.fetchedAt > MODEL_CONFIG_TTL_MS) {
+    try {
+      const raw = await getSystemState(env, "gemini_model_config", "");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        dynamicChain = Array.isArray(parsed?.active_chain)
+          ? parsed.active_chain.map((m) => String(m || "").trim()).filter((m) => /^gemini-[a-z0-9.-]+$/i.test(m))
+          : [];
+        const retiredArr = [
+          ...(Array.isArray(parsed?.retired_models) ? parsed.retired_models : []),
+          ...(Array.isArray(parsed?.quota_zero_models) ? parsed.quota_zero_models : []),
+        ];
+        dynamicRetired = new Set(retiredArr.map((m) => String(m || "").trim()).filter(Boolean));
+      } else {
+        dynamicChain = [];
+        dynamicRetired = new Set();
+      }
+      _modelConfigCache = { fetchedAt: now, chain: dynamicChain, retired: dynamicRetired };
+    } catch {
+      // non-fatal on mock/restricted DB handles
+    }
+  }
+
+  const blocked = new Set([...BLOCKED_GEMINI_MODELS, ...dynamicRetired, ..._runtimeDeadModels]);
+  const envPref = String(env?.GEMINI_MODEL || "").trim();
+  const candidates = [
+    ...(envPref && envPref.toLowerCase() !== "auto" && !blocked.has(envPref) ? [envPref] : []),
+    ...dynamicChain,
+    ...DEFAULT_GEMINI_MODEL_CHAIN,
+  ];
+  const ordered = [];
+  for (const m of candidates) {
+    if (m && !ordered.includes(m) && !blocked.has(m)) {
+      ordered.push(m);
+    }
+  }
+  return ordered.length ? ordered : [...DEFAULT_GEMINI_MODEL_CHAIN];
+}
+
+export function resetGeminiModelCacheForTests() {
+  _modelConfigCache = { fetchedAt: 0, chain: [], retired: new Set() };
+  _runtimeDeadModels.clear();
+}
 
 function parseJsonArray(raw) {
   try {
@@ -47,18 +118,11 @@ async function _callGeminiJson(env, prompt, timeoutMs = 15000) {
   const keys = getTranslateApiKeys(env);
   if (!keys.length) return null;
 
-  const modelChain = [
-    ...new Set([
-      env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-      "gemini-3.5-flash-lite",
-      "gemini-3.1-flash-lite",
-      "gemini-flash-lite-latest",
-      "gemini-3-flash-preview",
-    ]),
-  ];
+  const modelChain = await getGeminiModelChain(env);
 
   const badKeys = new Set();
   for (const model of modelChain) {
+    let modelNotFound = false;
     for (const apiKey of keys) {
       if (badKeys.has(apiKey)) continue;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -91,16 +155,27 @@ async function _callGeminiJson(env, prompt, timeoutMs = 15000) {
           badKeys.add(apiKey);
           continue;
         }
-        // Rate-limited (429) on this key's GCP project -> immediately try next key on same model
+        // Retired/missing model (404) -> circuit-break in this isolate and move to next model
+        if (res.status === 404) {
+          _runtimeDeadModels.add(model);
+          modelNotFound = true;
+          break;
+        }
+        // Rate-limited (429) on this key's GCP project -> try next key, unless free-tier limit: 0
         if (res.status === 429) {
+          const errTxt = await res.text().catch(() => "");
+          if (/limit:\s*0\b/i.test(errTxt)) {
+            break;
+          }
           continue;
         }
-        // Model-level issue (404/500/502/503) -> move to next model in fallback chain
+        // Model-level issue (500/502/503) -> move to next model in fallback chain
         break;
       } catch {
         clearTimeout(timer);
       }
     }
+    if (modelNotFound) continue;
   }
   return null;
 }

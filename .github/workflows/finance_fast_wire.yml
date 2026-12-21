@@ -48,7 +48,7 @@ jobs:
         id: crawl
         env:
           FINANCE_API_KEY: ${{ secrets.FINANCE_API_KEY }}
-          GEMINI_MODEL: 'gemini-3.5-flash-lite'
+          GEMINI_MODEL: 'auto'
           PYTHONIOENCODING: 'utf-8'
         run: |
           python scripts/finance_news_pipeline.py --fast-cloud --max-per-source 4 --total-limit 24

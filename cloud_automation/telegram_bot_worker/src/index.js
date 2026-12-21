@@ -43,9 +43,39 @@ async function handleArticleSync(request, env) {
   }
   await ensureDualTrackSchema(env);
   const body = await request.json().catch(() => null);
+
+  // Persist daily-probed Gemini model chain into shared D1 so both Workers auto-adapt without redeploy
+  let geminiModelsSynced = false;
+  const gm = body?.gemini_models;
+  if (gm && Array.isArray(gm.active_chain)) {
+    const cleanChain = gm.active_chain
+      .map((m) => String(m || "").trim())
+      .filter((m) => /^gemini-[a-z0-9.-]+$/i.test(m))
+      .slice(0, 8);
+    if (cleanChain.length) {
+      const cleanRetired = (Array.isArray(gm.retired_models) ? gm.retired_models : [])
+        .map((m) => String(m || "").trim())
+        .filter((m) => /^gemini-[a-z0-9.-]+$/i.test(m));
+      const cleanQuotaZero = (Array.isArray(gm.quota_zero_models) ? gm.quota_zero_models : [])
+        .map((m) => String(m || "").trim())
+        .filter((m) => /^gemini-[a-z0-9.-]+$/i.test(m));
+      await setSystemState(
+        env,
+        "gemini_model_config",
+        JSON.stringify({
+          checked_at: String(gm.checked_at || new Date().toISOString()),
+          active_chain: cleanChain,
+          retired_models: cleanRetired,
+          quota_zero_models: cleanQuotaZero,
+        })
+      );
+      geminiModelsSynced = true;
+    }
+  }
+
   const items = Array.isArray(body?.items) ? body.items : [];
   if (!items.length) {
-    return jsonResp({ ok: true, inserted: 0, updated: 0 });
+    return jsonResp({ ok: true, inserted: 0, updated: 0, geminiModelsSynced });
   }
 
   const nowIso = new Date().toISOString();

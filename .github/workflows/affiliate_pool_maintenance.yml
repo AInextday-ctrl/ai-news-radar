@@ -49,7 +49,7 @@ jobs:
           GEMINI_API_KEY_NEWS: ${{ secrets.GEMINI_API_KEY_NEWS }}
           GEMINI_API_KEY_NEWS2: ${{ secrets.GEMINI_API_KEY_NEWS2 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_MODEL: 'gemini-3.5-flash-lite'
+          GEMINI_MODEL: 'auto'
           PYTHONIOENCODING: 'utf-8'
         run: |
           DISCOVER_FLAG=""
