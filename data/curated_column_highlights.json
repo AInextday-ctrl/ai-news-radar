@@ -1,132 +1,130 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-22 21:55:27 UTC",
+  "generated_at": "2026-12-22 22:23:20 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-22 21:55:27 UTC",
+      "updated_at": "2026-12-22 22:23:20 UTC",
       "headline_item": {
-        "id": "1ea2055c4ac4e9cf",
+        "id": "4ea608489c983c96",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美情报机构发现伊朗无人机搭载英伟达芯片",
-        "title_en": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
-        "source": "The New York Times",
-        "author": "Sheera Frenkel, Julian E. Barnes, and Natan Odenheimer",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_33fc4f9f34655418.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_33fc4f9f34655418.jpg",
-        "published_at": "2026-12-22T21:40:01+00:00",
-        "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
-        "event_summary_zh": "美国情报官员证实，在中东拦截的伊朗无人机中发现了英伟达Jetson芯片，系通过东南亚和中国等中间商走私获得",
-        "event_summary_en": "U.S. defense officials recently discovered Nvidia Jetson Orin and Thor AI chips inside intercepted Iranian attack drones in the Middle East. Investigations trace the components through multi-layered middleman networks in Southeast Asia and China into heavily sanctioned Iran, where they powered military systems targeting U.S. forces. This finding has triggered intense congressional scrutiny regarding semiconductor export controls and global supply chain vulnerabilities.",
+        "title_zh": "AI伴侣设备Friend开启激进定价，年费近1.2万美元",
+        "title_en": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+        "source": "TechCrunch",
+        "author": "Sarah Perez",
+        "cover_image": "https://ainewsradar.xyz/images/tc_156a66c69249fb38.jpg",
+        "image_url": "https://ainewsradar.xyz/images/tc_156a66c69249fb38.jpg",
+        "published_at": "2026-12-22T22:05:02+00:00",
+        "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+        "event_summary_zh": "初创公司Friend将AI挂坠定位转型为AI代理，并推出极高的订阅定价，旨在覆盖高昂的模型推理成本",
+        "event_summary_en": "AI startup Friend is pivoting its wearable pendant into an autonomous agent capable of web browsing and purchasing. Founder Avi Schiffmann announced a new pricing model, charging up to $999 per month for the hardware-software bundle, justifying the cost by citing high monthly inference expenses ranging from $500 to $900 per active user.",
         "core_facts_zh": [
-          "【核心事件】美国情报机构与国防官员、英伟达首席执行官黄仁勋、美国商务部长霍华德·卢特尼克：伊朗无人机非法搭载英伟达先进AI芯片并袭击美军，引发对全球半导体走私与合规监管漏洞的调查",
-          "【起因与机理】尖端AI芯片经由东南亚及中国等中间商网络流出，暴露了多层贸易制裁在执行层面的巨大漏洞",
-          "【核心事实细节】美军在中东拦截的伊朗无人机中检出英伟达Jetson Orin及Jetson Thor等高端AI芯片。",
-          "【各方立场与态度】美国国会及商务部长霍华德·卢特尼克正面临关于出口管制漏洞与供应链监管的严厉质询。"
+          "【核心事件】Friend创始人Avi Schiffmann在消费者电子产品市场：将设备转型为AI代理，并设置每月999美元的硬件订阅价格",
+          "【起因与机理】应对极高的实时AI推理算力成本",
+          "【关键数据与实测】定价逻辑：通过999美元月费覆盖高达500-900美元的单用户推理算力。",
+          "【各方立场与态度】市场策略：承认当前成本高昂，将产品定义为高端体验。"
         ],
         "core_facts_en": [
-          "[Core Event] U.S. defense officials, Nvidia CEO Jensen Huang, Commerce Secretary Howard Lutnick: Iranian drones powered by smuggled Nvidia AI chips targeted U.S. forces, prompting intense scrutiny over export control loopholes",
-          "[Root Cause & Mechanism] Advanced semiconductor leakage via Southeast Asian and Chinese middleman networks bypassed strict multi-layered trade sanctions",
-          "[Key Fact Detail] Nvidia Jetson AI chips discovered inside intercepted Iranian military drones in the Middle East.",
-          "[Key Position & Outlook] Intense congressional pressure and scrutiny directed at semiconductor export controls and enforcement loopholes."
+          "[Core Event] Avi Schiffmann, Founder of Friend (Consumer electronics market): Pivoting to AI agent with a $999/month subscription",
+          "[Root Cause & Mechanism] To cover high real-time AI inference computing costs",
+          "[Key Metrics] Pricing logic: $999 monthly fee to offset $500-$900 in per-user inference costs.",
+          "[Key Position & Outlook] Market strategy: Positioning as a premium, high-cost experience."
         ],
-        "industry_impact_zh": "该事件彻底戳穿了单靠终端合规审查无法堵住军民两用技术外溢的幻想，东南亚及中国香港等转口贸易节点的灰色地带已成为制裁漏洞重灾区。随着英伟达等芯片巨头面临国会两党合围质问，未来美国商务部势必收紧对边缘计算及具身智能硬件的海外出货追踪门槛，供应链溯源成本将呈指数级上升。",
-        "industry_impact_en": "This incident shatters the illusion that destination-based compliance alone can contain dual-use technology proliferation, highlighting gray-market transshipment hubs in Southeast Asia as major regulatory blind spots. As chipmakers face intense bipartisan congressional pressure, the U.S. Department of Commerce is expected to dramatically tighten overseas tracking requirements for edge-computing and robotics hardware, exponentially increasing compliance overhead across the supply chain."
+        "industry_impact_zh": "此案例揭示了当前消费级AI硬件在算力成本与用户付费意愿之间的严重错位，将推理成本直接转嫁给消费者的定价策略属于“死亡螺旋”式冒险。若缺乏极高的任务成功率支撑，此类产品难以逃脱小众极客玩具的宿命。",
+        "industry_impact_en": "This case highlights the critical disconnect between compute costs and consumer willingness to pay in the AI hardware sector; attempting to pass raw inference costs directly to users is a precarious strategy. Without exceptionally high task success rates, such products are unlikely to transcend the niche hobbyist market."
       },
       "headlines": [
         {
-          "id": "1ea2055c4ac4e9cf",
+          "id": "4ea608489c983c96",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "美情报机构发现伊朗无人机搭载英伟达芯片",
+          "title_zh": "AI伴侣设备Friend开启激进定价，年费近1.2万美元",
+          "title_en": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+          "source": "TechCrunch",
+          "author": "Sarah Perez",
+          "cover_image": "https://ainewsradar.xyz/images/tc_156a66c69249fb38.jpg",
+          "image_url": "https://ainewsradar.xyz/images/tc_156a66c69249fb38.jpg",
+          "published_at": "2026-12-22T22:05:02+00:00",
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+          "event_summary_zh": "初创公司Friend将AI挂坠定位转型为AI代理，并推出极高的订阅定价，旨在覆盖高昂的模型推理成本",
+          "event_summary_en": "AI startup Friend is pivoting its wearable pendant into an autonomous agent capable of web browsing and purchasing. Founder Avi Schiffmann announced a new pricing model, charging up to $999 per month for the hardware-software bundle, justifying the cost by citing high monthly inference expenses ranging from $500 to $900 per active user.",
+          "core_facts_zh": [
+            "【核心事件】Friend创始人Avi Schiffmann在消费者电子产品市场：将设备转型为AI代理，并设置每月999美元的硬件订阅价格",
+            "【起因与机理】应对极高的实时AI推理算力成本",
+            "【关键数据与实测】定价逻辑：通过999美元月费覆盖高达500-900美元的单用户推理算力。",
+            "【各方立场与态度】市场策略：承认当前成本高昂，将产品定义为高端体验。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Avi Schiffmann, Founder of Friend (Consumer electronics market): Pivoting to AI agent with a $999/month subscription",
+            "[Root Cause & Mechanism] To cover high real-time AI inference computing costs",
+            "[Key Metrics] Pricing logic: $999 monthly fee to offset $500-$900 in per-user inference costs.",
+            "[Key Position & Outlook] Market strategy: Positioning as a premium, high-cost experience."
+          ],
+          "industry_impact_zh": "此案例揭示了当前消费级AI硬件在算力成本与用户付费意愿之间的严重错位，将推理成本直接转嫁给消费者的定价策略属于“死亡螺旋”式冒险。若缺乏极高的任务成功率支撑，此类产品难以逃脱小众极客玩具的宿命。",
+          "industry_impact_en": "This case highlights the critical disconnect between compute costs and consumer willingness to pay in the AI hardware sector; attempting to pass raw inference costs directly to users is a precarious strategy. Without exceptionally high task success rates, such products are unlikely to transcend the niche hobbyist market."
+        },
+        {
+          "id": "4e300cf76fa56de6",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "延迟的网络规则使基础设施运营商处于待命状态",
+          "title_en": "Delayed Cyber Rules Leave Infrastructure Operators On Standby",
+          "source": "Wall Street Journal",
+          "author": "Wall Street Journal",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-22T21:45:18+00:00",
+          "url": "https://www.wsj.com/pro/cybersecurity/delayed-cyber-rules-leave-infrastructure-operators-on-standby-c4016732",
+          "event_summary_zh": "安全主管表示，长期悬而未决的网络攻击报告法的准备计划成本高昂，其中涉及大量猜测",
+          "event_summary_en": "Long delays implementing federal legislation shortening the window for reporting cyberattacks on critical infrastructure have water utilities.",
+          "core_facts_zh": [
+            "【核心事件】延迟的网络规则使基础设施运营商处于待命状态",
+            "【核心事实细节】安全主管表示，长期悬而未决的网络攻击报告法的准备计划成本高昂，其中涉及大量猜测。",
+            "【核心事实细节】Angus Loten / Wall Street Journal:。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Delayed Cyber Rules Leave Infrastructure Operators On Standby",
+            "[Context & Motivation] Long delays implementing federal legislation shortening the window for reporting cyberattacks on critical infrastructure have water utilities..",
+            "[Key Fact Detail] Delayed Cyber Rules Leave Infrastructure Operators On Standby."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
+        {
+          "id": "4d0cf04eb6164624",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美情报发现伊朗无人机内藏英伟达芯片",
           "title_en": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
           "source": "The New York Times",
           "author": "Sheera Frenkel, Julian E. Barnes, and Natan Odenheimer",
           "cover_image": "https://ainewsradar.xyz/images/nyt_33fc4f9f34655418.jpg",
           "image_url": "https://ainewsradar.xyz/images/nyt_33fc4f9f34655418.jpg",
           "published_at": "2026-12-22T21:40:01+00:00",
-          "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
-          "event_summary_zh": "美国情报官员证实，在中东拦截的伊朗无人机中发现了英伟达Jetson芯片，系通过东南亚和中国等中间商走私获得",
-          "event_summary_en": "U.S. defense officials recently discovered Nvidia Jetson Orin and Thor AI chips inside intercepted Iranian attack drones in the Middle East. Investigations trace the components through multi-layered middleman networks in Southeast Asia and China into heavily sanctioned Iran, where they powered military systems targeting U.S. forces. This finding has triggered intense congressional scrutiny regarding semiconductor export controls and global supply chain vulnerabilities.",
+          "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
+          "event_summary_zh": "美方在伊朗攻击性无人机中发现受限的英伟达芯片，揭示了复杂的全球非法技术走私网络",
+          "event_summary_en": "U.S. intelligence discovered Nvidia's Jetson Orin and Jetson Thor AI chips inside intercepted Iranian-made drones in the Middle East. Despite a long-standing U.S. embargo, these components were trafficked through middleman networks in Southeast Asia and China. Nvidia CEO Jensen Huang admitted to oversight challenges during congressional hearings, as Commerce Secretary Howard Lutnick faces scrutiny over export control enforcement.",
           "core_facts_zh": [
-            "【核心事件】美国情报机构与国防官员、英伟达首席执行官黄仁勋、美国商务部长霍华德·卢特尼克：伊朗无人机非法搭载英伟达先进AI芯片并袭击美军，引发对全球半导体走私与合规监管漏洞的调查",
-            "【起因与机理】尖端AI芯片经由东南亚及中国等中间商网络流出，暴露了多层贸易制裁在执行层面的巨大漏洞",
-            "【核心事实细节】美军在中东拦截的伊朗无人机中检出英伟达Jetson Orin及Jetson Thor等高端AI芯片。",
-            "【各方立场与态度】美国国会及商务部长霍华德·卢特尼克正面临关于出口管制漏洞与供应链监管的严厉质询。"
+            "【核心事件】英伟达CEO黄仁勋、美国商务部长霍华德·卢特尼克在中东冲突地区与美国国会听证会：伊朗军用无人机非法获取并应用英伟达先进AI芯片",
+            "【起因与机理】全球非法走私网络规避了美国长期的出口管制与贸易制裁",
+            "【核心事实细节】涉案芯片：英伟达Jetson Orin与Jetson Thor，主要用于机器人与自主系统。",
+            "【行业影响与走向】政策影响：加剧国会关于出口管制有效性的质疑，迫使厂商加强供应链审计。"
           ],
           "core_facts_en": [
-            "[Core Event] U.S. defense officials, Nvidia CEO Jensen Huang, Commerce Secretary Howard Lutnick: Iranian drones powered by smuggled Nvidia AI chips targeted U.S. forces, prompting intense scrutiny over export control loopholes",
-            "[Root Cause & Mechanism] Advanced semiconductor leakage via Southeast Asian and Chinese middleman networks bypassed strict multi-layered trade sanctions",
-            "[Key Fact Detail] Nvidia Jetson AI chips discovered inside intercepted Iranian military drones in the Middle East.",
-            "[Key Position & Outlook] Intense congressional pressure and scrutiny directed at semiconductor export controls and enforcement loopholes."
+            "[Core Event] Nvidia CEO Jensen Huang, U.S. Commerce Secretary Howard Lutnick: Iranian military drones utilizing smuggled Nvidia AI chips",
+            "[Root Cause & Mechanism] Sophisticated global smuggling networks circumventing U.S. export controls",
+            "[Key Fact Detail] Involved chips: Nvidia Jetson Orin and Thor, targeting robotics and autonomy.",
+            "[Industry Impact & Outlook] Policy impact: Heightened congressional scrutiny on export controls, forcing tighter supply chain audits."
           ],
-          "industry_impact_zh": "该事件彻底戳穿了单靠终端合规审查无法堵住军民两用技术外溢的幻想，东南亚及中国香港等转口贸易节点的灰色地带已成为制裁漏洞重灾区。随着英伟达等芯片巨头面临国会两党合围质问，未来美国商务部势必收紧对边缘计算及具身智能硬件的海外出货追踪门槛，供应链溯源成本将呈指数级上升。",
-          "industry_impact_en": "This incident shatters the illusion that destination-based compliance alone can contain dual-use technology proliferation, highlighting gray-market transshipment hubs in Southeast Asia as major regulatory blind spots. As chipmakers face intense bipartisan congressional pressure, the U.S. Department of Commerce is expected to dramatically tighten overseas tracking requirements for edge-computing and robotics hardware, exponentially increasing compliance overhead across the supply chain."
-        },
-        {
-          "id": "08dea58ace9a9661",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "前沿AI模型能力跃升：Claude Opus 5.6复杂任务实测表现",
-          "title_en": "Claude Opus 5.6 hands-on: across 5,327 computer-based real-world job tasks, 52% of its work was ready to use, 33% needed 30 minutes or less of fixes, and more",
-          "source": "One Useful Thing",
-          "author": "One Useful Thing",
-          "cover_image": "https://substackcdn.com/image/fetch/$s_!5I6v!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa19248e0-9a4b-4bd6-929f-27671e2596e8_2400x1350.jpeg",
-          "image_url": "https://substackcdn.com/image/fetch/$s_!5I6v!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa19248e0-9a4b-4bd6-929f-27671e2596e8_2400x1350.jpeg",
-          "published_at": "2026-12-22T20:25:01+00:00",
-          "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
-          "event_summary_zh": "最新实测显示Claude Opus 5.6在5327项真实工作任务中展现出卓越的自主判断与端到端交付能力",
-          "event_summary_en": "Researcher Ethan Mollick evaluated cutting-edge foundational models including Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Carbon across real-world workloads. Testing across 5,327 computer-based real-world tasks showed that Claude Opus 5.6 delivered 52% of work ready for immediate deployment and 33% requiring less than 30 minutes of adjustments. These models demonstrated breakthrough capabilities in multimodal video reasoning and autonomous agent execution, signaling a rapid paradigm shift toward AI systems capable of self-directed complex architecture design.",
-          "core_facts_zh": [
-            "【核心事件】学者Ethan Mollick与Anthropic、OpenAI、Google等模型研发机构：对Claude Opus 5.6等最新旗舰模型进行真实工作任务评测，验证其在复杂代理任务中的端到端交付与自主判断能力",
-            "【起因与机理】大模型在递归自我构建与多模态感知技术突破驱动下，能力曲线呈指数级陡峭上升",
-            "【关键数据与实测】Claude Opus 5.6在5327项真实计算机工作任务测试中实现52%即刻可用、33%仅需轻度修正的高效交付能力。",
-            "【各方立场与态度】AI辅助AI构建下一代模型的研发范式正在推动全行业能力曲线呈现垂直陡峭的指数级上升。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Researcher Ethan Mollick and AI labs including Anthropic, OpenAI, and Google: Evaluated Claude Opus 5.6 and competing flagship models across real computer tasks to measure autonomous execution and zero-shot readiness",
-            "[Root Cause & Mechanism] Exponential capability scaling driven by recursive self-improvement and advanced multimodal perception",
-            "[Key Metrics] Claude Opus 5.6 achieved 52% ready-to-use and 33% minor-fix-required success rates across 5,327 real-world computer tasks.",
-            "[Key Position & Outlook] The paradigm of AI-assisted AI development is accelerating capability curves along an exceptionally steep exponential trajectory."
-          ],
-          "industry_impact_zh": "当前头部大模型迭代速度已跨越单纯的参数规模竞争，进入“AI构建AI”的递归加速与强Agent化落地阶段。高达85%的直接可用或轻度修正交付率表明，智能体（Agent Swarms）对传统白领知识工作流的替代正从概念验证走向规模化生产部署，这对企业级软件架构和IT外包生态构成了颠覆性冲击。",
-          "industry_impact_en": "The current cadence of foundational model iteration has moved beyond pure parameter scaling into a recursive self-building and agentic deployment phase. With over 85% of complex work ready or requiring minimal edits, agent swarms are transitioning from proof-of-concept to scaled production deployment, posing disruptive challenges to traditional white-collar knowledge workflows and IT outsourcing ecosystems."
-        },
-        {
-          "id": "3238749fd1a54796",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "评估者警告称，Anthropic 的人工智能无法让人类完全监控",
-          "title_en": "Anthropic’s AI Infeasible For Humans To Fully Monitor, Evaluator Warns",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_anthropic-s-ai-infeasible-for-humans-to-.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_anthropic-s-ai-infeasible-for-humans-to-.jpg",
-          "published_at": "2026-12-22T19:55:04+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-ai-infeasible-for-humans-to-fully-monitor-evaluator-warns?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Nzk2Njg0MSwiZXhwIjoxNzk4NTcxNjQxLCJhcnRpY2xlSWQiOiJUUUZDU0tUOU5KTFUwMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.J44xtHsw8-LZsos0A59uWdA700KmLtdf8v4KAFJwrTo",
-          "event_summary_zh": "Anthropic 内部的一位独立评估员表示，人类无法充分监控该公司人工智能代理所做的一切。据彭博社报道，非营利性研究机构 METR 在周二发布的一份报告中得出了这一结论，引发了人们对仅靠第三方监管能走多远的质疑。 METR 发现了什么",
-          "event_summary_en": "An independent evaluator embedded inside Anthropic says humans cannot adequately monitor everything the company's AI agents do. METR, a nonprofit research institute, made the finding in a report published Tuesday, according to Bloomberg, raising questions about how far third-party oversight alone can go. What METR found METR said the sheer number of AI agents operating within Anthropic makes it impossible for people alone to track all activity. Anthropic staff delegate work to swarms of highly",
-          "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)：评估者警告称，Anthropic 的人工智能无法让人类完全监控",
-            "【起因与机理】据彭博社报道，非营利性研究机构 METR 在周二发布的一份报告中得出了这一结论，引发了人们对仅靠第三方监管能走多远的质疑。",
-            "【核心事实细节】评估者警告称，Anthropic 的人工智能无法让人类完全监控。",
-            "【行业研判】METR 发现了什么 METR 所说的绝对数字。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Bloomberg News: Anthropic’s AI Infeasible For Humans To Fully Monitor, Evaluator Warns",
-            "[Context & Motivation] An independent evaluator embedded inside Anthropic says humans cannot adequately monitor everything the company's AI agents do.",
-            "[Market & Financial Detail] METR, a nonprofit research institute, made the finding in a report published Tuesday, according to Bloomberg, raising questions about how far third-party oversight alone can go.",
-            "[Industry Analysis] Anthropic staff delegate work to swarms of highly."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "芯片非法流动至受制裁地区反映了高价值民用算力在供应链末端的监管真空。单纯依靠厂商合规性审查难以封堵拥有深厚资金背景的代理人网络，未来地缘监管将从企业端强制要求更严苛的设备指纹追踪与全球联网核验机制。",
+          "industry_impact_en": "The flow of chips into sanctioned regions reveals a regulatory vacuum at the end of the supply chain for high-value commercial compute. Corporate compliance alone is insufficient to block well-funded middleman networks; future geopolitical regulation will likely force stricter device fingerprinting and global connectivity-based verification mandates."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-22 21:55:29 UTC",
+      "updated_at": "2026-12-22 22:23:23 UTC",
       "author": "@IndieGameJoe",
       "author_handle": "@IndieGameJoe",
       "author_role_zh": "AI 先锋观察者",
@@ -141,10 +139,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "1.0M",
-        "likes": "8.2k",
-        "comments": "413",
-        "retweets": "729",
+        "views": "1.1M",
+        "likes": "8.3k",
+        "comments": "421",
+        "retweets": "744",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +158,7 @@
           "topic_en": "@IndieGameJoe",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.21,
+          "value_score": 163.31,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg"
@@ -176,10 +174,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "1.0M",
-            "likes": "8.2k",
-            "comments": "413",
-            "retweets": "729",
+            "views": "1.1M",
+            "likes": "8.3k",
+            "comments": "421",
+            "retweets": "744",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +195,7 @@
           "topic_en": "Mistral AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.25,
+          "value_score": 161.23,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg"
@@ -224,6 +222,43 @@
           "url": "https://x.com/MistralAI/status/2135411818650534072"
         },
         {
+          "id": "87062acc584c40d2",
+          "name": "@saranormous",
+          "handle": "@saranormous",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2104624169661124608/uQ5t8Dsx_200x200.jpg",
+          "topic_zh": "开源权重",
+          "topic_en": "Open Weights",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 157.76,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135387460926656512/img/7zU4LUhPTb_1ORvQ.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2135387460926656512/img/7zU4LUhPTb_1ORvQ.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2135387460926656512/vid/avc1/3840x2160/tHQ0FuGZM3q8k5IQ.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "13 - NVIDIA 作为关键基础设施公司\n12:48 - 重建信任和合规性\n17:30 - 开源是人工智能网络安全的关键\n19:51 - NVIDIA 的开放模型战略\n22:06 - 建立民主化、专业化的情报\n23:30 - NVIDIA 独特的领导架构\n27:30 - 继任计划和下一任首席执行官\n32:20 - NVIDIA 的管理团队作为分布式系统\n34:45 - 通过透明度赋权\n36:37 - Jensen 的下一章和 NVIDIA 的未来\n39:16 - 结论\n\n抄送：@GavinSBaker",
+          "event_context_en": "",
+          "quote_zh": "对话黄仁勋\n\n00:00 - 简介\n00:45 - 詹森的回归和个人反思\n02:05 - 赢得人工智能竞赛\n04:10 - 人工智能与经济重塑\n06:10 - NVIDIA 和美国国家安全局\n08:15 - 通过新的商业模式实现安全\n11:13 - NVIDIA 作为关键基础设施公司\n12:48 - 重建信任和合规性\n17:30 - 开源是人工智能网络安全的关键\n19:51 - NVIDIA 的开放模型战略\n22:06 - 建立民主化、专业化的情报\n23:30 - NVIDIA 独特的领导架构\n27:30 - 继任计划和下一任首席执行官\n32:20 - NVIDIA 的管理团队作为分布式系统\n34:45 - 通过透明度赋权\n36:37 - Jensen 的下一章和 NVIDIA 的未来\n39:16 - 结论\n\n抄送：@GavinSBaker",
+          "quote_en": "A Conversation With Jensen Huang\n\n00:00 - Introduction\n00:45 - Jensen's Return and Personal Reflections\n02:05 - Winning the AI Race\n04:10 - AI and Reshaping of the Economy\n06:10 - NVIDIA and American National Security\n08:15 - Security Through A New Business Model\n11:13 - NVIDIA as a Critical Infrastructure Company\n12:48 - Rebuilding Trust and Compliance\n17:30 - Open Source as Key to AI Cybersecurity\n19:51 - NVIDIA's Open Model Strategy\n22:06 - Building Democratized, Specialized Intelligence\n23:30 - NVIDIA's Unique Leadership Architecture\n27:30 - Succession Planning and the Next CEO\n32:20 - NVIDIA's Management Team as a Distributed System\n34:45 - Empowerment Through Transparency\n36:37 - Jensen's Next Chapter and NVIDIA's Future\n39:16 - Conclusion\n\ncc: @GavinSBaker",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "285.3k",
+            "likes": "2.3k",
+            "comments": "111",
+            "retweets": "381",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-22T14:53:47+00:00",
+          "url": "https://x.com/saranormous/status/2135388336135315630"
+        },
+        {
           "id": "viral_a58b8315e7703fde",
           "name": "HeyGen",
           "handle": "@HeyGen",
@@ -234,7 +269,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.92,
+          "value_score": 157.6,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg"
@@ -308,7 +343,7 @@
           "topic_en": "jasondainter",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.66,
+          "value_score": 157.33,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135389376439861248/img/9ypTcDA655Gh1H5M.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135389376439861248/img/9ypTcDA655Gh1H5M.jpg"
@@ -338,7 +373,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-22 21:55:29 UTC",
+      "updated_at": "2026-12-22 22:23:23 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -346,22 +381,22 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "40.1k",
-        "weekly_growth_zh": "本周暴增 +35,502 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+35,502 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +35,435 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+35,435 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +35,502 Stars (总星标 40,091)",
+          "📈 社区热度指数级飙升：本周新增 +35,435 Stars (总星标 40,103)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +35,502 stars this week (40,091 total)",
+          "📈 Exponential community momentum: +35,435 stars this week (40,103 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,22 +412,22 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "40.1k",
-          "weekly_growth_zh": "本周暴增 +35,502 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+35,502 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +35,435 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+35,435 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +35,502 Stars (总星标 40,091)",
+            "📈 社区热度指数级飙升：本周新增 +35,435 Stars (总星标 40,103)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +35,502 stars this week (40,091 total)",
+            "📈 Exponential community momentum: +35,435 stars this week (40,103 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -406,7 +441,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "204.7k",
+          "stars": "204.8k",
           "weekly_growth_zh": "本周暴增 +19,593 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,593 ★ this week · 24H Trending Breakout",
           "license": "MIT",
