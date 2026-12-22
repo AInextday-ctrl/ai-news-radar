@@ -1,132 +1,127 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-22 12:26:00 UTC",
+  "generated_at": "2026-12-22 13:24:00 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-22 12:26:00 UTC",
+      "updated_at": "2026-12-22 13:24:00 UTC",
       "headline_item": {
-        "id": "6bd544b8e85c2d7b",
-        "tag_zh": "💡 实战技巧",
-        "tag_en": "💡 Practical Skills",
-        "title_zh": "Anthropic发布Claude Opus 5.6工程实践指南",
-        "title_en": "How to prompt Claude Opus 5.6 according to Anthropic's new guide",
-        "source": "THE DECODER",
-        "author": "Jonathan Kemper",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_a327fded1df0f6bf.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_a327fded1df0f6bf.jpg",
-        "published_at": "2026-12-22T11:47:55+00:00",
-        "url": "https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide/",
-        "event_summary_zh": "Anthropic发布针对Claude Opus 5.6的模型引导指南，通过优化Prompt与CLAUDE.md规则提升长任务执行效率与自主性",
-        "event_summary_en": "Anthropic has released an optimization guide for Claude Opus 5.6 to address latency caused by frequent self-verification. Developers are advised to use specific CLAUDE.md rules, parallel command execution, and structured task planning to boost throughput in complex coding workflows.",
+        "id": "3ea2b6ad97304f46",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "人为 Openai 成本迫使 Perplexity Harvey 等科技公司发生变化",
+        "title_en": "Anthropic Openai Costs Force Changes At Tech Firms Like Perplexity Harvey",
+        "source": "Bloomberg",
+        "author": "Bloomberg",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-22T13:01:40+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-22/anthropic-openai-costs-force-changes-at-tech-firms-like-perplexity-harvey",
+        "event_summary_zh": "资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表",
+        "event_summary_en": "A look inside the balance sheets of some of tech's hottest companies.",
         "core_facts_zh": [
-          "【核心事件】Anthropic公司及Claude Code开发团队Addy Osmani在Anthropic官方开发者指南：发布针对Claude Opus 5.6的模型性能优化建议与Prompt工程实践",
-          "【起因与机理】新模型自我校验频率过高导致长任务耗时严重，需通过系统级限制进行干预",
-          "【核心事实细节】通过CLAUDE.md配置限制冗余的自动化测试套件。",
-          "【行业影响与走向】引入独立决策指令以应对多智能体协作中的误判风险。"
+          "【核心事件】OpenAI 官方团队：人为 Openai 成本迫使 Perplexity Harvey 等科技公司发生变化",
+          "【起因与机理】资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表。",
+          "【核心事实细节】资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表。 ——罗。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic and Addy Osmani (Claude Code team) (Official developer documentation): Published optimization guide and prompting strategies for Claude Opus 5.6",
-          "[Root Cause & Mechanism] The model's excessive self-verification slows down complex tasks, necessitating systemic prompt constraints",
-          "[Key Metrics] 6 has been available since December 21 and costs $4 per million input tokens and $20 per million output tokens.",
-          "[Key Position & Outlook] Implementing independent decision-making prompts to mitigate errors in multi-agent environments."
+          "[Core Event] Industry Leaders: Anthropic Openai Costs Force Changes At Tech Firms Like Perplexity Harvey",
+          "[Context & Motivation] A look inside the balance sheets of some of tech's hottest companies..",
+          "[Key Fact] Sources and docs: AI model costs push startups like Sierra, Harvey, Perplexity, and Rogo to negative gross margins in 2026; the first three are now positive&nbsp; &mdash;&nbsp; A look inside the balance sheets of some of tech's hottest companies."
         ],
-        "industry_impact_zh": "模型侧向自主化校验的演进虽提升了准确性，但也带来了严重的工程冗余，这标志着AI协作已从单纯的“模型能力竞赛”转向“工程化控制效率竞赛”。开发者需关注如何通过元指令配置，在模型自我进化与研发成本之间寻找新的平衡点。",
-        "industry_impact_en": "The shift toward autonomous verification improves model accuracy but introduces significant engineering overhead, signaling a transition from pure capability competition to AI operational efficiency. Developers must master meta-prompting to balance agent autonomy against computational and temporal costs."
+        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
       },
       "headlines": [
         {
-          "id": "6bd544b8e85c2d7b",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "Anthropic发布Claude Opus 5.6工程实践指南",
-          "title_en": "How to prompt Claude Opus 5.6 according to Anthropic's new guide",
-          "source": "THE DECODER",
-          "author": "Jonathan Kemper",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_a327fded1df0f6bf.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_a327fded1df0f6bf.jpg",
-          "published_at": "2026-12-22T11:47:55+00:00",
-          "url": "https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide/",
-          "event_summary_zh": "Anthropic发布针对Claude Opus 5.6的模型引导指南，通过优化Prompt与CLAUDE.md规则提升长任务执行效率与自主性",
-          "event_summary_en": "Anthropic has released an optimization guide for Claude Opus 5.6 to address latency caused by frequent self-verification. Developers are advised to use specific CLAUDE.md rules, parallel command execution, and structured task planning to boost throughput in complex coding workflows.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic公司及Claude Code开发团队Addy Osmani在Anthropic官方开发者指南：发布针对Claude Opus 5.6的模型性能优化建议与Prompt工程实践",
-            "【起因与机理】新模型自我校验频率过高导致长任务耗时严重，需通过系统级限制进行干预",
-            "【核心事实细节】通过CLAUDE.md配置限制冗余的自动化测试套件。",
-            "【行业影响与走向】引入独立决策指令以应对多智能体协作中的误判风险。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic and Addy Osmani (Claude Code team) (Official developer documentation): Published optimization guide and prompting strategies for Claude Opus 5.6",
-            "[Root Cause & Mechanism] The model's excessive self-verification slows down complex tasks, necessitating systemic prompt constraints",
-            "[Key Metrics] 6 has been available since December 21 and costs $4 per million input tokens and $20 per million output tokens.",
-            "[Key Position & Outlook] Implementing independent decision-making prompts to mitigate errors in multi-agent environments."
-          ],
-          "industry_impact_zh": "模型侧向自主化校验的演进虽提升了准确性，但也带来了严重的工程冗余，这标志着AI协作已从单纯的“模型能力竞赛”转向“工程化控制效率竞赛”。开发者需关注如何通过元指令配置，在模型自我进化与研发成本之间寻找新的平衡点。",
-          "industry_impact_en": "The shift toward autonomous verification improves model accuracy but introduces significant engineering overhead, signaling a transition from pure capability competition to AI operational efficiency. Developers must master meta-prompting to balance agent autonomy against computational and temporal costs."
-        },
-        {
-          "id": "7806db09739fc35c",
+          "id": "3ea2b6ad97304f46",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "AI驱动网络攻击激增，安全厂商响应能力告急",
-          "title_en": "AI-Enabled Cyberattacks Force Security Firms to Turn Away Clients",
+          "title_zh": "人为 Openai 成本迫使 Perplexity Harvey 等科技公司发生变化",
+          "title_en": "Anthropic Openai Costs Force Changes At Tech Firms Like Perplexity Harvey",
           "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_ai-cyberattacks-are-overwhelming-the-wor.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_ai-cyberattacks-are-overwhelming-the-wor.jpg",
-          "published_at": "2026-12-22T11:40:01+00:00",
-          "url": "https://www.bloomberg.com/news/features/2026-12-22/ai-cyberattacks-are-overwhelming-the-world-s-cyber-defense-firms",
-          "event_summary_zh": "受AI辅助攻击工具普及影响，全球网络安全企业Incident Response部门处理量激增，多家厂商被迫拒单",
-          "event_summary_en": "Driven by the proliferation of AI-powered automation and scaling capabilities, the cybersecurity industry is facing a response crisis. Firms such as Palo Alto Networks, TeamT5, and LevelBlue are experiencing surging demand, forcing them to turn away clients. Google Threat Intelligence predicts fully autonomous AI attacks will emerge within 3-6 months.",
+          "author": "Bloomberg",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-22T13:01:40+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-22/anthropic-openai-costs-force-changes-at-tech-firms-like-perplexity-harvey",
+          "event_summary_zh": "资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表",
+          "event_summary_en": "A look inside the balance sheets of some of tech's hottest companies.",
           "core_facts_zh": [
-            "【核心事件】Palo Alto Networks, TeamT5, LevelBlue等全球网络安全机构在企业级安全防护与应急响应市场：因AI辅助的网络攻击数量呈指数级增长，安全厂商响应资源枯竭并导致服务中断",
-            "【起因与机理】AI模型在软件漏洞发掘与攻击路径自动化方面的效率远超传统防御速度",
-            "【关键数据与实测】据Google威胁情报中心预测，AI驱动的攻击将在3-6个月内实现完全自主化。",
-            "【各方立场与态度】攻击形式预计在数月内从人机协同演进为全自动化。"
+            "【核心事件】OpenAI 官方团队：人为 Openai 成本迫使 Perplexity Harvey 等科技公司发生变化",
+            "【起因与机理】资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表。",
+            "【核心事实细节】资料来源和文档：人工智能模型成本将导致 Sierra、Harvey、Perplexity 和 Rogo 等初创公司在 2026 年毛利率为负；前三个现在是积极的——看看一些最热门科技公司的资产负债表。 ——罗。"
           ],
           "core_facts_en": [
-            "[Core Event] Palo Alto Networks, TeamT5, LevelBlue, and other cybersecurity firms: Security firms are overwhelmed by the exponential surge in AI-enabled cyberattacks",
-            "[Root Cause & Mechanism] AI models possess superior speed in vulnerability discovery and automated breach execution compared to traditional defense",
-            "[Key Metrics] Those incidents take about 60% more time than an average investigation, he said.",
-            "[Key Position & Outlook] Attack methodology projected to shift from human-in-the-loop to fully autonomous within months."
+            "[Core Event] Industry Leaders: Anthropic Openai Costs Force Changes At Tech Firms Like Perplexity Harvey",
+            "[Context & Motivation] A look inside the balance sheets of some of tech's hottest companies..",
+            "[Key Fact] Sources and docs: AI model costs push startups like Sierra, Harvey, Perplexity, and Rogo to negative gross margins in 2026; the first three are now positive&nbsp; &mdash;&nbsp; A look inside the balance sheets of some of tech's hottest companies."
           ],
-          "industry_impact_zh": "AI攻防进入非对称博弈新阶段，传统的基于特征库与人工响应的防御模式已在“机器速度”面前彻底失效。行业未来将不可避免地依赖于全自主的AI防御架构，防御端必须实现“以AI制AI”，否则响应滞后将成为企业数字基础设施的致命伤。",
-          "industry_impact_en": "The AI security paradigm has entered an asymmetric stage where traditional human-led, signature-based defense is obsolete against machine-speed threats. The industry must pivot to fully autonomous AI defense architectures to bridge the response gap, as reactive patching is no longer viable."
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         },
         {
-          "id": "7942aa15bb0c9c08",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "AI行业消息人士：Anthropic承诺通过推迟AI预训练来“开拓前沿”，这在很大程度上是空洞且“毫无意义”的，因为其自己的RSI工作仍在继续",
-          "title_en": "AI industry sources: Anthropic's pledge to \"pace the frontier\" by delaying AI pre-training is largely hollow and \"meaningless\", as its own RSI work continues",
-          "source": "Axios",
-          "author": "Axios",
-          "cover_image": "https://images.axios.com/LZuCNUnpSEYrk53GD8Q9EB7E9-k=/0x0:1920x1080/1366x768/2026/12/21/1797886806980.jpeg",
-          "image_url": "https://images.axios.com/LZuCNUnpSEYrk53GD8Q9EB7E9-k=/0x0:1920x1080/1366x768/2026/12/21/1797886806980.jpeg",
-          "published_at": "2026-12-22T11:30:00+00:00",
-          "url": "https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research",
-          "event_summary_zh": "Anthropic 承诺放慢前沿人工智能开发速度，但实际上并没有放慢该公司的发展速度，十几名与该行业领导者关系密切的人士告诉 Axios。重要性：Anthropic 将自己定位为人工智能行业最具安全意识的建设者。如果其保障措施不能有效减缓日益增长的发展",
-          "event_summary_en": "Anthropic's pledge to slow frontier AI development isn't actually slowing the company down, a dozen people close to the industry leader told Axios. Why it matters: Anthropic has positioned itself as the AI industry's most safety-conscious builder. If its safeguards don't meaningfully slow the development of increasingly powerful models, the risks of its continued research work may be far more dangerous than publicly known. State of play: Anthropic said Monday it completed a two-week test restr",
+          "id": "fa6bb7f75fad4258",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "AI 评估者 Vals 详细介绍了使用 200 个运行 GPT-Ada 的 Codex 代理在 73 小时内手动构建 1 亿参数语言模型 Loch Ericht，无需训练",
+          "title_en": "AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language model Loch Ericht by hand in 73 hours, without training",
+          "source": "Vals AI",
+          "author": "Vals AI",
+          "cover_image": "https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/hero.gif",
+          "image_url": "https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/hero.gif",
+          "published_at": "2026-12-22T12:40:01+00:00",
+          "url": "https://www.vals.ai/research/hand-built-language-model",
+          "event_summary_zh": "您使用过的大多数语言模型都是以大致相同的方式进行训练的。使用大量数据和称为损失函数的东西来优化权重，以测量预测与实际输出之间的误差。没有人手动选择各个权重——它们是优化过程的结果",
+          "event_summary_en": "Most of the language models you have used have been trained in much the same way. The weights were optimized using a lot of data and something called a loss function to measure errors between predictions and the actual outputs. No one chooses the individual weights by hand — they are the result of the optimization procedure everyone calls “training” the model. The goal was to understand the limits of what an optimizer does, and what happens if I take it away. To this end, I got a team of 100 ag",
           "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)：AI行业消息人士：Anthropic承诺通过推迟AI预训练来“开拓前沿”，这在很大程度上是空洞且“毫无意义”的，因为其自己的RSI工作仍在继续",
-            "【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
-            "【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。",
-            "【行业研判】如果其保障措施不能有效减缓日益强大的模型的开发，那么风险。"
+            "【核心事件】AI 评估者 Vals 详细介绍了使用 200 个运行 GPT-Ada 的 Codex 代理在 73 小时内手动构建 1 亿参数语言模型 Loch Ericht，无需训练",
+            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+            "【关键技术规格】AI在全球大模型开源社区与技术研发一线。",
+            "【行业研判】没有人手动选择各个权重——它们是每个人都称为“训练”的优化过程的结果。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: AI industry sources: Anthropic's pledge to \"pace the frontier\" by delaying AI pre-training is largely hollow and \"meaningless\", as its own RSI work continues",
-            "[Root Cause & Mechanism] Why it matters: Anthropic has positioned itself as the AI industry's most safety-conscious builder.",
-            "[Key Fact Detail] Anthropic's pledge to slow frontier AI development isn't actually slowing the company down, a dozen people close to the industry leader told Axios.",
-            "[Industry Analysis] State of play: Anthropic said Monday it completed a two-week test restr."
+            "[Core Event] Industry Leaders: AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language model Loch Ericht by hand in 73 hours, without training",
+            "[Root Cause & Mechanism] The goal was to understand the limits of what an optimizer does, and what happens if I take it away.",
+            "[Key Metrics] Its predictions cost about 17% fewer bits than PPMd used to encode the stream and about half as many bits as gzip.",
+            "[Industry Analysis] To this end, I got a team of 100 ag."
           ],
-          "industry_impact_zh": "超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
+          "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
+        {
+          "id": "96bd8cbb34ef0ec0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国出口限制导致芯片库存下跌",
+          "title_en": "Chip stocks fall on US export curbs",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "https://ainewsradar.xyz/images/ft_2dd533549fa4.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ft_2dd533549fa4.jpg",
+          "published_at": "2026-12-22T12:25:00+00:00",
+          "url": "https://www.ft.com/content/e067585f-172f-41df-9175-4821b3e83215",
+          "event_summary_zh": "CNBC 分析师 Jim Cramer 表示，需要更多信息来评估对芯片设备厂商的全面影响。欧盟主席乌苏拉·冯德莱恩在一份声明中表示：“我们对美国国会通过 MATCH 法案感到遗憾，该法案将引入域外出口管制措施。” Retail sentiment for AMAT fli",
+          "event_summary_en": "CNBC analyst Jim Cramer said more information was needed to assess the full impact on chip equipment players. \"We regret the adoption by the US Congress of the MATCH Act, which would introduce extraterritorial export control measures,\" EU President Ursula von der Leyen said in a statement. Retail sentiment for AMAT flipped to 'bullish' from 'bearish,' while the sentiment for LRCX shifted to 'extremely bullish' from 'bullish.' Shares of chip-making equipment makers extended their overnight sli",
+          "core_facts_zh": [
+            "【核心事件】美国出口限制导致芯片库存下跌",
+            "【关键数据与实测】周一，ASML 股价在阿姆斯特丹泛欧交易所收盘下跌 2%。其在美国上市的股票隔夜交易下跌1%。",
+            "【行业研判】” AMAT 的零售情绪从“看跌”转向“看涨。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Chip stocks fall on US export curbs",
+            "[Root Cause & Mechanism] CNBC analyst Jim Cramer said more information was needed to assess the full impact on chip equipment players.",
+            "[Key Metrics] (KLAC) fell over 3% on Monday and declined a further 0.",
+            "[Key Position & Outlook] Chip stocks fall on US export curbs."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-22 12:26:02 UTC",
+      "updated_at": "2026-12-22 13:24:02 UTC",
       "author": "OpenAI 官方",
       "author_handle": "@OpenAI",
       "author_role_zh": "OpenAI 官方发布与模型前沿",
@@ -141,8 +136,8 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "10.4M",
-        "likes": "52.6k",
+        "views": "10.5M",
+        "likes": "52.9k",
         "comments": "2.7k",
         "retweets": "5.7k",
         "platform": "x",
@@ -160,7 +155,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 190.27,
+          "value_score": 189.65,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg"
@@ -176,8 +171,8 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "10.4M",
-            "likes": "52.6k",
+            "views": "10.5M",
+            "likes": "52.9k",
             "comments": "2.7k",
             "retweets": "5.7k",
             "platform": "x",
@@ -197,7 +192,7 @@
           "topic_en": "Sam Altman",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.67,
+          "value_score": 163.19,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg"
@@ -213,8 +208,8 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "1.9M",
-            "likes": "23.1k",
+            "views": "2.0M",
+            "likes": "23.2k",
             "comments": "1.9k",
             "retweets": "1.4k",
             "platform": "x",
@@ -234,7 +229,7 @@
           "topic_en": "Alexandr Wang",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.72,
+          "value_score": 159.05,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135107188829925376/img/btgcR2xWZ9n2UaNv.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135107188829925376/img/btgcR2xWZ9n2UaNv.jpg"
@@ -271,7 +266,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.34,
+          "value_score": 158.66,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135136285065093120/img/Wacrssl1XVl1fmAf.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135136285065093120/img/Wacrssl1XVl1fmAf.jpg",
@@ -309,7 +304,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.3,
+          "value_score": 156.97,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135117509846089728/img/Id7NzIcZgMMAqeNh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135117509846089728/img/Id7NzIcZgMMAqeNh.jpg"
@@ -325,10 +320,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "883.5k",
+            "views": "940.9k",
             "likes": "1.7k",
-            "comments": "53",
-            "retweets": "396",
+            "comments": "56",
+            "retweets": "401",
             "platform": "x",
             "verified": true
           },
@@ -339,30 +334,30 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-22 12:26:02 UTC",
+      "updated_at": "2026-12-22 13:24:02 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "39.4k",
-        "weekly_growth_zh": "本周暴增 +36,274 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+36,274 ★ this week · 24H Trending Breakout",
+        "stars": "39.5k",
+        "weekly_growth_zh": "本周暴增 +36,349 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+36,349 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +36,274 Stars (总星标 39,428)",
+          "📈 社区热度指数级飙升：本周新增 +36,349 Stars (总星标 39,510)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +36,274 stars this week (39,428 total)",
+          "📈 Exponential community momentum: +36,349 stars this week (39,510 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,23 +372,23 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "39.4k",
-          "weekly_growth_zh": "本周暴增 +36,274 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+36,274 ★ this week · 24H Trending Breakout",
+          "stars": "39.5k",
+          "weekly_growth_zh": "本周暴增 +36,349 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+36,349 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +36,274 Stars (总星标 39,428)",
+            "📈 社区热度指数级飙升：本周新增 +36,349 Stars (总星标 39,510)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +36,274 stars this week (39,428 total)",
+            "📈 Exponential community momentum: +36,349 stars this week (39,510 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -407,7 +402,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "203.9k",
+          "stars": "204k",
           "weekly_growth_zh": "本周暴增 +19,593 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,593 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -438,8 +433,8 @@
           "name": "Agent-Reach",
           "icon": "🌐",
           "stars": "122.9k",
-          "weekly_growth_zh": "本周暴增 +12,072 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+12,072 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +12,074 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+12,074 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🌐 跨平台智能体网络感知与多平台搜索",
           "category_tag_en": "🌐 Multi-Platform Web Agent & Social Search",
