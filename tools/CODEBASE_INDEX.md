@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-22 10:41:33 UTC` | **代码文件**: `175` 个 | **索引符号**: `2393` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-22 11:00:30 UTC` | **代码文件**: `175` 个 | **索引符号**: `2393` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,17 +9,17 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `19,297 B` | `80.4%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `19,948 B` | `83.1%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `16,660 B` | `69.4%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,712 B` | `82.1%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `20,144 B` | `83.9%` | `WARN` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `8,411 B` | `35.0%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `4,840 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `4,760 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `13,120 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
-| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `9,849 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `14,142 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
+| **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `11,074 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
 
@@ -261,21 +261,21 @@
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
 - **`data/archive_celebrity.json`** (`19.52 MB`)
 - **`data/archive_news.json`** (`73.56 MB`)
-- **`data/curated_column_highlights.json`** (`50.9 KB`)
+- **`data/curated_column_highlights.json`** (`53.0 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/gemini_models.json`** (`929 B`)
 - **`data/github_stars_history.json`** (`126.5 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`96.6 KB`)
-- **`data/latest_news.json`** (`25.85 MB`)
+- **`data/latest_news.json`** (`25.86 MB`)
 - **`data/latest_wechat.json`** (`58.8 KB`)
 - **`data/master_archive.json`** (`79.92 MB`)
 - **`data/processed_news_ledger.json`** (`15.06 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`21.2 KB`)
-- **`public/data/latest_news.json`** (`801.8 KB`)
+- **`public/data/latest_news.json`** (`748.5 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
 - **`data/finance/archive_finance_news.json`** (`13.37 MB`)

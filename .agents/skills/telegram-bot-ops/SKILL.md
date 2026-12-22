@@ -29,6 +29,14 @@ node --test tests/core.test.mjs
 Verification:
 - `node --test tests/core.test.mjs` prints 0 failures.
 - Both AI (`ai-news-radar-telegram-bot`) and Finance (`macro-finance-radar-bot`) `wrangler deploy` commands exit 0 with active `schedule: */1 * * * *` cron triggers.
+- Probe both Workers' live single-track reader endpoints (`/reader` returns `HTTP 200` with `/reader.js?v=4` and `repeat(3, minmax(0, 1fr))`; `/reader.js?v=4` contains `vipUnlockedBadge` and omits mixed `READING HALL` / `双轨阅读大厅` copy):
+  ```powershell
+  foreach ($base in @("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev", "https://macro-finance-radar-bot.ainewsradar.workers.dev")) {
+    $h = Invoke-WebRequest -Uri "$base/reader" -UseBasicParsing -TimeoutSec 15
+    $j = Invoke-WebRequest -Uri "$base/reader.js?v=4" -UseBasicParsing -TimeoutSec 15
+    Write-Output "$base | html=$($h.StatusCode) v4=$($h.Content -match '/reader\.js\?v=4') grid3=$($h.Content -match 'repeat\(3,\s*minmax\(0,\s*1fr\)\)') | js=$($j.StatusCode) mixed=$(($j.Content -match 'READING HALL') -or ($j.Content -match '双轨阅读大厅')) vipBadge=$($j.Content -match 'vipUnlockedBadge')"
+  }
+  ```
 
 ## 3. Channel Setup, Webhook & Localized Menus
 
@@ -71,6 +79,9 @@ cd "e:\AI\Antigravity\AI News\cloud_automation\telegram_bot_worker"
 
 # 2) Cross-wave anti-repetition, finance breaking cooldown/cap & digest slots:
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT key, substr(value, 1, 180) AS preview, updated_at FROM system_state ORDER BY updated_at DESC LIMIT 15"
+
+# 2a) After bumping AUTO_BRANDING_TAG, verify both channels refreshed pinned panels, menus & avatars (next */1 * * * * Cron):
+.\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT key, value, updated_at FROM system_state WHERE key LIKE 'branding_%' ORDER BY updated_at DESC LIMIT 6"
 
 # 2b) Inspect 24h finance volume, high-score (>=88 breaking / >=68 scheduled) distribution by source:
 .\node_modules\.bin\wrangler d1 execute ai_news_radar_tg --remote --command "SELECT source, COUNT(*) AS cnt_24h, SUM(CASE WHEN COALESCE(quality_score,0)>=68 THEN 1 ELSE 0 END) AS s68, SUM(CASE WHEN COALESCE(quality_score,0)>=88 THEN 1 ELSE 0 END) AS s88 FROM articles WHERE category='finance' AND published_at >= datetime('now','-24 hours') GROUP BY source ORDER BY cnt_24h DESC;"

@@ -53,7 +53,7 @@
 
 ## 5. 质量门禁一票否决制 (CI Quality Gate)
 
-- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，断言 24 覆盖 AI/财经全字段及 `article_content*`）；若复检退出码为 `0` 但含断言 10 `::warning` 软警报（会跳过断言 11–24），必须补齐截断源并重跑至 **24/24 全部 `✅`**。
+- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，断言 24 覆盖 AI/财经全字段及 `article_content*`）；若复检退出码为 `0` 但含断言 10 `::warning` 软警报（会跳过断言 11–24），必须补齐截断源并重跑至 **24/24 全部 `✅`**。`auto_heal_dataset()` 回写 `data/latest_news.json` 须按 ID 增量合并（严禁用精简切片覆盖全量主库）；断言 10 仅对经 FxTwitter 确认原文完结的条目放行 `_fxtwitter_verified: True`；受新鲜度窗口约束的单测（如 RSS `pubDate`）严禁硬编码日历日期，须用动态相对 UTC 时间。
 
 ---
 
@@ -69,10 +69,10 @@
 5. **Git 100 MiB 单文件红线与 72h 增量性能守恒**：
    - `master_archive.json` 与 `archive_*.json` 落盘必须使用 `separators=(',', ':')`，写入前剥除原始草稿大字段（`original_content`、`full_raw_text`、`raw_payload`、`wechat_*`）并按品类滚动封顶、强制执行 `<= 85 MB` 自动修剪护盾，严禁突破 GitHub 100 MiB 推送上限导致 CI 静默回滚。
    - `save_news()` 对超过 72h 的已完备历史归档条目优先本地复用 `full_text_zh` / `summary_zh` / `fact_bullets_*`，严禁反复对数千条历史数据发起阻塞式同步 HTTP 重译；`processor.py` 严禁引用未定义的 `logger`，`fetch_cross_grounding_facts()` 仅限 `category == "news"`，已标记 `_art_extracted` 的条目严禁在 `sanitize_bilingual_item()` 中单线程重复重爬。
-   - 所有 Gemini `genai.Client`（`google-genai>=3.8.0`）必须显式设置 `http_options=types.HttpOptions(timeout=...)` 并统一调用稳定版 `v1` **Interactions API**（`client.interactions.create(..., store=False)` / Worker `POST /v1/interactions` + `Api-Revision: 2026-05-20`）；主站 `processor.py`/`topic_cluster.py`/`tweet_classifier.py`/`wechat_engine.py` 走 5-Key 轮换池，模型链由 `scripts/sync_gemini_models.py` 每日（24h TTL）按 `v1 /interactions` 探活写入 `data/gemini_models.json`（默认兜底 `gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-helium` -> `gemini-3.6-flash`，排除 `v1beta`-only `gemini-flash-lite-latest`，CI 设 `GEMINI_MODEL=auto` 并同步 Worker D1，运行期 `404` 熔断）；RSS 陈旧切 `fallback_url`，GitHub 规则优先 `cdn.jsdelivr.net`。
+   - 所有 Gemini `genai.Client`（`google-genai>=3.8.0`）必须显式设置 `http_options=types.HttpOptions(timeout=...)` 并统一调用稳定版 `v1` **Interactions API**（`client.interactions.create(..., store=False)` / Worker `POST /v1/interactions` + `Api-Revision: 2026-05-20`）；`generate_content_with_failover()` 必须强制 `max_total_s=55.0` 单调时钟总截止线（防 `5 Keys × 多模型` 级联拖死）。主站走 5-Key 轮换池，模型链由 `scripts/sync_gemini_models.py` 每日（24h TTL）按 `v1 /interactions` 探活写入 `data/gemini_models.json`（兜底 `gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-helium` -> `gemini-3.6-flash`，排除 `v1beta`-only `gemini-flash-lite-latest`，CI 设 `GEMINI_MODEL=auto` 并同步 Worker D1，运行期 `404` 熔断）；CI `update_and_deploy.yml` 保持 `timeout-minutes: 40`、注入 `SKIP_CONTENT_PUBLISH=1` 防 `main.py` 与下游重复发布/门禁，并为抓包/天梯/研判/财经设步级 `timeout 18m/3m/7m`；RSS 陈旧切 `fallback_url`，GitHub 规则优先 `cdn.jsdelivr.net`。
    - **独立密钥隔离与 `.gitignore` 放行**：独立子系统（如 `scripts/finance_news_pipeline.py`）若启用专属密钥（`FINANCE_API_KEY`），**严禁**调用 `processor.generate_content_with_failover()` 或借用主站 `GEMINI_API_KEY*` 池；CI 须置于独立 `step` 仅注入专属 secret，失败仅降级确定性规则。新增生产脚本须在 `.gitignore` 添加 `!scripts/<name>.py` 放行，本地运行态文件（`data/finance/local_*.json*`）保持忽略。
 6. **禁慢扫描、预编译正则与 PowerShell 安全写法**：严禁对 `data/*.json` 运行 `Select-String` 全文扫描；批量清洗脚本必用 `python -u` 输出进度并用轻量预筛避免静默卡顿；`content_filters.py` 正则须预编译并带子串卫语句；多行内联 Python 用 `@' ... '@ | python -`。
-7. **极速索引与修复后自动同步（强制闭环）**：定位函数/类/信源/规则前必用 `python tools/fast_index.py`。**每次执行优化或修复后，推送前必须自动执行**：① `python tools/fast_index.py --sync`；② 若改动涉及契约、阈值、过滤规则或跨文件依赖，同步精炼更新对应 `AGENTS.md`（严守 `<24 KB`）与 `docs/CODE_INDEX.md`；③ `python tools/verify_code_integrity.py` 校验索引指纹与规则预算。
+7. **极速索引与修复后自动同步（强制闭环）**：定位函数/类/信源/规则前必用 `python tools/fast_index.py`。**任何代码、测试、CI 或配置修改完成后，推送前均无需提醒自动执行**：① `python tools/fast_index.py --sync`；② 若改动涉及契约、阈值、过滤规则、运维命令或跨文件依赖，同步精炼更新对应 `AGENTS.md`（严守 `<=24 KB`）、`SKILL.md` 与 `docs/CODE_INDEX.md`；③ `python tools/verify_code_integrity.py` 校验索引指纹与规则预算。
 
 ---
 
