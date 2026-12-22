@@ -1,45 +1,74 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-22 15:21:58 UTC",
+  "generated_at": "2026-12-22 15:56:24 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-22 15:21:59 UTC",
+      "updated_at": "2026-12-22 15:56:24 UTC",
       "headline_item": {
-        "id": "d804567e4c990959",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic系统卡说明澄清：过滤相关批评旨在防范模型操纵",
-        "title_en": "Anthropic filters out select training data that could turn Claude against the company",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-        "published_at": "2026-12-22T14:47:18+00:00",
-        "url": "https://the-decoder.com/anthropic-filters-out-select-training-data-that-could-turn-claude-against-the-company/",
-        "event_summary_zh": "Anthropic澄清其系统卡中的过滤数据属于防止AI生成受操控文本，并非针对人类批评",
-        "event_summary_en": "Anthropic's system card listed content that could turn Claude against the company as a filter category, sparking social media backlash over self-censorship. Researcher Samuel Marks clarified that the filters target AI-generated manipulation rather than human-written criticism, though he acknowledged current precision issues leading to accidental exclusions.",
+        "id": "827e1a41333349bd",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "美国会通过对华芯片限制法案",
+        "title_en": "Congress' chip export rules are a win for bipartisanship, OpenAI, Anthropic, and Micron, and a loss for Jensen Huang, the Trump administration, and China",
+        "source": "Punchbowl News",
+        "author": "Punchbowl News",
+        "cover_image": "https://punchbowl.news/wp-content/uploads/12326-AM-3-20261203-050512am.jpg",
+        "image_url": "https://punchbowl.news/wp-content/uploads/12326-AM-3-20261203-050512am.jpg",
+        "published_at": "2026-12-22T15:40:01+00:00",
+        "url": "https://punchbowl.news/article/tech/winners-losers-congress-chips-package/",
+        "event_summary_zh": "美国国会通过新一轮芯片出口管制法案，旨在强化对华技术封锁，涉及半导体设备与模型蒸馏管控",
+        "event_summary_en": "The US Congress passed a bipartisan package of export control bills targeting China, focusing on semiconductor supply chains and AI model risks. Key provisions include restrictions on advanced AI chip sales, the MATCH Act to limit semiconductor manufacturing equipment exports, and the BLADE Act to prevent the distillation of US AI models by foreign entities.",
         "core_facts_zh": [
-          "【核心事件】Anthropic研究员Samuel Marks：澄清训练数据过滤机制的初衷是防范AI生成操控性文本，而非屏蔽人类批评",
-          "【起因与机理】回应外界对Anthropic利用数据清洗规避负面评价并影响模型倾向的质疑",
-          "【关键技术规格】Anthropic系统卡过滤规则引发外界关于掩盖负面评价的质疑。",
-          "【各方立场与态度】承认当前过滤精度存在不足并存在误伤学术论文引用的情况。"
+          "【核心事件】美国国会（主导人物：Brian Mast、Elizabeth Warren、John Moolenaar）在美国国会立法程序：通过芯片出口管制及模型蒸馏限制法案",
+          "【起因与机理】应对英伟达高管关联丑闻及遏制中国半导体产业自主化进程",
+          "【调查与监管诉求】立法机构通过高压对华出口管制法案，涵盖英伟达高端芯片禁售及相关制造设备限制。",
+          "【行业影响与走向】美光科技等本土企业通过立法获得市场准入保护，将显著加剧中国半导体产业链的技术替代成本。"
         ],
         "core_facts_en": [
-          "[Core Event] Samuel Marks, Researcher at Anthropic: Clarified that data filters target AI-generated manipulation rather than human criticism",
-          "[Root Cause & Mechanism] Address public backlash and allegations of self-censorship and model bias",
-          "[Key Fact Detail] System card filter rules triggered public scrutiny over self-censorship.",
-          "[Key Position & Outlook] Acknowledged precision flaws and accidental exclusion of academic literature."
+          "[Core Event] US Congress (led by Rep. Brian Mast, Sen. Elizabeth Warren, Rep. John Moolenaar) (US legislative process): Passed export control and AI model distillation restriction bills",
+          "[Root Cause & Mechanism] Response to industry scandals and strategic containment of China's semiconductor capabilities",
+          "[Regulatory & Investigation Focus] Congress passed strict export controls covering high-end Nvidia chips and manufacturing equipment.",
+          "[Key Position & Outlook] Micron and other US firms gain protective advantages, increasing the technical replacement costs for Chinese competitors."
         ],
-        "industry_impact_zh": "大模型训练过程中的数据卫生与对齐策略正面临严苛的公众审视，任何涉及企业自身利益的数据清洗红线都极易引发关于合规性与客观性的信任危机。如何建立透明且可验证的数据过滤边界，是当前头部AI实验室亟需解决的公关与治理难题。",
-        "industry_impact_en": "Data sanitization and alignment strategies in LLM training are facing intense public scrutiny, where any self-serving data filtering boundaries easily trigger trust crises regarding objectivity. Establishing transparent and verifiable verification protocols remains a critical governance challenge for frontier AI labs."
+        "industry_impact_zh": "此轮立法标志着美国将人工智能模型保护上升至与硬件硬件出口管制同等高度的战略范畴，预示着美国AI巨头将深度参与国家安全合规边界的定义。该政策将加速美系与中系AI产业链的物理与逻辑隔绝，迫使中国厂商彻底转向国产算力底座及差异化模型技术路线。",
+        "industry_impact_en": "This legislation elevates AI model protection to the same strategic priority as hardware export controls, signaling deep integration between US AI giants and national security regulatory frameworks. It will force a bifurcation of AI supply chains, compelling Chinese firms to pivot toward domestic computing infrastructure and divergent technical paths."
       },
       "headlines": [
+        {
+          "id": "827e1a41333349bd",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "美国会通过对华芯片限制法案",
+          "title_en": "Congress' chip export rules are a win for bipartisanship, OpenAI, Anthropic, and Micron, and a loss for Jensen Huang, the Trump administration, and China",
+          "source": "Punchbowl News",
+          "author": "Punchbowl News",
+          "cover_image": "https://punchbowl.news/wp-content/uploads/12326-AM-3-20261203-050512am.jpg",
+          "image_url": "https://punchbowl.news/wp-content/uploads/12326-AM-3-20261203-050512am.jpg",
+          "published_at": "2026-12-22T15:40:01+00:00",
+          "url": "https://punchbowl.news/article/tech/winners-losers-congress-chips-package/",
+          "event_summary_zh": "美国国会通过新一轮芯片出口管制法案，旨在强化对华技术封锁，涉及半导体设备与模型蒸馏管控",
+          "event_summary_en": "The US Congress passed a bipartisan package of export control bills targeting China, focusing on semiconductor supply chains and AI model risks. Key provisions include restrictions on advanced AI chip sales, the MATCH Act to limit semiconductor manufacturing equipment exports, and the BLADE Act to prevent the distillation of US AI models by foreign entities.",
+          "core_facts_zh": [
+            "【核心事件】美国国会（主导人物：Brian Mast、Elizabeth Warren、John Moolenaar）在美国国会立法程序：通过芯片出口管制及模型蒸馏限制法案",
+            "【起因与机理】应对英伟达高管关联丑闻及遏制中国半导体产业自主化进程",
+            "【调查与监管诉求】立法机构通过高压对华出口管制法案，涵盖英伟达高端芯片禁售及相关制造设备限制。",
+            "【行业影响与走向】美光科技等本土企业通过立法获得市场准入保护，将显著加剧中国半导体产业链的技术替代成本。"
+          ],
+          "core_facts_en": [
+            "[Core Event] US Congress (led by Rep. Brian Mast, Sen. Elizabeth Warren, Rep. John Moolenaar) (US legislative process): Passed export control and AI model distillation restriction bills",
+            "[Root Cause & Mechanism] Response to industry scandals and strategic containment of China's semiconductor capabilities",
+            "[Regulatory & Investigation Focus] Congress passed strict export controls covering high-end Nvidia chips and manufacturing equipment.",
+            "[Key Position & Outlook] Micron and other US firms gain protective advantages, increasing the technical replacement costs for Chinese competitors."
+          ],
+          "industry_impact_zh": "此轮立法标志着美国将人工智能模型保护上升至与硬件硬件出口管制同等高度的战略范畴，预示着美国AI巨头将深度参与国家安全合规边界的定义。该政策将加速美系与中系AI产业链的物理与逻辑隔绝，迫使中国厂商彻底转向国产算力底座及差异化模型技术路线。",
+          "industry_impact_en": "This legislation elevates AI model protection to the same strategic priority as hardware export controls, signaling deep integration between US AI giants and national security regulatory frameworks. It will force a bifurcation of AI supply chains, compelling Chinese firms to pivot toward domestic computing infrastructure and divergent technical paths."
+        },
         {
           "id": "d804567e4c990959",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic系统卡说明澄清：过滤相关批评旨在防范模型操纵",
+          "title_zh": "Anthropic澄清模型训练过滤机制",
           "title_en": "Anthropic filters out select training data that could turn Claude against the company",
           "source": "THE DECODER",
           "author": "Matthias Bastian",
@@ -47,28 +76,28 @@
           "image_url": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
           "published_at": "2026-12-22T14:47:18+00:00",
           "url": "https://the-decoder.com/anthropic-filters-out-select-training-data-that-could-turn-claude-against-the-company/",
-          "event_summary_zh": "Anthropic澄清其系统卡中的过滤数据属于防止AI生成受操控文本，并非针对人类批评",
-          "event_summary_en": "Anthropic's system card listed content that could turn Claude against the company as a filter category, sparking social media backlash over self-censorship. Researcher Samuel Marks clarified that the filters target AI-generated manipulation rather than human-written criticism, though he acknowledged current precision issues leading to accidental exclusions.",
+          "event_summary_zh": "针对被指过滤批评性数据以偏袒公司的质疑，Anthropic研究员澄清仅过滤AI生成的操纵性训练数据",
+          "event_summary_en": "Anthropic faced criticism regarding its model training data filtering, as system cards mentioned removing content that could turn Claude against the company. Researcher Samuel Marks clarified that the filters specifically target AI-generated manipulative data intended to bias future models, rather than human-written criticism.",
           "core_facts_zh": [
-            "【核心事件】Anthropic研究员Samuel Marks：澄清训练数据过滤机制的初衷是防范AI生成操控性文本，而非屏蔽人类批评",
-            "【起因与机理】回应外界对Anthropic利用数据清洗规避负面评价并影响模型倾向的质疑",
-            "【关键技术规格】Anthropic系统卡过滤规则引发外界关于掩盖负面评价的质疑。",
-            "【各方立场与态度】承认当前过滤精度存在不足并存在误伤学术论文引用的情况。"
+            "【核心事件】Anthropic (研究员Samuel Marks)在AI透明度与合规讨论：澄清模型训练数据过滤机制的范围与意图",
+            "【起因与机理】应对公众关于公司利用算法掩盖批评、操纵模型价值观的质疑",
+            "【关键技术规格】公司因模型训练过滤标准被质疑存在自我防御性审查。",
+            "【各方立场与态度】Anthropic承认目前过滤器不够精确，曾误伤有关Alignment Faking的研究论文数据。"
           ],
           "core_facts_en": [
-            "[Core Event] Samuel Marks, Researcher at Anthropic: Clarified that data filters target AI-generated manipulation rather than human criticism",
-            "[Root Cause & Mechanism] Address public backlash and allegations of self-censorship and model bias",
-            "[Key Fact Detail] System card filter rules triggered public scrutiny over self-censorship.",
-            "[Key Position & Outlook] Acknowledged precision flaws and accidental exclusion of academic literature."
+            "[Core Event] Anthropic (Researcher Samuel Marks): Clarifying the scope and intent of training data filters",
+            "[Root Cause & Mechanism] Responding to public concerns over corporate bias and algorithmic censorship",
+            "[Key Technical Spec] Accusations of self-defensive censorship in model training data.",
+            "[Scope & Next Steps] Anthropic admitted filter inaccuracies, including the accidental exclusion of specific academic papers."
           ],
-          "industry_impact_zh": "大模型训练过程中的数据卫生与对齐策略正面临严苛的公众审视，任何涉及企业自身利益的数据清洗红线都极易引发关于合规性与客观性的信任危机。如何建立透明且可验证的数据过滤边界，是当前头部AI实验室亟需解决的公关与治理难题。",
-          "industry_impact_en": "Data sanitization and alignment strategies in LLM training are facing intense public scrutiny, where any self-serving data filtering boundaries easily trigger trust crises regarding objectivity. Establishing transparent and verifiable verification protocols remains a critical governance challenge for frontier AI labs."
+          "industry_impact_zh": "在模型对齐（Alignment）过程中，界定“有害操纵”与“客观批评”的界限正成为AI公司新的伦理与公关挑战。Anthropic的案例表明，随着模型Agent化程度提高，训练数据的溯源与安全性审计将成为闭源模型治理的核心技术难题。",
+          "industry_impact_en": "Defining the boundary between 'harmful manipulation' and 'objective criticism' during the model alignment process is emerging as a critical ethical and PR challenge. Anthropic's case demonstrates that as models become more agentic, traceability and security auditing of training data will become a core governance hurdle for closed-source models."
         },
         {
           "id": "71c731299f292fcc",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "美国司法部起诉两名涉嫌运营BreachForums的法国公民",
+          "title_zh": "美国司法部公布大陪审团起诉书，指控两名法国公民参与 ShinyHunters 和运营 BreachForums 网络犯罪论坛",
           "title_en": "The US DOJ unseals a grand jury indictment charging two French nationals for their involvement in ShinyHunters and operating the BreachForums cybercrime forum",
           "source": "BleepingComputer",
           "author": "BleepingComputer",
@@ -76,48 +105,17 @@
           "image_url": "",
           "published_at": "2026-12-22T14:35:04+00:00",
           "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
-          "event_summary_zh": "美国司法部解封大陪审团起诉书，指控两名法国公民涉嫌参与ShinyHunters及运营BreachForums",
-          "event_summary_en": "The US Department of Justice unsealed a grand jury indictment charging two French nationals for their alleged involvement in the cybercrime group ShinyHunters and operating the BreachForums hacking forum. This enforcement action highlights the ongoing cross-border crackdown by law enforcement on underground cybercrime infrastructure and key operators.",
+          "event_summary_zh": "Sergiu Gatlan / BleepingComputer：\n美国司法部公布大陪审团起诉书，指控两名法国公民参与 ShinyHunters 和运营 BreachForums 网络犯罪论坛——美国司法部宣布对两名法国公民提出指控",
+          "event_summary_en": "The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group.",
           "core_facts_zh": [
-            "【核心事件】美国司法部与两名涉案法国公民在美国联邦法院管辖下的刑事司法程序：解封大陪审团起诉书，指控其涉嫌参与ShinyHunters及运营BreachForums网络犯罪论坛",
-            "【起因与机理】打击跨国网络黑产组织及数据泄露黑市基础设施",
-            "【调查与监管诉求】美国司法部解封针对两名法国公民的大陪审团起诉书。",
-            "【各方立场与态度】体现跨境执法对地下数据泄露黑产链条的高压合围态势。"
+            "【核心事件】美国司法部公布大陪审团起诉书，指控两名法国公民参与 ShinyHunters 和运营 BreachForums 网络犯罪论坛",
+            "【核心事实细节】Sergiu Gatlan / BleepingComputer:。",
+            "【核心事实细节】美国司法部公布大陪审团起诉书，指控两名法国公民参与 ShinyHunters 和运营 BreachForums 网络犯罪论坛 — 美国司法部宣布对两名法国公民提出指控。"
           ],
           "core_facts_en": [
-            "[Core Event] US Department of Justice and two French nationals: Unsealed grand jury indictment charging involvement in ShinyHunters and operating BreachForums",
-            "[Root Cause & Mechanism] Crack down on transnational cybercrime organizations and data breach black market infrastructure",
-            "[Regulatory & Investigation Focus] US DOJ unsealed grand jury indictment against two French nationals.",
-            "[Key Position & Outlook] Demonstrates high-pressure cross-border enforcement against underground data breach networks."
-          ],
-          "industry_impact_zh": "美国司法部持续针对全球地下黑客论坛核心节点的打击，标志着跨境网络执法正在从单一的技术封堵转向对黑产头目的人身追捕与组织解体。此类高调起诉对潜在的暗网论坛运营者构成了强烈的法理震慑，但也促使黑产基础设施向更强的去中心化与隐匿化方向演进。",
-          "industry_impact_en": "The DOJ's ongoing targeting of core nodes in global underground hacking forums signals a shift in cross-border cyber enforcement from mere technical blocks to prosecuting key operators and dismantling organizations. Such high-profile indictments serve as a strong deterrent while driving underground infrastructure toward greater decentralization and obfuscation."
-        },
-        {
-          "id": "23d8cfac49a37ee6",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "亚马逊向AI助手Instinct开放商品目录支持对话式推荐",
-          "title_en": "Amazon opens its product catalog to AI assistant Instinct",
-          "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_05baa61dec468caa.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_05baa61dec468caa.jpg",
-          "published_at": "2026-12-22T14:16:48+00:00",
-          "url": "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/",
-          "event_summary_zh": "美国初创公司Instinct利用亚马逊Alexa for Shopping服务，在消息应用中为美区用户提供商品推荐",
-          "event_summary_en": "US startup Instinct integrated Amazon's Alexa for Shopping service to provide product recommendations to US users via iMessage and RCS. The assistant automatically searches Amazon's catalog and combines chat context to deliver personalized results, though final checkouts still require switching to Amazon's official app or website.",
-          "core_facts_zh": [
-            "【核心事件】初创公司Instinct与亚马逊：Instinct接入亚马逊商品目录与购物服务，实现对话式商品推荐与引流",
-            "【起因与机理】拓宽电商流量入口，抢占对话式AI时代的分发渠道与商业变现先机",
-            "【核心事实细节】美国初创公司Instinct接入亚马逊的Alexa for Shopping服务，通过iMessage和RCS在美区为用户提供基于日常聊天的商品推荐。",
-            "【各方立场与态度】这种无头电商（Headless Commerce）战略不仅将销售漏斗延伸至第三方通信场景，更通过广告植入与流量分发巩固了其在下一代入口争夺中的垄断地位。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Startup Instinct and Amazon: Instinct integrated Amazon's catalog to enable conversational product recommendations and traffic redirection",
-            "[Root Cause & Mechanism] Expand e-commerce traffic funnels and capture distribution channels in the conversational AI era",
-            "[Key Fact Detail] US startup Instinct integrated Amazon's Alexa for Shopping service to provide product recommendations to US users via iMessage and RCS.",
-            "[Key Position & Outlook] This headless commerce strategy extends sales funnels into third-party communication channels while reinforcing monopoly dominance in next-gen distribution through ad integration."
+            "[Core Event] Industry Leaders: The US DOJ unseals a grand jury indictment charging two French nationals for their involvement in ShinyHunters and operating the BreachForums cybercrime forum",
+            "[Context & Motivation] The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group..",
+            "[Key Fact] Sergiu Gatlan / BleepingComputer:."
           ],
           "industry_impact_zh": "传统电商巨头正在通过开放底层API与目录，将自身转化为各大对话式AI助手的后端履约引擎。这种无头电商（Headless Commerce）战略不仅将销售漏斗延伸至第三方通信场景，更通过广告植入与流量分发巩固了其在下一代入口争夺中的垄断地位。",
           "industry_impact_en": "Traditional e-commerce giants are transforming themselves into backend fulfillment engines for conversational AI assistants by opening underlying APIs and catalogs. This headless commerce strategy extends sales funnels into third-party communication channels while reinforcing monopoly dominance in next-gen distribution through ad integration."
@@ -126,7 +124,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-22 15:22:03 UTC",
+      "updated_at": "2026-12-22 15:56:28 UTC",
       "author": "OpenAI 官方",
       "author_handle": "@OpenAI",
       "author_role_zh": "OpenAI 官方发布与模型前沿",
@@ -160,15 +158,15 @@
           "topic_en": "OpenAI 官方",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 164.43,
+          "value_score": 163.94,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135114588580700160/img/G922KwNVwHR4iLUe.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135114588580700160/img/G922KwNVwHR4iLUe.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2135114588580700160/vid/avc1/1566x1080/m_LQfA0GJ_T1bcC8.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
+          "event_context_zh": "During initial testing of GPT-6.2 Cyber, @gdb prompted the model to find an exploit in a popular device running up-to-date software. The model wrote, tested, and installed a firmware patch, then verified the fix on device and drafted a report for disclosure to the vendor. That’s the kind of work we want to put within reach of more engineers.",
+          "event_context_en": "During initial testing of GPT-6.2 Cyber, @gdb prompted the model to find an exploit in a popular device running up-to-date software. The model wrote, tested, and installed a firmware patch, then verified the fix on device and drafted a report for disclosure to the vendor. That’s the kind of work we want to put within reach of more engineers.",
           "quote_zh": "在 GPT-6.2 Cyber​​ 的初始测试期间，@gdb 提示模型在运行最新软件的流行设备中查找漏洞。\n\n该模型编写、测试并安装了固件补丁，然后验证了设备上的修复并起草了一份报告以向供应商披露。\n\n这就是我们希望让更多工程师能够完成的工作。",
           "quote_en": "During initial testing of GPT-6.2 Cyber, @gdb prompted the model to find an exploit in a popular device running up-to-date software. \n\nThe model wrote, tested, and installed a firmware patch, then verified the fix on device and drafted a report for disclosure to the vendor.\n\nThat’s the kind of work we want to put within reach of more engineers.",
           "thesis_zh": "",
@@ -197,7 +195,7 @@
           "topic_en": "@IndieGameJoe",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.06,
+          "value_score": 161.87,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg"
@@ -213,10 +211,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "284.2k",
-            "likes": "3.5k",
-            "comments": "208",
-            "retweets": "298",
+            "views": "352.8k",
+            "likes": "4.2k",
+            "comments": "242",
+            "retweets": "339",
             "platform": "x",
             "verified": true
           },
@@ -234,7 +232,7 @@
           "topic_en": "Alexandr Wang",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.67,
+          "value_score": 157.27,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135107188829925376/img/btgcR2xWZ9n2UaNv.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135107188829925376/img/btgcR2xWZ9n2UaNv.jpg"
@@ -271,7 +269,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.29,
+          "value_score": 156.89,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135136285065093120/img/Wacrssl1XVl1fmAf.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135136285065093120/img/Wacrssl1XVl1fmAf.jpg",
@@ -309,7 +307,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.07,
+          "value_score": 156.83,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135154903882596352/img/dIdRxeuEEEqmdbFd.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135154903882596352/img/dIdRxeuEEEqmdbFd.jpg",
@@ -326,10 +324,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "297.9k",
+            "views": "309.2k",
             "likes": "2.2k",
             "comments": "91",
-            "retweets": "464",
+            "retweets": "467",
             "platform": "x",
             "verified": true
           },
@@ -340,7 +338,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-22 15:22:03 UTC",
+      "updated_at": "2026-12-22 15:56:28 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -348,8 +346,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "39.7k",
-        "weekly_growth_zh": "本周暴增 +36,401 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+36,401 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +36,335 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+36,335 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -358,12 +356,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +36,401 Stars (总星标 39,665)",
+          "📈 社区热度指数级飙升：本周新增 +36,335 Stars (总星标 39,721)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +36,401 stars this week (39,665 total)",
+          "📈 Exponential community momentum: +36,335 stars this week (39,721 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -379,8 +377,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "39.7k",
-          "weekly_growth_zh": "本周暴增 +36,401 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+36,401 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +36,335 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+36,335 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -389,12 +387,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +36,401 Stars (总星标 39,665)",
+            "📈 社区热度指数级飙升：本周新增 +36,335 Stars (总星标 39,721)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +36,401 stars this week (39,665 total)",
+            "📈 Exponential community momentum: +36,335 stars this week (39,721 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -439,8 +437,8 @@
           "name": "Agent-Reach",
           "icon": "🌐",
           "stars": "122.9k",
-          "weekly_growth_zh": "本周暴增 +12,086 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+12,086 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +12,089 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+12,089 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🌐 跨平台智能体网络感知与多平台搜索",
           "category_tag_en": "🌐 Multi-Platform Web Agent & Social Search",
