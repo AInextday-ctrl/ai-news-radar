@@ -577,6 +577,8 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\b(?:it\s+is\s+not\s+financial\s+advice|all\s+investments\s+involve\s+risk[—–\-]\s*consider\s+independent)\b", re.I),
     re.compile(r"\bwe\s+publish\s+[\d,]+\+\s+voices\s+from\s+\d+\+\s+countries\b|\bin\s+the\s+post-truth\s+era\s+of\s+fake\s+news,\s*echo\s+chambers\b", re.I),
     re.compile(r"\b(?:both\s+market-open\s+notes,\s*eu\s+and\s+us|subscribe\s+to\s+our\s+weekly\s+briefing)\b", re.I),
+    re.compile(r"\bto\s+preview\s+your\s+campaign,\s*send\s+a\s+test\s+email\b|\bdonate\s+to\s+fair\s+observer\b|\bgo\s+to\s+benevity\s+or\s+any\s+other\s+portal\b", re.I),
+    re.compile(r"^\s*(?:1\.\s*be\s+respectful:\s*please\s+be\s+polite|2\.\s*comment\s+thoughtfully:|3\.\s*contribute\s+usefully:|please\s+agree\s+to\s+the\s+guidelines\s+before\s+proceeding)", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -701,6 +703,7 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"^(?:(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*"), "", "investing.com"),
     (re.compile(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "in this article"),
     (re.compile(r"^(?:By\s+[^()\n]{2,60}\s*\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+|[A-Z][A-Z\s,/.]{1,35}\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+|\((?:Reuters|Bloomberg|Dow\s+Jones|MarketWatch)\)\s*[-–—:]+)\s*"), "", "("),
+    (re.compile(r"^(?:[A-Z0-9.=^\-]{2,10}\s+[+-]?\d+(?:\.\d+)?%\s+|.{0,260}\b\d+\s+min\s+(?:de\s+lectura|read)\s+)\((?:Reuters|Bloomberg|Dow\s+Jones|AP)\)\s*[-–—:]+\s*", re.I), "", "("),
     (re.compile(r"\s*sms\s*\(opens\s+in\s+new\s+window\)\s+facebook\s*\(opens\s+in\s+new\s+window\).*$", re.I | re.S), "", "opens in new window"),
     (re.compile(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "本文中的"),
     (re.compile(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", re.I), "", None),

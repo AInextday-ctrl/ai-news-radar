@@ -735,7 +735,7 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("axios_footer", re.compile(r"\bexplore\s+axios\s+newsletters\b|\bsms\s*\(opens\s+in\s+new\s+window\)", re.I)),
         ("broker_investify_kalkine", re.compile(r"\binvestify\s+(?:reader|summarizes|app)\b|\bkalkine\s+(?:member|in\s+its\s+paid\s+research)\b|\bstart\s+your\s+7-days\s+free\s+trial\b", re.I)),
         ("paywall_meta_apology", re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b", re.I)),
-        ("nonprofit_donation_beg", re.compile(r"\bwe\s+do\s+not\s+have\s+paywalls,\s*advertisers\s+or\s+owners\b|\bfair\s+observer\s+has\s+been\s+free,\s*fair\s+and\s+independent\b|\bcommenting\s+guidelines\s+before\s+commenting\b", re.I)),
+        ("nonprofit_donation_beg", re.compile(r"\bwe\s+do\s+not\s+have\s+paywalls,\s*advertisers\s+or\s+owners\b|\bfair\s+observer\s+has\s+been\s+free,\s*fair\s+and\s+independent\b|\bcommenting\s+guidelines\s+before\s+commenting\b|\bdonate\s+to\s+fair\s+observer\b|\bsend\s+a\s+test\s+email\b|\bplease\s+agree\s+to\s+the\s+guidelines\s+before\s+proceeding\b", re.I)),
         ("cna_games_cookie_nag", re.compile(r"\bcna\s+games\s+guess\s+word\b|\bthis\s+audio\s+is\s+generated\s+by\s+an\s+ai\s+tool\b|\benable\s+advertisement\s+tracking\s+and\s+audience\s+measurement\b", re.I)),
         ("vb_guest_post", re.compile(r"\bwelcome\s+to\s+the\s+venturebeat\s+community\b|\bour\s+guest\s+posting\s+program\s+is\s+where\b", re.I)),
         ("wire_double_hyphen", re.compile(r"^\s*(?:[A-Z]{3,}(?:,\s*[A-Z]{2,})?\s*)?\((?:Reuters|Bloomberg|AP)\)\s*--", re.M)),
