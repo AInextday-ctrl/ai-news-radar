@@ -8,6 +8,7 @@ import {
   buildLanguageInlineKeyboard,
   buildPersistentKeyboard,
   detectLanguage,
+  getLocalizedCommandsForTrack,
   localizeSource,
   maskTitleForTeaser,
   matchKeyboardAction,
@@ -90,15 +91,25 @@ test("maskTitleForTeaser hard-truncates to first 3-5 chars/words + solid block m
 
 test("persistent keyboard buttons map cleanly back to actions across languages", () => {
   for (const lang of ["en", "zh-hans", "zh-hant", "ru", "ja", "ko", "es"]) {
-    const kb = buildPersistentKeyboard(lang);
-    assert.equal(kb.is_persistent, true);
-    assert.equal(kb.keyboard.length, 3, "Streamlined 3x2 functional menu must have exactly 3 rows");
-    assert.equal(matchKeyboardAction(kb.keyboard[0][0].text), "today");
-    assert.equal(matchKeyboardAction(kb.keyboard[0][1].text), "finance");
-    assert.equal(matchKeyboardAction(kb.keyboard[1][0].text), "lib_ai");
-    assert.equal(matchKeyboardAction(kb.keyboard[1][1].text), "lib_fin");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][0].text), "checkin");
-    assert.equal(matchKeyboardAction(kb.keyboard[2][1].text), "vip");
+    const aiKb = buildPersistentKeyboard(lang, "ai");
+    assert.equal(aiKb.is_persistent, true);
+    assert.equal(aiKb.keyboard.length, 3, "AI Bot 3x2 functional menu must have exactly 3 rows");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[0][0].text), "today");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[0][1].text), "lib_ai");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[1][0].text), "celebs");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[1][1].text), "tools");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[2][0].text), "checkin");
+    assert.equal(matchKeyboardAction(aiKb.keyboard[2][1].text), "vip");
+    assert.ok(!aiKb.keyboard.flat().some((b) => matchKeyboardAction(b.text) === "finance" || matchKeyboardAction(b.text) === "lib_fin"));
+
+    const finKb = buildPersistentKeyboard(lang, "finance");
+    assert.equal(finKb.is_persistent, true);
+    assert.equal(finKb.keyboard.length, 2, "Finance Bot 2x2 functional menu must have exactly 2 rows");
+    assert.equal(matchKeyboardAction(finKb.keyboard[0][0].text), "finance");
+    assert.equal(matchKeyboardAction(finKb.keyboard[0][1].text), "lib_fin");
+    assert.equal(matchKeyboardAction(finKb.keyboard[1][0].text), "checkin");
+    assert.equal(matchKeyboardAction(finKb.keyboard[1][1].text), "vip");
+    assert.ok(!finKb.keyboard.flat().some((b) => matchKeyboardAction(b.text) === "today" || matchKeyboardAction(b.text) === "lib_ai" || matchKeyboardAction(b.text) === "tools"));
   }
   // Legacy reply keyboard labels continue resolving cleanly
   assert.equal(matchKeyboardAction("💎 付费墙深度"), "premium");
@@ -869,7 +880,7 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
     });
     assert.ok(tgCalls.some((c) => c.body.text?.includes("财经完整正文第 1 篇")));
 
-    // 3. Free user /checkin -> offers track selection & 5/5 estimate
+    // 3. Free user /checkin -> strictly scoped to active bot track (AI Bot = today:ai + lib:ai; Finance Bot = today:finance + lib:fin)
     tgCalls.length = 0;
     await handleTelegramUpdate(mockEnv, {
       message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/checkin" },
@@ -877,7 +888,16 @@ test("finance VIP gate blocks finrt_ for non-Finance-VIP (even AI VIP) and allow
     const checkinMsg = tgCalls.find((c) => c.method === "sendMessage");
     assert.ok(checkinMsg.body.text.includes("5/5"));
     const cbList = JSON.stringify(checkinMsg.body.reply_markup);
-    assert.ok(cbList.includes("today:ai") && cbList.includes("today:finance"));
+    assert.ok(cbList.includes("today:ai") && cbList.includes("lib:ai:1:latest"));
+    assert.ok(!cbList.includes("today:finance") && !cbList.includes("lib:fin:1:latest"), "AI Bot check-in must NOT show Finance buttons");
+
+    tgCalls.length = 0;
+    await handleTelegramUpdate({ ...mockEnv, TRACK_MODE: "finance" }, {
+      message: { chat: { id: 3003, type: "private" }, from: { id: 3003, language_code: "zh-hans" }, text: "/checkin" },
+    });
+    const finCheckinReply = tgCalls.map((c) => JSON.stringify(c.body?.reply_markup || {})).join(" ");
+    assert.ok(finCheckinReply.includes("lib:fin:1:latest"), "Finance Bot check-in must offer Finance Library");
+    assert.ok(!finCheckinReply.includes("today:ai") && !finCheckinReply.includes("lib:ai:1:latest"), "Finance Bot check-in must NOT show AI buttons");
 
     // 4. Free checked-in user opening fin_fn_f1 -> confirmation -> unlock:fn_f1 -> records tier='finance' & shows receipt
     tgCalls.length = 0;
@@ -1114,7 +1134,8 @@ test("localizeArticlesBatch translates all digest headlines in 1 Gemini batch ca
     assert.equal(geminiCalls, 1, "All 3 headlines must translate in ONE single Gemini batch request");
     assert.equal(cachedWrites.length, 3, "All 3 translated titles must cache into D1 article_translations");
     assert.ok(!/[\uD835][\uDC00-\uDFFF]/.test(digest.text), "Must NEVER emit fancy math Unicode tofu characters");
-    assert.ok(digest.text.includes("📡 <b>AI &amp; FINANCE RADAR</b>"));
+    assert.ok(digest.text.includes("📡 <b>AI TECH RADAR</b>"));
+    assert.ok(!digest.text.includes("AI &amp; FINANCE RADAR"));
     assert.ok(digest.text.includes("ПЛАТНАЯ ПРЕССА"));
     assert.ok(digest.text.includes("ГЛАВНОЕ В ИИ"));
     assert.ok(digest.text.includes("Cloudflare подписала вычислительную сделку на $8,6 млрд"));
@@ -1288,7 +1309,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(vipCard.text.includes("AI 头条资讯"));
   assert.ok(vipCard.text.includes("▰▰▰▰"));
   assert.ok(vipCard.text.includes("🔹 <b>01</b>"));
-  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg");
+  assert.equal(vipCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-ai-v4.jpg");
 
   const finCard = await buildFinanceScheduledMessage(
     mockEnv,
@@ -1308,7 +1329,7 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   assert.ok(finCard.text.includes("全球经济财经 · 定时内参"));
   assert.ok(finCard.text.includes("════"));
   assert.ok(finCard.text.includes("🟡 <b>[01]</b>"));
-  assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+  assert.equal(finCard.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg");
 
   // Verbose EN finance digest with 10 stories must dynamically trim masked lines to stay <= 995 visible chars
   const verboseFin = Array.from({ length: 10 }, (_, i) => ({
@@ -1337,12 +1358,12 @@ test("AI and Finance pushes attach distinct track banners, color markers, and sa
   try {
     const res = await sendRichPhotoOrMessage(mockEnv, 1001, vipCard.text, {
       photoUrl: "https://broken.example/404.jpg",
-      fallbackPhotoUrl: "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg",
+      fallbackPhotoUrl: "https://ainewsradar.xyz/images/tg-banner-ai-v4.jpg",
     });
     assert.equal(res.ok, true);
     assert.deepEqual(calls, [
       { method: "sendPhoto", photo: "https://broken.example/404.jpg" },
-      { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai-v3.jpg" },
+      { method: "sendPhoto", photo: "https://ainewsradar.xyz/images/tg-banner-ai-v4.jpg" },
     ]);
   } finally {
     globalThis.fetch = origFetch;
@@ -2164,21 +2185,30 @@ test("AI News Library and Finance Library are strictly separated with 1-tap acce
     assert.ok(finLibMsg.includes("fin_art_1") && finLibMsg.includes("fin_art_2"), "Finance Library must show ALL finance versions including lower-score same-topic");
     assert.ok(!finLibMsg.includes("ai_art_1"), "Finance Library must NEVER leak AI articles");
 
-    // 3. 1-step Finance Library search: tap libsearch:fin -> send plain keyword "威廉姆斯" (no slash command!)
+    // 3. 1-step Finance Library search on Finance Worker: tap libsearch:fin -> send plain keyword "威廉姆斯"
+    const finMockEnv = { ...mockEnv, TRACK_MODE: "finance" };
     tgCalls.length = 0;
-    await handleTelegramUpdate(mockEnv, {
+    await handleTelegramUpdate(finMockEnv, {
       callback_query: { id: "cb_sf", from: { id: 9001, language_code: "zh-hans" }, data: "libsearch:fin" },
     });
     assert.equal(userState.pending_article_id, "__search_fin__");
 
     tgCalls.length = 0;
-    await handleTelegramUpdate(mockEnv, {
+    await handleTelegramUpdate(finMockEnv, {
       message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "威廉姆斯" },
     });
     const searchRes = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
     assert.equal(userState.pending_article_id, null, "Pending search state must clear after searching");
     assert.ok(searchRes.includes("财经资讯库") && searchRes.includes("fin_art_1") && searchRes.includes("fin_art_2"));
     assert.ok(!searchRes.includes("ai_art_1"), "Finance library search must stay strictly scoped to finance");
+
+    // 4. AI Worker must NEVER leak Finance articles even if user explicitly sends a Finance keyword via /search
+    tgCalls.length = 0;
+    await handleTelegramUpdate(mockEnv, {
+      message: { chat: { id: 9001, type: "private" }, from: { id: 9001, language_code: "zh-hans" }, text: "/search 威廉姆斯" },
+    });
+    const aiSearchRes = tgCalls.find((c) => c.method === "sendMessage")?.body?.text || "";
+    assert.ok(!aiSearchRes.includes("fin_art_1") && !aiSearchRes.includes("fin_art_2"), "AI Worker search must NEVER leak Finance articles");
   } finally {
     globalThis.fetch = origFetch;
   }
@@ -2618,7 +2648,7 @@ test("finance scheduled digest caps ultra-long English titles to fit <= 995 visi
   });
   const visLen = getVisibleHtmlLength(built.text);
   assert.ok(visLen <= 995, `Finance digest must fit <= 995 visible chars for sendPhoto (got ${visLen})`);
-  assert.equal(built.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+  assert.equal(built.photoUrl, "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg");
 
   const tgCalls = [];
   const origFetch = globalThis.fetch;
@@ -2634,7 +2664,7 @@ test("finance scheduled digest caps ultra-long English titles to fit <= 995 visi
     });
     assert.equal(res.ok, true);
     assert.equal(tgCalls[0]?.method, "sendPhoto", "Must deliver via native sendPhoto, NEVER fallback to text-only");
-    assert.equal(tgCalls[0]?.body?.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+    assert.equal(tgCalls[0]?.body?.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg");
   } finally {
     globalThis.fetch = origFetch;
   }
@@ -2754,7 +2784,7 @@ test("sendPhoto automatically falls back to multipart/form-data binary upload wh
 
   globalThis.fetch = async (url, opts = {}) => {
     const u = String(url);
-    if (u.includes("ainewsradar.xyz/images/tg-banner-finance-v3.jpg")) {
+    if (u.includes("ainewsradar.xyz/images/tg-banner-finance-v4.jpg")) {
       calls.push({ kind: "imgFetch", url: u });
       return new Response(fakeJpeg, { status: 200, headers: { "Content-Type": "image/jpeg" } });
     }
@@ -2773,7 +2803,7 @@ test("sendPhoto automatically falls back to multipart/form-data binary upload wh
     const res = await sendPhoto(
       { TG_BOT_TOKEN: "test-token" },
       "@TestChan",
-      "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg",
+      "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg",
       "📈 <b>Finance Banner Test</b>"
     );
     assert.equal(res.ok, true);
@@ -2808,7 +2838,7 @@ test("sendPhoto automatically falls back to multipart/form-data binary upload wh
     const resMirror = await sendPhoto(
       { TG_BOT_TOKEN: "test-token\r\n" },
       "@TestChan",
-      "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg",
+      "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg",
       "📈 <b>Mirror Fallback Test</b>"
     );
     assert.equal(resMirror.ok, true);
@@ -2901,7 +2931,7 @@ test("VIP private realtime & morning catch-up isolate AI vs Finance tracks and d
     assert.ok(!tgCalls.some((c) => c.body.chat_id === 8101), "AI-only VIP must NOT receive Finance VIP alerts");
     const dm8102 = tgCalls.find((c) => c.body.chat_id === 8102);
     assert.equal(dm8102.method, "sendPhoto");
-    assert.equal(dm8102.body.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v3.jpg");
+    assert.equal(dm8102.body.photo, "https://ainewsradar.xyz/images/tg-banner-finance-v4.jpg");
     assert.ok(dm8102.body.caption.includes("美联储流动性转向") && dm8102.body.caption.includes("finvip_fn_v1"));
     assert.ok(!dm8102.body.caption.includes("低分财经简讯"), "Below-68 finance report must be withheld for Library search");
     assert.ok(markedVip.has("fn_v1") && markedVip.has("fn_low"));
@@ -4452,6 +4482,92 @@ test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits
   assert.ok(aiVipMsg, "Legacy /start vip_bundle must safely render standalone VIP menu");
   assert.ok(!JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:bundle:"), "AI Worker must not emit bundle checkout callbacks");
   assert.ok(JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:ai:quarter"), "AI Worker must redirect legacy bundle link to AI plan");
+
+  // 13. Strict single-track isolation across Reading Hall tabs, API 403 cross-track blocks, VIP tool badges & bot commands
+  assert.ok(htmlBody.includes("/reader.js?v=4"), "Reader HTML must bust cache to reader.js?v=4");
+  assert.ok(htmlBody.includes("repeat(3, minmax(0, 1fr))"), "AI Reading Hall tabs must use 3-column grid (no Finance tab)");
+  assert.ok(!jsBody.includes("双轨阅读大厅") && !jsBody.includes("READING HALL"), "Reader JS must not use mixed Dual-Track header copy");
+
+  const aiCoercedFeed = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, tab: "finance" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const aiCoercedJson = await aiCoercedFeed.json();
+  assert.equal(aiCoercedFeed.status, 200);
+  assert.equal(aiCoercedJson.tab, "news", "AI Worker feed must coerce tab=finance to news");
+  assert.deepEqual(aiCoercedJson.allowedTabs, ["news", "celebrity", "tools"]);
+
+  const finCoercedFeed = await worker.fetch(
+    new Request("https://macro-finance-radar-bot.ainewsradar.workers.dev/api/webapp/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: finInitData, tab: "tools" }),
+    }),
+    finEnv,
+    { waitUntil() {} }
+  );
+  const finCoercedJson = await finCoercedFeed.json();
+  assert.equal(finCoercedFeed.status, 200);
+  assert.equal(finCoercedJson.tab, "finance", "Finance Worker feed must coerce tab=tools to finance");
+  assert.deepEqual(finCoercedJson.allowedTabs, ["finance"]);
+
+  const crossArticleInAi = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/article", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiInitData, articleId: "fin_rep_1" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(crossArticleInAi.status, 403, "AI Worker must reject Finance article reads with HTTP 403");
+
+  const crossUnlockInFin = await worker.fetch(
+    new Request("https://macro-finance-radar-bot.ainewsradar.workers.dev/api/webapp/unlock", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: finInitData, articleId: "news_prem_1" }),
+    }),
+    finEnv,
+    { waitUntil() {} }
+  );
+  assert.equal(crossUnlockInFin.status, 403, "Finance Worker must reject AI article unlocks with HTTP 403");
+
+  // Non-VIP celebrity items expose vipUnlocked: false; AI VIP gets vipUnlocked: true
+  assert.equal(sampleItem?.vipUnlocked, false);
+  assert.equal(lockedItem?.vipUnlocked, false);
+  const aiVipInitData = await signMiniAppInitData(aiEnv.TG_BOT_TOKEN, { id: 888002, first_name: "Bob", language_code: "zh-hans" });
+  const aiVipFeedResp = await worker.fetch(
+    new Request("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev/api/webapp/feed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: aiVipInitData, tab: "celebrity" }),
+    }),
+    aiEnv,
+    { waitUntil() {} }
+  );
+  const aiVipFeed = await aiVipFeedResp.json();
+  assert.ok(aiVipFeed.items.every((it) => it.vipUnlocked === true), "AI VIP must see vipUnlocked=true on celebrity items");
+
+  // Localized command menus are strictly isolated per track
+  const aiCmdsEn = getLocalizedCommandsForTrack("ai")[""] || [];
+  const finCmdsEn = getLocalizedCommandsForTrack("finance")[""] || [];
+  assert.ok(!aiCmdsEn.some((c) => ["finance", "fin_lib", "search_fin"].includes(c.command)), "AI commands must omit Finance commands");
+  assert.ok(!finCmdsEn.some((c) => ["today", "ai_lib", "search_ai"].includes(c.command)), "Finance commands must omit AI commands");
+
+  // Bot descriptions & channel copy have no Sister Channel / cross-track mix
+  assert.ok(!/sister channel|ai & finance|ai &amp; 财经/i.test(getChannelProfile({ TRACK_MODE: "ai" }).botDescription));
+  assert.ok(!/sister channel|ai & finance|ai &amp; 财经/i.test(getChannelProfile({ TRACK_MODE: "finance" }).botDescription));
+  assert.ok(!t("zh-hans", "digestHeader", { slotLabel: "2026-12-22" }).includes("财经"));
+  assert.ok(!t("zh-hans", "welcomeDm").includes("GlobalMacroRadar"));
+  assert.ok(!t("zh-hans", "welcomeFinDm").includes("AINewsRadarDaily"));
+  assert.ok(!t("zh-hans", "needCheckinPointsGate", { dailyPoints: 10 }).includes("经济财经"));
+  assert.ok(!t("zh-hans", "needCheckinPointsGateFin", { dailyPoints: 10 }).includes("硅谷大 V"));
 });
 
 test("paginateArticleBody strips inline EN/ZH image credits, Motley Fool promos and DECODER+ upsells", () => {

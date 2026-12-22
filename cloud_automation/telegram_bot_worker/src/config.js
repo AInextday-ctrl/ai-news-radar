@@ -251,7 +251,6 @@ export function getChannelProfile(env = {}) {
     "🤖 Skip $1,500+/yr paywalls on Bloomberg, FT, NYT & The Information.\n\n" +
       "• Frontier AI Intelligence: Deduplicated priority AI news, Silicon Valley X leaders & 24h surging tools.\n" +
       "• Daily Check-in Credits (+10 pts): Unlock curated AI articles (1-2 pts) daily in 15 languages.\n" +
-      "• Sister Channel: Global Macro & Finance at @GlobalMacroRadar (@MacroFinanceRadarBot).\n" +
       "• Zero-KYC Crypto Payment: Auto-activates via USDT / USDC (Base <$0.01 fee or TRC20).";
   const avatarUrl = env.CHANNEL_AVATAR_URL || `${siteBase}/images/tg-avatar-ai.jpg`;
   return { trackMode, title, description, shortDescription, botDescription, avatarUrl };

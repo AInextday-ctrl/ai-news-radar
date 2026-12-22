@@ -3,7 +3,7 @@
  */
 
 import { getMiniAppConfig } from "./config.js";
-import { LOCALIZED_COMMANDS } from "./i18n.js";
+import { getLocalizedCommandsForTrack, LOCALIZED_COMMANDS } from "./i18n.js";
 
 export function escapeHtml(str = "") {
   return String(str || "")
@@ -286,15 +286,17 @@ export async function registerBotMenuButton(env) {
   return tgCall(env, "setChatMenuButton", {
     menu_button: {
       type: "web_app",
-      text: isFin ? "🏛️ Reading Hall" : "📚 Reading Hall",
+      text: isFin ? "🏛️ Finance Reader" : "📚 AI Reader",
       web_app: { url: `${cfg.readerUrl}?bot=${cfg.track}` },
     },
   });
 }
 
 export async function registerLocalizedBotCommands(env) {
+  const trackMode = getMiniAppConfig(env).track;
+  const map = typeof getLocalizedCommandsForTrack === "function" ? getLocalizedCommandsForTrack(trackMode) : LOCALIZED_COMMANDS;
   const results = [];
-  for (const [langCode, commands] of Object.entries(LOCALIZED_COMMANDS)) {
+  for (const [langCode, commands] of Object.entries(map)) {
     const payload = { commands };
     if (langCode) payload.language_code = langCode;
     results.push(await tgCall(env, "setMyCommands", payload));

@@ -12,7 +12,7 @@ const READER_HTML = [
   '  <meta charset="utf-8" />',
   '  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />',
   '  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />',
-  '  <title>Telegram Reading Hall</title>',
+  '  <title>Radar Reader</title>',
   '  <script src="https://telegram.org/js/telegram-web-app.js"></script>',
   '  <style>',
   '    :root {',
@@ -53,7 +53,7 @@ const READER_HTML = [
   '    .progress-bar.fin { background: linear-gradient(90deg, var(--fin-accent), var(--gold)); }',
   '    .reader-wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 24px; }',
   '    /* Hall tabs & controls */',
-  '    .hall-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }',
+  '    .hall-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }',
   '    .hall-tab { appearance: none; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-soft); border-radius: 11px; padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
   '    .hall-tab.active { background: var(--accent); color: #fff; border-color: transparent; }',
   '    .hall-tab.active.fin { background: var(--fin-accent); color: #fff; }',
@@ -138,7 +138,7 @@ const READER_HTML = [
   '    <div class="topbar-inner">',
   '      <div class="topbar-left">',
   '        <button id="btn-nav-left" class="icon-btn" type="button" aria-label="Navigation">&larr; <span id="lbl-nav-left">Close</span></button>',
-  '        <span id="track-pill" class="track-pill">READING HALL</span>',
+  '        <span id="track-pill" class="track-pill">RADAR</span>',
   '      </div>',
   '      <div class="topbar-right">',
   '        <button id="quota-chip" class="quota-chip hidden" type="button"></button>',
@@ -169,7 +169,7 @@ const READER_HTML = [
   '  <div id="lang-modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-sheet"><div class="modal-header"><div id="lbl-lang-modal-title" class="modal-title">Switch Language (15)</div><button id="btn-close-lang" class="icon-btn" type="button">&times;</button></div><div id="lang-grid" class="lang-grid"></div></div></div>',
   '  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"><img id="lightbox-img" alt="Zoomed visual" /></div>',
   '  <div id="toast" class="toast"></div>',
-  '  <script src="/reader.js?v=3"></script>',
+  '  <script src="/reader.js?v=4"></script>',
   '</body>',
   '</html>',
 ].join('\n');
@@ -181,9 +181,9 @@ const READER_JS = String.raw`(function () {
     en: {
       close: "Close",
       backHall: "Hall",
-      hallTitle: "READING HALL",
-      aiTrack: "AI TECH RADAR",
-      finTrack: "MACRO FINANCE",
+      hallTitle: "AI RADAR",
+      aiTrack: "AI RADAR",
+      finTrack: "FINANCE",
       tabNews: "🤖 AI News",
       tabFinance: "💹 Finance",
       tabCeleb: "🗣️ Leaders",
@@ -197,15 +197,17 @@ const READER_JS = String.raw`(function () {
       freeBadge: "Unlocked",
       rereadShort: "0 pts (Read)",
       costBadge: "{cost} pts",
-      vipPill: "VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 Sample",
       vipBadge: "VIP",
       checkinHeader: "📅 +10 pts",
       creditsChip: "🎫 {left}/{max}",
       takeaways: "Key Takeaways & 5W1H",
-      returnHallBtn: "← Back to Hall",
+      returnHallBtn: "← Back to List",
       returnBtn: "Close to Telegram",
       needCheckinTitle: "Daily Check-in (+{daily} Free Credits)",
-      needCheckinDesc: "Claim today's {daily} free credits to unlock AI reports (1-2 pts) and Macro Finance reports (2 pts). Same-day re-reads cost 0 pts.",
+      needCheckinDesc: "Claim today's {daily} free credits to unlock full reports (1-2 pts). Same-day re-reads cost 0 pts.",
       checkinBtn: "Claim +{daily} Credits Now",
       confirmSpendTitle: "Unlock Full Report for {cost} Credits?",
       confirmSpendDesc: "Current balance: {left}/{max} pts. After unlock: {after} pts. Same-day re-reads are free (0 pts).",
@@ -214,10 +216,10 @@ const READER_JS = String.raw`(function () {
       insufficientTitle: "Not Enough Daily Credits ({left}/{max} left)",
       insufficientDesc: "This report requires {cost} credits. Reset at 00:00 UTC daily, or upgrade to VIP for unlimited reading.",
       vipOnlyTitle: "VIP Exclusive Intelligence",
-      vipOnlyDesc: "Silicon Valley X leader archives and 24h surging tool rankings are VIP exclusives (#1 daily sample is free).",
+      vipOnlyDesc: "Silicon Valley X leader archives and 24h surging tool rankings require active AI VIP membership (#1 daily sample is free).",
       freeSampleBtn: "View Daily Free Sample",
       openInTgTitle: "Open Inside Telegram",
-      openInTgDesc: "For subscriber security, this Reading Hall opens directly inside your Telegram Bot menu.",
+      openInTgDesc: "For subscriber security, this reader opens directly inside your Telegram Bot menu.",
       openBotBtn: "Open Telegram Bot",
       loadErrorTitle: "Unable to Load",
       retryBtn: "Retry",
@@ -230,10 +232,10 @@ const READER_JS = String.raw`(function () {
     },
     "zh-hans": {
       close: "关闭",
-      backHall: "大厅",
-      hallTitle: "双轨阅读大厅",
-      aiTrack: "AI 前沿雷达",
-      finTrack: "全球财经内参",
+      backHall: "返回",
+      hallTitle: "AI 雷达",
+      aiTrack: "AI 雷达",
+      finTrack: "宏观财经",
       tabNews: "🤖 AI 资讯",
       tabFinance: "💹 经济财经",
       tabCeleb: "🗣️ 硅谷大V",
@@ -247,15 +249,17 @@ const READER_JS = String.raw`(function () {
       freeBadge: "已畅读",
       rereadShort: "复读 0分",
       costBadge: "🎫 {cost} 分",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 样板",
       vipBadge: "VIP",
       checkinHeader: "📅 领10分",
       creditsChip: "🎫 {left}/{max}",
       takeaways: "5W1H 核心要点",
-      returnHallBtn: "← 返回阅读大厅",
+      returnHallBtn: "← 返回列表",
       returnBtn: "退出回电报",
       needCheckinTitle: "每日签到领 +{daily} 免费积分",
-      needCheckinDesc: "每日零门槛领取 {daily} 积分，解锁付费财经报告（2分/篇）与前沿 AI 资讯（1-2分/篇）；当日复读同篇免费（0分）。",
+      needCheckinDesc: "每日零门槛领取 {daily} 积分，解锁本频道付费报道全文（1-2分/篇）；当日复读同篇免费（0分）。",
       checkinBtn: "立即签到领取 +{daily} 积分",
       confirmSpendTitle: "确认消耗 {cost} 积分解锁全文？",
       confirmSpendDesc: "当前可用积分：{left}/{max} 分，解锁后剩余：{after} 分。同一自然日内重复阅读无需再扣分。",
@@ -263,11 +267,11 @@ const READER_JS = String.raw`(function () {
       vipUpgradeBtn: "开通 VIP 免积分畅读 (USDT)",
       insufficientTitle: "今日剩余积分不足（剩余 {left}/{max} 分）",
       insufficientDesc: "本文需要消耗 {cost} 积分。每日 00:00 UTC 自动重置积分，或开通 VIP 无限免积分畅读。",
-      vipOnlyTitle: "VIP 会员专享栏目",
-      vipOnlyDesc: "硅谷大 V 全量原声与 24h 工具榜属 VIP 专享栏目（每日仅第 1 条 / #10 为免费样板）。",
+      vipOnlyTitle: "AI VIP 会员专享栏目",
+      vipOnlyDesc: "硅谷大 V 全量原声与 24h 工具榜须开通 AI VIP 解锁观看（每日仅第 1 条 / #10 为免费样板）。",
       freeSampleBtn: "查看今日免费样板",
       openInTgTitle: "请在电报机器人内打开",
-      openInTgDesc: "为保护正版与会员权益，阅读大厅仅通过 Telegram 机器人左下角菜单鉴权打开。",
+      openInTgDesc: "为保护正版与会员权益，阅读器仅通过 Telegram 机器人左下角菜单鉴权打开。",
       openBotBtn: "前往 Telegram 机器人",
       loadErrorTitle: "加载失败",
       retryBtn: "重试",
@@ -280,10 +284,10 @@ const READER_JS = String.raw`(function () {
     },
     "zh-hant": {
       close: "關閉",
-      backHall: "大廳",
-      hallTitle: "雙軌閱讀大廳",
-      aiTrack: "AI 前沿雷達",
-      finTrack: "全球財經內參",
+      backHall: "返回",
+      hallTitle: "AI 雷達",
+      aiTrack: "AI 雷達",
+      finTrack: "宏觀財經",
       tabNews: "🤖 AI 資訊",
       tabFinance: "💹 經濟財經",
       tabCeleb: "🗣️ 矽谷大V",
@@ -297,15 +301,17 @@ const READER_JS = String.raw`(function () {
       freeBadge: "已暢讀",
       rereadShort: "重讀 0分",
       costBadge: "🎫 {cost} 分",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 樣板",
       vipBadge: "VIP",
       checkinHeader: "📅 領10分",
       creditsChip: "🎫 {left}/{max}",
       takeaways: "5W1H 核心要點",
-      returnHallBtn: "← 返回閱讀大廳",
+      returnHallBtn: "← 返回列表",
       returnBtn: "退出回電報",
       needCheckinTitle: "每日簽到領 +{daily} 免費積分",
-      needCheckinDesc: "每日領取 {daily} 積分，解鎖財經與 AI 報告；同日重讀免費。",
+      needCheckinDesc: "每日領取 {daily} 積分，解鎖本頻道付費報告；同日重讀免費。",
       checkinBtn: "立即簽到 +{daily} 積分",
       confirmSpendTitle: "確認消耗 {cost} 積分解鎖全文？",
       confirmSpendDesc: "剩餘 {left}/{max} 分，解鎖後剩餘 {after} 分。",
@@ -313,8 +319,8 @@ const READER_JS = String.raw`(function () {
       vipUpgradeBtn: "開通 VIP 無限暢讀 (USDT)",
       insufficientTitle: "今日積分不足（餘 {left}/{max} 分）",
       insufficientDesc: "每日 00:00 UTC 自動重置，或開通 VIP 暢讀。",
-      vipOnlyTitle: "VIP 會員專享欄目",
-      vipOnlyDesc: "矽谷大 V 與 24h 工具榜為 VIP 專享內容。",
+      vipOnlyTitle: "AI VIP 會員專享欄目",
+      vipOnlyDesc: "矽谷大 V 與 24h 工具榜須開通 AI VIP 解鎖觀看（每日僅第 1 則 / #10 為免費樣板）。",
       openInTgTitle: "請於 Telegram 內開啟",
       openBotBtn: "前往 Telegram 機器人",
       loadErrorTitle: "載入失敗",
@@ -339,7 +345,9 @@ const READER_JS = String.raw`(function () {
       checkinHeader: "📅 +10 б.",
       freeBadge: "Открыто",
       costBadge: "🎫 {cost} б.",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 Проба",
       checkinBtn: "Получить +{daily} б.",
       unlockBtn: "Открыть (-{cost} б.)",
       vipUpgradeBtn: "VIP (USDT)"
@@ -357,7 +365,9 @@ const READER_JS = String.raw`(function () {
       checkinHeader: "📅 +10 pt",
       freeBadge: "閲覧可",
       costBadge: "🎫 {cost} pt",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 試読",
       checkinBtn: "+{daily} pt 受取",
       unlockBtn: "開く (-{cost} pt)",
       vipUpgradeBtn: "VIP (USDT)"
@@ -375,7 +385,9 @@ const READER_JS = String.raw`(function () {
       checkinHeader: "📅 +10 pt",
       freeBadge: "열람 가능",
       costBadge: "🎫 {cost} pt",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 샘플",
       checkinBtn: "+{daily} pt 받기",
       unlockBtn: "잠금해제 (-{cost} pt)",
       vipUpgradeBtn: "VIP (USDT)"
@@ -393,7 +405,9 @@ const READER_JS = String.raw`(function () {
       checkinHeader: "📅 +10 pts",
       freeBadge: "Abierto",
       costBadge: "🎫 {cost} pts",
-      vipPill: "👑 VIP",
+      vipPill: "🔒 VIP",
+      vipUnlockedBadge: "👑 VIP",
+      sampleShortBadge: "🎁 Muestra",
       checkinBtn: "Reclamar +{daily} pts",
       unlockBtn: "Desbloquear (-{cost} pts)",
       vipUpgradeBtn: "VIP (USDT)"
@@ -462,6 +476,7 @@ const READER_JS = String.raw`(function () {
     document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
     document.documentElement.style.setProperty("--reader-font-size", state.fontPx + "px");
     document.documentElement.dir = state.lang === "ar" || state.lang === "fa" ? "rtl" : "ltr";
+    document.title = botTrack === "finance" ? "Macro & Finance Radar" : "AI Tech Radar";
     if (tg) {
       var bg = state.theme === "dark" ? "#0f1419" : "#ffffff";
       try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) {}
@@ -521,15 +536,11 @@ const READER_JS = String.raw`(function () {
   }
 
   function updateHeaderBar(data) {
-    var isFin = state.view === "hall"
-      ? state.tab === "finance"
-      : Boolean((data && data.article && data.article.isFin) || (data && data.gate && data.gate.isFin) || botTrack === "finance");
+    var isFin = botTrack === "finance" || Boolean(data && data.track === "finance");
     var trackPill = document.getElementById("track-pill");
     var progBar = document.getElementById("progress-bar");
     if (trackPill) {
-      trackPill.textContent = state.view === "hall"
-        ? getStr(state.lang, isFin ? "finTrack" : state.tab === "news" ? "aiTrack" : "hallTitle")
-        : getStr(state.lang, isFin ? "finTrack" : "aiTrack");
+      trackPill.textContent = getStr(state.lang, isFin ? "finTrack" : "aiTrack");
       trackPill.classList.toggle("fin", isFin);
     }
     if (progBar) progBar.classList.toggle("fin", isFin);
@@ -604,17 +615,23 @@ const READER_JS = String.raw`(function () {
 
     var tabsEl = document.getElementById("hall-tabs");
     if (tabsEl) {
-      var tabDefs = [
-        { id: "news", key: "tabNews" },
-        { id: "finance", key: "tabFinance" },
-        { id: "celebrity", key: "tabCeleb" },
-        { id: "tools", key: "tabTools" }
-      ];
-      tabsEl.innerHTML = tabDefs.map(function (td) {
-        var active = state.tab === td.id;
-        var cls = "hall-tab" + (active ? (" active" + (td.id === "finance" ? " fin" : "")) : "");
-        return '<button class="' + cls + '" data-tab="' + td.id + '" type="button">' + escapeHtml(getStr(state.lang, td.key)) + "</button>";
-      }).join("");
+      var isFinMode = botTrack === "finance" || data.track === "finance";
+      if (isFinMode) {
+        tabsEl.classList.add("hidden");
+        tabsEl.innerHTML = "";
+      } else {
+        var tabDefs = [
+          { id: "news", key: "tabNews" },
+          { id: "celebrity", key: "tabCeleb" },
+          { id: "tools", key: "tabTools" }
+        ];
+        tabsEl.classList.remove("hidden");
+        tabsEl.innerHTML = tabDefs.map(function (td) {
+          var active = state.tab === td.id;
+          var cls = "hall-tab" + (active ? " active" : "");
+          return '<button class="' + cls + '" data-tab="' + td.id + '" type="button">' + escapeHtml(getStr(state.lang, td.key)) + "</button>";
+        }).join("");
+      }
     }
 
     var toolbar = document.getElementById("hall-toolbar");
@@ -630,11 +647,18 @@ const READER_JS = String.raw`(function () {
       } else {
         listEl.innerHTML = items.map(function (it) {
           var badgeIcon = it.isFin ? "🏦" : it.category === "celebrity" ? "🗣️" : it.category === "tools" ? "🛠️" : it.isPremium ? "💎" : "⚡";
-          var statusPill = it.unlocked
-            ? '<span class="status-pill ok">' + escapeHtml(it.alreadyRead ? getStr(state.lang, "rereadShort") : getStr(state.lang, "freeBadge")) + "</span>"
-            : it.vipRequired
-              ? '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipPill")) + "</span>"
-              : '<span class="status-pill cost">' + escapeHtml(getStr(state.lang, "costBadge", { cost: it.cost || 1 })) + "</span>";
+          var isVipCat = it.category === "celebrity" || it.category === "tools";
+          var statusPill = isVipCat
+            ? it.vipUnlocked
+              ? '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipUnlockedBadge")) + "</span>"
+              : it.isSample && it.unlocked
+                ? '<span class="status-pill ok">' + escapeHtml(getStr(state.lang, "sampleShortBadge")) + "</span>"
+                : '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipPill")) + "</span>"
+            : it.unlocked
+              ? '<span class="status-pill ok">' + escapeHtml(it.alreadyRead ? getStr(state.lang, "rereadShort") : getStr(state.lang, "freeBadge")) + "</span>"
+              : it.vipRequired
+                ? '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipPill")) + "</span>"
+                : '<span class="status-pill cost">' + escapeHtml(getStr(state.lang, "costBadge", { cost: it.cost || 1 })) + "</span>";
           var scoreTag = it.qualityScore > 0 ? "<span>⭐ " + Math.round(it.qualityScore) + "</span>" : "";
           var thumbUrl = safeHttpUrl(it.thumb);
           var thumbHtml = thumbUrl ? '<img class="hall-thumb" src="' + escapeHtml(thumbUrl) + '" alt="" loading="lazy" />' : "";

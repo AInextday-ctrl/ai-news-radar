@@ -508,8 +508,10 @@ function buildBotDeepLinks(cfg, isFin) {
 function formatReaderPayloadBase(env, user, lang) {
   const cfg = getMiniAppConfig(env);
   const meta = getLangMeta(lang);
+  const allowedTabs = cfg.track === "finance" ? ["finance"] : ["news", "celebrity", "tools"];
   return {
     track: cfg.track,
+    allowedTabs,
     botUsername: cfg.botUsername,
     lang,
     langNative: meta.nativeName,
@@ -521,6 +523,12 @@ function formatReaderPayloadBase(env, user, lang) {
       finance: t(lang, "tierFinance"),
     },
   };
+}
+
+function isArticleAllowedForWorkerTrack(env, article) {
+  const workerTrack = getWorkerTrackMode(env);
+  const isFinArt = String(article?.category || "") === "finance";
+  return workerTrack === "finance" ? isFinArt : !isFinArt;
 }
 
 export async function handleWebAppRequest(request, env) {
@@ -613,6 +621,9 @@ export async function handleWebAppRequest(request, env) {
     const article = rows[0];
     if (!article) {
       return webAppJson(request, { ok: false, error: "Article not found" }, 404);
+    }
+    if (!isArticleAllowedForWorkerTrack(env, article)) {
+      return webAppJson(request, { ok: false, error: "Article belongs to a different channel" }, 403);
     }
 
     const access = await resolveAccessState(env, user, article);
@@ -718,9 +729,11 @@ export async function handleWebAppRequest(request, env) {
 }
 
 async function handleFeedRequest(request, env, user, lang, body, cfg) {
-  const defaultTab = getWorkerTrackMode(env) === "finance" ? "finance" : "news";
+  const workerTrack = getWorkerTrackMode(env);
+  const allowedTabs = workerTrack === "finance" ? ["finance"] : ["news", "celebrity", "tools"];
+  const defaultTab = workerTrack === "finance" ? "finance" : "news";
   const rawTab = String(body?.tab || defaultTab).toLowerCase().trim();
-  const tab = ["news", "finance", "celebrity", "tools"].includes(rawTab) ? rawTab : defaultTab;
+  const tab = allowedTabs.includes(rawTab) ? rawTab : defaultTab;
   const page = Math.max(1, parseInt(String(body?.page || "1"), 10) || 1);
   const sort = String(body?.sort || "latest").toLowerCase() === "score" ? "score" : "latest";
   const query = String(body?.query || "").trim().slice(0, 80);
@@ -829,6 +842,7 @@ async function handleFeedRequest(request, env, user, lang, body, cfg) {
         cost: 0,
         unlocked,
         isSample,
+        vipUnlocked: Boolean(aiVip),
         vipRequired: !unlocked,
         redacted: !unlocked,
         thumb: unlocked ? buildSafeReaderMediaUrl(env, a.cover_image) : "",
@@ -871,6 +885,7 @@ async function handleFeedRequest(request, env, user, lang, body, cfg) {
         cost: 0,
         unlocked,
         isSample,
+        vipUnlocked: Boolean(aiVip),
         vipRequired: !unlocked,
         redacted: !unlocked,
         thumb: unlocked ? buildSafeReaderMediaUrl(env, a.cover_image) : "",
@@ -898,6 +913,9 @@ async function buildArticlePayloadData(env, user, lang, target, cfg) {
   const article = rows[0];
   if (!article) {
     return { status: 404, payload: { ok: false, error: "Article not found or archived" } };
+  }
+  if (!isArticleAllowedForWorkerTrack(env, article)) {
+    return { status: 403, payload: { ok: false, error: "Article belongs to a different channel" } };
   }
   const access = await resolveAccessState(env, user, article);
   const isFin = article.category === "finance";

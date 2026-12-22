@@ -18,7 +18,7 @@ crons = ["*/1 * * * *"]
 
 [vars]
 TRACK_MODE = "ai"
-AUTO_BRANDING_TAG = "2026-12-20-no-bundle-v1"
+AUTO_BRANDING_TAG = "2026-12-22-strict-split-v2"
 BOT_USERNAME = "AINewsRadarxyBot"
 MINI_APP_BASE_URL = "https://ai-news-radar-telegram-bot.ainewsradar.workers.dev"
 # Keep "" so public channel links route cleanly into 0-popup native DM; Reading Hall stays pinned on Bot Menu Button
@@ -64,7 +64,7 @@ GEMINI_MODEL = "auto"
 
 # =========================================================================
 # Track 02 Dedicated Worker: Macro & Finance Radar (@GlobalMacroRadar / @MacroFinanceRadarBot)
-# Shares the exact same D1 database so Dual Bundle (30% OFF) unlocks both bots cleanly.
+# Shares the exact same D1 ledger with strict single-track separation across bots, channels & Mini App readers.
 # Deploy with: npx wrangler deploy --env finance
 # =========================================================================
 [env.finance]
@@ -80,7 +80,7 @@ crons = ["*/1 * * * *"]
 
 [env.finance.vars]
 TRACK_MODE = "finance"
-AUTO_BRANDING_TAG = "2026-12-20-no-bundle-v1"
+AUTO_BRANDING_TAG = "2026-12-22-strict-split-v2"
 BOT_USERNAME = "MacroFinanceRadarBot"
 MINI_APP_BASE_URL = "https://macro-finance-radar-bot.ainewsradar.workers.dev"
 # Keep "" so public channel links route cleanly into 0-popup native DM; Reading Hall stays pinned on Bot Menu Button

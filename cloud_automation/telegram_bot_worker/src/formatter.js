@@ -213,6 +213,7 @@ export function paginateArticleBody({
   sourceName = "",
   page = 1,
   includeHeaderHtml = "",
+  track = "ai",
 }) {
   const paragraphs = splitIntoAiryParagraphs(rawBody, lang);
   const cjk = isCjkLang(lang);
@@ -268,8 +269,9 @@ export function paginateArticleBody({
     renderedLines.push(htmlPara);
   }
 
+  const brandName = track === "finance" ? "Macro & Finance Radar" : "AI Tech Radar";
   const footer = sourceName
-    ? `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "来源" : "Source"}: ${escapeHtml(sourceName)}</i>`
+    ? `\n\n<code>────────────────────</code>\n<i>📡 ${brandName} · ${cjk ? "来源" : "Source"}: ${escapeHtml(sourceName)}</i>`
     : "";
 
   const full = `${headerBlock}${renderedLines.join("")}${footer}`;
@@ -368,7 +370,7 @@ export function formatTweetCardHtml({
   if (xMeta.views) metricParts.push(`👁️ ${escapeHtml(xMeta.views)}`);
   const metricsLine = metricParts.length ? `\n\n<code>────────────────────</code>\n${metricParts.join("   ")}` : "";
 
-  const footerLine = `\n\n<code>────────────────────</code>\n<i>📡 AI News Radar · ${cjk ? "高价值 X 精选" : "Curated X Voice"}${handle ? ` (${escapeHtml(handle)})` : ""}</i>`;
+  const footerLine = `\n\n<code>────────────────────</code>\n<i>📡 AI Tech Radar · ${cjk ? "高价值 X 精选" : "Curated X Voice"}${handle ? ` (${escapeHtml(handle)})` : ""}</i>`;
   const bannerHtml = sampleBanner ? `\n${sampleBanner.trim()}` : "";
 
   const fullText = `${headerHtml}\n<code>────────────────────</code>\n\n${bodyHtml}${metricsLine}${bannerHtml}${footerLine}`;

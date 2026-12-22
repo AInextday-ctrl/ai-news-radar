@@ -183,7 +183,7 @@ async function sendCheckinPointsGateDm(env, user, track = "ai") {
   await sendMessage(
     env,
     user.user_id,
-    t(lang, "needCheckinPointsGate", { dailyPoints: quotas.dailyPoints }),
+    t(lang, track === "fin" ? "needCheckinPointsGateFin" : "needCheckinPointsGate", { dailyPoints: quotas.dailyPoints }),
     {
       reply_markup: {
         inline_keyboard: [
@@ -351,10 +351,6 @@ async function sendTodayBriefingDm(env, user, { introText = "", allowPreview = f
   const rows = [
     ...(needCheckinAction ? [[{ text: t(lang, "btnCheckin"), callback_data: "checkin:ai" }]] : []),
     [
-      { text: `✓ ${t(lang, "trackSelectAiTab")}`, callback_data: "today:ai" },
-      { text: t(lang, "trackSelectFinTab"), callback_data: "today:finance" },
-    ],
-    [
       { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
       { text: t(lang, "btnExtrasShort"), callback_data: "extras:celebrity" },
     ],
@@ -478,13 +474,9 @@ async function sendFinanceBriefingDm(env, user, { introText = "", allowPreview =
     finCompactSuffixLines
   );
 
-  // Mobile-crisp 3-row layout: Track Switch (2) -> Finance Library & Search (2) -> Utilities (0 popup)
+  // Mobile-crisp 2-row layout (strictly Finance-only; no cross-track switcher)
   const rows = [
     ...(needCheckinAction ? [[{ text: t(lang, "btnFinanceCheckin"), callback_data: "checkin:fin" }]] : []),
-    [
-      { text: t(lang, "trackSelectAiTab"), callback_data: "today:ai" },
-      { text: `✓ ${t(lang, "trackSelectFinTab")}`, callback_data: "today:finance" },
-    ],
     [
       { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
       { text: t(lang, "btnSearchFinLib"), callback_data: "libsearch:fin" },
@@ -1289,6 +1281,7 @@ async function deliverArticleContent(env, user, article, { creditFooterLine = ""
     sourceName: srcName,
     page: 1,
     includeHeaderHtml: sentPhoto ? "" : captionHtml,
+    track: article.category === "finance" ? "finance" : "ai",
   });
 
   const playableVideos = extractArticlePlayableVideos(article);
@@ -1440,32 +1433,30 @@ async function openArticleForUser(
   return deliverArticleContent(env, user, article, { creditFooterLine });
 }
 
-async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
+async function sendVipMenuDm(env, user, _selectedTrack = "", editMsg = null) {
   const lang = user.lang || "en";
   const workerTrack = getWorkerTrackMode(env) === "finance" ? "finance" : "ai";
-  const rawTrack = normalizeProductLine(selectedTrack || workerTrack);
-  // Dual Bundle is retired; always route standalone VIP purchases to single track
-  const track = rawTrack === "bundle" ? workerTrack : rawTrack;
+  const track = workerTrack;
+  const isFinTrack = track === "finance";
+  const trackVip = isFinTrack ? isUserFinVip(user) : isUserAiVip(user);
   const aiVip = isUserAiVip(user);
   const finVip = isUserFinVip(user);
-  const anyVip = aiVip || finVip;
   const foundingSold = await getFoundingSoldCount(env);
   const { isFoundingOpen, foundingLimit, foundingLeft, plans } = getPricingPlans(
     env,
     foundingSold,
     track
   );
-  const vipBanner =
-    track === "finance" ? await buildFinVipUnlockBannerHtml(env, lang) : await buildVipUnlockBannerHtml(env, lang);
+  const vipBanner = isFinTrack
+    ? await buildFinVipUnlockBannerHtml(env, lang)
+    : await buildVipUnlockBannerHtml(env, lang);
 
   const fmtDate = (iso) => String(iso || "").slice(0, 16).replace("T", " ");
-  const isZhLang = lang === "zh-hans" || lang === "zh-hant";
-  const creditTag = isZhLang ? "🪙 签到积分" : "🪙 Credits";
-  const aiStatus = aiVip ? `✅ ${fmtDate(user.vip_until)} UTC` : creditTag;
-  const finStatus = finVip ? `✅ ${fmtDate(user.fin_vip_until)} UTC` : creditTag;
   let statusLine = "";
-  if (anyVip) {
-    statusLine = `👑 <b>AI VIP:</b> ${aiStatus}  |  <b>Finance VIP:</b> ${finStatus}\n\n`;
+  if (trackVip) {
+    statusLine = isFinTrack
+      ? `👑 <b>Finance VIP:</b> ✅ ${fmtDate(user.fin_vip_until)} UTC\n\n`
+      : `👑 <b>AI VIP:</b> ✅ ${fmtDate(user.vip_until)} UTC\n\n`;
   } else {
     const q = await getUserDailyQuotaState(env, user.user_id);
     statusLine = `${t(lang, "freeStatusBadge", {
@@ -1484,7 +1475,7 @@ async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
     ? t(lang, "foundingOpenText", { left: foundingLeft, limit: foundingLimit })
     : t(lang, "foundingClosedText");
 
-  const titleKey = track === "finance" ? "vipMenuTitleFin" : "vipMenuTitle";
+  const titleKey = isFinTrack ? "vipMenuTitleFin" : "vipMenuTitle";
 
   const text =
     statusLine +
@@ -1493,13 +1484,7 @@ async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
       vipBanner,
     });
 
-  const markTrack = (candidate, key) => `${track === candidate ? "• " : ""}${t(lang, key)}`;
-
   const rows = [
-    [
-      { text: markTrack("ai", "btnPlanTrackAi"), callback_data: "vip:track:ai" },
-      { text: markTrack("finance", "btnPlanTrackFin"), callback_data: "vip:track:finance" },
-    ],
     [
       {
         text: t(lang, "planQuarterBtn", {
@@ -1526,10 +1511,10 @@ async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
     ],
   ];
 
-  if (anyVip) {
+  if (trackVip) {
     const dnd = formatDndWindowLabel(user);
     const isZh = lang === "zh-hans" || lang === "zh-hant";
-    if (aiVip && env.TG_VIP_CHAT_ID) {
+    if (!isFinTrack && aiVip && env.TG_VIP_CHAT_ID) {
       rows.push([{ text: t(lang, "btnJoinVipGroup"), callback_data: "vip:invite" }]);
     }
     rows.push([
@@ -1549,8 +1534,9 @@ async function sendVipMenuDm(env, user, selectedTrack = "", editMsg = null) {
       },
     ]);
     rows.push([
-      { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-      { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+      isFinTrack
+        ? { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" }
+        : { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
     ]);
   }
   rows.push([{ text: t(lang, "btnLang"), callback_data: "menu:lang" }]);
@@ -1613,18 +1599,20 @@ async function handleCheckinAction(env, user, { targetTrack = "" } = {}) {
     return dispatchTranslatedBriefingDm(env, user, targetTrack);
   }
 
-  // Generic check-in: clean 2x2 self-selection between Daily Briefings & Separated Libraries
+  // Generic check-in: strictly scoped to this Bot's single track
+  const isFinBotCheckin = kbMode === "finance";
   await sendMessage(env, user.user_id, `${summaryMsg}\n\n${t(lang, "checkinPickPrompt")}`, {
     reply_markup: {
       inline_keyboard: [
-        [
-          { text: t(lang, "btnToday"), callback_data: "today:ai" },
-          { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
-        ],
-        [
-          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
-        ],
+        isFinBotCheckin
+          ? [
+              { text: t(lang, "btnFinanceToday"), callback_data: "today:finance" },
+              { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+            ]
+          : [
+              { text: t(lang, "btnToday"), callback_data: "today:ai" },
+              { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
+            ],
       ],
     },
   });
@@ -1752,14 +1740,8 @@ async function sendArchiveLibraryDm(
 
   navRows.push(
     isFin
-      ? [
-          { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-          { text: isZh ? "💹 今日财经精选" : "💹 Finance Desk", callback_data: "today:finance" },
-        ]
-      : [
-          { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
-          { text: isZh ? "🤖 今日 AI 精选" : "🤖 AI Briefing", callback_data: "today:ai" },
-        ]
+      ? [{ text: isZh ? "💹 今日财经精选" : "💹 Finance Desk", callback_data: "today:finance" }]
+      : [{ text: isZh ? "🤖 今日 AI 精选" : "🤖 AI Briefing", callback_data: "today:ai" }]
   );
 
   if (!hasVipAccess) {
@@ -1821,40 +1803,15 @@ async function handleSearchCommand(env, user, query, { track = "" } = {}) {
   const aiVip = isUserAiVip(user);
   const finVip = isUserFinVip(user);
 
-  const explicitTrack = track === "finance" || track === "fin" ? "finance" : track === "ai" ? "ai" : "";
+  const workerTrack = getWorkerTrackMode(env) === "finance" ? "finance" : "ai";
   const q = String(query || "").trim();
 
-  // If no explicit track and no query -> show clean separated library picker!
   if (!q) {
-    if (explicitTrack) {
-      return promptLibrarySearchDm(env, user, explicitTrack);
-    }
-    await sendMessage(
-      env,
-      user.user_id,
-      isZh
-        ? `🔍 <b>请选择要检索的独立资讯库</b>\n\nAI 资讯库与经济财经资讯库完全独立存储，点击下方按钮即可直接输入关键词检索：`
-        : `🔍 <b>Choose Which Library to Search</b>\n\nAI and Finance libraries are strictly separated — pick a library below:`,
-      {
-        reply_markup: {
-          inline_keyboard: [
-            [
-              { text: t(lang, "btnSearchAiLib"), callback_data: "libsearch:ai" },
-              { text: t(lang, "btnSearchFinLib"), callback_data: "libsearch:fin" },
-            ],
-            [
-              { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-              { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
-            ],
-          ],
-        },
-      }
-    );
-    return;
+    return promptLibrarySearchDm(env, user, workerTrack);
   }
 
-  // Strictly scope search per track (AI vs Finance never mixed!)
-  const trackFilter = explicitTrack || (finVip && !aiVip ? "finance" : "ai");
+  // Strictly scope search to this Bot's single track (AI vs Finance never mixed!)
+  const trackFilter = workerTrack;
   const isFin = trackFilter === "finance";
   const results = await searchArticles(env, q, 12, { trackFilter });
   const trackTitle = isFin
@@ -1872,8 +1829,8 @@ async function handleSearchCommand(env, user, query, { track = "" } = {}) {
             [
               { text: isZh ? "🔍 换词再搜" : "🔍 Try Another Keyword", callback_data: isFin ? "libsearch:fin" : "libsearch:ai" },
               {
-                text: isFin ? t(lang, "btnAiLibrary") : t(lang, "btnFinLibrary"),
-                callback_data: isFin ? "lib:ai:1:latest" : "lib:fin:1:latest",
+                text: isFin ? t(lang, "btnFinLibrary") : t(lang, "btnAiLibrary"),
+                callback_data: isFin ? "lib:fin:1:latest" : "lib:ai:1:latest",
               },
             ],
           ],
@@ -1917,12 +1874,6 @@ async function handleSearchCommand(env, user, query, { track = "" } = {}) {
             callback_data: isFin ? "lib:fin:1:latest" : "lib:ai:1:latest",
           },
         ],
-        [
-          {
-            text: isFin ? t(lang, "btnSearchAiLib") : t(lang, "btnSearchFinLib"),
-            callback_data: isFin ? "libsearch:ai" : "libsearch:fin",
-          },
-        ],
       ],
     },
   });
@@ -1960,7 +1911,8 @@ async function handleGroupMessage(env, msg) {
       const user = await upsertUser(env, member);
       const lang = user?.lang || "en";
       const name = escapeHtml(member.first_name || member.username || "Friend");
-      await sendMessage(env, chatId, t(lang, "groupNewMemberWelcome", { name }), {
+      const isFinGrp = getWorkerTrackMode(env) === "finance";
+      await sendMessage(env, chatId, t(lang, isFinGrp ? "groupNewMemberWelcomeFin" : "groupNewMemberWelcome", { name }), {
         reply_markup: {
           inline_keyboard: [
             [
@@ -2009,7 +1961,8 @@ async function handleGroupMessage(env, msg) {
       });
       return;
     }
-    await sendMessage(env, chatId, t(lang, "pinnedGroupPanel"), {
+    const isFinGrp = getWorkerTrackMode(env) === "finance";
+    await sendMessage(env, chatId, t(lang, isFinGrp ? "pinnedGroupPanelFin" : "pinnedGroupPanel"), {
       reply_markup: {
         inline_keyboard: [
           [
@@ -2324,8 +2277,9 @@ async function handlePrivateMessage(env, msg) {
       return;
     }
     if (payload === "help") {
-      await sendMessage(env, user.user_id, t(lang, "guideText"), {
-        reply_markup: buildPersistentKeyboard(lang, getWorkerTrackMode(env)),
+      const hm = getWorkerTrackMode(env);
+      await sendMessage(env, user.user_id, t(lang, hm === "finance" ? "guideTextFin" : "guideText"), {
+        reply_markup: buildPersistentKeyboard(lang, hm),
       });
       return;
     }
@@ -2336,7 +2290,7 @@ async function handlePrivateMessage(env, msg) {
     await sendMessage(env, user.user_id, t(lang, isFinBot ? "welcomeFinDm" : "welcomeDm"), {
       reply_markup: buildPersistentKeyboard(lang, botTrackMode),
     });
-    if (isFinBot ? isUserFinVip(user) || isUserAiVip(user) : isUserAnyVip(user)) {
+    if (isFinBot ? isUserFinVip(user) : isUserAiVip(user)) {
       return isFinBot ? sendFinanceBriefingDm(env, user) : sendTodayBriefingDm(env, user);
     }
     const qState = await getUserDailyQuotaState(env, user.user_id);
@@ -2377,8 +2331,9 @@ async function handlePrivateMessage(env, msg) {
     return;
   }
   if (text.startsWith("/help") || text.startsWith("/guide")) {
-    await sendMessage(env, user.user_id, t(lang, "guideText"), {
-      reply_markup: buildPersistentKeyboard(lang),
+    const hm = getWorkerTrackMode(env);
+    await sendMessage(env, user.user_id, t(lang, hm === "finance" ? "guideTextFin" : "guideText"), {
+      reply_markup: buildPersistentKeyboard(lang, hm),
     });
     return;
   }
@@ -2496,8 +2451,9 @@ async function handlePrivateMessage(env, msg) {
   }
 
   // 5. Any unknown message -> friendly persistent menu reminder instead of dead silence
-  await sendMessage(env, user.user_id, t(lang, "guideText"), {
-    reply_markup: buildPersistentKeyboard(lang),
+  const hmFallback = getWorkerTrackMode(env);
+  await sendMessage(env, user.user_id, t(lang, hmFallback === "finance" ? "guideTextFin" : "guideText"), {
+    reply_markup: buildPersistentKeyboard(lang, hmFallback),
   });
 }
 
@@ -2686,6 +2642,7 @@ async function handleCallbackQuery(env, cb) {
       lang,
       sourceName: srcName,
       page: targetPage,
+      track: article.category === "finance" ? "finance" : "ai",
     });
     const playableVideos = extractArticlePlayableVideos(article);
     const firstMp4 = playableVideos.find((v) => v.type === "mp4");
@@ -2867,12 +2824,14 @@ async function handleCallbackQuery(env, cb) {
     await setPendingArticle(env, user.user_id, null);
     await answerCallbackQuery(env, cb.id, "✅");
     if (cb.message) {
+      const isFinCancel = getWorkerTrackMode(env) === "finance";
       await editMessageText(env, cb.message.chat.id, cb.message.message_id, "👌 已取消检索。", {
         reply_markup: {
           inline_keyboard: [
             [
-              { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
-              { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" },
+              isFinCancel
+                ? { text: t(lang, "btnFinLibrary"), callback_data: "lib:fin:1:latest" }
+                : { text: t(lang, "btnAiLibrary"), callback_data: "lib:ai:1:latest" },
             ],
           ],
         },

@@ -44,8 +44,8 @@ import { getLocalizedArticle, localizeArticlesBatch } from "./translator.js";
 export function getTrackBannerUrls(env = {}) {
   const base = String(env?.SITE_BASE_URL || "https://ainewsradar.xyz").replace(/\/+$/, "");
   return {
-    aiBanner: `${base}/images/tg-banner-ai-v3.jpg`,
-    financeBanner: `${base}/images/tg-banner-finance-v3.jpg`,
+    aiBanner: `${base}/images/tg-banner-ai-v4.jpg`,
+    financeBanner: `${base}/images/tg-banner-finance-v4.jpg`,
   };
 }
 
@@ -1542,9 +1542,6 @@ export async function publishPinnedGroupPanel(
   if (!chatId) return { ok: false, error: "chatId required" };
   const lang = env.DEFAULT_LANG || "en";
   const isFin = getWorkerTrackMode(env) === "finance";
-  const sisterUrl = String(
-    env.SISTER_CHANNEL_URL || (isFin ? "https://t.me/AINewsRadarDaily" : "https://t.me/GlobalMacroRadar")
-  ).trim();
 
   let text;
   let replyMarkup;
@@ -1570,11 +1567,10 @@ export async function publishPinnedGroupPanel(
         ],
         [
           { text: "👑 Finance VIP", url: buildActionDeepLink(env, "vip_finance") },
-          { text: "🤖 AI Tech Channel", url: sisterUrl },
+          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
         ],
         [
           { text: "🌐 EN ➔ 🤖 15 Langs", url: buildActionDeepLink(env, "lang") },
-          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
         ],
       ],
     };
@@ -1600,11 +1596,10 @@ export async function publishPinnedGroupPanel(
         ],
         [
           { text: "👑 AI VIP", url: buildActionDeepLink(env, "vip") },
-          { text: "📈 Macro Finance Channel", url: sisterUrl },
+          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
         ],
         [
           { text: "🌐 EN ➔ 🤖 15 Langs", url: buildActionDeepLink(env, "lang") },
-          { text: "📤 Share", url: buildShareGroupUrl(env, "", "en") },
         ],
       ],
     };

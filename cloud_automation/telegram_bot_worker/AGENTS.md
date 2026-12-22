@@ -31,7 +31,7 @@
 
 ## 3. 频道架构、外链隔离与文案合规红线
 
-1. **渠道分工、独立双轨与彻底下线 Dual Bundle**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本，但**推送与定价严格独立**（已彻底下线 `bundle` / 双料 7 折合购；频道卡片保持对称 **3 行按钮**：`翻译` / `签到 + VIP` / `资讯库 + 分享`，严禁在频道/私聊/置顶卡/阅读大厅再挂 `Dual Bundle` 按钮；历史旧链 `vip_bundle` / `vip:track:bundle` / `plan:bundle:*` / `pay:bundle:*` 安全重定向至当前 Bot 单轨套餐，仅保留 `payment.js` 对历史已建订单结算兼容）。公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言按钮（`🌐 EN ➔ 🤖`）首次点击后按波次快照（`saveChannelWaveSnapshot`）1:1 精确转译并**自动订阅该赛道频道自动转译镜像**（`users.ai_mirror_enabled` / `fin_mirror_enabled = 1`），后续每次频道快讯与定时早晚报经 `broadcastChannelWaveMirror` 自动将 1:1 译本推至已订阅非英语用户私信（跳过同波次已收 VIP DM 避免重复打扰，并尊重 DND 与 `mirror:toggle:` 一键暂停/恢复）。
+1. **渠道分工、完全分离文案与彻底下线 Dual Bundle**：双频道分驻（AI `@AINewsRadarDaily` ← `@AINewsRadarxyBot`；财经 `@GlobalMacroRadar` ← `@MacroFinanceRadarBot`）且共享 D1 账本，但**文案、命令菜单（`getLocalizedCommandsForTrack`）、常驻键盘（AI 3×2 / Finance 2×2）、置顶导航卡、Bot 简介、私聊引导与推送定价全部严格单轨分离**（彻底移除 `AI & 财经雷达`、`Sister Channel`、跨频道互导按钮与 `bundle` 合购；历史旧链 `vip_bundle` / `vip:track:bundle` / `plan:bundle:*` / `pay:bundle:*` 安全重定向至当前 Bot 单轨套餐，仅保留 `payment.js` 对历史已建订单结算兼容）。公开频道标题、简介、正文、标签与置顶导航卡**全量采用纯英文机构简报**（严禁混入中文汉字），Row 1 通栏跨语言按钮（`🌐 EN ➔ 🤖`）首次点击后按波次快照（`saveChannelWaveSnapshot`）1:1 精确转译并**自动订阅该赛道频道自动转译镜像**（`users.ai_mirror_enabled` / `fin_mirror_enabled = 1`），后续每次频道快讯与定时早晚报经 `broadcastChannelWaveMirror` 自动将 1:1 译本推至已订阅非英语用户私信（跳过同波次已收 VIP DM 避免重复打扰，并尊重 DND 与 `mirror:toggle:` 一键暂停/恢复）。
 2. **原始权威外链隔离**：卡片与正文阅读链接须指向原始权威信源或站内付费解锁视图，严禁在免费导流卡片中直接暴露无付费墙主站直链。
 3. **合规内容与零夸大承诺**：
    - 严禁加入破解软件、盗版或灰色软件板块；工具生态聚焦合规的「24h 飙升榜」、「零门槛神器」、「免费平替（Free Alternatives）」、「实战模板」与「硅谷大V（X 图文/视频直呈）」。
@@ -61,7 +61,7 @@
 1. **频道内容定位与受众边界**：频道内容始终聚焦 **前沿 AI + 宏观经济财经（15 语种）**，免 KYC USDT（Base/TRC20）仅为跨境无门槛支付工具；严禁擅自将选题改写为币圈交易信号，或擅自缩减既定多语种与独立定价策略。
 2. **汇总卡封面隔离与双轨成套横幅**：
    - 任何多条汇总卡片（`VIP Briefing` / `Channel Digest` / `Live Flash` / `/today` / `/finance`）**严禁**抽取第 1 篇新闻的 `cover_image` 充当封面（防止高管竖屏自拍等单篇配图误作频道头图）；仅单篇 1 对 1 DM 精读（`sendArticleDm`）可使用经清洗校验的 `article.cover_image`。
-   - 汇总卡固定使用托管于 `/images/` 的双轨配套横幅（如 `tg-banner-ai-v3.jpg` 与 `tg-banner-finance-v3.jpg`），视觉迭代时必须保持双轨**画风、构图、文字框存在与否及版式对称**；文案层须在 `<blockquote>` 轨道头、`formatEditorialListItem` 轨道标记与独立分隔线中明确区隔 AI 科技与宏观财经双轨。
+   - 汇总卡固定使用托管于 `/images/` 的单轨独立配套横幅（`tg-banner-ai-v4.jpg` 底部仅标 `AI TECH RADAR`；`tg-banner-finance-v4.jpg` 底部仅标 `MACRO & FINANCE RADAR`），严禁复用混标页脚横幅；视觉迭代时必须保持双轨**画风、构图与版式对称**；文案层须在 `<blockquote>` 轨道头、`formatEditorialListItem` 轨道标记与独立分隔线中明确区隔 AI 科技与宏观财经。
 3. **`sendPhoto` 可见字长预算与渐进控长 (`getVisibleHtmlLength` & `fitTitledDigestForPhoto`)**：Telegram `1024` 字符 Caption 上限按**剥离 HTML 后可见字符数**计算，严禁裸切原始 HTML 标签。由于纯裁减扩展条目仍可能因 5 条英文长标题超出上限（退化为纯文本且裸 `.jpg` `link_preview` 经常不渲染），多条汇总卡（`buildPublicDigestMessage`、`buildFinanceScheduledMessage`、`buildFinanceBreakingFlashMessage`）统一经 `fitTitledDigestForPhoto` 在必要时按词边界逐级收紧可见标题上限，确保 `<= 995` 可见字符走原生 `sendPhoto` 必现头图。
 4. **独立翻译密钥池 (`TELEGRAM_TRANSLATE_KEY`) 与 `v1 /interactions` 自动同步**：13 语按需翻译（`src/translator.js` 的 `getTranslateApiKeys(env)`）优先并轮换逗号分隔 `TELEGRAM_TRANSLATE_KEY` 池，仅在配额/限流/鉴权异常时切换下一 Key，严禁混用主站 `GEMINI_API_KEY`；统一调用 `POST /v1/interactions`（`x-goog-api-key` + `Api-Revision: 2026-05-20` + `store: false` + `response_format`），模型链经 `getGeminiModelChain(env)` 从共享 D1 `system_state.gemini_model_config` 读取（`/internal/sync` 自动下发、5 分钟隔离缓存、遇 `404` 运行期熔断），`wrangler.toml` 设 `GEMINI_MODEL = "auto"`。
 
@@ -79,5 +79,5 @@
 ## 6. Mini App 阅读大厅物理隔离、零弹窗与 HMAC 鉴权契约 (`src/reader_page.js` & `src/webapp.js`)
 
 1. **物理隔离官网（零外跳）**：阅读大厅（`src/reader_page.js` + `src/webapp.js`）必须由双 Worker 原生直出（`/reader`、`/reader.js`、`/api/webapp/*`），**严禁**托管于公开官网 `public/` 目录或在阅读器内保留官网/原文外跳按钮；本地图片一律经 `/api/webapp/img?p=images/...` 代理（阻断 `..` 路径穿越并回退 `cdn.jsdelivr.net` → `raw.githubusercontent.com`）。
-2. **零重复 ToS 弹窗双轨策略**：因 Telegram 对内联 `web_app` 按钮与频道 Direct Link 强制反复弹出条款确认框，**保持 `TG_WEBAPP_SHORT_NAME = ""`**，频道与私聊单篇走 **0 弹窗原生直读**（`paginateArticleBody` 单页上限提高至 `3100` CJK / `3300` EN，最多 `28` 段）；一站式四页签阅读大厅（`AI 资讯 / 经济财经 / 硅谷大V / 24h 工具`）仅绑定 Bot 左下角常驻菜单按钮（`registerBotMenuButton` / `setChatMenuButton`），确认一次即可连续翻阅全库。
-3. **严格 `initData` HMAC-SHA256 鉴权**：所有 `/api/webapp/*` 路由（含 `/feed`、`/article`、`/checkin`、`/unlock`、`/lang`）按当前 Worker 自身的 `TG_BOT_TOKEN` 验签，未鉴权或跨 Bot 伪造统一返回 `401`；未解锁严禁泄露正文，大 V 与工具榜维持单样板脱敏与 VIP 硬锁。
+2. **零重复 ToS 弹窗与单轨阅读器严格分离**：因 Telegram 对内联 `web_app` 按钮与频道 Direct Link 强制反复弹出条款确认框，**保持 `TG_WEBAPP_SHORT_NAME = ""`**，频道与私聊单篇走 **0 弹窗原生直读**（`paginateArticleBody` 单页上限提高至 `3100` CJK / `3300` EN，最多 `28` 段）；阅读大厅仅绑定各自 Bot 左下角常驻菜单按钮（`registerBotMenuButton` / `setChatMenuButton`），且**按 Bot 严格分离**（AI Bot 仅设 3 页签：`AI 资讯 / 硅谷大V / 24h 工具`，严禁混入财经；Finance Bot 仅直出财经流并隐藏页签栏；跨轨 `/api/webapp/article` 与 `/api/webapp/unlock` 一律返回 HTTP `403`）。
+3. **严格 `initData` HMAC-SHA256 鉴权与 VIP 角标**：所有 `/api/webapp/*` 路由（含 `/feed`、`/article`、`/checkin`、`/unlock`、`/lang`）按当前 Worker 自身的 `TG_BOT_TOKEN` 验签，未鉴权或跨 Bot 伪造统一返回 `401`；未解锁严禁泄露正文，大 V 与工具榜维持单样板脱敏与 VIP 硬锁（ feed 透传 `vipUnlocked`，前端明确区分 `👑 VIP` / `🎁 样板` / `🔒 VIP`）。
