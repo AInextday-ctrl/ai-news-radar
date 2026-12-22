@@ -20,6 +20,7 @@ import os
 import re
 import json
 import logging
+import time
 from types import SimpleNamespace
 from typing import List, Dict, Any, Optional, Set, Tuple
 import httpx
@@ -241,6 +242,7 @@ def generate_content_with_failover(
     response_format: Optional[List[Dict[str, Any]]] = None,
     response_mime_type: Optional[str] = None,
     response_schema: Any = None,
+    max_total_s: float = 55.0,
 ) -> Any:
     """Execute v1 Interactions API across rotated API keys and daily-verified Gemini models."""
     keys = get_gemini_api_keys(preferred_vars=preferred_vars)
@@ -254,20 +256,27 @@ def generate_content_with_failover(
         config=config,
     )
     timeout_s = max(5.0, float(timeout_ms) / 1000.0)
+    deadline = time.monotonic() + max(timeout_s, float(max_total_s))
     last_err: Optional[Exception] = None
     for api_key in keys:
+        if time.monotonic() >= deadline:
+            break
         try:
             client = make_gemini_client(api_key, timeout_ms=timeout_ms)
         except Exception as exc:
             last_err = exc
             continue
         for model_name in models:
+            remaining_s = deadline - time.monotonic()
+            if remaining_s < 4.0:
+                break
+            call_timeout_s = min(timeout_s, remaining_s)
             try:
                 kwargs: Dict[str, Any] = {
                     "model": model_name,
                     "input": contents,
                     "store": False,
-                    "timeout": timeout_s,
+                    "timeout": call_timeout_s,
                 }
                 if rf is not None:
                     kwargs["response_format"] = rf

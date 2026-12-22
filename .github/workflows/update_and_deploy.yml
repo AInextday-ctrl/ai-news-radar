@@ -27,7 +27,7 @@ concurrency:
 jobs:
   auto-update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -72,10 +72,11 @@ jobs:
           APIFY_INTERVAL_HOURS: '0.4'
           PYTHONIOENCODING: 'utf-8'
           SKIP_INDEXNOW: '1'
+          SKIP_CONTENT_PUBLISH: '1'
         run: |
-          python main.py || (echo "⚠️ main.py 遇到偶发异常，触发缓存自愈静态发布..." && python content_publisher.py)
-          python scripts/update_arena_leaderboard.py || echo "⚠️ 天梯榜自动化同步异常，自愈放行"
-          python curator_engine.py || echo "⚠️ curator_engine.py 偶发异常，自愈放行"
+          timeout 18m python main.py || (echo "⚠️ main.py 遇到偶发异常或超时，安全放行至下游发布流水线..." )
+          timeout 3m python scripts/update_arena_leaderboard.py || echo "⚠️ 天梯榜自动化同步异常，自愈放行"
+          timeout 3m python curator_engine.py || echo "⚠️ curator_engine.py 偶发异常，自愈放行"
 
       - name: Crawl Premium Finance Wire (Isolated FINANCE_API_KEY)
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[crawl]')
@@ -84,7 +85,7 @@ jobs:
           GEMINI_MODEL: 'auto'
           PYTHONIOENCODING: 'utf-8'
         run: |
-          python scripts/finance_news_pipeline.py --max-per-source 5 || echo "⚠️ 财经内参抓取异常，安全自愈放行"
+          timeout 7m python scripts/finance_news_pipeline.py --max-per-source 5 || echo "⚠️ 财经内参抓取异常或超时，安全自愈放行"
 
       - name: Localize Tool Preview Images
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[crawl]')

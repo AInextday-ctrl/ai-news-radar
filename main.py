@@ -4458,26 +4458,29 @@ def save_news(items: list):
             except OSError:
                 pass
 
-    # 🛡️ CI Quality Gate: 自动化数据质量门禁硬性审计
-    try:
-        from tests.test_data_quality_gate import run_quality_gate_assertions
-        run_quality_gate_assertions(latest_payload)
-    except Exception as e:
-        print(f"⚠️ [quality_gate] 数据质量门禁告警: {e}")
+    # 🛡️ CI Quality Gate & Static Prerender (in CI, skip duplicate pass when SKIP_CONTENT_PUBLISH=1 because dedicated downstream steps run them right after Finance Wire)
+    if os.getenv("SKIP_CONTENT_PUBLISH", "").strip() == "1":
+        print("⏭️ [SKIP_CONTENT_PUBLISH=1] 已跳过 main.py 内联静态发布与重复门禁（交由 CI 下游专用步骤执行）。")
+    else:
+        try:
+            from tests.test_data_quality_gate import run_quality_gate_assertions
+            run_quality_gate_assertions(latest_payload)
+        except Exception as e:
+            print(f"⚠️ [quality_gate] 数据质量门禁告警: {e}")
 
-    # 自动执行 AdSense 高价值合规重构引擎：
-    # 1. 发布独家深度专栏文章 (public/articles/*.html)
-    # 2. 回溯并生成全量历史每日简报 (public/daily/*.html)
-    # 3. 首页 index.html 真实可见 DOM 预渲染 (Top 3 + 快讯卡片 + 24h 核心话题专题 + 往期导航)
-    # 4. 全量更新 35+ 页面站点地图 (public/sitemap.xml)
-    try:
-        from content_publisher import run_full_content_publication
-        run_full_content_publication(recent_final, top_three, topic_focus=topic_focus_list, hero_media_showcase=hero_media_showcase)
-    except Exception as e:
-        print(f"⚠️ [content_publisher] 执行异常: {e}")
-        generate_sitemap()
-        inject_seo_static_content(recent_final)
-        generate_daily_briefing(recent_final)
+        # 自动执行 AdSense 高价值合规重构引擎：
+        # 1. 发布独家深度专栏文章 (public/articles/*.html)
+        # 2. 回溯并生成全量历史每日简报 (public/daily/*.html)
+        # 3. 首页 index.html 真实可见 DOM 预渲染 (Top 3 + 快讯卡片 + 24h 核心话题专题 + 往期导航)
+        # 4. 全量更新 35+ 页面站点地图 (public/sitemap.xml)
+        try:
+            from content_publisher import run_full_content_publication
+            run_full_content_publication(recent_final, top_three, topic_focus=topic_focus_list, hero_media_showcase=hero_media_showcase)
+        except Exception as e:
+            print(f"⚠️ [content_publisher] 执行异常: {e}")
+            generate_sitemap()
+            inject_seo_static_content(recent_final)
+            generate_daily_briefing(recent_final)
 
     print(f"\n💾 分级存储同步完成:")
     print(f"  ⚡ 24小时实时热数据: {len(recent_final)} 篇 (体积大幅缩减，首屏极速秒开)")

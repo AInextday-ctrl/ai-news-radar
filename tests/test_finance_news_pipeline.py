@@ -259,19 +259,24 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         self.assertIn("l_new", ids)
 
     def test_pre_decode_title_dedup_skips_google_news_resolution(self) -> None:
-        rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+        from datetime import timedelta
+        from email.utils import format_datetime
+        now_utc = datetime.now(timezone.utc)
+        pub_1 = format_datetime(now_utc - timedelta(minutes=20), usegmt=True)
+        pub_2 = format_datetime(now_utc - timedelta(minutes=10), usegmt=True)
+        rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel><title>Reuters</title>
         <item>
           <title>Bitcoin surges past $105,000 on spot ETF inflows</title>
           <link>https://news.google.com/rss/articles/CBMiDummyEncodedUrl</link>
-          <pubDate>Tue, 15 Dec 2026 05:00:00 GMT</pubDate>
+          <pubDate>{pub_1}</pubDate>
         </item>
         <item>
           <title>Federal Reserve Cuts Benchmark Rate by 25 Basis Points</title>
           <link>https://news.google.com/rss/articles/CBMiNewStoryEncodedUrl</link>
-          <pubDate>Tue, 15 Dec 2026 05:10:00 GMT</pubDate>
+          <pubDate>{pub_2}</pubDate>
         </item>
-        </channel></rss>"""
+        </channel></rss>""".encode("utf-8")
         known = build_known_dedup_index([{"id": "k1", "url": "https://www.reuters.com/btc", "title_en": "Bitcoin surges past $105,000 on spot ETF inflows"}])
         with patch("scripts.finance_news_pipeline._fetch_rss_bytes", return_value=(rss_xml, False, None)), \
              patch("scripts.finance_news_pipeline.resolve_google_news_url", return_value="https://www.reuters.com/markets/fed-cuts-25bps") as mock_resolve:
