@@ -45,6 +45,15 @@ BLOCKED_SYNDICATION_DOMAINS: Tuple[str, ...] = (
     "bgnes.com",
     "bgnes.eu",
     "etmarkets.com",
+    "investify.pk",
+    "kalkine.com",
+    "kalkinemedia.com",
+    "kalkine.com.au",
+    "kalkine.co.uk",
+    "kalkine.co.nz",
+    "kalkine.ca",
+    "fairobserver.com",
+    "newsquawk.com",
 )
 
 BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
@@ -76,6 +85,10 @@ BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
     "etmarkets",
     "scroll.in",
     "bgnes",
+    "investify",
+    "kalkine",
+    "fair observer",
+    "newsquawk",
 )
 
 
@@ -244,6 +257,12 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
                 csv,
                 flags=re.I | re.S,
             ).strip()
+            csv = re.sub(
+                r"(?:免费下载\s+.{0,40}?\s*)?(?:GitHub\s*[:：]\s*)?(?:在\s*Twitter\s*上关注我\s*[-–—]?\s*)?订阅我\s*$",
+                "",
+                csv,
+                flags=re.I,
+            ).strip()
             if len(csv) < 12 and is_zh_s:
                 author = str(item.get("author") or "YouTube").strip()
                 csv = f"{author} 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。"
@@ -331,6 +350,9 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\bwe\s+may\s+earn\s+revenue\s+from\s+the\s+products\s+available\s+on\s+this\s+page\b", re.I),
     re.compile(r"\bshould\s+you\s+buy\s+stock\s+in\s+.{2,80}\s+right\s+now\?", re.I),
     re.compile(r"\bthe\s+motley\s+fool\s+stock\s+advisor\s+analyst\s+team\b", re.I),
+    re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b", re.I),
+    re.compile(r"\byou\s+are\s+reading\s+a\s+free\s+article\s+with\s+opinions\s+that\s+may\s+differ\s+from\b", re.I),
+    re.compile(r"\bthis\s+page\s+is\s+investify['’]s\s+own\s+summary\b|\blog\s+in\s+to\s+read\s+the\s+full\s+article\s+in\s+the\s+investify\s+reader\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -438,6 +460,7 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"^(?:全屏查看图片|全屏查看图像|查看全屏图片)"),
     re.compile(r"^\s*[（\(]?\s*(?:图片来源|摄影|图据)\s*[:：].{2,80}[）\)]?\s*$"),
     re.compile(r"^\s*[（\(]?[^()（）]{2,50}/\s*(?:AFP|Getty Images|Bloomberg|Reuters|AP Photo|Shutterstock|EPA|EyePress|NurPhoto)[^()（）]{0,40}[）\)]\s*$", re.I),
+    re.compile(r"^\s*FROM\s+LEFT\s+TO\s+RIGHT\s*:", re.I),
 ]
 
 NEWSLETTER_PROMO_INDICATORS = [
@@ -534,6 +557,26 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bmore\s+than\s+\d+\s+years\s+of\s+experience\s+in\s+tech\s+journalism\b", re.I),
     re.compile(r"\bread\s+everything\s+else\s+i\s+have\s+written\b", re.I),
     re.compile(r"\b(?:technology|senior|executive|managing)\s+(?:editor|writer|reporter)\s+(?:for|of|at)\s+[^.\n]{2,40},\s*based\s+in\s+(?:san\s+francisco|new\s+york|nyc|london|berlin)\.", re.I),
+    # 2026-12-22 48h audit hardening: Axios footer, WSJ Read Next/native ads, donation begs, Investify/Kalkine/Newsquawk, CNA games, YouTube cookie nag, VB guest post
+    re.compile(r"\bexplore\s+axios\s+newsletters\b|\bsms\s*\(opens\s+in\s+new\s+window\)\s+facebook\s*\(opens\s+in\s+new\s+window\)", re.I),
+    re.compile(r"关于\s*axios\s+与我们一起做广告|axios\s+media\s+inc\.?[，,]?\s*20\d{2}", re.I),
+    re.compile(r"^\s*read\s+next\s*:\s*.{0,220}$", re.I),
+    re.compile(r"\bsubscribe\s+to\s+our\s+chief\s+editor['’]s\s+week\s+in\s+review\b", re.I),
+    re.compile(r"\bno\s+account\s+needed\.\s*unsubscribe\s+any\s*time\b|\byou\s+can\s+update\s+your\s+preferences\s+or\s+unsubscribe\s+at\s+any\s+time\b", re.I),
+    re.compile(r"\bplease\s+read\s+our\s+commenting\s+guidelines\s+before\s+commenting\b", re.I),
+    re.compile(r"\bwe\s+do\s+not\s+have\s+paywalls,\s*advertisers\s+or\s+owners\b|\bwe\s+rely\s+on\s+your\s+support\s+for\s+our\s+independence\b|\bfair\s+observer\s+has\s+been\s+free,\s*fair\s+and\s+independent\b|\bnonprofit\s+journalism\s+takes\s+guts\b", re.I),
+    re.compile(r"\bwelcome\s+to\s+the\s+venturebeat\s+community\b|\bour\s+guest\s+posting\s+program\s+is\s+where\b|\bread\s+more\s+from\s+our\s+guest\s+post\s+program\b", re.I),
+    re.compile(r"\bwelcome\s+to\s+kalkine\b|\bstart\s+your\s+7-days\s+free\s+trial\b|\bexplore\s+3\s+stock\s+ideas\s*&\s*industry\s+insights\b|\bdownload\s+free\s+report\b|\bbecome\s+a\s+kalkine\s+member\s+today\b|\brejoined\s+kalkine\s+in\b|\bkalkine\s+in\s+its\s+paid\s+research\s+reports\b", re.I),
+    re.compile(r"\bget\s+psx\s+news\s+and\s+live\s+prices\s+on\s+the\s+investify\s+app\b|\binvestify\s+summarizes\s+pakistan\s+stock\s+exchange\b|\bthis\s+page\s+is\s+investify['’]s\s+own\s+summary\b", re.I),
+    re.compile(r"\bfor\s+accredited\s+investors\s+looking\s+beyond\s+stocks\s+and\s+bonds\b|\bfarmtogether\s+offers\s+direct\s+access\b|\bequitymultiple\s+provides\s+access\b|\bfundrise\s+offers\s+access\s+to\s+diversified\s+private\s+real\s+estate\b|\bqnetic\s+is\s+developing\s+a\s+kinetic\s+energy\s+storage\b", re.I),
+    re.compile(r"\b(?:this\s+audio\s+is\s+generated\s+by\s+an\s+ai\s+tool|cna\s+games\s+guess\s+word|spot\s+as\s+many\s+words\s+as\s+you\s+can\s+show\s+more\s+show\s+less)\b", re.I),
+    re.compile(r"\bto\s+display\s+this\s+content\s+from\s+youtube,\s*you\s+must\s+enable\s+advertisement\s+tracking\b|\bone\s+of\s+your\s+browser\s+extensions\s+seems\s+to\s+be\s+blocking\s+the\s+video\s+player\b", re.I),
+    re.compile(r"^\s*issued\s+on\s*:\s*\d{2}/\d{2}/\d{4}\s*-\s*\d{2}:\d{2}", re.I),
+    re.compile(r"^\s*(?:newsquawk\s+staff|business\s+recorder)\s*[·•]\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}", re.I),
+    re.compile(r"^\s*(?:us|eu|asia)\s+market\s+open,\s*\d{1,2}\s+[A-Za-z]+,\s*\d{2}:\d{2}\s+utc\s*[·•]\s*what\s+it\s+led\s+with", re.I),
+    re.compile(r"\b(?:it\s+is\s+not\s+financial\s+advice|all\s+investments\s+involve\s+risk[—–\-]\s*consider\s+independent)\b", re.I),
+    re.compile(r"\bwe\s+publish\s+[\d,]+\+\s+voices\s+from\s+\d+\+\s+countries\b|\bin\s+the\s+post-truth\s+era\s+of\s+fake\s+news,\s*echo\s+chambers\b", re.I),
+    re.compile(r"\b(?:both\s+market-open\s+notes,\s*eu\s+and\s+us|subscribe\s+to\s+our\s+weekly\s+briefing)\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -567,6 +610,8 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\bdigital\s+access\s+for\s+organi[sz]ations\.\s*includes\s+exclusive\s+features\s+and\s+content\b", re.I),
     re.compile(r"(?:然后每月\s*\d+(?:\.\d+)?\s*美元|在任何设备上以数字方式(?:完整访问|获取)(?:高质量|优质)的?《?金融时报》?新闻|在试用期间随时取消或更改您的计划|预付一年费用可节省\s*\d+%|检查您是否已经可以通过您的大学或组织免费访问|组织的数字访问[。.]\s*包括独家功能和内容)"),
     re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限|继续阅读\s*THE\s*DECODER)"),
+    re.compile(r"\blog\s+in\s+to\s+read\s+the\s+full\s+article\b", re.I),
+    re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b|\bnot\s+established:\s+any\b.*?\bwithout\s+the\s+paywalled\s+text\b", re.I),
 ]
 
 WATERMARK_OR_CLI_NOISE_INDICATORS = [
@@ -576,6 +621,8 @@ WATERMARK_OR_CLI_NOISE_INDICATORS = [
     re.compile(r"^\s*(?:@article\{|curl\s+-fsSL\s+https?://|irm\s+https?://|git\s+clone\s+https?://|Fetch\s+\.torrent\b|Link:\s*https?://)", re.I),
     re.compile(r"\bSHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit)\b", re.I),
     re.compile(r"\bWelcome\s+to\s+[^.]{2,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\b", re.I),
+    # Inline JS / ad-slot config JSON blobs leaked from paywalled pages (e.g. Barron's AD_NATIVEFLOW)
+    re.compile(r"(?:\(\s*function\s*\(\s*\)\s*\{\s*var\s+adOptions\b|\"adId\"\s*:\s*\"AD_|\"adSizeMap\"\s*:|\"adRequestOnRemount\"\s*:|window\.__[A-Z_]+\s*=|googletag\.cmd\.push\(|dataLayer\.push\()", re.I),
 ]
 
 TRUNCATION_INDICATORS = [
@@ -653,6 +700,8 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"^Prefer\s+the\s+Guardian\s+on\s+Google\s*", re.I), "", "guardian"),
     (re.compile(r"^(?:(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+(?:[A-Za-z0-9=\.\-\^/]{2,14}\s+)?(?:[+-]?\d+(?:\.\d+)?%\s+)?){0,8})[Ii]nvesting\.com\s*[-–—:]+\s*"), "", "investing.com"),
     (re.compile(r"^(?:[Ss]hare\s+[Rr]esize\s+[Rr]eprints\s+)?[Ii]n\s+[Tt]his\s+[Aa]rticle\s+(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "in this article"),
+    (re.compile(r"^(?:By\s+[^()\n]{2,60}\s*\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+|[A-Z][A-Z\s,/.]{1,35}\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+|\((?:Reuters|Bloomberg|Dow\s+Jones|MarketWatch)\)\s*[-–—:]+)\s*"), "", "("),
+    (re.compile(r"\s*sms\s*\(opens\s+in\s+new\s+window\)\s+facebook\s*\(opens\s+in\s+new\s+window\).*$", re.I | re.S), "", "opens in new window"),
     (re.compile(r"^(?:分享\s*调整\s*重印\s*)?本文中的\s*(?:[A-Z0-9\.\-]{2,10}\s+){1,12}"), "", "本文中的"),
     (re.compile(r"^(?:[A-Za-z\u4e00-\u9fff·\-\s]{1,24}/(?:Forbes|福布斯)\s*[:：]\s*)?(?:Source|资料来源)\s*[:：]\s*", re.I), "", None),
     (re.compile(r"^据\s*(?:\U0001d54f|X)\s*(?:\(Twitter\)\s*)?报道(?:（技术焦点：[^）]+）)?\s*[:：]\s*"), "", "报道"),
@@ -702,6 +751,7 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"\s*[\(（]\s*Unsplash\s*[\)）]\s*(?:Summary\s+)?", re.I), " ", "unsplash"),
     (re.compile(r"\s*\(\s*Photo\s+by\s+[^)]{2,60}\)\s*", re.I), " ", "photo by"),
     (re.compile(r"\s*\(\s*AFP\s+via\s+Getty\s+Images[^)]{0,30}\)\s*", re.I), " ", "afp via"),
+    (re.compile(r"^.{10,220}?\s+[-–—]\s*AFP\s+via\s+Getty\s+Images(?:/[A-Za-z][A-Za-z.\-']*(?:\s+[A-Za-z][A-Za-z.\-']*){0,1})?\s+(?=[A-Z\"'])", re.I), "", "afp via getty"),
     (re.compile(r"\s*（\s*[^）]{2,12}摄\s*）\s*"), " ", "摄）"),
     (re.compile(r"\s*This\s+is\s+a\s+Mint\s+Premium\s+article\s+gifted\s+to\s+you\.?\s*Subscribe\s+to\s+enjoy\s+similar\s+stories\.?\s*", re.I), " ", "mint premium"),
     (re.compile(r"\s*这是赠送给您的\s*Mint\s*Premium\s*文章[。.]?\s*订阅以享受类似的故事[。.]?\s*", re.I), " ", "mint premium"),
@@ -1354,6 +1404,7 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|"
     r"\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|"
     r"https?://hubs\.li/\S+|"
+    r"https?://amzn\.to/\S+|"
     r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b)",
     re.I,
 )

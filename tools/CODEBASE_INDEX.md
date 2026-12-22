@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-22 09:11:55 UTC` | **代码文件**: `175` 个 | **索引符号**: `2393` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-22 10:03:49 UTC` | **代码文件**: `175` 个 | **索引符号**: `2393` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `19,297 B` | `80.4%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `16,660 B` | `69.4%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,267 B` | `80.3%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,712 B` | `82.1%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `8,411 B` | `35.0%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
@@ -31,7 +31,7 @@
 - [`crawlers/__init__.py`](../crawlers/__init__.py) (5.5 KB): `No exported symbols`
 - [`crawlers/anthropic_crawler.py`](../crawlers/anthropic_crawler.py) (29.1 KB): `is_anthropic_url, extract_anthropic_article, crawl_anthropic`
 - [`crawlers/arstechnica_crawler.py`](../crawlers/arstechnica_crawler.py) (31.0 KB): `is_arstechnica_url, crawl_arstechnica`
-- [`crawlers/axios_crawler.py`](../crawlers/axios_crawler.py) (6.2 KB): `is_axios_url, crawl_axios`
+- [`crawlers/axios_crawler.py`](../crawlers/axios_crawler.py) (6.3 KB): `is_axios_url, crawl_axios`
 - [`crawlers/barrons_crawler.py`](../crawlers/barrons_crawler.py) (9.4 KB): `is_barrons_url, crawl_barrons`
 - [`crawlers/bbc_crawler.py`](../crawlers/bbc_crawler.py) (29.6 KB): `is_bbc_url, crawl_bbc`
 - [`crawlers/bloomberg_crawler.py`](../crawlers/bloomberg_crawler.py) (90.8 KB): `is_bloomberg_url, extract_bloomberg_slug, clean_title_to_slug_title, is_tail_boilerplate, resolve_bloomberg_broadcast_media...`
@@ -39,11 +39,11 @@
 - [`crawlers/cbsnews_crawler.py`](../crawlers/cbsnews_crawler.py) (31.1 KB): `is_cbsnews_url, crawl_cbsnews`
 - [`crawlers/cnbc_crawler.py`](../crawlers/cnbc_crawler.py) (27.9 KB): `is_cnbc_url, crawl_cnbc`
 - [`crawlers/coindesk_crawler.py`](../crawlers/coindesk_crawler.py) (34.7 KB): `is_coindesk_url, crawl_coindesk`
-- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (79.9 KB): `is_blocked_syndication_target, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise...`
+- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (85.2 KB): `is_blocked_syndication_target, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise...`
 - [`crawlers/decoder_crawler.py`](../crawlers/decoder_crawler.py) (38.8 KB): `is_decoder_url, crawl_decoder`
 - [`crawlers/deepmind_crawler.py`](../crawlers/deepmind_crawler.py) (25.2 KB): `is_deepmind_url, extract_deepmind_slug, clean_deepmind_title, extract_deepmind_author_from_title, clean_deepmind_paragraphs...`
 - [`crawlers/economist_crawler.py`](../crawlers/economist_crawler.py) (11.0 KB): `is_economist_url, crawl_economist`
-- [`crawlers/editorial_dom.py`](../crawlers/editorial_dom.py) (62.1 KB): `get_proxies, resolve_google_news_url, canonicalize_url, load_disk_cache, save_disk_cache...`
+- [`crawlers/editorial_dom.py`](../crawlers/editorial_dom.py) (62.6 KB): `get_proxies, resolve_google_news_url, canonicalize_url, load_disk_cache, save_disk_cache...`
 - [`crawlers/forbes_crawler.py`](../crawlers/forbes_crawler.py) (29.6 KB): `is_forbes_url, extract_forbes_slug, clean_forbes_title, resolve_forbes_author_from_url, resolve_forbes_image_and_metadata_from_feeds...`
 - [`crawlers/fortune_crawler.py`](../crawlers/fortune_crawler.py) (22.9 KB): `is_fortune_url, fetch_fortune_html, download_and_host_image, crawl_fortune`
 - [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (49.2 KB): `is_ft_url, crawl_ft`
@@ -69,7 +69,7 @@
 - [`crawlers/theblock_crawler.py`](../crawlers/theblock_crawler.py) (9.0 KB): `is_theblock_url, crawl_theblock`
 - [`crawlers/theregister_crawler.py`](../crawlers/theregister_crawler.py) (5.2 KB): `is_theregister_url, crawl_theregister`
 - [`crawlers/tomshardware_crawler.py`](../crawlers/tomshardware_crawler.py) (32.1 KB): `is_tomshardware_url, crawl_tomshardware`
-- [`crawlers/venturebeat_crawler.py`](../crawlers/venturebeat_crawler.py) (5.8 KB): `is_venturebeat_url, crawl_venturebeat`
+- [`crawlers/venturebeat_crawler.py`](../crawlers/venturebeat_crawler.py) (5.9 KB): `is_venturebeat_url, crawl_venturebeat`
 - [`crawlers/verge_crawler.py`](../crawlers/verge_crawler.py) (23.2 KB): `is_verge_url, fetch_verge_html, crawl_verge`
 - [`crawlers/wapo_crawler.py`](../crawlers/wapo_crawler.py) (30.3 KB): `is_wapo_url, crawl_wapo`
 - [`crawlers/washsun_crawler.py`](../crawlers/washsun_crawler.py) (15.8 KB): `is_washsun_url, crawl_washsun`
@@ -129,7 +129,7 @@
 - [`public/zh/js/app.js`](../public/zh/js/app.js) (749.2 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/zh/js/chinese_converter.js`](../public/zh/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/zh/m/js/mobile.js`](../public/zh/m/js/mobile.js) (101.1 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
-- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (35.7 KB): `WECHAT_ARTICLES_DATA`
+- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (58.8 KB): `WECHAT_ARTICLES_DATA`
 
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
@@ -211,7 +211,7 @@
 - [`tests/test_coindesk_crawler.py`](../tests/test_coindesk_crawler.py) (5.3 KB): `TestCoinDeskCrawler`
 - [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (11.3 KB): `TestCrawlerPurity`
 - [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (21.1 KB): `TestNewIsolatedCrawlersAndPurity`
-- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (64.2 KB): `run_quality_gate_assertions, auto_heal_dataset`
+- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (66.9 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (27.6 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
@@ -257,35 +257,35 @@
 
 **核心数据仓与公共分发：**
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
-- **`data/affiliate_products.json`** (`323.4 KB`)
+- **`data/affiliate_products.json`** (`328.3 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.48 MB`)
-- **`data/archive_news.json`** (`73.47 MB`)
-- **`data/curated_column_highlights.json`** (`52.6 KB`)
+- **`data/archive_celebrity.json`** (`19.52 MB`)
+- **`data/archive_news.json`** (`73.56 MB`)
+- **`data/curated_column_highlights.json`** (`50.9 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/gemini_models.json`** (`929 B`)
-- **`data/github_stars_history.json`** (`125.4 KB`)
-- **`data/indexnow_ledger.json`** (`488.7 KB`)
+- **`data/github_stars_history.json`** (`126.5 KB`)
+- **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`96.6 KB`)
-- **`data/latest_news.json`** (`25.78 MB`)
-- **`data/latest_wechat.json`** (`35.7 KB`)
-- **`data/master_archive.json`** (`86.96 MB`)
-- **`data/processed_news_ledger.json`** (`15.01 MB`)
+- **`data/latest_news.json`** (`25.85 MB`)
+- **`data/latest_wechat.json`** (`58.8 KB`)
+- **`data/master_archive.json`** (`79.92 MB`)
+- **`data/processed_news_ledger.json`** (`15.06 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`33.3 KB`)
-- **`public/data/latest_news.json`** (`676.7 KB`)
+- **`data/topic_focus.json`** (`21.2 KB`)
+- **`public/data/latest_news.json`** (`802.7 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`13.30 MB`)
-- **`data/finance/finance_ledger.json`** (`13.93 MB`)
-- **`data/finance/finance_signals.jsonl`** (`291.5 KB`)
-- **`data/finance/finance_signals_feed.json`** (`291.9 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.47 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`291.9 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.42 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `45` 个文件，合计 `46.40 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/archive_finance_news.json`** (`13.37 MB`)
+- **`data/finance/finance_ledger.json`** (`13.89 MB`)
+- **`data/finance/finance_signals.jsonl`** (`290.8 KB`)
+- **`data/finance/finance_signals_feed.json`** (`291.2 KB`)
+- **`data/finance/latest_finance_news.json`** (`3.28 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`291.2 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.33 MB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `45` 个文件，合计 `46.25 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

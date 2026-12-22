@@ -169,7 +169,7 @@ def crawl_axios(
         title_suffix_patterns=TITLE_SUFFIXES,
         extra_noise_phrases=NOISE_PHRASES,
         decompose_selectors=("[data-cy='newsletter-signup']", "[class*='Newsletter']", "[class*='Share']"),
-        stop_phrases=("go deeper", "get axios newsletters", "subscribe to axios"),
+        stop_phrases=("go deeper", "get axios newsletters", "subscribe to axios", "what to read next", "explore axios newsletters", "sms (opens in new window)", "about axios", "advertise with us"),
         bad_image_tokens=("axios-logo", "avatar"),
         extra_paragraphs=extra_paras,
     )

@@ -207,7 +207,7 @@ def run_quality_gate_assertions(payload: dict) -> bool:
             continue
         seen_tr_ids.add(tid)
         f_en = str(it.get("full_text_en") or "").strip()
-        if is_tweet_text_truncated(f_en):
+        if is_tweet_text_truncated(f_en) and not it.get("_fxtwitter_verified"):
             truncated_tweets.append(f"{it.get('author_handle', 'unknown')}({it.get('id')}): RSS/Syndication截断({len(f_en)} chars): {f_en[-30:]}")
 
     assert len(truncated_tweets) == 0, f"断言 10 失败：检测到 {len(truncated_tweets)} 条推文/资讯存在严重截断: {truncated_tweets[:5]}"
@@ -731,6 +731,14 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("ai_investment_disc", re.compile(r"\breviewed\s+by\s+securities\.io['’]s\s+editorial\b|\bdoes\s+not\s+constitute\s+investment\s+advice\b|内容仅供教育目的[，,]并不构成投资建议|\binsider\s+monkey['’]s\s+quarterly\s+newsletter\s+strategy\b|\bwe\s+may\s+earn\s+revenue\s+from\s+the\s+products\s+available\s+on\s+this\s+page\b", re.I)),
         ("inline_photo_tag", re.compile(r"\(\s*unsplash\s*\)|\(\s*photo\s+by\s+[^)]{2,60}\)|（\s*[^）]{2,12}摄\s*）", re.I)),
         ("comments_bgnes_tail", re.compile(r"^\s*###\s*comments\s+on\s+|\|\s*bgnes\s*$", re.I | re.M)),
+        ("barrons_ad_js", re.compile(r"\"adId\"\s*:\s*\"AD_|\"adSizeMap\"\s*:|var\s+adOptions\b", re.I)),
+        ("axios_footer", re.compile(r"\bexplore\s+axios\s+newsletters\b|\bsms\s*\(opens\s+in\s+new\s+window\)", re.I)),
+        ("broker_investify_kalkine", re.compile(r"\binvestify\s+(?:reader|summarizes|app)\b|\bkalkine\s+(?:member|in\s+its\s+paid\s+research)\b|\bstart\s+your\s+7-days\s+free\s+trial\b", re.I)),
+        ("paywall_meta_apology", re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b", re.I)),
+        ("nonprofit_donation_beg", re.compile(r"\bwe\s+do\s+not\s+have\s+paywalls,\s*advertisers\s+or\s+owners\b|\bfair\s+observer\s+has\s+been\s+free,\s*fair\s+and\s+independent\b|\bcommenting\s+guidelines\s+before\s+commenting\b", re.I)),
+        ("cna_games_cookie_nag", re.compile(r"\bcna\s+games\s+guess\s+word\b|\bthis\s+audio\s+is\s+generated\s+by\s+an\s+ai\s+tool\b|\benable\s+advertisement\s+tracking\s+and\s+audience\s+measurement\b", re.I)),
+        ("vb_guest_post", re.compile(r"\bwelcome\s+to\s+the\s+venturebeat\s+community\b|\bour\s+guest\s+posting\s+program\s+is\s+where\b", re.I)),
+        ("wire_double_hyphen", re.compile(r"^\s*(?:[A-Z]{3,}(?:,\s*[A-Z]{2,})?\s*)?\((?:Reuters|Bloomberg|AP)\)\s*--", re.M)),
     ]
 
     leak_hits = []
@@ -1042,7 +1050,28 @@ def auto_heal_dataset(data: dict, file_path: str) -> bool:
         try:
             with open(backend_latest, "r", encoding="utf-8") as bf:
                 b_data = json.load(bf)
-            b_data["grouped"] = grouped
+            # Merge updated public items into backend grouped by ID without shrinking backend stores!
+            b_grouped = b_data.get("grouped") if isinstance(b_data.get("grouped"), dict) else {}
+            for gk, pub_list in grouped.items():
+                if not isinstance(pub_list, list):
+                    continue
+                pub_map = {str(x.get("id")): x for x in pub_list if isinstance(x, dict) and x.get("id")}
+                if isinstance(b_grouped.get(gk), list) and b_grouped[gk]:
+                    merged_list = []
+                    seen_ids = set()
+                    for bit in b_grouped[gk]:
+                        bid = str(bit.get("id") or "") if isinstance(bit, dict) else ""
+                        if bid and bid in pub_map:
+                            src_p = pub_map[bid]
+                            for fld in ("title_en", "title_zh", "summary_en", "summary_zh", "content_snippet", "lead_paragraph", "paragraphs", "paragraphs_zh", "fact_bullets_en", "fact_bullets_zh"):
+                                if fld in src_p:
+                                    bit[fld] = src_p[fld]
+                            seen_ids.add(bid)
+                        merged_list.append(bit)
+                    b_grouped[gk] = merged_list
+                else:
+                    b_grouped[gk] = pub_list
+            b_data["grouped"] = b_grouped
             if "hero_media_showcase" in data:
                 b_data["hero_media_showcase"] = data["hero_media_showcase"]
             if "viral_ticker_tweets" in data:

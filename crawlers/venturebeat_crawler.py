@@ -149,7 +149,7 @@ def crawl_venturebeat(
         title_suffix_patterns=TITLE_SUFFIXES,
         extra_noise_phrases=NOISE_PHRASES,
         decompose_selectors=(".vb-newsletter-box", ".boilerplate-after-post", ".tags-links", ".AuthorBio"),
-        stop_phrases=("vb transform", "most popular", "related stories", "latest from venturebeat"),
+        stop_phrases=("vb transform", "most popular", "related stories", "latest from venturebeat", "welcome to the venturebeat community", "our guest posting program"),
         bad_image_tokens=("vb-logo", "venturebeat-logo", "avatar"),
     )
 

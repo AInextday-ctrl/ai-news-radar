@@ -1188,22 +1188,28 @@ def extract_structured_article(
                         seen_p.add(pk)
                         paragraphs.append(cp)
 
-    # Fallback: Regex <p> extraction if selectolax unavailable or found < 2 paras
+    # Fallback: Regex <p> extraction strictly inside <article>/<main> after stripping script/style/nav/footer/svg
     if len(paragraphs) < 2:
-        scope_m = re.search(r"<article[^>]*>(.*?)</article>", html_text, re.I | re.S)
-        scope = scope_m.group(1) if scope_m else html_text
-        for pm in re.findall(r"<p[^>]*>(.*?)</p>", scope, re.I | re.S):
-            raw_p = re.sub(r"<[^>]+>", " ", pm)
-            cp = clean_editorial_paragraph(
-                raw_p,
-                extra_noise_phrases=extra_noise_phrases,
-                extra_strip_patterns=extra_strip_patterns,
+        scope_m = re.search(r"<(?:article|main)[^>]*>(.*?)</(?:article|main)>", html_text, re.I | re.S)
+        if scope_m:
+            scope = re.sub(
+                r"<(?:script|style|noscript|svg|nav|footer|aside|form)[^>]*>.*?</(?:script|style|noscript|svg|nav|footer|aside|form)>",
+                " ",
+                scope_m.group(1),
+                flags=re.I | re.S,
             )
-            if cp and len(cp) >= 22:
-                pk = cp.lower()[:120]
-                if pk not in seen_p:
-                    seen_p.add(pk)
-                    paragraphs.append(cp)
+            for pm in re.findall(r"<p[^>]*>(.*?)</p>", scope, re.I | re.S):
+                raw_p = re.sub(r"<[^>]+>", " ", pm)
+                cp = clean_editorial_paragraph(
+                    raw_p,
+                    extra_noise_phrases=extra_noise_phrases,
+                    extra_strip_patterns=extra_strip_patterns,
+                )
+                if cp and len(cp) >= 22:
+                    pk = cp.lower()[:120]
+                    if pk not in seen_p:
+                        seen_p.add(pk)
+                        paragraphs.append(cp)
 
     # Extra source-supplied paragraphs (e.g. __NEXT_DATA__ or JSON-LD articleBody)
     if len(paragraphs) < 2 and extra_paragraphs:
@@ -1305,8 +1311,8 @@ _SYND_STOPWORDS = {
 }
 
 _WIRE_PREFIX_RE = re.compile(
-    r"^(?:By\s+[^()\n]{2,60}\s*\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]\s*|"
-    r"[A-Z][A-Z\s,/.]{1,35}\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]\s*|"
+    r"^(?:By\s+[^()\n]{2,60}\s*\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+\s*|"
+    r"[A-Z][A-Z\s,/.]{1,35}\((?:Reuters|Bloomberg|AP|Dow\s+Jones|AFP)\)\s*[-–—:]+\s*|"
     r"\((?:Reuters|Bloomberg|Dow\s+Jones|MarketWatch)\)\s*[-–—:]+\s*)",
     re.I,
 )
@@ -1466,6 +1472,12 @@ def fetch_syndication_corroboration(
                 cleaned_paras.append(p2)
         cleaned_paras = clean_article_paragraphs(cleaned_paras)
         if len(cleaned_paras) < 3 or has_paywall_or_truncation_noise(cleaned_paras):
+            continue
+        if detect_low_value_roundup_or_promo(
+            title=str(parsed.get("title") or cand_title or ""),
+            url=target_u,
+            body="\n\n".join(cleaned_paras),
+        )[0]:
             continue
 
         cand_tokens = extract_semantic_tokens(" ".join(cleaned_paras[:4]) + " " + str(parsed.get("title") or ""))
