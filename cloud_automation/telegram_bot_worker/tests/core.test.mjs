@@ -3837,10 +3837,50 @@ test("dynamic celebrity curation ranks high-value visual & video posts #1 with a
     },
   ];
 
-  // Dynamic ranking rejects spam and elevates the high-value video/multi-image post over newer text fluff
+  // Dynamic ranking rejects spam + off-topic VIP @reply fluff and elevates the high-value video/multi-image post
   const ranked = rankCelebrityFeedArticles(sampleArticles);
-  assert.equal(ranked.length, 2);
+  assert.equal(ranked.length, 1);
   assert.equal(ranked[0].id, "cel_val_video");
+
+  const extraFiltered = rankCelebrityFeedArticles([
+    {
+      id: "cel_bad_handle_i",
+      category: "celebrity",
+      source: "X · @i",
+      author: JSON.stringify({ name: "i", handle: "@i", likes: "6.3k", views: "71.5k" }),
+      published_at: "2026-12-22T17:56:00Z",
+      title_en: "You can access Kling 4.5 and Seedance 2.6 on web",
+      body_en: "You can access Kling 4.5 and Seedance 2.6 on web",
+    },
+    {
+      id: "cel_musk_starship",
+      category: "celebrity",
+      source: "X · @elonmusk",
+      author: JSON.stringify({ name: "Elon Musk", handle: "@elonmusk", likes: "11k", views: "586k" }),
+      published_at: "2026-12-22T19:30:00Z",
+      title_en: "Starship entering the atmosphere",
+      body_en: "Starship entering the atmosphere and rocket booster recovery",
+    },
+    {
+      id: "cel_musk_grok_keep",
+      category: "celebrity",
+      source: "X · @elonmusk",
+      author: JSON.stringify({ name: "Elon Musk", handle: "@elonmusk", likes: "14k", views: "600k" }),
+      published_at: "2026-12-22T20:00:00Z",
+      title_en: "Grok reasoning benchmark improves sharply on coding tasks",
+      body_en: "Grok reasoning benchmark improves sharply on coding tasks",
+    },
+    {
+      id: "cel_heygen_ad",
+      category: "celebrity",
+      source: "X · @HeyGen",
+      author: JSON.stringify({ name: "HeyGen", handle: "@HeyGen", likes: "4.9k", views: "73.5k" }),
+      published_at: "2026-12-22T17:13:00Z",
+      title_en: "Introducing HeyGen Computer with Seedance 2.6 at the lowest price in the market",
+      body_en: "Introducing HeyGen Computer. lowest price in the market https://www.heygen.com/?utm_source=x",
+    },
+  ]);
+  assert.deepEqual(extraFiltered.map((x) => x.id), ["cel_musk_grok_keep"]);
 
   const flashPick = pickValuableCelebForFlash(sampleArticles, new Set());
   assert.equal(flashPick.pick?.id, "cel_val_video");
@@ -4484,7 +4524,8 @@ test("Mini App Reader API enforces Telegram HMAC initData auth, check-in credits
   assert.ok(JSON.stringify(aiVipMsg.body.reply_markup).includes("plan:ai:quarter"), "AI Worker must redirect legacy bundle link to AI plan");
 
   // 13. Strict single-track isolation across Reading Hall tabs, API 403 cross-track blocks, VIP tool badges & bot commands
-  assert.ok(htmlBody.includes("/reader.js?v=4"), "Reader HTML must bust cache to reader.js?v=4");
+  assert.ok(htmlBody.includes("/reader.js?v=5"), "Reader HTML must bust cache to reader.js?v=5");
+  assert.ok(jsBody.includes("formatCardTime") && jsBody.includes("hall-card-time"), "Reader cards must render localized publication timestamps");
   assert.ok(htmlBody.includes("repeat(3, minmax(0, 1fr))"), "AI Reading Hall tabs must use 3-column grid (no Finance tab)");
   assert.ok(!jsBody.includes("双轨阅读大厅") && !jsBody.includes("READING HALL"), "Reader JS must not use mixed Dual-Track header copy");
 

@@ -72,6 +72,8 @@ const READER_HTML = [
   '    .status-pill.cost { background: var(--gold-soft); color: var(--gold); }',
   '    .status-pill.vip { background: var(--accent-soft); color: var(--accent); }',
   '    .hall-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }',
+  '    .hall-card-time { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }',
+  '    .hall-card-time .fresh { color: #16a34a; font-weight: 700; }',
   '    .empty-msg { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 14px; background: var(--bg-elev); border-radius: 14px; }',
   '    /* Skeleton */',
   '    .skel { border-radius: 10px; background: linear-gradient(90deg, var(--bg-elev) 25%, var(--border) 50%, var(--bg-elev) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }',
@@ -169,7 +171,7 @@ const READER_HTML = [
   '  <div id="lang-modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-sheet"><div class="modal-header"><div id="lbl-lang-modal-title" class="modal-title">Switch Language (15)</div><button id="btn-close-lang" class="icon-btn" type="button">&times;</button></div><div id="lang-grid" class="lang-grid"></div></div></div>',
   '  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"><img id="lightbox-img" alt="Zoomed visual" /></div>',
   '  <div id="toast" class="toast"></div>',
-  '  <script src="/reader.js?v=4"></script>',
+  '  <script src="/reader.js?v=5"></script>',
   '</body>',
   '</html>',
 ].join('\n');
@@ -517,6 +519,31 @@ const READER_JS = String.raw`(function () {
     else window.location.href = s;
   }
 
+  function formatCardTime(isoStr, lang) {
+    var ms = Date.parse(String(isoStr || ""));
+    if (!isFinite(ms)) return { text: "", isFresh: false };
+    var d = new Date(ms);
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var stamp = pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    var diffMins = Math.floor((Date.now() - ms) / 60000);
+    var isZh = String(lang || "").toLowerCase().indexOf("zh") === 0;
+    var rel = "";
+    var isFresh = false;
+    if (diffMins >= 0 && diffMins < 60) {
+      isFresh = true;
+      var m = Math.max(1, diffMins);
+      rel = isZh ? (m + "分钟前") : (m + "m ago");
+    } else if (diffMins >= 60 && diffMins < 1440) {
+      isFresh = diffMins < 180;
+      var h = Math.floor(diffMins / 60);
+      rel = isZh ? (h + "小时前") : (h + "h ago");
+    } else if (diffMins >= 1440 && diffMins < 43200) {
+      var days = Math.floor(diffMins / 1440);
+      rel = isZh ? (days + "天前") : (days + "d ago");
+    }
+    return { text: rel ? (stamp + " · " + rel) : stamp, isFresh: isFresh };
+  }
+
   function extractYouTubeEmbedUrl(url) {
     var s = String(url || "").trim();
     var m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
@@ -660,13 +687,17 @@ const READER_JS = String.raw`(function () {
                 ? '<span class="status-pill vip">' + escapeHtml(getStr(state.lang, "vipPill")) + "</span>"
                 : '<span class="status-pill cost">' + escapeHtml(getStr(state.lang, "costBadge", { cost: it.cost || 1 })) + "</span>";
           var scoreTag = it.qualityScore > 0 ? "<span>⭐ " + Math.round(it.qualityScore) + "</span>" : "";
+          var timeInfo = formatCardTime(it.publishedAt, state.lang);
+          var timeHtml = timeInfo.text
+            ? '<span class="' + (timeInfo.isFresh ? "fresh" : "") + '">🕒 ' + escapeHtml(timeInfo.text) + "</span>"
+            : "";
           var thumbUrl = safeHttpUrl(it.thumb);
           var thumbHtml = thumbUrl ? '<img class="hall-thumb" src="' + escapeHtml(thumbUrl) + '" alt="" loading="lazy" />' : "";
           return '<div class="hall-card" data-id="' + escapeHtml(it.id) + '">' +
             '<div class="hall-card-body">' +
               '<div class="hall-card-meta"><span>' + badgeIcon + " " + escapeHtml(it.sourceLocalized) + "</span>" + scoreTag + statusPill + "</div>" +
               '<div class="hall-card-title' + (it.redacted ? " redacted" : "") + '">' + escapeHtml(it.title) + "</div>" +
-              (it.xStats ? '<div class="hall-card-meta">' + escapeHtml(it.xStats) + "</div>" : "") +
+              ((timeHtml || it.xStats) ? '<div class="hall-card-time">' + timeHtml + (it.xStats ? "<span>" + escapeHtml(it.xStats) + "</span>" : "") + "</div>" : "") +
             "</div>" +
             thumbHtml +
           "</div>";
@@ -806,7 +837,8 @@ const READER_JS = String.raw`(function () {
     var isFin = Boolean(a.isFin);
     var isCjk = ["zh-hans", "zh-hant", "ja", "ko"].indexOf(state.lang) >= 0;
     var score = Number(a.qualityScore || 0);
-    var dateStr = String(a.publishedAt || "").replace("T", " ").slice(0, 16);
+    var detailTime = formatCardTime(a.publishedAt, state.lang);
+    var dateStr = detailTime.text || String(a.publishedAt || "").replace("T", " ").slice(0, 16);
 
     var statusBadge = data.accessReason === "already_read_today"
       ? '<span class="badge-chip">♻️ ' + escapeHtml(getStr(state.lang, "rereadBadge")) + "</span>"
@@ -817,7 +849,7 @@ const READER_JS = String.raw`(function () {
     var html = '<div class="meta-row">';
     html += '<span class="badge-chip">' + (isFin ? "🏦" : a.isPremium ? "💎" : "⚡") + " " + escapeHtml(a.sourceLocalized || a.source) + "</span>";
     if (score > 0) html += '<span class="badge-chip score">⭐ ' + Math.round(score) + "</span>";
-    if (dateStr) html += "<span>" + escapeHtml(dateStr) + " UTC</span>";
+    if (dateStr) html += "<span>🕒 " + escapeHtml(dateStr) + "</span>";
     if (statusBadge) html += statusBadge;
     html += "</div>";
 

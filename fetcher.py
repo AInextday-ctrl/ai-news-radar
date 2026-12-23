@@ -1883,7 +1883,7 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
     seen_urls = set()
     banned_keywords = ["flux", "dalle-mini", "illusiondiffusion", "latent-consistency", "sd-webui", "stable-diffusion-v1", "awesome-", "interview", "tutorial", "course", "roadmap", "book", "papers"]
     ai_relevance_re = re.compile(
-        r'\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|webgpu|ollama|vllm|gguf|lora|embedding|neural|model|models|chat|assistant|automation|autonomous|skill|skills|harness|aigc)\b',
+        r'\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|webgpu|ollama|vllm|gguf|lora|embedding|neural|model|models|chatbot|ai\s+chat|chat\s+with\s+(?:ai|pdf|docs|data)|assistant|automation|autonomous|skill|skills|harness|aigc)\b',
         re.I
     )
 
@@ -2938,8 +2938,15 @@ def fetch_viral_social_posts(max_items: int = 80) -> List[Dict[str, Any]]:
                                 author_avatar = f"https://unavatar.io/x/{user}"
                                 platform = "x"
 
-                            # 严格过滤纯媒体机构，确保 100% 为真实个人博主 / 极客团队
-                            if user.lower() in ["techmeme", "theverge", "techcrunch", "bloomberg", "reuters", "wsj", "nytimes", "guardian", "bbcnews", "engadget", "wired"]:
+                            # 严格过滤纯媒体机构与无效路由句柄（如 x.com/i/status/... 产生的 @i）
+                            from crawlers.content_filters import INVALID_X_HANDLES, is_low_value_or_promo_tweet
+                            if (
+                                len(user.strip()) <= 1
+                                or user.lower() in INVALID_X_HANDLES
+                                or user.lower() in ["techmeme", "theverge", "techcrunch", "bloomberg", "reuters", "wsj", "nytimes", "guardian", "bbcnews", "engadget", "wired"]
+                            ):
+                                continue
+                            if is_low_value_or_promo_tweet(text=clean_t, author_handle=user, require_substantive_ai=False):
                                 continue
 
                             seen_urls.add(real_url)

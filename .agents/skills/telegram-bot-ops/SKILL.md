@@ -29,12 +29,12 @@ node --test tests/core.test.mjs
 Verification:
 - `node --test tests/core.test.mjs` prints 0 failures.
 - Both AI (`ai-news-radar-telegram-bot`) and Finance (`macro-finance-radar-bot`) `wrangler deploy` commands exit 0 with active `schedule: */1 * * * *` cron triggers.
-- Probe both Workers' live single-track reader endpoints (`/reader` returns `HTTP 200` with `/reader.js?v=4` and `repeat(3, minmax(0, 1fr))`; `/reader.js?v=4` contains `vipUnlockedBadge` and omits mixed `READING HALL` / `双轨阅读大厅` copy):
+- Probe both Workers' live single-track reader endpoints (`/reader` returns `HTTP 200` with `/reader.js?v=5` and `repeat(3, minmax(0, 1fr))`; `/reader.js?v=5` contains `vipUnlockedBadge`, `formatCardTime`, and omits mixed `READING HALL` / `双轨阅读大厅` copy):
   ```powershell
   foreach ($base in @("https://ai-news-radar-telegram-bot.ainewsradar.workers.dev", "https://macro-finance-radar-bot.ainewsradar.workers.dev")) {
     $h = Invoke-WebRequest -Uri "$base/reader" -UseBasicParsing -TimeoutSec 15
-    $j = Invoke-WebRequest -Uri "$base/reader.js?v=4" -UseBasicParsing -TimeoutSec 15
-    Write-Output "$base | html=$($h.StatusCode) v4=$($h.Content -match '/reader\.js\?v=4') grid3=$($h.Content -match 'repeat\(3,\s*minmax\(0,\s*1fr\)\)') | js=$($j.StatusCode) mixed=$(($j.Content -match 'READING HALL') -or ($j.Content -match '双轨阅读大厅')) vipBadge=$($j.Content -match 'vipUnlockedBadge')"
+    $j = Invoke-WebRequest -Uri "$base/reader.js?v=5" -UseBasicParsing -TimeoutSec 15
+    Write-Output "$base | html=$($h.StatusCode) v5=$($h.Content -match '/reader\.js\?v=5') grid3=$($h.Content -match 'repeat\(3,\s*minmax\(0,\s*1fr\)\)') | js=$($j.StatusCode) time=$($j.Content -match 'formatCardTime') mixed=$(($j.Content -match 'READING HALL') -or ($j.Content -match '双轨阅读大厅')) vipBadge=$($j.Content -match 'vipUnlockedBadge')"
   }
   ```
 

@@ -21,7 +21,11 @@ import re
 from typing import Any, Dict, Optional
 from urllib.parse import urlparse
 
-from .content_filters import has_paywall_or_truncation_noise, is_editorial_noise_or_watermark
+from .content_filters import (
+    has_paywall_or_truncation_noise,
+    is_editorial_noise_or_watermark,
+    is_low_value_roundup_or_promo,
+)
 from .editorial_dom import (
     DATA_DIR,
     canonicalize_url,
@@ -162,6 +166,19 @@ def crawl_venturebeat(
         extracted["title"] = re.sub(r"\s*[-|]\s*VentureBeat\s*$", "", title, flags=re.I).strip()
 
     extracted["extraction_tier"] = tier
+    if is_low_value_roundup_or_promo(
+        title=str(extracted.get("title") or title or ""),
+        url=target_url,
+        body="\n\n".join(str(p) for p in (extracted.get("paragraphs") or [])),
+    ):
+        extracted["is_substantive"] = False
+        extracted["paragraphs"] = []
+        extracted["paras_count"] = 0
+        extracted["full_text"] = ""
+        extracted["article_content"] = ""
+        extracted["article_content_en"] = ""
+        extracted["status"] = "filtered_pr"
+        return extracted
     if use_cache and html_text is None and extracted.get("is_substantive"):
         _MEM_CACHE[cache_key] = dict(extracted)
         save_disk_cache(_CACHE_FILE, _MEM_CACHE)

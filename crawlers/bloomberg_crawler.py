@@ -576,8 +576,8 @@ def _clean_paragraph(text: str) -> str:
         t,
         flags=re.I
     ).strip()
-    # Strip "Key Points ... View more" Yahoo Finance summary widget prefix
-    t = re.sub(r'^Key\s+Points\s+.*?(?:…|\.{3})\s*View\s+more\s*', '', t, flags=re.I).strip()
+    # Strip "AI-generated illustration Key Points ... View more" Yahoo Finance summary widget prefix
+    t = re.sub(r'^(?:AI-generated\s+illustration\s+)?Key\s+Points\s+.*?(?:…|\.{3})\s*View\s+more\s*', '', t, flags=re.I).strip()
     # Strip standalone leading bylines, e.g. "By Saritha Rai "
     t = re.sub(r'^By\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\s+(?:Bloomberg\s+News\s+)?', '', t).strip()
     # Strip wire dateline prefixes (never allow Reuters wire attribution in Bloomberg per Rule 1.1)
@@ -877,7 +877,8 @@ def resolve_authentic_bloomberg_headline(
 def resolve_bloomberg_syndicated_fulltext(
     slug: str,
     title: str = "",
-    proxies: Optional[Dict[str, str]] = None
+    proxies: Optional[Dict[str, str]] = None,
+    target_date: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """
     Tier-3 Automated Multi-Channel Syndication Wire Penetration for Bloomberg articles:
@@ -957,7 +958,58 @@ def resolve_bloomberg_syndicated_fulltext(
     }
 
     min_title_overlap = max(2, min(4, len(ref_tokens) // 2)) if ref_tokens else 1
-    rss_candidates: List[Tuple[int, str, str, str]] = []
+    # Parse reference publication date from explicit metadata or Bloomberg URL path (YYYY-MM-DD)
+    from datetime import date as _bb_date, timezone as _bb_tz
+    from email.utils import parsedate_to_datetime as _bb_parse_rss_dt
+    _BB_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+    ref_d = None
+    if target_date:
+        m_td = re.search(r"(\d{4})-(\d{2})-(\d{2})", str(target_date))
+        if m_td:
+            try:
+                ref_d = _bb_date(int(m_td.group(1)), int(m_td.group(2)), int(m_td.group(3)))
+            except ValueError:
+                ref_d = None
+
+    def _parse_cand_pub(pub_str: str):
+        if not pub_str:
+            return None
+        try:
+            return _bb_parse_rss_dt(pub_str).astimezone(_bb_tz.utc).date()
+        except Exception:
+            return None
+
+    def _is_stale_bb_lead(lead_p: str, target_d) -> bool:
+        if not lead_p or target_d is None:
+            return False
+        head = lead_p[:360]
+        for m_d in re.finditer(
+            r"\b(?:on\s+|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s*)?"
+            r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+            r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})\b(?!\s*%)",
+            head,
+            re.I,
+        ):
+            p_ctx = head[max(0, m_d.start() - 18):m_d.start()].lower()
+            if re.search(r"\b(?:by|until|through|next|coming|since|before|after|last|scheduled|set for)\s*$", p_ctx):
+                continue
+            if not ("on " in m_d.group(0)[:4].lower() or "issued" in p_ctx or "reported" in p_ctx or "debut" in p_ctx):
+                continue
+            m_num = _BB_MONTHS.get(m_d.group(1)[:3].lower())
+            d_num = int(m_d.group(2))
+            if m_num and 1 <= d_num <= 31:
+                try:
+                    best = min(
+                        abs((target_d.replace(year=target_d.year + off, month=m_num, day=min(d_num, 28)) - target_d).days)
+                        for off in (-1, 0, 1)
+                    )
+                    if best > 1:
+                        return True
+                except Exception:
+                    continue
+        return False
+
+    rss_candidates: List[Tuple[int, str, str, str, Any]] = []
     seen_rss_links: Set[str] = set()
 
     def _collect_rss_candidates(rss_url: str, is_gnews: bool) -> None:
@@ -972,6 +1024,9 @@ def resolve_bloomberg_syndicated_fulltext(
                 for it in root.findall('.//item')[:15]:
                     it_title = (it.findtext('title') or '').strip()
                     it_src = (it.findtext('source') or '').strip()
+                    it_pub_d = _parse_cand_pub(it.findtext('pubDate') or '')
+                    if ref_d is not None and it_pub_d is not None and abs((it_pub_d - ref_d).days) > 1:
+                        continue
                     raw_link = (it.findtext('link') or '').strip()
                     if not raw_link:
                         continue
@@ -995,7 +1050,7 @@ def resolve_bloomberg_syndicated_fulltext(
                     for sk, sc in TRUSTED_SYND_SCORES.items():
                         if sk in low_src or sk in low_url:
                             src_bonus = max(src_bonus, sc)
-                    rss_candidates.append((overlap * 25 + src_bonus, actual_url, it_title, it_src))
+                    rss_candidates.append((overlap * 25 + src_bonus, actual_url, it_title, it_src, it_pub_d))
         except Exception:
             pass
 
@@ -1019,7 +1074,7 @@ def resolve_bloomberg_syndicated_fulltext(
     best_score = -1
     tested = 0
 
-    for _, raw_cand_url, rss_title, rss_src in rss_candidates:
+    for _, raw_cand_url, rss_title, rss_src, cand_pub_d in rss_candidates:
         if tested >= 6:
             break
         actual_url = raw_cand_url
@@ -1073,17 +1128,21 @@ def resolve_bloomberg_syndicated_fulltext(
 
             cand_title = ext.get('title') or rss_title or ''
             ref_sem = extract_semantic_tokens(valid_title or slug.replace('-', ' ')) or set(ref_tokens)
-            cand_sample_toks = extract_semantic_tokens(cand_title + " " + " ".join(ext.get('paragraphs', [])[:3]))
+            # Check strict lead-paragraph relevance (paragraphs[:2] only — prevents sidebar/related dilution)
+            cand_lead_paras = ext.get('paragraphs', [])[:2]
+            if _is_stale_bb_lead(cand_lead_paras[0] if cand_lead_paras else "", ref_d or cand_pub_d):
+                continue
+            cand_sample_toks = extract_semantic_tokens(cand_title + " " + " ".join(cand_lead_paras))
             cand_title_toks = extract_semantic_tokens(cand_title)
             if ref_sem:
                 matched_tokens = len(ref_sem & cand_sample_toks)
                 title_hits = len(ref_sem & cand_title_toks)
-                min_req = max(3, int(len(ref_sem) * 0.50)) if len(ref_sem) >= 4 else max(2, len(ref_sem))
+                min_req = max(3, int(len(ref_sem) * 0.55)) if len(ref_sem) >= 4 else max(2, len(ref_sem))
                 if matched_tokens < min_req:
                     continue
                 if len(ref_sem) >= 4 and title_hits < 2:
                     continue
-                if not is_article_relevant_to_title(valid_title or slug.replace('-', ' '), ext.get('paragraphs', []), cand_title=cand_title, min_ratio=0.50, min_shared=min(3, len(ref_sem))):
+                if not is_article_relevant_to_title(valid_title or slug.replace('-', ' '), cand_lead_paras, cand_title=cand_title, min_ratio=0.55, min_shared=min(3, len(ref_sem))):
                     continue
 
             cand_paras = []
@@ -1458,7 +1517,12 @@ def crawl_bloomberg(
     # Fourth: Automated Generic Syndication Wire Penetration (Tier-3)
     # Queries Google News RSS & Bing News RSS for authorized full-text syndication mirrors
     if not result.get("paragraphs"):
-        synd_res = resolve_bloomberg_syndicated_fulltext(slug, title=result.get("title", ""), proxies=proxies)
+        synd_res = resolve_bloomberg_syndicated_fulltext(
+            slug,
+            title=result.get("title", ""),
+            proxies=proxies,
+            target_date=result.get("published_at") or clean_url,
+        )
         syndicated_paras = []
         if isinstance(synd_res, dict):
             syndicated_paras = synd_res.get("paragraphs", [])

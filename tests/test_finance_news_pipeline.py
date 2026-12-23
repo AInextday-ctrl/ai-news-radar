@@ -511,6 +511,156 @@ class TestFinanceNewsPipeline(unittest.TestCase):
                 self.assertNotIn("Reuters", r_fast2["sources_polled"])
                 self.assertIn("Bloomberg", r_fast2["sources_polled"])
 
+    def test_title_body_alignment_and_zero_overlap_summary_block(self) -> None:
+        from scripts.finance_news_pipeline import (
+            verify_title_body_alignment,
+            verify_title_summary_alignment,
+        )
+
+        # Quantum headline vs Jensen Huang Nvidia body must be blocked!
+        ok_q, reason_q = verify_title_body_alignment(
+            "Bitcoin Rallies After Anthropic Research on Quantum Threat",
+            ["Wall Street welcomed Jensen Huang back to Nvidia with lots of green confetti today, sending shares up 35%."],
+            pub_iso="2026-12-22T21:05:37+00:00",
+        )
+        self.assertFalse(ok_q, f"Expected mismatch block, got {reason_q}")
+
+        # Goldman Dec 22 rebound headline vs Sep 29 warning body must be blocked by stale-date guard!
+        ok_g, reason_g = verify_title_body_alignment(
+            "Goldman Traders See Pension Funds, CTAs Supporting S&P Rebound",
+            ["Goldman Sachs equities head Rich Privorotsky issued a warning on September 29 that real interest rates are climbing."],
+            pub_iso="2026-12-22T17:23:53+00:00",
+        )
+        self.assertFalse(ok_g)
+        self.assertIn("stale_body_date", reason_g)
+
+        # SpaceX Dec 22 landing vs June 12 IPO must be blocked!
+        ok_sp, _ = verify_title_body_alignment(
+            "SpaceX achieves its holy grail and Wall Street should pay attention",
+            ["SpaceX is set to debut on the Nasdaq on Friday, June 12, aiming to raise $75 billion."],
+            pub_iso="2026-12-22T18:00:00+00:00",
+        )
+        self.assertFalse(ok_sp)
+
+        # Even a 2-day-old wire dateline must be blocked under strict ±1 calendar day (≈24h) guard!
+        ok_2d, reason_2d = verify_title_body_alignment(
+            "Bitcoin falls on Treasury yields ahead of Federal Reserve decision",
+            ["NEW YORK, Dec 20 (Reuters) - Bitcoin fell on Treasury yields ahead of the Federal Reserve decision."],
+            pub_iso="2026-12-22T18:00:00+00:00",
+        )
+        self.assertFalse(ok_2d)
+        self.assertIn("stale_body_date", reason_2d)
+
+        # Overnight timezone/reprint shift (1 calendar day) must still be allowed!
+        ok_1d, reason_1d = verify_title_body_alignment(
+            "Bitcoin falls on Treasury yields ahead of Federal Reserve decision",
+            ["TOKYO, Dec 23 (Reuters) - Bitcoin fell on Treasury yields ahead of the Federal Reserve decision."],
+            pub_iso="2026-12-22T23:30:00+00:00",
+        )
+        self.assertTrue(ok_1d, f"Overnight 1-day shift should pass, got {reason_1d}")
+
+        # Fortune S&P futures vs Disney Marvel loophole must be blocked!
+        ok_d, _ = verify_title_summary_alignment(
+            "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip",
+            "Disney has utilized a loophole in British company law to withhold the production costs of its upcoming Marvel film.",
+        )
+        self.assertFalse(ok_d)
+
+        # Zero-overlap Gemini output must blank summary and fail closed to neutral/0.0
+        item_ok_body = {
+            "id": "sum_guard_1",
+            "source": "Bloomberg",
+            "raw_published_at": "2026-12-22T21:00:00+00:00",
+            "title_en": "Anthropic Publishes Post-Quantum Cryptography Research Notes on Bitcoin",
+            "paragraphs": [
+                "Anthropic published post-quantum cryptography research notes covering Bitcoin and Zcash on Tuesday.",
+                "Bitcoin edged higher after researchers evaluated signature security tradeoffs.",
+                "Developers debated optional upgrade timelines for elliptic curve wallets.",
+            ],
+            "full_text": "Anthropic published post-quantum cryptography research notes covering Bitcoin and Zcash on Tuesday.",
+        }
+        bad_gem = json.dumps({
+            "title_zh": "黄仁勋回任英伟达大涨",
+            "summary_en": "Wall Street cheered Jensen Huang returning to Nvidia as shares surged 35%.",
+            "summary_zh": "华尔街欢迎黄仁勋回任英伟达，股价飙升35%。",
+            "sentiment": "bullish",
+            "sentiment_score": 0.9,
+            "impact_level": "high",
+            "crypto_relevance": 0.8,
+            "related_assets": ["NVDA"],
+            "macro_events": [],
+        })
+        with patch("scripts.finance_news_pipeline.get_finance_api_key", return_value="fake-key"), \
+             patch("scripts.finance_news_pipeline._call_finance_gemini", return_value=bad_gem):
+            res = enrich_with_gemini_or_fallback(item_ok_body, skip_gemini=False, signals_only=True)
+            self.assertTrue(res["summary_mismatch_blocked"])
+            self.assertFalse(res["ai_enriched"])
+            self.assertEqual(res["summary_en"], "")
+            self.assertEqual(res["summary_zh"], "")
+            self.assertEqual(res["trading_signals"]["sentiment"], "neutral")
+            self.assertEqual(res["trading_signals"]["sentiment_score"], 0.0)
+
+    def test_event_clustering_stage_update_and_actionability(self) -> None:
+        from scripts.finance_news_pipeline import assign_event_clusters, build_okx_signal_record
+
+        items = [
+            {
+                "id": "cl_1",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-22T10:00:00+00:00",
+                "title_en": "US Senate Passes AI Chip Export Controls Bill",
+                "quality_score": 88.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "high", "crypto_relevance": 0.3, "related_assets": ["NDX"]},
+            },
+            {
+                "id": "cl_2",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-22T14:00:00+00:00",
+                "title_en": "US Senate Passes Tighter AI Chip Export Controls Bill",
+                "quality_score": 82.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "high", "crypto_relevance": 0.3, "related_assets": ["NDX"]},
+            },
+            {
+                "id": "cl_3",
+                "source": "The New York Times",
+                "raw_published_at": "2026-12-22T18:00:00+00:00",
+                "title_en": "US House Passes 331-0 AI Chip Export Controls Bill",
+                "quality_score": 85.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.5, "impact_level": "high", "crypto_relevance": 0.3, "related_assets": ["NDX"]},
+            },
+            {
+                "id": "non_act_1",
+                "source": "The New York Times",
+                "raw_published_at": "2026-12-22T19:00:00+00:00",
+                "title_en": "From Falling Wages to Mega-IPOs, 9 Charts That Explain 2026",
+                "quality_score": 70.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "crypto_relevance": 0.0, "related_assets": ["SPX"]},
+            },
+        ]
+        assign_event_clusters(items)
+        self.assertEqual(items[0]["event_cluster_id"], items[1]["event_cluster_id"])
+        self.assertEqual(items[0]["event_cluster_id"], items[2]["event_cluster_id"])
+        self.assertEqual(items[0]["source_count"], 3)
+        self.assertEqual(items[0]["tier1_sources"], ["WSJ", "Reuters", "NYT"])
+        self.assertTrue(items[0]["is_cluster_lead"])
+        self.assertFalse(items[1]["is_cluster_lead"])
+        self.assertFalse(items[1]["is_stage_update"])  # pure paraphrase
+        self.assertTrue(items[2]["is_stage_update"])  # new milestone "House passes" + "331"
+        self.assertFalse(items[3]["is_market_actionable"])
+
+        sig_lead = build_okx_signal_record(items[0])
+        self.assertEqual(sig_lead["source_count"], 3)
+        self.assertEqual(sig_lead["tier1_sources"], ["WSJ", "Reuters", "NYT"])
+        self.assertTrue(sig_lead["is_market_actionable"])
+
 
 if __name__ == "__main__":
     unittest.main()

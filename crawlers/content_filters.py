@@ -324,6 +324,8 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"\b(?:cyber\s+(?:monday|sale)|black\s+friday|prime\s+day)\b.*\b(?:deal|deals|sale|save|off|discount)\b", re.I),
     re.compile(r"^\s*best\s+.{0,60}\bdeals?\b", re.I),
     re.compile(r"\bevent,\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s+in\s+[A-Z]", re.I),
+    re.compile(r"\bmost\s+popular\s+stories\s+of\s+20\d{2}\b", re.I),
+    re.compile(r"\btop\s+global\s+enterprise\s+ai\s+leaders\b.{0,60}\bannual\s+summit\b", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -353,6 +355,12 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b", re.I),
     re.compile(r"\byou\s+are\s+reading\s+a\s+free\s+article\s+with\s+opinions\s+that\s+may\s+differ\s+from\b", re.I),
     re.compile(r"\bthis\s+page\s+is\s+investify['’]s\s+own\s+summary\b|\blog\s+in\s+to\s+read\s+the\s+full\s+article\s+in\s+the\s+investify\s+reader\b", re.I),
+    re.compile(r"--\s*\(\s*(?:BUSINESS\s+WIRE|PR\s+NEWSWIRE|GLOBENEWSWIRE|ACCESSWIRE)\s*\)\s*--", re.I),
+    re.compile(r"\bthis\s+press\s+release\s+features\s+multimedia\.\s*view\s+the\s+full\s+release\s+here\b", re.I),
+    re.compile(r"\bview\s+source\s+version\s+on\s+(?:businesswire|prnewswire|globenewswire)\.com\b", re.I),
+    re.compile(r"\bhello\s+and\s+welcome\s+to\s+the\s+newsletter,\s+a\s+grab\s+bag\s+of\s+daily\s+content\b", re.I),
+    re.compile(r"\bin\s+our\s+subscriber-only\s+series,\s*roundtables\b", re.I),
+    re.compile(r"\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -579,6 +587,21 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\b(?:both\s+market-open\s+notes,\s*eu\s+and\s+us|subscribe\s+to\s+our\s+weekly\s+briefing)\b", re.I),
     re.compile(r"\bto\s+preview\s+your\s+campaign,\s*send\s+a\s+test\s+email\b|\bdonate\s+to\s+fair\s+observer\b|\bgo\s+to\s+benevity\s+or\s+any\s+other\s+portal\b", re.I),
     re.compile(r"^\s*(?:1\.\s*be\s+respectful:\s*please\s+be\s+polite|2\.\s*comment\s+thoughtfully:|3\.\s*contribute\s+usefully:|please\s+agree\s+to\s+the\s+guidelines\s+before\s+proceeding)", re.I),
+    # 2026-12-23 24h audit hardening: Business Wire/PR releases, Odd Lots/Algorithm/Roundtables/LBC/FT gift/My Alerts/U.S. News/Moneywise/UA.News/Seeking Alpha/Future commission/Reuters widget tails
+    re.compile(r"--\s*\(\s*(?:BUSINESS\s+WIRE|PR\s+NEWSWIRE|GLOBENEWSWIRE|ACCESSWIRE)\s*\)\s*--|\bthis\s+press\s+release\s+features\s+multimedia\b|\bview\s+source\s+version\s+on\s+(?:businesswire|prnewswire|globenewswire)\.com\b", re.I),
+    re.compile(r"\bhello\s+and\s+welcome\s+to\s+the\s+newsletter,\s+a\s+grab\s+bag\s+of\s+daily\s+content\b", re.I),
+    re.compile(r"\bthis\s+story\s+originally\s+appeared\s+in\s+the\s+algorithm,\s+our\s+weekly\s+newsletter\b|\bto\s+get\s+stories\s+like\s+this\s+in\s+your\s+inbox\s+first,\s*sign\s+up\s+here\b", re.I),
+    re.compile(r"\bin\s+our\s+subscriber-only\s+series,\s*roundtables\b", re.I),
+    re.compile(r"\bgift\s+articles\s+to\s+anyone\s+you\s+choose\s+each\s+month\s+when\s+you\s+subscribe\b", re.I),
+    re.compile(r"\bsubscribe\s+to\s+lbc\s+catch\s+up\s+plus\b", re.I),
+    re.compile(r"\bsign\s+in\s+to\s+manage\s+your\s+newsletters\b|\bu\.s\.\s+news\s+staff\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I),
+    re.compile(r"\bua\.news\s+telegram\s+channel\b", re.I),
+    re.compile(r"\bwhen\s+you\s+buy\s+through\s+links\s+on\s+our\s+articles,?.{0,80}\bmay\s+earn\s+a\s+commission\b", re.I),
+    re.compile(r"\bthis\s+article\s+is\s+for\s+informational\s+purposes\s+only\s+and\s+does\s+not\s+constitute\s+investment\s+advice\b", re.I),
+    re.compile(r"\bseeking\s+alpha\s+is\s+intended\s+for\s+information\s+purposes\s+only\b", re.I),
+    re.compile(r"\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b", re.I),
+    re.compile(r"\bsorry,\s+there\s+are\s+no\s+recent\s+results\s+for\s+popular\s+(?:images|videos|commented\s+articles)\b", re.I),
+    re.compile(r"^\s*additional\s+reporting\s+by\b.{0,220}\.$", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -614,6 +637,7 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"^(?:彭博法律提供可信的时事报道|登录以继续阅读|订阅以继续阅读|付费订阅以解锁|登录或注册以继续|成为会员以阅读|立即登录继续阅读|您已达到保存条目数量上限|继续阅读\s*THE\s*DECODER)"),
     re.compile(r"\blog\s+in\s+to\s+read\s+the\s+full\s+article\b", re.I),
     re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b|\bnot\s+established:\s+any\b.*?\bwithout\s+the\s+paywalled\s+text\b", re.I),
+    re.compile(r"\bmy\s+alerts\s+is\s+a\s+service\s+for\s+subscribers\b|\bplease\s+login\s+or\s+subscribe\s+in\s+order\s+to\s+use\s+my\s+alerts\b", re.I),
 ]
 
 WATERMARK_OR_CLI_NOISE_INDICATORS = [
@@ -762,6 +786,25 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"\s*This\s+is\s+the\s+title\s+for\s+the\s+native\s+ad\.?\s*", re.I), " ", "native ad"),
     (re.compile(r"\s*A\s+free\s+daily\s+digest\s+of\s+the\s+news\s+that\s+matters\s+most\.?\s*", re.I), " ", "daily digest"),
     (re.compile(r"\s*\(What['’]s\s+moving\s+Sensex[^)]{0,180}\)\s*", re.I), " ", "sensex"),
+    # 2026-12-23 inline/glued cleaners
+    (re.compile(r"^(?:AI-generated\s+illustration\s+)?Key\s+Points\s+.*?(?:…|\.{3})\s*View\s+more\s*", re.I), "", "view more"),
+    (re.compile(r"^.{0,220}?\bREUTERS/[A-Za-z\s.\-']+/(?:Illustration|File\s+Photo)\s*", re.I), "", "reuters/"),
+    (re.compile(r"^(?:[A-Z][A-Z\s,/.]{1,30},?\s+)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\s+\(Reuters\)\s*[-–—:]+\s*"), "", "(reuters)"),
+    (re.compile(r"\s*Photograph\s*:\s*[A-Za-z\s.\-']+\s*/\s*(?:Getty\s+Images|AFP|Reuters|AP|Bloomberg|Shutterstock|PA|EPA)\s*", re.I), " ", "photograph:"),
+    (re.compile(r"\s*ALSO\s+READ\s*:\s*[^.\n]+(?:\.|$)\s*", re.I), " ", "also read:"),
+    (re.compile(r"\s*Sorry,\s+there\s+are\s+no\s+recent\s+results\s+for\s+popular\s+(?:images|videos|commented\s+articles)\.?\s*", re.I), " ", "no recent results"),
+    (re.compile(r"\s*Additional\s+reporting\s+by\s+[^.\n]+\.?\s*$", re.I), "", "additional reporting"),
+    (re.compile(r"\s*This\s+story\s+originally\s+appeared\s+in\s+The\s+Algorithm,\s+our\s+weekly\s+newsletter\s+on\s+AI\.\s*To\s+get\s+stories\s+like\s+this\s+in\s+your\s+inbox\s+first,\s*sign\s+up\s+here\s*\.?\s*", re.I), " ", "the algorithm"),
+    (re.compile(r"\s*When\s+you\s+buy\s+through\s+links\s+on\s+our\s+articles,?.{0,80}\bmay\s+earn\s+a\s+commission\.?\s*", re.I), " ", "earn a commission"),
+    (re.compile(r"\s*(?:FT\.\s*)?Disclaimer\s+Content\s+provided\s+by\s+Seeking\s+Alpha.*$", re.I | re.S), "", "seeking alpha"),
+    (re.compile(r"\s*This\s+article\s+is\s+for\s+informational\s+purposes\s+only\s+and\s+does\s+not\s+constitute\s+investment\s+advice\.?\s*", re.I), " ", "investment advice"),
+    (re.compile(r"\s*(?:The\s+current\s+news\s+is\s+available\s+on\s+the\s+)?UA\.News\s+Telegram\s+channel(?:\s+Telegram)?\.?\s*", re.I), " ", "ua.news"),
+    (re.compile(r"\s*My\s+Alerts\s+is\s+a\s+service\s+for\s+subscribers\.\s*Please\s+login\s+or\s+subscribe\s+in\s+order\s+to\s+use\s+My\s+Alerts\.?\s*", re.I), " ", "my alerts"),
+    (re.compile(r"\s*Sign\s+in\s+to\s+manage\s+your\s+newsletters\s*».*$", re.I | re.S), "", "manage your newsletters"),
+    (re.compile(r"\s*Subscribe\s+to\s+LBC\s+Catch\s+Up\s+Plus\s+from\s+[£$€][\d.]+\s+a\s+month\.?\s*", re.I), " ", "lbc catch up"),
+    (re.compile(r"\s*Gift\s+articles\s+to\s+anyone\s+you\s+choose\s+each\s+month\s+when\s+you\s+subscribe\.?\s*", re.I), " ", "gift articles"),
+    (re.compile(r"\s*Subscribe\s+now\.\s*This\s+article\s+originally\s+appeared\s+on\s+Moneywise\.com.*$", re.I | re.S), "", "moneywise"),
+    (re.compile(r"\s*\b(?:NATURALGAS|BRENT|CRUDE|WTI|GOLD|SILVER|COPPER|EURUSD|GBPUSD|USDJPY|SPX|NDX|DJI)1!\s*"), " ", "1!"),
 )
 
 _CREDIT_KEY_HINT_RE = re.compile(r"(?:image|photo|picture|illustration|图片来源|图片说明|图片署名|图源|摄影)", re.I)
@@ -1408,7 +1451,12 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|"
     r"https?://hubs\.li/\S+|"
     r"https?://amzn\.to/\S+|"
-    r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b)",
+    r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|"
+    r"\blowest\s+price\s+(?:in|on)\s+the\s+market\b|"
+    r"utm_source=x\b|"
+    r"\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\..{0,220}\btry\s+it\s*:\s*https?://|"
+    r"\btry\s+the\s+workflow,\s*link\s+below\b|"
+    r"\bone\s+integration\.\s*every\s+ai\s+storefront\b)",
     re.I,
 )
 
@@ -1476,6 +1524,19 @@ def parse_social_metric_number(val: Any) -> float:
         return 0.0
 
 
+INVALID_X_HANDLES: Set[str] = {
+    "i", "web", "status", "home", "intent", "share", "search", "explore",
+    "settings", "notifications", "messages", "compose", "hashtag", "topics",
+}
+
+X_MUSK_OFFTOPIC_RE = re.compile(
+    r"\b(starship|super\s+heavy|orbital\s+rocket|rocket\s+engineers|booster|reentry|caught\s+by\s+the\s+tower|"
+    r"model\s+y|model\s+3|cybertruck|best-selling\s+car|spacex\s+delivers|total\s+earth\s+payload|"
+    r"neuralink|blindsight|brain\s+interface|multiplanetary|ad\s+astra|mars\s+colon)\b",
+    re.I,
+)
+
+
 def is_vip_x_handle(handle: str = "") -> bool:
     """Return True if an X handle belongs to a curated Tier-1 AI leader or flagship lab."""
     h = str(handle or "").strip().lstrip("@").lower()
@@ -1496,7 +1557,8 @@ def detect_low_value_or_promo_tweet(
 ) -> Tuple[bool, str]:
     """
     Detect disclosed ads, B2B SaaS lead-gen pitches, crypto/NFT promos, NSFW/off-topic
-    noise, hashtag-only AI spam, and low-engagement promoted videos on X/Threads posts.
+    noise, invalid handles (e.g. `@i`), off-topic VIP replies/space/car posts, hashtag-only
+    AI spam, and low-engagement promoted videos on X/Threads posts.
     """
     src = item if isinstance(item, dict) else {}
     h = str(author_handle or src.get("author_handle") or src.get("author") or "").strip().lstrip("@").lower()
@@ -1515,6 +1577,9 @@ def detect_low_value_or_promo_tweet(
 
     vip_flag = is_vip_x_handle(h) if is_vip is None else bool(is_vip)
 
+    if h in INVALID_X_HANDLES or (h and len(h) <= 1):
+        return True, f"invalid_handle:{h}"
+
     if h in SLOP_X_HANDLES:
         return True, f"slop_handle:{h}"
 
@@ -1524,6 +1589,17 @@ def detect_low_value_or_promo_tweet(
     bio_and_text = f"{h} {a_name} {a_role} {raw_en} {zh}"
     if X_OFFTOPIC_JUNK_RE.search(bio_and_text):
         return True, "offtopic_or_nsfw_junk"
+
+    # Strip #hashtags, @mentions and URLs once for substance checks
+    sub_plain = re.sub(r"https?://\S+|@\w+|#[\w-]+", "", raw_en)
+    sub_plain = re.sub(r"\s+", " ", sub_plain).strip()
+
+    # Keep VIP feed strictly AI-focused: block Elon's pure SpaceX/Model Y/Neuralink posts & non-AI @replies
+    if vip_flag:
+        if h == "elonmusk" and X_MUSK_OFFTOPIC_RE.search(sub_plain) and not X_STRICT_AI_SUBSTANCE_RE.search(sub_plain):
+            return True, "vip_offtopic_non_ai:elonmusk"
+        if raw_en.lstrip().startswith("@") and not X_STRICT_AI_SUBSTANCE_RE.search(sub_plain):
+            return True, f"vip_offtopic_reply:{h}"
 
     if not vip_flag:
         if X_CRYPTO_WEB3_RE.search(bio_and_text):
@@ -1539,9 +1615,7 @@ def detect_low_value_or_promo_tweet(
 
         # Strip #hashtags, @mentions and URLs so unrelated posts cannot slip through via #AI / #LLM tags
         if require_substantive_ai:
-            sub = re.sub(r"https?://\S+|@\w+|#[\w-]+", "", raw_en)
-            sub = re.sub(r"\s+", " ", sub).strip()
-            if not X_STRICT_AI_SUBSTANCE_RE.search(sub):
+            if not X_STRICT_AI_SUBSTANCE_RE.search(sub_plain):
                 return True, "no_substantive_ai_topic"
 
         # Guard against paid Amplify / promoted videos with high impressions but flat organic likes

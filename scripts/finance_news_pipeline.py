@@ -1213,6 +1213,13 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         if not is_rel:
             return None
 
+        # Stage-3 self-check assertion: headline and body MUST belong to the same event & timeframe
+        pub_check = str(ext.get("published_at") or cand.get("published_at") or "")
+        aligned_ok, _align_reason = verify_title_body_alignment(title, paras, pub_iso=pub_check)
+        if not aligned_ok:
+            print(f"  [AlignBLOCK] {src_name:18s} | {_align_reason:28s} | {title[:50]}", flush=True)
+            return None
+
         proxies = get_proxies() if localize_cover else None
         inline_images: List[Dict[str, Any]] = []
         if localize_cover:
@@ -1331,8 +1338,23 @@ def enrich_with_gemini_or_fallback(
     signals = dict(rule_signals)
     ai_enriched = False
 
-    # Mandatory Gemini enrichment: NEVER skip valid financial news unless Gemini is missing or fails
-    should_call_gemini = (not skip_gemini) and (get_finance_api_key() is not None)
+    # Mandatory Gemini enrichment (SINGLE-CALL INVARIANT: title_zh, summary_en/zh & sentiment all come from this exact article's body)
+    # Pre-check: never ask Gemini to summarize a mismatched body
+    body_aligned, body_align_reason = verify_title_body_alignment(
+        title_en, paras, pub_iso=str(item.get("raw_published_at") or item.get("published_at") or "")
+    )
+    summary_mismatch_blocked = not body_aligned
+    if summary_mismatch_blocked:
+        summary_en = ""
+        summary_zh = ""
+        briefing_en = ""
+        briefing_zh = ""
+        signals["sentiment"] = "neutral"
+        signals["sentiment_score"] = 0.0
+        signals["impact_level"] = "low"
+        print(f"  [EnrichBLOCK] {item.get('id')} ({source}) {body_align_reason}: {title_en[:55]}", flush=True)
+
+    should_call_gemini = (not skip_gemini) and (not summary_mismatch_blocked) and (get_finance_api_key() is not None)
 
     if should_call_gemini:
         if signals_only:
@@ -1435,6 +1457,21 @@ def enrich_with_gemini_or_fallback(
             except Exception as exc:
                 print(f"  [FinanceGemini parse fallback] {item['id']} ({source}): {str(exc)[:100]}")
 
+    # Lightweight self-check assertion: zero substantive overlap between title and summary -> blank summary & fail closed
+    if summary_en and not summary_mismatch_blocked:
+        sum_ok, sum_reason = verify_title_summary_alignment(title_en, summary_en)
+        if not sum_ok:
+            print(f"  [SummaryBLOCK] {item.get('id')} ({source}) {sum_reason}: {title_en[:55]}", flush=True)
+            summary_en = ""
+            summary_zh = ""
+            briefing_en = ""
+            briefing_zh = ""
+            ai_enriched = False
+            summary_mismatch_blocked = True
+            signals["sentiment"] = "neutral"
+            signals["sentiment_score"] = 0.0
+            signals["impact_level"] = "low"
+
     auth = SOURCE_AUTHORITY.get(source, 75)
     impact_bonus = {"high": 2, "medium": 1, "low": 0}.get(signals["impact_level"], 0)
     hot_score = min(5, max(2, (3 if auth >= 95 else 2) + impact_bonus))
@@ -1463,6 +1500,7 @@ def enrich_with_gemini_or_fallback(
         },
         "trading_signals": signals,
         "ai_enriched": ai_enriched,
+        "summary_mismatch_blocked": summary_mismatch_blocked,
         "hot_score": hot_score,
         "is_major_breaking": False,
         "processed_at": datetime.now(timezone.utc).isoformat(),
@@ -1534,6 +1572,323 @@ def compute_market_pulse(items: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+TIER1_SHORT_NAMES: Dict[str, str] = {
+    "Bloomberg": "Bloomberg",
+    "Wall Street Journal": "WSJ",
+    "Financial Times": "FT",
+    "Reuters": "Reuters",
+    "The Economist": "Economist",
+    "The New York Times": "NYT",
+    "Barron's": "Barron's",
+    "Nikkei Asia": "Nikkei Asia",
+    "The Washington Post": "WaPo",
+}
+
+_MONTH_NUM_MAP: Dict[str, int] = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+    "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+
+_GENERIC_CLUSTER_TOKENS: Set[str] = {
+    "market", "markets", "stock", "stocks", "share", "shares", "investor", "investors",
+    "price", "prices", "trade", "traders", "trading", "wall", "street", "wrap", "news",
+    "report", "reports", "says", "said", "year", "week", "month", "today", "amid", "after",
+    "before", "over", "into", "from", "with", "global", "world", "economy", "economic",
+    "financial", "finance", "deal", "deals", "new", "more", "most", "high", "low",
+    "billion", "million", "trillion", "percent", "watch", "why", "how", "what", "could",
+    "may", "will", "should", "risk", "risks", "first", "next", "back", "still", "even",
+}
+
+_NON_ACTIONABLE_TITLE_RE = re.compile(
+    r"(?:\b\d+\s+charts?\s+that\s+explain\b|\bhow\s+did\s+my\s+20\d{2}\s+predictions?\b|"
+    r"\bbox\s+office\b|\bavengers\b|\bdoomsday\b|\bdisney['’]s\s+ageing\b|"
+    r"\bphoto(?:graph)?\s+(?:gallery|essay|roundup)\b|\bwho\s+died\b|\bobituary\b|"
+    r"\bfuneral\b|\bpersonal\s+essay\b|\bmy\s+week\s+in\b|\bpodcast\s+transcript\b)",
+    re.I,
+)
+
+_STAGE_UPDATE_VERB_RE = re.compile(
+    r"\b(?:house\s+passes|senate\s+passes|congress\s+passes|signed\s+into\s+law|vetoed|vetoes|"
+    r"approved|approves|rejected|rejects|revised\s+(?:up|down)|settled|settles|indicted|"
+    r"charged|launches|launched|cuts?\s+rates?|hikes?\s+rates?|halts?|suspends?|resigns?|"
+    r"reinstated|bankruptcy|defaults?|preliminary\s+injunction|summons)\b",
+    re.I,
+)
+
+_CLUSTER_ENTITY_RE = re.compile(r"(?:\$|€|£)?\d+(?:\.\d+)?%?(?:\s*(?:bps|billion|million|trillion))?", re.I)
+
+
+def _extract_iso_date(iso_str: str) -> Optional[datetime]:
+    raw = str(iso_str or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def _has_stale_month_reference(lead_text: str, pub_iso: str, max_days: int = 1) -> Tuple[bool, str]:
+    """Detect syndicated body leads anchored to a stale calendar date (e.g. Sep 29 / June 12 / July)."""
+    pub_dt = _extract_iso_date(pub_iso)
+    if not pub_dt or not lead_text:
+        return False, ""
+    head = lead_text[:420]
+    pub_d = pub_dt.date()
+
+    # Check explicit "Month Day" patterns like "on September 29", "Friday, June 12", "Oct 12 (Reuters)"
+    for m in re.finditer(
+        r"\b(?:on\s+|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s*)?"
+        r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+        r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})\b(?!\s*%)",
+        head,
+        re.I,
+    ):
+        prefix_ctx = head[max(0, m.start() - 18):m.start()].lower()
+        # Ignore forward-looking references ("by July", "until September", "in early January") or year-ago comparisons
+        if re.search(r"\b(?:by|until|through|next|coming|since|before|after|last|scheduled|set for|starting|beginning)\s*$", prefix_ctx):
+            continue
+        is_dateline = "(reuters)" in head[m.end():m.end() + 18].lower() or "(bloomberg)" in head[m.end():m.end() + 18].lower()
+        is_issued_on = bool(re.search(r"\b(?:issued|reported|published|debut\s+on|warning\s+on|warned\s+on)\s*$", prefix_ctx)) or "on " in m.group(0)[:4].lower()
+        if not (is_dateline or is_issued_on):
+            continue
+        m_num = _MONTH_NUM_MAP.get(m.group(1).lower())
+        d_num = int(m.group(2))
+        if not m_num or not (1 <= d_num <= 31):
+            continue
+        try:
+            best_diff = min(
+                abs((pub_d.replace(year=pub_d.year + off, month=m_num, day=min(d_num, 28)) - pub_d).days)
+                for off in (-1, 0, 1)
+            )
+            if best_diff > max_days:
+                return True, f"stale_body_date:{m.group(0)}"
+        except Exception:
+            continue
+
+    # Check bare stale past month reporting ("subdued in July", "data in June") when lead lacks current month
+    cur_month_name = pub_d.strftime("%B").lower()[:3]
+    for m2 in re.finditer(
+        r"\b(?:in|during)\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b(?!\s+20\d{2})",
+        head[:240],
+        re.I,
+    ):
+        m_num = _MONTH_NUM_MAP.get(m2.group(1).lower())
+        if not m_num:
+            continue
+        month_dist = min(abs(m_num - pub_d.month), 12 - abs(m_num - pub_d.month))
+        # Ignore 1-month lag (e.g. November jobs/CPI reported in December)
+        if month_dist >= 2 and cur_month_name not in head[:240].lower():
+            return True, f"stale_body_month:{m2.group(1)}"
+
+    return False, ""
+
+
+def _distinctive_tokens(text: str) -> Set[str]:
+    from crawlers.content_filters import extract_semantic_tokens
+    return {t for t in extract_semantic_tokens(text) if t not in _GENERIC_CLUSTER_TOKENS and len(t) >= 3}
+
+
+def verify_title_body_alignment(
+    title: str,
+    paragraphs: Iterable[Any],
+    pub_iso: str = "",
+) -> Tuple[bool, str]:
+    """Self-check assertion: verify headline and body belong to the same event & timeframe."""
+    from crawlers.content_filters import extract_semantic_tokens, semantic_overlap_ratio
+
+    t = str(title or "").strip()
+    p_list = [str(p or "").strip() for p in (paragraphs or []) if str(p or "").strip()]
+    if not t or not p_list:
+        return False, "empty_title_or_body"
+    lead_block = " ".join(p_list[:3])
+    stale, stale_reason = _has_stale_month_reference(p_list[0], pub_iso)
+    if stale:
+        return False, stale_reason
+
+    ref_toks = extract_semantic_tokens(t)
+    if len(ref_toks) >= 3:
+        ov, shared = semantic_overlap_ratio(ref_toks, lead_block)
+        if shared == 0:
+            return False, "zero_title_body_overlap"
+        if len(ref_toks) >= 5 and shared < 2:
+            return False, f"low_title_body_overlap:{shared}/{len(ref_toks)}"
+        dist_ref = _distinctive_tokens(t)
+        if len(dist_ref) >= 3:
+            dist_body = _distinctive_tokens(lead_block)
+            dist_shared = len(dist_ref & dist_body)
+            if dist_shared == 0:
+                return False, "zero_distinctive_overlap"
+            if (dist_shared / float(len(dist_ref))) < 0.20:
+                return False, f"low_distinctive_overlap:{dist_shared}/{len(dist_ref)}"
+    return True, ""
+
+
+def verify_title_summary_alignment(title: str, summary: str) -> Tuple[bool, str]:
+    """Lightweight assertion: if headline and summary share zero substantive words, fail closed."""
+    from crawlers.content_filters import extract_semantic_tokens, semantic_overlap_ratio
+
+    t = str(title or "").strip()
+    s = str(summary or "").strip()
+    if not t or not s:
+        return True, ""
+    ref_toks = extract_semantic_tokens(t)
+    if len(ref_toks) < 3:
+        return True, ""
+    ov, shared = semantic_overlap_ratio(ref_toks, s)
+    if shared == 0:
+        return False, "zero_title_summary_overlap"
+    # Catch severe drift where distinctive entities completely vanish (e.g. Anthropic/Quantum vs Jensen/Nvidia)
+    dist_ref = _distinctive_tokens(t)
+    if len(dist_ref) >= 3:
+        dist_sum = _distinctive_tokens(s)
+        if len(dist_ref & dist_sum) == 0 and ov < 0.30:
+            return False, "zero_distinctive_summary_overlap"
+    return True, ""
+
+
+def detect_market_actionable(item: Dict[str, Any]) -> bool:
+    """Flag photo roundups, prediction retrospectives, entertainment pieces & mismatched stubs as non-actionable."""
+    if item.get("summary_mismatch_blocked"):
+        return False
+    title = str(item.get("title_en") or item.get("title") or "").strip()
+    if _NON_ACTIONABLE_TITLE_RE.search(title):
+        return False
+    sig = item.get("trading_signals") if isinstance(item.get("trading_signals"), dict) else {}
+    impact = str(sig.get("impact_level") or item.get("impact_level") or "low").lower()
+    sent_score = abs(float(sig.get("sentiment_score") if sig else (item.get("sentiment_score") or 0.0)))
+    crypto_rel = float(sig.get("crypto_relevance") if sig else (item.get("crypto_relevance") or 0.0))
+    sector = str(item.get("sector") or "").lower()
+    if impact == "low" and sent_score < 0.15 and crypto_rel < 0.25 and sector not in {"macro", "crypto", "rates_fx", "commodities"}:
+        return False
+    return True
+
+
+def _short_source_name(src: str) -> str:
+    return TIER1_SHORT_NAMES.get(src, src)
+
+
+def _make_cluster_slug(tokens: Set[str], date_str: str) -> str:
+    ordered = sorted((t for t in tokens if len(t) >= 3), key=lambda x: (-len(x), x))[:5]
+    if not ordered:
+        ordered = ["finance", "event"]
+    day_tag = re.sub(r"[^0-9]", "", str(date_str or "")[:10]) or datetime.now(timezone.utc).strftime("%Y%m%d")
+    return f"{'_'.join(ordered)}_{day_tag}"
+
+
+def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 48.0) -> List[Dict[str, Any]]:
+    """
+    Group semantically overlapping stories across outlets into canonical event clusters.
+    Annotates every item with:
+      - event_cluster_id: stable readable event ID (e.g. `chip_controls_export_house_20261222`)
+      - source_count: distinct outlets/reports corroborating the event
+      - tier1_sources: ordered list of Tier-1 outlets (e.g. ["Bloomberg", "WSJ", "Reuters", "NYT"])
+      - is_stage_update: True when a later item introduces new concrete numbers or action milestones
+      - is_cluster_lead: True for the single primary representative card per cluster
+      - is_market_actionable: False for photo roundups / essays / entertainment / mismatch stubs
+    """
+    if not items:
+        return items
+
+    clusters: List[Dict[str, Any]] = []
+    # Work chronologically so stage updates compare against earlier event anchors
+    indexed = list(enumerate(items))
+    indexed.sort(key=lambda pair: str(pair[1].get("raw_published_at") or pair[1].get("published_at") or ""))
+
+    for orig_idx, it in indexed:
+        title = str(it.get("title_en") or it.get("title") or "")
+        pub_raw = str(it.get("raw_published_at") or it.get("published_at") or "")
+        pub_dt = _extract_iso_date(pub_raw)
+        toks = _distinctive_tokens(title)
+
+        best_cl: Optional[Dict[str, Any]] = None
+        best_sim = 0.0
+        if len(toks) >= 2:
+            for cl in clusters:
+                anchor_dt = cl["anchor_dt"]
+                if pub_dt and anchor_dt and abs((pub_dt - anchor_dt).total_seconds()) > window_hours * 3600.0:
+                    continue
+                cl_toks = cl["tokens"]
+                shared = len(toks & cl_toks)
+                if shared < 2:
+                    continue
+                union = len(toks | cl_toks)
+                jac = shared / float(union) if union else 0.0
+                if (shared >= 3 and jac >= 0.30) or (shared >= 2 and jac >= 0.45):
+                    if jac > best_sim:
+                        best_sim = jac
+                        best_cl = cl
+
+        if best_cl is None:
+            best_cl = {
+                "tokens": set(toks),
+                "anchor_dt": pub_dt,
+                "anchor_date": pub_raw[:10],
+                "members": [],
+                "anchor_nums": set(),
+                "anchor_verbs": set(),
+            }
+            clusters.append(best_cl)
+        else:
+            # Keep cluster tokens focused on core intersecting/anchor terms to avoid snowball chaining
+            best_cl["tokens"] = best_cl["tokens"] | (toks & best_cl["tokens"])
+        best_cl["members"].append((orig_idx, it))
+
+    for cl in clusters:
+        members = cl["members"]
+        # Pick 1 primary representative card: highest quality_score -> authority -> body depth -> recency
+        lead_pair = max(
+            members,
+            key=lambda p: (
+                1 if detect_market_actionable(p[1]) else 0,
+                float(p[1].get("quality_score") or 0.0),
+                SOURCE_AUTHORITY.get(str(p[1].get("source") or ""), 70),
+                len(p[1].get("paragraphs") or []),
+                str(p[1].get("raw_published_at") or p[1].get("published_at") or ""),
+            ),
+        )
+        lead_id = lead_pair[1].get("id")
+
+        # Unique source counts & Tier-1 corroboration list
+        all_sources = {str(p[1].get("source") or "").strip() for p in members if str(p[1].get("source") or "").strip()}
+        tier1_list = sorted(
+            {s for s in all_sources if SOURCE_AUTHORITY.get(s, 0) >= 92},
+            key=lambda s: -SOURCE_AUTHORITY.get(s, 0),
+        )
+        tier1_short = [_short_source_name(s) for s in tier1_list]
+        cid = _make_cluster_slug(cl["tokens"], cl["anchor_date"])
+
+        # Track seen numbers & milestone verbs chronologically for stage-update detection
+        seen_nums: Set[str] = set()
+        seen_verbs: Set[str] = set()
+        for idx_in_cl, (_, m_it) in enumerate(members):
+            t_str = str(m_it.get("title_en") or m_it.get("title") or "")
+            nums = {re.sub(r"\s+", "", n.lower()) for n in _CLUSTER_ENTITY_RE.findall(t_str)}
+            verbs = {v.lower() for v in _STAGE_UPDATE_VERB_RE.findall(t_str)}
+            is_stage = False
+            if idx_in_cl > 0:
+                new_nums = nums - seen_nums
+                new_verbs = verbs - seen_verbs
+                if new_nums or new_verbs:
+                    is_stage = True
+            seen_nums |= nums
+            seen_verbs |= verbs
+
+            m_it["event_cluster_id"] = cid
+            m_it["source_count"] = max(1, len(all_sources))
+            m_it["tier1_sources"] = tier1_short
+            m_it["is_cluster_lead"] = (m_it.get("id") == lead_id)
+            m_it["is_stage_update"] = is_stage
+            m_it["is_market_actionable"] = detect_market_actionable(m_it)
+
+    return items
+
+
 def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     """Build lightweight signal record for OKX auto-trading consumption."""
     sig = it.get("trading_signals") or {}
@@ -1564,6 +1919,12 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "crypto_relevance": float(sig.get("crypto_relevance") or 0.0),
         "related_assets": sig.get("related_assets") or [],
         "macro_events": sig.get("macro_events") or [],
+        "event_cluster_id": str(it.get("event_cluster_id") or ""),
+        "source_count": int(it.get("source_count") or 1),
+        "tier1_sources": list(it.get("tier1_sources") or []),
+        "is_stage_update": bool(it.get("is_stage_update", False)),
+        "is_cluster_lead": bool(it.get("is_cluster_lead", True)),
+        "is_market_actionable": bool(it.get("is_market_actionable", detect_market_actionable(it))),
     }
 
 
@@ -1711,6 +2072,26 @@ def run_finance_pipeline(
         )
         if not ok_rel:
             continue
+        ok_align, _ = verify_title_body_alignment(
+            str(it.get("title_en") or it.get("title") or ""),
+            it.get("paragraphs") or [],
+            pub_iso=str(it.get("raw_published_at") or it.get("published_at") or ""),
+        )
+        if not ok_align:
+            continue
+        ok_sum, _ = verify_title_summary_alignment(
+            str(it.get("title_en") or it.get("title") or ""),
+            str(it.get("summary_en") or ""),
+        )
+        if not ok_sum:
+            it["summary_en"] = ""
+            it["summary_zh"] = ""
+            it["ai_enriched"] = False
+            it["summary_mismatch_blocked"] = True
+            if isinstance(it.get("trading_signals"), dict):
+                it["trading_signals"]["sentiment"] = "neutral"
+                it["trading_signals"]["sentiment_score"] = 0.0
+                it["trading_signals"]["impact_level"] = "low"
         q_meta = score_news_article(it)
         it["quality_score"] = q_meta["quality_score"]
         it["quality_grade"] = q_meta["quality_grade"]
@@ -1764,6 +2145,8 @@ def run_finance_pipeline(
     if merged_items and not marked_breaking:
         merged_items[0]["is_major_breaking"] = True
 
+    assign_event_clusters(merged_items)
+
     updated_at = now_utc.isoformat()
     market_pulse = compute_market_pulse(merged_items)
 
@@ -1775,10 +2158,27 @@ def run_finance_pipeline(
         "items": merged_items,
     }
 
-    signal_records = [build_okx_signal_record(it) for it in merged_items]
+    # Fold pure paraphrase duplicates into the cluster lead, keep stage updates, and strictly enforce <=24h push window
+    # (Full clean history remains preserved in latest_finance_news.json & archive_finance_news.json for web/Telegram lookup!)
+    push_cutoff = now_utc - timedelta(hours=24)
+
+    def _is_within_push_window(item_obj: Dict[str, Any]) -> bool:
+        dt_val = _extract_iso_date(str(item_obj.get("raw_published_at") or item_obj.get("published_at") or ""))
+        if dt_val is None:
+            return False
+        return dt_val >= push_cutoff
+
+    clustered_reps = [
+        it for it in merged_items
+        if (it.get("is_cluster_lead", True) or it.get("is_stage_update", False))
+        and not it.get("summary_mismatch_blocked")
+        and _is_within_push_window(it)
+    ]
+    signal_records = [build_okx_signal_record(it) for it in clustered_reps]
     signals_payload = {
         "schema_version": SCHEMA_VERSION,
         "updated_at": updated_at,
+        "push_window_hours": 24,
         "total_count": len(signal_records),
         "market_pulse": market_pulse,
         "signals": signal_records,
@@ -1928,7 +2328,16 @@ def run_local_lite_finance_crawl(
         return existing_local if isinstance(existing_local, dict) else {"signals": local_signals}
 
     merged_signals = merge_deduplicated_signals(local_signals, cloud_signals + new_signals, max_items=150)
-    updated_at = datetime.now(timezone.utc).isoformat()
+    assign_event_clusters(merged_signals)
+    updated_at_dt = datetime.now(timezone.utc)
+    push_cutoff_local = updated_at_dt - timedelta(hours=24)
+    merged_signals = [
+        s for s in merged_signals
+        if (s.get("is_cluster_lead", True) or s.get("is_stage_update", False))
+        and not s.get("summary_mismatch_blocked")
+        and (_extract_iso_date(str(s.get("published_at") or s.get("raw_published_at") or "")) or datetime.min.replace(tzinfo=timezone.utc)) >= push_cutoff_local
+    ]
+    updated_at = updated_at_dt.isoformat()
     pseudo_items = [
         {
             "source": s.get("source"),

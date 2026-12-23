@@ -1054,11 +1054,22 @@ const SLOP_CELEB_HANDLE_RE = /(thelastrefuge2|adi_8xx|dummerspast39|averymonroe_
 
 const CELEB_DISCLOSED_AD_RE = /(?:^\s*(?:ad|advertisement|sponsored|promo)\s*[:：\-—]|(?:^|\s)(?:#ad|#sponsored|paid\s+partnership)\b)/im;
 
-const CELEB_SAAS_PROMO_RE = /(?:\b(?:get|request|claim)\s+early\s+access\b|\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|\bjoin\s+(?:the\s+)?waitlist\b|\bstart\s+(?:your\s+)?free\s+trial\b|\buse\s+(?:promo\s+)?code\b|\b(?:limited[- ]time|special)\s+offer\b.{0,80}(?:\$\d|\bstarts?\s+at\b|\buntil\b|\b%\s*off\b)|\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?\/(?:sec|min|mo|month|hr|hour|1k|token)\b|\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|\bguided\s+switch\s+from\b|\bget\s+\d+%\s+off\s+all\b.{0,40}\bmodels\b|\bchristmas\s+came\s+early\s+to\b.{0,40}\bgateway\b|\bfollow\s+us\s+and\s+reply\s+below\b|\bfirst\s+\d+\s+.{0,40}\b(?:receive|win)\s+[\d,]+\s+(?:creation\s+)?credits\b|关注我们并在下面回复|\bmy\s+bullish\s+conviction\s+on\s+\$[a-z]{2,6}\b|\badding\s+more\s+to\s+my\s+position\b|\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|https?:\/\/hubs\.li\/\S+|https?:\/\/amzn\.to\/\S+|https?:\/\/[^\s]+\/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|\bmigrate\s+off\s+(?:of\s+)?salesforce\b|\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|\benterprise\s+accounts\s+by\s+eoq\b|\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|\bintroducing\s+the\s+aftersell\b|\bsmart\s+ring\s+turn\s+into\b|\$\d+(?:\.\d+)?k\s*\/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b)/i;
+const INVALID_CELEB_HANDLE_RE = /^(?:@)?(?:i|web|status|home|intent|share|search|explore|settings|notifications|messages|compose|hashtag|topics)$/i;
+
+const MUSK_OFFTOPIC_RE = /\b(starship|super\s+heavy|orbital\s+rocket|rocket\s+engineers|booster|reentry|caught\s+by\s+the\s+tower|model\s+y|model\s+3|cybertruck|best-selling\s+car|spacex\s+delivers|total\s+earth\s+payload|neuralink|blindsight|brain\s+interface|multiplanetary|ad\s+astra|mars\s+colon)\b/i;
+
+const CELEB_STRICT_AI_RE = /\b(ai|artificial\s+intelligence|llm|llms|gpt(?:-\d+(?:\.\d+)?)?|chatgpt|claude|gemini|deepseek|qwen|llama|mistral|grok|astra|flux|sora|kling|wan|muse|openai|anthropic|deepmind|huggingface|agentic|ai\s+agents?|multi-agent|mcp|rag|vlm|tts|asr|whisper|copilot|codex|cursor|comfyui|ollama|vllm|gguf|lora|embedding|neural|foundation\s+model|open[- ]weights|benchmark|reasoning|transformer|diffusion|robotics|nvidia|gpu|tpu|agi|compute|inference|fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|weights|evals?|prompt(?:s|ing)?|vibe[- ]?cod(?:e|ing)|github|deep\s+learning|machine\s+learning)\b/i;
+
+const CELEB_SAAS_PROMO_RE = /(?:\b(?:get|request|claim)\s+early\s+access\b|\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|\bjoin\s+(?:the\s+)?waitlist\b|\bstart\s+(?:your\s+)?free\s+trial\b|\buse\s+(?:promo\s+)?code\b|\b(?:limited[- ]time|special)\s+offer\b.{0,80}(?:\$\d|\bstarts?\s+at\b|\buntil\b|\b%\s*off\b)|\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?\/(?:sec|min|mo|month|hr|hour|1k|token)\b|\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|\bguided\s+switch\s+from\b|\bget\s+\d+%\s+off\s+all\b.{0,40}\bmodels\b|\bchristmas\s+came\s+early\s+to\b.{0,40}\bgateway\b|\bfollow\s+us\s+and\s+reply\s+below\b|\bfirst\s+\d+\s+.{0,40}\b(?:receive|win)\s+[\d,]+\s+(?:creation\s+)?credits\b|关注我们并在下面回复|\bmy\s+bullish\s+conviction\s+on\s+\$[a-z]{2,6}\b|\badding\s+more\s+to\s+my\s+position\b|\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|https?:\/\/hubs\.li\/\S+|https?:\/\/amzn\.to\/\S+|https?:\/\/[^\s]+\/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|\blowest\s+price\s+(?:in|on)\s+the\s+market\b|utm_source=x\b|\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\..{0,220}\btry\s+it\s*:\s*https?:\/\/|\btry\s+the\s+workflow,\s*link\s+below\b|\bone\s+integration\.\s*every\s+ai\s+storefront\b|what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|\bmigrate\s+off\s+(?:of\s+)?salesforce\b|\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|\benterprise\s+accounts\s+by\s+eoq\b|\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|\bintroducing\s+the\s+aftersell\b|\bsmart\s+ring\s+turn\s+into\b|\$\d+(?:\.\d+)?k\s*\/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b)/i;
 
 export function isLowValueCelebrityArticle(a) {
   if (!a || a.category !== "celebrity") return true;
   const meta = _parseCelebXMeta(a);
+  const cleanHandle = String(meta.handle || "").replace(/^x\s*·\s*/i, "").trim();
+  const bareHandle = cleanHandle.replace(/^@/, "");
+  if (bareHandle.length <= 1 || INVALID_CELEB_HANDLE_RE.test(cleanHandle)) {
+    return true;
+  }
   if (SLOP_CELEB_HANDLE_RE.test(meta.handle)) {
     return true;
   }
@@ -1070,8 +1081,16 @@ export function isLowValueCelebrityArticle(a) {
   if (CELEB_DISCLOSED_AD_RE.test(bodyOrTitle)) {
     return true;
   }
-  const cleanHandle = String(meta.handle || "").replace(/^x\s*·\s*/i, "").trim();
   const isVip = VIP_CELEB_HANDLE_RE.test(cleanHandle);
+  const subPlain = bodyOrTitle.replace(/https?:\/\/\S+|@\w+|#[\w-]+/g, " ").replace(/\s+/g, " ").trim();
+  if (isVip) {
+    if (bareHandle.toLowerCase() === "elonmusk" && MUSK_OFFTOPIC_RE.test(subPlain) && !CELEB_STRICT_AI_RE.test(subPlain)) {
+      return true;
+    }
+    if (/^@/.test(bodyOrTitle) && !CELEB_STRICT_AI_RE.test(subPlain)) {
+      return true;
+    }
+  }
   if (!isVip) {
     if (/(?:\b(?:crypto|web3|blockchain|on[- ]?chain|tokenomics|memecoin|airdrop|presale|whitelist\s+mint|free\s+mint|pump\.fun|make\.fun)\b|\bgive\s+away\b.*\bnft\b|\bgenesis\s+(?:raffle|collection)\b|\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol)\b)/i.test(fullText)) {
       return true;
@@ -1438,7 +1457,7 @@ export async function pushPublicRealtimeFlash(
   const hasTool = merged.some((a) => a.category === "tools" || a.category === "freebies" || a.category === "consumer_ai");
 
   if (env.DB && (!hasCeleb || !hasTool)) {
-    const since48h = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+    const since24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
     try {
       if (!hasCeleb) {
         const cRes = await env.DB.prepare(
@@ -1446,7 +1465,7 @@ export async function pushPublicRealtimeFlash(
            WHERE category = 'celebrity' AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
            ORDER BY published_at DESC LIMIT 12`
         )
-          .bind(since48h)
+          .bind(since24h)
           .all();
         for (const r of cRes.results || []) {
           if (r?.id && !mergedIds.has(String(r.id)) && !pushedIdSet.has(String(r.id))) {
@@ -1461,7 +1480,7 @@ export async function pushPublicRealtimeFlash(
            WHERE category IN ('tools', 'freebies', 'consumer_ai') AND COALESCE(pushed_public, 0) = 0 AND published_at >= ?
            ORDER BY published_at DESC LIMIT 12`
         )
-          .bind(since48h)
+          .bind(since24h)
           .all();
         for (const r of tRes.results || []) {
           if (r?.id && !mergedIds.has(String(r.id)) && !pushedIdSet.has(String(r.id))) {

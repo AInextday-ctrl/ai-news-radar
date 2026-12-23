@@ -283,6 +283,11 @@ def _clean_paragraph(text: str) -> str:
         'unsubscribe anytime',
         'disclosure: this article was edited by',
         'see our editorial policy',
+        'sorry, there are no recent results for popular',
+        'sign in to manage your newsletters',
+        'u.s. news staff',
+        'ua.news telegram channel',
+        'may earn a commission',
         'click here to stay updated',
         'want more lifestyle and passion stories',
         'tradersunion.com',
@@ -340,8 +345,16 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
 
     proxies = _get_proxies()
 
-    # Extract article slug from canonical path (query params stripped)
+    # Extract article slug & reference publication date from canonical path (query params stripped)
     slug = clean_url.rstrip('/').split('/')[-1]
+    ref_date_m = re.search(r'-(\d{4})-(\d{2})-(\d{2})$', slug)
+    ref_dt = None
+    if ref_date_m:
+        try:
+            from datetime import date as _date
+            ref_dt = _date(int(ref_date_m.group(1)), int(ref_date_m.group(2)), int(ref_date_m.group(3)))
+        except ValueError:
+            ref_dt = None
     slug = re.sub(r'-\d{4}-\d{2}-\d{2}$', '', slug)
     if not result["title"] and slug:
         result["title"] = slug.replace('-', ' ').title()
@@ -534,7 +547,38 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
 
             sorted_items = sorted(items, key=_score_synd_item, reverse=True)
 
-            # Semantic alignment verification
+            # Semantic alignment & date-proximity verification (prevents Jan/Oct archive mismatches)
+            from datetime import datetime as _dt_cls, timezone as _tz
+            from email.utils import parsedate_to_datetime as _parse_rss_dt
+            _MONTH_MAP = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+            def _parse_pub_date(pub_txt: str):
+                if not pub_txt:
+                    return None
+                try:
+                    return _parse_rss_dt(pub_txt).astimezone(_tz.utc).date()
+                except Exception:
+                    return None
+
+            def _dateline_mismatch(raw_lead: str, target_d) -> bool:
+                if not raw_lead or target_d is None:
+                    return False
+                dm = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\s+\(Reuters\)', raw_lead, re.I)
+                if not dm:
+                    return False
+                m_num = _MONTH_MAP.get(dm.group(1)[:3].lower())
+                d_num = int(dm.group(2))
+                if not m_num or not (1 <= d_num <= 31):
+                    return False
+                try:
+                    best_diff = min(
+                        abs((target_d.replace(year=target_d.year + off, month=m_num, day=min(d_num, 28)) - target_d).days)
+                        for off in (-1, 0, 1)
+                    )
+                    return best_diff > 1
+                except Exception:
+                    return False
+
             slug_has_acquit = any(v in slug for v in ['clear', 'acquit', 'dismiss', 'drop', 'not-guilty'])
             slug_has_charge = any(v in slug for v in ['charge', 'indict', 'arrest', 'sue'])
 
@@ -542,7 +586,10 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 s_name = (it.findtext('source') or '').lower()
                 it_title = (it.findtext('title') or '').lower()
                 link = it.findtext('link') or ''
+                cand_pub_d = _parse_pub_date(it.findtext('pubDate') or '')
                 if not link:
+                    continue
+                if ref_dt is not None and cand_pub_d is not None and abs((cand_pub_d - ref_dt).days) > 1:
                     continue
                 # Skip competitor sources
                 if any(comp in s_name for comp in COMPETITOR_SOURCES):
@@ -599,6 +646,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
 
                 # Extract content from syndicated page
                 paras = []
+                raw_lead_check = ""
                 cover_img = None
                 author = ""
 
@@ -635,6 +683,9 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                                 break
                     if container:
                         for p_node in container.css('p'):
+                            raw_txt = html.unescape(p_node.text() or "").strip()
+                            if not raw_lead_check and "(Reuters)" in raw_txt:
+                                raw_lead_check = raw_txt[:220]
                             txt = _clean_paragraph(p_node.text())
                             if txt and len(txt) >= 25 and not txt.startswith('Published on') and not txt.startswith('Modified on'):
                                 if txt.startswith('FILE PHOTO:') or (txt.startswith('REUTERS/') and len(txt) < 220):
@@ -661,12 +712,19 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                             cover_img = cand_img
                     p_matches = re.findall(r'<p[^>]*>(.*?)</p>', synd_html, re.DOTALL | re.I)
                     for pm in p_matches:
+                        raw_pm = html.unescape(re.sub(r'<[^>]+>', ' ', pm)).strip()
+                        if not raw_lead_check and "(Reuters)" in raw_pm:
+                            raw_lead_check = raw_pm[:220]
                         cp = _clean_paragraph(pm)
                         if cp and len(cp) >= 25 and not cp.startswith('Published on') and not cp.startswith('FILE PHOTO:'):
                             if cp not in paras:
                                 paras.append(cp)
                     from crawlers.content_filters import clean_article_paragraphs
                     paras = clean_article_paragraphs(paras)
+
+                # Reject stale syndicated wires whose dateline conflicts with target/RSS date (fixes Jan/Oct mismatches)
+                if _dateline_mismatch(raw_lead_check, ref_dt or cand_pub_d or _dt_cls.now(_tz.utc).date()):
+                    continue
 
                 # Whole-word semantic relevance check against slug/title keywords (prevents single-word contamination)
                 ref_headline = (title or slug.replace('-', ' ')).strip()

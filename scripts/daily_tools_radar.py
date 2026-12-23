@@ -202,7 +202,7 @@ def fetch_hf_trending_spaces(proxies: Optional[Dict[str, str]] = None) -> List[D
 
         for idx, sp in enumerate(data if isinstance(data, list) else []):
             sp_id = str(sp.get("id") or "").strip()
-            if not sp_id or "leaderboard" in sp_id.lower():
+            if not sp_id or any(skip in sp_id.lower() for skip in ("leaderboard", "playbook", "tutorial", "ebook", "course", "guide")):
                 continue
             card = sp.get("cardData") if isinstance(sp.get("cardData"), dict) else {}
             title = str(card.get("title") or sp_id.split("/")[-1]).strip()
@@ -210,7 +210,10 @@ def fetch_hf_trending_spaces(proxies: Optional[Dict[str, str]] = None) -> List[D
             likes = int(sp.get("likes") or 0)
             trending_score = float(sp.get("trendingScore") or 0)
 
-            desc_en = short_desc or f"Trending interactive AI browser app on Hugging Face ({sp_id})."
+            # Skip empty-description Spaces rather than filling with generic boilerplate
+            if len(short_desc) < 12:
+                continue
+            desc_en = short_desc
             sector_en, sector_zh = classify_tool_sector(title, desc_en)
             norm_score = min(98.0, 52.0 + trending_score * 0.9 + max(0.0, 18.0 - idx * 1.4))
 
@@ -259,10 +262,18 @@ def fetch_hn_show_ai_tools(proxies: Optional[Dict[str, str]] = None) -> List[Dic
             points = int(h.get("points") or 0)
             if not clean_title or not AI_RELEVANCE_RE.search(clean_title):
                 continue
+            # Filter personal novelty/vanity Show HN posts rather than reusable AI tools
+            if re.search(r"\b(?:i['’]?m\s+\d{2}\s+and\s+(?:built|made)|wisdom\s+playground|built\s+(?:this\s+)?for\s+my\s+(?:mom|dad|wife|husband|kid|son|daughter|grandma|grandpa))\b", clean_title, re.I):
+                continue
 
-            # Split "ToolName – Tagline" or "ToolName: Tagline"
+            # Split "ToolName – Tagline" or "ToolName: Tagline" without mid-word clipping
             parts = re.split(r"\s*[–—\-:]\s+", clean_title, maxsplit=1)
-            name = parts[0].strip()[:40]
+            raw_name = parts[0].strip()
+            if len(raw_name) > 40:
+                if len(parts) == 1:
+                    continue
+                raw_name = raw_name[:40].rsplit(" ", 1)[0].strip() or raw_name[:40]
+            name = raw_name
             desc_en = parts[1].strip() if len(parts) > 1 else clean_title
             sector_en, sector_zh = classify_tool_sector(name, desc_en)
             surge_score = min(96.0, 48.0 + points / 6.0)
@@ -316,6 +327,9 @@ def fetch_product_hunt_daily_ai(proxies: Optional[Dict[str, str]] = None) -> Lis
             link = str(entry.get("link") or "").strip()
 
             if not title or not AI_RELEVANCE_RE.search(f"{title} {raw_sum}"):
+                continue
+            # Exclude raw frontier-model release announcements (belong in news, not surging tools)
+            if re.search(r"\b(?:new\s+frontier\s+model\s+for|opus\s+\d+(?:\.\d+)?\s+and\s+sonnet\s+\d+(?:\.\d+)?)\b|^\[?(?:gpt|claude|gemini|deepseek|llama)[-\s]", f"{title} {raw_sum}", re.I):
                 continue
 
             parts = re.split(r"\s*[:–—\-]\s+", title, maxsplit=1)

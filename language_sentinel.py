@@ -176,7 +176,8 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
         if not item.get("summary_zh"):
             item["summary_zh"] = item.get("content_snippet") or "热门 AI 场景落地与多模态动态"
         if not item.get("summary_en"):
-            item["summary_en"] = free_translate_en(item.get("content_snippet") or "Trending AI applications and dynamic content")
+            fallback_en = str(item.get("title_en") or item.get("title") or "").strip()
+            item["summary_en"] = free_translate_en(item.get("content_snippet") or fallback_en or "Practical AI workflow and prompt template")
         return item, fixes
 
     # 0. 全衍生字段原子清除自愈（防付费墙/广告/付费通稿残毒在 content_snippet / summary_zh / ai_analysis / fact_bullets_zh 中回流）

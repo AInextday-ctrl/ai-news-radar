@@ -727,8 +727,8 @@ def _decode_gnews_urls_batch(gnews_urls: List[str]) -> Dict[str, str]:
     return out
 
 
-def _is_date_close(cand_pub: str, ft_pub: str, max_days: int = 14) -> bool:
-    """Reject stale archive articles (> max_days older/newer) when both publish dates are known."""
+def _is_date_close(cand_pub: str, ft_pub: str, max_days: float = 1.0) -> bool:
+    """Reject stale archive articles (> 24h older/newer) when both publish dates are known."""
     if not cand_pub or not ft_pub:
         return True
     try:

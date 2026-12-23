@@ -117,7 +117,17 @@ PROMO_AND_JUNK_PATTERNS = [
     r'\bairdrop\b',
     r'\btoken\s*presale\b',
     r'空投',
-    r'币圈'
+    r'币圈',
+
+    # 5. 低质流量水视频 / Roblox 噱头 / SEO 灰产 / 惊悚短视频农场 / 搬运科普 (2026-12-23)
+    r'\broblox\b',
+    r'\bgbob\b',
+    r'guest\s*blogging\s*outreach',
+    r'3d\s+horror\s+(?:shorts|videos)',
+    r'ai\s+3d\s+horror',
+    r'\(100%\s*easy\)',
+    r'\bsimplilearn\b',
+    r'for\s+beginners\s*\|\s*what\s+is\s+an\s+ai',
 ]
 
 # 开放世界全网技术雷达矩阵 (去博主中心化！杜绝绑定任何特定大V/个人，纯技术多维动态感知)
@@ -2193,47 +2203,8 @@ def fetch_tiktok_viral_videos() -> List[Dict[str, Any]]:
             except Exception:
                 continue
 
-    # 融合动态抓取与验证基座，并对所有内容执行严格时间真实验真
-    seen_ids = set()
-    combined = []
-    for it in (dynamic_items + VERIFIED_TIKTOK_AI_VIDEOS):
-        it = dict(it)
-        k = it.get("video_id")
-        if k and k not in seen_ids:
-            seen_ids.add(k)
-            raw_time = it.get("raw_published_at", "")
-            # 若来自基座精选且动态短视频不足 8 条，动态轮换滚动时间戳（近 2h ~ 36h），确保 24h 竖屏专区不断流
-            if k in {x.get("video_id") for x in VERIFIED_TIKTOK_AI_VIDEOS} and not any(x.get("video_id") == k for x in dynamic_items) and len(dynamic_items) < 8:
-                rolling_h = max(2.0, (len(combined) % 12) * 2.5 + 1.5)
-                raw_time = (now_utc - timedelta(hours=rolling_h)).isoformat()
-                it["raw_published_at"] = raw_time
-                it["is_rolling_fallback"] = True
-
-            age_h = 999.0
-            if raw_time:
-                try:
-                    p_dt = datetime.fromisoformat(raw_time.replace("Z", "+00:00"))
-                    age_h = (now_utc - p_dt).total_seconds() / 3600.0
-                except Exception:
-                    pass
-            it["is_recent_48h"] = (age_h <= 48.0)
-            it["is_recent_24h"] = (age_h <= 24.0)
-            if it["is_recent_48h"]:
-                it["is_viral"] = True
-                it["published"] = "24h 飙升" if it["is_recent_24h"] else "近期"
-                if "🔥 24h飙升" not in it.get("tags", []):
-                    it["tags"] = ["🔥 24h飙升", "TikTok爆款", "9:16竖屏"]
-            else:
-                it["tags"] = [t for t in it.get("tags", []) if "24h" not in t and "48h" not in t]
-                if "TikTok精选" not in it["tags"]:
-                    it["tags"].insert(0, "TikTok精选")
-                for key in ("title", "title_zh"):
-                    val = it.get(key, "")
-                    val = val.replace("【48h 极客实测】", "【精选短视频】").replace("【TikTok爆款】", "【精选短视频】")
-                    it[key] = val
-                it["is_viral"] = False
-            combined.append(it)
-    return combined
+    # 严禁向真实榜单注入硬编码假 TikTok 视频或伪造滚动时间戳 (2026-12-23)
+    return dynamic_items
 
 def interleave_videos_by_creator(videos: List[Dict[str, Any]], max_per_creator: int = 1) -> List[Dict[str, Any]]:
     """
