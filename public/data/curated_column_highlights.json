@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-23 22:22:02 UTC",
+  "generated_at": "2026-12-23 23:17:46 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-23 22:22:02 UTC",
+      "updated_at": "2026-12-23 23:17:46 UTC",
       "headline_item": {
         "id": "90315b3e74c0f9ab",
         "tag_zh": "🎁 算力福利",
@@ -68,7 +68,7 @@
           "id": "cf7659a4ad84f4ff",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Cloudflare：12月AI网络攻击响应激增30倍",
+          "title_zh": "Cloudflare：AI黑客攻击激增30倍",
           "title_en": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
           "source": "TechCrunch",
           "author": "Sarah Perez",
@@ -76,22 +76,22 @@
           "image_url": "https://ainewsradar.xyz/images/tc_360c527be5566eaf.jpg",
           "published_at": "2026-12-23T21:05:03+00:00",
           "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-          "event_summary_zh": "Cloudflare网络安全报告显示，12月以来因自主AI攻击引发的应急响应激增3000%，非生产环境成主要突破口",
-          "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks. Attackers are increasingly targeting vulnerable non-production environments such as staging and QA sites, prompting calls for production-grade security across all networks.",
+          "event_summary_zh": "Cloudflare发布数据称，12月以来其网络攻击响应调用量飙升3000%，黑客正广泛利用自治AI工具发起定向攻击",
+          "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack response calls since December 1, driven by threat actors deploying autonomous offensive frameworks (AOFs) for automated penetration. The attacks increasingly target poorly monitored non-production environments, such as staging and QA systems, rather than heavily fortified production mainlines.",
           "core_facts_zh": [
-            "【核心事件】Cloudflare 应急响应团队 (REACT Unit)：报告AI驱动的网络攻击响应激增3000%，非生产环境遭重点渗透",
-            "【起因与机理】攻击者利用自主AI代理框架加速攻击，且非生产系统防御普遍较弱",
-            "【关键数据与实测】互联网基础设施服务商Cloudflare发布的运营数据显示，自去年12月以来，其网络攻击应急响应团队接到的攻击事件呼叫飙升3000%。",
-            "【各方立场与态度】随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。"
+            "【核心事件】互联网基础设施服务商 Cloudflare 旗下 REACT 应急响应团队在全球网络基础设施与企业数字化边缘：应急响应呼叫量环比暴增3000%，揭示黑客正借助自主AI攻击框架（AOFs）对非生产环境实施自动化凭证填充与渗透",
+            "【起因与机理】AI攻防工具的民主化与商品化显著拉低了高级攻击门槛，同时企业非生产环境普遍缺乏严密的主体身份控制和监控补丁",
+            "【关键数据与实测】Cloudflare应急响应调用量自12月起飙升3000%，反映AI黑客攻击进入爆发期。",
+            "【各方立场与态度】企业亟需对所有子域、API端点及影子IT环境实施生产级安全监控与身份网关保护。"
           ],
           "core_facts_en": [
-            "[Core Event] Cloudflare REACT Incident Response Unit: Reported a 3,000% jump in AI-driven attack responses, focusing on non-production sites",
-            "[Root Cause & Mechanism] Threat actors leverage autonomous AI frameworks while non-production systems lack robust defenses",
-            "[Key Metrics] Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks.",
-            "[Scope & Next Steps] As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
+            "[Core Event] Cloudflare's REACT Incident Response Unit: Reported a 3,000% spike in response calls, highlighting the weaponization of autonomous offensive frameworks (AOFs) targeting non-production systems",
+            "[Root Cause & Mechanism] The democratization of offensive AI tools has accelerated campaign speeds, exploiting weaker access controls in staging and test environments",
+            "[Key Metrics] Cloudflare response calls surged 3,000% due to AI-driven cyber threats.",
+            "[Official Stance & Demand] Urgent industry need for production-grade security and identity-gated perimeters across all subdomains."
           ],
-          "industry_impact_zh": "攻击向量正从传统的生产环境漏洞向防护松懈的测试、暂存和开发等非生产环境大举外溢，暴露出企业DevSecOps链条中的严重安全短板。随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。",
-          "industry_impact_en": "Attack vectors are expanding from production targets to poorly secured non-production environments, exposing critical vulnerabilities in enterprise DevSecOps pipelines. As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
+          "industry_impact_zh": "自主攻击框架（AOFs）的爆发正迫使企业安全范式从“静态边界防护”向“全生命周期身份对齐”跃迁。攻击者绕过高强度生产主网、专挑测试与影子IT等低设防边缘下手，标志着AI攻防战已全面进入基于大模型推理能力的自动化、平民化渗透新阶段。",
+          "industry_impact_en": "The proliferation of autonomous offensive frameworks forces a paradigm shift from static perimeter defense to identity-gated edge security across all enterprise assets. By systematically exploiting non-production staging environments and shadow IT, AI-driven threat actors demonstrate that automated exploitation has bypassed traditional defensive moats."
         },
         {
           "id": "7127dc0d8f0007af",
@@ -125,7 +125,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-23 22:22:05 UTC",
+      "updated_at": "2026-12-23 23:17:50 UTC",
       "author": "Claude Developers",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "Anthropic Claude 官方开发者平台",
@@ -159,7 +159,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 185.48,
+          "value_score": 184.83,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135828359309672448/img/GkTIcG5gXDeL6FKG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135828359309672448/img/GkTIcG5gXDeL6FKG.jpg"
@@ -196,7 +196,7 @@
           "topic_en": "ArtificialAnlys",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.23,
+          "value_score": 160.58,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HaPiobiaEAAriLD.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HaPiobiaEAAriLD.jpg"
@@ -233,7 +233,7 @@
           "topic_en": "Google AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.86,
+          "value_score": 153.21,
           "image_url": "https://pbs.twimg.com/media/HaPTcCkX0AATi3S.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HaPTcCkX0AATi3S.jpg?name=orig",
@@ -272,7 +272,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.75,
+          "value_score": 150.1,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
@@ -310,7 +310,7 @@
           "topic_en": "CharaspowerAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.47,
+          "value_score": 149.82,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg"
@@ -340,30 +340,30 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-23 22:22:05 UTC",
+      "updated_at": "2026-12-23 23:17:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "41.5k",
-        "weekly_growth_zh": "本周暴增 +32,580 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,580 ★ this week · 24H Trending Breakout",
+        "stars": "41.6k",
+        "weekly_growth_zh": "本周暴增 +32,465 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,465 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,580 Stars (总星标 41,533)",
+          "📈 社区热度指数级飙升：本周新增 +32,465 Stars (总星标 41,564)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,580 stars this week (41,533 total)",
+          "📈 Exponential community momentum: +32,465 stars this week (41,564 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -378,23 +378,23 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "41.5k",
-          "weekly_growth_zh": "本周暴增 +32,580 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,580 ★ this week · 24H Trending Breakout",
+          "stars": "41.6k",
+          "weekly_growth_zh": "本周暴增 +32,465 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,465 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,580 Stars (总星标 41,533)",
+            "📈 社区热度指数级飙升：本周新增 +32,465 Stars (总星标 41,564)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,580 stars this week (41,533 total)",
+            "📈 Exponential community momentum: +32,465 stars this week (41,564 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
