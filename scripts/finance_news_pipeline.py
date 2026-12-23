@@ -1612,9 +1612,23 @@ _NON_ACTIONABLE_TITLE_RE = re.compile(
     r"(?:\b\d+\s+charts?\s+that\s+explain\b|\bhow\s+did\s+my\s+20\d{2}\s+predictions?\b|"
     r"\bbox\s+office\b|\bavengers\b|\bdoomsday\b|\bdisney['’]s\s+ageing\b|"
     r"\bphoto(?:graph)?\s+(?:gallery|essay|roundup)\b|\bwho\s+died\b|\bobituary\b|"
-    r"\bfuneral\b|\bpersonal\s+essay\b|\bmy\s+week\s+in\b|\bpodcast\s+transcript\b)",
+    r"\bfuneral\b|\bpersonal\s+essay\b|\bmy\s+week\s+in\b|\bpodcast\s+transcript\b|"
+    r"\b(?:202[7-9]|203\d)\+?\s+(?:[a-z]+\s+){0,2}outlook\b|\boutlook\s+(?:for\s+)?(?:202[7-9]|203\d)\b|"
+    r"\bour\s+best\s+[a-z]+\s+ideas\s+for\s+(?:202[7-9]|203\d)\b|"
+    r"\b\d+\s+stock\s+market\s+wishes\s+for\s+(?:202[7-9]|203\d)\b)",
     re.I,
 )
+
+_CLUSTER_SYNONYM_MAP: Dict[str, str] = {
+    "curb": "control", "curbs": "control", "curbing": "control",
+    "restrict": "control", "restricts": "control", "restricting": "control",
+    "restriction": "control", "restrictions": "control", "controls": "control",
+    "rule": "control", "rules": "control",
+    "bills": "bill", "exports": "export", "exporting": "export",
+    "chips": "chip", "chipmaker": "chip", "chipmakers": "chip",
+    "passes": "pass", "passed": "pass", "passe": "pass",
+    "futures": "future", "futur": "future",
+}
 
 _STAGE_UPDATE_VERB_RE = re.compile(
     r"\b(?:house\s+passes|senate\s+passes|congress\s+passes|signed\s+into\s+law|vetoed|vetoes|"
@@ -1815,8 +1829,8 @@ def detect_market_actionable(item: Dict[str, Any]) -> bool:
         return False
     sig = item.get("trading_signals") if isinstance(item.get("trading_signals"), dict) else {}
     impact = str(sig.get("impact_level") or item.get("impact_level") or "low").lower()
-    sent_score = abs(float(sig.get("sentiment_score") if sig else (item.get("sentiment_score") or 0.0)))
-    crypto_rel = float(sig.get("crypto_relevance") if sig else (item.get("crypto_relevance") or 0.0))
+    sent_score = abs(float((sig.get("sentiment_score") if sig else item.get("sentiment_score")) or 0.0))
+    crypto_rel = float((sig.get("crypto_relevance") if sig else item.get("crypto_relevance")) or 0.0)
     sector = str(item.get("sector") or "").lower()
     if impact == "low" and sent_score < 0.15 and crypto_rel < 0.25 and sector not in {"macro", "crypto", "rates_fx", "commodities"}:
         return False
@@ -1827,24 +1841,28 @@ def _short_source_name(src: str) -> str:
     return TIER1_SHORT_NAMES.get(src, src)
 
 
-def _make_cluster_slug(tokens: Set[str], date_str: str) -> str:
+def _cluster_tokens(text: str) -> Set[str]:
+    return {_CLUSTER_SYNONYM_MAP.get(t, t) for t in _distinctive_tokens(text)}
+
+
+def _make_cluster_slug(tokens: Set[str], date_str: str = "") -> str:
+    """Build stable topic-level event_cluster_id without date suffix for cross-day corroboration."""
     ordered = sorted((t for t in tokens if len(t) >= 3), key=lambda x: (-len(x), x))[:5]
     if not ordered:
         ordered = ["finance", "event"]
-    day_tag = re.sub(r"[^0-9]", "", str(date_str or "")[:10]) or datetime.now(timezone.utc).strftime("%Y%m%d")
-    return f"{'_'.join(ordered)}_{day_tag}"
+    return "_".join(ordered)
 
 
-def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 48.0) -> List[Dict[str, Any]]:
+def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 96.0) -> List[Dict[str, Any]]:
     """
-    Group semantically overlapping stories across outlets into canonical event clusters.
+    Group semantically overlapping stories across outlets into canonical topic-level event clusters.
     Annotates every item with:
-      - event_cluster_id: stable readable event ID (e.g. `chip_controls_export_house_20261222`)
+      - event_cluster_id: stable date-free topic ID (e.g. `control_export_bill_chip_congress`)
       - source_count: distinct outlets/reports corroborating the event
       - tier1_sources: ordered list of Tier-1 outlets (e.g. ["Bloomberg", "WSJ", "Reuters", "NYT"])
       - is_stage_update: True when a later item introduces new concrete numbers or action milestones
       - is_cluster_lead: True for the single primary representative card per cluster
-      - is_market_actionable: False for photo roundups / essays / entertainment / mismatch stubs
+      - is_market_actionable: False for photo roundups / 2027+ annual outlooks / essays / mismatch stubs
     """
     if not items:
         return items
@@ -1858,7 +1876,7 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 48.
         title = str(it.get("title_en") or it.get("title") or "")
         pub_raw = str(it.get("raw_published_at") or it.get("published_at") or "")
         pub_dt = _extract_iso_date(pub_raw)
-        toks = _distinctive_tokens(title)
+        toks = _cluster_tokens(title)
 
         best_cl: Optional[Dict[str, Any]] = None
         best_sim = 0.0
@@ -1872,10 +1890,13 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 48.
                 if shared < 2:
                     continue
                 union = len(toks | cl_toks)
+                min_len = min(len(toks), len(cl_toks))
                 jac = shared / float(union) if union else 0.0
-                if (shared >= 3 and jac >= 0.30) or (shared >= 2 and jac >= 0.45):
-                    if jac > best_sim:
-                        best_sim = jac
+                ov_coef = shared / float(min_len) if min_len else 0.0
+                if (shared >= 3 and (jac >= 0.22 or ov_coef >= 0.50)) or (shared >= 2 and jac >= 0.45):
+                    score = max(jac, ov_coef * 0.85)
+                    if score > best_sim:
+                        best_sim = score
                         best_cl = cl
 
         if best_cl is None:

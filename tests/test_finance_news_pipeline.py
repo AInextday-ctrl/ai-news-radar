@@ -750,6 +750,74 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         self.assertEqual(sig_lead["source_count"], 3)
         self.assertEqual(sig_lead["tier1_sources"], ["WSJ", "Reuters", "NYT"])
         self.assertTrue(sig_lead["is_market_actionable"])
+        self.assertIsNone(re.search(r"_20\d{6}$", sig_lead["event_cluster_id"]), "event_cluster_id must omit date suffix")
+
+        # Cross-day topic clustering (2026-12-20 vs 2026-12-22) with synonym normalization & 2027+ outlook gating
+        from crawlers.content_filters import is_paywall_or_login_noise, is_reversed_antiscrape_text, scrub_poisoned_news_item
+        from scripts.finance_news_pipeline import detect_market_actionable
+
+        cross_day = [
+            {
+                "id": "cd_1",
+                "source": "Financial Times",
+                "raw_published_at": "2026-12-20T09:00:00+00:00",
+                "title_en": "Chip stocks fall on US export curbs",
+                "quality_score": 80.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "high", "crypto_relevance": 0.2, "related_assets": ["NDX"]},
+            },
+            {
+                "id": "cd_2",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-22T15:00:00+00:00",
+                "title_en": "Nasdaq Futures Fall as Congress Moves to Restrict Chip Exports",
+                "quality_score": 88.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "high", "crypto_relevance": 0.2, "related_assets": ["NDX"]},
+            },
+            {
+                "id": "cd_3",
+                "source": "Business Insider",
+                "raw_published_at": "2026-12-22T16:00:00+00:00",
+                "title_en": "Chip stocks tumble after Congress passes bill curbing exports",
+                "quality_score": 76.0,
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.35, "impact_level": "medium", "crypto_relevance": 0.1, "related_assets": ["NDX"]},
+            },
+        ]
+        assign_event_clusters(cross_day)
+        self.assertEqual(cross_day[0]["event_cluster_id"], cross_day[1]["event_cluster_id"])
+        self.assertEqual(cross_day[1]["event_cluster_id"], cross_day[2]["event_cluster_id"])
+        self.assertEqual(cross_day[1]["source_count"], 3)
+        self.assertIn("FT", cross_day[1]["tier1_sources"])
+        self.assertIn("WSJ", cross_day[1]["tier1_sources"])
+        self.assertIsNone(re.search(r"_20\d{6}$", cross_day[1]["event_cluster_id"]))
+
+        self.assertFalse(detect_market_actionable({"title_en": "Insurers' 2027 outlook faces rising catastrophe costs", "sector": "markets", "trading_signals": {"impact_level": "medium", "sentiment_score": -0.2}}))
+        self.assertFalse(detect_market_actionable({"title_en": "Our Best Energy Ideas for 2027", "sector": "commodities", "trading_signals": {"impact_level": "medium", "sentiment_score": 0.2}}))
+        self.assertFalse(detect_market_actionable({"title_en": "3 stock market wishes for 2027 ahead of Santa rally", "sector": "markets", "trading_signals": {"impact_level": "low", "sentiment_score": 0.1}}))
+        self.assertTrue(detect_market_actionable({"title_en": "South Korea Raises Growth, Inflation Forecasts for 2026, 2027", "sector": "macro", "trading_signals": {"impact_level": "high", "sentiment_score": 0.3}}))
+
+        # Reversed anti-scrape obfuscation + Bloomberg Pro meter prompt must be stripped
+        self.assertTrue(is_reversed_antiscrape_text(".raey eht fo elddim eht yb dne dluow raw narI eht taht tnemssessa sti deniatniam sah knab lartnec eht"))
+        self.assertFalse(is_reversed_antiscrape_text("The Bank of Thailand held its benchmark policy rate unchanged at 1% on Wednesday."))
+        self.assertTrue(is_paywall_or_login_noise("You've read 0 of 1 free Pro articles."))
+        self.assertTrue(is_paywall_or_login_noise("Unlimited reading Access every story."))
+        dirty_item = {
+            "category": "news",
+            "paragraphs": [
+                "The Conference Board index fell 10.2 points to 92.2 in December.",
+                "You've read 0 of 1 free Pro articles.",
+                ".raey eht fo elddim eht yb dne dluow raw narI eht taht tnemssessa sti deniatniam sah knab lartnec eht",
+                "Unlimited reading Access every story.",
+                "Expectations fell sharply alongside weaker job views.",
+            ],
+        }
+        scrub_poisoned_news_item(dirty_item)
+        self.assertEqual(len(dirty_item["paragraphs"]), 2)
 
 
 if __name__ == "__main__":

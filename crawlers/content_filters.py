@@ -152,7 +152,8 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
         if not t:
             return True
         return bool(
-            _NEWSLETTER_PROMO_UNION.search(t)
+            is_reversed_antiscrape_text(t)
+            or _NEWSLETTER_PROMO_UNION.search(t)
             or _PAYWALL_LOGIN_UNION.search(t)
             or _WATERMARK_CLI_UNION.search(t)
             or any(rx.search(t) for rx in PHOTO_CAPTION_INDICATORS)
@@ -620,6 +621,8 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\byou have reached your maximum number of saved items\b", re.I),
     re.compile(r"\b(?:you have reached your|reached your)\s+(?:free\s+)?(?:article|reading)\s+limit\b", re.I),
     re.compile(r"\bfree articles? remaining\b", re.I),
+    re.compile(r"\byou['’]ve\s+read\s+\d+\s+of\s+\d+\s+free\b.*?\barticles?\b", re.I),
+    re.compile(r"^\s*unlimited\s+reading\s+access\s+every\s+story\.?\s*$", re.I),
     re.compile(r"^\s*(?:register|create a free account)\s+to\s+(?:continue|keep)\s+reading\b", re.I),
     re.compile(r"\bto continue,?\s*please\s+click\s+the\s+box\s+below\b", re.I),
     re.compile(r"\bplease\s+(?:verify|confirm)\s+(?:you\s+are|that\s+you['’]?re)\s+(?:a\s+)?human\b", re.I),
@@ -847,13 +850,33 @@ _PAYWALL_LOGIN_UNION = _compile_union(PAYWALL_LOGIN_NOISE_INDICATORS)
 _WATERMARK_CLI_UNION = _compile_union(WATERMARK_OR_CLI_NOISE_INDICATORS)
 
 
+_REVERSED_ANTISCRAPE_RE = re.compile(
+    r"\b(?:eht|dna|taht|htiw|dluow|dluoc|evah|dias|gnieb|era|rof|ton|sti|deton|tnemnrevog|noitalfni|sknab|lartnec)\b",
+    re.I,
+)
+
+
+def is_reversed_antiscrape_text(text: str) -> bool:
+    """Detect character-reversed anti-scrape obfuscation paragraphs (e.g. '.raey eht fo elddim...')."""
+    if not text:
+        return False
+    t = str(text).strip()
+    hits = len(_REVERSED_ANTISCRAPE_RE.findall(t))
+    if hits >= 3:
+        return True
+    if re.match(r'^["“\'‘]?\.[A-Za-z0-9%]', t) and hits >= 1:
+        return True
+    return False
+
+
 def is_editorial_noise_or_watermark(text: str) -> bool:
-    """Detect trademark/copyright footers, raw CLI/BibTeX/torrent noise, and promo/paywall banners."""
+    """Detect trademark/copyright footers, raw CLI/BibTeX/torrent noise, reversed anti-scrape text, and promo/paywall banners."""
     if not text:
         return False
     t = text.strip()
     return bool(
-        _WATERMARK_CLI_UNION.search(t)
+        is_reversed_antiscrape_text(t)
+        or _WATERMARK_CLI_UNION.search(t)
         or _PAYWALL_LOGIN_UNION.search(t)
         or _NEWSLETTER_PROMO_UNION.search(t)
     )
