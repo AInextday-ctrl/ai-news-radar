@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Show HN: Inferrax – Rust and Metal 4.1 LLM engine runni… | AI 资讯雷达</title>
-  <meta name="description" content="独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB, 🔬 前沿技术, 工程实践">
+  <title>Inferrax发布：苹果端侧原生运行95B模型 | AI 资讯雷达</title>
+  <meta name="description" content="独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB, 🔬 前沿技术, Inferrax发布：苹果端侧原生运行95B模型, 工程实践">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/569c228209a95e19">
@@ -18,14 +18,14 @@
   
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
-  <meta property="og:title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine runni… | AI 资讯雷达">
-  <meta property="og:description" content="独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B">
-  <meta property="og:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
-  <meta property="og:image:secure_url" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
+  <meta property="og:title" content="Inferrax发布：苹果端侧原生运行95B模型 | AI 资讯雷达">
+  <meta property="og:description" content="独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型">
+  <meta property="og:image" content="https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax">
+  <meta property="og:image:secure_url" content="https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB">
+  <meta property="og:image:alt" content="Inferrax发布：苹果端侧原生运行95B模型">
   <meta property="og:url" content="https://ainewsradar.xyz/zh/news/569c228209a95e19">
   <meta property="og:type" content="article">
   
@@ -36,19 +36,19 @@
   <meta name="twitter:creator" content="@ainewsradar">
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/569c228209a95e19">
-  <meta name="twitter:title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine runni… | AI 资讯雷达">
-  <meta name="twitter:description" content="独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
-  <meta property="twitter:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
-  <meta name="twitter:image:alt" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB">
+  <meta name="twitter:title" content="Inferrax发布：苹果端侧原生运行95B模型 | AI 资讯雷达">
+  <meta name="twitter:description" content="独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax">
+  <meta property="twitter:image" content="https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax">
+  <meta name="twitter:image:alt" content="Inferrax发布：苹果端侧原生运行95B模型">
 
   <!-- Academic & GEO Citation Meta Tags -->
-  <meta name="citation_title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB">
+  <meta name="citation_title" content="Inferrax发布：苹果端侧原生运行95B模型">
   <meta name="citation_publication_date" content="2026-12-23">
   <meta name="citation_author" content="Hacker News">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/569c228209a95e19">
-  <meta name="citation_abstract" content="独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B">
+  <meta name="citation_abstract" content="独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -105,17 +105,17 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "name": "Inferrax发布：苹果端侧原生运行95B模型",
           "item": "https://ainewsradar.xyz/zh/news/569c228209a95e19"
         }
       ]
     },
     {
       "@type": "NewsArticle",
-      "headline": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-      "description": "独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B",
+      "headline": "Inferrax发布：苹果端侧原生运行95B模型",
+      "description": "独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型",
       "image": [
-        "https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax"
+        "https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax"
       ],
       "url": "https://ainewsradar.xyz/zh/news/569c228209a95e19",
       "datePublished": "2026-12-23T13:43:24Z",
@@ -123,9 +123,9 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/569c228209a95e19",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "适用于 Apple Silicon 的独立 Rust + Metal 4.1 LLM 推理和服务引擎 — 在约 23 GiB RAM 中运行 95B MoE 模型\n\nInferrax 是一个仅推理的 LLM 引擎和 OpenAI/Anthropic 服务器，在 Rust 和 Metal 4.1 中从头开始构建。它直接通过只读 mmap 读取 MLX SafeTensors 检查点（无需 Python、MLX 运行时或 llama.cpp），并在约 23 GiB 的统一内存中托管 95B-A7B MoE 模型。\n\nApple M5 Max（40 核 GPU、64 GiB、macOS 27.3、Metal 4.1）。贪婪解码，128 个输出令牌，Mach phys_footprint 峰值内存。 BENCHMARKS.md 中的完整方法和复制脚本。\n\n仅限 Apple Silicon macOS。 Metal 4.1 NAX tensor_ops::matmul2d 内核在 M5 上自动激活，并在 Metal 3+ 上干净地回落。仅限推理；纯文本运行时（多模式附件被标准化为确定性占位符，因此前缀缓存保持不变）。\n\nANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude 想法：有界选择性 MoE 驻留 + Metal 4.1 传统本地运行时将整个模型加载或 mmap-fault 到统一内存中。在 95B-A7B MoE 检查点（磁盘上 46.55 GiB，每层 512 个路由专家）上，Apple MLX 中的完整模型加载需要 42.6 GiB — 溢出了 32-36 GiB Pro Mac，甚至在 64 GiB M5 Max 上也增加了 +5.2 GiB 的 macOS 交换。\n\n然而，每个令牌仅激活 10 / 512 个专家 (1.95%)，并且实际会话遵循严重倾斜的工作集，其中 > 50% 的检查点永远不需要离开 SSD。\n\n使用 --quant mxfp4 --expert-cache-mib 19456，总 Mach 峰值物理占用空间保持在 23.19 GiB（2.27 GiB 共享 + 19.00 GiB SLRU 板池 + 1.92 GiB FP16 KV/GDP/arena） — 明显低于 36 GiB M5 Pro 的约 27 GiB 默认 GPU 有线上限，同时运行速度仍然比 36 GiB M5 Pro 快 1.55 倍全 RAM Apple MLX。\n\n更严格的上限会平稳降级，而不是 OOMing 或破坏系统交换（--expert-cache-mib 16384 → 20.3 GiB @ 52.8 tok/s；--expert-cache-mib 12288 → 16.1 GiB @ 25.5 tok/s）。\n\n./target/release/inferrax chat /path/to/model --thinking high # 交互式聊天 + /stats 盲文 HUD ./target/release/inferraxspect /path/to/model # 检查点扫描仪 + dtype 足迹图 ./target/release/inferraxgenerate /path/to/model \"Hello\" 32 # 直接贪婪文本生成 ./target/release/inferrax bench # 经过验证的驻留 Metal MoE 微基准测试基准测试 所有计时均在 Apple M5 Max（40 核 GPU、18 核 CPU、64 GiB 统一内存、macOS 27.3、Metal 4.1）、发布版本、贪婪解码、128 个生成令牌、具有新鲜 KV/循环状态的热权重上测量。请参阅 BENCHMARKS.md 和 benchmarks/compare.py 进行重现。\n\n默认情况下，微型路由器/门，宽残留 mix_weight，.mtp。层、路由专家和 lm_head（4 位格式下）保持本机精度。使用 example/quant_kld.rs 与未修改的原生相比，经过 245 个步骤测量了完整词汇 KLD：\n\nCargo test --release --locked -p Surgecore # 52 调度程序核心测试 Cargo Test --release --locked --lib --tests # 213 Rust + Metal GPU 测试 许可证 inferrax 根据 MIT 许可证获得许可",
+      "articleBody": "适用于 Apple Silicon 的独立 Rust + Metal 4.1 LLM 推理和服务引擎 — 在 ~23 GiB RAM 中运行 95B MoE 模型\n\nInferrax 是一个仅推理的 LLM 引擎和 OpenAI/Anthropic 服务器，在 Rust 和 Metal 4.1 中从头开始构建。它直接通过只读 mmap 读取 MLX SafeTensors 检查点（无需 Python、MLX 运行时或 llama.cpp），并在约 23 GiB 的统一内存中托管 95B-A7B MoE 模型。\n\nApple M5 Max（40 核 GPU、64 GiB、macOS 27.3、Metal 4.1）。贪婪解码，128 个输出令牌，Mach phys_footprint 峰值内存。 BENCHMARKS.md 中的完整方法和复制脚本。\n\n仅限 Apple Silicon macOS。 Metal 4.1 NAX tensor_ops::matmul2d 内核在 M5 上自动激活，并在 Metal 3+ 上干净地回退。仅限推理；纯文本运行时（多模式附件被标准化为确定性占位符，因此前缀缓存保持不变）。\n\nANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude 想法：有界选择性 MoE 驻留 + Metal 4.1 传统本地运行时将整个模型加载或 mmap-fault 到统一内存中。在 95B-A7B MoE 检查点（磁盘上 46.55 GiB，每层 512 个路由专家）上，Apple MLX 中的完整模型加载需要 42.6 GiB — 溢出了 32-36 GiB Pro Mac，甚至在 64 GiB M5 Max 上也增加了 +5.2 GiB 的 macOS 交换。\n\n然而，每个令牌仅激活 10 / 512 个专家 (1.95%)，并且实际会话遵循严重倾斜的工作集，其中 > 50% 的检查点永远不需要离开 SSD。\n\n使用 --quant mxfp4 --expert-cache-mib 19456，总 Mach 峰值物理占用空间保持在 23.19 GiB（2.27 GiB 共享 + 19.00 GiB SLRU 板池 + 1.92 GiB FP16 KV/GDP/arena） — 明显低于 36 GiB M5 Pro 的约 27 GiB 默认 GPU 有线上限，同时运行速度仍然比 36 GiB M5 Pro 快 1.55 倍全 RAM Apple MLX。\n\n更严格的上限会平稳降级，而不是 OOMing 或破坏系统交换（--expert-cache-mib 16384 → 20.3 GiB @ 52.8 tok/s；--expert-cache-mib 12288 → 16.1 GiB @ 25.5 tok/s）。\n\n./target/release/inferrax chat /path/to/model --thinking high # 交互式聊天 + /stats 盲文 HUD ./target/release/inferraxspect /path/to/model # 检查点扫描仪 + dtype 足迹图 ./target/release/inferraxgenerate /path/to/model \"Hello\" 32 # 直接贪婪文本生成 ./target/release/inferrax bench # 经过验证的驻留 Metal MoE 微基准测试基准测试 所有计时均在 Apple M5 Max（40 核 GPU、18 核 CPU、64 GiB 统一内存、macOS 27.3、Metal 4.1）、发布版本、贪婪解码、128 个生成令牌、具有新鲜 KV/循环状态的热权重上测量。请参阅 BENCHMARKS.md 和 benchmarks/compare.py 进行重现。\n\n默认情况下，微型路由器/门，宽残留 mix_weight，.mtp。层、路由专家和 lm_head（4 位格式下）保持本机精度。使用 example/quant_kld.rs 与未修改的原生相比，经过 245 个步骤测量了完整词汇 KLD：\n\nCargo test --release --locked -p Surgecore # 52 调度程序核心测试 Cargo Test --release --locked --lib --tests # 213 Rust + Metal GPU 测试 许可证 inferrax 根据 MIT 许可证获得许可",
       "wordCount": 1951,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Meta, Apple, Large Language Model, Semiconductor",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Meta, Apple",
       "isBasedOn": "https://github.com/erfanzar/inferrex?ref=ainewsradar",
       "about": [
         {
@@ -168,16 +168,6 @@
           "@type": "Organization",
           "name": "Apple",
           "sameAs": "https://en.wikipedia.org/wiki/Apple_Inc."
-        },
-        {
-          "@type": "Thing",
-          "name": "Large Language Model",
-          "sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
-        },
-        {
-          "@type": "Thing",
-          "name": "Semiconductor",
-          "sameAs": "https://en.wikipedia.org/wiki/Semiconductor"
         }
       ]
     },
@@ -186,10 +176,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB 的核心事实与事件脉络是什么？",
+          "name": "Inferrax发布：苹果端侧原生运行95B模型 的核心事实与事件脉络是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inferrax 独立推理引擎研发团队：开发出零Python依赖的Rust/Metal推理引擎，实现95B MoE大模型在23 GiB统一内存中的高效低耗常驻与服务 传统模型加载方式会导致大模型完全常驻内存引发OOM或系统交换，而MoE模型单token激活率低的特性为选择性常驻提供了数学与架构空间 通过有界选择性MoE常驻和MXFP4量化，成功在23 GiB内存中运行95B-A7B大模型。 在M5 Max上实现超越Apple MLX框架1.55倍的运行速度，且有效防止系统交换与内存溢出。"
+            "text": "独立开发者与Inferrax项目团队：发布基于Rust与Metal 4.1的底层推理引擎，实现95B MoE模型在23GiB内存中的高效驻留与推理 突破传统完整加载机制对端侧设备内存的限制，满足端侧运行超大规模模型的性能与显存剪枝诉求 利用有限专家缓存常驻与mmap机制，将95B MoE模型内存压缩至23GiB。 显著提升端侧推理吞吐，为Apple Silicon提供高性能本地服务支撑。"
           }
         },
         {
@@ -197,7 +187,7 @@
           "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inferrax的架构创新展示了端侧大模型推理绕过臃肿Python软件栈、深耕硬件底层（Metal 4.1与显存SLRU缓存池）的极端优化潜力。通过将MoE稀疏性与轻量化量化（MXFP4）深度结合，该引擎打破了高端大模型必须依赖大容量云端GPU集群的硬件神话，极大拓荒了消费级苹果硬件运行顶级大模型的边缘计算商业边界。"
+            "text": "通过精细化的专家缓存slab池与硬件底层Metal 4.1直连，该引擎绕过了传统MLX及Python运行时的冗余内存开销，大幅拓展了端侧消费级硬件运行超大参数MoE模型的边界。这种以局部激活和按需驻留替代全量加载的架构设计，将成为未来边缘侧AI推理性能优化的核心方向。"
           }
         }
       ]
@@ -244,7 +234,7 @@
       <!-- Preview Image -->
       <figure class="w-full m-0">
         <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-          <img src="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax" alt="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <img src="https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax" alt="Inferrax发布：苹果端侧原生运行95B模型" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
@@ -259,14 +249,14 @@
       <div class="p-6 sm:p-10 lg:p-12">
         
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
-          Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB
+          Inferrax发布：苹果端侧原生运行95B模型
         </h1>
         <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: erfanzar</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行
+            独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型
           </p>
         </div>
 
@@ -276,7 +266,7 @@
             <span>⚡</span> <span>核心要点提炼与关键事实</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>Inferrax 独立推理引擎研发团队：开发出零Python依赖的Rust/Metal推理引擎，实现95B MoE大模型在23 GiB统一内存中的高效低耗常驻与服务</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>传统模型加载方式会导致大模型完全常驻内存引发OOM或系统交换，而MoE模型单token激活率低的特性为选择性常驻提供了数学与架构空间</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键数据与实测】</strong>通过有界选择性MoE常驻和MXFP4量化，成功在23 GiB内存中运行95B-A7B大模型。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>在M5 Max上实现超越Apple MLX框架1.55倍的运行速度，且有效防止系统交换与内存溢出。</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>独立开发者与Inferrax项目团队：发布基于Rust与Metal 4.1的底层推理引擎，实现95B MoE模型在23GiB内存中的高效驻留与推理</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>突破传统完整加载机制对端侧设备内存的限制，满足端侧运行超大规模模型的性能与显存剪枝诉求</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键数据与实测】</strong>利用有限专家缓存常驻与mmap机制，将95B MoE模型内存压缩至23GiB。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>显著提升端侧推理吞吐，为Apple Silicon提供高性能本地服务支撑。</li>
           </ul>
         </section>
         
@@ -293,13 +283,13 @@
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
-            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">适用于 Apple Silicon 的独立 Rust + Metal 4.1 LLM 推理和服务引擎 — 在约 23 GiB RAM 中运行 95B MoE 模型</p>
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">适用于 Apple Silicon 的独立 Rust + Metal 4.1 LLM 推理和服务引擎 — 在 ~23 GiB RAM 中运行 95B MoE 模型</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Inferrax 是一个仅推理的 LLM 引擎和 OpenAI/Anthropic 服务器，在 Rust 和 Metal 4.1 中从头开始构建。它直接通过只读 mmap 读取 MLX SafeTensors 检查点（无需 Python、MLX 运行时或 llama.cpp），并在约 23 GiB 的统一内存中托管 95B-A7B MoE 模型。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Apple M5 Max（40 核 GPU、64 GiB、macOS 27.3、Metal 4.1）。贪婪解码，128 个输出令牌，Mach phys_footprint 峰值内存。 BENCHMARKS.md 中的完整方法和复制脚本。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">仅限 Apple Silicon macOS。 Metal 4.1 NAX tensor_ops::matmul2d 内核在 M5 上自动激活，并在 Metal 3+ 上干净地回落。仅限推理；纯文本运行时（多模式附件被标准化为确定性占位符，因此前缀缓存保持不变）。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">仅限 Apple Silicon macOS。 Metal 4.1 NAX tensor_ops::matmul2d 内核在 M5 上自动激活，并在 Metal 3+ 上干净地回退。仅限推理；纯文本运行时（多模式附件被标准化为确定性占位符，因此前缀缓存保持不变）。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">ANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude 想法：有界选择性 MoE 驻留 + Metal 4.1 传统本地运行时将整个模型加载或 mmap-fault 到统一内存中。在 95B-A7B MoE 检查点（磁盘上 46.55 GiB，每层 512 个路由专家）上，Apple MLX 中的完整模型加载需要 42.6 GiB — 溢出了 32-36 GiB Pro Mac，甚至在 64 GiB M5 Max 上也增加了 +5.2 GiB 的 macOS 交换。</p>
 
@@ -326,7 +316,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Inferrax的架构创新展示了端侧大模型推理绕过臃肿Python软件栈、深耕硬件底层（Metal 4.1与显存SLRU缓存池）的极端优化潜力。通过将MoE稀疏性与轻量化量化（MXFP4）深度结合，该引擎打破了高端大模型必须依赖大容量云端GPU集群的硬件神话，极大拓荒了消费级苹果硬件运行顶级大模型的边缘计算商业边界。</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">通过精细化的专家缓存slab池与硬件底层Metal 4.1直连，该引擎绕过了传统MLX及Python运行时的冗余内存开销，大幅拓展了端侧消费级硬件运行超大参数MoE模型的边界。这种以局部激活和按需驻留替代全量加载的架构设计，将成为未来边缘侧AI推理性能优化的核心方向。</p>
         </div>
         
 
@@ -374,10 +364,10 @@
                 
             <a href="/zh/news/10fa345974ebbe91" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://images.unsplash.com/photo-1517594422361-5eeb8ae275a9?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGZpcmV8ZW58MHx8fHwxNzk4MDA1NjEwfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" alt="分析预测：全球即将迎来AI公众恐慌潮" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://images.unsplash.com/photo-1517594422361-5eeb8ae275a9?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGZpcmV8ZW58MHx8fHwxNzk4MDA1NjEwfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" alt="专家预警：公众AI恐慌潮或将在年内爆发" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">分析预测：全球即将迎来AI公众恐慌潮</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">专家预警：公众AI恐慌潮或将在年内爆发</h4>
             </a>
             
             <a href="/zh/news/5888acc329eed170" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
@@ -423,16 +413,16 @@
     const NEWS_DATA = {
       id: "569c228209a95e19",
       type: "news",
-      title: "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-      snippet: "独立推理引擎Inferrax发布，利用Rust与Metal 4.1在Apple Silicon上实现95B模型的高效低内存运行 — 来自 Hacker News 的第一现场报道：Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B",
+      title: "Inferrax发布：苹果端侧原生运行95B模型",
+      snippet: "独立开发者推出专为Apple Silicon打造的Inferrax引擎，实现Rust与Metal 4.1直连，在64GB内存的Mac上以23GB峰值内存流畅运行95B MoE大模型",
       url: window.location.href,
-      image_url: "https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax"
+      image_url: "https://opengraph.githubassets.com/0190572bed86d7066244de5aa864944bb4bfd4759be8a71daff4e25dc17d01b2/erfanzar/inferrax"
     };
 
     function shareDirect(platform) {
       const baseShareUrl = window.location.origin + window.location.pathname;
       const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
-      const title = "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB";
+      const title = "Inferrax发布：苹果端侧原生运行95B模型";
       const rawTitle = title.replace(/<[^>]+>/g, '').trim();
       const cleanTitleX = rawTitle.slice(0, 140);
       const cleanTitleThreads = rawTitle.slice(0, 300);

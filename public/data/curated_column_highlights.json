@@ -1,15 +1,15 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-23 21:20:22 UTC",
+  "generated_at": "2026-12-23 21:52:10 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-23 21:20:22 UTC",
+      "updated_at": "2026-12-23 21:52:10 UTC",
       "headline_item": {
         "id": "cf7659a4ad84f4ff",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Cloudflare：AI黑客攻击激增30倍",
+        "title_zh": "Cloudflare：12月AI网络攻击响应激增30倍",
         "title_en": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
         "source": "TechCrunch",
         "author": "Sarah Perez",
@@ -17,29 +17,29 @@
         "image_url": "https://ainewsradar.xyz/images/tc_360c527be5566eaf.jpg",
         "published_at": "2026-12-23T21:05:03+00:00",
         "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-        "event_summary_zh": "Cloudflare发布数据称，12月以来其网络攻击响应调用量飙升3000%，黑客正广泛利用自治AI工具发起定向攻击",
-        "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack response calls since December 1, driven by threat actors deploying autonomous offensive frameworks (AOFs) for automated penetration. The attacks increasingly target poorly monitored non-production environments, such as staging and QA systems, rather than heavily fortified production mainlines.",
+        "event_summary_zh": "Cloudflare网络安全报告显示，12月以来因自主AI攻击引发的应急响应激增3000%，非生产环境成主要突破口",
+        "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks. Attackers are increasingly targeting vulnerable non-production environments such as staging and QA sites, prompting calls for production-grade security across all networks.",
         "core_facts_zh": [
-          "【核心事件】互联网基础设施服务商 Cloudflare 旗下 REACT 应急响应团队在全球网络基础设施与企业数字化边缘：应急响应呼叫量环比暴增3000%，揭示黑客正借助自主AI攻击框架（AOFs）对非生产环境实施自动化凭证填充与渗透",
-          "【起因与机理】AI攻防工具的民主化与商品化显著拉低了高级攻击门槛，同时企业非生产环境普遍缺乏严密的主体身份控制和监控补丁",
-          "【关键数据与实测】Cloudflare应急响应调用量自12月起飙升3000%，反映AI黑客攻击进入爆发期。",
-          "【各方立场与态度】企业亟需对所有子域、API端点及影子IT环境实施生产级安全监控与身份网关保护。"
+          "【核心事件】Cloudflare 应急响应团队 (REACT Unit)：报告AI驱动的网络攻击响应激增3000%，非生产环境遭重点渗透",
+          "【起因与机理】攻击者利用自主AI代理框架加速攻击，且非生产系统防御普遍较弱",
+          "【关键数据与实测】互联网基础设施服务商Cloudflare发布的运营数据显示，自去年12月以来，其网络攻击应急响应团队接到的攻击事件呼叫飙升3000%。",
+          "【各方立场与态度】随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。"
         ],
         "core_facts_en": [
-          "[Core Event] Cloudflare's REACT Incident Response Unit: Reported a 3,000% spike in response calls, highlighting the weaponization of autonomous offensive frameworks (AOFs) targeting non-production systems",
-          "[Root Cause & Mechanism] The democratization of offensive AI tools has accelerated campaign speeds, exploiting weaker access controls in staging and test environments",
-          "[Key Metrics] Cloudflare response calls surged 3,000% due to AI-driven cyber threats.",
-          "[Official Stance & Demand] Urgent industry need for production-grade security and identity-gated perimeters across all subdomains."
+          "[Core Event] Cloudflare REACT Incident Response Unit: Reported a 3,000% jump in AI-driven attack responses, focusing on non-production sites",
+          "[Root Cause & Mechanism] Threat actors leverage autonomous AI frameworks while non-production systems lack robust defenses",
+          "[Key Metrics] Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks.",
+          "[Scope & Next Steps] As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
         ],
-        "industry_impact_zh": "自主攻击框架（AOFs）的爆发正迫使企业安全范式从“静态边界防护”向“全生命周期身份对齐”跃迁。攻击者绕过高强度生产主网、专挑测试与影子IT等低设防边缘下手，标志着AI攻防战已全面进入基于大模型推理能力的自动化、平民化渗透新阶段。",
-        "industry_impact_en": "The proliferation of autonomous offensive frameworks forces a paradigm shift from static perimeter defense to identity-gated edge security across all enterprise assets. By systematically exploiting non-production staging environments and shadow IT, AI-driven threat actors demonstrate that automated exploitation has bypassed traditional defensive moats."
+        "industry_impact_zh": "攻击向量正从传统的生产环境漏洞向防护松懈的测试、暂存和开发等非生产环境大举外溢，暴露出企业DevSecOps链条中的严重安全短板。随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。",
+        "industry_impact_en": "Attack vectors are expanding from production targets to poorly secured non-production environments, exposing critical vulnerabilities in enterprise DevSecOps pipelines. As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
       },
       "headlines": [
         {
           "id": "cf7659a4ad84f4ff",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Cloudflare：AI黑客攻击激增30倍",
+          "title_zh": "Cloudflare：12月AI网络攻击响应激增30倍",
           "title_en": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
           "source": "TechCrunch",
           "author": "Sarah Perez",
@@ -47,22 +47,22 @@
           "image_url": "https://ainewsradar.xyz/images/tc_360c527be5566eaf.jpg",
           "published_at": "2026-12-23T21:05:03+00:00",
           "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-          "event_summary_zh": "Cloudflare发布数据称，12月以来其网络攻击响应调用量飙升3000%，黑客正广泛利用自治AI工具发起定向攻击",
-          "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack response calls since December 1, driven by threat actors deploying autonomous offensive frameworks (AOFs) for automated penetration. The attacks increasingly target poorly monitored non-production environments, such as staging and QA systems, rather than heavily fortified production mainlines.",
+          "event_summary_zh": "Cloudflare网络安全报告显示，12月以来因自主AI攻击引发的应急响应激增3000%，非生产环境成主要突破口",
+          "event_summary_en": "Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks. Attackers are increasingly targeting vulnerable non-production environments such as staging and QA sites, prompting calls for production-grade security across all networks.",
           "core_facts_zh": [
-            "【核心事件】互联网基础设施服务商 Cloudflare 旗下 REACT 应急响应团队在全球网络基础设施与企业数字化边缘：应急响应呼叫量环比暴增3000%，揭示黑客正借助自主AI攻击框架（AOFs）对非生产环境实施自动化凭证填充与渗透",
-            "【起因与机理】AI攻防工具的民主化与商品化显著拉低了高级攻击门槛，同时企业非生产环境普遍缺乏严密的主体身份控制和监控补丁",
-            "【关键数据与实测】Cloudflare应急响应调用量自12月起飙升3000%，反映AI黑客攻击进入爆发期。",
-            "【各方立场与态度】企业亟需对所有子域、API端点及影子IT环境实施生产级安全监控与身份网关保护。"
+            "【核心事件】Cloudflare 应急响应团队 (REACT Unit)：报告AI驱动的网络攻击响应激增3000%，非生产环境遭重点渗透",
+            "【起因与机理】攻击者利用自主AI代理框架加速攻击，且非生产系统防御普遍较弱",
+            "【关键数据与实测】互联网基础设施服务商Cloudflare发布的运营数据显示，自去年12月以来，其网络攻击应急响应团队接到的攻击事件呼叫飙升3000%。",
+            "【各方立场与态度】随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。"
           ],
           "core_facts_en": [
-            "[Core Event] Cloudflare's REACT Incident Response Unit: Reported a 3,000% spike in response calls, highlighting the weaponization of autonomous offensive frameworks (AOFs) targeting non-production systems",
-            "[Root Cause & Mechanism] The democratization of offensive AI tools has accelerated campaign speeds, exploiting weaker access controls in staging and test environments",
-            "[Key Metrics] Cloudflare response calls surged 3,000% due to AI-driven cyber threats.",
-            "[Official Stance & Demand] Urgent industry need for production-grade security and identity-gated perimeters across all subdomains."
+            "[Core Event] Cloudflare REACT Incident Response Unit: Reported a 3,000% jump in AI-driven attack responses, focusing on non-production sites",
+            "[Root Cause & Mechanism] Threat actors leverage autonomous AI frameworks while non-production systems lack robust defenses",
+            "[Key Metrics] Internet infrastructure provider Cloudflare reported a 3,000% surge in cyberattack incident response calls since December, driven by threat actors utilizing autonomous offensive AI frameworks.",
+            "[Scope & Next Steps] As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
           ],
-          "industry_impact_zh": "自主攻击框架（AOFs）的爆发正迫使企业安全范式从“静态边界防护”向“全生命周期身份对齐”跃迁。攻击者绕过高强度生产主网、专挑测试与影子IT等低设防边缘下手，标志着AI攻防战已全面进入基于大模型推理能力的自动化、平民化渗透新阶段。",
-          "industry_impact_en": "The proliferation of autonomous offensive frameworks forces a paradigm shift from static perimeter defense to identity-gated edge security across all enterprise assets. By systematically exploiting non-production staging environments and shadow IT, AI-driven threat actors demonstrate that automated exploitation has bypassed traditional defensive moats."
+          "industry_impact_zh": "攻击向量正从传统的生产环境漏洞向防护松懈的测试、暂存和开发等非生产环境大举外溢，暴露出企业DevSecOps链条中的严重安全短板。随着攻击自动化门槛因AI框架降低，企业资产管理及边缘身份网关的建设将成为网络安全的生死线。",
+          "industry_impact_en": "Attack vectors are expanding from production targets to poorly secured non-production environments, exposing critical vulnerabilities in enterprise DevSecOps pipelines. As AI frameworks lower the barrier for automated attacks, asset discovery and edge identity enforcement become paramount for enterprise survival."
         },
         {
           "id": "7127dc0d8f0007af",
@@ -96,36 +96,35 @@
           "id": "3db235a7546c38e2",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "阿联酋资本退出特朗普加密项目",
+          "title_zh": "投资者受到阿联酋皇家从特朗普加密公司撤资的支持",
           "title_en": "Investors backed by powerful UAE royal divest from Trump crypto firm",
           "source": "Financial Times",
           "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_66deeef880de.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_66deeef880de.jpg",
+          "cover_image": "",
+          "image_url": "",
           "published_at": "2026-12-23T19:28:30+00:00",
           "url": "https://www.ft.com/content/8d630fc6-82a7-46a0-a423-4555eec0fc28",
-          "event_summary_zh": "阿联酋国家安全顾问主导的投资者以5亿美元退股特朗普家族加密项目，将其股权转入独立慈善信托",
-          "event_summary_en": "A group of UAE investors led by National Security Adviser Sheikh Tahnoon bin Zayed Al Nahyan has divested its 49% stake in World Liberty Financial, a crypto venture tied to the Trump family. The ownership interest, originally acquired for $500 million, was irrevocably donated to a newly established independent public trust overseen by former Senator Tom Harkin, amid mounting scrutiny over tech exports and geopolitical chip allocations.",
+          "event_summary_zh": "特朗普 7 月份提交的一份财务披露文件没有明确提及这一安排，尽管其中记录了他收到了总计近 2 亿美元的“出资” 想要为您最喜欢的文章和故事添加书签以供以后阅读或参考吗？今天开始您的独立会员资格。投资者关联",
+          "event_summary_en": "A July financial disclosure filed by Trump omitted explicit mention of the arrangement, though it recorded his receipt of a ‘capital contribution’ totaling nearly $200 million Want to bookmark your favourite articles and stories to read or reference later? Start your Independent Membership today. Investors associated with the ruling family of the United Arab Emirates are divesting from World Liberty Financial, a cryptocurrency firm linked to the Trump family, the UAE announced on Wednesday. T",
           "core_facts_zh": [
-            "【核心事件】阿联酋国家安全顾问谢赫塔赫农·本·扎耶德·阿勒纳哈扬领衔的阿联酋投资者集团：投资者以5亿美元购入的World Liberty Financial 49%股权被全数捐赠给独立信托基金，彻底切断阿联酋资本与特朗普加密项目的直接股权联系",
-            "【起因与机理】规避白宫因高端AI芯片出口审批（如每年50万颗先进芯片配额）及国会芯片出口限制法案引发的巨大利益冲突与合规审查风暴",
-            "【关键数据与实测】阿联酋国家安全顾问主导的财团剥离了特朗普家族加密项目World Liberty Financial的49%股权。",
-            "【各方立场与态度】交易背景正逢美国国会审议芯片出口限制法案以及白宫向阿联酋发放高端AI芯片配额引发合规争议。"
+            "【核心事件】美国总统 特朗普 (Donald Trump)：投资者受到阿联酋皇家从特朗普加密公司撤资的支持",
+            "【关键数据与实测】特朗普 7 月份提交的一份财务披露文件没有明确提及这一安排，尽管其中记录了他收到了总计近 2 亿美元的“出资” 想要为您最喜欢的文章和故事添加书签以供以后阅读或参考吗。",
+            "【各方立场与态度】投资者受到阿联酋皇家从特朗普加密公司撤资的支持。"
           ],
           "core_facts_en": [
-            "[Core Event] UAE investor group led by National Security Adviser Sheikh Tahnoon bin Zayed Al Nahyan: Donated a 49% stake in World Liberty Financial (valued at $500M) to an independent public trust, severing direct ties with the venture",
-            "[Root Cause & Mechanism] To preempt escalating conflict-of-interest probes and regulatory pushback surrounding U.S.-UAE advanced AI chip export quotas and congressional export restrictions",
-            "[Key Metrics] UAE-backed investors exited a 49% stake in Trump-linked World Liberty Financial.",
-            "[Key Position & Outlook] The move occurs amid fierce congressional debate over U.S. advanced AI chip exports to the Middle East."
+            "[Core Event] Industry Leaders: Investors backed by powerful UAE royal divest from Trump crypto firm",
+            "[Context & Motivation] A July financial disclosure filed by Trump omitted explicit mention of the arrangement, though it recorded his receipt of a ‘capital contribution’ totaling nearly $200 million Want to bookmark your favourite articles and stories to read or reference later.",
+            "[Market & Financial Detail] Start your Independent Membership today.",
+            "[Industry Analysis] Investors associated with the ruling family of the United Arab Emirates are divesting from World Liberty Financial, a cryptocurrency firm linked to the Trump family, the UAE announced on Wednesday."
           ],
-          "industry_impact_zh": "这起高调的股权剥离映射出当前美东地缘政治与尖端AI芯片供应链之间高度敏感的利益绑定关系。随着白宫在芯片出口管制的国会立法博弈中举棋不定，中东资本正通过剥离政治敏感资产来主动降低合规风险，以确保其获取美制高性能算力的核心诉求不被政治化阻断。",
-          "industry_impact_en": "This high-profile divestment underscores the acute friction between Middle Eastern capital, U.S. political influence, and advanced semiconductor export controls. As Washington weighs strict legislation on semiconductor shipments, Gulf investors are actively decoupling from politically explosive assets to safeguard their strategic access to U.S. AI silicon."
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-23 21:20:27 UTC",
+      "updated_at": "2026-12-23 21:52:15 UTC",
       "author": "ArtificialAnlys",
       "author_handle": "@ArtificialAnlys",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -159,7 +158,7 @@
           "topic_en": "ArtificialAnlys",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.95,
+          "value_score": 161.58,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HaPiobiaEAAriLD.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HaPiobiaEAAriLD.jpg"
@@ -196,7 +195,7 @@
           "topic_en": "Google AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.58,
+          "value_score": 154.2,
           "image_url": "https://pbs.twimg.com/media/HaPTcCkX0AATi3S.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HaPTcCkX0AATi3S.jpg?name=orig",
@@ -235,7 +234,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.47,
+          "value_score": 151.1,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
@@ -273,7 +272,7 @@
           "topic_en": "CharaspowerAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.19,
+          "value_score": 150.82,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg"
@@ -310,7 +309,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.09,
+          "value_score": 150.79,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135500022863069184/img/zL1vPhOtDPTmSgu6.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135500022863069184/img/zL1vPhOtDPTmSgu6.jpg"
@@ -326,10 +325,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "742.6k",
-            "likes": "2.0k",
-            "comments": "154",
-            "retweets": "341",
+            "views": "749.0k",
+            "likes": "2.1k",
+            "comments": "155",
+            "retweets": "342",
             "platform": "x",
             "verified": true
           },
@@ -340,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-23 21:20:27 UTC",
+      "updated_at": "2026-12-23 21:52:15 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -348,8 +347,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "41.5k",
-        "weekly_growth_zh": "本周暴增 +32,718 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+32,718 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +32,647 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+32,647 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -358,12 +357,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +32,718 Stars (总星标 41,505)",
+          "📈 社区热度指数级飙升：本周新增 +32,647 Stars (总星标 41,519)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +32,718 stars this week (41,505 total)",
+          "📈 Exponential community momentum: +32,647 stars this week (41,519 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -379,8 +378,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "41.5k",
-          "weekly_growth_zh": "本周暴增 +32,718 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+32,718 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +32,647 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+32,647 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -389,12 +388,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +32,718 Stars (总星标 41,505)",
+            "📈 社区热度指数级飙升：本周新增 +32,647 Stars (总星标 41,519)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +32,718 stars this week (41,505 total)",
+            "📈 Exponential community momentum: +32,647 stars this week (41,519 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
