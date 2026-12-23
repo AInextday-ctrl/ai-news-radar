@@ -45,14 +45,20 @@ HEADERS = {
 AI_RELEVANCE_RE = re.compile(
     r"\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|"
     r"mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|"
-    r"ollama|vllm|gguf|neural|model|models|video\s+gen|image\s+gen|speech|transcription|"
-    r"workflow|automation|autonomous|coding\s+assistant|benchmark|inference|fine-tun|"
-    r"ocr|multimodal|synthetic|chatbot)\b",
+    r"ollama|vllm|gguf|neural|model|models|video\s+gen|image\s+gen|music\s+gen|audio\s+gen|"
+    r"3d\s+gen|bgm|speech|transcription|workflow|automation|autonomous|coding\s+assistant|"
+    r"benchmark|inference|fine-tun|ocr|multimodal|synthetic|chatbot|gamedev|game\s+dev|"
+    r"game\s+studio|unity|godot|unreal|blender|modder|agent[- ]skills?|claude[- ]code)\b",
+    re.I,
+)
+
+ACTIONABLE_SKILL_ALLOW_RE = re.compile(
+    r"\b(skill|skills|plugin|plugins|mcp|agent|agents|claude[- ]code|codex|cursor|"
+    r"gamedev|game[- ]?dev|game[- ]?studio|unity|godot|unreal|blender|modder)\b",
     re.I,
 )
 
 BANNED_REPO_PATTERNS = (
-    "awesome-",
     "roadmap",
     "interview",
     "tutorial",
@@ -66,6 +72,146 @@ BANNED_REPO_PATTERNS = (
     "build-your-own-x",
 )
 
+GITHUB_REPO_URL_RE = re.compile(
+    r"https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)(?![A-Za-z0-9_.-])(?:/([A-Za-z0-9_.-]+))?",
+    re.I,
+)
+_GH_NON_REPO_SUBPATHS = {"issues", "pull", "pulls", "blob", "tree", "releases", "actions", "discussions", "wiki", "commits", "compare", "topics", "search", "explore", "settings"}
+_GH_RESERVED_OWNERS = {"features", "topics", "explore", "marketplace", "sponsors", "login", "signup", "orgs", "settings", "notifications", "trending"}
+
+
+def is_banned_tool_repo(full_name: str, desc: str = "", stars: int = 0) -> bool:
+    """Block pure roadmaps/link-lists while allowing high-star actionable Agent Skills/Plugins/MCP/GameDev packs."""
+    low_name = str(full_name or "").lower().strip()
+    if any(b in low_name for b in BANNED_REPO_PATTERNS):
+        return True
+    if "awesome-" in low_name:
+        if ACTIONABLE_SKILL_ALLOW_RE.search(f"{full_name} {desc}") and stars >= 500:
+            return False
+        return True
+    return False
+
+
+def _clean_english_desc(raw_desc: str, full_name: str) -> str:
+    """Guarantee strictly CJK-free English description for _en fields (Assertion 8 compliance)."""
+    desc = str(raw_desc or "").strip()
+    if not desc:
+        return f"Open-source AI developer tool ({full_name}) on GitHub."
+    # Prefer English portion after Chinese intro if bilingual (e.g. "中文说明。Agent skill for Claude...")
+    cjk_free = re.sub(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef《》「」【】]+", " ", desc)
+    cjk_free = re.sub(r"\s*[:：；;、,，。.!！]+\s*", ". ", cjk_free)
+    cjk_free = re.sub(r"\.{2,}", ".", cjk_free)
+    cjk_free = re.sub(r"\s+", " ", cjk_free).strip(" .,-:;/'\"")
+    if len(cjk_free) >= 16 and re.search(r"[A-Za-z]{3,}", cjk_free):
+        return cjk_free[:240]
+    return f"Open-source AI developer tool ({full_name}) on GitHub."
+
+
+def extract_github_repos_from_tweets(tweets: List[Dict[str, Any]], max_repos: int = 20) -> List[str]:
+    """Extract unique `owner/repo` GitHub tool slugs referenced across high-signal X posts."""
+    seen: set[str] = set()
+    ordered: List[str] = []
+    for tw in tweets or []:
+        if not isinstance(tw, dict):
+            continue
+        blob = " ".join(
+            str(tw.get(k) or "")
+            for k in ("full_text_en", "full_text", "content_snippet", "title_en", "title", "url")
+        )
+        for m in GITHUB_REPO_URL_RE.finditer(blob):
+            owner, repo, sub = m.group(1), m.group(2), (m.group(3) or "").lower()
+            if owner.lower() in _GH_RESERVED_OWNERS:
+                continue
+            if sub and sub in _GH_NON_REPO_SUBPATHS:
+                continue
+            clean_repo = re.sub(r"\.git$", "", repo, flags=re.I)
+            if not clean_repo or len(clean_repo) < 2:
+                continue
+            full_name = f"{owner}/{clean_repo}"
+            key = full_name.lower()
+            if key in seen or is_banned_tool_repo(full_name, "", stars=0):
+                continue
+            seen.add(key)
+            ordered.append(full_name)
+            if len(ordered) >= max_repos:
+                return ordered
+    return ordered
+
+
+def _github_api_headers() -> Dict[str, str]:
+    hdr = dict(HEADERS)
+    hdr["Accept"] = "application/vnd.github+json"
+    tok = (os.getenv("GITHUB_TOKEN") or "").strip()
+    if tok:
+        hdr["Authorization"] = f"Bearer {tok}"
+    return hdr
+
+
+def fetch_github_repos_from_tweets(
+    tweets: Optional[List[Dict[str, Any]]] = None,
+    proxies: Optional[Dict[str, str]] = None,
+    min_stars: int = 250,
+    max_repos: int = 12,
+) -> List[Dict[str, Any]]:
+    """Mine & verify GitHub AI/Skill/GameDev repositories linked inside viral X posts."""
+    if tweets is None:
+        latest_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "latest_news.json")
+        tweets = []
+        if os.path.exists(latest_path):
+            try:
+                with open(latest_path, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                tweets = list((d.get("grouped") or {}).get("celebrity") or []) + list((d.get("grouped") or {}).get("viral_posts") or [])
+            except Exception:
+                tweets = []
+
+    slugs = extract_github_repos_from_tweets(tweets, max_repos=max_repos)
+    if not slugs:
+        return []
+    hdr = _github_api_headers()
+    results: List[Dict[str, Any]] = []
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for slug in slugs:
+        try:
+            r = requests.get(f"https://api.github.com/repos/{slug}", headers=hdr, proxies=proxies, timeout=10)
+            if r.status_code == 403:
+                break
+            if r.status_code != 200:
+                continue
+            d = r.json()
+            fn = str(d.get("full_name") or slug).strip()
+            stars = int(d.get("stargazers_count") or 0)
+            raw_desc = str(d.get("description") or "").strip()
+            topics_txt = " ".join(str(t) for t in (d.get("topics") or []))
+            if stars < min_stars or is_banned_tool_repo(fn, f"{raw_desc} {topics_txt}", stars=stars):
+                continue
+            if not AI_RELEVANCE_RE.search(f"{fn} {raw_desc} {topics_txt}") and not ACTIONABLE_SKILL_ALLOW_RE.search(f"{fn} {raw_desc} {topics_txt}"):
+                continue
+            name = str(d.get("name") or fn.split("/")[-1]).strip()
+            desc_en = _clean_english_desc(raw_desc, fn)
+            sector_en, sector_zh = classify_tool_sector(name, f"{desc_en} {topics_txt}")
+            surge_score = min(95.0, 58.0 + min(30.0, stars / 800.0))
+            results.append(
+                {
+                    "id": _make_tool_id("github", fn),
+                    "platform": "GitHub",
+                    "name": name,
+                    "full_name": fn,
+                    "desc_en": desc_en,
+                    "url": str(d.get("html_url") or f"https://github.com/{fn}"),
+                    "cover_image": f"https://opengraph.githubassets.com/1/{fn}",
+                    "sector_en": sector_en,
+                    "sector_zh": sector_zh,
+                    "metric_en": f"⭐ {stars:,}",
+                    "metric_zh": f"⭐ {stars:,}",
+                    "surge_score": surge_score,
+                    "published_at": str(d.get("pushed_at") or now_iso),
+                }
+            )
+        except Exception:
+            continue
+    return results
+
 
 def _get_proxies() -> Optional[Dict[str, str]]:
     if os.getenv("GITHUB_ACTIONS") == "true":
@@ -77,10 +223,15 @@ def _get_proxies() -> Optional[Dict[str, str]]:
     import socket
 
     try:
-        with socket.create_connection(("127.0.0.1", 7890), timeout=0.3):
-            return {"http": "http://127.0.0.1:7890", "https": "http://127.0.0.1:7890"}
-    except OSError:
+        for port in (7897, 7890):
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.3):
+                    return {"http": f"http://127.0.0.1:{port}", "https": f"http://127.0.0.1:{port}"}
+            except OSError:
+                continue
+    except Exception:
         return None
+    return None
 
 
 def _make_tool_id(platform: str, key: str) -> str:
@@ -93,6 +244,8 @@ def classify_tool_sector(name: str, desc: str) -> Tuple[str, str]:
     text = f"{name} {desc}".lower()
     if any(k in text for k in ("security", "pentest", "red team", "secret", "guard", "audit")):
         return "AI Security", "AI 安全"
+    if any(k in text for k in ("gamedev", "game dev", "game studio", "game engine", "unity", "godot", "unreal", "blender", "modder", "3d model")):
+        return "AI GameDev / 3D", "AI 游戏与 3D"
     if any(k in text for k in ("video", "i2v", "t2v", "film", "animation", "explainer video")):
         return "AI Video", "AI 视频生成"
     if any(k in text for k in ("voice", "audio", "tts", "speech", "music", "podcast", "whisper", "asr", "transcrib")):
@@ -111,77 +264,81 @@ def classify_tool_sector(name: str, desc: str) -> Tuple[str, str]:
 
 
 def fetch_github_daily_trending(proxies: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
-    """Scrapes https://github.com/trending?since=daily for true 24-hour surging AI repos."""
+    """Scrapes GitHub daily trending (main + Python + TypeScript) for true 24-hour surging AI/Skill/GameDev repos."""
     results: List[Dict[str, Any]] = []
-    try:
-        resp = requests.get(
-            "https://github.com/trending?since=daily",
-            headers=HEADERS,
-            proxies=proxies,
-            timeout=15,
-        )
-        if resp.status_code != 200:
-            return results
-        page = resp.text
-        articles = re.findall(r"<article[^>]*class=\"Box-row\"[^>]*>(.*?)</article>", page, re.S)
-        now_iso = datetime.now(timezone.utc).isoformat()
-
-        for block in articles:
-            repo_m = re.search(r'<h2[^>]*>.*?href="/([^/"]+/[^/"]+)"', block, re.S)
-            if not repo_m:
+    seen_fn: set[str] = set()
+    trending_urls = (
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/python?since=daily",
+        "https://github.com/trending/typescript?since=daily",
+    )
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for t_url in trending_urls:
+        try:
+            resp = requests.get(t_url, headers=HEADERS, proxies=proxies, timeout=15)
+            if resp.status_code != 200:
                 continue
-            full_name = repo_m.group(1).strip()
-            name = full_name.split("/")[-1]
-            low_name = full_name.lower()
-            if any(b in low_name for b in BANNED_REPO_PATTERNS):
-                continue
+            articles = re.findall(r"<article[^>]*class=\"Box-row\"[^>]*>(.*?)</article>", resp.text, re.S)
 
-            desc_m = re.search(r'<p[^>]*class="[^"]*col-9[^"]*"[^>]*>(.*?)</p>', block, re.S)
-            if not desc_m:
-                desc_m = re.search(r"<p[^>]*>(.*?)</p>", block, re.S)
-            desc = re.sub(r"<[^>]+>", "", html.unescape(desc_m.group(1))).strip() if desc_m else ""
-            desc = re.sub(r"\s+", " ", desc)
-            # Strip accidental GitHub header button text if fallback <p> matched
-            desc = re.sub(r"^(?:Sponsor\s+)?Star\s+[\w.-]+\s*/\s*[\w.-]+\s*", "", desc, flags=re.I).strip()
-            if not AI_RELEVANCE_RE.search(f"{full_name} {desc}"):
-                continue
+            for block in articles:
+                repo_m = re.search(r'<h2[^>]*>.*?href="/([^/"]+/[^/"]+)"', block, re.S)
+                if not repo_m:
+                    continue
+                full_name = repo_m.group(1).strip()
+                if full_name.lower() in seen_fn:
+                    continue
+                name = full_name.split("/")[-1]
 
-            today_m = re.search(r"([\d,]+)\s+stars\s+today", block, re.I)
-            stars_today = int(today_m.group(1).replace(",", "")) if today_m else 0
+                desc_m = re.search(r'<p[^>]*class="[^"]*col-9[^"]*"[^>]*>(.*?)</p>', block, re.S)
+                if not desc_m:
+                    desc_m = re.search(r"<p[^>]*>(.*?)</p>", block, re.S)
+                desc = re.sub(r"<[^>]+>", "", html.unescape(desc_m.group(1))).strip() if desc_m else ""
+                desc = re.sub(r"\s+", " ", desc)
+                # Strip accidental GitHub header button text if fallback <p> matched
+                desc = re.sub(r"^(?:Sponsor\s+)?Star\s+[\w.-]+\s*/\s*[\w.-]+\s*", "", desc, flags=re.I).strip()
 
-            total_m = re.search(r'href="/' + re.escape(full_name) + r'/stargazers"[^>]*>(.*?)</a>', block, re.S)
-            total_stars = 0
-            if total_m:
-                raw_tot = re.sub(r"<[^>]+>", "", total_m.group(1)).replace(",", "").strip()
-                if raw_tot.isdigit():
-                    total_stars = int(raw_tot)
+                today_m = re.search(r"([\d,]+)\s+stars\s+today", block, re.I)
+                stars_today = int(today_m.group(1).replace(",", "")) if today_m else 0
 
-            if stars_today < 40 and total_stars < 300:
-                continue
+                total_m = re.search(r'href="/' + re.escape(full_name) + r'/stargazers"[^>]*>(.*?)</a>', block, re.S)
+                total_stars = 0
+                if total_m:
+                    raw_tot = re.sub(r"<[^>]+>", "", total_m.group(1)).replace(",", "").strip()
+                    if raw_tot.isdigit():
+                        total_stars = int(raw_tot)
 
-            sector_en, sector_zh = classify_tool_sector(name, desc)
-            surge_score = 50.0 + stars_today / 10.0 + min(20.0, total_stars / 2500.0)
-            metric_label = f"+{stars_today:,} ★/24h" if stars_today > 0 else f"⭐ {total_stars:,}"
+                if is_banned_tool_repo(full_name, desc, stars=total_stars):
+                    continue
+                if not AI_RELEVANCE_RE.search(f"{full_name} {desc}"):
+                    continue
+                if stars_today < 40 and total_stars < 300:
+                    continue
 
-            results.append(
-                {
-                    "id": _make_tool_id("github", full_name),
-                    "platform": "GitHub",
-                    "name": name,
-                    "full_name": full_name,
-                    "desc_en": desc or f"Trending open-source AI project {full_name} on GitHub.",
-                    "url": f"https://github.com/{full_name}",
-                    "cover_image": f"https://opengraph.githubassets.com/1/{full_name}",
-                    "sector_en": sector_en,
-                    "sector_zh": sector_zh,
-                    "metric_en": metric_label,
-                    "metric_zh": metric_label,
-                    "surge_score": surge_score,
-                    "published_at": now_iso,
-                }
-            )
-    except Exception as exc:
-        print(f"  ⚠️ [Daily Tools · GitHub Daily] Fetch error: {exc}")
+                seen_fn.add(full_name.lower())
+                clean_desc = _clean_english_desc(desc, full_name)
+                sector_en, sector_zh = classify_tool_sector(name, clean_desc)
+                surge_score = 50.0 + stars_today / 10.0 + min(20.0, total_stars / 2500.0)
+                metric_label = f"+{stars_today:,} ★/24h" if stars_today > 0 else f"⭐ {total_stars:,}"
+
+                results.append(
+                    {
+                        "id": _make_tool_id("github", full_name),
+                        "platform": "GitHub",
+                        "name": name,
+                        "full_name": full_name,
+                        "desc_en": clean_desc,
+                        "url": f"https://github.com/{full_name}",
+                        "cover_image": f"https://opengraph.githubassets.com/1/{full_name}",
+                        "sector_en": sector_en,
+                        "sector_zh": sector_zh,
+                        "metric_en": metric_label,
+                        "metric_zh": metric_label,
+                        "surge_score": surge_score,
+                        "published_at": now_iso,
+                    }
+                )
+        except Exception as exc:
+            print(f"  ⚠️ [Daily Tools · GitHub Daily] Fetch error ({t_url}): {exc}")
     return results
 
 
@@ -496,17 +653,18 @@ def _dedup_and_balance_top_tools(
 
 
 def fetch_daily_surging_ai_tools(limit: int = 12) -> List[Dict[str, Any]]:
-    """Fetches & ranks fresh daily 24h surging AI tools across 4 live sources."""
+    """Fetches & ranks fresh daily 24h surging AI tools across 5 live signals (incl. X-tweet mined GitHub repos)."""
     proxies = _get_proxies()
     gh = fetch_github_daily_trending(proxies)
+    tw_gh = fetch_github_repos_from_tweets(proxies=proxies, min_stars=250, max_repos=10)
     hf = fetch_hf_trending_spaces(proxies)
     ph = fetch_product_hunt_daily_ai(proxies)
     hn = fetch_hn_show_ai_tools(proxies)
     print(
         f"🔥 [Daily 24h Tools Radar] Live fetch: "
-        f"GitHubDaily={len(gh)}, HFSpaces={len(hf)}, ProductHunt={len(ph)}, ShowHN={len(hn)}"
+        f"GitHubDaily={len(gh)}, TweetMinedGH={len(tw_gh)}, HFSpaces={len(hf)}, ProductHunt={len(ph)}, ShowHN={len(hn)}"
     )
-    return _dedup_and_balance_top_tools(gh + hf + ph + hn, limit=limit, translate=True, proxies=proxies)
+    return _dedup_and_balance_top_tools(gh + tw_gh + hf + ph + hn, limit=limit, translate=True, proxies=proxies)
 
 
 if __name__ == "__main__":

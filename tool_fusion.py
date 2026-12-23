@@ -205,19 +205,28 @@ def is_valid_tool_candidate(it: Dict[str, Any]) -> bool:
     if any(f"/{bad}?" in u_str or f"/{bad}/" in u_str or u_str.endswith(f"/{bad}") for bad in BAD_TOOL_REPO_NAMES):
         return False
 
-    # 2. Keyword/Regex gate for non-tool repositories
-    banned_kw = [
-        "awesome-", "interview", "roadmap", "tutorial", "papers-with",
-        "-skills", "prompts-", "prompt-", "cheatsheet", "free-api",
-        "plugins", "-plugins", "collection", "starter-kit", "course",
-        "boilerplate"
+    # 2. Keyword/Regex gate for non-tool repositories (allow verified high-star Agent Skills/Plugins/MCP/GameDev packs)
+    stars_hint = int(it.get("stars") or (it.get("metrics") or {}).get("stars") or 0)
+    is_curated_pack = str(it.get("collection") or "") == "gamedev_ai_studio"
+    hard_banned_kw = [
+        "interview", "roadmap", "tutorial", "papers-with",
+        "prompts-", "prompt-", "cheatsheet", "free-api",
+        "collection", "starter-kit", "course", "boilerplate",
     ]
-    if any(bad in app_nm for bad in banned_kw):
+    if any(bad in app_nm for bad in hard_banned_kw):
         return False
-    # Check url tail
     last_seg = u_str.split('/')[-1].split('?')[0]
-    if any(bad in last_seg for bad in banned_kw):
+    if any(bad in last_seg for bad in hard_banned_kw):
         return False
+    if not is_curated_pack:
+        try:
+            from scripts.daily_tools_radar import is_banned_tool_repo
+            desc_hint = str(it.get("summary_en") or it.get("content_snippet") or "")
+            if is_banned_tool_repo(f"{app_nm} {u_str}", desc_hint, stars=stars_hint):
+                return False
+        except Exception:
+            if any(bad in app_nm or bad in last_seg for bad in ("awesome-", "-skills", "plugins", "-plugins")):
+                return False
 
     # 3. Minimum stars check for GitHub tools
     if it.get("tool_origin") == "github":

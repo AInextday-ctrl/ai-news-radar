@@ -1633,8 +1633,10 @@ def _scrape_github_weekly_trending_map(out_repos: Optional[List[Dict[str, Any]]]
         "https://github.com/trending/python?since=weekly",
         "https://github.com/trending/typescript?since=weekly",
         "https://github.com/trending/rust?since=weekly",
+        "https://github.com/trending/c%23?since=weekly",
+        "https://github.com/trending/c++?since=weekly",
     ]
-    ai_kws = ["ai", "agent", "llm", "gpt", "claude", "mcp", "model", "chat", "rag", "code", "coding", "cursor", "copilot", "voice", "vision", "video", "image", "diffusion", "prompt", "workflow", "automation", "memory", "browser", "search", "inference", "deep", "neural", "open", "studio", "bot", "assistant"]
+    ai_kws = ["ai", "agent", "llm", "gpt", "claude", "codex", "mcp", "skill", "skills", "model", "chat", "rag", "code", "coding", "cursor", "copilot", "voice", "vision", "video", "image", "music", "audio", "3d", "unity", "godot", "unreal", "blender", "gamedev", "diffusion", "prompt", "workflow", "automation", "memory", "browser", "search", "inference", "deep", "neural", "open", "studio", "bot", "assistant"]
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"}
     try:
         with httpx.Client(headers=headers, timeout=8.0, follow_redirects=True) as client:
@@ -1881,9 +1883,9 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
     from processor import free_translate_zh, has_chinglish_seams, strip_chinglish_to_english
     items = []
     seen_urls = set()
-    banned_keywords = ["flux", "dalle-mini", "illusiondiffusion", "latent-consistency", "sd-webui", "stable-diffusion-v1", "awesome-", "interview", "tutorial", "course", "roadmap", "book", "papers"]
+    banned_keywords = ["flux", "dalle-mini", "illusiondiffusion", "latent-consistency", "sd-webui", "stable-diffusion-v1", "interview", "tutorial", "course", "roadmap", "book", "papers-we-love"]
     ai_relevance_re = re.compile(
-        r'\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|webgpu|ollama|vllm|gguf|lora|embedding|neural|model|models|chatbot|ai\s+chat|chat\s+with\s+(?:ai|pdf|docs|data)|assistant|automation|autonomous|skill|skills|harness|aigc)\b',
+        r'\b(ai|llm|llms|gpt|claude|gemini|deepseek|qwen|openai|anthropic|agent|agents|agentic|mcp|rag|prompt|diffusion|vlm|tts|asr|whisper|voice|copilot|codex|cursor|comfyui|webgpu|ollama|vllm|gguf|lora|embedding|neural|model|models|chatbot|ai\s+chat|chat\s+with\s+(?:ai|pdf|docs|data)|assistant|automation|autonomous|skill|skills|plugin|harness|aigc|gamedev|game\s+dev|game\s+studio|unity|godot|unreal|blender|modder|music\s+gen|audio\s+gen|3d\s+gen)\b',
         re.I
     )
 
@@ -1920,12 +1922,18 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                 pass
             d14 = (server_now - timedelta(days=14)).strftime("%Y-%m-%d")
             d30 = (server_now - timedelta(days=30)).strftime("%Y-%m-%d")
+            d45 = (server_now - timedelta(days=45)).strftime("%Y-%m-%d")
+            d60 = (server_now - timedelta(days=60)).strftime("%Y-%m-%d")
             d7 = (server_now - timedelta(days=7)).strftime("%Y-%m-%d")
 
             search_queries = [
                 f"https://api.github.com/search/repositories?q=ai+agent+created:>{d14}+stars:>180&sort=stars&order=desc&per_page=20",
                 f"https://api.github.com/search/repositories?q=mcp+created:>{d30}+stars:>200&sort=stars&order=desc&per_page=20",
                 f"https://api.github.com/search/repositories?q=topic:ai-agent+pushed:>{d7}+stars:>500&sort=stars&order=desc&per_page=20",
+                f"https://api.github.com/search/repositories?q=topic:agent-skills+pushed:>{d45}+stars:>300&sort=stars&order=desc&per_page=15",
+                f"https://api.github.com/search/repositories?q=topic:claude-code+pushed:>{d30}+stars:>300&sort=stars&order=desc&per_page=15",
+                f"https://api.github.com/search/repositories?q=(unity+OR+godot+OR+unreal+OR+blender)+(mcp+OR+ai+OR+agent+OR+skills)+pushed:>{d60}+stars:>300&sort=stars&order=desc&per_page=15",
+                f"https://api.github.com/search/repositories?q=(gamedev+OR+%22game+studio%22+OR+%22music+generation%22)+(ai+OR+agent+OR+claude+OR+diffusion)+pushed:>{d60}+stars:>300&sort=stars&order=desc&per_page=15",
             ]
             for url in search_queries:
                 try:
@@ -1943,36 +1951,65 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                     print(f"  ⚠️ [GitHub Tools] 查询异常: {inner_e}")
                     continue
 
+            # 3. Mine GitHub repos referenced in viral X/celebrity posts (non-fatal)
+            try:
+                from scripts.daily_tools_radar import extract_github_repos_from_tweets
+                latest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "latest_news.json")
+                if os.path.exists(latest_path):
+                    with open(latest_path, "r", encoding="utf-8") as lf:
+                        ldata = json.load(lf)
+                    tw_list = list((ldata.get("grouped") or {}).get("celebrity") or []) + list((ldata.get("grouped") or {}).get("viral_posts") or [])
+                    for slug in extract_github_repos_from_tweets(tw_list, max_repos=12):
+                        r_meta = client.get(f"https://api.github.com/repos/{slug}")
+                        if r_meta.status_code == 403:
+                            break
+                        if r_meta.status_code != 200:
+                            continue
+                        repo_obj = r_meta.json()
+                        r_url = repo_obj.get("html_url", "")
+                        if r_url and r_url not in seen_urls and int(repo_obj.get("stargazers_count") or 0) >= 300:
+                            seen_urls.add(r_url)
+                            raw_candidates.append(repo_obj)
+            except Exception as tw_err:
+                print(f"  ⚠️ [GitHub Tools] X推文仓库反抽跳过: {tw_err}")
+
         scored_items = []
+        from scripts.daily_tools_radar import is_banned_tool_repo, _clean_english_desc
         for repo in raw_candidates:
             repo_url = repo.get("html_url", "")
             name = repo.get("name", "")
             full_name = (repo.get("full_name") or "").strip()
             raw_desc = (repo.get("description") or "").strip()
+            topics_txt = " ".join(str(tp) for tp in (repo.get("topics") or []))
+            stars = int(repo.get("stargazers_count") or 0)
+            forks = int(repo.get("forks_count") or 0)
+            if stars < 200:
+                continue
 
             clean_repo_name = name.lower().strip()
             clean_full_name = full_name.lower().strip()
             if clean_repo_name in BAD_TOOL_REPO_NAMES or clean_full_name in BAD_TOOL_REPO_NAMES:
                 continue
-            if any(bad in clean_repo_name for bad in ["awesome-", "prompt-", "prompts-", "-skills", "skills", "cheatsheet", "roadmap", "interview", "papers-with", "plugins", "-plugins", "free-api"]):
+            if any(bad in clean_repo_name for bad in ["prompt-", "prompts-", "cheatsheet", "roadmap", "interview", "papers-with", "free-api"]):
+                continue
+            if is_banned_tool_repo(full_name, f"{raw_desc} {topics_txt}", stars=stars):
                 continue
 
-            # 严格英文抓取门禁：不爬取非英文描述或无描述仓库
+            # Ensure strictly English _en description (allow high-star bilingual/empty repos like EpicGames & guizang via sanitized EN fallback)
             if not is_primarily_english(raw_desc) or not is_primarily_english(name):
-                continue
+                if stars >= 500 and is_primarily_english(name):
+                    description_en = _clean_english_desc(raw_desc, full_name)
+                else:
+                    continue
+            else:
+                description_en = raw_desc
 
-            description_en = raw_desc
-            combined = f"{name} {description_en}".lower()
+            combined = f"{name} {description_en} {topics_txt}".lower()
 
             # 过滤非 AI 通用仓库、纯列表/教程/面试题等非工具项目及过时模型
             if not ai_relevance_re.search(combined):
                 continue
-            if any(bad in combined for bad in banned_keywords) or name.lower().startswith("awesome-"):
-                continue
-
-            stars = int(repo.get("stargazers_count") or 0)
-            forks = int(repo.get("forks_count") or 0)
-            if stars < 200:
+            if any(bad in combined for bad in banned_keywords):
                 continue
 
             created_raw = repo.get("created_at") or repo.get("pushed_at")
@@ -2097,9 +2134,9 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                 "tags": [scenario, "开源免费", "本周飙升"]
             }))
 
-        # 按 7 天新增 Stars 增速与多维实用分降序排列，仅取 Top 20 精品
+        # 按 7 天新增 Stars 增速与多维实用分降序排列，仅取 Top 25 精品
         scored_items.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        items = [it for _, _, it in scored_items[:20]]
+        items = [it for _, _, it in scored_items[:25]]
 
         # 并发极速补全 Top 20 开源工具的精炼中文解析
         def _enrich_single_tool_zh(it: Dict[str, Any]) -> Dict[str, Any]:
