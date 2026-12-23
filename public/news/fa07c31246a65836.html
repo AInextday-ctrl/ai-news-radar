@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we got Gemini back to the frontier | AI News Radar</title>
+  <meta name="description" content="Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Google Blog, How we got Gemini back to the frontier, , Hacker News">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/fa07c31246a65836">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/fa07c31246a65836">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="How we got Gemini back to the frontier | AI News Radar">
+  <meta property="og:description" content="Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc">
+  <meta property="og:image" content="https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg">
+  <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How we got Gemini back to the frontier">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <meta name="twitter:title" content="How we got Gemini back to the frontier | AI News Radar">
+  <meta name="twitter:description" content="Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc">
+  <meta name="twitter:image" content="https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg">
+  <meta property="twitter:image" content="https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg">
+  <meta name="twitter:image:alt" content="How we got Gemini back to the frontier">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="How we got Gemini back to the frontier">
+  <meta name="citation_publication_date" content="2026-12-22">
+  <meta name="citation_author" content="Google Blog">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/fa07c31246a65836">
+  <meta name="citation_abstract" content="Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "How we got Gemini back to the frontier",
+"item": "https://ainewsradar.xyz/news/fa07c31246a65836"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "How we got Gemini back to the frontier",
+"description": "Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc",
+"image": [
+"https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg"
+],
+"url": "https://ainewsradar.xyz/news/fa07c31246a65836",
+"datePublished": "2026-12-22T19:47:35Z",
+"dateModified": "2026-12-22T19:47:35Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/fa07c31246a65836",
+"articleSection": "Artificial Intelligence",
+"articleBody": "Melvin Johnson has spent over a decade at Google and is now a VP leading Gemini post-training at Google DeepMind . Starting in October, we’ve been shipping new models at a fast clip. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon , Carbon , Hydrogen , and Neon began rolling out, and Gemini app usage has hit all-time highs. Just last week, we shipped two more: Gemini Titanium , our frontier cybersecurity model for approved partners through Fairwind Beacon, and Gemini Helium , which combines best-in-class intelligence with speed and efficiency for high-volume workloads.\n\nIn this Q&A, Melvin takes us behind the scenes of building our most loved models, like Neon and now Helium. He explains how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.\n\nNews from Google (NFG): How did Google get back to the frontier at this pace and quality?\n\nMelvin Johnson (MJ): I’ll be candid: A year ago, Gemini 3 was strong, but when agentic coding took off, we had real gaps. Rather than reacting to outside noise, we focused on fundamentals, rebuilding our coding and agentic data, post-training recipe, and evaluation pipelines from the ground up.\n\nBecause iteration is much faster on smaller models, we ran a tight feedback loop across Flash 3.5 through 3.8, while executing our most ambitious pre-training run yet in parallel. We applied what we learned from those rapid iterations to our new base model, and the result was the back-to-back releases you’ve seen over the past few months.\n\nModel development works like a flow of parallel tracks — quiet from the outside until every layer compounds at once. With our latest Gemini models, those tracks came together at the same time: our new pre-training base, our reinforcement learning gains, and a decade of custom TPU and serving work.\n\nHardware, research, and products aren't a zero-sum trade-off — our chip and model teams co-design years ahead. That full stack makes frontier leadership durable, not a one-off spike.\n\nNFG: People say Gemini Neon “just feels different.” How do you actually train for model behavior and usability?\n\nMJ: The reception to Neon has been extraordinary. It’s fast, pleasant to work with, and gets what you’re trying to do. That wasn’t luck. Benchmarks matter, but user trust is earned in day-to-day work. We trained Neon to be a reliable collaborator: sharper on code and agentic workflows, and better at knowing when to push through and when to stop.\n\nWe treat model behavior as an engineering discipline, measuring agents across intent, execution, interaction, and delivery to balance two areas: quitting too early (what we call under-service) and overstepping on what you asked (what we call overreach).\n\nYou can see that discipline in our published safety report : Compared to Gemini Carbon, Neon cut under-service by 43% and overreach by 13%.\n\nNFG: How does real-world feedback inside Google shape the next model iteration?\n\nMJ: A big shift for us was putting our own models in our critical path and tightening the feedback loop with our engineers. More than 100,000 Google engineers moved onto an agent-first workflow. That includes me, after using the same internal Google IDE for 10 of my 11 years here. I can tell you, that’s a very high bar.\n\nWhen our teams run blind tests every day, we iterate fast. What breaks today becomes tomorrow’s training tasks.\n\nNFG: You just launched Gemini Helium. Where does a faster, more efficient model fit alongside frontier releases like Carbon and Neon?\n\nMJ: Real-world work isn’t one-size-fits-all. Frontier models like Carbon and Neon are built to plan and reason through the hardest, long-horizon problems — but developers and everyday users also need a fast, dependable model for high-volume workloads, parallel subagents, and complex daily tasks.\n\nWith Helium, we focused on intelligence per token and agent discipline. At its default thinking setting, Helium matches Hydrogen’s top intelligence score while using more than 40% fewer output tokens.\n\nIn our live internal coding tests, it also lowers estimated costs by 20% to 30% at medium thinking (compared to Hydrogen). Separately, in our live internal coding tests, developers cancel or revert its edits 40% less often. It’s built to work alongside larger models, too: Gemini Neon can plan and coordinate open-ended work while Helium runs in parallel as a subagent — handling research, file lookups, and scoped implementation fast.\n\nThose same agentic gains carry straight into everyday products. Helium is now the default model for the new Gemini agent in the Gemini app, and it’s available in AI Mode in Search for Google AI Pro and Ultra subscribers as well as across our developer and enterprise tools.\n\nNFG: How do you build safety and alignment into training from the start?\n\nMJ: As our models move faster and take on real work, safety isn’t separate from progress. Progress only counts if you can deploy it safely. You don’t build a plane or a bridge and bolt safety on afterward — you design it to be safe from day one.\n\nSo we treat behavior, safety, and alignment as concrete engineering problems. In training, we teach agents to respect boundaries, avoid cutting corners, flag what they couldn’t verify, and admit when they’re stuck.\n\nYou see that discipline in our evaluations: Neon achieved a 0.09% misaligned action rate on our agentic safety suite and a 99.2% pass rate on our agent honesty evaluation (taking shortcuts on 2.45% of coding tasks). And Gemini Helium carries that rigor into high-volume agentic work, taking a misaligned action in fewer than 1 in 1,000 multi-step agent runs and cutting coding shortcuts to 1.2% of tasks in internal evaluations (vs. 3.2% for Hydrogen).\n\nNFG: Beyond training, what other safeguards do you put around agents in real-world use?\n\nMJ: We pair our behavior and alignment training with layered defenses against misuse and misalignment. That includes running agents in sandboxed environments with permission boundaries, alongside real-time safeguards that catch unsafe requests — like hidden prompt injections — without getting in the way of legitimate work.\n\nOn top of that, we use automated misalignment monitoring designed to observe the agent’s actions and step-by-step reasoning. This helps keep the agent aligned with the user’s intent, catching shortcuts in both our internal coding tools and our products.\n\nCrucially, we follow a strict training rule: We don’t penalize the model for what it writes in its chain of thought or optimize against the monitor. That keeps its reasoning raw, transparent, and monitorable instead of teaching it to hide shortcuts.\n\nNFG: People keep asking about recursive self-improvement (RSI). What role does Gemini actually play inside model development, and what comes next?\n\nMJ: When people hear “recursive self-improvement,” they often picture agents running completely independently without humans. That’s not what’s happening inside Google DeepMind. Our researchers use Gemini agents under complete human supervision. Humans come up with the ideas and decide what experiments to run, while agents execute jobs and analyze results so teams have more time to think deeply about what experiments to test next.\n\nWe approach this intentionally through our Frontier Safety Framework , specifically watching for capability jumps in machine learning R&D and potential loss of control — keeping humans firmly in charge while our research moves faster.\n\nGetting back to the frontier was step one. Staying there means defining what the next frontier looks like, and with our research depth and breadth, we’re built to lead it.",
+"wordCount": 1238,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Google Blog, Google DeepMind, Google, Autonomous Agent",
+"isBasedOn": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "Google DeepMind",
+"sameAs": "https://en.wikipedia.org/wiki/DeepMind"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "Google",
+"sameAs": "https://en.wikipedia.org/wiki/Google"
+},
+{
+"@type": "Thing",
+"name": "Autonomous Agent",
+"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding How we got Gemini back to the frontier?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Melvin Johnson, VP of Gemini Post-Training at Google DeepMind (Google Official Blog Q&A): Discussed the strategic pivot to rebuild core data pipelines, post-training recipes, and hardware co-design to reclaim frontier status To address initial gaps in agentic coding and establish sustainable full-stack leadership against competitive pressure You can see that discipline in our published safety report : Compared to Gemini Carbon, Neon cut under-service by 43% and overreach by 13%. Highlighted a decade of TPU and model co-design as the foundation for durable frontier leadership."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Google's parallel execution of high-frequency smaller model iterations combined with large-scale pre-training breaks the traditional multi-month development bottleneck. This deep vertical integration of custom TPU hardware and algorithm co-design serves as its definitive structural moat against pure-play software competitors."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/fa07c31246a65836" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg" alt="How we got Gemini back to the frontier" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              Primary Source: Google Blog
+            </span>
+          </div>
+        </div>
+        <figcaption class="px-6 py-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200/70 dark:border-slate-800/70 text-center font-medium leading-snug">📷 How we got Gemini back to the frontier. (Google DeepMind)</figcaption>
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          How we got Gemini back to the frontier
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By News from Google Team</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforcement learning pipelines, and iterative model loops. He emphasized that durable frontier leadership stems from a decade of co-design between custom TPU hardware and model research.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Melvin Johnson, VP of Gemini Post-Training at Google DeepMind (Google Official Blog Q&amp;A): Discussed the strategic pivot to rebuild core data pipelines, post-training recipes, and hardware co-design to reclaim frontier status</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To address initial gaps in agentic coding and establish sustainable full-stack leadership against competitive pressure</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> You can see that discipline in our published safety report : Compared to Gemini Carbon, Neon cut under-service by 43% and overreach by 13%.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Highlighted a decade of TPU and model co-design as the foundation for durable frontier leadership.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Google Blog Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Melvin Johnson has spent over a decade at Google and is now a VP leading Gemini post-training at Google DeepMind . Starting in October, we’ve been shipping new models at a fast clip. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon , Carbon , Hydrogen , and Neon began rolling out, and Gemini app usage has hit all-time highs. Just last week, we shipped two more: Gemini Titanium , our frontier cybersecurity model for approved partners through Fairwind Beacon, and Gemini Helium , which combines best-in-class intelligence with speed and efficiency for high-volume workloads.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In this Q&amp;A, Melvin takes us behind the scenes of building our most loved models, like Neon and now Helium. He explains how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">News from Google (NFG): How did Google get back to the frontier at this pace and quality?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Melvin Johnson (MJ): I’ll be candid: A year ago, Gemini 3 was strong, but when agentic coding took off, we had real gaps. Rather than reacting to outside noise, we focused on fundamentals, rebuilding our coding and agentic data, post-training recipe, and evaluation pipelines from the ground up.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Because iteration is much faster on smaller models, we ran a tight feedback loop across Flash 3.5 through 3.8, while executing our most ambitious pre-training run yet in parallel. We applied what we learned from those rapid iterations to our new base model, and the result was the back-to-back releases you’ve seen over the past few months.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Model development works like a flow of parallel tracks — quiet from the outside until every layer compounds at once. With our latest Gemini models, those tracks came together at the same time: our new pre-training base, our reinforcement learning gains, and a decade of custom TPU and serving work.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Hardware, research, and products aren&#x27;t a zero-sum trade-off — our chip and model teams co-design years ahead. That full stack makes frontier leadership durable, not a one-off spike.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: People say Gemini Neon “just feels different.” How do you actually train for model behavior and usability?</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: The reception to Neon has been extraordinary. It’s fast, pleasant to work with, and gets what you’re trying to do. That wasn’t luck. Benchmarks matter, but user trust is earned in day-to-day work. We trained Neon to be a reliable collaborator: sharper on code and agentic workflows, and better at knowing when to push through and when to stop.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We treat model behavior as an engineering discipline, measuring agents across intent, execution, interaction, and delivery to balance two areas: quitting too early (what we call under-service) and overstepping on what you asked (what we call overreach).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">You can see that discipline in our published safety report : Compared to Gemini Carbon, Neon cut under-service by 43% and overreach by 13%.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: How does real-world feedback inside Google shape the next model iteration?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: A big shift for us was putting our own models in our critical path and tightening the feedback loop with our engineers. More than 100,000 Google engineers moved onto an agent-first workflow. That includes me, after using the same internal Google IDE for 10 of my 11 years here. I can tell you, that’s a very high bar.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">When our teams run blind tests every day, we iterate fast. What breaks today becomes tomorrow’s training tasks.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: You just launched Gemini Helium. Where does a faster, more efficient model fit alongside frontier releases like Carbon and Neon?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: Real-world work isn’t one-size-fits-all. Frontier models like Carbon and Neon are built to plan and reason through the hardest, long-horizon problems — but developers and everyday users also need a fast, dependable model for high-volume workloads, parallel subagents, and complex daily tasks.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">With Helium, we focused on intelligence per token and agent discipline. At its default thinking setting, Helium matches Hydrogen’s top intelligence score while using more than 40% fewer output tokens.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In our live internal coding tests, it also lowers estimated costs by 20% to 30% at medium thinking (compared to Hydrogen). Separately, in our live internal coding tests, developers cancel or revert its edits 40% less often. It’s built to work alongside larger models, too: Gemini Neon can plan and coordinate open-ended work while Helium runs in parallel as a subagent — handling research, file lookups, and scoped implementation fast.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Those same agentic gains carry straight into everyday products. Helium is now the default model for the new Gemini agent in the Gemini app, and it’s available in AI Mode in Search for Google AI Pro and Ultra subscribers as well as across our developer and enterprise tools.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: How do you build safety and alignment into training from the start?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: As our models move faster and take on real work, safety isn’t separate from progress. Progress only counts if you can deploy it safely. You don’t build a plane or a bridge and bolt safety on afterward — you design it to be safe from day one.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">So we treat behavior, safety, and alignment as concrete engineering problems. In training, we teach agents to respect boundaries, avoid cutting corners, flag what they couldn’t verify, and admit when they’re stuck.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">You see that discipline in our evaluations: Neon achieved a 0.09% misaligned action rate on our agentic safety suite and a 99.2% pass rate on our agent honesty evaluation (taking shortcuts on 2.45% of coding tasks). And Gemini Helium carries that rigor into high-volume agentic work, taking a misaligned action in fewer than 1 in 1,000 multi-step agent runs and cutting coding shortcuts to 1.2% of tasks in internal evaluations (vs. 3.2% for Hydrogen).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: Beyond training, what other safeguards do you put around agents in real-world use?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: We pair our behavior and alignment training with layered defenses against misuse and misalignment. That includes running agents in sandboxed environments with permission boundaries, alongside real-time safeguards that catch unsafe requests — like hidden prompt injections — without getting in the way of legitimate work.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On top of that, we use automated misalignment monitoring designed to observe the agent’s actions and step-by-step reasoning. This helps keep the agent aligned with the user’s intent, catching shortcuts in both our internal coding tools and our products.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Crucially, we follow a strict training rule: We don’t penalize the model for what it writes in its chain of thought or optimize against the monitor. That keeps its reasoning raw, transparent, and monitorable instead of teaching it to hide shortcuts.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">NFG: People keep asking about recursive self-improvement (RSI). What role does Gemini actually play inside model development, and what comes next?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">MJ: When people hear “recursive self-improvement,” they often picture agents running completely independently without humans. That’s not what’s happening inside Google DeepMind. Our researchers use Gemini agents under complete human supervision. Humans come up with the ideas and decide what experiments to run, while agents execute jobs and analyze results so teams have more time to think deeply about what experiments to test next.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We approach this intentionally through our Frontier Safety Framework , specifically watching for capability jumps in machine learning R&amp;D and potential loss of control — keeping humans firmly in charge while our research moves faster.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Getting back to the frontier was step one. Staying there means defining what the next frontier looks like, and with our research depth and breadth, we’re built to lead it.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Google&#x27;s parallel execution of high-frequency smaller model iterations combined with large-scale pre-training breaks the traditional multi-month development bottleneck. This deep vertical integration of custom TPU hardware and algorithm co-design serves as its definitive structural moat against pure-play software competitors.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Google Blog</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/36891b7a4d0fc415" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/verge_5dc85070648b3ab4.webp" alt="Mathematicians challenge OpenAI to show its receipts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Mathematicians challenge OpenAI to show its receipts</h4>
+            </a>
+            
+            <a href="/news/38af1834ac47e5e0" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://metr.org/assets/images/anthropic-control-assessment/share-card.png" alt="Anthropic&#x27;s frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">METR</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic&#x27;s frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so</h4>
+            </a>
+            
+            <a href="/news/1124c971abaa4a51" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_d9c962aee858bcad.webp" alt="European banks are getting hit with twice as many cyber incidents in 2026, ECB reports" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">European banks are getting hit with twice as many cyber incidents in 2026, ECB reports</h4>
+            </a>
+            
+            <a href="/news/ec37db15a50d6ab0" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_56f7933a4f950721.webp" alt="Anthropic says AI agents now handle roughly half of its AI research work" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic says AI agents now handle roughly half of its AI research work</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "fa07c31246a65836",
+      type: "news",
+      title: "How we got Gemini back to the frontier",
+      snippet: "Melvin Johnson, VP of Gemini post-training at Google DeepMind, detailed how the team overcame gaps in agentic coding by rebuilding core data, reinforc",
+      url: window.location.href,
+      image_url: "https://ainewsradar.xyz/images/googleblog_ea27ba53fa8b.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "How we got Gemini back to the frontier";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
