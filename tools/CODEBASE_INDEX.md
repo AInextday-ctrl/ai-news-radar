@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-23 01:56:53 UTC` | **代码文件**: `175` 个 | **索引符号**: `2408` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-23 06:44:21 UTC` | **代码文件**: `175` 个 | **索引符号**: `2410` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -39,7 +39,7 @@
 - [`crawlers/cbsnews_crawler.py`](../crawlers/cbsnews_crawler.py) (31.1 KB): `is_cbsnews_url, crawl_cbsnews`
 - [`crawlers/cnbc_crawler.py`](../crawlers/cnbc_crawler.py) (27.9 KB): `is_cnbc_url, crawl_cnbc`
 - [`crawlers/coindesk_crawler.py`](../crawlers/coindesk_crawler.py) (34.7 KB): `is_coindesk_url, crawl_coindesk`
-- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (93.7 KB): `is_blocked_syndication_target, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise...`
+- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (93.8 KB): `is_blocked_syndication_target, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo, is_paywall_or_login_noise...`
 - [`crawlers/decoder_crawler.py`](../crawlers/decoder_crawler.py) (38.8 KB): `is_decoder_url, crawl_decoder`
 - [`crawlers/deepmind_crawler.py`](../crawlers/deepmind_crawler.py) (25.2 KB): `is_deepmind_url, extract_deepmind_slug, clean_deepmind_title, extract_deepmind_author_from_title, clean_deepmind_paragraphs...`
 - [`crawlers/economist_crawler.py`](../crawlers/economist_crawler.py) (11.0 KB): `is_economist_url, crawl_economist`
@@ -143,7 +143,7 @@
 *Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
 
 - [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (125.8 KB): `resolvePendingTranslationMeta, parseTranslateStartPayload, sendCheckinPointsGateDm, sendTodayBriefingDm, aiTitleOf...`
-- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (106.2 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (108.4 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
 - [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (15.4 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getArticlePointCost, getQualityConfig...`
 - [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (11.7 KB): `processVipExpirations, pickDigestLangForSlot, pickFinanceProfileForSlot, maybePushScheduledDigest, maybePushFinanceDigest...`
 - [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (27.9 KB): `ensureDualTrackSchema, inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow...`
@@ -156,7 +156,7 @@
 - [`cloud_automation/telegram_bot_worker/src/telegram.js`](../cloud_automation/telegram_bot_worker/src/telegram.js) (12.9 KB): `escapeHtml, tgCall, sendMessage, editMessageText, editMessageReplyMarkup...`
 - [`cloud_automation/telegram_bot_worker/src/translator.js`](../cloud_automation/telegram_bot_worker/src/translator.js) (16.4 KB): `getGeminiModelChain, resetGeminiModelCacheForTests, parseJsonArray, getTranslateApiKeys, localizeArticlesBatch...`
 - [`cloud_automation/telegram_bot_worker/src/webapp.js`](../cloud_automation/telegram_bot_worker/src/webapp.js) (32.9 KB): `buildWebAppCorsHeaders, webAppJson, toHex, timingSafeHexEqual, hmacSha256Raw...`
-- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (223.5 KB): `fetch, makeDb, signMiniAppInitData`
+- [`cloud_automation/telegram_bot_worker/tests/core.test.mjs`](../cloud_automation/telegram_bot_worker/tests/core.test.mjs) (227.3 KB): `fetch, makeDb, signMiniAppInitData`
 
 ### 边缘网关、CI/CD 工作流与主机配置 (Edge Workers, Workflows & Cache Configs)
 *Cloudflare 反爬/路由 Worker、GitHub Actions 全自动更新与选品维护流水线、Firebase 与 Cloudflare Pages 缓存策略配置。*
@@ -268,18 +268,18 @@
 - **`data/github_stars_history.json`** (`128.5 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`98.3 KB`)
-- **`data/latest_news.json`** (`28.78 MB`)
+- **`data/latest_news.json`** (`28.91 MB`)
 - **`data/latest_wechat.json`** (`21.9 KB`)
 - **`data/master_archive.json`** (`81.57 MB`)
 - **`data/processed_news_ledger.json`** (`15.37 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`24.3 KB`)
-- **`public/data/latest_news.json`** (`685.4 KB`)
+- **`public/data/latest_news.json`** (`698.5 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.70 MB`)
-- **`data/finance/finance_ledger.json`** (`13.60 MB`)
+- **`data/finance/archive_finance_news.json`** (`12.68 MB`)
+- **`data/finance/finance_ledger.json`** (`13.58 MB`)
 - **`data/finance/finance_signals.jsonl`** (`104.3 KB`)
 - **`data/finance/finance_signals_feed.json`** (`104.9 KB`)
 - **`data/finance/latest_finance_news.json`** (`2.59 MB`)

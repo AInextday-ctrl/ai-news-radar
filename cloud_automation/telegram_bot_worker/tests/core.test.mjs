@@ -206,9 +206,9 @@ test("VIP briefing slice enforces News-first (<=3), 1 non-RT celebrity, and 1 pr
     { id: "n2", category: "news", is_premium: 1, published_at: "2026-12-14T11:00:00Z" },
     { id: "n3", category: "news", is_premium: 0, published_at: "2026-12-14T10:00:00Z" },
     { id: "n4", category: "news", is_premium: 1, published_at: "2026-12-14T13:00:00Z" },
-    { id: "c1", category: "celebrity", title_en: "RT @someone: retweet noise", published_at: "2026-12-14T13:30:00Z" },
-    { id: "c2", category: "celebrity", title_en: "Original deep insight on agents", published_at: "2026-12-14T12:30:00Z" },
-    { id: "c3", category: "celebrity", title_en: "Older insight", published_at: "2026-12-14T09:00:00Z" },
+    { id: "c1", category: "celebrity", source: "X · @some_user", title_en: "RT @someone: retweet noise on AI", published_at: "2026-12-14T13:30:00Z" },
+    { id: "c2", category: "celebrity", source: "X · @karpathy", title_en: "Original deep insight on AI agents", published_at: "2026-12-14T12:30:00Z" },
+    { id: "c3", category: "celebrity", source: "X · @ylecun", title_en: "Older AI insight", published_at: "2026-12-14T09:00:00Z" },
     { id: "f1", category: "freebies", published_at: "2026-12-14T13:00:00Z" },
     { id: "t1", category: "tools", published_at: "2026-12-14T12:00:00Z" },
   ];
@@ -3731,6 +3731,7 @@ test("first-tap channel translate enables auto-mirror DM subscription across fut
     assert.equal(flash2.mirror.sentMirror, 1);
     const autoDm9001 = tgCalls.find((c) => String(c.body.chat_id) === "9001");
     assert.ok(autoDm9001, "Expected 9001 to automatically receive 2nd breaking flash DM");
+    assert.equal(autoDm9001.body.disable_notification, true, "Auto-mirror background sync must stay silent");
     assert.ok((autoDm9001.body.caption || "").includes("频道实时转译同步"));
     assert.ok((autoDm9001.body.caption || "").includes("欧洲央行维持存款利率不变"));
     assert.equal(tgCalls.some((c) => String(c.body.chat_id) === "9002"), false);
@@ -4658,10 +4659,10 @@ test("Telegram push cooldowns enforce >=30m hard floor across AI/Finance public 
   assert.equal(clamped.financeVipCooldownMins, 30);
 
   const defaults = getQualityConfig({});
-  assert.equal(defaults.aiPublicFlashCooldownMins, 60);
-  assert.equal(defaults.aiVipCooldownMins, 45);
+  assert.equal(defaults.aiPublicFlashCooldownMins, 120);
+  assert.equal(defaults.aiVipCooldownMins, 180);
   assert.equal(defaults.financeBreakingCooldownMins, 90);
-  assert.equal(defaults.financeVipCooldownMins, 45);
+  assert.equal(defaults.financeVipCooldownMins, 180);
 
   const now = new Date("2026-12-20T12:00:00Z");
   const tenMinAgo = new Date(now.getTime() - 10 * 60 * 1000).toISOString();
@@ -4807,4 +4808,87 @@ test("isLowValueCelebrityArticle blocks multiline SaaS promo tweets with Try it 
     }),
     true
   );
+  // New promo/off-topic leaks caught in live D1 (@fotor_com, @pictoryai, @Schwarzenegger)
+  assert.equal(
+    isLowValueCelebrityArticle({
+      category: "celebrity",
+      source: "X · @fotor_com",
+      author: JSON.stringify({ handle: "@fotor_com", name: "Fotor", views: "20k", likes: "120" }),
+      title_en: "Seedance 2.6 is now available on Fotor! Take your AI video creation further!",
+      body_en: "Seedance 2.6 is now available on Fotor! Take your AI video creation further with Seedance 2.6.",
+    }),
+    true
+  );
+  assert.equal(
+    isLowValueCelebrityArticle({
+      category: "celebrity",
+      source: "X · @pictoryai",
+      author: JSON.stringify({ handle: "@pictoryai", name: "Pictory", views: "15k", likes: "110" }),
+      title_en: "Video creation, right inside your AI workflow!",
+      body_en: "Video creation, right inside your AI workflow! With @Pictoryai MCP, turn prompts into videos.",
+    }),
+    true
+  );
+  assert.equal(
+    isLowValueCelebrityArticle({
+      category: "celebrity",
+      source: "X · @Schwarzenegger",
+      author: JSON.stringify({ handle: "@Schwarzenegger", name: "Arnold", views: "500k", likes: "25k" }),
+      title_en: "Before I ever set foot in America, I knew Clint Eastwood.",
+      body_en: "Before I ever set foot in America, I knew Clint Eastwood. I was a teenager in Austria lifting weights.",
+    }),
+    true
+  );
+});
+
+test("curateVipBriefingSlice drops low-score stubs and noisy celebrity tweets while enforcing per-user DM cooldown", async () => {
+  const { broadcastChannelWaveMirror } = await import("../src/broadcaster.js");
+  const slice = curateVipBriefingSlice(
+    [
+      { id: "low_ft", category: "news", source: "Financial Times", is_premium: 1, quality_score: 27.1, title_en: "Stub valuation" },
+      { id: "good_bbg", category: "news", source: "Bloomberg", is_premium: 1, quality_score: 82.0, title_en: "Nvidia unveils next-gen rack architecture" },
+      { id: "bad_cel", category: "celebrity", source: "X · @Schwarzenegger", title_en: "Clint Eastwood memory", body_en: "Lifting weights in Austria." },
+    ],
+    { minQualityScore: 65 }
+  );
+  assert.deepEqual(slice.leadNews.map((a) => a.id), ["good_bbg"]);
+  assert.equal(slice.celebPick, null);
+
+  // Per-user shared DM cooldown prevents mirror DM after recent VIP DM
+  const now = new Date("2026-12-23T08:00:00Z");
+  const thirtyMinAgo = new Date(now.getTime() - 30 * 60 * 1000).toISOString();
+  const mockEnv = {
+    TG_BOT_TOKEN: "123:test",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) { this._args = args; return this; },
+          async first() {
+            if (sql.includes("FROM system_state") && this._args[0] === "dm_last_push_ai_9001") {
+              return { value: thirtyMinAgo };
+            }
+            return null;
+          },
+          async all() {
+            if (sql.includes("FROM users")) {
+              return { results: [{ user_id: "9001", lang: "zh-hans", ai_mirror_enabled: 1, dnd_enabled: 0 }] };
+            }
+            if (sql.includes("FROM articles")) {
+              return { results: [{ id: "a1", category: "news", source: "Bloomberg", title_en: "AI Chip News", is_premium: 1 }] };
+            }
+            return { results: [] };
+          },
+          async run() { return { success: true }; },
+        };
+      },
+    },
+  };
+  const mirrorRes = await broadcastChannelWaveMirror(
+    mockEnv,
+    { waveId: "w_cd", track: "ai", leadIds: ["a1"] },
+    { now }
+  );
+  assert.equal(mirrorRes.sentMirror, 0);
+  assert.equal(mirrorRes.skippedMirror, 1);
 });

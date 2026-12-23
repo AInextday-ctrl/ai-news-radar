@@ -195,10 +195,10 @@ export function getQualityConfig(env = {}) {
   const newsMin = parseFloat(env?.NEWS_MIN_PUSH_SCORE || "65");
   const finBreakMin = parseFloat(env?.FINANCE_BREAKING_MIN_SCORE || "88");
   // Hard minimum 30-minute Telegram anti-spam floor across ALL push channels (decoupled from 10m trading wire)
-  const aiPublicFlashCooldownMins = Math.max(30, parseInt(env?.AI_PUBLIC_FLASH_COOLDOWN_MINS || "60", 10) || 60);
-  const aiVipCooldownMins = Math.max(30, parseInt(env?.AI_VIP_COOLDOWN_MINS || "45", 10) || 45);
+  const aiPublicFlashCooldownMins = Math.max(30, parseInt(env?.AI_PUBLIC_FLASH_COOLDOWN_MINS || "120", 10) || 120);
+  const aiVipCooldownMins = Math.max(30, parseInt(env?.AI_VIP_COOLDOWN_MINS || "180", 10) || 180);
   const finBreakCooldown = Math.max(30, parseInt(env?.FINANCE_BREAKING_COOLDOWN_MINS || "90", 10) || 90);
-  const finVipCooldownMins = Math.max(30, parseInt(env?.FINANCE_VIP_COOLDOWN_MINS || "45", 10) || 45);
+  const finVipCooldownMins = Math.max(30, parseInt(env?.FINANCE_VIP_COOLDOWN_MINS || "180", 10) || 180);
   const finBreakDailyCap = Math.max(1, parseInt(env?.FINANCE_BREAKING_DAILY_CAP || "4", 10) || 4);
   return {
     financeMinPushScore: Number.isFinite(finMin) && finMin > 0 ? finMin : 68,

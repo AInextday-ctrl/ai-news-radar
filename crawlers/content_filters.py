@@ -1479,6 +1479,9 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\blowest\s+price\s+(?:in|on)\s+the\s+market\b|"
     r"utm_source=x\b|"
     r"\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\.[\s\S]{0,400}\btry\s+it\s*:\s*https?://|"
+    r"\bis\s+now\s+available\s+on\s+[a-z0-9_]{3,24}!|"
+    r"\btake\s+your\s+ai\s+\w+\s+creation\s+further\b|"
+    r"\bright\s+inside\s+your\s+ai\s+workflow!|"
     r"\btry\s+the\s+workflow,\s*link\s+below\b|"
     r"\bone\s+integration\.\s*every\s+ai\s+storefront\b)",
     re.I,
@@ -1529,7 +1532,7 @@ X_STRICT_AI_SUBSTANCE_RE = re.compile(
     r"embedding|neural|foundation\s+model|open[- ]weights|"
     r"open[- ]source\s+(?:model|agent|benchmark|llm)|benchmark|swe-bench|"
     r"reasoning|transformer|diffusion|robotics|nvidia|gpu|tpu|agi|compute|inference|"
-    r"fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|weights|evals?|prompt(?:s|ing)?|"
+    r"fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|model\s+weights|evals?|prompt(?:s|ing)?|"
     r"vibe[- ]?cod(?:e|ing)|vibecod(?:e|ing)|attention\s+layer|self-attention|mocap|vggt|"
     r"github|deep\s+learning|machine\s+learning)\b",
     re.I,

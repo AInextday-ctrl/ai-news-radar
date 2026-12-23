@@ -1058,9 +1058,9 @@ const INVALID_CELEB_HANDLE_RE = /^(?:@)?(?:i|web|status|home|intent|share|search
 
 const MUSK_OFFTOPIC_RE = /\b(starship|super\s+heavy|orbital\s+rocket|rocket\s+engineers|booster|reentry|caught\s+by\s+the\s+tower|model\s+y|model\s+3|cybertruck|best-selling\s+car|spacex\s+delivers|total\s+earth\s+payload|neuralink|blindsight|brain\s+interface|multiplanetary|ad\s+astra|mars\s+colon)\b/i;
 
-const CELEB_STRICT_AI_RE = /\b(ai|artificial\s+intelligence|llm|llms|gpt(?:-\d+(?:\.\d+)?)?|chatgpt|claude|gemini|deepseek|qwen|llama|mistral|grok|astra|flux|sora|kling|wan|muse|openai|anthropic|deepmind|huggingface|agentic|ai\s+agents?|multi-agent|mcp|rag|vlm|tts|asr|whisper|copilot|codex|cursor|comfyui|ollama|vllm|gguf|lora|embedding|neural|foundation\s+model|open[- ]weights|benchmark|reasoning|transformer|diffusion|robotics|nvidia|gpu|tpu|agi|compute|inference|fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|weights|evals?|prompt(?:s|ing)?|vibe[- ]?cod(?:e|ing)|github|deep\s+learning|machine\s+learning)\b/i;
+const CELEB_STRICT_AI_RE = /\b(ai|artificial\s+intelligence|llm|llms|gpt(?:-\d+(?:\.\d+)?)?|chatgpt|claude|gemini|deepseek|qwen|llama|mistral|grok|astra|flux|sora|kling|wan|muse|openai|anthropic|deepmind|huggingface|agentic|ai\s+agents?|multi-agent|mcp|rag|vlm|tts|asr|whisper|copilot|codex|cursor|comfyui|ollama|vllm|gguf|lora|embedding|neural|foundation\s+model|open[- ]weights|benchmark|reasoning|transformer|diffusion|robotics|nvidia|gpu|tpu|agi|compute|inference|fine-?tun(?:e|ing|ed)|post-?train(?:ed|ing)|model\s+weights|evals?|prompt(?:s|ing)?|vibe[- ]?cod(?:e|ing)|github|deep\s+learning|machine\s+learning)\b/i;
 
-const CELEB_SAAS_PROMO_RE = /(?:\b(?:get|request|claim)\s+early\s+access\b|\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|\bjoin\s+(?:the\s+)?waitlist\b|\bstart\s+(?:your\s+)?free\s+trial\b|\buse\s+(?:promo\s+)?code\b|\b(?:limited[- ]time|special)\s+offer\b.{0,80}(?:\$\d|\bstarts?\s+at\b|\buntil\b|\b%\s*off\b)|\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?\/(?:sec|min|mo|month|hr|hour|1k|token)\b|\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|\bguided\s+switch\s+from\b|\bget\s+\d+%\s+off\s+all\b.{0,40}\bmodels\b|\bchristmas\s+came\s+early\s+to\b.{0,40}\bgateway\b|\bfollow\s+us\s+and\s+reply\s+below\b|\bfirst\s+\d+\s+.{0,40}\b(?:receive|win)\s+[\d,]+\s+(?:creation\s+)?credits\b|关注我们并在下面回复|\bmy\s+bullish\s+conviction\s+on\s+\$[a-z]{2,6}\b|\badding\s+more\s+to\s+my\s+position\b|\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|https?:\/\/hubs\.li\/\S+|https?:\/\/amzn\.to\/\S+|https?:\/\/[^\s]+\/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|\blowest\s+price\s+(?:in|on)\s+the\s+market\b|utm_source=x\b|\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\.[\s\S]{0,400}\btry\s+it\s*:\s*https?:\/\/|\btry\s+the\s+workflow,\s*link\s+below\b|\bone\s+integration\.\s*every\s+ai\s+storefront\b|what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|\bmigrate\s+off\s+(?:of\s+)?salesforce\b|\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|\benterprise\s+accounts\s+by\s+eoq\b|\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|\bintroducing\s+the\s+aftersell\b|\bsmart\s+ring\s+turn\s+into\b|\$\d+(?:\.\d+)?k\s*\/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b)/i;
+const CELEB_SAAS_PROMO_RE = /(?:\b(?:get|request|claim)\s+early\s+access\b|\b(?:book|schedule)\s+(?:a|your)\s+(?:demo|call|meeting)\b|\bjoin\s+(?:the\s+)?waitlist\b|\bstart\s+(?:your\s+)?free\s+trial\b|\buse\s+(?:promo\s+)?code\b|\b(?:limited[- ]time|special)\s+offer\b.{0,80}(?:\$\d|\bstarts?\s+at\b|\buntil\b|\b%\s*off\b)|\bstarts?\s+at\s+(?:just\s+)?\$\d+(?:\.\d+)?\/(?:sec|min|mo|month|hr|hour|1k|token)\b|\bsubscribe\s+to\s+our\s+newsletter\b|订阅我们的新闻通讯|\bguided\s+switch\s+from\b|\bget\s+\d+%\s+off\s+all\b.{0,40}\bmodels\b|\bchristmas\s+came\s+early\s+to\b.{0,40}\bgateway\b|\bfollow\s+us\s+and\s+reply\s+below\b|\bfirst\s+\d+\s+.{0,40}\b(?:receive|win)\s+[\d,]+\s+(?:creation\s+)?credits\b|关注我们并在下面回复|\bmy\s+bullish\s+conviction\s+on\s+\$[a-z]{2,6}\b|\badding\s+more\s+to\s+my\s+position\b|\$[a-z]{2,6}\s+bears['’]?\s+biggest\s+disappointments\b|\bwondering\s+if\s+anyone\s+else\s+saw\s+\$[a-z]{2,6}\b|https?:\/\/hubs\.li\/\S+|https?:\/\/amzn\.to\/\S+|https?:\/\/[^\s]+\/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|\blowest\s+price\s+(?:in|on)\s+the\s+market\b|utm_source=x\b|\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\.[\s\S]{0,400}\btry\s+it\s*:\s*https?:\/\/|\bis\s+now\s+available\s+on\s+[a-z0-9_]{3,24}!|\btake\s+your\s+ai\s+\w+\s+creation\s+further\b|\bright\s+inside\s+your\s+ai\s+workflow!|\btry\s+the\s+workflow,\s*link\s+below\b|\bone\s+integration\.\s*every\s+ai\s+storefront\b|what\s+if\s+there\s+was\s+a\s+\w+\s+for\s+sales|\b(?:agentic\s+crm|revenue\s+agent|gtm\s+workflow|sort\s+sales\s+leads|shopify\s+upsell)\b|\bmigrate\s+off\s+(?:of\s+)?salesforce\b|\bgenerate\s+\$\d+[mb]\s+in\s+pipeline\b|\benterprise\s+accounts\s+by\s+eoq\b|\bturn\s+any\s+idea\s+into\s+a\s+funnel\b|\bintroducing\s+the\s+aftersell\b|\bsmart\s+ring\s+turn\s+into\b|\$\d+(?:\.\d+)?k\s*\/\s*(?:mo|month)\b.*(?:cheat\s+code|exposed)|\balready\s+pulling\s+\$\d+(?:\.\d+)?k\s+in\s+verified\s+revenue\b)/i;
 
 export function isLowValueCelebrityArticle(a) {
   if (!a || a.category !== "celebrity") return true;
@@ -1092,6 +1092,9 @@ export function isLowValueCelebrityArticle(a) {
     }
   }
   if (!isVip) {
+    if (!CELEB_STRICT_AI_RE.test(subPlain)) {
+      return true;
+    }
     if (/(?:\b(?:crypto|web3|blockchain|on[- ]?chain|tokenomics|memecoin|airdrop|presale|whitelist\s+mint|free\s+mint|pump\.fun|make\.fun)\b|\bgive\s+away\b.*\bnft\b|\bgenesis\s+(?:raffle|collection)\b|\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol)\b)/i.test(fullText)) {
       return true;
     }
@@ -1680,13 +1683,16 @@ export function extractCelebHandleLabel(article) {
  * - 1 curated AI Leader (celebrity) highlight (prefers original posts over bare RTs)
  * - 1 curated Other practical highlight (24h surging tool / free alternative / zero-code app / playbook)
  */
-export function curateVipBriefingSlice(articles = [], { recentlyPushed = [] } = {}) {
+export function curateVipBriefingSlice(articles = [], { recentlyPushed = [], minQualityScore = 0 } = {}) {
   const list = Array.isArray(articles) ? articles : [];
 
   const rawNews = list.filter((a) => a && a.category === "news");
-  const { primaryLeads, followups } = rankAndDisperseNews(rawNews, { recentlyPushed });
+  const { primaryLeads, followups } = rankAndDisperseNews(rawNews, {
+    recentlyPushed,
+    minQualityScore,
+  });
 
-  const rawCeleb = list.filter((a) => a && a.category === "celebrity");
+  const rawCeleb = list.filter((a) => a && a.category === "celebrity" && !isLowValueCelebrityArticle(a));
   let maxCelebMs = 0;
   for (const a of rawCeleb) {
     const tMs = Date.parse(a.published_at || "");
@@ -1708,7 +1714,7 @@ export function curateVipBriefingSlice(articles = [], { recentlyPushed = [] } = 
     });
 
   return {
-    leadNews: primaryLeads.slice(0, 3),
+    leadNews: interleaveBySource(primaryLeads).slice(0, 3),
     followupNews: followups,
     totalNews: rawNews.length,
     celebPick: celebAll[0] || null,
@@ -1888,11 +1894,31 @@ export async function buildVipBriefingCard(
  * STRICT NEWS-FIRST RULE: Never triggers an active push unless at least 1 genuinely new AI News
  * article arrived. Non-news updates (celebrity / tools / freebies) ONLY piggyback as 1+1 attachments!
  */
+async function _isUserDmCoolingDown(env, track, userId, nowObj, cooldownMins) {
+  if (!env?.DB || !userId || !(cooldownMins > 0)) return false;
+  try {
+    const lastIso = await getSystemState(env, `dm_last_push_${track}_${userId}`, "");
+    const lastMs = lastIso ? Date.parse(lastIso) : NaN;
+    return Number.isFinite(lastMs) && nowObj.getTime() - lastMs < cooldownMins * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+async function _markUserDmSent(env, track, userId, nowObj) {
+  if (!env?.DB || !userId) return;
+  try {
+    await setSystemState(env, `dm_last_push_${track}_${userId}`, nowObj.toISOString());
+  } catch {
+    // non-fatal state write
+  }
+}
+
 export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
   if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
 
-  // Enforce >= 30m anti-spam floor (default 45m) without marking deferred items pushed_vip = 1
-  const { aiVipCooldownMins } = getQualityConfig(env);
+  // Enforce >= 30m anti-spam floor (default 180m) without marking deferred items pushed_vip = 1
+  const { aiVipCooldownMins, newsMinPushScore } = getQualityConfig(env);
   const nowObj = now instanceof Date ? now : new Date(now);
   if (env?.DB) {
     const lastVipIso = await getSystemState(env, "last_ai_vip_push_at", "");
@@ -1909,9 +1935,12 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
   }
 
   const recentVip = await _loadRecentPushedNewsMeta(env, "recent_pushed_vip_news_meta");
-  const slice = curateVipBriefingSlice(newArticles, { recentlyPushed: recentVip });
+  const slice = curateVipBriefingSlice(newArticles, {
+    recentlyPushed: recentVip,
+    minQualityScore: newsMinPushScore,
+  });
   if (!slice.leadNews.length) {
-    // Do NOT actively push when only tools / freebies / tweets / duplicate echoes arrived.
+    // Do NOT actively push when only low-score stubs / tools / freebies / tweets / duplicate echoes arrived.
     return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
   }
 
@@ -1934,7 +1963,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
     if (res?.ok) sentVipGroup = 1;
   }
 
-  // 2. Direct Real-Time Push to Active VIP Users (localized & DND-aware)
+  // 2. Direct Real-Time Push to Active VIP Users (localized, DND-aware & strict per-user single-alert cooldown)
   const nowIso = now.toISOString();
   const vipUsersRes = await env.DB.prepare(
     `SELECT user_id, lang, dnd_enabled, dnd_start_hour, dnd_end_hour, tz_offset
@@ -1951,6 +1980,10 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
     const cardCache = new Map();
     for (const u of vipUsers) {
       if (isUserInDndWindow(u, now)) {
+        skippedDnd += 1;
+        continue;
+      }
+      if (await _isUserDmCoolingDown(env, "ai", u.user_id, nowObj, aiVipCooldownMins)) {
         skippedDnd += 1;
         continue;
       }
@@ -1975,6 +2008,7 @@ export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new D
       if (res?.ok) {
         sentVipDms += 1;
         sentUserIds.push(String(u.user_id));
+        await _markUserDmSent(env, "ai", u.user_id, nowObj);
       }
     }
   }
@@ -2180,6 +2214,10 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
         skippedDnd += 1;
         continue;
       }
+      if (await _isUserDmCoolingDown(env, "finance", u.user_id, nowObj, financeVipCooldownMins)) {
+        skippedDnd += 1;
+        continue;
+      }
       const lang = u.lang || "en";
       const dndInfo = formatDndWindowLabel(u);
       const cacheKey = `${lang}|${dndInfo.enabled ? dndInfo.range : "off"}`;
@@ -2201,6 +2239,7 @@ export async function pushFinanceVipAlerts(env, newArticles = [], { now = new Da
       if (res?.ok) {
         sentVipDms += 1;
         sentUserIds.push(String(u.user_id));
+        await _markUserDmSent(env, "finance", u.user_id, nowObj);
       }
     }
   }
@@ -2544,7 +2583,10 @@ export async function broadcastChannelWaveMirror(
   { excludeUserIds = [], now = new Date(), limit = 20 } = {}
 ) {
   if (!env?.DB || !wave?.waveId) return { sentMirror: 0, skippedMirror: 0 };
+  const { aiVipCooldownMins, financeVipCooldownMins } = getQualityConfig(env);
   const track = wave.track === "fin" ? "finance" : "ai";
+  const dmCooldownMins = track === "finance" ? financeVipCooldownMins : aiVipCooldownMins;
+  const nowObj = now instanceof Date ? now : new Date(now);
   const subscribers = await getChannelMirrorSubscribers(env, track, limit);
   if (!subscribers.length) return { sentMirror: 0, skippedMirror: 0 };
 
@@ -2576,6 +2618,10 @@ export async function broadcastChannelWaveMirror(
       skippedMirror += 1;
       continue;
     }
+    if (await _isUserDmCoolingDown(env, track, uid, nowObj, dmCooldownMins)) {
+      skippedMirror += 1;
+      continue;
+    }
     let titleMap = titleMapByLang.get(lang);
     if (!titleMap) {
       titleMap = await localizeArticlesBatch(env, [...rowById.values()], lang);
@@ -2595,9 +2641,11 @@ export async function broadcastChannelWaveMirror(
       photoUrl: payload.photoUrl,
       fallbackPhotoUrl: payload.fallbackPhotoUrl,
       reply_markup: payload.replyMarkup,
+      disable_notification: true,
     });
     if (res?.ok) {
       sentMirror += 1;
+      await _markUserDmSent(env, track, uid, nowObj);
     } else {
       skippedMirror += 1;
     }
@@ -2687,7 +2735,10 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
         reply_markup: card.replyMarkup,
         protect_content: true,
       });
-      if (res?.ok) sentAiOk = true;
+      if (res?.ok) {
+        sentAiOk = true;
+        await _markUserDmSent(env, "ai", u.user_id, now instanceof Date ? now : new Date(now));
+      }
     }
 
     if (hasFin && finSlice.leadFinance.length) {
@@ -2702,7 +2753,10 @@ export async function pushVipMorningCatchup(env, now = new Date()) {
         reply_markup: finCard.replyMarkup,
         protect_content: true,
       });
-      if (finRes?.ok) sentFinOk = true;
+      if (finRes?.ok) {
+        sentFinOk = true;
+        await _markUserDmSent(env, "finance", u.user_id, now instanceof Date ? now : new Date(now));
+      }
     }
 
     if (sentAiOk || sentFinOk) {
