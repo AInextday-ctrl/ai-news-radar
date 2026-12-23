@@ -347,11 +347,34 @@ def merge_tool_attributes(base: Dict[str, Any], incoming: Dict[str, Any]) -> Dic
     if max_wk >= 250 or base.get("is_breakout") or incoming.get("is_breakout"):
         merged["is_breakout"] = True
 
-    # 4. Badges: prioritize breakout surge badge if available
+    # Preserve earliest real repo_created_at & first_seen_at so re-scrapes never reset repeat residents to "new"
+    b_created = str(base.get("repo_created_at") or "").strip()
+    i_created = str(incoming.get("repo_created_at") or "").strip()
+    if b_created and i_created:
+        merged["repo_created_at"] = min(b_created, i_created)
+    elif i_created or b_created:
+        merged["repo_created_at"] = b_created or i_created
+
+    b_seen = str(base.get("first_seen_at") or "").strip()
+    i_seen = str(incoming.get("first_seen_at") or "").strip()
+    if b_seen and i_seen:
+        merged["first_seen_at"] = min(b_seen, i_seen)
+    elif i_seen or b_seen:
+        merged["first_seen_at"] = b_seen or i_seen
+
+    if base.get("is_evergreen_repeat") or incoming.get("is_evergreen_repeat"):
+        merged["is_evergreen_repeat"] = True
+
+    # 4. Badges: prioritize breakout surge badge if available (never overwrite evergreen/curated badges with fake newcomer badge)
     if max_wk >= 250:
-        if not merged.get("growth_badge_zh") or "热门" in merged["growth_badge_zh"]:
-            merged["growth_badge_zh"] = f"📈 本周飙升 +{max_wk:,} ★"
-            merged["growth_badge_en"] = f"📈 +{max_wk:,} ★/wk"
+        cur_badge = str(merged.get("growth_badge_zh") or "")
+        if not cur_badge or "热门" in cur_badge:
+            if merged.get("is_evergreen_repeat"):
+                merged["growth_badge_zh"] = f"🔥 周榜常青 · 本周 +{max_wk:,} ★"
+                merged["growth_badge_en"] = f"🔥 Evergreen · +{max_wk:,} ★/wk"
+            else:
+                merged["growth_badge_zh"] = f"📈 本周飙升 +{max_wk:,} ★"
+                merged["growth_badge_en"] = f"📈 +{max_wk:,} ★/wk"
 
     # 5. Media Assets: combine previews, deduplicate, avoid loss
     b_previews = base.get("preview_images") or []
@@ -497,25 +520,71 @@ def ensure_organic_tool_metrics(it: Dict[str, Any]) -> None:
                 pass
 
 
+def compute_tool_freshness_tier(it: Dict[str, Any], now_ts: Optional[float] = None) -> int:
+    """
+    Classify tool freshness to prevent mature mega-repos from monopolizing Page 1 for months:
+      - 2: Genuine new breakout (real `repo_created_at` <= 30d)
+      - 1: Fresh radar surge (newly seen <= 14d or non-evergreen web/HF launch)
+      - 0: Mature / repeat resident (`first_seen_at` > 14d, or flagged `is_evergreen_repeat`,
+           or stale push > 45d) — rotated gracefully below newcomers.
+    """
+    import time as _time
+    ref_ts = float(now_ts if now_ts is not None else _time.time())
+    if str(it.get("collection") or "") == "gamedev_ai_studio":
+        return 1
+
+    def _parse_iso_ts(val: Any) -> float:
+        s = str(val or "").strip()
+        if not s:
+            return 0.0
+        try:
+            from datetime import datetime
+            return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return 0.0
+
+    created_ts = _parse_iso_ts(it.get("repo_created_at"))
+    seen_ts = _parse_iso_ts(it.get("first_seen_at"))
+    pub_ts = parse_tool_timestamp(it)
+
+    if created_ts > 0 and (ref_ts - created_ts) <= 30 * 86400:
+        return 2
+    if bool(it.get("is_evergreen_repeat")):
+        return 0
+    if seen_ts > 0 and (ref_ts - seen_ts) > 14 * 86400:
+        return 0
+    if it.get("tool_origin") == "github":
+        stars = int(it.get("stars") or (it.get("metrics") or {}).get("stars") or 0)
+        if pub_ts > 0 and (ref_ts - pub_ts) > 45 * 86400:
+            return 0
+        if created_ts > 0 and (ref_ts - created_ts) > 120 * 86400 and stars >= 40000:
+            return 0
+    return 1
+
+
 def rank_radar_stream(fused_tools: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Ranks the vetted tools according to discovery time and multi-source diversity:
-    1. Primary key: Screening / Discovery time descending within each origin.
-    2. Top-25 Multi-Origin Diversity Interleaving: prevents GitHub pushed_at timestamps
+    Ranks the vetted tools with true freshness & repeat-resident cooldown:
+    1. Primary key: Freshness tier (2=new <=30d breakout, 1=fresh surge, 0=evergreen repeat resident)
+    2. Secondary key: Discovery / real timestamp descending within each tier
+    3. Top-25 Multi-Origin Diversity Interleaving: prevents GitHub timestamps
        from crowding out Product Hunt launches and Hugging Face live Spaces on page 1.
     """
+    import time as _time
+    now_ts = _time.time()
     for it in fused_tools:
         ensure_organic_tool_metrics(it)
 
     ranked_all = sorted(
         fused_tools,
         key=lambda x: (
+            compute_tool_freshness_tier(x, now_ts=now_ts),
             parse_tool_timestamp(x),
             int(x.get("weekly_stars") or (x.get("metrics") or {}).get("weekly_stars") or 0),
             int(x.get("utility_score") or 80),
-            int(x.get("stars") or (x.get("metrics") or {}).get("stars") or 0)
+            int(x.get("stars") or (x.get("metrics") or {}).get("stars") or 0),
         ),
-        reverse=True
+        reverse=True,
     )
 
     gh_bucket = [x for x in ranked_all if x.get("tool_origin") == "github"]

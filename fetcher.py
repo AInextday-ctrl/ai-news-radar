@@ -1677,8 +1677,9 @@ def _scrape_github_weekly_trending_map(out_repos: Optional[List[Dict[str, Any]]]
                                         "language": lang,
                                         "topics": ["ai", "weekly-trending"],
                                         "owner": {"login": owner, "avatar_url": f"https://github.com/{owner}.png"},
-                                        "pushed_at": datetime.now(timezone.utc).isoformat(),
-                                        "created_at": datetime.now(timezone.utc).isoformat(),
+                                        "pushed_at": "",
+                                        "created_at": "",
+                                        "_needs_real_dates": True,
                                         "homepage": "",
                                         "_weekly_stars": wk_stars
                                     })
@@ -1951,6 +1952,41 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                     print(f"  ⚠️ [GitHub Tools] 查询异常: {inner_e}")
                     continue
 
+            # 1b. Enrich Weekly Trending repos with REAL GitHub API created_at & pushed_at (never spoof with now())
+            for cand in raw_candidates:
+                if not cand.get("_needs_real_dates"):
+                    continue
+                fn_c = str(cand.get("full_name") or "").strip()
+                if not fn_c:
+                    continue
+                led_entry = stars_ledger.get(fn_c.lower()) if isinstance(stars_ledger, dict) else None
+                if isinstance(led_entry, dict) and led_entry.get("repo_created_at") and led_entry.get("repo_pushed_at"):
+                    cand["created_at"] = led_entry["repo_created_at"]
+                    cand["pushed_at"] = led_entry["repo_pushed_at"]
+                    cand.pop("_needs_real_dates", None)
+                    continue
+                try:
+                    r_d = client.get(f"https://api.github.com/repos/{fn_c}")
+                    if r_d.status_code == 403:
+                        break
+                    if r_d.status_code == 200:
+                        rd_json = r_d.json()
+                        cand["created_at"] = str(rd_json.get("created_at") or "")
+                        cand["pushed_at"] = str(rd_json.get("pushed_at") or "")
+                        cand["stargazers_count"] = max(int(cand.get("stargazers_count") or 0), int(rd_json.get("stargazers_count") or 0))
+                        cand["forks_count"] = max(int(cand.get("forks_count") or 0), int(rd_json.get("forks_count") or 0))
+                        if not cand.get("homepage") and rd_json.get("homepage"):
+                            cand["homepage"] = str(rd_json.get("homepage") or "")
+                        if isinstance(stars_ledger, dict):
+                            le = stars_ledger.setdefault(fn_c.lower(), {})
+                            if cand["created_at"]:
+                                le["repo_created_at"] = cand["created_at"]
+                            if cand["pushed_at"]:
+                                le["repo_pushed_at"] = cand["pushed_at"]
+                        cand.pop("_needs_real_dates", None)
+                except Exception:
+                    continue
+
             # 3. Mine GitHub repos referenced in viral X/celebrity posts (non-fatal)
             try:
                 from scripts.daily_tools_radar import extract_github_repos_from_tweets
@@ -2012,20 +2048,46 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
             if any(bad in combined for bad in banned_keywords):
                 continue
 
-            created_raw = repo.get("created_at") or repo.get("pushed_at")
+            created_raw = repo.get("created_at") or ""
             pushed_raw = repo.get("pushed_at") or repo.get("updated_at") or created_raw
-            if not pushed_raw:
-                continue
-            real_pub_iso = parse_to_iso(raw_str=str(pushed_raw))
-            created_iso = parse_to_iso(raw_str=str(created_raw))
+            if not pushed_raw and not created_raw:
+                # Fall back to cached real dates in ledger; skip rather than spoofing datetime.now()
+                led_fb = stars_ledger.get((full_name or name).lower()) if isinstance(stars_ledger, dict) else None
+                if isinstance(led_fb, dict):
+                    created_raw = str(led_fb.get("repo_created_at") or "")
+                    pushed_raw = str(led_fb.get("repo_pushed_at") or created_raw)
+                if not pushed_raw and not created_raw:
+                    continue
+            real_pub_iso = parse_to_iso(raw_str=str(pushed_raw or created_raw))
+            created_iso = parse_to_iso(raw_str=str(created_raw)) if created_raw else ""
 
-            # 计算仓库创立天数与 7 天指数飙升增速 (weekly_stars)
-            age_days = 60.0
-            try:
-                c_dt = datetime.fromisoformat(created_iso.replace("Z", "+00:00"))
-                age_days = max(1.0, abs((server_now - c_dt).total_seconds()) / 86400.0)
-            except Exception:
-                pass
+            # Track persistent first_seen_at & real repo_created_at so repeat residents cool down naturally
+            led_key = (full_name or name).lower()
+            led_rec = stars_ledger.get(led_key) if isinstance(stars_ledger.get(led_key), dict) else {}
+            if led_rec.get("first_ts"):
+                first_seen_ts = float(led_rec["first_ts"])
+                first_seen_iso = datetime.fromtimestamp(first_seen_ts, tz=timezone.utc).isoformat()
+            else:
+                first_seen_ts = server_now.timestamp()
+                first_seen_iso = server_now.isoformat()
+            first_seen_age_days = max(0.0, (server_now.timestamp() - first_seen_ts) / 86400.0)
+            if isinstance(stars_ledger, dict):
+                led_rec.setdefault("first_ts", first_seen_ts)
+                led_rec.setdefault("first_stars", stars)
+                if created_iso:
+                    led_rec["repo_created_at"] = created_iso
+                if real_pub_iso:
+                    led_rec["repo_pushed_at"] = real_pub_iso
+                stars_ledger[led_key] = led_rec
+
+            # Compute true repository age from real GitHub created_at (unknown => treat as mature 180d, NEVER 1d!)
+            age_days = 180.0
+            if created_iso:
+                try:
+                    c_dt = datetime.fromisoformat(created_iso.replace("Z", "+00:00"))
+                    age_days = max(1.0, abs((server_now - c_dt).total_seconds()) / 86400.0)
+                except Exception:
+                    pass
 
             try:
                 p_dt = datetime.fromisoformat(real_pub_iso.replace("Z", "+00:00"))
@@ -2056,12 +2118,17 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
             # 维度1: 周增星爆发力 (权重 55%) + 维度2: 总星标与Fork健康度 (25%) + 维度3: 在线Demo/交付完备度 (20%)
             velocity_pts = min(55.0, (weekly_stars / 25.0))
             scale_pts = min(25.0, (stars / 400.0) + (forks / 150.0))
-            demo_pts = 15.0 if has_live_demo else (10.0 if age_days <= 14 else 6.0)
+            demo_pts = 15.0 if has_live_demo else (10.0 if age_days <= 30 else 6.0)
             utility_score = int(min(99, max(72, round(45 + velocity_pts * 0.6 + scale_pts * 0.6 + demo_pts))))
 
-            if age_days <= 14:
+            is_true_newcomer = age_days <= 30.0
+            is_evergreen_repeat = (first_seen_age_days > 14.0) or (age_days > 90.0 and stars >= 40000 and first_seen_age_days > 7.0)
+            if is_true_newcomer:
                 growth_badge_zh = f"🚀 新晋黑马 · 本周 +{weekly_stars:,} ★"
                 growth_badge_en = f"🚀 New Breakout · +{weekly_stars:,} ★/wk"
+            elif is_evergreen_repeat:
+                growth_badge_zh = f"🔥 周榜常青 · 本周 +{weekly_stars:,} ★"
+                growth_badge_en = f"🔥 Evergreen · +{weekly_stars:,} ★/wk"
             else:
                 growth_badge_zh = f"📈 本周飙升 +{weekly_stars:,} ★"
                 growth_badge_en = f"📈 +{weekly_stars:,} ★ this week"
@@ -2072,7 +2139,9 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
             title_en = f"[{name}] {description_en[:65]}"
 
             repo_img = f"https://opengraph.githubassets.com/1/{full_name}" if full_name else None
-            scored_items.append((weekly_stars, utility_score, {
+            # Prioritize fresh discoveries (true newcomers <=30d / first_seen <=14d) ahead of repeat evergreen residents
+            fresh_rank = 2 if is_true_newcomer else (0 if is_evergreen_repeat else 1)
+            scored_items.append((fresh_rank, weekly_stars, utility_score, {
                 "id": make_id(repo_url, name),
                 "title": title_fmt,
                 "title_zh": title_fmt,
@@ -2090,7 +2159,10 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                 "best_for_zh": f"适合需要本地部署、二次开发或私有化运行 {scenario} 的工程师与技术团队",
                 "best_for_en": f"Ideal for developers seeking local deployment and customizable {to_en_scenario(scenario)} workflows",
                 "weekly_stars": weekly_stars,
-                "is_breakout": is_breakout,
+                "is_breakout": bool(is_true_newcomer or is_breakout),
+                "is_evergreen_repeat": bool(is_evergreen_repeat),
+                "repo_created_at": created_iso,
+                "first_seen_at": first_seen_iso,
                 "growth_badge_zh": growth_badge_zh,
                 "growth_badge_en": growth_badge_en,
                 "utility_score": utility_score,
@@ -2134,9 +2206,9 @@ def fetch_github_applied_tools() -> List[Dict[str, Any]]:
                 "tags": [scenario, "开源免费", "本周飙升"]
             }))
 
-        # 按 7 天新增 Stars 增速与多维实用分降序排列，仅取 Top 25 精品
-        scored_items.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        items = [it for _, _, it in scored_items[:25]]
+        # Prioritize genuine newcomers -> fresh surges -> repeat evergreens, then weekly_stars & utility_score
+        scored_items.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+        items = [it for _, _, _, it in scored_items[:25]]
 
         # 并发极速补全 Top 20 开源工具的精炼中文解析
         def _enrich_single_tool_zh(it: Dict[str, Any]) -> Dict[str, Any]:

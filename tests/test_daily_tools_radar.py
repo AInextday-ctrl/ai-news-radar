@@ -76,6 +76,49 @@ class TestDailyToolsRadarDiscovery(unittest.TestCase):
             ("AI GameDev / 3D", "AI 游戏与 3D"),
         )
 
+    def test_rank_radar_stream_demotes_evergreen_and_blocks_fake_trending_now(self) -> None:
+        from datetime import datetime, timedelta, timezone
+        from tool_fusion import compute_tool_freshness_tier, rank_radar_stream
+
+        now = datetime.now(timezone.utc)
+        new_repo = {
+            "id": "new1",
+            "app_name": "fresh-breakout",
+            "url": "https://github.com/acme/fresh-breakout",
+            "tool_origin": "github",
+            "stars": 1800,
+            "weekly_stars": 1400,
+            "repo_created_at": (now - timedelta(days=5)).isoformat(),
+            "first_seen_at": (now - timedelta(days=2)).isoformat(),
+            "raw_published_at": (now - timedelta(hours=6)).isoformat(),
+            "is_evergreen_repeat": False,
+        }
+        old_repeat = {
+            "id": "old1",
+            "app_name": "hermes-agent",
+            "url": "https://github.com/NousResearch/hermes-agent",
+            "tool_origin": "github",
+            "stars": 275000,
+            "weekly_stars": 3000,
+            "repo_created_at": (now - timedelta(days=500)).isoformat(),
+            "first_seen_at": (now - timedelta(days=45)).isoformat(),
+            "raw_published_at": now.isoformat(),
+            "is_evergreen_repeat": True,
+        }
+        self.assertEqual(compute_tool_freshness_tier(new_repo, now_ts=now.timestamp()), 2)
+        self.assertEqual(compute_tool_freshness_tier(old_repeat, now_ts=now.timestamp()), 0)
+        ranked = rank_radar_stream([old_repeat, new_repo])
+        self.assertEqual([x["id"] for x in ranked], ["new1", "old1"])
+
+        # Static anti-regression: _scrape_github_weekly_trending_map must NEVER spoof created_at/pushed_at with datetime.now()
+        with open(os.path.join(WORKSPACE_DIR, "fetcher.py"), "r", encoding="utf-8") as f:
+            src = f.read()
+        start = src.index("def _scrape_github_weekly_trending_map(")
+        end = src.index("return trending_map", start)
+        body = src[start:end]
+        self.assertNotIn('"pushed_at": datetime.now(', body)
+        self.assertNotIn('"created_at": datetime.now(', body)
+
 
 if __name__ == "__main__":
     unittest.main()
