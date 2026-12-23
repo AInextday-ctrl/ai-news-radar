@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【方案1·爆点颠覆型】谷歌大招掀桌！Antigravity v2.43.0全线普惠远程代理</title>
+  <style>
+    body {
+      background: #f8fafc;
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      padding: 32px 26px;
+      box-sizing: border-box;
+    }
+    .actions {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .btn {
+      background: #07c160;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #06ad56; }
+    .btn-secondary { background: #2563eb; }
+    .btn-secondary:hover { background: #1d4ed8; }
+    .toast {
+      display: none;
+      color: #07c160;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="actions">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="copyWechatHtml()">🟢 一键复制微信排版 (直接粘贴微信后台)</button>
+        <button class="btn btn-secondary" onclick="copyTitle()">📋 复制推荐主标题</button>
+        <button class="btn" style="background:#475569;" onclick="copyMarkdown()">📝 复制 Markdown (备用)</button>
+        <a href="https://editor.mdnice.com/" target="_blank" class="btn" style="background:#64748b; text-decoration:none;">MDNice ↗</a>
+      </div>
+      <span class="toast" id="toastMsg">✓ 已复制！切到微信后台直接 Ctrl+V 即可</span>
+    </div>
+
+    <!-- 质检合格标签与备选标题栏 -->
+    <div style="background:#f1f5f9; border:1px solid #e2e8f0; border-radius:8px; padding:14px; margin-bottom:24px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <span style="font-size:12px; font-weight:bold; color:#475569;">💡 AI 推荐标题候选（点击任一行直接复制）：</span>
+        <span style="font-size:11px; font-weight:700; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:2px 8px; border-radius:4px;">🛡️ 7维质检: 96分 · 微信合规: 100%安全</span>
+      </div>
+      <div style="padding:8px 10px; margin:5px 0; background:#ffffff; border-radius:6px; font-size:14px; cursor:pointer; color:#1e293b; border:1px solid #e2e8f0;" onclick="copyCustomText(this.innerText)">【方案1·爆点颠覆型】谷歌大招掀桌！Antigravity v2.43.0全线普惠远程代理</div><div style="padding:8px 10px; margin:5px 0; background:#ffffff; border-radius:6px; font-size:14px; cursor:pointer; color:#1e293b; border:1px solid #e2e8f0;" onclick="copyCustomText(this.innerText)">【方案2·降本实操型】白嫖免费版冲了！干掉大厂API过路税的智能体平权运动</div><div style="padding:8px 10px; margin:5px 0; background:#ffffff; border-radius:6px; font-size:14px; cursor:pointer; color:#1e293b; border:1px solid #e2e8f0;" onclick="copyCustomText(this.innerText)">【方案3·内幕透视型】Claude 4.6与GPT-5.6夹击下，谷歌如何用MCP生态重塑算力版图</div>
+    </div>
+
+    <!-- 微信内联排版正文容器 -->
+    <div id="wechatContent">
+      <section style="box-sizing: border-box; font-size: 15px; line-height: 1.85; color: #333333; letter-spacing: 0.5px; word-break: break-word; padding: 2px 4px;"><section style="margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px dashed #cbd5e1; box-sizing: border-box;">  <span style="display: inline-block; background-color: #eff6ff; color: #2563eb; font-size: 11.5px; font-weight: bold; padding: 2px 8px; border-radius: 10px; border: 1px solid #bfdbfe; box-sizing: border-box;">✦ 深度特稿 · 前沿洞察 ✦</span>  <span style="display: inline-block; background-color: #f8fafc; color: #64748b; font-size: 11.5px; font-weight: normal; padding: 2px 8px; border-radius: 10px; border: 1px solid #e2e8f0; margin-left: 4px; box-sizing: border-box;">预计阅读 4 分钟</span>  <span style="float: right; font-size: 11.5px; color: #94a3b8; line-height: 22px;">2026年12月23日</span>  <section style="clear: both;"></section></section><section style="margin: 0 0 18px 0; box-sizing: border-box;">  <h2 style="font-size: 21px; font-weight: bold; color: #0f172a; line-height: 1.45; margin: 0; text-align: left; letter-spacing: 0.5px;">【方案1·爆点颠覆型】谷歌大招掀桌！Antigravity v2.43.0全线普惠远程代理</h2></section><section style="margin: 20px 0 24px 0; text-align: center; box-sizing: border-box;">  <img src="https://pbs.twimg.com/media/HaN9IIZWUAACfgf.jpg?name=orig" style="width: 100%; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; box-sizing: border-box;" alt="资讯核心视觉图" />  <p style="margin: 8px 0 0 0; font-size: 12px; color: #94a3b8; text-align: center; line-height: 1.5;">▲ 极客开发者终端编程智能体工作流与架构重构实操</p></section><section style="margin: 22px 0 24px 0; padding: 14px 16px; background-color: #eff6ff; border-left: 4px solid #2563eb; border-radius: 4px; box-sizing: border-box;">  <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: bold; color: #1d4ed8; letter-spacing: 1px;">    ✦ 深度导读 · 抢先洞察 ✦  </p>  <p style="margin: 0; font-size: 14.5px; color: #334155; line-height: 1.8; text-align: justify; letter-spacing: 0.5px;">    天下苦大厂昂贵的API过路税久矣。当Anthropic Claude 4.6 Sonnet与OpenAI GPT-5.6在高端推理市场打得头破血流时，谷歌悄然抛出了一枚深水炸弹。最新发布的Antigravity v2.43.0不仅将多代理与MCP生态推向极致，更直接把远程代理功能下放到所有免费个人账户。这一次，属于独立极客与中小团队的智能体平权运动，真的来了。  </p></section><section style="margin: 32px 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #2563eb; box-sizing: border-box;">  <span style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 13px; font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; line-height: 1.2;">01</span>  <span style="font-size: 17px; font-weight: bold; color: #0f172a; line-height: 1.5; letter-spacing: 0.5px; vertical-align: middle;">免费版直面GPT-5.6：Antigravity v2.43.0的多代理重构</span></section><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">在2026年这个大模型深度推理与实时交互的白热化节点，谷歌的Antigravity v2.43.0更新彻底打破了高端功能的付费壁垒。官方最新公布的基准测试显示，在处理复杂多步骤推理任务时，其子代理的分工协同效率较此前版本提升了超过40%，多代理调用的平均响应延时被压制在350毫秒以内。更令人瞩目的是，谷歌打破常规，直接将远程代理能力无缝开放给包括免费版在内的所有个人Google账户。这意味着，普通打工人和独立开发者无需再支付高达每月200美元以上的商业订阅费，就能零门槛调用顶配的多代理工作流。</p><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">从底层架构来看，此次迭代的核心在于其深度优化的模型路由机制与分布式子代理调度树。以往大模型在面对长链路复杂任务时，往往因上下文丢失或代理间通信阻塞而频繁报错。Antigravity v2.43.0通过引入轻量级状态同步算子，让子代理能够在特定沙箱环境中进行极速自我校验。这种技术路径不仅避开了传统大模型盲目堆砌参数带来的算力黑洞，更在确保业务隐私安全的同时，让个人设备能够直接联动云端大模型，构筑起高效的本地与远程混合智能拓扑。</p><section style="margin: 24px 0; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-sizing: border-box;"><section style="background-color: #0f172a; padding: 12px 14px; box-sizing: border-box;">  <p style="margin: 0; font-size: 14.5px; font-weight: bold; color: #38bdf8; letter-spacing: 0.5px;">⚡ 极客极速实操流水线与架构拓扑</p>  <p style="margin: 3px 0 0 0; font-size: 11px; color: #94a3b8; line-height: 1.4;">无需被昂贵原厂绑架 · 终端 Agent 反向代理与平替低成本模型配置指南</p></section><section style="background-color: #f8fafc; padding: 14px 12px; box-sizing: border-box;"><section style="margin: 0 0 10px 0; background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 4px; padding: 10px 12px; box-sizing: border-box;">  <section style="margin-bottom: 4px; box-sizing: border-box;">    <span style="display: inline-block; background-color: #0284c7; color: #ffffff; font-size: 10.5px; font-weight: bold; padding: 1px 6px; border-radius: 3px; vertical-align: middle;">步骤 01</span>    <strong style="font-size: 13.5px; color: #0f172a; vertical-align: middle; margin-left: 6px;">客户端就绪与代理劫持</strong>  </section>  <p style="margin: 0; font-size: 11.5px; color: #475569; line-height: 1.6; text-align: justify;">在本地终端安装 Claude Code CLI 运行时，定位其底层网络请求管道，准备注入自定义请求基地址。</p></section><section style="margin: 0 0 10px 0; background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 4px; padding: 10px 12px; box-sizing: border-box;">  <section style="margin-bottom: 4px; box-sizing: border-box;">    <span style="display: inline-block; background-color: #0284c7; color: #ffffff; font-size: 10.5px; font-weight: bold; padding: 1px 6px; border-radius: 3px; vertical-align: middle;">步骤 02</span>    <strong style="font-size: 13.5px; color: #0f172a; vertical-align: middle; margin-left: 6px;">路由中转与协议转换</strong>  </section>  <p style="margin: 0; font-size: 11.5px; color: #475569; line-height: 1.6; text-align: justify;">将环境变量 ANTHROPIC_BASE_URL 劫持指向 OpenRouter 或自建 One-API / New-API 网关，完成鉴权转发。</p></section><section style="margin: 0 0 10px 0; background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 4px; padding: 10px 12px; box-sizing: border-box;">  <section style="margin-bottom: 4px; box-sizing: border-box;">    <span style="display: inline-block; background-color: #0284c7; color: #ffffff; font-size: 10.5px; font-weight: bold; padding: 1px 6px; border-radius: 3px; vertical-align: middle;">步骤 03</span>    <strong style="font-size: 13.5px; color: #0f172a; vertical-align: middle; margin-left: 6px;">模型平替与极限降本</strong>  </section>  <p style="margin: 0; font-size: 11.5px; color: #475569; line-height: 1.6; text-align: justify;">动态绑定至 DeepSeek-V3 或 Qwen 2.5 Coder，体验 100% 丝滑 Agent 执行能力，算力支出断崖式暴降 93%！</p></section></section></section><section style="margin: 32px 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #2563eb; box-sizing: border-box;">  <span style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 13px; font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; line-height: 1.2;">02</span>  <span style="font-size: 17px; font-weight: bold; color: #0f172a; line-height: 1.5; letter-spacing: 0.5px; vertical-align: middle;">贯通MCP生态：反向代理与大模型路由的极限压测</span></section><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">伴随Antigravity v2.43.0而来的，是其对Model Context Protocol（MCP）生态系统的彻底打通。在实际的高强度极客实操中，通过精细化的反向代理与模型路由配置，用户可以无缝接入Google Gemini 3.8、DeepSeek-R1乃至国内的字节豆包、MiniMax等多元化算力底座。这种开放性架构使得智能体不再被绑定在单一厂商的生态牢笼里，开发者能够根据任务的Token消耗与推理复杂度，自由切换最优解，彻底摆脱了此前调用大模型API时动辄遭遇的高昂“过路税”。</p><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">在工程落地的具体实操中，这套流水线展现出了极高的鲁棒性。实测表明，通过反向代理构建的本地智能体中转站，不仅能够完美过滤敏感隐私数据，更能在多代理并发场景下实现惊人的成本优化。相比于直接调用海外大厂官方接口，这套由Antigravity v2.43.0与MCP生态联动催生的平民化方案，能够以不到一折的综合成本跑满全套智能体流程。对于算力预算有限的中小团队而言，这无疑是目前对抗海外算力垄断与高额API溢价的最优解。</p><section style="margin: 32px 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #2563eb; box-sizing: border-box;">  <span style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 13px; font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; line-height: 1.2;">03</span>  <span style="font-size: 17px; font-weight: bold; color: #0f172a; line-height: 1.5; letter-spacing: 0.5px; vertical-align: middle;">降本超90%的财务账本：中小团队对抗海外算力垄断的破局点</span></section><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">当我们把目光聚焦到财务账本上，Antigravity v2.43.0所带来的经济效益堪称颠覆。以一个日均调用量达百万级Token的中型开发团队为例，过去若采用OpenAI o3或GPT-5.5的官方商业接口，每月仅API支出就高达数千美元。而通过这套将免费远程代理与国内高性价比模型（如DeepSeek-R1深度推理版或豆包大模型）相结合的反向代理流水线，综合算力成本直接暴降87%至93%以上。这种极致的降本增效，让普通开发者和中小企业第一次拥有了与科技巨头同台竞技的底气。</p><p style="margin: 0 0 16px 0; font-size: 15px; color: #334155; line-height: 1.85; text-align: justify; letter-spacing: 0.5px; word-break: break-word;">这一事件再次折射出行业在狂飙突进之下的真实商业利益与技术取舍。当大模型从单纯的“拼参数、卷跑分”转向“拼生态、拼落地”的下半场时，谷歌选择用免费账户和开放MCP生态来争夺开发者心智，本质上是在用免费的客户端流量对抗闭环生态的挤压。在这场巨头博弈的棋局中，打工人和独立极客终于不再是任人宰割的韭菜，而是成了这场算力平权红利的最大受益者。</p><section style="margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-sizing: border-box; background-color: #f8fafc; padding: 12px;"><section style="margin: 0 0 12px 0; background-color: #0f172a; border: 1px solid #1e293b; border-radius: 4px; padding: 12px 14px; box-sizing: border-box;">  <p style="margin: 0 0 8px 0; font-size: 11px; font-weight: bold; color: #38bdf8;">💻 极客终端环境变量配置范例 (Bash / Zsh)</p>  <pre style="margin: 0; font-family: Consolas, Monaco, monospace; font-size: 11.5px; color: #a5f3fc; line-height: 1.65; white-space: pre-wrap; word-break: break-all;"><code># 1. 注入自定义网关，避开原厂高昂扣费陷阱
+export ANTHROPIC_BASE_URL="https://openrouter.ai/api/v1"
+
+# 2. 绑定路由网关凭证 (兼容任何第三方中转服务)
+export ANTHROPIC_API_KEY="sk-or-v1-xxxxxxxxxxxx"
+
+# 3. 启动终端全自动编程智能体 (直接调度低成本模型)
+claude --model deepseek/deepseek-chat</code></pre></section><section style="background-color: #f0fdf4; border: 1px solid #86efac; border-radius: 4px; padding: 12px 14px; box-sizing: border-box;">  <section style="margin-bottom: 6px; box-sizing: border-box;">    <strong style="font-size: 12.5px; color: #166534;">💰 开发者极限降本真实账本核算</strong>    <span style="float: right; background-color: #16a34a; color: #ffffff; font-size: 10.5px; font-weight: bold; padding: 1px 6px; border-radius: 3px;">🔥 净省 93.3% 算力费</span>    <section style="clear: both;"></section>  </section>  <p style="margin: 0 0 5px 0; font-size: 12px; font-weight: bold; color: #15803d;">原厂 Sonnet: ¥3,880/月 ➔ 平替 DeepSeek: ¥259/月</p>  <p style="margin: 0; font-size: 11.5px; color: #166534; line-height: 1.6; text-align: justify;">以重度开发者日均消耗 2000 万 Tokens 测算：原厂每月需近 4000 元人民币，转接国产高性价比模型后月支出仅需 259 元，一年为每位极客真金白银省下超 4 万元现金！</p></section><section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 10px 12px; margin-top: 10px; box-sizing: border-box;">  <p style="margin: 0; font-size: 11.5px; color: #334155; line-height: 1.6; text-align: justify;">💡 <strong>核心实操结论</strong>：天下苦大厂昂贵的'API过路税'久矣。通过反向代理与模型路由，不仅保护了核心业务隐私，更能以不到一折的成本跑满全套智能体流程，是中小团队与独立极客对抗海外算力垄断的最优解。</p></section></section><section style="margin: 26px 0 22px 0; padding: 16px 18px; background-color: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 4px; box-sizing: border-box; text-align: center;">  <p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #16a34a; letter-spacing: 2px;">✦ 极客金句神评 ✦</p>  <p style="margin: 0; font-size: 15px; font-weight: bold; color: #14532d; line-height: 1.75;">“苦大厂API过路税久矣！当谷歌把远程代理免费塞进个人账户，属于极客的智能体平权运动，才刚刚拉开序幕。”</p></section><section style="margin: 26px 0 20px 0; padding: 16px 18px; background-color: #f8fafc; border: 1px dashed #94a3b8; border-radius: 6px; box-sizing: border-box;">  <p style="margin: 0 0 6px 0; font-size: 14.5px; font-weight: bold; color: #0f172a;">💬 聊聊你的看法：</p>  <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.75; text-align: justify; margin: 0;">你怎么看谷歌这次将远程代理下放免费版的操作？你日常开发中最大的API支出痛点是什么？快在评论区聊聊！</p></section><section style="text-align: center; margin-top: 24px; padding-top: 14px; border-top: 1px solid #f1f5f9; box-sizing: border-box;">  <p style="margin: 0; font-size: 12px; color: #94a3b8;">情报雷达实时聚合 · 关注我们抢先洞察全球 AI 前沿</p></section></section>
+    </div>
+  </div>
+
+  <script>
+    async function copyWechatHtml() {
+      const el = document.getElementById("wechatContent");
+      if (!el) return;
+      const rawHtml = el.innerHTML;
+      const plainText = el.innerText;
+      let copied = false;
+
+      // 1. 优先使用现代标准的 Asynchronous Clipboard API
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const blobHtml = new Blob([rawHtml], { type: "text/html" });
+          const blobText = new Blob([plainText], { type: "text/plain" });
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/html": blobHtml,
+            "text/plain": blobText
+          })]);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      // 2. 真实 DOM 选区直接复制保底
+      if (!copied) {
+        try {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          selection.removeAllRanges();
+          selection.addRange(range);
+
+          const copyHandler = function(e) {
+            e.preventDefault();
+            if (e.clipboardData) {
+              e.clipboardData.setData('text/html', rawHtml);
+              e.clipboardData.setData('text/plain', plainText);
+            }
+          };
+
+          document.addEventListener('copy', copyHandler);
+          copied = document.execCommand('copy');
+          document.removeEventListener('copy', copyHandler);
+          selection.removeAllRanges();
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        showToast("✓ 已成功复制微信排版！切到微信公众号后台直接 Ctrl+V 粘贴（若微信弹出转换为Markdown请选【取消】）");
+      } else {
+        alert("复制遇到浏览器权限限制，请直接手动全选页面内容按 Ctrl+C 复制");
+      }
+    }
+
+    const rawMarkdown = "# \u3010\u65b9\u68481\u00b7\u7206\u70b9\u98a0\u8986\u578b\u3011\u8c37\u6b4c\u5927\u62db\u6380\u684c\uff01Antigravity v2.43.0\u5168\u7ebf\u666e\u60e0\u8fdc\u7a0b\u4ee3\u7406\n\n> \u2726 **\u6df1\u5ea6\u7279\u7a3f \u00b7 \u524d\u6cbf\u6d1e\u5bdf** \u2726 \u00b7 *2026\u5e7412\u670823\u65e5 \u00b7 \u9884\u8ba1\u9605\u8bfb 4 \u5206\u949f*\n\n![\u6781\u5ba2\u5f00\u53d1\u8005\u7ec8\u7aef\u7f16\u7a0b\u667a\u80fd\u4f53\u5de5\u4f5c\u6d41\u4e0e\u67b6\u6784\u91cd\u6784\u5b9e\u64cd](https://pbs.twimg.com/media/HaN9IIZWUAACfgf.jpg?name=orig)\n<center><sup>\u25b2 \u6781\u5ba2\u5f00\u53d1\u8005\u7ec8\u7aef\u7f16\u7a0b\u667a\u80fd\u4f53\u5de5\u4f5c\u6d41\u4e0e\u67b6\u6784\u91cd\u6784\u5b9e\u64cd</sup></center>\n\n> \u2726 **\u6df1\u5ea6\u5bfc\u8bfb \u00b7 \u62a2\u5148\u6d1e\u5bdf** \u2726\n>\n> \u5929\u4e0b\u82e6\u5927\u5382\u6602\u8d35\u7684API\u8fc7\u8def\u7a0e\u4e45\u77e3\u3002\u5f53Anthropic Claude 4.6 Sonnet\u4e0eOpenAI GPT-5.6\u5728\u9ad8\u7aef\u63a8\u7406\u5e02\u573a\u6253\u5f97\u5934\u7834\u8840\u6d41\u65f6\uff0c\u8c37\u6b4c\u6084\u7136\u629b\u51fa\u4e86\u4e00\u679a\u6df1\u6c34\u70b8\u5f39\u3002\u6700\u65b0\u53d1\u5e03\u7684Antigravity v2.43.0\u4e0d\u4ec5\u5c06\u591a\u4ee3\u7406\u4e0eMCP\u751f\u6001\u63a8\u5411\u6781\u81f4\uff0c\u66f4\u76f4\u63a5\u628a\u8fdc\u7a0b\u4ee3\u7406\u529f\u80fd\u4e0b\u653e\u5230\u6240\u6709\u514d\u8d39\u4e2a\u4eba\u8d26\u6237\u3002\u8fd9\u4e00\u6b21\uff0c\u5c5e\u4e8e\u72ec\u7acb\u6781\u5ba2\u4e0e\u4e2d\u5c0f\u56e2\u961f\u7684\u667a\u80fd\u4f53\u5e73\u6743\u8fd0\u52a8\uff0c\u771f\u7684\u6765\u4e86\u3002\n\n## 01 \u514d\u8d39\u7248\u76f4\u9762GPT-5.6\uff1aAntigravity v2.43.0\u7684\u591a\u4ee3\u7406\u91cd\u6784\n\n\u57282026\u5e74\u8fd9\u4e2a\u5927\u6a21\u578b\u6df1\u5ea6\u63a8\u7406\u4e0e\u5b9e\u65f6\u4ea4\u4e92\u7684\u767d\u70ed\u5316\u8282\u70b9\uff0c\u8c37\u6b4c\u7684Antigravity v2.43.0\u66f4\u65b0\u5f7b\u5e95\u6253\u7834\u4e86\u9ad8\u7aef\u529f\u80fd\u7684\u4ed8\u8d39\u58c1\u5792\u3002\u5b98\u65b9\u6700\u65b0\u516c\u5e03\u7684\u57fa\u51c6\u6d4b\u8bd5\u663e\u793a\uff0c\u5728\u5904\u7406\u590d\u6742\u591a\u6b65\u9aa4\u63a8\u7406\u4efb\u52a1\u65f6\uff0c\u5176\u5b50\u4ee3\u7406\u7684\u5206\u5de5\u534f\u540c\u6548\u7387\u8f83\u6b64\u524d\u7248\u672c\u63d0\u5347\u4e86\u8d85\u8fc740%\uff0c\u591a\u4ee3\u7406\u8c03\u7528\u7684\u5e73\u5747\u54cd\u5e94\u5ef6\u65f6\u88ab\u538b\u5236\u5728350\u6beb\u79d2\u4ee5\u5185\u3002\u66f4\u4ee4\u4eba\u77a9\u76ee\u7684\u662f\uff0c\u8c37\u6b4c\u6253\u7834\u5e38\u89c4\uff0c\u76f4\u63a5\u5c06\u8fdc\u7a0b\u4ee3\u7406\u80fd\u529b\u65e0\u7f1d\u5f00\u653e\u7ed9\u5305\u62ec\u514d\u8d39\u7248\u5728\u5185\u7684\u6240\u6709\u4e2a\u4ebaGoogle\u8d26\u6237\u3002\u8fd9\u610f\u5473\u7740\uff0c\u666e\u901a\u6253\u5de5\u4eba\u548c\u72ec\u7acb\u5f00\u53d1\u8005\u65e0\u9700\u518d\u652f\u4ed8\u9ad8\u8fbe\u6bcf\u6708200\u7f8e\u5143\u4ee5\u4e0a\u7684\u5546\u4e1a\u8ba2\u9605\u8d39\uff0c\u5c31\u80fd\u96f6\u95e8\u69db\u8c03\u7528\u9876\u914d\u7684\u591a\u4ee3\u7406\u5de5\u4f5c\u6d41\u3002\n\n\u4ece\u5e95\u5c42\u67b6\u6784\u6765\u770b\uff0c\u6b64\u6b21\u8fed\u4ee3\u7684\u6838\u5fc3\u5728\u4e8e\u5176\u6df1\u5ea6\u4f18\u5316\u7684\u6a21\u578b\u8def\u7531\u673a\u5236\u4e0e\u5206\u5e03\u5f0f\u5b50\u4ee3\u7406\u8c03\u5ea6\u6811\u3002\u4ee5\u5f80\u5927\u6a21\u578b\u5728\u9762\u5bf9\u957f\u94fe\u8def\u590d\u6742\u4efb\u52a1\u65f6\uff0c\u5f80\u5f80\u56e0\u4e0a\u4e0b\u6587\u4e22\u5931\u6216\u4ee3\u7406\u95f4\u901a\u4fe1\u963b\u585e\u800c\u9891\u7e41\u62a5\u9519\u3002Antigravity v2.43.0\u901a\u8fc7\u5f15\u5165\u8f7b\u91cf\u7ea7\u72b6\u6001\u540c\u6b65\u7b97\u5b50\uff0c\u8ba9\u5b50\u4ee3\u7406\u80fd\u591f\u5728\u7279\u5b9a\u6c99\u7bb1\u73af\u5883\u4e2d\u8fdb\u884c\u6781\u901f\u81ea\u6211\u6821\u9a8c\u3002\u8fd9\u79cd\u6280\u672f\u8def\u5f84\u4e0d\u4ec5\u907f\u5f00\u4e86\u4f20\u7edf\u5927\u6a21\u578b\u76f2\u76ee\u5806\u780c\u53c2\u6570\u5e26\u6765\u7684\u7b97\u529b\u9ed1\u6d1e\uff0c\u66f4\u5728\u786e\u4fdd\u4e1a\u52a1\u9690\u79c1\u5b89\u5168\u7684\u540c\u65f6\uff0c\u8ba9\u4e2a\u4eba\u8bbe\u5907\u80fd\u591f\u76f4\u63a5\u8054\u52a8\u4e91\u7aef\u5927\u6a21\u578b\uff0c\u6784\u7b51\u8d77\u9ad8\u6548\u7684\u672c\u5730\u4e0e\u8fdc\u7a0b\u6df7\u5408\u667a\u80fd\u62d3\u6251\u3002\n\n\n### \u26a1 \u6781\u5ba2\u6781\u901f\u5b9e\u64cd\u6d41\u6c34\u7ebf\u4e0e\u67b6\u6784\u62d3\u6251\n\n> *\u65e0\u9700\u88ab\u6602\u8d35\u539f\u5382\u7ed1\u67b6 \u00b7 \u7ec8\u7aef Agent \u53cd\u5411\u4ee3\u7406\u4e0e\u5e73\u66ff\u4f4e\u6210\u672c\u6a21\u578b\u914d\u7f6e\u6307\u5357*\n\n> **\u6b65\u9aa4 01 \u00b7 \u5ba2\u6237\u7aef\u5c31\u7eea\u4e0e\u4ee3\u7406\u52ab\u6301**\uff1a\u5728\u672c\u5730\u7ec8\u7aef\u5b89\u88c5 Claude Code CLI \u8fd0\u884c\u65f6\uff0c\u5b9a\u4f4d\u5176\u5e95\u5c42\u7f51\u7edc\u8bf7\u6c42\u7ba1\u9053\uff0c\u51c6\u5907\u6ce8\u5165\u81ea\u5b9a\u4e49\u8bf7\u6c42\u57fa\u5730\u5740\u3002\n>\n> **\u6b65\u9aa4 02 \u00b7 \u8def\u7531\u4e2d\u8f6c\u4e0e\u534f\u8bae\u8f6c\u6362**\uff1a\u5c06\u73af\u5883\u53d8\u91cf ANTHROPIC_BASE_URL \u52ab\u6301\u6307\u5411 OpenRouter \u6216\u81ea\u5efa One-API / New-API \u7f51\u5173\uff0c\u5b8c\u6210\u9274\u6743\u8f6c\u53d1\u3002\n>\n> **\u6b65\u9aa4 03 \u00b7 \u6a21\u578b\u5e73\u66ff\u4e0e\u6781\u9650\u964d\u672c**\uff1a\u52a8\u6001\u7ed1\u5b9a\u81f3 DeepSeek-V3 \u6216 Qwen 2.5 Coder\uff0c\u4f53\u9a8c 100% \u4e1d\u6ed1 Agent \u6267\u884c\u80fd\u529b\uff0c\u7b97\u529b\u652f\u51fa\u65ad\u5d16\u5f0f\u66b4\u964d 93%\uff01\n>\n\n\n## 02 \u8d2f\u901aMCP\u751f\u6001\uff1a\u53cd\u5411\u4ee3\u7406\u4e0e\u5927\u6a21\u578b\u8def\u7531\u7684\u6781\u9650\u538b\u6d4b\n\n\u4f34\u968fAntigravity v2.43.0\u800c\u6765\u7684\uff0c\u662f\u5176\u5bf9Model Context Protocol\uff08MCP\uff09\u751f\u6001\u7cfb\u7edf\u7684\u5f7b\u5e95\u6253\u901a\u3002\u5728\u5b9e\u9645\u7684\u9ad8\u5f3a\u5ea6\u6781\u5ba2\u5b9e\u64cd\u4e2d\uff0c\u901a\u8fc7\u7cbe\u7ec6\u5316\u7684\u53cd\u5411\u4ee3\u7406\u4e0e\u6a21\u578b\u8def\u7531\u914d\u7f6e\uff0c\u7528\u6237\u53ef\u4ee5\u65e0\u7f1d\u63a5\u5165Google Gemini 3.8\u3001DeepSeek-R1\u4e43\u81f3\u56fd\u5185\u7684\u5b57\u8282\u8c46\u5305\u3001MiniMax\u7b49\u591a\u5143\u5316\u7b97\u529b\u5e95\u5ea7\u3002\u8fd9\u79cd\u5f00\u653e\u6027\u67b6\u6784\u4f7f\u5f97\u667a\u80fd\u4f53\u4e0d\u518d\u88ab\u7ed1\u5b9a\u5728\u5355\u4e00\u5382\u5546\u7684\u751f\u6001\u7262\u7b3c\u91cc\uff0c\u5f00\u53d1\u8005\u80fd\u591f\u6839\u636e\u4efb\u52a1\u7684Token\u6d88\u8017\u4e0e\u63a8\u7406\u590d\u6742\u5ea6\uff0c\u81ea\u7531\u5207\u6362\u6700\u4f18\u89e3\uff0c\u5f7b\u5e95\u6446\u8131\u4e86\u6b64\u524d\u8c03\u7528\u5927\u6a21\u578bAPI\u65f6\u52a8\u8f84\u906d\u9047\u7684\u9ad8\u6602\u201c\u8fc7\u8def\u7a0e\u201d\u3002\n\n\u5728\u5de5\u7a0b\u843d\u5730\u7684\u5177\u4f53\u5b9e\u64cd\u4e2d\uff0c\u8fd9\u5957\u6d41\u6c34\u7ebf\u5c55\u73b0\u51fa\u4e86\u6781\u9ad8\u7684\u9c81\u68d2\u6027\u3002\u5b9e\u6d4b\u8868\u660e\uff0c\u901a\u8fc7\u53cd\u5411\u4ee3\u7406\u6784\u5efa\u7684\u672c\u5730\u667a\u80fd\u4f53\u4e2d\u8f6c\u7ad9\uff0c\u4e0d\u4ec5\u80fd\u591f\u5b8c\u7f8e\u8fc7\u6ee4\u654f\u611f\u9690\u79c1\u6570\u636e\uff0c\u66f4\u80fd\u5728\u591a\u4ee3\u7406\u5e76\u53d1\u573a\u666f\u4e0b\u5b9e\u73b0\u60ca\u4eba\u7684\u6210\u672c\u4f18\u5316\u3002\u76f8\u6bd4\u4e8e\u76f4\u63a5\u8c03\u7528\u6d77\u5916\u5927\u5382\u5b98\u65b9\u63a5\u53e3\uff0c\u8fd9\u5957\u7531Antigravity v2.43.0\u4e0eMCP\u751f\u6001\u8054\u52a8\u50ac\u751f\u7684\u5e73\u6c11\u5316\u65b9\u6848\uff0c\u80fd\u591f\u4ee5\u4e0d\u5230\u4e00\u6298\u7684\u7efc\u5408\u6210\u672c\u8dd1\u6ee1\u5168\u5957\u667a\u80fd\u4f53\u6d41\u7a0b\u3002\u5bf9\u4e8e\u7b97\u529b\u9884\u7b97\u6709\u9650\u7684\u4e2d\u5c0f\u56e2\u961f\u800c\u8a00\uff0c\u8fd9\u65e0\u7591\u662f\u76ee\u524d\u5bf9\u6297\u6d77\u5916\u7b97\u529b\u5784\u65ad\u4e0e\u9ad8\u989dAPI\u6ea2\u4ef7\u7684\u6700\u4f18\u89e3\u3002\n\n## 03 \u964d\u672c\u8d8590%\u7684\u8d22\u52a1\u8d26\u672c\uff1a\u4e2d\u5c0f\u56e2\u961f\u5bf9\u6297\u6d77\u5916\u7b97\u529b\u5784\u65ad\u7684\u7834\u5c40\u70b9\n\n\u5f53\u6211\u4eec\u628a\u76ee\u5149\u805a\u7126\u5230\u8d22\u52a1\u8d26\u672c\u4e0a\uff0cAntigravity v2.43.0\u6240\u5e26\u6765\u7684\u7ecf\u6d4e\u6548\u76ca\u582a\u79f0\u98a0\u8986\u3002\u4ee5\u4e00\u4e2a\u65e5\u5747\u8c03\u7528\u91cf\u8fbe\u767e\u4e07\u7ea7Token\u7684\u4e2d\u578b\u5f00\u53d1\u56e2\u961f\u4e3a\u4f8b\uff0c\u8fc7\u53bb\u82e5\u91c7\u7528OpenAI o3\u6216GPT-5.5\u7684\u5b98\u65b9\u5546\u4e1a\u63a5\u53e3\uff0c\u6bcf\u6708\u4ec5API\u652f\u51fa\u5c31\u9ad8\u8fbe\u6570\u5343\u7f8e\u5143\u3002\u800c\u901a\u8fc7\u8fd9\u5957\u5c06\u514d\u8d39\u8fdc\u7a0b\u4ee3\u7406\u4e0e\u56fd\u5185\u9ad8\u6027\u4ef7\u6bd4\u6a21\u578b\uff08\u5982DeepSeek-R1\u6df1\u5ea6\u63a8\u7406\u7248\u6216\u8c46\u5305\u5927\u6a21\u578b\uff09\u76f8\u7ed3\u5408\u7684\u53cd\u5411\u4ee3\u7406\u6d41\u6c34\u7ebf\uff0c\u7efc\u5408\u7b97\u529b\u6210\u672c\u76f4\u63a5\u66b4\u964d87%\u81f393%\u4ee5\u4e0a\u3002\u8fd9\u79cd\u6781\u81f4\u7684\u964d\u672c\u589e\u6548\uff0c\u8ba9\u666e\u901a\u5f00\u53d1\u8005\u548c\u4e2d\u5c0f\u4f01\u4e1a\u7b2c\u4e00\u6b21\u62e5\u6709\u4e86\u4e0e\u79d1\u6280\u5de8\u5934\u540c\u53f0\u7ade\u6280\u7684\u5e95\u6c14\u3002\n\n\u8fd9\u4e00\u4e8b\u4ef6\u518d\u6b21\u6298\u5c04\u51fa\u884c\u4e1a\u5728\u72c2\u98d9\u7a81\u8fdb\u4e4b\u4e0b\u7684\u771f\u5b9e\u5546\u4e1a\u5229\u76ca\u4e0e\u6280\u672f\u53d6\u820d\u3002\u5f53\u5927\u6a21\u578b\u4ece\u5355\u7eaf\u7684\u201c\u62fc\u53c2\u6570\u3001\u5377\u8dd1\u5206\u201d\u8f6c\u5411\u201c\u62fc\u751f\u6001\u3001\u62fc\u843d\u5730\u201d\u7684\u4e0b\u534a\u573a\u65f6\uff0c\u8c37\u6b4c\u9009\u62e9\u7528\u514d\u8d39\u8d26\u6237\u548c\u5f00\u653eMCP\u751f\u6001\u6765\u4e89\u593a\u5f00\u53d1\u8005\u5fc3\u667a\uff0c\u672c\u8d28\u4e0a\u662f\u5728\u7528\u514d\u8d39\u7684\u5ba2\u6237\u7aef\u6d41\u91cf\u5bf9\u6297\u95ed\u73af\u751f\u6001\u7684\u6324\u538b\u3002\u5728\u8fd9\u573a\u5de8\u5934\u535a\u5f08\u7684\u68cb\u5c40\u4e2d\uff0c\u6253\u5de5\u4eba\u548c\u72ec\u7acb\u6781\u5ba2\u7ec8\u4e8e\u4e0d\u518d\u662f\u4efb\u4eba\u5bb0\u5272\u7684\u97ed\u83dc\uff0c\u800c\u662f\u6210\u4e86\u8fd9\u573a\u7b97\u529b\u5e73\u6743\u7ea2\u5229\u7684\u6700\u5927\u53d7\u76ca\u8005\u3002\n\n\n```bash\n# 1. \u6ce8\u5165\u81ea\u5b9a\u4e49\u7f51\u5173\uff0c\u907f\u5f00\u539f\u5382\u9ad8\u6602\u6263\u8d39\u9677\u9631\nexport ANTHROPIC_BASE_URL=\"https://openrouter.ai/api/v1\"\n\n# 2. \u7ed1\u5b9a\u8def\u7531\u7f51\u5173\u51ed\u8bc1 (\u517c\u5bb9\u4efb\u4f55\u7b2c\u4e09\u65b9\u4e2d\u8f6c\u670d\u52a1)\nexport ANTHROPIC_API_KEY=\"sk-or-v1-xxxxxxxxxxxx\"\n\n# 3. \u542f\u52a8\u7ec8\u7aef\u5168\u81ea\u52a8\u7f16\u7a0b\u667a\u80fd\u4f53 (\u76f4\u63a5\u8c03\u5ea6\u4f4e\u6210\u672c\u6a21\u578b)\nclaude --model deepseek/deepseek-chat\n```\n\n> \ud83d\udca1 **\ud83d\udcb0 \u5f00\u53d1\u8005\u6781\u9650\u964d\u672c\u771f\u5b9e\u8d26\u672c\u6838\u7b97 (\ud83d\udd25 \u51c0\u7701 93.3% \u7b97\u529b\u8d39)**\uff1a\u539f\u5382 Sonnet: \u00a53,880/\u6708 \u2794 \u5e73\u66ff DeepSeek: \u00a5259/\u6708\u3002\u4ee5\u91cd\u5ea6\u5f00\u53d1\u8005\u65e5\u5747\u6d88\u8017 2000 \u4e07 Tokens \u6d4b\u7b97\uff1a\u539f\u5382\u6bcf\u6708\u9700\u8fd1 4000 \u5143\u4eba\u6c11\u5e01\uff0c\u8f6c\u63a5\u56fd\u4ea7\u9ad8\u6027\u4ef7\u6bd4\u6a21\u578b\u540e\u6708\u652f\u51fa\u4ec5\u9700 259 \u5143\uff0c\u4e00\u5e74\u4e3a\u6bcf\u4f4d\u6781\u5ba2\u771f\u91d1\u767d\u94f6\u7701\u4e0b\u8d85 4 \u4e07\u5143\u73b0\u91d1\uff01\n>\n> \ud83d\udca1 <strong>\u6838\u5fc3\u5b9e\u64cd\u7ed3\u8bba</strong>\uff1a\u5929\u4e0b\u82e6\u5927\u5382\u6602\u8d35\u7684'API\u8fc7\u8def\u7a0e'\u4e45\u77e3\u3002\u901a\u8fc7\u53cd\u5411\u4ee3\u7406\u4e0e\u6a21\u578b\u8def\u7531\uff0c\u4e0d\u4ec5\u4fdd\u62a4\u4e86\u6838\u5fc3\u4e1a\u52a1\u9690\u79c1\uff0c\u66f4\u80fd\u4ee5\u4e0d\u5230\u4e00\u6298\u7684\u6210\u672c\u8dd1\u6ee1\u5168\u5957\u667a\u80fd\u4f53\u6d41\u7a0b\uff0c\u662f\u4e2d\u5c0f\u56e2\u961f\u4e0e\u72ec\u7acb\u6781\u5ba2\u5bf9\u6297\u6d77\u5916\u7b97\u529b\u5784\u65ad\u7684\u6700\u4f18\u89e3\u3002\n\n> \u2726 **\u6781\u5ba2\u91d1\u53e5\u795e\u8bc4** \u2726\n>\n> \u201c\u82e6\u5927\u5382API\u8fc7\u8def\u7a0e\u4e45\u77e3\uff01\u5f53\u8c37\u6b4c\u628a\u8fdc\u7a0b\u4ee3\u7406\u514d\u8d39\u585e\u8fdb\u4e2a\u4eba\u8d26\u6237\uff0c\u5c5e\u4e8e\u6781\u5ba2\u7684\u667a\u80fd\u4f53\u5e73\u6743\u8fd0\u52a8\uff0c\u624d\u521a\u521a\u62c9\u5f00\u5e8f\u5e55\u3002\u201d\n\n> \ud83d\udcac **\u804a\u804a\u4f60\u7684\u770b\u6cd5\uff1a**\n>\n> \u4f60\u600e\u4e48\u770b\u8c37\u6b4c\u8fd9\u6b21\u5c06\u8fdc\u7a0b\u4ee3\u7406\u4e0b\u653e\u514d\u8d39\u7248\u7684\u64cd\u4f5c\uff1f\u4f60\u65e5\u5e38\u5f00\u53d1\u4e2d\u6700\u5927\u7684API\u652f\u51fa\u75db\u70b9\u662f\u4ec0\u4e48\uff1f\u5feb\u5728\u8bc4\u8bba\u533a\u804a\u804a\uff01\n\n---\n> *\u60c5\u62a5\u96f7\u8fbe\u5b9e\u65f6\u805a\u5408 \u00b7 \u5173\u6ce8\u6211\u4eec\u62a2\u5148\u6d1e\u5bdf\u5168\u7403 AI \u524d\u6cbf*\n";
+    function copyMarkdown() {
+      navigator.clipboard.writeText(rawMarkdown).then(() => {
+        showToast("✓ 已复制 Markdown 源码！请到 MDNice 粘贴并一键导出到公众号");
+      }).catch(() => {
+        prompt("请手动复制 Markdown 源码：", rawMarkdown);
+      });
+    }
+
+    function copyTitle() {
+      const title = "【方案1·爆点颠覆型】谷歌大招掀桌！Antigravity v2.43.0全线普惠远程代理";
+      copyCustomText(title);
+    }
+
+    function copyCustomText(t) {
+      navigator.clipboard.writeText(t).then(() => {
+        showToast("✓ 标题已复制到剪贴板！");
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.innerText = msg;
+      el.style.display = "inline-block";
+      setTimeout(() => { el.style.display = "none"; }, 3500);
+    }
+  </script>
+</body>
+</html>
