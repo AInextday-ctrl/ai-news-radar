@@ -1,122 +1,120 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-23 05:17:16 UTC",
+  "generated_at": "2026-12-23 06:16:55 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-23 05:17:16 UTC",
+      "updated_at": "2026-12-23 06:16:55 UTC",
       "headline_item": {
-        "id": "e4a4db296bc77bf7",
-        "tag_zh": "⚡ 职场提效",
-        "tag_en": "⚡ Workplace AI",
-        "title_zh": "Ivanti遭遇AI自动化攻击 紧急下线云端ITSM服务",
-        "title_en": "Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack",
-        "source": "The Register",
-        "author": "Carly Page",
-        "cover_image": "/images/theregister_ef1909c65dec.jpg",
-        "image_url": "/images/theregister_ef1909c65dec.jpg",
-        "published_at": "2026-12-23T04:50:01+00:00",
-        "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-        "event_summary_zh": "企业软件巨头Ivanti因遭受利用AI工具发起的自动化攻击，导致客户凭据被窃并被用于入侵Microsoft环境，被迫将整个云端ITSM平台下线",
-        "event_summary_en": "Enterprise software vendor Ivanti has taken its entire cloud-hosted ITSM platform offline following an automated AI-driven attack that compromised customer application credentials. The attack, tracked by Microsoft as Storm-3429, involved unauthorized access to databases containing sensitive enterprise credentials, prompting the vendor to suspend cloud services and notify affected organizations.",
+        "id": "56d7bf5d3e5d42d5",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+        "title_en": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list",
+        "source": "JFrog Security Research",
+        "author": "JFrog Security Research",
+        "cover_image": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
+        "image_url": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
+        "published_at": "2026-12-23T05:40:01+00:00",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "event_summary_zh": "编码代理的技能易于安装且易于信任。你添加一个，代理就会读取它的 Markdown 并运行 Markdown 所说的任何内容。我们发现了超过 8,000 种技能可以利用它来删除 Windows 信息窃取程序，更重要的是，这是一项针对人们找到技能的地方的活动",
+        "event_summary_en": "Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 8,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat",
         "core_facts_zh": [
-          "【核心事件】企业软件服务商 Ivanti 与微软安全团队（跟踪代号 Storm-3429）：遭遇 AI 驱动的自动化攻击，攻击者窃取客户凭据并入侵多租户环境，导致 Ivanti 紧急关闭整个云端 ITSM 平台",
-          "【起因与机理】攻击者利用 AI 工具（如 ARTEX）滥用合法功能，窃取并滥用托管在数据库中的企业应用程序凭据",
-          "【核心事实细节】Ivanti因AI自动化攻击紧急下线云端ITSM平台。",
-          "【各方立场与态度】多租户SaaS架构的凭据托管安全面临严峻考验与合规追责。"
+          "【核心事件】研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+          "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+          "【关键数据与实测】我们发现了超过 8,000 个技能，利用它来删除 Windows 信息窃取程序，更重要的是，这是一个针对人们找到技能的位置的活动：skills.sh 目录。",
+          "【各方立场与态度】研究人员详细介绍了一项使用在全球产业与技术前沿一线。"
         ],
         "core_facts_en": [
-          "[Core Event] Enterprise software provider Ivanti and Microsoft security team (Storm-3429): Suffered an AI-driven automated attack resulting in credential theft and unauthorized access, forcing the complete shutdown of Ivanti's cloud ITSM platform",
-          "[Root Cause & Mechanism] Attackers leveraged AI tooling (such as ARTEX) to abuse legitimate functionality and exfiltrate enterprise credentials stored in database environments",
-          "[Key Fact Detail] Ivanti suspends cloud ITSM platform following AI-driven attack.",
-          "[Key Position & Outlook] Multi-tenant SaaS credential management faces heightened security scrutiny."
+          "[Core Event] Industry Leaders: Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list (JFrog Security Research)",
+          "[Context & Motivation] Skills for coding agents are easy to install and easy to trust.",
+          "[Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.",
+          "[Industry Analysis] The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat."
         ],
-        "industry_impact_zh": "这起攻击凸显了现代企业软件即服务（SaaS）供应链中单点凭据托管的致命脆弱性，攻击者正利用AI自动化工具实现凭据窃取与横向移动的规模化操作。随着AI驱动的自动化渗透攻击向云端基础设施蔓延，身份和访问管理（IAM）已成为企业安全防护的最核心防线。",
-        "industry_impact_en": "This incident highlights the critical vulnerability of centralized credential hosting in SaaS supply chains, where attackers scale lateral movement using AI-driven automation. As autonomous threat vectors target cloud infrastructure, robust identity and access management (IAM) remains the ultimate line of enterprise defense."
+        "industry_impact_zh": "自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
         {
-          "id": "e4a4db296bc77bf7",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "Ivanti遭遇AI自动化攻击 紧急下线云端ITSM服务",
-          "title_en": "Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack",
-          "source": "The Register",
-          "author": "Carly Page",
-          "cover_image": "/images/theregister_ef1909c65dec.jpg",
-          "image_url": "/images/theregister_ef1909c65dec.jpg",
-          "published_at": "2026-12-23T04:50:01+00:00",
-          "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-          "event_summary_zh": "企业软件巨头Ivanti因遭受利用AI工具发起的自动化攻击，导致客户凭据被窃并被用于入侵Microsoft环境，被迫将整个云端ITSM平台下线",
-          "event_summary_en": "Enterprise software vendor Ivanti has taken its entire cloud-hosted ITSM platform offline following an automated AI-driven attack that compromised customer application credentials. The attack, tracked by Microsoft as Storm-3429, involved unauthorized access to databases containing sensitive enterprise credentials, prompting the vendor to suspend cloud services and notify affected organizations.",
-          "core_facts_zh": [
-            "【核心事件】企业软件服务商 Ivanti 与微软安全团队（跟踪代号 Storm-3429）：遭遇 AI 驱动的自动化攻击，攻击者窃取客户凭据并入侵多租户环境，导致 Ivanti 紧急关闭整个云端 ITSM 平台",
-            "【起因与机理】攻击者利用 AI 工具（如 ARTEX）滥用合法功能，窃取并滥用托管在数据库中的企业应用程序凭据",
-            "【核心事实细节】Ivanti因AI自动化攻击紧急下线云端ITSM平台。",
-            "【各方立场与态度】多租户SaaS架构的凭据托管安全面临严峻考验与合规追责。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Enterprise software provider Ivanti and Microsoft security team (Storm-3429): Suffered an AI-driven automated attack resulting in credential theft and unauthorized access, forcing the complete shutdown of Ivanti's cloud ITSM platform",
-            "[Root Cause & Mechanism] Attackers leveraged AI tooling (such as ARTEX) to abuse legitimate functionality and exfiltrate enterprise credentials stored in database environments",
-            "[Key Fact Detail] Ivanti suspends cloud ITSM platform following AI-driven attack.",
-            "[Key Position & Outlook] Multi-tenant SaaS credential management faces heightened security scrutiny."
-          ],
-          "industry_impact_zh": "这起攻击凸显了现代企业软件即服务（SaaS）供应链中单点凭据托管的致命脆弱性，攻击者正利用AI自动化工具实现凭据窃取与横向移动的规模化操作。随着AI驱动的自动化渗透攻击向云端基础设施蔓延，身份和访问管理（IAM）已成为企业安全防护的最核心防线。",
-          "industry_impact_en": "This incident highlights the critical vulnerability of centralized credential hosting in SaaS supply chains, where attackers scale lateral movement using AI-driven automation. As autonomous threat vectors target cloud infrastructure, robust identity and access management (IAM) remains the ultimate line of enterprise defense."
-        },
-        {
-          "id": "fdd1ff65d5921b07",
+          "id": "56d7bf5d3e5d42d5",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "应对美芯片禁令 中国AI产业加速重构",
-          "title_en": "China’s Scrappy AI Industry Rewires for a World Without Nvidia Chips",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_china-s-scrappy-ai-industry-rewires-for-.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_china-s-scrappy-ai-industry-rewires-for-.jpg",
-          "published_at": "2026-12-23T04:30:25+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Nzk3NzcwNCwiZXhwIjoxNzk4NTgyNTA0LCJhcnRpY2xlSWQiOiJUUTVYSjJUOTZPU0cwMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.20yE0oOCoFila1PMX2rQiz8A9fEQ9jgUZEB3aS_8caw",
-          "event_summary_zh": "面对美国对英伟达高端AI芯片实施的严苛出口管制，中国人工智能初创企业通过榨取国产芯片潜能及优化算法，加速向无英伟达生态过渡",
-          "event_summary_en": "Chinese AI startups, including MiniMax, are aggressively rewiring their strategies to adapt to tightening US export curbs on Nvidia's flagship chips. Washington is sealing loopholes through strict enforcement, cross-border data center restrictions, and entity list expansions, forcing Chinese developers to adopt leaner technical architectures. Deprived of brute-force scaling resources, Chinese labs are squeezing more performance out of domestic silicon and pivoting toward specialized agents and smart gadgets.",
+          "title_zh": "研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+          "title_en": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list",
+          "source": "JFrog Security Research",
+          "author": "JFrog Security Research",
+          "cover_image": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
+          "image_url": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
+          "published_at": "2026-12-23T05:40:01+00:00",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "event_summary_zh": "编码代理的技能易于安装且易于信任。你添加一个，代理就会读取它的 Markdown 并运行 Markdown 所说的任何内容。我们发现了超过 8,000 种技能可以利用它来删除 Windows 信息窃取程序，更重要的是，这是一项针对人们找到技能的地方的活动",
+          "event_summary_en": "Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 8,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat",
           "core_facts_zh": [
-            "【核心事件】以 MiniMax 创始人阎俊杰为代表的中国 AI 初创企业、风险投资人及美国商务部相关监管机构：在美国持续收紧英伟达高端芯片禁令的背景下，中国 AI 企业被迫加速适配国产芯片、优化模型架构并转向精细化运营",
-            "【起因与机理】美国商务部通过打击走廊走私、收紧云端算力访问等组合拳切断中国 AI 算力供应链，促使产业向“去英伟达化”演进",
-            "【调查与监管诉求】在上海近期举行的活动上，以MiniMax等为代表的中国大模型初创企业正加紧调整战略，以应对美国持续收紧的英伟达高端AI芯片出口管制。",
-            "【各方立场与态度】虽然短期内模型参数规模和绝对性能差距可能被拉大，但长期来看，这种逼仄环境将催生出高度优化的软硬件协同生态和独特的商业化落地壁垒。"
+            "【核心事件】研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+            "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+            "【关键数据与实测】我们发现了超过 8,000 个技能，利用它来删除 Windows 信息窃取程序，更重要的是，这是一个针对人们找到技能的位置的活动：skills.sh 目录。",
+            "【各方立场与态度】研究人员详细介绍了一项使用在全球产业与技术前沿一线。"
           ],
           "core_facts_en": [
-            "[Core Event] Chinese AI startups (such as MiniMax founder Yan Junjie), venture capitalists, and US export regulators: Adapting to severe US restrictions on Nvidia chips by optimizing domestic silicon, streamlining model architectures, and pivoting product strategies",
-            "[Root Cause & Mechanism] Washington's aggressive export controls and enforcement measures have choked off access to top-tier hardware, necessitating a lean-engineering approach",
-            "[Regulatory & Investigation Focus] Chinese AI startups, including MiniMax, are aggressively rewiring their strategies to adapt to tightening US export curbs on Nvidia's flagship chips.",
-            "[Key Position & Outlook] While capability gaps may widen short-term, this constraint-driven evolution is forging highly optimized co-design ecosystems and distinct commercial deployment models."
+            "[Core Event] Industry Leaders: Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list (JFrog Security Research)",
+            "[Context & Motivation] Skills for coding agents are easy to install and easy to trust.",
+            "[Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.",
+            "[Industry Analysis] The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat."
           ],
-          "industry_impact_zh": "美国对华半导体封锁正迫使中国AI产业从依赖蛮力堆算力的“硅谷路径”转向极度考验系统工程能力的“极限精简路径”。虽然短期内模型参数规模和绝对性能差距可能被拉大，但长期来看，这种逼仄环境将催生出高度优化的软硬件协同生态和独特的商业化落地壁垒。",
-          "industry_impact_en": "US semiconductor restrictions are forcing China's AI sector to pivot away from the brute-force scaling model of Silicon Valley toward extreme algorithmic and hardware efficiency. While capability gaps may widen short-term, this constraint-driven evolution is forging highly optimized co-design ecosystems and distinct commercial deployment models."
+          "industry_impact_zh": "自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         },
         {
-          "id": "5a53f21877e3dbb2",
+          "id": "85cb24922600cb06",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "意外侦探在中国发现了被禁的 Nvidia 芯片",
-          "title_en": "The Accidental Detective Who Discovered Banned Nvidia Chips Inside China",
-          "source": "Wall Street Journal",
-          "author": "Wall Street Journal",
-          "cover_image": "https://ainewsradar.xyz/images/wsj_5c5e47ca817d0075.jpg",
-          "image_url": "https://ainewsradar.xyz/images/wsj_5c5e47ca817d0075.jpg",
-          "published_at": "2026-12-23T04:10:04+00:00",
-          "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
-          "event_summary_zh": "在黄仁勋坚持只有专门的情报团队才能追踪杂散芯片后，一位 26 岁的初创公司创始人成功做到了这一点。 Australian Digital 订阅费用为 4 美元，为期 1 个月，之后会自动续订，每月收取 47 美元。除非取消，否则会续订",
-          "event_summary_en": "After Jensen Huang maintained only a dedicated intelligence team could track down stray chips, a 26-year-old start-up founder managed to do just that. The Australian Digital subscription costs $4 charged for a duration of 1 month, after which it automatically renews at $47 charged monthly. Renewals occur unless cancelled as per full Terms and Conditions. Each payment, once made, is non-refundable, subject to law. Not in conjunction with any other offer. New customers only. Prices after any earl",
+          "title_zh": "OSS 扫描仪：早期结果和更新",
+          "title_en": "OSS Scanner: Early results and updates",
+          "source": "Anthropic",
+          "author": "Frontier Red Team",
+          "cover_image": "https://ainewsradar.xyz/images/anthropic_72c4eff641e741f2.jpg",
+          "image_url": "https://ainewsradar.xyz/images/anthropic_72c4eff641e741f2.jpg",
+          "published_at": "2026-12-23T05:10:01+00:00",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "event_summary_zh": "米拉德·纳斯尔、萨姆·巴拉尼、普尼特·沙阿、尼古拉斯·卡利尼 10 月份，我们发布了 OSS Scanner，这是一款免费的选择性加入工具，它使用我们最强大的模型来查找开源项目中的漏洞并提出补丁建议。从那时起，已有 594 个项目加入，其维护人员已修复了 21,337 个扫描仪报告的问题",
+          "event_summary_en": "Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches. Since then, 594 projects have enrolled, and their maintainers have patched 21,337 scanner-reported issues. Claude Mythos Preview showed that models can now find and exploit complex chains of vulnerabilities. We’ve since seen models improve at writing high-quality patches, too. Through",
           "core_facts_zh": [
-            "【核心事件】英伟达创始人兼CEO 黄仁勋 (Jensen Huang)在算力芯片供应链与云端基础设施：意外侦探在中国发现了被禁的 Nvidia 芯片",
-            "【关键数据与实测】Australian Digital 订阅费用为 4 美元，为期 1 个月，之后会自动续订，每月收取 47 美元。",
-            "【各方立场与态度】意外侦探在中国发现了被禁的 Nvidia 芯片。"
+            "【核心事件】边疆红队：OSS 扫描仪：早期结果和更新",
+            "【关键数据与实测】从那时起，已有 594 个项目加入，其维护人员已修复了 21,337 个扫描仪报告的问题。",
+            "【各方立场与态度】OSS 扫描仪：早期结果和更新。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: The Accidental Detective Who Discovered Banned Nvidia Chips Inside China",
-            "[Root Cause & Mechanism] Renewals occur unless cancelled as per full Terms and Conditions.",
-            "[Key Metrics] The Australian Digital subscription costs $4 charged for a duration of 1 month, after which it automatically renews at $47 charged monthly.",
-            "[Industry Analysis] Prices after any earl."
+            "[Core Event] Frontier Red Team: OSS Scanner: Early results and updates",
+            "[Root Cause & Mechanism] Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches.",
+            "[Key Metrics] Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they’d patched 4,378 (36%).",
+            "[Key Position & Outlook] OSS Scanner: Early results and updates."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
+        {
+          "id": "396826d0f3a60694",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "法官告诉诉讼当事人，告诉人工智能在起诉老板时保持简短",
+          "title_en": "Tell AI to keep it brief when suing bosses, judge tells litigants",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-23T05:00:22+00:00",
+          "url": "https://www.ft.com/content/058e8205-8a60-49b9-9899-e2241c17ff43",
+          "event_summary_zh": "指南反映了人们对英格兰和威尔士就业法庭系统压力日益增长的担忧",
+          "event_summary_en": "Guidance reflects growing concerns over strains in employment tribunal system in England and Wales",
+          "core_facts_zh": [
+            "【核心事件】法官告诉诉讼当事人，告诉人工智能在起诉老板时保持简短",
+            "【调查与监管诉求】指南反映了人们对英格兰和威尔士就业法庭系统压力日益增长的担忧。",
+            "【核心事实细节】该指南反映出人们对英格兰和威尔士就业法庭系统压力日益增长的担忧。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Tell AI to keep it brief when suing bosses, judge tells litigants",
+            "[Context & Motivation] Guidance reflects growing concerns over strains in employment tribunal system in England and Wales.",
+            "[Key Fact Detail] Tell AI to keep it brief when suing bosses, judge tells litigants."
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
@@ -125,7 +123,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-23 05:17:19 UTC",
+      "updated_at": "2026-12-23 06:16:59 UTC",
       "author": "HeyGen",
       "author_handle": "@HeyGen_Official",
       "author_role_zh": "全球出海数字人视频营销生成独角兽",
@@ -140,8 +138,8 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "1.6M",
-        "likes": "3.4k",
+        "views": "1.7M",
+        "likes": "3.3k",
         "comments": "1.5k",
         "retweets": "1.1k",
         "platform": "x",
@@ -159,7 +157,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.4,
+          "value_score": 163.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg"
@@ -175,8 +173,8 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "1.6M",
-            "likes": "3.4k",
+            "views": "1.7M",
+            "likes": "3.3k",
             "comments": "1.5k",
             "retweets": "1.1k",
             "platform": "x",
@@ -196,7 +194,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 162.7,
+          "value_score": 162.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
@@ -234,7 +232,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.56,
+          "value_score": 160.86,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg"
@@ -271,7 +269,7 @@
           "topic_en": "@IndieGameJoe",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.38,
+          "value_score": 158.69,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg"
@@ -308,7 +306,7 @@
           "topic_en": "Mistral AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.73,
+          "value_score": 157.03,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg"
@@ -338,16 +336,16 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-23 05:17:19 UTC",
+      "updated_at": "2026-12-23 06:16:59 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "40.5k",
-        "weekly_growth_zh": "本周暴增 +34,520 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+34,520 ★ this week · 24H Trending Breakout",
+        "stars": "40.6k",
+        "weekly_growth_zh": "本周暴增 +34,422 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+34,422 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -356,12 +354,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +34,520 Stars (总星标 40,495)",
+          "📈 社区热度指数级飙升：本周新增 +34,422 Stars (总星标 40,573)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +34,520 stars this week (40,495 total)",
+          "📈 Exponential community momentum: +34,422 stars this week (40,573 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -376,9 +374,9 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "40.5k",
-          "weekly_growth_zh": "本周暴增 +34,520 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+34,520 ★ this week · 24H Trending Breakout",
+          "stars": "40.6k",
+          "weekly_growth_zh": "本周暴增 +34,422 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+34,422 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -387,12 +385,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +34,520 Stars (总星标 40,495)",
+            "📈 社区热度指数级飙升：本周新增 +34,422 Stars (总星标 40,573)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +34,520 stars this week (40,495 total)",
+            "📈 Exponential community momentum: +34,422 stars this week (40,573 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -406,7 +404,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "205.6k",
+          "stars": "205.8k",
           "weekly_growth_zh": "本周暴增 +19,518 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,518 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -437,8 +435,8 @@
           "name": "Agent-Reach",
           "icon": "🌐",
           "stars": "123k",
-          "weekly_growth_zh": "本周暴增 +12,155 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+12,155 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +12,158 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+12,158 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🌐 跨平台智能体网络感知与多平台搜索",
           "category_tag_en": "🌐 Multi-Platform Web Agent & Social Search",
