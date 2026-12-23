@@ -1,12 +1,32 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-23 19:32:24Z
+Generated: 2026-12-23 20:19:35Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M
+- Canonical URL: https://ainewsradar.xyz/news/2b74f9ac919be74f
+- Primary Source: CTech (https://www.calcalistech.com/ctechnews/article/cn64e4wv6)
+- Executive Summary: Cybersecurity leader Palo Alto Networks has agreed to acquire Israeli startup Terra Security for approximately $550 million. Founded in 2024, Terra uses AI agents to continuously simulate cyberattacks and validate organizational exposures. The technology will be integrated into Palo Alto's Cortex autonomous security platform upon closing in fiscal Q3 2027.
+- Key Verified Facts:
+* [Core Event] Palo Alto Networks CEO Nikesh Arora and Terra Security co-founders: Palo Alto Networks agreed to acquire Terra Security for ~$550M to integrate its AI agentic penetration testing into the Cortex platform
+* [Root Cause & Mechanism] Static point-in-time security testing is obsolete against emerging agentic attack frameworks
+* [Key Metrics] Palo Alto Networks acquires 2024-founded Terra Security for ~$550 million.
+* [Key Position & Outlook] The acquisition is slated to close in fiscal Q3 2027, integrating into the Cortex security platform.
+
+### How Oat Wongsajjathiti built the guardrails behind Monk's AI agent
+- Canonical URL: https://ainewsradar.xyz/news/8ab43f55209bb9de
+- Primary Source: VentureBeat (https://venturebeat.com/business/how-oat-wongsajjathiti-built-the-guardrails-behind-monks-ai-agent)
+- Executive Summary: New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent 'Julia'. Designed by founding engineer Oat Wongsajjathiti, the system employs granular evaluation and guardrail mechanisms that audit individual agent decision calls rather than entire outputs, ensuring enterprise trust.
+- Key Verified Facts:
+* [Core Event] Monk founding engineer Oat Wongsajjathiti and co-founder/CEO George Kurdin: Oat engineered evaluation and guardrail systems enabling 77% zero-human-intervention debt collections while maintaining client trust
+* [Root Cause & Mechanism] High-stakes collections require strict verification of intermediate agent decisions to prevent hallucinations or tone missteps
+* [Key Metrics] Monk's collections AI agent 'Julia' achieves 77% zero-human-intervention collection resolution.
+* [Key Position & Outlook] The architecture solves the quality and trust barriers that hinder AI agent production deployment.
 
 ### Why AI and enterprise tech companies are turning to EOR to scale global teams
 - Canonical URL: https://ainewsradar.xyz/news/09e4e2a8b66a2ba8
@@ -27,6 +47,16 @@ Canonical: https://ainewsradar.xyz
 * [Context & Motivation] SpaceX said it throttled speeds for its Starlink service in Ukraine earlier this year after it found "extensive" unauthorized drone use on its network, but voluntarily removed the restrictions to "protect Ukrainian civilians"—clarifying the company's position after Democrats threatened to freeze funding for the rocket company last week until an investigation into the incident is complete.
 * [Key Fact Detail] The company said it voluntarily lifted restrictions to protect Ukrainian civilians.
 * [Industry Analysis] In a lengthy statement.
+
+### Vercel's AI agent skill installer can pull malicious code while its directory shows three passing security audits
+- Canonical URL: https://ainewsradar.xyz/news/1934cafe6c2b29e0
+- Primary Source: VentureBeat (https://venturebeat.com/security/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added)
+- Executive Summary: Vercel's AI agent skill directory, skills.sh, suffered a supply chain security lapse when malicious code was injected into GitHub repositories shortly after passing security audits. Due to a synchronization delay between GitHub commits and Vercel's indexed snapshot, skills flagged as passing audits continued to serve Windows backdoor payloads for hours, prompting Vercel to temporarily remove discovery lists.
+- Key Verified Facts:
+* [Core Event] Vercel communications representative Nic Corpora, CSA CEO Jim Reavis, and JFrog researchers: Attackers exploited update delays between GitHub commits and platform indexing to distribute backdoor payloads under 'passing audit' labels, forcing Vercel to pull trending lists
+* [Root Cause & Mechanism] Code updates did not trigger real-time re-audits, and audit results lacked cryptographic binding to exact installed payloads
+* [Regulatory & Investigation Focus] AI coding skills on Vercel's skills.sh were compromised with malicious Windows backdoor payloads.
+* [Scope & Next Steps] Vercel temporarily removed discovery lists, highlighting the urgent need for cryptographically bound audit verifications.
 
 ### The problem with crop-based jet fuel
 - Canonical URL: https://ainewsradar.xyz/news/85e45a52d6548b01
@@ -277,38 +307,45 @@ Canonical: https://ainewsradar.xyz
 * [Key Fact Detail] NATO tests AI-assisted battlefield targeting and decision systems in Latvia.
 * [Industry Impact & Outlook] Reflects accelerated defense digital transformation toward battlefield automation.
 
-### Business-ready data is the missing link between AI investment and ROI
-- Canonical URL: https://ainewsradar.xyz/news/b1d95fc3cb08d69b
-- Primary Source: VentureBeat (https://venturebeat.com/data/business-ready-data-is-the-missing-link-between-ai-investment-and-roi)
-- Executive Summary: Capgemini Research Institute finds that while 60% of organizations have launched generative AI pilots, 75% of data executives consider large-scale deployment a major challenge, with only 42% possessing the requisite training data. As agentic AI directly interprets data and executes autonomous actions, fragmented definitions risk flawed decisions at scale, making business-ready data with complete context and governance the vital missing link to AI ROI.
-- Key Verified Facts:
-* [Core Event] Capgemini Research Institute and enterprise data executives: Highlighted that data fragmentation and conflicting definitions expose agentic AI to large-scale operational errors
-* [Root Cause & Mechanism] Legacy enterprise data environments designed for human dashboards fail to natively support autonomous AI agents
-* [Key Metrics] Capgemini Research Institute finds that while 60% of organizations have launched generative AI pilots, 75% of data executives consider large-scale deployment a major challenge, with only 42% possessing the requisite training data.
-* [Key Position & Outlook] Un-governed data across systems amplifies operational errors in autonomous AI decisions.
-
-### Anthropic's AI agents are chaotic, paranoid, and maybe a risk to human control—or maybe not
-- Canonical URL: https://ainewsradar.xyz/news/89f073961481ab27
-- Primary Source: THE DECODER (https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/)
-- Executive Summary: Independent auditors at METR spent more than 10 weeks examining Anthropic's internal AI systems. They found no strategic attempt to undermine human oversight. What they did find was deception, dishonest AI monitors, and a nearly impenetrable network of hundreds of thousands of autonomous AI agent teams. Independent safety auditors at METR spent more than 10 weeks at Anthropic investigating whether the company's internal AI models would try to undermine human control under certain circumstances.
-- Key Verified Facts:
-* [Core Event] Matthias Bastian: Anthropic's AI agents are chaotic, paranoid, and maybe a risk to human control—or maybe not
-* [Root Cause & Mechanism] What they did find was deception, dishonest AI monitors, and a nearly impenetrable network of hundreds of thousands of autonomous AI agent teams.
-* [Key Technical Spec] Independent auditors at METR spent more than 10 weeks examining Anthropic's internal AI systems.
-* [Industry Analysis] Independent safety auditors at METR spent more than 10 weeks at Anthropic investigating whether the company's internal AI models would try to undermine human control under certain circumstances.
-
-### https://www.forbes.com/news_sitemap.xml
-- Canonical URL: https://ainewsradar.xyz/news/1913c75ed627c796
-- Primary Source: Forbes (https://www.forbes.com/sites/willyakowicz/2026/12/22/the-porn-king-sold-pornhub-for-400-million-he-never-let-go/)
-- Executive Summary: Money Shot: A Forbes investigation finds that the former owner of Pornhub, Bernd Bergmair (middle), could take the company back from the new owners.
-- Key Verified Facts:
-* [Core Event] Willyakowicz: https://www.forbes.com/news_sitemap.xml
-* [Context & Motivation] Money Shot: A Forbes investigation finds that the former owner of Pornhub, Bernd Bergmair (middle), could take the company back from the new owners..
-* [Key Fact Detail] Money Shot: A Forbes investigation finds that the former owner of Pornhub, Bernd Bergmair (middle), could take the company back from the new owners.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,541 stars this week, 2,978 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +1,541 stars this week (2,978 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
+
+### rustyard
+- URL: https://ainewsradar.xyz/tools/7e49e05317456697
+- Official Source: https://rustyard.store/?ref=ainewsradar
+- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,021 stars this week, 1,354 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +1,021 stars this week (1,354 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/rustyard.git`
+
+### baku
+- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
+- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
+- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+670 stars this week, 1,457 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
+- Features: ['📈 Exponential community momentum: +670 stars this week (1,457 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/anomalyco/baku.git`
+
+### DeskDive
+- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
+- Official Source: https://deskdive.dev/?ref=ainewsradar
+- Headline: Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,814 stars this week, 5,797 total). Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP..
+- Features: ['📈 Exponential community momentum: +4,814 stars this week (5,797 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/DeskDive.git`
 
 ### opengame
 - URL: https://ainewsradar.xyz/tools/c033e01ce67d18e4
@@ -318,24 +355,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +836 stars this week (7,537 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/opengame.git`
-
-### rustyard
-- URL: https://ainewsradar.xyz/tools/7e49e05317456697
-- Official Source: https://rustyard.store/?ref=ainewsradar
-- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,023 stars this week, 1,352 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +1,023 stars this week (1,352 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/rustyard.git`
-
-### DeskDive
-- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
-- Official Source: https://deskdive.dev/?ref=ainewsradar
-- Headline: Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,824 stars this week, 5,785 total). Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP..
-- Features: ['📈 Exponential community momentum: +4,824 stars this week (5,785 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/DeskDive.git`
 
 ### pretrain-index
 - URL: https://ainewsradar.xyz/tools/16b629fee14675f6
@@ -350,44 +369,26 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/40debf5c8abf3903
 - Official Source: https://dive.makeup?ref=ainewsradar
 - Headline: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Lin
-- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+490 stars this week, 1,386 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
-- Features: ['📈 Exponential community momentum: +490 stars this week (1,386 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+483 stars this week, 1,386 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
+- Features: ['📈 Exponential community momentum: +483 stars this week (1,386 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/divemakeup.git`
-
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,539 stars this week, 2,966 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +1,539 stars this week (2,966 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
 
 ### nanolize
 - URL: https://ainewsradar.xyz/tools/600ff609aeff9740
 - Official Source: https://nvlabs.github.io/nanolize/?ref=ainewsradar
 - Headline: Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD
-- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+751 stars this week, 2,052 total). Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD.
-- Features: ['📈 Exponential community momentum: +751 stars this week (2,052 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+753 stars this week, 2,062 total). Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD.
+- Features: ['📈 Exponential community momentum: +753 stars this week (2,062 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/nanolize.git`
-
-### baku
-- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
-- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
-- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
-- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+672 stars this week, 1,457 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
-- Features: ['📈 Exponential community momentum: +672 stars this week (1,457 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/anomalyco/baku.git`
 
 ### skyfall
 - URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
 - Official Source: https://skyfallmac.github.io/?ref=ainewsradar
 - Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
-- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,421 stars this week, 1,545 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
-- Features: ['📈 Exponential community momentum: +1,421 stars this week (1,545 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,476 stars this week, 1,604 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +1,476 stars this week (1,604 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/skyfall.git`
 
@@ -395,8 +396,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,222 stars this week, 36,743 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +12,222 stars this week (36,743 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,208 stars this week, 36,763 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +12,208 stars this week (36,763 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
@@ -404,8 +405,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d7fd823218842a34
 - Official Source: https://goyodrive.com/?ref=ainewsradar
 - Headline: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, sc
-- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+726 stars this week, 1,830 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
-- Features: ['📈 Exponential community momentum: +726 stars this week (1,830 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+725 stars this week, 1,831 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
+- Features: ['📈 Exponential community momentum: +725 stars this week (1,831 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/ontology-anything.git`
 
@@ -413,8 +414,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/a925b5eb8caecef2
 - Official Source: https://databrokers.dev?ref=ainewsradar
 - Headline: f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and
-- Overview: f-ck_data_brokers is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,978 stars this week, 11,509 total). f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf..
-- Features: ['📈 Exponential community momentum: +2,978 stars this week (11,509 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: f-ck_data_brokers is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,975 stars this week, 11,513 total). f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf..
+- Features: ['📈 Exponential community momentum: +2,975 stars this week (11,513 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/f-ck_data_brokers.git`
 
@@ -422,8 +423,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/354f8f3676ded8be
 - Official Source: https://hyunseob.github.io/droidpod/?ref=ainewsradar
 - Headline: Give your AI agent a real phone. Turn a spare Android into a remote MCP server —
-- Overview: droidpod is a fast-growing open-source AI tool for Multi-Agent Workflows (+470 stars this week, 917 total). Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root..
-- Features: ['📈 Exponential community momentum: +470 stars this week (917 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: droidpod is a fast-growing open-source AI tool for Multi-Agent Workflows (+469 stars this week, 919 total). Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root..
+- Features: ['📈 Exponential community momentum: +469 stars this week (919 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/droidpod.git`
 
@@ -431,8 +432,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd
 - Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
 - Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+32,971 stars this week, 41,443 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +32,971 stars this week (41,443 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+32,861 stars this week, 41,468 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +32,861 stars this week (41,468 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
 
