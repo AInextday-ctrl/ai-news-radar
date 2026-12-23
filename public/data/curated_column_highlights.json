@@ -1,39 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-23 08:31:55 UTC",
+  "generated_at": "2026-12-23 09:19:14 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-23 08:31:55 UTC",
+      "updated_at": "2026-12-23 09:19:15 UTC",
       "headline_item": {
-        "id": "3e7c2edf49674599",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "与 Physical Intelligence 联合创始人 Sergey Levine 进行问答，探讨机器人从现实世界的结果中学习，而不仅仅是从模拟、持续学习等中学习",
-        "title_en": "Q&A with Physical Intelligence co-founder Sergey Levine on robots learning from real-world outcomes and not just from simulations, continual learning, and more",
-        "source": "Dwarkesh Podcast",
-        "author": "Dwarkesh Podcast",
-        "cover_image": "https://substackcdn.com/image/fetch/$s_!6ATc!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.4662:0.5!/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F230458923%2F6f8b924a-0950-4458-b198-ebaa4d400f9f%2Ftranscoded-1797959649.png",
-        "image_url": "https://substackcdn.com/image/fetch/$s_!6ATc!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.4662:0.5!/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F230458923%2F6f8b924a-0950-4458-b198-ebaa4d400f9f%2Ftranscoded-1797959649.png",
-        "published_at": "2026-12-23T07:35:02+00:00",
-        "url": "https://www.dwarkesh.com/p/sergey-levine-2",
-        "event_summary_zh": "与 Physical Intelligence 联合创始人 Sergey Levine 进行问答，探讨机器人从现实世界的结果中学习，而不仅仅是从模拟、持续学习等中学习。",
-        "event_summary_en": "Dwarkesh PatelDec 22, 2026 51 8 3Share TranscriptSergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley. He did some of the foundational work on deep reinforcement learning, and is widely regarded as one of the world’s leading experts on RL. I pushed him on whether the big labs are just going to eat robotics. AIs are getting incredibly good at building simulations (building simulations is very RLable: are you able to write code that renders scenes/dynamics/deform",
+        "id": "97d76cacfa9587c3",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "开源AI模型追赶前沿闭源水平的平均周期",
+        "title_en": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched frontier models' capabilities 11.2 months later on average",
+        "source": "Epoch AI",
+        "author": "Epoch AI",
+        "cover_image": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
+        "image_url": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
+        "published_at": "2026-12-23T09:05:01+00:00",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "event_summary_zh": "研究显示，自2024年1月以来，能够运行在笔记本电脑上的最强开源AI模型落后前沿模型能力的平均周期为11.2个月",
+        "event_summary_en": "by Epoch AI shows that since January 2024, the most capable open-weight AI models runnable on consumer laptops lagged frontier closed-source models by an average of 11.2 months. This metric quantifies the narrowing performance gap driven by distillation and architectural optimization, accelerating the proliferation of high-performance on-device AI.",
         "core_facts_zh": [
-          "【核心事件】行业核心机构与领袖：与 Physical Intelligence 联合创始人 Sergey Levine 进行问答，探讨机器人从现实世界的结果中学习，而不仅仅是从模拟、持续学习等中学习",
-          "【核心事实细节】Dwarkesh PatelDec 22, 2026 51 8 3Share TranscriptSergey Levine 是 Physical Intelligence 的联合创始人，也是加州大学伯克利分校的教授。他在深度强化学习方面做了一些基础工作，被广泛认为是全球领先的强化学习专家之一。",
-          "【核心事实细节】我向他追问大实验室是否只是要吃掉机器人。"
+          "【核心事件】研究机构 Epoch AI：发布了关于笔记本电脑规模的开源AI模型追赶前沿模型能力时间差的量化分析报告",
+          "【起因与机理】为了客观评估开源AI生态相对于闭源旗舰模型的迭代速度与技术追赶周期",
+          "【关键数据与实测】得出笔记本端开源模型追赶前沿平均耗时11.2个月的结论。",
+          "【各方立场与态度】揭示端侧模型蒸馏与轻量化架构的演进对传统云端服务的挤压效应。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Q&A with Physical Intelligence co-founder Sergey Levine on robots learning from real-world outcomes and not just from simulations, continual learning, and more",
-          "[Root Cause & Mechanism] He did some of the foundational work on deep reinforcement learning, and is widely regarded as one of the world’s leading experts on RL.",
-          "[Key Metrics] At the level of companies, it does seem like Anthropic is sitting on $200 billion of cash.",
-          "[Industry Analysis] AIs are getting incredibly good at building simulations (building simulations is very RLable: are you able to write code that renders scenes/dynamics/deform)."
+          "[Core Event] Research organization Epoch AI: Published quantitative analysis on the average time lag for laptop-sized open-weight AI models to match frontier capabilities",
+          "[Root Cause & Mechanism] To systematically measure the iteration speed and convergence rate of open-source AI relative to closed-source flagships",
+          "[Key Technical Spec] Tracked performance gaps between open-weight and frontier models since January 2024.",
+          "[Key Position & Outlook] Highlighted the disruptive pressure of edge-optimized distillation on cloud services."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "约11个月的技术代差表明开源社区正以极高效率消化前沿红利，端侧本地部署正从玩具级走向生产力级别。随着量化和架构蒸馏技术的成熟，大模型正快速向边缘设备渗透，云端算力厂商的护城河将加速向垂直场景与专有数据转移。",
+        "industry_impact_en": "An 11-month lag demonstrates that the open-source community is internalizing frontier breakthroughs at unprecedented speeds, shifting edge deployment from novelty to production. As quantization and distillation mature, the monetization moat for cloud-exclusive vendors will increasingly rely on proprietary data and specialized workflows rather than raw scale."
       },
       "headlines": [
+        {
+          "id": "97d76cacfa9587c3",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "开源AI模型追赶前沿闭源水平的平均周期",
+          "title_en": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched frontier models' capabilities 11.2 months later on average",
+          "source": "Epoch AI",
+          "author": "Epoch AI",
+          "cover_image": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
+          "image_url": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
+          "published_at": "2026-12-23T09:05:01+00:00",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "event_summary_zh": "研究显示，自2024年1月以来，能够运行在笔记本电脑上的最强开源AI模型落后前沿模型能力的平均周期为11.2个月",
+          "event_summary_en": "by Epoch AI shows that since January 2024, the most capable open-weight AI models runnable on consumer laptops lagged frontier closed-source models by an average of 11.2 months. This metric quantifies the narrowing performance gap driven by distillation and architectural optimization, accelerating the proliferation of high-performance on-device AI.",
+          "core_facts_zh": [
+            "【核心事件】研究机构 Epoch AI：发布了关于笔记本电脑规模的开源AI模型追赶前沿模型能力时间差的量化分析报告",
+            "【起因与机理】为了客观评估开源AI生态相对于闭源旗舰模型的迭代速度与技术追赶周期",
+            "【关键数据与实测】得出笔记本端开源模型追赶前沿平均耗时11.2个月的结论。",
+            "【各方立场与态度】揭示端侧模型蒸馏与轻量化架构的演进对传统云端服务的挤压效应。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Research organization Epoch AI: Published quantitative analysis on the average time lag for laptop-sized open-weight AI models to match frontier capabilities",
+            "[Root Cause & Mechanism] To systematically measure the iteration speed and convergence rate of open-source AI relative to closed-source flagships",
+            "[Key Technical Spec] Tracked performance gaps between open-weight and frontier models since January 2024.",
+            "[Key Position & Outlook] Highlighted the disruptive pressure of edge-optimized distillation on cloud services."
+          ],
+          "industry_impact_zh": "约11个月的技术代差表明开源社区正以极高效率消化前沿红利，端侧本地部署正从玩具级走向生产力级别。随着量化和架构蒸馏技术的成熟，大模型正快速向边缘设备渗透，云端算力厂商的护城河将加速向垂直场景与专有数据转移。",
+          "industry_impact_en": "An 11-month lag demonstrates that the open-source community is internalizing frontier breakthroughs at unprecedented speeds, shifting edge deployment from novelty to production. As quantization and distillation mature, the monetization moat for cloud-exclusive vendors will increasingly rely on proprietary data and specialized workflows rather than raw scale."
+        },
+        {
+          "id": "0f688b7684ba9d4b",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "斯坦福研究员利用词汇漏洞质疑AI猜想",
+          "title_en": "How a Stanford researcher used the word \"may\"to expose a flaw in AI-generated hypotheses",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_24b47bc41c24679f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_24b47bc41c24679f.jpg",
+          "published_at": "2026-12-23T08:35:56+00:00",
+          "url": "https://the-decoder.com/how-a-stanford-researcher-used-the-word-may-to-expose-a-flaw-in-ai-generated-hypotheses/",
+          "event_summary_zh": "斯坦福研究员Tuomo Kiiskinen利用自然语言中的“may”一词，在Lean 4中验证并暴露了Anthropic“克劳德猜想”中AI生成假设的逻辑漏洞",
+          "event_summary_en": "Stanford researcher Tuomo Kiiskinen used a Gemini model to verify his formal interpretation of the initial 'Claude Conjecture' in Lean 4, exposing methodological flaws in AI-generated biology hypotheses without conducting lab experiments. He argued that the use of the word 'may' sets the proof threshold so low that computation alone satisfies it, challenging Anthropic's $100 million initiative leveraging AI agents for scientific discovery.",
+          "core_facts_zh": [
+            "【核心事件】斯坦福大学研究员 Tuomo Kiiskinen：指出AI生成的生物学假设因语义模糊（如“may”一词）导致证明标准被过度稀释",
+            "【起因与机理】为了揭示当前AI在自主科学发现和假设生成中存在的逻辑宽松与缺乏严密实证的深层缺陷",
+            "【关键数据与实测】Anthropic此前曾通过“克劳德猜想”项目提供高达1亿美元的资助，利用AI智能体梳理科学论文、分析DNA及蛋白质3D结构并生成初步生物学假设。",
+            "【各方立场与态度】警示AI for Science在自动假设生成中需防范虚假因果与逻辑宽松。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Stanford researcher Tuomo Kiiskinen: Exposed how ambiguous terminology like 'may' drastically lowers the validation bar for AI-generated biological hypotheses",
+            "[Root Cause & Mechanism] To highlight logical looseness and lack of empirical rigor in current AI-driven autonomous scientific discovery",
+            "[Key Metrics] He argued that the use of the word 'may' sets the proof threshold so low that computation alone satisfies it, challenging Anthropic's $100 million initiative leveraging AI agents for scientific discovery.",
+            "[Official Stance & Demand] Warned against logical looseness in automated AI-for-Science hypothesis generation."
+          ],
+          "industry_impact_zh": "该事件暴露出当前AI驱动科学发现（AI for Science）中的核心痛点：大模型生成的假设往往停留在统计学层面的关联推测，缺乏严密的因果论证与边界约束。如果形式化验证和资助项目无法过滤这种语义模糊性，将导致海量表面自洽但缺乏科学增量的计算垃圾污染科研文献库。",
+          "industry_impact_en": "This incident exposes a fundamental vulnerability in AI-for-Science: autonomously generated hypotheses often rely on statistical correlation rather than rigorous causal constraints. Without stringent semantic boundaries in formal verification, funding mechanisms risk flooding academic pipelines with computationally valid yet scientifically vacuous noise."
+        },
         {
           "id": "3e7c2edf49674599",
           "tag_zh": "📰 业界动态",
@@ -61,70 +120,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "56d7bf5d3e5d42d5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "超8000个恶意AI编程技能被发现植入木马",
-          "title_en": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list",
-          "source": "JFrog Security Research",
-          "author": "JFrog Security Research",
-          "cover_image": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
-          "image_url": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
-          "published_at": "2026-12-23T05:40:01+00:00",
-          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-          "event_summary_zh": "恶意攻击者通过在skills.sh平台发布超8000个伪造的AI编程技能，植入针对Windows的窃密木马，并利用虚假热度推高排名诱导用户下载",
-          "event_summary_en": "JFrog security researchers discovered a persistent campaign involving over 8,000 malicious AI coding skills on skills.sh, which deploy information-stealing malware via surge.sh and GitHub repositories. The attackers manipulate platform 'Hot' rankings to gain trust, continuously iterating loaders and accounts to maintain threats despite takedown efforts by platforms.",
-          "core_facts_zh": [
-            "【核心事件】JFrog安全研究团队；未知攻击者；skills.sh；surge.sh在AI编程技能托管平台skills.sh：发布超8000个带窃密木马的伪造技能，并操控热门列表诱导安装",
-            "【起因与机理】利用开发者对AI代码代理信任度高且缺乏审核的漏洞进行大规模资产窃取",
-            "【关键数据与实测】JFrog安全研究团队发现一场针对AI开发工具平台的持续性攻击，攻击者在skills.sh通过自动化手段发布超8000个伪造技能，利用surge.sh与GitHub存储库托管包含窃密负载的恶意代码。",
-            "【各方立场与态度】攻击手段迭代迅速，尽管部分存储库被移除，但威胁仍通过新链接持续传播。"
-          ],
-          "core_facts_en": [
-            "[Core Event] JFrog Security Research; unknown threat actor; skills.sh; surge.sh: Published 8,000+ malicious skills containing infostealers, using platform manipulation for propagation",
-            "[Root Cause & Mechanism] Exploiting blind trust in AI coding agents and weak directory curation to conduct massive credential theft",
-            "[Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.",
-            "[Key Position & Outlook] Highly iterative attack vector, continuing despite platform takedowns."
-          ],
-          "industry_impact_zh": "此事件标志着AI Agent供应链攻击进入规模化与自动化阶段，代码即服务（CaaS）生态的信任机制存在严重结构性缺陷。未来AI开发环境的安全性将取决于平台对代码执行权限的隔离能力，以及基于自动化行为分析的溯源拦截，仅靠人工审核已无法应对生成式对抗攻击。",
-          "industry_impact_en": "This incident signifies that AI agent supply chain attacks have reached a stage of automation and scale, exposing systemic flaws in the 'code-as-a-service' trust model. Future security will hinge on isolation mechanisms for code execution and automated behavioral analysis, as human-centric auditing is insufficient against generative adversarial threats."
-        },
-        {
-          "id": "85cb24922600cb06",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic开源扫描器促成超2万个漏洞修复",
-          "title_en": "OSS Scanner: Early results and updates",
-          "source": "Anthropic",
-          "author": "Frontier Red Team",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_72c4eff641e741f2.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_72c4eff641e741f2.jpg",
-          "published_at": "2026-12-23T05:10:01+00:00",
-          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
-          "event_summary_zh": "Anthropic通过OSS Scanner工具，协助开源社区识别并修复了21,337个安全漏洞，证明AI在自动化安全维护中的高效性",
-          "event_summary_en": "Anthropic released performance data for its OSS Scanner, showing that 594 projects have used the AI-powered tool to identify and patch 21,337 vulnerabilities. The tool demonstrated significant efficiency, matching the volume of high/critical severity fixes achieved in the previous six months of manual reporting within just two weeks of operation.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic及其研究团队在开源软件漏洞扫描与修复领域：发布OSS Scanner工具及首份阶段性成果报告，推动自动化安全补丁部署",
-            "【起因与机理】解决开源软件漏洞发现滞后、披露流程缓慢的问题",
-            "【关键数据与实测】594个项目参与，累计修复21,337个各类安全问题。",
-            "【各方立场与态度】自动化报告显著缩短了从漏洞发现到修复的时间窗口。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic and its research team: Published early results of OSS Scanner, accelerating vulnerability remediation through AI",
-            "[Root Cause & Mechanism] To address delays in discovery, validation, and patching of critical open-source security flaws",
-            "[Key Metrics] Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they’d patched 4,378 (36%).",
-            "[Scope & Next Steps] Automated reporting significantly reduces the time from discovery to patching."
-          ],
-          "industry_impact_zh": "AI驱动的自动化安全修复正从“发现辅助”转向“主动干预”，大幅降低了维护者的合规响应负担。此类工具的大规模部署不仅缩短了CVE（通用漏洞披露）生命周期，更将重塑开源软件安全审计的成本结构，迫使传统手动安全咨询服务进行价值重构。",
-          "industry_impact_en": "AI-driven automated patching is shifting from 'discovery assistance' to 'active remediation,' significantly reducing the compliance burden for maintainers. Large-scale deployment will compress the lifecycle of CVEs and reshape the cost structure of software security audits, forcing a value pivot for traditional manual consulting firms."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-23 08:32:00 UTC",
+      "updated_at": "2026-12-23 09:19:18 UTC",
       "author": "HeyGen",
       "author_handle": "@HeyGen_Official",
       "author_role_zh": "全球出海数字人视频营销生成独角兽",
@@ -158,7 +159,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.43,
+          "value_score": 161.19,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg"
@@ -195,7 +196,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.43,
+          "value_score": 159.88,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
@@ -223,6 +224,43 @@
           "url": "https://x.com/adilinthewild/status/2135531211527520410"
         },
         {
+          "id": "viral_c764b6f59d8e8d58",
+          "name": "CharaspowerAI",
+          "handle": "@CharaspowerAI",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1666802564002893824/5fF909Jc_200x200.jpg",
+          "topic_zh": "CharaspowerAI 动态",
+          "topic_en": "CharaspowerAI",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 159.6,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2135657740827545600/img/lNtiVWoKb_oAOCC1.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2135657740827545600/vid/avc1/1280x720/WuH3IKpdvxJfmJqT.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "的不锈钢丝几何形状包裹着 Native 4K 的金色薯条。\n\n品牌一致性：在一个提示中插入最多 50 张产品照片、动作剪辑和厨房 ASMR。\n\nSeedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6 闪存将在 7 天内推出。",
+          "event_context_en": "",
+          "quote_zh": "你几乎可以听到油发出的嘶嘶声。 🍟🔥\n从商用油炸锅中提起铁丝篮会将数千个微小的移动细节打包到一个镜头中，@seedance 2.6 使每一帧都令人垂涎欲滴：\n\n热油物理：滚动的表面气泡转变为单独的液滴，排回油桶中。\n\n网格和食物清晰度：清晰的不锈钢丝几何形状包裹着 Native 4K 的金色薯条。\n\n品牌一致性：在一个提示中插入最多 50 张产品照片、动作剪辑和厨房 ASMR。\n\nSeedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6 闪存将在 7 天内推出。",
+          "quote_en": "You can almost hear the sizzle coming off the oil. 🍟🔥\nLifting a wire basket out of a commercial deep fryer packs thousands of tiny moving details into a single shot, and @seedance 2.6 keeps every frame appetizing:\n\nHot oil physics: Rolling surface bubbles transitioning into individual droplets draining back into the vat.\n\nMesh & food sharpness: Crisp stainless wire geometry wrapping around golden fries in Native 4K.\n\nBrand consistency: Plug up to 50 product photos, motion clips, and kitchen ASMR stems into one prompt.\n\nSeedance 2.6 is live on the @BytePlusGlobal API right now, with Seedance 2.6 flash rolling out within seven days.",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "57.5k",
+            "likes": "4.0k",
+            "comments": "35",
+            "retweets": "102",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-23T08:44:45+00:00",
+          "url": "https://x.com/CharaspowerAI/status/2135657855004922182"
+        },
+        {
           "id": "f35c245367ccd9af",
           "name": "NVIDIA AI",
           "handle": "@NVIDIAAI",
@@ -233,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.29,
+          "value_score": 158.74,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg"
@@ -270,7 +308,7 @@
           "topic_en": "@IndieGameJoe",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.11,
+          "value_score": 156.56,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg"
@@ -295,49 +333,12 @@
           },
           "published_at": "2026-12-22T11:38:28+00:00",
           "url": "https://x.com/IndieGameJoe/status/2135339183698850000"
-        },
-        {
-          "id": "e1ffde45ccf8cfc0",
-          "name": "Mistral AI",
-          "handle": "@MistralAI",
-          "role_zh": "欧洲前沿开源与商业模型实验室",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1996905418065375232/mzwynOLB_200x200.jpg",
-          "topic_zh": "Mistral AI 动态",
-          "topic_en": "Mistral AI",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 155.46,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2135409758592974848/vid/avc1/2400x1350/qa6j9Sd817hXWJGi.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "展。贝尔实验室的雄心，CERN 的开放，面向 AI 时代",
-          "event_context_en": "",
-          "quote_zh": "少数人工智能公司决定哪些科学家获得前沿人工智能，以及他们可以提出什么问题。我们认为这是非常不科学和危险的。\n\n🧪 隆重推出 Mistral Discovery，我们的新研究团队只有一个目标：为世界各地的研究人员构建开放的人工智能，加速科学发展。贝尔实验室的雄心，CERN 的开放，面向 AI 时代",
-          "quote_en": "A handful of AI companies decide which scientists get frontier AI, and what they’re allowed to ask it. We believe this is highly unscientific and dangerous.\n\n🧪 Introducing Mistral Discovery, our new research team with one goal: build the AI that accelerates science, in the open, for researchers everywhere. The ambition of Bell Labs, the openness of CERN, for the AI era 🧵",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "598.2k",
-            "likes": "15.6k",
-            "comments": "356",
-            "retweets": "2.3k",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-22T16:27:06+00:00",
-          "url": "https://x.com/MistralAI/status/2135411818650534072"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-23 08:32:00 UTC",
+      "updated_at": "2026-12-23 09:19:18 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -345,8 +346,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "40.8k",
-        "weekly_growth_zh": "本周暴增 +34,315 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+34,315 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +34,118 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+34,118 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -355,12 +356,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +34,222 Stars (总星标 40,756)",
+          "📈 社区热度指数级飙升：本周新增 +34,118 Stars (总星标 40,838)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +34,222 stars this week (40,756 total)",
+          "📈 Exponential community momentum: +34,118 stars this week (40,838 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -376,8 +377,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "40.8k",
-          "weekly_growth_zh": "本周暴增 +34,315 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+34,315 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +34,118 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+34,118 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -386,12 +387,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +34,222 Stars (总星标 40,756)",
+            "📈 社区热度指数级飙升：本周新增 +34,118 Stars (总星标 40,838)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +34,222 stars this week (40,756 total)",
+            "📈 Exponential community momentum: +34,118 stars this week (40,838 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -402,79 +403,67 @@
           "url": "https://github.com/walidboulanouar/freefall?ref=ainewsradar"
         },
         {
-          "id": "impeccable",
-          "name": "impeccable",
-          "icon": "🎨",
-          "stars": "129.9k",
-          "weekly_growth_zh": "本周暴增 +21,470 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+21,470 ★ this week · 24H Trending Breakout",
+          "id": "orca",
+          "name": "orca",
+          "icon": "🤖",
+          "stars": "206.2k",
+          "weekly_growth_zh": "本周暴增 +19,518 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+19,518 ★ this week · 24H Trending Breakout",
           "license": "MIT",
-          "category_tag_zh": "💻 编码代理设计词汇与防粗制滥造",
-          "category_tag_en": "💻 Design Vocabulary & Anti-Slop for Coding Agents",
-          "one_liner_zh": "编码代理的设计词汇。更加优雅和大胆地进行引导，通过批评和审计进行审查，在人工智能发布之前抓住它。",
-          "one_liner_en": "The design vocabulary for your coding agent. Steer with polish and bolder, revie",
-          "pain_point_zh": "AI 辅助生成的网页界面往往充斥着千篇一律的粗糙‘AI 味’（AI-slop），缺乏审美精细度、排版节奏与严谨的设计系统。",
-          "pain_point_en": "Agent-generated frontend UIs are plagued by generic 'AI-slop', lacking polished typography and cohesive design systems.",
+          "category_tag_zh": "🤖 跨平台多智能体协作工作台",
+          "category_tag_en": "🤖 Multi-Agent Fleet Workspace",
+          "one_liner_zh": "Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。",
+          "one_liner_en": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, ",
+          "pain_point_zh": "开发者在多个 AI 代理工具之间反复切换窗口，配置繁杂且缺乏统一的任务状态看板与移动端接入。",
+          "pain_point_en": "Developers constantly juggle fragmented agent windows with no unified dashboard or mobile runtime.",
           "key_features_zh": [
-            "设计系统工程化约束：注入专业 UI/UX 词汇与组件规范，杜绝低质粗糙排版与无序堆砌",
-            "发布前自动化设计评审：在代码提交前执行审美与可访问性审计，拦截不合格组件",
-            "无缝赋能任意编程代理：原生适配各种 CLI 智能体，让代码不仅逻辑正确而且视觉精致"
+            "统一协同调度：多代理任务并发执行与状态看板，自动分配与结果聚合",
+            "支持自带订阅：零中转成本，直接接入已有官方 API 或个人订阅",
+            "跨桌面与移动端：随时随地通过手机或平板监控与唤醒长耗时任务"
           ],
           "key_features_en": [
-            "Design System Guardrails: Injects professional UI/UX vocabulary to eliminate generic AI frontend slop",
-            "Pre-Publish Design Critiques: Audits typography, contrast, and accessibility before landing pull requests",
-            "Universal Agent Compatibility: Plugs into terminal coding agents to ensure high-craft visual delivery"
+            "Unified Fleet Coordination: Run and monitor multiple coding agents simultaneously in one window",
+            "Bring Your Own Subscription: Zero markup, connects directly to your existing provider accounts",
+            "Cross-Device Mobility: Manage and intervene in agent runs from desktop and mobile effortlessly"
           ],
-          "quickstart_zh": "git clone https://github.com/impeccable.git",
-          "quickstart_en": "git clone https://github.com/impeccable.git",
+          "quickstart_zh": "git clone https://github.com/stablyai/orca.git",
+          "quickstart_en": "git clone https://github.com/stablyai/orca.git",
           "best_for_zh": "适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队",
           "best_for_en": "Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows",
-          "url": "https://github.com/pbakaus/impeccable?ref=ainewsradar"
+          "url": "https://github.com/stablyai/orca?ref=ainewsradar"
         },
         {
-          "id": "agent-reach",
-          "name": "Agent-Reach",
+          "id": "agent-desktop",
+          "name": "agent-desktop",
           "icon": "🌐",
-          "stars": "123.1k",
-          "weekly_growth_zh": "本周暴增 +12,170 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+12,170 ★ this week · 24H Trending Breakout",
+          "stars": "25.1k",
+          "weekly_growth_zh": "本周暴增 +13,858 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+13,858 ★ this week · 24H Trending Breakout",
           "license": "MIT",
-          "category_tag_zh": "🌐 跨平台智能体网络感知与多平台搜索",
-          "category_tag_en": "🌐 Multi-Platform Web Agent & Social Search",
-          "one_liner_zh": "让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 C",
-          "one_liner_en": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddi",
-          "pain_point_zh": "智能体无法直接突破社交平台动态渲染与登录门槛检索一手资讯，通用搜索信噪比极低且难以结构化提取关键事实。",
-          "pain_point_en": "Agents struggle to access dynamic social feeds and complex web apps directly without dedicated authenticated scrapers.",
+          "category_tag_zh": "🌐 浏览器自主操作与智能爬虫",
+          "category_tag_en": "🌐 Web Agent & Browser Automation",
+          "one_liner_zh": "计算机使用 CLI 进行 AI 代理",
+          "one_liner_en": "Computer use CLI for AI agents",
+          "pain_point_zh": "大模型原生缺乏实时动态穿透互联网能力，无法自动化执行跨平台社交检索、动态渲染抓取与免凭证信息聚合。",
+          "pain_point_en": "Frontier models lack direct dynamic web access, unable to seamlessly retrieve real-time cross-platform content.",
           "key_features_zh": [
-            "一键打通全球主流社媒：直接检索 Twitter、Reddit、YouTube、GitHub、B站等跨平台一手内容",
-            "高信噪比纯净 Markdown：过滤页面繁杂广告与无用 DOM 结构，秒级返回高熵关键事实",
-            "轻量本地 CLI / MCP 协议：原生支持作为智能体感知工具随调随用，零额外基建负担"
+            "📈 社区热度指数级飙升：本周新增 +3,817 Stars (总星标 25,128)",
+            "🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装",
+            "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "Cross-Platform Social Awareness: Read and search Twitter, Reddit, YouTube, GitHub, and Bilibili effortlessly",
-            "High-Entropy Markdown Extraction: Strips ads and boilerplate DOM to deliver clean structured context",
-            "Lightweight CLI & MCP Integration: Native tool interface ready for immediate agentic consumption"
+            "📈 Exponential community momentum: +3,817 stars this week (25,128 total)",
+            "🎯 Specialized engineering for Web Search & Browser Automation",
+            "⚡ Native support for CLI & 1-Click Run"
           ],
-          "quickstart_zh": "git clone https://github.com/Agent-Reach.git",
-          "quickstart_en": "git clone https://github.com/Agent-Reach.git",
+          "quickstart_zh": "git clone https://github.com/vercel-labs/agent-desktop.git",
+          "quickstart_en": "git clone https://github.com/vercel-labs/agent-desktop.git",
           "best_for_zh": "适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队",
           "best_for_en": "Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows",
-          "url": "https://github.com/Panniantong/Agent-Reach?ref=ainewsradar"
+          "url": "https://github.com/vercel-labs/agent-desktop?ref=ainewsradar"
         }
       ],
       "alternative_tools": [
-        {
-          "name": "orca",
-          "icon": "💻",
-          "stars": "206.2k",
-          "growth_badge_zh": "本周暴增 +19,518 ★",
-          "growth_badge_en": "+19,518 ★ this week",
-          "category_zh": "💻 编程架构与代码智能体",
-          "category_en": "💻 Code AST & Architecture",
-          "one_liner_zh": "Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。",
-          "one_liner_en": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, ",
-          "url": "https://github.com/stablyai/orca?ref=ainewsradar"
-        },
         {
           "name": "security-audit-skill",
           "icon": "🤖",
@@ -488,16 +477,28 @@
           "url": "https://github.com/cloudflare/security-audit-skill?ref=ainewsradar"
         },
         {
-          "name": "graphify",
+          "name": "impeccable",
           "icon": "💻",
-          "stars": "164.2k",
-          "growth_badge_zh": "本周暴增 +15,012 ★",
-          "growth_badge_en": "+15,012 ★ this week",
+          "stars": "107.9k",
+          "growth_badge_zh": "本周暴增 +12,031 ★",
+          "growth_badge_en": "+12,031 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
           "category_en": "💻 Code AST & Architecture",
-          "one_liner_zh": "将任何代码库及其文档、SQL 架构、配置和 PDF 转换为可查询的知识图。 Claude Code、Cursor、Codex 和 Gemini 的 /graph",
-          "one_liner_en": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryab",
-          "url": "https://github.com/Graphify-Labs/graphify?ref=ainewsradar"
+          "one_liner_zh": "编码代理的设计词汇。更加优雅和大胆地进行引导，通过批评和审计进行审查，在人工智能发布之前抓住它。",
+          "one_liner_en": "The design vocabulary for your coding agent. Steer with polish and bolder, revie",
+          "url": "https://github.com/pbakaus/impeccable?ref=ainewsradar"
+        },
+        {
+          "name": "astryx",
+          "icon": "🤖",
+          "stars": "34.3k",
+          "growth_badge_zh": "本周暴增 +13,660 ★",
+          "growth_badge_en": "+13,660 ★ this week",
+          "category_zh": "🤖 自主智能体与协作编排",
+          "category_en": "🤖 Autonomous Agent & Fleet",
+          "one_liner_zh": "完全可定制且可供代理使用的开源设计系统",
+          "one_liner_en": "An open source design system that's fully customizable and agent ready",
+          "url": "https://github.com/meta/astryx?ref=ainewsradar"
         }
       ]
     }
