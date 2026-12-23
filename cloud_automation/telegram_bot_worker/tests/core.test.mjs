@@ -4659,10 +4659,10 @@ test("Telegram push cooldowns enforce >=30m hard floor across AI/Finance public 
   assert.equal(clamped.financeVipCooldownMins, 30);
 
   const defaults = getQualityConfig({});
-  assert.equal(defaults.aiPublicFlashCooldownMins, 120);
-  assert.equal(defaults.aiVipCooldownMins, 180);
+  assert.equal(defaults.aiPublicFlashCooldownMins, 60);
+  assert.equal(defaults.aiVipCooldownMins, 45);
   assert.equal(defaults.financeBreakingCooldownMins, 90);
-  assert.equal(defaults.financeVipCooldownMins, 180);
+  assert.equal(defaults.financeVipCooldownMins, 45);
 
   const now = new Date("2026-12-20T12:00:00Z");
   const tenMinAgo = new Date(now.getTime() - 10 * 60 * 1000).toISOString();

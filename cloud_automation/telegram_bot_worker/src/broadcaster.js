@@ -1917,7 +1917,7 @@ async function _markUserDmSent(env, track, userId, nowObj) {
 export async function pushVipRealtimeAlerts(env, newArticles = [], { now = new Date() } = {}) {
   if (!newArticles.length) return { sentVipGroup: 0, sentVipDms: 0, skippedDnd: 0, skippedNoNews: true };
 
-  // Enforce >= 30m anti-spam floor (default 180m) without marking deferred items pushed_vip = 1
+  // Enforce >= 30m anti-spam floor (default 45m, matching key-news waves) without marking deferred items pushed_vip = 1
   const { aiVipCooldownMins, newsMinPushScore } = getQualityConfig(env);
   const nowObj = now instanceof Date ? now : new Date(now);
   if (env?.DB) {
