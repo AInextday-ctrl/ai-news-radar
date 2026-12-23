@@ -30,13 +30,14 @@
 
 ### 1.5 全量爬虫防污染 5 条铁律 (Systemic Anti-Pollution Redlines)
 
-1. **严禁裸降级全页 `<p>` 抽取**：缺失正文容器（`.n-content-body` / `<article>` / `<main>`）时必须判定为付费墙或拦截页并转入二级穿透，严禁回退 `re.findall('<p>', html_text)`、`else html_text` 或 `soup.find("article") or soup`。
-2. **全量 HTML 付费墙/拦截检测**：严禁仅截断 `html_text[:4000]` / `[:6000]` 检测拦截词，必须扫描全文 HTML 与订阅定价壁垒特征。
-3. **统一收敛净化、正则安全边界与社媒/视频纯化**：
-   - **统一收敛、正则预编译与社媒/标题纯化**：`crawlers/content_filters.py` 正则必须预编译并带子串卫语句（`_GLUED_PREFIX_SUBS` + `_NEWSLETTER_PROMO_UNION` / `_PAYWALL_LOGIN_UNION` / `_WATERMARK_CLI_UNION`）；非词标点（如 `:`、`.`、`！`）后严禁追加 `\b` 词边界；新增规则须同步更新断言 24（含 `article_content*`、Business Wire/PR Newswire、`Odd Lots`/`The Algorithm`/`Roundtables`/LBC/FT gift/`My Alerts`/U.S. News Staff/Moneywise/`UA.News`/Seeking Alpha/Future commission、Reuters widget、`AI-generated illustration Key Points ... View more`、`REUTERS/.../Illustration`、`Photograph: .../Getty Images`、`NATURALGAS1!` 等）及 Worker `CELEB_SAAS_PROMO_RE`（含 `amzn.to/`、`utm_source=x`、`lowest price in/on the market`、`try the workflow, link below`）。`reuters_crawler.py` 二级渗透须校验 `pubDate` 与原始 `(Reuters)` dateline（±1自然日/≈24h，防旧稿错配）；`venturebeat_crawler.py` 拦截 PR 通稿；`bloomberg_crawler.py` 校验 `target_date` 与 RSS `pubDate`/首段日期（±1自然日/≈24h）并剥离 `AI-generated illustration Key Points ... View more`；`editorial_dom.py` 禁裸扫 `<p>`；Techmeme/OpenAI/Reuters 标题与封面守恒。
-   - **DOM/Ticker/SVG/字符边界与社媒/工具/视频 SSOT 铁律**：Nikkei 等分解 `nav`/`header`/`footer`/`svg`/`style`；道琼斯剥离禁加 `re.I`；`.cls-` 与行内摄影署名全局剥离；禁 `\U0001D54F`。社媒（`content_filters.py` / `fetcher.py` / `apify_crawler.py` / `broadcaster.js`）拦截无效路由句柄（`i`/`web`/`status` 等）、Elon 纯 SpaceX/Model Y/Neuralink 非 AI 帖与无 AI 实质的 VIP `@reply`。`viral_video_engine.py` 严禁注入伪造滚动时间戳的硬编码 TikTok 假视频，并拦截 `roblox`/`gbob`/`3d horror shorts`/`simplilearn` 低质视频。`daily_tools_radar.py` 与 `fetcher.py` 拦截空描述 HF Space、个人猎奇 Show HN、模型发布新闻冒充工具及独立词 `chat` 误放行。
-4. **全衍生字段原子清除自愈（防残毒回流）**：发现污染条目自愈或推送同步前，必须经 `scrub_poisoned_news_item` 与 `sanitize_editorial_text_fields` 同步清空/重建 `content_snippet`、`lead_paragraph`、`summary_en/zh`、`paragraphs/paragraphs_zh`、`article_content/article_content_zh`、`fact_bullets_en/zh`、`ai_analysis`（字段级过滤仅检测 `PHOTO_CAPTION_INDICATORS` 正则而不应套用 `len<5` 短词阈值，摘要截断须经 `_trim_to_complete_sentence` 收敛并禁用悬空 `…`）；清洗前须先经 `extract_and_strip_image_credits()` / `extract_cover_credit_from_paragraphs()` 将内联图片来源迁至空的 `image_caption` / `image_caption_zh` 再剥离正文，并同步拦截 `Missed Nvidia in 2009?... Continue »`、`Keep reading with THE DECODER+` / `使用解码器+继续阅读` 与 `在X平台上关注...并在Instagram上关注`（与断言 24 `inline_image_credit`、`motley_fool_inline_nvidia`、`decoder_plus_upsell` 对等）。
-5. **CI 静态红线固锁**：`tools/audit_source_crawlers.py` 静态校验全量爬虫禁止裸 `<p>` 降级、禁止半截 WAF 检测且必须接入 `content_filters`；`tests/test_data_quality_gate.py` 断言 19、21、24 同步巡检 `content_snippet`、`lead_paragraph`、`ai_analysis` 与 AI/财经全字段纯净度。
+1. **禁裸降级全页 `<p>` 抽取**：缺失正文容器（`.n-content-body`/`<article>`/`<main>`）必须判定付费墙或拦截页并转二级穿透，禁回退 `re.findall('<p>', html_text)`、`else html_text` 或 `soup.find("article") or soup`。
+2. **全量 HTML 付费墙检测**：禁截断 `html_text[:4000]`/`[:6000]` 检测拦截词，须扫全文 HTML 与定价壁垒特征。
+3. **统一净化、电讯 `±24h/±1自然日` 对齐与社媒/工具/视频纯化**：
+   - `content_filters.py` 正则须预编译并带子串卫语句（`_GLUED_PREFIX_SUBS` + `_*_UNION`），非词标点（`:`/`.`/`！`）后禁加 `\b`；断言 24（含 `article_content*`、PR 通稿、`Odd Lots`/`Roundtables`/LBC/`My Alerts`/U.S. News/Moneywise/`UA.News`/Seeking Alpha/Future 返佣、Reuters 组件、`AI-generated illustration Key Points ... View more`、`REUTERS/.../Illustration`、`Photograph: .../Getty Images`、`NATURALGAS1!`、JS 广告配置、捐款/评论引导）与 Worker `CELEB_SAAS_PROMO_RE`（`amzn.to/`、`utm_source=x`、`lowest price in/on the market`、`try the workflow, link below`）须同步对等。
+   - **日期对齐与同源单次断言**：`ft_crawler.py` 精确时间戳 `max_days=1.0`（`±24h`）；`bloomberg_crawler.py` 与 `reuters_crawler.py` 二级渗透强制 `pubDate` 与首段/`(Reuters)` dateline `±1 自然日`（彭博限定 `paragraphs[:2]` 且 `min_ratio=0.55`）；`venturebeat_crawler.py` 拦 PR 通稿；`finance_news_pipeline.py` 强制同篇单次调用产出并校验 `verify_title_body_alignment` / `verify_title_summary_alignment`（零重合置空 `summary` 回退 `neutral/0.0`、`summary_mismatch_blocked: true`）。`editorial_dom.py` 禁裸扫 `<p>`，`_WIRE_PREFIX_RE` 兼容 `--`；Techmeme/OpenAI/Reuters 标题与封面守恒。
+   - **DOM/字符/社媒/视频/工具 SSOT**：Nikkei 等分解 `nav`/`header`/`footer`/`svg`/`style`；道琼斯剥离禁 `re.I`；清零 `.cls-`、行内署名与 `\U0001D54F`。社媒拦截无效路由句柄（`i`/`web`/`status` 等）、Elon 纯非 AI 帖与无 AI 实质的 VIP `@reply`。`viral_video_engine.py` 禁注入假滚动 TikTok，拦 `roblox`/`gbob`/`3d horror shorts`/`simplilearn`。`daily_tools_radar.py` 与 `fetcher.py` 拦空描述 HF Space、个人猎奇 Show HN、模型发布冒充工具，GitHub 工具 `ai_relevance_re` 禁用泛词 `chat`。
+4. **全衍生字段原子清除**：自愈/推送前必经 `scrub_poisoned_news_item` 与 `sanitize_editorial_text_fields` 同步清洗全字段并迁出内联图片来源至 `image_caption*`，同步拦截 Motley Fool / `THE DECODER+` / 社媒导流尾巴（摘要截断禁用悬空 `…`）。
+5. **CI 静态红线固锁**：`audit_source_crawlers.py` 静态校验全量爬虫防线；`test_data_quality_gate.py` 断言 19/21/24 同步巡检 AI/财经全字段纯净度。
 
 ---
 
@@ -103,14 +104,7 @@
 
 ## 8. 新增 7 路独立信源与共享 DOM 纯化层 (`crawlers/editorial_dom.py`)
 
-为消除高频英文科技/政经信源缺失封面图与页眉/订阅条粘连缺陷，新增共享纯化与本土化图床引擎 `crawlers/editorial_dom.py`（双向 `og:image`/`twitter:image`、`JSON-LD`、`Google News` 跳转解码、`/images/<src>_<hash>.jpg` 本地化及 `clean_article_paragraphs` 硬过滤），并新增 7 个隔离爬虫模块使注册爬虫总数扩展至 39 个：
-- `crawlers/venturebeat_crawler.py` (`is_venturebeat_url`, `crawl_venturebeat`)：自动解码 `news.google.com` 跳转并抓取 `wp-content` 高清封面。
-- `crawlers/axios_crawler.py` (`is_axios_url`, `crawl_axios`)：兼容 DOM 与 Next.js `__NEXT_DATA__` 块并剔除订阅条。
-- `crawlers/guardian_crawler.py` (`is_guardian_url`, `crawl_guardian`)：剥离 `Prefer the Guardian on Google`、`view image in fullscreen` 与捐赠呼吁块。
-- `crawlers/googleblog_crawler.py` (`is_googleblog_url`, `crawl_googleblog`)：覆盖 `blog.google`、`ai.google`、`research.google` 官方博客。
-- `crawlers/businessinsider_crawler.py` (`is_businessinsider_url`, `crawl_businessinsider`)：JSON-LD 与 Wayback 穿透并过滤 Insider 推广块。
-- `crawlers/politico_crawler.py` (`is_politico_url`, `crawl_politico`)：双向元数据图床提取并剥离 Playbook 订阅广告。
-- `crawlers/theregister_crawler.py` (`is_theregister_url`, `crawl_theregister`)：剥离赞助白皮书推广与评论区并本地化 `regmedia` 配图。
+共享纯化引擎 `editorial_dom.py`（双向 `og:image`/`twitter:image`、JSON-LD、Google News 解码、`/images/<src>_<hash>.jpg` 本地化及 `clean_article_paragraphs` 硬过滤），驱动 7 个隔离爬虫模块：`venturebeat_crawler.py`（解码跳转、抓取 `wp-content`、拦 PR 通稿）、`axios_crawler.py`（DOM/`__NEXT_DATA__` 去订阅条）、`guardian_crawler.py`（去 `Prefer the Guardian`/`fullscreen`/捐款）、`googleblog_crawler.py`（`blog.google`/`ai.google`/`research.google`）、`businessinsider_crawler.py`（JSON-LD/Wayback）、`politico_crawler.py`（去 Playbook 广告）、`theregister_crawler.py`（去白皮书推广、本地化 `regmedia`）。
 
 ---
 

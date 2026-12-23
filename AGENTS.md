@@ -33,7 +33,7 @@
 1. **按需分卷加载**：历史内容按分类切片 96 条/卷（`vol_{N}.json`），按页加载，严禁回退为单体大归档拉取；Page 1 须由 `cachedData.grouped[tab]` 0ms 直出。
 2. **公共数据体积红线**：`public/data/latest_news.json` 必须严格 ≤ 850 KB（CI 断言 14 阻断），剔除与 `paragraphs` 重复的 `article_content_en` 等冗余字段。
 3. **后端主库第一源与双轨兜底**：服务端静态编译（`tool_news_publisher.py`、`content_publisher.py`）必须以完整后端主库（`data/latest_news.json`、`data/master_archive.json`）为第一数据源，严禁倒挂读取前端精简版 `public/data/latest_news.json`；正文渲染须优先读完整长文，为空时无缝降级拼接 `paragraphs` / `paragraphs_zh`。
-4. **全容器原子同步与精简库重建**：更新/回填条目后必须先按 `id` 与新闻规范化标题去重，同步刷新 `data/latest_news.json`、`master_archive.json`、`archive_news.json` 与 `vol_{N}.json`，再显式按前端白名单重建精简版 `public/data/latest_news.json`（≤ 850 KB，剔除 `items`/`celebrity`/`leader_opinions` 并保留 `grouped.viral_posts`），对齐正文字段后跑哨兵与发布器。
+4. **全容器原子同步与精简库重建**：更新/回填条目后必须先按 `id` 与新闻规范化标题去重，同步刷新 `data/latest_news.json`、`master_archive.json`、`archive_news.json` 与 `vol_{N}.json`，再显式按前端白名单重建精简版 `public/data/latest_news.json`（≤ 850 KB，剔除 `items`/`celebrity`/`leader_opinions` 并保留 `grouped.viral_posts`），对齐正文字段后跑哨兵与发布器。**归档全保留 vs 推送 ≤24h 双轨隔离**：全量历史合规稿件必须保留于网页/归档与 D1 供查库（严禁按年龄删库），但所有系统推送流（`finance_signals_feed.json`/`.jsonl`/`local_okx_signals.json` 与 TG 快讯/补位）须严格限定 `<= 24h`。
 5. **首页零割裂与双轨同构**：
    - **幂等 SSR 容器替换**：`content_publisher.py` 注入 `stream-news/videos/prompts/tools/arxiv` 严禁依赖一次性注释占位符，须使用基于边界锚点的无状态全覆盖替换。
    - **水合时间戳强校验**：`public/js/app.js` 复用 SSR DOM 前必须校验 `ssrUpdated && data.updated_at && ssrUpdated === data.updated_at`，版本变更立即强制 `renderUI()`。
@@ -53,7 +53,7 @@
 
 ## 5. 质量门禁一票否决制 (CI Quality Gate)
 
-- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，断言 24 覆盖 AI/财经全字段及 `article_content*`）；若复检退出码为 `0` 但含断言 10 `::warning` 软警报（会跳过断言 11–24），必须补齐截断源并重跑至 **24/24 全部 `✅`**。`auto_heal_dataset()` 回写 `data/latest_news.json` 须按 ID 增量合并（严禁用精简切片覆盖全量主库）；断言 10 仅对经 FxTwitter 确认原文完结的条目放行 `_fxtwitter_verified: True`；受新鲜度窗口约束的单测（如 RSS `pubDate`）严禁硬编码日历日期，须用动态相对 UTC 时间。
+- 任何代码与数据变更必须 100% 通过 `python tools/verify_code_integrity.py` 与 `python tests/test_data_quality_gate.py`（共 24 项硬性断言，断言 24 覆盖 AI/财经全字段及 `article_content*`）；若复检退出码为 `0` 但含断言 10 `::warning` 软警报（会跳过断言 11–24），必须补齐截断源并重跑至 **24/24 全部 `✅`**。`auto_heal_dataset()` 回写 `data/latest_news.json` 须按 ID 增量合并（严禁用精简切片覆盖全量主库）；断言 10 仅对经 FxTwitter（若 `403` 可经 `api.vxtwitter.com` 二次核验）确认原文完结的条目放行 `_fxtwitter_verified: True`；受新鲜度窗口约束的单测（如 RSS `pubDate`）严禁硬编码日历日期，须用动态相对 UTC 时间。
 
 ---
 
@@ -100,7 +100,7 @@
 
 1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁滞留工作区，须立即推送 `origin main` 并以“生产环境已生效”为完成标准。
    - **云端优先与最小化本地构建**：全网抓包与 Gemini 总结优先由 `.github/workflows/update_and_deploy.yml`（`[crawl]`）在无代理云端完成；改爬取/渲染源码须走导包 + 发布器 + 双门禁后再 `tools/safe_sync.py` 上线；若仅改 CI、规则/技能、索引或 `cloud_automation/**`，**严禁**本地重编译 2,300+ HTML（`tool_news_publisher.py`），改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送（Windows 参数/CI 排障细则见 `.agents/skills/firebase-deploy-and-cache/SKILL.md`）。
-   - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物。
+   - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物；清理 D1 污染行且恰逢旧 CI 并发同步时，须在推送后复查 `remaining_poisoned = 0` 防旧快照回流。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
 4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py "<commit msg>"`（可选 `--allow-stale-data`，支持 `-h`/`--help`）自动清锁、探测代理、校验 `updated_at` 并变基推流；若慢速审计/构建期间远端 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再重洗，推送后以 `git show HEAD:public/data/latest_news.json` 复核。
