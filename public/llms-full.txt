@@ -1,7 +1,7 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-23 06:26:47Z
+Generated: 2026-12-23 06:54:14Z
 Canonical: https://ainewsradar.xyz
 
 ---
@@ -11,22 +11,22 @@ Canonical: https://ainewsradar.xyz
 ### Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's "Hot" list
 - Canonical URL: https://ainewsradar.xyz/news/56d7bf5d3e5d42d5
 - Primary Source: JFrog Security Research (https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)
-- Executive Summary: Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 8,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimat
+- Executive Summary: JFrog security researchers discovered a persistent campaign involving over 8,000 malicious AI coding skills on skills.sh, which deploy information-stealing malware via surge.sh and GitHub repositories. The attackers manipulate platform 'Hot' rankings to gain trust, continuously iterating loaders and accounts to maintain threats despite takedown efforts by platforms.
 - Key Verified Facts:
-* [Core Event] Industry Leaders: Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's "Hot" list (JFrog Security Research)
-* [Context & Motivation] Skills for coding agents are easy to install and easy to trust.
+* [Core Event] JFrog Security Research; unknown threat actor; skills.sh; surge.sh: Published 8,000+ malicious skills containing infostealers, using platform manipulation for propagation
+* [Root Cause & Mechanism] Exploiting blind trust in AI coding agents and weak directory curation to conduct massive credential theft
 * [Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.
-* [Industry Analysis] The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimat.
+* [Key Position & Outlook] Highly iterative attack vector, continuing despite platform takedowns.
 
 ### OSS Scanner: Early results and updates
 - Canonical URL: https://ainewsradar.xyz/news/85cb24922600cb06
 - Primary Source: Anthropic (https://www.anthropic.com/research/oss-scanner-dec-2026)
-- Executive Summary: Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches. Since then, 594 projects have enrolled, and their maintainers have patched 21,337 scanner-reported issues. Claude Mythos Preview showed that models can now find and exploit complex chains of vulnerabilities. We’ve since seen models improve at writing high-quality patches, too. Through
+- Executive Summary: Anthropic released performance data for its OSS Scanner, showing that 594 projects have used the AI-powered tool to identify and patch 21,337 vulnerabilities. The tool demonstrated significant efficiency, matching the volume of high/critical severity fixes achieved in the previous six months of manual reporting within just two weeks of operation.
 - Key Verified Facts:
-* [Core Event] Frontier Red Team: OSS Scanner: Early results and updates
-* [Root Cause & Mechanism] Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches.
+* [Core Event] Anthropic and its research team: Published early results of OSS Scanner, accelerating vulnerability remediation through AI
+* [Root Cause & Mechanism] To address delays in discovery, validation, and patching of critical open-source security flaws
 * [Key Metrics] Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they’d patched 4,378 (36%).
-* [Key Position & Outlook] OSS Scanner: Early results and updates.
+* [Scope & Next Steps] Automated reporting significantly reduces the time from discovery to patching.
 
 ### Tell AI to keep it brief when suing bosses, judge tells litigants
 - Canonical URL: https://ainewsradar.xyz/news/396826d0f3a60694
@@ -49,11 +49,12 @@ Canonical: https://ainewsradar.xyz
 ### Abu Dhabi AI start-up seeks valuation of $3bn
 - Canonical URL: https://ainewsradar.xyz/news/0cd97ddc8bf1fdcc
 - Primary Source: Financial Times (https://www.ft.com/content/b83667a6-6b94-46cc-86fc-3d5618a74d99)
-- Executive Summary: Stake sale would put Open Innovation AI among Gulf’s highest-valued start-ups as region seeks to embrace new technology
+- Executive Summary: Abu Dhabi-based AI startup Open Innovation AI is initiating an equity sale seeking a valuation of approximately $3 billion. The move highlights the region's aggressive capital allocation strategy to build sovereign technological influence in the global generative AI market.
 - Key Verified Facts:
-* [Core Event] Industry Leaders: Abu Dhabi AI start-up seeks valuation of $3bn
-* [Root Cause & Mechanism] Stake sale would put Open Innovation AI among Gulf’s highest-valued start-ups as region seeks to embrace new technology.
-* [Key Metrics] Abu Dhabi AI start-up seeks valuation of $3bn.
+* [Core Event] Open Innovation AI: Seeking a $3 billion valuation through equity sale
+* [Root Cause & Mechanism] Strategic regional effort to leverage capital for building an autonomous AI ecosystem
+* [Key Metrics] Targeting a $3 billion valuation, ranking among the region's top startups.
+* [Key Position & Outlook] Reflects Abu Dhabi's aggressive strategy as a regional AI hub.
 
 ### Lab equipment stocks soar on AI drug discovery bet
 - Canonical URL: https://ainewsradar.xyz/news/ba5696bead73edbe
@@ -311,8 +312,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/dfc8bd812481c2fd
 - Official Source: https://github.com/magnitudedev/magnitude?ref=ainewsradar
 - Headline: Open source inference engine that spreads models across your GPU, RAM, and SSD s
-- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,045 stars this week, 24,458 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
-- Features: ['📈 Exponential community momentum: +4,045 stars this week (24,458 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: magnitude is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,045 stars this week, 24,467 total). Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU..
+- Features: ['📈 Exponential community momentum: +4,045 stars this week (24,467 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/magnitudedev/magnitude.git`
 
@@ -320,8 +321,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/b03d5512468ad6bb
 - Official Source: https://github.com/yikart/AiToEarn?ref=ainewsradar
 - Headline: Let's use AI to Earn!
-- Overview: AiToEarn is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,713 stars this week, 30,929 total). Let's use AI to Earn!.
-- Features: ['📈 Exponential community momentum: +1,713 stars this week (30,929 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: AiToEarn is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,713 stars this week, 30,932 total). Let's use AI to Earn!.
+- Features: ['📈 Exponential community momentum: +1,713 stars this week (30,932 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/yikart/AiToEarn.git`
 
@@ -329,8 +330,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6c89713cdc5e36bb
 - Official Source: https://github.com/stablyai/orca?ref=ainewsradar
 - Headline: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code,
-- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,518 stars this week, 205,769 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
-- Features: ['📈 Exponential community momentum: +19,518 stars this week (205,769 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: orca is a fast-growing open-source AI tool for AI Coding & Developer Tools (+19,518 stars this week, 205,863 total). Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime..
+- Features: ['📈 Exponential community momentum: +19,518 stars this week (205,863 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/stablyai/orca.git`
 
@@ -338,8 +339,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7e527bdc9dba1f57
 - Official Source: https://github.com/experientiallabs/experiential?ref=ainewsradar
 - Headline: Experiential is the open source, zero markup gateway for BYOK, self-hosted and 1
-- Overview: experiential is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,075 stars this week, 25,550 total). Experiential is the open source, zero markup gateway for BYOK, self-hosted and 1000+ marketplace models. It learns from your traffic to cut costs, recommend better models, and train a specialized model you own..
-- Features: ['📈 Exponential community momentum: +2,075 stars this week (25,550 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: experiential is a fast-growing open-source AI tool for AI Coding & Developer Tools (+2,075 stars this week, 25,555 total). Experiential is the open source, zero markup gateway for BYOK, self-hosted and 1000+ marketplace models. It learns from your traffic to cut costs, recommend better models, and train a specialized model you own..
+- Features: ['📈 Exponential community momentum: +2,075 stars this week (25,555 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/experientiallabs/experiential.git`
 
@@ -347,8 +348,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/25d4d36dffd27ee7
 - Official Source: https://github.com/NVIDIA/garak?ref=ainewsradar
 - Headline: the LLM vulnerability scanner
-- Overview: garak is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,924 stars this week, 12,632 total). the LLM vulnerability scanner.
-- Features: ['📈 Exponential community momentum: +1,924 stars this week (12,632 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: garak is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,924 stars this week, 12,643 total). the LLM vulnerability scanner.
+- Features: ['📈 Exponential community momentum: +1,924 stars this week (12,643 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/NVIDIA/garak.git`
 
@@ -365,8 +366,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7a3170ba6d51d19e
 - Official Source: https://github.com/HKUDS/Vibe-Trading?ref=ainewsradar
 - Headline: "Vibe-Trading: Your Personal Trading Agent"
-- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,103 stars this week, 42,624 total). "Vibe-Trading: Your Personal Trading Agent".
-- Features: ['📈 Exponential community momentum: +2,103 stars this week (42,624 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Vibe-Trading is a fast-growing open-source AI tool for Finance, Career & Daily Life (+2,103 stars this week, 42,647 total). "Vibe-Trading: Your Personal Trading Agent".
+- Features: ['📈 Exponential community momentum: +2,103 stars this week (42,647 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/HKUDS/Vibe-Trading.git`
 
@@ -374,8 +375,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/860331592eed9cd9
 - Official Source: https://github.com/0x4m4/hexstrike-ai?ref=ainewsradar
 - Headline: HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, G
-- Overview: hexstrike-ai is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,867 stars this week, 16,467 total). HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities..
-- Features: ['📈 Exponential community momentum: +1,867 stars this week (16,467 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: hexstrike-ai is a fast-growing open-source AI tool for AI Coding & Developer Tools (+1,867 stars this week, 16,469 total). HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities..
+- Features: ['📈 Exponential community momentum: +1,867 stars this week (16,469 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/0x4m4/hexstrike-ai.git`
 
@@ -383,8 +384,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/65a866348216afba
 - Official Source: https://github.com/fastrepl/anarlog?ref=ainewsradar
 - Headline: Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite
-- Overview: anarlog is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,823 stars this week, 13,394 total). Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola..
-- Features: ['📈 Exponential community momentum: +2,823 stars this week (13,394 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: anarlog is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,823 stars this week, 13,409 total). Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola..
+- Features: ['📈 Exponential community momentum: +2,823 stars this week (13,409 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/fastrepl/anarlog.git`
 
@@ -392,8 +393,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/512e025f705d6a7c
 - Official Source: https://github.com/BitterSecurity/Decepticon?ref=ainewsradar
 - Headline: Autonomous Hacking Agent for Red Team
-- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,614 stars this week, 22,768 total). Autonomous Hacking Agent for Red Team.
-- Features: ['📈 Exponential community momentum: +7,614 stars this week (22,768 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: Decepticon is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,614 stars this week, 22,778 total). Autonomous Hacking Agent for Red Team.
+- Features: ['📈 Exponential community momentum: +7,614 stars this week (22,778 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/BitterSecurity/Decepticon.git`
 
@@ -401,8 +402,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/311f66af6eda47c3
 - Official Source: https://github.com/shanraisshan/claude-code-best-practice?ref=ainewsradar
 - Headline: from vibe coding to agentic engineering - practice makes claude perfect
-- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+5,211 stars this week, 75,242 total). from vibe coding to agentic engineering - practice makes claude perfect.
-- Features: ['📈 Exponential community momentum: +5,211 stars this week (75,242 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: claude-code-best-practice is a fast-growing open-source AI tool for AI Coding & Developer Tools (+5,211 stars this week, 75,253 total). from vibe coding to agentic engineering - practice makes claude perfect.
+- Features: ['📈 Exponential community momentum: +5,211 stars this week (75,253 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/shanraisshan/claude-code-best-practice.git`
 
@@ -410,8 +411,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/e21d2d70afbdb63c
 - Official Source: https://github.com/Leonxlnx/cinetic?ref=ainewsradar
 - Headline: Cinematic launch films and motion design from code, directed by your coding agen
-- Overview: cinetic is a fast-growing open-source AI tool for AI Coding & Developer Tools (+8,028 stars this week, 10,744 total). Cinematic launch films and motion design from code, directed by your coding agent..
-- Features: ['📈 Exponential community momentum: +8,028 stars this week (10,744 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
+- Overview: cinetic is a fast-growing open-source AI tool for AI Coding & Developer Tools (+8,028 stars this week, 10,783 total). Cinematic launch films and motion design from code, directed by your coding agent..
+- Features: ['📈 Exponential community momentum: +8,028 stars this week (10,783 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/Leonxlnx/cinetic.git`
 
@@ -419,8 +420,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
 - Official Source: https://lymvista.github.io/DeskDive/?ref=ainewsradar
 - Headline: Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & ma
-- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,944 stars this week, 5,542 total). Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
-- Features: ['📈 Exponential community momentum: +4,944 stars this week (5,542 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: DeskDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+4,938 stars this week, 5,550 total). Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP..
+- Features: ['📈 Exponential community momentum: +4,938 stars this week (5,550 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/DeskDive.git`
 
@@ -437,8 +438,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd
 - Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
 - Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+34,422 stars this week, 40,573 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +34,422 stars this week (40,573 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+34,369 stars this week, 40,616 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +34,369 stars this week (40,616 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
 
@@ -455,8 +456,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,399 stars this week, 36,305 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +12,399 stars this week (36,305 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,392 stars this week, 36,324 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +12,392 stars this week (36,324 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
@@ -491,8 +492,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/b59c922235beba41
 - Official Source: https://agent-reach.ai?ref=ainewsradar
 - Headline: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddi
-- Overview: Agent-Reach is a fast-growing open-source AI tool for Web Search & Browser Automation (+12,158 stars this week, 123,044 total). Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees..
-- Features: ['📈 Exponential community momentum: +12,158 stars this week (123,044 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: Agent-Reach is a fast-growing open-source AI tool for Web Search & Browser Automation (+12,162 stars this week, 123,052 total). Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees..
+- Features: ['📈 Exponential community momentum: +12,162 stars this week (123,052 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/Agent-Reach.git`
 
@@ -500,8 +501,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/bb9ac6458e9aef22
 - Official Source: https://hugohe3.github.io/ppt-master-examples/?ref=ainewsradar
 - Headline: AI turns documents or topics into real, native PowerPoint decks—with native shap
-- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,604 stars this week, 86,364 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
-- Features: ['📈 Exponential community momentum: +11,604 stars this week (86,364 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: ppt-master is a fast-growing open-source AI tool for Office, Docs & Slides (+11,608 stars this week, 86,373 total). AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He.
+- Features: ['📈 Exponential community momentum: +11,608 stars this week (86,373 total)', '🎯 Specialized engineering for Office, Docs & Slides', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Office, Docs & Slides workflows
 - Quickstart: `git clone https://github.com/ppt-master.git`
 

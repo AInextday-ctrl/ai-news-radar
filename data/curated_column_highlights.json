@@ -1,15 +1,15 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-23 06:16:55 UTC",
+  "generated_at": "2026-12-23 06:48:12 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-23 06:16:55 UTC",
+      "updated_at": "2026-12-23 06:48:12 UTC",
       "headline_item": {
         "id": "56d7bf5d3e5d42d5",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+        "title_zh": "超8000个恶意AI编程技能被发现植入木马",
         "title_en": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list",
         "source": "JFrog Security Research",
         "author": "JFrog Security Research",
@@ -17,29 +17,29 @@
         "image_url": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
         "published_at": "2026-12-23T05:40:01+00:00",
         "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-        "event_summary_zh": "编码代理的技能易于安装且易于信任。你添加一个，代理就会读取它的 Markdown 并运行 Markdown 所说的任何内容。我们发现了超过 8,000 种技能可以利用它来删除 Windows 信息窃取程序，更重要的是，这是一项针对人们找到技能的地方的活动",
-        "event_summary_en": "Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 8,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat",
+        "event_summary_zh": "恶意攻击者通过在skills.sh平台发布超8000个伪造的AI编程技能，植入针对Windows的窃密木马，并利用虚假热度推高排名诱导用户下载",
+        "event_summary_en": "JFrog security researchers discovered a persistent campaign involving over 8,000 malicious AI coding skills on skills.sh, which deploy information-stealing malware via surge.sh and GitHub repositories. The attackers manipulate platform 'Hot' rankings to gain trust, continuously iterating loaders and accounts to maintain threats despite takedown efforts by platforms.",
         "core_facts_zh": [
-          "【核心事件】研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
-          "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
-          "【关键数据与实测】我们发现了超过 8,000 个技能，利用它来删除 Windows 信息窃取程序，更重要的是，这是一个针对人们找到技能的位置的活动：skills.sh 目录。",
-          "【各方立场与态度】研究人员详细介绍了一项使用在全球产业与技术前沿一线。"
+          "【核心事件】JFrog安全研究团队；未知攻击者；skills.sh；surge.sh在AI编程技能托管平台skills.sh：发布超8000个带窃密木马的伪造技能，并操控热门列表诱导安装",
+          "【起因与机理】利用开发者对AI代码代理信任度高且缺乏审核的漏洞进行大规模资产窃取",
+          "【关键数据与实测】JFrog安全研究团队发现一场针对AI开发工具平台的持续性攻击，攻击者在skills.sh通过自动化手段发布超8000个伪造技能，利用surge.sh与GitHub存储库托管包含窃密负载的恶意代码。",
+          "【各方立场与态度】攻击手段迭代迅速，尽管部分存储库被移除，但威胁仍通过新链接持续传播。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list (JFrog Security Research)",
-          "[Context & Motivation] Skills for coding agents are easy to install and easy to trust.",
+          "[Core Event] JFrog Security Research; unknown threat actor; skills.sh; surge.sh: Published 8,000+ malicious skills containing infostealers, using platform manipulation for propagation",
+          "[Root Cause & Mechanism] Exploiting blind trust in AI coding agents and weak directory curation to conduct massive credential theft",
           "[Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.",
-          "[Industry Analysis] The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat."
+          "[Key Position & Outlook] Highly iterative attack vector, continuing despite platform takedowns."
         ],
-        "industry_impact_zh": "自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
-        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        "industry_impact_zh": "此事件标志着AI Agent供应链攻击进入规模化与自动化阶段，代码即服务（CaaS）生态的信任机制存在严重结构性缺陷。未来AI开发环境的安全性将取决于平台对代码执行权限的隔离能力，以及基于自动化行为分析的溯源拦截，仅靠人工审核已无法应对生成式对抗攻击。",
+        "industry_impact_en": "This incident signifies that AI agent supply chain attacks have reached a stage of automation and scale, exposing systemic flaws in the 'code-as-a-service' trust model. Future security will hinge on isolation mechanisms for code execution and automated behavioral analysis, as human-centric auditing is insufficient against generative adversarial threats."
       },
       "headlines": [
         {
           "id": "56d7bf5d3e5d42d5",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
+          "title_zh": "超8000个恶意AI编程技能被发现植入木马",
           "title_en": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list",
           "source": "JFrog Security Research",
           "author": "JFrog Security Research",
@@ -47,28 +47,28 @@
           "image_url": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
           "published_at": "2026-12-23T05:40:01+00:00",
           "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-          "event_summary_zh": "编码代理的技能易于安装且易于信任。你添加一个，代理就会读取它的 Markdown 并运行 Markdown 所说的任何内容。我们发现了超过 8,000 种技能可以利用它来删除 Windows 信息窃取程序，更重要的是，这是一项针对人们找到技能的地方的活动",
-          "event_summary_en": "Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 8,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat",
+          "event_summary_zh": "恶意攻击者通过在skills.sh平台发布超8000个伪造的AI编程技能，植入针对Windows的窃密木马，并利用虚假热度推高排名诱导用户下载",
+          "event_summary_en": "JFrog security researchers discovered a persistent campaign involving over 8,000 malicious AI coding skills on skills.sh, which deploy information-stealing malware via surge.sh and GitHub repositories. The attackers manipulate platform 'Hot' rankings to gain trust, continuously iterating loaders and accounts to maintain threats despite takedown efforts by platforms.",
           "core_facts_zh": [
-            "【核心事件】研究人员详细介绍了一项使用 8,000 多种恶意 AI 编码技能来提供 Windows 信息窃取程序的活动，其中一些技能被推到了 Skills.sh 的“热门”列表的顶部（JFrog 安全研究）",
-            "【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
-            "【关键数据与实测】我们发现了超过 8,000 个技能，利用它来删除 Windows 信息窃取程序，更重要的是，这是一个针对人们找到技能的位置的活动：skills.sh 目录。",
-            "【各方立场与态度】研究人员详细介绍了一项使用在全球产业与技术前沿一线。"
+            "【核心事件】JFrog安全研究团队；未知攻击者；skills.sh；surge.sh在AI编程技能托管平台skills.sh：发布超8000个带窃密木马的伪造技能，并操控热门列表诱导安装",
+            "【起因与机理】利用开发者对AI代码代理信任度高且缺乏审核的漏洞进行大规模资产窃取",
+            "【关键数据与实测】JFrog安全研究团队发现一场针对AI开发工具平台的持续性攻击，攻击者在skills.sh通过自动化手段发布超8000个伪造技能，利用surge.sh与GitHub存储库托管包含窃密负载的恶意代码。",
+            "【各方立场与态度】攻击手段迭代迅速，尽管部分存储库被移除，但威胁仍通过新链接持续传播。"
           ],
           "core_facts_en": [
-            "[Core Event] Industry Leaders: Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's \"Hot\" list (JFrog Security Research)",
-            "[Context & Motivation] Skills for coding agents are easy to install and easy to trust.",
+            "[Core Event] JFrog Security Research; unknown threat actor; skills.sh; surge.sh: Published 8,000+ malicious skills containing infostealers, using platform manipulation for propagation",
+            "[Root Cause & Mechanism] Exploiting blind trust in AI coding agents and weak directory curation to conduct massive credential theft",
             "[Key Metrics] 3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a surge.",
-            "[Industry Analysis] The operator published the skills from free surge.sh sites, made them look popular, and pushed them to the top of the directory's \"Hot\" list, ahead of legitimat."
+            "[Key Position & Outlook] Highly iterative attack vector, continuing despite platform takedowns."
           ],
-          "industry_impact_zh": "自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+          "industry_impact_zh": "此事件标志着AI Agent供应链攻击进入规模化与自动化阶段，代码即服务（CaaS）生态的信任机制存在严重结构性缺陷。未来AI开发环境的安全性将取决于平台对代码执行权限的隔离能力，以及基于自动化行为分析的溯源拦截，仅靠人工审核已无法应对生成式对抗攻击。",
+          "industry_impact_en": "This incident signifies that AI agent supply chain attacks have reached a stage of automation and scale, exposing systemic flaws in the 'code-as-a-service' trust model. Future security will hinge on isolation mechanisms for code execution and automated behavioral analysis, as human-centric auditing is insufficient against generative adversarial threats."
         },
         {
           "id": "85cb24922600cb06",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "OSS 扫描仪：早期结果和更新",
+          "title_zh": "Anthropic开源扫描器促成超2万个漏洞修复",
           "title_en": "OSS Scanner: Early results and updates",
           "source": "Anthropic",
           "author": "Frontier Red Team",
@@ -76,21 +76,22 @@
           "image_url": "https://ainewsradar.xyz/images/anthropic_72c4eff641e741f2.jpg",
           "published_at": "2026-12-23T05:10:01+00:00",
           "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
-          "event_summary_zh": "米拉德·纳斯尔、萨姆·巴拉尼、普尼特·沙阿、尼古拉斯·卡利尼 10 月份，我们发布了 OSS Scanner，这是一款免费的选择性加入工具，它使用我们最强大的模型来查找开源项目中的漏洞并提出补丁建议。从那时起，已有 594 个项目加入，其维护人员已修复了 21,337 个扫描仪报告的问题",
-          "event_summary_en": "Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches. Since then, 594 projects have enrolled, and their maintainers have patched 21,337 scanner-reported issues. Claude Mythos Preview showed that models can now find and exploit complex chains of vulnerabilities. We’ve since seen models improve at writing high-quality patches, too. Through",
+          "event_summary_zh": "Anthropic通过OSS Scanner工具，协助开源社区识别并修复了21,337个安全漏洞，证明AI在自动化安全维护中的高效性",
+          "event_summary_en": "Anthropic released performance data for its OSS Scanner, showing that 594 projects have used the AI-powered tool to identify and patch 21,337 vulnerabilities. The tool demonstrated significant efficiency, matching the volume of high/critical severity fixes achieved in the previous six months of manual reporting within just two weeks of operation.",
           "core_facts_zh": [
-            "【核心事件】边疆红队：OSS 扫描仪：早期结果和更新",
-            "【关键数据与实测】从那时起，已有 594 个项目加入，其维护人员已修复了 21,337 个扫描仪报告的问题。",
-            "【各方立场与态度】OSS 扫描仪：早期结果和更新。"
+            "【核心事件】Anthropic及其研究团队在开源软件漏洞扫描与修复领域：发布OSS Scanner工具及首份阶段性成果报告，推动自动化安全补丁部署",
+            "【起因与机理】解决开源软件漏洞发现滞后、披露流程缓慢的问题",
+            "【关键数据与实测】594个项目参与，累计修复21,337个各类安全问题。",
+            "【各方立场与态度】自动化报告显著缩短了从漏洞发现到修复的时间窗口。"
           ],
           "core_facts_en": [
-            "[Core Event] Frontier Red Team: OSS Scanner: Early results and updates",
-            "[Root Cause & Mechanism] Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini In October, we released OSS Scanner, a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches.",
+            "[Core Event] Anthropic and its research team: Published early results of OSS Scanner, accelerating vulnerability remediation through AI",
+            "[Root Cause & Mechanism] To address delays in discovery, validation, and patching of critical open-source security flaws",
             "[Key Metrics] Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they’d patched 4,378 (36%).",
-            "[Key Position & Outlook] OSS Scanner: Early results and updates."
+            "[Scope & Next Steps] Automated reporting significantly reduces the time from discovery to patching."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "AI驱动的自动化安全修复正从“发现辅助”转向“主动干预”，大幅降低了维护者的合规响应负担。此类工具的大规模部署不仅缩短了CVE（通用漏洞披露）生命周期，更将重塑开源软件安全审计的成本结构，迫使传统手动安全咨询服务进行价值重构。",
+          "industry_impact_en": "AI-driven automated patching is shifting from 'discovery assistance' to 'active remediation,' significantly reducing the compliance burden for maintainers. Large-scale deployment will compress the lifecycle of CVEs and reshape the cost structure of software security audits, forcing a value pivot for traditional manual consulting firms."
         },
         {
           "id": "396826d0f3a60694",
@@ -123,7 +124,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-23 06:16:59 UTC",
+      "updated_at": "2026-12-23 06:48:15 UTC",
       "author": "HeyGen",
       "author_handle": "@HeyGen_Official",
       "author_role_zh": "全球出海数字人视频营销生成独角兽",
@@ -157,15 +158,15 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.01,
+          "value_score": 162.34,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135413865299259397/img/f7pMmuj1iFHsXtYA.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2135413865299259397/vid/avc1/1920x1080/3FYyBvEOxMzdF5P2.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "统\n4.随着使用而增长的对您偏好的记忆\n\n连接 ChatGPT、Claude 或任何 AI 代理：https://www.heygen.com/heygen-computer?utm_source=x",
-          "event_context_en": "",
+          "event_context_zh": "统\n4.随着使用而增长的对您偏好的记忆 连接 ChatGPT、Claude 或任何 AI 代理：https://www.heygen.com/heygen-computer?utm_source=x",
+          "event_context_en": "give your agent a computer custom-built to make videos introducing HeyGen Computer. it comes with: 1. the world's leading models incl HeyGen's + HyperFrames in one place 2. the lowest price in the market for Seedance 2.6 3. a file system that keeps your work\n4. a memory of your preferences that grows with use connect ChatGPT, Claude or any AI agent: https://www.heygen.com/heygen-computer?utm_source=x",
           "quote_zh": "为您的代理提供一台定制的计算机来制作视频\n\n介绍 HeyGen 计算机。它带有：\n\n1. 世界领先的模型，包括 HeyGen + HyperFrames 集中在一处\n2. Seedance 2.6 市场最低价格\n3. 保存您工作成果的文件系统\n4.随着使用而增长的对您偏好的记忆\n\n连接 ChatGPT、Claude 或任何 AI 代理：https://www.heygen.com/heygen-computer?utm_source=x",
           "quote_en": "give your agent a computer custom-built to make videos\n\nintroducing HeyGen Computer. it comes with:\n\n1.  the world's leading models incl HeyGen's + HyperFrames in one place \n2.  the lowest price in the market for Seedance 2.6 \n3.  a file system that keeps your work\n4.  a memory of your preferences that grows with use\n\nconnect ChatGPT, Claude or any AI agent: https://www.heygen.com/heygen-computer?utm_source=x",
           "thesis_zh": "",
@@ -194,7 +195,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 162.01,
+          "value_score": 161.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135530294774214657/img/AoIJEhQTLYanNYN8.jpg",
@@ -232,7 +233,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.86,
+          "value_score": 160.5,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135480976079806464/img/NFMPdPWWksfxppG0.jpg"
@@ -269,7 +270,7 @@
           "topic_en": "@IndieGameJoe",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.69,
+          "value_score": 158.32,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135338840596365312/img/1H7Pnrfq2RyOacDI.jpg"
@@ -306,7 +307,7 @@
           "topic_en": "Mistral AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.03,
+          "value_score": 156.67,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135409758592974848/img/dvAPKN22yri87-DE.jpg"
@@ -336,7 +337,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-23 06:16:59 UTC",
+      "updated_at": "2026-12-23 06:48:15 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -344,22 +345,22 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "40.6k",
-        "weekly_growth_zh": "本周暴增 +34,422 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+34,422 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +34,369 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+34,369 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +34,422 Stars (总星标 40,573)",
+          "📈 社区热度指数级飙升：本周新增 +34,369 Stars (总星标 40,616)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +34,422 stars this week (40,573 total)",
+          "📈 Exponential community momentum: +34,369 stars this week (40,616 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -375,22 +376,22 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "40.6k",
-          "weekly_growth_zh": "本周暴增 +34,422 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+34,422 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +34,369 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+34,369 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +34,422 Stars (总星标 40,573)",
+            "📈 社区热度指数级飙升：本周新增 +34,369 Stars (总星标 40,616)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +34,422 stars this week (40,573 total)",
+            "📈 Exponential community momentum: +34,369 stars this week (40,616 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -404,7 +405,7 @@
           "id": "orca",
           "name": "orca",
           "icon": "🤖",
-          "stars": "205.8k",
+          "stars": "205.9k",
           "weekly_growth_zh": "本周暴增 +19,518 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+19,518 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -434,9 +435,9 @@
           "id": "agent-reach",
           "name": "Agent-Reach",
           "icon": "🌐",
-          "stars": "123k",
-          "weekly_growth_zh": "本周暴增 +12,158 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+12,158 ★ this week · 24H Trending Breakout",
+          "stars": "123.1k",
+          "weekly_growth_zh": "本周暴增 +12,162 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+12,162 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🌐 跨平台智能体网络感知与多平台搜索",
           "category_tag_en": "🌐 Multi-Platform Web Agent & Social Search",
