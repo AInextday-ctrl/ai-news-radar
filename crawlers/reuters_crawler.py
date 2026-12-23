@@ -333,17 +333,6 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
         return result
 
     clean_url = url.split('#')[0].split('?')[0].strip()
-    if not html_text and not force_refresh:
-        if clean_url in _REUTERS_CACHE:
-            cached = _REUTERS_CACHE[clean_url]
-            if cached.get("status") == "success" and cached.get("is_substantive") and _is_valid_cover_image(cached.get("cover_image")):
-                return dict(cached)
-        disk_cached = _get_from_disk_cache(clean_url)
-        if disk_cached and disk_cached.get("status") == "success" and disk_cached.get("is_substantive") and _is_valid_cover_image(disk_cached.get("cover_image")):
-            _REUTERS_CACHE[clean_url] = dict(disk_cached)
-            return dict(disk_cached)
-
-    proxies = _get_proxies()
 
     # Extract article slug & reference publication date from canonical path (query params stripped)
     slug = clean_url.rstrip('/').split('/')[-1]
@@ -358,6 +347,44 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
     slug = re.sub(r'-\d{4}-\d{2}-\d{2}$', '', slug)
     if not result["title"] and slug:
         result["title"] = slug.replace('-', ' ').title()
+
+    _CACHE_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+    def _is_cached_reuters_fresh(entry: Optional[Dict[str, Any]]) -> bool:
+        if not entry or entry.get("status") != "success" or not entry.get("is_substantive"):
+            return False
+        if not _is_valid_cover_image(entry.get("cover_image")):
+            return False
+        if ref_dt is None:
+            return True
+        head_txt = " ".join(str(x) for x in (entry.get("paragraphs") or [])[:1]) or str(entry.get("full_text") or "")[:300]
+        dm_c = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\s+\(Reuters\)', head_txt[:300], re.I)
+        if not dm_c:
+            return True
+        m_c = _CACHE_MONTHS.get(dm_c.group(1)[:3].lower())
+        d_c = int(dm_c.group(2))
+        if not m_c or not (1 <= d_c <= 31):
+            return True
+        diffs_c = []
+        for off in (-1, 0, 1):
+            try:
+                cand_dt = ref_dt.replace(year=ref_dt.year + off, month=m_c, day=d_c)
+                diffs_c.append(abs((cand_dt - ref_dt).days))
+            except ValueError:
+                continue
+        if not diffs_c:
+            return True
+        return min(diffs_c) <= 1
+
+    if not html_text and not force_refresh:
+        if clean_url in _REUTERS_CACHE and _is_cached_reuters_fresh(_REUTERS_CACHE[clean_url]):
+            return dict(_REUTERS_CACHE[clean_url])
+        disk_cached = _get_from_disk_cache(clean_url)
+        if _is_cached_reuters_fresh(disk_cached):
+            _REUTERS_CACHE[clean_url] = dict(disk_cached)
+            return dict(disk_cached)
+
+    proxies = _get_proxies()
 
     # -------------------------------------------------------------------------
     # Tier 1: Direct DOM Extraction (When HTML is provided or direct fetch works)

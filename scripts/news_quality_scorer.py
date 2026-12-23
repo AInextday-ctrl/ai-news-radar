@@ -68,9 +68,9 @@ ECONOMIC_CORE_RE = re.compile(
     r"\b(?:"
     r"fed|federal\s+reserve|fomc|ecb|european\s+central\s+bank|boj|bank\s+of\s+japan|"
     r"boe|bank\s+of\s+england|pboc|rba|bank\s+of\s+canada|central\s+bank(?:s)?|"
-    r"interest\s+rate(?:s)?|rate\s+cut(?:s)?|rate\s+hike(?:s)?|policy\s+tightening|monetary\s+policy|"
+    r"interest\s+rate(?:s)?|policy\s+rate(?:s)?|rate\s+cut(?:s)?|rate\s+hike(?:s)?|policy\s+tightening|monetary\s+policy|"
     r"fiscal\s+policy|basis\s+points|bps|inflation|deflation|stagflation|disinflation|"
-    r"cpi|pce|ppi|gdp|pmi|nonfarm|payroll(?:s)?|unemployment|jobless\s+claims|labor\s+market|wage\s+growth|"
+    r"cpi|pce|ppi|gdp|pmi|nonfarm|payroll(?:s)?|unemployment|jobless\s+claims|labor\s+market|wage\s+growth|consumer\s+confidence|conference\s+board|"
     r"treasury|treasuries|bond\s+yield(?:s)?|sovereign\s+bond(?:s)?|tax-?free\s+bond(?:s)?|corporate\s+bond(?:s)?|municipal\s+bond(?:s)?|bonds?\s+rally|fixed\s+income|yield\s+curve|extra\s+yield|"
     r"10-year|2-year|30-year|gilt(?:s)?|bund(?:s)?|"
     r"s&p\s*500|nasdaq|dow\s+jones|ftse|nikkei|hang\s+seng|stoxx|wall\s+street|stock\s+market|"
@@ -219,7 +219,9 @@ def is_strictly_economic_finance_article(
 
     title_matches = ECONOMIC_CORE_RE.findall(t)
     lead_paras = [str(p or "").strip() for p in (paragraphs or ()) if str(p or "").strip()][:4]
-    lead_blob = " ".join([t, s] + lead_paras)
+    # Stage 2 (post-crawl): validate against actual title + body paragraphs, never letting an
+    # off-topic RSS teaser word (e.g. "export the concept") smuggle a non-finance body through.
+    lead_blob = " ".join([t] + lead_paras) if lead_paras else f"{t} {s}"
     lead_matches = {m.lower() for m in ECONOMIC_CORE_RE.findall(lead_blob)}
 
     # Reject empty/generic aggregator rewrites like "Key Highlights..." with 0 numbers & 0 quotes

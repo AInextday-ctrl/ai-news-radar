@@ -1185,6 +1185,12 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         raw_paras = ext.get("paragraphs") or []
         if not raw_paras and ext.get("full_text"):
             raw_paras = [p.strip() for p in str(ext["full_text"]).split("\n\n") if p.strip()]
+        # Stage-3a self-check on RAW paragraphs BEFORE clean_article_paragraphs strips `(Reuters)`/`(Bloomberg)` datelines!
+        pub_check = str(ext.get("published_at") or cand.get("published_at") or "")
+        raw_aligned_ok, raw_align_reason = verify_title_body_alignment(title, raw_paras, pub_iso=pub_check)
+        if not raw_aligned_ok:
+            print(f"  [AlignBLOCK-raw] {src_name:14s} | {raw_align_reason:28s} | {title[:50]}", flush=True)
+            return None
         paras = clean_article_paragraphs(raw_paras)
         paras = [
             p for p in paras
@@ -1213,8 +1219,7 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         if not is_rel:
             return None
 
-        # Stage-3 self-check assertion: headline and body MUST belong to the same event & timeframe
-        pub_check = str(ext.get("published_at") or cand.get("published_at") or "")
+        # Stage-3b self-check assertion after cleaning (guarantees cleaned lead still aligns with headline)
         aligned_ok, _align_reason = verify_title_body_alignment(title, paras, pub_iso=pub_check)
         if not aligned_ok:
             print(f"  [AlignBLOCK] {src_name:18s} | {_align_reason:28s} | {title[:50]}", flush=True)
@@ -1457,9 +1462,11 @@ def enrich_with_gemini_or_fallback(
             except Exception as exc:
                 print(f"  [FinanceGemini parse fallback] {item['id']} ({source}): {str(exc)[:100]}")
 
-    # Lightweight self-check assertion: zero substantive overlap between title and summary -> blank summary & fail closed
+    # Lightweight self-check assertion: zero substantive overlap or stale date in summary -> blank summary & fail closed
     if summary_en and not summary_mismatch_blocked:
-        sum_ok, sum_reason = verify_title_summary_alignment(title_en, summary_en)
+        sum_ok, sum_reason = verify_title_summary_alignment(
+            title_en, summary_en, pub_iso=str(item.get("raw_published_at") or item.get("published_at") or "")
+        )
         if not sum_ok:
             print(f"  [SummaryBLOCK] {item.get('id')} ({source}) {sum_reason}: {title_en[:55]}", flush=True)
             summary_en = ""
@@ -1633,15 +1640,29 @@ def _extract_iso_date(iso_str: str) -> Optional[datetime]:
         return None
 
 
-def _has_stale_month_reference(lead_text: str, pub_iso: str, max_days: int = 1) -> Tuple[bool, str]:
-    """Detect syndicated body leads anchored to a stale calendar date (e.g. Sep 29 / June 12 / July)."""
+def _has_stale_month_reference(
+    lead_text: str,
+    pub_iso: str,
+    max_days: int = 1,
+    narrative_max_days: int = 28,
+    check_bare_month: bool = True,
+) -> Tuple[bool, str]:
+    """Detect syndicated body leads/summaries anchored to a stale calendar date.
+
+    - Explicit wire datelines (e.g. ``Jan 13 (Reuters)``, ``Oct 12 (Bloomberg)``)
+      enforce strict ``max_days`` (default ±1 calendar day ≈ 24h).
+    - Non-dateline narrative dates (e.g. ``on September 29``, ``Friday, June 12``)
+      enforce ``narrative_max_days`` (default 28 days) and skip explicit
+      past/future years and future-effective clauses (``takes effect``,
+      ``due to be``, ``scheduled``, etc.) so background & effective dates pass.
+    """
     pub_dt = _extract_iso_date(pub_iso)
     if not pub_dt or not lead_text:
         return False, ""
-    head = lead_text[:420]
+    head = lead_text[:900]
     pub_d = pub_dt.date()
 
-    # Check explicit "Month Day" patterns like "on September 29", "Friday, June 12", "Oct 12 (Reuters)"
+    # Check explicit "Month Day" patterns like "on September 29", "on Friday, June 12", "Oct 12 (Reuters)"
     for m in re.finditer(
         r"\b(?:on\s+|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s*)?"
         r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
@@ -1649,42 +1670,70 @@ def _has_stale_month_reference(lead_text: str, pub_iso: str, max_days: int = 1) 
         head,
         re.I,
     ):
-        prefix_ctx = head[max(0, m.start() - 18):m.start()].lower()
-        # Ignore forward-looking references ("by July", "until September", "in early January") or year-ago comparisons
-        if re.search(r"\b(?:by|until|through|next|coming|since|before|after|last|scheduled|set for|starting|beginning)\s*$", prefix_ctx):
-            continue
-        is_dateline = "(reuters)" in head[m.end():m.end() + 18].lower() or "(bloomberg)" in head[m.end():m.end() + 18].lower()
-        is_issued_on = bool(re.search(r"\b(?:issued|reported|published|debut\s+on|warning\s+on|warned\s+on)\s*$", prefix_ctx)) or "on " in m.group(0)[:4].lower()
+        prefix_ctx = head[max(0, m.start() - 28):m.start()].lower()
+        prefix_wide = head[max(0, m.start() - 72):m.start()].lower()
+        tail_ctx = head[m.end():m.end() + 18].lower()
+        is_dateline = "(reuters)" in tail_ctx or "(bloomberg)" in tail_ctx
+        if not is_dateline:
+            # Ignore forward-looking / future-effective targets or explicit prior-anchor prepositions
+            if re.search(
+                r"\b(?:by|until|through|next|coming|upcoming|since|before|after|last|"
+                r"scheduled|set\s+for|starting|beginning|effective|takes?\s+effect|"
+                r"due\s+to\s+be|expires?)\b",
+                prefix_ctx,
+            ):
+                continue
+            if re.search(
+                r"\b(?:takes?\s+effect|set\s+to\s+take\s+effect|effective\s+(?:at|on|from)|"
+                r"due\s+to\s+be\s+\w+|scheduled\s+(?:to|for)|expires?\s+(?:at|on))\b",
+                prefix_wide,
+            ):
+                continue
+        is_issued_on = bool(
+            re.search(
+                r"\b(?:issued|reported|published|debut(?:\s+\w+){0,3}\s+on|trading\s+on|"
+                r"warning\s+on|warned\s+on|on)\s*$",
+                prefix_ctx,
+            )
+        ) or m.group(0).lower().startswith("on ")
         if not (is_dateline or is_issued_on):
+            continue
+        # Ignore explicit past-year or future-year dates (e.g. "on June 12, 2024", "on January 11, 2027")
+        yr_m = re.match(r"\s*,?\s*(20\d{2})\b", head[m.end():m.end() + 10])
+        if yr_m and int(yr_m.group(1)) != pub_d.year:
             continue
         m_num = _MONTH_NUM_MAP.get(m.group(1).lower())
         d_num = int(m.group(2))
         if not m_num or not (1 <= d_num <= 31):
             continue
-        try:
-            best_diff = min(
-                abs((pub_d.replace(year=pub_d.year + off, month=m_num, day=min(d_num, 28)) - pub_d).days)
-                for off in (-1, 0, 1)
-            )
-            if best_diff > max_days:
-                return True, f"stale_body_date:{m.group(0)}"
-        except Exception:
+        diffs: List[int] = []
+        for off in (-1, 0, 1):
+            try:
+                cand_d = pub_d.replace(year=pub_d.year + off, month=m_num, day=d_num)
+                diffs.append(abs((cand_d - pub_d).days))
+            except ValueError:
+                continue
+        if not diffs:
             continue
+        best_diff = min(diffs)
+        threshold = max_days if is_dateline else narrative_max_days
+        if best_diff > threshold:
+            return True, f"stale_body_date:{m.group(0)}"
 
-    # Check bare stale past month reporting ("subdued in July", "data in June") when lead lacks current month
-    cur_month_name = pub_d.strftime("%B").lower()[:3]
-    for m2 in re.finditer(
-        r"\b(?:in|during)\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b(?!\s+20\d{2})",
-        head[:240],
-        re.I,
-    ):
-        m_num = _MONTH_NUM_MAP.get(m2.group(1).lower())
-        if not m_num:
-            continue
-        month_dist = min(abs(m_num - pub_d.month), 12 - abs(m_num - pub_d.month))
-        # Ignore 1-month lag (e.g. November jobs/CPI reported in December)
-        if month_dist >= 2 and cur_month_name not in head[:240].lower():
-            return True, f"stale_body_month:{m2.group(1)}"
+    # Check bare stale past month reporting ("subdued in July", "data in June") only on lead paragraph
+    if check_bare_month:
+        cur_month_name = pub_d.strftime("%B").lower()[:3]
+        for m2 in re.finditer(
+            r"\b(?:in|during)\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b(?!\s+20\d{2})",
+            head[:240],
+            re.I,
+        ):
+            m_num = _MONTH_NUM_MAP.get(m2.group(1).lower())
+            if not m_num:
+                continue
+            month_dist = min(abs(m_num - pub_d.month), 12 - abs(m_num - pub_d.month))
+            if month_dist >= 2 and cur_month_name not in head[:240].lower():
+                return True, f"stale_body_month:{m2.group(1)}"
 
     return False, ""
 
@@ -1699,17 +1748,18 @@ def verify_title_body_alignment(
     paragraphs: Iterable[Any],
     pub_iso: str = "",
 ) -> Tuple[bool, str]:
-    """Self-check assertion: verify headline and body belong to the same event & timeframe."""
+    """Self-check assertion: verify headline and body (first 3 paras) belong to the same event & timeframe."""
     from crawlers.content_filters import extract_semantic_tokens, semantic_overlap_ratio
 
     t = str(title or "").strip()
     p_list = [str(p or "").strip() for p in (paragraphs or []) if str(p or "").strip()]
     if not t or not p_list:
         return False, "empty_title_or_body"
+    for idx_p, p_txt in enumerate(p_list[:3]):
+        stale, stale_reason = _has_stale_month_reference(p_txt, pub_iso, check_bare_month=(idx_p == 0))
+        if stale:
+            return False, stale_reason
     lead_block = " ".join(p_list[:3])
-    stale, stale_reason = _has_stale_month_reference(p_list[0], pub_iso)
-    if stale:
-        return False, stale_reason
 
     ref_toks = extract_semantic_tokens(t)
     if len(ref_toks) >= 3:
@@ -1729,14 +1779,18 @@ def verify_title_body_alignment(
     return True, ""
 
 
-def verify_title_summary_alignment(title: str, summary: str) -> Tuple[bool, str]:
-    """Lightweight assertion: if headline and summary share zero substantive words, fail closed."""
+def verify_title_summary_alignment(title: str, summary: str, pub_iso: str = "") -> Tuple[bool, str]:
+    """Lightweight assertion: zero substantive overlap OR stale summary date -> fail closed."""
     from crawlers.content_filters import extract_semantic_tokens, semantic_overlap_ratio
 
     t = str(title or "").strip()
     s = str(summary or "").strip()
     if not t or not s:
         return True, ""
+    if pub_iso:
+        stale_s, stale_sr = _has_stale_month_reference(s, pub_iso, check_bare_month=False)
+        if stale_s:
+            return False, f"summary_{stale_sr}"
     ref_toks = extract_semantic_tokens(t)
     if len(ref_toks) < 3:
         return True, ""
@@ -2061,28 +2115,27 @@ def run_finance_pipeline(
             url=str(it.get("url") or ""),
         ):
             continue
+        # Check alignment BEFORE scrub_poisoned_news_item strips raw `(Reuters)`/`(Bloomberg)` datelines!
+        it_pub = str(it.get("raw_published_at") or it.get("published_at") or "")
+        it_title = str(it.get("title_en") or it.get("title") or "")
+        ok_align_pre, _ = verify_title_body_alignment(it_title, it.get("paragraphs") or [], pub_iso=it_pub)
+        if not ok_align_pre:
+            continue
         scrub_poisoned_news_item(it)
         if len(it.get("paragraphs") or []) < 3:
             continue
         ok_rel, _ = is_strictly_economic_finance_article(
-            title=str(it.get("title_en") or it.get("title") or ""),
+            title=it_title,
             summary=str(it.get("rss_summary") or it.get("summary_en") or ""),
             url=str(it.get("url") or ""),
             paragraphs=it.get("paragraphs") or [],
         )
         if not ok_rel:
             continue
-        ok_align, _ = verify_title_body_alignment(
-            str(it.get("title_en") or it.get("title") or ""),
-            it.get("paragraphs") or [],
-            pub_iso=str(it.get("raw_published_at") or it.get("published_at") or ""),
-        )
+        ok_align, _ = verify_title_body_alignment(it_title, it.get("paragraphs") or [], pub_iso=it_pub)
         if not ok_align:
             continue
-        ok_sum, _ = verify_title_summary_alignment(
-            str(it.get("title_en") or it.get("title") or ""),
-            str(it.get("summary_en") or ""),
-        )
+        ok_sum, _ = verify_title_summary_alignment(it_title, str(it.get("summary_en") or ""), pub_iso=it_pub)
         if not ok_sum:
             it["summary_en"] = ""
             it["summary_zh"] = ""

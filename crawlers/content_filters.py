@@ -335,6 +335,7 @@ ROUNDUP_URL_RES = [
     re.compile(r"/pricing/?$", re.I),
     re.compile(r"/(?:sponsored|partner-content|brand-studio|paid-post|advertorial|webinars?|deals)/", re.I),
     re.compile(r"theblock\.co/newsletters/", re.I),
+    re.compile(r"/news/newsletters?/|/newsletters/20\d{2}/", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
 ]
 
@@ -1454,7 +1455,7 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"https?://[^\s]+/(?:contact|demo|book-?a?-?demo|waitlist|free-?trial)\b|"
     r"\blowest\s+price\s+(?:in|on)\s+the\s+market\b|"
     r"utm_source=x\b|"
-    r"\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\..{0,220}\btry\s+it\s*:\s*https?://|"
+    r"\bis\s+(?:now\s+)?live\s+on\s+[a-z0-9_]{3,24}\.[\s\S]{0,400}\btry\s+it\s*:\s*https?://|"
     r"\btry\s+the\s+workflow,\s*link\s+below\b|"
     r"\bone\s+integration\.\s*every\s+ai\s+storefront\b)",
     re.I,

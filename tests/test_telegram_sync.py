@@ -284,6 +284,18 @@ class TestTelegramSync(unittest.TestCase):
         }
         self.assertIsNone(transform_item_for_worker(roundup, default_category="finance"))
 
+        # Bloomberg /news/newsletters/YYYY-MM-DD/ Odd Lots newsletter must be dropped
+        bb_newsletter = {
+            "id": "bb_nl_1",
+            "category": "news",
+            "source": "Bloomberg",
+            "title_en": "It's Hard to See Where Congress Is Going With AI Policy",
+            "summary_en": "Policy outlook from the Odd Lots newsletter.",
+            "paragraphs": ["Para 1", "Para 2", "Para 3"],
+            "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
+        }
+        self.assertIsNone(transform_item_for_worker(bb_newsletter, default_category="news"))
+
         noisy_fin = {
             "id": "fin_noisy_1",
             "category": "finance",
@@ -354,6 +366,22 @@ class TestTelegramSync(unittest.TestCase):
             "metrics": {"views": "12.5k", "likes": "358"},
         }
         self.assertIsNone(transform_item_for_worker(hashtag_thirst_trap, default_category="celebrity"))
+
+        multiline_creatify_ad = {
+            "id": "viral_1f8c2938f0f1e701",
+            "category": "celebrity",
+            "author_handle": "@Creatify_AI",
+            "title_en": "Seedance 2.6 is live on Creatify.",
+            "full_text_en": (
+                "Seedance 2.6 is live on Creatify.\n\n"
+                "Generate cinematic 4K videos with synchronized audio and camera controls "
+                "directly from text or product images in seconds.\n\n"
+                "Try it: https://creatify.ai/seedance"
+            ),
+            "url": "https://x.com/Creatify_AI/status/999",
+            "metrics": {"views": "40k", "likes": "220", "retweets": "35"},
+        }
+        self.assertIsNone(transform_item_for_worker(multiline_creatify_ad, default_category="celebrity"))
 
         genuine_vip = {
             "id": "vip_1",

@@ -4791,3 +4791,20 @@ test("/internal/sync persists daily Gemini model config to D1 and translator hon
   assert.ok(!chain.includes("auto"), "'auto' sentinel must never be passed as a model ID");
   resetGeminiModelCacheForTests();
 });
+
+test("isLowValueCelebrityArticle blocks multiline SaaS promo tweets with Try it link across blank lines", async () => {
+  const { isLowValueCelebrityArticle } = await import("../src/broadcaster.js");
+  assert.equal(
+    isLowValueCelebrityArticle({
+      category: "celebrity",
+      source: "X · @Creatify_AI",
+      author: JSON.stringify({ handle: "@Creatify_AI", name: "Creatify", views: "40k", likes: "220" }),
+      title_en: "Seedance 2.6 is live on Creatify.",
+      body_en:
+        "Seedance 2.6 is live on Creatify.\n\n" +
+        "ByteDance's most capable video model makes up to 30-second clips in one generation.\n\n" +
+        "Try it: https://creatify.ai/tool/ai-tools?modelName=Seedance+2.6",
+    }),
+    true
+  );
+});

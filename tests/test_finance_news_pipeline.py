@@ -339,6 +339,20 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         )
         self.assertTrue(ok_good)
 
+        # Stage-2 post-crawl must NOT let a metaphorical word ("export") in rss_summary
+        # smuggle a zero-economics FT lifestyle/snow-tubing body through.
+        ok_ft_fluff, reason_ft_fluff = is_strictly_economic_finance_article(
+            title="Winter Wonderland is lost in translation",
+            summary="The Christmas funfair faces growing pains as operators try to export the concept",
+            url="https://www.ft.com/content/f014305f-e293-4045-ba1f-5061503c42b1",
+            paragraphs=[
+                "PRINCETON, Iowa — A new snow tubing hill in Princeton is giving families a place to enjoy winter.",
+                "At Lost Oasis, the snow is made on-site, and getting enough ready has taken late nights.",
+                "The couple has been working toward opening the attraction for years.",
+            ],
+        )
+        self.assertFalse(ok_ft_fluff, f"Expected FT snow-tubing fluff to fail Stage 2, got {reason_ft_fluff}")
+
         # Quality fields projected into lightweight signal record
         rec_hi = build_okx_signal_record({
             "id": "sig_hi",
@@ -558,6 +572,82 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             pub_iso="2026-12-22T23:30:00+00:00",
         )
         self.assertTrue(ok_1d, f"Overnight 1-day shift should pass, got {reason_1d}")
+
+        # SpaceX MarketWatch: June 12 in paragraph 2 (not paragraph 1) AND in summary_en must both be caught!
+        ok_mw, reason_mw = verify_title_body_alignment(
+            "SpaceX achieves its holy grail and Wall Street should pay attention",
+            [
+                "SpaceX's $1.77 trillion IPO is set to become the largest in history this week.",
+                "The IPO aims to raise $75 billion and starts trading on Friday, June 12, on Nasdaq under SPCX.",
+                "Analysts say AI enthusiasm is driving investor appetite.",
+            ],
+            pub_iso="2026-12-22T21:00:00+00:00",
+        )
+        self.assertFalse(ok_mw)
+        self.assertIn("stale_body_date", reason_mw)
+        ok_mws, reason_mws = verify_title_summary_alignment(
+            "SpaceX achieves its holy grail and Wall Street should pay attention",
+            "SpaceX is set to debut on the NASDAQ under SPCX on Friday, June 12, aiming to raise $75 billion.",
+            pub_iso="2026-12-22T21:00:00+00:00",
+        )
+        self.assertFalse(ok_mws)
+        self.assertIn("summary_stale_body_date", reason_mws)
+
+        # Raw stale Reuters wire datelines (>1 day) must be blocked; days 29-31 must NOT falsely fail
+        ok_r_jan, reason_r_jan = verify_title_body_alignment(
+            "Gold climbs as weaker dollar boosts safe-haven demand",
+            ["LONDON, Jan 13 (Reuters) - Gold climbed as a weaker dollar boosted safe-haven demand."],
+            pub_iso="2026-12-22T18:00:00+00:00",
+        )
+        self.assertFalse(ok_r_jan)
+        self.assertIn("stale_body_date", reason_r_jan)
+
+        ok_r_oct, reason_r_oct = verify_title_body_alignment(
+            "Dollar holds steady ahead of inflation data and central bank talks",
+            ["NEW YORK, Oct 12 (Reuters) - The dollar held steady ahead of inflation data."],
+            pub_iso="2026-12-22T18:00:00+00:00",
+        )
+        self.assertFalse(ok_r_oct)
+        self.assertIn("stale_body_date", reason_r_oct)
+
+        ok_dec30, reason_dec30 = verify_title_body_alignment(
+            "Treasury yields edge higher ahead of year-end auction",
+            ["NEW YORK, Dec 30 (Reuters) - Treasury yields edged higher ahead of the year-end auction."],
+            pub_iso="2026-12-30T14:00:00+00:00",
+        )
+        self.assertTrue(ok_dec30, f"Exact Dec 30 dateline must pass, got {reason_dec30}")
+
+        # Legitimate background dates (<=28d) & future-effective dates must PASS (zero false positives)
+        legit_cases = [
+            (
+                "US tariff adjustment takes effect on shipping imports",
+                ["The tariff adjustment takes effect at 12:01 a.m. Eastern Time on January 11, 2027, officials said."],
+                "2026-12-22T15:00:00+00:00",
+            ),
+            (
+                "China export rules tighten on critical mineral shipments",
+                ["China export rules on critical mineral shipments are due to be tightened on January 1."],
+                "2026-12-21T12:00:00+00:00",
+            ),
+            (
+                "Bank merger talks advance after regulatory filing",
+                ["Bloomberg News reported on Dec. 15 that the bank merger talks were advancing."],
+                "2026-12-21T16:00:00+00:00",
+            ),
+            (
+                "AI chip startup expands funding after product launch",
+                ["The AI chip startup expanded funding after its platform launched Dec. 16."],
+                "2026-12-21T18:00:00+00:00",
+            ),
+            (
+                "Customs authorities blocked shipments of industrial parts",
+                ["Customs authorities blocked shipments of industrial parts on December 10 pending review."],
+                "2026-12-22T10:00:00+00:00",
+            ),
+        ]
+        for l_title, l_paras, l_pub in legit_cases:
+            ok_l, reason_l = verify_title_body_alignment(l_title, l_paras, pub_iso=l_pub)
+            self.assertTrue(ok_l, f"Expected legitimate date to pass for '{l_title}', got {reason_l}")
 
         # Fortune S&P futures vs Disney Marvel loophole must be blocked!
         ok_d, _ = verify_title_summary_alignment(
