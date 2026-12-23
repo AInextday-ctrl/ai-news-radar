@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How Oat Wongsajjathiti built the guardrails… | AI News Radar</title>
-  <meta name="description" content="New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed">
+  <meta name="description" content="If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that">
   <meta name="ainr-tags" content="📰 Industry News, news, VentureBeat, How Oat Wongsajjathiti built the guardrails behind Monk&#x27;s AI agent, VentureBeat AI,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="How Oat Wongsajjathiti built the guardrails… | AI News Radar">
-  <meta property="og:description" content="New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed">
+  <meta property="og:description" content="If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that">
   <meta property="og:image" content="https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg">
   <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/8ab43f55209bb9de">
   <meta name="twitter:title" content="How Oat Wongsajjathiti built the guardrails… | AI News Radar">
-  <meta name="twitter:description" content="New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed">
+  <meta name="twitter:description" content="If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that">
   <meta name="twitter:image" content="https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg">
   <meta property="twitter:image" content="https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg">
   <meta name="twitter:image:alt" content="How Oat Wongsajjathiti built the guardrails behind Monk&#x27;s AI agent">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="VentureBeat">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/8ab43f55209bb9de">
-  <meta name="citation_abstract" content="New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed">
+  <meta name="citation_abstract" content="If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "How Oat Wongsajjathiti built the guardrails behind Monk&#x27;s AI agent",
-"description": "New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed",
+"description": "If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that",
 "image": [
 "https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg"
 ],
@@ -124,13 +124,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "If an AI agent emails a company's customers about money they owe, it can't afford to get the amount wrong. One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build. At Monk , a New York startup that automates accounts receivable, the systems that stop that from happening were architected by Oat Wongsajjathiti , one of its founding engineers.\n\nEvery day, Monk's collections agent, Julia, processes, triages, and drafts thousands of collection emails, and most go out on their own. Monk says it now resolves 77 percent of collections with zero human intervention. It also reports that Julia's response rate runs 24 percent higher than standard dunning and that customers' days sales outstanding falls by more than 40 percent. The evaluation, harness, and guardrail systems behind that autonomy are Oat's design.\n\n\"Julia only works because a business can trust what she sends in its name,\" said George Kurdin, Monk's co-founder and CEO. \"Oat built the systems that earn that trust. The 77 percent of collections we resolve with zero human intervention is possible because of his evaluation and guardrail work. Without it, we would still need a person reading every email before it went out.\"\n\n### Checking each decision Julia makes\n\nCollections is an awkward fit for most AI testing. Each email goes out under a client's name to that client's own customer. The client wants the money and also wants to keep the customer. There's rarely one correct email you could check the agent's draft against.\n\nOat's answer was to stop grading whole emails. His checks look at the individual calls the agent makes along the way. Did Julia read the customer's reply correctly? Did it catch a promised payment date?\n\n\"In collections, every email goes to someone's customer, about money, in their name,\" Oat says. \"The system has to know when it's sure and when it should hold back.\"\n\nThose checks are built around the situations Julia runs into with real customers. When Monk's operations team or a client flags a message that was not perfect, it becomes something Julia is checked against from then on. That's how the awkward cases, like long email threads and client-specific rules, don't get forgotten.\n\nIn LangChain's State of Agent Engineering survey of more than 1,300 people building AI agents, 32 percent named quality as the biggest barrier to putting agents into production.\n\n### Earning more autonomy\n\nJulia is given more freedom as the results show it has earned it.\n\n\"If you can't measure whether an agent is right, you can't let it work alone,\" Oat says. \"Evaluation decides how much Julia is allowed to do on her own.\"\n\n\"Oat built our evaluation work while he was still shipping product every week,\" said Joe Zhou, Monk's co-founder and CTO. \"Nothing about how Julia works changes now without passing his checks first. It changed how our whole engineering team works.\"\n\nClients can now load a knowledge base with their own policies, and Monk builds custom handling for particular accounts. Any of those changes could shift how the agent behaves for other customers. Before anything ships, the team runs it through Oat's evaluation suite to ensure features are safely implemented.\n\nFor customers, the result is faster cash. According to Monk , one client increased its cash on hand by 122 percent in its first month, another cut its customers' days to pay by 62 percent, and a third cut its DSO nearly in half. A fourth cut its overdue receivables by 45 percent, and a fifth reduced its 90- to 120-day receivables by 43 percent.\n\nMonk says go-live takes under a month and about an hour of the customer's time, and the platform connects to more than six hundred corporate accounts payable portals.\n\nHe had built an autonomous agent before Julia. Oat grew up in Thailand, went to school in India, studied chemical engineering at McGill, and taught himself to code.\n\nLater he co-founded Bluebelt, where he designed and built an AI recruiter for the industrial workforce. It read résumés, ran voice interviews over phone and web, texted candidates, and scored them, all without a human screener. It completed more than 5,000 AI voice interviews and 30,000 SMS exchanges across more than 250,000 applicants. Before that, he was engineering lead for Streamlabs Prime, the live-streaming company's subscription product.\n\n\"Every business is going to have AI agents talking to its customers,\" Oat says. \"The companies that win will be the ones that can prove, decision by decision, that their agent is right. My goal is for Julia to be the collector a CFO trusts most, human or AI, and to have the data to show it.\"\n\nThe information provided in this article is for general informational and educational purposes only. It is not intended as legal, financial, or professional advice. Readers should not rely solely on the content of this article and are encouraged to seek professional advice tailored to their specific circumstances. We disclaim any liability for any loss or damage arising directly or indirectly from the use of, or reliance on, the information presented.\n\nVentureBeat newsroom and editorial staff were not involved in the creation of this content.",
 "wordCount": 866,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat, Google, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat, Autonomous Agent",
 "isBasedOn": "https://venturebeat.com/business/how-oat-wongsajjathiti-built-the-guardrails-behind-monks-ai-agent?ref=ainewsradar",
 "about": [
 {
-"@type": "Organization",
-"name": "Google",
-"sameAs": "https://en.wikipedia.org/wiki/Google"
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 }
 ],
 "copyrightHolder": {
@@ -165,11 +165,6 @@
 "mentions": [
 {
 "@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
-},
-{
-"@type": "Thing",
 "name": "Autonomous Agent",
 "sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
 }
@@ -183,7 +178,7 @@
 "name": "What are the key facts regarding How Oat Wongsajjathiti built the guardrails behind Monk's AI agent?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Monk founding engineer Oat Wongsajjathiti and co-founder/CEO George Kurdin: Oat engineered evaluation and guardrail systems enabling 77% zero-human-intervention debt collections while maintaining client trust High-stakes collections require strict verification of intermediate agent decisions to prevent hallucinations or tone missteps Monk's collections AI agent 'Julia' achieves 77% zero-human-intervention collection resolution. The architecture solves the quality and trust barriers that hinder AI agent production deployment."
+"text": "VentureBeat AI: How Oat Wongsajjathiti built the guardrails behind Monk's AI agent One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build. If an AI agent emails a company's customers about money they owe, it can't afford to get the amount wrong. Every day, Monk's collections agent, Julia, processes, triages, and drafts thousands of co."
 }
 },
 {
@@ -191,7 +186,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "The primary bottleneck for deploying AI agents in production has shifted from base model capabilities to output reliability. Monk's approach of moving away from whole-output grading toward atomic assertion of intermediate agent calls offers a blueprint for vertical agent engineering."
+"text": "If an AI agent emails a company's customers about money they owe, it can't afford to get the amount wrong. One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build. At Monk , a New York startup that automates accounts receivable, the systems that stop that from happening were architected by Oat Wongsajjathiti , one of its founding engineers. Every day, Monk's collections agent, Julia, processes, triages, and drafts thousands of co"
 }
 }
 ]
@@ -260,7 +255,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed by founding engineer Oat Wongsajjathiti, the system employs granular evaluation and guardrail mechanisms that audit individual agent decision calls rather than entire outputs, ensuring enterprise trust.
+            If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build. At Monk , a New York startup that automates accounts receivable, the systems that stop that from happening were architected by Oat Wongsajjathiti , one of its founding engineers. Every day, Monk&#x27;s collections agent, Julia, processes, triages, and drafts thousands of co
           </p>
         </div>
 
@@ -270,7 +265,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Monk founding engineer Oat Wongsajjathiti and co-founder/CEO George Kurdin: Oat engineered evaluation and guardrail systems enabling 77% zero-human-intervention debt collections while maintaining client trust</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> High-stakes collections require strict verification of intermediate agent decisions to prevent hallucinations or tone missteps</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Monk&#x27;s collections AI agent &#x27;Julia&#x27; achieves 77% zero-human-intervention collection resolution.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> The architecture solves the quality and trust barriers that hinder AI agent production deployment.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> VentureBeat AI: How Oat Wongsajjathiti built the guardrails behind Monk&#x27;s AI agent</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Analysis]</strong> Every day, Monk&#x27;s collections agent, Julia, processes, triages, and drafts thousands of co.</li>
           </ul>
         </section>
         
@@ -353,7 +348,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The primary bottleneck for deploying AI agents in production has shifted from base model capabilities to output reliability. Monk&#x27;s approach of moving away from whole-output grading toward atomic assertion of intermediate agent calls offers a blueprint for vertical agent engineering.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that comes across as rude, can sour a client relationship that took years to build. At Monk , a New York startup that automates accounts receivable, the systems that stop that from happening were architected by Oat Wongsajjathiti , one of its founding engineers. Every day, Monk&#x27;s collections agent, Julia, processes, triages, and drafts thousands of co</p>
         </div>
         
 
@@ -451,7 +446,7 @@
       id: "8ab43f55209bb9de",
       type: "news",
       title: "How Oat Wongsajjathiti built the guardrails behind Monk&#x27;s AI agent",
-      snippet: "New York-based accounts receivable automation startup Monk achieves 77% zero-human-intervention debt collection through its AI agent &#x27;Julia&#x27;. Designed",
+      snippet: "If an AI agent emails a company&#x27;s customers about money they owe, it can&#x27;t afford to get the amount wrong. One hallucinated figure, or a reminder that",
       url: window.location.href,
       image_url: "https://ainewsradar.xyz/images/venturebeat_37c0ff32ff57.jpg"
     };
