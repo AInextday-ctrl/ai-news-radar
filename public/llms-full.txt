@@ -1,12 +1,32 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-24 00:30:05Z
+Generated: 2026-12-24 01:24:58Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Roblox agrees to pay $75M and implement child safety reforms to settle the Texas AG's November 2025 lawsuit alleging it misrepresented its safety measures
+- Canonical URL: https://ainewsradar.xyz/news/dac63d1cbafb88d3
+- Primary Source: The Texas Tribune (https://www.texastribune.org/2026/12/23/texas-attorney-general-ken-paxton-settlements-roblox-gm/)
+- Executive Summary: Roblox has agreed to pay $75 million and implement child safety reforms to settle a November 2025 lawsuit by the Texas Attorney General alleging misrepresentation of safety measures. This settlement marks a significant financial penalty in the ongoing regulatory crackdown on child privacy and safety within virtual worlds.
+- Key Verified Facts:
+* [Core Event] Roblox Corporation and Texas Attorney General: Agreed to $75M settlement and mandatory child safety compliance reforms
+* [Root Cause & Mechanism] To resolve allegations of misrepresenting platform safety measures for minors
+* [Key Metrics] Roblox settles with Texas AG for $75M over safety misrepresentation.
+* [Official Stance & Demand] Highlights aggressive state-level legal enforcement on digital spaces for minors.
+
+### SEC pressed Anthropic to comply with Trump’s order renaming AI to super intelligence
+- Canonical URL: https://ainewsradar.xyz/news/d318c078029512fe
+- Primary Source: The Washington Post (https://www.washingtonpost.com/technology/2026/12/23/sec-pressed-anthropic-comply-with-trumps-order-renaming-ai-super-intelligence/)
+- Executive Summary: Artificial intelligence firm Anthropic was pressed by the Securities and Exchange Commission to replace 'AI' with President Donald Trump's preferred term 'super intelligence' (SI) in its IPO prospectus. Newly released correspondence shows SEC officials told CEO Dario Amodei that failing to use the White House's terminology might confuse investors given government ties. Legal scholars view this rare naming intervention as a form of political alignment with the administration.
+- Key Verified Facts:
+* [Core Event] Securities and Exchange Commission (SEC) and Anthropic CEO Dario Amodei: SEC pressured the company to adopt the White House's preferred term 'super intelligence' (SI) instead of 'AI' throughout its prospectus
+* [Root Cause & Mechanism] Regulator cited potential investor confusion with government entities, signaling regulatory alignment
+* [Regulatory & Investigation Focus] SEC officials wrote to Anthropic management in November demanding terminology updates in the prospectus.
+* [Key Position & Outlook] Legal experts note the move reflects a clear gesture of political alignment.
 
 ### SK Hynix to Commit $10 Billion to AI, Semiconductor Fund
 - Canonical URL: https://ainewsradar.xyz/news/5024e250c02497f8
@@ -287,90 +307,70 @@ Canonical: https://ainewsradar.xyz
 * [Market & Financial Detail] In tomorrow’s markets, what will abide?.
 * [Key Position & Outlook] In tomorrow’s markets, what will abide?.
 
-### Friend’s AI pendant is now $999 per month
-- Canonical URL: https://ainewsradar.xyz/news/533a152329b7cb8a
-- Primary Source: The Verge (https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999)
-- Executive Summary: AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend — the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionship pendant — is setting a new bar for expensive devices. Friend has now been redesigned as a “much more premium experience,” according to founder Avi Schiffmann, with the software and pendant hardware package now costing users $999 per month. Don’t worry though — existing pendant owners get the firs
-- Key Verified Facts:
-* [Core Event] Jess Weatherbed: Friend’s AI pendant is now $999 per month
-* [Root Cause & Mechanism] Friend has now been redesigned as a “much more premium experience,” according to founder Avi Schiffmann, with the software and pendant hardware package now costing users $999 per month.
-* [Key Metrics] Friend’s AI pendant is now $999 per month.
-* [Industry Analysis] Don’t worry though — existing pendant owners get the firs.
-
-### Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB
-- Canonical URL: https://ainewsradar.xyz/news/569c228209a95e19
-- Primary Source: Hacker News (https://github.com/erfanzar/inferrex)
-- Executive Summary: An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded selective MoE residency and MXFP4 quantization, Inferrax runs a 95B-A7B MoE model (46.55 GiB on disk) within roughly 23 GiB of physical unified memory on Apple hardware, delivering a 1.55x speedup over standard MLX runtimes without triggering system swap.
-- Key Verified Facts:
-* [Core Event] Inferrax independent inference engine developer: Engineered a zero-Python Rust/Metal inference engine capable of serving a 95B MoE model within ~23 GiB of unified memory
-* [Root Cause & Mechanism] Standard full-model loading triggers swapping on resource-constrained Macs; bounded selective MoE residency exploits the low per-token activation rate
-* [Key Metrics] Executes a 95B MoE model in ~23 GiB RAM via bounded selective residency and MXFP4 quantization.
-* [Key Position & Outlook] Achieves 1.55x speedup over standard Apple MLX while avoiding system memory thrashing.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
-
-### skyfall
-- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
-- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
-- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
-- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,711 stars this week, 1,860 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
-- Features: ['📈 Exponential community momentum: +1,711 stars this week (1,860 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/skyfall.git`
-
-### sculta
-- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
-- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
-- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,135 stars this week, 36,840 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +12,135 stars this week (36,840 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
-- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
-- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
-
-### pretrain-index
-- URL: https://ainewsradar.xyz/tools/16b629fee14675f6
-- Official Source: https://pretrainindex.org?ref=ainewsradar
-- Headline: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges,
-- Overview: pretrain-index is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+1,628 stars this week, 1,770 total). Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP.
-- Features: ['📈 Exponential community momentum: +1,628 stars this week (1,770 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
-- Quickstart: `git clone https://github.com/pretrain-index.git`
-
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,526 stars this week, 2,987 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +1,526 stars this week (2,987 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
-
-### baku
-- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
-- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
-- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
-- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+666 stars this week, 1,465 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
-- Features: ['📈 Exponential community momentum: +666 stars this week (1,465 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/anomalyco/baku.git`
 
 ### opengame
 - URL: https://ainewsradar.xyz/tools/c033e01ce67d18e4
 - Official Source: https://open-design.ai/studio/game?ref=ainewsradar
 - Headline: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20
-- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+838 stars this week, 7,541 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
-- Features: ['📈 Exponential community momentum: +838 stars this week (7,541 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution with live web site/demo']
+- Overview: opengame is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+838 stars this week, 7,542 total). The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more)..
+- Features: ['📈 Exponential community momentum: +838 stars this week (7,542 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/opengame.git`
+
+### baku
+- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
+- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
+- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+667 stars this week, 1,469 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
+- Features: ['📈 Exponential community momentum: +667 stars this week (1,469 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/anomalyco/baku.git`
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,523 stars this week, 2,989 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +1,523 stars this week (2,989 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
+
+### sculta
+- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
+- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
+- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+12,119 stars this week, 36,861 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +12,119 stars this week (36,861 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
+- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
+
+### skyfall
+- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
+- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
+- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,755 stars this week, 1,908 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +1,755 stars this week (1,908 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/skyfall.git`
+
+### pretrain-index
+- URL: https://ainewsradar.xyz/tools/16b629fee14675f6
+- Official Source: https://pretrainindex.org?ref=ainewsradar
+- Headline: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges,
+- Overview: pretrain-index is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+1,629 stars this week, 1,771 total). Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP.
+- Features: ['📈 Exponential community momentum: +1,629 stars this week (1,771 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
+- Quickstart: `git clone https://github.com/pretrain-index.git`
 
 ### freefall
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd
 - Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
 - Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+32,334 stars this week, 41,595 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +32,334 stars this week (41,595 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+32,225 stars this week, 41,641 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +32,225 stars this week (41,641 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
 
@@ -387,8 +387,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
 - Official Source: https://deskdive.dev/?ref=ainewsradar
 - Headline: Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,761 stars this week, 5,849 total). Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP..
-- Features: ['📈 Exponential community momentum: +4,761 stars this week (5,849 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+4,748 stars this week, 5,861 total). Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP..
+- Features: ['📈 Exponential community momentum: +4,748 stars this week (5,861 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/DeskDive.git`
 
@@ -396,8 +396,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7e49e05317456697
 - Official Source: https://rustyard.store/?ref=ainewsradar
 - Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,017 stars this week, 1,374 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +1,017 stars this week (1,374 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,017 stars this week, 1,379 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +1,017 stars this week (1,379 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
 
@@ -405,8 +405,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/40debf5c8abf3903
 - Official Source: https://dive.makeup?ref=ainewsradar
 - Headline: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Lin
-- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+463 stars this week, 1,390 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
-- Features: ['📈 Exponential community momentum: +463 stars this week (1,390 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+459 stars this week, 1,391 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
+- Features: ['📈 Exponential community momentum: +459 stars this week (1,391 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/divemakeup.git`
 
@@ -414,8 +414,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/600ff609aeff9740
 - Official Source: https://nvlabs.github.io/nanolize/?ref=ainewsradar
 - Headline: Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD
-- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+763 stars this week, 2,108 total). Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD.
-- Features: ['📈 Exponential community momentum: +763 stars this week (2,108 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+765 stars this week, 2,119 total). Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD.
+- Features: ['📈 Exponential community momentum: +765 stars this week (2,119 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/nanolize.git`
 
@@ -423,8 +423,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d7fd823218842a34
 - Official Source: https://goyodrive.com/?ref=ainewsradar
 - Headline: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, sc
-- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+718 stars this week, 1,833 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
-- Features: ['📈 Exponential community momentum: +718 stars this week (1,833 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+719 stars this week, 1,838 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
+- Features: ['📈 Exponential community momentum: +719 stars this week (1,838 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/ontology-anything.git`
 
@@ -432,8 +432,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/a925b5eb8caecef2
 - Official Source: https://databrokers.dev?ref=ainewsradar
 - Headline: f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and
-- Overview: f-ck_data_brokers is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,964 stars this week, 11,544 total). f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf..
-- Features: ['📈 Exponential community momentum: +2,964 stars this week (11,544 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: f-ck_data_brokers is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,960 stars this week, 11,547 total). f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf..
+- Features: ['📈 Exponential community momentum: +2,960 stars this week (11,547 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/f-ck_data_brokers.git`
 
@@ -495,8 +495,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/ad4f819e52965a9c
 - Official Source: https://lowb.cc?ref=ainewsradar
 - Headline: AI API lowb. cc 1. 400+ / 39. 500+ ChatGPT Plus/Pro Claude Gemini Grok Cursor 90
-- Overview: lowb is a fast-growing open-source AI tool for AI Coding & Developer Tools (+985 stars this week, 1,071 total). AI API lowb. cc 1. 400+ / 39. 500+ ChatGPT Plus/Pro Claude Gemini Grok Cursor 90 170+ API AI Agent CLI AI subscription & API relay price comparison tracker.
-- Features: ['📈 Exponential community momentum: +985 stars this week (1,071 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: lowb is a fast-growing open-source AI tool for AI Coding & Developer Tools (+988 stars this week, 1,074 total). AI API lowb. cc 1. 400+ / 39. 500+ ChatGPT Plus/Pro Claude Gemini Grok Cursor 90 170+ API AI Agent CLI AI subscription & API relay price comparison tracker.
+- Features: ['📈 Exponential community momentum: +988 stars this week (1,074 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/lowb.git`
 
