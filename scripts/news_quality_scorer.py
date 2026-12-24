@@ -161,15 +161,66 @@ QUANT_METRIC_RE = re.compile(
 # Direct substantive quotations ("..." or “...” of >= 18 chars)
 DIRECT_QUOTE_RE = re.compile(r'["\u201c][^"\u201d\n]{18,320}["\u201d]')
 
+# Daily automated crypto/equity quote template stubs (not news reporting)
+PRICE_STUB_TITLE_RE = re.compile(
+    r"(?:^\s*current\s+price\s+of\s+(?:bitcoin|btc|ethereum|eth|solana|sol|xrp|gold|silver|oil|dogecoin)\b|"
+    r"^\s*(?:bitcoin|ethereum|solana|gold)\s+price\s+today\b|"
+    r"\bprice\s+of\s+(?:bitcoin|ethereum|solana)\s+for\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))",
+    re.I,
+)
+PRICE_STUB_URL_RE = re.compile(
+    r"/(?:article/)?price-of-(?:bitcoin|ethereum|solana|crypto|gold|silver|oil)(?:-|/|$)",
+    re.I,
+)
+PRICE_STUB_BODY_RE = re.compile(
+    r"^\s*at\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\s+(?:eastern|et|utc|gmt)(?:\s+time)?\s+today,\s+one\s+(?:bitcoin|ethereum|ether|solana)\b",
+    re.I,
+)
+
+# Personal essays, annual recommendation pieces & opinion commentary
+OPINION_TITLE_RE = re.compile(
+    r"(?:\bdon['’]t\s+give\s+my\b|\bmy\s+(?:village|week\s+in|take\s+on|portfolio)\b|"
+    r"\bwhy\s+20\d{2}\s+is\s+the\s+year\s+to\s+(?:buy|sell|invest|own|avoid)\b|"
+    r"\bour\s+best\s+[a-z]+\s+ideas\s+for\s+20\d{2}\b|"
+    r"\b\d+\s+(?:stocks?|bonds?|etfs?|ideas?|wishes?)\s+(?:to\s+buy|for)\s+20\d{2}\b|"
+    r"\buniversal\s+epic\s+income\b|"
+    r"^\s*(?:opinion|column|commentary|editorial|lex|letter)\s*[:|])",
+    re.I,
+)
+OPINION_URL_RE = re.compile(
+    r"/(?:opinion|commentary|columns?|editorial|letters?|buy-bonds-20\d{2}|personal-essay)/",
+    re.I,
+)
+OPINION_BODY_RE = re.compile(
+    r"(?:\bi\s+think\s+it['’]s\s+the\s+most\s+interesting\s+opportunity\b|\bin\s+my\s+view,\s+investors\b)",
+    re.I,
+)
+
+# High-significance official sovereign/policy/institutional actions that may carry fewer numeric repeats
+OFFICIAL_POLICY_SIGNIFICANCE_RE = re.compile(
+    r"\b(?:"
+    r"trade\s+truce|extension\s+to\s+trade|export\s+controls?|tariffs?|naval\s+blockade|"
+    r"sanctions?|exits?\s+.{0,35}\bstake|divests?\s+.{0,35}\bstake|"
+    r"holds?\s+(?:key\s+)?(?:interest\s+)?rate|cuts?\s+(?:key\s+)?(?:interest\s+)?rate|"
+    r"raises?\s+(?:key\s+)?(?:interest\s+)?rate|hikes?\s+(?:key\s+)?(?:interest\s+)?rate|"
+    r"joint\s+statement|treasury\s+secretary|trade\s+representative|"
+    r"passes?\s+.{0,40}\bbill|signed\s+into\s+law|debt[- ]servicing|sovereign\s+debt|"
+    r"ceasefire|nuclear\s+deal|embargo|central\s+bank\s+consensus|deliberations\s+show"
+    r")\b",
+    re.I,
+)
+
 # Named institutional / primary attribution cues
 PRIMARY_ATTRIBUTION_RE = re.compile(
     r"\b(?:"
     r"said\s+in\s+a\s+statement|told\s+reporters|in\s+an\s+interview|according\s+to\s+(?:a\s+)?(?:filing|statement|report|data|people|officials|documents?)|"
-    r"regulatory\s+filing|sec\s+filing|earnings\s+(?:call|release|report)|press\s+release|"
+    r"regulatory\s+filing|sec\s+filing|earnings\s+(?:call|release|report)|press\s+release|joint\s+statement|"
     r"chief\s+executive|chief\s+financial\s+officer|governor|chair(?:man|woman)?|president\s+of|"
-    r"central\s+bank|finance\s+ministry|treasury\s+department|commerce\s+department|bureau\s+of\s+labor|"
-    r"economist\s+at|strategist\s+at|analyst\s+at|spokesperson\s+(?:said|declined)|"
-    r"data\s+(?:showed|released)|minutes\s+showed|survey\s+showed"
+    r"treasury\s+secretary|trade\s+representative|finance\s+minister|commerce\s+secretary|prime\s+minister|"
+    r"foreign\s+ministry|commerce\s+ministry|finance\s+ministry|treasury\s+department|commerce\s+department|bureau\s+of\s+labor|white\s+house|"
+    r"central\s+bank|economist\s+at|strategist\s+at|analyst\s+at|"
+    r"(?:government\s+)?spokes(?:person|man|woman)\s+(?:said|declined)|officials?\s+said|ministry\s+said|"
+    r"data\s+(?:showed|released)|minutes\s+showed|survey\s+showed|deliberations\s+showed"
     r")\b",
     re.I,
 )
@@ -345,10 +396,29 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
 
     fidelity_base = 10.0
     penalties: Dict[str, float] = {}
+    url_str = str(item.get("url") or "").strip()
 
-    is_watch_stub = bool(re.match(r"^\s*watch\b", title, re.I))
+    is_watch_stub = bool(re.match(r"^\s*watch\b", title, re.I)) or bool(re.search(r"/news/videos?/", url_str, re.I))
     if is_watch_stub:
         penalties["watch_video_clip"] = -14.0
+
+    is_price_stub = bool(
+        PRICE_STUB_TITLE_RE.search(title)
+        or PRICE_STUB_URL_RE.search(url_str)
+        or (paras and PRICE_STUB_BODY_RE.search(paras[0]))
+    )
+    if is_price_stub:
+        penalties["price_quote_stub"] = -38.0
+
+    is_opinion_essay = bool(
+        OPINION_TITLE_RE.search(title)
+        or OPINION_URL_RE.search(url_str)
+        or OPINION_BODY_RE.search(" ".join(paras[:4]))
+    )
+    if is_opinion_essay and not is_price_stub:
+        penalties["opinion_or_essay"] = -24.0
+
+    is_opinion_or_video = bool(is_opinion_essay or is_watch_stub)
 
     is_generic_boilerplate = bool(
         re.match(r"^\s*key\s+highlights", full_text, re.I)
@@ -401,6 +471,20 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     media_pts = (3.0 if has_real_cover else 0.0) + (2.0 if (len(inline_imgs) >= 1 or has_video) else 0.0)
     media_completeness = round(min(5.0, media_pts), 1)
 
+    # Official sovereign/policy significance bonus for top-tier original news with fewer raw numeric repeats
+    policy_bonus = 0.0
+    if (
+        not is_price_stub
+        and not is_opinion_or_video
+        and not is_generic_boilerplate
+        and not penalties.get("paywall_or_noise")
+        and not penalties.get("off_topic")
+        and source_credibility >= 8.5
+        and OFFICIAL_POLICY_SIGNIFICANCE_RE.search(f"{title} {' '.join(paras[:2])}")
+        and (quant_count <= 3 or media_pts == 0.0)
+    ):
+        policy_bonus = 14.0
+
     penalty_total = sum(penalties.values())
     raw_total = (
         factual_score
@@ -409,6 +493,7 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         + topic_specificity
         + source_credibility
         + media_completeness
+        + policy_bonus
         + penalty_total
     )
     final_score = round(max(0.0, min(100.0, raw_total)), 1)
@@ -432,6 +517,7 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
             "topic_specificity": topic_specificity,
             "source_credibility": source_credibility,
             "media_completeness": media_completeness,
+            "official_policy_bonus": policy_bonus,
             "penalties": penalties,
             "metrics": {
                 "quant_count": quant_count,
@@ -442,6 +528,8 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
                 "image_count": (1 if has_real_cover else 0) + len(inline_imgs),
                 "video_count": len(inline_vids) or (1 if has_video else 0),
                 "is_watch_stub": is_watch_stub,
+                "is_price_stub": is_price_stub,
+                "is_opinion_or_video": is_opinion_or_video,
             },
         },
     }

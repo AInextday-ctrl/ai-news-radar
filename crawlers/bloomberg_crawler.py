@@ -567,8 +567,8 @@ def _clean_paragraph(text: str) -> str:
     t = strip_glued_editorial_prefixes(t)
     # Strip fused photo caption prefixes from syndicated wires, e.g. "Operations at Simplexity Robotics' Suzhou campus | Bloomberg "
     t = re.sub(r'^[^\.\n]{5,120}\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\s*', '', t, flags=re.I).strip()
-    # Strip fused Byline and social share bars, e.g. "By Saritha Rai Bloomberg SHARE/SAVE X Facebook LinkedIn Red ..."
-    t = re.sub(r'^(?:By\s+[A-Za-z\s\.\-]{3,40}\s+)?(?:Bloomberg|Reuters)?\s*SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Red|Reddit|Email|\s)+', '', t, flags=re.I).strip()
+    # Strip fused Byline and social share bars, e.g. "By Saritha Rai Bloomberg SHARE/SAVE X Facebook LinkedIn Red ..." or "/SAVE X Facebook ..."
+    t = re.sub(r'^(?:By\s+[A-Za-z\s\.\-]{3,40}\s+)?(?:Bloomberg|Reuters)?\s*(?:SHARE)?/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Red|Bluesky|Threads|Email|Print|Bookmark(?:\s+story)?|Copy\s+link|\s)+', '', t, flags=re.I).strip()
     # Strip Yahoo Finance / syndication header noise (e.g. "Title Bloomberg News Tue, 24 November 2026 at 2:35 am GMT-7 2 min read 1810.HK -3.2% ...")
     t = re.sub(
         r'^.{5,180}?(?:Bloomberg\s+News|[A-Z][a-z]+\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*),?\s+\d{4}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)?\s*(?:GMT[+-]?\d+|PST|PDT|EST|EDT|UTC|SGT|HKT)?)?(?:\s+\d+\s+min\s+read)?(?:\s+[A-Z0-9\.\-]+\s+[+-]?\d+\.\d+%)*\s*',

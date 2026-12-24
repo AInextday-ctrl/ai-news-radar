@@ -819,6 +819,207 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         scrub_poisoned_news_item(dirty_item)
         self.assertEqual(len(dirty_item["paragraphs"]), 2)
 
+    def test_schema_v11_integrity_scoring_clustering_and_crypto_quota(self) -> None:
+        from scripts.finance_news_pipeline import (
+            CANONICAL_ASSET_SENTIMENT_KEYS,
+            SCHEMA_VERSION,
+            _select_candidates_with_crypto_quota,
+            assign_event_clusters,
+            build_okx_signal_record,
+            compute_asset_sentiment,
+            detect_url_slug_action_conflict,
+            extract_event_time_utc,
+            infer_evidence_tier,
+            reconcile_sentiment_label_and_score,
+            sanitize_title_zh_rate_hallucination,
+            verify_title_body_alignment,
+            verify_title_summary_alignment,
+        )
+        from scripts.news_quality_scorer import score_news_article
+
+        self.assertEqual(SCHEMA_VERSION, "1.1")
+
+        # 1. P0: Stale day-first & explicit-year leading dates + newsletter + AI widget
+        self.assertFalse(verify_title_body_alignment(
+            "US Stock Futures Steady as Traders Await Key PCE Inflation Print",
+            ["The Morning Bull - UK Market Morning Update Thursday, 5 Nov 2026 UK markets await BoE."],
+            pub_iso="2026-12-23T13:22:28+00:00",
+        )[0])
+        self.assertFalse(verify_title_body_alignment(
+            "ECB Will Probably Have to Raise Rates Further, Simkus Says",
+            ["ECB May Need to Raise Interest Rates Again in December Fiona Craig 7 December 2026 1 min read Bank of France Governor Moulin said eurozone inflation is 3.7%."],
+            pub_iso="2026-12-23T08:56:20+00:00",
+        )[0])
+        self.assertFalse(verify_title_body_alignment(
+            "Japan’s Debt-Servicing Costs Said to Hit Record ¥34.7 Trillion",
+            ["Aug 26, 2026 The Finance Ministry will seek a record ¥36.6 trillion for debt-servicing costs."],
+            pub_iso="2026-12-23T07:33:15+00:00",
+        )[0])
+        self.assertFalse(verify_title_body_alignment(
+            "Singapore Core Inflation Beats Estimates, Quickens Anew to 1.9%",
+            ["This score is generated through AI-driven analysis of the article's content."],
+            pub_iso="2026-12-23T05:00:13+00:00",
+        )[0])
+
+        # 2. P0: Country/CB mismatch, monetary/rate % mismatch, speaker mismatch & URL slug conflict
+        ok_cb, r_cb = verify_title_summary_alignment(
+            "Seychelles Central Bank Holds Key Interest Rate at 1.75% for 1Q",
+            "The State Bank of Pakistan (SBP) left its policy rate unchanged at 12% on December 14.",
+        )
+        self.assertFalse(ok_cb)
+        self.assertIn("country_cb_mismatch", r_cb)
+
+        ok_num, r_num = verify_title_summary_alignment(
+            "Japan’s Debt-Servicing Costs Said to Hit Record ¥34.7 Trillion",
+            "Japan's Finance Ministry will seek a record ¥36.6 trillion for debt-servicing costs.",
+        )
+        self.assertFalse(ok_num)
+        self.assertIn("number_mismatch", r_num)
+
+        ok_spk, r_spk = verify_title_summary_alignment(
+            "ECB Will Probably Have to Raise Rates Further, Simkus Says",
+            "Bank of France Governor Emmanuel Moulin stated that the ECB will probably raise rates.",
+        )
+        self.assertFalse(ok_spk)
+        self.assertIn("speaker_mismatch", r_spk)
+
+        slug_bad, slug_reason = detect_url_slug_action_conflict(
+            "https://www.reuters.com/world/americas/bank-canada-reached-clear-consensus-cut-interest-rate-reduce-inflation-risk-2026-12-23",
+            "Bank of Canada reached a clear consensus to raise interest rate to reduce inflation risk",
+        )
+        self.assertTrue(slug_bad)
+        self.assertEqual(slug_reason, "url_slug_action_conflict:cut_vs_raise")
+
+        # 3. P0: Sentiment sign reconciliation & Chinese '降息' hallucination guard
+        lbl1, sc1, fl1 = reconcile_sentiment_label_and_score("bearish", 0.2)
+        self.assertEqual((lbl1, sc1), ("mixed", 0.0))
+        self.assertIn("sentiment_sign_conflict", fl1)
+
+        lbl2, sc2, fl2 = reconcile_sentiment_label_and_score("neutral", -0.4)
+        self.assertEqual((lbl2, sc2), ("bearish", -0.4))
+        self.assertIn("sentiment_label_aligned", fl2)
+
+        zh_fixed, zh_fl = sanitize_title_zh_rate_hallucination(
+            "美国清算机制改革：美联储降息预期下保证金成本有望大幅下降",
+            "Margin Costs to Tumble on Fed-Rate Bets in US Clearing Revamp",
+            "Cross-margining cuts costs for traders betting on interest rates.",
+            ["The program cuts collateral costs by up to 80%."],
+        )
+        self.assertNotIn("降息", zh_fixed)
+        self.assertIn("利率预期", zh_fixed)
+        self.assertIn("title_zh_cut_hallucination_fixed", zh_fl)
+
+        # 4. P1: Quality score de-inversion (price stub & essays down; official policy news up)
+        q_price = score_news_article({
+            "source": "Fortune",
+            "url": "https://fortune.com/article/price-of-bitcoin-12-23-2026",
+            "title_en": "Current price of Bitcoin for Dec. 23, 2026",
+            "paragraphs": ["At 7 a.m. Eastern Time today, one Bitcoin (BTC) is priced at $47,189.33."] * 6,
+        })
+        self.assertLess(q_price["quality_score"], 50.0)
+        self.assertTrue(q_price["quality_breakdown"]["metrics"]["is_price_stub"])
+
+        q_essay = score_news_article({
+            "source": "Barron's",
+            "url": "https://www.barrons.com/articles/buy-bonds-2027-treasury-yields-stock-hedge-0d66a8c0",
+            "title_en": "Why 2027 Is the Year to Buy Bonds Again: 5% Treasury Yields and Portfolio Protection",
+            "paragraphs": ["The 10-year Treasury yield closed September north of 5.2%. I think it’s the most interesting opportunity."] * 6,
+        })
+        self.assertLess(q_essay["quality_score"], 60.0)
+        self.assertTrue(q_essay["quality_breakdown"]["metrics"]["is_opinion_or_video"])
+
+        q_ft_truce = score_news_article({
+            "source": "Financial Times",
+            "url": "https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5",
+            "title_en": "US and China agree 6-month extension to trade truce",
+            "paragraphs": [
+                "U.S. Treasury Secretary Scott Bessent said on the 23rd that the United States and China agreed to extend their trade truce by six months, from its expiration on Jan. 10 next year to July 10.",
+                "Minister Bessent stated accordingly in a joint statement with U.S. Trade Representative Jamieson Greer posted on X, saying the extension would allow both countries to avoid unnecessary economic disruption.",
+                "Bessent emphasized that officials held four meetings this year to stabilize supply chains and address longstanding commercial disputes over critical minerals and advanced technology exports.",
+                'Bessent added, "America\'s security and supply chain resilience remain top priorities for our negotiators."',
+                'Trade Representative Greer said in a statement, "This six-month framework protects U.S. manufacturers while enforcement talks continue."',
+                'Beijing\'s commerce ministry spokesperson said, "Both sides agreed to keep working-level channels open through next year."',
+                "The temporary truce keeps existing tariff rates unchanged at roughly $300 billion in covered goods while technical teams negotiate enforcement mechanisms covering agricultural purchases and industrial policy commitments.",
+                "Market strategists noted the announcement reduces immediate tail risk for multinational manufacturers, though structural tensions surrounding semiconductors remain unresolved heading into next year.",
+            ],
+        })
+        self.assertGreaterEqual(q_ft_truce["quality_score"], 68.0)
+
+        # 5. P1: Cross-asset directional sentiment & ANALYST_CALL tier + event_time_utc
+        as_oil = compute_asset_sentiment(
+            "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+            "Iran crude exports fell from 1.7 million barrels per day to near zero.",
+            [], "bearish", -0.6, ["OIL", "GOLD", "DXY"],
+        )
+        self.assertEqual(set(as_oil.keys()), set(CANONICAL_ASSET_SENTIMENT_KEYS))
+        self.assertGreater(as_oil["OIL"], 0.5)
+        self.assertLess(as_oil["SPX"], 0.0)
+
+        as_rare = compute_asset_sentiment(
+            "U.S. Firms Fear Renewed Restrictions on Rare Earths From China",
+            "Concerns grew as a fragile U.S.-China trade truce is tested by chip legislation.",
+            [], "bearish", -0.6, ["GOLD", "SPX", "NDX"],
+        )
+        self.assertLess(as_rare["SPX"], 0.0)
+
+        tier_gsam = infer_evidence_tier({
+            "source": "Financial Times",
+            "title_en": "Bank of England to raise rates in February and then pause in a central scenario",
+            "summary_en": "Goldman Sachs Asset Management indicates the Bank of England could resume hikes.",
+            "paragraphs": ["Goldman Sachs Asset Management (GSAM) says the bank could raise rates again."],
+        })
+        self.assertEqual(tier_gsam, "ANALYST_CALL")
+
+        evt_truce = extract_event_time_utc(
+            "US and China agree 6-month extension to trade truce",
+            ["U.S. Treasury Secretary Scott Bessent said on the 23rd that the truce extends from its expiration on Jan. 10 next year."],
+            "2026-12-23T21:28:25+00:00",
+        )
+        self.assertTrue(evt_truce.startswith("2026-12-23"))
+
+        # 6. P1: Canonical US PCE clustering + opinion isolation + rare-earth country guard
+        cl_items = [
+            {"id": "p1", "source": "Reuters", "raw_published_at": "2026-12-23T14:24:01+00:00", "title_en": "Fed's favored inflation gauge remained elevated in November", "summary_en": "PCE rose 0.2%.", "paragraphs": ["a","b","c"], "quality_score": 82.0},
+            {"id": "p2", "source": "Barron's", "raw_published_at": "2026-12-23T14:13:00+00:00", "title_en": "US Fed's Preferred Inflation Gauge Remains Near Three-year High", "summary_en": "Core PCE elevated.", "paragraphs": ["a","b","c"], "quality_score": 80.0},
+            {"id": "p3", "source": "Bloomberg", "raw_published_at": "2026-12-23T13:32:15+00:00", "title_en": "US Consumer Spending Picks Up, Core PCE Inflation Rises 0.2%", "summary_en": "Core PCE up 0.2%.", "paragraphs": ["a","b","c"], "quality_score": 88.0},
+            {"id": "hs1", "source": "Financial Times", "raw_published_at": "2026-12-23T17:53:36+00:00", "title_en": "US new home sales fall to four-year low", "summary_en": "Separate release; traders also watched PCE.", "paragraphs": ["a","b","c"], "quality_score": 76.0},
+            {"id": "re1", "source": "The New York Times", "raw_published_at": "2026-12-23T18:30:48+00:00", "title_en": "U.S. Firms Fear Renewed Restrictions on Rare Earths From China", "summary_en": "US manufacturers fear supply cuts.", "paragraphs": ["a","b","c"], "quality_score": 85.0},
+            {"id": "re2", "source": "Nikkei Asia", "raw_published_at": "2026-12-23T11:00:00+00:00", "title_en": "China fines Japanese rare-earth companies over export violations", "summary_en": "Japan firms fined.", "paragraphs": ["a","b","c"], "quality_score": 78.0},
+            {"id": "op1", "source": "Barron's", "url": "https://www.barrons.com/articles/buy-bonds-2027-treasury-yields", "raw_published_at": "2026-12-23T16:48:00+00:00", "title_en": "Why 2027 Is the Year to Buy Bonds Again: 5% Treasury Yields", "summary_en": "Bond opinion.", "paragraphs": ["a","b","c"], "quality_score": 53.0},
+            {"id": "bd1", "source": "Wall Street Journal", "raw_published_at": "2026-12-23T15:00:00+00:00", "title_en": "Treasurys Steady, European Bond Yields Mostly Higher Ahead of U.S. Data", "summary_en": "Market move.", "paragraphs": ["a","b","c"], "quality_score": 74.0},
+        ]
+        assign_event_clusters(cl_items)
+        self.assertEqual(cl_items[0]["event_cluster_id"], "us_pce_inflation_202611")
+        self.assertEqual(cl_items[1]["event_cluster_id"], "us_pce_inflation_202611")
+        self.assertEqual(cl_items[2]["event_cluster_id"], "us_pce_inflation_202611")
+        self.assertNotEqual(cl_items[3]["event_cluster_id"], "us_pce_inflation_202611")
+        self.assertNotEqual(cl_items[4]["event_cluster_id"], cl_items[5]["event_cluster_id"])
+        self.assertTrue(cl_items[6]["event_cluster_id"].startswith("singleton_"))
+        self.assertFalse(cl_items[6]["is_stage_update"])
+        self.assertNotEqual(cl_items[6]["event_cluster_id"], cl_items[7]["event_cluster_id"])
+
+        # 7. P2: Reserved crypto quota prevents macro bursts starving BTC/ETH coverage
+        macro_flood = [
+            {"source_hint": "Bloomberg", "title": f"US Macro Update {i}", "rss_summary": "Treasury yields", "published_at": f"2026-12-24T0{9-i%9}:00:00+00:00"}
+            for i in range(20)
+        ]
+        crypto_pool = [
+            {"source_hint": "CoinDesk", "title": f"Bitcoin ETF inflow milestone {j}", "rss_summary": "BTC liquidations", "published_at": f"2026-12-24T01:0{j}:00+00:00"}
+            for j in range(6)
+        ]
+        picked = _select_candidates_with_crypto_quota(macro_flood + crypto_pool, total_limit=16)
+        crypto_picked = [c for c in picked if c["source_hint"] == "CoinDesk"]
+        self.assertEqual(len(picked), 16)
+        self.assertGreaterEqual(len(crypto_picked), 5)
+
+        # Verify v1.1 fields are present on emitted OKX record
+        rec = build_okx_signal_record(cl_items[0])
+        for key in (
+            "asset_sentiment", "evidence_tier", "issuer_entity", "event_time_utc",
+            "is_price_stub", "is_opinion_or_video", "url_slug_conflict", "integrity_flags",
+        ):
+            self.assertIn(key, rec)
+
 
 if __name__ == "__main__":
     unittest.main()

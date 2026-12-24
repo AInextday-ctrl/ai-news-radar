@@ -51,7 +51,7 @@ jobs:
           GEMINI_MODEL: 'auto'
           PYTHONIOENCODING: 'utf-8'
         run: |
-          python scripts/finance_news_pipeline.py --fast-cloud --max-per-source 4 --total-limit 24
+          python scripts/finance_news_pipeline.py --fast-cloud --max-per-source 4 --total-limit 32
 
       - name: Commit Fresh Finance Signals (Skip 29MB Archive/Ledger Churn)
         id: commit

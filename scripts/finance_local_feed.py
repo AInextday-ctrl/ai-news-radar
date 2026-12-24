@@ -58,6 +58,7 @@ except Exception:
 from crawlers.editorial_dom import get_proxies
 from crawlers.content_filters import is_low_value_roundup_or_promo
 from scripts.finance_news_pipeline import (
+    ASSET_SENTIMENT_CONVENTION,
     FAST_DIRECT_RSS_SOURCES,
     SCHEMA_VERSION,
     SECONDARY_WIRE_SOURCES,
@@ -292,6 +293,7 @@ def sync_finance_signals(
                     ]
                     out_doc = {
                         "schema_version": SCHEMA_VERSION,
+                        "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
                         "updated_at": str(remote_payload.get("updated_at") or now_utc.isoformat()),
                         "sync_source": "cloud_200",
                         "total_count": len(merged),

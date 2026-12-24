@@ -363,6 +363,8 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\bhello\s+and\s+welcome\s+to\s+the\s+newsletter,\s+a\s+grab\s+bag\s+of\s+daily\s+content\b", re.I),
     re.compile(r"\bin\s+our\s+subscriber-only\s+series,\s*roundtables\b", re.I),
     re.compile(r"\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b", re.I),
+    re.compile(r"^\s*the\s+morning\s+bull\s*[-–—]\s*[a-z\s]{0,20}market\s+morning\s+update\b", re.I),
+    re.compile(r"\bthis\s+score\s+is\s+generated\s+through\s+ai-driven\s+analysis\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -738,7 +740,8 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"^据\s*(?:\U0001d54f|X)\s*(?:\(Twitter\)\s*)?报道(?:（技术焦点：[^）]+）)?\s*[:：]\s*"), "", "报道"),
     (re.compile(r"[,，]?\s*更多技术实测(?:与行业影响持续跟踪)?[。.]?\s*$"), "", "更多技术实测"),
     (re.compile(r"^Welcome\s+to\s+[^.]{3,60},\s*a\s+(?:daily|weekly|biweekly|monthly)\s+newsletter\s+by\s+[^.]+\.\s*", re.I), "", "newsletter"),
-    (re.compile(r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+SHARE/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Email|\s)*)?\s*", re.I), "", "|"),
+    (re.compile(r"^(?:By\s+[A-Za-z\s\.\-]{3,40}\s+)?(?:Bloomberg|Reuters)?\s*(?:SHARE)?/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Red|Bluesky|Threads|Email|Print|Bookmark(?:\s+story)?|Copy\s+link|\s)+", re.I), "", "/save"),
+    (re.compile(r"^.{5,220}?\s*\|\s*(?:Bloomberg|Reuters|Getty Images|AP)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,80})?(?:\s+BLOOMBERG(?:\s+NEWS)?)?(?:\s+(?:SHARE)?/SAVE\s+(?:X|Twitter|Facebook|LinkedIn|Reddit|Bluesky|Threads|Email|Print|Bookmark(?:\s+story)?|Copy\s+link|\s)*)?\s*", re.I), "", "|"),
     (re.compile(r"^.{0,220}?\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},\s+\d{4}(?:\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)(?:\s+[A-Z]{2,5})?)?\s+\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*", re.I), "", "min read"),
     (re.compile(r"^\d{1,2}\s+min\s+read\b(?:\s+[A-Z0-9\.\-\^]{1,10}\s*[+-]?\d+(?:\.\d+)?%)*\s*", re.I), "", "min read"),
     (re.compile(r"^Trading\s+disclosure\s+The\s+above\s+button\s+links\s+to\s+Coinbase\.\s*Yahoo\s+Finance\s+is\s+not\s+a\s+broker-?dealer[^.]*(?:\.[^.]*(?:compensation|advice|endorse|broker|transactions)[^.]*)*\.?\s*", re.I), "", "coinbase"),
