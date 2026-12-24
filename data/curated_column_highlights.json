@@ -1,45 +1,74 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-24 20:18:48 UTC",
+  "generated_at": "2026-12-24 20:48:19 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-24 20:18:48 UTC",
+      "updated_at": "2026-12-24 20:48:19 UTC",
       "headline_item": {
-        "id": "eba20e3211664bb0",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "纽约州长签署严厉法案限制大型数据中心发展",
-        "title_en": "New York Restricts Large Data Centers Through the End of 2027",
-        "source": "The New York Times",
-        "author": "Benjamin Oreskes",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_6205abda62ebca68.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_6205abda62ebca68.jpg",
-        "published_at": "2026-12-24T19:55:10+00:00",
-        "url": "https://www.nytimes.com/2026/12/24/nyregion/hochul-data-center-deal.html",
-        "event_summary_zh": "纽约州长凯西·霍楚尔签署了一项将数据中心暂停审批令延长至2027年底的法案，并大幅下调了能耗监管门槛",
-        "event_summary_en": "New York Governor Kathy Hochul signed legislation late Wednesday extending a moratorium on large data centers through the end of 2027 while lowering the regulatory scrutiny threshold from 50 megawatts to 20 megawatts. The move addresses growing public backlash over the massive energy consumption and environmental impacts of artificial intelligence infrastructure. Although a subsequent legislative adjustment is planned to set the threshold at 36 megawatts, the policy establishes rigorous local oversight on data center expansion and energy usage.",
+        "id": "5d8a2e4524c8cd84",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "AI自动化黑客框架攻陷美政府与国防供应链",
+        "title_en": "SOCRadar: hackers used AI agents, mostly via open-source tool ARTEX, to attack or probe 51 US government organizations and break into three defense suppliers",
+        "source": "CyberScoop",
+        "author": "CyberScoop",
+        "cover_image": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg",
+        "image_url": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg",
+        "published_at": "2026-12-24T20:30:01+00:00",
+        "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+        "event_summary_zh": "SOCRadar报告显示，攻击者利用开源框架ARTEX及自主AI代理，入侵了51个美国政府机构及关键国防供应商系统",
+        "event_summary_en": "SOCRadar research reveals that attackers leveraged the open-source ARTEX hacking framework and autonomous AI agents to probe or compromise 51 U.S. government organizations and defense contractors. Forensic analysis of exposed servers confirms unauthorized access to database dumps, credentials, and defense-specific software platforms.",
         "core_facts_zh": [
-          "【核心事件】纽约州长 凯西·霍楚尔 (Kathy Hochul)在美国纽约州：签署法案将大型数据中心暂停审批令延长至2027年底，并将监管能耗门槛下调至20兆瓦（后续拟调至36兆瓦）",
-          "【起因与机理】应对公众对人工智能快速扩张带来的电网负荷、能源成本上升及环境破坏的强烈反对",
-          "【调查与监管诉求】核心调查与诉求：纽约州长与地方社区要求遏制高能耗数据中心的无序扩张，转嫁能源与环保成本。",
-          "【涉及范围与推进】关键时间节点与后续：法案已于周三深夜签署，并将于明年初的立法会议上推进具体修正条款。"
+          "【核心事件】SOCRadar威胁研究部门在美国政府及国防工业基地网络环境：利用ARTEX框架及AI代理进行自动化扫描、身份冒充及数据库非法窃取",
+          "【起因与机理】利用互联网暴露的开源黑客工具及配置疏忽进行大规模渗透",
+          "【关键数据与实测】SOCRadar安全研究发现，攻击者利用自动化黑客框架ARTEX及AI代理技术，对美国51个政府组织及国防供应商实施了大规模探测与入侵。",
+          "【各方立场与态度】AI代理实现了扫描、漏洞利用与身份伪装的自动化闭环。"
         ],
         "core_facts_en": [
-          "[Core Event] New York Governor Kathy Hochul (New York State, USA): Signed legislation extending the data center permit moratorium through late 2027 and lowering the regulatory energy threshold to 20 megawatts",
-          "[Root Cause & Mechanism] To counter public opposition and mitigate massive grid strains and environmental costs driven by rapid AI infrastructure expansion",
-          "[Regulatory & Investigation Focus] Core demand & motivation: Curbing unbridled expansion of energy-intensive data centers and enforcing local cost-sharing.",
-          "[Scope & Next Steps] Timeline & outlook: Bill signed on Wednesday, with legislative amendments scheduled for early next session."
+          "[Core Event] SOCRadar Threat Research Unit: Automated exploitation, identity spoofing, and data exfiltration using ARTEX AI agents",
+          "[Root Cause & Mechanism] Exploitation of publicly exposed hacking consoles and systemic security vulnerabilities",
+          "[Regulatory & Investigation Focus] Core instrument is the open-source ARTEX framework and its variants.",
+          "[Scope & Next Steps] AI agents enabled automated, end-to-end execution of discovery, exploitation, and identity spoofing."
         ],
-        "industry_impact_zh": "随着AI算力基础设施的极速扩张，地方电力供应与社区环境容量正成为制约大模型产业落地的核心物理瓶颈。纽约州的严厉立法预示着“用电权与社区共治”将取代无序扩张，未来科技巨头必须将巨额电网基建投资和本地能源成本内化为商业拓展的前置合规成本。",
-        "industry_impact_en": "As AI computing infrastructure scales rapidly, local power supply and community environmental capacity are becoming primary physical bottlenecks for large-scale model deployment. New York's stringent legislation signals that power rights and community co-governance will supersede unbridled expansion, forcing tech giants to internalize massive grid infrastructure investments as standard compliance costs."
+        "industry_impact_zh": "AI代理的自主渗透能力显著降低了国家级目标的攻击门槛，将传统的碎片化黑客活动演变为高效率的产业化链路。该事件暴露出国防供应链在开源防御工具泛滥背景下的脆弱性，未来网络防御策略需从传统的边界防护转向基于AI行为特征的实时异常检测与身份信任动态验证。",
+        "industry_impact_en": "The autonomy of AI agents drastically lowers the barrier for sophisticated cyberattacks, transforming opportunistic hacking into highly scalable operations. This incident highlights the acute vulnerability of defense supply chains to the democratization of hacking frameworks, mandating a strategic shift toward AI-driven behavioral analytics and zero-trust identity verification."
       },
       "headlines": [
+        {
+          "id": "5d8a2e4524c8cd84",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "AI自动化黑客框架攻陷美政府与国防供应链",
+          "title_en": "SOCRadar: hackers used AI agents, mostly via open-source tool ARTEX, to attack or probe 51 US government organizations and break into three defense suppliers",
+          "source": "CyberScoop",
+          "author": "CyberScoop",
+          "cover_image": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg",
+          "image_url": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg",
+          "published_at": "2026-12-24T20:30:01+00:00",
+          "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+          "event_summary_zh": "SOCRadar报告显示，攻击者利用开源框架ARTEX及自主AI代理，入侵了51个美国政府机构及关键国防供应商系统",
+          "event_summary_en": "SOCRadar research reveals that attackers leveraged the open-source ARTEX hacking framework and autonomous AI agents to probe or compromise 51 U.S. government organizations and defense contractors. Forensic analysis of exposed servers confirms unauthorized access to database dumps, credentials, and defense-specific software platforms.",
+          "core_facts_zh": [
+            "【核心事件】SOCRadar威胁研究部门在美国政府及国防工业基地网络环境：利用ARTEX框架及AI代理进行自动化扫描、身份冒充及数据库非法窃取",
+            "【起因与机理】利用互联网暴露的开源黑客工具及配置疏忽进行大规模渗透",
+            "【关键数据与实测】SOCRadar安全研究发现，攻击者利用自动化黑客框架ARTEX及AI代理技术，对美国51个政府组织及国防供应商实施了大规模探测与入侵。",
+            "【各方立场与态度】AI代理实现了扫描、漏洞利用与身份伪装的自动化闭环。"
+          ],
+          "core_facts_en": [
+            "[Core Event] SOCRadar Threat Research Unit: Automated exploitation, identity spoofing, and data exfiltration using ARTEX AI agents",
+            "[Root Cause & Mechanism] Exploitation of publicly exposed hacking consoles and systemic security vulnerabilities",
+            "[Regulatory & Investigation Focus] Core instrument is the open-source ARTEX framework and its variants.",
+            "[Scope & Next Steps] AI agents enabled automated, end-to-end execution of discovery, exploitation, and identity spoofing."
+          ],
+          "industry_impact_zh": "AI代理的自主渗透能力显著降低了国家级目标的攻击门槛，将传统的碎片化黑客活动演变为高效率的产业化链路。该事件暴露出国防供应链在开源防御工具泛滥背景下的脆弱性，未来网络防御策略需从传统的边界防护转向基于AI行为特征的实时异常检测与身份信任动态验证。",
+          "industry_impact_en": "The autonomy of AI agents drastically lowers the barrier for sophisticated cyberattacks, transforming opportunistic hacking into highly scalable operations. This incident highlights the acute vulnerability of defense supply chains to the democratization of hacking frameworks, mandating a strategic shift toward AI-driven behavioral analytics and zero-trust identity verification."
+        },
         {
           "id": "eba20e3211664bb0",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "纽约州长签署严厉法案限制大型数据中心发展",
+          "title_zh": "纽约州出台严苛法规限制大型数据中心扩张",
           "title_en": "New York Restricts Large Data Centers Through the End of 2027",
           "source": "The New York Times",
           "author": "Benjamin Oreskes",
@@ -47,86 +76,57 @@
           "image_url": "https://ainewsradar.xyz/images/nyt_6205abda62ebca68.jpg",
           "published_at": "2026-12-24T19:55:10+00:00",
           "url": "https://www.nytimes.com/2026/12/24/nyregion/hochul-data-center-deal.html",
-          "event_summary_zh": "纽约州长凯西·霍楚尔签署了一项将数据中心暂停审批令延长至2027年底的法案，并大幅下调了能耗监管门槛",
-          "event_summary_en": "New York Governor Kathy Hochul signed legislation late Wednesday extending a moratorium on large data centers through the end of 2027 while lowering the regulatory scrutiny threshold from 50 megawatts to 20 megawatts. The move addresses growing public backlash over the massive energy consumption and environmental impacts of artificial intelligence infrastructure. Although a subsequent legislative adjustment is planned to set the threshold at 36 megawatts, the policy establishes rigorous local oversight on data center expansion and energy usage.",
+          "event_summary_zh": "纽约州长霍楚签署新法案，将大型数据中心的能耗监管门槛降至20兆瓦，并延长暂停开发期至2027年底",
+          "event_summary_en": "New York Governor Kathy Hochul signed legislation restricting large data centers by lowering the regulatory threshold to 20 megawatts and extending the development moratorium through the end of 2027. The law responds to rising community concerns regarding the environmental impact and grid strain of AI-driven infrastructure, mandating stricter compliance and accountability from tech operators.",
           "core_facts_zh": [
-            "【核心事件】纽约州长 凯西·霍楚尔 (Kathy Hochul)在美国纽约州：签署法案将大型数据中心暂停审批令延长至2027年底，并将监管能耗门槛下调至20兆瓦（后续拟调至36兆瓦）",
-            "【起因与机理】应对公众对人工智能快速扩张带来的电网负荷、能源成本上升及环境破坏的强烈反对",
-            "【调查与监管诉求】核心调查与诉求：纽约州长与地方社区要求遏制高能耗数据中心的无序扩张，转嫁能源与环保成本。",
-            "【涉及范围与推进】关键时间节点与后续：法案已于周三深夜签署，并将于明年初的立法会议上推进具体修正条款。"
+            "【核心事件】纽约州州长凯西·霍楚（Kathy Hochul）在纽约州立法机构：通过立法将监管门槛下调至20兆瓦能耗，并延长暂停批文期限至2027年底",
+            "【起因与机理】应对民众对AI基础设施高能耗及其对本地电力供应与环境影响的抗议",
+            "【调查与监管诉求】监管阈值下调至20兆瓦能耗规模。",
+            "【各方立场与态度】要求科技公司对本地电网和社区进行额外补偿投入。"
           ],
           "core_facts_en": [
-            "[Core Event] New York Governor Kathy Hochul (New York State, USA): Signed legislation extending the data center permit moratorium through late 2027 and lowering the regulatory energy threshold to 20 megawatts",
-            "[Root Cause & Mechanism] To counter public opposition and mitigate massive grid strains and environmental costs driven by rapid AI infrastructure expansion",
-            "[Regulatory & Investigation Focus] Core demand & motivation: Curbing unbridled expansion of energy-intensive data centers and enforcing local cost-sharing.",
-            "[Scope & Next Steps] Timeline & outlook: Bill signed on Wednesday, with legislative amendments scheduled for early next session."
+            "[Core Event] Governor Kathy Hochul (New York State Legislature): Enacted legislation lowering regulatory threshold to 20MW and extending moratorium until end-2027",
+            "[Root Cause & Mechanism] Response to public opposition against high-energy AI data centers and strain on local utility infrastructure",
+            "[Regulatory & Investigation Focus] Regulatory threshold lowered to 20MW consumption.",
+            "[Key Position & Outlook] Mandated requirements for tech companies to invest in grid resilience and community benefits."
           ],
-          "industry_impact_zh": "随着AI算力基础设施的极速扩张，地方电力供应与社区环境容量正成为制约大模型产业落地的核心物理瓶颈。纽约州的严厉立法预示着“用电权与社区共治”将取代无序扩张，未来科技巨头必须将巨额电网基建投资和本地能源成本内化为商业拓展的前置合规成本。",
-          "industry_impact_en": "As AI computing infrastructure scales rapidly, local power supply and community environmental capacity are becoming primary physical bottlenecks for large-scale model deployment. New York's stringent legislation signals that power rights and community co-governance will supersede unbridled expansion, forcing tech giants to internalize massive grid infrastructure investments as standard compliance costs."
+          "industry_impact_zh": "数据中心审批权与能源配额的收紧，折射出AI基础设施在西方发达地区面临的底层资源约束风险。科技巨头若无法在电网韧性与社区经济贡献上达成深度共识，其AI算力部署的地理集中度将受到严峻挑战，加速其向能源充沛且监管环境更为友好的地区迁移。",
+          "industry_impact_en": "The tightening of data center permitting and energy quotas highlights the structural resource constraints facing AI infrastructure in developed regions. Tech giants face increasing friction between grid stability and public sentiment; failure to reconcile these interests will likely accelerate the migration of AI compute clusters to regions with more favorable energy policy and lower regulatory hurdles."
         },
         {
-          "id": "4c70851f6e3824b7",
+          "id": "4abbb2e2dd5e0825",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "特朗普确认将签署芯片出口管制法案",
-          "title_en": "President Trump says he will sign the chip export controls bill that Congress passed unanimously, despite his view that it \"can cause lots of problems\"",
-          "source": "NBC News",
-          "author": "NBC News",
-          "cover_image": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261215-xi-trump-mb-1121-657d3d.jpg",
-          "image_url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261215-xi-trump-mb-1121-657d3d.jpg",
-          "published_at": "2026-12-24T18:30:01+00:00",
-          "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
-          "event_summary_zh": "美国总统特朗普表示将签署国会一致通过的出口管制现代化法案，尽管他担忧此举可能引发贸易战并对科技产业造成负面冲击",
-          "event_summary_en": "U.S. President Donald Trump stated in an interview that he will sign the unanimously passed Export Controls Modernization Act, despite concerns that it could trigger a trade war and harm the tech economy. The legislation, which seeks to impose U.S. export rules internationally, has faced severe criticism from the semiconductor industry and potential friction with previous trade agreements.",
+          "title_zh": "五角大楼重塑网络战战略，深度引入私营承包商",
+          "title_en": "Pentagon Seeks Bigger Role for Industry in Military Cyber Operations",
+          "source": "The New York Times",
+          "author": "Dustin Volz",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_ec09429874e15d7a.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_ec09429874e15d7a.jpg",
+          "published_at": "2026-12-24T19:25:01+00:00",
+          "url": "https://www.nytimes.com/2026/12/24/us/politics/pentagon-cyberattacks-military-war.html",
+          "event_summary_zh": "美国国防部发布新网络战略，宣布将大幅增加私营军事承包商参与进攻性网络行动的深度，旨在提升作战灵活性",
+          "event_summary_en": "Katherine E. Sutton, the Pentagon’s top cyberpolicy official, announced a new strategy to deeply integrate private contractors into offensive cyber warfare operations. Shifting from a defensive-centric posture, the Pentagon aims to streamline deployment of digital weapons and leverage AI-integrated systems for more aggressive, decisive action against adversaries.",
           "core_facts_zh": [
-            "【核心事件】美国总统唐纳德·特朗普：确认将签署国会一致通过的《出口管制现代化法案》，放弃行使否决权",
-            "【起因与机理】国会两党在期中选举后权力格局变化，且面临来自国会压倒性通过的政治现实",
-            "【调查与监管诉求】核心涉案与合规细节：美国总统特朗普确认将签署国会全票通过的《出口管制现代化法案》，该法案意图强化跨国半导体出口合规限制。",
-            "【行业影响与走向】行业影响与后续节点：法案实施将加剧全球半导体供应链的合规摩擦，并对中美科技领域的既有贸易默契与关税暂停协议带来直接考验。"
+            "【核心事件】美国国防部网络政策高级官员 凯瑟琳·萨顿（Katherine E. Sutton）在美国国防部网络战略发布会：深度整合私营承包商参与进攻性网络作战，并推动AI融入日常作战与核指挥系统",
+            "【起因与机理】旨在消除作战部署障碍，提升网络空间作战的主动性与敏捷性",
+            "【核心事实细节】战略重心由防御转向主动进攻。",
+            "【各方立场与态度】推动AI深度整合至作战网络及核指挥系统。"
           ],
           "core_facts_en": [
-            "[Core Event] U.S. President Donald Trump: Confirmed he will sign the Export Controls Modernization Act passed unanimously by Congress",
-            "[Root Cause & Mechanism] Shifting power dynamics in a hostile Congress following midterm elections",
-            "[Regulatory & Investigation Focus] Core compliance details: President Trump confirmed he will sign the Export Controls Modernization Act passed unanimously by Congress.",
-            "[Industry Impact & Outlook] Industry impact and timeline: The legislation will escalate compliance frictions in global semiconductor supply chains and test existing tech trade truces."
+            "[Core Event] Katherine E. Sutton, Deputy Assistant Secretary of Defense for Cyber Policy: Deep integration of private contractors into offensive cyber ops and AI-driven combat systems",
+            "[Root Cause & Mechanism] To eliminate bureaucratic obstacles and enhance the agility and decisiveness of national cyber warfare capabilities",
+            "[Key Fact Detail] Strategic shift from defensive priorities to offensive posture.",
+            "[Key Position & Outlook] Deep integration of AI into military combat networks and nuclear command systems."
           ],
-          "industry_impact_zh": "面对国会两党在出口管制议题上形成的绝对政治共识，行政分支选择妥协反映了后期中选举周期的权力掣肘。该法案的落地将进一步收紧全球半导体供应链合规红线，迫使跨国科技巨头加速重构非美化技术栈与合规防御体系。",
-          "industry_impact_en": "The administration's capitulation to an overwhelmingly unified Congress reflects post-midterm political constraints on trade policy. The enactment of these controls will further tighten global semiconductor compliance boundaries, forcing multinational technology enterprises to accelerate the decoupling of non-U.S. tech stacks and defensive compliance frameworks."
-        },
-        {
-          "id": "ea14ee4e7b676a22",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Rabbit发布OS3系统更新重塑R1设备",
-          "title_en": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-          "source": "The Verge",
-          "author": "Dominic Preston",
-          "cover_image": "https://ainewsradar.xyz/images/verge_f5ea195eb5c272d7.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_f5ea195eb5c272d7.jpg",
-          "published_at": "2026-12-24T18:00:00+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-          "event_summary_zh": "Rabbit公司创始人兼CEO Jesse Lyu为AI硬件R1推出OS3“代理操作系统”，将其转型为多设备控制枢纽",
-          "event_summary_en": "Rabbit founder and CEO Jesse Lyu has rolled out the OS3 'agentic operating system' update for the R1 hardware, pivoting the device into a remote voice interface for managing AI agents across up to 20 connected computers per account. This strategic shift reflects a broader architectural evolution from standalone AI gadgets to distributed, multi-device agent networks.",
-          "core_facts_zh": [
-            "【核心事件】Rabbit公司创始人兼CEO Jesse Lyu在消费级AI硬件市场：发布OS3代理操作系统，将R1转型为跨设备AI代理网络的远程语音控制枢纽",
-            "【起因与机理】应对早期R1硬件性能不足的批评，顺应AI代理技术成熟后的分布式应用需求",
-            "【关键数据与实测】支持单个账户在多达20台设备上部署本地AI代理网络。",
-            "【各方立场与态度】通过分布式Agent架构试图摆脱纯单机硬件的性能局限。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Jesse Lyu, Founder and CEO of Rabbit (Consumer AI hardware market): Launched OS3 agentic OS, transforming R1 into a remote voice control hub for multi-device AI agent networks",
-            "[Root Cause & Mechanism] Overcome initial hardware underperformance and adapt to the maturity of distributed AI agent architectures",
-            "[Key Metrics] When the R1 was released in 2024 it underwhelmed — The Verge gave it 3/10 in our review, calling it “underpowered and undercooked.",
-            "[Key Position & Outlook] Shifts from standalone gadget to distributed agent network architecture."
-          ],
-          "industry_impact_zh": "专用AI硬件单品在通用大模型生态下极易沦为伪需求，Rabbit通过OS3转向多设备Agent控制中枢，本质上是试图绕过高昂的硬件自研成本，建立以账号为核心的软件生态黏性。然而，这种依赖用户愿在多台电脑上安装本地代理的部署门槛，依然难以对智能手机形态形成实质性替代。",
-          "industry_impact_en": "Dedicated AI hardware struggles to justify standalone utility against general-purpose smartphones; Rabbit's pivot to a multi-device agent hub attempts to establish software ecosystem lock-in rather than hardware margins. However, high friction in local agent deployment across multiple user machines continues to limit broad consumer adoption."
+          "industry_impact_zh": "国防网络战的私有化倾向体现了军事技术与商业逻辑的强耦合。将进攻性行动外包给私营企业，虽能缓解军方内部资源匮乏与体制惯性，但也大幅提升了网络冲突失控的道德风险与地缘政治责任归咎难度。这种战术改变可能诱发全球数字军备竞赛的进一步升级，使非国家主体在网络冲突中具备更强的战术权重。",
+          "industry_impact_en": "The privatization of offensive cyber operations reflects a tight coupling between military mission sets and commercial capabilities. While outsourcing leverages private-sector agility to overcome bureaucratic inertia, it exponentially increases risks related to accountability and escalation. This shift is likely to catalyze a broader global digital arms race, granting non-state actors greater leverage in future cyber conflicts."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-24 20:18:53 UTC",
+      "updated_at": "2026-12-24 20:48:22 UTC",
       "author": "ElevenCreative",
       "author_handle": "@ElevenCreative",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "ElevenCreative",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.6,
+          "value_score": 153.26,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136144892166582272/img/1ONXGJC9uRcfEwjp.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136144892166582272/img/1ONXGJC9uRcfEwjp.jpg"
@@ -187,6 +187,43 @@
           "url": "https://x.com/ElevenCreative/status/2136144914069262500"
         },
         {
+          "id": "viral_a9200d9876b2e445",
+          "name": "marketcallsHQ",
+          "handle": "@marketcallsHQ",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1573621214954004480/NrAjDCU7_200x200.jpg",
+          "topic_zh": "AI 编程工程",
+          "topic_en": "AI Engineering",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 152.96,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136024312985628672/img/-bAUMCfQtWuByrey.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2136024312985628672/img/-bAUMCfQtWuByrey.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2136024312985628672/vid/avc1/1356x758/-EKWhGCyuZouuEPy.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "@marketcallsHQ：我今天让 Claude Code 尝试一下 Kite CLI。它获取 RELIANCE 报价和 5 级深度，预览 1 股订单，在我同意后下达，然后记录此实时终端：图表、深度和 NIFTY 期权链。",
+          "event_context_en": "",
+          "quote_zh": "我今天让 Claude Code 尝试一下 Kite CLI。它获取 RELIANCE 报价和 5 级深度，预览 1 股订单，在我同意后下达，然后记录此实时终端：图表、深度和 NIFTY 期权链。",
+          "quote_en": "I asked Claude Code to try Kite CLI today. It fetched RELIANCE quotes and 5-level depth, previewed a 1-share order, placed it once I said yes, then recorded this live terminal: charts, depth and the NIFTY option chain.",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "56.5k",
+            "likes": "5.1k",
+            "comments": "79",
+            "retweets": "151",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-24T09:01:23+00:00",
+          "url": "https://x.com/marketcallsHQ/status/2136024428899451232"
+        },
+        {
           "id": "viral_64ea50033009ec9e",
           "name": "ImagineArt_X",
           "handle": "@ImagineArt_X",
@@ -197,7 +234,7 @@
           "topic_en": "ImagineArt_X",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.53,
+          "value_score": 152.19,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136077260503531520/img/o47e1VN6A9r2eoxu.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136077260503531520/img/o47e1VN6A9r2eoxu.jpg"
@@ -234,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.46,
+          "value_score": 152.11,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135884539709026304/img/S4mZDW1lsaId7ZzB.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135884539709026304/img/S4mZDW1lsaId7ZzB.jpg",
@@ -272,7 +309,7 @@
           "topic_en": "Thibault Sottiaux (T",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.35,
+          "value_score": 152.01,
           "image_url": "https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg"
@@ -339,7 +376,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-24 20:18:53 UTC",
+      "updated_at": "2026-12-24 20:48:22 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -347,22 +384,22 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "42.6k",
-        "weekly_growth_zh": "本周暴增 +30,312 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+30,312 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +30,256 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+30,256 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +30,312 Stars (总星标 42,594)",
+          "📈 社区热度指数级飙升：本周新增 +30,256 Stars (总星标 42,611)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +30,312 stars this week (42,594 total)",
+          "📈 Exponential community momentum: +30,256 stars this week (42,611 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -378,22 +415,22 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "42.6k",
-          "weekly_growth_zh": "本周暴增 +30,312 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+30,312 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +30,256 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+30,256 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +30,312 Stars (总星标 42,594)",
+            "📈 社区热度指数级飙升：本周新增 +30,256 Stars (总星标 42,611)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +30,312 stars this week (42,594 total)",
+            "📈 Exponential community momentum: +30,256 stars this week (42,611 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
