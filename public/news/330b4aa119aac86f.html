@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A review of Anthropic&#x27;s 222 Claude-written… | AI News Radar</title>
+  <meta name="description" content="Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa">
+  <meta name="ainr-tags" content="📰 Industry News, news, Symbolic Software, A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps, A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and ar">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/330b4aa119aac86f">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/330b4aa119aac86f">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="A review of Anthropic&#x27;s 222 Claude-written… | AI News Radar">
+  <meta property="og:description" content="Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa">
+  <meta property="og:image" content="https://symbolic.software/og/post_hu_6d96ea2afa360c91.png">
+  <meta property="og:image:secure_url" content="https://symbolic.software/og/post_hu_6d96ea2afa360c91.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <meta name="twitter:title" content="A review of Anthropic&#x27;s 222 Claude-written… | AI News Radar">
+  <meta name="twitter:description" content="Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa">
+  <meta name="twitter:image" content="https://symbolic.software/og/post_hu_6d96ea2afa360c91.png">
+  <meta property="twitter:image" content="https://symbolic.software/og/post_hu_6d96ea2afa360c91.png">
+  <meta name="twitter:image:alt" content="A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_author" content="Symbolic Software">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/330b4aa119aac86f">
+  <meta name="citation_abstract" content="Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps",
+"item": "https://ainewsradar.xyz/news/330b4aa119aac86f"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps",
+"description": "Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa",
+"image": [
+"https://symbolic.software/og/post_hu_6d96ea2afa360c91.png"
+],
+"url": "https://ainewsradar.xyz/news/330b4aa119aac86f",
+"datePublished": "2026-12-24T07:20:01+00:00",
+"dateModified": "2026-12-24T07:20:01+00:00",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/330b4aa119aac86f",
+"articleSection": "Artificial Intelligence",
+"articleBody": "In December 2026, Anthropic dropped 222 cryptography and mathematics notes written by Claude in a single repository. Almost every note comes with a Lean 4 formalization, and the titles read like an entire research career compressed into one commit: public-key encryption from Goldreich’s one-way function, machine-code security proofs for NIST’s ML-DSA standard, a post-quantum verifiable OPRF in Rust, 88 cryptographic standards formalized clause by clause, and an empirical study on which cryptosystems get broken.\n\nNobody has time to audit 222 papers in a week. That is part of the problem. When an organization releases that much dense technical material at once and stamps “proved in Lean” across the index, readers naturally skim the titles and assume the results match the packaging.\n\nAt Symbolic Software, we spent much of 2026 studying how formal-verification marketing separates from actual security guarantees, from CE Labs’ libcrux to Cryspen’s hax verification pipeline, documented in Verification Theatre and Verification Facade. So we went through all 222 of Anthropic’s notes: the papers, the LaTeX proofs, the soundness reports, the raw spreadsheets, the hardware tests, and the Lean 4 statements and documentation.\n\nHere are the ten worst cases in the repository, explained in plain English.\n\nNote 000007 implements ML-DSA (FIPS 204), NIST’s main post-quantum signature standard, and promises a Lean security proof “stated for the bytes of the x86-64 and AArch64 binaries” against both classical and quantum attackers. Amusingly, the paper’s introduction (writeup/1-intro.tex) cites our own Verification Theatre paper for examining “the limits of verified libraries,” and then walks straight into the same trap.\n\nTo see why, recall how a cryptographic security proof works. You almost never prove a signature scheme is unbreakable outright. Instead, you build a converter called a reduction. You show that if an attacker can forge signatures, you can plug that attacker into your reduction to crack a hard lattice problem. That argument only works if the reduction itself is much cheaper than solving the lattice problem directly. If your reduction already does more work than breaking the lattice problem from scratch without any attacker, the proof buys you zero security.\n\nIn Note 000007, no theorem in Lean bounds the total running time of the reductions. Its own SOUNDNESS.md says so directly: a solver without a time bound always solves the lattice problems, and no theorem bounds the total running time. Even more damaging, when the authors calculate what their quantum reductions actually cost in SOUNDNESS.md, the reductions are slower than just cracking ML-DSA directly:\n\nA few other details slip past the headline as well. Strong unforgeability at ML-DSA-44 quietly relaxes the MSIS norm bound by 17 percent (from 380,930 to 445,441), the generated C code carries no unforgeability or secret-wiping claims, and no theorem connects the note’s binary call model to the official Sail processor specifications.\n\nThat is the exact problem we called a Verification Facade: thousands of lines of real, passing formal proofs that fail to establish the concrete security property the title advertises.\n\nNote 000005 introduces Sylvanite, a Rust library billed as a deployable post-quantum oblivious PRF (for Privacy Pass tokens and Pythia-style password hardening) with “Lean proofs that establish concrete security bounds for the source code.” It targets NIST Category 3 (192-bit post-quantum security) and tells deployers to retire a key after $2^{55}$ to $2^{63}$ requests.\n\nIn concrete cryptography, a security bound goes vacuous once the proved ceiling on an attacker’s success rate hits 1 (or, for passwords, twice the odds of blind guessing). Past that line, the theorem says nothing. Look at the quantum table buried in Sylvanite’s own README and SOUNDNESS.md:\n\nA normal web service could outrun the entire quantum security proof before dinner, trillions of times earlier than the key’s planned retirement. The README eventually admits that only two narrow attacks reach Category 3 and that “the proved bounds alone do not establish it.”\n\nThere is also a real attack hiding behind the loose proofs. Standard RFC 9497 OPRFs have the server attach a cryptographic proof that it evaluated the function honestly. Sylvanite skips that proof and instead hides decoy checks inside each 62.5-kilobyte client request. A cheating server can sneak a bad response past those checks with probability $2^{-39}$ on every attempt, and that risk adds up across every client talking to the server. As SOUNDNESS.md admits, a server that guesses the check slots actually achieves this bound.\n\nUnder the hood, Sylvanite relies on a relatively obscure power-residue PRF with no reduction to a standard problem (broken in quantum polynomial time if ever queried in superposition). And USE.md carries a sharp operational warning: deriving two public keys from one master seed can reveal the secret key.\n\nWhen we audited Massa Labs’ post-quantum encryption library, the critical weakness turned out to be an operational oracle that recovered secret keys from accept-or-reject behavior. Sylvanite is a reminder that 119 kilobytes of Lean soundness documentation cannot paper over a fragile protocol design.\n\nNote 000006 proposes tweaking FAEST version 3, a third-round NIST post-quantum signature finalist, into a custom variant called FAEST′. The change moves the message hash to the final challenge so threshold signers can precompute “presignatures” in a protocol called Potluck. The package advertises “a security proof for FAEST” and 519 Lean-verified statements.\n\nThe trouble starts as soon as you check what those 519 statements actually prove about FAEST′. They never prove it is unforgeable. SOUNDNESS.md puts it plainly: “FAEST′ is assumed to be unforgeable with seven fixed hashes. No theorem discharges that assumption or gives it a value.” For the Even–Mansour variant, the README adds: “our proof assumes such attacks away. Whether the IV needs the message there is an open question.”\n\nThe tweak also weakens hardware safety. The README notes that FAEST′ is “more vulnerable to faults than FAEST,” because a single glitch that repeats a seed and salt reuses a tree across two messages and exposes the signing key.\n\nThe quantum bounds fare no better. Deterministic FAEST′ holds only up to $2^{26}$ queries (about 67 million). Even if you sign through presignatures, producing one single deterministic signature under the same key slashes the presignature bound down to $2^{25}$ queries (33.5 million).\n\nThe higher $2^{50}$ randomized rows only hold because the proof hands its reductions quantum random-access memory, private random oracles, and runs of the prover for free. As the README concedes, “No bound survives at $2^{64}$ signatures if the memory is charged for, if the oracles are (unless a quantum PRF is assumed), or if the signer’s work counts as quantum.” For Potluck itself, “counting classical work as quantum leaves no bound.”\n\nEven the classical and adaptive bounds give way. Against classical AES key search, the proof’s $112N$ loss leaves a forgery term of $2^{-9.2}$ (roughly 1 in 588) at $2^{80}$ work and $2^{32}$ signatures. Under adaptive corruptions, the probability sum crosses 1 (total vacuity) at just 7-of-32 or 12-of-23 quantum signers.\n\nThreshold signing leaves almost no margin for hidden reuse or fault assumptions, something we saw repeatedly in our 2PC-MPC audit for dWallet Labs and our threshold modeling work in Verifpal. Modifying a NIST finalist in a way that hurts fault resistance, then advertising 519 Lean statements while assuming the modified scheme’s unforgeability, is pure verification theatre.\n\nNote 000003 ships fast C and assembly implementations of NIST’s ML-KEM, ML-DSA, and SHA-3, proved in Lean against Note 000015’s processor model to “leak no values other than listed ones.”\n\nThen you open Note 000003’s own hardware test folder (bench/dmp/README.md) and watch real silicon ignore the proof.\n\nOn Apple M2 hardware, the GoFetch data-dependent memory prefetcher acts directly on the decrypted ML-KEM-768 message. When an attacker hides a chosen cache address inside the decrypted message, the probe catches that cache line pulled into cache 25 to 26 percent of the time (versus 0.2 to 0.9 percent for the control), even with Apple’s Data-Independent Timing mode enabled. The README’s mitigation column states simply: “none in this code.” On AMD Zen 5, statistical timing tests also found that ML-DSA signing runs up to 4 cycles faster on constant or sparse secret keys under a constant-rate clock, pointing to data-dependent frequency scaling (the physical mechanism behind Hertzbleed).\n\nHow did “machine-code constant-time proofs” miss live side-channel leaks on both Apple and AMD chips? Because Note 000015 proves constant time on an idealized abstract CPU that assumes away speculative execution, data-dependent prefetchers, store-bypass leakage, and frequency throttling, and omits floating-point moves from its standard observer. The machine code compiled from the C layer is also only tested, never proved in Lean.\n\nThis is the exact gap between abstract models and physical hardware we wrote about in our CE Labs analysis and Verification Facade, and why we treat side channels as an empirical hardware problem first, as in our Kyber-K2SO timing advisory. A constant-time proof for an imaginary CPU does not protect keys on a real one.\n\nNote 000014 begins with a line worth framing on a wall: “A proof about cryptographic code is worth no more than the specification it is stated against.” It then transcribes 88 cryptographic standards (31 NIST publications, 55 RFCs, SEC 1, and X.690) into Lean “clause by clause.” Thirteen other notes in the repository (000001 through 000008, 000010 through 000013, and 000016) import this library as their trusted definition of FIPS 202, 203, 204, AES, SHA-2, and RFC protocols.\n\nIts own self-audit (SOUNDNESS.md and results/clauses.tsv) shows how leaky that foundation really is. Two full clause-by-clause readings uncovered 1,711 previously missed conditions, optional cases, constants, and preconditions (737 newly added to Lean and 974 newly documented as departures), including 139 in RFC 9846, 86 in Messaging Layer Security (RFC 9420), 64 in SEC 1, 46 in FIPS 186-5, and 38 in ML-DSA (FIPS 204). Those readings also caught two outright wrong values that had slipped past earlier checks, one in ChaCha20-Poly1305 (RFC 8439) and one in the root parent hash of MLS (RFC 9420).\n\nEven after fixing those 1,711 items, the authors’ own capture-recapture statistics estimate that 80 to 170 undocumented missing requirements still remain across the 88 standards. When they deliberately deleted 84 real conditions to test how well their row-by-row review caught omissions, the review missed 41 of 84 (49 percent).\n\nIn our CE Labs ML-DSA findings and our Crucible conformance suite (129 FIPS 203 and 204 tests built from real audit bugs), we saw over and over that dangerous cryptographic bugs hide in skipped edge-case conditions that standard test vectors never trigger. Compare bulk-transcribing 88 standards with how our summer interns scoped soundcalc-lean or how leansphincs tracks a single compact Lean 4 specification byte for byte. Formal specifications work when they stay small enough for humans to audit completely, not when you mass-produce 88 of them and hope the omissions cancel out.\n\nNote 000090 is the repository’s lone empirical paper. Its headline claims that “57% of special encryption designs get broken, compared to 7% of generic ones,” and it includes 1,664 lines of Lean 4 code to “recount” the results.\n\nOpen code/designs.csv and code/grades.csv and the experiment falls apart on sight. To classify schemes into “special” and “generic,” an AI that already knew which schemes had been broken wrote short “anonymized” descriptions, and two other AIs graded them. The disguise fooled nobody. Both AI judges named all 125 of 125 competition submissions correctly, named 419 of 478 academic proposals, and recalled the fate of 70 of the 82 broken proposals. Even on 2026 breaks that happened after their training cutoff, an AI judge still claimed to “recall” the outcome of 5 of the 7 broken proposals, including 2 of the 4 brand-new 2024–2025 schemes whose breaks it could not possibly have known.\n\nBecause the judges recognized the schemes, reputation steamrolled the rubric. The paper defines any design whose public key hides a planted trapdoor or leaks extra clues as “special.” Yet on 18 famous, unbroken competition entries (including Falcon, NTRUEncrypt, NTRU Prime, pqNTRUSign, BIKE, and QC-MDPC KEM), the AI judges explicitly checked yes for planted trapdoors or extra hints and still graded them “generic,” while placing Classic McEliece in “special.”\n\nOther classifications were just as strange. Hash-based SPHINCS+ ended up in Grade 2 (“ring or classical number theory”), post-quantum RSA was counted as unbroken generic while ignoring Shor’s algorithm (counting Shor narrows the proposal gap to 32 percent versus 24 percent), and three schemes (AIMer, Enhanced pqsigRM, HAETAE) were counted twice across competitions.\n\nAnd what does the 1,664-line Lean 4 proof do? As lean/README.md admits, Lean never checks whether a single scheme was actually broken or fairly graded. It just verifies that 37 divided by 65 is 57 percent and 4 divided by 60 is 7 percent on the contaminated spreadsheet. Putting circular LLM polling through a proof assistant does not make it science. Honest primitive selection, like what we lay out in our Post-Quantum Migration Playbook and December 2026 transition guidance, comes from reading actual cryptanalysis, not asking language models to re-grade schemes whose outcomes they already memorized.\n\nNote 000018 (“Three XORs and an AND gate”) is the viral centerpiece of the dump. Its title promises public-key encryption from Goldreich’s one-way function, a tiny function that computes each output bit from five bits of a secret using three XORs and one AND gate. It also provides the template copied across dozens of follow-up notes in the repo.\n\nThree simple facts put the headline in perspective.\n\nFirst, the encryption scheme never runs Goldreich’s function. Key generation, encryption, and decryption run a completely separate, complicated code-based construction. Goldreich’s function only shows up inside a 200-page proof as a logical stepping stone: if someone could break this separate scheme, you could theoretically repurpose them to invert Goldreich’s function too.\n\nSecond, you still cannot build public-key encryption from a hash function like SHA-256. In 1989, Impagliazzo and Rudich proved that you cannot get public-key encryption from a one-way function treated as a black box; you have to exploit its internal wiring. Note 000018 does not overturn that theorem. It works only because Goldreich’s function has freakishly sparse wiring (every output bit reads just five input bits, while outputting far more bits than it takes in). Real hashes like SHA-256 scramble every bit thoroughly, so this trick never applies to them.\n\nThird, nobody could ever run this scheme, even in principle. At the smallest parameters covered by the proof, a single key takes more than $2^{2^{2^{2^{42{,}000}}}}$ bits. The observable universe holds around $2^{266}$ atoms, which makes that key size look like infinity by comparison.\n\nPure asymptotic complexity theory is completely legitimate when framed as pure asymptotic complexity theory. Bundling it into a mass cryptography drop under a title that sounds like public-key encryption from simple symmetric gates is how hype gets manufactured.\n\nNotes 000040 (“Public-key encryption from CBC-MAC with a secret S-box”) and 000041 (“Public-key encryption from any number of rounds of secret S-boxes”) apply Note 000018’s exact playbook to familiar symmetric names. Both reuse the same unrunnable code-based scheme from Note 000018, neither scheme ever executes CBC-MAC or an S-box cipher, and both rely on bait-and-switches in their assumptions.\n\nIn Note 000040, the “CBC-MAC” fails completely as an actual message authentication code. Classical CBC-MAC security breaks at $\\sqrt{N}$ queries for a table of size $N$, and an attacker who can choose just $2N$ messages recovers the entire secret S-box table. Because the construction is broken as a MAC, the paper invents a contrived puzzle instead: treat a huge $N$-entry lookup table as the secret key, fix a constant message length $r$ larger than $2^{2^{2^{2^{42{,}000}}}}$ words, hand the attacker $N^{r^{0.51}}$ random message-tag pairs, and assume no circuit can fit a consistent table (at $N^{r/2}$ pairs, even this puzzle collapses).\n\nIn Note 000041, the README asks whether public-key structure survives “a cipher with a thousand rounds” and declares that “no number of rounds is too many.” Here is the trick: once you pick the number of rounds $r$, the proof stretches the cipher’s block grid to more than $2^{Cr^2}$ columns, where $C$ itself exceeds $2^{2^{2^{2^{42{,}000}}}}$. Every S-box in every round is its own giant $N$-entry secret lookup table, and the attacker gets $2^{n/4}$ known plaintexts.\n\nEven then, four rounds are already broken by linear algebra, chosen-plaintext attacks reach seven rounds, and the paper admits adversarial mixing matrices can break even a thousand rounds. In both notes, the Lean statements never pin down a concrete bound on $r$ or the block width $D$, so their own Lean documentation admits they prove nothing for any single fixed cipher or message length.\n\nThe repository’s index (000017/encryption.md) lists Notes 000025 and 000028 under “Schemes that have been run.” Both carry prominent “proved in Lean” claims, yet in both cases lean/README.md quietly admits that the formal proof changes the cost model and skips the shipped Rust code.\n\nNote 000028 (eKEM) weighs 37 megabytes per exchange and cannot use plain code equivalence. Instead, it assumes code equivalence still takes $2^{350}$ quantum steps even when roughly 20 to 21 percent of the code’s columns are left unshuffled. Look at the paper’s own attack curve: leaving 25 percent unshuffled already breaks the $2^{350}$ assumption, and leaving just over 31 percent drops the cost to zero (polynomial time). If decryption timing leaks a single hint about whether enough matches were found, about 10,000 chosen ciphertexts expose Alice’s secret key.\n\nNow check lean/README.md: “Theorem 4.2 has the exponents given in the paper, but a different unit, so neither theorem formally implies the other.” Because Lean measures program length in lines (where one line can name 1,000 qubits) rather than bits, its unrolled solver translates to roughly $2^{363}$ of the paper’s steps (strengthening the assumption by up to 19 bits, to $2^{369}$), while double-charging straight-line attackers per query drops proved security from 128 bits to 127. Lean never checks the Rust code either.\n\nNote 000025 pitches an 18.2-megabyte, 41-second KEM using classic constant-noise LPN (one equation in sixteen wrong). Then its own subsection titled “The low noise has moved into the key” admits the secret key uses just 27 active rows out of 1.4 million, shifting the risk onto a thin-margin second decoding assumption ($2^{183}$ assumed versus $2^{210}$ estimated best attack).\n\nMeanwhile, lean/README.md admits that Lean’s solvers unroll loops into hardcoded tables of up to $2^{167}$ lines, pushing proved solver sizes to $2^{177}$ and $2^{210}$ lines without counting them toward memory or charging by the bit. That explicitly fails to cover the paper’s own $2^{144}$ text bound or bit-level cost model, and again never verifies the Rust code.\n\nNote 000088 promises “unconditional key agreement at a concrete size”: security with zero unproven math assumptions at a scale a computer can actually execute.\n\nWhat you actually get is comical. Alice and Bob spend $2^{43}$ logic gates and random bits and transmit a 253-gigabyte random string just to prove that an eavesdropper needs 7 percent more logic gates (4.65 gates per bit versus 4.34). As the README itself writes, “Seven percent is worthless as protection.”\n\nEven that 7 percent survives only inside a toy model where the eavesdropper is a rigid, hardwired Boolean circuit with no random-access memory, forced to scan through all 253 gigabytes repeatedly. As tex/attacks.tex admits, any normal computer with RAM saves the 253-gigabyte transcript, reads back 185 megabytes, and finishes recovering the key in $2^{34}$ bit operations (512 times fewer operations than Alice and Bob spent), erasing the security gap completely.\n\nEven inside the RAM-less circuit model, the accounting treats sending 253 gigabytes across a network as completely free. If Alice and Bob pay a single unit of cost per bit they transmit while the eavesdropper listens for free, their cost rises 23 percent and the 7 percent gap at $2^{43}$ disappears entirely.\n\nOur position at Symbolic Software has been the same since 2017: threat models and assumptions decide everything. When we released Verifpal 1.0 alongside its companion paper, we printed its bounded-session limits right inside the tool’s verdict output so nobody could confuse a bounded check with an unconditional proof. Naming a 253-gigabyte stunt that loses to ordinary RAM “unconditional key agreement at a concrete size” pushes in the opposite direction.\n\nAI-assisted theorem proving is genuinely useful for formalizing well-scoped mathematics, and some of the pure-math and complexity notes in this repository check out cleanly.\n\nWhat breaks down here is the gap between volume-driven headlines and engineering reality. In the theoretical notes, “public-key encryption from symmetric cryptography” repeatedly turns out to mean unrunnable constructions with $2^{2^{2^{2^{42{,}000}}}}$-bit keys built on broken MACs or universe-wide toy ciphers. In the applied notes that touch NIST standards and shipping Rust code, the same Lean badges sit over quantum reductions slower than brute force (000007), quantum password proofs that collapse after 80,700 logins (000005), modified NIST finalists that assume away their own unforgeability (000006), constant-time proofs that leak decrypted ML-KEM secrets on Apple M2 silicon (000003), and an 88-standard specification library with an estimated 80 to 170 undocumented omissions (000014).\n\nDumping 222 dense notes in one release ensures that titles and “proved in Lean” badges travel far faster than anyone can check the fine print. A formal proof only guarantees that a conclusion follows from its definitions and assumptions. Deciding whether those definitions match real hardware, whether the assumptions hold up, and whether the bounds mean anything at real sizes is still design-level cryptographic judgment.\n\nThree findings in libcrux's ML-DSA implementation: a verifier norm check that is dead code due to a wrong constant, a missing bounds check in hint deserialization, and a wrong multiplication specification that renders AVX2 proofs unsound.\n\nWe are releasing leansphincs, a small no_std Rust implementation of Ethereum's leanSPHINCS stateless hash-based signature scheme, matching the Lean 4 specification byte for byte. Here is why it fits Ethereum, how the math works, and how we plan to maintain it.\n\nVerifpal 1.5 is out: an audit with frontier AI models fixes false reports, missed attacks, and a crash. We also explain how Verifpal compares with ProVerif and Tamarin.",
+"wordCount": 3627,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Symbolic Software, Anthropic, Amazon, Large Language Model",
+"isBasedOn": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "Anthropic",
+"sameAs": "https://en.wikipedia.org/wiki/Anthropic"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Organization",
+"name": "Amazon",
+"sameAs": "https://en.wikipedia.org/wiki/Amazon_(company)"
+},
+{
+"@type": "Thing",
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding A review of Anthropic's 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues \"proved in Lean\" labels mask major gaps?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Symbolic Software auditors and Anthropic crypto research team: Audited 222 Claude-written crypto notes, exposing ten major soundness gaps including missing runtime bounds in ML-DSA verifications Highlighting that AI-generated 'proved in Lean' packaging can mask critical security guarantee omissions in cryptographic reductions ” It targets NIST Category 3 (192-bit post-quantum security) and tells deployers to retire a key after $2^{55}$ to $2^{63}$ requests. Warned that 'proved in Lean' marketing labels can mask logical loopholes in AI-generated security proofs."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The application of LLMs in cryptography and formal verification faces severe 'verification theatre' challenges. Relying purely on AI-generated Lean proof code without rigorous mathematical complexity bounds on cryptographic reductions risks producing superficially complete yet practically insecure artifacts, signaling caution for high-assurance engineering."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/330b4aa119aac86f" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://symbolic.software/og/post_hu_6d96ea2afa360c91.png" alt="A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              Primary Source: Symbolic Software
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Symbolic Software</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significant soundness gaps in top claims. The review revealed that notes implementing post-quantum standards like ML-DSA lacked rigorous runtime bounds on security reductions in Lean, showing how &#x27;proved in Lean&#x27; labels can mask underlying verification flaws.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Symbolic Software auditors and Anthropic crypto research team: Audited 222 Claude-written crypto notes, exposing ten major soundness gaps including missing runtime bounds in ML-DSA verifications</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Highlighting that AI-generated &#x27;proved in Lean&#x27; packaging can mask critical security guarantee omissions in cryptographic reductions</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> ” It targets NIST Category 3 (192-bit post-quantum security) and tells deployers to retire a key after $2^{55}$ to $2^{63}$ requests.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Warned that &#x27;proved in Lean&#x27; marketing labels can mask logical loopholes in AI-generated security proofs.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Symbolic Software Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">In December 2026, Anthropic dropped 222 cryptography and mathematics notes written by Claude in a single repository. Almost every note comes with a Lean 4 formalization, and the titles read like an entire research career compressed into one commit: public-key encryption from Goldreich’s one-way function, machine-code security proofs for NIST’s ML-DSA standard, a post-quantum verifiable OPRF in Rust, 88 cryptographic standards formalized clause by clause, and an empirical study on which cryptosystems get broken.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Nobody has time to audit 222 papers in a week. That is part of the problem. When an organization releases that much dense technical material at once and stamps “proved in Lean” across the index, readers naturally skim the titles and assume the results match the packaging.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">At Symbolic Software, we spent much of 2026 studying how formal-verification marketing separates from actual security guarantees, from CE Labs’ libcrux to Cryspen’s hax verification pipeline, documented in Verification Theatre and Verification Facade. So we went through all 222 of Anthropic’s notes: the papers, the LaTeX proofs, the soundness reports, the raw spreadsheets, the hardware tests, and the Lean 4 statements and documentation.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Here are the ten worst cases in the repository, explained in plain English.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000007 implements ML-DSA (FIPS 204), NIST’s main post-quantum signature standard, and promises a Lean security proof “stated for the bytes of the x86-64 and AArch64 binaries” against both classical and quantum attackers. Amusingly, the paper’s introduction (writeup/1-intro.tex) cites our own Verification Theatre paper for examining “the limits of verified libraries,” and then walks straight into the same trap.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To see why, recall how a cryptographic security proof works. You almost never prove a signature scheme is unbreakable outright. Instead, you build a converter called a reduction. You show that if an attacker can forge signatures, you can plug that attacker into your reduction to crack a hard lattice problem. That argument only works if the reduction itself is much cheaper than solving the lattice problem directly. If your reduction already does more work than breaking the lattice problem from scratch without any attacker, the proof buys you zero security.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In Note 000007, no theorem in Lean bounds the total running time of the reductions. Its own SOUNDNESS.md says so directly: a solver without a time bound always solves the lattice problems, and no theorem bounds the total running time. Even more damaging, when the authors calculate what their quantum reductions actually cost in SOUNDNESS.md, the reductions are slower than just cracking ML-DSA directly:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A few other details slip past the headline as well. Strong unforgeability at ML-DSA-44 quietly relaxes the MSIS norm bound by 17 percent (from 380,930 to 445,441), the generated C code carries no unforgeability or secret-wiping claims, and no theorem connects the note’s binary call model to the official Sail processor specifications.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">That is the exact problem we called a Verification Facade: thousands of lines of real, passing formal proofs that fail to establish the concrete security property the title advertises.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000005 introduces Sylvanite, a Rust library billed as a deployable post-quantum oblivious PRF (for Privacy Pass tokens and Pythia-style password hardening) with “Lean proofs that establish concrete security bounds for the source code.” It targets NIST Category 3 (192-bit post-quantum security) and tells deployers to retire a key after $2^{55}$ to $2^{63}$ requests.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In concrete cryptography, a security bound goes vacuous once the proved ceiling on an attacker’s success rate hits 1 (or, for passwords, twice the odds of blind guessing). Past that line, the theorem says nothing. Look at the quantum table buried in Sylvanite’s own README and SOUNDNESS.md:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A normal web service could outrun the entire quantum security proof before dinner, trillions of times earlier than the key’s planned retirement. The README eventually admits that only two narrow attacks reach Category 3 and that “the proved bounds alone do not establish it.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">There is also a real attack hiding behind the loose proofs. Standard RFC 9497 OPRFs have the server attach a cryptographic proof that it evaluated the function honestly. Sylvanite skips that proof and instead hides decoy checks inside each 62.5-kilobyte client request. A cheating server can sneak a bad response past those checks with probability $2^{-39}$ on every attempt, and that risk adds up across every client talking to the server. As SOUNDNESS.md admits, a server that guesses the check slots actually achieves this bound.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Under the hood, Sylvanite relies on a relatively obscure power-residue PRF with no reduction to a standard problem (broken in quantum polynomial time if ever queried in superposition). And USE.md carries a sharp operational warning: deriving two public keys from one master seed can reveal the secret key.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">When we audited Massa Labs’ post-quantum encryption library, the critical weakness turned out to be an operational oracle that recovered secret keys from accept-or-reject behavior. Sylvanite is a reminder that 119 kilobytes of Lean soundness documentation cannot paper over a fragile protocol design.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000006 proposes tweaking FAEST version 3, a third-round NIST post-quantum signature finalist, into a custom variant called FAEST′. The change moves the message hash to the final challenge so threshold signers can precompute “presignatures” in a protocol called Potluck. The package advertises “a security proof for FAEST” and 519 Lean-verified statements.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The trouble starts as soon as you check what those 519 statements actually prove about FAEST′. They never prove it is unforgeable. SOUNDNESS.md puts it plainly: “FAEST′ is assumed to be unforgeable with seven fixed hashes. No theorem discharges that assumption or gives it a value.” For the Even–Mansour variant, the README adds: “our proof assumes such attacks away. Whether the IV needs the message there is an open question.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The tweak also weakens hardware safety. The README notes that FAEST′ is “more vulnerable to faults than FAEST,” because a single glitch that repeats a seed and salt reuses a tree across two messages and exposes the signing key.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The quantum bounds fare no better. Deterministic FAEST′ holds only up to $2^{26}$ queries (about 67 million). Even if you sign through presignatures, producing one single deterministic signature under the same key slashes the presignature bound down to $2^{25}$ queries (33.5 million).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The higher $2^{50}$ randomized rows only hold because the proof hands its reductions quantum random-access memory, private random oracles, and runs of the prover for free. As the README concedes, “No bound survives at $2^{64}$ signatures if the memory is charged for, if the oracles are (unless a quantum PRF is assumed), or if the signer’s work counts as quantum.” For Potluck itself, “counting classical work as quantum leaves no bound.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even the classical and adaptive bounds give way. Against classical AES key search, the proof’s $112N$ loss leaves a forgery term of $2^{-9.2}$ (roughly 1 in 588) at $2^{80}$ work and $2^{32}$ signatures. Under adaptive corruptions, the probability sum crosses 1 (total vacuity) at just 7-of-32 or 12-of-23 quantum signers.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Threshold signing leaves almost no margin for hidden reuse or fault assumptions, something we saw repeatedly in our 2PC-MPC audit for dWallet Labs and our threshold modeling work in Verifpal. Modifying a NIST finalist in a way that hurts fault resistance, then advertising 519 Lean statements while assuming the modified scheme’s unforgeability, is pure verification theatre.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000003 ships fast C and assembly implementations of NIST’s ML-KEM, ML-DSA, and SHA-3, proved in Lean against Note 000015’s processor model to “leak no values other than listed ones.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Then you open Note 000003’s own hardware test folder (bench/dmp/README.md) and watch real silicon ignore the proof.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">On Apple M2 hardware, the GoFetch data-dependent memory prefetcher acts directly on the decrypted ML-KEM-768 message. When an attacker hides a chosen cache address inside the decrypted message, the probe catches that cache line pulled into cache 25 to 26 percent of the time (versus 0.2 to 0.9 percent for the control), even with Apple’s Data-Independent Timing mode enabled. The README’s mitigation column states simply: “none in this code.” On AMD Zen 5, statistical timing tests also found that ML-DSA signing runs up to 4 cycles faster on constant or sparse secret keys under a constant-rate clock, pointing to data-dependent frequency scaling (the physical mechanism behind Hertzbleed).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">How did “machine-code constant-time proofs” miss live side-channel leaks on both Apple and AMD chips? Because Note 000015 proves constant time on an idealized abstract CPU that assumes away speculative execution, data-dependent prefetchers, store-bypass leakage, and frequency throttling, and omits floating-point moves from its standard observer. The machine code compiled from the C layer is also only tested, never proved in Lean.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">This is the exact gap between abstract models and physical hardware we wrote about in our CE Labs analysis and Verification Facade, and why we treat side channels as an empirical hardware problem first, as in our Kyber-K2SO timing advisory. A constant-time proof for an imaginary CPU does not protect keys on a real one.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000014 begins with a line worth framing on a wall: “A proof about cryptographic code is worth no more than the specification it is stated against.” It then transcribes 88 cryptographic standards (31 NIST publications, 55 RFCs, SEC 1, and X.690) into Lean “clause by clause.” Thirteen other notes in the repository (000001 through 000008, 000010 through 000013, and 000016) import this library as their trusted definition of FIPS 202, 203, 204, AES, SHA-2, and RFC protocols.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Its own self-audit (SOUNDNESS.md and results/clauses.tsv) shows how leaky that foundation really is. Two full clause-by-clause readings uncovered 1,711 previously missed conditions, optional cases, constants, and preconditions (737 newly added to Lean and 974 newly documented as departures), including 139 in RFC 9846, 86 in Messaging Layer Security (RFC 9420), 64 in SEC 1, 46 in FIPS 186-5, and 38 in ML-DSA (FIPS 204). Those readings also caught two outright wrong values that had slipped past earlier checks, one in ChaCha20-Poly1305 (RFC 8439) and one in the root parent hash of MLS (RFC 9420).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even after fixing those 1,711 items, the authors’ own capture-recapture statistics estimate that 80 to 170 undocumented missing requirements still remain across the 88 standards. When they deliberately deleted 84 real conditions to test how well their row-by-row review caught omissions, the review missed 41 of 84 (49 percent).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In our CE Labs ML-DSA findings and our Crucible conformance suite (129 FIPS 203 and 204 tests built from real audit bugs), we saw over and over that dangerous cryptographic bugs hide in skipped edge-case conditions that standard test vectors never trigger. Compare bulk-transcribing 88 standards with how our summer interns scoped soundcalc-lean or how leansphincs tracks a single compact Lean 4 specification byte for byte. Formal specifications work when they stay small enough for humans to audit completely, not when you mass-produce 88 of them and hope the omissions cancel out.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000090 is the repository’s lone empirical paper. Its headline claims that “57% of special encryption designs get broken, compared to 7% of generic ones,” and it includes 1,664 lines of Lean 4 code to “recount” the results.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Open code/designs.csv and code/grades.csv and the experiment falls apart on sight. To classify schemes into “special” and “generic,” an AI that already knew which schemes had been broken wrote short “anonymized” descriptions, and two other AIs graded them. The disguise fooled nobody. Both AI judges named all 125 of 125 competition submissions correctly, named 419 of 478 academic proposals, and recalled the fate of 70 of the 82 broken proposals. Even on 2026 breaks that happened after their training cutoff, an AI judge still claimed to “recall” the outcome of 5 of the 7 broken proposals, including 2 of the 4 brand-new 2024–2025 schemes whose breaks it could not possibly have known.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Because the judges recognized the schemes, reputation steamrolled the rubric. The paper defines any design whose public key hides a planted trapdoor or leaks extra clues as “special.” Yet on 18 famous, unbroken competition entries (including Falcon, NTRUEncrypt, NTRU Prime, pqNTRUSign, BIKE, and QC-MDPC KEM), the AI judges explicitly checked yes for planted trapdoors or extra hints and still graded them “generic,” while placing Classic McEliece in “special.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Other classifications were just as strange. Hash-based SPHINCS+ ended up in Grade 2 (“ring or classical number theory”), post-quantum RSA was counted as unbroken generic while ignoring Shor’s algorithm (counting Shor narrows the proposal gap to 32 percent versus 24 percent), and three schemes (AIMer, Enhanced pqsigRM, HAETAE) were counted twice across competitions.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">And what does the 1,664-line Lean 4 proof do? As lean/README.md admits, Lean never checks whether a single scheme was actually broken or fairly graded. It just verifies that 37 divided by 65 is 57 percent and 4 divided by 60 is 7 percent on the contaminated spreadsheet. Putting circular LLM polling through a proof assistant does not make it science. Honest primitive selection, like what we lay out in our Post-Quantum Migration Playbook and December 2026 transition guidance, comes from reading actual cryptanalysis, not asking language models to re-grade schemes whose outcomes they already memorized.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000018 (“Three XORs and an AND gate”) is the viral centerpiece of the dump. Its title promises public-key encryption from Goldreich’s one-way function, a tiny function that computes each output bit from five bits of a secret using three XORs and one AND gate. It also provides the template copied across dozens of follow-up notes in the repo.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Three simple facts put the headline in perspective.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">First, the encryption scheme never runs Goldreich’s function. Key generation, encryption, and decryption run a completely separate, complicated code-based construction. Goldreich’s function only shows up inside a 200-page proof as a logical stepping stone: if someone could break this separate scheme, you could theoretically repurpose them to invert Goldreich’s function too.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Second, you still cannot build public-key encryption from a hash function like SHA-256. In 1989, Impagliazzo and Rudich proved that you cannot get public-key encryption from a one-way function treated as a black box; you have to exploit its internal wiring. Note 000018 does not overturn that theorem. It works only because Goldreich’s function has freakishly sparse wiring (every output bit reads just five input bits, while outputting far more bits than it takes in). Real hashes like SHA-256 scramble every bit thoroughly, so this trick never applies to them.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Third, nobody could ever run this scheme, even in principle. At the smallest parameters covered by the proof, a single key takes more than $2^{2^{2^{2^{42{,}000}}}}$ bits. The observable universe holds around $2^{266}$ atoms, which makes that key size look like infinity by comparison.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Pure asymptotic complexity theory is completely legitimate when framed as pure asymptotic complexity theory. Bundling it into a mass cryptography drop under a title that sounds like public-key encryption from simple symmetric gates is how hype gets manufactured.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Notes 000040 (“Public-key encryption from CBC-MAC with a secret S-box”) and 000041 (“Public-key encryption from any number of rounds of secret S-boxes”) apply Note 000018’s exact playbook to familiar symmetric names. Both reuse the same unrunnable code-based scheme from Note 000018, neither scheme ever executes CBC-MAC or an S-box cipher, and both rely on bait-and-switches in their assumptions.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In Note 000040, the “CBC-MAC” fails completely as an actual message authentication code. Classical CBC-MAC security breaks at $\sqrt{N}$ queries for a table of size $N$, and an attacker who can choose just $2N$ messages recovers the entire secret S-box table. Because the construction is broken as a MAC, the paper invents a contrived puzzle instead: treat a huge $N$-entry lookup table as the secret key, fix a constant message length $r$ larger than $2^{2^{2^{2^{42{,}000}}}}$ words, hand the attacker $N^{r^{0.51}}$ random message-tag pairs, and assume no circuit can fit a consistent table (at $N^{r/2}$ pairs, even this puzzle collapses).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In Note 000041, the README asks whether public-key structure survives “a cipher with a thousand rounds” and declares that “no number of rounds is too many.” Here is the trick: once you pick the number of rounds $r$, the proof stretches the cipher’s block grid to more than $2^{Cr^2}$ columns, where $C$ itself exceeds $2^{2^{2^{2^{42{,}000}}}}$. Every S-box in every round is its own giant $N$-entry secret lookup table, and the attacker gets $2^{n/4}$ known plaintexts.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even then, four rounds are already broken by linear algebra, chosen-plaintext attacks reach seven rounds, and the paper admits adversarial mixing matrices can break even a thousand rounds. In both notes, the Lean statements never pin down a concrete bound on $r$ or the block width $D$, so their own Lean documentation admits they prove nothing for any single fixed cipher or message length.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The repository’s index (000017/encryption.md) lists Notes 000025 and 000028 under “Schemes that have been run.” Both carry prominent “proved in Lean” claims, yet in both cases lean/README.md quietly admits that the formal proof changes the cost model and skips the shipped Rust code.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000028 (eKEM) weighs 37 megabytes per exchange and cannot use plain code equivalence. Instead, it assumes code equivalence still takes $2^{350}$ quantum steps even when roughly 20 to 21 percent of the code’s columns are left unshuffled. Look at the paper’s own attack curve: leaving 25 percent unshuffled already breaks the $2^{350}$ assumption, and leaving just over 31 percent drops the cost to zero (polynomial time). If decryption timing leaks a single hint about whether enough matches were found, about 10,000 chosen ciphertexts expose Alice’s secret key.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Now check lean/README.md: “Theorem 4.2 has the exponents given in the paper, but a different unit, so neither theorem formally implies the other.” Because Lean measures program length in lines (where one line can name 1,000 qubits) rather than bits, its unrolled solver translates to roughly $2^{363}$ of the paper’s steps (strengthening the assumption by up to 19 bits, to $2^{369}$), while double-charging straight-line attackers per query drops proved security from 128 bits to 127. Lean never checks the Rust code either.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000025 pitches an 18.2-megabyte, 41-second KEM using classic constant-noise LPN (one equation in sixteen wrong). Then its own subsection titled “The low noise has moved into the key” admits the secret key uses just 27 active rows out of 1.4 million, shifting the risk onto a thin-margin second decoding assumption ($2^{183}$ assumed versus $2^{210}$ estimated best attack).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Meanwhile, lean/README.md admits that Lean’s solvers unroll loops into hardcoded tables of up to $2^{167}$ lines, pushing proved solver sizes to $2^{177}$ and $2^{210}$ lines without counting them toward memory or charging by the bit. That explicitly fails to cover the paper’s own $2^{144}$ text bound or bit-level cost model, and again never verifies the Rust code.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Note 000088 promises “unconditional key agreement at a concrete size”: security with zero unproven math assumptions at a scale a computer can actually execute.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What you actually get is comical. Alice and Bob spend $2^{43}$ logic gates and random bits and transmit a 253-gigabyte random string just to prove that an eavesdropper needs 7 percent more logic gates (4.65 gates per bit versus 4.34). As the README itself writes, “Seven percent is worthless as protection.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even that 7 percent survives only inside a toy model where the eavesdropper is a rigid, hardwired Boolean circuit with no random-access memory, forced to scan through all 253 gigabytes repeatedly. As tex/attacks.tex admits, any normal computer with RAM saves the 253-gigabyte transcript, reads back 185 megabytes, and finishes recovering the key in $2^{34}$ bit operations (512 times fewer operations than Alice and Bob spent), erasing the security gap completely.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even inside the RAM-less circuit model, the accounting treats sending 253 gigabytes across a network as completely free. If Alice and Bob pay a single unit of cost per bit they transmit while the eavesdropper listens for free, their cost rises 23 percent and the 7 percent gap at $2^{43}$ disappears entirely.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Our position at Symbolic Software has been the same since 2017: threat models and assumptions decide everything. When we released Verifpal 1.0 alongside its companion paper, we printed its bounded-session limits right inside the tool’s verdict output so nobody could confuse a bounded check with an unconditional proof. Naming a 253-gigabyte stunt that loses to ordinary RAM “unconditional key agreement at a concrete size” pushes in the opposite direction.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AI-assisted theorem proving is genuinely useful for formalizing well-scoped mathematics, and some of the pure-math and complexity notes in this repository check out cleanly.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What breaks down here is the gap between volume-driven headlines and engineering reality. In the theoretical notes, “public-key encryption from symmetric cryptography” repeatedly turns out to mean unrunnable constructions with $2^{2^{2^{2^{42{,}000}}}}$-bit keys built on broken MACs or universe-wide toy ciphers. In the applied notes that touch NIST standards and shipping Rust code, the same Lean badges sit over quantum reductions slower than brute force (000007), quantum password proofs that collapse after 80,700 logins (000005), modified NIST finalists that assume away their own unforgeability (000006), constant-time proofs that leak decrypted ML-KEM secrets on Apple M2 silicon (000003), and an 88-standard specification library with an estimated 80 to 170 undocumented omissions (000014).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Dumping 222 dense notes in one release ensures that titles and “proved in Lean” badges travel far faster than anyone can check the fine print. A formal proof only guarantees that a conclusion follows from its definitions and assumptions. Deciding whether those definitions match real hardware, whether the assumptions hold up, and whether the bounds mean anything at real sizes is still design-level cryptographic judgment.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Three findings in libcrux&#x27;s ML-DSA implementation: a verifier norm check that is dead code due to a wrong constant, a missing bounds check in hint deserialization, and a wrong multiplication specification that renders AVX2 proofs unsound.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We are releasing leansphincs, a small no_std Rust implementation of Ethereum&#x27;s leanSPHINCS stateless hash-based signature scheme, matching the Lean 4 specification byte for byte. Here is why it fits Ethereum, how the math works, and how we plan to maintain it.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Verifpal 1.5 is out: an audit with frontier AI models fixes false reports, missed attacks, and a crash. We also explain how Verifpal compares with ProVerif and Tamarin.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The application of LLMs in cryptography and formal verification faces severe &#x27;verification theatre&#x27; challenges. Relying purely on AI-generated Lean proof code without rigorous mathematical complexity bounds on cryptographic reductions risks producing superficially complete yet practically insecure artifacts, signaling caution for high-assurance engineering.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Symbolic Software</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/2299910d1ff45658" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/ft_e33c1dfec437.webp" alt="Is this the end for Nvidia in China?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Is this the end for Nvidia in China?</h4>
+            </a>
+            
+            <a href="/news/bcdbe6da3bd56377" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/bi_6a80b4da7d59.webp" alt="A 120-year-old company is soaring because of the surge in cyberattacks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Business Insider</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">A 120-year-old company is soaring because of the surge in cyberattacks</h4>
+            </a>
+            
+            <a href="/news/871a939fac6f428b" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Trump family crypto ventures hard hit in digital assets slump" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Trump family crypto ventures hard hit in digital assets slump</h4>
+            </a>
+            
+            <a href="/news/d52c69b5a7af638b" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/bloomberg_openai-resumes-use-of-experimental-ai-un.webp" alt="OpenAI Resumes Use of Experimental AI Under Stronger Controls" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI Resumes Use of Experimental AI Under Stronger Controls</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "330b4aa119aac86f",
+      type: "news",
+      title: "A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps",
+      snippet: "Symbolic Software audited 222 Claude-written cryptography and mathematics notes released by Anthropic with Lean 4 formalizations, uncovering significa",
+      url: window.location.href,
+      image_url: "https://symbolic.software/og/post_hu_6d96ea2afa360c91.png"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "A review of Anthropic&#x27;s 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues &quot;proved in Lean&quot; labels mask major gaps";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
