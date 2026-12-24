@@ -309,7 +309,7 @@
       min-height: 52px;
     }
   </style>
-  <meta name="ssr-updated" content="2026-12-24T04:11:14.129179+00:00">
+  <meta name="ssr-updated" content="2026-12-24T05:09:46.972544+00:00">
   <link rel="preload" as="image" href="/images/thumbnails/guardian_6f5b65624aba.webp" fetchpriority="high">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased relative">
@@ -694,7 +694,7 @@
           <div class="flex items-center space-x-2 shrink-0">
             <!-- 轮播控制与页码指示器 (支持黑白全适配) -->
             <div class="flex items-center space-x-1 bg-white/90 dark:bg-slate-800/90 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/60 shadow-sm">
-              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 4</span>
+              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 5</span>
               <button type="button" id="viral-ticker-prev" onclick="flipViralTicker(-1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="上一页 (向上)">↑</button>
               <button type="button" id="viral-ticker-pause" onclick="toggleViralTickerPause()" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-[10px] cursor-pointer" title="暂停 / 播放">⏸</button>
               <button type="button" id="viral-ticker-next" onclick="flipViralTicker(1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="下一页 (向下)">↓</button>
@@ -708,6 +708,67 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; grid-template-rows: 180px; overflow: hidden; box-sizing: border-box;">
               <div id="viral-ticker-pinned" class="w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden
+                bg-gradient-to-br from-amber-500/15 via-white to-rose-500/10 dark:from-amber-950/70 dark:via-slate-900/95 dark:to-orange-950/60
+                border border-amber-400 dark:border-amber-300/90 ring-1 ring-amber-400/50
+                shadow-[0_0_20px_rgba(251,191,36,0.25),inset_0_0_12px_rgba(251,191,36,0.1)]
+                hover:shadow-[0_0_30px_rgba(251,191,36,0.45)] hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
+                  <div class="flex items-center space-x-2 min-w-0 h-8">
+                    <div class="relative shrink-0 w-7 h-7">
+                      <img src="https://unavatar.io/x/thsottiaux" alt="Thibault Sottiaux (Tibo)" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-amber-400 dark:ring-amber-300 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                      <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-[8px] font-black shadow ring-1 ring-white dark:ring-slate-900 leading-none">📌</span>
+                    </div>
+                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
+                      <div class="flex items-center space-x-1 leading-none h-4">
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Thibault Sottiaux (Tibo)</span>
+                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
+                      </div>
+                      <div class="text-[10px] text-amber-700/80 dark:text-amber-400/90 font-mono truncate font-medium leading-none mt-1">
+                        @thsottiaux · OpenAI Codex 负责人 / 前沿模型产品主管
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center h-8 shrink-0">
+                    <span class="relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white shadow-sm shrink-0 border border-amber-300/40 leading-none">
+                      <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+                      </span>
+                      <span>🔥 24H RESET 置顶</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
+                  <p class="text-xs text-slate-900 dark:text-slate-100 font-medium leading-snug line-clamp-4 flex-1 min-w-0 m-0 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
+                    声音打开。现在，您可以为所有动画作品、游戏开发、播客、视频……生成声音，或者只是为了好玩（立即为我的<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">重置</span>按钮生成声音）。之前一切都出奇的安静。
+                  </p>
+                  
+        <div class="tweet-thumb-box shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="openImageLightbox('https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg', event)" title="点击放大高清原图">
+          <img src="https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg" referrerpolicy="no-referrer" alt="Tweet media" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" onerror="this.closest('.tweet-thumb-box')?.remove();">
+        </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-amber-200/60 dark:border-amber-900/60 shrink-0 gap-2 h-6 mt-auto">
+                  <span class="font-mono flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold truncate shrink-0 max-w-[50%] leading-none">
+                    <span class="animate-pulse text-amber-500 shrink-0">⚡</span>
+                    <span class="truncate">24h 独家聚焦 · 锁定首位</span>
+                  </span>
+                  <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
+                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none">
+                      <time datetime="2026-12-24T00:24:54+00:00" data-pub-iso="2026-12-24T00:24:54+00:00" data-ssr-clock="1" class="ssr-pub-time leading-none" title="2026-12-24 08:24 · 4小时前">🕒 4小时前</time>
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
+                    <a href="https://x.com/thsottiaux/status/2135894450614550969" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
+                      <span>查看原帖 ↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+              </div>
+              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
+                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
+                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
+
     <div id="pinned-slider-viewport" class="relative w-full h-full overflow-hidden rounded-2xl group/pinned box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
       <div id="pinned-slider-track" class="flex flex-col transition-transform duration-700 ease-out h-full" style="transform: translateY(0px);">
         <div class="pinned-slide-item shrink-0 w-full box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden;">
@@ -727,7 +788,7 @@
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube 极客实测 · 5.0h 前
+              YouTube 极客实测 · 6.0h 前
             </div>
           </div>
         </div>
@@ -751,7 +812,7 @@
             【48h 极客实测】Universe of AI 深入拆解前沿 AI 模型架构与生产级工作流实战
           </a>
           <div class="flex items-center gap-1 overflow-hidden mt-0.5">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+4,735/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Universe of AI</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+4,742/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Universe of AI</span>
           </div>
         </div>
       </div>
@@ -787,11 +848,11 @@
           </div>
           <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
             <div class="flex items-center space-x-1 leading-none h-4">
-              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Theo - t3.gg</span>
+              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Stefan 3D AI</span>
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube 极客实测 · 2.2h 前
+              YouTube 极客实测 · 1.2h 前
             </div>
           </div>
         </div>
@@ -804,18 +865,18 @@
       </div>
 
       <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/YYw-xiP1His?autoplay=1&rel=0', '【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀', 'youtube', 'https://www.youtube.com/watch?v=YYw-xiP1His')" title="点击就地影院播放">
-          <img src="https://i.ytimg.com/vi/YYw-xiP1His/hqdefault.jpg" alt="【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/YYw-xiP1His/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
+        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/6X8fgDmwF68?autoplay=1&rel=0', '【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西', 'youtube', 'https://www.youtube.com/watch?v=6X8fgDmwF68')" title="点击就地影院播放">
+          <img src="https://i.ytimg.com/vi/6X8fgDmwF68/hqdefault.jpg" alt="【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/6X8fgDmwF68/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
           <div class="absolute inset-0 bg-black/25 group-hover/thumb:bg-black/5 transition-colors flex items-center justify-center">
             <div class="w-5 h-5 rounded-full bg-red-600/95 text-white flex items-center justify-center text-[9px] shadow-lg group-hover/thumb:scale-110 transition-transform leading-none">▶</div>
           </div>
         </div>
         <div class="min-w-0 flex-1 flex flex-col justify-between h-full">
-          <a href="https://www.youtube.com/watch?v=YYw-xiP1His" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀">
-            【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀
+          <a href="https://www.youtube.com/watch?v=6X8fgDmwF68" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西">
+            【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西
           </a>
           <div class="flex items-center gap-1 overflow-hidden mt-0.5">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+4,352/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Theo - t3.gg</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+4,598/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Stefan 3D AI</span>
           </div>
         </div>
       </div>
@@ -826,11 +887,11 @@
           <span class="truncate">实测跑分</span>
         </span>
         <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/YYw-xiP1His?autoplay=1&rel=0', '【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀', 'youtube', 'https://www.youtube.com/watch?v=YYw-xiP1His')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/6X8fgDmwF68?autoplay=1&rel=0', '【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西', 'youtube', 'https://www.youtube.com/watch?v=6X8fgDmwF68')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
             <span>影院播放 ▶</span>
           </button>
           <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
-          <a href="https://www.youtube.com/watch?v=YYw-xiP1His" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
+          <a href="https://www.youtube.com/watch?v=6X8fgDmwF68" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
             <span>原片 ↗</span>
           </a>
         </div>
@@ -844,10 +905,6 @@
         <span id="pinned-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
       </div>
     </div>
-              </div>
-              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
-                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
-                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -881,13 +938,15 @@
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T20:02:41+00:00" data-pub-iso="2026-12-23T20:02:41+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 04:02 · 8小时前">🕒 8小时前</time>
+                    <time datetime="2026-12-23T20:02:41+00:00" data-pub-iso="2026-12-23T20:02:41+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 04:02 · 9小时前">🕒 9小时前</time>
                   </span>
                   <a href="https://x.com/ClaudeDevs/status/2135828462955081861" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -935,17 +994,15 @@
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T23:47:25+00:00" data-pub-iso="2026-12-23T23:47:25+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 07:47 · 4小时前">🕒 4小时前</time>
+                    <time datetime="2026-12-23T23:47:25+00:00" data-pub-iso="2026-12-23T23:47:25+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 07:47 · 5小时前">🕒 5小时前</time>
                   </span>
                   <a href="https://x.com/adilinthewild/status/2135885017159172404" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>查看原帖 ↗</span>
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -986,27 +1043,29 @@ Seedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T08:44:45+00:00" data-pub-iso="2026-12-23T08:44:45+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-23 16:44 · 19小时前">🕒 19小时前</time>
+                    <time datetime="2026-12-23T08:44:45+00:00" data-pub-iso="2026-12-23T08:44:45+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-23 16:44 · 20小时前">🕒 20小时前</time>
                   </span>
                   <a href="https://x.com/CharaspowerAI/status/2135657855004922182" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
-                      <img src="https://pbs.twimg.com/profile_images/1764990845030113280/gVhpRBbQ_200x200.jpg" alt="JaynitMakwana" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                      <img src="https://pbs.twimg.com/profile_images/1902044548936953856/J2jeik0t_200x200.jpg" alt="@bcherny" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
                     </div>
                     <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
                       <div class="flex items-center space-x-1 leading-none h-4">
-                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">JaynitMakwana</span>
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">@bcherny</span>
                         <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
                       </div>
                       <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-                        @JaynitMakwana · AI 极客 / 社区开发者
+                        @bcherny · AI 先锋观察者
                       </div>
                     </div>
                   </div>
@@ -1016,33 +1075,31 @@ Seedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6
                 </div>
                 <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
                   <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                    美容和护肤广告依赖于观众的信任。一旦血清瓶变形或手指在玻璃滴管上出现故障，人们就会直接滚过去。 ✨
+                    11/ 我喜欢向 Claude 索要解释性视频和文物
 
-这个使用 @seedance 2.6 生成的创作者风格演示达到了温馨公寓真实性和商业精美之间的最佳平衡点。
+当我在新的代码库中工作或让 Claude 构建复杂的系统时，我喜欢使用交互式工件和视频来获得对代码的高级理解。克劳德真的很擅长生成这些！感觉就像在白板上与某人配对。我可以提出后续问题，以便克劳德可以解释权衡、关键决策、核心系统等。
 
-它从直接连接到相机的挂钩平稳地移动到稳定的滴管挤压，显示出真实的血清粘度在皮肤上滑动，然后又恢复到自然的闭合反应。
+我经常将这些工件包含在代码审查中，并与同事分享以讨论技术设计。
 
-由于它在 @BytePlusGlobal API 上以 Native 4K 运行，并且接受最多 50 个参考输入（30 个产品或人才图像、10 个视频以及 10
+这是我的开源存储库之一的示例：https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71Vo
                   </p>
                   
-        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/JaynitMakwana/status/2135593614168543744', '_blank')" title="播放原视频演示">
-          <img src="https://pbs.twimg.com/amplify_video_thumb/2135593596275548160/img/UvOs9MyyFbXRwmTW.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
+        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/bcherny/status/2135821803000156538', '_blank')" title="播放原视频演示">
+          <img src="https://pbs.twimg.com/amplify_video_thumb/2135817256907292672/img/a--PcOziuyGiVqBS.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
           <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
         </div>
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T04:29:29+00:00" data-pub-iso="2026-12-23T04:29:29+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-23 12:29 · 23小时前">🕒 23小时前</time>
+                    <time datetime="2026-12-23T19:36:14+00:00" data-pub-iso="2026-12-23T19:36:14+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 03:36 · 9小时前">🕒 9小时前</time>
                   </span>
-                  <a href="https://x.com/JaynitMakwana/status/2135593614168543744" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
+                  <a href="https://x.com/bcherny/status/2135821803000156538" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1074,13 +1131,15 @@ Seedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T18:13:50+00:00" data-pub-iso="2026-12-23T18:13:50+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:13 · 10小时前">🕒 10小时前</time>
+                    <time datetime="2026-12-23T18:13:50+00:00" data-pub-iso="2026-12-23T18:13:50+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:13 · 11小时前">🕒 11小时前</time>
                   </span>
                   <a href="https://x.com/ArtificialAnlys/status/2135801067497803825" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1114,17 +1173,15 @@ Seedance 2.6 现已在 @BytePlusGlobal API 上上线，Seedance 2.6
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T10:00:01+00:00" data-pub-iso="2026-12-23T10:00:01+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-23 18:00 · 18小时前">🕒 18小时前</time>
+                    <time datetime="2026-12-23T10:00:01+00:00" data-pub-iso="2026-12-23T10:00:01+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-23 18:00 · 19小时前">🕒 19小时前</time>
                   </span>
                   <a href="https://x.com/NACHOS2D_/status/2135676795579982147" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1164,13 +1221,15 @@ Seedance 2.6 和 2.6 Flash 是 CapCut 领先 AI 模型系列的最新成员，�
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T18:37:45+00:00" data-pub-iso="2026-12-23T18:37:45+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:37 · 9小时前">🕒 9小时前</time>
+                    <time datetime="2026-12-23T18:37:45+00:00" data-pub-iso="2026-12-23T18:37:45+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:37 · 10小时前">🕒 10小时前</time>
                   </span>
                   <a href="https://x.com/ElCopyMaster/status/2135807087506845782" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1204,7 +1263,7 @@ Seedance 2.6 和 2.6 Flash 是 CapCut 领先 AI 模型系列的最新成员，�
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-23T18:06:05+00:00" data-pub-iso="2026-12-23T18:06:05+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:06 · 10小时前">🕒 10小时前</time>
+                    <time datetime="2026-12-23T18:06:05+00:00" data-pub-iso="2026-12-23T18:06:05+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 02:06 · 11小时前">🕒 11小时前</time>
                   </span>
                   <a href="https://x.com/wcaianime/status/2135799118790541789" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
@@ -1852,7 +1911,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Guardian</span>
-                      <time datetime="2026-12-24T03:50:01+00:00" data-pub-iso="2026-12-24T03:50:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 11:50 · 33分钟前">🕒 33分钟前</time>
+                      <time datetime="2026-12-24T03:50:01+00:00" data-pub-iso="2026-12-24T03:50:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 11:50 · 1小时前">🕒 1小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/1c069295a66ce085" onclick="handleNewsTitleClick('1c069295a66ce085', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1884,7 +1943,7 @@ https://blog.cloudflare.com/t...</p>
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Forbes</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <time datetime="2026-12-24T02:10:01+00:00" data-pub-iso="2026-12-24T02:10:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 10:10 · 2小时前">🕒 2小时前</time>
+                    <time datetime="2026-12-24T02:10:01+00:00" data-pub-iso="2026-12-24T02:10:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 10:10 · 3小时前">🕒 3小时前</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/zh/news/575dc6471e84912d" onclick="handleNewsTitleClick('575dc6471e84912d', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1914,7 +1973,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Reuters</span>
-                      <time datetime="2026-12-24T01:20:01+00:00" data-pub-iso="2026-12-24T01:20:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 09:20 · 3小时前">🕒 3小时前</time>
+                      <time datetime="2026-12-24T01:20:01+00:00" data-pub-iso="2026-12-24T01:20:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 09:20 · 4小时前">🕒 4小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/06ee1adb5b45a890" onclick="handleNewsTitleClick('06ee1adb5b45a890', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1946,7 +2005,7 @@ https://blog.cloudflare.com/t...</p>
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Texas Tribune</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <time datetime="2026-12-24T00:45:01+00:00" data-pub-iso="2026-12-24T00:45:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 08:45 · 3小时前">🕒 3小时前</time>
+                    <time datetime="2026-12-24T00:45:01+00:00" data-pub-iso="2026-12-24T00:45:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 08:45 · 4小时前">🕒 4小时前</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/zh/news/dac63d1cbafb88d3" onclick="handleNewsTitleClick('dac63d1cbafb88d3', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1976,7 +2035,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Washington Post</span>
-                      <time datetime="2026-12-24T00:25:00+00:00" data-pub-iso="2026-12-24T00:25:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 08:25 · 3小时前">🕒 3小时前</time>
+                      <time datetime="2026-12-24T00:25:00+00:00" data-pub-iso="2026-12-24T00:25:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 08:25 · 4小时前">🕒 4小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/d318c078029512fe" onclick="handleNewsTitleClick('d318c078029512fe', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2007,7 +2066,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Bloomberg</span>
-                      <time datetime="2026-12-23T23:50:01+00:00" data-pub-iso="2026-12-23T23:50:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:50 · 4小时前">🕒 4小时前</time>
+                      <time datetime="2026-12-23T23:50:01+00:00" data-pub-iso="2026-12-23T23:50:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:50 · 5小时前">🕒 5小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/5024e250c02497f8" onclick="handleNewsTitleClick('5024e250c02497f8', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2038,7 +2097,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ TechCrunch</span>
-                      <time datetime="2026-12-23T23:25:00+00:00" data-pub-iso="2026-12-23T23:25:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:25 · 4小时前">🕒 4小时前</time>
+                      <time datetime="2026-12-23T23:25:00+00:00" data-pub-iso="2026-12-23T23:25:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:25 · 5小时前">🕒 5小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/5347ff6392eb1150" onclick="handleNewsTitleClick('5347ff6392eb1150', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2069,7 +2128,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ CNBC</span>
-                      <time datetime="2026-12-23T23:00:45+00:00" data-pub-iso="2026-12-23T23:00:45+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:00 · 5小时前">🕒 5小时前</time>
+                      <time datetime="2026-12-23T23:00:45+00:00" data-pub-iso="2026-12-23T23:00:45+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 07:00 · 6小时前">🕒 6小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/93f510857b24cfe2" onclick="handleNewsTitleClick('93f510857b24cfe2', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2100,7 +2159,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Information</span>
-                      <time datetime="2026-12-23T21:55:02+00:00" data-pub-iso="2026-12-23T21:55:02+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 05:55 · 6小时前">🕒 6小时前</time>
+                      <time datetime="2026-12-23T21:55:02+00:00" data-pub-iso="2026-12-23T21:55:02+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 05:55 · 7小时前">🕒 7小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/90315b3e74c0f9ab" onclick="handleNewsTitleClick('90315b3e74c0f9ab', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2131,7 +2190,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ TechCrunch</span>
-                      <time datetime="2026-12-23T21:05:03+00:00" data-pub-iso="2026-12-23T21:05:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 05:05 · 7小时前">🕒 7小时前</time>
+                      <time datetime="2026-12-23T21:05:03+00:00" data-pub-iso="2026-12-23T21:05:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 05:05 · 8小时前">🕒 8小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/cf7659a4ad84f4ff" onclick="handleNewsTitleClick('cf7659a4ad84f4ff', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2162,7 +2221,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-23T20:23:10+00:00" data-pub-iso="2026-12-23T20:23:10+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 04:23 · 7小时前">🕒 7小时前</time>
+                      <time datetime="2026-12-23T20:23:10+00:00" data-pub-iso="2026-12-23T20:23:10+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 04:23 · 8小时前">🕒 8小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/7127dc0d8f0007af" onclick="handleNewsTitleClick('7127dc0d8f0007af', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2193,7 +2252,7 @@ https://blog.cloudflare.com/t...</p>
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Financial Times</span>
-                      <time datetime="2026-12-23T19:28:30+00:00" data-pub-iso="2026-12-23T19:28:30+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 03:28 · 8小时前">🕒 8小时前</time>
+                      <time datetime="2026-12-23T19:28:30+00:00" data-pub-iso="2026-12-23T19:28:30+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 03:28 · 9小时前">🕒 9小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/3db235a7546c38e2" onclick="handleNewsTitleClick('3db235a7546c38e2', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2254,7 +2313,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+35.03%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+34.93%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2270,7 +2329,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+29.62%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+29.53%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2286,7 +2345,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+28.95%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+28.79%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2298,11 +2357,11 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">4</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Sonnet 5.6 (Max)">Claude Sonnet 5.6 (Max)</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Opus 5.6 (High)">Claude Opus 5.6 (High)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+24.80%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+26.50%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2314,27 +2373,27 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">5</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Neon (xHigh)">Gemini 4 Neon (xHigh)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Sonnet 5.6 (Max)">Claude Sonnet 5.6 (Max)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+23.86%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+24.12%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
                 <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">⚡ 全球Top 5 · Google 顶级Agent认知基座</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">⚡ 全球Top 5 · Anthropic 顶级Agent认知基座</span>
                 </div>
               </div>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">6</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Carbon (High)">Gemini 4 Carbon (High)</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Neon (xHigh)">Gemini 4 Neon (xHigh)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+21.62%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+23.63%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2346,11 +2405,27 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">7</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Carbon (High)">Gemini 4 Carbon (High)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
+                  </div>
+                  <div class="text-right shrink-0 whitespace-nowrap">
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+21.45%</span>
+                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
+                  </div>
+                </div>
+                <div class="flex items-center pl-7 min-w-0">
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">💎 全球Top 10 · Google 顶尖生产力智能体</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
+                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
+                  <div class="flex items-center space-x-2 min-w-0 flex-1">
+                    <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">8</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6.3 Astra (Medium)">GPT-6.3 Astra (Medium)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+21.34%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+21.09%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2361,28 +2436,12 @@ https://blog.cloudflare.com/t...</p>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">8</span>
+                    <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">9</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Sonnet 5.5 (Max)">Claude Sonnet 5.5 (Max)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+19.17%</span>
-                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
-                  </div>
-                </div>
-                <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">💎 全球Top 10 · Anthropic 顶尖生产力智能体</span>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
-                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
-                  <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">9</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Opus 5.5 (High)">Claude Opus 5.5 (High)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
-                  </div>
-                  <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+19.00%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+19.04%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2394,27 +2453,27 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">10</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini Helium (xHigh)">Gemini Helium (xHigh)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Opus 5.5 (High)">Claude Opus 5.5 (High)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+18.43%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+18.74%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
                 <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">💎 全球Top 10 · Google 顶尖生产力智能体</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">💎 全球Top 10 · Anthropic 顶尖生产力智能体</span>
                 </div>
               </div>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">11</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Hydrogen (xHigh)">Gemini 4 Hydrogen (xHigh)</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini Helium (xHigh)">Gemini Helium (xHigh)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+16.71%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+18.34%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2426,11 +2485,27 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">12</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Gemini 4 Hydrogen (xHigh)">Gemini 4 Hydrogen (xHigh)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
+                  </div>
+                  <div class="text-right shrink-0 whitespace-nowrap">
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+16.51%</span>
+                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
+                  </div>
+                </div>
+                <div class="flex items-center pl-7 min-w-0">
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · Google 高性能智能体</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
+                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
+                  <div class="flex items-center space-x-2 min-w-0 flex-1">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">13</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6 Astra (Max)">GPT-6 Astra (Max)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+15.90%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+15.72%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2441,12 +2516,12 @@ https://blog.cloudflare.com/t...</p>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">13</span>
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">14</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Fable 5.1 (Max)">Claude Fable 5.1 (Max)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+15.49%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+15.31%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2457,28 +2532,12 @@ https://blog.cloudflare.com/t...</p>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">14</span>
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">15</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6.2 Astra (Max)">GPT-6.2 Astra (Max)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+15.02%</span>
-                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
-                  </div>
-                </div>
-                <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · OpenAI 高性能智能体</span>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
-                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
-                  <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">15</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6.1 Terra (Max)">GPT-6.1 Terra (Max)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
-                  </div>
-                  <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.73%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+14.72%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2490,16 +2549,16 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">16</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Kimi K3.2 Flash (Max)">Kimi K3.2 Flash (Max)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Moonshot</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6.1 Terra (Max)">GPT-6.1 Terra (Max)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.72%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.58%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
                 <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · Moonshot 高性能智能体</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · OpenAI 高性能智能体</span>
                 </div>
               </div>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
@@ -2510,7 +2569,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.66%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.46%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2526,7 +2585,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.17%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+13.11%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2542,7 +2601,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Google</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+12.95%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+12.70%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2558,7 +2617,7 @@ https://blog.cloudflare.com/t...</p>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+12.19%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+12.23%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2570,11 +2629,27 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">21</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Kimi K3.2 Flash (Max)">Kimi K3.2 Flash (Max)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Moonshot</span>
+                  </div>
+                  <div class="text-right shrink-0 whitespace-nowrap">
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+12.10%</span>
+                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
+                  </div>
+                </div>
+                <div class="flex items-center pl-7 min-w-0">
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · Moonshot 高性能智能体</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
+                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
+                  <div class="flex items-center space-x-2 min-w-0 flex-1">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">22</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="MiniMax-M4">MiniMax-M4</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Minimax</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+11.63%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+11.40%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2585,12 +2660,12 @@ https://blog.cloudflare.com/t...</p>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">22</span>
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">23</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6.1 Sol (Medium)">GPT-6.1 Sol (Medium)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+10.51%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+10.37%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2601,28 +2676,12 @@ https://blog.cloudflare.com/t...</p>
               <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">23</span>
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">24</span>
                     <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Opus 5 (Max)">Claude Opus 5 (Max)</span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+9.42%</span>
-                    <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
-                  </div>
-                </div>
-                <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · Anthropic 高性能智能体</span>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all group">
-                <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
-                  <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">24</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Fable 5 (High)">Claude Fable 5 (High)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
-                  </div>
-                  <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+8.48%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+8.84%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
@@ -2634,16 +2693,16 @@ https://blog.cloudflare.com/t...</p>
                 <div class="flex items-center justify-between w-full min-w-0 gap-1.5">
                   <div class="flex items-center space-x-2 min-w-0 flex-1">
                     <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">25</span>
-                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="GPT-6 Sol (Max)">GPT-6 Sol (Max)</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">OpenAI</span>
+                    <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate" title="Claude Fable 5 (High)">Claude Fable 5 (High)</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-800 shrink-0 notranslate">Anthropic</span>
                   </div>
                   <div class="text-right shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+7.70%</span>
+                    <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">+8.50%</span>
                     <span class="text-[9px] text-slate-500 ml-0.5 font-mono">Score</span>
                   </div>
                 </div>
                 <div class="flex items-center pl-7 min-w-0">
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · OpenAI 高性能智能体</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-medium truncate max-w-full border border-amber-500/20">🚀 全球前沿 · Anthropic 高性能智能体</span>
                 </div>
               </div>
             </div>
@@ -2676,6 +2735,34 @@ https://blog.cloudflare.com/t...</p>
               <button onclick="switchTab('videos')" id="link-all-videos" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">全部视频 →</button>
             </div>
             <div class="space-y-3" id="stream-videos">
+
+    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
+      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/6X8fgDmwF68?autoplay=1&rel=0', '【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西', 'youtube', 'https://www.youtube.com/watch?v=6X8fgDmwF68')">
+        <img src="https://i.ytimg.com/vi/6X8fgDmwF68/hqdefault.jpg" alt="【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
+            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
+            <span>Stefan 3D AI</span>
+          </div>
+          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+            【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西
+          </h4>
+        </div>
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/6X8fgDmwF68?autoplay=1&rel=0', '【48h 极客实测】Stefan 3D AI：这就是 140 亿代币和 24 小时 Claude Opus 5.6 可以创造的东西', 'youtube', 'https://www.youtube.com/watch?v=6X8fgDmwF68')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
+            影院播放 ▶
+          </button>
+          <a href="https://www.youtube.com/watch?v=6X8fgDmwF68" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            原片 ↗
+          </a>
+        </div>
+      </div>
+    </article>
 
     <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
       <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/YYw-xiP1His?autoplay=1&rel=0', '【48h 极客实测】Theo - t3.gg：人择剧，OpenAI 加入，2x 克劳德限制，以及一些 T3 代码工作的更新👀', 'youtube', 'https://www.youtube.com/watch?v=YYw-xiP1His')">
@@ -2760,34 +2847,6 @@ https://blog.cloudflare.com/t...</p>
         </div>
       </div>
     </article>
-
-    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
-      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/L5EoEbbXwsE?autoplay=1&rel=0', '【48h 教学】Mounaim RA：Claude Opus 5.6 + Muse 视频 2：针对初学者的完整 AI 视频教程', 'youtube', 'https://www.youtube.com/watch?v=L5EoEbbXwsE')">
-        <img src="https://i.ytimg.com/vi/L5EoEbbXwsE/hqdefault.jpg" alt="【48h 教学】Mounaim RA：Claude Opus 5.6 + Muse 视频 2：针对初学者的完整 AI 视频教程" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
-        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
-            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
-            <span>Mounaim RA</span>
-          </div>
-          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-            【48h 教学】Mounaim RA：Claude Opus 5.6 + Muse 视频 2：针对初学者的完整 AI 视频教程
-          </h4>
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/L5EoEbbXwsE?autoplay=1&rel=0', '【48h 教学】Mounaim RA：Claude Opus 5.6 + Muse 视频 2：针对初学者的完整 AI 视频教程', 'youtube', 'https://www.youtube.com/watch?v=L5EoEbbXwsE')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
-            影院播放 ▶
-          </button>
-          <a href="https://www.youtube.com/watch?v=L5EoEbbXwsE" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-            原片 ↗
-          </a>
-        </div>
-      </div>
-    </article>
             </div>
           </div>
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800/60">
@@ -2827,54 +2886,6 @@ https://blog.cloudflare.com/t...</p>
             </div>
             <div class="space-y-3" id="stream-tools">
 
-    <article onclick="openToolDetailModal('40debf5c8abf3903')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
-      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
-        </div>
-        <img src="/assets/tool-previews/40debf5c8abf3903.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/web-casa/divemakeup" alt="divemakeup" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
-        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
-          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">divemakeup</span>
-          </div>
-          <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run divemakeup</span>
-          </div>
-          <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.4k</span>
-          </div>
-        </div>
-        <div class="absolute top-2.5 right-2.5 z-10">
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +459 ★
-          </span>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">divemakeup</h4>
-            </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.4k</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            适用于 macOS 14+、Windows 和 Linux 的开源约 30 MB Go 替代 OpenAI Skydive — 实时语音、点击式屏幕注释、默认只
-          </p>
-        </div>
-        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +459 ★</span>
-          <a href="https://dive.makeup?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-            访问官网 ↗
-          </a>
-        </div>
-      </div>
-    </article>
-
     <article onclick="openToolDetailModal('c033e01ce67d18e4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
@@ -2897,7 +2908,7 @@ https://blog.cloudflare.com/t...</p>
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +843 ★
+            🚀 新晋黑马 · 本周 +848 ★
           </span>
         </div>
       </div>
@@ -2915,8 +2926,56 @@ https://blog.cloudflare.com/t...</p>
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +843 ★</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +848 ★</span>
           <a href="https://open-design.ai/studio/game?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            访问官网 ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article onclick="openToolDetailModal('2fdff8805d90c55d')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
+        </div>
+        <img src="/assets/tool-previews/2fdff8805d90c55d.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/wrong-nebula/sculta" alt="sculta" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
+          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">sculta</span>
+          </div>
+          <div class="my-auto text-xs text-slate-200">
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run sculta</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-mono">
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 37.0k</span>
+          </div>
+        </div>
+        <div class="absolute top-2.5 right-2.5 z-10">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
+            🚀 新晋黑马 · 本周 +12,066 ★
+          </span>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">sculta</h4>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 37.0k</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            用于 AI 代理的 1.2 MB 纯 Rust 3D 建模引擎，无头 Blender 的独立替代品：B-rep 建模、CLI 和 MCP 服务器
+          </p>
+        </div>
+        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +12,066 ★</span>
+          <a href="https://github.com/wrong-nebula/sculta?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             访问官网 ↗
           </a>
         </div>
@@ -2945,7 +3004,7 @@ https://blog.cloudflare.com/t...</p>
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +665 ★
+            🚀 新晋黑马 · 本周 +664 ★
           </span>
         </div>
       </div>
@@ -2963,7 +3022,7 @@ https://blog.cloudflare.com/t...</p>
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +665 ★</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +664 ★</span>
           <a href="https://github.com/anomalyco/baku?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             访问官网 ↗
           </a>
@@ -3087,6 +3146,27 @@ https://blog.cloudflare.com/t...</p>
     <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
       <div>
         <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 实战提示词</span>
+          <span class="font-mono text-slate-500">DeepSeek-R4 / Claude 5.5</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          竖屏微短剧（抖音/Reels）3秒爆点分镜剧本
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          聚焦该事件的最新进展、行业反响以及对人工智能技术落地与产业生态的深远影响
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          查看提示词 →
+        </a>
+      </div>
+    </article>
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
           <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ 深度工作流</span>
           <span class="font-mono text-slate-500">主流编程大模型通用 (Claude / GPT / DeepSeek 系列)</span>
         </div>
@@ -3146,27 +3226,6 @@ https://blog.cloudflare.com/t...</p>
         </a>
       </div>
     </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ 深度工作流</span>
-          <span class="font-mono text-slate-500">主流编程大模型通用 (Claude / GPT / DeepSeek 系列)</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          【GitHub 实战规范】story-skills (CLAUDE.md) 开源智能体工作流准则
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          来自 GitHub 高星项目 danjdewhurst/story-skills（578 ★）的一线 CLAUDE.md 实战规范：以 Markdown 形式编写端到端故事的代理技能，打包为 Codex 和 Claude Code 插件
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          查看提示词 →
-        </a>
-      </div>
-    </article>
             </div>
           </div>
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800/60">
@@ -3196,6 +3255,86 @@ https://blog.cloudflare.com/t...</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="stream-arxiv">
+
+    <a href="https://arxiv.org/abs/2612.39625" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
+      <div class="flex items-center justify-between text-[10px]">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.39625</span>
+        </div>
+        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
+      </div>
+      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
+        Agent-Venus：推进高效代理智能的能力安全前沿
+      </h4>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        由于基于 LLM 的代理在现实环境中承担长期任务，在紧凑模型规模下推进能力安全前沿仍然具有挑战性。更强的能力并不能确保安全执行，而...
+      </p>
+      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#LLM · 前沿突破</span>
+        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
+      </div>
+    </a>
+
+    <a href="https://arxiv.org/abs/2612.38306" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
+      <div class="flex items-center justify-between text-[10px]">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.38306</span>
+        </div>
+        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
+      </div>
+      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
+        WorldRUA：具有内置世界模型的零射击机器人使用代理
+      </h4>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        机器人使用代理让现成的语言模型代理通过软件操作机器人，无需机器人数据，也无需培训。然而，编码代理的能力很大程度上取决于它的环境：存储库保存......
+      </p>
+      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#AI Agent · 自主智能体工程</span>
+        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
+      </div>
+    </a>
+
+    <a href="https://arxiv.org/abs/2612.38982" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
+      <div class="flex items-center justify-between text-[10px]">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.38982</span>
+        </div>
+        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
+      </div>
+      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
+        SunyaWM：将柏拉图形式分解为共同产生的状态-动作流
+      </h4>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        视觉世界模型仍然相信柏拉图形式。潜在状态被视为一种理念，一种其自身的本质（svabhāva），先于并独立于它所服务的行动。然而我们发现了一个等级控制悖论，其中...
+      </p>
+      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#RL · 强化对齐与自博弈</span>
+        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
+      </div>
+    </a>
+
+    <a href="https://arxiv.org/abs/2612.36232" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
+      <div class="flex items-center justify-between text-[10px]">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.36232</span>
+        </div>
+        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
+      </div>
+      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
+        孔子4-T3PO：通过pareTo策略优化进行同步翻译
+      </h4>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        两阶段管道通过构建分段对齐的流监督并使用帕累托感知轨迹优化来平衡翻译质量和延迟来训练文本到文本同步翻译模型。
+      </p>
+      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#视觉理解 · 空间感知</span>
+        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
+      </div>
+    </a>
 
     <a href="https://arxiv.org/abs/2612.38896" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
       <div class="flex items-center justify-between text-[10px]">
@@ -3233,86 +3372,6 @@ https://blog.cloudflare.com/t...</p>
       </p>
       <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
         <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#BENCHMARK · 前沿突破</span>
-        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
-      </div>
-    </a>
-
-    <a href="https://arxiv.org/abs/2612.38228" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
-      <div class="flex items-center justify-between text-[10px]">
-        <div class="flex items-center space-x-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.38228</span>
-        </div>
-        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
-      </div>
-      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
-        门控和更高阶的 Delta 学习
-      </h4>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-        深度增量学习 (DDL) 纠正每个子层的一个键值预测，使与键正交的方向上的残差状态保持不变。我们从常见的加权岭回归对象中得出两个扩展......
-      </p>
-      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#AI · 前沿突破</span>
-        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
-      </div>
-    </a>
-
-    <a href="https://arxiv.org/abs/2612.37032" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
-      <div class="flex items-center justify-between text-[10px]">
-        <div class="flex items-center space-x-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.37032</span>
-        </div>
-        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
-      </div>
-      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
-        Touch-AoE：以自我为中心的手部操作的联合触觉和几何建模
-      </h4>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-        FeelFormer 联合预测来自以自我为中心的 RGB 视频的手部姿势、表面交互、接触和触觉响应，提高准确性并推广到新物体。
-      </p>
-      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#视频生成 · 时空建模</span>
-        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
-      </div>
-    </a>
-
-    <a href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
-      <div class="flex items-center justify-between text-[10px]">
-        <div class="flex items-center space-x-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.37536</span>
-        </div>
-        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
-      </div>
-      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
-        学习要记住什么：长期人工智能代理的专用内存编写器
-      </h4>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-        MemoraX W1 内存写入模型使用具有质量和长度奖励的两阶段监督和强化学习来生成结构化内存，而高效写入器则减少了序列化内存标记和离线...
-      </p>
-      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#AI Agent · 自主智能体工程</span>
-        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
-      </div>
-    </a>
-
-    <a href="https://arxiv.org/abs/2612.29884" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
-      <div class="flex items-center justify-between text-[10px]">
-        <div class="flex items-center space-x-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.29884</span>
-        </div>
-        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">12-24 · HF Daily</span>
-      </div>
-      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
-        Sandswap：用于毫秒级 AI 代理沙箱的计算磁盘解耦 tinyVM 池
-      </h4>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-        AI 代理在秒级 LLM 等待之间执行毫秒级工作。裸机 Claude Code 跟踪使不匹配变得具体：LLM 调用 54.31 秒，独占工具执行 0.30 秒，Python 源代码 1.1-1.3 毫秒……
-      </p>
-      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#LLM · 前沿突破</span>
         <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
       </div>
     </a>
