@@ -229,8 +229,11 @@ export function extractStorySignals(article) {
   }
 
   const rawTs = article?.published_at ? Date.parse(String(article.published_at)) : NaN;
+  const rawCluster = String(article?.event_cluster_id || "").trim();
+  const clusterId = rawCluster && !rawCluster.startsWith("singleton_") ? rawCluster : "";
   return {
     empty: false,
+    clusterId,
     titleTokens: tokenizeEn(titleEn),
     sumTokens: tokenizeEn(`${titleEn} ${summaryEn}`),
     entities,
@@ -245,6 +248,9 @@ export function areSameStory(articleA, articleB) {
   const sigB = articleB?.empty !== undefined ? articleB : extractStorySignals(articleB);
 
   if (sigA.empty || sigB.empty) return false;
+  if (sigA.clusterId && sigB.clusterId && sigA.clusterId === sigB.clusterId) {
+    return true;
+  }
   if (Number.isFinite(sigA.ts) && Number.isFinite(sigB.ts)) {
     if (Math.abs(sigA.ts - sigB.ts) > 48 * 3600 * 1000) {
       return false;
@@ -423,7 +429,9 @@ export function rankAndDisperseNews(
     excludeFollowups = false,
   } = {}
 ) {
-  const valid = (Array.isArray(articles) ? articles : []).filter(Boolean);
+  const valid = (Array.isArray(articles) ? articles : []).filter(
+    (a) => a && !a.summary_mismatch_blocked && !a.url_slug_conflict && !Number(a.is_price_stub || 0)
+  );
   if (!valid.length) {
     return {
       ordered: [],

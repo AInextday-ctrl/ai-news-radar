@@ -394,6 +394,84 @@ class TestTelegramSync(unittest.TestCase):
         }
         self.assertIsNotNone(transform_item_for_worker(genuine_vip, default_category="celebrity"))
 
+    def test_schema_v11_finance_passthrough_and_p0_blocking(self) -> None:
+        from scripts.telegram_sync import transform_item_for_worker
+
+        blocked = transform_item_for_worker(
+            {
+                "id": "blk1",
+                "category": "finance",
+                "source": "Bloomberg",
+                "title_en": "Seychelles Central Bank Holds Key Interest Rate at 1.75%",
+                "summary_en": "",
+                "paragraphs": ["State Bank of Pakistan left policy rate at 12%."] * 3,
+                "summary_mismatch_blocked": True,
+                "url": "https://www.bloomberg.com/news/articles/2026-12-23/seychelles",
+            },
+            default_category="finance",
+        )
+        self.assertIsNone(blocked)
+
+        slug_bad = transform_item_for_worker(
+            {
+                "id": "blk2",
+                "category": "finance",
+                "source": "Reuters",
+                "title_en": "Bank of Canada reached consensus to raise interest rate",
+                "paragraphs": ["BoC raised rates."] * 3,
+                "url_slug_conflict": True,
+                "url": "https://www.reuters.com/cut-interest-rate-2026-12-23",
+            },
+            default_category="finance",
+        )
+        self.assertIsNone(slug_bad)
+
+        price_stub = transform_item_for_worker(
+            {
+                "id": "blk3",
+                "category": "finance",
+                "source": "Fortune",
+                "title_en": "Current price of Bitcoin for Dec. 23, 2026",
+                "paragraphs": ["At 7 a.m. Eastern Time today, one Bitcoin is priced at $47,189."] * 3,
+                "is_price_stub": True,
+                "url": "https://fortune.com/article/price-of-bitcoin-12-23-2026",
+            },
+            default_category="finance",
+        )
+        self.assertIsNone(price_stub)
+
+        valid_v11 = transform_item_for_worker(
+            {
+                "id": "okv11",
+                "category": "finance",
+                "source": "Financial Times",
+                "title_en": "Bank of England to raise rates in February and then pause",
+                "title_zh": "高盛资产管理：英国央行或于2月加息随后暂停",
+                "summary_en": "Goldman Sachs Asset Management expects a hike in February.",
+                "paragraphs": ["GSAM expects the BoE to hike.", "Inflation remains sticky.", "Pause follows."] ,
+                "quality_score": 73.6,
+                "quality_grade": "A",
+                "event_cluster_id": "boe_feb_rate_call",
+                "evidence_tier": "ANALYST_CALL",
+                "issuer_entity": "Goldman Sachs Asset Management",
+                "event_time_utc": "2026-12-23T00:00:00+00:00",
+                "asset_sentiment": {"DXY": 0.2, "SPX": -0.1, "BTC": 0.0},
+                "is_price_stub": False,
+                "is_opinion_or_video": False,
+                "url": "https://www.ft.com/content/test-v11",
+                "raw_published_at": "2026-12-23T05:30:02+00:00",
+            },
+            default_category="finance",
+        )
+        self.assertIsNotNone(valid_v11)
+        assert valid_v11 is not None
+        self.assertEqual(valid_v11["event_cluster_id"], "boe_feb_rate_call")
+        self.assertEqual(valid_v11["evidence_tier"], "ANALYST_CALL")
+        self.assertEqual(valid_v11["issuer_entity"], "Goldman Sachs Asset Management")
+        self.assertEqual(valid_v11["event_time_utc"], "2026-12-23T00:00:00+00:00")
+        self.assertEqual(valid_v11["asset_sentiment"]["DXY"], 0.2)
+        self.assertFalse(valid_v11["is_price_stub"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,7 @@ import {
 } from "./db.js";
 import {
   formatEditorialListItem,
+  formatEvidenceTierTag,
   formatVipHeadlineItem,
   stripRedundantTweetPrefix,
   TRACK_DIVIDER_AI,
@@ -586,10 +587,11 @@ export async function buildFinanceScheduledMessage(
       const a = visibleItems[i];
       const qScore = Number(a.quality_score || 0);
       const qTag = qScore > 0 ? ` · ⭐${Math.round(qScore)}` : "";
+      const tierTag = formatEvidenceTierTag(a.evidence_tier, a.issuer_entity, a.source);
       prefixLines.push(
         formatEditorialListItem({
           index: i + 1,
-          sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}${tierTag}${qTag}`,
           title: capDigestHeadline(finTitleOf(a), titleCap),
           url: buildFinanceRealtimeDeepLink(env, a.id),
           lang,
@@ -788,10 +790,11 @@ export async function buildFinanceBreakingFlashMessage(
     for (let i = 0; i < selected.length; i += 1) {
       const a = selected[i];
       const qTag = Number(a.quality_score || 0) > 0 ? ` · ⭐${Math.round(Number(a.quality_score))}` : "";
+      const tierTag = formatEvidenceTierTag(a.evidence_tier, a.issuer_entity, a.source);
       prefixLines.push(
         formatEditorialListItem({
           index: i + 1,
-          sourceName: `🏦 ${localizeSource(a.source, lang)}${qTag}`,
+          sourceName: `🏦 ${localizeSource(a.source, lang)}${tierTag}${qTag}`,
           title: capDigestHeadline(titleOf(a), titleCap),
           url: buildFinanceRealtimeDeepLink(env, a.id),
           lang,

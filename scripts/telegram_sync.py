@@ -505,8 +505,10 @@ def transform_item_for_worker(
     summary_en_val = str(item.get("summary_en") or "")[:600]
     summary_zh_val = str(item.get("summary_zh") or "")[:600]
 
-    # Never allow paywall/subscription barrier text or syndication broker disclaimers into Telegram D1!
+    # Never allow paywall/subscription barrier text, syndication broker disclaimers, or P0 integrity-blocked records into Telegram D1!
     if cat in {"news", "finance"}:
+        if item.get("summary_mismatch_blocked") or item.get("url_slug_conflict") or item.get("is_price_stub"):
+            return None
         probe_texts = [body_en_val, body_zh_val, summary_en_val, summary_zh_val] + [str(b) for b in bullets_en + bullets_zh]
         if any(is_paywall_or_login_noise(t_str) for t_str in probe_texts if t_str):
             return None
@@ -529,6 +531,8 @@ def transform_item_for_worker(
         quality_score_val = float(q_meta["quality_score"])
         quality_grade_val = str(q_meta["quality_grade"])
 
+    raw_asset_sent = item.get("asset_sentiment")
+    asset_sent_val = raw_asset_sent if isinstance(raw_asset_sent, dict) else {}
     return {
         "id": item_id,
         "category": cat,
@@ -548,6 +552,15 @@ def transform_item_for_worker(
         "inline_videos": inline_videos,
         "quality_score": round(quality_score_val, 1),
         "quality_grade": quality_grade_val,
+        "event_cluster_id": str(item.get("event_cluster_id") or "")[:96],
+        "evidence_tier": str(item.get("evidence_tier") or "")[:32],
+        "issuer_entity": str(item.get("issuer_entity") or "")[:80],
+        "event_time_utc": str(item.get("event_time_utc") or "")[:40],
+        "asset_sentiment": asset_sent_val,
+        "is_price_stub": bool(item.get("is_price_stub", False)),
+        "is_opinion_or_video": bool(item.get("is_opinion_or_video", False)),
+        "summary_mismatch_blocked": bool(item.get("summary_mismatch_blocked", False)),
+        "url_slug_conflict": bool(item.get("url_slug_conflict", False)),
         "source_url": str(item.get("url") or "").strip(),
         "web_url": "",
         "author": author_field,

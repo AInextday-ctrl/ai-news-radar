@@ -73,6 +73,27 @@ export async function ensureDualTrackSchema(env) {
       if (!artCols.includes("quality_grade")) {
         await env.DB.prepare("ALTER TABLE articles ADD COLUMN quality_grade TEXT NOT NULL DEFAULT ''").run();
       }
+      if (!artCols.includes("event_cluster_id")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN event_cluster_id TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!artCols.includes("evidence_tier")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN evidence_tier TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!artCols.includes("issuer_entity")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN issuer_entity TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!artCols.includes("event_time_utc")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN event_time_utc TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!artCols.includes("asset_sentiment")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN asset_sentiment TEXT NOT NULL DEFAULT '{}'").run();
+      }
+      if (!artCols.includes("is_price_stub")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN is_price_stub INTEGER NOT NULL DEFAULT 0").run();
+      }
+      if (!artCols.includes("is_opinion_or_video")) {
+        await env.DB.prepare("ALTER TABLE articles ADD COLUMN is_opinion_or_video INTEGER NOT NULL DEFAULT 0").run();
+      }
     }
   } catch {
     // non-fatal on mock/restricted DB handles

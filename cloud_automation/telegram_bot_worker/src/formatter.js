@@ -125,6 +125,26 @@ export function formatSingleBulletHtml(rawBullet = "", lang = "en") {
 }
 
 /**
+ * Formats a concise pure-English evidence tier pill for finance channel headers
+ * (e.g. ANALYST_CALL + GSAM -> " · ANALYST:GSAM", POLICY_GUIDANCE -> " · POLICY").
+ */
+export function formatEvidenceTierTag(evidenceTier = "", issuerEntity = "", sourceName = "") {
+  const tier = String(evidenceTier || "").trim().toUpperCase();
+  if (!tier || tier === "HARD_FACT") return "";
+  const issuer = String(issuerEntity || "").trim();
+  if (tier === "ANALYST_CALL") {
+    const shortIss = issuer && issuer.toLowerCase() !== String(sourceName || "").trim().toLowerCase()
+      ? issuer.replace(/Goldman Sachs Asset Management/i, "GSAM").slice(0, 14)
+      : "";
+    return shortIss ? ` · ${shortIss}` : " · CALL";
+  }
+  if (tier === "POLICY_GUIDANCE") return " · POLICY";
+  if (tier === "DEVELOPING_REPORT") return " · REPORT";
+  if (tier === "PRICE_RECAP") return " · RECAP";
+  return "";
+}
+
+/**
  * Formats an article's cover photo caption (<= 1010 chars) with editorial hierarchy.
  */
 export function formatArticleCaptionHtml({

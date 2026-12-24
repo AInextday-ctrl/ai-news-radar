@@ -237,6 +237,7 @@
     const items = (wireData && wireData.items) || [];
     const q = searchQuery.trim().toLowerCase();
     filteredItems = items.filter((it) => {
+      if (it.summary_mismatch_blocked || it.url_slug_conflict) return false;
       if (activeSector !== 'all' && it.sector !== activeSector) return false;
       if (activeSource !== 'all' && it.source !== activeSource) return false;
       const sig = it.trading_signals || {};
@@ -247,7 +248,8 @@
       if (q) {
         const hay = [
           it.title_zh, it.title_en, it.summary_zh, it.summary_en,
-          it.source, (sig.related_assets || []).join(' '), (sig.macro_events || []).join(' ')
+          it.source, it.issuer_entity, it.evidence_tier,
+          (sig.related_assets || []).join(' '), (sig.macro_events || []).join(' ')
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -269,10 +271,49 @@
     return `<span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded border ${cls}">⭐ ${escapeHtml(grade)} ${Math.round(q)}</span>`;
   }
 
+  function buildEvidenceBadge(item) {
+    const tier = String(item.evidence_tier || '').toUpperCase();
+    if (!tier) return '';
+    const labelsZh = {
+      HARD_FACT: '官方事实',
+      POLICY_GUIDANCE: '政策表态',
+      DEVELOPING_REPORT: '消息报道',
+      ANALYST_CALL: '机构观点',
+      PRICE_RECAP: '行情播报',
+      NOISE: '观点/杂讯'
+    };
+    const labelsEn = {
+      HARD_FACT: 'FACT',
+      POLICY_GUIDANCE: 'POLICY',
+      DEVELOPING_REPORT: 'REPORT',
+      ANALYST_CALL: 'ANALYST',
+      PRICE_RECAP: 'RECAP',
+      NOISE: 'NOISE'
+    };
+    const clsMap = {
+      HARD_FACT: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+      POLICY_GUIDANCE: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30',
+      DEVELOPING_REPORT: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30',
+      ANALYST_CALL: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/30',
+      PRICE_RECAP: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/25',
+      NOISE: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25'
+    };
+    const lbl = (deskLang === 'zh' ? labelsZh[tier] : labelsEn[tier]) || tier;
+    const issuer = String(item.issuer_entity || '').trim();
+    const showIssuer = issuer && issuer.toLowerCase() !== String(item.source || '').trim().toLowerCase() && (tier === 'ANALYST_CALL' || tier === 'POLICY_GUIDANCE');
+    const suffix = showIssuer ? ` · ${issuer.replace(/Goldman Sachs Asset Management/i, 'GSAM').slice(0, 18)}` : '';
+    return `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${clsMap[tier] || clsMap.DEVELOPING_REPORT}">${escapeHtml(lbl + suffix)}</span>`;
+  }
+
   function buildSignalBadges(item) {
     const t = I18N[deskLang];
     const sig = item.trading_signals || {};
     const qBadge = buildQualityBadge(item);
+    const evBadge = buildEvidenceBadge(item);
+    const srcCnt = Number(item.source_count || 1);
+    const clusterBadge = srcCnt > 1
+      ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25">🔗 ${srcCnt}${deskLang === 'zh' ? '源' : 'x'}</span>`
+      : '';
     const hasVid = Boolean(item.video_url || (Array.isArray(item.inline_videos) && item.inline_videos.length));
     const vidBadge = hasVid
       ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded border bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30">🎬 VIDEO</span>'
@@ -288,16 +329,33 @@
     const impClass = imp === 'high'
       ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
       : 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25';
-    const assets = (sig.related_assets || []).slice(0, 3).map((a) =>
-      `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">${escapeHtml(a)}</span>`
-    ).join('');
+
+    // Per-asset directional pills when Schema 1.1 `asset_sentiment` has non-zero entries
+    const asObj = item.asset_sentiment && typeof item.asset_sentiment === 'object' ? item.asset_sentiment : null;
+    const asEntries = asObj
+      ? Object.entries(asObj).filter(([, v]) => Math.abs(Number(v || 0)) >= 0.1).sort((a, b) => Math.abs(Number(b[1])) - Math.abs(Number(a[1]))).slice(0, 4)
+      : [];
+    const assetsHtml = asEntries.length
+      ? asEntries.map(([sym, val]) => {
+        const n = Number(val);
+        const cls = n > 0
+          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+          : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30';
+        const arrow = n > 0 ? '▲+' : '▼';
+        return `<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${cls}">${escapeHtml(sym)} ${arrow}${n.toFixed(2)}</span>`;
+      }).join('')
+      : (sig.related_assets || []).slice(0, 3).map((a) =>
+        `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">${escapeHtml(a)}</span>`
+      ).join('');
     return `
       <div class="flex items-center gap-1.5 flex-wrap pt-1">
         ${qBadge}
+        ${evBadge}
+        ${clusterBadge}
         ${vidBadge}
         <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${sentClass}">${escapeHtml(sentLabel)}</span>
         <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${impClass}">${escapeHtml(t.impactMap[imp] || imp)}</span>
-        ${assets}
+        ${assetsHtml}
       </div>
     `;
   }
@@ -352,8 +410,10 @@
       `;
     }
 
+    const isLowTier = Boolean(item.is_price_stub || item.is_opinion_or_video || item.evidence_tier === 'PRICE_RECAP' || item.evidence_tier === 'NOISE');
+    const dimCls = isLowTier ? ' opacity-70' : '';
     return `
-      <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 group border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto" style="min-height: 156px;" onclick="openFinanceModal('${escapeHtml(item.id)}')">
+      <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 group border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto${dimCls}" style="min-height: 156px;" onclick="openFinanceModal('${escapeHtml(item.id)}')">
         ${hasImg ? `
           <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 relative shrink-0 self-start shadow-xs">
             <img src="${escapeHtml(item.image_url)}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.onerror=null;var p=this.closest('a')||this.parentElement;if(p)p.style.display='none';">
@@ -650,15 +710,25 @@
     const payload = {
       id: activeModalItem.id,
       published_at: activeModalItem.raw_published_at,
+      event_time_utc: activeModalItem.event_time_utc || '',
       source: activeModalItem.source,
+      issuer_entity: activeModalItem.issuer_entity || '',
+      evidence_tier: activeModalItem.evidence_tier || '',
       sector: activeModalItem.sector,
       title_en: activeModalItem.title_en,
       sentiment: sig.sentiment,
       sentiment_score: sig.sentiment_score,
+      asset_sentiment: activeModalItem.asset_sentiment || {},
       impact_level: sig.impact_level,
       crypto_relevance: sig.crypto_relevance,
       related_assets: sig.related_assets,
       macro_events: sig.macro_events,
+      event_cluster_id: activeModalItem.event_cluster_id || '',
+      source_count: activeModalItem.source_count || 1,
+      is_price_stub: Boolean(activeModalItem.is_price_stub),
+      is_opinion_or_video: Boolean(activeModalItem.is_opinion_or_video),
+      url_slug_conflict: Boolean(activeModalItem.url_slug_conflict),
+      integrity_flags: activeModalItem.integrity_flags || [],
       market_impact_en: ai.market_impact_en || '',
       url: activeModalItem.url
     };

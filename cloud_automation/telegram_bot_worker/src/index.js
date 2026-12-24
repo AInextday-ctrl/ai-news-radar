@@ -125,7 +125,14 @@ async function handleArticleSync(request, env) {
       .first();
 
     const cat = String(item.category || "news");
+    if ((cat === "finance" || cat === "news") && (item.summary_mismatch_blocked || item.url_slug_conflict)) {
+      continue;
+    }
     const isPrem = cat === "finance" || isPremiumSource(item.source, Boolean(item.is_paywalled || item.is_premium)) ? 1 : 0;
+    const assetSentJson =
+      item.asset_sentiment && typeof item.asset_sentiment === "object"
+        ? JSON.stringify(item.asset_sentiment)
+        : "{}";
     const row = {
       id: String(item.id),
       category: cat,
@@ -145,6 +152,13 @@ async function handleArticleSync(request, env) {
       inline_videos: JSON.stringify(Array.isArray(item.inline_videos) ? item.inline_videos : []),
       quality_score: Number(item.quality_score || 0) || 0,
       quality_grade: String(item.quality_grade || ""),
+      event_cluster_id: String(item.event_cluster_id || ""),
+      evidence_tier: String(item.evidence_tier || ""),
+      issuer_entity: String(item.issuer_entity || ""),
+      event_time_utc: String(item.event_time_utc || ""),
+      asset_sentiment: assetSentJson,
+      is_price_stub: item.is_price_stub ? 1 : 0,
+      is_opinion_or_video: item.is_opinion_or_video ? 1 : 0,
       source_url: String(item.source_url || ""),
       web_url: String(item.web_url || ""),
       author: String(item.author || ""),
@@ -158,8 +172,9 @@ async function handleArticleSync(request, env) {
          (id, category, source, is_premium, title_en, title_zh, summary_en, summary_zh,
           bullets_en, bullets_zh, body_en, body_zh, cover_image, inline_images,
           video_url, inline_videos, quality_score, quality_grade,
+          event_cluster_id, evidence_tier, issuer_entity, event_time_utc, asset_sentiment, is_price_stub, is_opinion_or_video,
           source_url, web_url, author, published_at, synced_at, pushed_public, pushed_vip)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
       )
         .bind(
           row.id,
@@ -180,6 +195,13 @@ async function handleArticleSync(request, env) {
           row.inline_videos,
           row.quality_score,
           row.quality_grade,
+          row.event_cluster_id,
+          row.evidence_tier,
+          row.issuer_entity,
+          row.event_time_utc,
+          row.asset_sentiment,
+          row.is_price_stub,
+          row.is_opinion_or_video,
           row.source_url,
           row.web_url,
           row.author,
@@ -198,6 +220,7 @@ async function handleArticleSync(request, env) {
           source = ?, is_premium = ?, title_en = ?, title_zh = ?, summary_en = ?, summary_zh = ?,
           bullets_en = ?, bullets_zh = ?, body_en = ?, body_zh = ?, cover_image = ?, inline_images = ?,
           video_url = ?, inline_videos = ?, quality_score = ?, quality_grade = ?,
+          event_cluster_id = ?, evidence_tier = ?, issuer_entity = ?, event_time_utc = ?, asset_sentiment = ?, is_price_stub = ?, is_opinion_or_video = ?,
           source_url = ?, web_url = ?, author = ?, published_at = ?, synced_at = ?
          WHERE id = ?`
       )
@@ -218,6 +241,13 @@ async function handleArticleSync(request, env) {
           row.inline_videos,
           row.quality_score,
           row.quality_grade,
+          row.event_cluster_id,
+          row.evidence_tier,
+          row.issuer_entity,
+          row.event_time_utc,
+          row.asset_sentiment,
+          row.is_price_stub,
+          row.is_opinion_or_video,
           row.source_url,
           row.web_url,
           row.author,

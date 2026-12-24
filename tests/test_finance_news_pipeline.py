@@ -1020,6 +1020,125 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         ):
             self.assertIn(key, rec)
 
+    def test_trafilatura_htmldate_and_editorial_dom_drift_gate(self) -> None:
+        from crawlers.editorial_dom import (
+            extract_paragraphs_with_trafilatura,
+            extract_structured_article,
+            extract_verified_html_date,
+            fetch_syndication_corroboration,
+        )
+
+        # 1. htmldate parses tricky EU/US syndicated lead dates accurately
+        self.assertEqual(
+            extract_verified_html_date("<html><body><p>ECB Update Fiona Craig 7 December 2026 1 min read</p></body></html>"),
+            "2026-12-07",
+        )
+        self.assertEqual(
+            extract_verified_html_date("<html><body><p>The Morning Bull - Thursday, 5 Nov 2026 UK markets open.</p></body></html>"),
+            "2026-11-05",
+        )
+
+        # 2. trafilatura extracts clean body when non-standard HTML skips classic containers
+        dirty_html = (
+            "<html><head><title>Fed Holds Rates</title></head><body>"
+            "<nav>Home Markets Crypto Sign in</nav>"
+            "<div>"
+            "<p>The Federal Reserve held its benchmark interest rate steady at 4.25% to 4.50% on Wednesday, citing sticky inflation.</p>"
+            "<p>Chair Jerome Powell told reporters that policymakers need greater confidence before adjusting policy.</p>"
+            "<p>Two-year Treasury yields climbed 6 basis points after the release while the dollar firmed.</p>"
+            "</div>"
+            "<aside>Sign up for our newsletter! Missed Nvidia in 2009?</aside>"
+            "</body></html>"
+        )
+        traf_paras = extract_paragraphs_with_trafilatura(dirty_html, url="https://example.com/fed")
+        self.assertGreaterEqual(len(traf_paras), 2)
+        self.assertFalse(any("Missed Nvidia" in p for p in traf_paras))
+
+        # 3. extract_structured_article fills missing date via htmldate
+        parsed = extract_structured_article(
+            html_text=dirty_html.replace("</head>", "</head>").replace("<body>", "<body><p>Published 22 December 2026</p>"),
+            url="https://example.com/fed",
+            source_name="Example",
+            domain="example.com",
+            body_selectors=(".nonexistent-body-cls",),
+        )
+        self.assertIsNotNone(parsed["published_at"])
+        self.assertTrue(str(parsed["published_at"]).startswith("2026-12-22"))
+
+        # 4. fetch_syndication_corroboration drops stale reprints via htmldate drift gate
+        rss_xml = (
+            "<rss><channel><item>"
+            "<title>Japan Debt Servicing Costs Hit Record Trillion</title>"
+            "<link>https://openwire.example.com/japan-debt</link>"
+            "<source>OpenWire</source>"
+            "</item></channel></rss>"
+        )
+        stale_page_html = (
+            "<html><head><meta property='article:published_time' content='2026-08-26T00:00:00Z'></head>"
+            "<body><article>"
+            "<p>Japan debt servicing costs hit a record ¥36.6 trillion on Aug 26, 2026 in the initial budget request.</p>"
+            "<p>Interest payments rose sharply to ¥16.6 trillion amid elevated global bond yields.</p>"
+            "<p>Redemptions accounted for ¥20 trillion of the total request according to documents.</p>"
+            "</article></body></html>"
+        )
+
+        class _FakeResp:
+            status_code = 200
+            text = rss_xml
+
+        with patch("crawlers.editorial_dom.cffi_requests") as mock_cffi, \
+             patch("crawlers.editorial_dom.fetch_html_multi_tier", return_value=(stale_page_html, "direct")):
+            mock_cffi.get.return_value = _FakeResp()
+            res = fetch_syndication_corroboration(
+                url="https://www.bloomberg.com/news/articles/2026-12-23/japan-debt-servicing-costs-hit-record",
+                title="Japan Debt Servicing Costs Hit Record Trillion",
+                source_domain="bloomberg.com",
+                expected_pub_date="2026-12-23",
+                max_date_drift_days=7,
+            )
+            self.assertEqual(res["paragraphs"], [])
+
+    def test_model2vec_event_clustering_unifies_paraphrases_and_isolates_foreign(self) -> None:
+        from scripts.finance_news_pipeline import assign_event_clusters
+
+        items = [
+            {
+                "id": "m1",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T01:00:00+00:00",
+                "title_en": "Bitcoin spot ETFs draw $1.4 billion in largest weekly inflow since launch",
+                "paragraphs": ["p1", "p2", "p3"],
+                "quality_score": 88.0,
+            },
+            {
+                "id": "m2",
+                "source": "The Block",
+                "raw_published_at": "2026-12-24T03:00:00+00:00",
+                "title_en": "US spot bitcoin funds post record $1.4B weekly net inflows",
+                "paragraphs": ["p1", "p2", "p3"],
+                "quality_score": 81.0,
+            },
+            {
+                "id": "m3",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-24T04:00:00+00:00",
+                "title_en": "Japan's central bank signals gradual tightening path in October minutes",
+                "paragraphs": ["p1", "p2", "p3"],
+                "quality_score": 80.0,
+            },
+            {
+                "id": "m4",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T05:00:00+00:00",
+                "title_en": "Bank of Canada deliberations show consensus to raise rates further",
+                "paragraphs": ["p1", "p2", "p3"],
+                "quality_score": 82.0,
+            },
+        ]
+        assign_event_clusters(items)
+        self.assertEqual(items[0]["event_cluster_id"], items[1]["event_cluster_id"])
+        self.assertNotEqual(items[2]["event_cluster_id"], items[3]["event_cluster_id"])
+
 
 if __name__ == "__main__":
     unittest.main()

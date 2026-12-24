@@ -53,6 +53,7 @@ import {
 } from "../src/db.js";
 import {
   formatArticleCaptionHtml,
+  formatEvidenceTierTag,
   formatTweetCardHtml,
   paginateArticleBody,
   splitIntoAiryParagraphs,
@@ -4891,4 +4892,86 @@ test("curateVipBriefingSlice drops low-score stubs and noisy celebrity tweets wh
   );
   assert.equal(mirrorRes.sentMirror, 0);
   assert.equal(mirrorRes.skippedMirror, 1);
+});
+
+test("Schema 1.1 Worker sync rejects blocked records, persists metadata, clusters by event_cluster_id, and formats evidence tags", async () => {
+  // 1. formatEvidenceTierTag
+  assert.equal(formatEvidenceTierTag("HARD_FACT", "U.S. Treasury", "Financial Times"), "");
+  assert.equal(formatEvidenceTierTag("ANALYST_CALL", "Goldman Sachs Asset Management", "Financial Times"), " · GSAM");
+  assert.equal(formatEvidenceTierTag("POLICY_GUIDANCE", "Federal Reserve", "Bloomberg"), " · POLICY");
+  assert.equal(formatEvidenceTierTag("DEVELOPING_REPORT", "China Commerce Ministry", "NYT"), " · REPORT");
+  assert.equal(formatEvidenceTierTag("PRICE_RECAP", "Fortune", "Fortune"), " · RECAP");
+
+  // 2. rankAndDisperseNews clusters by event_cluster_id, isolates singleton_*, and filters blocked/price stubs
+  const ranked = rankAndDisperseNews([
+    { id: "pce1", category: "finance", source: "Bloomberg", quality_score: 88, event_cluster_id: "us_pce_inflation_202611", title_en: "Core PCE Rises 0.2%", published_at: "2026-12-23T13:30:00Z" },
+    { id: "pce2", category: "finance", source: "Reuters", quality_score: 81, event_cluster_id: "us_pce_inflation_202611", title_en: "Fed favored gauge remained elevated", published_at: "2026-12-23T14:20:00Z" },
+    { id: "op1", category: "finance", source: "Barron's", quality_score: 53, event_cluster_id: "singleton_op1", title_en: "Why 2027 Is the Year to Buy Bonds Again", published_at: "2026-12-23T15:00:00Z" },
+    { id: "op2", category: "finance", source: "Fortune", quality_score: 52, event_cluster_id: "singleton_op2", title_en: "Give my village a share of the AI economy", published_at: "2026-12-23T15:30:00Z" },
+    { id: "blk1", category: "finance", source: "Bloomberg", quality_score: 90, summary_mismatch_blocked: true, title_en: "Seychelles vs Pakistan mismatch", published_at: "2026-12-23T16:00:00Z" },
+    { id: "slug1", category: "finance", source: "Reuters", quality_score: 85, url_slug_conflict: true, title_en: "cut vs raise conflict", published_at: "2026-12-23T16:10:00Z" },
+    { id: "px1", category: "finance", source: "Fortune", quality_score: 30, is_price_stub: 1, title_en: "Current price of Bitcoin", published_at: "2026-12-23T16:20:00Z" },
+  ]);
+  assert.equal(ranked.primaryLeads.some((a) => ["blk1", "slug1", "px1", "pce2"].includes(a.id)), false);
+  assert.ok(ranked.primaryLeads.some((a) => a.id === "pce1"));
+  assert.ok(ranked.primaryLeads.some((a) => a.id === "op1"));
+  assert.ok(ranked.primaryLeads.some((a) => a.id === "op2"));
+
+  // 3. /internal/sync route drops blocked records and persists Schema 1.1 columns
+  const insertedRows = [];
+  const mockEnv = {
+    SYNC_SECRET: "sec_v11",
+    WORKER_TRACK: "finance",
+    DB: {
+      prepare(sql) {
+        return {
+          _args: [],
+          bind(...args) { this._args = args; return this; },
+          async first() { return null; },
+          async all() { return { results: [] }; },
+          async run() {
+            if (sql.includes("INSERT INTO articles")) {
+              insertedRows.push({ sql, args: this._args });
+            }
+            return { success: true };
+          },
+        };
+      },
+    },
+  };
+  const req = new Request("https://worker.test/internal/sync", {
+    method: "POST",
+    headers: { Authorization: "Bearer sec_v11", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      mark_seeded_pushed: true,
+      items: [
+        { id: "fn_bad", category: "finance", source: "Bloomberg", title_en: "Bad mismatch", summary_mismatch_blocked: true },
+        { id: "fn_slug", category: "finance", source: "Reuters", title_en: "Slug bad", url_slug_conflict: true },
+        {
+          id: "fn_good",
+          category: "finance",
+          source: "Financial Times",
+          title_en: "Bank of England to raise rates in February",
+          event_cluster_id: "boe_feb_call",
+          evidence_tier: "ANALYST_CALL",
+          issuer_entity: "Goldman Sachs Asset Management",
+          event_time_utc: "2026-12-23T00:00:00Z",
+          asset_sentiment: { DXY: 0.2, SPX: -0.1 },
+          is_price_stub: false,
+          is_opinion_or_video: false,
+          quality_score: 73.6,
+          quality_grade: "A",
+        },
+      ],
+    }),
+  });
+  const resp = await worker.fetch(req, mockEnv, {});
+  assert.equal(resp.status, 200);
+  const data = await resp.json();
+  assert.equal(data.inserted, 1);
+  assert.equal(insertedRows.length, 1);
+  assert.ok(insertedRows[0].sql.includes("event_cluster_id"));
+  assert.ok(insertedRows[0].sql.includes("asset_sentiment"));
+  assert.ok(insertedRows[0].args.includes("ANALYST_CALL"));
+  assert.ok(insertedRows[0].args.includes("Goldman Sachs Asset Management"));
 });

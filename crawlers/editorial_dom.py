@@ -71,6 +71,89 @@ try:
 except ImportError:
     _gnews_dec = None
 
+try:
+    import trafilatura as _trafilatura
+
+    HAS_TRAFILATURA = True
+except ImportError:
+    _trafilatura = None
+    HAS_TRAFILATURA = False
+
+try:
+    from htmldate import find_date as _htmldate_find_date
+
+    HAS_HTMLDATE = True
+except ImportError:
+    _htmldate_find_date = None
+    HAS_HTMLDATE = False
+
+
+def extract_verified_html_date(
+    html_text: str,
+    url: str = "",
+    original_date: bool = True,
+) -> Optional[str]:
+    """Extract normalized YYYY-MM-DD publication/original date via htmldate (graceful no-op if unavailable)."""
+    if not HAS_HTMLDATE or _htmldate_find_date is None or not html_text:
+        return None
+    try:
+        found = _htmldate_find_date(
+            html_text,
+            url=url or None,
+            original_date=original_date,
+            outputformat="%Y-%m-%d",
+        )
+        return str(found).strip() if found else None
+    except Exception:
+        return None
+
+
+def _extract_expected_date_from_url(url: str) -> Optional[str]:
+    """Extract explicit YYYY-MM-DD anchor embedded in publisher article URLs (Bloomberg/NYT/Reuters/etc.)."""
+    if not url:
+        return None
+    m = re.search(r"/(20\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\d|3[01])(?:/|-|$|\?)", url)
+    if not m:
+        return None
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+
+
+def extract_paragraphs_with_trafilatura(
+    html_text: str,
+    url: str = "",
+    extra_noise_phrases: Iterable[str] = (),
+    extra_strip_patterns: Iterable[str] = (),
+) -> List[str]:
+    """Precision boilerplate-free article body fallback powered by trafilatura (zero browser)."""
+    if not HAS_TRAFILATURA or _trafilatura is None or not html_text:
+        return []
+    try:
+        extracted = _trafilatura.extract(
+            html_text,
+            url=url or None,
+            include_comments=False,
+            include_tables=False,
+            favor_precision=True,
+        )
+    except Exception:
+        return []
+    if not extracted:
+        return []
+    out: List[str] = []
+    seen: set = set()
+    for line in str(extracted).splitlines():
+        cp = clean_editorial_paragraph(
+            line,
+            extra_noise_phrases=extra_noise_phrases,
+            extra_strip_patterns=extra_strip_patterns,
+        )
+        if cp and len(cp) >= 22:
+            pk = cp.lower()[:120]
+            if pk not in seen:
+                seen.add(pk)
+                out.append(cp)
+    return out
+
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -1188,7 +1271,27 @@ def extract_structured_article(
                         seen_p.add(pk)
                         paragraphs.append(cp)
 
-    # Fallback: Regex <p> extraction strictly inside <article>/<main> after stripping script/style/nav/footer/svg
+    # Fallback 0: Precision boilerplate-free extraction via trafilatura before raw regex <p>
+    if len(paragraphs) < 2 and HAS_TRAFILATURA:
+        traf_paras = extract_paragraphs_with_trafilatura(
+            html_text,
+            url=url,
+            extra_noise_phrases=extra_noise_phrases,
+            extra_strip_patterns=extra_strip_patterns,
+        )
+        for tp in traf_paras:
+            pk = tp.lower()[:120]
+            if pk not in seen_p:
+                seen_p.add(pk)
+                paragraphs.append(tp)
+
+    # Fallback 1: Fill missing publication date via htmldate (multi-format HTML/JSON-LD/byline parser)
+    if not resolved_pub and HAS_HTMLDATE:
+        hd = extract_verified_html_date(html_text, url=url, original_date=True)
+        if hd:
+            resolved_pub = f"{hd}T00:00:00Z"
+
+    # Fallback 2: Regex <p> extraction strictly inside <article>/<main> after stripping script/style/nav/footer/svg
     if len(paragraphs) < 2:
         scope_m = re.search(r"<(?:article|main)[^>]*>(.*?)</(?:article|main)>", html_text, re.I | re.S)
         if scope_m:
@@ -1364,17 +1467,28 @@ def fetch_syndication_corroboration(
     extra_noise_phrases: Tuple[str, ...] = (),
     bad_image_tokens: Tuple[str, ...] = (),
     min_overlap: float = 0.50,
+    expected_pub_date: str = "",
+    max_date_drift_days: int = 7,
 ) -> Dict[str, Any]:
     """
     Entity-verified syndication/corroboration fallback for metered/hard-paywall finance outlets.
-    - Enforces >= 35% bidirectional keyword overlap (AGENTS.md §1.7)
-    - Strips leading wire agency prefixes (AGENTS.md §1.1)
-    - Strips leading hyphens from slugs before search queries (AGENTS.md §1.5)
+    - Enforces bidirectional keyword overlap (AGENTS.md §1.7)
+    - Enforces htmldate publication-date drift gate against expected URL/article date (blocks stale reprints!)
+    - Uses trafilatura precision extraction fallback when DOM selectors yield < 3 paragraphs
+    - Strips leading wire agency prefixes (AGENTS.md §1.1) and leading hyphens from slugs (AGENTS.md §1.5)
     """
     out: Dict[str, Any] = {"paragraphs": [], "cover_image": None, "synd_source": "", "synd_url": ""}
     ref_tokens = _extract_clean_slug_tokens(url, title)
     if len(ref_tokens) < 3:
         return out
+    eff_expected_date = (expected_pub_date or _extract_expected_date_from_url(url) or "")[:10]
+    from datetime import date as _date_cls
+    expected_d = None
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", eff_expected_date):
+        try:
+            expected_d = _date_cls.fromisoformat(eff_expected_date)
+        except ValueError:
+            expected_d = None
 
     query = " ".join(ref_tokens[:7])
     rss_urls = [
@@ -1454,6 +1568,16 @@ def fetch_syndication_corroboration(
         if not page_html:
             continue
 
+        # Gate stale syndication reprints AT CRAWL TIME using htmldate before parsing/scoring!
+        cand_date_str = extract_verified_html_date(page_html, url=target_u, original_date=True)
+        if expected_d is not None and cand_date_str and re.match(r"^\d{4}-\d{2}-\d{2}$", cand_date_str):
+            try:
+                cand_d = _date_cls.fromisoformat(cand_date_str)
+                if abs((cand_d - expected_d).days) > max_date_drift_days:
+                    continue
+            except ValueError:
+                pass
+
         parsed = extract_structured_article(
             html_text=page_html,
             url=target_u,
@@ -1464,6 +1588,14 @@ def fetch_syndication_corroboration(
             bad_image_tokens=bad_image_tokens,
         )
         raw_paras = parsed.get("paragraphs") or []
+        if len(raw_paras) < 3 and HAS_TRAFILATURA:
+            traf_paras = extract_paragraphs_with_trafilatura(
+                page_html,
+                url=target_u,
+                extra_noise_phrases=extra_noise_phrases,
+            )
+            if len(traf_paras) >= len(raw_paras):
+                raw_paras = traf_paras
         cleaned_paras: List[str] = []
         for p in raw_paras:
             p2 = _WIRE_PREFIX_RE.sub("", str(p)).strip()
@@ -1503,6 +1635,8 @@ def fetch_syndication_corroboration(
             out["inline_videos"] = parsed.get("inline_videos") or []
             out["synd_source"] = urlparse(target_u).netloc
             out["synd_url"] = target_u
+            if cand_date_str:
+                out["synd_date"] = cand_date_str
             return out
 
     return out
