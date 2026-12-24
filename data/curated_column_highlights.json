@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-24 14:35:06 UTC",
+  "generated_at": "2026-12-24 15:20:57 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-24 14:35:06 UTC",
+      "updated_at": "2026-12-24 15:20:57 UTC",
       "headline_item": {
-        "id": "f52ec656cd9a984c",
-        "tag_zh": "⚡ 职场提效",
-        "tag_en": "⚡ Workplace AI",
-        "title_zh": "字节跳动AI部门Seed负责人吴泳晖离职",
-        "title_en": "Sources: Wu Yonghui, an ex-DeepMind researcher who joined ByteDance in 2025, is leaving after being replaced by ByteDance's CEO as the head of the AI unit Seed",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18430/84366952-7452-4b1f-ab5d-d78d53347406.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18430/84366952-7452-4b1f-ab5d-d78d53347406.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-24T13:30:00+00:00",
-        "url": "https://www.theinformation.com/articles/bytedances-former-ai-head-leave-company",
-        "event_summary_zh": "曾任职DeepMind的吴泳晖在加入字节跳动仅一年后离职，此前其Seed部门负责人职务已被字节跳动CEO接替",
-        "event_summary_en": "Wu Yonghui, a former DeepMind researcher who joined ByteDance in 2025, is leaving the company after being replaced by ByteDance's CEO as the head of the AI unit Seed. This leadership shakeup highlights the organizational restructuring happening among top tech giants as they tightly couple core AI R&D with executive leadership.",
+        "id": "e708bf8d64b64de8",
+        "tag_zh": "💡 实战技巧",
+        "tag_en": "💡 Practical Skills",
+        "title_zh": "Claude Code创造者：开发工作流转向云端",
+        "title_en": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_94cf1bc90804366e.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_94cf1bc90804366e.jpg",
+        "published_at": "2026-12-24T15:01:33+00:00",
+        "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+        "event_summary_zh": "Anthropic的Boris Cherny分享了使用Claude Code重构自身开发工作流的经验，全面转向云端并高度依赖异步自主代理",
+        "event_summary_en": "Boris Cherny, creator of Claude Code, shared that he now conducts 95% of his development work in the cloud using the tool's Projects feature and auto mode. By shifting workflows away from local terminals to unattended cloud execution, the paradigm has evolved toward autonomous agent-driven software engineering.",
         "core_facts_zh": [
-          "【核心事件】吴泳晖（前DeepMind研究员、前字节跳动AI部门Seed负责人）在中国北京 / 字节跳动AI研发部门：卸任Seed部门负责人并从字节跳动离职，职位由字节跳动CEO接替",
-          "【起因与机理】字节跳动在核心AI战略冲刺阶段对大模型业务进行组织架构与高层领导权的深度重组",
-          "【核心事实细节】核心人物动向：前DeepMind研究员吴泳晖离职字节跳动。",
-          "【行业影响与走向】行业深层影响：国内头部大模型厂商正将AI战略决策加速收归最高管理层。"
+          "【核心事件】Boris Cherny（Claude Code创造者、Anthropic工程师）在Claude Code桌面端与云端开发环境：将95%的开发工作流迁移至云端，利用自动模式实现无监督的长周期任务运行",
+          "【起因与机理】解决本地多终端切换导致的专注力分散及硬件资源瓶颈",
+          "【关键数据与实测】关键细节：95%工作迁移至云端Projects功能，利用Auto模式运行长周期无监督任务。",
+          "【行业影响与走向】行业影响：推动AI编程从本地补全向云端全托管自主代理范式演进。"
         ],
         "core_facts_en": [
-          "[Core Event] Wu Yonghui (Ex-DeepMind researcher, former head of ByteDance's AI unit Seed): Stepped down and left ByteDance after being replaced by the CEO as head of Seed",
-          "[Root Cause & Mechanism] Strategic leadership consolidation and organizational realignment in ByteDance's AI race",
-          "[Key Fact Detail] Key personnel departure: Ex-DeepMind researcher Wu Yonghui leaves ByteDance.",
-          "[Industry Impact & Outlook] Strategic impact: Top AI players are centralizing model governance under executive leadership."
+          "[Core Event] Boris Cherny (Creator of Claude Code, Anthropic): Migrated 95% of workflow to the cloud, utilizing auto mode for unattended long-running tasks",
+          "[Root Cause & Mechanism] To overcome local terminal context-switching overhead and hardware resource constraints",
+          "[Key Metrics] Key Details: 95% of workflow shifted to cloud Projects, leveraging Auto mode for unattended long-running tasks.",
+          "[Industry Impact & Outlook] Industry Impact: Accelerates the paradigm shift from local code completion to cloud-hosted autonomous agents."
         ],
-        "industry_impact_zh": "顶尖大模型研发正从早期的学术导向转变为高度集权的工程与资源战。字节跳动CEO亲自接管核心AI单元反映出通用人工智能战略已上升至公司最高决策层，对人才自主权与组织效率提出了更为严苛的审视标准。",
-        "industry_impact_en": "The shift in top-tier AI R&D from academic exploration to centralized engineering requires direct executive oversight. The CEO taking personal control of the core AI unit signals that foundational model strategy has become a top-level corporate survival priority, subjecting technical leadership to strict operational metrics."
+        "industry_impact_zh": "AI软件工程工具正在经历从“代码助手”向“自主云端代理”的质变，开发者的核心角色正从编写代码转变为设定高层目标与架构约束。这种云端托管模式显著降低了复杂任务的人工介入成本，将重塑企业级软件研发的效能基准与基础设施开销。",
+        "industry_impact_en": "AI software engineering tools are shifting from copilots to autonomous cloud agents, transforming developers into architects of high-level goals. This cloud-hosted paradigm reduces human intervention overhead and is set to redefine enterprise R&D efficiency benchmarks and infrastructure economics."
       },
       "headlines": [
+        {
+          "id": "e708bf8d64b64de8",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "Claude Code创造者：开发工作流转向云端",
+          "title_en": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_94cf1bc90804366e.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_94cf1bc90804366e.jpg",
+          "published_at": "2026-12-24T15:01:33+00:00",
+          "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+          "event_summary_zh": "Anthropic的Boris Cherny分享了使用Claude Code重构自身开发工作流的经验，全面转向云端并高度依赖异步自主代理",
+          "event_summary_en": "Boris Cherny, creator of Claude Code, shared that he now conducts 95% of his development work in the cloud using the tool's Projects feature and auto mode. By shifting workflows away from local terminals to unattended cloud execution, the paradigm has evolved toward autonomous agent-driven software engineering.",
+          "core_facts_zh": [
+            "【核心事件】Boris Cherny（Claude Code创造者、Anthropic工程师）在Claude Code桌面端与云端开发环境：将95%的开发工作流迁移至云端，利用自动模式实现无监督的长周期任务运行",
+            "【起因与机理】解决本地多终端切换导致的专注力分散及硬件资源瓶颈",
+            "【关键数据与实测】关键细节：95%工作迁移至云端Projects功能，利用Auto模式运行长周期无监督任务。",
+            "【行业影响与走向】行业影响：推动AI编程从本地补全向云端全托管自主代理范式演进。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Boris Cherny (Creator of Claude Code, Anthropic): Migrated 95% of workflow to the cloud, utilizing auto mode for unattended long-running tasks",
+            "[Root Cause & Mechanism] To overcome local terminal context-switching overhead and hardware resource constraints",
+            "[Key Metrics] Key Details: 95% of workflow shifted to cloud Projects, leveraging Auto mode for unattended long-running tasks.",
+            "[Industry Impact & Outlook] Industry Impact: Accelerates the paradigm shift from local code completion to cloud-hosted autonomous agents."
+          ],
+          "industry_impact_zh": "AI软件工程工具正在经历从“代码助手”向“自主云端代理”的质变，开发者的核心角色正从编写代码转变为设定高层目标与架构约束。这种云端托管模式显著降低了复杂任务的人工介入成本，将重塑企业级软件研发的效能基准与基础设施开销。",
+          "industry_impact_en": "AI software engineering tools are shifting from copilots to autonomous cloud agents, transforming developers into architects of high-level goals. This cloud-hosted paradigm reduces human intervention overhead and is set to redefine enterprise R&D efficiency benchmarks and infrastructure economics."
+        },
+        {
+          "id": "f18d676a4ccc3eac",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国国会筹备2027年跨党派芯片法案",
+          "title_en": "US lawmakers are preparing bipartisan chip bills for 2027 despite Trump's warnings they could cause a trade war and China's threats to cut off rare earths",
+          "source": "Politico",
+          "author": "Politico",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-24T14:30:02+00:00",
+          "url": "https://www.politico.com/news/2026/12/24/congress-pressing-forward-on-chips-bills-veto-or-not-01227435",
+          "event_summary_zh": "尽管面临特朗普的贸易战警告及中国稀土反制威胁，美国国会两党议员正积极筹备2027年更严格的芯片立法",
+          "event_summary_en": "Bipartisan lawmakers in the US Congress are preparing even tougher chip legislation slated for 2027, defying warnings from Trump regarding potential trade wars and China's threats to restrict critical rare earth supplies.",
+          "core_facts_zh": [
+            "【核心事件】美国国会两党跨党派议员：筹备并推进2027年实施的更严厉半导体限制与扶持法案",
+            "【起因与机理】巩固美国技术本土化控制权，应对地缘供应链竞争风险",
+            "【调查与监管诉求】核心主体：美国国会两党跨党派议员。",
+            "【行业影响与走向】行业影响：加剧全球半导体供应链地缘分裂，重塑跨国科技合规与投资预期。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Bipartisan US lawmakers: Preparing tougher semiconductor legislation and funding bills for 2027",
+            "[Root Cause & Mechanism] To reinforce domestic tech dominance and counter geopolitical supply chain risks",
+            "[Key Fact Detail] Core Actor: Bipartisan US lawmakers.",
+            "[Industry Impact & Outlook] Industry Impact: Deepens geopolitical fragmentation of the global semiconductor supply chain and reshapes compliance expectations."
+          ],
+          "industry_impact_zh": "美国国会在半导体立法上的跨党派连续加码表明，无论行政权更迭与贸易摩擦风险如何，遏制对手技术跃升与重构本土半导体供应链已成为美国跨党派的刚性共识。这将进一步压缩全球半导体企业的合规灰色地带，迫使产业链全线加速“脱钩与双轨化”布局。",
+          "industry_impact_en": "The continuous bipartisan push for aggressive chip legislation demonstrates that containment of geopolitical competitors and localization of semiconductor supply chains have become rigid consensus in Washington, regardless of executive branch warnings. This will compress compliance grey areas and force the global semiconductor industry to accelerate decoupling and dual-track deployment."
+        },
         {
           "id": "f52ec656cd9a984c",
           "tag_zh": "⚡ 职场提效",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "顶尖大模型研发正从早期的学术导向转变为高度集权的工程与资源战。字节跳动CEO亲自接管核心AI单元反映出通用人工智能战略已上升至公司最高决策层，对人才自主权与组织效率提出了更为严苛的审视标准。",
           "industry_impact_en": "The shift in top-tier AI R&D from academic exploration to centralized engineering requires direct executive oversight. The CEO taking personal control of the core AI unit signals that foundational model strategy has become a top-level corporate survival priority, subjecting technical leadership to strict operational metrics."
-        },
-        {
-          "id": "1726099891973ade",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Meta内部文件暴露AI摘要侵蚀出版商流量",
-          "title_en": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-          "source": "The Verge",
-          "author": "Dominic Preston",
-          "cover_image": "https://ainewsradar.xyz/images/verge_5249816c3beead87.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_5249816c3beead87.jpg",
-          "published_at": "2026-12-24T13:08:03+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-          "event_summary_zh": "Entrepreneur杂志诉Meta版权案的解密文件显示，Meta员工曾承认其AI模型通过直接吸收出版商内容获取价值，却严重损害了外部网站的流量与图书销量",
-          "event_summary_en": "An unredacted court filing in the copyright lawsuit between Entrepreneur magazine and Meta reveals internal employee admissions that Meta's AI models disintermediate websites and benefit from publisher content without sharing economic rewards. The lawsuit alleges Meta used hundreds of thousands of pages without authorization to train Llama 4, drastically hurting publisher traffic and book sales while providing external citations in less than one percent of AI responses.",
-          "core_facts_zh": [
-            "【核心事件】Entrepreneur杂志（原告）与 Meta员工（涉案主体）：原告指控Meta未经授权抓取71.5万页内容训练Llama 4并截流出版商流量，内部文件证实员工承认存在搭便车行为",
-            "【起因与机理】生成式AI平台与内容出版商在数字内容价值分配与版权合规上的结构性利益冲突",
-            "【关键数据与实测】核心调查与诉求：Entrepreneur杂志指控Meta非法抓取71.5万页内容训练Llama 4并导致图书销量暴跌。",
-            "【行业影响与走向】市场格局影响：该案为全球出版界起诉大模型厂商提供了强有力的内部证据链，加剧合规监管风险。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Entrepreneur magazine (plaintiff) and Meta employees (internal defendants): Accusing Meta of unlawfully scraping 715,000 pages to train Llama 4 and deliberately cutting off publisher traffic, backed by leaked internal admissions",
-            "[Root Cause & Mechanism] Structural economic conflict over content appropriation and fair compensation in generative AI training",
-            "[Key Metrics] Core litigation: Entrepreneur sues Meta for scraping 715k pages for Llama 4 training, causing severe sales drops.",
-            "[Industry Impact & Outlook] Market impact: Provides damning evidentiary ammunition for publishers globally, intensifying AI copyright scrutiny."
-          ],
-          "industry_impact_zh": "这起诉讼的内部文件曝光击碎了科技巨头关于“合理使用”的辩解底线，直接证实了生成式AI产品在商业架构上对传统内容生态的“寄生与抽血”本质。随着版权诉讼向实质性内部证据挖掘推进，AI厂商未来在训练数据合规和网页导流机制上将面临巨大的财务赔偿与合规整改压力。",
-          "industry_impact_en": "The unredacted internal disclosures puncture big tech's 'fair use' narrative, confirming the parasitic nature of generative AI architectures on legacy publisher traffic. As copyright litigation unearths damaging internal admissions, AI developers face escalating financial liabilities and mandatory design overhauls regarding citation and data sourcing."
-        },
-        {
-          "id": "6375e0df37dfdc5d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "荷兰法院将裁定暂停 Meta 智能眼镜在荷兰的销售",
-          "title_en": "Dutch court to rule on suspending Meta smart glasses sales in the Netherlands",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_aa22856a0c0f57f6.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_aa22856a0c0f57f6.jpg",
-          "published_at": "2026-12-24T12:05:06+00:00",
-          "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
-          "event_summary_zh": "Meta 官方徽标（公共领域，维基共享资源）— CryptoBriefing 品牌处理 这项裁决是在荷兰消费者和数字权利组织就秘密录音提出隐私挑战之后作出的。 2026 年 12 月 24 日星期四 · 06:07 美国东部时间 · 阅读 2 分钟 荷兰法院命令 Meta 暂停在荷兰销售其智能眼镜",
-          "event_summary_en": "Meta official logo (public domain, Wikimedia Commons) — CryptoBriefing brand treatment The ruling follows a privacy challenge from Dutch consumer and digital rights groups over covert recording. Thu 24 Dec 2026 · 06:07 EST · 2 min read A Dutch court has ordered Meta to suspend sales of its smart glasses in the Netherlands. The ruling follows months of privacy complaints about the AI-enabled wearables. Reuters had reported that the glasses could face a Dutch ban, with an Amsterdam court set t",
-          "core_facts_zh": [
-            "【核心事件】Meta (扎克伯格团队)：荷兰法院将裁定暂停 Meta 智能眼镜在荷兰的销售",
-            "【起因与机理】该举措主要旨在解决公共场合摄像头带来的隐私争议，同时降低硬件成本与佩戴门槛，加速以音频和语音为核心的多模态AI助手渗透至日常消费场景。",
-            "【关键数据与实测】2026 年 12 月 24 日星期四 · 06:07 美国东部时间 · 阅读 2 分钟 荷兰法院已下令 Meta 暂停在荷兰销售其智能眼镜。",
-            "【各方立场与态度】荷兰法院将裁定暂停 Meta 智能眼镜在荷兰的销售。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Dutch court to rule on suspending Meta smart glasses sales in the Netherlands",
-            "[Root Cause & Mechanism] Thu 24 Dec 2026 · 06:07 EST · 2 min read A Dutch court has ordered Meta to suspend sales of its smart glasses in the Netherlands.",
-            "[Key Metrics] 4 million pairs of AI glasses last year, according to Omdia, which is 89% of the global total.",
-            "[Industry Analysis] Reuters had reported that the glasses could face a Dutch ban, with an Amsterdam court set t."
-          ],
-          "industry_impact_zh": "雷朋联名款被吐槽成“防偷拍警惕神器”之后，Meta 索性把摄像头抠掉换成6个麦克风。一方面彻底打消了公共场合的隐私防备，另一方面大幅压低硬件成本。虽然失去了“视觉看世界”的能力，但在端到端实时语音架构成熟的当下，音频AI助手正成为落地阻力最小的硬件载体。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-24 14:35:09 UTC",
+      "updated_at": "2026-12-24 15:21:02 UTC",
       "author": "Claude Developers",
       "author_handle": "@ClaudeDevs",
       "author_role_zh": "Anthropic Claude 官方开发者平台",
@@ -160,7 +160,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 174.12,
+          "value_score": 173.59,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135828359309672448/img/GkTIcG5gXDeL6FKG.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135828359309672448/img/GkTIcG5gXDeL6FKG.jpg"
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.47,
+          "value_score": 155.93,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135884539709026304/img/S4mZDW1lsaId7ZzB.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135884539709026304/img/S4mZDW1lsaId7ZzB.jpg",
@@ -235,7 +235,7 @@
           "topic_en": "Thibault Sottiaux (T",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.36,
+          "value_score": 155.83,
           "image_url": "https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.16,
+          "value_score": 151.63,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2135813825458819073/pu/img/w9G8SXl0MMJBlTAn.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2135813825458819073/pu/img/w9G8SXl0MMJBlTAn.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.35,
+          "value_score": 149.99,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135817256907292672/img/a--PcOziuyGiVqBS.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2135817256907292672/img/a--PcOziuyGiVqBS.jpg"
@@ -325,10 +325,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "357.4k",
-            "likes": "2.4k",
+            "views": "366.0k",
+            "likes": "2.5k",
             "comments": "30",
-            "retweets": "96",
+            "retweets": "98",
             "platform": "x",
             "verified": true
           },
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-24 14:35:09 UTC",
+      "updated_at": "2026-12-24 15:21:02 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -347,8 +347,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "42.4k",
-        "weekly_growth_zh": "本周暴增 +30,895 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+30,895 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +30,816 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+30,816 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -357,12 +357,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +30,895 Stars (总星标 42,362)",
+          "📈 社区热度指数级飙升：本周新增 +30,816 Stars (总星标 42,394)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +30,895 stars this week (42,362 total)",
+          "📈 Exponential community momentum: +30,816 stars this week (42,394 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -378,8 +378,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "42.4k",
-          "weekly_growth_zh": "本周暴增 +30,895 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+30,895 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +30,816 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+30,816 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -388,12 +388,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +30,895 Stars (总星标 42,362)",
+            "📈 社区热度指数级飙升：本周新增 +30,816 Stars (总星标 42,394)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +30,895 stars this week (42,362 total)",
+            "📈 Exponential community momentum: +30,816 stars this week (42,394 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
