@@ -21,7 +21,14 @@ WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REMOTE_URL = "https://ainewsradar.xyz/fin-desk-9k4x7m/data/finance_signals_feed.json"
 SHARED_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "finance_signals_feed.json")
 LOCAL_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_signals.json")
-TARGET_IDS = ("e765b7aa5c2a", "02a6c53bc7ae315e", "cc4b4f2cf3bd", "c0e4795252a0")
+TARGET_IDS = (
+    "9221fe2028936b5b",
+    "c302e9e5ac530a05",
+    "57b31fca823a058c",
+    "02a6c53bc7ae315e",
+    "c3cb946f67954e36",
+    "a1b4b921619618c0",
+)
 
 
 def _parse_iso(ts: Any) -> datetime:
@@ -68,6 +75,30 @@ def _audit_feed(label: str, doc: Dict[str, Any]) -> List[str]:
     ]
     if me_viol:
         errors.append(f"{label}: mutual exclusivity violations={me_viol}")
+
+    zero_viol = [
+        (str(s.get("id") or "")[:12], s.get("sentiment_score"), s.get("asset_sentiment"))
+        for s in sigs
+        if (
+            str(s.get("evidence_tier") or "").upper() == "NOISE"
+            or s.get("summary_mismatch_blocked")
+            or any("yield_number_mismatch" in str(f) for f in (s.get("integrity_flags") or []))
+            or not s.get("is_market_actionable", True)
+        )
+        and (
+            abs(float(s.get("sentiment_score") or 0.0)) > 0.0
+            or any(abs(float(v or 0.0)) > 0.0 for v in (s.get("asset_sentiment") or {}).values())
+        )
+    ]
+    if zero_viol:
+        errors.append(f"{label}: NOISE/non-actionable non-zero sentiment violations={zero_viol}")
+
+    missing_v11_ext = sum(
+        1 for s in sigs
+        if any(k not in s for k in ("primary_event_summary", "macro_backdrop_note", "bill_status"))
+    )
+    if missing_v11_ext:
+        errors.append(f"{label}: {missing_v11_ext} signals missing primary_event_summary/macro_backdrop_note/bill_status")
 
     nz_counts = Counter(
         json.dumps(s.get("asset_sentiment") or {}, sort_keys=True)
@@ -161,16 +192,20 @@ def main() -> int:
                 "primary_country": m.get("primary_country"),
                 "issuer_entity": m.get("issuer_entity"),
                 "evidence_tier": m.get("evidence_tier"),
+                "bill_status": m.get("bill_status"),
                 "impact_level": m.get("impact_level"),
                 "is_forecast_or_scenario": m.get("is_forecast_or_scenario"),
                 "is_non_market_story": m.get("is_non_market_story"),
                 "summary_mismatch_blocked": m.get("summary_mismatch_blocked"),
                 "is_market_actionable": m.get("is_market_actionable"),
+                "sentiment": m.get("sentiment"),
+                "sentiment_score": m.get("sentiment_score"),
                 "asset_sentiment_engine": m.get("asset_sentiment_engine"),
                 "asset_sentiment": m.get("asset_sentiment"),
                 "event_cluster_id": m.get("event_cluster_id"),
                 "integrity_flags": m.get("integrity_flags"),
-                "summary_zh": (m.get("summary_zh") or "")[:90],
+                "primary_event_summary": (m.get("primary_event_summary") or "")[:120],
+                "macro_backdrop_note": (m.get("macro_backdrop_note") or "")[:120],
             }
             print(f"  {pfx}: {json.dumps(brief, ensure_ascii=False)}")
 

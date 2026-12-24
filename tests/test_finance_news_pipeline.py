@@ -1623,6 +1623,155 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         self.assertEqual(fixed_192, "12月流出19.2亿美元。")
         self.assertTrue(fl_192)
 
+    def test_five_precision_quality_fixes_schema_v11(self) -> None:
+        from scripts.finance_news_pipeline import (
+            ASSET_SENTIMENT_CONVENTION,
+            SCHEMA_VERSION,
+            build_okx_signal_record,
+            extract_bill_status,
+            infer_evidence_tier,
+            split_primary_event_and_backdrop,
+        )
+        from scripts.news_quality_scorer import score_news_article
+
+        self.assertEqual(SCHEMA_VERSION, "1.1")
+        self.assertIsInstance(ASSET_SENTIMENT_CONVENTION, dict)
+        self.assertIn("bond_price_direction", ASSET_SENTIMENT_CONVENTION["US10Y"])
+
+        # 1. 9221fe2028936b5b: split primary_event_summary vs macro_backdrop_note (preserve summary_en)
+        sum_922 = (
+            "Global stocks climbed on Christmas Eve as the US and China extended their Busan trade agreement "
+            "by six months to July 10, while the offshore yuan posted its sharpest daily gain in nearly nine months. "
+            "Meanwhile, sticky US inflation and interest rate hike bets kept the dollar on track for its biggest annual rise in four years."
+        )
+        pes, mbn = split_primary_event_and_backdrop(sum_922)
+        self.assertIn("extended their Busan trade agreement", pes)
+        self.assertNotIn("Meanwhile,", pes)
+        self.assertTrue(mbn.startswith("Meanwhile, sticky US inflation"))
+        rec_922 = build_okx_signal_record({
+            "id": "9221fe2028936b5b",
+            "source": "Bloomberg",
+            "raw_published_at": "2026-12-24T10:31:09+00:00",
+            "title_en": "EM Stocks, Currencies Gain as US-China Trade Truce Extended",
+            "summary_en": sum_922,
+            "paragraphs": ["Global stocks climbed as US-China trade truce extended.", "Offshore yuan gained.", "Sticky inflation persisted."],
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["SPX", "DXY"]},
+        })
+        self.assertEqual(rec_922["summary_en"], sum_922)
+        self.assertEqual(rec_922["primary_event_summary"], pes)
+        self.assertEqual(rec_922["macro_backdrop_note"], mbn)
+
+        # 2. c302e9e5ac530a05: single CB official forward guidance -> POLICY_GUIDANCE (overrides Gemini HARD_FACT)
+        rec_c30 = build_okx_signal_record({
+            "id": "c302e9e5ac530a05",
+            "source": "Reuters",
+            "raw_published_at": "2026-12-24T10:01:22+00:00",
+            "title_en": "ECB likely to pause rate hikes at next meeting, Stournaras says",
+            "summary_en": "European Central Bank policymaker Yannis Stournaras told Reuters on Thursday that the ECB is very likely to pause raising interest rates at its next meeting and sees no need for more forceful responses.",
+            "evidence_tier": "HARD_FACT",
+            "paragraphs": ["The ECB is very likely to take a break from raising interest rates at its next meeting.", "Stournaras told Reuters on Thursday."],
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["SPX", "DXY", "US10Y"]},
+        })
+        self.assertEqual(rec_c30["evidence_tier"], "POLICY_GUIDANCE")
+        # Enacted CB rate decision stays HARD_FACT
+        self.assertEqual(infer_evidence_tier({
+            "source": "Reuters",
+            "title_en": "Seychelles Central Bank Holds Key Interest Rate at 1.75% for 1Q",
+            "summary_en": "The central bank left its policy rate unchanged at 1.75%.",
+        }), "HARD_FACT")
+        # Weighing bill -> DEVELOPING_REPORT
+        self.assertEqual(infer_evidence_tier({
+            "source": "Reuters",
+            "title_en": "Trump weighs AI chip export bill",
+            "summary_en": "The White House is weighing restrictions on AI chip exports.",
+            "evidence_tier": "HARD_FACT",
+        }), "DEVELOPING_REPORT")
+
+        # 3. Multi-scenario / 2027 cycle outlook -> is_market_actionable=False, sentiment_score=0.0, asset_sentiment=all 0.0
+        for raw_out in (
+            {
+                "id": "57b31fca823a058c",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T05:00:17+00:00",
+                "title_en": "What Could Knock the Global Economy Off Course in 2027?",
+                "summary_en": "Bloomberg Economics has explored eight scenarios that could upend the global economy and markets in 2027.",
+                "paragraphs": ["Bloomberg Economics explored eight scenarios.", "Global growth forecast 3.1%.", "Inflation projected at 3%."],
+                "is_forecast_or_scenario": True,
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.65, "impact_level": "low", "related_assets": ["SPX", "BTC", "ETH"]},
+            },
+            {
+                "id": "02a6c53bc7ae315e",
+                "source": "CNBC",
+                "raw_published_at": "2026-12-23T17:48:13+00:00",
+                "title_en": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+                "summary_en": "Bitcoin is heading toward consecutive annual losses. U.S. bitcoin ETFs faced $6.2 billion in outflows in November and another $1.92 billion in December to date.",
+                "paragraphs": ["Bitcoin faces a major test in 2027.", "ETFs saw $6.2 billion in outflows."],
+                "is_forecast_or_scenario": True,
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.65, "impact_level": "low", "related_assets": ["BTC", "ETH"]},
+            },
+        ):
+            rec_out = build_okx_signal_record(raw_out)
+            self.assertFalse(rec_out["is_market_actionable"])
+            self.assertEqual(rec_out["sentiment"], "neutral")
+            self.assertEqual(rec_out["sentiment_score"], 0.0)
+            self.assertTrue(all(v == 0.0 for v in rec_out["asset_sentiment"].values()))
+
+        # 4. c3cb946f67954e36: NOISE / yield_number_mismatch zeroes BOTH sentiment_score and asset_sentiment
+        q_c3 = score_news_article({
+            "source": "Barron's",
+            "url": "https://www.barrons.com/articles/buy-bonds-2027-treasury-yields-stock-hedge-0d66a8c0",
+            "title_en": "Why 2027 Is the Year to Buy Bonds Again: 5% Treasury Yields and Portfolio Protection",
+            "paragraphs": ["The 10-year Treasury yield closed September north of 5.2%.", "I think it is the most interesting opportunity."] * 3,
+        })
+        rec_c3 = build_okx_signal_record({
+            "id": "c3cb946f67954e36",
+            "source": "Barron's",
+            "url": "https://www.barrons.com/articles/buy-bonds-2027-treasury-yields-stock-hedge-0d66a8c0",
+            "raw_published_at": "2026-12-23T16:48:00+00:00",
+            "title_en": "Why 2027 Is the Year to Buy Bonds Again: 5% Treasury Yields and Portfolio Protection",
+            "summary_en": "With the 10-year Treasury yield surging above 5.2% investors see a viable bond hedge.",
+            "integrity_flags": ["summary_yield_number_mismatch:5.2%_vs_2.3%"],
+            "quality_breakdown": q_c3["quality_breakdown"],
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.6, "impact_level": "medium", "related_assets": ["US10Y", "SPX"]},
+        })
+        self.assertEqual(rec_c3["evidence_tier"], "NOISE")
+        self.assertFalse(rec_c3["is_market_actionable"])
+        self.assertEqual(rec_c3["sentiment"], "neutral")
+        self.assertEqual(rec_c3["sentiment_score"], 0.0)
+        self.assertTrue(all(v == 0.0 for v in rec_c3["asset_sentiment"].values()))
+
+        # 5. a1b4b921619618c0: Rhetorical question NEVER HARD_FACT + explicit bill_status & conflict guard
+        rec_a1 = build_okx_signal_record({
+            "id": "a1b4b921619618c0",
+            "source": "Financial Times",
+            "raw_published_at": "2026-12-24T01:04:15+00:00",
+            "title_en": "Is this the end for Nvidia in China?",
+            "summary_en": "A CBS News analysis found that Chinese companies disclosed half a billion dollars in deals for banned Nvidia chips over the past three years, prompting the U.S. Congress to pass new legislation tightening export controls.",
+            "paragraphs": [
+                "Chinese companies have inked deals in the past three years for banned Nvidia chips, a CBS News analysis found.",
+                "New legislation, which awaits a signature from President Trump, would require companies like Nvidia to track chip locations.",
+            ],
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "mixed", "sentiment_score": -0.2, "impact_level": "medium", "related_assets": ["SPX", "NDX"]},
+        })
+        self.assertNotEqual(rec_a1["evidence_tier"], "HARD_FACT")
+        self.assertEqual(rec_a1["bill_status"], "passed_senate")
+
+        b_weigh, b_fl = extract_bill_status(
+            "Trump weighs AI chip export bill",
+            "The move is prompting the U.S. Congress to pass new legislation.",
+            ["The White House is weighing restrictions on AI chip exports in a proposed bill."],
+        )
+        self.assertEqual(b_weigh, "weighing")
+        self.assertIn("bill_status_conflict", b_fl)
+
+        b_enacted, _ = extract_bill_status(
+            "President signs export control bill into law",
+            "The export control bill was signed into law on Monday.",
+            ["The legislation was signed into law after passing both chambers."],
+        )
+        self.assertEqual(b_enacted, "enacted")
+
 
 if __name__ == "__main__":
     unittest.main()

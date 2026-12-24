@@ -1436,7 +1436,9 @@ def enrich_with_gemini_or_fallback(
             "- NEVER shift dollar magnitudes in Chinese (e.g. $300,000 = 30万美元 NOT 300万美元; $18.6bn = 186亿美元 NOT 18.6亿美元; 'Santa Rally' = 圣诞行情 NOT 圣迭戈反弹).\n"
             "- sentiment and sentiment_score signs MUST match (bullish > 0, bearish < 0, neutral in [-0.15, 0.15]).\n"
             "- asset_sentiment MUST use PRICE direction (-1.0 to 1.0) per asset (e.g., Iran oil blockade => OIL positive even if SPX negative; US10Y = bond price, positive => lower yields; do NOT broadcast sentiment_score to unrelated assets).\n"
-            "- evidence_tier: HARD_FACT | POLICY_GUIDANCE | DEVELOPING_REPORT | ANALYST_CALL (e.g. GSAM/MUFG/bank forecast!) | PRICE_RECAP | NOISE.\n"
+            "- evidence_tier: HARD_FACT | POLICY_GUIDANCE (single CB official forward guidance/likely/warns!) | DEVELOPING_REPORT (weighs/mulls bill!) | ANALYST_CALL (bank forecast/scenarios/question!) | PRICE_RECAP | NOISE.\n"
+            "- Legislation accuracy: NEVER describe a proposed/weighing/draft bill as 'passed' or 'enacted' into law; preserve exact stage (proposed / weighing / passed_house / passed_senate / enacted).\n"
+            "- Summary separation: keep primary headline event first; put unrelated macro backdrop only after 'Meanwhile,' or 'Separately,'.\n"
             "- issuer_entity: Original releasing agency/bank/speaker ONLY (e.g. U.S. Commerce Department for PCE/GDP, NOT Federal Reserve; else empty string).\n"
         )
         if signals_only:
@@ -2902,6 +2904,110 @@ def extract_issuer_entity(item: Dict[str, Any], ai_issuer: str = "") -> str:
     return ""
 
 
+_BACKDROP_SPLIT_RE = re.compile(
+    r"(?<=[.!?])\s+(?=(?:Meanwhile|Separately|In\s+a\s+separate|At\s+the\s+same\s+time|"
+    r"Elsewhere|On\s+a\s+separate\s+note|In\s+other\s+news|In\s+unrelated)\b[,:]?\s+)",
+    re.I,
+)
+
+
+def split_primary_event_and_backdrop(summary_en: str) -> Tuple[str, str]:
+    """Split summary_en into (primary_event_summary, macro_backdrop_note) at contrast/backdrop transitions."""
+    s = str(summary_en or "").strip()
+    if not s:
+        return "", ""
+    parts = _BACKDROP_SPLIT_RE.split(s, maxsplit=1)
+    if len(parts) == 2 and len(parts[0].strip()) >= 25:
+        return parts[0].strip(), parts[1].strip()
+    return s, ""
+
+
+_BILL_MENTION_RE = re.compile(r"\b(?:bill|bills|legislation|act\b|export[- ]control\s+bill|chip[- ]export\s+bill)\b", re.I)
+
+
+def extract_bill_status(
+    title: str,
+    summary: str = "",
+    paragraphs: Optional[Iterable[Any]] = None,
+) -> Tuple[str, List[str]]:
+    """Classify legislative status strictly (proposed/weighing/passed_house/passed_senate/enacted) and flag rewrite conflicts."""
+    t = str(title or "")
+    s = str(summary or "")
+    p_head = " ".join(str(p or "") for p in list(paragraphs or [])[:8])
+    src_blob = f"{t} {p_head}"
+    full_blob = f"{t} {s} {p_head}"
+    if not _BILL_MENTION_RE.search(full_blob):
+        return "", []
+
+    flags: List[str] = []
+    # Check title + body (ground truth) for legislative stage
+    src_low = src_blob.lower()
+    t_low = t.lower()
+    awaits_sig = bool(re.search(r"\b(?:awaits?\s+(?:a\s+)?signature|awaiting\s+(?:trump|presidential)\s+signature|may\s+veto|could\s+derail|veto\s+threat)\b", src_low))
+    if re.search(r"\b(?:signed\s+into\s+law|enacted\s+into\s+law|became\s+law)\b", src_low) and not awaits_sig:
+        status = "enacted"
+    elif re.search(
+        r"\b(?:senate\s+(?:passes|passed|approves|approved)|congress\s+(?:passes|passed|approves|approved)|"
+        r"congress\s+acted\b.{0,50}\bclamp\s+down|unanimous\s+(?:chip[- ]export\s+)?bill|awaits?\s+(?:a\s+)?signature)\b",
+        src_low,
+    ):
+        status = "passed_senate"
+    elif re.search(r"\bhouse\s+(?:passes|passed|approves|approved)\b", src_low):
+        status = "passed_house"
+    elif re.search(r"\b(?:weighs?|mulls?|considers?|considering|moves?\s+to\s+restrict|in\s+talks\s+over)\b", src_low) and (
+        re.search(r"\b(?:weighs?|mulls?|considers?|considering|moves?\s+to\s+restrict)\b", t_low)
+        or not re.search(r"\b(?:passes|passed|approves|approved)\b", src_low)
+    ):
+        status = "weighing"
+    elif re.search(r"\b(?:proposed?|draft(?:ed)?|introduced?|unveiled?|seeks?\s+to\s+shape|proposing)\b", src_low):
+        status = "proposed"
+    else:
+        status = ""
+
+    # Detect false summary rewrite claiming passed/enacted when source is only proposed/weighing
+    sum_low = s.lower()
+    sum_claims_passed = bool(re.search(r"\b(?:to\s+pass\s+new\s+legislation|passed\s+(?:a\s+|the\s+|new\s+)?(?:bill|legislation|law)|signed\s+into\s+law|enacted)\b", sum_low))
+    if status in ("proposed", "weighing") and sum_claims_passed:
+        flags.append("bill_status_conflict")
+    elif status == "passed_senate" and re.search(r"\b(?:signed\s+into\s+law|enacted\s+into\s+law)\b", sum_low):
+        flags.append("bill_status_conflict")
+    return status, flags
+
+
+_NON_TRADABLE_OUTLOOK_RE = re.compile(
+    r"(?:\bwhat\s+could\b.{0,65}\bin\s+20\d{2}\?|"
+    r"\bfaces?\s+a\s+major\s+test\s+in\s+20\d{2}\b|"
+    r"\b(?:scenarios?|risks?)\s+that\s+could\s+(?:upend|knock|derail|reshape)\b|"
+    r"\bexplored?\s+(?:\w+|\d+)\s+scenarios?\b)",
+    re.I,
+)
+_DIRECTIONAL_BANK_CALL_RE = re.compile(
+    r"\b(?:oil\s+prices?\s+to\s+(?:fall|rise)\s+in\s+20\d{2}|"
+    r"(?:mufg|goldman\s+sachs|morgan\s+stanley|jpmorgan|citigroup|bank\s+of\s+america)\s+(?:sees?|forecasts?|expects?|projects?)\b.{0,40}\b\d+(?:\.\d+)?%?)",
+    re.I,
+)
+
+
+def is_non_tradable_outlook(
+    title: str,
+    summary: str = "",
+    is_forecast_or_scenario: bool = False,
+    flags: Optional[Iterable[str]] = None,
+) -> bool:
+    """Identify multi-scenario / cycle-test / open-ended 2027+ outlook pieces that must carry 0.0 tradable sentiment."""
+    t = str(title or "").strip()
+    s = str(summary or "").strip()
+    if re.search(r"\b(?:grew\s+at|rose\s+\d+(?:\.\d+)?%|fell\s+\d+(?:\.\d+)?%|holds?\s+.*rate\s+at|left\s+rates?\s+unchanged|minutes\s+show)\b", t, re.I):
+        return False
+    if _NON_TRADABLE_OUTLOOK_RE.search(f"{t} {s}"):
+        return True
+    if any(str(f) == "mixed_fact_and_forecast" for f in (flags or ())):
+        return True
+    if is_forecast_or_scenario and not _DIRECTIONAL_BANK_CALL_RE.search(t):
+        return True
+    return False
+
+
 def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
     """Classify article into 6 strict evidence tiers (HARD_FACT / POLICY_GUIDANCE / DEVELOPING_REPORT / ANALYST_CALL / PRICE_RECAP / NOISE)."""
     if item.get("summary_mismatch_blocked") or item.get("url_slug_conflict"):
@@ -2911,6 +3017,10 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
     url_str = str(item.get("url") or "").strip()
     paras = [str(p or "") for p in (item.get("paragraphs") or [])[:4]]
     lead_blob = f"{title} {summary} {' '.join(paras[:3])}"
+    t_low = title.lower()
+    bill_status = str(item.get("bill_status") or "")
+    if not bill_status:
+        bill_status, _ = extract_bill_status(title, summary, paras)
 
     if item.get("is_price_stub") or PRICE_STUB_TITLE_RE.search(title) or PRICE_STUB_URL_RE.search(url_str) or PRICE_STUB_BODY_RE.search(summary):
         return "PRICE_RECAP"
@@ -2946,6 +3056,42 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
         )
     ):
         return "ANALYST_CALL"
+    # Rhetorical-question headlines must NEVER be labeled HARD_FACT
+    if title.endswith("?"):
+        return "DEVELOPING_REPORT" if bill_status in ("proposed", "weighing", "passed_house", "passed_senate") else "ANALYST_CALL"
+    # Central bank official forward guidance overrides Gemini's HARD_FACT guess unless it's an enacted rate decision in the title
+    has_enacted_decision = bool(re.search(
+        r"\b(?:left\s+(?:interest\s+)?rates?\s+unchanged|holds?\s+(?:key\s+|benchmark\s+)?(?:interest\s+|policy\s+)?rate\s+at|"
+        r"cut(?:s)?\s+(?:key\s+)?rates?\s+by|raised?\s+(?:key\s+)?rates?\s+by|hiked?\s+(?:key\s+)?rates?\s+by|"
+        r"decided\s+to\s+(?:cut|raise|hike|hold))\b",
+        t_low,
+    ))
+    cb_speaker_cue = bool(re.search(
+        r"\b(?:ecb|fed|fomc|boj|boe|pboc|boc|rba|snb|central\s+bank|policymaker|governing\s+council|"
+        r"governor|bostic|simkus|moulin|stournaras|powell|lagarde|ueda|kashkari|waller|barkin|daly|"
+        r"williams|schmid|nagel|villeroy|schnabel|lane)\b",
+        lead_blob,
+        re.I,
+    ))
+    guidance_cue = bool(re.search(
+        r"\b(?:likely\s+to|very\s+likely|signals?|sees?\s+no\s+need|warns?|hints?|suggests?|favors?|"
+        r"probably|to\s+pause|at\s+(?:its\s+)?next\s+meeting|open\s+to|prepared\s+to|in\s+favor\s+of|"
+        r"deliberations?\s+show|minutes\s+show|policy\s+guidance|speech|remarks|"
+        r"we\s+have\s+an\s+inflation\s+problem|tells?\s+reuters|told\s+reuters)\b",
+        lead_blob,
+        re.I,
+    ))
+    if cb_speaker_cue and guidance_cue and not has_enacted_decision:
+        return "POLICY_GUIDANCE"
+    # Proposed / weighing legislation & unconfirmed drafts take priority over ai_tier HARD_FACT
+    if bill_status in ("proposed", "weighing") or re.search(
+        r"\b(?:weighs?|mulls?|considers?|considering|said\s+to|people\s+familiar|sources?\s+say|in\s+talks|"
+        r"fears?\s+renewed|could\s+ban|braces?\s+for|poised\s+for|risks?\s+a|"
+        r"tests?\s+whether|pending\s+regulatory|may\s+need\s+to|expected\s+to)\b",
+        title,
+        re.I,
+    ):
+        return "DEVELOPING_REPORT"
     if ai_tier and ai_tier.upper() in EVIDENCE_TIERS:
         return ai_tier.upper()
     if re.search(
@@ -2956,22 +3102,6 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
         re.I,
     ):
         return "PRICE_RECAP"
-    if re.search(
-        r"\b(?:deliberations?\s+show|minutes\s+show|governing\s+council|policy\s+guidance|"
-        r"bostic\s+says|simkus\s+says|moulin|powell\s+says|lagarde\s+says|ueda\s+(?:says|sees)|"
-        r"speech|remarks|we\s+have\s+an\s+inflation\s+problem)\b",
-        lead_blob,
-        re.I,
-    ):
-        return "POLICY_GUIDANCE"
-    if re.search(
-        r"\b(?:said\s+to|people\s+familiar|sources?\s+say|considering|in\s+talks|"
-        r"fears?\s+renewed|could\s+ban|braces?\s+for|poised\s+for|risks?\s+a|"
-        r"tests?\s+whether|pending\s+regulatory|may\s+need\s+to|expected\s+to)\b",
-        title,
-        re.I,
-    ):
-        return "DEVELOPING_REPORT"
     return "HARD_FACT"
 
 
@@ -3584,9 +3714,23 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     else:
         impact_level = raw_imp
 
+    # Split headline primary event vs trailing Meanwhile/Separately macro backdrop
+    primary_event_summary, macro_backdrop_note = split_primary_event_and_backdrop("" if blocked else summary_en)
+    bill_status, bill_flags = extract_bill_status(title_en, "" if blocked else summary_en, paras)
+    flags.extend(bill_flags)
+
+    # Tag mixed outlook + realized ETF/capital flow articles so downstream separates facts from forward projections
+    if is_forecast_or_scenario and re.search(
+        r"\$\s*\d+(?:\.\d+)?\s*(?:billion|bn|million|mn)\s+in\s+(?:net\s+)?(?:inflows?|outflows?)",
+        summary_en,
+        re.I,
+    ):
+        flags.append("mixed_fact_and_forecast")
+
     evidence_tier = infer_evidence_tier(
         {
             **it,
+            "bill_status": bill_status,
             "is_watch_stub": is_watch_stub,
             "is_price_stub": is_price_stub,
             "is_opinion_or_video": is_opinion_or_video,
@@ -3608,24 +3752,40 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         evt_raw = str(it.get("event_time_utc") if it.get("event_time_utc") is not None else extract_event_time_utc(title_en, paras, pub_iso))
         event_time_utc = "" if _is_suspicious_month_first_day(evt_raw, title_en, paras) else evt_raw
 
-    # Only trust cached asset_sentiment when produced by v2 engine; otherwise recompute cleanly
-    cached_as = it.get("asset_sentiment") if (it.get("asset_sentiment_engine") == ASSET_SENTIMENT_ENGINE_VERSION and isinstance(it.get("asset_sentiment"), dict)) else None
+    has_yield_mismatch = any("yield_number_mismatch" in str(f) for f in flags)
+    non_tradable_outlook = is_non_tradable_outlook(title_en, primary_event_summary, is_forecast_or_scenario=is_forecast_or_scenario, flags=flags)
+    must_zero_sentiment = bool(
+        blocked
+        or url_slug_conflict
+        or has_yield_mismatch
+        or evidence_tier == "NOISE"
+        or is_watch_stub
+        or is_price_stub
+        or is_non_market_story
+        or non_tradable_outlook
+    )
+    if must_zero_sentiment:
+        clean_sent = "neutral"
+        clean_score = 0.0
+
+    # Only trust cached asset_sentiment when produced by v2 engine AND not zeroed/backdrop-polluted; otherwise compute from primary_event_summary
+    cached_as = it.get("asset_sentiment") if (it.get("asset_sentiment_engine") == ASSET_SENTIMENT_ENGINE_VERSION and isinstance(it.get("asset_sentiment"), dict) and not macro_backdrop_note) else None
     asset_sent = compute_asset_sentiment(
         title=title_en,
-        summary="" if blocked else summary_en,
+        summary="" if blocked else primary_event_summary,
         paragraphs=paras,
         sentiment=clean_sent,
         sentiment_score=clean_score,
         related_assets=sig.get("related_assets") or it.get("related_assets") or [],
         ai_asset_sentiment=cached_as,
-        blocked=bool(blocked or url_slug_conflict or is_price_stub or is_watch_stub or is_non_market_story),
+        blocked=must_zero_sentiment,
         market_impact_en="" if blocked else raw_mi_en,
         impact_level=impact_level,
         evidence_tier=evidence_tier,
         primary_country=primary_country,
     )
 
-    hard_non_actionable = bool(blocked or url_slug_conflict or is_watch_stub or is_price_stub or is_non_market_story)
+    hard_non_actionable = bool(must_zero_sentiment)
     is_actionable = False if hard_non_actionable else bool(it.get("is_market_actionable", detect_market_actionable({
         **it,
         "is_watch_stub": is_watch_stub,
@@ -3634,16 +3794,12 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "summary_mismatch_blocked": blocked,
         "url_slug_conflict": url_slug_conflict,
     })))
-    is_breaking = False if (hard_non_actionable or is_forecast_or_scenario or is_opinion_or_video) else bool(it.get("is_major_breaking", False))
-    is_stage = False if (hard_non_actionable or is_forecast_or_scenario or is_opinion_or_video or evidence_tier in ("ANALYST_CALL", "PRICE_RECAP", "NOISE")) else bool(it.get("is_stage_update", False))
-
-    # Tag mixed outlook + realized ETF/capital flow articles so downstream separates facts from forward projections
-    if is_forecast_or_scenario and re.search(
-        r"\$\s*\d+(?:\.\d+)?\s*(?:billion|bn|million|mn)\s+in\s+(?:net\s+)?(?:inflows?|outflows?)",
-        summary_en,
-        re.I,
-    ):
-        flags.append("mixed_fact_and_forecast")
+    if not is_actionable:
+        clean_sent = "neutral"
+        clean_score = 0.0
+        asset_sent = {k: 0.0 for k in CANONICAL_ASSET_SENTIMENT_KEYS}
+    is_breaking = False if (not is_actionable or is_forecast_or_scenario or is_opinion_or_video) else bool(it.get("is_major_breaking", False))
+    is_stage = False if (not is_actionable or is_forecast_or_scenario or is_opinion_or_video or evidence_tier in ("ANALYST_CALL", "PRICE_RECAP", "NOISE")) else bool(it.get("is_stage_update", False))
 
     # Flag macro DXY sign slip if raw market_impact_en mentions 'pressured USD' on hot US inflation while paragraphs never mention USD
     p_head_low = " ".join(str(p or "") for p in paras[:5]).lower()
@@ -3666,6 +3822,7 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "issuer_entity": issuer_entity,
         "sector": it.get("sector"),
         "evidence_tier": evidence_tier,
+        "bill_status": bill_status,
         "quality_score": float(it.get("quality_score") or 0.0),
         "quality_grade": str(it.get("quality_grade") or ""),
         "ai_enriched": False if blocked else bool(it.get("ai_enriched", False)),
@@ -3682,6 +3839,8 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "title_en": title_en,
         "title_zh": clean_title_zh,
         "summary_en": "" if blocked else summary_en,
+        "primary_event_summary": "" if blocked else primary_event_summary,
+        "macro_backdrop_note": "" if blocked else macro_backdrop_note,
         "summary_zh": "" if blocked else clean_summary_zh,
         "market_impact_en": "" if blocked else raw_mi_en,
         "market_impact_zh": "" if blocked else clean_mi_zh,
@@ -3929,6 +4088,13 @@ def run_finance_pipeline(
         it["is_forecast_or_scenario"] = bool(q_metrics.get("is_forecast_or_scenario", False))
         it["is_non_market_story"] = bool(q_metrics.get("is_non_market_story", False))
         it["primary_country"] = extract_primary_country(it_title, str(it.get("summary_en") or ""), it.get("paragraphs") or [])
+        pes_r, mbn_r = split_primary_event_and_backdrop("" if it.get("summary_mismatch_blocked") else str(it.get("summary_en") or ""))
+        it["primary_event_summary"] = pes_r
+        it["macro_backdrop_note"] = mbn_r
+        b_stat_r, b_fl_r = extract_bill_status(it_title, "" if it.get("summary_mismatch_blocked") else str(it.get("summary_en") or ""), it.get("paragraphs") or [])
+        it["bill_status"] = b_stat_r
+        if b_fl_r:
+            it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + b_fl_r))
         ts_obj = it.get("trading_signals") if isinstance(it.get("trading_signals"), dict) else {}
         if it["is_forecast_or_scenario"] and ts_obj.get("impact_level") == "high":
             ts_obj["impact_level"] = "low"
@@ -3941,23 +4107,37 @@ def run_finance_pipeline(
         else:
             evt_val = extract_event_time_utc(it_title, it.get("paragraphs") or [], it_pub)
             it["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_val, it_title, it.get("paragraphs") or []) else evt_val
-        cached_as_it = it.get("asset_sentiment") if (it.get("asset_sentiment_engine") == ASSET_SENTIMENT_ENGINE_VERSION and isinstance(it.get("asset_sentiment"), dict)) else None
+        has_ym_r = any("yield_number_mismatch" in str(f) for f in (it.get("integrity_flags") or []))
+        nt_out_r = is_non_tradable_outlook(it_title, pes_r, is_forecast_or_scenario=it["is_forecast_or_scenario"], flags=it.get("integrity_flags") or [])
+        must_zero_r = bool(
+            it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or has_ym_r
+            or it["evidence_tier"] == "NOISE" or it["is_price_stub"] or it["is_watch_stub"]
+            or it["is_non_market_story"] or nt_out_r
+        )
+        if must_zero_r:
+            ts_obj["sentiment"] = "neutral"
+            ts_obj["sentiment_score"] = 0.0
+        cached_as_it = it.get("asset_sentiment") if (it.get("asset_sentiment_engine") == ASSET_SENTIMENT_ENGINE_VERSION and isinstance(it.get("asset_sentiment"), dict) and not mbn_r) else None
         it["asset_sentiment"] = compute_asset_sentiment(
             title=it_title,
-            summary=str(it.get("summary_en") or ""),
+            summary=pes_r,
             paragraphs=it.get("paragraphs") or [],
             sentiment=str(ts_obj.get("sentiment") or "neutral"),
             sentiment_score=float(ts_obj.get("sentiment_score") or 0.0),
             related_assets=ts_obj.get("related_assets") or [],
             ai_asset_sentiment=cached_as_it,
-            blocked=bool(it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or it["is_price_stub"] or it["is_watch_stub"] or it["is_non_market_story"]),
+            blocked=must_zero_r,
             market_impact_en=mi_en_it,
             impact_level=str(ts_obj.get("impact_level") or "low"),
             evidence_tier=it["evidence_tier"],
             primary_country=it["primary_country"],
         )
         it["asset_sentiment_engine"] = ASSET_SENTIMENT_ENGINE_VERSION
-        it["is_market_actionable"] = detect_market_actionable(it)
+        it["is_market_actionable"] = False if must_zero_r else detect_market_actionable(it)
+        if not it["is_market_actionable"]:
+            ts_obj["sentiment"] = "neutral"
+            ts_obj["sentiment_score"] = 0.0
+            it["asset_sentiment"] = {k: 0.0 for k in CANONICAL_ASSET_SENTIMENT_KEYS}
         iid = str(it["id"])
         if iid not in by_id or _record_richness_score(it) >= _record_richness_score(by_id[iid]):
             by_id[iid] = it
@@ -4360,6 +4540,13 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
         it["is_forecast_or_scenario"] = bool(qm.get("is_forecast_or_scenario", False))
         it["is_non_market_story"] = bool(qm.get("is_non_market_story", False))
         it["primary_country"] = extract_primary_country(it_title, str(it.get("summary_en") or ""), paras)
+        pes, mbn = split_primary_event_and_backdrop("" if it.get("summary_mismatch_blocked") else str(it.get("summary_en") or ""))
+        it["primary_event_summary"] = pes
+        it["macro_backdrop_note"] = mbn
+        b_stat, b_fl = extract_bill_status(it_title, "" if it.get("summary_mismatch_blocked") else str(it.get("summary_en") or ""), paras)
+        it["bill_status"] = b_stat
+        if b_fl:
+            it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + b_fl))
         ts_obj = it.get("trading_signals") if isinstance(it.get("trading_signals"), dict) else {}
         if it["is_forecast_or_scenario"] and ts_obj.get("impact_level") == "high":
             ts_obj["impact_level"] = "low"
@@ -4372,22 +4559,36 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
         else:
             evt_val = extract_event_time_utc(it_title, paras, it_pub)
             it["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_val, it_title, paras) else evt_val
+        has_ym = any("yield_number_mismatch" in str(f) for f in (it.get("integrity_flags") or []))
+        nt_out = is_non_tradable_outlook(it_title, pes, is_forecast_or_scenario=it["is_forecast_or_scenario"], flags=it.get("integrity_flags") or [])
+        must_zero = bool(
+            it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or has_ym
+            or it["evidence_tier"] == "NOISE" or it["is_price_stub"] or it["is_watch_stub"]
+            or it["is_non_market_story"] or nt_out
+        )
+        if must_zero:
+            ts_obj["sentiment"] = "neutral"
+            ts_obj["sentiment_score"] = 0.0
         it["asset_sentiment"] = compute_asset_sentiment(
             title=it_title,
-            summary=str(it.get("summary_en") or ""),
+            summary=pes,
             paragraphs=paras,
             sentiment=str(ts_obj.get("sentiment") or "neutral"),
             sentiment_score=float(ts_obj.get("sentiment_score") or 0.0),
             related_assets=ts_obj.get("related_assets") or [],
             ai_asset_sentiment=None,
-            blocked=bool(it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or it["is_price_stub"] or it["is_watch_stub"] or it["is_non_market_story"]),
+            blocked=must_zero,
             market_impact_en=mi_en_it,
             impact_level=str(ts_obj.get("impact_level") or "low"),
             evidence_tier=it["evidence_tier"],
             primary_country=it["primary_country"],
         )
         it["asset_sentiment_engine"] = ASSET_SENTIMENT_ENGINE_VERSION
-        it["is_market_actionable"] = detect_market_actionable(it)
+        it["is_market_actionable"] = False if must_zero else detect_market_actionable(it)
+        if not it["is_market_actionable"]:
+            ts_obj["sentiment"] = "neutral"
+            ts_obj["sentiment_score"] = 0.0
+            it["asset_sentiment"] = {k: 0.0 for k in CANONICAL_ASSET_SENTIMENT_KEYS}
         processed.append(it)
 
     merged_items = sorted(processed, key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:160]
