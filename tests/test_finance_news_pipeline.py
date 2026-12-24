@@ -1495,6 +1495,12 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             self.assertNotEqual(rmap[pid]["issuer_entity"], "Federal Reserve")
         self.assertNotEqual(rmap["e765b7aa5c2a9805"]["event_time_utc"], "2026-11-01T00:00:00+00:00")
         self.assertFalse(rmap["d18c020501ca1784"]["is_stage_update"])
+        # e765b7aa5c2a: outlier 'pressured USD' inside hot US PCE cluster must be zeroed & flagged
+        self.assertEqual(rmap["e765b7aa5c2a9805"]["asset_sentiment"]["DXY"], 0.0)
+        self.assertTrue(
+            any(f in rmap["e765b7aa5c2a9805"]["integrity_flags"] for f in ("dxy_cluster_sign_conflict", "dxy_macro_sign_conflict")),
+            f"Expected DXY conflict flag, got {rmap['e765b7aa5c2a9805']['integrity_flags']}",
+        )
 
         # Assert 5 & 6
         self.assertLess(rmap["772119edd4c903e6"]["asset_sentiment"]["OIL"], 0.0)
@@ -1543,12 +1549,74 @@ class TestFinanceNewsPipeline(unittest.TestCase):
 
         # Global invariants across batch
         for r in rmap.values():
+            for req_k in ("primary_country", "is_forecast_or_scenario", "is_non_market_story", "asset_sentiment_engine"):
+                self.assertIn(req_k, r)
+            self.assertEqual(r["asset_sentiment_engine"], "v2")
             if r["is_watch_stub"] or r["is_price_stub"] or r["url_slug_conflict"] or r["summary_mismatch_blocked"]:
                 self.assertFalse(r["is_market_actionable"])
                 self.assertFalse(r["is_major_breaking"])
             self.assertIsNone(re.match(r"^20\d{2}-\d{2}-01", str(r.get("event_time_utc") or "")))
         nz_as = [json.dumps(r["asset_sentiment"], sort_keys=True) for r in rmap.values() if any(abs(v) > 0 for v in r["asset_sentiment"].values())]
         self.assertEqual(len(nz_as), len(set(nz_as)), "Found cloned non-zero asset_sentiment dicts")
+
+        # 2027 cycle outlook + realized ETF outflows (02a6c53bc7ae315e)
+        c02 = build_okx_signal_record(_prep({
+            "id": "02a6c53bc7ae315e",
+            "source": "CNBC",
+            "raw_published_at": "2026-12-23T17:48:13+00:00",
+            "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027.html",
+            "title_en": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+            "summary_en": "Bitcoin is heading toward consecutive annual losses. U.S. bitcoin ETFs faced $6.2 billion in outflows in November and another $1.92 billion in December to date.",
+            "summary_zh": "美国比特币ETF在11月遭遇62亿美元净流出，12月至今进一步流出1.92亿美元。",
+            "paragraphs": ["Bitcoin is heading toward its first consecutive annual losses.", "Now, the four-year cycle faces a major test in 2027.", "ETFs saw $6.2 billion in outflows."],
+            "sector": "crypto",
+            "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.65, "impact_level": "high", "related_assets": ["BTC", "ETH"]},
+        }))
+        self.assertEqual(c02["evidence_tier"], "ANALYST_CALL")
+        self.assertTrue(c02["is_forecast_or_scenario"])
+        self.assertNotEqual(c02["impact_level"], "high")
+        self.assertIn("mixed_fact_and_forecast", c02["integrity_flags"])
+        self.assertIn("19.2亿美元", c02["summary_zh"])
+
+        # Mirror contract: preserve old string convention on legacy cloud response, and purge legacy v1 records on v2 pull
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sig_p = os.path.join(tmpdir, "local_okx_signals.json")
+            shared_p = os.path.join(tmpdir, "finance_signals_feed.json")
+            st_p = os.path.join(tmpdir, "local_okx_state.json")
+            now_iso = datetime.now(timezone.utc).isoformat()
+            legacy_cloud = {
+                "schema_version": "1.1",
+                "asset_sentiment_convention": "legacy_string_header",
+                "updated_at": now_iso,
+                "signals": [{"id": "old1", "published_at": now_iso, "title_en": "Fed holds rates steady", "sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low"}],
+            }
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", shared_p), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(200, legacy_cloud, "e_old", "")):
+                sync_finance_signals(max_cloud_age_hours=2.0)
+                with open(sig_p, "r", encoding="utf-8") as f:
+                    loc_doc = json.load(f)
+                self.assertEqual(loc_doc["asset_sentiment_convention"], "legacy_string_header")
+
+            v2_cloud = {
+                "schema_version": "1.1",
+                "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+                "updated_at": now_iso,
+                "signals": [c02],
+            }
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", shared_p), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(200, v2_cloud, "e_v2", "")):
+                sync_finance_signals(max_cloud_age_hours=2.0)
+                with open(sig_p, "r", encoding="utf-8") as f:
+                    loc_v2 = json.load(f)
+                with open(shared_p, "r", encoding="utf-8") as f:
+                    sh_v2 = json.load(f)
+                self.assertEqual(loc_v2["asset_sentiment_convention"], ASSET_SENTIMENT_CONVENTION)
+                self.assertEqual(sh_v2["asset_sentiment_convention"], ASSET_SENTIMENT_CONVENTION)
+                self.assertEqual([x["id"] for x in loc_v2["signals"]], ["02a6c53bc7ae315e"])
 
         # Direct helper sanity check for $1.92bn
         fixed_192, fl_192 = sanitize_zh_translation("12月流出1.92亿美元。", "ETFs faced $1.92 billion in outflows.")

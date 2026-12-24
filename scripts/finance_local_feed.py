@@ -205,6 +205,34 @@ def _fetch_remote_signals(url: str, etag: str = "") -> Tuple[int, Optional[Dict[
         return 0, None, etag, last_err or str(exc)
 
 
+def _is_v2_compliant_signal(sig: Dict[str, Any]) -> bool:
+    """Return True when a signal carries all required Schema 1.1 v2 fields."""
+    if not isinstance(sig, dict):
+        return False
+    req_keys = ("primary_country", "is_forecast_or_scenario", "is_non_market_story")
+    if any(k not in sig for k in req_keys):
+        return False
+    tier = str(sig.get("evidence_tier") or "").upper()
+    if tier != "NOISE" and sig.get("asset_sentiment_engine") != "v2":
+        return False
+    return True
+
+
+def _is_v2_compliant_feed(doc: Dict[str, Any]) -> bool:
+    """Return True when a feed envelope and every non-NOISE signal conform to Schema 1.1 v2 contract."""
+    if not isinstance(doc, dict):
+        return False
+    if str(doc.get("schema_version") or "") != SCHEMA_VERSION:
+        return False
+    conv = doc.get("asset_sentiment_convention")
+    if not isinstance(conv, dict) or "bond_price_direction" not in str(conv.get("US10Y") or ""):
+        return False
+    sigs = doc.get("signals")
+    if not isinstance(sigs, list):
+        return False
+    return all(_is_v2_compliant_signal(s) for s in sigs)
+
+
 def sync_finance_signals(
     max_cloud_age_hours: float = 2.5,
     force_local: bool = False,
@@ -240,9 +268,10 @@ def sync_finance_signals(
         shared_upd_pre = _parse_iso(shared_existing_pre.get("updated_at"))
         schema_outdated = (
             (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
-            or str(local_existing_pre.get("schema_version") or "") != SCHEMA_VERSION
-            or local_existing_pre.get("asset_sentiment_convention") != ASSET_SENTIMENT_CONVENTION
             or (not os.path.exists(FINANCE_SIGNALS_PATH))
+            or (not _is_v2_compliant_feed(local_existing_pre))
+            or (not _is_v2_compliant_feed(shared_existing_pre))
+            or (local_existing_pre.get("asset_sentiment_convention") != shared_existing_pre.get("asset_sentiment_convention"))
             or (local_upd_pre is not None and (shared_upd_pre is None or shared_upd_pre < local_upd_pre))
         )
         etag = "" if schema_outdated else str(state.get("etag") or "")
@@ -272,10 +301,13 @@ def sync_finance_signals(
                 cloud_upd and (now_utc - cloud_upd).total_seconds() <= (max_cloud_age_hours * 3600.0)
             )
             if cloud_is_fresh:
+                remote_is_v2 = _is_v2_compliant_feed(remote_payload)
+                remote_conv = remote_payload.get("asset_sentiment_convention")
+                remote_schema = str(remote_payload.get("schema_version") or SCHEMA_VERSION)
                 existing_local = _read_json(LOCAL_OKX_SIGNALS_PATH)
                 existing_signals = [
                     s for s in (existing_local.get("signals") or [])
-                    if _is_clean_okx_signal(s)
+                    if _is_clean_okx_signal(s) and ((not remote_is_v2) or _is_v2_compliant_signal(s))
                 ]
                 cloud_signals = [
                     s for s in (remote_payload.get("signals") or [])
@@ -283,12 +315,12 @@ def sync_finance_signals(
                 ]
                 merged = merge_deduplicated_signals(cloud_signals, existing_signals, max_items=150)
 
-                prev_digest = _signals_digest(existing_signals) if existing_signals else ""
+                prev_digest = _signals_digest(existing_local.get("signals") or []) if existing_local.get("signals") else ""
                 new_digest = _signals_digest(merged)
                 prev_conv = existing_local.get("asset_sentiment_convention")
                 schema_changed = (
-                    str(existing_local.get("schema_version") or "") != SCHEMA_VERSION
-                    or prev_conv != ASSET_SENTIMENT_CONVENTION
+                    str(existing_local.get("schema_version") or "") != remote_schema
+                    or prev_conv != remote_conv
                 )
                 wrote_disk = (
                     (new_digest != prev_digest)
@@ -297,10 +329,16 @@ def sync_finance_signals(
                 )
                 cloud_updated_at = str(remote_payload.get("updated_at") or now_utc.isoformat())
 
-                # Keep shared export `data/finance/finance_signals_feed.json` in lockstep with cloud Feed
+                # Keep shared export `data/finance/finance_signals_feed.json` strictly aligned with cloud Feed envelope & payload
                 shared_existing = _read_json(FINANCE_SIGNALS_PATH)
                 shared_upd = _parse_iso(shared_existing.get("updated_at"))
-                if (not os.path.exists(FINANCE_SIGNALS_PATH)) or (cloud_upd and (shared_upd is None or cloud_upd > shared_upd)):
+                should_mirror_shared = (
+                    (not os.path.exists(FINANCE_SIGNALS_PATH))
+                    or (cloud_upd is not None and (shared_upd is None or cloud_upd >= shared_upd))
+                    or (shared_existing.get("asset_sentiment_convention") != remote_conv)
+                    or (remote_is_v2 and not _is_v2_compliant_feed(shared_existing))
+                )
+                if should_mirror_shared:
                     atomic_write_json(FINANCE_SIGNALS_PATH, remote_payload)
 
                 if wrote_disk:
@@ -319,8 +357,8 @@ def sync_finance_signals(
                         for s in merged
                     ]
                     out_doc = {
-                        "schema_version": SCHEMA_VERSION,
-                        "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+                        "schema_version": remote_schema,
+                        "asset_sentiment_convention": remote_conv,
                         "updated_at": cloud_updated_at,
                         "sync_source": "cloud_200",
                         "total_count": len(merged),

@@ -2670,6 +2670,16 @@ def enforce_asset_sentiment_invariants(
         if out["US10Y"] < 0.0:
             out["US10Y"] = round(abs(out["US10Y"]), 2)
 
+    # 6. Hawkish/hot US inflation with US10Y bond price falling (< -0.25) -> counter-intuitive DXY < -0.25 without dovish reversal is a phrasing conflict
+    if (
+        primary_country in ("", "US")
+        and out["US10Y"] < -0.25
+        and out["DXY"] < -0.25
+        and re.search(r"\b(?:inflation|pce|cpi|hawkish|rate[- ]hike|tighter\s+liquidity)\b", ts_low)
+        and not re.search(r"\b(?:dovish|rate[- ]cut|dollar\s+falls?\s+despite|safe[- ]haven\s+reversal|recession\s+fears?)\b", ts_low)
+    ):
+        out["DXY"] = 0.0
+
     return out
 
 
@@ -3415,7 +3425,48 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 96.
             if not m_it["is_market_actionable"]:
                 m_it["is_major_breaking"] = False
 
+        # Cluster-level DXY macro sign consistency guard (e.g. catches single outlier 'pressured USD' inside hot US PCE cluster)
+        if not cl.get("singleton") and len(members) >= 2:
+            reconcile_cluster_dxy_conflicts([m_it for _, m_it in members])
+
     return items
+
+
+def reconcile_cluster_dxy_conflicts(members: List[Dict[str, Any]]) -> None:
+    """Zero & flag outlier negative DXY when same hawkish cluster peers agree on USD strength & US10Y yields up."""
+    for m_it in members:
+        a_sent = m_it.get("asset_sentiment")
+        if not isinstance(a_sent, dict):
+            continue
+        t_low = str(m_it.get("title_en") or m_it.get("title") or "").lower()
+        s_low = str(m_it.get("summary_en") or "").lower()
+        p_head = " ".join(str(p or "") for p in (m_it.get("paragraphs") or [])[:4]).lower()
+        if re.search(r"\b(?:dovish|rate[- ]cut|dollar\s+falls?\s+despite|recession\s+fears?)\b", f"{t_low} {s_low}"):
+            continue
+        us10y_v = float(a_sent.get("US10Y") or 0.0)
+        dxy_v = float(a_sent.get("DXY") or 0.0)
+        peer_dxy_pos = sum(
+            1 for p in members
+            if p is not m_it
+            and isinstance(p.get("asset_sentiment"), dict)
+            and float(p["asset_sentiment"].get("DXY") or 0.0) >= 0.25
+        )
+        raw_mi = str(m_it.get("market_impact_en") or ((m_it.get("ai_analysis") or {}).get("market_impact_en") or "")).lower()
+        has_raw_usd_conflict = bool(
+            re.search(r"\bpressur(?:e|ed|es|ing)\s+(?:the\s+)?usd\b", raw_mi)
+            and not re.search(r"\b(?:dollar|usd|greenback|dxy)\b", p_head)
+        )
+        if us10y_v < -0.25 and peer_dxy_pos >= 1 and (dxy_v < -0.25 or (dxy_v == 0.0 and has_raw_usd_conflict)):
+            a_sent["DXY"] = 0.0
+            cur_flags = list(m_it.get("integrity_flags") or [])
+            if "dxy_cluster_sign_conflict" not in cur_flags:
+                cur_flags.append("dxy_cluster_sign_conflict")
+                m_it["integrity_flags"] = sorted(set(cur_flags))
+        elif us10y_v < -0.25 and dxy_v == 0.0 and has_raw_usd_conflict:
+            cur_flags = list(m_it.get("integrity_flags") or [])
+            if "dxy_macro_sign_conflict" not in cur_flags:
+                cur_flags.append("dxy_macro_sign_conflict")
+                m_it["integrity_flags"] = sorted(set(cur_flags))
 
 
 def _select_candidates_with_crypto_quota(
@@ -3586,6 +3637,26 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     is_breaking = False if (hard_non_actionable or is_forecast_or_scenario or is_opinion_or_video) else bool(it.get("is_major_breaking", False))
     is_stage = False if (hard_non_actionable or is_forecast_or_scenario or is_opinion_or_video or evidence_tier in ("ANALYST_CALL", "PRICE_RECAP", "NOISE")) else bool(it.get("is_stage_update", False))
 
+    # Tag mixed outlook + realized ETF/capital flow articles so downstream separates facts from forward projections
+    if is_forecast_or_scenario and re.search(
+        r"\$\s*\d+(?:\.\d+)?\s*(?:billion|bn|million|mn)\s+in\s+(?:net\s+)?(?:inflows?|outflows?)",
+        summary_en,
+        re.I,
+    ):
+        flags.append("mixed_fact_and_forecast")
+
+    # Flag macro DXY sign slip if raw market_impact_en mentions 'pressured USD' on hot US inflation while paragraphs never mention USD
+    p_head_low = " ".join(str(p or "") for p in paras[:5]).lower()
+    raw_mi_low = raw_mi_en.lower()
+    if (
+        not blocked
+        and primary_country in ("", "US")
+        and re.search(r"\b(?:inflation|pce|cpi|hawkish)\b", f"{title_en} {summary_en}".lower())
+        and re.search(r"\bpressur(?:e|ed|es|ing)\s+(?:the\s+)?usd\b", raw_mi_low)
+        and not re.search(r"\b(?:dollar|usd|greenback|dxy)\b", p_head_low)
+    ):
+        flags.append("dxy_macro_sign_conflict")
+
     return {
         "id": it.get("id"),
         "published_at": pub_iso,
@@ -3607,6 +3678,7 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "is_price_stub": is_price_stub,
         "is_opinion_or_video": is_opinion_or_video,
         "is_forecast_or_scenario": is_forecast_or_scenario,
+        "is_non_market_story": is_non_market_story,
         "title_en": title_en,
         "title_zh": clean_title_zh,
         "summary_en": "" if blocked else summary_en,
@@ -4176,6 +4248,207 @@ def run_local_lite_finance_crawl(
     return payload
 
 
+def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[str, Any]:
+    """Deterministically re-score, re-cluster, apply v2 guards & atomically rewrite dual finance JSON stores without network/API calls."""
+    os.makedirs(DATA_FINANCE_DIR, exist_ok=True)
+    os.makedirs(PUBLIC_FINANCE_DATA_DIR, exist_ok=True)
+    existing_latest = load_json_safe(LATEST_FINANCE_PATH, {})
+    raw_items = list(existing_latest.get("items") or []) if isinstance(existing_latest, dict) else []
+    if not raw_items:
+        raise RuntimeError(f"No items found in {LATEST_FINANCE_PATH}")
+
+    # Anchor push window to max(now_utc, latest_item_ts) so reprocessing historical snapshots keeps valid 24h slice
+    now_utc = datetime.now(timezone.utc)
+    max_pub_dt = max(
+        (d for d in (_extract_iso_date(str(x.get("raw_published_at") or x.get("published_at") or "")) for x in raw_items) if d is not None),
+        default=now_utc,
+    )
+    ref_cutoff = min(now_utc, max_pub_dt) - timedelta(hours=push_window_hours)
+
+    processed: List[Dict[str, Any]] = []
+    seen_ids: Set[str] = set()
+    for orig in raw_items:
+        if not isinstance(orig, dict) or not orig.get("id"):
+            continue
+        iid = str(orig["id"])
+        if iid in seen_ids:
+            continue
+        seen_ids.add(iid)
+        it = dict(orig)
+        for stale_k in (
+            "asset_sentiment", "asset_sentiment_engine", "issuer_entity", "event_time_utc",
+            "evidence_tier", "primary_country", "is_watch_stub", "is_price_stub",
+            "is_opinion_or_video", "is_forecast_or_scenario", "is_non_market_story",
+            "is_major_breaking", "is_market_actionable", "is_stage_update", "is_cluster_lead",
+            "event_cluster_id",
+        ):
+            it.pop(stale_k, None)
+        it["integrity_flags"] = []
+        it["summary_mismatch_blocked"] = False
+        it["url_slug_conflict"] = False
+
+        it_title = str(it.get("title_en") or it.get("title") or "")
+        it_pub = str(it.get("raw_published_at") or it.get("published_at") or "")
+        it_url = str(it.get("url") or "")
+        paras = it.get("paragraphs") or []
+
+        ok_3w, r_3w = verify_three_way_alignment(
+            it_title,
+            str(it.get("summary_en") or ""),
+            title_zh=str(it.get("title_zh") or ""),
+            paragraphs=paras,
+            pub_iso=it_pub,
+            url=it_url,
+        )
+        if not ok_3w:
+            it["summary_en"] = ""
+            it["summary_zh"] = ""
+            if isinstance(it.get("ai_analysis"), dict):
+                it["ai_analysis"] = dict(it["ai_analysis"])
+                it["ai_analysis"]["market_impact_en"] = ""
+                it["ai_analysis"]["market_impact_zh"] = ""
+            it["ai_enriched"] = False
+            it["summary_mismatch_blocked"] = True
+            if "url_slug_action_conflict" in r_3w:
+                it["url_slug_conflict"] = True
+            it["integrity_flags"] = [r_3w]
+            if isinstance(it.get("trading_signals"), dict):
+                it["trading_signals"] = dict(it["trading_signals"])
+                it["trading_signals"]["sentiment"] = "neutral"
+                it["trading_signals"]["sentiment_score"] = 0.0
+                it["trading_signals"]["impact_level"] = "low"
+        else:
+            w_flags = detect_summary_number_warnings(str(it.get("summary_en") or ""), paras)
+            if w_flags:
+                it["integrity_flags"] = sorted(set(w_flags))
+
+        if isinstance(it.get("trading_signals"), dict):
+            it["trading_signals"] = dict(it["trading_signals"])
+            cs, csc, s_flags = reconcile_sentiment_label_and_score(
+                it["trading_signals"].get("sentiment", "neutral"),
+                float(it["trading_signals"].get("sentiment_score") or 0.0),
+            )
+            it["trading_signals"]["sentiment"] = cs
+            it["trading_signals"]["sentiment_score"] = csc
+            if s_flags:
+                it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + s_flags))
+
+        en_ref_it = f"{it_title}\n{it.get('summary_en') or ''}\n{' '.join(str(p or '') for p in paras[:4])}"
+        czh, zh_flags = sanitize_title_zh_rate_hallucination(str(it.get("title_zh") or ""), it_title, str(it.get("summary_en") or ""), paras)
+        czh, zh_tf = sanitize_zh_translation(czh, it_title, is_title=True)
+        csum_zh, zh_sf = sanitize_zh_translation(str(it.get("summary_zh") or ""), en_ref_it, is_title=False)
+        it["title_zh"] = czh
+        it["summary_zh"] = csum_zh
+        mi_en_it = str((it.get("ai_analysis") or {}).get("market_impact_en") or "")
+        if isinstance(it.get("ai_analysis"), dict):
+            it["ai_analysis"] = dict(it["ai_analysis"])
+            cmi_zh, zh_mf = sanitize_zh_translation(str(it["ai_analysis"].get("market_impact_zh") or ""), f"{mi_en_it}\n{en_ref_it}", is_title=False)
+            it["ai_analysis"]["market_impact_zh"] = cmi_zh
+        else:
+            zh_mf = []
+        if zh_flags or zh_tf or zh_sf or zh_mf:
+            it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + zh_flags + zh_tf + zh_sf + zh_mf))
+
+        q_meta = score_news_article(it)
+        it["quality_score"] = q_meta["quality_score"]
+        it["quality_grade"] = q_meta["quality_grade"]
+        it["quality_breakdown"] = q_meta["quality_breakdown"]
+        qm = q_meta["quality_breakdown"].get("metrics") or {}
+        it["is_watch_stub"] = bool(qm.get("is_watch_stub", False))
+        it["is_price_stub"] = bool(qm.get("is_price_stub", False))
+        it["is_opinion_or_video"] = bool(qm.get("is_opinion_or_video", False))
+        it["is_forecast_or_scenario"] = bool(qm.get("is_forecast_or_scenario", False))
+        it["is_non_market_story"] = bool(qm.get("is_non_market_story", False))
+        it["primary_country"] = extract_primary_country(it_title, str(it.get("summary_en") or ""), paras)
+        ts_obj = it.get("trading_signals") if isinstance(it.get("trading_signals"), dict) else {}
+        if it["is_forecast_or_scenario"] and ts_obj.get("impact_level") == "high":
+            ts_obj["impact_level"] = "low"
+        if it["is_non_market_story"] or it["is_price_stub"] or it["is_watch_stub"] or it.get("url_slug_conflict") or it.get("summary_mismatch_blocked"):
+            ts_obj["impact_level"] = "low"
+        it["evidence_tier"] = infer_evidence_tier(it)
+        it["issuer_entity"] = extract_issuer_entity(it)
+        if it["evidence_tier"] in ("ANALYST_CALL", "PRICE_RECAP", "NOISE") or it["is_forecast_or_scenario"] or it["is_price_stub"] or it["is_watch_stub"]:
+            it["event_time_utc"] = ""
+        else:
+            evt_val = extract_event_time_utc(it_title, paras, it_pub)
+            it["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_val, it_title, paras) else evt_val
+        it["asset_sentiment"] = compute_asset_sentiment(
+            title=it_title,
+            summary=str(it.get("summary_en") or ""),
+            paragraphs=paras,
+            sentiment=str(ts_obj.get("sentiment") or "neutral"),
+            sentiment_score=float(ts_obj.get("sentiment_score") or 0.0),
+            related_assets=ts_obj.get("related_assets") or [],
+            ai_asset_sentiment=None,
+            blocked=bool(it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or it["is_price_stub"] or it["is_watch_stub"] or it["is_non_market_story"]),
+            market_impact_en=mi_en_it,
+            impact_level=str(ts_obj.get("impact_level") or "low"),
+            evidence_tier=it["evidence_tier"],
+            primary_country=it["primary_country"],
+        )
+        it["asset_sentiment_engine"] = ASSET_SENTIMENT_ENGINE_VERSION
+        it["is_market_actionable"] = detect_market_actionable(it)
+        processed.append(it)
+
+    merged_items = sorted(processed, key=lambda x: str(x.get("raw_published_at") or ""), reverse=True)[:160]
+    marked_breaking = False
+    for it in merged_items:
+        it["is_major_breaking"] = False
+        if (
+            it.get("is_watch_stub") or it.get("is_price_stub") or it.get("is_opinion_or_video")
+            or it.get("is_forecast_or_scenario") or it.get("is_non_market_story")
+            or it.get("url_slug_conflict") or it.get("summary_mismatch_blocked")
+        ):
+            continue
+        if not marked_breaking:
+            dt = _extract_iso_date(str(it.get("raw_published_at") or ""))
+            if dt and dt >= ref_cutoff and ((it.get("trading_signals") or {}).get("impact_level") == "high" or it.get("hot_score", 0) >= 4):
+                it["is_major_breaking"] = True
+                marked_breaking = True
+
+    assign_event_clusters(merged_items)
+
+    updated_at = now_utc.isoformat()
+    market_pulse = compute_market_pulse(merged_items)
+    latest_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "total_count": len(merged_items),
+        "market_pulse": market_pulse,
+        "items": merged_items,
+    }
+    clustered_reps = [
+        it for it in merged_items
+        if (it.get("is_cluster_lead", True) or it.get("is_stage_update", False))
+        and not it.get("summary_mismatch_blocked")
+        and (_extract_iso_date(str(it.get("raw_published_at") or it.get("published_at") or "")) or datetime.min.replace(tzinfo=timezone.utc)) >= ref_cutoff
+    ]
+    signal_records = [build_okx_signal_record(it) for it in clustered_reps]
+    signals_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+        "updated_at": updated_at,
+        "push_window_hours": int(push_window_hours),
+        "total_count": len(signal_records),
+        "market_pulse": market_pulse,
+        "signals": signal_records,
+    }
+    web_payload = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": updated_at,
+        "total_count": len(merged_items),
+        "market_pulse": market_pulse,
+        "items": [build_web_item(it) for it in merged_items],
+    }
+    atomic_write_json(LATEST_FINANCE_PATH, latest_payload)
+    atomic_write_json(SIGNALS_FEED_PATH, signals_payload)
+    atomic_write_jsonl(SIGNALS_JSONL_PATH, signal_records[:500])
+    atomic_write_json(PUBLIC_LATEST_FINANCE_PATH, web_payload)
+    atomic_write_json(PUBLIC_SIGNALS_FEED_PATH, signals_payload)
+    print(f"[FinancePipeline:REPROCESS] Rewrote {len(merged_items)} items / {len(signal_records)} signals (updated_at={updated_at})")
+    return signals_payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Crawl paid financial news for local OKX trading & unlisted web desk.")
     parser.add_argument("--max-per-source", type=int, default=5, help="Max candidates per paid source (default: 5)")
@@ -4183,6 +4456,7 @@ def main() -> None:
     parser.add_argument("--skip-gemini", action="store_true", help="Skip FINANCE_API_KEY Gemini call and use rule-based signals")
     parser.add_argument("--local-lite", action="store_true", help="Run zero-image low-CPU local failover crawl isolated from public/")
     parser.add_argument("--fast-cloud", action="store_true", help="Fast cloud wire mode: ETag RSS + mandatory Gemini signals_only + skip 29MB archive/ledger churn")
+    parser.add_argument("--reprocess-local", action="store_true", help="Deterministically rebuild v2 signals & web payloads from latest_finance_news.json")
     parser.add_argument("--signals-only", action="store_true", help="Use compact signal-only prompt (default in --local-lite / --fast-cloud)")
     parser.add_argument("--sources", type=str, default="", help="Comma-separated source names filter")
     parser.add_argument("--watch", action="store_true", help="Run continuously on an interval")
@@ -4192,7 +4466,9 @@ def main() -> None:
     src_filter = {s.strip() for s in args.sources.split(",") if s.strip()} if args.sources else None
 
     def _run_once() -> None:
-        if args.local_lite:
+        if args.reprocess_local:
+            reprocess_existing_finance_store()
+        elif args.local_lite:
             run_local_lite_finance_crawl(
                 max_per_source=min(args.max_per_source, 3) if args.max_per_source == 5 else args.max_per_source,
                 total_limit=min(args.total_limit, 18) if args.total_limit == 45 else args.total_limit,
