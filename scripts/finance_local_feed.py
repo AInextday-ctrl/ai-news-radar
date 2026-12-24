@@ -234,10 +234,21 @@ def sync_finance_signals(
     cloud_is_fresh = False
 
     if not force_local:
-        etag = str(state.get("etag") or "")
+        local_existing_pre = _read_json(LOCAL_OKX_SIGNALS_PATH)
+        shared_existing_pre = _read_json(FINANCE_SIGNALS_PATH)
+        local_upd_pre = _parse_iso(local_existing_pre.get("updated_at"))
+        shared_upd_pre = _parse_iso(shared_existing_pre.get("updated_at"))
+        schema_outdated = (
+            (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
+            or str(local_existing_pre.get("schema_version") or "") != SCHEMA_VERSION
+            or local_existing_pre.get("asset_sentiment_convention") != ASSET_SENTIMENT_CONVENTION
+            or (not os.path.exists(FINANCE_SIGNALS_PATH))
+            or (local_upd_pre is not None and (shared_upd_pre is None or shared_upd_pre < local_upd_pre))
+        )
+        etag = "" if schema_outdated else str(state.get("etag") or "")
         code, remote_payload, new_etag, err_msg = _fetch_remote_signals(remote_url, etag=etag)
 
-        if code == 304 and os.path.exists(LOCAL_OKX_SIGNALS_PATH):
+        if code == 304 and os.path.exists(LOCAL_OKX_SIGNALS_PATH) and not schema_outdated:
             local_doc = _read_json(LOCAL_OKX_SIGNALS_PATH)
             upd_dt = _parse_iso(local_doc.get("updated_at"))
             if upd_dt and (now_utc - upd_dt).total_seconds() <= (max_cloud_age_hours * 3600.0):
@@ -274,7 +285,23 @@ def sync_finance_signals(
 
                 prev_digest = _signals_digest(existing_signals) if existing_signals else ""
                 new_digest = _signals_digest(merged)
-                wrote_disk = (new_digest != prev_digest) or (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
+                prev_conv = existing_local.get("asset_sentiment_convention")
+                schema_changed = (
+                    str(existing_local.get("schema_version") or "") != SCHEMA_VERSION
+                    or prev_conv != ASSET_SENTIMENT_CONVENTION
+                )
+                wrote_disk = (
+                    (new_digest != prev_digest)
+                    or schema_changed
+                    or (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
+                )
+                cloud_updated_at = str(remote_payload.get("updated_at") or now_utc.isoformat())
+
+                # Keep shared export `data/finance/finance_signals_feed.json` in lockstep with cloud Feed
+                shared_existing = _read_json(FINANCE_SIGNALS_PATH)
+                shared_upd = _parse_iso(shared_existing.get("updated_at"))
+                if (not os.path.exists(FINANCE_SIGNALS_PATH)) or (cloud_upd and (shared_upd is None or cloud_upd > shared_upd)):
+                    atomic_write_json(FINANCE_SIGNALS_PATH, remote_payload)
 
                 if wrote_disk:
                     pseudo_items = [
@@ -294,7 +321,7 @@ def sync_finance_signals(
                     out_doc = {
                         "schema_version": SCHEMA_VERSION,
                         "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
-                        "updated_at": str(remote_payload.get("updated_at") or now_utc.isoformat()),
+                        "updated_at": cloud_updated_at,
                         "sync_source": "cloud_200",
                         "total_count": len(merged),
                         "market_pulse": compute_market_pulse(pseudo_items),

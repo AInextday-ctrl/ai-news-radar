@@ -161,19 +161,53 @@ QUANT_METRIC_RE = re.compile(
 # Direct substantive quotations ("..." or “...” of >= 18 chars)
 DIRECT_QUOTE_RE = re.compile(r'["\u201c][^"\u201d\n]{18,320}["\u201d]')
 
-# Daily automated crypto/equity quote template stubs (not news reporting)
+# Daily automated crypto/equity quote template stubs & live FX converter pages (not news reporting)
 PRICE_STUB_TITLE_RE = re.compile(
     r"(?:^\s*current\s+price\s+of\s+(?:bitcoin|btc|ethereum|eth|solana|sol|xrp|gold|silver|oil|dogecoin)\b|"
     r"^\s*(?:bitcoin|ethereum|solana|gold)\s+price\s+today\b|"
-    r"\bprice\s+of\s+(?:bitcoin|ethereum|solana)\s+for\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))",
+    r"\bprice\s+of\s+(?:bitcoin|ethereum|solana)\s+for\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|"
+    r"\b(?:to\s+(?:eur|usd|gbp|jpy|usdt|usdc)\s*\||currency\s+converter|euro\s+converter|exchange\s+rate\s+converter)\b|"
+    r"\blive\s+exchange\s+rate\b|\bconverter\s*$)",
     re.I,
 )
 PRICE_STUB_URL_RE = re.compile(
-    r"/(?:article/)?price-of-(?:bitcoin|ethereum|solana|crypto|gold|silver|oil)(?:-|/|$)",
+    r"(?:/(?:article/)?price-of-(?:bitcoin|ethereum|solana|crypto|gold|silver|oil)(?:-|/|$)|"
+    r"/convert/[a-z0-9-]+(?:/|$))",
     re.I,
 )
 PRICE_STUB_BODY_RE = re.compile(
-    r"^\s*at\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\s+(?:eastern|et|utc|gmt)(?:\s+time)?\s+today,\s+one\s+(?:bitcoin|ethereum|ether|solana)\b",
+    r"(?:^\s*at\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\s+(?:eastern|et|utc|gmt)(?:\s+time)?\s+today,\s+one\s+(?:bitcoin|ethereum|ether|solana)\b|"
+    r"\bprovides?\s+the\s+live\s+exchange\s+rate\s+data\b)",
+    re.I,
+)
+
+# Multi-scenario outlooks, counterfactual statistical columns & tail-risk question pieces
+SCENARIO_FORECAST_TITLE_RE = re.compile(
+    r"(?:\bwhat\s+could\s+knock\b.{0,50}\boff\s+course\b|"
+    r"\bwould\s+be\s+trading\s+at\b.{0,40}\bif\s+you\s+take\s+out\b|"
+    r"\b(?:scenarios?|risks?)\s+that\s+could\s+(?:upend|knock|derail|reshape)\b|"
+    r"\bfaces?\s+a\s+major\s+test\s+in\s+20\d{2}\b|"
+    r"\bsees?\s+.*\bin\s+20\d{2}\b|\bforecast(?:s)?\s+for\s+20\d{2}\b|"
+    r"\bto\s+fall\s+in\s+20\d{2}\b|\bto\s+rise\s+in\s+20\d{2}\b|"
+    r"\bwall\s+street\s+banks?\s+forecast\b|\bcould\s+upend\b|"
+    r"\bdoes\s+the\s+stock\s+market\s+close\s+early\b)",
+    re.I,
+)
+SCENARIO_FORECAST_BODY_RE = re.compile(
+    r"(?:\bexplored?\s+(?:\w+|\d+)\s+scenarios?\s+that\s+could\s+upend\b|"
+    r"\bwall\s+street\s+banks?\s+forecast\b|"
+    r"\bif\s+you\s+take\s+out\s+all\s+fed\s+decision\s+days\b)",
+    re.I,
+)
+
+# Non-market creator-economy profiles & seasonal micro-goods lifestyle pieces
+NON_MARKET_STORY_RE = re.compile(
+    r"(?:\byoutuber\b.{0,80}\bsold\b.{0,40}\bearnings\b|"
+    r"\bchristmas\s+tree\b.{0,30}\b(?:inflation|prices?)\b|"
+    r"\bholiday-gift-christmas-tree\b|"
+    r"\bcreator-earnings-deal\b|"
+    r"\bdon['’]t\s+give\s+my\s+village\b|"
+    r"\bdoes\s+the\s+stock\s+market\s+close\s+early\s+tomorrow\b)",
     re.I,
 )
 
@@ -405,6 +439,7 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     is_price_stub = bool(
         PRICE_STUB_TITLE_RE.search(title)
         or PRICE_STUB_URL_RE.search(url_str)
+        or PRICE_STUB_BODY_RE.search(str(item.get("summary_en") or ""))
         or (paras and PRICE_STUB_BODY_RE.search(paras[0]))
     )
     if is_price_stub:
@@ -418,10 +453,24 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     if is_opinion_essay and not is_price_stub:
         penalties["opinion_or_essay"] = -24.0
 
+    is_forecast_or_scenario = bool(
+        SCENARIO_FORECAST_TITLE_RE.search(title)
+        or SCENARIO_FORECAST_BODY_RE.search(" ".join([str(item.get("summary_en") or "")] + paras[:3]))
+    )
+    if is_forecast_or_scenario and not is_price_stub:
+        penalties["forecast_or_scenario"] = -24.0
+
+    is_non_market_story = bool(
+        NON_MARKET_STORY_RE.search(f"{title} {url_str}")
+    )
+    if is_non_market_story and not is_price_stub:
+        penalties["non_market_lifestyle"] = -30.0
+
     is_opinion_or_video = bool(is_opinion_essay or is_watch_stub)
 
     is_generic_boilerplate = bool(
         re.match(r"^\s*key\s+highlights", full_text, re.I)
+        or re.search(r"^(?:ai-translated\s+article\s+with\s+transliterated\s+names|reporting\s+the\s+ai\s+industry\s+as\s+it\s+is\s+built)", full_text, re.I)
         or (char_count >= 2000 and quant_count == 0 and quote_count == 0)
     )
     if is_generic_boilerplate:
@@ -476,6 +525,8 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     if (
         not is_price_stub
         and not is_opinion_or_video
+        and not is_forecast_or_scenario
+        and not is_non_market_story
         and not is_generic_boilerplate
         and not penalties.get("paywall_or_noise")
         and not penalties.get("off_topic")
@@ -530,6 +581,8 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
                 "is_watch_stub": is_watch_stub,
                 "is_price_stub": is_price_stub,
                 "is_opinion_or_video": is_opinion_or_video,
+                "is_forecast_or_scenario": is_forecast_or_scenario,
+                "is_non_market_story": is_non_market_story,
             },
         },
     }

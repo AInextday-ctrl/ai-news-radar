@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-24 03:46:49 UTC` | **代码文件**: `176` 个 | **索引符号**: `2449` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-24 09:12:10 UTC` | **代码文件**: `176` 个 | **索引符号**: `2460` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -134,9 +134,9 @@
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
 
-- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (159.3 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
-- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (28.8 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
-- [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (24.0 KB): `is_strictly_economic_finance_article, score_news_article`
+- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (203.6 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
+- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (30.5 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
+- [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (26.6 KB): `is_strictly_economic_finance_article, score_news_article`
 - [`public/fin-desk-9k4x7m/desk.js`](../public/fin-desk-9k4x7m/desk.js) (40.1 KB): `escapeHtml, formatTime, isValidImage, applyStaticLabels, setTxt...`
 
 ### Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)
@@ -214,7 +214,7 @@
 - [`tests/test_daily_tools_radar.py`](../tests/test_daily_tools_radar.py) (5.9 KB): `TestDailyToolsRadarDiscovery`
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (68.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
-- [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (65.0 KB): `TestFinanceNewsPipeline`
+- [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (96.4 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_free_alternatives_crawler.py`](../tests/test_free_alternatives_crawler.py) (5.0 KB): `TestFreeAlternativesCrawler`
 - [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (8.7 KB): `TestFtCrawler`
@@ -260,9 +260,9 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`328.3 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.76 MB`)
-- **`data/archive_news.json`** (`76.04 MB`)
-- **`data/curated_column_highlights.json`** (`41.5 KB`)
+- **`data/archive_celebrity.json`** (`19.75 MB`)
+- **`data/archive_news.json`** (`76.03 MB`)
+- **`data/curated_column_highlights.json`** (`43.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
@@ -270,24 +270,24 @@
 - **`data/github_stars_history.json`** (`150.6 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`99.6 KB`)
-- **`data/latest_news.json`** (`30.38 MB`)
+- **`data/latest_news.json`** (`30.12 MB`)
 - **`data/latest_wechat.json`** (`33.5 KB`)
-- **`data/master_archive.json`** (`90.42 MB`)
-- **`data/processed_news_ledger.json`** (`15.65 MB`)
+- **`data/master_archive.json`** (`90.38 MB`)
+- **`data/processed_news_ledger.json`** (`15.66 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`25.1 KB`)
-- **`public/data/latest_news.json`** (`718.8 KB`)
+- **`public/data/latest_news.json`** (`706.7 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.56 MB`)
-- **`data/finance/finance_ledger.json`** (`13.32 MB`)
-- **`data/finance/finance_signals.jsonl`** (`131.2 KB`)
-- **`data/finance/finance_signals_feed.json`** (`131.8 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.13 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`131.8 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.35 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `52.06 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/archive_finance_news.json`** (`12.60 MB`)
+- **`data/finance/finance_ledger.json`** (`13.30 MB`)
+- **`data/finance/finance_signals.jsonl`** (`132.8 KB`)
+- **`data/finance/finance_signals_feed.json`** (`118.9 KB`)
+- **`data/finance/latest_finance_news.json`** (`2.96 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`133.5 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.31 MB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `52.12 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

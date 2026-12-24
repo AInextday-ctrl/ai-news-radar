@@ -360,7 +360,7 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             "source": "Bloomberg",
             "sector": "rates_fx",
             "title_en": "Fed Signals Higher-for-Longer Interest Rates as CPI Rises 3.1%",
-            "summary_en": "FOMC officials flagged persistent inflation risk for bond yields.",
+            "summary_en": "Fed officials flagged persistent CPI inflation risk after the 3.1% reading, pressuring bond yields.",
             "quality_score": 84.5,
             "quality_grade": "S",
             "is_major_breaking": True,
@@ -494,13 +494,24 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             self.assertEqual([x["id"] for x in only_ai], ["low_rule_1"])
 
         # 5. fast_local=True skips un-enriched local crawl when local FINANCE_API_KEY is absent & cloud is fresh
+        from scripts.finance_news_pipeline import ASSET_SENTIMENT_CONVENTION, SCHEMA_VERSION
         with tempfile.TemporaryDirectory() as tmpdir:
             sig_p = os.path.join(tmpdir, "local_okx_signals.json")
+            shared_p = os.path.join(tmpdir, "finance_signals_feed.json")
             st_p = os.path.join(tmpdir, "local_okx_state.json")
             now_iso = datetime.now(timezone.utc).isoformat()
+            fresh_doc = {
+                "schema_version": SCHEMA_VERSION,
+                "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+                "updated_at": now_iso,
+                "signals": [rec],
+            }
             with open(sig_p, "w", encoding="utf-8") as f:
-                json.dump({"updated_at": now_iso, "signals": [rec]}, f)
+                json.dump(fresh_doc, f)
+            with open(shared_p, "w", encoding="utf-8") as f:
+                json.dump(fresh_doc, f)
             with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", shared_p), \
                  patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
                  patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(304, None, "e1", "")), \
                  patch("scripts.finance_local_feed.get_finance_api_key", return_value=None), \
@@ -511,6 +522,7 @@ class TestFinanceNewsPipeline(unittest.TestCase):
 
             # When local FINANCE_API_KEY IS set, fast_local polls direct RSS + throttled secondary
             with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
+                 patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", shared_p), \
                  patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", st_p), \
                  patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(304, None, "e1", "")), \
                  patch("scripts.finance_local_feed.get_finance_api_key", return_value="fake-fin-key"), \
@@ -1138,6 +1150,410 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         assign_event_clusters(items)
         self.assertEqual(items[0]["event_cluster_id"], items[1]["event_cluster_id"])
         self.assertNotEqual(items[2]["event_cluster_id"], items[3]["event_cluster_id"])
+
+    def test_live_batch_p0_p1_boundary_samples_and_global_invariants(self) -> None:
+        from scripts.finance_news_pipeline import (
+            ASSET_SENTIMENT_CONVENTION,
+            assign_event_clusters,
+            build_okx_signal_record,
+            detect_summary_number_warnings,
+            extract_issuer_entity,
+            extract_primary_country,
+            infer_evidence_tier,
+            sanitize_zh_translation,
+            verify_three_way_alignment,
+        )
+        from scripts.news_quality_scorer import score_news_article
+
+        # Top-level convention must be a structured dict declaring US10Y bond price direction
+        self.assertIsInstance(ASSET_SENTIMENT_CONVENTION, dict)
+        self.assertIn("bond_price_direction", ASSET_SENTIMENT_CONVENTION["US10Y"])
+
+        def _prep(raw: dict) -> dict:
+            d = dict(raw)
+            qm = score_news_article(d)
+            d["quality_score"] = qm["quality_score"]
+            d["quality_grade"] = qm["quality_grade"]
+            d["quality_breakdown"] = qm["quality_breakdown"]
+            met = qm["quality_breakdown"]["metrics"]
+            d["is_watch_stub"] = bool(met["is_watch_stub"])
+            d["is_price_stub"] = bool(met["is_price_stub"])
+            d["is_opinion_or_video"] = bool(met["is_opinion_or_video"])
+            d["is_forecast_or_scenario"] = bool(met["is_forecast_or_scenario"])
+            d["is_non_market_story"] = bool(met["is_non_market_story"])
+            ok_3w, r_3w = verify_three_way_alignment(
+                d.get("title_en", ""),
+                d.get("summary_en", ""),
+                title_zh=d.get("title_zh", ""),
+                paragraphs=d.get("paragraphs", []),
+                pub_iso=d.get("raw_published_at", ""),
+                url=d.get("url", ""),
+            )
+            if not ok_3w:
+                d["summary_mismatch_blocked"] = True
+                d["integrity_flags"] = [r_3w]
+                d.setdefault("trading_signals", {})
+                d["trading_signals"]["sentiment"] = "neutral"
+                d["trading_signals"]["sentiment_score"] = 0.0
+                d["trading_signals"]["impact_level"] = "low"
+            d["primary_country"] = extract_primary_country(
+                d.get("title_en", ""),
+                "" if d.get("summary_mismatch_blocked") else d.get("summary_en", ""),
+                d.get("paragraphs", []),
+            )
+            d["evidence_tier"] = infer_evidence_tier(d)
+            d["issuer_entity"] = extract_issuer_entity(d)
+            return d
+
+        batch = [
+            # 1. cc4b4f2cf3bd — Bloomberg leader injection mismatch
+            _prep({
+                "id": "cc4b4f2cf3bd520c",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-23T17:21:47+00:00",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-23/russian-gasoline-price-rise-slows-on-repairs-to-some-refineries",
+                "title_en": "Russian Gasoline Price Rise Slows on Repairs to Some Refineries",
+                "summary_en": "U.S. President Trump stated that he asked Ukrainian President Zelenskyy to slow down strikes on Russian oil refineries.",
+                "title_zh": "特朗普要求泽连斯基减少对俄罗斯炼油厂的打击以防全球油价上涨",
+                "paragraphs": ["Trump said that he had asked Zelenskyy to slow down strikes on Russian oil refineries.", "Russian refining capacity fell.", "Fuel shortages remained a risk."],
+                "sector": "commodities",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.4, "impact_level": "medium", "related_assets": ["OIL", "GOLD", "BTC"]},
+            }),
+            # 2. c0e4795252a0 — MarketWatch counterfactual vs Fed hold/Dow -1100
+            _prep({
+                "id": "c0e4795252a06071",
+                "source": "MarketWatch",
+                "raw_published_at": "2026-12-23T09:59:00+00:00",
+                "url": "https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc",
+                "title_en": "The S&P 500 would be trading at 3,290 — if you take out all Fed decision days",
+                "summary_en": "The Federal Reserve left interest rates unchanged at 3.5% to 3.75% with a hawkish twist as the Dow tumbled over 1,100 points.",
+                "paragraphs": ["Tech-heavy Nasdaq is now down 10%.", "The Dow Jones Industrial Average tumbled more than 1,100 points.", "Microsoft reported earnings after the bell."],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.65, "impact_level": "high", "related_assets": ["SPX", "US10Y", "DXY"]},
+            }),
+            # 3. c04b87385f6a — WSJ China CPI must NOT enter US PCE cluster
+            _prep({
+                "id": "c04b87385f6a63c8",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-23T15:58:00+00:00",
+                "url": "https://www.wsj.com/economy/central-banking/key-inflation-measure-hits-3-year-high-259a9994",
+                "title_en": "Key Inflation Measure Hits 3-Year High",
+                "summary_en": "Data from the National Bureau of Statistics on Friday showed China's consumer price index (CPI) rose 0.8% year-on-year in December.",
+                "paragraphs": ["China's consumer inflation accelerated in December.", "Consumer prices rose 0.8% from a year earlier, according to data from the National Bureau of Statistics on Friday.", "Producer prices remained weak."],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "mixed", "sentiment_score": 0.0, "impact_level": "medium", "related_assets": ["DXY", "OIL"]},
+            }),
+            # 4. US Nov PCE group (4 outlets unified + no Fed issuer + no YYYY-11-01 + no fake stage update)
+            _prep({
+                "id": "0be11d385f997af9",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-23T14:24:01+00:00",
+                "url": "https://www.reuters.com/business/monthly-us-inflation-slows-expected-november-2026-12-23",
+                "title_en": "Fed's favored inflation gauge remained elevated in November",
+                "summary_en": "Data from the Commerce Department showed PCE rose 0.1% monthly and 3.8% annually in November. Core PCE increased 0.2% monthly and 3.4% annually.",
+                "paragraphs": ["The Federal Reserve's preferred inflation gauge remained elevated in November.", "PCE rose 3.8% on Wednesday, according to the Commerce Department.", "Core PCE rose 3.4%."],
+                "ai_analysis": {"market_impact_en": "Slightly hotter-than-expected inflation reinforces a hawkish Fed posture, supporting the USD and US yields while exerting short-term pressure on equities and crypto (BTC/ETH)."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "high", "related_assets": ["BTC", "ETH", "DXY", "US10Y", "SPX"]},
+            }),
+            _prep({
+                "id": "802ba660575fb11f",
+                "source": "The New York Times",
+                "raw_published_at": "2026-12-23T13:35:09+00:00",
+                "url": "https://www.nytimes.com/2026/12/23/business/economy/inflation-pce-interest-rates.html",
+                "title_en": "Prices Remained Elevated in November Despite Falling Energy Costs",
+                "summary_en": "U.S. consumer prices rose 3.8 percent year-over-year in November, with core inflation at 3.4 percent, according to the PCE index released by the Commerce Department.",
+                "paragraphs": ["U.S. inflation stayed stubbornly high in November.", "Consumer prices rose 3.8 percent according to the PCE index released on Wednesday by the Commerce Department.", "Energy costs eased."],
+                "ai_analysis": {"market_impact_en": "Stubborn U.S. inflation reinforces the Fed's hawkish stance, supporting the USD and Treasury yields while pressuring risk assets such as equities (SPX, NDX) and cryptocurrencies (BTC, ETH)."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.5, "impact_level": "high", "related_assets": ["BTC", "ETH", "DXY", "US10Y", "SPX"]},
+            }),
+            _prep({
+                "id": "e765b7aa5c2a9805",
+                "source": "CNBC",
+                "raw_published_at": "2026-12-23T13:33:39+00:00",
+                "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+                "title_en": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+                "summary_en": "U.S. headline PCE inflation for November came in at 3.8% annually while core PCE rose to 3.4%.",
+                "paragraphs": ["Inflation remained elevated in November as core inflation hit a multi-year high.", "The personal consumption expenditures price index showed 3.8%.", "Core rose to 3.4%."],
+                "ai_analysis": {"market_impact_en": "Hotter-than-expected inflation pushed Treasury yields higher (10-year above 5.02%) and pressured USD and risk assets, introducing short-term headwinds for equities and crypto (BTC/ETH)."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.6, "impact_level": "high", "related_assets": ["BTC", "ETH", "DXY", "US10Y", "SPX"]},
+            }),
+            _prep({
+                "id": "d18c020501ca1784",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-23T14:26:25+00:00",
+                "url": "https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23",
+                "title_en": "Sticky US inflation keeps Fed on track for 2027 rate hikes",
+                "summary_en": "Data shows the US PCE price index rose 3.8% in the 12 months through November while core PCE hit 3.4%. Driven by sticky inflation, interest-rate futures traders are betting on two more Fed rate hikes in early 2027.",
+                "paragraphs": ["Traders bet on Wednesday on two more Fed hikes in 2027.", "The PCE price index rose 3.8%, the Bureau of Economic Analysis reported.", "Core PCE reached 3.4%."],
+                "ai_analysis": {"market_impact_en": "Sticky inflation reinforces hawkish expectations, boosting the USD and Treasury yields (US10Y), while exerting valuation pressure on risk assets like equities (SPX, NDX) and cryptocurrencies (BTC, ETH)."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.6, "impact_level": "high", "related_assets": ["BTC", "ETH", "DXY", "US10Y", "SPX"]},
+            }),
+            # 5. 772119edd4c9 — 2027 oil fall forecast (OIL < 0, ANALYST_CALL, no stage update)
+            _prep({
+                "id": "772119edd4c903e6",
+                "source": "Financial Times",
+                "raw_published_at": "2026-12-23T12:00:07+00:00",
+                "url": "https://www.ft.com/content/a7d09468-8f83-47f5-993c-4f0d947a2294",
+                "title_en": "Oil prices to fall in 2027 as Middle East exports return, Wall Street banks forecast",
+                "summary_en": "Wall Street banks forecast that oil prices will fall in 2027 as Middle East de-escalation releases crude back into the market.",
+                "paragraphs": ["Wall Street banks forecast oil prices will fall in 2027.", "Goldman Sachs projects Brent near $80.", "Morgan Stanley sees $75."],
+                "ai_analysis": {"market_impact_en": "Longer-term expectations of lower oil prices help ease global inflation pressures."},
+                "sector": "commodities",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "medium", "related_assets": ["OIL", "DXY"]},
+            }),
+            # 6. 840613970dd5 — Rare earths (GOLD >= 0)
+            _prep({
+                "id": "840613970dd5a334",
+                "source": "The New York Times",
+                "raw_published_at": "2026-12-23T18:30:48+00:00",
+                "url": "https://www.nytimes.com/2026/12/23/business/us-manufacturers-rare-earths-china.html",
+                "title_en": "U.S. Firms Fear Renewed Restrictions on Rare Earths From China",
+                "summary_en": "American manufacturers fear China may restrict rare earth supplies.",
+                "paragraphs": ["American manufacturers seek alternatives to rare earths.", "Imports fell sharply.", "Beijing warned of countermeasures."],
+                "ai_analysis": {"market_impact_en": "Escalating U.S.-China trade tensions could disrupt supply chains, boosting safe-haven assets like gold while exerting macro pressure on equities and risk sentiment."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.6, "impact_level": "high", "related_assets": ["GOLD", "SPX"]},
+            }),
+            # 7a-7d. Neutral / MUFG / Hepsiburada / GDP
+            _prep({
+                "id": "b3519f3183cc9b47",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-23T15:03:00+00:00",
+                "url": "https://www.wsj.com/economy/trade/treasurys-steady-european-bond-yields-mostly-higher-ahead-of-u-s-data-367be91a",
+                "title_en": "Treasurys Steady, European Bond Yields Mostly Higher Ahead of U.S. Data",
+                "summary_en": "U.S. Treasury yields held mostly steady early Wednesday as investors awaited November PCE data.",
+                "paragraphs": ["The 10-year Treasury yield stood at 5.017%.", "Yields were little changed ahead of inflation data.", "Markets awaited policy clues."],
+                "sector": "rates_fx",
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "medium", "related_assets": ["US10Y", "DXY"]},
+            }),
+            _prep({
+                "id": "3f36d03d42d99932",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-23T20:19:34+00:00",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-23/mufg-sees-us-two-year-yield-at-3-75-in-2027-on-fed-rate-cuts",
+                "title_en": "MUFG Sees US Two-Year Yield at 3.75% in 2027 on Fed Rate Cuts",
+                "summary_en": "MUFG forecasts that the Federal Reserve could pivot to rate cuts in the second half of 2027.",
+                "paragraphs": ["Researchers at Mitsubishi UFJ Financial Group (MUFG) said conditions are tight.", "Two-year yields could fall to 3.75%.", "10-year yields could reach 4.375%."],
+                "ai_analysis": {"market_impact_en": "Aggressive Fed rate cuts would drive down Treasury yields and act as a tailwind for crypto (BTC/ETH) and tech equities."},
+                "sector": "rates_fx",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["US10Y", "DXY", "BTC", "ETH"]},
+            }),
+            _prep({
+                "id": "074692527a379483",
+                "source": "Fortune",
+                "raw_published_at": "2026-12-23T13:30:00+00:00",
+                "url": "https://fortune.com/2026/12/23/hepsiburada-nasdaq-delisting-kaspi-minority-shareholders",
+                "title_en": "Hepsiburada, the Turkish Amazon, fell as much as 59% on news it’s leaving Nasdaq. Why doesn’t its 93.5% owner have to buy out everyone else?",
+                "summary_en": "Turkish e-commerce firm Hepsiburada plans to delist from Nasdaq and deregister with the SEC.",
+                "paragraphs": ["Investors learned what leaving Nasdaq costs on Dec. 21.", "Hepsiburada approved deregistering with the SEC.", "Kaspi.kz owns 93.5%."],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.8, "impact_level": "medium", "related_assets": ["DXY"]},
+            }),
+            _prep({
+                "id": "def2c310eb2bb247",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-23T14:00:00+00:00",
+                "url": "https://www.wsj.com/economy/central-banking/third-quarter-u-s-gdp-grew-at-4-3-in-third-estimate-91ffdc1a",
+                "title_en": "Third-Quarter U.S. GDP Grew at 4.3% in Third Estimate",
+                "summary_en": "Revised figures released by the Commerce Department on Wednesday showed U.S. GDP expanded 4.3%.",
+                "paragraphs": ["The US economy grew 4.3% in Q3 2026 according to the Commerce Department on Wednesday.", "Previously estimated at 3.4%.", "Economists expected 3.6%."],
+                "ai_analysis": {"market_impact_en": "The sharp upward revision signals resilience, potentially dampening Fed rate cut bets while supporting USD and US10Y yields, creating short-term tightening headwinds for equities and crypto."},
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.5, "impact_level": "high", "related_assets": ["DXY", "US10Y", "SPX", "BTC", "ETH"]},
+            }),
+            # 8. Converter & Watch stubs
+            _prep({
+                "id": "f136fa6fc845f559",
+                "source": "The Block",
+                "raw_published_at": "2026-12-23T14:54:00+00:00",
+                "url": "https://www.theblock.co/convert/eurcv-eur",
+                "title_en": "EURCV to EUR | EUR CoinVertible to Euro Converter",
+                "summary_en": "This article provides the live exchange rate data between EUR CoinVertible (EURCV) and Tether (USDT).",
+                "paragraphs": ["Reporting the AI industry as it is built.", "1 EUR CoinVertible converts to 1.06 Tether Live rate.", "Updated hourly."],
+                "sector": "crypto",
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["BTC"]},
+            }),
+            _prep({
+                "id": "66af57e49ac43261",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T05:05:55+00:00",
+                "url": "https://www.bloomberg.com/news/videos/2026-12-24/nissan-jumps-on-reports-of-honda-merger-talk-video",
+                "title_en": "Watch Nissan Jumps on Reports of Honda Merger Talk",
+                "summary_en": "Nissan is reportedly in talks with Honda regarding potential partnerships.",
+                "paragraphs": ["AI-translated article with transliterated names.", "Nissan shares jumped 15%.", "Talks are ongoing."],
+                "sector": "deals",
+                "is_major_breaking": True,
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.65, "impact_level": "medium", "related_assets": ["JPY"]},
+            }),
+            # 9. Scenario & lifestyle noise
+            _prep({
+                "id": "57b31fca823a058c",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T05:00:17+00:00",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-24/what-could-knock-the-global-economy-off-course-in-2027",
+                "title_en": "What Could Knock the Global Economy Off Course in 2027?",
+                "summary_en": "Bloomberg Economics has explored eight scenarios that could upend the global economy and markets in 2027.",
+                "paragraphs": ["Bloomberg Economics explored eight scenarios.", "Global growth forecast 3.1%.", "Inflation projected at 3%."],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.65, "impact_level": "high", "related_assets": ["SPX", "BTC"]},
+            }),
+            _prep({
+                "id": "bcc5c8db3d82288a",
+                "source": "Fortune",
+                "raw_published_at": "2026-12-23T11:32:00+00:00",
+                "url": "https://fortune.com/2026/12/23/silicon-valley-girl-youtube-marina-mogilko-slow-ventures-creator-earnings-deal",
+                "title_en": "YouTuber Marina Mogilko sold 5% of 30 years of earnings for $1.7 million. She’d do it again, on new terms",
+                "summary_en": "In 2021, YouTuber Marina Mogilko sold 5% of her future 30-year career earnings for $1.7 million.",
+                "paragraphs": ["In 2021, Marina Mogilko sold future earnings.", "Her subscribers doubled to 12.6 million.", "Slow Ventures launched a $60 million creator fund."],
+                "sector": "deals",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.3, "impact_level": "low", "related_assets": ["SPX"]},
+            }),
+            _prep({
+                "id": "f71b9f7fab3d4a8a",
+                "source": "The Washington Post",
+                "raw_published_at": "2026-12-23T10:00:00+00:00",
+                "url": "https://www.washingtonpost.com/business/2026/12/23/holiday-gift-christmas-tree-prices-didnt-rise-this-year",
+                "title_en": "How the Christmas tree escaped inflation",
+                "summary_en": "Live Christmas tree prices have remained stable due to a supply glut.",
+                "paragraphs": ["Christmas tree wholesale prices stayed flat.", "Growers cited 2016-2018 planting rates.", "Artificial trees remain popular."],
+                "sector": "macro",
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["SPX"]},
+            }),
+            # 10. Russia oil revenue + ZH scale & proper-noun errors
+            _prep({
+                "id": "dd70161871e9d926",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-23T14:43:12+00:00",
+                "url": "https://www.reuters.com/business/energy/russias-oil-gas-revenue-seen-six-year-low-despite-price-surge-2026-12-23",
+                "title_en": "Russia's oil and gas revenue seen at six-year low despite price surge",
+                "summary_en": "Russia's oil and gas revenue is set to fall 6% this year despite global oil prices surging, coming 11% below the finance ministry budget forecast.",
+                "paragraphs": ["Russia's oil and gas revenue is set to fall 6%.", "Refinery attacks reduced output.", "Total expected at 7.94 trillion rubles."],
+                "ai_analysis": {"market_impact_en": "Tight energy supplies support Brent crude and broader commodity prices."},
+                "sector": "commodities",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.4, "impact_level": "medium", "related_assets": ["OIL", "DXY"]},
+            }),
+            _prep({
+                "id": "3d27491aa03ea95a",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-23T13:00:00+00:00",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-23/the-75-billion-crypto-etf-boom-risks-a-trail-of-zombie-funds",
+                "title_en": "The $75 Billion Crypto ETF Boom Risks a Trail of ‘Zombie’ Funds",
+                "summary_en": "Wall Street's rush to launch nearly 200 crypto ETFs has resulted in about two-thirds of the funds generating less than the $300,000 estimated annual fee revenue break-even benchmark.",
+                "summary_zh": "约三分之二的基金年费用收入低于300万美元的盈亏平衡标准。",
+                "paragraphs": ["Nearly 200 funds were created since the SEC started signing off in 2021.", "Two-thirds generate under $300,000.", "They hold under 2% of $75 billion."],
+                "sector": "crypto",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.35, "impact_level": "medium", "related_assets": ["BTC", "ETH"]},
+            }),
+            _prep({
+                "id": "bb7723e3329a18b7",
+                "source": "Nikkei Asia",
+                "raw_published_at": "2026-12-23T09:55:58+00:00",
+                "url": "https://asia.nikkei.com/business/finance/mizuho-targets-18.6bn-leveraged-buyout-fund-among-japan-s-largest",
+                "title_en": "Mizuho targets $18.6bn leveraged buyout fund, among Japan's largest",
+                "summary_en": "Mizuho Financial Group plans a fund targeting around 3 trillion yen ($18.6 billion) in assets.",
+                "summary_zh": "瑞穗金融集团计划设立一只规模达3万亿日元（约合18.6亿美元）的收购基金。",
+                "paragraphs": ["Mizuho Financial Group will set up a 3 trillion yen ($18.6 billion) buyout fund.", "Over 10 Japanese institutions will join.", "Target return is 4% to 5%."],
+                "sector": "deals",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["SPX", "DXY"]},
+            }),
+            _prep({
+                "id": "a7cda859f70a4246",
+                "source": "Fortune",
+                "raw_published_at": "2026-12-23T11:03:18+00:00",
+                "url": "https://fortune.com/2026/12/23/stocks-sp-500-santa-rally-nvidia",
+                "title_en": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
+                "title_zh": "标普500期货微涨，科技股拖累下力争保住圣迭戈反弹行情",
+                "summary_en": "S&P 500 futures edged up this morning.",
+                "paragraphs": ["S&P 500 futures edged up.", "Nvidia fell since October.", "Analysts warned on AI capex."],
+                "sector": "markets",
+                "trading_signals": {"sentiment": "mixed", "sentiment_score": -0.15, "impact_level": "medium", "related_assets": ["SPX", "NDX", "BTC"]},
+            }),
+        ]
+
+        assign_event_clusters(batch)
+        rmap = {r["id"]: r for r in (build_okx_signal_record(x) for x in batch)}
+
+        # Assert 1 & 2
+        self.assertTrue(rmap["cc4b4f2cf3bd520c"]["summary_mismatch_blocked"])
+        self.assertFalse(rmap["cc4b4f2cf3bd520c"]["is_market_actionable"])
+        self.assertEqual(rmap["cc4b4f2cf3bd520c"]["asset_sentiment"]["OIL"], 0.0)
+        self.assertTrue(rmap["c0e4795252a06071"]["summary_mismatch_blocked"])
+        self.assertFalse(rmap["c0e4795252a06071"]["is_market_actionable"])
+        self.assertNotEqual(rmap["c0e4795252a06071"]["evidence_tier"], "HARD_FACT")
+
+        # Assert 3 & 4
+        self.assertEqual(rmap["c04b87385f6a63c8"]["event_cluster_id"], "cn_cpi_202612")
+        self.assertEqual(rmap["c04b87385f6a63c8"]["primary_country"], "CN")
+        self.assertFalse(rmap["c04b87385f6a63c8"]["is_stage_update"])
+        self.assertEqual(rmap["c04b87385f6a63c8"]["event_time_utc"], "")
+        for pid in ("0be11d385f997af9", "802ba660575fb11f", "e765b7aa5c2a9805", "d18c020501ca1784"):
+            self.assertEqual(rmap[pid]["event_cluster_id"], "us_pce_inflation_202611")
+            self.assertNotEqual(rmap[pid]["issuer_entity"], "Federal Reserve")
+        self.assertNotEqual(rmap["e765b7aa5c2a9805"]["event_time_utc"], "2026-11-01T00:00:00+00:00")
+        self.assertFalse(rmap["d18c020501ca1784"]["is_stage_update"])
+
+        # Assert 5 & 6
+        self.assertLess(rmap["772119edd4c903e6"]["asset_sentiment"]["OIL"], 0.0)
+        self.assertEqual(rmap["772119edd4c903e6"]["evidence_tier"], "ANALYST_CALL")
+        self.assertFalse(rmap["772119edd4c903e6"]["is_stage_update"])
+        self.assertGreaterEqual(rmap["840613970dd5a334"]["asset_sentiment"]["GOLD"], 0.0)
+
+        # Assert 7a-7d
+        self.assertTrue(all(abs(v) <= 0.15 for v in rmap["b3519f3183cc9b47"]["asset_sentiment"].values()))
+        self.assertEqual(rmap["3f36d03d42d99932"]["issuer_entity"], "MUFG")
+        self.assertLessEqual(rmap["3f36d03d42d99932"]["asset_sentiment"]["DXY"], 0.0)
+        self.assertGreaterEqual(rmap["3f36d03d42d99932"]["asset_sentiment"]["US10Y"], 0.0)
+        self.assertNotEqual(rmap["074692527a379483"]["issuer_entity"], "SEC")
+        self.assertEqual(rmap["074692527a379483"]["asset_sentiment"]["DXY"], 0.0)
+        self.assertGreater(rmap["def2c310eb2bb247"]["asset_sentiment"]["DXY"], 0.0)
+        self.assertLess(rmap["def2c310eb2bb247"]["asset_sentiment"]["US10Y"], 0.0)
+        self.assertLess(rmap["def2c310eb2bb247"]["asset_sentiment"]["SPX"], 0.0)
+
+        # Assert 8 & 9
+        self.assertTrue(rmap["f136fa6fc845f559"]["is_price_stub"])
+        self.assertFalse(rmap["f136fa6fc845f559"]["is_market_actionable"])
+        self.assertTrue(rmap["66af57e49ac43261"]["is_watch_stub"])
+        self.assertFalse(rmap["66af57e49ac43261"]["is_market_actionable"])
+        self.assertFalse(rmap["66af57e49ac43261"]["is_major_breaking"])
+        self.assertNotEqual(rmap["57b31fca823a058c"]["evidence_tier"], "HARD_FACT")
+        self.assertNotEqual(rmap["57b31fca823a058c"]["impact_level"], "high")
+        self.assertTrue(rmap["57b31fca823a058c"]["is_forecast_or_scenario"])
+        self.assertLess(rmap["bcc5c8db3d82288a"]["quality_score"], 60.0)
+        self.assertFalse(rmap["bcc5c8db3d82288a"]["is_market_actionable"])
+        self.assertLess(rmap["f71b9f7fab3d4a8a"]["quality_score"], 60.0)
+        self.assertFalse(rmap["f71b9f7fab3d4a8a"]["is_market_actionable"])
+
+        # Assert 10 & numeric warning
+        self.assertNotEqual(rmap["dd70161871e9d926"]["issuer_entity"], "Japan Finance Ministry")
+        self.assertGreater(rmap["dd70161871e9d926"]["asset_sentiment"]["OIL"], 0.0)
+        self.assertIn("30万美元", rmap["3d27491aa03ea95a"]["summary_zh"])
+        self.assertNotIn("300万美元", rmap["3d27491aa03ea95a"]["summary_zh"])
+        self.assertIn("186亿美元", rmap["bb7723e3329a18b7"]["summary_zh"])
+        self.assertNotIn("18.6亿美元", rmap["bb7723e3329a18b7"]["summary_zh"])
+        self.assertIn("圣诞行情", rmap["a7cda859f70a4246"]["title_zh"])
+        self.assertNotIn("圣迭戈", rmap["a7cda859f70a4246"]["title_zh"])
+        self.assertTrue(detect_summary_number_warnings(
+            "10-year Treasury yield surging above 5.2%.",
+            ["The 10-year Treasury yield stood at 5.017%."],
+        ))
+
+        # Global invariants across batch
+        for r in rmap.values():
+            if r["is_watch_stub"] or r["is_price_stub"] or r["url_slug_conflict"] or r["summary_mismatch_blocked"]:
+                self.assertFalse(r["is_market_actionable"])
+                self.assertFalse(r["is_major_breaking"])
+            self.assertIsNone(re.match(r"^20\d{2}-\d{2}-01", str(r.get("event_time_utc") or "")))
+        nz_as = [json.dumps(r["asset_sentiment"], sort_keys=True) for r in rmap.values() if any(abs(v) > 0 for v in r["asset_sentiment"].values())]
+        self.assertEqual(len(nz_as), len(set(nz_as)), "Found cloned non-zero asset_sentiment dicts")
+
+        # Direct helper sanity check for $1.92bn
+        fixed_192, fl_192 = sanitize_zh_translation("12月流出1.92亿美元。", "ETFs faced $1.92 billion in outflows.")
+        self.assertEqual(fixed_192, "12月流出19.2亿美元。")
+        self.assertTrue(fl_192)
 
 
 if __name__ == "__main__":
