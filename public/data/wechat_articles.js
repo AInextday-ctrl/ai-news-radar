@@ -1,5 +1,5 @@
 window.WECHAT_ARTICLES_DATA = {
-  "updated_at": "2026-12-24T13:56:54.390034+00:00",
+  "updated_at": "2026-12-24T14:27:38.447533+00:00",
   "date": "2026-12-24",
   "total_articles": 1,
   "audit_funnel": {
