@@ -10,12 +10,12 @@
 1. **零异源通讯社污染**：严禁将第三方通讯社（如 Reuters）电讯稿摘要拼接到另一主流媒体（如 Bloomberg）正文中；跨信源兜底（`fetch_cross_grounding_facts`）必须正则切除 `By ... (Reuters) -`、`BEIJING (Reuters) -` 等署名前缀。
 2. **零悬空截断与原厂实录忠实**：正文段落末尾严禁出现 `such as ...`、`including ...`、`and other ...` 或悬空省略号 `...`；段落须标点完整；主流特稿必须忠实保留第一现场原文字句，严禁用粗糙合成段落替代。
 3. **真实原厂配图与零无关库存假图**：权威报道严禁误配具象库存假图（如 Unsplash `photo-1620712943543`）；`fetcher.get_smart_cover_url()` 始终返回 `None`，缺省仅回退 `/images/og-default.jpg` 或纯排版卡。付费墙信源须经二级穿透提取高清原图本地托管至 `/images/...`。
-4. **零图片注释与邮件推广杂质**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化；正文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）严禁留在正文中：须经 `extract_and_strip_image_credits` **在 Telegram 端彻底去掉，在网站端迁至 `image_caption`/`<figcaption>` 展示**。
+4. **零图片注释、推广杂质与译名/数量级自愈**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化；正文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）严禁留在正文中：须经 `extract_and_strip_image_credits` **在 Telegram 端彻底去掉，在网站端迁至 `image_caption`/`<figcaption>` 展示**；中文化须经 `language_sentinel.fix_zh_brand_and_scale_errors()`（纠偏 `Anthropic`→`人类`、`Claude`→`克劳德`、`Gemini`→`双子座`、`$N billion`→`N*10亿美元`），`finance_news_pipeline.sanitize_zh_translation()` 标题分支亦须传入 `en_ref_it`（覆盖 `£/€` 缺 `亿`）。
 5. **URL/Slug 规范化与检索安全**：提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 剔除首尾连字符与特殊符号；严禁将带前导 `-` 的原始 slug 拼入搜索引擎查询（防触发负向排除符自锁）。
 6. **零付费墙试读、汇总快报与缓存防投毒**：严禁入库试读/计次提示（`You've read X of Y`）、反序反爬乱码、汇总早报、付费软文、原生广告及 `/news/newsletters/`（细则见 `crawlers/AGENTS.md` §1.5，SSOT `crawlers/content_filters.py` + 断言 24）；严禁缺失容器时裸抽全页 `<p>`；缓存必经 `is_cached_article_valid` 复检，污染项经 `scrub_poisoned_news_item` 原子清洗（`.cls-` 与 `\U0001D54F` 清零）。
 7. **电讯整词校验与禁徽标/头像**：二级穿透必经 `is_article_relevant_to_title`（≥50% 整词双校验，`ft` ≥55%）；禁收头像、`380px` 模糊图、白边 Logo 与单色横幅（`>=440×240`），无图回退 `/images/og-default.jpg`。
 8. **社媒长推文无损补全**：X/Twitter 落入 110–295 字符或含断尾/`t.co/` 链接须经 FxTwitter（自动探测代理 `7897`/`7890`，并发 `≤6`）或 Apify `noteTweet` 补全并重算置顶；`language_sentinel.py` 严禁硬切片原文。
-9. **社媒反广告与 AI 实质红线**：非 VIP 推文经 `is_low_value_or_promo_tweet`（对齐 Worker `isLowValueCelebrityArticle`）剥离 `#标签`/`@提及`/URL 后检验整词 AI 相关性（用 `model\s+weights`，禁用裸词 `weights`），拦截赞助、折扣、抽奖、`$TICKER`、`hubs.li/`、跨空行 `Try it:`/`is now available on`/非 VIP SaaS CTA、隐性 Crypto 及低赞播比视频。
+9. **社媒反广告、单号限流与 AI 实质红线**：非 VIP 推文经 `is_low_value_or_promo_tweet`（对齐 Worker `isLowValueCelebrityArticle`）剥离 `#标签`/`@提及`/URL 后检验整词 AI 相关性（用 `model\s+weights`，禁用裸词 `weights`），拦截赞助、折扣/有奖挑战/QR 诱导、抽奖、`$TICKER`、`hubs.li/`、跨空行 `Try it:`/`is now available on`/非 VIP SaaS CTA、隐性 Crypto 及低赞播比（`>=1500` 播 `<=3` 赞且赞播比 `<0.0025`）；`grouped.viral_posts` 须经 `main._cap_viral_by_author()` 单号上限 2 条。
 10. **工具发现与真实时效轮换**：`daily_tools_radar.py` / `fetcher.py` / `tool_fusion.py` 统一走 `is_banned_tool_repo()`（拦书单/面试/路线图，放行 `>=500★` 可执行 Skills/Plugins/MCP/GameDev 包）并经 `_clean_english_desc()` 保纯英文；**严禁**在周榜爬虫中用 `datetime.now()` 冒充 `created_at`/`pushed_at`，必须存真实 `repo_created_at` 与 `first_seen_at`，`🚀 新晋黑马` 仅限建库 `<=30d`，由 `rank_radar_stream()` 的 `compute_tool_freshness_tier()`（`T2/T1/T0`）防老库长期霸屏。
 
 ---
@@ -65,7 +65,7 @@
 3. **CI 护盾与原子写盘**：核心脚本 `__main__` 须有顶层自愈护盾；`data/*.json`、`public/data/*.json`、`vol_*.json`、`*_cache.json` 保持 `separators=(',',':')` 并先写 `.tmp` 再 `os.replace()`。
 4. **100 MiB 红线与 72h 性能守恒**：`master_archive.json`/`archive_*.json` 剥除原始草稿并强制 `<=85 MB` 自动修剪；`save_news()` 对 `>72h` 归档复用译文，禁重复阻塞重译；已标 `_art_extracted` 禁单线程重爬。
 5. **Gemini `v1 /interactions` 与密钥隔离**：`genai.Client`（`>=3.8.0`）必设 `HttpOptions(timeout=...)` 并调用 `v1 /interactions`（`store=False` + `Api-Revision: 2026-05-20`）；`generate_content_with_failover()` 强制 `max_total_s=55.0`；模型链由 `sync_gemini_models.py`（24h TTL）探活写 `data/gemini_models.json`（CI `GEMINI_MODEL=auto`，同步 Worker D1，`404` 熔断）。CI 保持 `timeout-minutes: 40`、`SKIP_CONTENT_PUBLISH=1` 与步级 `timeout 18m/3m/7m`。独立子系统（`finance_news_pipeline.py`）专属密钥（`FINANCE_API_KEY`）**严禁**借用主站池，新脚本须在 `.gitignore` 放行。
-6. **检索安全与自动同步闭环**：禁 `Select-String` 扫 `data/*.json`（批洗用 `python -u`，多行 Python 用 `@' ... '@ | python -`）。**任何改动推送前自动执行**：`python tools/fast_index.py --sync` → 精炼更新相关 `AGENTS.md`（`<=24 KB`）与 `docs/CODE_INDEX.md` → `python tools/verify_code_integrity.py`。
+6. **检索安全与自动同步闭环**：禁 `Select-String`/`git grep` 扫 `data/` 或 `public/data/`（批洗用 `python -u`，多行 Python 用 `@' ... '@ | python -`；注意 `data/finance/archive_finance_news.json` 顶层为 `list`，非 `{"items":...}`，`master_archive.json` 保持紧凑单行 JSON）。**任何改动推送前自动执行**：`python tools/fast_index.py --sync` → 精炼更新相关 `AGENTS.md`（`<=24 KB`）与 `docs/CODE_INDEX.md` → `python tools/verify_code_integrity.py`。
 
 ---
 

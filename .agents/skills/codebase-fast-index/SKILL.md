@@ -28,7 +28,7 @@ python tools/fast_index.py source list   # 列出全部 47 个已注册信源及
 ```bash
 python tools/fast_index.py search <keyword>
 ```
-- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、工作流与配置清单、数据仓路径、文件路径与代码符号统一检索（Windows 本地未装 `rg` 时，优先用本命令或 `@' ... '@ | python -`，严禁扫描 `data/*.json`）。
+- 跨项目规则（`AGENTS.md`）、本地技能（`.agents/skills/`）、信源注册表、工作流与配置清单、数据仓路径、文件路径与代码符号统一检索（Windows 本地未装 `rg` 时，优先用本命令或 `@' ... '@ | python -`，严禁 `Select-String`/`git grep` 扫描 `data/` 或 `public/data/`）。
 
 ### 4. 海量数据仓分级内存直查 (Tiered Data Lookup)
 ```bash
