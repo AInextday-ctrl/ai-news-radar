@@ -1160,6 +1160,8 @@ def discover_finance_candidates(
                         clean_url = clean_url.split("?", 1)[0]
                     if not clean_url or clean_url in seen_urls:
                         continue
+                    if not is_financial_economic_article(title, summary, clean_url):
+                        continue
                     if is_duplicate_story(clean_url, "", k_ids, k_urls, k_fps, k_toks):
                         skipped_dup += 1
                         continue
@@ -1245,7 +1247,7 @@ def _crawl_single_candidate(cand: Dict[str, Any], localize_cover: bool = True) -
         if not raw_aligned_ok:
             print(f"  [AlignBLOCK-raw] {src_name:14s} | {raw_align_reason:28s} | {title[:50]}", flush=True)
             return None
-        paras = clean_article_paragraphs(raw_paras)
+        paras = _strip_verbatim_title_paras(clean_article_paragraphs(raw_paras), title)
         paras = [
             p for p in paras
             if p
@@ -1902,6 +1904,12 @@ def _has_stale_month_reference(
             continue
 
         is_lead_explicit = bool(check_bare_month and same_year_explicit and m.start() <= 220)
+        is_paren_date = bool(
+            check_bare_month
+            and m.start() <= 320
+            and prefix_ctx.rstrip().endswith("(")
+            and head[m.end():m.end() + 2].lstrip().startswith(")")
+        )
         if not is_dateline:
             if future_effective_ctx_re.search(prefix_ctx) or future_effective_wide_re.search(prefix_wide):
                 continue
@@ -1912,7 +1920,7 @@ def _has_stale_month_reference(
                 prefix_ctx,
             )
         ) or m.group(0).lower().startswith("on ")
-        if not (is_dateline or is_issued_on or is_lead_explicit):
+        if not (is_dateline or is_issued_on or is_lead_explicit or is_paren_date):
             continue
         m_num = _MONTH_NUM_MAP.get(m.group(1).lower())
         d_num = int(m.group(2))
@@ -1921,7 +1929,11 @@ def _has_stale_month_reference(
         best_diff = _best_calendar_day_diff(pub_d, m_num, d_num)
         if best_diff is None:
             continue
-        threshold = max_days if is_dateline else (explicit_lead_max_days if is_lead_explicit else narrative_max_days)
+        threshold = (
+            max_days
+            if is_dateline
+            else (explicit_lead_max_days if (is_lead_explicit or is_paren_date) else narrative_max_days)
+        )
         if best_diff > threshold:
             return True, f"stale_body_date:{m.group(0)}"
 
@@ -1947,6 +1959,29 @@ def _has_stale_month_reference(
 
     # 3. Bare stale past month reporting ("subdued in July", "data in June") only on lead paragraph
     if check_bare_month:
+        # 2b. Bare ordinal day in lead paragraph ("put to a vote on the 14th") without month name
+        for m_ord in re.finditer(r"\bon\s+the\s+(\d{1,2})(?:st|nd|rd|th)\b(?!\s+(?:of\s+)?(?:[A-Za-z]{3,9}|quarter|year|day|floor|street|side|amendment|anniversary))", head[:300], re.I):
+            d_ord = int(m_ord.group(1))
+            if not (1 <= d_ord <= 31):
+                continue
+            prefix_ord = head[max(0, m_ord.start() - 28):m_ord.start()].lower()
+            prefix_ord_wide = head[max(0, m_ord.start() - 72):m_ord.start()].lower()
+            if future_effective_ctx_re.search(prefix_ord) or future_effective_wide_re.search(prefix_ord_wide):
+                continue
+            diffs_ord: List[int] = []
+            for m_off in (-1, 0, 1):
+                yy, mm = pub_d.year, pub_d.month + m_off
+                if mm < 1:
+                    yy, mm = yy - 1, 12
+                elif mm > 12:
+                    yy, mm = yy + 1, 1
+                try:
+                    diffs_ord.append(abs((pub_d.replace(year=yy, month=mm, day=d_ord) - pub_d).days))
+                except ValueError:
+                    continue
+            if diffs_ord and min(diffs_ord) > explicit_lead_max_days:
+                return True, f"stale_body_date:on_the_{d_ord}"
+
         cur_month_name = pub_d.strftime("%B").lower()[:3]
         for m2 in re.finditer(
             r"\b(?:in|during)\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b(?!\s+20\d{2})",
@@ -2188,7 +2223,7 @@ _PROMINENT_LEADER_PATTERNS: Tuple[Tuple[str, re.Pattern[str], re.Pattern[str]], 
     ("trump", re.compile(r"\btrump\b", re.I), re.compile(r"特朗普|川普")),
     ("zelenskyy", re.compile(r"\bzelensk(?:yy|y|i)\b", re.I), re.compile(r"泽连斯基")),
     ("putin", re.compile(r"\bputin\b", re.I), re.compile(r"普京")),
-    ("xi_jinping", re.compile(r"\bxi\s+jinping\b|\bpresident\s+xi\b", re.I), re.compile(r"习近平")),
+    ("xi_jinping", re.compile(r"\b(?:[Xx]i\s+[Jj]inping|[Pp]resident\s+[Xx]i|Xi(?:'s)?)\b"), re.compile(r"习近平")),
     ("biden", re.compile(r"\bbiden\b", re.I), re.compile(r"拜登")),
     ("macron", re.compile(r"\bmacron\b", re.I), re.compile(r"马克龙")),
     ("modi", re.compile(r"\bmodi\b", re.I), re.compile(r"莫迪")),
@@ -2252,20 +2287,41 @@ def _detect_counterfactual_or_figure_drop(title_en: str, summary_en: str, paragr
     return False, ""
 
 
-def detect_summary_number_warnings(summary_en: str, paragraphs: Optional[Iterable[Any]] = None) -> List[str]:
-    """Flag suspicious Treasury-yield numeric discrepancies between summary_en and article body."""
+def _detect_bond_vs_tax_mismatch(title_en: str, text: str) -> Tuple[bool, str]:
+    """Catch token-collision cross-article swaps between sovereign bond sales headlines and consumption/sales tax bodies."""
+    t = str(title_en or "")
+    b = str(text or "")
+    if not t or not b:
+        return False, ""
+    if re.search(r"\b(?:(?:2|5|10|20|30)[- ]year\s+(?:sales|bonds?|auction|notes?)|retail\s+bonds?)\b", t, re.I):
+        if re.search(r"\b(?:consumption\s+tax|sales\s+tax\s+reduction|food\s+and\s+beverages?\s+from\s+\d+%)\b", b, re.I):
+            if not re.search(r"\b(?:(?:2|5|10|20|30)[- ]year|two[- ]year\s+note|retail\s+bond|jgb|treasury\s+bond|bond\s+sale|bond\s+auction)\b", b, re.I):
+                return True, "headline_thesis_mismatch:bond_vs_tax"
+    return False, ""
+
+
+def detect_summary_number_warnings(
+    summary_en: str,
+    paragraphs: Optional[Iterable[Any]] = None,
+    title_en: str = "",
+) -> List[str]:
+    """Flag suspicious Treasury-yield numeric discrepancies or headline drivers absent from article body."""
     s = str(summary_en or "")
-    p_blob = " ".join(str(p or "") for p in list(paragraphs or [])[:12])
-    if not s or not p_blob:
-        return []
+    p_list = [str(p or "") for p in list(paragraphs or [])[:12]]
+    p_blob = " ".join(p_list)
     warnings: List[str] = []
-    sum_yields = [float(x) for x in re.findall(r"(?:10-year|us10y|ten-year)[^.\n]{0,40}?(\d+(?:\.\d+)?)\s*%", s, re.I)]
-    body_yields = [float(x) for x in re.findall(r"(?:10-year|us10y|ten-year)[^.\n]{0,40}?(\d+(?:\.\d+)?)\s*%", p_blob, re.I)]
-    if sum_yields and body_yields:
-        for sy in sum_yields:
-            if all(abs(sy - by) >= 0.15 for by in body_yields):
-                warnings.append(f"summary_yield_number_mismatch:{sy}%_vs_{body_yields[0]}%")
-                break
+    if s and p_blob:
+        sum_yields = [float(x) for x in re.findall(r"(?:10-year|us10y|ten-year)[^.\n]{0,40}?(\d+(?:\.\d+)?)\s*%", s, re.I)]
+        body_yields = [float(x) for x in re.findall(r"(?:10-year|us10y|ten-year)[^.\n]{0,40}?(\d+(?:\.\d+)?)\s*%", p_blob, re.I)]
+        if sum_yields and body_yields:
+            for sy in sum_yields:
+                if all(abs(sy - by) >= 0.15 for by in body_yields):
+                    warnings.append(f"summary_yield_number_mismatch:{sy}%_vs_{body_yields[0]}%")
+                    break
+    if title_en and p_blob:
+        if re.search(r"\boil\s+(?:drops?|rises?|falls?|jumps?|surges?|slumps?|slides?|climbs?)\b", str(title_en), re.I):
+            if not re.search(r"\b(?:oil|crude|brent|wti)\b", p_blob, re.I):
+                warnings.append("headline_oil_not_in_body")
     return warnings
 
 
@@ -2296,23 +2352,38 @@ def sanitize_zh_translation(text_zh: str, en_ref: str = "", is_title: bool = Fal
             zh = zh.replace(wrong_wan, right_wan)
             flags.append(f"zh_usd_scale_fixed:{wrong_wan}->{right_wan}")
 
-    # 3. '$18.6 billion' / '$18.6bn' erroneously translated as '18.6亿美元' (10x error -> '186亿美元')
-    for m_bn in re.finditer(r"(?:\$|US\$)\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", en, re.I):
-        raw_num = m_bn.group(1)
-        try:
-            f_val = float(raw_num)
-        except ValueError:
-            continue
-        if f_val <= 0 or f_val >= 1000:
-            continue
-        wrong_yi = f"{raw_num}亿美元"
-        right_f = round(f_val * 10.0, 2)
-        right_str = str(int(right_f)) if float(right_f).is_integer() else f"{right_f:g}"
-        right_yi = f"{right_str}亿美元"
-        # Only rewrite when ZH clearly copied the raw billion float before '亿美元' without the correct 10x value
-        if re.search(rf"(?<!\d){re.escape(wrong_yi)}", zh) and right_yi not in zh:
-            zh = re.sub(rf"(?<!\d){re.escape(wrong_yi)}", right_yi, zh)
-            flags.append(f"zh_bn_scale_fixed:{wrong_yi}->{right_yi}")
+    # 3. '$18.6 billion' / '£30.2 billion' / '€12.5 billion' erroneously translated without 10x scale or missing '亿'
+    _cur_map = (
+        (r"(?:\$|US\$)", "美元", "zh_bn_scale_fixed"),
+        (r"£", "英镑", "zh_gbp_bn_scale_fixed"),
+        (r"€", "欧元", "zh_eur_bn_scale_fixed"),
+    )
+    for sym_re, unit_zh, flag_prefix in _cur_map:
+        for m_bn in re.finditer(rf"{sym_re}\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", en, re.I):
+            raw_num = m_bn.group(1)
+            try:
+                f_val = float(raw_num)
+            except ValueError:
+                continue
+            if f_val <= 0 or f_val >= 1000:
+                continue
+            right_f = round(f_val * 10.0, 2)
+            right_str = str(int(right_f)) if float(right_f).is_integer() else f"{right_f:g}"
+            right_yi = f"{right_str}亿{unit_zh}"
+            if right_yi in zh or f"{right_str} 亿{unit_zh}" in zh or f"{right_str} 亿 {unit_zh}" in zh:
+                continue
+            # Case A: missing '亿' after already multiplied value (e.g. '£30.2 billion' -> '302 英镑' -> '302亿英镑')
+            miss_yi_re = re.compile(rf"(?<!\d){re.escape(right_str)}\s*{unit_zh}")
+            if miss_yi_re.search(zh):
+                zh = miss_yi_re.sub(right_yi, zh)
+                flags.append(f"{flag_prefix}:{right_str}{unit_zh}->{right_yi}")
+                continue
+            # Case B: raw float copied before '亿<unit>' (e.g. '18.6亿美元' -> '186亿美元')
+            wrong_yi_re = re.compile(rf"(?<!\d){re.escape(raw_num)}\s*亿\s*{unit_zh}")
+            if wrong_yi_re.search(zh):
+                wrong_yi = f"{raw_num}亿{unit_zh}"
+                zh = wrong_yi_re.sub(right_yi, zh)
+                flags.append(f"{flag_prefix}:{wrong_yi}->{right_yi}")
 
     # Also catch raw 'X billion yen' / 'X trillion yen ($Ybn)' already covered by #3 above.
     return zh, flags
@@ -2374,6 +2445,9 @@ def verify_title_body_alignment(
     spk_bad, spk_reason = _detect_speaker_mismatch(t, full_lead)
     if spk_bad:
         return False, spk_reason
+    bt_bad, bt_reason = _detect_bond_vs_tax_mismatch(t, lead_block)
+    if bt_bad:
+        return False, bt_reason
     inj_bad, inj_reason = _detect_injected_leader(t, "", title_zh="", lead_para=p_list[0])
     if inj_bad:
         return False, inj_reason
@@ -2428,6 +2502,9 @@ def verify_title_summary_alignment(
     spk_bad, spk_reason = _detect_speaker_mismatch(t, s)
     if spk_bad:
         return False, f"summary_{spk_reason}"
+    bt_bad, bt_reason = _detect_bond_vs_tax_mismatch(t, s)
+    if bt_bad:
+        return False, bt_reason
     inj_bad, inj_reason = _detect_injected_leader(t, s)
     if inj_bad:
         return False, inj_reason
@@ -2508,6 +2585,10 @@ def extract_primary_country(
     # Next check summary first sentence (catches WSJ "Key Inflation Measure Hits 3-Year High" -> China CPI!)
     s_first = _first_sentence(summary)
     if s_first:
+        # Target UK-listed firms before foreign bidders (e.g. Imperial Brands £30.2bn bid by Altria & Japan Tobacco)
+        if re.search(r"\b(?:uk-listed|london-listed|ftse\s*100|bristol-based)\b", s_first, re.I) or "£" in s_first:
+            if not re.search(r"\b(?:u\.?s\.?\s+treasury|federal\s+reserve|sec\b)\b", s_first, re.I):
+                return "UK"
         best_pos = 10**9
         for code, pat in _COUNTRY_CODE_PATTERNS:
             m = pat.search(s_first)
@@ -2911,14 +2992,38 @@ _BACKDROP_SPLIT_RE = re.compile(
 )
 
 
+_UNRELATED_REPORTS_RE = re.compile(
+    r"\s*(?:Meanwhile|Separately|Elsewhere|In\s+other\s+news|In\s+unrelated\s+news)[,:]?\s+"
+    r"unrelated\s+(?:reports?|headlines?|stories?|articles?)\b.*$",
+    re.I | re.S,
+)
+
+
+def _strip_verbatim_title_paras(paras: Iterable[Any], title: str) -> List[str]:
+    """Drop scraped subheadings/lines that repeat the headline verbatim."""
+    norm_t = re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()
+    out: List[str] = []
+    for raw_p in paras or []:
+        p = str(raw_p or "").strip()
+        if not p:
+            continue
+        if norm_t and len(norm_t) >= 18:
+            norm_p = re.sub(r"[^a-z0-9]+", " ", p.lower()).strip()
+            if norm_p == norm_t:
+                continue
+        out.append(p)
+    return out
+
+
 def split_primary_event_and_backdrop(summary_en: str) -> Tuple[str, str]:
     """Split summary_en into (primary_event_summary, macro_backdrop_note) at contrast/backdrop transitions."""
-    s = str(summary_en or "").strip()
+    s = _UNRELATED_REPORTS_RE.sub("", str(summary_en or "")).strip()
     if not s:
         return "", ""
     parts = _BACKDROP_SPLIT_RE.split(s, maxsplit=1)
     if len(parts) == 2 and len(parts[0].strip()) >= 25:
-        return parts[0].strip(), parts[1].strip()
+        backdrop = _UNRELATED_REPORTS_RE.sub("", parts[1]).strip()
+        return parts[0].strip(), backdrop
     return s, ""
 
 
@@ -3501,6 +3606,7 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 96.
             members,
             key=lambda p: (
                 1 if detect_market_actionable(p[1]) else 0,
+                1 if str(p[1].get("summary_en") or "").strip() else 0,
                 float(p[1].get("quality_score") or 0.0),
                 SOURCE_AUTHORITY.get(str(p[1].get("source") or ""), 70),
                 len(p[1].get("paragraphs") or []),
@@ -4048,7 +4154,10 @@ def run_finance_pipeline(
                 it["trading_signals"]["sentiment_score"] = 0.0
                 it["trading_signals"]["impact_level"] = "low"
         else:
-            w_flags = detect_summary_number_warnings(str(it.get("summary_en") or ""), it.get("paragraphs") or [])
+            cleaned_sum_en = _UNRELATED_REPORTS_RE.sub("", str(it.get("summary_en") or "")).strip()
+            if cleaned_sum_en != str(it.get("summary_en") or "").strip():
+                it["summary_en"] = cleaned_sum_en
+            w_flags = detect_summary_number_warnings(str(it.get("summary_en") or ""), it.get("paragraphs") or [], title_en=it_title)
             if w_flags:
                 it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + w_flags))
         if isinstance(it.get("trading_signals"), dict):
@@ -4064,7 +4173,7 @@ def run_finance_pipeline(
         czh, zh_flags = sanitize_title_zh_rate_hallucination(
             str(it.get("title_zh") or ""), it_title, str(it.get("summary_en") or ""), it.get("paragraphs") or []
         )
-        czh, zh_tf = sanitize_zh_translation(czh, it_title, is_title=True)
+        czh, zh_tf = sanitize_zh_translation(czh, en_ref_it, is_title=True)
         csum_zh, zh_sf = sanitize_zh_translation(str(it.get("summary_zh") or ""), en_ref_it, is_title=False)
         it["title_zh"] = czh
         it["summary_zh"] = csum_zh
@@ -4470,7 +4579,34 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
         it_title = str(it.get("title_en") or it.get("title") or "")
         it_pub = str(it.get("raw_published_at") or it.get("published_at") or "")
         it_url = str(it.get("url") or "")
-        paras = it.get("paragraphs") or []
+        if is_low_value_roundup_or_promo(title=it_title, url=it_url):
+            continue
+        raw_paras = it.get("paragraphs") or []
+        ok_body_pre, _ = verify_title_body_alignment(it_title, raw_paras, pub_iso=it_pub)
+        if not ok_body_pre:
+            continue
+        paras = _strip_verbatim_title_paras(clean_article_paragraphs(list(raw_paras)), it_title)
+        paras = [
+            p for p in paras
+            if p
+            and not is_paywall_or_login_noise(p)
+            and not is_newsletter_or_promo_noise(p)
+            and not is_editorial_noise_or_watermark(p)
+            and not is_photo_caption_or_credit(p)
+        ]
+        if len(paras) < 2 or (len(paras) < 3 and len("\n\n".join(paras)) < 260):
+            continue
+        ok_rel, _ = is_strictly_economic_finance_article(
+            title=it_title,
+            summary=str(it.get("rss_summary") or it.get("summary_en") or ""),
+            url=it_url,
+            paragraphs=paras,
+        )
+        if not ok_rel:
+            continue
+        it["paragraphs"] = paras
+        if isinstance(it.get("article_content"), str):
+            it["article_content"] = "\n\n".join(paras)
 
         ok_3w, r_3w = verify_three_way_alignment(
             it_title,
@@ -4498,7 +4634,10 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
                 it["trading_signals"]["sentiment_score"] = 0.0
                 it["trading_signals"]["impact_level"] = "low"
         else:
-            w_flags = detect_summary_number_warnings(str(it.get("summary_en") or ""), paras)
+            cleaned_sum_en = _UNRELATED_REPORTS_RE.sub("", str(it.get("summary_en") or "")).strip()
+            if cleaned_sum_en != str(it.get("summary_en") or "").strip():
+                it["summary_en"] = cleaned_sum_en
+            w_flags = detect_summary_number_warnings(str(it.get("summary_en") or ""), paras, title_en=it_title)
             if w_flags:
                 it["integrity_flags"] = sorted(set(w_flags))
 
@@ -4515,7 +4654,7 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
 
         en_ref_it = f"{it_title}\n{it.get('summary_en') or ''}\n{' '.join(str(p or '') for p in paras[:4])}"
         czh, zh_flags = sanitize_title_zh_rate_hallucination(str(it.get("title_zh") or ""), it_title, str(it.get("summary_en") or ""), paras)
-        czh, zh_tf = sanitize_zh_translation(czh, it_title, is_title=True)
+        czh, zh_tf = sanitize_zh_translation(czh, en_ref_it, is_title=True)
         csum_zh, zh_sf = sanitize_zh_translation(str(it.get("summary_zh") or ""), en_ref_it, is_title=False)
         it["title_zh"] = czh
         it["summary_zh"] = csum_zh

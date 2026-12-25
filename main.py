@@ -4176,8 +4176,22 @@ def save_news(items: list):
         recent_final.extend(grouped[cat_key])
     recent_final.sort(key=parse_time_for_sort, reverse=True)
 
-    # 提取 24h 全网平台爆帖 (𝕏 & Threads 突破与极客神贴)
-    viral_posts = [it for it in recent_final if it.get("sub_category") == "viral_post" or (it.get("category") == "celebrity" and it.get("is_viral"))]
+    # 提取 24h 全网平台爆帖 (𝕏 & Threads 突破与极客神贴，单账号上限 2 条防同源刷屏)
+    def _cap_viral_by_author(items_list, max_per_author=2):
+        out = []
+        counts = {}
+        for x in items_list:
+            if not (x.get("sub_category") == "viral_post" or (x.get("category") == "celebrity" and x.get("is_viral"))):
+                continue
+            handle = str(x.get("author_handle") or x.get("author") or "").strip().lower().lstrip("@")
+            if handle:
+                if counts.get(handle, 0) >= max_per_author:
+                    continue
+                counts[handle] = counts.get(handle, 0) + 1
+            out.append(x)
+        return out
+
+    viral_posts = _cap_viral_by_author(recent_final, max_per_author=2)
     grouped["viral_posts"] = viral_posts
 
     # 🔥 24h 核心话题专题聚合引擎 (Topic Focus - 24h 焦点话题全景透视与大V观点对撞)
@@ -4255,7 +4269,7 @@ def save_news(items: list):
             cat_items = [it for it in recent_final if it.get("category") == cat_k]
             latest_payload["grouped"][cat_k] = cat_items
 
-        viral_list = [it for it in recent_final if it.get("sub_category") == "viral_post" or (it.get("category") == "celebrity" and it.get("is_viral"))]
+        viral_list = _cap_viral_by_author(recent_final, max_per_author=2)
         latest_payload["grouped"]["viral_posts"] = viral_list
     except Exception as e:
         print(f"⚠️ [language_sentinel] 自动质检异常: {e}")

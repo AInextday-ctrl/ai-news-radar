@@ -4975,3 +4975,27 @@ test("Schema 1.1 Worker sync rejects blocked records, persists metadata, cluster
   assert.ok(insertedRows[0].args.includes("ANALYST_CALL"));
   assert.ok(insertedRows[0].args.includes("Goldman Sachs Asset Management"));
 });
+
+test("24h audit promo & low-engagement parity filters block X ads and QR bait", () => {
+  assert.equal(isLowValueCelebrityArticle({
+    author: "ViggleAI",
+    source: "X · @ViggleAI",
+    title_en: "Save up to 60% on Viggle annual plans.",
+  }), true);
+  assert.equal(isLowValueCelebrityArticle({
+    author: "OpenArt",
+    source: "X · @openart_ai",
+    title_en: "OpenArt Global Original Animation Challenge is now online. 16 prizes in total, up to US$28,000.",
+  }), true);
+  assert.equal(isLowValueCelebrityArticle({
+    author: "0xCodila",
+    source: "X · @0xCodila",
+    title_en: "Send it to Claude now, or delete it forever. qr = full skill",
+  }), true);
+  assert.equal(isLowValueCelebrityArticle({
+    author: "Anadolu Agency",
+    source: "X · @anadoluagency",
+    title_en: "AI agent virtual wedding report.",
+    metrics: { views: "1.6k", likes: 3 },
+  }), true);
+});

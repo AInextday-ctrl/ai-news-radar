@@ -336,6 +336,8 @@ ROUNDUP_URL_RES = [
     re.compile(r"/pricing/?$", re.I),
     re.compile(r"/(?:sponsored|partner-content|brand-studio|paid-post|advertorial|webinars?|deals)/", re.I),
     re.compile(r"theblock\.co/newsletters/", re.I),
+    re.compile(r"/convert/[a-z0-9-]+(?:/|$)", re.I),
+    re.compile(r"/news-release/", re.I),
     re.compile(r"/news/newsletters?/|/newsletters/20\d{2}/", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
 ]
@@ -606,6 +608,15 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b", re.I),
     re.compile(r"\bsorry,\s+there\s+are\s+no\s+recent\s+results\s+for\s+popular\s+(?:images|videos|commented\s+articles)\b", re.I),
     re.compile(r"^\s*additional\s+reporting\s+by\b.{0,220}\.$", re.I),
+    # 2026-12-25 24h audit hardening: The Block banner bleed, off-topic lifestyle/deal subheadings, Bloomberg sidebars
+    re.compile(r"^\s*reporting\s+the\s+ai\s+industry\s+as\s+it\s+is\s+built\.?\s*$", re.I),
+    re.compile(r"\bfor\s+an\s+interview\s+story,\s*click\s+here\.?\s*$", re.I),
+    re.compile(r"^\s*#{1,4}\s*why\s+black\s+men\s+love\s+the\s+coach\b", re.I),
+    re.compile(r"^\s*most\s+read\s+from\s+bloomberg(?:\s+businessweek)?\s*$", re.I),
+    re.compile(r"^\s*--?\s*with\s+assistance\s+from\b.{0,140}\.?$", re.I),
+    re.compile(r"^\s*#{1,4}\s*.*?\$\d+\.\d{2}\s*\([^)]*(?:playstation|xbox|switch|pc|steam)[^)]*\)\s*$", re.I),
+    re.compile(r"^\s*#{1,4}\s*\d+\s+(?:horrific|craziest|shocking|best|worst)\s+.{0,45}\b(?:crimes|movies|gifts|deals)\b", re.I),
+    re.compile(r"\bto\s+view\s+this\s+video\s+please\s+enable\s+javascript\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -812,6 +823,8 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"\s*Gift\s+articles\s+to\s+anyone\s+you\s+choose\s+each\s+month\s+when\s+you\s+subscribe\.?\s*", re.I), " ", "gift articles"),
     (re.compile(r"\s*Subscribe\s+now\.\s*This\s+article\s+originally\s+appeared\s+on\s+Moneywise\.com.*$", re.I | re.S), "", "moneywise"),
     (re.compile(r"\s*\b(?:NATURALGAS|BRENT|CRUDE|WTI|GOLD|SILVER|COPPER|EURUSD|GBPUSD|USDJPY|SPX|NDX|DJI)1!\s*"), " ", "1!"),
+    (re.compile(r"\([^)]{0,40}\b(?:Alamy|Getty|PA|Reuters|AP)\b[^)]{0,30}\)\s*[A-Z][a-z]+\s+[A-Z][a-z]+\s*\d+\s+(?:minutes?|hours?|days?)\s+ago\s*", re.I), " ", "ago"),
+    (re.compile(r"\s*For\s+an\s+interview\s+story,\s*click\s+here\.?\s*$", re.I), "", "click here"),
 )
 
 _CREDIT_KEY_HINT_RE = re.compile(r"(?:image|photo|picture|illustration|图片来源|图片说明|图片署名|图源|摄影)", re.I)
@@ -1019,11 +1032,25 @@ def clean_article_paragraphs(
     if not paragraphs:
         return []
 
+    def _is_bare_headline_line(s: str) -> bool:
+        if not (30 <= len(s) <= 130) or s.startswith("### "):
+            return False
+        if s[-1] in ".?!:\"”'’。！？" or s.isupper():
+            return False
+        words = [w for w in re.split(r"\s+", s) if w]
+        if len(words) < 5:
+            return False
+        cap_words = sum(1 for w in words if w[0].isupper() or w[0].isdigit())
+        return (cap_words / float(len(words))) >= 0.55
+
     cleaned = []
     for p in paragraphs:
         p_str = str(p or "").strip()
         if not p_str:
             continue
+        # Stop at trailing syndicated "Most Read from Bloomberg" widget block
+        if re.match(r"^\s*most\s+read\s+from\s+bloomberg(?:\s+businessweek)?\s*$", p_str, re.I):
+            break
         # Un-glue Guardian fullscreen prefix & wire/navigation glued prefixes
         p_str = clean_guardian_fullscreen_prefix(p_str)
         p_str = strip_glued_editorial_prefixes(p_str)
@@ -1043,6 +1070,22 @@ def clean_article_paragraphs(
         if is_photo_caption_or_credit(p_str, inline_images=inline_images, cover_caption=cover_caption, is_zh=is_zh):
             continue
         cleaned.append(p_str)
+
+    # Strip contiguous runs (>= 3) of unpunctuated Title-Case sidebar headline links
+    if len(cleaned) >= 4:
+        filtered: List[str] = []
+        i = 0
+        while i < len(cleaned):
+            if _is_bare_headline_line(cleaned[i]):
+                j = i
+                while j < len(cleaned) and _is_bare_headline_line(cleaned[j]):
+                    j += 1
+                if j - i >= 3:
+                    i = j
+                    continue
+            filtered.append(cleaned[i])
+            i += 1
+        cleaned = filtered
 
     return cleaned
 
@@ -1486,7 +1529,13 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\btake\s+your\s+ai\s+\w+\s+creation\s+further\b|"
     r"\bright\s+inside\s+your\s+ai\s+workflow!|"
     r"\btry\s+the\s+workflow,\s*link\s+below\b|"
-    r"\bone\s+integration\.\s*every\s+ai\s+storefront\b)",
+    r"\bone\s+integration\.\s*every\s+ai\s+storefront\b|"
+    r"\bsave\s+(?:up\s+to\s+)?\d+%\s+on\b.{0,50}\b(?:plans?|subscriptions?|annual|billing|pricing)\b|"
+    r"\bglobal\s+.{0,35}challenge\s+is\s+now\s+online\b|"
+    r"\bprizes?\s+up\s+to\s+(?:us)?\$\d[\d,]*\b|"
+    r"\b\d+\s+prizes?\s+in\s+total\b|"
+    r"\bsend\s+it\s+to\s+(?:claude|chatgpt|gpt)\s+now,\s*or\s+delete\s+it\s+forever\b|"
+    r"\bqr\s*=\s*full\s+skill\b)",
     re.I,
 )
 
@@ -1655,6 +1704,8 @@ def detect_low_value_or_promo_tweet(
         if not is_fake_placeholder and views >= 10_000 and likes > 0:
             if (likes / views) < 0.003 and likes < 350:
                 return True, f"low_engagement_ratio:{int(likes)}/{int(views)}"
+        if not is_fake_placeholder and views >= 1_500 and likes <= 3 and (likes / views) < 0.0025:
+            return True, f"low_engagement_stub:{int(likes)}/{int(views)}"
 
     return False, ""
 

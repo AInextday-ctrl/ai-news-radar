@@ -472,6 +472,58 @@ class TestTelegramSync(unittest.TestCase):
         self.assertEqual(valid_v11["asset_sentiment"]["DXY"], 0.2)
         self.assertFalse(valid_v11["is_price_stub"])
 
+    def test_24h_audit_promo_tool_video_and_language_filters(self) -> None:
+        from crawlers.content_filters import is_low_value_or_promo_tweet
+        from language_sentinel import fix_zh_brand_and_scale_errors
+        from scripts.daily_tools_radar import is_banned_tool_repo
+        from viral_video_engine import PROMO_AND_JUNK_PATTERNS
+        import re
+
+        # X promo & low-engagement spam filters
+        self.assertTrue(is_low_value_or_promo_tweet("Save up to 60% on Viggle annual plans.", author_handle="@ViggleAI"))
+        self.assertTrue(is_low_value_or_promo_tweet(
+            "OpenArt x @Kling_ai Global Original Animation Challenge is now online. 16 prizes in total, up to US$28,000.",
+            author_handle="@openart_ai",
+        ))
+        self.assertTrue(is_low_value_or_promo_tweet(
+            "Claude Code workflow! Send it to Claude now, or delete it forever. qr = full skill",
+            author_handle="@0xCodila",
+        ))
+        self.assertTrue(is_low_value_or_promo_tweet(
+            "AI agent virtual wedding report released today.",
+            author_handle="@anadoluagency",
+            metrics={"views": "1.6k", "likes": 3},
+        ))
+
+        # Tool radar spam filters
+        self.assertTrue(is_banned_tool_repo("gary23w/f-ck_data_brokers", "Python privacy opt-out script"))
+        self.assertTrue(is_banned_tool_repo("xuliang2024/lowb", "AI API relay lowb.cc ChatGPT Plus/Pro Claude Gemini Grok"))
+        self.assertTrue(is_banned_tool_repo("NVlabs/nanolize", "Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD"))
+
+        # Video spam filter
+        spam_title = "HUGE update on CLAUD AI 5-minute LONG video FREE | CLAUD AI TUTORIAL"
+        self.assertTrue(any(re.search(p, spam_title, re.I) for p in PROMO_AND_JUNK_PATTERNS))
+
+        # ZH brand & billion scale sentinel
+        fixed_b, _ = fix_zh_brand_and_scale_errors(
+            "数学家呼吁抵制人类研究人员，申请人类资助与克劳德资助，双子座表现出色",
+            "Anthropic researcher Claude grant Gemini benchmark",
+        )
+        self.assertIn("Anthropic 研究人员", fixed_b)
+        self.assertIn("Anthropic 资助", fixed_b)
+        self.assertIn("Claude 资助", fixed_b)
+        self.assertIn("Gemini", fixed_b)
+        fixed_s, _ = fix_zh_brand_and_scale_errors(
+            "软银500亿美元AI数据中心建设承压",
+            "Masayoshi Son's $500 Billion Data Center Bet Tested",
+        )
+        self.assertIn("5000亿美元", fixed_s)
+        fixed_ok, _ = fix_zh_brand_and_scale_errors(
+            "软银5000亿美元AI数据中心建设承压",
+            "Masayoshi Son's $500 Billion Data Center Bet Tested",
+        )
+        self.assertIn("5000亿美元", fixed_ok)
+
 
 if __name__ == "__main__":
     unittest.main()

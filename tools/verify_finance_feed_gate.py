@@ -177,6 +177,7 @@ def main() -> int:
                     "updated_at": remote_latest.get("updated_at"),
                     "event_cluster_id": lm.get("event_cluster_id"),
                     "evidence_tier": lm.get("evidence_tier"),
+                    "bill_status": lm.get("bill_status"),
                     "is_market_actionable": lm.get("is_market_actionable"),
                     "summary_mismatch_blocked": lm.get("summary_mismatch_blocked"),
                     "asset_sentiment_engine": lm.get("asset_sentiment_engine"),

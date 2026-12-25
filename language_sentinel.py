@@ -110,6 +110,53 @@ def translate_and_purify_article(content: str) -> str:
     return '\n\n'.join(pure_zh_paras) if pure_zh_paras else ""
 
 
+def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, List[str]]:
+    """修复常见 AI 品牌直译错误与英文 billion -> 亿美元 10 倍数量级翻译错误。"""
+    zh = str(text_zh or "")
+    en = str(en_ref or "")
+    if not zh:
+        return zh, []
+    fixed: List[str] = []
+    if re.search(r"\banthropic\b", en, re.I):
+        for bad, good in (
+            ("一位人类研究人员", "一位 Anthropic 研究人员"),
+            ("人类研究人员", "Anthropic 研究人员"),
+            ("抵制人类", "抵制 Anthropic "),
+            ("人类资助", "Anthropic 资助"),
+            ("人类公司", "Anthropic 公司"),
+        ):
+            if bad in zh:
+                zh = zh.replace(bad, good)
+                fixed.append(f"brand:{bad}->{good}")
+    if re.search(r"\bclaude\b", en, re.I) and "克劳德资助" in zh:
+        zh = zh.replace("克劳德资助", "Claude 资助")
+        fixed.append("brand:克劳德资助->Claude 资助")
+    if re.search(r"\bgemini\b", en, re.I) and "双子座" in zh:
+        zh = zh.replace("双子座", "Gemini")
+        fixed.append("brand:双子座->Gemini")
+    if re.search(r"\bfor\s+cyber\b", en, re.I) and "for cyber是" in zh:
+        zh = zh.replace("for cyber是", "网络安全版是")
+        fixed.append("brand:for_cyber_zh")
+    if en:
+        for m_bn in re.finditer(r"(?:US)?\$\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", en, re.I):
+            raw_num = m_bn.group(1)
+            try:
+                f_val = float(raw_num)
+            except ValueError:
+                continue
+            if f_val <= 0 or f_val >= 1000:
+                continue
+            wrong_yi = f"{raw_num}亿美元"
+            right_f = round(f_val * 10.0, 2)
+            right_str = str(int(right_f)) if float(right_f).is_integer() else f"{right_f:g}"
+            right_yi = f"{right_str}亿美元"
+            if re.search(rf"(?<!\d){re.escape(wrong_yi)}", zh) and right_yi not in zh:
+                zh = re.sub(rf"(?<!\d){re.escape(wrong_yi)}", right_yi, zh)
+                fixed.append(f"scale:{wrong_yi}->{right_yi}")
+    zh = re.sub(r"Anthropic\s{2,}", "Anthropic ", zh)
+    return zh, fixed
+
+
 def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
     """
     核心哨兵规则：对单条资讯执行严格的双向语言规范审查与自愈修正。
@@ -474,6 +521,40 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
     if "spec_tags_en" in item and isinstance(item["spec_tags_en"], list):
         item["spec_tags_en"] = [re.sub(r'[\u4e00-\u9fff#]', '', str(t)).strip() for t in item["spec_tags_en"]]
         item["spec_tags_en"] = [t for t in item["spec_tags_en"] if t] or ["AI", "Tech"]
+
+    # 7. AI 品牌直译与 billion->亿美元 10x 数量级自愈（仅针对含英文原文参照的字段）
+    en_ref_all = "\n".join(
+        str(item.get(k) or "")
+        for k in ("title_en", "summary_en", "quote_en", "full_text_en")
+        if item.get(k)
+    )
+    if en_ref_all:
+        for zh_k, ref_k in (
+            ("title_zh", "title_en"),
+            ("summary_zh", "summary_en"),
+            ("quote_zh", "quote_en"),
+            ("full_text_zh", "full_text_en"),
+            ("article_content_zh", "article_content"),
+        ):
+            val_zh = item.get(zh_k)
+            if val_zh:
+                ref_txt = str(item.get(ref_k) or en_ref_all)
+                if zh_k == "title_zh":
+                    ref_txt = f"{item.get('title_en') or ''}\n{item.get('summary_en') or ''}"
+                elif zh_k == "summary_zh":
+                    ref_txt = f"{item.get('title_en') or ''}\n{item.get('summary_en') or ''}"
+                new_zh, zh_fixes = fix_zh_brand_and_scale_errors(str(val_zh), ref_txt)
+                if zh_fixes:
+                    item[zh_k] = new_zh
+                    fixes.extend(zh_fixes)
+        if isinstance(item.get("ai_analysis"), dict) and item["ai_analysis"].get("briefing_zh"):
+            new_b, b_fixes = fix_zh_brand_and_scale_errors(
+                str(item["ai_analysis"]["briefing_zh"]),
+                f"{item.get('title_en') or ''}\n{item.get('summary_en') or ''}",
+            )
+            if b_fixes:
+                item["ai_analysis"]["briefing_zh"] = new_b
+                fixes.extend(b_fixes)
 
     return item, fixes
 

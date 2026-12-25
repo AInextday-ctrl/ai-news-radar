@@ -70,6 +70,13 @@ BANNED_REPO_PATTERNS = (
     "public-apis",
     "system-design-primer",
     "build-your-own-x",
+    "f-ck_data_brokers",
+)
+
+SPAM_OR_RELAY_DESC_RE = re.compile(
+    r"(?:\bapi\s+relay\b|\brelay\s+price\b|\bsubscription\s*&\s*api\s+relay\b|\blowb\s*\.\s*cc\b|"
+    r"\bchatgpt\s+plus/pro\s+claude\s+gemini\s+grok\b|\bfree\s+api\s+key\b|\bshared\s+account\b)",
+    re.I,
 )
 
 GITHUB_REPO_URL_RE = re.compile(
@@ -81,12 +88,20 @@ _GH_RESERVED_OWNERS = {"features", "topics", "explore", "marketplace", "sponsors
 
 
 def is_banned_tool_repo(full_name: str, desc: str = "", stars: int = 0) -> bool:
-    """Block pure roadmaps/link-lists while allowing high-star actionable Agent Skills/Plugins/MCP/GameDev packs."""
+    """Block roadmaps/link-lists, API-relay reseller spam & empty Discord-only stubs while allowing high-star Agent Skills/MCP/GameDev packs."""
     low_name = str(full_name or "").lower().strip()
     if any(b in low_name for b in BANNED_REPO_PATTERNS):
         return True
+    desc_s = str(desc or "").strip()
+    if desc_s and SPAM_OR_RELAY_DESC_RE.search(desc_s):
+        return True
+    # Reject bare Discord/invite-only slogans with < 22 non-URL descriptive chars (e.g. "Start nano. Stay nano. https://discord.com/invite/...")
+    if desc_s and re.search(r"https?://(?:discord\.(?:gg|com/invite)|t\.me)/", desc_s, re.I):
+        desc_no_url = re.sub(r"https?://\S+", "", desc_s).strip(" .,-|")
+        if len(desc_no_url) < 28:
+            return True
     if "awesome-" in low_name:
-        if ACTIONABLE_SKILL_ALLOW_RE.search(f"{full_name} {desc}") and stars >= 500:
+        if ACTIONABLE_SKILL_ALLOW_RE.search(f"{full_name} {desc_s}") and stars >= 500:
             return False
         return True
     return False

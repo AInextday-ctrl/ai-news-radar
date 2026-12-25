@@ -1772,6 +1772,120 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         )
         self.assertEqual(b_enacted, "enacted")
 
+    def test_24h_audit_hardening_regressions(self) -> None:
+        from scripts.finance_news_pipeline import (
+            _detect_bond_vs_tax_mismatch,
+            _detect_injected_leader,
+            _has_stale_month_reference,
+            _strip_verbatim_title_paras,
+            detect_summary_number_warnings,
+            extract_primary_country,
+            sanitize_zh_translation,
+            split_primary_event_and_backdrop,
+            verify_title_body_alignment,
+        )
+        from scripts.news_quality_scorer import is_strictly_economic_finance_article
+        from crawlers.content_filters import clean_article_paragraphs
+
+        # 1. Xi surname in English headline must NOT trigger false entity_injection
+        bad_xi, r_xi = _detect_injected_leader(
+            "Trump and Xi extend U.S.-China trade truce, with farmers and chips both held hostage",
+            "President Donald Trump and President Xi Jinping agreed to extend the trade truce.",
+            title_zh="特朗普与习近平将中美贸易休战延长六个月",
+        )
+        self.assertFalse(bad_xi, r_xi)
+
+        # 2. Parenthesized stale dateline (Aug 21) and bare stale ordinal 'on the 14th'
+        st_p, r_p = _has_stale_month_reference(
+            "[BEIJING] China will roll out fiscal measures, Vice Finance Minister Liao Min said on Friday (Aug 21).",
+            "2026-12-25T05:20:00+00:00",
+        )
+        self.assertTrue(st_p)
+        self.assertIn("Aug 21", r_p)
+
+        st_o, r_o = _has_stale_month_reference(
+            "The sales tax reduction law was put to a vote on the 14th in a plenary session.",
+            "2026-12-25T00:22:00+00:00",
+        )
+        self.assertTrue(st_o)
+        self.assertIn("on_the_14", r_o)
+
+        # 3. Bond sales vs consumption tax cross-article swap blocked
+        bt_bad, bt_r = _detect_bond_vs_tax_mismatch(
+            "Japan to Cut 2-Year Sales, Boost Retail Bonds For FY 2027",
+            "The sales tax reduction law lowers the consumption tax rate on food and beverages from 8% to 1%.",
+        )
+        self.assertTrue(bt_bad)
+        self.assertEqual(bt_r, "headline_thesis_mismatch:bond_vs_tax")
+        ok_bt, _ = verify_title_body_alignment(
+            "Japan to Cut 2-Year Sales, Boost Retail Bonds For FY 2027",
+            ["The sales tax reduction law lowers the consumption tax rate on food and beverages from 8% to 1%."] * 3,
+            pub_iso="2026-12-25T00:22:00+00:00",
+        )
+        self.assertFalse(ok_bt)
+
+        # 4. /convert/, /news-release/, and humanitarian mosquito-net PR rejected
+        self.assertFalse(is_strictly_economic_finance_article(
+            "PEARL to EUR | Pearl to Euro Converter",
+            "Live exchange rate",
+            "https://www.theblock.co/convert/pearl-eur",
+        )[0])
+        self.assertFalse(is_strictly_economic_finance_article(
+            "Plesio: Signing of the lock-up agreement postponed",
+            "Restructuring update",
+            "https://markets.businessinsider.com/news-release/2026/12/24/3427206/0/en/plesio",
+        )[0])
+        self.assertFalse(is_strictly_economic_finance_article(
+            "Nigerian manufacturer delivers 1.2 million insecticide-treated nets under World Bank project",
+            "Public health malaria elimination programme.",
+            "https://africa.businessinsider.com/local/nets",
+        )[0])
+
+        # 5. GBP billion missing '亿' fixed + UK-listed firm takes country precedence over foreign bidder
+        zh_gbp, fl_gbp = sanitize_zh_translation(
+            "Imperial Brands 倾向于接受价值 302 英镑的收购标的",
+            "Imperial Brands minded to recommend a £30.2 billion takeover approach from Altria and Japan Tobacco.",
+            is_title=True,
+        )
+        self.assertIn("302亿英镑", zh_gbp)
+        self.assertTrue(fl_gbp)
+        self.assertEqual(
+            extract_primary_country(
+                "Watch Imperial Brands Minded to Accept Takeover Bid | The Pulse 12/24/2026",
+                "Imperial Brands has told shareholders it is minded to recommend a £30.2 billion takeover approach from Altria and Japan Tobacco, one of the largest takeovers of a UK-listed firm.",
+            ),
+            "UK",
+        )
+
+        # 6. Strip 'Meanwhile, unrelated reports covered ... U.S. stocks ...' & Bloomberg sidebar headlines
+        pes, mbn = split_primary_event_and_backdrop(
+            "U.S. retail diesel dropped below $5 a gallon. Meanwhile, unrelated reports covered Nvidia, Bitcoin, and U.S. stocks closing higher."
+        )
+        self.assertEqual(pes, "U.S. retail diesel dropped below $5 a gallon.")
+        self.assertEqual(mbn, "")
+        cl_p = clean_article_paragraphs([
+            "US retail diesel dropped below $5 a gallon for the first time since July.",
+            "Jensen Huang Says Nvidia Created Succession Plan for Emergencies",
+            "OpenAI Halts Experimental AI After Agents Pursue Own Goals",
+            "Bitcoin Surges After Anthropic Research on Quantum Threat",
+            "The nationwide average retail price slipped to $4.99 a gallon.",
+            "--With assistance from Jack Wittels.",
+            "Most Read from Bloomberg Businessweek",
+            "Unrelated Feature Story Title",
+        ])
+        self.assertEqual(len(cl_p), 2)
+        self.assertEqual(
+            _strip_verbatim_title_paras(["Intro.", "Why a Normal Week Is Good News", "More text."], "Why a Normal Week Is Good News"),
+            ["Intro.", "More text."],
+        )
+        # 7. Headline 'Oil Drops' with zero oil mentions in body emits warning
+        w_oil = detect_summary_number_warnings(
+            "Bitcoin rose above $48,000 on quantum research.",
+            ["Bitcoin cleared $48,000 on Coinbase after cryptography notes were released."],
+            title_en="Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+        )
+        self.assertIn("headline_oil_not_in_body", w_oil)
+
 
 if __name__ == "__main__":
     unittest.main()

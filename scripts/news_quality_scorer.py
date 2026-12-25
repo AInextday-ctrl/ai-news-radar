@@ -128,7 +128,8 @@ HARD_OFF_TOPIC_NO_OVERRIDE_RE = re.compile(
     r"you['’]re\s+fired\s+as\s+a\s+service|creator\s+economy\s+digital\s+platform|"
     r"should\s+you\s+buy\s+stock\s+in\b.{0,80}\bright\s+now\?|the\s+motley\s+fool\s+stock\s+advisor|"
     r"missed\s+nvidia\s+in\s+2009\?|rebuke\s+trump['’]s\s+russia\s+overtures|"
-    r"can\s+trump\s+sustain\s+his\s+embrace\s+of\s+xi)\b|"
+    r"can\s+trump\s+sustain\s+his\s+embrace\s+of\s+xi|"
+    r"insecticide-treated\s+nets|malaria\s+elimination\s+programme)\b|"
     r"2009\s*年错过了英伟达[？?]|错过了\s*2009\s*年的英伟达[？?]"
     r")",
     re.I,
@@ -288,6 +289,8 @@ def is_strictly_economic_finance_article(
     if not t:
         return False, "empty_title"
 
+    if re.search(r"/(?:convert/[a-z0-9-]+|news-release)(?:/|$)", u, re.I):
+        return False, "converter_or_press_release_url"
     if is_low_value_roundup_or_promo(title=t, url=u, summary=s):
         return False, "roundup_or_promo"
 
