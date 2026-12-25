@@ -1,40 +1,97 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-25 19:18:19 UTC",
+  "generated_at": "2026-12-25 20:10:55 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-25 19:18:19 UTC",
+      "updated_at": "2026-12-25 20:10:55 UTC",
       "headline_item": {
-        "id": "9312b968bd711dd2",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "英伟达开源nano-code2video智能体",
-        "title_en": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
+        "id": "ea9fe2a19901228b",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用",
+        "title_en": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
         "source": "THE DECODER",
         "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
-        "published_at": "2026-12-25T18:45:28+00:00",
-        "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
-        "event_summary_zh": "英伟达Yukang Chen团队推出开源nano-code2video智能体，可直接将代码转化为可编辑的三维场景",
-        "event_summary_en": "Nvidia researcher Yukang Chen's team has released the open-source nano-code2video agent system, which directly transforms raw code into editable 3D scenes complete with complex physics simulations using the GPT-6.3 Astra model. By integrating a proactive token-optimization mechanism known as nano-skill, the framework significantly reduces token consumption and operational costs without compromising visual fidelity, with all code and assets open-sourced on GitHub.",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
+        "published_at": "2026-12-25T19:35:47+00:00",
+        "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+        "event_summary_zh": "FlashCUA 是一个开源系统，可以让现成的人工智能模型实时控制计算机，无需专门培训。卡内基梅隆大学的研究人员推出了开放视觉语言模型的工具包。他们报告称，Qwen4-35B-A3B 在单个 B30 上每步响应时间约为 100 毫秒",
+        "event_summary_en": "FlashCUA is an open-source system that lets off-the-shelf AI models control computers in real time without specialized training. Researchers at Carnegie Mellon University have unveiled the toolkit for open vision-language models. They report that Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as Skydive, OpenAI's new computer-use agent. To achieve those speeds, FlashCUA replaces lengthy XML or JSON commands with a compact format, sends only",
         "core_facts_zh": [
-          "【核心事件】英伟达研究团队负责人Yukang Chen及研究人员：发布开源nano-code2video智能体与nano-skill代码精简技术，实现代码到可编辑三维场景的高效转化",
-          "【起因与机理】为解决多智能体协同生成三维视频过程中高昂的Token消耗与代码冗余痛点",
-          "【关键技术规格】英伟达Yukang Chen团队开源nano-code2video智能体框架。",
-          "【各方立场与态度】相关代码与技能已全面开源，推动AI三维仿真走向低成本与结构化。"
+          "【核心事件】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线：FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用",
+          "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+          "【关键数据与实测】他们报告说，Qwen4-35B-A3B 在单个 B300 GPU 上每步响应时间约为 100 毫秒，大约是普通 GPU 的两倍。",
+          "【各方立场与态度】FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用。"
         ],
         "core_facts_en": [
-          "[Core Event] Nvidia research team led by Yukang Chen: Released nano-code2video agent and nano-skill code optimization to efficiently transform code into editable 3D scenes",
-          "[Root Cause & Mechanism] To address extreme token overhead and code redundancy in multi-agent 3D video generation workflows",
-          "[Key Metrics] 28 billion tokens at a cost of $4,518.",
-          "[Key Position & Outlook] Full source code and skills released on GitHub, driving low-cost, structured AI 3D simulation."
+          "[Core Event] Matthias Bastian: FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+          "[Root Cause & Mechanism] They report that Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as Skydive, OpenAI's new computer-use agent.",
+          "[Key Metrics] On OSWorld-50, Qwen4-35B-A3B completes 75.",
+          "[Industry Analysis] To achieve those speeds, FlashCUA replaces lengthy XML or JSON commands with a compact format, sends only."
         ],
-        "industry_impact_zh": "该技术通过智能体前置代码精简（nano-skill）绕过了传统事后修剪的效率瓶颈，显著压降了超大规模多智能体交互的算力与经济成本。这标志着AI视频生成正在从单纯的像素级扩散模型向基于代码逻辑与物理引擎的结构化仿真演进，进一步加速了三维数字内容创作的工业化落地。",
-        "industry_impact_en": "skills prior to execution, this approach bypasses the inefficiencies of post-hoc trimming, sharply reducing the compute and economic barriers of massive multi-agent pipelines. It signals a structural shift in AI video generation from pure pixel-space diffusion to logic-and-physics-driven structured simulation, accelerating the industrialization of 3D digital content creation."
+        "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
+        {
+          "id": "ea9fe2a19901228b",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用",
+          "title_en": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
+          "published_at": "2026-12-25T19:35:47+00:00",
+          "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+          "event_summary_zh": "FlashCUA 是一个开源系统，可以让现成的人工智能模型实时控制计算机，无需专门培训。卡内基梅隆大学的研究人员推出了开放视觉语言模型的工具包。他们报告称，Qwen4-35B-A3B 在单个 B30 上每步响应时间约为 100 毫秒",
+          "event_summary_en": "FlashCUA is an open-source system that lets off-the-shelf AI models control computers in real time without specialized training. Researchers at Carnegie Mellon University have unveiled the toolkit for open vision-language models. They report that Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as Skydive, OpenAI's new computer-use agent. To achieve those speeds, FlashCUA replaces lengthy XML or JSON commands with a compact format, sends only",
+          "core_facts_zh": [
+            "【核心事件】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线：FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用",
+            "【起因与机理】降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+            "【关键数据与实测】他们报告说，Qwen4-35B-A3B 在单个 B300 GPU 上每步响应时间约为 100 毫秒，大约是普通 GPU 的两倍。",
+            "【各方立场与态度】FlashCUA 是 OpenAI Skydive 的快速、开源替代品，供计算机使用。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Matthias Bastian: FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+            "[Root Cause & Mechanism] They report that Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as Skydive, OpenAI's new computer-use agent.",
+            "[Key Metrics] On OSWorld-50, Qwen4-35B-A3B completes 75.",
+            "[Industry Analysis] To achieve those speeds, FlashCUA replaces lengthy XML or JSON commands with a compact format, sends only."
+          ],
+          "industry_impact_zh": "降低开发者微调与工程落地的门槛与算力开销，加速端到端应用在真实业务中生根发芽。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
+        {
+          "id": "983b2abcaa5eca51",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌在 Linux 实用程序 Anacron 中发现了一个已有一年的后门，可以让本地攻击者获得 root 访问权限；它在预发行版 Debian 和稳定版 Ubuntu 26.10 中提供",
+          "title_en": "Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10",
+          "source": "BleepingComputer",
+          "author": "BleepingComputer",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-25T19:10:01+00:00",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+          "event_summary_zh": "劳伦斯·艾布拉姆斯/BleepingComputer：\n谷歌在 Linux 实用程序 Anacron 中发现了一个已有一年的后门，可以让本地攻击者获得 root 访问权限；它在预发布的 Debian 和稳定的 Ubuntu 26.10 中发布 - 谷歌安全研究人员发现了一年植入的后门",
+          "event_summary_en": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors.",
+          "core_facts_zh": [
+            "【核心事件】美国证券交易委员会 (SEC)：谷歌在 Linux 实用程序 Anacron 中发现了一个已有一年的后门，可以让本地攻击者获得 root 访问权限；它在预发行版 Debian 和稳定版 Ubuntu 26.10 中提供",
+            "【起因与机理】生成式数字人与虚拟演员渗透演艺工业引发行业伦理与从业者权益博弈，算法在敏感议题上的回避机制暴露出防御性对齐的技术短板。",
+            "【调查与监管诉求】美国证券交易委员会 (SEC)在全球产业与技术前沿一线。",
+            "【行业研判】劳伦斯·艾布拉姆斯/BleepingComputer：\n谷歌在 Linux 实用程序 Anacron 中发现了一个已有一年的后门，可以让本地攻击者获得 root 访问权限；它在预发布的 Debian 和稳定的 Ubuntu 26.10 中发布 - Google 安全研究人员发现了一年前植入的后门。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10",
+            "[Context & Motivation] Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors..",
+            "[Key Fact] Lawrence Abrams / BleepingComputer:."
+          ],
+          "industry_impact_zh": "生成式数字人与虚拟演员渗透演艺工业引发行业伦理与从业者权益博弈，算法在敏感议题上的回避机制暴露出防御性对齐的技术短板。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
         {
           "id": "9312b968bd711dd2",
           "tag_zh": "📰 业界动态",
@@ -63,70 +120,12 @@
           ],
           "industry_impact_zh": "该技术通过智能体前置代码精简（nano-skill）绕过了传统事后修剪的效率瓶颈，显著压降了超大规模多智能体交互的算力与经济成本。这标志着AI视频生成正在从单纯的像素级扩散模型向基于代码逻辑与物理引擎的结构化仿真演进，进一步加速了三维数字内容创作的工业化落地。",
           "industry_impact_en": "skills prior to execution, this approach bypasses the inefficiencies of post-hoc trimming, sharply reducing the compute and economic barriers of massive multi-agent pipelines. It signals a structural shift in AI video generation from pure pixel-space diffusion to logic-and-physics-driven structured simulation, accelerating the industrialization of 3D digital content creation."
-        },
-        {
-          "id": "71b0e849cc3e5f38",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "中国人形机器人与智能硬件产业动态",
-          "title_en": "China’s robot takeover",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "https://ainewsradar.xyz/images/ft_d15fa2e21708.jpg",
-          "image_url": "https://ainewsradar.xyz/images/ft_d15fa2e21708.jpg",
-          "published_at": "2026-12-25T17:25:01+00:00",
-          "url": "https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11",
-          "event_summary_zh": "中国人形机器人在央视春晚高调亮相，同时电商巨头京东宣布注资陷入经营困境的扫地机器人制造商追觅科技",
-          "event_summary_en": "China’s rapidly growing ranks of humanoid robots began 2026 on a high, boxing and backflipping their way into hundreds of millions of homes during the country’s widely watched lunar new year show in February. They went on to fascinate world leaders and executi",
-          "core_facts_zh": [
-            "【核心事件】京东集团与追觅科技在中国市场与春晚舞台：宣布对追觅科技进行资本注入并引发人形机器人具身智能热潮",
-            "【起因与机理】应对智能硬件产业链竞争压力与企业自身的经营流动性挑战",
-            "【核心事实细节】主体诉求与事件起因：人形机器人借春晚强势曝光，硬件制造商面临资金与经营大考。",
-            "【行业影响与走向】行业影响与后续节点：加速智能硬件与电商巨头生态融合，推进行业分化与洗牌。"
-          ],
-          "core_facts_en": [
-            "[Core Event] JD.com and Dreame: Announced capital injection into Dreame amid humanoid robot showcase",
-            "[Root Cause & Mechanism] Addressing supply chain competition and operational liquidity challenges",
-            "[Key Fact Detail] Core action & key actor: Humanoid robots spotlighted at gala while hardware makers face financial tests.",
-            "[Industry Impact & Outlook] Impact & timeline/outlook: Accelerating integration between smart hardware and e-commerce ecosystems."
-          ],
-          "industry_impact_zh": "资本向头部智能硬件资产的集中反映出消费级机器人赛道在经历高速扩张后正进入洗牌期。电商巨头通过供应链资本绑定抢占具身智能入口，预示着硬件制造与渠道平台的产业融合正在加速。",
-          "industry_impact_en": "Capital concentration in leading smart hardware assets reflects a consolidation phase in the consumer robotics sector following rapid expansion. E-commerce giants securing embodied AI entry points through capital ties indicate an accelerating integration between hardware manufacturing and retail platforms."
-        },
-        {
-          "id": "b8a541ef379c2601",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic 隐私政策与数据训练合规争议",
-          "title_en": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-          "source": "Hacker News",
-          "author": "dmitriisn",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-25T15:34:21Z",
-          "url": "https://news.ycombinator.com/item?id=51050528",
-          "event_summary_zh": "开发者社区围绕 Anthropic 隐私政策中关于用户输入输出数据的使用条款及其强化学习训练边界展开激烈讨论",
-          "event_summary_en": "The developer community scrutinized Anthropic's privacy policy Section 10 regarding user input and output data usage. The discussion centered on whether opted-out traces are still utilized to build agentic reinforcement learning environments, and the tension between subsidized subscription economics and data compliance boundaries.",
-          "core_facts_zh": [
-            "【核心事件】Hacker News 开发者社区与 Anthropic：探讨隐私政策中关于用户数据保留、选择退出机制及强化学习环境构建的合规边界",
-            "【起因与机理】大模型商业订阅亏损补贴引发外界对高价值专有数据采集路径的合规性质疑",
-            "【关键数据与实测】That would explain these subsidized $20/$200 subscriptions.。",
-            "【行业影响与走向】行业影响与后续节点：凸显大模型厂商在数据合规、隐私承诺与自进化训练资源获取间的长期博弈。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Hacker News developer community and Anthropic: Debating compliance boundaries regarding data retention, opt-out mechanisms, and RL environment building",
-            "[Root Cause & Mechanism] Subsidized subscriptions spark external scrutiny over high-value proprietary data collection pathways",
-            "[Key Metrics] That would explain these subsidized $20/$200 subscriptions.",
-            "[Industry Impact & Outlook] Impact & timeline/outlook: Highlights the long-term trade-offs between data compliance, privacy promises, and self-evolution training resources."
-          ],
-          "industry_impact_zh": "随着基础大模型对高质量推理数据的竞争白热化，隐私政策中的合规漏洞与数据留存条款正成为监管与用户信任的新焦点。平台在平衡大模型自进化所需的高级反馈数据与严格隐私承诺时，其内部自动化智能体的数据流转透明度将面临愈发严苛的法律审查。",
-          "industry_impact_en": "As competition for high-quality reasoning data intensifies, compliance loopholes and data retention clauses in privacy policies are becoming new focal points for regulation and user trust. Balancing advanced feedback data needed for model self-evolution with strict privacy promises will subject internal agent data flows to increasingly rigorous legal scrutiny."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-25 19:18:23 UTC",
+      "updated_at": "2026-12-25 20:10:59 UTC",
       "author": "higgsfield_ai",
       "author_handle": "@higgsfield_ai",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +159,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 166.06,
+          "value_score": 165.44,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
@@ -198,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.01,
+          "value_score": 155.4,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
@@ -236,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.22,
+          "value_score": 152.69,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
@@ -253,9 +252,9 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "24.8k",
-            "likes": "154",
-            "comments": "129",
+            "views": "25.1k",
+            "likes": "157",
+            "comments": "130",
             "retweets": "6",
             "platform": "x",
             "verified": true
@@ -274,7 +273,7 @@
           "topic_en": "Elon Musk",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.98,
+          "value_score": 152.36,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg"
@@ -311,7 +310,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.06,
+          "value_score": 150.45,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg"
@@ -341,7 +340,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-25 19:18:23 UTC",
+      "updated_at": "2026-12-25 20:10:59 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -349,8 +348,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "43.5k",
-        "weekly_growth_zh": "本周暴增 +28,222 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+28,222 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +28,149 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+28,149 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +358,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +28,222 Stars (总星标 43,527)",
+          "📈 社区热度指数级飙升：本周新增 +28,149 Stars (总星标 43,548)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +28,222 stars this week (43,527 total)",
+          "📈 Exponential community momentum: +28,149 stars this week (43,548 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,8 +379,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "43.5k",
-          "weekly_growth_zh": "本周暴增 +28,222 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+28,222 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +28,149 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+28,149 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +389,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +28,222 Stars (总星标 43,527)",
+            "📈 社区热度指数级飙升：本周新增 +28,149 Stars (总星标 43,548)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +28,222 stars this week (43,527 total)",
+            "📈 Exponential community momentum: +28,149 stars this week (43,548 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
