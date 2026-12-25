@@ -313,7 +313,7 @@
       min-height: 52px;
     }
   </style>
-  <meta name="ssr-updated" content="2026-12-24T23:11:16.552451+00:00">
+  <meta name="ssr-updated" content="2026-12-25T00:11:54.744549+00:00">
   <link rel="preload" as="image" href="/images/thumbnails/ft_0201b17b05b8.webp" fetchpriority="high">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased relative">
@@ -700,7 +700,7 @@
           <div class="flex items-center space-x-2 shrink-0">
             <!-- Ticker Navigation Controls & Page Indicator -->
             <div class="flex items-center space-x-1 bg-white/90 dark:bg-slate-800/90 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/60 shadow-sm">
-              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 5</span>
+              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 4</span>
               <button type="button" id="viral-ticker-prev" onclick="flipViralTicker(-1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="Previous (Up)">↑</button>
               <button type="button" id="viral-ticker-pause" onclick="toggleViralTickerPause()" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-[10px] cursor-pointer" title="Pause / Play">⏸</button>
               <button type="button" id="viral-ticker-next" onclick="flipViralTicker(1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="Next (Down)">↓</button>
@@ -714,67 +714,6 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; grid-template-rows: 180px; overflow: hidden; box-sizing: border-box;">
               <div id="viral-ticker-pinned" class="w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden
-                bg-gradient-to-br from-amber-500/15 via-white to-rose-500/10 dark:from-amber-950/70 dark:via-slate-900/95 dark:to-orange-950/60
-                border border-amber-400 dark:border-amber-300/90 ring-1 ring-amber-400/50
-                shadow-[0_0_20px_rgba(251,191,36,0.25),inset_0_0_12px_rgba(251,191,36,0.1)]
-                hover:shadow-[0_0_30px_rgba(251,191,36,0.45)] hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
-                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
-                  <div class="flex items-center space-x-2 min-w-0 h-8">
-                    <div class="relative shrink-0 w-7 h-7">
-                      <img src="https://unavatar.io/x/thsottiaux" alt="Thibault Sottiaux (Tibo)" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-amber-400 dark:ring-amber-300 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
-                      <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-[8px] font-black shadow ring-1 ring-white dark:ring-slate-900 leading-none">📌</span>
-                    </div>
-                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
-                      <div class="flex items-center space-x-1 leading-none h-4">
-                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Thibault Sottiaux (Tibo)</span>
-                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
-                      </div>
-                      <div class="text-[10px] text-amber-700/80 dark:text-amber-400/90 font-mono truncate font-medium leading-none mt-1">
-                        @thsottiaux · AI Engineer / Tech Builder
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex items-center h-8 shrink-0">
-                    <span class="relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white shadow-sm shrink-0 border border-amber-300/40 leading-none">
-                      <span class="relative flex h-1.5 w-1.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
-                      </span>
-                      <span>🔥 24H RESET PINNED</span>
-                    </span>
-                  </div>
-                </div>
-                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-                  <p class="text-xs text-slate-900 dark:text-slate-100 font-medium leading-snug line-clamp-4 flex-1 min-w-0 m-0 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
-                    Sound on. ... or just for fun (generating one for my <span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">reset</span> button right now).
-                  </p>
-                  
-        <div class="tweet-thumb-box shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="openImageLightbox('https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg', event)" title="Click to view full image">
-          <img src="https://pbs.twimg.com/media/HaRL_QOWsAAOuEq.jpg" referrerpolicy="no-referrer" alt="Tweet media" style="width: 72px; height: 52px; object-fit: cover;" class="group-hover/img:scale-105 transition-transform duration-300" loading="lazy" onerror="this.closest('.tweet-thumb-box')?.remove();">
-        </div>
-                </div>
-                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-amber-200/60 dark:border-amber-900/60 shrink-0 gap-2 h-6 mt-auto">
-                  <span class="font-mono flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold truncate shrink-0 max-w-[50%] leading-none">
-                    <span class="animate-pulse text-amber-500 shrink-0">⚡</span>
-                    <span class="truncate">24h Spotlight · Pinned #1</span>
-                  </span>
-                  <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none">
-                      <time datetime="2026-12-24T00:24:54+00:00" data-pub-iso="2026-12-24T00:24:54+00:00" data-ssr-clock="1" class="ssr-pub-time leading-none" title="2026-12-24 08:24 · 22h ago">🕒 22h ago</time>
-                    </span>
-                    <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
-                    <a href="https://x.com/thsottiaux/status/2135894450614550969" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
-                      <span>View Post ↗</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-              </div>
-              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
-                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
-                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
-
     <div id="pinned-slider-viewport" class="relative w-full h-full overflow-hidden rounded-2xl group/pinned box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
       <div id="pinned-slider-track" class="flex flex-col transition-transform duration-700 ease-out h-full" style="transform: translateY(0px);">
         <div class="pinned-slide-item shrink-0 w-full box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden;">
@@ -794,7 +733,7 @@
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube Lab · 8.0h ago
+              YouTube Lab · 9.0h ago
             </div>
           </div>
         </div>
@@ -854,11 +793,11 @@
           </div>
           <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
             <div class="flex items-center space-x-1 leading-none h-4">
-              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Aish Reganti</span>
+              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Universe of AI</span>
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube Lab · 4.2h ago
+              YouTube Lab · 1.2h ago
             </div>
           </div>
         </div>
@@ -871,18 +810,18 @@
       </div>
 
       <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'AI Agent Design Was HARD Until I Learned These 8 Patterns', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')" title="Click to play in theater mode">
-          <img src="https://i.ytimg.com/vi/bGZ5mg6X9cU/hqdefault.jpg" alt="AI Agent Design Was HARD Until I Learned These 8 Patterns" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/bGZ5mg6X9cU/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
+        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/3pn_HpkPWS0?autoplay=1&rel=0', 'GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp; More!', 'youtube', 'https://www.youtube.com/watch?v=3pn_HpkPWS0')" title="Click to play in theater mode">
+          <img src="https://i.ytimg.com/vi/3pn_HpkPWS0/hqdefault.jpg" alt="GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp; More!" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/3pn_HpkPWS0/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
           <div class="absolute inset-0 bg-black/25 group-hover/thumb:bg-black/5 transition-colors flex items-center justify-center">
             <div class="w-5 h-5 rounded-full bg-red-600/95 text-white flex items-center justify-center text-[9px] shadow-lg group-hover/thumb:scale-110 transition-transform leading-none">▶</div>
           </div>
         </div>
         <div class="min-w-0 flex-1 flex flex-col justify-between h-full">
-          <a href="https://www.youtube.com/watch?v=bGZ5mg6X9cU" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="AI Agent Design Was HARD Until I Learned These 8 Patterns">
-            AI Agent Design Was HARD Until I Learned These 8 Patterns
+          <a href="https://www.youtube.com/watch?v=3pn_HpkPWS0" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp; More!">
+            GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp; More!
           </a>
           <div class="flex items-center gap-1 overflow-hidden mt-0.5">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Aish Reganti</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Universe of AI</span>
           </div>
         </div>
       </div>
@@ -893,11 +832,11 @@
           <span class="truncate">Benchmark</span>
         </span>
         <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'AI Agent Design Was HARD Until I Learned These 8 Patterns', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/3pn_HpkPWS0?autoplay=1&rel=0', 'GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp; More!', 'youtube', 'https://www.youtube.com/watch?v=3pn_HpkPWS0')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
             <span>Theater Play ▶</span>
           </button>
           <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
-          <a href="https://www.youtube.com/watch?v=bGZ5mg6X9cU" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
+          <a href="https://www.youtube.com/watch?v=3pn_HpkPWS0" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
             <span>Source ↗</span>
           </a>
         </div>
@@ -911,6 +850,10 @@
         <span id="pinned-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
       </div>
     </div>
+              </div>
+              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
+                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
+                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -946,15 +889,13 @@ ByteDance Seed’s latest model is a clear step up from Seedance 2.5. It can gen
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T18:02:42+00:00" data-pub-iso="2026-12-24T18:02:42+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 02:02 · 5h ago">🕒 5h ago</time>
+                    <time datetime="2026-12-24T18:02:42+00:00" data-pub-iso="2026-12-24T18:02:42+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 02:02 · 6h ago">🕒 6h ago</time>
                   </span>
                   <a href="https://x.com/ArtificialAnlys/status/2136160654281330924" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -988,15 +929,17 @@ ByteDance Seed’s latest model is a clear step up from Seedance 2.5. It can gen
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T14:00:06+00:00" data-pub-iso="2026-12-24T14:00:06+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 22:00 · 9h ago">🕒 9h ago</time>
+                    <time datetime="2026-12-24T14:00:06+00:00" data-pub-iso="2026-12-24T14:00:06+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 22:00 · 10h ago">🕒 10h ago</time>
                   </span>
                   <a href="https://x.com/ImagineArt_X/status/2136099600054304904" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1040,15 +983,13 @@ Create a close-up portrait with the ElevenCreative MCP. Keep the background soft
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T17:00:09+00:00" data-pub-iso="2026-12-24T17:00:09+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 01:00 · 6h ago">🕒 6h ago</time>
+                    <time datetime="2026-12-24T17:00:09+00:00" data-pub-iso="2026-12-24T17:00:09+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 01:00 · 7h ago">🕒 7h ago</time>
                   </span>
                   <a href="https://x.com/ElevenCreative/status/2136144914069262500" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>View Post ↗</span>
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1086,15 +1027,17 @@ Create an original animated pilot, trailer, or proof of concept with Kling 4.5 P
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T20:28:23+00:00" data-pub-iso="2026-12-24T20:28:23+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 04:28 · 2h ago">🕒 2h ago</time>
+                    <time datetime="2026-12-24T20:28:23+00:00" data-pub-iso="2026-12-24T20:28:23+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 04:28 · 3h ago">🕒 3h ago</time>
                   </span>
                   <a href="https://x.com/openart_ai/status/2136197314620592361" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1136,15 +1079,13 @@ What I asked for, in plain English:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T16:40:18+00:00" data-pub-iso="2026-12-24T16:40:18+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 00:40 · 6h ago">🕒 6h ago</time>
+                    <time datetime="2026-12-24T16:40:18+00:00" data-pub-iso="2026-12-24T16:40:18+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 00:40 · 7h ago">🕒 7h ago</time>
                   </span>
                   <a href="https://x.com/marcusyul/status/2136139918984552552" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1178,15 +1119,17 @@ What I asked for, in plain English:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T16:00:04+00:00" data-pub-iso="2026-12-24T16:00:04+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 00:00 · 7h ago">🕒 7h ago</time>
+                    <time datetime="2026-12-24T16:00:04+00:00" data-pub-iso="2026-12-24T16:00:04+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-25 00:00 · 8h ago">🕒 8h ago</time>
                   </span>
                   <a href="https://x.com/dreamina_ai/status/2136129792416080306" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1218,15 +1161,13 @@ What I asked for, in plain English:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T02:45:50+00:00" data-pub-iso="2026-12-24T02:45:50+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 10:45 · 20h ago">🕒 20h ago</time>
+                    <time datetime="2026-12-24T02:45:50+00:00" data-pub-iso="2026-12-24T02:45:50+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 10:45 · 21h ago">🕒 21h ago</time>
                   </span>
                   <a href="https://x.com/NYCMayor/status/2135929915258114298" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1260,7 +1201,7 @@ What I asked for, in plain English:
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-24T04:47:47+00:00" data-pub-iso="2026-12-24T04:47:47+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 12:47 · 18h ago">🕒 18h ago</time>
+                    <time datetime="2026-12-24T04:47:47+00:00" data-pub-iso="2026-12-24T04:47:47+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-24 12:47 · 19h ago">🕒 19h ago</time>
                   </span>
                   <a href="https://x.com/Kling_ai/status/2135960604959797561" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1882,7 +1823,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Financial Times</span>
-                      <time datetime="2026-12-24T22:09:34+00:00" data-pub-iso="2026-12-24T22:09:34+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 06:09 · 1h ago">🕒 1h ago</time>
+                      <time datetime="2026-12-24T22:09:34+00:00" data-pub-iso="2026-12-24T22:09:34+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 06:09 · 2h ago">🕒 2h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/496cf3ccf959b29e" onclick="handleNewsTitleClick('496cf3ccf959b29e', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1913,7 +1854,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ CyberScoop</span>
-                      <time datetime="2026-12-24T20:30:01+00:00" data-pub-iso="2026-12-24T20:30:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 04:30 · 2h ago">🕒 2h ago</time>
+                      <time datetime="2026-12-24T20:30:01+00:00" data-pub-iso="2026-12-24T20:30:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 04:30 · 3h ago">🕒 3h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/5d8a2e4524c8cd84" onclick="handleNewsTitleClick('5d8a2e4524c8cd84', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1944,7 +1885,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The New York Times</span>
-                      <time datetime="2026-12-24T19:55:10+00:00" data-pub-iso="2026-12-24T19:55:10+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 03:55 · 3h ago">🕒 3h ago</time>
+                      <time datetime="2026-12-24T19:55:10+00:00" data-pub-iso="2026-12-24T19:55:10+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 03:55 · 4h ago">🕒 4h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/eba20e3211664bb0" onclick="handleNewsTitleClick('eba20e3211664bb0', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1975,7 +1916,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The New York Times</span>
-                      <time datetime="2026-12-24T19:25:01+00:00" data-pub-iso="2026-12-24T19:25:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 03:25 · 3h ago">🕒 3h ago</time>
+                      <time datetime="2026-12-24T19:25:01+00:00" data-pub-iso="2026-12-24T19:25:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 03:25 · 5h ago">🕒 5h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/4abbb2e2dd5e0825" onclick="handleNewsTitleClick('4abbb2e2dd5e0825', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2006,7 +1947,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ NBC News</span>
-                      <time datetime="2026-12-24T18:30:01+00:00" data-pub-iso="2026-12-24T18:30:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 02:30 · 4h ago">🕒 4h ago</time>
+                      <time datetime="2026-12-24T18:30:01+00:00" data-pub-iso="2026-12-24T18:30:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 02:30 · 5h ago">🕒 5h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/4c70851f6e3824b7" onclick="handleNewsTitleClick('4c70851f6e3824b7', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2037,7 +1978,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Verge</span>
-                      <time datetime="2026-12-24T18:00:00+00:00" data-pub-iso="2026-12-24T18:00:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 02:00 · 5h ago">🕒 5h ago</time>
+                      <time datetime="2026-12-24T18:00:00+00:00" data-pub-iso="2026-12-24T18:00:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 02:00 · 6h ago">🕒 6h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/ea14ee4e7b676a22" onclick="handleNewsTitleClick('ea14ee4e7b676a22', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2068,7 +2009,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Hacker News</span>
-                      <time datetime="2026-12-24T17:15:01+00:00" data-pub-iso="2026-12-24T17:15:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 01:15 · 6h ago">🕒 6h ago</time>
+                      <time datetime="2026-12-24T17:15:01+00:00" data-pub-iso="2026-12-24T17:15:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 01:15 · 7h ago">🕒 7h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/aa68fe6f44b93854" onclick="handleNewsTitleClick('aa68fe6f44b93854', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2099,7 +2040,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Times of India</span>
-                      <time datetime="2026-12-24T16:10:01+00:00" data-pub-iso="2026-12-24T16:10:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 00:10 · 7h ago">🕒 7h ago</time>
+                      <time datetime="2026-12-24T16:10:01+00:00" data-pub-iso="2026-12-24T16:10:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-25 00:10 · 8h ago">🕒 8h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/ff2db20a9aa803c7" onclick="handleNewsTitleClick('ff2db20a9aa803c7', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2130,7 +2071,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-24T15:01:33+00:00" data-pub-iso="2026-12-24T15:01:33+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 23:01 · 8h ago">🕒 8h ago</time>
+                      <time datetime="2026-12-24T15:01:33+00:00" data-pub-iso="2026-12-24T15:01:33+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 23:01 · 9h ago">🕒 9h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/e708bf8d64b64de8" onclick="handleNewsTitleClick('e708bf8d64b64de8', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2162,7 +2103,7 @@ What I asked for, in plain English:
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Politico</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">Dispatch</span>
                     </div>
-                    <time datetime="2026-12-24T14:30:02+00:00" data-pub-iso="2026-12-24T14:30:02+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 22:30 · 8h ago">🕒 8h ago</time>
+                    <time datetime="2026-12-24T14:30:02+00:00" data-pub-iso="2026-12-24T14:30:02+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 22:30 · 9h ago">🕒 9h ago</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/news/f18d676a4ccc3eac" onclick="handleNewsTitleClick('f18d676a4ccc3eac', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2192,7 +2133,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Information</span>
-                      <time datetime="2026-12-24T13:30:00+00:00" data-pub-iso="2026-12-24T13:30:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 21:30 · 9h ago">🕒 9h ago</time>
+                      <time datetime="2026-12-24T13:30:00+00:00" data-pub-iso="2026-12-24T13:30:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 21:30 · 10h ago">🕒 10h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/f52ec656cd9a984c" onclick="handleNewsTitleClick('f52ec656cd9a984c', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2223,7 +2164,7 @@ What I asked for, in plain English:
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Verge</span>
-                      <time datetime="2026-12-24T13:08:03+00:00" data-pub-iso="2026-12-24T13:08:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 21:08 · 10h ago">🕒 10h ago</time>
+                      <time datetime="2026-12-24T13:08:03+00:00" data-pub-iso="2026-12-24T13:08:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-24 21:08 · 11h ago">🕒 11h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/1726099891973ade" onclick="handleNewsTitleClick('1726099891973ade', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2708,8 +2649,36 @@ What I asked for, in plain English:
             <div class="space-y-3" id="stream-videos">
 
     <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
-      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'AI Agent Design Was HARD Until I Learned These 8 Patterns', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')">
-        <img src="https://i.ytimg.com/vi/bGZ5mg6X9cU/hqdefault.jpg" alt="AI Agent Design Was HARD Until I Learned These 8 Patterns" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/3pn_HpkPWS0?autoplay=1&rel=0', 'GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp;', 'youtube', 'https://www.youtube.com/watch?v=3pn_HpkPWS0')">
+        <img src="https://i.ytimg.com/vi/3pn_HpkPWS0/hqdefault.jpg" alt="GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp;" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
+            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
+            <span>Universe of AI</span>
+          </div>
+          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+            GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp;
+          </h4>
+        </div>
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/3pn_HpkPWS0?autoplay=1&rel=0', 'GPT-6.3 Astra Just Got a New SOUND Model! Gemini 4 Neon 2 Delayed? Tencent Hy4.1 Flash &amp;', 'youtube', 'https://www.youtube.com/watch?v=3pn_HpkPWS0')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
+            Theater Play ▶
+          </button>
+          <a href="https://www.youtube.com/watch?v=3pn_HpkPWS0" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            Source ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
+      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'How to Design AI Agents for Production (8 Patterns Explained)', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')">
+        <img src="https://i.ytimg.com/vi/bGZ5mg6X9cU/hqdefault.jpg" alt="How to Design AI Agents for Production (8 Patterns Explained)" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
           <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
         </div>
@@ -2721,11 +2690,11 @@ What I asked for, in plain English:
             <span>Aish Reganti</span>
           </div>
           <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-            AI Agent Design Was HARD Until I Learned These 8 Patterns
+            How to Design AI Agents for Production (8 Patterns Explained)
           </h4>
         </div>
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'AI Agent Design Was HARD Until I Learned These 8 Patterns', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/bGZ5mg6X9cU?autoplay=1&rel=0', 'How to Design AI Agents for Production (8 Patterns Explained)', 'youtube', 'https://www.youtube.com/watch?v=bGZ5mg6X9cU')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
             Theater Play ▶
           </button>
           <a href="https://www.youtube.com/watch?v=bGZ5mg6X9cU" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -2790,34 +2759,6 @@ What I asked for, in plain English:
         </div>
       </div>
     </article>
-
-    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
-      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/Pm4SFDTOEtk?autoplay=1&rel=0', 'Did Claude Just Make CAD Obsolete?', 'youtube', 'https://www.youtube.com/watch?v=Pm4SFDTOEtk')">
-        <img src="https://i.ytimg.com/vi/Pm4SFDTOEtk/hqdefault.jpg" alt="Did Claude Just Make CAD Obsolete?" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
-        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
-            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
-            <span>Print N Repeat</span>
-          </div>
-          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-            Did Claude Just Make CAD Obsolete?
-          </h4>
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/Pm4SFDTOEtk?autoplay=1&rel=0', 'Did Claude Just Make CAD Obsolete?', 'youtube', 'https://www.youtube.com/watch?v=Pm4SFDTOEtk')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
-            Theater Play ▶
-          </button>
-          <a href="https://www.youtube.com/watch?v=Pm4SFDTOEtk" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-            Source ↗
-          </a>
-        </div>
-      </div>
-    </article>
             </div>
           </div>
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800/60">
@@ -2857,6 +2798,54 @@ What I asked for, in plain English:
             </div>
             <div class="space-y-3" id="stream-tools">
 
+    <article onclick="openToolDetailModal('05be22357f923cdd')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
+        </div>
+        <img src="/assets/tool-previews/05be22357f923cdd.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/walidboulanouar/freefall" alt="freefall" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
+          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">freefall</span>
+          </div>
+          <div class="my-auto text-xs text-slate-200">
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run freefall</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-mono">
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 42.7k</span>
+          </div>
+        </div>
+        <div class="absolute top-2.5 right-2.5 z-10">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
+            🚀 New Breakout · +29,872 ★/wk
+          </span>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">freefall</h4>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 42.7k</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
+          </p>
+        </div>
+        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +29,872 ★/wk</span>
+          <a href="https://github.com/walidboulanouar/freefall?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            Explore Tool ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
     <article onclick="openToolDetailModal('7e49e05317456697')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
@@ -2879,7 +2868,7 @@ What I asked for, in plain English:
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +1,011 ★/wk
+            🚀 New Breakout · +1,009 ★/wk
           </span>
         </div>
       </div>
@@ -2897,7 +2886,7 @@ What I asked for, in plain English:
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +1,011 ★/wk</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +1,009 ★/wk</span>
           <a href="https://rustyard.store/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             Explore Tool ↗
           </a>
@@ -2905,29 +2894,29 @@ What I asked for, in plain English:
       </div>
     </article>
 
-    <article onclick="openToolDetailModal('3719b84c99964ae4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+    <article onclick="openToolDetailModal('82e47dd28f289b71')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
         </div>
-        <img src="/assets/tool-previews/3719b84c99964ae4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/anomalyco/baku" alt="baku" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <img src="/assets/tool-previews/82e47dd28f289b71.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/PycKamil/skyfall" alt="skyfall" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
         <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
           <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">baku</span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">skyfall</span>
           </div>
           <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run baku</span>
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run skyfall</span>
           </div>
           <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.5k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 2.6k</span>
           </div>
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +652 ★/wk
+            🚀 New Breakout · +2,437 ★/wk
           </span>
         </div>
       </div>
@@ -2936,65 +2925,17 @@ What I asked for, in plain English:
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">baku</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">skyfall</h4>
             </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.5k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 2.6k</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+            A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +652 ★/wk</span>
-          <a href="https://github.com/anomalyco/baku?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-            Explore Tool ↗
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <article onclick="openToolDetailModal('16b629fee14675f6')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
-      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
-        </div>
-        <img src="/assets/tool-previews/16b629fee14675f6.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/Sudhendra/pretrain-index" alt="pretrain-index" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
-        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
-          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">pretrain-index</span>
-          </div>
-          <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run pretrain-index</span>
-          </div>
-          <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.8k</span>
-          </div>
-        </div>
-        <div class="absolute top-2.5 right-2.5 z-10">
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +1,652 ★/wk
-          </span>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">pretrain-index</h4>
-            </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.8k</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            Markdown-first pre-training knowledge base &amp; lite-graph: 354 specs, 1,450 edges,
-          </p>
-        </div>
-        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +1,652 ★/wk</span>
-          <a href="https://pretrainindex.org?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +2,437 ★/wk</span>
+          <a href="https://skyfallmac.github.io/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             Explore Tool ↗
           </a>
         </div>
@@ -3117,6 +3058,27 @@ What I asked for, in plain English:
     <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
       <div>
         <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 Production Prompt</span>
+          <span class="font-mono text-slate-500">DeepSeek-R4 / Claude 5.5</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          Vertical Micro-Drama 3s Hook Screenplay
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          Vertical Micro-Drama 3s Hook Screenplay
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ Verified</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          View Prompt →
+        </a>
+      </div>
+    </article>
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
           <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ Deep Workflow</span>
           <span class="font-mono text-slate-500">Universal LLMs (Claude / GPT / DeepSeek)</span>
         </div>
@@ -3176,27 +3138,6 @@ What I asked for, in plain English:
         </a>
       </div>
     </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ Deep Workflow</span>
-          <span class="font-mono text-slate-500">Universal LLMs (Claude / GPT / DeepSeek)</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          temps (CLAUDE.md) — Production AI Agent Workflow Rules
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          Live open-source CLAUDE.md engineering rules from gotempsh/temps (1,188 ★): AI-native open-source alternative to Vercel
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ Verified</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          View Prompt →
-        </a>
-      </div>
-    </article>
             </div>
           </div>
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800/60">
@@ -3226,6 +3167,26 @@ What I asked for, in plain English:
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="stream-arxiv">
+
+    <a href="https://arxiv.org/abs/2612.39594" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
+      <div class="flex items-center justify-between text-[10px]">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.39594</span>
+        </div>
+        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">2026-12-24 · HF Daily</span>
+      </div>
+      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
+        Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness
+      </h4>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        Balancing the train-to-rollout node ratio in disaggregated asynchronous reinforcement learning improves
+      </p>
+      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#RL · Post-Training &amp; Alignment</span>
+        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
+      </div>
+    </a>
 
     <a href="https://arxiv.org/abs/2612.39608" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
       <div class="flex items-center justify-between text-[10px]">
@@ -3323,26 +3284,6 @@ What I asked for, in plain English:
       </p>
       <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
         <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#LLM · SOTA Breakthrough</span>
-        <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
-      </div>
-    </a>
-
-    <a href="https://arxiv.org/abs/2612.36801" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-950/60 dark:hover:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all group space-y-1.5">
-      <div class="flex items-center justify-between text-[10px]">
-        <div class="flex items-center space-x-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-          <span class="font-mono text-purple-600 dark:text-purple-400 font-bold">arXiv:2612.36801</span>
-        </div>
-        <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-mono font-medium">2026-12-24 · HF Daily</span>
-      </div>
-      <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 line-clamp-2 leading-snug">
-        B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems
-      </h4>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-        Recommender systems (RS) research is dominated almost entirely by Business-to-Consumer (B2C) benchmarks, such
-      </p>
-      <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-        <span class="text-purple-600/80 dark:text-purple-400/80 font-medium">#RL · Self-Play Alignment</span>
         <span class="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 font-semibold">arXiv.org ↗</span>
       </div>
     </a>
