@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-25 14:35:29 UTC",
+  "generated_at": "2026-12-25 15:19:39 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-25 14:35:29 UTC",
+      "updated_at": "2026-12-25 15:19:39 UTC",
       "headline_item": {
-        "id": "c2006bfbb66099fc",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "前沿模型论坛正协调AI企业合规",
-        "title_en": "Sources: the Frontier Model Forum is coordinating AI firms' compliance with Trump's voluntary safety accord, retaining outside counsel to formalize its work",
-        "source": "The Information",
-        "author": "The Information",
-        "cover_image": "https://tii.imgix.net/production/articles/18429/6d56d9d5-2e66-4740-b2ff-709e4ab775d8.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "image_url": "https://tii.imgix.net/production/articles/18429/6d56d9d5-2e66-4740-b2ff-709e4ab775d8.png?fm=jpg&auto=compress&w=1200&frame=0",
-        "published_at": "2026-12-25T13:05:01+00:00",
-        "url": "https://www.theinformation.com/articles/anthropic-rivals-building-quasi-safety-regulator-white-house",
-        "event_summary_zh": "前沿模型论坛正协调人工智能企业遵守特朗普政府的安全协议，并聘请外部法律顾问以使其合规工作规范化",
-        "event_summary_en": "The Frontier Model Forum is coordinating AI firms to comply with Trump's voluntary safety accord, having retained outside counsel to formalize its operations. Following the White House's abandonment of a self-regulatory organization, industry coalitions are leveraging external legal expertise to fill the regulatory vacuum.",
+        "id": "c1f299c91f864fc5",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "荷兰法院下令Meta停止销售AI智能眼镜",
+        "title_en": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
+        "published_at": "2026-12-25T14:43:05+00:00",
+        "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
+        "event_summary_zh": "阿姆斯特丹法院以侵犯隐私与数据合规为由，要求Meta即刻停止在荷兰销售AI智能眼镜，并限制录音处理",
+        "event_summary_en": "An Amsterdam court ruled that Meta's AI smart glasses violate the EU's GDPR due to privacy concerns regarding their discreet recording indicator and lack of transparency in data processing. Meta must cease sales in the Netherlands and stop using related recordings for AI training, facing daily fines of €100,000 up to €10 million if non-compliant after January 18, 2027.",
         "core_facts_zh": [
-          "【核心事件】前沿模型论坛（Frontier Model Forum）与外部法律顾问：协调人工智能企业合规遵守特朗普政府制定的自愿性安全协议，并通过聘请外部律师将合规工作形式化、规范化",
-          "【起因与机理】在白宫放弃建立官方自愿监管机构后，行业组织需要主动建立合规框架以应对地缘监管与政策不确定性",
-          "【调查与监管诉求】前沿模型论坛协调各成员企业遵守白宫安全协议。",
-          "【各方立场与态度】填补官方自律组织搁置后的政策与执行真空。"
+          "【核心事件】Meta公司；阿姆斯特丹法院在荷兰市场：停止销售AI眼镜，限制录音用于AI训练，面临高额罚款",
+          "【起因与机理】违反GDPR及录影指示功能隐患导致公众隐私风险",
+          "【关键数据与实测】若Meta自2027年1月18日起不合规，将面临每日10万欧元、上限1000万欧元的罚款。",
+          "【涉及范围与推进】后续节点：Meta表示不服裁定并计划上诉，2027年1月18日为强制执行期限。"
         ],
         "core_facts_en": [
-          "[Core Event] Frontier Model Forum and outside counsel (US AI policy and compliance arena): Coordinating AI firms' adherence to voluntary safety accords and formalizing compliance frameworks via external legal retention",
-          "[Root Cause & Mechanism] Filling the governance vacuum left after the White House abandoned a self-regulatory organization effort",
-          "[Key Technical Spec] Frontier Model Forum coordinates member compliance with White House safety accords.",
-          "[Key Position & Outlook] Filling the policy vacuum left by abandoned official self-regulatory bodies."
+          "[Core Event] Meta; Amsterdam Court (The Netherlands): Stop sales of AI glasses, restrict data for AI training, potential fines",
+          "[Root Cause & Mechanism] Violation of GDPR and privacy risks linked to discreet recording indicators",
+          "[Key Fact Detail] Core demand & origin: Sales ban due to privacy and GDPR violations.",
+          "[Key Position & Outlook] Timeline & outlook: Meta plans to appeal; enforcement deadline set for Jan 18, 2027."
         ],
-        "industry_impact_zh": "头部大模型厂商通过行业联盟引入外部法律顾问参与自愿安全协议的落实，实质上是将合规标准私有化与前置化，试图在白宫放弃官方自律组织后抢夺行业规则制定权。这种由企业主导的合规闭环，既能对冲未来硬性立法带来的冲击，也通过抬高准入门槛在无形中巩固了头部梯队的生态垄断地位。",
-        "industry_impact_en": "By retaining outside counsel to enforce voluntary safety accords, leading model makers are privatizing and pre-emptively setting compliance standards to capture rule-making authority. This industry-led governance model hedges against hard legislation while erecting barriers to entry that fortify incumbents."
+        "industry_impact_zh": "此判例凸显了可穿戴AI设备在欧洲面临的严峻合规门槛：单纯的“技术安全性”声明无法抵消监管对“知情权”与“非对称监控”的制度性忧虑。对于硬件厂商而言，设备端隐私合规将成为与芯片算力同等重要的核心产品壁垒。",
+        "industry_impact_en": "This ruling highlights the stringent regulatory hurdles for wearable AI in Europe, where technical security claims fail to override institutional concerns over informed consent and asymmetric surveillance. Privacy-by-design will henceforth be as critical a competitive moat as hardware processing power."
       },
       "headlines": [
+        {
+          "id": "c1f299c91f864fc5",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "荷兰法院下令Meta停止销售AI智能眼镜",
+          "title_en": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
+          "published_at": "2026-12-25T14:43:05+00:00",
+          "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
+          "event_summary_zh": "阿姆斯特丹法院以侵犯隐私与数据合规为由，要求Meta即刻停止在荷兰销售AI智能眼镜，并限制录音处理",
+          "event_summary_en": "An Amsterdam court ruled that Meta's AI smart glasses violate the EU's GDPR due to privacy concerns regarding their discreet recording indicator and lack of transparency in data processing. Meta must cease sales in the Netherlands and stop using related recordings for AI training, facing daily fines of €100,000 up to €10 million if non-compliant after January 18, 2027.",
+          "core_facts_zh": [
+            "【核心事件】Meta公司；阿姆斯特丹法院在荷兰市场：停止销售AI眼镜，限制录音用于AI训练，面临高额罚款",
+            "【起因与机理】违反GDPR及录影指示功能隐患导致公众隐私风险",
+            "【关键数据与实测】若Meta自2027年1月18日起不合规，将面临每日10万欧元、上限1000万欧元的罚款。",
+            "【涉及范围与推进】后续节点：Meta表示不服裁定并计划上诉，2027年1月18日为强制执行期限。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Meta; Amsterdam Court (The Netherlands): Stop sales of AI glasses, restrict data for AI training, potential fines",
+            "[Root Cause & Mechanism] Violation of GDPR and privacy risks linked to discreet recording indicators",
+            "[Key Fact Detail] Core demand & origin: Sales ban due to privacy and GDPR violations.",
+            "[Key Position & Outlook] Timeline & outlook: Meta plans to appeal; enforcement deadline set for Jan 18, 2027."
+          ],
+          "industry_impact_zh": "此判例凸显了可穿戴AI设备在欧洲面临的严峻合规门槛：单纯的“技术安全性”声明无法抵消监管对“知情权”与“非对称监控”的制度性忧虑。对于硬件厂商而言，设备端隐私合规将成为与芯片算力同等重要的核心产品壁垒。",
+          "industry_impact_en": "This ruling highlights the stringent regulatory hurdles for wearable AI in Europe, where technical security claims fail to override institutional concerns over informed consent and asymmetric surveillance. Privacy-by-design will henceforth be as critical a competitive moat as hardware processing power."
+        },
+        {
+          "id": "585fe83fbaeec849",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "特朗普将签署AI芯片出口管制法案",
+          "title_en": "Trump to sign sweeping AI chip and tool export bill despite economic warnings — calls it unnecessary as China threatens ‘resolute countermeasures’",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_725b935168e0699f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_725b935168e0699f.jpg",
+          "published_at": "2026-12-25T14:20:01+00:00",
+          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "event_summary_zh": "尽管经济界与部分盟友警告负面影响，特朗普确认将签署对AI芯片及制造工具实施更严厉出口限制的法案",
+          "event_summary_en": "President Donald Trump confirmed he will sign a sweeping bill imposing tighter export controls on AI chips and manufacturing tools. Despite concerns from the Dutch government, ASML, and the EU regarding extraterritorial U.S. control and potential economic fallout, Trump decided to proceed to maintain strategic leverage despite expressing reservations about the bill's economic impact.",
+          "core_facts_zh": [
+            "【核心事件】美国总统唐纳德·特朗普；荷兰政府与ASML；欧盟在美国国会与外交政策领域：签署严厉的AI芯片出口管制法案，尽管受到多方反对",
+            "【起因与机理】地缘政治博弈及与中国在敏感科技领域的竞争策略",
+            "【调查与监管诉求】核心动向：特朗普确定签署涵盖AI芯片及制造工具的出口管制法案。",
+            "【行业影响与走向】后续影响：中国预警将采取反制措施，全球半导体供应链面临进一步割裂风险。"
+          ],
+          "core_facts_en": [
+            "[Core Event] President Donald Trump; Dutch Government & ASML; EU (U.S. Congress & foreign policy): Sign strict AI chip export control legislation despite external opposition",
+            "[Root Cause & Mechanism] Geopolitical strategy and competition in sensitive tech sectors with China",
+            "[Regulatory & Investigation Focus] Core Action: President Trump to sign sweeping AI chip and tool export control bill.",
+            "[Industry Impact & Outlook] Impact & Outlook: China vows resolute countermeasures; potential for increased fragmentation of the global semiconductor supply chain."
+          ],
+          "industry_impact_zh": "该法案的签署体现了美国AI战略中“国家安全优先于产业效率”的逻辑。对于半导体设备供应链而言，美国长臂管辖的常态化将迫使跨国公司加速技术自主化布局，以对冲地缘政治导致的市场准入风险。",
+          "industry_impact_en": "The signing underscores the prioritization of national security over industrial efficiency in U.S. AI strategy. For the semiconductor supply chain, the normalization of U.S. extraterritorial controls will compel multinational firms to accelerate technological self-sufficiency to hedge against geopolitical market access risks."
+        },
         {
           "id": "c2006bfbb66099fc",
           "tag_zh": "🔬 前沿技术",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "头部大模型厂商通过行业联盟引入外部法律顾问参与自愿安全协议的落实，实质上是将合规标准私有化与前置化，试图在白宫放弃官方自律组织后抢夺行业规则制定权。这种由企业主导的合规闭环，既能对冲未来硬性立法带来的冲击，也通过抬高准入门槛在无形中巩固了头部梯队的生态垄断地位。",
           "industry_impact_en": "By retaining outside counsel to enforce voluntary safety accords, leading model makers are privatizing and pre-emptively setting compliance standards to capture rule-making authority. This industry-led governance model hedges against hard legislation while erecting barriers to entry that fortify incumbents."
-        },
-        {
-          "id": "f01ef81e1112292a",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英伟达CEO黄仁勋复职及创始人神话审视",
-          "title_en": "Jensen Huang and the dark side of the founder myth",
-          "source": "The Verge",
-          "author": "Elizabeth Lopatto",
-          "cover_image": "https://ainewsradar.xyz/images/verge_08e2689b169a4f5f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_08e2689b169a4f5f.jpg",
-          "published_at": "2026-12-25T12:00:00+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-          "event_summary_zh": "黄仁勋重回英伟达担任CEO引发业界对硅谷创始人神话与公司治理透明度的深度反思与讨论",
-          "event_summary_en": "Following his resignation over personal conduct and subsequent return as Nvidia's CEO alongside congressional testimony, Jensen Huang's reinstatement has sparked intense scrutiny over governance. The event exposes Silicon Valley's cultural inertia of prioritizing the 'founder myth' over standard corporate governance.",
-          "core_facts_zh": [
-            "【核心事件】英伟达首席执行官黄仁勋与硅谷多位科技创始人在英伟达公司管理层与美国国会听证会：黄仁勋在因丑闻辞职后复职并接受国会质询，引发媒体与业界对硅谷创始人特权的猛烈批评与治理反思",
-            "【起因与机理】硅谷根深蒂固的创始人崇拜文化与现代企业合规治理准则之间产生了剧烈冲突",
-            "【调查与监管诉求】黄仁勋在丑闻后复职并卷入国会质询与公众争议。",
-            "【各方立场与态度】引发关于现代企业管理中高管行为准则是否适用于创始人的讨论。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Nvidia CEO Jensen Huang and prominent Silicon Valley founders: Jensen Huang returned as CEO after a resignation scandal and testified before Congress, drawing criticism regarding executive privilege",
-            "[Root Cause & Mechanism] A direct clash between Silicon Valley's entrenched founder worship culture and modern corporate governance standards",
-            "[Regulatory & Investigation Focus] Jensen Huang's return as CEO amid scandal, congressional testimony, and public scrutiny.",
-            "[Key Position & Outlook] Debate on whether executive conduct rules apply uniformly to legendary founders."
-          ],
-          "industry_impact_zh": "英伟达在AI算力垄断周期的关键节点面临掌舵人治理危机的剧烈震荡，凸显了高度依赖单一超级创始人的科技巨头在组织韧性上的脆弱性。当高管个人行为与合规红线交织时，董事会盲目顺从创始人崇拜将直接推高资本市场的合规溢价与治理风险。",
-          "industry_impact_en": "Nvidia's leadership crisis during a peak compute monopoly cycle highlights the organizational fragility of tech giants overly reliant on charismatic founders. When personal misconduct intersects with regulatory red lines, blind board compliance to founder worship sharply increases market governance risk."
-        },
-        {
-          "id": "b67f6c08a77a111f",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "硬件驱动AI录音设备商Plaud完成7300万美元A轮融资，估值达10亿美元",
-          "title_en": "AI recording device maker Plaud raised a $73M Series A from investors including Vertex and Carbide at a $1B valuation; it has 3M users and 8K business customers",
-          "source": "Inc",
-          "author": "Inc",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-25T11:50:00+00:00",
-          "url": "https://www.inc.com/aaron-mok/this-note-taking-startup-is-eyeing-560-million-in-sales-its-biggest-hurdle-is-a-social-taboo/91435180",
-          "event_summary_zh": "莫亚伦/公司：\nAI 录音设备制造商 Plaud 从 Vertex 和 Carbide 等投资者那里筹集了 7300 万美元的 A 轮融资，估值为 10 亿美元；它拥有 300 万用户和 8K 商业客户——独家报道：Plaud 已筹集 7300 万美元的 A 轮融资。其硬件优先的方法能否实现？",
-          "event_summary_en": "AI recording device and software maker Plaud has raised a $73 million Series A funding round from investors including Vertex and Carbide, achieving a $1 billion valuation. The company currently serves 3 million users and 8,000 enterprise customers, validating the market appetite for hardware-first AI form factors over software-only alternatives.",
-          "core_facts_zh": [
-            "【核心事件】AI录音设备制造商 Plaud 携手投资方 Vertex 与 Carbide在全球AI硬件与消费级智能终端市场：完成7300万美元A轮融资，估值达10亿美元，拥有300万用户与8000家企业客户",
-            "【起因与机理】资本看好硬件优先的AI交互形态在办公与会议场景中的用户黏性与商业化闭环",
-            "【关键数据与实测】Plaud完成7300万美元A轮融资，估值跃升至10亿美元。",
-            "【各方立场与态度】通过硬件优先策略构建物理入口，差异化竞争纯软件AI纪要工具。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI recording device maker Plaud with investors Vertex and Carbide: Raised $73M Series A at a $1B valuation, scaling to 3M users and 8K enterprise customers",
-            "[Root Cause & Mechanism] Strong market demand for hardware-first AI form factors offering dedicated enterprise workflow integration",
-            "[Key Metrics] Plaud secured a $73M Series A valuing the company at $1 billion.",
-            "[Key Position & Outlook] Differentiates from software-only apps by capturing dedicated physical endpoints."
-          ],
-          "industry_impact_zh": "纯软件AI纪要工具面临严重的同质化与平台层降维打击，而Plaud通过硬件形态构建了坚固的物理入口壁垒。10亿美元估值证明了资本对“AI+专属硬件”在垂直场景中实现高客单价与企业级订阅变现能力的强烈信心。",
-          "industry_impact_en": "While software-only AI transcription apps face intense commoditization, Plaud's hardware-first strategy secures a defensible physical endpoint. A $1 billion valuation highlights investor confidence in dedicated AI form factors capturing durable enterprise subscription value."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-25 14:35:33 UTC",
+      "updated_at": "2026-12-25 15:19:43 UTC",
       "author": "Higgsfield AI",
       "author_handle": "@higgsfield_ai",
       "author_role_zh": "前沿 3D 与扩散视频世界模型研发平台",
@@ -160,7 +160,7 @@
           "topic_en": "Higgsfield AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.29,
+          "value_score": 160.77,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136173501652332544/img/cZ60FEe003it4RaN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136173501652332544/img/cZ60FEe003it4RaN.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.31,
+          "value_score": 158.79,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
@@ -236,7 +236,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.96,
+          "value_score": 155.54,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
@@ -253,9 +253,9 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "22.5k",
-            "likes": "142",
-            "comments": "104",
+            "views": "22.9k",
+            "likes": "143",
+            "comments": "111",
             "retweets": "6",
             "platform": "x",
             "verified": true
@@ -274,7 +274,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.36,
+          "value_score": 153.84,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg"
@@ -301,47 +301,47 @@
           "url": "https://x.com/ElCopyMaster/status/2136247032058949803"
         },
         {
-          "id": "viral_983c7303f6bc4fb6",
-          "name": "adocomplete",
-          "handle": "@adocomplete",
+          "id": "viral_87b67be6d0838194",
+          "name": "theo",
+          "handle": "@theo",
           "role_zh": "AI 极客 / 社区开发者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2006485392326004737/EMUfrfo8_200x200.jpg",
+          "avatar": "https://pbs.twimg.com/profile_images/2106484435382333440/vXOVE8EX_200x200.jpg",
           "topic_zh": "智能体实战",
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.12,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135460579527757824/img/Vd2XWw11Fa3W2cL6.jpg",
+          "value_score": 151.06,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136185751188668416/img/POOeMYeC-UqBukf-.jpg",
           "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2135460579527757824/img/Vd2XWw11Fa3W2cL6.jpg"
+            "https://pbs.twimg.com/amplify_video_thumb/2136185751188668416/img/POOeMYeC-UqBukf-.jpg"
           ],
-          "video_url": "https://video.twimg.com/amplify_video/2135460579527757824/vid/avc1/1920x1080/u_oeZNgYMggggYjS.mp4?tag=29",
+          "video_url": "https://video.twimg.com/amplify_video/2136185751188668416/vid/avc1/3840x2160/AaFkiFWhAQ3dkIta.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "如果同意，那么每个部分都会有自己的代理和工作树。大多数人都是以公关身份回来的。",
+          "event_context_zh": "",
           "event_context_en": "",
-          "quote_zh": "克劳德降临 2026 - 第 24 天 - Claude Code - /batch\n\n给 /batch 一项艰巨的任务，比如将代码库从 JavaScript 迁移到 TypeScript。克劳德将其分成 5 到 30 块并向您展示该计划。如果同意，那么每个部分都会有自己的代理和工作树。大多数人都是以公关身份回来的。",
-          "quote_en": "Advent of Claude 2026 - Day 24 - Claude Code - /batch\n\nGive /batch one big job, like moving a codebase from JavaScript to TypeScript. Claude splits it into 5 to 30 pieces and shows you the plan. Say yes, and every piece gets its own agent and worktree. Most come back as a PR.",
+          "quote_zh": "如果您有 Claude SUB，则您的重置将在 12 小时后到期！使用它！\n\n再加上 2 倍极限提升，现在真的很难用完你的极限。\n\n将转储下面的一堆提示，可以为您和您的代理改进大多数代码库:)",
+          "quote_en": "IF YOU HAVE A CLAUDE SUB, YOU HAVE A RESET THAT EXPIRES IN 12 HOURS! USE IT!!!\n\nCombined with the 2x limit boost, it's genuinely hard to use up your limits right now.\n\nGonna dump a bunch of prompts below that can improve most codebases for you and your agents :)",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "85.5k",
-            "likes": "9.7k",
-            "comments": "134",
-            "retweets": "221",
+            "views": "81.5k",
+            "likes": "8.9k",
+            "comments": "110",
+            "retweets": "277",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-24T19:00:00+00:00",
-          "url": "https://x.com/adocomplete/status/2136175075129012321"
+          "published_at": "2026-12-24T20:14:13+00:00",
+          "url": "https://x.com/theo/status/2136193752117252340"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-25 14:35:33 UTC",
+      "updated_at": "2026-12-25 15:19:43 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -349,8 +349,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "43.4k",
-        "weekly_growth_zh": "本周暴增 +28,645 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+28,645 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +28,580 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+28,580 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +359,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +28,645 Stars (总星标 43,357)",
+          "📈 社区热度指数级飙升：本周新增 +28,580 Stars (总星标 43,400)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +28,645 stars this week (43,357 total)",
+          "📈 Exponential community momentum: +28,580 stars this week (43,400 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,8 +380,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "43.4k",
-          "weekly_growth_zh": "本周暴增 +28,645 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+28,645 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +28,580 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+28,580 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +390,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +28,645 Stars (总星标 43,357)",
+            "📈 社区热度指数级飙升：本周新增 +28,580 Stars (总星标 43,400)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +28,645 stars this week (43,357 total)",
+            "📈 Exponential community momentum: +28,580 stars this week (43,400 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
