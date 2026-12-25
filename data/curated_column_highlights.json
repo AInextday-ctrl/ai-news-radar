@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-25 18:15:35 UTC",
+  "generated_at": "2026-12-25 19:18:19 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-25 18:15:35 UTC",
+      "updated_at": "2026-12-25 19:18:19 UTC",
       "headline_item": {
-        "id": "71b0e849cc3e5f38",
+        "id": "9312b968bd711dd2",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "中国人形机器人与智能硬件产业动态",
-        "title_en": "China’s robot takeover",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-25T17:25:01+00:00",
-        "url": "https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11",
-        "event_summary_zh": "中国人形机器人在央视春晚高调亮相，同时电商巨头京东宣布注资陷入经营困境的扫地机器人制造商追觅科技",
-        "event_summary_en": "China's humanoid robotics sector gained massive public exposure during the Lunar New Year gala, showcasing embodied AI advancements. Concurrently, Chinese e-commerce giant JD.com announced a capital injection into Dreame, a leading vacuum cleaner manufacturer facing operational difficulties, to reinforce its smart hardware ecosystem.",
+        "title_zh": "英伟达开源nano-code2video智能体",
+        "title_en": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
+        "published_at": "2026-12-25T18:45:28+00:00",
+        "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+        "event_summary_zh": "英伟达Yukang Chen团队推出开源nano-code2video智能体，可直接将代码转化为可编辑的三维场景",
+        "event_summary_en": "Nvidia researcher Yukang Chen's team has released the open-source nano-code2video agent system, which directly transforms raw code into editable 3D scenes complete with complex physics simulations using the GPT-6.3 Astra model. By integrating a proactive token-optimization mechanism known as nano-skill, the framework significantly reduces token consumption and operational costs without compromising visual fidelity, with all code and assets open-sourced on GitHub.",
         "core_facts_zh": [
-          "【核心事件】京东集团与追觅科技在中国市场与春晚舞台：宣布对追觅科技进行资本注入并引发人形机器人具身智能热潮",
-          "【起因与机理】应对智能硬件产业链竞争压力与企业自身的经营流动性挑战",
-          "【核心事实细节】主体诉求与事件起因：人形机器人借春晚强势曝光，硬件制造商面临资金与经营大考。",
-          "【行业影响与走向】行业影响与后续节点：加速智能硬件与电商巨头生态融合，推进行业分化与洗牌。"
+          "【核心事件】英伟达研究团队负责人Yukang Chen及研究人员：发布开源nano-code2video智能体与nano-skill代码精简技术，实现代码到可编辑三维场景的高效转化",
+          "【起因与机理】为解决多智能体协同生成三维视频过程中高昂的Token消耗与代码冗余痛点",
+          "【关键技术规格】英伟达Yukang Chen团队开源nano-code2video智能体框架。",
+          "【各方立场与态度】相关代码与技能已全面开源，推动AI三维仿真走向低成本与结构化。"
         ],
         "core_facts_en": [
-          "[Core Event] JD.com and Dreame: Announced capital injection into Dreame amid humanoid robot showcase",
-          "[Root Cause & Mechanism] Addressing supply chain competition and operational liquidity challenges",
-          "[Key Fact Detail] Core action & key actor: Humanoid robots spotlighted at gala while hardware makers face financial tests.",
-          "[Industry Impact & Outlook] Impact & timeline/outlook: Accelerating integration between smart hardware and e-commerce ecosystems."
+          "[Core Event] Nvidia research team led by Yukang Chen: Released nano-code2video agent and nano-skill code optimization to efficiently transform code into editable 3D scenes",
+          "[Root Cause & Mechanism] To address extreme token overhead and code redundancy in multi-agent 3D video generation workflows",
+          "[Key Metrics] 28 billion tokens at a cost of $4,518.",
+          "[Key Position & Outlook] Full source code and skills released on GitHub, driving low-cost, structured AI 3D simulation."
         ],
-        "industry_impact_zh": "资本向头部智能硬件资产的集中反映出消费级机器人赛道在经历高速扩张后正进入洗牌期。电商巨头通过供应链资本绑定抢占具身智能入口，预示着硬件制造与渠道平台的产业融合正在加速。",
-        "industry_impact_en": "Capital concentration in leading smart hardware assets reflects a consolidation phase in the consumer robotics sector following rapid expansion. E-commerce giants securing embodied AI entry points through capital ties indicate an accelerating integration between hardware manufacturing and retail platforms."
+        "industry_impact_zh": "该技术通过智能体前置代码精简（nano-skill）绕过了传统事后修剪的效率瓶颈，显著压降了超大规模多智能体交互的算力与经济成本。这标志着AI视频生成正在从单纯的像素级扩散模型向基于代码逻辑与物理引擎的结构化仿真演进，进一步加速了三维数字内容创作的工业化落地。",
+        "industry_impact_en": "skills prior to execution, this approach bypasses the inefficiencies of post-hoc trimming, sharply reducing the compute and economic barriers of massive multi-agent pipelines. It signals a structural shift in AI video generation from pure pixel-space diffusion to logic-and-physics-driven structured simulation, accelerating the industrialization of 3D digital content creation."
       },
       "headlines": [
+        {
+          "id": "9312b968bd711dd2",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "英伟达开源nano-code2video智能体",
+          "title_en": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_e90f8aeb19e6b8df.jpg",
+          "published_at": "2026-12-25T18:45:28+00:00",
+          "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+          "event_summary_zh": "英伟达Yukang Chen团队推出开源nano-code2video智能体，可直接将代码转化为可编辑的三维场景",
+          "event_summary_en": "Nvidia researcher Yukang Chen's team has released the open-source nano-code2video agent system, which directly transforms raw code into editable 3D scenes complete with complex physics simulations using the GPT-6.3 Astra model. By integrating a proactive token-optimization mechanism known as nano-skill, the framework significantly reduces token consumption and operational costs without compromising visual fidelity, with all code and assets open-sourced on GitHub.",
+          "core_facts_zh": [
+            "【核心事件】英伟达研究团队负责人Yukang Chen及研究人员：发布开源nano-code2video智能体与nano-skill代码精简技术，实现代码到可编辑三维场景的高效转化",
+            "【起因与机理】为解决多智能体协同生成三维视频过程中高昂的Token消耗与代码冗余痛点",
+            "【关键技术规格】英伟达Yukang Chen团队开源nano-code2video智能体框架。",
+            "【各方立场与态度】相关代码与技能已全面开源，推动AI三维仿真走向低成本与结构化。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia research team led by Yukang Chen: Released nano-code2video agent and nano-skill code optimization to efficiently transform code into editable 3D scenes",
+            "[Root Cause & Mechanism] To address extreme token overhead and code redundancy in multi-agent 3D video generation workflows",
+            "[Key Metrics] 28 billion tokens at a cost of $4,518.",
+            "[Key Position & Outlook] Full source code and skills released on GitHub, driving low-cost, structured AI 3D simulation."
+          ],
+          "industry_impact_zh": "该技术通过智能体前置代码精简（nano-skill）绕过了传统事后修剪的效率瓶颈，显著压降了超大规模多智能体交互的算力与经济成本。这标志着AI视频生成正在从单纯的像素级扩散模型向基于代码逻辑与物理引擎的结构化仿真演进，进一步加速了三维数字内容创作的工业化落地。",
+          "industry_impact_en": "skills prior to execution, this approach bypasses the inefficiencies of post-hoc trimming, sharply reducing the compute and economic barriers of massive multi-agent pipelines. It signals a structural shift in AI video generation from pure pixel-space diffusion to logic-and-physics-driven structured simulation, accelerating the industrialization of 3D digital content creation."
+        },
         {
           "id": "71b0e849cc3e5f38",
           "tag_zh": "📰 业界动态",
@@ -43,12 +72,12 @@
           "title_en": "China’s robot takeover",
           "source": "Financial Times",
           "author": "Financial Times",
-          "cover_image": "",
-          "image_url": "",
+          "cover_image": "https://ainewsradar.xyz/images/ft_d15fa2e21708.jpg",
+          "image_url": "https://ainewsradar.xyz/images/ft_d15fa2e21708.jpg",
           "published_at": "2026-12-25T17:25:01+00:00",
           "url": "https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11",
           "event_summary_zh": "中国人形机器人在央视春晚高调亮相，同时电商巨头京东宣布注资陷入经营困境的扫地机器人制造商追觅科技",
-          "event_summary_en": "China's humanoid robotics sector gained massive public exposure during the Lunar New Year gala, showcasing embodied AI advancements. Concurrently, Chinese e-commerce giant JD.com announced a capital injection into Dreame, a leading vacuum cleaner manufacturer facing operational difficulties, to reinforce its smart hardware ecosystem.",
+          "event_summary_en": "China’s rapidly growing ranks of humanoid robots began 2026 on a high, boxing and backflipping their way into hundreds of millions of homes during the country’s widely watched lunar new year show in February. They went on to fascinate world leaders and executi",
           "core_facts_zh": [
             "【核心事件】京东集团与追觅科技在中国市场与春晚舞台：宣布对追觅科技进行资本注入并引发人形机器人具身智能热潮",
             "【起因与机理】应对智能硬件产业链竞争压力与企业自身的经营流动性挑战",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "随着基础大模型对高质量推理数据的竞争白热化，隐私政策中的合规漏洞与数据留存条款正成为监管与用户信任的新焦点。平台在平衡大模型自进化所需的高级反馈数据与严格隐私承诺时，其内部自动化智能体的数据流转透明度将面临愈发严苛的法律审查。",
           "industry_impact_en": "As competition for high-quality reasoning data intensifies, compliance loopholes and data retention clauses in privacy policies are becoming new focal points for regulation and user trust. Balancing advanced feedback data needed for model self-evolution with strict privacy promises will subject internal agent data flows to increasingly rigorous legal scrutiny."
-        },
-        {
-          "id": "c1f299c91f864fc5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "荷兰法院下令Meta停止销售AI智能眼镜",
-          "title_en": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_509c444a3fd9628d.jpg",
-          "published_at": "2026-12-25T14:43:05+00:00",
-          "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
-          "event_summary_zh": "阿姆斯特丹法院以侵犯隐私与数据合规为由，要求Meta即刻停止在荷兰销售AI智能眼镜，并限制录音处理",
-          "event_summary_en": "An Amsterdam court ruled that Meta's AI smart glasses violate the EU's GDPR due to privacy concerns regarding their discreet recording indicator and lack of transparency in data processing. Meta must cease sales in the Netherlands and stop using related recordings for AI training, facing daily fines of €100,000 up to €10 million if non-compliant after January 18, 2027.",
-          "core_facts_zh": [
-            "【核心事件】Meta公司；阿姆斯特丹法院在荷兰市场：停止销售AI眼镜，限制录音用于AI训练，面临高额罚款",
-            "【起因与机理】违反GDPR及录影指示功能隐患导致公众隐私风险",
-            "【关键数据与实测】若Meta自2027年1月18日起不合规，将面临每日10万欧元、上限1000万欧元的罚款。",
-            "【涉及范围与推进】后续节点：Meta表示不服裁定并计划上诉，2027年1月18日为强制执行期限。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Meta; Amsterdam Court (The Netherlands): Stop sales of AI glasses, restrict data for AI training, potential fines",
-            "[Root Cause & Mechanism] Violation of GDPR and privacy risks linked to discreet recording indicators",
-            "[Key Fact Detail] Core demand & origin: Sales ban due to privacy and GDPR violations.",
-            "[Key Position & Outlook] Timeline & outlook: Meta plans to appeal; enforcement deadline set for Jan 18, 2027."
-          ],
-          "industry_impact_zh": "此判例凸显了可穿戴AI设备在欧洲面临的严峻合规门槛：单纯的“技术安全性”声明无法抵消监管对“知情权”与“非对称监控”的制度性忧虑。对于硬件厂商而言，设备端隐私合规将成为与芯片算力同等重要的核心产品壁垒。",
-          "industry_impact_en": "This ruling highlights the stringent regulatory hurdles for wearable AI in Europe, where technical security claims fail to override institutional concerns over informed consent and asymmetric surveillance. Privacy-by-design will henceforth be as critical a competitive moat as hardware processing power."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-25 18:15:38 UTC",
+      "updated_at": "2026-12-25 19:18:23 UTC",
       "author": "higgsfield_ai",
       "author_handle": "@higgsfield_ai",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 166.79,
+          "value_score": 166.06,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.74,
+          "value_score": 156.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
@@ -236,7 +236,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.83,
+          "value_score": 153.22,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136235757572640768/img/iZcWRptoLWwZ9dsf.jpg",
@@ -253,15 +253,52 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "24.3k",
-            "likes": "151",
-            "comments": "127",
+            "views": "24.8k",
+            "likes": "154",
+            "comments": "129",
             "retweets": "6",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-24T23:11:21+00:00",
           "url": "https://x.com/swyx/status/2136238328001482929"
+        },
+        {
+          "id": "80817aa0071d3b70",
+          "name": "Elon Musk",
+          "handle": "@elonmusk",
+          "role_zh": "xAI 创始人 / 特斯拉 CEO",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg",
+          "topic_zh": "Elon Musk 动态",
+          "topic_en": "Elon Musk",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 152.98,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2136220697630490624/vid/avc1/1320x2304/3paQvlICyStOuCcB.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "埃隆·马斯克在社交平台回忆自己与同窗好友罗宾从宾夕法尼亚大学一同驱车前往斯坦福大学的往事。",
+          "event_context_en": "Tech entrepreneur Elon Musk shared on social media that he and his physics classmate Robin road-tripped together from the University of Pennsylvania to Stanford after both being accepted into the same graduate school. While Robin continued his academic studies, Musk dropped out to establish an internet company.",
+          "quote_zh": "埃隆·马斯克回忆早期求学经历。",
+          "quote_en": "Robin and I, who were friends & physics classmates, road-tripped together from UPenn to Stanford, as we had both chosen the same grad school. He continued his studies and I dropped out to start an Int",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "1.8M",
+            "likes": "11.4k",
+            "comments": "804",
+            "retweets": "911",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-25T15:43:02+00:00",
+          "url": "https://x.com/elonmusk/status/2136487893002559619"
         },
         {
           "id": "viral_7c1aedb8acc97ac6",
@@ -274,7 +311,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.79,
+          "value_score": 151.06,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136246995065151489/img/4zlXG4ZkJ80zk54y.jpg"
@@ -299,49 +336,12 @@
           },
           "published_at": "2026-12-24T23:45:56+00:00",
           "url": "https://x.com/ElCopyMaster/status/2136247032058949803"
-        },
-        {
-          "id": "viral_87b67be6d0838194",
-          "name": "theo",
-          "handle": "@theo",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2106484435382333440/vXOVE8EX_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 149.01,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136185751188668416/img/POOeMYeC-UqBukf-.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2136185751188668416/img/POOeMYeC-UqBukf-.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2136185751188668416/vid/avc1/3840x2160/AaFkiFWhAQ3dkIta.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
-          "quote_zh": "如果您有 Claude SUB，则您的重置将在 12 小时后到期！使用它！\n\n再加上 2 倍极限提升，现在真的很难用完你的极限。\n\n将转储下面的一堆提示，可以为您和您的代理改进大多数代码库:)",
-          "quote_en": "IF YOU HAVE A CLAUDE SUB, YOU HAVE A RESET THAT EXPIRES IN 12 HOURS! USE IT!!!\n\nCombined with the 2x limit boost, it's genuinely hard to use up your limits right now.\n\nGonna dump a bunch of prompts below that can improve most codebases for you and your agents :)",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "81.5k",
-            "likes": "8.9k",
-            "comments": "110",
-            "retweets": "277",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-24T20:14:13+00:00",
-          "url": "https://x.com/theo/status/2136193752117252340"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-25 18:15:38 UTC",
+      "updated_at": "2026-12-25 19:18:23 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -349,8 +349,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "43.5k",
-        "weekly_growth_zh": "本周暴增 +28,315 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+28,315 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +28,222 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+28,222 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +359,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +28,315 Stars (总星标 43,498)",
+          "📈 社区热度指数级飙升：本周新增 +28,222 Stars (总星标 43,527)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +28,315 stars this week (43,498 total)",
+          "📈 Exponential community momentum: +28,222 stars this week (43,527 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,8 +380,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "43.5k",
-          "weekly_growth_zh": "本周暴增 +28,315 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+28,315 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +28,222 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+28,222 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +390,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +28,315 Stars (总星标 43,498)",
+            "📈 社区热度指数级飙升：本周新增 +28,222 Stars (总星标 43,527)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +28,315 stars this week (43,498 total)",
+            "📈 Exponential community momentum: +28,222 stars this week (43,527 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
