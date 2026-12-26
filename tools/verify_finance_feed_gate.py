@@ -109,9 +109,23 @@ def _audit_feed(label: str, doc: Dict[str, Any]) -> List[str]:
     if dups:
         errors.append(f"{label}: duplicate non-zero asset_sentiment dicts={dups}")
 
+    if doc.get("tradable_only"):
+        non_trad_leaks = [
+            str(s.get("id") or "")[:12]
+            for s in sigs
+            if str(s.get("sector") or "").lower() == "deals"
+            or str(s.get("evidence_tier") or "").upper() == "NOISE"
+            or s.get("is_opinion_or_video")
+            or s.get("is_retrospective_or_roundup")
+            or s.get("is_non_market_story")
+        ]
+        if non_trad_leaks:
+            errors.append(f"{label}: tradable_only feed leaked non-tradable signals={non_trad_leaks}")
+
     print(
         f"[{label}] updated_at={doc.get('updated_at')} schema={doc.get('schema_version')} "
-        f"conv_type={type(conv).__name__} n={len(sigs)} non_noise_v2={len(v2_non_noise)}/{len(non_noise)} ({cov:.1f}%) "
+        f"conv_type={type(conv).__name__} tradable_only={doc.get('tradable_only')} n={len(sigs)} "
+        f"non_noise_v2={len(v2_non_noise)}/{len(non_noise)} ({cov:.1f}%) "
         f"missing_meta={missing_fields} me_viol={len(me_viol)} dup_as={len(dups)}"
     )
     return errors

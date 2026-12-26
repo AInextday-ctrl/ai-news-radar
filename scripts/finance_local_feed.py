@@ -452,6 +452,7 @@ def load_finance_signals(
     min_crypto_relevance: float = 0.0,
     min_quality_score: float = 0.0,
     exclude_watch_stubs: bool = False,
+    tradable_only: bool = False,
     require_gemini: bool = False,
     assets: Optional[Iterable[str]] = None,
     sectors: Optional[Iterable[str]] = None,
@@ -481,6 +482,17 @@ def load_finance_signals(
         if exclude_watch_stubs and (
             bool(sig.get("is_watch_stub"))
             or str(sig.get("title_en") or "").startswith("Watch ")
+        ):
+            continue
+        if tradable_only and (
+            str(sig.get("sector") or "").lower() == "deals"
+            or str(sig.get("evidence_tier") or "").upper() == "NOISE"
+            or bool(sig.get("is_opinion_or_video"))
+            or bool(sig.get("is_retrospective_or_roundup"))
+            or bool(sig.get("is_non_market_story"))
+            or bool(sig.get("is_price_stub"))
+            or bool(sig.get("is_watch_stub"))
+            or bool(sig.get("summary_mismatch_blocked"))
         ):
             continue
         if min_q > 0.0 and float(sig.get("quality_score") or 0.0) < min_q:
@@ -639,6 +651,7 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
                 min_crypto = float((qs.get("min_crypto") or ["0.0"])[0])
                 min_quality = float((qs.get("min_quality") or ["0.0"])[0])
                 exclude_watch = str((qs.get("exclude_watch") or ["0"])[0]).lower() in ("1", "true", "yes")
+                tradable_only = str((qs.get("tradable_only") or ["0"])[0]).lower() in ("1", "true", "yes")
                 require_gemini = str((qs.get("require_gemini") or ["0"])[0]).lower() in ("1", "true", "yes")
                 hours = float((qs.get("hours") or ["24"])[0])
                 limit = int((qs.get("limit") or ["50"])[0])
@@ -647,6 +660,7 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
                     min_crypto_relevance=min_crypto,
                     min_quality_score=min_quality,
                     exclude_watch_stubs=exclude_watch,
+                    tradable_only=tradable_only,
                     require_gemini=require_gemini,
                     assets=asset_q or None,
                     sectors=sector_q or None,
@@ -679,7 +693,7 @@ def main() -> None:
     parser.add_argument("--cloud-only", action="store_true", help="In --watch mode, disable active local RSS polling and only ETag-pull cloud")
     parser.add_argument("--google-news-interval-minutes", type=float, default=10.0, help="Throttle interval for Google News wires (default: 10m)")
     parser.add_argument("--force-local", action="store_true", help="Force Layer B zero-image local lite crawl")
-    parser.add_argument("--max-cloud-age-hours", type=float, default=1.0, help="Max cloud feed age before local failover (default: 1.0h)")
+    parser.add_argument("--max-cloud-age-hours", type=float, default=2.5, help="Max cloud feed age before local failover (default: 2.5h)")
     parser.add_argument("--watch", action="store_true", help="Run A+B hybrid Fast-Wire sync continuously on an interval")
     parser.add_argument("--interval-minutes", type=float, default=3.0, help="Hybrid sync watch interval in minutes (default: 3)")
     parser.add_argument("--check", action="store_true", help="Print current market pulse & sample OKX signals")

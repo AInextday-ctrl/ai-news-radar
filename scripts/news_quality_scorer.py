@@ -201,14 +201,38 @@ SCENARIO_FORECAST_BODY_RE = re.compile(
     re.I,
 )
 
-# Non-market creator-economy profiles & seasonal micro-goods lifestyle pieces
+# Non-market creator-economy profiles, human-interest anecdotes, ranking trivia & multi-year demographic trends
 NON_MARKET_STORY_RE = re.compile(
     r"(?:\byoutuber\b.{0,80}\bsold\b.{0,40}\bearnings\b|"
     r"\bchristmas\s+tree\b.{0,30}\b(?:inflation|prices?)\b|"
     r"\bholiday-gift-christmas-tree\b|"
     r"\bcreator-earnings-deal\b|"
-    r"\bdon['’]t\s+give\s+my\s+village\b|"
-    r"\bdoes\s+the\s+stock\s+market\s+close\s+early\s+tomorrow\b)",
+    r"\bdon['’]t\s+give\s+my\b|"
+    r"\bdoes\s+the\s+stock\s+market\s+close\s+early\s+tomorrow\b|"
+    r"\bhunted\s+\d+\s+years?\s+for\b|"
+    r"\b(?:worker|assistant)\s+who\s+helped\s+(?:him|her)\b|"
+    r"\bstill\s+(?:looking|searching)\s+for\s+(?:the|a)\s+(?:worker|assistant|stranger)\b|"
+    r"\bbiographical\s+anecdote\b|"
+    r"^\s*top\s+\d+\s+(?:african|european|asian|american|global|richest|poorest|safest|cheapest)\s+(?:countries|nations|cities|billionaires)\b|"
+    r"\bcountries\s+with\s+the\s+(?:lowest|highest|most|least)\s+debt\s+to\s+the\s+imf\b|"
+    r"\b(?:millennials?|gen\s*[xz]|boomers?|baby\s+boomers?)\s+(?:are|is|may\s+be)\s+(?:leapfrogging|overtaking|outpacing|surpassing)\s+(?:millennials?|gen\s*[xz]|boomers?|baby\s+boomers?)\b|"
+    r"\b(?:generational|demographic)\s+shift\s+in\s+(?:the\s+)?housing\s+market\b)",
+    re.I,
+)
+
+# Annual retrospectives, year-end roundups & numbered listicles (MUST outrank embedded historical event verbs)
+RETROSPECTIVE_ROUNDUP_TITLE_RE = re.compile(
+    r"(?:^\s*(?:[a-z0-9&'’\-]+\s+){0,2}\d+\s+(?:biggest|top|best|worst|key|major)\s+.*\s+(?:of|for)\s+202\d\b|"
+    r"^\s*top\s+\d+\s+.+\s+in\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+202\d\b|"
+    r"^\s*top\s+\d+\s+.+\s+(?:of|for)\s+202\d\b|"
+    r"^\s*the\s+year\s+in\b|"
+    r"\bamong\s+(?:three|four|five|six|seven|eight|nine|ten|\d+)\s+.{0,40}\bshifts?\s+for\s+202\d\b|"
+    r"\b\d+\s+(?:biggest|top|best|worst)\s+(?:crypto|market|finance|economic|business)?\s*stories\s+of\s+202\d\b|"
+    r"\byear[- ]in[- ]review\b|\b202\d\s+in\s+review\b|\b(?:annual|year[- ]end)\s+(?:roundup|recap|review)\b)",
+    re.I,
+)
+RETROSPECTIVE_ROUNDUP_SUMMARY_RE = re.compile(
+    r"^\s*(?:reviewing|looking\s+back(?:\s+at|\s+on)?|a?\s*recap\s+of|revisiting|wrapping\s+up\s+202\d)\b",
     re.I,
 )
 
@@ -240,7 +264,10 @@ OFFICIAL_POLICY_SIGNIFICANCE_RE = re.compile(
     r"raises?\s+(?:key\s+)?(?:interest\s+)?rate|hikes?\s+(?:key\s+)?(?:interest\s+)?rate|"
     r"joint\s+statement|treasury\s+secretary|trade\s+representative|"
     r"passes?\s+.{0,40}\bbill|signed\s+into\s+law|debt[- ]servicing|sovereign\s+debt|"
-    r"ceasefire|nuclear\s+deal|embargo|central\s+bank\s+consensus|deliberations\s+show"
+    r"ceasefire|nuclear\s+deal|embargo|central\s+bank\s+consensus|deliberations\s+show|"
+    r"boost\s+spending|increase\s+spending|fiscal\s+(?:policy|expansion|stimulus|work\s+conference|package)|"
+    r"proactive\s+fiscal|prop\s+up\s+(?:the\s+)?economy|economic\s+support|stimulus\s+package|"
+    r"trade\s+deficit\s+widened|import\s+growth\s+hit\s+records?"
     r")\b",
     re.I,
 )
@@ -463,8 +490,18 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     if is_forecast_or_scenario and not is_price_stub:
         penalties["forecast_or_scenario"] = -24.0
 
+    summary_lead = str(item.get("summary_en") or "").strip()
+    is_retrospective_or_roundup = bool(
+        RETROSPECTIVE_ROUNDUP_TITLE_RE.search(title)
+        or RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(summary_lead)
+        or (paras and RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(paras[0]))
+    )
+    if is_retrospective_or_roundup and not is_price_stub:
+        penalties["retrospective_or_roundup"] = -38.0
+
     is_non_market_story = bool(
         NON_MARKET_STORY_RE.search(f"{title} {url_str}")
+        or re.search(r"\bbiographical\s+anecdote\b", str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or ""), re.I)
     )
     if is_non_market_story and not is_price_stub:
         penalties["non_market_lifestyle"] = -30.0
@@ -529,6 +566,7 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         not is_price_stub
         and not is_opinion_or_video
         and not is_forecast_or_scenario
+        and not is_retrospective_or_roundup
         and not is_non_market_story
         and not is_generic_boilerplate
         and not penalties.get("paywall_or_noise")
@@ -538,6 +576,49 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         and (quant_count <= 3 or media_pts == 0.0)
     ):
         policy_bonus = 14.0
+
+    editorial_total = round(
+        max(
+            0.0,
+            min(
+                100.0,
+                factual_score
+                + attribution_score
+                + depth_and_fidelity
+                + topic_specificity
+                + source_credibility
+                + media_completeness,
+            ),
+        ),
+        1,
+    )
+
+    # Event materiality (0-100): measures real asset-pricing / sovereign macro significance vs long essays
+    mat_base = 25.0 + (source_credibility * 2.5)
+    if OFFICIAL_POLICY_SIGNIFICANCE_RE.search(f"{title} {summary_lead} {' '.join(paras[:2])}"):
+        mat_base += 28.0
+    elif len(title_core_hits) >= 2:
+        mat_base += 14.0
+    elif len(title_core_hits) == 1:
+        mat_base += 6.0
+    if re.search(r"\b(?:fed|fomc|ecb|boj|boe|pboc|cpi|pce|ppi|gdp|payroll|tariff|trade\s+deficit|fiscal|rate\s+(?:cut|hike|decision)|etf\s+(?:inflow|outflow)|exploit|hack)\b", title, re.I):
+        mat_base += 12.0
+    if re.search(r"\b(?:four-year|by\s+fiscal\s+203\d|in\s+203\d|decade|50\s+years)\b", f"{title} {summary_lead}", re.I):
+        mat_base -= 18.0
+    if re.search(r"\b(?:wall-st-week-ahead|investors?\s+eye|to\s+close\s+out\s+.*year|week\s+ahead)\b", f"{title} {url_str}", re.I):
+        mat_base -= 22.0
+    if is_retrospective_or_roundup or is_non_market_story or is_price_stub or is_watch_stub or is_opinion_essay:
+        mat_base = min(mat_base, 12.0)
+    elif is_forecast_or_scenario:
+        mat_base = min(mat_base, 35.0)
+    event_materiality = round(max(0.0, min(100.0, mat_base)), 1)
+
+    trad_score = event_materiality
+    if str(item.get("sector") or "").lower() == "deals":
+        trad_score = min(trad_score, 25.0)
+    if is_retrospective_or_roundup or is_non_market_story or is_price_stub or is_watch_stub or is_opinion_essay:
+        trad_score = 0.0
+    tradability_score = round(max(0.0, min(100.0, trad_score)), 1)
 
     penalty_total = sum(penalties.values())
     raw_total = (
@@ -551,6 +632,9 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         + penalty_total
     )
     final_score = round(max(0.0, min(100.0, raw_total)), 1)
+    # Prevent high-word-count retrospectives or lifestyle/anecdote essays from taking A/S grades
+    if is_retrospective_or_roundup or is_non_market_story or is_price_stub:
+        final_score = min(final_score, 45.0)
 
     if final_score >= 80.0:
         grade = "S"
@@ -565,6 +649,9 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         "quality_score": final_score,
         "quality_grade": grade,
         "quality_breakdown": {
+            "editorial_score": editorial_total,
+            "event_materiality": event_materiality,
+            "tradability_score": tradability_score,
             "factual_density": factual_score,
             "primary_attribution": attribution_score,
             "depth_and_fidelity": depth_and_fidelity,
@@ -585,6 +672,7 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
                 "is_price_stub": is_price_stub,
                 "is_opinion_or_video": is_opinion_or_video,
                 "is_forecast_or_scenario": is_forecast_or_scenario,
+                "is_retrospective_or_roundup": is_retrospective_or_roundup,
                 "is_non_market_story": is_non_market_story,
             },
         },

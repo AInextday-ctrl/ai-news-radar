@@ -1886,6 +1886,180 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         )
         self.assertIn("headline_oil_not_in_body", w_oil)
 
+    def test_20261226_six_quality_remediations(self) -> None:
+        from scripts.finance_news_pipeline import (
+            assign_event_clusters,
+            converge_sentiment_to_assets,
+            is_tradable_signal_export,
+            validate_related_assets,
+        )
+        from scripts.news_quality_scorer import score_news_article
+
+        # 1. The Block retrospective / 12 biggest stories of 2026 (overrides hack/bear market verbs!)
+        tb_raw = {
+            "id": "4834038f7cd54ebf",
+            "source": "The Block",
+            "sector": "crypto",
+            "raw_published_at": "2026-12-25T15:00:00+00:00",
+            "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026",
+            "title_en": "Crypto's 12 biggest stories of 2026: From bitcoin's bear market to Strategy's BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+            "summary_en": "Reviewing 12 of the biggest crypto stories of 2026, highlighted by bitcoin's pullback from $126,000 down toward $40,000.",
+            "paragraphs": ["There's always something going on in crypto.", "Bitcoin dropped toward $40,000 after the $6.3 billion hack."] * 6,
+            "evidence_tier": "HARD_FACT",
+            "event_cluster_id": "bitcoin_sell_buy",
+            "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.75, "impact_level": "high", "related_assets": ["BTC", "ETH"]},
+            "asset_sentiment_engine": "v2",
+            "asset_sentiment": {"OIL": 0.0, "GOLD": 0.0, "DXY": 0.0, "US10Y": 0.0, "SPX": 0.0, "BTC": -0.85, "ETH": -0.8},
+        }
+        tb_rec = build_okx_signal_record(tb_raw)
+        self.assertTrue(tb_rec["is_retrospective_or_roundup"])
+        self.assertEqual(tb_rec["evidence_tier"], "NOISE")
+        self.assertEqual(tb_rec["impact_level"], "low")
+        self.assertFalse(tb_rec["is_market_actionable"])
+        self.assertEqual(tb_rec["sentiment"], "neutral")
+        self.assertEqual(tb_rec["sentiment_score"], 0.0)
+        self.assertTrue(all(v == 0.0 for v in tb_rec["asset_sentiment"].values()))
+        self.assertTrue(tb_rec["event_cluster_id"].startswith("singleton_"))
+        self.assertLessEqual(tb_rec["quality_score"], 45.0)
+        self.assertEqual(tb_rec["tradability_score"], 0.0)
+        self.assertIn("quality_breakdown", tb_rec)
+        self.assertFalse(is_tradable_signal_export(tb_rec))
+
+        # 2. Non-market human-interest anecdote / ranking trivia / demographic trend
+        fortune_bio = build_okx_signal_record({
+            "id": "715e6301f857a6f7",
+            "source": "Fortune",
+            "sector": "macro",
+            "raw_published_at": "2026-12-25T16:00:00+00:00",
+            "title_en": "Billionaire behind $12.5 billion BlackRock deal has hunted 50 years for the Harvard worker who helped him",
+            "summary_en": "Billionaire Adebayo Ogunlesi shared in an interview that he is still searching for the Harvard Business School assistant who helped him submit a late application 50 years ago.",
+            "paragraphs": ["About 50 years ago, an assistant accepted his application."] * 8,
+            "market_impact_en": "This news is a biographical anecdote and has no direct financial impact on current market pricing.",
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["SPX"]},
+        })
+        self.assertTrue(fortune_bio["is_non_market_story"])
+        self.assertEqual(fortune_bio["evidence_tier"], "NOISE")
+        self.assertFalse(fortune_bio["is_market_actionable"])
+        self.assertLessEqual(fortune_bio["quality_score"], 45.0)
+        self.assertFalse(is_tradable_signal_export(fortune_bio))
+
+        bi_top10 = build_okx_signal_record({
+            "id": "9262dfd47b48d7a9",
+            "source": "Business Insider",
+            "sector": "macro",
+            "raw_published_at": "2026-12-25T17:00:00+00:00",
+            "title_en": "Top 10 African countries with the lowest debt to the IMF in December 2026",
+            "summary_en": "As of 2026, Nigeria appears on the IMF's list of countries with no outstanding loans.",
+            "paragraphs": ["African countries with little or no IMF debt have greater flexibility."] * 8,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["OIL", "CNH"]},
+        })
+        self.assertTrue(bi_top10["is_retrospective_or_roundup"])
+        self.assertTrue(bi_top10["is_non_market_story"])
+        self.assertEqual(bi_top10["evidence_tier"], "NOISE")
+        self.assertFalse(bi_top10["is_market_actionable"])
+        self.assertEqual(bi_top10["related_assets"], [])
+        self.assertFalse(is_tradable_signal_export(bi_top10))
+
+        fortune_demo = build_okx_signal_record({
+            "id": "e67694dbf47963d4",
+            "source": "Fortune",
+            "sector": "macro",
+            "raw_published_at": "2026-12-25T18:00:00+00:00",
+            "title_en": "Millennials are leapfrogging Gen X in the housing market—the score is 921,666 to 214,458",
+            "summary_en": "Millennials added 921,666 homeowner households between 2025 and 2026, outpacing Gen X's 214,458.",
+            "paragraphs": ["Generation X was supposed to succeed boomers. Homeownership rose to 56.9% from 54.8%."] * 10,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.05, "impact_level": "low", "related_assets": ["SPX"]},
+        })
+        self.assertTrue(fortune_demo["is_non_market_story"])
+        self.assertEqual(fortune_demo["evidence_tier"], "NOISE")
+        self.assertFalse(fortune_demo["is_market_actionable"])
+        self.assertEqual(fortune_demo["sentiment_score"], 0.0)
+        self.assertLessEqual(fortune_demo["quality_score"], 45.0)
+        self.assertFalse(is_tradable_signal_export(fortune_demo))
+
+        # 3. Evidence tier alignment: preview/wrap -> PRICE_RECAP (0 sentiment); China fiscal -> POLICY_GUIDANCE; Amazon talks -> DEVELOPING_REPORT
+        reuters_eye = build_okx_signal_record({
+            "id": "4b6c967de3a1e3d7",
+            "source": "Reuters",
+            "sector": "macro",
+            "raw_published_at": "2026-12-25T14:00:00+00:00",
+            "url": "https://www.reuters.com/business/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us-stocks-year-2026-12-24",
+            "title_en": "Investors eye Fed minutes to close out volatile US stocks year",
+            "summary_en": "Investors will close out a turbulent year for US stocks next week by scrutinizing minutes from the latest Federal Reserve meeting.",
+            "paragraphs": ["Investors will scrutinize minutes next week."] * 6,
+            "evidence_tier": "POLICY_GUIDANCE",
+            "trading_signals": {"sentiment": "mixed", "sentiment_score": 0.05, "impact_level": "medium", "related_assets": ["SPX", "NDX", "US10Y", "DXY"]},
+            "asset_sentiment_engine": "v2",
+            "asset_sentiment": {"OIL": 0.0, "GOLD": 0.0, "DXY": 0.1, "US10Y": -0.1, "SPX": 0.2, "BTC": 0.0, "ETH": 0.0},
+        })
+        self.assertEqual(reuters_eye["evidence_tier"], "PRICE_RECAP")
+        self.assertFalse(reuters_eye["is_market_actionable"])
+        self.assertEqual(reuters_eye["sentiment_score"], 0.0)
+        self.assertTrue(all(v == 0.0 for v in reuters_eye["asset_sentiment"].values()))
+
+        reuters_cn = build_okx_signal_record({
+            "id": "ac74fd89812288f6",
+            "source": "Reuters",
+            "sector": "macro",
+            "raw_published_at": "2026-12-25T13:00:00+00:00",
+            "title_en": "China plans to boost spending next year to prop up economy",
+            "summary_en": "China's finance ministry plans to increase spending in 2027 to provide strong support for economic growth, following a two-day fiscal work conference.",
+            "paragraphs": ["China's finance ministry plans to increase spending in 2027 to provide \"strong support\" for economic growth."] * 5,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["SPX", "BTC", "ETH", "OIL", "GOLD"]},
+        })
+        self.assertEqual(reuters_cn["evidence_tier"], "POLICY_GUIDANCE")
+        # 4. Quality/materiality inversion fixed: China fiscal policy materiality far outranks Fortune anecdotes
+        self.assertGreater(reuters_cn["quality_score"], fortune_demo["quality_score"])
+        self.assertGreater(reuters_cn["quality_score"], fortune_bio["quality_score"])
+        self.assertGreater(reuters_cn["event_materiality"], fortune_demo["event_materiality"])
+        self.assertGreater(reuters_cn["tradability_score"], fortune_bio["tradability_score"])
+
+        ft_amz = build_okx_signal_record({
+            "id": "5b4c6c00936fa5e9",
+            "source": "Financial Times",
+            "sector": "markets",
+            "raw_published_at": "2026-12-25T12:00:00+00:00",
+            "title_en": "Amazon opens door to AI shopping assistants despite ad revenue threat",
+            "summary_en": "Amazon is in discussions with OpenAI and Meta Platforms. No final agreements have been reached.",
+            "paragraphs": ["Amazon is in discussions with OpenAI and Meta."] * 4,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "medium", "related_assets": ["SPX", "NDX"]},
+        })
+        self.assertEqual(ft_amz["evidence_tier"], "DEVELOPING_REPORT")
+        self.assertEqual(ft_amz["related_assets"], ["NDX"])
+
+        # 5. Thailand AI trade deficit: NO hallucinated OIL -> NDX; refinery scalar convergence; deals/watch excluded
+        th_assets = validate_related_assets(
+            ["OIL"],
+            "Thailand’s Trade Deficit, Import Growth Hit Records on AI Boom",
+            "Driven by the global AI investment boom, Thailand's trade deficit widened to a record $14.8 billion with electronics supply chain and data center buildout.",
+        )
+        self.assertNotIn("OIL", th_assets)
+        self.assertIn("NDX", th_assets)
+
+        c_s, c_v, c_fl = converge_sentiment_to_assets(
+            "bullish",
+            0.40,
+            {"OIL": 0.10, "GOLD": 0.0, "DXY": 0.0, "US10Y": 0.0, "SPX": 0.0, "BTC": 0.0, "ETH": 0.0},
+            evidence_tier="DEVELOPING_REPORT",
+            is_actionable=True,
+        )
+        self.assertEqual(c_s, "neutral")
+        self.assertEqual(c_v, 0.10)
+        self.assertIn("sentiment_converged_to_asset_max", c_fl)
+
+        # 6. Cluster isolation + export filtering of deals & watch stubs
+        cl_items = [tb_raw]
+        assign_event_clusters(cl_items)
+        self.assertTrue(cl_items[0]["event_cluster_id"].startswith("singleton_"))
+        self.assertFalse(is_tradable_signal_export({"sector": "deals", "evidence_tier": "HARD_FACT"}))
+        self.assertFalse(is_tradable_signal_export({"sector": "commodities", "evidence_tier": "NOISE", "is_opinion_or_video": True}))
+        self.assertTrue(score_news_article(reuters_cn)["quality_breakdown"]["tradability_score"] > 50.0)
+
 
 if __name__ == "__main__":
     unittest.main()

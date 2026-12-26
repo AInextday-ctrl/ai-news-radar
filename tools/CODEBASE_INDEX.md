@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-25 07:19:48 UTC` | **代码文件**: `177` 个 | **索引符号**: `2477` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-26 04:20:53 UTC` | **代码文件**: `177` 个 | **索引符号**: `2483` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -134,9 +134,9 @@
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
 
-- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (235.3 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
-- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (32.3 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
-- [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (26.8 KB): `is_strictly_economic_finance_article, score_news_article`
+- [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (253.6 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
+- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (33.0 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
+- [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (31.7 KB): `is_strictly_economic_finance_article, score_news_article`
 - [`public/fin-desk-9k4x7m/desk.js`](../public/fin-desk-9k4x7m/desk.js) (40.1 KB): `escapeHtml, formatTime, isValidImage, applyStaticLabels, setTxt...`
 
 ### Telegram Bot Worker 与冷钱包会员系统 (Cloudflare Workers + D1)
@@ -185,7 +185,7 @@
 - [`tools/trigger_workflow.py`](../tools/trigger_workflow.py) (1.9 KB): `trigger_dispatch`
 - [`tools/update_bloomberg_data.py`](../tools/update_bloomberg_data.py) (1.5 KB): `update_item, update_container`
 - [`tools/update_videos_feed.py`](../tools/update_videos_feed.py) (4.3 KB): `main`
-- [`tools/verify_finance_feed_gate.py`](../tools/verify_finance_feed_gate.py) (9.7 KB): `main`
+- [`tools/verify_finance_feed_gate.py`](../tools/verify_finance_feed_gate.py) (10.3 KB): `main`
 - [`tools/verify_seo_fixes.py`](../tools/verify_seo_fixes.py) (2.9 KB): `verify`
 
 ### 流水线核心辅助脚本 (Active Pipeline Scripts)
@@ -215,7 +215,7 @@
 - [`tests/test_daily_tools_radar.py`](../tests/test_daily_tools_radar.py) (5.9 KB): `TestDailyToolsRadarDiscovery`
 - [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (68.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
-- [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (116.5 KB): `TestFinanceNewsPipeline`
+- [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (127.6 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_free_alternatives_crawler.py`](../tests/test_free_alternatives_crawler.py) (5.0 KB): `TestFreeAlternativesCrawler`
 - [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (8.7 KB): `TestFtCrawler`
