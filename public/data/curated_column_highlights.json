@@ -1,68 +1,68 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-26 08:20:02 UTC",
+  "generated_at": "2026-12-26 09:15:37 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-26 08:20:02 UTC",
+      "updated_at": "2026-12-26 09:15:37 UTC",
       "headline_item": {
-        "id": "059cca16d117eedc",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "研究人员剥离阿里巴巴通义千问模型97%神经元",
-        "title_en": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+        "id": "cabcde03308763bd",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "研究人员利用AI代理测试无源码克隆开源软件",
+        "title_en": "Researchers test AI agents on cloning popular open-source software without source code",
         "source": "THE DECODER",
-        "author": "Manuel Uth",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
-        "published_at": "2026-12-26T08:00:06+00:00",
-        "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
-        "event_summary_zh": "开发团队在未经重新训练或微调的情况下，将阿里巴巴350亿参数的通义千问模型压缩至约29.9亿参数的核心推理架构",
-        "event_summary_en": "Developers behind the Cale project successfully removed roughly 97 percent of the mixture-of-experts (MoE) neurons from Alibaba's 35-billion-parameter Qwen model, preserving a reasoning core of approximately 2.99 billion parameters through mathematical weight adjustments without retraining. Tests show that while the model lost certain factual knowledge, its core logic puzzles, table-handling, and self-correction capabilities remained intact. This open-source initiative aims to pave the way for running powerful AI models locally on edge devices such as laptops and smartphones.",
+        "author": "Jonathan Kemper",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_18f1ef7f30d03910.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_18f1ef7f30d03910.jpg",
+        "published_at": "2026-12-26T08:12:33+00:00",
+        "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/",
+        "event_summary_zh": "研究人员在ProgramBench Pro基准测试中评估AI代理在无源码情况下克隆37款开源软件的能力，Claude Sonnet 5.5以69%的用例通过率领先",
+        "event_summary_en": "Researchers tested 11 AI agents on the new ProgramBench Pro benchmark to recreate 37 popular open-source apps from scratch without access to source code within an 8-hour window. Claude Sonnet 5.5 led the field by handling an average of 69 percent of tested use cases, followed by GPT-6 Astra, Claude Opus 5.5, and GPT-6.1 Sol, while all other models scored below 35 percent.",
         "core_facts_zh": [
-          "【核心事件】Cale项目开发团队在开源社区与本地运行时环境：在未进行微调的情况下剥离通义千问模型97%的MoE神经元，压缩保留29.9亿参数的推理核心",
-          "【起因与机理】探索实现大语言模型在笔记本与智能手机等边缘设备上高效本地运行的技术路径",
-          "【关键数据与实测】剥离阿里巴巴350亿参数通义千问模型中97%的MoE神经元，压缩至29.9亿参数推理核心。",
-          "【各方立场与态度】相关代码已开源于GitHub，致力于推动大模型在笔记本与智能手机等端侧设备的本地化部署。"
+          "【核心事件】研究人员与各大AI模型开发机构（如Anthropic、OpenAI）：在无源代码及功能清单限制下，令AI代理在8小时内从零克隆37款开源应用并进行性能评估",
+          "【起因与机理】验证与压测当前前沿大模型在复杂逆向复刻与自主软件工程任务上的能力边界",
+          "【关键数据与实测】核心数据：Claude Sonnet 5.5以69%的用例处理率夺魁，GPT-6 Astra与Claude Opus 5.5紧随其后。",
+          "【各方立场与态度】技术分化：梯队效应显著，除头部领跑模型外，其余所有参测模型的测试准确率均跌破35%。"
         ],
         "core_facts_en": [
-          "[Core Event] Cale project developer team: Stripped 97% of MoE neurons from Alibaba's Qwen model without fine-tuning, retaining a 2.99-billion-parameter reasoning core",
-          "[Root Cause & Mechanism] To explore pathways for running powerful LLMs efficiently on edge devices like laptops and smartphones",
-          "[Key Metrics] Stripped 97% of MoE neurons from Alibaba's 35B Qwen model, compressing it to a 2.99B parameter reasoning core.",
-          "[Key Position & Outlook] Code is open-sourced on GitHub, aiming to advance local model deployment on edge devices like laptops and smartphones."
+          "[Core Event] Researchers and AI model developers such as Anthropic and OpenAI: Evaluated AI agents on recreating 37 open-source apps from scratch without source code in 8 hours",
+          "[Root Cause & Mechanism] To benchmark and push the boundaries of frontier LLMs in autonomous software engineering and reverse-replication tasks",
+          "[Key Metrics] Performance data: Claude Sonnet 5.5 led with a 69% use-case handling rate, followed by GPT-6 Astra and Claude Opus 5.5.",
+          "[Key Position & Outlook] Capability gap: A sharp divide emerged, with all other tested models scoring below 35%."
         ],
-        "industry_impact_zh": "该研究验证了大语言模型内部存在高度模块化的稀疏推理子网络，通过剪枝保留核心逻辑通路可实现极致的端侧轻量化。这一突破对降低AI推理成本、摆脱云端算力依赖具有重要产业价值，预示着小参数专用推理模型将在边缘计算领域加速普及。",
-        "industry_impact_en": "This research confirms the existence of highly modular sparse reasoning sub-networks within large language models, demonstrating that extreme edge lightweighting is achievable through core logic pruning. Such a breakthrough holds significant industrial value for lowering inference costs and reducing cloud compute reliance, heralding accelerated adoption of compact specialized reasoning models in edge computing."
+        "industry_impact_zh": "该基准测试揭示了前沿大模型正在从“代码片段生成”向“黑盒系统级逆向复刻”演进。高得分模型展现出的端到端功能还原能力，预示着未来软件开发的核心壁垒将进一步向高阶系统架构设计与私有业务数据对齐倾斜。",
+        "industry_impact_en": "This benchmark reveals that frontier LLMs are shifting from snippet generation to black-box system-level replication. The high success rates of leading models suggest that future software engineering moats will increasingly rely on high-level system architecture design and proprietary data alignment."
       },
       "headlines": [
         {
-          "id": "059cca16d117eedc",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "研究人员剥离阿里巴巴通义千问模型97%神经元",
-          "title_en": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+          "id": "cabcde03308763bd",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "研究人员利用AI代理测试无源码克隆开源软件",
+          "title_en": "Researchers test AI agents on cloning popular open-source software without source code",
           "source": "THE DECODER",
-          "author": "Manuel Uth",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
-          "published_at": "2026-12-26T08:00:06+00:00",
-          "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
-          "event_summary_zh": "开发团队在未经重新训练或微调的情况下，将阿里巴巴350亿参数的通义千问模型压缩至约29.9亿参数的核心推理架构",
-          "event_summary_en": "Developers behind the Cale project successfully removed roughly 97 percent of the mixture-of-experts (MoE) neurons from Alibaba's 35-billion-parameter Qwen model, preserving a reasoning core of approximately 2.99 billion parameters through mathematical weight adjustments without retraining. Tests show that while the model lost certain factual knowledge, its core logic puzzles, table-handling, and self-correction capabilities remained intact. This open-source initiative aims to pave the way for running powerful AI models locally on edge devices such as laptops and smartphones.",
+          "author": "Jonathan Kemper",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_18f1ef7f30d03910.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_18f1ef7f30d03910.jpg",
+          "published_at": "2026-12-26T08:12:33+00:00",
+          "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/",
+          "event_summary_zh": "研究人员在ProgramBench Pro基准测试中评估AI代理在无源码情况下克隆37款开源软件的能力，Claude Sonnet 5.5以69%的用例通过率领先",
+          "event_summary_en": "Researchers tested 11 AI agents on the new ProgramBench Pro benchmark to recreate 37 popular open-source apps from scratch without access to source code within an 8-hour window. Claude Sonnet 5.5 led the field by handling an average of 69 percent of tested use cases, followed by GPT-6 Astra, Claude Opus 5.5, and GPT-6.1 Sol, while all other models scored below 35 percent.",
           "core_facts_zh": [
-            "【核心事件】Cale项目开发团队在开源社区与本地运行时环境：在未进行微调的情况下剥离通义千问模型97%的MoE神经元，压缩保留29.9亿参数的推理核心",
-            "【起因与机理】探索实现大语言模型在笔记本与智能手机等边缘设备上高效本地运行的技术路径",
-            "【关键数据与实测】剥离阿里巴巴350亿参数通义千问模型中97%的MoE神经元，压缩至29.9亿参数推理核心。",
-            "【各方立场与态度】相关代码已开源于GitHub，致力于推动大模型在笔记本与智能手机等端侧设备的本地化部署。"
+            "【核心事件】研究人员与各大AI模型开发机构（如Anthropic、OpenAI）：在无源代码及功能清单限制下，令AI代理在8小时内从零克隆37款开源应用并进行性能评估",
+            "【起因与机理】验证与压测当前前沿大模型在复杂逆向复刻与自主软件工程任务上的能力边界",
+            "【关键数据与实测】核心数据：Claude Sonnet 5.5以69%的用例处理率夺魁，GPT-6 Astra与Claude Opus 5.5紧随其后。",
+            "【各方立场与态度】技术分化：梯队效应显著，除头部领跑模型外，其余所有参测模型的测试准确率均跌破35%。"
           ],
           "core_facts_en": [
-            "[Core Event] Cale project developer team: Stripped 97% of MoE neurons from Alibaba's Qwen model without fine-tuning, retaining a 2.99-billion-parameter reasoning core",
-            "[Root Cause & Mechanism] To explore pathways for running powerful LLMs efficiently on edge devices like laptops and smartphones",
-            "[Key Metrics] Stripped 97% of MoE neurons from Alibaba's 35B Qwen model, compressing it to a 2.99B parameter reasoning core.",
-            "[Key Position & Outlook] Code is open-sourced on GitHub, aiming to advance local model deployment on edge devices like laptops and smartphones."
+            "[Core Event] Researchers and AI model developers such as Anthropic and OpenAI: Evaluated AI agents on recreating 37 open-source apps from scratch without source code in 8 hours",
+            "[Root Cause & Mechanism] To benchmark and push the boundaries of frontier LLMs in autonomous software engineering and reverse-replication tasks",
+            "[Key Metrics] Performance data: Claude Sonnet 5.5 led with a 69% use-case handling rate, followed by GPT-6 Astra and Claude Opus 5.5.",
+            "[Key Position & Outlook] Capability gap: A sharp divide emerged, with all other tested models scoring below 35%."
           ],
-          "industry_impact_zh": "该研究验证了大语言模型内部存在高度模块化的稀疏推理子网络，通过剪枝保留核心逻辑通路可实现极致的端侧轻量化。这一突破对降低AI推理成本、摆脱云端算力依赖具有重要产业价值，预示着小参数专用推理模型将在边缘计算领域加速普及。",
-          "industry_impact_en": "This research confirms the existence of highly modular sparse reasoning sub-networks within large language models, demonstrating that extreme edge lightweighting is achievable through core logic pruning. Such a breakthrough holds significant industrial value for lowering inference costs and reducing cloud compute reliance, heralding accelerated adoption of compact specialized reasoning models in edge computing."
+          "industry_impact_zh": "该基准测试揭示了前沿大模型正在从“代码片段生成”向“黑盒系统级逆向复刻”演进。高得分模型展现出的端到端功能还原能力，预示着未来软件开发的核心壁垒将进一步向高阶系统架构设计与私有业务数据对齐倾斜。",
+          "industry_impact_en": "This benchmark reveals that frontier LLMs are shifting from snippet generation to black-box system-level replication. The high success rates of leading models suggest that future software engineering moats will increasingly rely on high-level system architecture design and proprietary data alignment."
         },
         {
           "id": "1cc6fb8530ca8470",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-26 08:20:06 UTC",
+      "updated_at": "2026-12-26 09:15:40 UTC",
       "author": "axultan",
       "author_handle": "@axultan",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.64,
+          "value_score": 159.99,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136580313270624256/img/2-Y98Dj1Ki4Qxvex.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136580313270624256/img/2-Y98Dj1Ki4Qxvex.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.8,
+          "value_score": 159.15,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
@@ -236,7 +236,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.06,
+          "value_score": 157.41,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136576082497138688/img/Gc6oKt-9LwkEr-KI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136576082497138688/img/Gc6oKt-9LwkEr-KI.jpg"
@@ -273,7 +273,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.72,
+          "value_score": 156.07,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
@@ -311,7 +311,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.2,
+          "value_score": 146.55,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg"
@@ -341,7 +341,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-26 08:20:06 UTC",
+      "updated_at": "2026-12-26 09:15:40 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -349,8 +349,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "43.9k",
-        "weekly_growth_zh": "本周暴增 +27,106 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+27,106 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +27,032 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+27,032 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +359,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +27,106 Stars (总星标 43,906)",
+          "📈 社区热度指数级飙升：本周新增 +27,032 Stars (总星标 43,940)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +27,106 stars this week (43,906 total)",
+          "📈 Exponential community momentum: +27,032 stars this week (43,940 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,8 +380,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "43.9k",
-          "weekly_growth_zh": "本周暴增 +27,106 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+27,106 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +27,032 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+27,032 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +390,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +27,106 Stars (总星标 43,906)",
+            "📈 社区热度指数级飙升：本周新增 +27,032 Stars (总星标 43,940)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +27,106 stars this week (43,906 total)",
+            "📈 Exponential community momentum: +27,032 stars this week (43,940 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
