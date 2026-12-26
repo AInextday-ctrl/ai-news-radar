@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-26 07:17:51 UTC",
+  "generated_at": "2026-12-26 08:20:02 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-26 07:17:52 UTC",
+      "updated_at": "2026-12-26 08:20:02 UTC",
       "headline_item": {
-        "id": "12c323d164f3ef54",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "事实证明，豪华游艇并没有免受网络攻击的安全港",
-        "title_en": "Luxury yachts prove no safe harbour from cyber attack",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-26T06:55:01+00:00",
-        "url": "https://www.ft.com/content/39e2236b-b402-4c71-9476-c1bde3c6e13c",
-        "event_summary_zh": "法律与安全顾问警告称，豪华游艇正成为网络攻击的新目标，黑客通过入侵船载技术及闭路电视进行勒索",
-        "event_summary_en": "Legal and advisory experts warn of an escalating frequency of cyber attacks targeting luxury yachts, ranging from the remote hijacking of onboard systems to CCTV-based extortion. This trend exposes significant cybersecurity vulnerabilities and a lag in digital defense for high-net-worth assets.",
+        "id": "059cca16d117eedc",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "研究人员剥离阿里巴巴通义千问模型97%神经元",
+        "title_en": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+        "source": "THE DECODER",
+        "author": "Manuel Uth",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+        "published_at": "2026-12-26T08:00:06+00:00",
+        "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
+        "event_summary_zh": "开发团队在未经重新训练或微调的情况下，将阿里巴巴350亿参数的通义千问模型压缩至约29.9亿参数的核心推理架构",
+        "event_summary_en": "Developers behind the Cale project successfully removed roughly 97 percent of the mixture-of-experts (MoE) neurons from Alibaba's 35-billion-parameter Qwen model, preserving a reasoning core of approximately 2.99 billion parameters through mathematical weight adjustments without retraining. Tests show that while the model lost certain factual knowledge, its core logic puzzles, table-handling, and self-correction capabilities remained intact. This open-source initiative aims to pave the way for running powerful AI models locally on edge devices such as laptops and smartphones.",
         "core_facts_zh": [
-          "【核心事件】法律顾问与网络安全专家：披露游艇遭远程技术控制及闭路电视黑客勒索事件激增的安全隐患",
-          "【起因与机理】游艇智能化与物联网技术普及伴随的安全防护标准严重滞后",
-          "【核心事实细节】核心安全隐患：游艇船载技术遭黑客远程劫持及闭路电视勒索事件激增。",
-          "【行业影响与走向】行业后续影响：倒逼高净值海上资产运营方强化网络安全合规与纵深防御体系。"
+          "【核心事件】Cale项目开发团队在开源社区与本地运行时环境：在未进行微调的情况下剥离通义千问模型97%的MoE神经元，压缩保留29.9亿参数的推理核心",
+          "【起因与机理】探索实现大语言模型在笔记本与智能手机等边缘设备上高效本地运行的技术路径",
+          "【关键数据与实测】剥离阿里巴巴350亿参数通义千问模型中97%的MoE神经元，压缩至29.9亿参数推理核心。",
+          "【各方立场与态度】相关代码已开源于GitHub，致力于推动大模型在笔记本与智能手机等端侧设备的本地化部署。"
         ],
         "core_facts_en": [
-          "[Core Event] Legal advisers and cybersecurity experts: Highlighting rising incidents of remote tech control and CCTV extortion",
-          "[Root Cause & Mechanism] Rapid digitalization and IoT adoption in maritime assets outpacing robust cybersecurity measures",
-          "[Key Fact Detail] Core vulnerability: Surge in remote tech hijacking and CCTV extortion on yachts.",
-          "[Industry Impact & Outlook] Industry impact: Forcing high-net-worth operators to upgrade cyber compliance and defense."
+          "[Core Event] Cale project developer team: Stripped 97% of MoE neurons from Alibaba's Qwen model without fine-tuning, retaining a 2.99-billion-parameter reasoning core",
+          "[Root Cause & Mechanism] To explore pathways for running powerful LLMs efficiently on edge devices like laptops and smartphones",
+          "[Key Metrics] Stripped 97% of MoE neurons from Alibaba's 35B Qwen model, compressing it to a 2.99B parameter reasoning core.",
+          "[Key Position & Outlook] Code is open-sourced on GitHub, aiming to advance local model deployment on edge devices like laptops and smartphones."
         ],
-        "industry_impact_zh": "高端智能资产的互联化正在极大地拓宽攻击者的攻击面，暴露了海事工程在应对新型网络威胁时的防护短板。随着卫星通信与车载物联网的深度集成，网络安全合规已成为高净值游艇制造与运营中不可忽视的硬性成本。",
-        "industry_impact_en": "The hyper-connectivity of high-end luxury assets significantly broadens the attack surface, underlining maritime engineering's vulnerabilities to cyber threats. As satellite communications and onboard IoT deepen integration, robust cybersecurity compliance becomes an essential capital expenditure in marine asset management."
+        "industry_impact_zh": "该研究验证了大语言模型内部存在高度模块化的稀疏推理子网络，通过剪枝保留核心逻辑通路可实现极致的端侧轻量化。这一突破对降低AI推理成本、摆脱云端算力依赖具有重要产业价值，预示着小参数专用推理模型将在边缘计算领域加速普及。",
+        "industry_impact_en": "This research confirms the existence of highly modular sparse reasoning sub-networks within large language models, demonstrating that extreme edge lightweighting is achievable through core logic pruning. Such a breakthrough holds significant industrial value for lowering inference costs and reducing cloud compute reliance, heralding accelerated adoption of compact specialized reasoning models in edge computing."
       },
       "headlines": [
+        {
+          "id": "059cca16d117eedc",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "研究人员剥离阿里巴巴通义千问模型97%神经元",
+          "title_en": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+          "published_at": "2026-12-26T08:00:06+00:00",
+          "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
+          "event_summary_zh": "开发团队在未经重新训练或微调的情况下，将阿里巴巴350亿参数的通义千问模型压缩至约29.9亿参数的核心推理架构",
+          "event_summary_en": "Developers behind the Cale project successfully removed roughly 97 percent of the mixture-of-experts (MoE) neurons from Alibaba's 35-billion-parameter Qwen model, preserving a reasoning core of approximately 2.99 billion parameters through mathematical weight adjustments without retraining. Tests show that while the model lost certain factual knowledge, its core logic puzzles, table-handling, and self-correction capabilities remained intact. This open-source initiative aims to pave the way for running powerful AI models locally on edge devices such as laptops and smartphones.",
+          "core_facts_zh": [
+            "【核心事件】Cale项目开发团队在开源社区与本地运行时环境：在未进行微调的情况下剥离通义千问模型97%的MoE神经元，压缩保留29.9亿参数的推理核心",
+            "【起因与机理】探索实现大语言模型在笔记本与智能手机等边缘设备上高效本地运行的技术路径",
+            "【关键数据与实测】剥离阿里巴巴350亿参数通义千问模型中97%的MoE神经元，压缩至29.9亿参数推理核心。",
+            "【各方立场与态度】相关代码已开源于GitHub，致力于推动大模型在笔记本与智能手机等端侧设备的本地化部署。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Cale project developer team: Stripped 97% of MoE neurons from Alibaba's Qwen model without fine-tuning, retaining a 2.99-billion-parameter reasoning core",
+            "[Root Cause & Mechanism] To explore pathways for running powerful LLMs efficiently on edge devices like laptops and smartphones",
+            "[Key Metrics] Stripped 97% of MoE neurons from Alibaba's 35B Qwen model, compressing it to a 2.99B parameter reasoning core.",
+            "[Key Position & Outlook] Code is open-sourced on GitHub, aiming to advance local model deployment on edge devices like laptops and smartphones."
+          ],
+          "industry_impact_zh": "该研究验证了大语言模型内部存在高度模块化的稀疏推理子网络，通过剪枝保留核心逻辑通路可实现极致的端侧轻量化。这一突破对降低AI推理成本、摆脱云端算力依赖具有重要产业价值，预示着小参数专用推理模型将在边缘计算领域加速普及。",
+          "industry_impact_en": "This research confirms the existence of highly modular sparse reasoning sub-networks within large language models, demonstrating that extreme edge lightweighting is achievable through core logic pruning. Such a breakthrough holds significant industrial value for lowering inference costs and reducing cloud compute reliance, heralding accelerated adoption of compact specialized reasoning models in edge computing."
+        },
+        {
+          "id": "1cc6fb8530ca8470",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "在线诈骗演变为全球最具盈利能力犯罪产业",
+          "title_en": "How Online Scams Grew Into the World’s Most Profitable Crime",
+          "source": "Wall Street Journal",
+          "author": "Gabriele Steinhauser and Patricia Kowsmann and Daniel Kiss",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_3638997df79aa93d.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_3638997df79aa93d.jpg",
+          "published_at": "2026-12-26T07:30:13+00:00",
+          "url": "https://www.wsj.com/business/media/how-online-scams-grew-into-the-worlds-most-profitable-crime-0d5788f0?st=Yx3JsG&reflink=desktopwebshare_permalink",
+          "event_summary_zh": "联合国毒品和犯罪问题办公室指出，全球在线诈骗年收益已高达5000亿美元，超越传统毒品等非法贸易市场",
+          "event_summary_en": "According to the United Nations Office on Drugs and Crime (UNODC), global online scams have metastasized into a massive criminal industry generating up to $500 billion annually, officially surpassing traditional narcotics trade in illicit profits. These transnational scam syndicates operate extensively in jurisdictions with weak law enforcement, governance gaps, or widespread corruption, utilizing Pacific island hotels, purpose-built business parks, and even U.S. prisons. Jeremy Douglas, deputy director of operations at UNODC in Vienna, noted that severe lags in law enforcement and cross-border regulatory blind spots are the core drivers fueling this highly profitable criminal epidemic.",
+          "core_facts_zh": [
+            "【核心事件】联合国毒品和犯罪问题办公室（UNODC）行动副主任杰里米·道格拉斯（Jeremy Douglas）：披露在线诈骗产业年产值达5000亿美元并超越毒品贸易，指出其利用监管盲区跨国肆虐的事实",
+            "【起因与机理】各国执法能力建设滞后、跨境司法管辖空白以及局部地区政治腐败共同催生了该黑产的空前繁荣",
+            "【关键数据与实测】全球在线诈骗年产值估算高达5000亿美元，已超越传统毒品贸易成为最赚钱的非法市场。",
+            "【核心诉求与态度】联合国官员指出执法滞后、司法管辖盲区与地方治理失效是助长跨国黑产泛滥的根本诱因。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Jeremy Douglas, Deputy Director of Operations at the UNODC: Disclosed that online scams generate $500B annually, surpassing the narcotics trade, and exploiting regulatory blind spots",
+            "[Root Cause & Mechanism] Lagging law enforcement capacities, cross-border jurisdictional gaps, and regional corruption have catalyzed this illicit boom",
+            "[Key Metrics] Global online scam revenues are estimated at $500B, surpassing narcotics trade as the most profitable illicit market.",
+            "[Key Position & Outlook] UN officials emphasize that enforcement lags, jurisdictional blind spots, and governance failures drive the crisis."
+          ],
+          "industry_impact_zh": "网络诈骗从野蛮生长向千亿级跨国犯罪集团演进，标志着黑产正全面借助现代数字金融与全球化漏洞进行组织升级。跨国执法协作的碎片化与数字资产洗钱通道的隐蔽性，使得传统属地管辖法律在应对高科技跨境灰黑产时遭遇严重的制度性失效。",
+          "industry_impact_en": "The evolution of online scams from haphazard operations into a multi-hundred-billion-dollar transnational criminal enterprise signals that illicit networks are systematically weaponizing modern digital finance and globalization loopholes. The fragmentation of cross-border law enforcement cooperation and the stealthiness of digital asset laundering channels render traditional territorial jurisdiction legally and institutionally obsolete against high-tech gray-market syndicates."
+        },
         {
           "id": "12c323d164f3ef54",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "高端智能资产的互联化正在极大地拓宽攻击者的攻击面，暴露了海事工程在应对新型网络威胁时的防护短板。随着卫星通信与车载物联网的深度集成，网络安全合规已成为高净值游艇制造与运营中不可忽视的硬性成本。",
           "industry_impact_en": "The hyper-connectivity of high-end luxury assets significantly broadens the attack surface, underlining maritime engineering's vulnerabilities to cyber threats. As satellite communications and onboard IoT deepen integration, robust cybersecurity compliance becomes an essential capital expenditure in marine asset management."
-        },
-        {
-          "id": "2d183fb884a25d0b",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "法庭文件显示，Meta 每年支付 1 亿美元用于人工智能新闻授权",
-          "title_en": "Meta is paying $100M a year to license news for AI, court filing says",
-          "source": "Business Insider",
-          "author": "Lara O'Reilly",
-          "cover_image": "/images/bi_cac355f5a3c5.jpg",
-          "image_url": "/images/bi_cac355f5a3c5.jpg",
-          "published_at": "2026-12-26T06:40:01+00:00",
-          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-          "event_summary_zh": "Google DeepMind 宣布成立 DeepMind 研究所，旨在汇聚跨学科研究力量应对通用人工智能（AGI）带来的社会与技术挑战",
-          "event_summary_en": "Google DeepMind has officially announced the launch of the DeepMind Institute (DMI). As artificial intelligence rapidly approaches artificial general intelligence (AGI), the institute aims to unite interdisciplinary researchers from Google DeepMind, Google, and the global research community to address critical AGI challenges in cybersecurity, biorisks, and societal governance, fostering safe and responsible development.",
-          "core_facts_zh": [
-            "【核心事件】Google DeepMind与全球跨学科研究人员：宣布成立DeepMind研究所（DMI），专注AGI安全、社会治理与跨学科前瞻研究",
-            "【起因与机理】当前AI系统能力逼近AGI，亟需解决网络安全、生物风险及人类控制权等深层潜在危机",
-            "【调查与监管诉求】核心主体与动因：Google DeepMind面对即将到来的AGI时代，为应对网络安全与生物风险等挑战成立新研究所。",
-            "【行业影响与走向】行业影响与战略意图：确立大模型头部企业在AGI伦理规制与全球政策制定中的引领地位与话语权。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google DeepMind and global interdisciplinary researchers: Launching the DeepMind Institute (DMI) focusing on AGI safety, social governance, and interdisciplinary foresight",
-            "[Root Cause & Mechanism] Urgent need to address cybersecurity, biorisks, and loss of control as AI nears AGI capabilities",
-            "[Key Metrics] The filing says Meta signed an agreement with one news publisher, whose name is redacted, in October 2024 that fetched $11.",
-            "[Industry Impact & Outlook] Industry impact: Cementing leading foundation model labs' influence and rulemaking authority in global AGI ethics and policy."
-          ],
-          "industry_impact_zh": "DeepMind 研究所的成立标志着头部大模型实验室正在从纯技术军备竞赛，转向主动介入社会治理、伦理规制与地缘安全防御的战略深水区。通过将学术研究与产业战略绑定，科技巨头试图在日益收紧的全球 AI 监管框架中争夺话语权与规则制定主导权。",
-          "industry_impact_en": "The establishment of the DeepMind Institute signals that leading foundation model labs are pivoting from pure technological arms races to actively engaging in social governance, ethical regulation, and geopolitical security defense. By binding academic research with corporate strategy, tech giants aim to secure rulemaking authority amidst tightening global AI regulatory frameworks."
-        },
-        {
-          "id": "36b09ceff9de50db",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "中国国家数据局推进AI数据新规与2027年规划",
-          "title_en": "China to Speed Up Data Rules to Back AI Training, CCTV Reports",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_china-to-speed-up-data-rules-to-back-ai-.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_china-to-speed-up-data-rules-to-back-ai-.jpg",
-          "published_at": "2026-12-26T06:05:00+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
-          "event_summary_zh": "中国国家数据局公布AI训练数据新规草案及2027年九大优先事项，旨在保障企业模型权益并推进产业数据集建设",
-          "event_summary_en": "China's National Data Agency, led by Director Liu Liehong and NDRC head Zheng Shanjie, outlined nine priorities for 2027 including industry datasets and national computing networks. The draft policy stipulates that companies may retain model ownership even if training data later proves non-compliant, aiming to reduce regulatory friction and accelerate AI adoption.",
-          "core_facts_zh": [
-            "【核心事件】国家发展和改革委员会主任郑栅洁、国家数据局局长刘烈宏：公布2027年九大优先任务及AI训练数据合规豁免草案细节，允许企业在数据合规存疑时保留模型权益",
-            "【起因与机理】降低企业AI训练的合规法律风险，以政策红利加速本土大模型产业与算力基础设施建设",
-            "【调查与监管诉求】核心合规豁免：允许企业在训练数据后续被证明不合规时，依然保留对AI模型的所有权。",
-            "【涉及范围与推进】后续推进节奏：草案公开征求意见已于12月6日截止，政策将通过试点方式稳步落地推行。"
-          ],
-          "core_facts_en": [
-            "[Core Event] NDRC Head Zheng Shanjie and National Data Agency Director Liu Liehong: Released nine priorities for 2027 and draft rules allowing enterprises to retain model rights despite compliance issues",
-            "[Root Cause & Mechanism] To eliminate regulatory ambiguity and accelerate domestic AI model training and computing infrastructure",
-            "[Key Technical Spec] Core compliance exemption: Enterprises retain model rights despite downstream data compliance issues.",
-            "[Key Position & Outlook] Implementation timeline: Public consultation closed on December 6, with rollout planned via pilot programs."
-          ],
-          "industry_impact_zh": "该草案在保障模型所有权的同时剥离了数据源违规对模型资产的毁灭性反噬，体现了中国监管层在鼓励AI技术创新与数据安全合规之间的务实平衡。通过试点先行与明确产权预期，中国正试图从制度层面为本土大模型厂商扫清长周期合规障碍，进一步强化算力与数据要素的协同生态。",
-          "industry_impact_en": "The draft strikes a pragmatic balance between innovation and compliance by decoupling model ownership from upstream data compliance risks. By providing legal certainty through pilot programs, the policy aims to clear long-term operational hurdles for domestic AI developers and strengthen the data-compute ecosystem."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-26 07:17:55 UTC",
+      "updated_at": "2026-12-26 08:20:06 UTC",
       "author": "axultan",
       "author_handle": "@axultan",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "axultan",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.36,
+          "value_score": 160.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136580313270624256/img/2-Y98Dj1Ki4Qxvex.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136580313270624256/img/2-Y98Dj1Ki4Qxvex.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.52,
+          "value_score": 159.8,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
@@ -236,15 +236,15 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.79,
+          "value_score": 158.06,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136576082497138688/img/Gc6oKt-9LwkEr-KI.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136576082497138688/img/Gc6oKt-9LwkEr-KI.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2136576082497138688/vid/avc1/1920x1080/-pCKkH8EfUXi-nTl.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "其中一个是幕僚长。那位幕僚长为我雇用其他员工，因为我告诉它，‘我希望一个代理成为我所有电子邮件的流入信息库’”\n\n“所以每次我收到一封电子邮件时，这个代理只会对其进行处理。我还有另一个代理在处理，我现在想购买一些土地。所以它是一个土地侦察器，它每天都会侦察土地以及我对我想要看的地方的偏好”\n\n“我有一个财富服务台，是的，我有财务顾问。但同时，我也制作了自己的小财务顾问，输入了所有数字、预测、投资组合跟踪器等等，在一个屋顶上”\n\n“我明白为什么所有这些大公司基本上都在解雇员工或裁员，因为我所做的一切都以一千人的生产力为基础”",
-          "event_context_en": "",
+          "event_context_zh": "其中一个是幕僚长。那位幕僚长为我雇用其他员工，因为我告诉它，‘我希望一个代理成为我所有电子邮件的流入信息库’” “所以每次我收到一封电子邮件时，这个代理只会对其进行处理。我还有另一个代理在处理，我现在想购买一些土地。所以它是一个土地侦察器，它每天都会侦察土地以及我对我想要看的地方的偏好” “我有一个财富服务台，是的，我有财务顾问。但同时，我也制作了自己的小财务顾问，输入了所有数字、预测、投资组合跟踪器等等，在一个屋顶上” “我明白为什么所有这些大公司基本上都在解雇员工或裁员，因为我所做的一切都以一千人的生产力为基础”",
+          "event_context_en": "Kyle Kuzma says he has 18 AI agents working for him on Grok Bot and understands why companies are replacing employees with AI “I use Grok Bot. This is the best thing ever. I have 18 different agents that all work for me, and they all do different tasks. One is a chief of staff. And that chief of staff hires other employees for me 'cause I tell it, ‘I want an agent to be an inflowing information base for all my emails’” “So every time I get an email, this agent only works on it. I have another agent that works on, I want to buy some land right now. So it's a land scout, and it scouts land every single day and my preferences of where I'm trying to look at” “I have a wealth desk, which, yeah I have financial advisors. But then also, I made my own little financial advisor, plugged in all the numbers, where the projections are going, portfolio tracker, and so on and so forth, to one roof” “I get it why all these big companies are essentially firing people or laying people off, 'cause I'm doing everything with productivity on a thousand”",
           "quote_zh": "Kyle Kuzma 表示，他在 Grok Bot 上有 18 名人工智能代理为他工作，并理解为什么公司用人工智能取代员工\n\n“我使用 Grok Bot。这是有史以来最好的事情。我有 18 个不同的代理，他们都为我工作，他们都执行不同的任务。其中一个是幕僚长。那位幕僚长为我雇用其他员工，因为我告诉它，‘我希望一个代理成为我所有电子邮件的流入信息库’”\n\n“所以每次我收到一封电子邮件时，这个代理只会对其进行处理。我还有另一个代理在处理，我现在想购买一些土地。所以它是一个土地侦察器，它每天都会侦察土地以及我对我想要看的地方的偏好”\n\n“我有一个财富服务台，是的，我有财务顾问。但同时，我也制作了自己的小财务顾问，输入了所有数字、预测、投资组合跟踪器等等，在一个屋顶上”\n\n“我明白为什么所有这些大公司基本上都在解雇员工或裁员，因为我所做的一切都以一千人的生产力为基础”",
           "quote_en": "Kyle Kuzma says he has 18 AI agents working for him on Grok Bot and understands why companies are replacing employees with AI\n\n“I use Grok Bot. This is the best thing ever. I have 18 different agents that all work for me, and they all do different tasks. One is a chief of staff. And that chief of staff hires other employees for me 'cause I tell it, ‘I want an agent to be an inflowing information base for all my emails’”\n\n“So every time I get an email, this agent only works on it. I have another agent that works on, I want to buy some land right now. So it's a land scout, and it scouts land every single day and my preferences of where I'm trying to look at”\n\n“I have a wealth desk, which, yeah I have financial advisors. But then also, I made my own little financial advisor, plugged in all the numbers, where the projections are going, portfolio tracker, and so on and so forth, to one roof”\n\n“I get it why all these big companies are essentially firing people or laying people off, 'cause I'm doing everything with productivity on a thousand”",
           "thesis_zh": "",
@@ -273,7 +273,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.44,
+          "value_score": 156.72,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
@@ -311,7 +311,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.92,
+          "value_score": 147.2,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg"
@@ -341,7 +341,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-26 07:17:55 UTC",
+      "updated_at": "2026-12-26 08:20:06 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -349,8 +349,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "43.9k",
-        "weekly_growth_zh": "本周暴增 +27,177 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+27,177 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +27,106 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+27,106 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -359,12 +359,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +27,177 Stars (总星标 43,854)",
+          "📈 社区热度指数级飙升：本周新增 +27,106 Stars (总星标 43,906)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +27,177 stars this week (43,854 total)",
+          "📈 Exponential community momentum: +27,106 stars this week (43,906 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -380,8 +380,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "43.9k",
-          "weekly_growth_zh": "本周暴增 +27,177 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+27,177 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +27,106 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+27,106 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -390,12 +390,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +27,177 Stars (总星标 43,854)",
+            "📈 社区热度指数级飙升：本周新增 +27,106 Stars (总星标 43,906)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +27,177 stars this week (43,854 total)",
+            "📈 Exponential community momentum: +27,106 stars this week (43,906 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],

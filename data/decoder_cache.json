@@ -15471,5 +15471,52 @@
     "is_filtered_out": false,
     "filter_reason": "",
     "extraction_tier": "decoder_wp_slug"
+  },
+  "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact": {
+    "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
+    "status": "success",
+    "domain": "the-decoder.com",
+    "source": "THE DECODER",
+    "title": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+    "summary": "Project Cale has isolated a “reasoning core” with just around 3 billion parameters from Alibaba’s 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it lost factual knowledge. The developers hope to bring powerful AI models to laptops and smartphones that can run them locally.",
+    "author": "Manuel Uth",
+    "published_at": "2026-12-26T08:00:06",
+    "cover_image": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+    "image_url": "https://ainewsradar.xyz/images/decoder_dbdd2723fc0082fb.jpg",
+    "inline_images": [
+      {
+        "url": "https://the-decoder.com/wp-content/uploads/2026/12/cale_neuron_pruning-770x471.png",
+        "after_para": 1,
+        "dom_order": 1,
+        "caption": "As the team refined its selection of reasoning neurons, reconstruction error fell and the model demonstrated new capabilities in tests without fine-tuning. | Image: Cale",
+        "caption_en": "As the team refined its selection of reasoning neurons, reconstruction error fell and the model demonstrated new capabilities in tests without fine-tuning. | Image: Cale"
+      }
+    ],
+    "inline_videos": [],
+    "lead_paragraph": "The developers behind Cale have stripped Alibaba's 35-billion-parameter Qwen AI model down to a core of roughly 2.99 billion parameters without retraining or fine-tuning it. As one developer explained on X, the team removed about 97 percent of the specialized computing units known as mixture-of-experts (MoE) neurons from Alibaba's Qwen model and mathematically adjusted the weights to preserve only the \"reasoning core.\"",
+    "paragraphs": [
+      "The developers behind Cale have stripped Alibaba's 35-billion-parameter Qwen AI model down to a core of roughly 2.99 billion parameters without retraining or fine-tuning it. As one developer explained on X, the team removed about 97 percent of the specialized computing units known as mixture-of-experts (MoE) neurons from Alibaba's Qwen model and mathematically adjusted the weights to preserve only the \"reasoning core.\"",
+      "The smaller model lost factual knowledge, including the names of capital cities. But in the tests the team shared, it was more likely to admit when it didn't know something rather than make up an answer. It could still solve logic puzzles, join tables, and use a calculator to correct its own mistakes. The team also found that selecting reasoning neurons more carefully reduced reconstruction error. As the error dropped, the model could handle more tasks.",
+      "The project is still in its early stages. In one multistep web search, for instance, the model stumbled at the finish line when it typed \"127 Celsius\"into the calculator instead of \"127 - 68.\"The code for Cale, a local runtime that also uses smaller versions of Google's Gemma 3n, is available on GitHub, though it could still use some cleanup. The developers hope their approach will eventually let people run powerful AI models locally on laptops and smartphones."
+    ],
+    "full_text": "The developers behind Cale have stripped Alibaba's 35-billion-parameter Qwen AI model down to a core of roughly 2.99 billion parameters without retraining or fine-tuning it. As one developer explained on X, the team removed about 97 percent of the specialized computing units known as mixture-of-experts (MoE) neurons from Alibaba's Qwen model and mathematically adjusted the weights to preserve only the \"reasoning core.\"\n\nThe smaller model lost factual knowledge, including the names of capital cities. But in the tests the team shared, it was more likely to admit when it didn't know something rather than make up an answer. It could still solve logic puzzles, join tables, and use a calculator to correct its own mistakes. The team also found that selecting reasoning neurons more carefully reduced reconstruction error. As the error dropped, the model could handle more tasks.\n\nThe project is still in its early stages. In one multistep web search, for instance, the model stumbled at the finish line when it typed \"127 Celsius\"into the calculator instead of \"127 - 68.\"The code for Cale, a local runtime that also uses smaller versions of Google's Gemma 3n, is available on GitHub, though it could still use some cleanup. The developers hope their approach will eventually let people run powerful AI models locally on laptops and smartphones.",
+    "article_content": "The developers behind Cale have stripped Alibaba's 35-billion-parameter Qwen AI model down to a core of roughly 2.99 billion parameters without retraining or fine-tuning it. As one developer explained on X, the team removed about 97 percent of the specialized computing units known as mixture-of-experts (MoE) neurons from Alibaba's Qwen model and mathematically adjusted the weights to preserve only the \"reasoning core.\"\n\nThe smaller model lost factual knowledge, including the names of capital cities. But in the tests the team shared, it was more likely to admit when it didn't know something rather than make up an answer. It could still solve logic puzzles, join tables, and use a calculator to correct its own mistakes. The team also found that selecting reasoning neurons more carefully reduced reconstruction error. As the error dropped, the model could handle more tasks.\n\nThe project is still in its early stages. In one multistep web search, for instance, the model stumbled at the finish line when it typed \"127 Celsius\"into the calculator instead of \"127 - 68.\"The code for Cale, a local runtime that also uses smaller versions of Google's Gemma 3n, is available on GitHub, though it could still use some cleanup. The developers hope their approach will eventually let people run powerful AI models locally on laptops and smartphones.",
+    "article_content_en": "The developers behind Cale have stripped Alibaba's 35-billion-parameter Qwen AI model down to a core of roughly 2.99 billion parameters without retraining or fine-tuning it. As one developer explained on X, the team removed about 97 percent of the specialized computing units known as mixture-of-experts (MoE) neurons from Alibaba's Qwen model and mathematically adjusted the weights to preserve only the \"reasoning core.\"\n\nThe smaller model lost factual knowledge, including the names of capital cities. But in the tests the team shared, it was more likely to admit when it didn't know something rather than make up an answer. It could still solve logic puzzles, join tables, and use a calculator to correct its own mistakes. The team also found that selecting reasoning neurons more carefully reduced reconstruction error. As the error dropped, the model could handle more tasks.\n\nThe project is still in its early stages. In one multistep web search, for instance, the model stumbled at the finish line when it typed \"127 Celsius\"into the calculator instead of \"127 - 68.\"The code for Cale, a local runtime that also uses smaller versions of Google's Gemma 3n, is available on GitHub, though it could still use some cleanup. The developers hope their approach will eventually let people run powerful AI models locally on laptops and smartphones.",
+    "subheadings": [],
+    "key_metrics": [],
+    "quotes": [],
+    "paras_count": 3,
+    "is_substantive": true,
+    "is_paywalled": false,
+    "has_video": false,
+    "video_url": null,
+    "video_id": null,
+    "video_provider": null,
+    "video_aspect": "",
+    "video_poster": null,
+    "video_title": "",
+    "is_filtered_out": false,
+    "filter_reason": "",
+    "extraction_tier": "decoder_wp_slug"
   }
 }
