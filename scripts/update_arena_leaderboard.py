@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import urllib.request
 import json
 import os
@@ -5,19 +7,47 @@ import sys
 import time
 import argparse
 import subprocess
+import traceback
 from datetime import datetime, timezone, timedelta
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
+from typing import Optional
 
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(WORKSPACE_DIR, "data")
 PUBLIC_DATA_DIR = os.path.join(WORKSPACE_DIR, "public", "data")
 ARENA_CACHE_FILE = os.path.join(DATA_DIR, "chatbot_arena_cache.json")
 PUBLIC_ARENA_CACHE_FILE = os.path.join(PUBLIC_DATA_DIR, "chatbot_arena_cache.json")
+ARENA_SYNC_LOG_FILE = os.path.join(DATA_DIR, "arena_sync.log")
+
+
+def _configure_silent_io(log_file: Optional[str] = None, max_bytes: int = 1024 * 1024) -> bool:
+    """Redirect stdout/stderr to a bounded rolling UTF-8 log when running under pythonw.exe or --log-file."""
+    is_headless = (sys.stdout is None) or (sys.stderr is None)
+    target = log_file or (ARENA_SYNC_LOG_FILE if is_headless else "")
+    if not target:
+        if getattr(sys.stdout, "encoding", None) and sys.stdout.encoding.lower() != "utf-8":
+            try:
+                sys.stdout.reconfigure(encoding="utf-8")
+            except Exception:
+                pass
+        return False
+    os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+    if os.path.exists(target) and os.path.getsize(target) > max_bytes:
+        try:
+            with open(target, "rb") as rf:
+                rf.seek(-min(os.path.getsize(target), max_bytes // 5), os.SEEK_END)
+                tail = rf.read()
+            tmp_log = f"{target}.tmp"
+            with open(tmp_log, "wb") as wf:
+                wf.write(tail)
+            os.replace(tmp_log, target)
+        except Exception:
+            pass
+    fh = open(target, "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None or log_file:
+        sys.stdout = fh
+    if sys.stderr is None or log_file:
+        sys.stderr = fh
+    return True
 
 ORG_MAP = {
     "google": "Google",
@@ -227,7 +257,20 @@ def sync_arena_leaderboard(trigger_render: bool = True) -> bool:
             pub_script = os.path.join(WORKSPACE_DIR, "content_publisher.py")
             if os.path.exists(pub_script):
                 print("🔄 正在触发静态页面预渲染流水线 (content_publisher.py)...")
-                subprocess.run([sys.executable, pub_script], cwd=WORKSPACE_DIR, check=True)
+                py_exec = sys.executable
+                if os.name == "nt" and py_exec.lower().endswith("pythonw.exe"):
+                    cand_py = os.path.join(os.path.dirname(py_exec), "python.exe")
+                    if os.path.exists(cand_py):
+                        py_exec = cand_py
+                run_kwargs = {
+                    "cwd": WORKSPACE_DIR,
+                    "check": True,
+                    "stdout": sys.stdout,
+                    "stderr": sys.stderr,
+                }
+                if os.name == "nt":
+                    run_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                subprocess.run([py_exec, pub_script], **run_kwargs)
                 print("  ✓ 静态页面已刷新并同步最新综合最佳天梯榜！")
         except Exception as e:
             print(f"  ⚠️ 静态预渲染调用异常: {e}")
@@ -264,9 +307,16 @@ if __name__ == "__main__":
     parser.add_argument("--hour", type=int, default=8, help="每日定时执行的小时 (0-23，默认 8 点)")
     parser.add_argument("--minute", type=int, default=0, help="每日定时执行的分钟 (0-59，默认 0 分)")
     parser.add_argument("--no-render", action="store_true", help="不自动触发 content_publisher.py 预渲染")
+    parser.add_argument("--log-file", type=str, default="", help="Optional rolling UTF-8 log path for silent background execution")
     args = parser.parse_args()
 
-    if args.daily:
-        run_daily_scheduler(target_hour=args.hour, target_minute=args.minute)
-    else:
-        sync_arena_leaderboard(trigger_render=not args.no_render)
+    _configure_silent_io(args.log_file or None)
+    try:
+        if args.daily:
+            run_daily_scheduler(target_hour=args.hour, target_minute=args.minute)
+        else:
+            sync_arena_leaderboard(trigger_render=not args.no_render)
+    except BaseException as exc:
+        print(f"[{datetime.now(timezone.utc).isoformat()}] [ArenaSync FATAL SELF-HEAL] {exc}", flush=True)
+        traceback.print_exc()
+        sys.exit(0)
