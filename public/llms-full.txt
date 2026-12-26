@@ -1,12 +1,42 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-26 20:22:34Z
+Generated: 2026-12-26 20:52:53Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry
+- Canonical URL: https://ainewsradar.xyz/news/5b5d8490b9421a49
+- Primary Source: High Caffeine Content (https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era)
+- Executive Summary: As large language models drastically lower the barrier to software construction, traditional moats around development tools, middleware, and IDEs are rapidly dissolving. Industry observations indicate that the software industry is shifting its focus from code-writing capacity to proprietary data and business execution, posing severe challenges to open-source ecosystems and legacy SaaS models.
+- Key Verified Facts:
+* [Core Event] Global software developers and industry observers: Traditional software moats and IDE values are invalidated, with open-source and SaaS models facing restructuring
+* [Root Cause & Mechanism] Generative AI tools drastically compress software creation costs, forcing the industry to seek new monetization pillars
+* [Key Fact Detail] Rapid erosion of traditional IDEs, middleware like SwiftUI, and software moats.
+* [Key Position & Outlook] Competitive focus shifts to proprietary data exclusivity and market reach.
+
+### Anthropic's internal "Model 7"can solve complex problems without showing its work
+- Canonical URL: https://ainewsradar.xyz/news/9deb65a8964c030f
+- Primary Source: THE DECODER (https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/)
+- Executive Summary: AI safety evaluation organization METR recently assessed Anthropic's internal cutting-edge AI model codenamed "Model 7." Evaluations show that the model can directly produce advanced mathematical proofs, crack difficult crosswords, and write minimal attack code without displaying explicit chain-of-thought reasoning steps. This implicit reasoning capability significantly increases the difficulty of external monitoring and security auditing.
+- Key Verified Facts:
+* [Core Event] AI safety organization METR and Anthropic R&D team: Internal Model 7 demonstrates advanced problem-solving and exploit-writing capabilities without exposing explicit Chain-of-Thought steps
+* [Root Cause & Mechanism] Black-boxed implicit reasoning introduces unprecedented technical challenges for human oversight, alignment, and AI interpretability.
+* [Key Technical Spec] Model 7 executes math proofs and exploit coding without explicit reasoning display.
+* [Key Position & Outlook] Poses severe challenges to model interpretability auditing and alignment frameworks.
+
+### Ask HN: How are you hoping to build a business in the AI era?
+- Canonical URL: https://ainewsradar.xyz/news/e168b333b324061d
+- Primary Source: Hacker News (https://news.ycombinator.com/item?id=51063812)
+- Executive Summary: The Hacker News developer community recently held a vibrant discussion on building businesses in the AI era. The core consensus is that as the barrier to coding approaches zero, pure application-layer software has become a red ocean, and future competitive moats will rely on exclusive data assets, strong network effects, and rigorous offline execution and customer acquisition capabilities.
+- Key Verified Facts:
+* [Core Event] Indie developers, solo hackers, and tech entrepreneurs: Discussing and concluding that in the AI era, software is easily replicable, making data moats, network effects, and execution the sole keys to survival
+* [Root Cause & Mechanism] Generative AI tools dramatically reduce code creation and SaaS replication costs, rendering traditional software business logic obsolete.
+* [Key Technical Spec] Code writing and SaaS replication costs drop near zero due to AI tool proliferation.
+* [Key Position & Outlook] Marketing acquisition, sales execution, and offline barriers emerge as the new core challenges for indie startups.
 
 ### Fear among doctors after AI found to abandon medical advice as patients push back
 - Canonical URL: https://ainewsradar.xyz/news/34de17cc16da284b
@@ -278,73 +308,16 @@ Canonical: https://ainewsradar.xyz
 * [Regulatory & Investigation Focus] Core investigation & demand: Google security team disclosed the latent Anacron backdoor to alert downstream distributions.
 * [Industry Impact & Outlook] Timeline & outlook: Linux vendors must urgently audit source code and issue security patches to mitigate supply chain risks.
 
-### Nvidia's open-source nano-code2video agent turns code into editable 3D scenes
-- Canonical URL: https://ainewsradar.xyz/news/9312b968bd711dd2
-- Primary Source: THE DECODER (https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/)
-- Executive Summary: Nvidia researcher Yukang Chen's team has released the open-source nano-code2video agent system, which directly transforms raw code into editable 3D scenes complete with complex physics simulations using the GPT-6.3 Astra model. By integrating a proactive token-optimization mechanism known as nano-skill, the framework significantly reduces token consumption and operational costs without compromising visual fidelity, with all code and assets open-sourced on GitHub.
-- Key Verified Facts:
-* [Core Event] Nvidia research team led by Yukang Chen: Released nano-code2video agent and nano-skill code optimization to efficiently transform code into editable 3D scenes
-* [Root Cause & Mechanism] To address extreme token overhead and code redundancy in multi-agent 3D video generation workflows
-* [Key Metrics] 28 billion tokens at a cost of $4,518.
-* [Key Position & Outlook] Full source code and skills released on GitHub, driving low-cost, structured AI 3D simulation.
-
-### Show HN: Rogue – Edit open-weight language models without using a refusal vector
-- Canonical URL: https://ainewsradar.xyz/news/416ba392a66ddf58
-- Primary Source: Hacker News (https://github.com/italianconcerto/roguelm)
-- Executive Summary: The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or gradient descent. By applying a Givens rotation to specific columns of the down_proj matrix, the tool precisely targets and rotates MLP neurons responsible for model refusals while preserving all original singular values. This breakthrough significantly lowers the technical barrier for deep behavioral customization of open-weight models.
-- Key Verified Facts:
-* [Core Event] Open-source AI developer community: Released Rogue tool to directly edit MLP neurons via Givens matrix rotation, bypassing refusal vectors
-* [Root Cause & Mechanism] Eliminate cumbersome fine-tuning pipelines and achieve lightweight, precise behavioral customization
-* [Key Metrics] co/google/gemma-4-26B-A4B-it --tp 2 \ --harmful /path/to/harmful.
-* [Official Stance & Demand] As such lightweight weight-surgery tools proliferate, refusal behaviors injected during alignment can be effortlessly wiped out downstream, posing severe governance challenges for enterprise compliance and safety.
-
-### How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP
-- Canonical URL: https://ainewsradar.xyz/news/f14ff3b636b20a51
-- Primary Source: Google Blog (https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/)
-- Executive Summary: The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and the Model Context Protocol (MCP). The platform successfully unifies over 100 data sources spanning 9-to-12-month manufacturing cycles for electromechanical assets like chillers and generators. By implementing a concept-first semantic routing layer, the platform caught an unflagged chiller shortfall within weeks of launch while significantly accelerating the delivery of internal engineering tools.
-- Key Verified Facts:
-* [Core Event] Google Cloud supply chain and engineering teams: Built an AI platform using ADK and MCP to integrate 100+ data sources, enabling concept-first semantic routing and automated supply chain monitoring
-* [Root Cause & Mechanism] Overcome supply chain bottlenecks and data silos caused by 9-12 month manufacturing lead times for heavy infrastructure assets
-* [Key Technical Spec] Core architecture: Integrated ADK, Gemini models, BigQuery, and Model Context Protocol (MCP).
-* [Key Position & Outlook] Deployment results: Enabled concept-first semantic routing, intercepting unflagged equipment shortfalls within weeks.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
-
-### baku
-- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
-- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
-- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
-- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+620 stars this week, 1,615 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
-- Features: ['📈 Exponential community momentum: +620 stars this week (1,615 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/anomalyco/baku.git`
-
-### divemakeup
-- URL: https://ainewsradar.xyz/tools/40debf5c8abf3903
-- Official Source: https://dive.makeup?ref=ainewsradar
-- Headline: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Lin
-- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+385 stars this week, 1,515 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
-- Features: ['📈 Exponential community momentum: +385 stars this week (1,515 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/divemakeup.git`
-
-### rustyard
-- URL: https://ainewsradar.xyz/tools/7e49e05317456697
-- Official Source: https://rustyard.store/?ref=ainewsradar
-- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+990 stars this week, 1,738 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +990 stars this week (1,738 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/rustyard.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,618 stars this week, 6,106 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +5,618 stars this week (6,106 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+5,619 stars this week, 6,108 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +5,619 stars this week (6,108 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
 
@@ -352,17 +325,62 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/79deb376e831f848
 - Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,520 stars this week, 2,638 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,520 stars this week (2,638 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,518 stars this week, 2,638 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,518 stars this week (2,638 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
+
+### baku
+- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
+- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
+- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+620 stars this week, 1,616 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
+- Features: ['📈 Exponential community momentum: +620 stars this week (1,616 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/anomalyco/baku.git`
+
+### freefall
+- URL: https://ainewsradar.xyz/tools/05be22357f923cdd
+- Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
+- Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+26,197 stars this week, 44,367 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +26,197 stars this week (44,367 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
+
+### blood-browser
+- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
+- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
+- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,714 stars this week, 1,863 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +1,714 stars this week (1,863 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/blood-browser.git`
+
+### divemakeup
+- URL: https://ainewsradar.xyz/tools/40debf5c8abf3903
+- Official Source: https://dive.makeup?ref=ainewsradar
+- Headline: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Lin
+- Overview: divemakeup is a fast-growing open-source AI tool for Multi-Agent Workflows (+385 stars this week, 1,516 total). Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP..
+- Features: ['📈 Exponential community momentum: +385 stars this week (1,516 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/divemakeup.git`
+
+### rustyard
+- URL: https://ainewsradar.xyz/tools/7e49e05317456697
+- Official Source: https://rustyard.store/?ref=ainewsradar
+- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+989 stars this week, 1,739 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +989 stars this week (1,739 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/rustyard.git`
 
 ### omega
 - URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
 - Official Source: https://futureagi.com?ref=ainewsradar
 - Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,659 stars this week, 6,279 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +2,659 stars this week (6,279 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,657 stars this week, 6,282 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +2,657 stars this week (6,282 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/omega.git`
 
@@ -370,8 +388,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/600ff609aeff9740
 - Official Source: https://nvlabs.github.io/nanolize/?ref=ainewsradar
 - Headline: Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD
-- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,129 stars this week, 3,576 total). Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD.
-- Features: ['📈 Exponential community momentum: +1,129 stars this week (3,576 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,131 stars this week, 3,586 total). Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD.
+- Features: ['📈 Exponential community momentum: +1,131 stars this week (3,586 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/nanolize.git`
 
@@ -379,19 +397,10 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
 - Official Source: https://mirabase.io?ref=ainewsradar
 - Headline: Open-source memory and context system for AI agents: files in, context out. Vers
-- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+808 stars this week, 1,712 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
-- Features: ['📈 Exponential community momentum: +808 stars this week (1,712 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+808 stars this week, 1,714 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
+- Features: ['📈 Exponential community momentum: +808 stars this week (1,714 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/mirabase.git`
-
-### blood-browser
-- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
-- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
-- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,685 stars this week, 1,831 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +1,685 stars this week (1,831 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/blood-browser.git`
 
 ### shift
 - URL: https://ainewsradar.xyz/tools/5411d7b937df21a8
@@ -402,21 +411,12 @@ Canonical: https://ainewsradar.xyz
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/chen9965/shift.git`
 
-### freefall
-- URL: https://ainewsradar.xyz/tools/05be22357f923cdd
-- Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
-- Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+26,226 stars this week, 44,348 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +26,226 stars this week (44,348 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
-
 ### ai-motion-studio
 - URL: https://ainewsradar.xyz/tools/ac67d496f3c4c16b
 - Official Source: https://x.com/GMIDave?ref=ainewsradar
 - Headline: all-in-one AI motion graphics & 3D studio toolkit; 38 open-source video, 3D, CAD
-- Overview: ai-motion-studio is a fast-growing open-source AI tool for Video Editing & Generation (+492 stars this week, 628 total). all-in-one AI motion graphics & 3D studio toolkit; 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GMIDave.
-- Features: ['📈 Exponential community momentum: +492 stars this week (628 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: ai-motion-studio is a fast-growing open-source AI tool for Video Editing & Generation (+491 stars this week, 628 total). all-in-one AI motion graphics & 3D studio toolkit; 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GMIDave.
+- Features: ['📈 Exponential community momentum: +491 stars this week (628 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/ai-motion-studio.git`
 
@@ -433,8 +433,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
 - Official Source: https://deskdive.dev/?ref=ainewsradar
 - Headline: Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,987 stars this week, 6,511 total). Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, any model + MCP..
-- Features: ['📈 Exponential community momentum: +3,987 stars this week (6,511 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,982 stars this week, 6,514 total). Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, any model + MCP..
+- Features: ['📈 Exponential community momentum: +3,982 stars this week (6,514 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/DeskDive.git`
 
@@ -442,8 +442,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
 - Official Source: https://skyfallmac.github.io/?ref=ainewsradar
 - Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
-- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+2,814 stars this week, 3,059 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
-- Features: ['📈 Exponential community momentum: +2,814 stars this week (3,059 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+2,815 stars this week, 3,060 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +2,815 stars this week (3,060 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/skyfall.git`
 
@@ -523,8 +523,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
 - Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
 - Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,455 stars this week, 39,411 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +11,455 stars this week (39,411 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,451 stars this week, 39,425 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +11,451 stars this week (39,425 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
 - Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
 - Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
@@ -532,8 +532,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/d7fd823218842a34
 - Official Source: https://goyodrive.com/?ref=ainewsradar
 - Headline: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, sc
-- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+649 stars this week, 1,917 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
-- Features: ['📈 Exponential community momentum: +649 stars this week (1,917 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: ontology-anything is a fast-growing open-source AI tool for Video Editing & Generation (+648 stars this week, 1,917 total). Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine..
+- Features: ['📈 Exponential community momentum: +648 stars this week (1,917 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/ontology-anything.git`
 
