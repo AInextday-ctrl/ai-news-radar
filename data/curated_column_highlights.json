@@ -1,40 +1,67 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-26 02:41:44 UTC",
+  "generated_at": "2026-12-26 03:16:50 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-26 02:41:44 UTC",
+      "updated_at": "2026-12-26 03:16:50 UTC",
       "headline_item": {
-        "id": "03278c3aef6a6df5",
-        "tag_zh": "⚡ 职场提效",
-        "tag_en": "⚡ Workplace AI",
-        "title_zh": "大模型编程智能体基准测试：Bash能否替代专属文件工具",
-        "title_en": "Bash is the only tool a coding agent needs",
-        "source": "Hacker News",
-        "author": "hkpatel",
-        "cover_image": "https://ytimesy.com/blog/bash-only/banner.jpg",
-        "image_url": "https://ytimesy.com/blog/bash-only/banner.jpg",
-        "published_at": "2026-12-26T00:25:10Z",
-        "url": "https://ytimesy.com/blog/bash-only",
-        "event_summary_zh": "最新基准测试表明，现代大语言模型在编程智能体任务中，仅靠Bash命令行工具即可高效完成复杂代码编辑，无需额外的专用文件操作工具",
-        "event_summary_en": "An open-source AI agent developer conducted a benchmark comparing mainstream large language models using a full suite of file tools versus Bash alone across 10 edge-case coding tasks. The experiment demonstrates that advanced models relying exclusively on Bash successfully pass all tests while reducing input token overhead and execution steps.",
+        "id": "c0a448d904d78db7",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币",
+        "title_en": "North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+        "source": "Wall Street Journal",
+        "author": "Sam Kessler and Emma Scott",
+        "cover_image": "https://ainewsradar.xyz/images/wsj_5c756a2dd7349793.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wsj_5c756a2dd7349793.jpg",
+        "published_at": "2026-12-26T02:50:01+00:00",
+        "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+        "event_summary_zh": "华尔街日报》的一项调查发现，10 月份发生的价值 60 亿美元的币安盗窃案并不是朝鲜特工第一次入侵全球最大的加密货币交易所。甚至在记录被盗之前（发生在员工被引诱在公司笔记本电脑上下载恶意软件之后），一个单独的 North K",
+        "event_summary_en": "October’s $6 billion Binance heist wasn’t the first time North Korean operatives breached the world’s largest cryptocurrency exchange, a Wall Street Journal investigation found. Even before that record theft—which happened after employees were lured into downloading malware on their corporate laptops—a separate North Korean crew had compromised the computers of at least five Binance workers, including two executives, in previously undisclosed intrusions dating back nearly a year. The Journal u",
         "core_facts_zh": [
-          "【核心事件】开源编程智能体开发者在开发者本地及云端测试环境：验证大语言模型在仅配备Bash命令行的精简工具集下执行复杂代码编辑任务的可行性",
-          "【起因与机理】探究随着底层模型代码能力的增强，精简智能体工具链是否能有效降低Token消耗并提升执行效率",
-          "【调查与监管诉求】测试针对嵌套引号、Makefile制表符等传统Shell编辑痛点设计了10项极具挑战性的校验任务。",
-          "【各方立场与态度】精简工具链能够有效减少输入Token冗余，对优化AI智能体运行成本与响应延迟具有重要实践价值。"
+          "【核心事件】萨姆·凯斯勒和艾玛·斯科特：朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币",
+          "【关键数据与实测】《华尔街日报》的一项调查发现，10 月份发生的价值 60 亿美元的币安盗窃案并不是朝鲜特工第一次入侵全球最大的加密货币交易所。",
+          "【各方立场与态度】朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币。"
         ],
         "core_facts_en": [
-          "[Core Event] Open-source coding agent developer: Evaluated the feasibility of large language models performing complex code editing tasks using only a streamlined toolset powered by Bash",
-          "[Root Cause & Mechanism] To investigate whether advanced model capabilities reduce the need for specialized file-editing tools and lower token overhead",
-          "[Key Technical Spec] Designed 10 rigorous test cases targeting traditional shell-editing pain points like nested quotes and Makefile tabs.",
-          "[Key Position & Outlook] Streamlining toolsets reduces input token redundancy, offering significant value for optimizing agent runtime costs and latency."
+          "[Core Event] Sam Kessler and Emma Scott: North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+          "[Context & Motivation] October’s $6 billion Binance heist wasn’t the first time North Korean operatives breached the world’s largest cryptocurrency exchange, a Wall Street Journal investigation found.",
+          "[Key Metrics] Authorities in Japan, the United States, Australia and Germany now say North Korean operators used fake faces and identities to drain $10.",
+          "[Key Position & Outlook] North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto."
         ],
-        "industry_impact_zh": "这一测试揭示了AI编程智能体架构设计正在从“多工具堆砌”向“极简高吞吐”演进。当模型足够强大时，剥离冗余的API工具转而信任通用Shell接口，不仅能显著削减上下文Token冗余，还能大幅降低智能体在多步推理中的出错率。",
-        "industry_impact_en": "This finding highlights an architectural shift in AI coding agents toward minimalism and high throughput rather than tool bloat. Stripping away redundant file APIs in favor of a universal shell interface reduces context token overhead and multi-step reasoning errors."
+        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
       },
       "headlines": [
+        {
+          "id": "c0a448d904d78db7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币",
+          "title_en": "North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+          "source": "Wall Street Journal",
+          "author": "Sam Kessler and Emma Scott",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_5c756a2dd7349793.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_5c756a2dd7349793.jpg",
+          "published_at": "2026-12-26T02:50:01+00:00",
+          "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+          "event_summary_zh": "华尔街日报》的一项调查发现，10 月份发生的价值 60 亿美元的币安盗窃案并不是朝鲜特工第一次入侵全球最大的加密货币交易所。甚至在记录被盗之前（发生在员工被引诱在公司笔记本电脑上下载恶意软件之后），一个单独的 North K",
+          "event_summary_en": "October’s $6 billion Binance heist wasn’t the first time North Korean operatives breached the world’s largest cryptocurrency exchange, a Wall Street Journal investigation found. Even before that record theft—which happened after employees were lured into downloading malware on their corporate laptops—a separate North Korean crew had compromised the computers of at least five Binance workers, including two executives, in previously undisclosed intrusions dating back nearly a year. The Journal u",
+          "core_facts_zh": [
+            "【核心事件】萨姆·凯斯勒和艾玛·斯科特：朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币",
+            "【关键数据与实测】《华尔街日报》的一项调查发现，10 月份发生的价值 60 亿美元的币安盗窃案并不是朝鲜特工第一次入侵全球最大的加密货币交易所。",
+            "【各方立场与态度】朝鲜黑客利用美国人工智能窃取面孔、文件和加密货币。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Sam Kessler and Emma Scott: North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+            "[Context & Motivation] October’s $6 billion Binance heist wasn’t the first time North Korean operatives breached the world’s largest cryptocurrency exchange, a Wall Street Journal investigation found.",
+            "[Key Metrics] Authorities in Japan, the United States, Australia and Germany now say North Korean operators used fake faces and identities to drain $10.",
+            "[Key Position & Outlook] North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "03278c3aef6a6df5",
           "tag_zh": "⚡ 职场提效",
@@ -92,41 +119,12 @@
           ],
           "industry_impact_zh": "该法案将管制焦点从单纯的成品芯片进一步下沉至光刻机等核心设备的后期维护与零配件供应链，直接切断中国利用成熟制程设备通过巨额补贴曲线突破先进逻辑芯片的路径。随着盟国设备维护服务被纳入博弈筹码，未来中国本土半导体产业链对老旧设备的自研备件替代和供应链国产化进程将面临极其严峻的极限压力测试。",
           "industry_impact_en": "By shifting the control frontier from finished chips to the servicing and maintenance of legacy lithography equipment, the legislation targets the loophole of using mature DUV machines for advanced node production via massive subsidies. This strategic move forces China's semiconductor supply chain into an unprecedented stress test regarding indigenous spare parts replacement and domestic tool self-sufficiency."
-        },
-        {
-          "id": "ea9fe2a19901228b",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "卡耐基梅隆大学推出开源电脑操作AI代理工具FlashCUA",
-          "title_en": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_b59c9d6683bbf6c9.jpg",
-          "published_at": "2026-12-25T19:35:47+00:00",
-          "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
-          "event_summary_zh": "卡耐基梅隆大学研究人员推出开源工具FlashCUA，使通用视觉语言模型能够以两倍于OpenAI Skydive的速度实时控制计算机",
-          "event_summary_en": "Carnegie Mellon University researchers have unveiled FlashCUA, an open-source toolkit enabling vision-language models to control computers in real-time. By compressing command formats and optimizing frame transmission, the system allows Qwen4-35B-A3B on a single Nvidia B300 GPU to achieve a response time of about 100 milliseconds per step, roughly twice as fast as OpenAI's Skydive agent.",
-          "core_facts_zh": [
-            "【核心事件】卡耐基梅隆大学研究团队：发布开源AI电脑操作工具FlashCUA，实现基准测试中单卡高效运行",
-            "【起因与机理】突破当前AI代理在实时计算机交互中的速度瓶颈与高昂硬件开销",
-            "【关键数据与实测】核心架构与模型参数：采用紧凑指令格式与增量截图传输，Qwen4-35B-A3B单卡响应达100毫秒每步。",
-            "【各方立场与态度】部署门槛与开源协议：遵循Apache 2.0协议开源，但因极速带来的系统误判问题尚不建议直接用于生产环境。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Carnegie Mellon University research team (Open-source technology release): Released FlashCUA, an open-source AI computer control toolkit optimized for single-GPU execution",
-            "[Root Cause & Mechanism] To overcome latency bottlenecks and high computational costs in real-time computer-use AI agents",
-            "[Key Metrics] Core architecture & parameters: Compact command format and incremental screen capture, achieving 100ms per step with Qwen4-35B-A3B.",
-            "[Key Position & Outlook] Deployment threshold & license: Released under Apache 2.0, though unsuited for production yet due to rapid execution errors."
-          ],
-          "industry_impact_zh": "FlashCUA通过精简通信协议与流式帧捕获绕过了传统UI代理的延迟痛点，大幅降低了端侧多模态模型落地的硬件门槛。该开源方案为行业打破闭源巨头在GUI自动化领域的垄断提供了可行路径，但模型因响应过快导致的指令重复与系统误判问题表明，端侧实时Agent仍需专门的强化学习对齐训练。",
-          "industry_impact_en": "FlashCUA bypasses traditional UI agent latency bottlenecks through streamlined communication protocols and pipelined frame capture, lowering the hardware barrier for edge multi-modal model deployment. This open-source alternative challenges proprietary GUI automation monopolies, though execution errors caused by hyper-responsiveness highlight the ongoing need for specialized alignment training in edge real-time agents."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-26 02:41:48 UTC",
+      "updated_at": "2026-12-26 03:16:53 UTC",
       "author": "adilinthewild",
       "author_handle": "@adilinthewild",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +158,7 @@
           "topic_en": "adilinthewild",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.74,
+          "value_score": 163.33,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136589932369936385/img/KV0a5UYTqDrjGK6v.jpg",
@@ -198,7 +196,7 @@
           "topic_en": "AI Hardware",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.66,
+          "value_score": 160.25,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136477077704454144/img/bZio6xpBwXuIEfhh.jpg",
@@ -236,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.44,
+          "value_score": 150.74,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136536032937988096/img/cedVfKzX6ABIUJeC.jpg"
@@ -273,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.84,
+          "value_score": 150.43,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136316306991562752/img/KfTQu0EmBopx1RU6.jpg",
@@ -311,7 +309,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.19,
+          "value_score": 147.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136348953310625792/img/NouvJW28AekrOIX_.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136348953310625792/img/NouvJW28AekrOIX_.jpg"
@@ -327,58 +325,21 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "235.5k",
+            "views": "242.8k",
             "likes": "2.6k",
-            "comments": "128",
-            "retweets": "257",
+            "comments": "133",
+            "retweets": "265",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-25T06:31:20+00:00",
           "url": "https://x.com/singularity_bly/status/2136349054988701840"
-        },
-        {
-          "id": "80817aa0071d3b70",
-          "name": "Elon Musk",
-          "handle": "@elonmusk",
-          "role_zh": "xAI 创始人 / 特斯拉 CEO",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg",
-          "topic_zh": "Elon Musk 动态",
-          "topic_en": "Elon Musk",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 147.81,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2136220697630490624/img/XYQhH8IwuXH5PYy8.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2136220697630490624/vid/avc1/1320x2304/3paQvlICyStOuCcB.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "埃隆·马斯克在社交平台回忆自己与同窗好友罗宾从宾夕法尼亚大学一同驱车前往斯坦福大学的往事。",
-          "event_context_en": "Tech entrepreneur Elon Musk shared on social media that he and his physics classmate Robin road-tripped together from the University of Pennsylvania to Stanford after both being accepted into the same graduate school. While Robin continued his academic studies, Musk dropped out to establish an internet company.",
-          "quote_zh": "埃隆·马斯克回忆早期求学经历。",
-          "quote_en": "Robin and I, who were friends & physics classmates, road-tripped together from UPenn to Stanford, as we had both chosen the same grad school. He continued his studies and I dropped out to start an Int",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "1.8M",
-            "likes": "11.4k",
-            "comments": "804",
-            "retweets": "911",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-25T15:43:02+00:00",
-          "url": "https://x.com/elonmusk/status/2136487893002559619"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-26 02:41:48 UTC",
+      "updated_at": "2026-12-26 03:16:53 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
