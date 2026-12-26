@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-26 04:23:14 UTC` | **代码文件**: `177` 个 | **索引符号**: `2483` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-26 04:42:12 UTC` | **代码文件**: `177` 个 | **索引符号**: `2483` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -135,7 +135,7 @@
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
 
 - [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (253.6 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
-- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (33.0 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
+- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (33.7 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
 - [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (31.7 KB): `is_strictly_economic_finance_article, score_news_article`
 - [`public/fin-desk-9k4x7m/desk.js`](../public/fin-desk-9k4x7m/desk.js) (40.1 KB): `escapeHtml, formatTime, isValidImage, applyStaticLabels, setTxt...`
 
@@ -261,9 +261,9 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`328.3 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.66 MB`)
-- **`data/archive_news.json`** (`76.74 MB`)
-- **`data/curated_column_highlights.json`** (`44.8 KB`)
+- **`data/archive_celebrity.json`** (`19.67 MB`)
+- **`data/archive_news.json`** (`76.75 MB`)
+- **`data/curated_column_highlights.json`** (`43.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
@@ -273,22 +273,22 @@
 - **`data/knowledge_graph.json`** (`102.0 KB`)
 - **`data/latest_news.json`** (`27.16 MB`)
 - **`data/latest_wechat.json`** (`56.3 KB`)
-- **`data/master_archive.json`** (`90.27 MB`)
-- **`data/processed_news_ledger.json`** (`16.05 MB`)
+- **`data/master_archive.json`** (`90.28 MB`)
+- **`data/processed_news_ledger.json`** (`16.06 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`20.6 KB`)
-- **`public/data/latest_news.json`** (`690.2 KB`)
+- **`data/topic_focus.json`** (`28.5 KB`)
+- **`public/data/latest_news.json`** (`689.9 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.57 MB`)
+- **`data/finance/archive_finance_news.json`** (`12.58 MB`)
 - **`data/finance/finance_ledger.json`** (`13.08 MB`)
-- **`data/finance/finance_signals.jsonl`** (`41.3 KB`)
-- **`data/finance/finance_signals_feed.json`** (`42.6 KB`)
+- **`data/finance/finance_signals.jsonl`** (`23.6 KB`)
+- **`data/finance/finance_signals_feed.json`** (`24.9 KB`)
 - **`data/finance/latest_finance_news.json`** (`3.24 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`42.6 KB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`24.9 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.50 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `54.12 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `54.18 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

@@ -314,6 +314,18 @@ def sync_finance_signals(
                     if _is_clean_okx_signal(s)
                 ]
                 merged = merge_deduplicated_signals(cloud_signals, existing_signals, max_items=150)
+                if remote_payload.get("tradable_only"):
+                    merged = [
+                        s for s in merged
+                        if str(s.get("sector") or "").lower() != "deals"
+                        and str(s.get("evidence_tier") or "").upper() != "NOISE"
+                        and not s.get("is_opinion_or_video")
+                        and not s.get("is_retrospective_or_roundup")
+                        and not s.get("is_non_market_story")
+                        and not s.get("is_price_stub")
+                        and not s.get("is_watch_stub")
+                        and not s.get("summary_mismatch_blocked")
+                    ]
 
                 prev_digest = _signals_digest(existing_local.get("signals") or []) if existing_local.get("signals") else ""
                 new_digest = _signals_digest(merged)
@@ -359,6 +371,7 @@ def sync_finance_signals(
                     out_doc = {
                         "schema_version": remote_schema,
                         "asset_sentiment_convention": remote_conv,
+                        "tradable_only": bool(remote_payload.get("tradable_only", False)),
                         "updated_at": cloud_updated_at,
                         "sync_source": "cloud_200",
                         "total_count": len(merged),
