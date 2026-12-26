@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-26 04:42:12 UTC` | **代码文件**: `177` 个 | **索引符号**: `2483` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-26 05:58:45 UTC` | **代码文件**: `177` 个 | **索引符号**: `2484` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -135,7 +135,7 @@
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
 
 - [`scripts/finance_news_pipeline.py`](../scripts/finance_news_pipeline.py) (253.6 KB): `load_env_file, atomic_write_json, atomic_write_jsonl, load_json_safe, make_finance_id...`
-- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (33.7 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
+- [`scripts/finance_local_feed.py`](../scripts/finance_local_feed.py) (35.9 KB): `sync_finance_signals, load_finance_signals, get_market_sentiment_snapshot, main`
 - [`scripts/news_quality_scorer.py`](../scripts/news_quality_scorer.py) (31.7 KB): `is_strictly_economic_finance_article, score_news_article`
 - [`public/fin-desk-9k4x7m/desk.js`](../public/fin-desk-9k4x7m/desk.js) (40.1 KB): `escapeHtml, formatTime, isValidImage, applyStaticLabels, setTxt...`
 

@@ -87,6 +87,7 @@ FINANCE_SIGNALS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "finance_s
 FINANCE_FULL_NEWS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
 LOCAL_OKX_SIGNALS_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_signals.json")
 LOCAL_OKX_STATE_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_state.json")
+LOCAL_OKX_LOG_PATH = os.path.join(WORKSPACE_DIR, "data", "finance", "local_okx_sync.log")
 PUBLIC_DIR = os.path.join(WORKSPACE_DIR, "public")
 
 _IMPACT_RANK: Dict[str, int] = {"low": 1, "medium": 2, "high": 3}
@@ -273,6 +274,7 @@ def sync_finance_signals(
             or (not _is_v2_compliant_feed(shared_existing_pre))
             or (local_existing_pre.get("asset_sentiment_convention") != shared_existing_pre.get("asset_sentiment_convention"))
             or (local_upd_pre is not None and (shared_upd_pre is None or shared_upd_pre < local_upd_pre))
+            or (shared_upd_pre is not None and (local_upd_pre is None or local_upd_pre < shared_upd_pre))
         )
         etag = "" if schema_outdated else str(state.get("etag") or "")
         code, remote_payload, new_etag, err_msg = _fetch_remote_signals(remote_url, etag=etag)
@@ -330,6 +332,8 @@ def sync_finance_signals(
                 prev_digest = _signals_digest(existing_local.get("signals") or []) if existing_local.get("signals") else ""
                 new_digest = _signals_digest(merged)
                 prev_conv = existing_local.get("asset_sentiment_convention")
+                local_upd_cur = _parse_iso(existing_local.get("updated_at"))
+                cloud_newer = bool(cloud_upd is not None and (local_upd_cur is None or cloud_upd > local_upd_cur))
                 schema_changed = (
                     str(existing_local.get("schema_version") or "") != remote_schema
                     or prev_conv != remote_conv
@@ -337,6 +341,7 @@ def sync_finance_signals(
                 wrote_disk = (
                     (new_digest != prev_digest)
                     or schema_changed
+                    or cloud_newer
                     or (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
                 )
                 cloud_updated_at = str(remote_payload.get("updated_at") or now_utc.isoformat())
@@ -699,6 +704,32 @@ def _make_handler(signals_path: Optional[str], full_news_path: str, public_dir: 
     return LocalFinanceHandler
 
 
+def _configure_silent_io(log_file: Optional[str] = None, max_bytes: int = 1024 * 1024) -> bool:
+    """Redirect stdout/stderr to a bounded rolling UTF-8 log when running under pythonw.exe or --log-file."""
+    is_headless = (sys.stdout is None) or (sys.stderr is None)
+    target = log_file or (LOCAL_OKX_LOG_PATH if is_headless else "")
+    if not target:
+        return False
+    os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+    if os.path.exists(target) and os.path.getsize(target) > max_bytes:
+        try:
+            with open(target, "rb") as rf:
+                rf.seek(-min(os.path.getsize(target), max_bytes // 5), os.SEEK_END)
+                tail = rf.read()
+            tmp_log = f"{target}.tmp"
+            with open(tmp_log, "wb") as wf:
+                wf.write(tail)
+            os.replace(tmp_log, target)
+        except Exception:
+            pass
+    fh = open(target, "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None or log_file:
+        sys.stdout = fh
+    if sys.stderr is None or log_file:
+        sys.stderr = fh
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Local OKX finance signal feed SDK, A+B hybrid sync & loopback HTTP server.")
     parser.add_argument("--sync", action="store_true", help="Run one-shot A+B hybrid sync (Cloud ETag -> Local Lite failover)")
@@ -709,10 +740,13 @@ def main() -> None:
     parser.add_argument("--max-cloud-age-hours", type=float, default=2.5, help="Max cloud feed age before local failover (default: 2.5h)")
     parser.add_argument("--watch", action="store_true", help="Run A+B hybrid Fast-Wire sync continuously on an interval")
     parser.add_argument("--interval-minutes", type=float, default=3.0, help="Hybrid sync watch interval in minutes (default: 3)")
+    parser.add_argument("--log-file", type=str, default="", help="Optional rolling UTF-8 log path for silent background execution")
     parser.add_argument("--check", action="store_true", help="Print current market pulse & sample OKX signals")
     parser.add_argument("--serve", action="store_true", help="Start loopback HTTP server on 127.0.0.1")
     parser.add_argument("--port", type=int, default=8788, help="Loopback server port (default: 8788)")
     args = parser.parse_args()
+
+    is_silent_log = _configure_silent_io(args.log_file or None)
 
     if args.watch:
         interval_sec = max(60.0, float(args.interval_minutes) * 60.0)
@@ -724,9 +758,9 @@ def main() -> None:
                     fast_local=not args.cloud_only,
                     google_news_interval_minutes=args.google_news_interval_minutes,
                 )
-                print(json.dumps(res, ensure_ascii=False), flush=True)
+                print(f"[{datetime.now(timezone.utc).isoformat()}] {json.dumps(res, ensure_ascii=False)}", flush=True)
             except BaseException as exc:
-                print(f"[HybridSync WATCH ERROR] {exc}", flush=True)
+                print(f"[{datetime.now(timezone.utc).isoformat()}] [HybridSync WATCH ERROR] {exc}", flush=True)
                 traceback.print_exc()
             time.sleep(interval_sec)
     elif args.sync or args.fast_sync or args.force_local:
@@ -736,7 +770,10 @@ def main() -> None:
             fast_local=args.fast_sync,
             google_news_interval_minutes=args.google_news_interval_minutes,
         )
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        if is_silent_log:
+            print(f"[{datetime.now(timezone.utc).isoformat()}] {json.dumps(res, ensure_ascii=False)}", flush=True)
+        else:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
     elif args.serve:
         handler = _make_handler(None, FINANCE_FULL_NEWS_PATH, PUBLIC_DIR)
         server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
@@ -755,4 +792,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException as exc:
+        _configure_silent_io(None)
+        print(f"[{datetime.now(timezone.utc).isoformat()}] [FinanceLocalFeed FATAL SELF-HEAL] {exc}", flush=True)
+        traceback.print_exc()
+        sys.exit(0)

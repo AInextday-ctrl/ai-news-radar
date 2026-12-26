@@ -37,12 +37,14 @@ scripts/*
 !scripts/free_alternatives_crawler.py
 !scripts/finance_news_pipeline.py
 !scripts/finance_local_feed.py
+!scripts/setup_finance_sync_task.ps1
 !scripts/news_quality_scorer.py
 !scripts/sync_gemini_models.py
 
 # Local-only OKX finance sync runtime state
 data/finance/local_*.json
 data/finance/local_*.jsonl
+data/finance/local_*.log
 data/finance/cloud_rss_etag_cache.json
 
 # Node
