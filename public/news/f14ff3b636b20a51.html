@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Google Builds a Data Center Supply Chain AI… | AI News Radar</title>
+  <meta name="description" content="The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and">
+  <meta name="ainr-tags" content="📰 Industry News, news, Google Blog, How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP, , , Hacker News">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/f14ff3b636b20a51">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/f14ff3b636b20a51">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="How Google Builds a Data Center Supply Chain AI… | AI News Radar">
+  <meta property="og:description" content="The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and">
+  <meta property="og:image" content="https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg">
+  <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <meta name="twitter:title" content="How Google Builds a Data Center Supply Chain AI… | AI News Radar">
+  <meta name="twitter:description" content="The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and">
+  <meta name="twitter:image" content="https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg">
+  <meta property="twitter:image" content="https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg">
+  <meta name="twitter:image:alt" content="How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP">
+  <meta name="citation_publication_date" content="2026-12-25">
+  <meta name="citation_author" content="Google Blog">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/f14ff3b636b20a51">
+  <meta name="citation_abstract" content="The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+"item": "https://ainewsradar.xyz/news/f14ff3b636b20a51"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+"description": "The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and",
+"image": [
+"https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg"
+],
+"url": "https://ainewsradar.xyz/news/f14ff3b636b20a51",
+"datePublished": "2026-12-25T17:35:19Z",
+"dateModified": "2026-12-25T17:35:19Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/f14ff3b636b20a51",
+"articleSection": "Artificial Intelligence",
+"articleBody": "### The Challenge: Reconciling 100+ Data Sources Across Disconnected Systems\n\nData centers depend on thousands of long-lead electrical and mechanical assets like chillers, generators, and transformers moving across ERP purchase orders, supplier commit portals, master agreements, engineering Bills of Materials (BOMs), and shifting construction schedules. Unlike commodity IT hardware, heavy infrastructure has 9-to-12+ month manufacturing lead times, so one missing equipment batch can delay server hall readiness.\n\nPlanning and tracking these assets spans 100+ data sources across more than a dozen operational, planning, and commercial systems , creating two parallel bottlenecks:\n\nFor operations teams: Answering cross-system questions like \"Do we have enough chillers ordered and committed for our upcoming campus readiness date?\" requires reconciling disconnected systems where small sync gaps easily slip through.\n\nFor engineering builders: Standing up custom dashboards, alerts, or workflow tools means hunting down authoritative tables across countless data sources, requesting disparate access, and manually teaching coding agents how to map complex schemas and unwritten business rules into application code.\n\nTo solve both bottlenecks, we built an internal supply chain AI platform on Google Cloud using Agent Development Kit (ADK) , Gemini 4 Hydrogen , BigQuery , Spanner , agent search in Gemini , and Model Context Protocol (MCP) . Within weeks of launch, the platform caught an unflagged, multi-unit chiller shortfall ahead of a major campus build and gave engineers a governed Remote MCP layer to ship internal tools significantly faster than traditional cycles.\n\n### Architecture: One Governed Semantic Layer for Operators and Builders\n\nAs shown above, one governed layer serves both operations chat sessions and IDE coding agents. Every request passes through the same entry-boundary two-tier IAM guardrail before the ADK orchestrator resolves schemas, concepts, or tools.\n\n### Concept-First Semantic Routing and Deterministic Contracts\n\nDumping dozens of wide ERP, planning, and BOM schemas into a monolithic prompt leads to hallucinated joins, missed mandatory filters (such as purchasing org codes or latest-snapshot flags), and brittle generated code. Instead, every workflow starts with a concept-first semantic router . Business concepts (multi-channel supplier deliveries, need-by date reconciliation, BOM should-cost modeling) live as versioned semantic contracts encoding authoritative tables, mandatory WHERE filters, snapshot pinning, and source precedence.\n\nWhen an operator or coding agent asks for supplier deliveries across direct and integrator channels, the semantic contract enforces a 4-channel UNION ALL with server-side COUNT(DISTINCT site) rather than letting the model query a single table or deduplicate site lists in prose.\n\n### Hybrid Grounding: AST-Validated SQL and Parallel Map-Reduce Search\n\nEnterprise supply chain truth spans both structured ledgers and unstructured contracts, so ADK orchestrates two complementary paths:\n\nStructured Transactional Path: Every generated GoogleSQL query passes through a sqlglot AST translator and validator before hitting Spanner or BigQuery, enforcing strict column qualification, snapshot pinning, and automatic retry-with-repair on syntax or schema edge cases.\n\nParallel Map-Reduce Document Path: For broad contract audits (such as scanning executed agreements for payment milestones or liability terms), ADK narrows candidates via agent search in Gemini, then fans out parallel workers over Cloud Storage to extract structured JSON fields (trigger event, tranche percentage, net days, verbatim clause) while deterministic Python aggregates and validates the results.\n\n### Entry-Boundary Two-Tier IAM and Remote MCP\n\nWe exposed the exact same ADK semantic router, schema catalog, and guarded SQL tools over a hosted Remote MCP server and agent plugin behind corporate SSO and two-tier IAM :\n\nOne governed boundary serves two audiences at once. Operations teams get an interactive assistant and Control Tower that audits live data without autonomously overwriting plans. Meanwhile, engineers and analysts building custom dashboards, alerts, or pipelines inside AI-assisted IDEs connect directly to the Remote MCP server: their coding agents automatically discover authoritative tables, inspect exact column grain and business guardrails, and test queries under the developer's IAM tier, turning weeks of manual schema discovery into minutes.\n\n### Proven in Practice\n\n### Catching Critical Supply Chain Gaps\n\nIn its first weeks of production rollout, the platform proved its value as an automated cross-system auditor. After early site allocations on a bulk chiller order, an upstream planning sync silently dropped direct-to-site rows from a forward-looking view, double-counting dozens of already-delivered units as available buffers for an upcoming campus. Using the ADK agent, a Supply Chain Manager and Supply Planner reconciled ERP purchase orders, live supplier receipts, delivery issue tickets, and planning records in a single pass. The agent immediately flagged the unprojected shortfall and itemized every direct-shipped unit for human verification, allowing leadership to amend the purchase order and reallocate buffer units months ahead of campus readiness.\n\n### Accelerating Engineering Velocity and Self-Service Tooling\n\nExposing that exact same ADK semantic catalog over Remote MCP also accelerated internal tooling development. Teams can move from an operational idea to working dashboards, automated alerts, and custom workflows significantly faster than traditional engineering cycles, inheriting governed schemas and security controls by default.\n\nThe same self-service foundation transformed commercial cost modeling for data center equipment. Instead of manually flattening multi-level engineering Bills of Materials and reconciling vendor lump-sum quotes against contract price lists, category business teams built a live BOM-centric pricing engine on the governed data layer. Analysts select any top-level assembly to pull authoritative BOM quantities, apply contracted Schedules of Rates automatically, and flag missing BOM lines before PO release. On that same layer, teams also built regional agentic dashboards reconciling purchase orders, supply plans, and approvals under human confirmation, cutting manual review time while holding vendors to transparent, line-level pricing.\n\nTreat Semantic Contracts as First-Class Code: Encode domain rules, snapshot pinning, and table precedence in a versioned catalog rather than hoping an LLM infers them from raw schemas.\n\nBuild the Semantic Layer Once, Serve Both Operators and Coding Agents: Exposing ADK tools and tiered IAM policies over Remote MCP turns a chat assistant into an organization-wide developer velocity engine inside AI-assisted IDEs.\n\nUse LLMs for Unstructured Extraction, Never for Exact Math: Let Gemini and ADK parse contracts and notes into structured schemas, then hand sums, variance checks, and ownership routing to deterministic Python and SQL.\n\nDesign for Auditability from Day One: In supply chain and finance, an answer without provenance is unusable. Always surface the source table, snapshot date, and exact document clause alongside every insight.\n\nTo build production multi-agent systems with deterministic control and governed enterprise grounding, explore the Agent Development Kit (ADK) documentation and the ADK Python GitHub repository , along with BigQuery meets Google ADK & MCP .",
+"wordCount": 1059,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Google Blog, Google, Large Language Model, Autonomous Agent",
+"isBasedOn": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "Google",
+"sameAs": "https://en.wikipedia.org/wiki/Google"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+},
+{
+"@type": "Thing",
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+},
+{
+"@type": "Thing",
+"name": "Autonomous Agent",
+"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Google Cloud supply chain and engineering teams: Built an AI platform using ADK and MCP to integrate 100+ data sources, enabling concept-first semantic routing and automated supply chain monitoring Overcome supply chain bottlenecks and data silos caused by 9-12 month manufacturing lead times for heavy infrastructure assets Core architecture: Integrated ADK, Gemini models, BigQuery, and Model Context Protocol (MCP). Deployment results: Enabled concept-first semantic routing, intercepting unflagged equipment shortfalls within weeks."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "This implementation demonstrates the enterprise production value of the Model Context Protocol (MCP) and Agent Development Kits (ADK) within complex industrial supply chains. By wrapping heterogeneous ERPs and engineering BOMs into a governed semantic routing layer, enterprises can mitigate foundation model hallucinations in multi-source data queries, carving out a reliable compliance path for AI agents to penetrate core industrial enterprise systems."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/f14ff3b636b20a51" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg" alt="How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              Primary Source: Google Blog
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Nick Roan, Nestor Trejo Gimenez</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and the Model Context Protocol (MCP). The platform successfully unifies over 100 data sources spanning 9-to-12-month manufacturing cycles for electromechanical assets like chillers and generators. By implementing a concept-first semantic routing layer, the platform caught an unflagged chiller shortfall within weeks of launch while significantly accelerating the delivery of internal engineering tools.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Google Cloud supply chain and engineering teams: Built an AI platform using ADK and MCP to integrate 100+ data sources, enabling concept-first semantic routing and automated supply chain monitoring</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Overcome supply chain bottlenecks and data silos caused by 9-12 month manufacturing lead times for heavy infrastructure assets</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Core architecture: Integrated ADK, Gemini models, BigQuery, and Model Context Protocol (MCP).</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Deployment results: Enabled concept-first semantic routing, intercepting unflagged equipment shortfalls within weeks.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Google Blog Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/banner_hydrogen_1600x900.original.jpg" alt="banner_hydrogen_1600x900" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 banner_hydrogen_1600x900
+                </figcaption>
+            </figure>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>The Challenge: Reconciling 100+ Data Sources Across Disconnected Systems</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Data centers depend on thousands of long-lead electrical and mechanical assets like chillers, generators, and transformers moving across ERP purchase orders, supplier commit portals, master agreements, engineering Bills of Materials (BOMs), and shifting construction schedules. Unlike commodity IT hardware, heavy infrastructure has 9-to-12+ month manufacturing lead times, so one missing equipment batch can delay server hall readiness.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Planning and tracking these assets spans 100+ data sources across more than a dozen operational, planning, and commercial systems , creating two parallel bottlenecks:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For operations teams: Answering cross-system questions like &quot;Do we have enough chillers ordered and committed for our upcoming campus readiness date?&quot; requires reconciling disconnected systems where small sync gaps easily slip through.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For engineering builders: Standing up custom dashboards, alerts, or workflow tools means hunting down authoritative tables across countless data sources, requesting disparate access, and manually teaching coding agents how to map complex schemas and unwritten business rules into application code.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To solve both bottlenecks, we built an internal supply chain AI platform on Google Cloud using Agent Development Kit (ADK) , Gemini 4 Hydrogen , BigQuery , Spanner , agent search in Gemini , and Model Context Protocol (MCP) . Within weeks of launch, the platform caught an unflagged, multi-unit chiller shortfall ahead of a major campus build and gave engineers a governed Remote MCP layer to ship internal tools significantly faster than traditional cycles.</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Architecture: One Governed Semantic Layer for Operators and Builders</span>
+            </h3>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/diagram_1_architecture_hydrogen_1600w.original.jpg" alt="diagram_1_architecture_hydrogen_1600w" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 diagram_1_architecture_hydrogen_1600w
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">As shown above, one governed layer serves both operations chat sessions and IDE coding agents. Every request passes through the same entry-boundary two-tier IAM guardrail before the ADK orchestrator resolves schemas, concepts, or tools.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Concept-First Semantic Routing and Deterministic Contracts</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Dumping dozens of wide ERP, planning, and BOM schemas into a monolithic prompt leads to hallucinated joins, missed mandatory filters (such as purchasing org codes or latest-snapshot flags), and brittle generated code. Instead, every workflow starts with a concept-first semantic router . Business concepts (multi-channel supplier deliveries, need-by date reconciliation, BOM should-cost modeling) live as versioned semantic contracts encoding authoritative tables, mandatory WHERE filters, snapshot pinning, and source precedence.</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/diagram_2_comparison_v2_1600x900.original.jpg" alt="diagram_2_comparison_v2_1600x900" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 diagram_2_comparison_v2_1600x900
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">When an operator or coding agent asks for supplier deliveries across direct and integrator channels, the semantic contract enforces a 4-channel UNION ALL with server-side COUNT(DISTINCT site) rather than letting the model query a single table or deduplicate site lists in prose.</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Hybrid Grounding: AST-Validated SQL and Parallel Map-Reduce Search</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Enterprise supply chain truth spans both structured ledgers and unstructured contracts, so ADK orchestrates two complementary paths:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Structured Transactional Path: Every generated GoogleSQL query passes through a sqlglot AST translator and validator before hitting Spanner or BigQuery, enforcing strict column qualification, snapshot pinning, and automatic retry-with-repair on syntax or schema edge cases.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Parallel Map-Reduce Document Path: For broad contract audits (such as scanning executed agreements for payment milestones or liability terms), ADK narrows candidates via agent search in Gemini, then fans out parallel workers over Cloud Storage to extract structured JSON fields (trigger event, tranche percentage, net days, verbatim clause) while deterministic Python aggregates and validates the results.</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Entry-Boundary Two-Tier IAM and Remote MCP</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">We exposed the exact same ADK semantic router, schema catalog, and guarded SQL tools over a hosted Remote MCP server and agent plugin behind corporate SSO and two-tier IAM :</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/table_1_iam_access_tiers_4x3_1.original.jpg" alt="table_1_iam_access_tiers_4x3 (1)" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 table_1_iam_access_tiers_4x3 (1)
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">One governed boundary serves two audiences at once. Operations teams get an interactive assistant and Control Tower that audits live data without autonomously overwriting plans. Meanwhile, engineers and analysts building custom dashboards, alerts, or pipelines inside AI-assisted IDEs connect directly to the Remote MCP server: their coding agents automatically discover authoritative tables, inspect exact column grain and business guardrails, and test queries under the developer&#x27;s IAM tier, turning weeks of manual schema discovery into minutes.</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Proven in Practice</span>
+            </h3>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Catching Critical Supply Chain Gaps</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In its first weeks of production rollout, the platform proved its value as an automated cross-system auditor. After early site allocations on a bulk chiller order, an upstream planning sync silently dropped direct-to-site rows from a forward-looking view, double-counting dozens of already-delivered units as available buffers for an upcoming campus. Using the ADK agent, a Supply Chain Manager and Supply Planner reconciled ERP purchase orders, live supplier receipts, delivery issue tickets, and planning records in a single pass. The agent immediately flagged the unprojected shortfall and itemized every direct-shipped unit for human verification, allowing leadership to amend the purchase order and reallocate buffer units months ahead of campus readiness.</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>Accelerating Engineering Velocity and Self-Service Tooling</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Exposing that exact same ADK semantic catalog over Remote MCP also accelerated internal tooling development. Teams can move from an operational idea to working dashboards, automated alerts, and custom workflows significantly faster than traditional engineering cycles, inheriting governed schemas and security controls by default.</p>
+
+<figure class="my-8 mx-auto w-fit max-w-full flex flex-col items-center">
+              <img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/diagram_3_adk_mcp_workflow_1600x900.original.jpg" alt="diagram_3_adk_mcp_workflow_1600x900" class="w-auto max-w-full h-auto max-h-[680px] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:shadow-md block" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){if(this.naturalWidth<80||this.naturalHeight<80||(this.naturalWidth/this.naturalHeight>5.5&&this.naturalHeight<180)){var f=this.closest('figure');if(f)f.remove();return;}if(this.naturalHeight>this.naturalWidth*1.15){this.style.maxWidth='min(100%,420px)';}else if(Math.abs(this.naturalHeight-this.naturalWidth)<=this.naturalWidth*0.15){this.style.maxWidth='min(100%,520px)';}}" onerror="var f=this.closest('figure');if(f)f.remove();" />
+              <figcaption class="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400 text-center max-w-full font-medium leading-snug">
+                  📷 diagram_3_adk_mcp_workflow_1600x900
+                </figcaption>
+            </figure>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The same self-service foundation transformed commercial cost modeling for data center equipment. Instead of manually flattening multi-level engineering Bills of Materials and reconciling vendor lump-sum quotes against contract price lists, category business teams built a live BOM-centric pricing engine on the governed data layer. Analysts select any top-level assembly to pull authoritative BOM quantities, apply contracted Schedules of Rates automatically, and flag missing BOM lines before PO release. On that same layer, teams also built regional agentic dashboards reconciling purchase orders, supply plans, and approvals under human confirmation, cutting manual review time while holding vendors to transparent, line-level pricing.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Treat Semantic Contracts as First-Class Code: Encode domain rules, snapshot pinning, and table precedence in a versioned catalog rather than hoping an LLM infers them from raw schemas.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Build the Semantic Layer Once, Serve Both Operators and Coding Agents: Exposing ADK tools and tiered IAM policies over Remote MCP turns a chat assistant into an organization-wide developer velocity engine inside AI-assisted IDEs.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Use LLMs for Unstructured Extraction, Never for Exact Math: Let Gemini and ADK parse contracts and notes into structured schemas, then hand sums, variance checks, and ownership routing to deterministic Python and SQL.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Design for Auditability from Day One: In supply chain and finance, an answer without provenance is unusable. Always surface the source table, snapshot date, and exact document clause alongside every insight.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To build production multi-agent systems with deterministic control and governed enterprise grounding, explore the Agent Development Kit (ADK) documentation and the ADK Python GitHub repository , along with BigQuery meets Google ADK &amp; MCP .</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This implementation demonstrates the enterprise production value of the Model Context Protocol (MCP) and Agent Development Kits (ADK) within complex industrial supply chains. By wrapping heterogeneous ERPs and engineering BOMs into a governed semantic routing layer, enterprises can mitigate foundation model hallucinations in multi-source data queries, carving out a reliable compliance path for AI agents to penetrate core industrial enterprise systems.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Google Blog</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/71b0e849cc3e5f38" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/ft_d15fa2e21708.webp" alt="China’s robot takeover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">China’s robot takeover</h4>
+            </a>
+            
+            <a href="/news/b8a541ef379c2601" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?</h4>
+            </a>
+            
+            <a href="/news/c1f299c91f864fc5" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_509c444a3fd9628d.webp" alt="Dutch court orders Meta to stop selling its AI smart glasses immediately" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Dutch court orders Meta to stop selling its AI smart glasses immediately</h4>
+            </a>
+            
+            <a href="/news/585fe83fbaeec849" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/reuters_725b935168e0699f.webp" alt="Trump to sign sweeping AI chip and tool export bill despite economic warnings — calls it unnecessary as China threatens ‘resolute countermeasures’" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Reuters</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Trump to sign sweeping AI chip and tool export bill despite economic warnings — calls it unnecessary as China threatens ‘resolute countermeasures’</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "f14ff3b636b20a51",
+      type: "news",
+      title: "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+      snippet: "The Google Cloud team has built an internal supply chain AI platform utilizing the Agent Development Kit (ADK), Gemini models, BigQuery, Spanner, and",
+      url: window.location.href,
+      image_url: "https://ainewsradar.xyz/images/googleblog_26e7a606eb42.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
