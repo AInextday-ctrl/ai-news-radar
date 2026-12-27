@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-27 01:17:07 UTC",
+  "generated_at": "2026-12-27 02:14:50 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-27 01:17:08 UTC",
+      "updated_at": "2026-12-27 02:14:50 UTC",
       "headline_item": {
-        "id": "5b5d8490b9421a49",
+        "id": "c5bdfd291746a742",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "人工智能带来了一个时代的结束：软件护城河、旧的 IDE、像 SwiftUI 这样的中间件都结束了；开源正在消亡；软件行业将跌入谷底（咖啡因含量高）",
-        "title_en": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry",
-        "source": "High Caffeine Content",
-        "author": "High Caffeine Content",
-        "cover_image": "https://www.highcaffeinecontent.com/images/HCC_logo_256x160.jpg",
-        "image_url": "https://www.highcaffeinecontent.com/images/HCC_logo_256x160.jpg",
-        "published_at": "2026-12-26T20:10:03+00:00",
-        "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
-        "event_summary_zh": "传统IDE和中间件护城河正在消失，开源模式面临转型，软件产业底部逻辑遭遇重构",
-        "event_summary_en": "As large language models drastically lower the barrier to software construction, traditional moats around development tools, middleware, and IDEs are rapidly dissolving. Industry observations indicate that the software industry is shifting its focus from code-writing capacity to proprietary data and business execution, posing severe challenges to open-source ecosystems and legacy SaaS models.",
+        "title_zh": "美参众两院跨党派推行TRACE法案",
+        "title_en": "US bill would require identity checks to download certain AI models",
+        "source": "Hacker News",
+        "author": "rasengan0",
+        "cover_image": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
+        "image_url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
+        "published_at": "2026-12-26T23:38:35Z",
+        "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+        "event_summary_zh": "美国众议员提出TRACE法案，拟强制要求代码托管与开源平台对下载或上传特定境外AI模型的用户实施实名身份认证",
+        "event_summary_en": "US Democratic Representative Josh Gottheimer and Republican Representative John Moolenaar introduced the bipartisan TRACE Act on December 9, requiring platforms like Hugging Face and GitHub to enforce strict identity verification for users uploading or downloading certain AI models originating from foreign entities of concern. The bill mandates individual users to provide names, countries, emails, and phone numbers, while organizational uploaders must furnish beneficial ownership details, extending anti-money laundering disclosure concepts into open-source AI distribution.",
         "core_facts_zh": [
-          "【核心事件】全球软件开发者与技术观察者在全球软件开发与SaaS产业生态：传统软件护城河与IDE工具价值失效，开源与SaaS模式面临解构",
-          "【起因与机理】生成式AI工具极大地压缩了软件构建成本，迫使产业寻找新的商业变现支点",
-          "【关键技术规格】传统IDE、SwiftUI等中间件及软件护城河迅速瓦解。",
-          "【各方立场与态度】产业竞争支点转向非标数据独占性与市场触达能力。"
+          "【核心事件】美国众议员乔什·戈特海默（Josh Gottheimer）与约翰·穆勒纳尔（John Moolenaar）：联名引入《TRACE法案》，强制要求Hugging Face和GitHub等分发平台对下载及上传特定境外AI模型的用户进行KYC实名认证与信息留存",
+          "【起因与机理】防范高风险AI技术外泄、堵住开源模型分发漏洞，并顺应大型科技企业将云端管控延伸至终端分发环节的监管诉求",
+          "【调查与监管诉求】国会跨党派议员推出TRACE法案，矛头直指境外受关注实体的开源AI模型与工具分发渠道。",
+          "【各方立场与态度】将对全球开源AI开发社区的匿名协作机制带来合规冲击，加剧商业闭源厂商的市场竞争优势。"
         ],
         "core_facts_en": [
-          "[Core Event] Global software developers and industry observers: Traditional software moats and IDE values are invalidated, with open-source and SaaS models facing restructuring",
-          "[Root Cause & Mechanism] Generative AI tools drastically compress software creation costs, forcing the industry to seek new monetization pillars",
-          "[Key Fact Detail] Rapid erosion of traditional IDEs, middleware like SwiftUI, and software moats.",
-          "[Key Position & Outlook] Competitive focus shifts to proprietary data exclusivity and market reach."
+          "[Core Event] US Representatives Josh Gottheimer and John Moolenaar: Introduced the bipartisan TRACE Act, mandating platforms like Hugging Face and GitHub to implement KYC identity verification and data retention for users downloading or uploading certain foreign-origin AI models",
+          "[Root Cause & Mechanism] To prevent high-risk AI technology proliferation, close open-source distribution loopholes, and align with big tech lobbying efforts extending cloud-level controls to edge distribution",
+          "[Key Technical Spec] Bipartisan lawmakers introduced the TRACE Act targeting open-source AI model and tool distribution from foreign entities of concern.",
+          "[Key Position & Outlook] Poses significant compliance shocks to open-source anonymous research and structurally advantages commercial proprietary providers."
         ],
-        "industry_impact_zh": "生成式AI彻底逆转了软件产业的供需关系，过去由框架和中间件构筑的技术壁垒已被拉平。未来软件产业的终极价值将全面向具有排他性的高壁垒数据资产和垂直领域网络效应集中。",
-        "industry_impact_en": "Generative AI completely reverses supply-demand dynamics in the software industry, flattening technical barriers once built by frameworks and middleware. The ultimate value of future software will concentrate entirely on exclusive high-barrier data assets and vertical network effects."
+        "industry_impact_zh": "该法案标志着美国对AI技术的监管正从算力基础设施层和商业闭源模型，迅速向开源模型的分发和下载末端渗透。若立法落地，将彻底打破开源社区长期依赖的匿名研究传统，并可能重塑全球AI开源生态，客观上赋予资金雄厚的大型商业云厂商更强烈的生态竞争壁垒。",
+        "industry_impact_en": "The bill marks a significant regulatory shift from compute infrastructure and proprietary cloud APIs down to the open-source model distribution tier. If enacted, it will dismantle the tradition of anonymous research in open-source AI, reshape global developer ecosystems, and structurally advantage well-funded commercial cloud providers over public alternatives."
       },
       "headlines": [
+        {
+          "id": "c5bdfd291746a742",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美参众两院跨党派推行TRACE法案",
+          "title_en": "US bill would require identity checks to download certain AI models",
+          "source": "Hacker News",
+          "author": "rasengan0",
+          "cover_image": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
+          "image_url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
+          "published_at": "2026-12-26T23:38:35Z",
+          "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+          "event_summary_zh": "美国众议员提出TRACE法案，拟强制要求代码托管与开源平台对下载或上传特定境外AI模型的用户实施实名身份认证",
+          "event_summary_en": "US Democratic Representative Josh Gottheimer and Republican Representative John Moolenaar introduced the bipartisan TRACE Act on December 9, requiring platforms like Hugging Face and GitHub to enforce strict identity verification for users uploading or downloading certain AI models originating from foreign entities of concern. The bill mandates individual users to provide names, countries, emails, and phone numbers, while organizational uploaders must furnish beneficial ownership details, extending anti-money laundering disclosure concepts into open-source AI distribution.",
+          "core_facts_zh": [
+            "【核心事件】美国众议员乔什·戈特海默（Josh Gottheimer）与约翰·穆勒纳尔（John Moolenaar）：联名引入《TRACE法案》，强制要求Hugging Face和GitHub等分发平台对下载及上传特定境外AI模型的用户进行KYC实名认证与信息留存",
+            "【起因与机理】防范高风险AI技术外泄、堵住开源模型分发漏洞，并顺应大型科技企业将云端管控延伸至终端分发环节的监管诉求",
+            "【调查与监管诉求】国会跨党派议员推出TRACE法案，矛头直指境外受关注实体的开源AI模型与工具分发渠道。",
+            "【各方立场与态度】将对全球开源AI开发社区的匿名协作机制带来合规冲击，加剧商业闭源厂商的市场竞争优势。"
+          ],
+          "core_facts_en": [
+            "[Core Event] US Representatives Josh Gottheimer and John Moolenaar: Introduced the bipartisan TRACE Act, mandating platforms like Hugging Face and GitHub to implement KYC identity verification and data retention for users downloading or uploading certain foreign-origin AI models",
+            "[Root Cause & Mechanism] To prevent high-risk AI technology proliferation, close open-source distribution loopholes, and align with big tech lobbying efforts extending cloud-level controls to edge distribution",
+            "[Key Technical Spec] Bipartisan lawmakers introduced the TRACE Act targeting open-source AI model and tool distribution from foreign entities of concern.",
+            "[Key Position & Outlook] Poses significant compliance shocks to open-source anonymous research and structurally advantages commercial proprietary providers."
+          ],
+          "industry_impact_zh": "该法案标志着美国对AI技术的监管正从算力基础设施层和商业闭源模型，迅速向开源模型的分发和下载末端渗透。若立法落地，将彻底打破开源社区长期依赖的匿名研究传统，并可能重塑全球AI开源生态，客观上赋予资金雄厚的大型商业云厂商更强烈的生态竞争壁垒。",
+          "industry_impact_en": "The bill marks a significant regulatory shift from compute infrastructure and proprietary cloud APIs down to the open-source model distribution tier. If enacted, it will dismantle the tradition of anonymous research in open-source AI, reshape global developer ecosystems, and structurally advantage well-funded commercial cloud providers over public alternatives."
+        },
         {
           "id": "5b5d8490b9421a49",
           "tag_zh": "📰 业界动态",
@@ -92,63 +121,71 @@
           ],
           "industry_impact_zh": "思维链的隐藏化标志着大模型正在向更深层次的直觉式或隐式计算演进，这将彻底打破现有的“过程监督与可解释性安全”防线。对于监管合规而言，无法审计推理过程的智能体将带来系统性失控风险，迫使产业界必须开发全新的黑箱安全验证方法论。",
           "industry_impact_en": "The concealment of the chain-of-thought marks an evolution of large models toward deeper intuitive or implicit computation, completely breaking existing process-supervision and interpretability-based safety defenses. For regulatory compliance, agents whose reasoning processes cannot be audited introduce systemic runaway risks, forcing the industry to develop entirely new black-box safety verification methodologies."
-        },
-        {
-          "id": "e168b333b324061d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "问 HN：您希望如何在人工智能时代开展业务？",
-          "title_en": "Ask HN: How are you hoping to build a business in the AI era?",
-          "source": "Hacker News",
-          "author": "shakermaker83",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-26T17:23:59Z",
-          "url": "https://news.ycombinator.com/item?id=51063812",
-          "event_summary_zh": "HN热议AI时代的独立开发策略，核心共识转向数据护城河、网络效应与执行力",
-          "event_summary_en": "The Hacker News developer community recently held a vibrant discussion on building businesses in the AI era. The core consensus is that as the barrier to coding approaches zero, pure application-layer software has become a red ocean, and future competitive moats will rely on exclusive data assets, strong network effects, and rigorous offline execution and customer acquisition capabilities.",
-          "core_facts_zh": [
-            "【核心事件】独立开发者、独立黑客与技术创业者在Hacker News技术与商业讨论社区：探讨并达成共识：AI时代软件极易复制，唯有数据壁垒、网络效应和营销执行力是核心生存之道",
-            "【起因与机理】生成式AI工具使代码构建和SaaS复制成本急剧下降，传统软件商业逻辑彻底失效",
-            "【关键技术规格】代码编写与SaaS复制成本因AI工具普及而降至接近为零。",
-            "【各方立场与态度】营销获客、销售执行与线下壁垒成为独立创业的新核心难点。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Indie developers, solo hackers, and tech entrepreneurs: Discussing and concluding that in the AI era, software is easily replicable, making data moats, network effects, and execution the sole keys to survival",
-            "[Root Cause & Mechanism] Generative AI tools dramatically reduce code creation and SaaS replication costs, rendering traditional software business logic obsolete.",
-            "[Key Technical Spec] Code writing and SaaS replication costs drop near zero due to AI tool proliferation.",
-            "[Key Position & Outlook] Marketing acquisition, sales execution, and offline barriers emerge as the new core challenges for indie startups."
-          ],
-          "industry_impact_zh": "AI时代彻底消除了“技术实现”的溢价，却放大了“商业触达与业务闭环”的难度。那些试图依靠单一提示词包装通用功能赚取快钱的创业模式将迅速破产，具备行业独占数据契约或深厚线下渠道的垂直业务才能建立长期防御。",
-          "industry_impact_en": "The AI era completely eliminates the premium on technical implementation while amplifying the difficulty of market reach and business closure. Startup models attempting to make quick money by packaging generic features with prompts will rapidly fail; vertical businesses with exclusive data contracts or deep offline channels are the only ones capable of building long-term defensibility."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-27 01:17:11 UTC",
-      "author": "arena",
-      "author_handle": "@arena",
+      "updated_at": "2026-12-27 02:14:53 UTC",
+      "author": "hakimieiqbal",
+      "author_handle": "@hakimieiqbal",
       "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2017015061454438400/iNKfXZ_I_200x200.jpg",
-      "url": "https://x.com/arena/status/2136845215465886119",
-      "published_at": "2026-12-26T15:22:54+00:00",
-      "quote_zh": "上周我们推出了 Arena API，允许用户使用最新的前沿模型为代理提供支持，在它们之间无缝切换，并在一个地方跟踪跨模型的使用情况和支出。\n\n通过 Arena API，您可以：\n\n- 从 Claude Opus 5.6 和 GPT-6.3 Astra 等前沿模型或 DeepSeek-V4.1-Flash 等开源模型中进行选择。 Kimi K3.2 Flash 也已上市（开放配重即将推出）。\n\n- 在所有型号中使用一个 API 密钥和一个余额。您无需开设其他帐户即可切换型号。\n\n- 在仪表板中查看每个请求的使用情况和成本。\n\n- 只需几分钟即可开始使用 Claude Code、Codex、OpenCode 或 Pi 的单个设置命令。\n\n- 如果您使用其他工具，您的 Arena API 密钥可与任何 OpenAI 或 Anthropic 兼容的客户端配合使用。\n\n通过线程中的链接注册 Arena API。",
-      "quote_en": "Last week we launched the Arena API, allowing users to power agents with the latest frontier models, switch seamlessly between them, and track usage and spend across models in one place.\n\nWith the Arena API, you can: \n\n- Choose from frontier models like Claude Opus 5.6 and GPT-6.3 Astra or open-source models like DeepSeek-V4.1-Flash. Kimi K3.2 Flash is also available (open weights coming soon). \n\n- Use one API key and one balance across all models. You can switch models without opening another account.\n\n- See usage and cost for every request in your dashboard.\n\n- Get started in minutes with a single setup command for Claude Code, Codex, OpenCode, or Pi.\n\n- If you use another harness, your Arena API key works with any OpenAI- or Anthropic-compatible client.\n\nSign up for the Arena API at the link in the thread.",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2069346359296102400/-Pjssq32_200x200.jpg",
+      "url": "https://x.com/hakimieiqbal/status/2136795505153790096",
+      "published_at": "2026-12-26T12:05:22+00:00",
+      "quote_zh": "这个免费的交互式工具向您准确展示了真实的水着色器在游戏中的工作原理。\n\n它称为 Water Shader Lab，使用 Three.js 构建。\n\n您不必无休止地提示您的人工智能编码代理“让水看起来更真实”，您可以尝试单独的效果并了解每个效果的实际作用。\n\n该演示可让您探索：\n\n- 传输：有多少光穿过水\n- 吸收：颜色如何随深度变化\n- 倒影：环境如何呈现在水面上\n- 菲涅尔效应：反射如何随视角变化\n- 折射：水下物体如何显得扭曲\n- 波浪位移：波纹如何使水面变形\n- 表面法线：无需额外几何体的精细细节\n- 焦散：水下移动光图案\n- 泡沫和喷雾：气泡、飞溅和液滴\n- 阻尼：波浪稳定的速度\n- 弯月面：水如何围绕物体弯曲\n\n您可以单独切换效果并查看它们如何改变结果。\n\n最好的部分？\n\n源代码是可用的，因此您可以自己尝试着色器或将项目提供给您的 AI 编码代理。\n\n对于任何使用 Claude Code、Codex 或其他 AI 工具构建游戏的人来说，这是一本有用的参考。\n\n别再猜测是什么让水看起来更真实了。开始了解它是如何工作的。",
+      "quote_en": "This FREE interactive tool shows you exactly how realistic water shaders work in games.\n\nIt's called Water Shader Lab, built with Three.js.\n\nInstead of endlessly prompting your AI coding agent to \"make the water look more realistic,\" you can experiment with individual effects and understand what each one actually does.\n\nThe demo lets you explore:\n\n- Transmission: How much light passes through water\n- Absorption: How colors change with depth\n- Reflections: How the environment appears on the water's surface\n- Fresnel effect: How reflections change with viewing angle\n- Refraction: How underwater objects appear distorted\n- Wave displacement: How ripples deform the water surface\n- Surface normals: Fine details without extra geometry\n- Caustics: Moving light patterns underwater\n- Foam and spray: Bubbles, splashes, and droplets\n- Damping: How quickly waves settle\n- Meniscus: How water curves around objects\n\nYou can toggle effects individually and see how they change the result.\n\nThe best part?\n\nThe source code is available, so you can experiment with the shaders yourself or give the project to your AI coding agent.\n\nA useful reference for anyone building games with Claude Code, Codex, or other AI tools.\n\nStop guessing what makes water look realistic. Start understanding how it works.",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "43.5k",
-        "likes": "4.2k",
-        "comments": "79",
-        "retweets": "132",
+        "views": "75.5k",
+        "likes": "6.8k",
+        "comments": "62",
+        "retweets": "194",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "viral_45380ad9a851de10",
+          "name": "hakimieiqbal",
+          "handle": "@hakimieiqbal",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2069346359296102400/-Pjssq32_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 153.04,
+          "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg"
+          ],
+          "video_url": "https://video.twimg.com/ext_tw_video/2136795476083027968/pu/vid/avc1/1920x1080/E3znU6Oz2Cv80-eI.mp4?tag=14",
+          "has_video": true,
+          "event_context_zh": "果的实际作用。\n\n该演示可让您探索：\n\n- 传输：有多少光穿过水\n- 吸收：颜色如何随深度变化\n- 倒影：环境如何呈现在水面上\n- 菲涅尔效应：反射如何随视角变化\n- 折射：水下物体如何显得扭曲\n- 波浪位移：波纹如何使水面变形\n- 表面法线：无需额外几何体的精细细节\n- 焦散：水下移动光图案\n- 泡沫和喷雾：气泡、飞溅和液滴\n- 阻尼：波浪稳定的速度\n- 弯月面：水如何围绕物体弯曲\n\n您可以单独切换效果并查看它们如何改变结果。\n\n最好的部分？\n\n源代码是可用的，因此您可以自己尝试着色器或将项目提供给您的 AI 编码代理。\n\n对于任何使用 Claude Code、Codex 或其他 AI 工具构建游戏的人来说，这是一本有用的参考。\n\n别再猜测是什么让水看起来更真实了。开始了解它是如何工作的。",
+          "event_context_en": "",
+          "quote_zh": "这个免费的交互式工具向您准确展示了真实的水着色器在游戏中的工作原理。\n\n它称为 Water Shader Lab，使用 Three.js 构建。\n\n您不必无休止地提示您的人工智能编码代理“让水看起来更真实”，您可以尝试单独的效果并了解每个效果的实际作用。\n\n该演示可让您探索：\n\n- 传输：有多少光穿过水\n- 吸收：颜色如何随深度变化\n- 倒影：环境如何呈现在水面上\n- 菲涅尔效应：反射如何随视角变化\n- 折射：水下物体如何显得扭曲\n- 波浪位移：波纹如何使水面变形\n- 表面法线：无需额外几何体的精细细节\n- 焦散：水下移动光图案\n- 泡沫和喷雾：气泡、飞溅和液滴\n- 阻尼：波浪稳定的速度\n- 弯月面：水如何围绕物体弯曲\n\n您可以单独切换效果并查看它们如何改变结果。\n\n最好的部分？\n\n源代码是可用的，因此您可以自己尝试着色器或将项目提供给您的 AI 编码代理。\n\n对于任何使用 Claude Code、Codex 或其他 AI 工具构建游戏的人来说，这是一本有用的参考。\n\n别再猜测是什么让水看起来更真实了。开始了解它是如何工作的。",
+          "quote_en": "This FREE interactive tool shows you exactly how realistic water shaders work in games.\n\nIt's called Water Shader Lab, built with Three.js.\n\nInstead of endlessly prompting your AI coding agent to \"make the water look more realistic,\" you can experiment with individual effects and understand what each one actually does.\n\nThe demo lets you explore:\n\n- Transmission: How much light passes through water\n- Absorption: How colors change with depth\n- Reflections: How the environment appears on the water's surface\n- Fresnel effect: How reflections change with viewing angle\n- Refraction: How underwater objects appear distorted\n- Wave displacement: How ripples deform the water surface\n- Surface normals: Fine details without extra geometry\n- Caustics: Moving light patterns underwater\n- Foam and spray: Bubbles, splashes, and droplets\n- Damping: How quickly waves settle\n- Meniscus: How water curves around objects\n\nYou can toggle effects individually and see how they change the result.\n\nThe best part?\n\nThe source code is available, so you can experiment with the shaders yourself or give the project to your AI coding agent.\n\nA useful reference for anyone building games with Claude Code, Codex, or other AI tools.\n\nStop guessing what makes water look realistic. Start understanding how it works.",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "75.5k",
+            "likes": "6.8k",
+            "comments": "62",
+            "retweets": "194",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-26T12:05:22+00:00",
+          "url": "https://x.com/hakimieiqbal/status/2136795505153790096"
+        },
         {
           "id": "viral_cb3a80ece6ce5d05",
           "name": "arena",
@@ -160,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.05,
+          "value_score": 152.37,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg"
@@ -197,7 +234,7 @@
           "topic_en": "ElevenCreative",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.58,
+          "value_score": 151.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136880976932507648/img/kVm0xwOMQqvqx4lV.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136880976932507648/img/kVm0xwOMQqvqx4lV.jpg"
@@ -234,15 +271,15 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 144.94,
+          "value_score": 144.27,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136832433521582080/img/unVbfTnewWVZhEol.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136832433521582080/img/unVbfTnewWVZhEol.jpg"
           ],
           "video_url": "https://video.twimg.com/amplify_video/2136832433521582080/vid/avc1/2160x2700/dzcCeS0iiknJBEZM.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "→ gs-quant (Goldman Sachs)高盛的量化金融Python工具包，包含衍生品结构、交易策略和风险工具（数据API需要高盛客户账户）http://github.com/goldmansachs/gs-quant\n\n2 → python-training (JPMorgan)摩根大通为其分析师和交易员打造的Python课程，对真实金融数据进行数值计算和可视化http://github.com/jpmorganchase/python-training\n\n3 → Perspective（FINOS，建于摩根大通）大型实时数据集的交互式可视化，最初是为摩根大通的交易业务开发的http://github.com/finos/perspective\n\n4 → csp (Point72)来自Point72高频算法团队的流处理库，其中相同的代码在模拟和实时运行http://github.com/point72/csp\n\n5 → ArcticDB (Man Group)Python 的无服务器 DataFrame 数据库，免费试用，但生产使用需要付费许可证http://github.com/man-group/ArcticDB\n\n6 → D-Tale (Man Group)pandas 数据结构的可视化工具，因此您无需编写绘图代码即可探索 DataFrame http://github.com/man-group/dtale\n\n7 → Flint (Two Sigma)Apache Spark 的时间序列库，具有时间连接和窗口功能，专为高频数据构建http://github.com/twosigma/flint\n\n8 → TernFS (XTX Markets)XTX 在生产中为其机器学习工作负载运行的 EB 级分布式文件系统http://github.com/XTXMarkets/ternfs\n\n9 → magic-trace (Jane Street) 记录正在运行的程序所做的事情的高分辨率时间线，而不会对您的应用程序进行任何更改http://github.com/janestreet/magic-trace\n\n10 → Hardcaml（Jane Street） 一个用于设计硬件的OCaml库，从仿真到FPGA http://github.com/janestreet/hardcaml\n\n11 → Memray (Bloomberg)Python 的内存分析器，这样你就可以看到你的研究代码在哪里消耗了 RAM http://github.com/bloomberg/memray\n\n保存这篇文章，因为你不会再在一个地方找到所有 11 个内容了",
-          "event_context_en": "",
+          "event_context_zh": "→ gs-quant (Goldman Sachs)高盛的量化金融Python工具包，包含衍生品结构、交易策略和风险工具（数据API需要高盛客户账户）http://github.com/goldmansachs/gs-quant 2 → python-training (JPMorgan)摩根大通为其分析师和交易员打造的Python课程，对真实金融数据进行数值计算和可视化http://github.com/jpmorganchase/python-training 3 → Perspective（FINOS，建于摩根大通）大型实时数据集的交互式可视化，最初是为摩根大通的交易业务开发的http://github.com/finos/perspective 4 → csp (Point72)来自Point72高频算法团队的流处理库，其中相同的代码在模拟和实时运行http://github.com/point72/csp 5 → ArcticDB (Man Group)Python 的无服务器 DataFrame 数据库，免费试用，但生产使用需要付费许可证http://github.com/man-group/ArcticDB 6 → D-Tale (Man Group)pandas 数据结构的可视化工具，因此您无需编写绘图代码即可探索 DataFrame http://github.com/man-group/dtale 7 → Flint (Two Sigma)Apache Spark 的时间序列库，具有时间连接和窗口功能，专为高频数据构建http://github.com/twosigma/flint 8 → TernFS (XTX Markets)XTX 在生产中为其机器学习工作负载运行的 EB 级分布式文件系统http://github.com/XTXMarkets/ternfs 9 → magic-trace (Jane Street) 记录正在运行的程序所做的事情的高分辨率时间线，而不会对您的应用程序进行任何更改http://github.com/janestreet/magic-trace 10 → Hardcaml（Jane Street） 一个用于设计硬件的OCaml库，从仿真到FPGA http://github.com/janestreet/hardcaml 11 → Memray (Bloomberg)Python 的内存分析器，这样你就可以看到你的研究代码在哪里消耗了 RAM http://github.com/bloomberg/memray 保存这篇文章，因为你不会再在一个地方找到所有 11 个内容了",
+          "event_context_en": "Goldman Sachs, JPMorgan and Jane Street put serious quant code on GitHub for anyone to grab, and most traders still have no idea these 11 repos exist Send this post to your AI agent and ask it to set up your own quant desk before everyone else figures this out 1 → gs-quant (Goldman Sachs) Goldman's Python toolkit for quantitative finance, with tools for derivatives structuring, trading strategies and risk (the data APIs need a Goldman client account) http://github.com/goldmansachs/gs-quant 2 → python-training (JPMorgan) the Python course JPMorgan built for its analysts and traders, with numerical computing and visualization on real financial data http://github.com/jpmorganchase/python-training 3 → Perspective (FINOS, built at JPMorgan) interactive visualization for large real-time datasets, originally developed for JPMorgan's trading business http://github.com/finos/perspective 4 → csp (Point72) a stream processing library from Point72's high frequency algo team, where the same code runs in simulation and in real time http://github.com/point72/csp 5 → ArcticDB (Man Group) a serverless DataFrame database for Python, free to try while production use needs a paid license http://github.com/man-group/ArcticDB 6 → D-Tale (Man Group) a visualizer for pandas data structures, so you can explore a DataFrame without writing plotting code http://github.com/man-group/dtale 7 → Flint (Two Sigma) a time series library for Apache Spark with temporal joins and windowing, built for high-frequency data http://github.com/twosigma/flint 8 → TernFS (XTX Markets) an exabyte-scale distributed file system that XTX runs in production for its machine learning workloads http://github.com/XTXMarkets/ternfs 9 → magic-trace (Jane Street) records a high-resolution timeline of what a running program did, with no changes to your app http://github.com/janestreet/magic-trace 10 → Hardcaml (Jane Street) an OCaml library for designing hardware, from simulation all the way to an FPGA http://github.com/janestreet/hardcaml 11 → Memray (Bloomberg) a memory profiler for Python, so you can see where your research code eats RAM http://github.com/bloomberg/memray Save this post, because you won't find all 11 in one place again",
           "quote_zh": "高盛、摩根大通和 Jane Street 将重要的量化代码放在 GitHub 上供任何人获取，但大多数交易者仍然不知道这 11 个存储库的存在\n\n将这篇文章发送给你的人工智能代理，并要求它在其他人弄清楚这一点之前建立你自己的量化办公桌\n\n1 → gs-quant (Goldman Sachs)高盛的量化金融Python工具包，包含衍生品结构、交易策略和风险工具（数据API需要高盛客户账户）http://github.com/goldmansachs/gs-quant\n\n2 → python-training (JPMorgan)摩根大通为其分析师和交易员打造的Python课程，对真实金融数据进行数值计算和可视化http://github.com/jpmorganchase/python-training\n\n3 → Perspective（FINOS，建于摩根大通）大型实时数据集的交互式可视化，最初是为摩根大通的交易业务开发的http://github.com/finos/perspective\n\n4 → csp (Point72)来自Point72高频算法团队的流处理库，其中相同的代码在模拟和实时运行http://github.com/point72/csp\n\n5 → ArcticDB (Man Group)Python 的无服务器 DataFrame 数据库，免费试用，但生产使用需要付费许可证http://github.com/man-group/ArcticDB\n\n6 → D-Tale (Man Group)pandas 数据结构的可视化工具，因此您无需编写绘图代码即可探索 DataFrame http://github.com/man-group/dtale\n\n7 → Flint (Two Sigma)Apache Spark 的时间序列库，具有时间连接和窗口功能，专为高频数据构建http://github.com/twosigma/flint\n\n8 → TernFS (XTX Markets)XTX 在生产中为其机器学习工作负载运行的 EB 级分布式文件系统http://github.com/XTXMarkets/ternfs\n\n9 → magic-trace (Jane Street) 记录正在运行的程序所做的事情的高分辨率时间线，而不会对您的应用程序进行任何更改http://github.com/janestreet/magic-trace\n\n10 → Hardcaml (Jane Street)一个用于设计硬件的 OCaml 库，从仿真一直到 FPGA http://github.com/janestreet/hardcaml\n\n11 → Memray (Bloomberg)Python 的内存分析器，这样你就可以看到你的研究代码在哪里消耗了 RAM http://github.com/bloomberg/memray\n\n保存这篇文章，因为你不会再在一个地方找到所有 11 个内容了",
           "quote_en": "Goldman Sachs, JPMorgan and Jane Street put serious quant code on GitHub for anyone to grab, and most traders still have no idea these 11 repos exist\n\nSend this post to your AI agent and ask it to set up your own quant desk before everyone else figures this out\n\n1 → gs-quant (Goldman Sachs) Goldman's Python toolkit for quantitative finance, with tools for derivatives structuring, trading strategies and risk (the data APIs need a Goldman client account) http://github.com/goldmansachs/gs-quant\n\n2 → python-training (JPMorgan) the Python course JPMorgan built for its analysts and traders, with numerical computing and visualization on real financial data http://github.com/jpmorganchase/python-training\n\n3 → Perspective (FINOS, built at JPMorgan) interactive visualization for large real-time datasets, originally developed for JPMorgan's trading business http://github.com/finos/perspective\n\n4 → csp (Point72) a stream processing library from Point72's high frequency algo team, where the same code runs in simulation and in real time http://github.com/point72/csp\n\n5 → ArcticDB (Man Group) a serverless DataFrame database for Python, free to try while production use needs a paid license http://github.com/man-group/ArcticDB\n\n6 → D-Tale (Man Group) a visualizer for pandas data structures, so you can explore a DataFrame without writing plotting code http://github.com/man-group/dtale\n\n7 → Flint (Two Sigma) a time series library for Apache Spark with temporal joins and windowing, built for high-frequency data http://github.com/twosigma/flint\n\n8 → TernFS (XTX Markets) an exabyte-scale distributed file system that XTX runs in production for its machine learning workloads http://github.com/XTXMarkets/ternfs\n\n9 → magic-trace (Jane Street) records a high-resolution timeline of what a running program did, with no changes to your app http://github.com/janestreet/magic-trace\n\n10 → Hardcaml (Jane Street) an OCaml library for designing hardware, from simulation all the way to an FPGA http://github.com/janestreet/hardcaml\n\n11 → Memray (Bloomberg) a memory profiler for Python, so you can see where your research code eats RAM http://github.com/bloomberg/memray\n\nSave this post, because you won't find all 11 in one place again",
           "thesis_zh": "",
@@ -271,7 +308,7 @@
           "topic_en": "@TroyRenck",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 143.86,
+          "value_score": 143.44,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136743157593452544/img/bnMUW3cIsi1foI3r.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136743157593452544/img/bnMUW3cIsi1foI3r.jpg"
@@ -287,58 +324,21 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "2.3M",
-            "likes": "2.7k",
-            "comments": "472",
-            "retweets": "383",
+            "views": "2.4M",
+            "likes": "2.8k",
+            "comments": "490",
+            "retweets": "384",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-26T08:37:31+00:00",
           "url": "https://x.com/TroyRenck/status/2136743197829386647"
-        },
-        {
-          "id": "viral_45facfb0eca8cd03",
-          "name": "dreamina_ai",
-          "handle": "@dreamina_ai",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2036336259707314177/mqRCJ-mH_200x200.jpg",
-          "topic_zh": "dreamina_ai 动态",
-          "topic_en": "dreamina_ai",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 139.69,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136518466010259456/img/Rp28VQWfOWEbhtOV.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2136518466010259456/img/Rp28VQWfOWEbhtOV.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2136518466010259456/vid/avc1/3840x2160/5_L0KvPeEI-ZI3X0.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "@dreamina_ai：使用 Muse Video 2 创建悬疑恐怖故事 通过逼真的灯光、微妙的人物表情和身临其境的故事讲述，将怪异的圣诞场景带入生活。使用 Dreamina 上的 Muse Video 2 制作。 #MuseVideo2 #DreaminaAI #Dreamina",
-          "event_context_en": "",
-          "quote_zh": "使用 Muse Video 2 创建悬疑恐怖故事 通过逼真的灯光、微妙的人物表情和身临其境的故事讲述，将怪异的圣诞场景带入生活。使用 Dreamina 上的 Muse Video 2 制作。 #MuseVideo2 #DreaminaAI #Dreamina",
-          "quote_en": "Create Suspenseful Horror Stories with Muse Video 2 Bring eerie Christmas scenes to life with realistic lighting, subtle character expressions, and immersive storytelling. Made with Muse Video 2 on Dreamina. #MuseVideo2 #DreaminaAI #Dreamina",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "83.5k",
-            "likes": "9.8k",
-            "comments": "152",
-            "retweets": "241",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-26T15:00:04+00:00",
-          "url": "https://x.com/dreamina_ai/status/2136839468158005738"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-27 01:17:11 UTC",
+      "updated_at": "2026-12-27 02:14:53 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -346,8 +346,8 @@
         "name": "freefall",
         "icon": "🤖",
         "stars": "44.6k",
-        "weekly_growth_zh": "本周暴增 +25,899 ★ · 24H 爆火黑马",
-        "weekly_growth_en": "+25,899 ★ this week · 24H Trending Breakout",
+        "weekly_growth_zh": "本周暴增 +25,836 ★ · 24H 爆火黑马",
+        "weekly_growth_en": "+25,836 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -356,12 +356,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +25,899 Stars (总星标 44,567)",
+          "📈 社区热度指数级飙升：本周新增 +25,836 Stars (总星标 44,610)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +25,899 stars this week (44,567 total)",
+          "📈 Exponential community momentum: +25,836 stars this week (44,610 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -377,8 +377,8 @@
           "name": "freefall",
           "icon": "🤖",
           "stars": "44.6k",
-          "weekly_growth_zh": "本周暴增 +25,899 ★ · 24H 爆火黑马",
-          "weekly_growth_en": "+25,899 ★ this week · 24H Trending Breakout",
+          "weekly_growth_zh": "本周暴增 +25,836 ★ · 24H 爆火黑马",
+          "weekly_growth_en": "+25,836 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
@@ -387,12 +387,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +25,899 Stars (总星标 44,567)",
+            "📈 社区热度指数级飙升：本周新增 +25,836 Stars (总星标 44,610)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +25,899 stars this week (44,567 total)",
+            "📈 Exponential community momentum: +25,836 stars this week (44,610 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
