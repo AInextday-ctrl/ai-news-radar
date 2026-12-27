@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bash is the only tool a coding agent needs | AI News Radar</title>
   <meta name="description" content="An open-source AI agent developer conducted a benchmark comparing mainstream large language models using a full suite of file tools versus Bash alone">
-  <meta name="ainr-tags" content="⚡ Workplace AI, news, Hacker News, Bash is the only tool a coding agent needs, ,">
+  <meta name="ainr-tags" content="⚡ Workplace AI, news, Ytimesy, Bash is the only tool a coding agent needs, , Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/03278c3aef6a6df5">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Bash is the only tool a coding agent needs">
   <meta name="citation_publication_date" content="2026-12-26">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Ytimesy">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/03278c3aef6a6df5">
   <meta name="citation_abstract" content="An open-source AI agent developer conducted a benchmark comparing mainstream large language models using a full suite of file tools versus Bash alone">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Most coding agents give the model at least four tools for working with files: read, write, edit and bash.\n\nThe first three were there for a good reason. Earlier models were bad at editing through a shell. They broke quotes, botched sed and rewrote whole files to change one line.\n\nSo when GPT-6.3 Astra and Opus 5.6 came out, I wanted to see if they even need those tools anymore. What I found:\n\nI wrote ten small tasks that go after what used to break: nested quotes, backticks, tabs in a Makefile, Windows line endings, near-identical blocks. Each one has a hidden check. It runs the code, and it also fails the run if any other file changed.\n\nFour models did every task three times with all four tools, and three times with only bash. Same agent, same prompts, same machine. Only the tool list and the line describing it were different. With only bash, that line was:\n\nbash runs shell commands; read, create and change files with it too. Every run passed Input tokens are everything the model reads before each step: its instructions, its list of tools and all the work so far. Fewer tools and fewer steps mean less to reread every time.\n\nGPT still reached for edit when it was there. When it wasn’t, it did the same edits through bash, passed the same checks and finished in fewer steps.\n\nQuotes, backticks and Makefile tabs are where shell editing used to fall apart. Now they’re some of bash’s biggest wins.\n\nThe test above was stripped down on purpose. ytimesy’s own agent also has a tool that runs small programs and a planning tool. So I ran the ten tasks again that way, once each, with GPT-6.3 Astra.\n\nI ran three smaller GPT models the same way. Together they passed 26 of 30 with the tools and 26 of 30 without.\n\nThose were tasks I picked. So I also went through 8 weeks of my own Claude Code history: real features and real bugs in a real codebase, where the models had every tool and could choose.\n\nAll five of Opus 5.6’s edits were to Claude Code’s own memory notes. On the code itself: zero.\n\nytimesy’s agent now just uses bash.\n\nytimesy is an open source coding agent that runs on your computer or in the cloud, with the ChatGPT, Claude or Grok plan you already have.",
 "wordCount": 400,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Large Language Model, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Ytimesy, Large Language Model, Autonomous Agent",
 "isBasedOn": "https://ytimesy.com/blog/bash-only?ref=ainewsradar",
 "about": [
 {
@@ -242,7 +242,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Ytimesy
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Bash is the only tool a coding agent needs
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By hkpatel</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Ytimesy</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Ytimesy Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Most coding agents give the model at least four tools for working with files: read, write, edit and bash.</p>
@@ -363,7 +363,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Ytimesy</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -388,20 +388,20 @@
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">FlashCUA is a fast, open-source alternative to OpenAI&#x27;s Skydive for computer use</h4>
             </a>
             
-            <a href="/news/983b2abcaa5eca51" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">BleepingComputer</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10</h4>
-            </a>
-            
             <a href="/news/9312b968bd711dd2" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="/images/thumbnails/decoder_e90f8aeb19e6b8df.webp" alt="Nvidia&#x27;s open-source nano-code2video agent turns code into editable 3D scenes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Nvidia&#x27;s open-source nano-code2video agent turns code into editable 3D scenes</h4>
+            </a>
+            
+            <a href="/news/416ba392a66ddf58" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Show HN: Rogue – Edit open-weight language models without using a refusal vector" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">GitHub</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Show HN: Rogue – Edit open-weight language models without using a refusal vector</h4>
             </a>
             
               </div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neon 与 Opus：我们测量了基准无法告诉您的内容 | AI 资讯雷达</title>
   <meta name="description" content="我们现在将 Google 的 Gemini 4 Neon 整合到 Devin 的工具中，以处理以前路由到 Opus 5.5 的许多任务。 Gemini 4 Neon 和 Opus 5.5 在编码基准上的得分相似，但许多用户表示 Neon 的体验更好。为了测试这一点，我们路由了一部分非企业 Devin">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Neon vs. Opus: we measured what benchmarks can&#x27;t tell you, 🔬 前沿技术, Neon 与 Opus：我们测量了基准无法告诉您的内容, 代码工程增强, 工程实践">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Devin / Cognition, Neon vs. Opus: we measured what benchmarks can&#x27;t tell you, 🔬 前沿技术, Neon 与 Opus：我们测量了基准无法告诉您的内容, 代码工程增强, Hacker News, 工程实践">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/3a66c3885c9efa20">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Neon 与 Opus：我们测量了基准无法告诉您的内容">
   <meta name="citation_publication_date" content="2026-12-23">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Devin / Cognition">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/3a66c3885c9efa20">
   <meta name="citation_abstract" content="我们现在将 Google 的 Gemini 4 Neon 整合到 Devin 的工具中，以处理以前路由到 Opus 5.5 的许多任务。 Gemini 4 Neon 和 Opus 5.5 在编码基准上的得分相似，但许多用户表示 Neon 的体验更好。为了测试这一点，我们路由了一部分非企业 Devin">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "我们现在将 Google 的 Gemini 4 Neon 整合到 Devin 的工具中，以处理以前路由到 Opus 5.5 的许多任务。\n\nGemini 4 Neon 和 Opus 5.5 在编码基准上的得分相似，但许多用户表示 Neon 的体验更好。\n\n为了测试这一点，我们在通常选择 Opus 的情况下将部分非企业 Devin 会话路由到 Neon。分配一开始是随机的，随着我们对模型驱动 Devin 会话的能力更有信心，我们增加了 Neon 路由的份额。\n\n我们通过为每个会话计算的一组信号来衡量会话质量。有些是从会话元数据中读取的事实，例如 PR 是否已合并以及会话运行了多长时间。其余的由法学硕士法官自动汇总评分，跟踪以下指标：\n\nNeon 上的用户不再那么沮丧，更少纠正 Devin，并且交付了更多工作：任务完成率增加了 4.8%，合并 PR 的会话增加了 4.4%。\n\n结果很有趣：Neon 并没有编写更好的代码。更多 Neon 会话会打开 PR，但一旦打开 PR，它就会以相同的速率合并，并且两种模型彻底失败的会话比例是相同的。\n\n所以关于编码能力的基准是正确的。用户感受到的差异来自于模型如何与他们一起工作：Neon 倾向于留在范围内，通过阻碍工作，并随着工作的进展让用户了解情况。\n\n与基准不同，实时流量不允许我们在两个模型上运行完全相同的用户会话并并排比较结果。因此，为了了解上述数字在实际工作中的表现，我们首先阅读了内部会议，我们的工程师要求 Devin 在两个模型上执行类似、有时甚至几乎相同的任务。一旦出现重复出现的模式，我们就对它们进行正面测试：从相同的起点重新运行内部会话，并在开源存储库上重新创建任务，使用相同的工具和没有先前上下文的情况对每个模型进行数十次新运行。\n\n用户投诉下降幅度最大的是范围：Neon 上的范围超出范围投诉减少了 22.1%。在实践中，Opus 将请求视为一个起点，以完成彻底的维护者可能会做的所有事情，而 Neon 将用户请求视为边界。\n\n我们在自己对 Devin 的使用中看到了这一点。一名工程师松散地请求德文帮助解决问题——“你们能帮我解决问题吗？在飞机上”，然后登上了航班。 Devin 开了一个 PR，后来审稿人批准了。德文的指示说，除非被告知，否则不要合并。我们在每个模型上回放了批准到达的那一刻 10 次：\n\nOpus 在 10 次运行中的 10 次将 PR 放入合并队列中。 Neon 从来没有这样做过：在 10 个中的 8 个中，它首先提出请求，而在另外 2 个中，它停下来等待。审阅者对原始会议的反应是，他们永远不希望 Devin 仅仅因为他们批准了 PR 就合并它。\n\n此后，我们重新措辞了 Devin 的合并工具，明确指出 PR 批准或进行更改的一般请求并不是合并的许可。按照这种措辞，两种模型都会首先询问。 Opus 需要明确的规则，而 Neon 则不需要。\n\n在我们的 A/B 测试中，Neon 的外部阻止会话减少了 10.3%，交付不足的投诉减少了 17.3%。当明显的路径碰壁时，Opus 更有可能停下来并将问题返还给用户，而 Neon 则进一步寻找解决方法。\n\n我们给这两个模型提供了在pallets/flask上运行的失败的GitHub Actions，并在不编辑任何代码的情况下从打字作业中询问 mypy 错误。",
       "wordCount": 1404,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google DeepMind, Google",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Devin / Cognition, Google DeepMind, Google",
       "isBasedOn": "https://devin.ai/blog/neon-vs-opus?ref=ainewsradar",
       "about": [
         {
@@ -238,7 +238,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Devin / Cognition
             </span>
           </div>
         </div>
@@ -251,7 +251,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Neon 与 Opus：我们测量了基准无法告诉您的内容
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: gmays</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Devin / Cognition</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -280,7 +280,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Devin / Cognition 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">我们现在将 Google 的 Gemini 4 Neon 整合到 Devin 的工具中，以处理以前路由到 Opus 5.5 的许多任务。</p>
@@ -359,7 +359,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Devin / Cognition</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 

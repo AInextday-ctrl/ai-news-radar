@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>中微子-2：Frontier 26B 在 4.8 GB 下的推理性能 | AI 资讯雷达</title>
   <meta name="description" content="今天，我们发布了 Neutrino-2：一个 4.8 GB 的 264 亿参数推理模型。这比 16 位重量小 11 倍，小到足以在无风扇笔记本电脑上放置前沿级推理机。1 Neutrino-2 是在 Thinking Machines Lab 的 Inkling-2-Mini 基础上构建的。 Neut">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Neutrino-2: Frontier 26B Reasoning in 4.8 GB, 🔬 前沿技术, 中微子-2：Frontier 26B 在 4.8 GB 下的推理性能, SOTA 性能突破, 工程实践">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Fermion Research, Neutrino-2: Frontier 26B Reasoning in 4.8 GB, 🔬 前沿技术, 中微子-2：Frontier 26B 在 4.8 GB 下的推理性能, SOTA 性能突破, Hacker News, 工程实践">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/93ffa2b3eb485992">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="中微子-2：Frontier 26B 在 4.8 GB 下的推理性能">
   <meta name="citation_publication_date" content="2026-12-24">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Fermion Research">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/93ffa2b3eb485992">
   <meta name="citation_abstract" content="今天，我们发布了 Neutrino-2：一个 4.8 GB 的 264 亿参数推理模型。这比 16 位重量小 11 倍，小到足以在无风扇笔记本电脑上放置前沿级推理机。1 Neutrino-2 是在 Thinking Machines Lab 的 Inkling-2-Mini 基础上构建的。 Neut">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "今天，我们发布了 Neutrino-2：一个 4.8 GB 的 264 亿参数推理模型。这比 16 位重量小 11 倍，小到足以在无风扇笔记本电脑上放置前沿级推理机。1 Neutrino-2 是在 Thinking Machines Lab 的 Inkling-2-Mini 基础上构建的。\n\nNeutrino-2 的尺寸不到其全精度的十分之一，在九个基准测试中保持了官方发布的 98.8% 的精度。它在 MATH-500 上追平了官方版本，在 HumanEval+、BFCL 和 MGSM 上击败了它，并且在没有单个重复循环的情况下完成了所有 11,689 个评估提示。\n\n这使得 Neutrino-2 成为当今所有开放模型中最高的智能密度：每 GB 16.8 点。它的容量为 4.8 GB，击败了 142 倍大小的开放型号。它在研究生水平的科学和一般推理方面优于 675B Mistral-Large-3（非推理）和 119B Mistral-Small-4，在沙盒编码和指令遵循方面优于 Qwen4-35B，在推理和竞赛数学方面优于 Nemotron-3.5 30B 和 Gemma 4 26B。与每个低于 2 位的版本（Majorana-1、Bonsai 2.5、LookAtMyQuant、Loyal、Unsloth）相比，它在 Apple 芯片上的精确度保留方面第一，速度方面第一。\n\n而且速度很快。在无风扇 16 GB Apple M5 MacBook Air 上，Neutrino-2 的持续运行速度高达 102.1 tok/s，单步速度达到 150 tok/s。这比 Bonsai 2.5 27B 快 6 倍多，比我们在同一笔记本电脑上运行的最快的其他 25B+ 模型快近 4 倍。关闭 GPU，仅在 CPU 核心上的运行速度仍为 17.3 tok/s，比在完整 GPU 上的 Bonsai 2.5 27B、Gemma 4 12B 和 Loyal-Puli 30B 更快。即使没有牵引头，它的运行速度也为 44.4 tok/s，比我们运行的最快的其他 25B+ 型号快 1.7 倍。借助我们新的 KV 缓存压缩 Fermion-KV，完整的 131,072 个令牌上下文可容纳在 6.3 GB RAM 中。在一台 NVIDIA H100 上，它的速度为 2,073 tok/s。\n\n循环模型是最难压缩的模型。网络的一部分在每个令牌上一次又一次地运行，因此该核心中的任何错误都会反馈到自身并在长推理链中复合。\n\n标准低位格式也不适合这种架构。对于网络的大部分，社区构建回落到 4 位和 8 位，并在 7 GB 和 9 GB 之间停滞，但仍然失去准确性。 Neutrino-2 保持完整的推理循环，容量达到 4.8 GB，是当今所有开放模型中智能密度最高的。\n\n困惑隐藏了压缩模型真正失败的原因：证明中途循环、工具调用中损坏的 JSON、几乎可以工作的代码、在英语之外崩溃。所以我们测试了重要的事情。 Neutrino-2 在相同的设置下，在九项推理、数学、编码、指令遵循、工具使用和多语言基准测试中与 19.5 GB 官方版本进行了正面交锋。2\n\nNeutrino-2 的大小仅为 MATH-500 官方版本的四分之一，并在 HumanEval+、BFCL 函数调用和 11 种语言 MGSM 方面击败了官方版本。在所有 9 个版本中，它保留了官方版本平均值的 98.8%，文件比官方版本小 4 倍，比 16 位权重小 11 倍。\n\n没有低于 2 位的版本可以保留更多。 Neutrino-2 将基本模型准确率保持在 98.8% 的最高水平，而且它完全达到了这一目标。其他低于 2 位的版本禁止令牌以停止重复循环，或在服务器运行时内解压回 56 GB 至 112 GB。官方模型卡警告说，它可能会陷入长推理循环中。 Neutrino-2 直接从其打包的 4.8 GB 权重中运行了全部 11,689 个提示，而没有任何提示。\n\n这种保真度贯穿于现实世界的每一个能力轴，而不仅仅是多项选择测试。图 4 将 Neutrino-2 直接放在 19.5 GB 官方版本旁边，涵盖沙盒 Python 编码、竞赛数学和严格指令遵循，而图 5 总结了 4.8 GB Neutrino-2 相对于更大的官方开放检查点的经过验证的准确性裕度。\n\nQwen4-35B-A3B 16 位大小为 113.6 GB：35B MoE 主干加上 20B n-gram 嵌入和 2B MTP 模块，总共 56.8B 参数。这是 Neutrino-2 大小的 24 倍，即使是 4 位，它也不适合 16 GB 笔记本电脑。\n\n我们在与我们的发布编号相同的线束上运行官方 16 位 Qwen4-35B-A3B，具有相同的 11,689 提示和评分代码。 Neutrino-2 的平均为 87.0%，Qwen4 的平均为 86.4%。它在 IFEval 上领先 9.7 分，在 MBPP+ 上领先 5.6 分，在 HumanEval+ 和 MATH-500 上领先。 Qwen4 在 GPQA-Diamond 上的 87.1% 与 Qwen 自己的卡上的 86.9% 相匹配。\n\n一次生成一个令牌受到内存带宽的限制：每个令牌都通过循环的每一次传递活动权重。将压缩权重解压为 16 位的运行时就失去了这一优势。我们编写了自己的 Metal 4、ARM64 NEON 和 CUDA 内核，将 Neutrino-2 的打包权重直接读取到 GPU 寄存器和 SIMD 通道中，而不会在内存中扩展它们。3\n\n在无风扇 16 GB Apple M5 MacBook Air 上，Neutrino-2 在使用我们的 131 MB 推测解码头时，运行速度高达 102.1 tok/s，没有它时为 44.4 tok/s，仅在 CPU 内核上运行为 17.3 tok/s。在 GPU 关闭的情况下，它仍然击败在完整 M5 GPU 上运行的 Bonsai 2.5 27B、Gemma 4 12B 和 Loyal-Puli 30B。配备草案头后，在同一笔记本电脑上，它比 Bonsai 2.5 27B 快 6 倍以上，比 Loyal-Puli 30B 快 12 倍。",
       "wordCount": 2610,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Fermion Research",
       "isBasedOn": "https://www.fermionresearch.com/research/neutrino-2/?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Fermion Research
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           中微子-2：Frontier 26B 在 4.8 GB 下的推理性能
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: thrtythreeforty</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Fermion Research</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Fermion Research 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">今天，我们发布了 Neutrino-2：一个 4.8 GB 的 264 亿参数推理模型。这比 16 位重量小 11 倍，小到足以在无风扇笔记本电脑上放置前沿级推理机。1 Neutrino-2 是在 Thinking Machines Lab 的 Inkling-2-Mini 基础上构建的。</p>
@@ -352,7 +352,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Fermion Research</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 

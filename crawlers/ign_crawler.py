@@ -872,7 +872,12 @@ def _parse_ign_html(
         ptree = LexborHTMLParser(processed_html)
         body_root = ptree.css_first("section.article-page") or ptree.body
     if body_root is None:
-        body_root = tree.css_first("section.article-page") or tree.css_first(".article-content")
+        body_root = (
+            tree.css_first("section.article-page")
+            or tree.css_first(".article-content")
+            or tree.css_first("article")
+            or tree.css_first("main")
+        )
     if body_root is None:
         return None
 

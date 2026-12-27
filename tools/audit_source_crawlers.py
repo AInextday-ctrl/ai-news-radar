@@ -115,7 +115,12 @@ def audit_all_crawlers():
             paras = res.get("paragraphs", [])
             paras_count = res.get("paras_count", 0)
             has_title = bool(res.get("title"))
-            
+
+            if len(paras) < 3 or not has_title:
+                print(f"❌ [{name:16s}] 契约未达标 | 段落数: {len(paras):2d} (<3) | 标题: {res.get('title', '')[:40]!r}")
+                all_passed = False
+                continue
+
             print(f"✅ [{name:16s}] 契约合规 | 路由正常 | 段落数: {len(paras):2d} | 标题: {res.get('title', 'None')[:40]}")
         except Exception as e:
             print(f"❌ [{name:16s}] 执行异常: {e}")

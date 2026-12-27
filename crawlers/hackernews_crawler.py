@@ -56,7 +56,8 @@ HN_ANTI_OR_OFFTOPIC_RE = re.compile(
     r"\bwithout\s+ai\b|"
     r"\bno\s+ai\b|"
     r"\banti-?ai\b|"
-    r"\bstop\s+using\s+ai\b|"
+    r"\bnon[- ]?ai\s+frontpage\b|"
+    r"\bstop\s+using\s+(?:ai|claude|chatgpt)\b|"
     r"\bmass\s+casualty\b|"
     r"\bunpopular\s+opinion\b|"
     r"\bis\s+a?\s*founding\b.*\bengineer\b|"
@@ -65,7 +66,12 @@ HN_ANTI_OR_OFFTOPIC_RE = re.compile(
     r"\bdeal\s+with\s+overwhelm\b|"
     r"\bwhat\s+are\s+you\s+working\s+on\b|"
     r"\bbest\s+podcasts\b|"
-    r"\byc\s+needs\b",
+    r"\byc\s+needs\b|"
+    r"\bwhen\s+was\s+(?:the\s+)?last\s+time\s+ai\b|"
+    r"\bhow\s+are\s+you\s+hoping\s+to\s+build\s+a\s+business\b|"
+    r"\bwhere\s+did\s+you\s+move\s+to\s+from\b|"
+    r"\bwill\s+[\"“']?ai\s+safety\b.*\bdystopia\b|"
+    r"\bwhat\s+is\s+your\s+experience\s+with\b",
     re.I,
 )
 
@@ -80,8 +86,8 @@ _JOB_DOMAINS: Tuple[str, ...] = (
 MIN_HN_EXTERNAL_POINTS = 30
 MIN_HN_SHOW_POINTS = 30
 MIN_HN_SHOW_COMMENTS = 8
-MIN_HN_SELF_POINTS = 50
-MIN_HN_SELF_COMMENTS = 15
+MIN_HN_SELF_POINTS = 80
+MIN_HN_SELF_COMMENTS = 25
 MIN_HN_EXTERNAL_ARTICLE_CHARS = 800
 MIN_HN_EXTERNAL_PARAS = 3
 
@@ -298,16 +304,18 @@ def _save_disk_cache(key: str, entry: Dict[str, Any]) -> None:
     with _CACHE_LOCK:
         _HN_MEMORY_CACHE[key] = entry
         try:
-            os.makedirs(os.path.dirname(_DISK_CACHE_FILE), exist_ok=True)
+            from crawlers.editorial_dom import save_disk_cache
             serializable = {
                 k: v
                 for k, v in list(_HN_MEMORY_CACHE.items())[-120:]
                 if isinstance(v, dict) and v.get("is_substantive")
             }
-            with open(_DISK_CACHE_FILE, "w", encoding="utf-8") as f:
-                json.dump(serializable, f, ensure_ascii=False, separators=(",", ":"))
         except Exception:
-            pass
+            return
+    try:
+        save_disk_cache(_DISK_CACHE_FILE, serializable, max_entries=120)
+    except Exception:
+        pass
 
 
 def _parse_hn_html(url: str, html_text: str, hint_title: str = "") -> Dict[str, Any]:

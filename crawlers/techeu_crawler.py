@@ -350,12 +350,16 @@ def download_and_localize_techeu_image(img_url: str, slug: str) -> str:
 
     if HAS_REQUESTS:
         try:
+            from crawlers.content_filters import is_ad_or_promo_image
+            from crawlers.editorial_dom import is_valid_editorial_image_bytes
+            if is_ad_or_promo_image(img_url):
+                return "https://ainewsradar.xyz/images/og-default.jpg"
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                 "Referer": "https://tech.eu/",
             }
             resp = requests.get(img_url, headers=headers, timeout=12)
-            if resp.status_code == 200 and len(resp.content) > 1000:
+            if resp.status_code == 200 and is_valid_editorial_image_bytes(resp.content, img_url):
                 with open(local_filepath, "wb") as f:
                     f.write(resp.content)
                 return f"https://ainewsradar.xyz/images/{local_filename}"
@@ -382,14 +386,15 @@ def _save_to_disk_cache(url: str, entry: Dict[str, Any]) -> None:
     if os.path.exists(CACHE_FILE):
         try:
             with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    data = loaded
         except Exception:
             data = {}
     data[url] = entry
     try:
-        os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
-        with open(CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        from crawlers.editorial_dom import save_disk_cache
+        save_disk_cache(CACHE_FILE, data, max_entries=500)
     except Exception:
         pass
 
@@ -526,19 +531,19 @@ def crawl_techeu(url: str, html_text: Optional[str] = None, title: str = "", for
         "url": clean_u,
         "title": resolved_title or clean_techeu_title(title),
         "title_en": resolved_title or clean_techeu_title(title),
-        "title_zh": resolved_title or clean_techeu_title(title),
+        "title_zh": "",
         "author": resolved_author,
         "author_role": "Senior Journalist" if resolved_author != "Tech.eu" else "Editorial Staff",
         "published_at": published_at,
         "cover_image": localized_image,
         "image_caption": f"{resolved_title}. (Tech.eu)",
         "paragraphs": paragraphs,
-        "paragraphs_zh": paragraphs,
+        "paragraphs_zh": [],
         "full_text": full_text,
-        "full_text_zh": full_text,
+        "full_text_zh": "",
         "article_content": full_text,
         "article_content_en": full_text,
-        "article_content_zh": full_text,
+        "article_content_zh": "",
         "is_substantive": len(paragraphs) >= 3,
         "is_paywalled": False,
         "status": "success" if len(paragraphs) >= 1 else "partial",

@@ -175,7 +175,7 @@ def run_quality_gate_assertions(payload: dict) -> bool:
             try:
                 with open(fpath, "r", encoding="utf-8", errors="ignore") as f_in:
                     fc = f_in.read()
-                if ("<<<<<<< " in fc) or ("=======" in fc and ">>>>>>> " in fc):
+                if re.search(r"(?m)^<{7}\s|^={7}\r?$|^>{7}\s", fc):
                     conflict_files.append(os.path.relpath(fpath, WORKSPACE_DIR))
             except Exception:
                 pass

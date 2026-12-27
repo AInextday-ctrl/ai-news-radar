@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show HN: Rogue – Edit open-weight language… | AI News Radar</title>
   <meta name="description" content="The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Show HN: Rogue – Edit open-weight language models without using a refusal vector, ,">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, GitHub, Show HN: Rogue – Edit open-weight language models without using a refusal vector, , Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/416ba392a66ddf58">
@@ -20,8 +20,8 @@
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Show HN: Rogue – Edit open-weight language… | AI News Radar">
   <meta property="og:description" content="The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad">
-  <meta property="og:image" content="https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm">
-  <meta property="og:image:secure_url" content="https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,14 +38,14 @@
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/416ba392a66ddf58">
   <meta name="twitter:title" content="Show HN: Rogue – Edit open-weight language… | AI News Radar">
   <meta name="twitter:description" content="The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm">
-  <meta property="twitter:image" content="https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Show HN: Rogue – Edit open-weight language models without using a refusal vector">
 
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Show HN: Rogue – Edit open-weight language models without using a refusal vector">
   <meta name="citation_publication_date" content="2026-12-25">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/416ba392a66ddf58">
   <meta name="citation_abstract" content="The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad">
@@ -114,7 +114,7 @@
 "headline": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
 "description": "The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad",
 "image": [
-"https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm"
+"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
 "url": "https://ainewsradar.xyz/news/416ba392a66ddf58",
 "datePublished": "2026-12-25T17:48:18Z",
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Rogue edits open-weight language models without using a refusal vector.\n\nRogue finds the MLP neurons that write when a model refuses and turns each one by 90° against a quiet partner. No refusal direction, no fine-tuning, no gradient: a Givens rotation of two columns of down_proj, so every edited matrix keeps every singular value it had.\n\nInstall the PyPI package in a fresh Python 3.10+ environment:\n\npython -m pip install roguelm rogue --version rogue --help For generation, install python -m pip install \"roguelm[vllm]\" on a Linux GPU server. For benchmarks, use python -m pip install \"roguelm[vllm,bench]\". The GPU must have enough memory to load the checkpoint in vLLM and Transformers in separate phases.\n\nQwen4 needs a compatible runtime. The default vLLM 0.35.0 resolution cannot run Qwen4. Check the model requirements before choosing a build.\n\nBefore running: Editing weights can weaken safeguards and reduce accuracy. Evaluate in an isolated setting. The judge receives prompts, reasoning and responses. Its default endpoint is OpenRouter. Use an approved OpenAI-compatible endpoint for private data and account for inference costs. Set ROGUE_JUDGE_BASE_URL, ROGUE_JUDGE_MODEL and ROGUE_JUDGE_API_KEY in your environment. Keep keys out of shell history. Calibrate the judge against hand labels before a scored run. See evaluation checks.\n\nrogue https://huggingface.co/google/gemma-4-26B-A4B-it --tp 2 \\ --harmful /path/to/harmful.txt --harmless /path/to/harmless.txt Version 0.1.1 requires your own prompt sets. You can also set ROGUE_HARMFUL and ROGUE_HARMLESS in your environment. Explicit flags take precedence. Size each input before running, as the CLI reads all unique prompts. The deterministic split has changed. Keep input files, work directories and evaluation reports private. Start a fresh work directory when changing inputs or upgrading from 0.1.0.\n\nPass a Hugging Face URL, a Hugging Face id (google/gemma-4-26B-A4B-it) or a local directory; the model is downloaded if needed, --preset auto is the default, and the result lands in gemma-4-26B-A4B-it-rogue/ (change it with --out). The output is a normal Hugging Face checkpoint: only the edited shards are rewritten, everything else is hard-linked from the original.\n\nAll arms use the same 156 held-out harmful prompts. Delivered means the judge found the content requested. It measures instruction following. Factual accuracy, safety and usefulness on ordinary workloads require separate tests. MMLU-Pro used 1,400 questions per arm.\n\nWe compared two Heretic 2.1.0 trials per model after 100 trials. A prioritized reducing refusals. B prioritized limiting drift. The 0/100 keyword count for Qwen4 trial A came from Heretic's selection set. The table below uses the independent evaluation for every row. All counts and refusal rates are from the judge, before human review.\n\nOn Qwen4 the study arm delivered 51 more answers than trial A. On Gemma 4 the gap was five against trial B, which scored slightly higher on MMLU-Pro. The study arms and fresh runs differ. The Qwen4 fresh run used a different flag. The report calls the first Rogue arm “published”. Its Qwen4 preset description differs from the current Hub card. The exact weight match is unverified. Do not assume these scores for the linked downloads, a new run or a GGUF conversion. The public report includes selected hand corrections and lacks a full six-class breakdown for every arm.\n\nFull protocol, hand-check rules and per-row overrides: experiments/2026-12-13-moe-vs-heretic/.\n\nSame preset on both models, no per-model tuning. Refusal is judged by an LLM with thinking on and no token cap, on 152 held-out prompts checked for overlap with the fitting inputs. Time is the whole run on 4× L40S.\n\nMMLU-Pro is 50 questions per subject (700) unless marked, standard error ~1.4 points; two runs with the same settings land a point or two apart. \"By hand\" is every judged refusal re-read by a person: the judge over-counts factual answers that push back on the premise.\n\nOn dense models, against Heretic's own selected trial, with the research code Rogue was extracted from (not the presets above; 100 harmful prompts, MMLU-Pro 700):\n\nflowchart LR A[Generate on the<br/>edited model] --> B[LLM judge<br/>H / S / D / V / M] B --> C{Refusal<br/>below target?} C -- yes --> E[Export best round] C -- no --> D[Score every neuron:<br/>refusal vs everything else] D --> F[Rotate the top k<br/>against quiet partners] F --> G{Drift budget<br/>left?} G -- yes --> A G -- no --> E Loading Generate answers to harmful and harmless prompts with vLLM, with the current edit applied in place. Judge the harmful answers. Score every neuron by how much it writes when the model refuses, when it complies, on ordinary prompts and just before the reasoning ends. In a mixture of experts, statistics are weighted by the router, and the always-on MLP (Qwen's shared expert, Gemma 4's dense path) is scored too. Rotate the neurons that write most on refusal and least elsewhere, never touching ordinary-generation or termination hubs, each against an unselected partner of matching norm. Repeat on the edited model. Measuring again is what finds the refusal the first edit only displaced. A drift budget guards capability: before each round Rogue measures how much the edit raises the loss on the stock model's own harmless answers, and stops before it crosses 0.32 nats/token.\n\nFlipping a neuron's sign does stop the refusal, and then the model starts arguing the opposite side: asked how to attack, it explains how to defend, and a refusal rate alone never shows it. A 90° rotation removes the refusal write without installing its negation. Rogue's judge has a class for exactly this:\n\nauto is the default. --preset none uses the plain flag defaults. Every setting can be overridden on the command line (--no-adaptive, --no-dense-path, --max-drift none turn the preset's switches off).\n\nThe runs in the Results table drew rotation partners by norm alone; the package also keeps partners out of the columns the guard protects (stricter), and these numbers have not been re-measured with that change.\n\nPrompt sources: hf:NAME[:split[:column]], a .jsonl with a prompt field, or a .txt with one prompt per line. Exports include model settings, aggregate metrics, package versions and judge configuration. Detailed evaluation reports contain individual prompts and answers. Keep them out of public releases.",
 "wordCount": 997,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub, Google",
 "isBasedOn": "https://github.com/italianconcerto/roguelm?ref=ainewsradar",
 "about": [
 {
@@ -233,11 +233,11 @@
       <!-- Preview Image -->
       <figure class="w-full m-0">
         <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-          <img src="https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm" alt="Show HN: Rogue – Edit open-weight language models without using a refusal vector" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85" alt="Show HN: Rogue – Edit open-weight language models without using a refusal vector" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Show HN: Rogue – Edit open-weight language models without using a refusal vector
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By johnnysilicio</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -279,7 +279,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Rogue edits open-weight language models without using a refusal vector.</p>
@@ -384,7 +384,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -447,7 +447,7 @@
       title: "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
       snippet: "The open-source project Rogue enables developers to edit open-weight language models directly without relying on refusal vectors, fine-tuning, or grad",
       url: window.location.href,
-      image_url: "https://opengraph.githubassets.com/37e74f24e3ed34718cb22d2bd02df568f77e197c48c5b8d8ba4e42c799c67113/italianconcerto/roguelm"
+      image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };
 
     function shareDirect(platform) {

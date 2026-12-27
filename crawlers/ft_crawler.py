@@ -1028,6 +1028,25 @@ def _fetch_ft_open_coverage(
         }))
 
     if not scored_results:
+        # Image-only fallback: recover an authentic verified cover photo from closely matching open coverage
+        for _, cand_u, rss_t, _ in fetch_queue[:6]:
+            ov_c, sh_c = _semantic_overlap_ratio(ref_tokens, rss_t)
+            if ov_c < 0.50 or sh_c < 2:
+                continue
+            r_img = _http_get(cand_u, timeout=8)
+            if not r_img or r_img.status_code != 200 or not r_img.text:
+                continue
+            ext_img = _extract_generic_article_fields(cand_u, r_img.text)
+            cov_cand = ext_img.get("cover_image")
+            if cov_cand and _is_valid_ft_image(cov_cand):
+                return {
+                    "cand_url": cand_u,
+                    "author": ext_img.get("author") or "Financial Times",
+                    "cover_image": cov_cand,
+                    "paragraphs": ext_img.get("paragraphs") if len(ext_img.get("paragraphs") or []) >= 2 else [],
+                    "published_at": "",
+                    "cites_ft": False,
+                }
         return None
 
     scored_results.sort(key=lambda x: x[0], reverse=True)
@@ -1134,31 +1153,33 @@ def crawl_ft(
             lead_hint=ft_meta.get("description") or "",
             ft_pub_date=ft_meta.get("published_at") or "",
         )
-        if open_pkg and open_pkg.get("paragraphs"):
-            paras = clean_article_paragraphs(open_pkg["paragraphs"])
-            if paras and not has_paywall_or_truncation_noise(paras):
-                loc_img = None
-                if open_pkg.get("cover_image"):
-                    loc_img = _localize_ft_image(
-                        open_pkg["cover_image"],
-                        slug_hint=_ft_uuid_from_url(url) or resolved_title[:40],
-                    )
-                base_res["paragraphs"] = paras
-                base_res["paras_count"] = len(paras)
-                base_res["full_text"] = "\n\n".join(paras)
-                base_res["lead_paragraph"] = paras[0]
+        if open_pkg:
+            loc_img = None
+            if open_pkg.get("cover_image"):
+                loc_img = _localize_ft_image(
+                    open_pkg["cover_image"],
+                    slug_hint=_ft_uuid_from_url(url) or resolved_title[:40],
+                )
+            if loc_img:
                 base_res["cover_image"] = loc_img
                 base_res["image_url"] = loc_img
-                base_res["author"] = open_pkg.get("author") or "Financial Times"
-                if not base_res["published_at"] and open_pkg.get("published_at"):
-                    base_res["published_at"] = open_pkg["published_at"]
-                base_res["is_substantive"] = len(paras) >= 3 or len(base_res["full_text"]) >= 300
-                base_res["is_paywalled"] = False
-                base_res["syndicated_from"] = open_pkg.get("cand_url")
-                if base_res["is_substantive"]:
-                    base_res["status"] = "success"
-                    _save_disk_cache(cache_key, base_res)
-                return base_res
+            if open_pkg.get("paragraphs"):
+                paras = clean_article_paragraphs(open_pkg["paragraphs"])
+                if paras and not has_paywall_or_truncation_noise(paras):
+                    base_res["paragraphs"] = paras
+                    base_res["paras_count"] = len(paras)
+                    base_res["full_text"] = "\n\n".join(paras)
+                    base_res["lead_paragraph"] = paras[0]
+                    base_res["author"] = open_pkg.get("author") or "Financial Times"
+                    if not base_res["published_at"] and open_pkg.get("published_at"):
+                        base_res["published_at"] = open_pkg["published_at"]
+                    base_res["is_substantive"] = len(paras) >= 3 or len(base_res["full_text"]) >= 300
+                    base_res["is_paywalled"] = False
+                    base_res["syndicated_from"] = open_pkg.get("cand_url")
+                    if base_res["is_substantive"]:
+                        base_res["status"] = "success"
+                        _save_disk_cache(cache_key, base_res)
+                    return base_res
 
     base_res["is_paywalled"] = True
     return base_res

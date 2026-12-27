@@ -563,6 +563,9 @@ def _clean_paragraph(text: str) -> str:
     t = re.sub(r'<[^>]+>', ' ', t)
     t = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff\xa0]', ' ', t)
     t = re.sub(r'\s+', ' ', t).strip()
+    # Reject Reuters wire attribution BEFORE stripping glued prefixes (Rule 1.1: zero cross-agency pollution)
+    if re.search(r'\(Reuters\)\s*[-—–]?|\bREUTERS\s*[-—–]', t):
+        return ""
     t = clean_guardian_fullscreen_prefix(t)
     t = strip_glued_editorial_prefixes(t)
     # Strip fused photo caption prefixes from syndicated wires, e.g. "Operations at Simplexity Robotics' Suzhou campus | Bloomberg "
@@ -799,6 +802,54 @@ def resolve_bloomberg_image_from_syndication(
                                         return localized or cand
         except Exception:
             pass
+
+    # 2. Fallback: query Bing News RSS for an open-coverage matching article and extract its verified editorial og:image
+    try:
+        toks = _slug_tokens(slug)
+        if len(toks) >= 3:
+            q = " ".join(toks[:6])
+            b_url = f"https://www.bing.com/news/search?q={urllib.parse.quote(q)}&format=rss"
+            rb = requests.get(b_url, headers=headers, proxies=proxies, timeout=7)
+            if rb.status_code == 200 and "<item>" in rb.text:
+                ref_set = set(toks)
+                for item_m in re.finditer(r"<item>(.*?)</item>", rb.text, re.DOTALL | re.I):
+                    blk = item_m.group(1)
+                    tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", blk, re.DOTALL | re.I)
+                    lm = re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", blk, re.DOTALL | re.I)
+                    if not tm or not lm:
+                        continue
+                    c_title = html.unescape(tm.group(1)).strip()
+                    c_link = html.unescape(lm.group(1)).strip()
+                    if "url=" in c_link:
+                        c_link = urllib.parse.unquote(c_link.split("url=")[1].split("&")[0])
+                    if not c_link.startswith("http") or "bloomberg.com" in c_link.lower():
+                        continue
+                    from crawlers.content_filters import is_blocked_syndication_target
+                    if is_blocked_syndication_target(c_link, c_title):
+                        continue
+                    c_toks = set(re.findall(r"[a-z0-9]{2,}", c_title.lower()))
+                    shared = len(ref_set & c_toks)
+                    if shared < min(3, len(ref_set)):
+                        continue
+                    pr = requests.get(c_link, headers=headers, proxies=proxies, timeout=7, allow_redirects=True)
+                    if pr.status_code != 200 or not pr.text:
+                        continue
+                    og_m = re.search(
+                        r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']',
+                        pr.text,
+                        re.I,
+                    )
+                    if not og_m:
+                        continue
+                    cand_img = html.unescape(og_m.group(1)).strip()
+                    if cand_img.startswith("/"):
+                        cand_img = urllib.parse.urljoin(c_link, cand_img)
+                    if not _is_invalid_bloomberg_image(cand_img):
+                        localized = localize_bloomberg_image(cand_img, slug, proxies=proxies)
+                        if localized:
+                            return localized
+    except Exception:
+        pass
 
     return None
 

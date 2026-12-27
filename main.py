@@ -1228,17 +1228,54 @@ def load_existing_items() -> list:
         if "news.google.com/rss/articles" in u:
             continue
 
-        # 2.2 坚决丢弃全站低价值外链汇总简报（如 The Download）、订阅推广活动页（Research Reports / Roundtables）及商业赞助软文
+        # 2.2 坚决丢弃全站低价值外链汇总简报（如 The Download）、订阅推广活动页（Research Reports / Roundtables）、商业赞助软文、sitemap/NSFW 及近 14 天非 AI 杂讯
         if it.get("category") in ("news", None, ""):
             try:
-                from crawlers.content_filters import is_low_value_roundup_or_promo
+                from crawlers.content_filters import (
+                    canonicalize_news_url,
+                    clean_techmeme_title,
+                    is_ad_or_promo_image,
+                    is_low_value_roundup_or_promo,
+                    is_news_ai_relevant,
+                )
+                from fetcher import resolve_canonical_source_from_url
+                t_raw_chk = str(it.get("title_en") or it.get("title") or "")
+                s_raw_chk = str(it.get("summary_en") or it.get("summary") or "")
                 if it.get("is_filtered_out") or is_low_value_roundup_or_promo(
-                    title=str(it.get("title_en") or it.get("title") or ""),
+                    title=t_raw_chk,
                     url=u,
                     body=str(it.get("article_content_en") or it.get("article_content") or ""),
-                    summary=str(it.get("summary_en") or it.get("summary") or ""),
+                    summary=s_raw_chk,
                 ):
                     continue
+                if u and u.startswith("http"):
+                    cu = canonicalize_news_url(u)
+                    if cu and "bloomberg.com" not in u.lower():
+                        u = cu
+                        it["url"] = cu
+                if it.get("source") == "Hacker News" and u and "news.ycombinator.com" not in u.lower():
+                    canon_src = resolve_canonical_source_from_url(u, "Hacker News")
+                    if canon_src and canon_src != "Hacker News":
+                        it["source"] = canon_src
+                        if not it.get("author") or it.get("author") == "Hacker News":
+                            it["author"] = canon_src
+                if t_raw_chk:
+                    ct_chk = clean_techmeme_title(t_raw_chk)
+                    if ct_chk and ct_chk != t_raw_chk:
+                        it["title"] = ct_chk
+                        if it.get("title_en"):
+                            it["title_en"] = ct_chk
+                _img_chk = str(it.get("image_url") or it.get("cover_image") or "")
+                if _img_chk and (
+                    "opengraph.githubassets.com" in _img_chk.lower()
+                    or (not _img_chk.endswith("/images/og-default.jpg") and is_ad_or_promo_image(_img_chk))
+                ):
+                    it["image_url"] = None
+                    it["cover_image"] = None
+                _ts_chk = parse_time_for_sort(it)
+                if _ts_chk > 0 and (now_ts_load - _ts_chk) <= 14 * 86400:
+                    if not is_news_ai_relevant(title=t_raw_chk, summary=s_raw_chk, url=u, source=str(it.get("source") or "")):
+                        continue
             except Exception:
                 pass
 
@@ -3385,9 +3422,13 @@ def save_news(items: list):
         s = str(raw_u or "").strip()
         if not s:
             return ""
-        s = s.split("#", 1)[0]
-        s = re.sub(r'([?&])(?:ref|utm_[^=&]+)=[^&]*', r'\1', s, flags=re.I)
-        s = re.sub(r'[?&]{2,}', lambda m: '?' if '?' in m.group(0) else '&', s)
+        try:
+            from crawlers.content_filters import canonicalize_news_url
+            s = canonicalize_news_url(s)
+        except Exception:
+            s = s.split("#", 1)[0]
+            s = re.sub(r'([?&])(?:ref|utm_[^=&]+|accessToken|reflink|st|syn-[^=&]+|mrfcid)=[^&]*', r'\1', s, flags=re.I)
+            s = re.sub(r'[?&]{2,}', lambda m: '?' if '?' in m.group(0) else '&', s)
         s = s.rstrip('?&/').strip()
         return s.lower()
 

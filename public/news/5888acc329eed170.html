@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude 5.6 kills guaranteed JSON outputs and… | AI News Radar</title>
-  <meta name="description" content="The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Claude 5.6 kills guaranteed JSON outputs and bills you when it fails,">
+  <meta name="description" content="Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Notebookcheck, Claude 5.6 kills guaranteed JSON outputs and bills you when it fails, Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/5888acc329eed170">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Claude 5.6 kills guaranteed JSON outputs and… | AI News Radar">
-  <meta property="og:description" content="The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.">
+  <meta property="og:description" content="Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs">
   <meta property="og:image" content="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png">
   <meta property="og:image:secure_url" content="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/5888acc329eed170">
   <meta name="twitter:title" content="Claude 5.6 kills guaranteed JSON outputs and… | AI News Radar">
-  <meta name="twitter:description" content="The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.">
+  <meta name="twitter:description" content="Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs">
   <meta name="twitter:image" content="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png">
   <meta property="twitter:image" content="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png">
   <meta name="twitter:image:alt" content="Claude 5.6 kills guaranteed JSON outputs and bills you when it fails">
@@ -45,10 +45,10 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Claude 5.6 kills guaranteed JSON outputs and bills you when it fails">
   <meta name="citation_publication_date" content="2026-12-23">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Notebookcheck">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/5888acc329eed170">
-  <meta name="citation_abstract" content="The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.">
+  <meta name="citation_abstract" content="Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-"description": "The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.",
+"description": "Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs",
 "image": [
 "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png"
 ],
@@ -124,13 +124,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Anthropic is walking back one of its biggest API promises, leaving developers unable to count on valid JSON with Claude 5.6. The company quietly updated its Structured Outputs documentation to warn that on models later than Claude 5.5, output might never match your schema. Because the cutoff follows version numbers rather than release dates, Claude 5.5, Fable 5.2, and Mythos Preview remain unaffected, and schema requests will not hit newer models unless developers explicitly route them there.\n\nHow those failures show up in real apps makes the rollback even harder to handle. When Claude 5.6 fails to follow a schema, the direct API still reports the request as successful and tucks a \"schema_enforcement_failed\" flag inside the reply. Apps can end up with empty responses, half-written JSON, or missing tool calls that also wipe out any follow-up actions queued behind them. Anthropic's official SDKs will not automatically retry or clearly surface what went wrong, forcing developers to inspect every output manually. Behavior even splits across platforms, with Amazon Bedrock rejecting bad calls outright while apps running Claude through OpenAI-compatible setups are wrongly told the response just hit a length limit.\n\nThen comes the billing catch. Anthropic explicitly states that customers are charged for failed schema responses, even when those broken outputs show up inside batch jobs that the platform still labels as \"succeeded.\" The billing surprises go even deeper because you can end up paying for text Claude generates behind the scenes before starting its JSON or tool call, even though the API never sends that text back to you. As those invisible tokens also count toward your response limit, Anthropic now suggests roughly doubling your max_tokens budget just to keep outputs from getting cut short.\n\nEven when Claude 5.6 does return valid JSON, developers still have a fresh batch of quirks to deal with. Anthropic warns that newer models can invent details to fill missing fields, ignore optional data that was clearly provided, or stop lists after just one item. Stricter rules also reject older formatting setups that used to work fine, while sending too many different schemas can burn through an organization's share of compile time and trigger rate limits or overload errors before Claude even runs. The worst part is that once that limit hits, even previously compiled schemas can get blocked. Streaming takes a hit too, showing up in chunkier bursts with pauses that can last up to 30 seconds, while pairing structured outputs with built-in web search wipes out citations completely.",
 "wordCount": 415,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google DeepMind, Google, Anthropic",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Notebookcheck, Google, Anthropic",
 "isBasedOn": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html?ref=ainewsradar",
 "about": [
 {
 "@type": "Organization",
-"name": "Google DeepMind",
-"sameAs": "https://en.wikipedia.org/wiki/DeepMind"
+"name": "Google",
+"sameAs": "https://en.wikipedia.org/wiki/Google"
 }
 ],
 "copyrightHolder": {
@@ -165,18 +165,8 @@
 "mentions": [
 {
 "@type": "Organization",
-"name": "Google",
-"sameAs": "https://en.wikipedia.org/wiki/Google"
-},
-{
-"@type": "Organization",
 "name": "Anthropic",
 "sameAs": "https://en.wikipedia.org/wiki/Anthropic"
-},
-{
-"@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 }
 ]
 },
@@ -188,7 +178,7 @@
 "name": "What are the key facts regarding Claude 5.6 kills guaranteed JSON outputs and bills you when it fails?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "DeepMind Institute researchers: Advocated for preserving the natural readability and transparency of model Chain of Thought (CoT) logs to monitor deception Efficiency pressures in commercial reasoning models are driving a concerning decrease in CoT monitorability and alignment auditability Highlights the critical role of Chain of Thought (CoT) logs in auditing model deception and misalignment. Calls for methodological and architectural safeguards to preserve auditability in future reasoning models."
+"text": "Claude 5.6 reportedly dropped guaranteed JSON schema output enforcement. Failed structured outputs still incur full token billing charges. Developers flagged reliability impacts for production tool-calling pipelines."
 }
 },
 {
@@ -247,7 +237,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Notebookcheck
             </span>
           </div>
         </div>
@@ -260,12 +250,12 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Claude 5.6 kills guaranteed JSON outputs and bills you when it fails
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By cromka</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Notebookcheck</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models. The article argues that inspecting intermediate reasoning logs is critical for monitoring model misalignments, such as deceptive behavior or cheating on evaluations, warning against efficiency-driven architectures that sacrifice transparency.
+            Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs fail validation.
           </p>
         </div>
 
@@ -275,7 +265,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> DeepMind Institute researchers: Advocated for preserving the natural readability and transparency of model Chain of Thought (CoT) logs to monitor deception</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Efficiency pressures in commercial reasoning models are driving a concerning decrease in CoT monitorability and alignment auditability</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Technical Spec]</strong> Highlights the critical role of Chain of Thought (CoT) logs in auditing model deception and misalignment.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Calls for methodological and architectural safeguards to preserve auditability in future reasoning models.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'>Claude 5.6 reportedly dropped guaranteed JSON schema output enforcement.</li><li class='text-sm sm:text-base leading-relaxed pl-1'>Failed structured outputs still incur full token billing charges.</li><li class='text-sm sm:text-base leading-relaxed pl-1'>Developers flagged reliability impacts for production tool-calling pipelines.</li>
           </ul>
         </section>
         
@@ -289,7 +279,7 @@
                 📰 In-Depth Coverage (Excerpt)
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Notebookcheck Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Anthropic is walking back one of its biggest API promises, leaving developers unable to count on valid JSON with Claude 5.6. The company quietly updated its Structured Outputs documentation to warn that on models later than Claude 5.5, output might never match your schema. Because the cutoff follows version numbers rather than release dates, Claude 5.5, Fable 5.2, and Mythos Preview remain unaffected, and schema requests will not hit newer models unless developers explicitly route them there.</p>
@@ -351,7 +341,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Notebookcheck</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -360,36 +350,36 @@
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
-            <a href="/news/f936f3d4bfed73e0" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+            <a href="/news/9113f5f6562c8e95" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://ainewsradar.xyz/images/og-default.png" alt="We are already living in the sci-fi future" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Forget humanoids for routine factory work, says Japanese robotics boss" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">We are already living in the sci-fi future</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Forget humanoids for routine factory work, says Japanese robotics boss</h4>
             </a>
             
-            <a href="/news/798f540c0457872e" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+            <a href="/news/c5bdfd291746a742" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="/images/thumbnails/ft_12c91de21837.webp" alt="PwC boss sparked concern by downing whiskey on stage with Jensen Huang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg" alt="US bill would require identity checks to download certain AI models" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">PwC boss sparked concern by downing whiskey on stage with Jensen Huang</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Biometric Update</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">US bill would require identity checks to download certain AI models</h4>
             </a>
             
-            <a href="/news/3b6f847b79f60738" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+            <a href="/news/5b5d8490b9421a49" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="/images/thumbnails/wsj_cf7689348576f5e1.webp" alt="Emirati Royal Exits Trump Crypto Venture Ahead of Looming Democratic Probes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source&#x27;s dying; the bottom will fall out of the software industry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Emirati Royal Exits Trump Crypto Venture Ahead of Looming Democratic Probes</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">High Caffeine Content</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source&#x27;s dying; the bottom will fall out of the software industry</h4>
             </a>
             
-            <a href="/news/af1f35fc36ebf564" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+            <a href="/news/9deb65a8964c030f" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="/images/thumbnails/verge_e27b5ad02846536a.webp" alt="Meta is glasslighting me on smart glasses privacy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="/images/thumbnails/decoder_96a29e22728c2605.webp" alt="Anthropic&#x27;s internal &quot;Model 7&quot;can solve complex problems without showing its work" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Meta is glasslighting me on smart glasses privacy</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic&#x27;s internal &quot;Model 7&quot;can solve complex problems without showing its work</h4>
             </a>
             
               </div>
@@ -412,7 +402,7 @@
       id: "5888acc329eed170",
       type: "news",
       title: "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-      snippet: "The DeepMind Institute has published an essay advocating for the preservation of transparent &#x27;Chain of Thought&#x27; (CoT) reasoning in frontier AI models.",
+      snippet: "Developers report that Claude 5.6 removed guaranteed structured JSON output enforcement and still bills API callers for tokens when malformed outputs",
       url: window.location.href,
       image_url: "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png"
     };

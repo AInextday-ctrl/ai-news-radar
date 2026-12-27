@@ -141,7 +141,7 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
     cat = str(item.get("category") or "news").strip().lower()
 
     def _clean_line(raw: str, is_zh: bool = False) -> str:
-        t = str(raw or "").replace("\U0001d54f", "X")
+        t = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", str(raw or "").replace("\U0001d54f", "X"))
         if is_zh:
             t = re.sub(r"𝕏\s*\(Twitter\)", "X", t, flags=re.I).replace("𝕏", "X")
         t = strip_glued_editorial_prefixes(t)
@@ -313,6 +313,10 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
 
 
 ROUNDUP_TITLE_RES = [
+    re.compile(r"^\s*https?://\S+", re.I),
+    re.compile(r"\b(?:news_sitemap|sitemap)\.xml\b", re.I),
+    re.compile(r"\b(?:pornhub|porn\s+king|aylo\s+defaults)\b", re.I),
+    re.compile(r"^\s*ask\s+hn\s*:.*\b(?:non[- ]?ai\s+frontpage|when\s+was\s+(?:the\s+)?last\s+time|how\s+are\s+you\s+hoping\s+to\s+build\s+a\s+business|where\s+did\s+you\s+move\s+to\s+from|stop\s+using\s+claude\s+at\s+work|lead\s+us\s+to\s+a\s+dystopia|what\s+is\s+your\s+experience\s+with)\b", re.I),
     re.compile(r"^\s*the\s+download\s*:", re.I),
     re.compile(r"^\s*roundtables?\s*:", re.I),
     re.compile(r"^\s*research\s+reports?\s*$", re.I),
@@ -339,6 +343,7 @@ ROUNDUP_URL_RES = [
     re.compile(r"/convert/[a-z0-9-]+(?:/|$)", re.I),
     re.compile(r"/news-release/", re.I),
     re.compile(r"/news/newsletters?/|/newsletters/20\d{2}/", re.I),
+    re.compile(r"/news_sitemap\.xml|pornhub", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
 ]
 
@@ -475,6 +480,7 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"^\s*[（\(]?\s*(?:图片来源|摄影|图据)\s*[:：].{2,80}[）\)]?\s*$"),
     re.compile(r"^\s*[（\(]?[^()（）]{2,50}/\s*(?:AFP|Getty Images|Bloomberg|Reuters|AP Photo|Shutterstock|EPA|EyePress|NurPhoto)[^()（）]{0,40}[）\)]\s*$", re.I),
     re.compile(r"^\s*FROM\s+LEFT\s+TO\s+RIGHT\s*:", re.I),
+    re.compile(r"official\s+logo\s*\(\s*public\s+domain[^)]*\)\s*[—–\-]\s*.{2,40}brand\s+treatment", re.I),
 ]
 
 NEWSLETTER_PROMO_INDICATORS = [
@@ -1113,13 +1119,15 @@ _AD_URL_TOKEN_RE = re.compile(
     r"sponsor[-_]?(?:banner|logo|card|box|img|cta)|"
     r"promo[-_]?(?:banner|box|card|tile|cta)|"
     r"(?:newsletter|subscribe|paywall)[-_]?(?:banner|cta|promo)|"
-    r"affiliate[-_]?(?:banner|widget|badge)|leaderboard|skyscraper|medrect|gampad|dfp)(?![a-z0-9])",
+    r"affiliate[-_]?(?:banner|widget|badge)|leaderboard|skyscraper|medrect|gampad|dfp)(?![a-z0-9])|"
+    r"(?:^|[/_\-.])logo(?:[/_\-.]|\.(?:jpe?g|png|webp|gif))",
     re.I,
 )
 
 _IAB_SIZE_TOKEN_RE = re.compile(
     r"(?<![0-9])(?:300x250|728x90|970x90|970x250|160x600|300x600|320x50|"
-    r"320x100|468x60|120x600|336x280|250x250|120x240|234x60|1x1|2x2)(?![0-9])",
+    r"320x100|468x60|120x600|336x280|250x250|120x240|234x60|1x1|2x2|"
+    r"256x160|200x100|180x180|128x128|160x90|240x135)(?![0-9])",
     re.I,
 )
 
@@ -1717,14 +1725,150 @@ def is_low_value_or_promo_tweet(*args: Any, **kwargs: Any) -> bool:
 
 
 def clean_techmeme_title(title: str) -> str:
-    """Strip Techmeme aggregator suffixes like '(Author Name/Source)' and leading 'Report:'/'Filing:' prefixes."""
+    """Strip Techmeme aggregator suffixes like '(Author Name/Source)' or '(Publisher Name)' and leading 'Report:'/'Filing:' prefixes."""
     if not title:
         return ""
-    t = str(title).strip()
+    t = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", str(title)).strip()
     t = re.sub(r"\s*\([^()/]{2,60}/[^()/]{2,45}\)\s*$", "", t).strip()
+    m_pub = re.search(r"\s*\(([A-Z][A-Za-z0-9\.\-&' ]{2,40})\)\s*$", t)
+    if m_pub and len(t) >= 40:
+        inner = m_pub.group(1).strip()
+        # Keep genuine technical qualifiers (model versions, years, hardware specs)
+        is_tech_qual = bool(re.search(r"\b(?:v\d|gpt|claude|gemini|deepseek|qwen|llama|ram|gpu|cpu|gb|tb|mb|usd|yc\s+[ws]\d+|q[1-4]|20\d{2}|beta|alpha|part\s+\d|updated?)\b", inner, re.I))
+        known_pub = bool(re.search(r"\b(?:content|times|journal|post|bloomberg|reuters|forbes|fortune|verge|wired|techcrunch|cnbc|axios|politico|guardian|economist|insider|register|semafor|decoder|tribune|news|blog|review|chronicle|herald|press|wire|dispatch|standard|globe|observer|daily|weekly|magazine|press|media|report|digest)\b", inner, re.I))
+        if not is_tech_qual and known_pub:
+            t = t[:m_pub.start()].strip()
     t = re.sub(r"^(?:Report|Filing|Scoop|Source|Exclusive)\s*:\s*", "", t, flags=re.I).strip()
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
+
+_TRANSIENT_TRACKING_PARAM_PREFIXES: Tuple[str, ...] = (
+    "utm_", "fbclid", "gclid", "mc_cid", "mc_eid", "guccounter",
+    "accesstoken", "access_token", "reflink", "syn-", "mrfcid",
+    "smod", "sharetoken", "sr_share", "smid", "cmpid", "oc",
+)
+
+
+def canonicalize_news_url(url: str) -> str:
+    """Strip gift/tracking tokens (accessToken, reflink, st, syn-*, utm_*) while preserving canonical article identity."""
+    if not url or not isinstance(url, str):
+        return ""
+    u = str(url).split("#")[0].strip()
+    if not u.startswith(("http://", "https://")):
+        return u
+    from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+    try:
+        parsed = urlparse(u)
+        host = (parsed.netloc or "").lower()
+        # FT content UUID URLs never need query parameters
+        if "ft.com" in host and "/content/" in parsed.path.lower():
+            return urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", ""))
+        if not parsed.query:
+            return urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", "", ""))
+        kept = []
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False):
+            kl = k.lower()
+            if any(kl == p or kl.startswith(p) for p in _TRANSIENT_TRACKING_PARAM_PREFIXES):
+                continue
+            # Drop WSJ share token `st=...`
+            if kl == "st" and ("wsj.com" in host or "barrons.com" in host or "marketwatch.com" in host):
+                continue
+            # Drop standalone Bloomberg/Reuters/NYT share params
+            if kl in ("embedded-checkout", "leadsource", "unlocked_article_code", "smtyp", "smvar"):
+                continue
+            kept.append((k, v))
+        new_q = urlencode(kept) if kept else ""
+        return urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", new_q, ""))
+    except Exception:
+        return u
+
+
+_CORE_AI_TOPIC_RE = re.compile(
+    r"\b(ai|a\.i\.|artificial\s+intelligence|llm|llms|gpt(?:-\d+(?:\.\d+)?)?|chatgpt|o[134]-?(?:mini|pro)?|"
+    r"claude|sonnet|opus|haiku|fable|anthropic|openai|deepmind|gemini|gemma|veo|genie|"
+    r"deepseek|qwen|llama|mistral|grok|xai|meta\s+ai|copilot|codex|cursor|windsurf|"
+    r"hugging\s*face|perplexity|midjourney|runway|sora|kling|hailuo|elevenlabs|"
+    r"agent|agents|agentic|mcp|rag|vlm|chatbot|chatbots|neural|transformer|diffusion|"
+    r"machine\s+learning|deep\s+learning|foundation\s+model|open[- ]weight|open[- ]source\s+(?:model|llm|agent)|"
+    r"superintelligence|alignment|misalignment|evals?|metr|benchmark|swe-bench|inference|post-train|"
+    r"reasoning\s+model|prompt\s+injection|hallucinat|synthetic\s+data|training\s+data|"
+    r"nvidia|jensen\s+huang|sam\s+altman|dario\s+amodei|demis\s+hassabis|"
+    r"blackwell|rubin|h100|h200|b200|tpu|npu|gpu|gpus|ai\s+chip|ai\s+chips|chip\s+export|"
+    r"chip\s+bills?|chip\s+sector|chips\s+bills?|semiconductor|tsmc|asml|broadcom|amd|arm|qualcomm|"
+    r"nous\s+research|megaspeed|trade\s+blacklist|entity\s+list|reverse\s+acquihire|model\s+collapse|"
+    r"data\s*center|data\s*centre|server\s+farm|orbital\s+data|compute\s+power|hyperscaler|coreweave|oracle.*ai|compute|sovereign\s+ai|"
+    r"robotics?|humanoid|embodied\s+ai|autonomous\s+(?:vehicle|driving|drone)|waymo|palantir|"
+    r"rabbit\s+r1|smart\s+glasses|scale\s+ai|mercor|databricks|plaud|safe\s+superintelligence|thinking\s+machines|vibe\s+cod|vibe\s+hack)\b|"
+    r"人工智能|大模型|大语言模型|智能体|机器人|人形机器人|芯片|半导体|算力|数据中心|深度学习|机器学习|英伟达|开源模型|推理模型|世界模型",
+    re.I,
+)
+
+_NON_AI_LAB_ALLOW_RE = re.compile(
+    r"(?:openai\.com|anthropic\.com|claude\.com|deepmind\.google|institute\.deepmind\.com|ai\.google|ai\.meta\.com|huggingface\.co|the-decoder\.com|siliconangle\.com)",
+    re.I,
+)
+
+_EXPLICIT_NON_AI_FLUFF_RE = re.compile(
+    r"\b(?:pornhub|aylo|luxury\s+yachts?|tiny\s+trackers.*insects|lives\s+of\s+insects|"
+    r"anacron\s+backdoor|mobilebackup\s+zero-day|child\s+safety\s+reforms.*roblox|"
+    r"opens\s+article\s+publishing.*premium\s+users)\b",
+    re.I,
+)
+
+
+def is_news_ai_relevant(
+    title: str = "",
+    summary: str = "",
+    url: str = "",
+    source: str = "",
+) -> bool:
+    """Return True if a news item is genuinely about AI, frontier models, chips, compute, robotics, or AI policy/security."""
+    t = str(title or "").strip()
+    s = str(summary or "").strip()
+    u = str(url or "").strip()
+    src = str(source or "").strip()
+    if u and _NON_AI_LAB_ALLOW_RE.search(u):
+        return True
+    if _EXPLICIT_NON_AI_FLUFF_RE.search(f"{t} {u}"):
+        return False
+    # Allow explicit AI vertical URL paths unless blocked above
+    if re.search(r"/(?:ai-artificial-intelligence|ai-memes|ai-religion)/", u, re.I):
+        return True
+    # Check title + url + short summary (strictly without body boilerplate dilution)
+    check_text = f"{t} {s[:360]} {src}"
+    return bool(_CORE_AI_TOPIC_RE.search(check_text))
+
+
+def has_semantic_summary_match(
+    item_title: str,
+    item_body: str,
+    summary_text: str,
+    min_shared: int = 2,
+    min_ratio: float = 0.08,
+) -> bool:
+    """
+    Verify an AI-generated English summary/briefing actually describes the source article
+    (catches cross-article Gemini batch index shifts or stale hallucinations).
+    Returns True when valid or when reference text is too short to evaluate.
+    """
+    sum_toks = extract_semantic_tokens(summary_text or "")
+    if len(sum_toks) < 6:
+        return True
+    ref_body = (item_body or "").strip()
+    ref_text = f"{item_title or ''} {ref_body[:2000]}".strip()
+    ref_toks = extract_semantic_tokens(ref_text)
+    if len(ref_toks) < 6:
+        return True
+    shared_set = ref_toks & sum_toks
+    shared = len(shared_set)
+    # Ignore generic single-word overlap like {"ai"} when evaluating mismatch
+    non_generic_shared = len(shared_set - {"ai", "model", "models", "tech", "company", "report"})
+    if non_generic_shared == 0 and shared <= 1:
+        return False
+    denom = float(min(len(ref_toks), len(sum_toks)))
+    ratio = shared / max(1.0, denom)
+    return shared >= min_shared or ratio >= min_ratio
 
 
 def is_article_relevant_to_title(

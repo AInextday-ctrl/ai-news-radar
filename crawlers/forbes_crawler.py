@@ -48,7 +48,12 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List, Optional, Tuple, Set, Union
 
-from crawlers.content_filters import clean_article_paragraphs, is_cached_article_valid
+from crawlers.content_filters import (
+    clean_article_paragraphs,
+    is_ad_or_promo_image,
+    is_cached_article_valid,
+    is_low_value_roundup_or_promo,
+)
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -364,18 +369,27 @@ def resolve_forbes_image_and_metadata_from_feeds(url: str, slug: str) -> Dict[st
 def download_and_localize_forbes_image(remote_url: str, slug: str) -> str:
     """
     Downloads an imageio.forbes.com image to public/images/forbes_{slug}.jpg
-    and returns the local root-relative path '/images/forbes_{slug}.jpg'.
+    with strict ad/byte validation and returns '/images/forbes_{slug}.jpg', else ''.
     """
-    if not remote_url or not slug:
-        return remote_url
+    if not remote_url or not slug or is_ad_or_promo_image(remote_url):
+        return ""
+
+    from crawlers.editorial_dom import is_valid_editorial_image_bytes
 
     workspace_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    filename = f"forbes_{slug[:40]}.jpg"
+    safe_slug = re.sub(r"[^a-zA-Z0-9_\-]", "_", slug)[:40]
+    filename = f"forbes_{safe_slug}.jpg"
     local_file_path = os.path.join(workspace_dir, "public", "images", filename)
     local_web_path = f"/images/{filename}"
 
-    if os.path.exists(local_file_path) and os.path.getsize(local_file_path) > 5000:
-        return local_web_path
+    if os.path.exists(local_file_path):
+        try:
+            with open(local_file_path, "rb") as f:
+                if is_valid_editorial_image_bytes(f.read(), remote_url):
+                    return local_web_path
+            os.remove(local_file_path)
+        except Exception:
+            pass
 
     try:
         proxies = _get_proxies()
@@ -385,7 +399,7 @@ def download_and_localize_forbes_image(remote_url: str, slug: str) -> str:
         }
         if HAS_REQUESTS:
             r = requests.get(remote_url, headers=headers, proxies=proxies, timeout=10)
-            if r.status_code == 200 and len(r.content) > 5000:
+            if r.status_code == 200 and is_valid_editorial_image_bytes(r.content, remote_url):
                 os.makedirs(os.path.dirname(local_file_path), exist_ok=True)
                 with open(local_file_path, "wb") as f:
                     f.write(r.content)
@@ -393,7 +407,7 @@ def download_and_localize_forbes_image(remote_url: str, slug: str) -> str:
     except Exception:
         pass
 
-    return remote_url
+    return ""
 
 
 def resolve_forbes_headline_via_gnews(url: str, slug: str) -> Optional[Dict[str, str]]:
@@ -503,28 +517,63 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
     raw_html = html_text or html_content
     if raw_html:
         try:
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(raw_html, "html.parser")
-            h1 = soup.find("h1")
-            if h1 and h1.get_text(strip=True):
-                resolved_title = clean_forbes_title(h1.get_text(strip=True))
-            og_img = soup.find("meta", property="og:image")
-            if og_img and og_img.get("content"):
-                resolved_image = og_img["content"]
-            author_meta = soup.find("meta", attrs={"name": "author"})
-            if author_meta and author_meta.get("content"):
-                resolved_author = author_meta["content"]
-            article = soup.find("article") or soup.find("main")
-            if article:
-                for p in article.find_all("p"):
-                    txt = p.get_text(strip=True)
-                    if txt and len(txt) > 25 and not txt.startswith("By ") and not txt.startswith("Forbes"):
-                        html_paragraphs.append(txt)
-                html_paragraphs = clean_article_paragraphs(html_paragraphs)
+            if HAS_SELECTOLAX and LexborHTMLParser is not None:
+                tree = LexborHTMLParser(raw_html)
+                h1 = tree.css_first("h1")
+                if h1 and h1.text(strip=True):
+                    resolved_title = clean_forbes_title(h1.text(strip=True))
+                og_img = tree.css_first('meta[property="og:image"]') or tree.css_first('meta[name="twitter:image"]')
+                if og_img and og_img.attributes.get("content"):
+                    cand_img = og_img.attributes["content"].strip()
+                    if not is_ad_or_promo_image(cand_img):
+                        resolved_image = cand_img
+                author_meta = tree.css_first('meta[name="author"]')
+                if author_meta and author_meta.attributes.get("content"):
+                    resolved_author = author_meta.attributes["content"].strip()
+                article = tree.css_first("article") or tree.css_first("main")
+                if article is not None:
+                    for dsel in ("script", "style", "noscript", "nav", "footer", "aside"):
+                        for bad in article.css(dsel):
+                            if bad != article:
+                                bad.decompose()
+                    for p in article.css("p"):
+                        txt = re.sub(r"\s+", " ", p.text(separator=" ")).strip()
+                        if txt and len(txt) > 25 and not txt.startswith("By ") and not txt.startswith("Forbes"):
+                            html_paragraphs.append(txt)
+                    html_paragraphs = clean_article_paragraphs(html_paragraphs)
+            else:
+                m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw_html, re.I | re.S)
+                if m_h1:
+                    resolved_title = clean_forbes_title(html.unescape(re.sub(r"<[^>]+>", " ", m_h1.group(1))).strip())
+                m_og = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', raw_html, re.I)
+                if m_og and not is_ad_or_promo_image(m_og.group(1)):
+                    resolved_image = html.unescape(m_og.group(1)).strip()
+                m_au = re.search(r'<meta[^>]+name=["\']author["\'][^>]+content=["\']([^"\']+)["\']', raw_html, re.I)
+                if m_au:
+                    resolved_author = html.unescape(m_au.group(1)).strip()
+                art_m = re.search(r"<(?:article|main)\b[^>]*>(.*?)</(?:article|main)>", raw_html, re.I | re.S)
+                if art_m:
+                    for pm in re.findall(r"<p[^>]*>(.*?)</p>", art_m.group(1), re.I | re.S):
+                        txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pm))).strip()
+                        if txt and len(txt) > 25 and not txt.startswith("By ") and not txt.startswith("Forbes"):
+                            html_paragraphs.append(txt)
+                    html_paragraphs = clean_article_paragraphs(html_paragraphs)
         except Exception:
             pass
 
     if html_text is None:
+        # Reject sitemap / NSFW Forbes URLs before network fetches
+        if is_low_value_roundup_or_promo(title=resolved_title, url=clean_u):
+            return {
+                "url": clean_u,
+                "source": "Forbes",
+                "title": resolved_title,
+                "paragraphs": [],
+                "paras_count": 0,
+                "is_substantive": False,
+                "is_filtered_out": True,
+                "status": "filtered_promo_or_roundup",
+            }
         # Try RSS feeds first
         feed_meta = resolve_forbes_image_and_metadata_from_feeds(clean_u, slug)
         if feed_meta:
@@ -540,18 +589,35 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
                 lead_summary = feed_meta["lead_summary"]
 
         # Try Google News RSS for authoritative headline if not resolved from feed
-        if not resolved_title or resolved_title == clean_u:
+        if not resolved_title or resolved_title == clean_u or "news_sitemap" in resolved_title.lower():
             gnews_meta = resolve_forbes_headline_via_gnews(clean_u, slug)
             if gnews_meta:
                 resolved_title = gnews_meta.get("title", resolved_title)
                 if not published_at and gnews_meta.get("published_at"):
                     published_at = gnews_meta["published_at"]
 
+        # Tier-2 corroboration fallback when RSS returned <3 paragraphs or missing image
+        if not html_paragraphs or not resolved_image:
+            try:
+                from crawlers.editorial_dom import fetch_syndication_corroboration
+                synd = fetch_syndication_corroboration(
+                    url=clean_u,
+                    title=resolved_title or slug.replace("-", " "),
+                    source_domain="forbes.com",
+                    proxies=_get_proxies(),
+                    min_overlap=0.50,
+                )
+                if synd.get("paragraphs") and len(synd["paragraphs"]) >= 3:
+                    html_paragraphs = synd["paragraphs"]
+                if not resolved_image and synd.get("cover_image"):
+                    resolved_image = synd["cover_image"]
+            except Exception:
+                pass
+
         # Localize image if available
         if resolved_image and resolved_image.startswith("http"):
             local_img = download_and_localize_forbes_image(resolved_image, slug)
-            if local_img:
-                resolved_image = local_img
+            resolved_image = local_img if local_img else ""
 
     # Build result
     forbes_inline_images: List[Dict[str, Any]] = []
@@ -567,22 +633,27 @@ def crawl_forbes(url: str, html_text: Optional[str] = None, title: str = "", htm
         except Exception:
             pass
 
+    final_paras = html_paragraphs if html_paragraphs else ([lead_summary] if lead_summary else [])
+    final_full = "\n\n".join(final_paras)
+    is_sub = (len(html_paragraphs) >= 2 and len(final_full) >= 200) or (len(lead_summary) >= 150)
     result = {
         "url": clean_u,
         "title": resolved_title or clean_forbes_title(title) or (slug.replace("-", " ").title() if slug else "Forbes Report"),
         "title_en": resolved_title or clean_forbes_title(title) or (slug.replace("-", " ").title() if slug else "Forbes Report"),
         "author": resolved_author or "Forbes",
         "published_at": published_at,
-        "cover_image": resolved_image,
+        "cover_image": resolved_image or None,
+        "image_url": resolved_image or None,
         "inline_images": forbes_inline_images,
         "inline_videos": forbes_inline_videos,
         "video_url": forbes_video_url,
         "has_video": bool(forbes_video_url),
-        "paragraphs": html_paragraphs if html_paragraphs else ([lead_summary] if lead_summary else []),
-        "full_text": "\n\n".join(html_paragraphs) if html_paragraphs else lead_summary,
-        "is_substantive": bool(html_paragraphs or (lead_summary and len(lead_summary) >= 100)),
-        "is_paywalled": False,
-        "status": "success",
+        "paragraphs": final_paras,
+        "paras_count": len(final_paras),
+        "full_text": final_full,
+        "is_substantive": is_sub,
+        "is_paywalled": not is_sub,
+        "status": "success" if is_sub else "failed",
         "source": "Forbes"
     }
 

@@ -60,6 +60,19 @@ class TestHackerNewsCrawler(unittest.TestCase):
         })
         self.assertFalse(ok_low_self)
 
+        # Idle/meta Ask HN chatter must be rejected even with moderate points
+        for chatter in (
+            "Ask HN: Any way we could have an additional, non-AI frontpage?",
+            'Ask HN: When was last time AI answered you honestly "I Don\'t know"',
+            "Ask HN: How are you hoping to build a business in the AI era?",
+            "Ask HN: Where did you move to from Claude Code",
+            "Ask HN: Are you going to stop using Claude at work?",
+            'Ask HN: Will "AI Safety and Guardrails" ultimately lead us to a dystopia?',
+            "Ask HN: What is your experience with DeepSeek harness?",
+        ):
+            ok_chatter, _ = is_high_value_hn_story({"title": chatter, "url": "", "points": 200, "num_comments": 150})
+            self.assertFalse(ok_chatter, f"Expected chatter rejected: {chatter}")
+
         # High-signal engineering & high-heat Ask HN stories must be accepted
         ok_high_self, _ = is_high_value_hn_story({
             "title": "Ask HN: Why doesn't Anthropic ship a software factory?",

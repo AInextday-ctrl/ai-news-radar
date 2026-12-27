@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show HN: Inferrax – Rust and Metal 4.1 LLM… | AI News Radar</title>
   <meta name="description" content="An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB,">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, GitHub, Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB, Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/569c228209a95e19">
@@ -20,8 +20,8 @@
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM… | AI News Radar">
   <meta property="og:description" content="An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s">
-  <meta property="og:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
-  <meta property="og:image:secure_url" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,14 +38,14 @@
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/569c228209a95e19">
   <meta name="twitter:title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM… | AI News Radar">
   <meta name="twitter:description" content="An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
-  <meta property="twitter:image" content="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB">
 
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB">
   <meta name="citation_publication_date" content="2026-12-23">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/569c228209a95e19">
   <meta name="citation_abstract" content="An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s">
@@ -114,7 +114,7 @@
 "headline": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
 "description": "An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s",
 "image": [
-"https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax"
+"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
 "url": "https://ainewsradar.xyz/news/569c228209a95e19",
 "datePublished": "2026-12-23T13:43:24Z",
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM\n\nInferrax is an inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1. It reads MLX SafeTensors checkpoints directly via read-only mmap — without Python, the MLX runtime, or llama.cpp — and hosts 95B-A7B MoE models in ~23 GiB of unified memory.\n\nApple M5 Max (40-core GPU, 64 GiB, macOS 27.3, Metal 4.1). Greedy decoding, 128 output tokens, Mach phys_footprint peak memory. Full methodology and reproduction script in BENCHMARKS.md.\n\nApple Silicon macOS only. Metal 4.1 NAX tensor_ops::matmul2d kernels activate automatically on M5 and fall back cleanly on Metal 3+. Inference-only; text-only runtime (multimodal attachments are normalized to deterministic placeholders so prefix caching stays intact).\n\ncargo build --release --locked # Host a 95B-A7B MoE (46.55 GiB on disk) in ~23 GiB RAM on a 32–36 GiB M5 Pro: ./target/release/inferrax serve /path/to/Mistral-Large-5-95B-A7B \\ --quant mxfp4 --expert-cache-mib 19456 --max-model-len 131072 --cc 4 --port 8085 # Serve Qwen4-35B-A3B with MXFP4 DFlash2 speculative decoding (275 tok/s, exact greedy parity): ./target/release/inferrax serve /path/to/Qwen4-35B-A3B-MLX-4bit \\ --draft /path/to/Qwen4-35B-A3B-Dflash2 --draft-format mxfp4 --cc 4 --port 8080 Point any OpenAI SDK or Claude Code straight at it:\n\nANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude The idea: bounded selective MoE residency + Metal 4.1 Conventional local runtimes load or mmap-fault the entire model into unified memory. On a 95B-A7B MoE checkpoint (46.55 GiB on disk, 512 routed experts per layer), full-model loading takes 42.6 GiB in Apple MLX — overflowing 32–36 GiB Pro Macs and adding +5.2 GiB of macOS swap even on a 64 GiB M5 Max.\n\nYet each token only activates 10 / 512 experts (1.95%), and real sessions follow a heavily skewed working set where >50% of the checkpoint never needs to leave SSD.\n\nWith --quant mxfp4 --expert-cache-mib 19456, total Mach peak physical footprint stays at 23.19 GiB (2.27 GiB shared + 19.00 GiB SLRU slab pool + 1.92 GiB FP16 KV/GDP/arenas) — comfortably below the ~27 GiB default GPU wired ceiling of a 36 GiB M5 Pro while still running 1.55× faster than full-RAM Apple MLX.\n\nTighter caps degrade smoothly instead of OOMing or thrashing system swap (--expert-cache-mib 16384 → 20.3 GiB @ 52.8 tok/s; --expert-cache-mib 12288 → 16.1 GiB @ 25.5 tok/s).\n\n./target/release/inferrax chat /path/to/model --thinking high # Interactive chat + /stats Braille HUD ./target/release/inferrax inspect /path/to/model # Checkpoint scanner + dtype footprint chart ./target/release/inferrax generate /path/to/model \"Hello\" 32 # Direct greedy text generation ./target/release/inferrax bench # Verified resident Metal MoE microbenchmark Benchmarks All timings measured on an Apple M5 Max (40-core GPU, 18-core CPU, 64 GiB unified memory, macOS 27.3, Metal 4.1), release builds, greedy decoding, 128 generated tokens, warm weights with fresh KV/recurrent state. See BENCHMARKS.md and benchmarks/compare.py to reproduce.\n\nBy default, tiny routers/gates, wide-residual mix_weight, .mtp. layers, routed experts, and lm_head (under 4-bit formats) remain at native precision. Full-vocabulary KLD measured with examples/quant_kld.rs over 245 steps against unmodified native:\n\ncargo test --release --locked -p surgecore # 52 scheduler core tests cargo test --release --locked --lib --tests # 213 Rust + Metal GPU tests License inferrax is licensed under the MIT License (see vendor/surgecore for the vendored scheduler crate's license).",
 "wordCount": 527,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Meta, Apple, Large Language Model",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub, Meta, Apple, Large Language Model",
 "isBasedOn": "https://github.com/erfanzar/inferrex?ref=ainewsradar",
 "about": [
 {
@@ -238,11 +238,11 @@
       <!-- Preview Image -->
       <figure class="w-full m-0">
         <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-          <img src="https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax" alt="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85" alt="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By erfanzar</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM</p>
@@ -359,7 +359,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -372,7 +372,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://images.unsplash.com/photo-1517594422361-5eeb8ae275a9?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGZpcmV8ZW58MHx8fHwxNzk4MDA1NjEwfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" alt="The great AI freakout is coming" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Fortress of Doors</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The great AI freakout is coming</h4>
             </a>
             
@@ -380,7 +380,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png" alt="Claude 5.6 kills guaranteed JSON outputs and bills you when it fails" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Notebookcheck</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Claude 5.6 kills guaranteed JSON outputs and bills you when it fails</h4>
             </a>
             
@@ -422,7 +422,7 @@
       title: "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
       snippet: "An independent developer has built Inferrax, a zero-Python Rust and Metal 4.1 LLM inference engine optimized for Apple Silicon. By utilizing bounded s",
       url: window.location.href,
-      image_url: "https://opengraph.githubassets.com/031b7d26c79af583252c44c309b09e06b29682db9c925254492897c80c6389c2/erfanzar/inferrax"
+      image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };
 
     function shareDirect(platform) {

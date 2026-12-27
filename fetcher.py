@@ -838,6 +838,33 @@ AUTHORITATIVE_PUBLISHER_DOMAIN_MAP: Dict[str, str] = {
     "kidscreen.com": "Kidscreen",
     "stanforddaily.com": "The Stanford Daily",
     "physicstoday.aip.org": "Physics Today",
+    "biometricupdate.com": "Biometric Update",
+    "futurism.com": "Futurism",
+    "artificialanalysis.ai": "Artificial Analysis",
+    "404media.co": "404 Media",
+    "notebookcheck.net": "Notebookcheck",
+    "vectorwire.ai": "VectorWire",
+    "fermionresearch.com": "Fermion Research",
+    "devin.ai": "Devin / Cognition",
+    "e2b.dev": "E2B",
+    "metr.org": "METR",
+    "inc.com": "Inc.",
+    "digitaltrends.com": "Digital Trends",
+    "texastribune.org": "The Texas Tribune",
+    "noahpinion.blog": "Noahpinion",
+    "cyberscoop.com": "CyberScoop",
+    "nbcnews.com": "NBC News",
+    "thehackernews.com": "The Hacker News",
+    "timesofindia.indiatimes.com": "Times of India",
+    "geekwire.com": "GeekWire",
+    "borischerny.com": "Boris Cherny",
+    "highcaffeinecontent.com": "High Caffeine Content",
+    "github.com": "GitHub",
+    "fortressofdoors.com": "Fortress of Doors",
+    "humanparadox.org": "Human Paradox",
+    "comentr.com": "Comentr",
+    "mutable.cc": "Mutable",
+    "commontraces.org": "Common Traces",
 }
 
 NO_STOCK_COVER_SOURCES = {
@@ -848,13 +875,17 @@ NO_STOCK_COVER_SOURCES = {
 
 
 def normalize_canonical_article_url(url: str) -> str:
-    """Strip transient syndication/tracking query params on canonical publisher URLs (e.g. ft.com ?syn-...)."""
+    """Strip transient syndication/tracking/gift tokens on canonical publisher URLs."""
     if not url or not isinstance(url, str):
         return ""
-    u = url.strip()
-    if "ft.com/content/" in u.lower():
-        u = u.split("#")[0].split("?")[0]
-    return u
+    try:
+        from crawlers.content_filters import canonicalize_news_url
+        return canonicalize_news_url(url)
+    except Exception:
+        u = url.strip()
+        if "ft.com/content/" in u.lower():
+            u = u.split("#")[0].split("?")[0]
+        return u
 
 
 def resolve_canonical_source_from_url(url: str, current_source: str = "") -> str:
@@ -885,10 +916,18 @@ def resolve_canonical_source_from_url(url: str, current_source: str = "") -> str
             return "Anthropic"
         if path.startswith("/google-deepmind/"):
             return "Google DeepMind"
+        return "GitHub"
 
     for dom in sorted(AUTHORITATIVE_PUBLISHER_DOMAIN_MAP.keys(), key=len, reverse=True):
         if host == dom or host.endswith("." + dom):
             return AUTHORITATIVE_PUBLISHER_DOMAIN_MAP[dom]
+
+    # Never leave external blogs/research sites mislabeled as "Hacker News" / "Google News" / "Techmeme"
+    if host and src in ("", "Hacker News", "Google News", "Techmeme", "AI News"):
+        base_dom = host.split(".")
+        label = base_dom[-2] if len(base_dom) >= 2 else base_dom[0]
+        if label and len(label) >= 2:
+            return label.capitalize()
 
     return src or "AI News"
 
@@ -3519,11 +3558,14 @@ def fetch_rss_channel(source_key: str, max_items: int = 8) -> List[Dict[str, Any
                     if img_url and any(bad in img_url.lower() for bad in ["lh3.googleusercontent.com/j6_cofbog", "lh3.googleusercontent.com", "pml.png"]):
                         img_url = None
 
-                    # 严格剔除“外链汇总型简报（如 The Download）”、“订阅推广页（Research Reports / Roundtables）”、“商业赞助软文”及促销榜单
+                    # 严格剔除“外链汇总型简报（如 The Download）”、“订阅推广页（Research Reports / Roundtables）”、“商业赞助软文”及非 AI 杂讯
                     try:
-                        from crawlers.content_filters import is_low_value_roundup_or_promo
+                        from crawlers.content_filters import is_low_value_roundup_or_promo, is_news_ai_relevant
                         if is_low_value_roundup_or_promo(title=title, url=url, summary=clean_summary):
                             continue
+                        if category == "news" and source_key not in ("the_decoder", "openai_official", "deepmind_blog", "anthropic_news"):
+                            if not is_news_ai_relevant(title=title, summary=clean_summary, url=url, source=source_display):
+                                continue
                     except Exception:
                         pass
 
@@ -3741,7 +3783,7 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                 # 对全部高赞外链统一并发/穿透抓取真实正文与合法封面图，拦截空壳站点与广告图
                 try:
                     og_media = resolve_article_og_media(url)
-                    if og_media.get("cover_image"):
+                    if og_media.get("cover_image") and "opengraph.githubassets.com" not in str(og_media["cover_image"]).lower():
                         img_url = og_media["cover_image"]
                     if og_media.get("inline_images"):
                         inline_imgs_val = og_media["inline_images"]
@@ -3753,8 +3795,10 @@ def fetch_hacker_news(max_items: int = 10) -> List[Dict[str, Any]]:
                     elif og_media.get("description") and len(og_media["description"].strip()) >= 45:
                         snippet = og_media["description"].strip()
                         original_content_val = snippet
-                    if og_media.get("author") and str(og_media["author"]).strip() not in ("", real_source):
+                    if og_media.get("author") and str(og_media["author"]).strip() not in ("", real_source, "Hacker News"):
                         author_val = og_media["author"]
+                    elif author_val == hit.get("author") and real_source != "Hacker News":
+                        author_val = real_source
                 except Exception:
                     pass
 

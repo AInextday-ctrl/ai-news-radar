@@ -401,9 +401,15 @@ def normalize_ai_terminology_zh(text: str) -> str:
     """Fix common machine translation errors for frontier AI terminology."""
     if not text:
         return ""
-    t = str(text)
+    t = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", str(text))
     t = re.sub(r'建立克劳德代码|构建克劳德代码', '构建 Claude Code', t)
     t = re.sub(r'克劳德\s*·?\s*代码|克劳德代码', 'Claude Code', t)
+    t = re.sub(r'编码剂', '编程智能体', t)
+    t = re.sub(r'人工智能分析智能指数|人工分析(?:智能|编码智能体|编程智能体|编码剂)?指数', 'Artificial Analysis 指数', t)
+    t = re.sub(r'(DeepSeek|Vibe|Claude|GPT|Mistral|Agent|智能体|编程智能体)([^。！？\n]{0,16})安全带', r'\1\2框架', t, flags=re.IGNORECASE)
+    t = re.sub(r'（咖啡因含量高）|\(咖啡因含量高\)', '', t)
+    if re.match(r'^\s*华尔街日报》', t):
+        t = '《' + t.lstrip()
     t = re.sub(r'(Gemini\s*[\d.]*\s*(?:Argon|Pro|Flash|Ultra)?|GPT-[\d.]+\s*\w*|Claude\s*[\d.]*\s*\w*|AI|人工智能)\s*特工', r'\1 智能体', t, flags=re.IGNORECASE)
     t = re.sub(r'(\d+\s*名\s*[A-Za-z0-9\s]+?)特工', r'\1智能体', t)
     return t
@@ -897,6 +903,7 @@ def clean_news_text(text: str, preserve_paragraphs: bool = True) -> str:
     if not text:
         return ""
     t = html.unescape(text)
+    t = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", t)
     t = t.replace("&nbsp;", " ").replace("\u00a0", " ")
     
     # 1. 深度应用全网聚合器废话黑名单规则库与粘连前缀剥离
@@ -1115,6 +1122,14 @@ def _apply_dedicated_crawler_extraction(item: Dict[str, Any], mark_extracted: bo
     """Run ArticleExtractor for dedicated crawlers or short news bodies, propagating localized covers cleanly."""
     raw_art_en = str(item.get("article_content") or item.get("article_content_en") or "").strip()
     item_url = str(item.get("url") or "").strip()
+    try:
+        from crawlers.content_filters import canonicalize_news_url
+        canon_u = canonicalize_news_url(item_url)
+        if canon_u and "bloomberg.com" not in item_url.lower():
+            item_url = canon_u
+            item["url"] = canon_u
+    except Exception:
+        pass
     low_u = item_url.lower()
     is_dedicated = is_dedicated_crawler_url(item_url)
     is_openai = ("://openai.com/" in low_u) or ("://www.openai.com/" in low_u)
@@ -2442,7 +2457,16 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
             for idx, orig_item in enumerate(chunk):
                 ai_data = parsed_dict.get(idx, {})
                 merged = dict(orig_item)
-                
+
+                # Semantic Grounding Gate: reject cross-article hallucinated/shifted Gemini summaries
+                if isinstance(ai_data, dict) and ai_data:
+                    from crawlers.content_filters import has_semantic_summary_match
+                    ai_brief_en = str((ai_data.get("ai_analysis") or {}).get("briefing_en") or "")
+                    ref_body = str(orig_item.get("article_content") or orig_item.get("content_snippet") or orig_item.get("summary_en") or "")
+                    if ai_brief_en and not has_semantic_summary_match(str(orig_item.get("title_en") or orig_item.get("title") or ""), ref_body, ai_brief_en):
+                        print(f"  ⚠️ [SemanticGuard] 拦截串稿摘要 (idx={idx}): {str(orig_item.get('title'))[:45]!r} <- {ai_brief_en[:55]!r}")
+                        ai_data = {}
+
                 # 严格提取并保障中文标题与摘要
                 orig_t_zh = orig_item.get("title_zh") if any('\u4e00' <= c <= '\u9fff' for c in str(orig_item.get("title_zh") or "")) else None
                 ai_t_zh = ai_data.get("title_zh") if any('\u4e00' <= c <= '\u9fff' for c in str(ai_data.get("title_zh") or "")) else None

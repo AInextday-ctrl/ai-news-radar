@@ -111,12 +111,14 @@ def translate_and_purify_article(content: str) -> str:
 
 
 def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, List[str]]:
-    """修复常见 AI 品牌直译错误与英文 billion -> 亿美元 10 倍数量级翻译错误。"""
-    zh = str(text_zh or "")
+    """修复常见 AI 品牌直译错误、零宽字符、机器直译瑕疵与英文 billion -> 亿美元 10 倍数量级翻译错误。"""
+    zh = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", str(text_zh or ""))
     en = str(en_ref or "")
     if not zh:
         return zh, []
     fixed: List[str] = []
+    if zh != str(text_zh or ""):
+        fixed.append("strip_zwsp")
     if re.search(r"\banthropic\b", en, re.I):
         for bad, good in (
             ("一位人类研究人员", "一位 Anthropic 研究人员"),
@@ -131,9 +133,27 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
     if re.search(r"\bclaude\b", en, re.I) and "克劳德资助" in zh:
         zh = zh.replace("克劳德资助", "Claude 资助")
         fixed.append("brand:克劳德资助->Claude 资助")
-    if re.search(r"\bgemini\b", en, re.I) and "双子座" in zh:
+    if (re.search(r"\bgemini\b", en, re.I) or re.search(r"google\s*ai|google\s*blog|谷歌|人工智能|前沿|模型", zh, re.I)) and "双子座" in zh:
         zh = zh.replace("双子座", "Gemini")
         fixed.append("brand:双子座->Gemini")
+    for bad_mt, good_mt in (
+        ("编码剂", "编程智能体"),
+        ("人工分析编码智能体指数", "Artificial Analysis 编程智能体指数"),
+        ("人工分析编程智能体指数", "Artificial Analysis 编程智能体指数"),
+        ("人工智能分析智能指数", "Artificial Analysis 智能指数"),
+        ("人工分析智能指数", "Artificial Analysis 智能指数"),
+        ("（咖啡因含量高）", ""),
+        ("(咖啡因含量高)", ""),
+    ):
+        if bad_mt in zh:
+            zh = zh.replace(bad_mt, good_mt)
+            fixed.append(f"mt:{bad_mt}->{good_mt}")
+    if re.match(r"^\s*华尔街日报》", zh):
+        zh = "《" + zh.lstrip()
+        fixed.append("punct:《华尔街日报》")
+    if "安全带" in zh and re.search(r"deepseek|vibe|claude|gpt|mistral|agent|智能体|模型", f"{en} {zh}", re.I):
+        zh = zh.replace("安全带", "框架")
+        fixed.append("mt:安全带->框架")
     if re.search(r"\bfor\s+cyber\b", en, re.I) and "for cyber是" in zh:
         zh = zh.replace("for cyber是", "网络安全版是")
         fixed.append("brand:for_cyber_zh")
@@ -227,9 +247,38 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
             item["summary_en"] = free_translate_en(item.get("content_snippet") or fallback_en or "Practical AI workflow and prompt template")
         return item, fixes
 
-    # 0. 全衍生字段原子清除自愈（防付费墙/广告/付费通稿残毒在 content_snippet / summary_zh / ai_analysis / fact_bullets_zh 中回流）
+    # 0. 全衍生字段原子清除自愈（防付费墙/广告/付费通稿残毒与串稿摘要在 content_snippet / summary_zh / ai_analysis / fact_bullets_zh 中回流）
     if cat == "news" and scrub_poisoned_news_item(item):
         fixes.append("news 全衍生字段清除付费墙/广告残毒")
+    if cat == "news":
+        try:
+            from crawlers.content_filters import canonicalize_news_url, clean_techmeme_title, has_semantic_summary_match
+            if item.get("url"):
+                canon_u = canonicalize_news_url(str(item["url"]))
+                if canon_u and canon_u != item["url"] and "bloomberg.com" not in str(item["url"]).lower():
+                    item["url"] = canon_u
+                    fixes.append("news.url 剔除分享/追踪令牌")
+            for tk in ("title", "title_en"):
+                if item.get(tk):
+                    ct = clean_techmeme_title(str(item[tk]))
+                    if ct and ct != item[tk]:
+                        item[tk] = ct
+                        fixes.append(f"news.{tk} 剥离聚合媒体后缀/零宽字符")
+            ref_title = str(item.get("title_en") or item.get("title") or "")
+            ref_body = str(item.get("article_content") or item.get("content_snippet") or (" ".join(str(p) for p in (item.get("paragraphs") or [])[:4])))
+            cur_sum_en = str(item.get("summary_en") or "")
+            if cur_sum_en and not has_semantic_summary_match(ref_title, ref_body, cur_sum_en):
+                lead_src = str(item.get("content_snippet") or (item.get("paragraphs") or [""])[0] or ref_title).strip()
+                item["summary_en"] = lead_src[:280]
+                item["summary_zh"] = ""
+                if isinstance(item.get("ai_analysis"), dict):
+                    item["ai_analysis"]["briefing_en"] = item["summary_en"]
+                    item["ai_analysis"]["briefing_zh"] = ""
+                    item["ai_analysis"]["insight_zh"] = ""
+                    item["ai_analysis"]["insight_en"] = ""
+                fixes.append("news.summary 拦截并自愈跨稿错配摘要")
+        except Exception:
+            pass
 
     # 1. 标题治理：title_zh 必须为纯正中文，title_en 必须为纯正英文
     title_zh = item.get("title_zh") or ""

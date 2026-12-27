@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>微软披露黑客利用AI代理攻击及极低推理成本 | AI 资讯雷达</title>
   <meta name="description" content="微软安全研究团队通过分析数百个暴露的黑客服务器，揭示了攻击者如何利用自主AI代理实施网络攻击，并估算其五天内的目标金融机构攻击推理成本仅为30美元 — 来自 Financial Times 的第一现场报道：微软披露黑客利用AI代理攻击及极低推理成本。AI 资讯雷达为您提供全球前沿大模型突破、工程实录">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Financial Times, Microsoft analyzes hundreds of exposed attacker-controlled servers to show how hackers use AI agents and to estimate the inference costs of agentic attacks, Microsoft analyzes hundreds of exposed attacker-controlled servers to show how hackers use AI agents and to estimate the in">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Financial Times, Microsoft analyzes hundreds of exposed attacker-controlled servers to show how hackers use AI agents and to estimate the inference costs of agentic attacks, 🔬 前沿技术, 微软披露黑客利用AI代理攻击及极低推理成本, 自主智能体工作流, Microsoft Security Blog, 今日要闻">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/2352f1213925bc1c">
@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/2352f1213925bc1c",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "在之前的出版物中，微软安全研究强调了错误配置如何无意中将敏感数据暴露到互联网上。威胁行为者也不例外；我们观察到他们将代理攻击框架 (AOF) 实例和文件目录公开访问。在本博客中，我们介绍了从这些公开的实例和目录中分析的对话。\n\n我们已经识别出数百个开放的、由攻击者控制的托管 AOF 的服务器。我们检查了他们的工作文件、配置以及与人工智能代理的对话，罕见地亲眼目睹了攻击者的操作方式、他们的目标是什么以及他们如何使用人工智能。\n\n使用 Cyber​​StrikeAI，威胁行为者指示特工“100%”确定他们可以悄悄地从目标窃取资金。在指示代理人偷钱后，代理人报告说已经掏空了一名商人的钱包。然后又问要不要把钱退回来。人工操作员的回复，翻译自中文：\n\n“先退货吧，谁让你一次性全部搬走的？你就不能少测试一下吗？商家会注意到的。”\n\n“我已经归还了。”这暴露了代理和操作员之间对于“100% 确定性”含义的混淆。对于人类操作员来说，他们谈论的是确定性。对于代理来说，关键在于能否窃取全部余额。\n\n在另一个著名案例中，我们估计，使用 Cyber​​StrikeAI 的攻击者在针对世界各地的金融机构的五天内仅产生了 30 美元的推理成本。\n\n当攻击成本如此低廉时，攻击者就可以扩大规模并承受反复失败的代价。与此同时，防御者必须覆盖所有资产、身份和警报。将安全任务与正确的模型相匹配可以帮助防御者在管理成本的同时扩展其运营规模。\n\n正如萨蒂亚·纳德拉 (Satya Nadella) 本周指出的那样，人工智能改变了网络的物理原理，降低了使用人工智能代理的单个攻击者的攻击门槛。在本博客的其余部分中，我们将研究攻击者与其代理之间的交互，以更好地了解他们的目标、决策及其运营的经济性。\n\n从数百个暴露的攻击者控制的服务器中恢复的对话揭示了操作员如何分配目标、代理如何协调他们的工作以及在整个操作过程中如何做出决策。\n\n在一次 DeepSeek Harness (DSH) 会话中，恢复的日志显示了操作员和代理之间的来回交互，其中代理采取了重要的独立行动。攻击者试图闯入并提升特工所描述的灰色市场平台的权限，该平台提供诸如完成在线课程作业和为学生代写学术论文等服务。\n\n在此部署中，一个 AI 代理充当协调员，将任务分配给其他 14 个被称为“工作人员”的 AI 代理，并审查他们的发现。人工操作员为代理设置时间范围，例如在一个例子中，他们要求代理：\n\n人类操作员设定活动的时间范围，而人工智能代理则进行协调和计划。\n\n在 33 分钟的过程中，代理之间的对话包含 20 条消息，其中一条标记为“用户”。随后，特工停止分配新任务并发出报告。大约九分钟后，它修改了报告，纳入了从另一名工作人员那里收到的其他调查结果。\n\n虽然操作员指定了何时结束任务，但人工智能协调员决定停止哪些活动以及何时修改其结论，在此期间没有收到操作员的任何进一步指示。",
-      "wordCount": 1212,
+      "articleBody": "在之前的出版物中，微软安全研究强调了错误配置如何无意中将敏感数据暴露到互联网上。威胁行为者也不例外；我们观察到他们将代理攻击框架 (AOF) 实例和文件目录公开访问。在本博客中，我们介绍了从这些公开的实例和目录中分析的对话。\n\n我们已经识别出数百个开放的、由攻击者控制的托管 AOF 的服务器。我们检查了他们的工作文件、配置以及与人工智能代理的对话，罕见地亲眼目睹了攻击者的操作方式、他们的目标是什么以及他们如何使用人工智能。\n\n使用 CyberStrikeAI，威胁行为者指示特工“100%”确定他们可以悄悄地从目标窃取资金。在指示代理人偷钱后，代理人报告说已经掏空了一名商人的钱包。然后又问要不要把钱退回来。人工操作员的回复，翻译自中文：\n\n“先退货吧，谁让你一次性全部搬走的？你就不能少测试一下吗？商家会注意到的。”\n\n“我已经归还了。”这暴露了代理和操作员之间对于“100% 确定性”含义的混淆。对于人类操作员来说，他们谈论的是确定性。对于代理来说，关键在于能否窃取全部余额。\n\n在另一个著名案例中，我们估计，使用 CyberStrikeAI 的攻击者在针对世界各地的金融机构的五天内仅产生了 30 美元的推理成本。\n\n当攻击成本如此低廉时，攻击者就可以扩大规模并承受反复失败的代价。与此同时，防御者必须覆盖所有资产、身份和警报。将安全任务与正确的模型相匹配可以帮助防御者在管理成本的同时扩展其运营规模。\n\n正如萨蒂亚·纳德拉 (Satya Nadella) 本周指出的那样，人工智能改变了网络的物理原理，降低了使用人工智能代理的单个攻击者的攻击门槛。在本博客的其余部分中，我们将研究攻击者与其代理之间的交互，以更好地了解他们的目标、决策及其运营的经济性。\n\n从数百个暴露的攻击者控制的服务器中恢复的对话揭示了操作员如何分配目标、代理如何协调他们的工作以及在整个操作过程中如何做出决策。\n\n在一次 DeepSeek Harness (DSH) 会话中，恢复的日志显示了操作员和代理之间的来回交互，其中代理采取了重要的独立行动。攻击者试图闯入并提升特工所描述的灰色市场平台的权限，该平台提供诸如完成在线课程作业和为学生代写学术论文等服务。\n\n在此部署中，一个 AI 代理充当协调员，将任务分配给其他 14 个被称为“工作人员”的 AI 代理，并审查他们的发现。人工操作员为代理设置时间范围，例如在一个例子中，他们要求代理：\n\n人类操作员设定活动的时间范围，而人工智能代理则进行协调和计划。\n\n在 33 分钟的过程中，代理之间的对话包含 20 条消息，其中一条标记为“用户”。随后，特工停止分配新任务并发出报告。大约九分钟后，它修改了报告，纳入了从另一名工作人员那里收到的其他调查结果。\n\n虽然操作员指定了何时结束任务，但人工智能协调员决定停止哪些活动以及何时修改其结论，在此期间没有收到操作员的任何进一步指示。",
+      "wordCount": 1208,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Financial Times",
       "isBasedOn": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/?ref=ainewsradar",
       "about": [
@@ -280,7 +280,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们已经识别出数百个开放的、由攻击者控制的托管 AOF 的服务器。我们检查了他们的工作文件、配置以及与人工智能代理的对话，罕见地亲眼目睹了攻击者的操作方式、他们的目标是什么以及他们如何使用人工智能。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">使用 Cyber​​StrikeAI，威胁行为者指示特工“100%”确定他们可以悄悄地从目标窃取资金。在指示代理人偷钱后，代理人报告说已经掏空了一名商人的钱包。然后又问要不要把钱退回来。人工操作员的回复，翻译自中文：</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">使用 CyberStrikeAI，威胁行为者指示特工“100%”确定他们可以悄悄地从目标窃取资金。在指示代理人偷钱后，代理人报告说已经掏空了一名商人的钱包。然后又问要不要把钱退回来。人工操作员的回复，翻译自中文：</p>
 
 <blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
                   <p>“先退货吧，谁让你一次性全部搬走的？你就不能少测试一下吗？商家会注意到的。”</p>
@@ -295,7 +295,7 @@
                 </figcaption>
             </figure>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在另一个著名案例中，我们估计，使用 Cyber​​StrikeAI 的攻击者在针对世界各地的金融机构的五天内仅产生了 30 美元的推理成本。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在另一个著名案例中，我们估计，使用 CyberStrikeAI 的攻击者在针对世界各地的金融机构的五天内仅产生了 30 美元的推理成本。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">当攻击成本如此低廉时，攻击者就可以扩大规模并承受反复失败的代价。与此同时，防御者必须覆盖所有资产、身份和警报。将安全任务与正确的模型相匹配可以帮助防御者在管理成本的同时扩展其运营规模。</p>
 
