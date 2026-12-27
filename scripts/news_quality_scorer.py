@@ -189,6 +189,7 @@ SCENARIO_FORECAST_TITLE_RE = re.compile(
     r"\b(?:scenarios?|risks?)\s+that\s+could\s+(?:upend|knock|derail|reshape)\b|"
     r"\bfaces?\s+a\s+major\s+test\s+in\s+20\d{2}\b|"
     r"\bsees?\s+.*\bin\s+20\d{2}\b|\bforecast(?:s)?\s+for\s+20\d{2}\b|"
+    r"\b\d+\s+(?:wild|crazy|bold|surprising|outrageous)\s+predictions?\s+for\s+20\d{2}\b|"
     r"\bto\s+fall\s+in\s+20\d{2}\b|\bto\s+rise\s+in\s+20\d{2}\b|"
     r"\bwall\s+street\s+banks?\s+forecast\b|\bcould\s+upend\b|"
     r"\bdoes\s+the\s+stock\s+market\s+close\s+early\b)",
@@ -197,6 +198,7 @@ SCENARIO_FORECAST_TITLE_RE = re.compile(
 SCENARIO_FORECAST_BODY_RE = re.compile(
     r"(?:\bexplored?\s+(?:\w+|\d+)\s+scenarios?\s+that\s+could\s+upend\b|"
     r"\bwall\s+street\s+banks?\s+forecast\b|"
+    r"\btongue-in-cheek\s+list\b|\bthought\s+experiments?\b|"
     r"\bif\s+you\s+take\s+out\s+all\s+fed\s+decision\s+days\b)",
     re.I,
 )
@@ -225,6 +227,8 @@ RETROSPECTIVE_ROUNDUP_TITLE_RE = re.compile(
     r"(?:^\s*(?:[a-z0-9&'’\-]+\s+){0,2}\d+\s+(?:biggest|top|best|worst|key|major)\s+.*\s+(?:of|for)\s+202\d\b|"
     r"^\s*top\s+\d+\s+.+\s+in\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+202\d\b|"
     r"^\s*top\s+\d+\s+.+\s+(?:of|for)\s+202\d\b|"
+    r"^\s*\d+\s+(?:african|european|asian|american|global)\s+(?:countries|nations|cities)\s+with\s+the\s+(?:weakest|strongest|lowest|highest|worst|best)\b|"
+    r"\bat\s+the\s+end\s+of\s+202\d\b|"
     r"^\s*the\s+year\s+in\b|"
     r"\bamong\s+(?:three|four|five|six|seven|eight|nine|ten|\d+)\s+.{0,40}\bshifts?\s+for\s+202\d\b|"
     r"\b\d+\s+(?:biggest|top|best|worst)\s+(?:crypto|market|finance|economic|business)?\s*stories\s+of\s+202\d\b|"
@@ -483,9 +487,11 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     if is_opinion_essay and not is_price_stub:
         penalties["opinion_or_essay"] = -24.0
 
+    mi_en_raw = str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or "")
     is_forecast_or_scenario = bool(
         SCENARIO_FORECAST_TITLE_RE.search(title)
         or SCENARIO_FORECAST_BODY_RE.search(" ".join([str(item.get("summary_en") or "")] + paras[:3]))
+        or re.search(r"\bthought\s+experiments?\b", mi_en_raw, re.I)
     )
     if is_forecast_or_scenario and not is_price_stub:
         penalties["forecast_or_scenario"] = -24.0
@@ -495,13 +501,20 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
         RETROSPECTIVE_ROUNDUP_TITLE_RE.search(title)
         or RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(summary_lead)
         or (paras and RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(paras[0]))
+        or re.search(r"\b(?:retrospective\s+review|listicle)\b", mi_en_raw, re.I)
     )
     if is_retrospective_or_roundup and not is_price_stub:
         penalties["retrospective_or_roundup"] = -38.0
 
     is_non_market_story = bool(
         NON_MARKET_STORY_RE.search(f"{title} {url_str}")
-        or re.search(r"\bbiographical\s+anecdote\b", str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or ""), re.I)
+        or re.search(
+            r"\b(?:biographical\s+anecdote|no\s+direct\s+(?:price|material|actionable|trading|financial)\s+impact|"
+            r"no\s+direct\s+actionable\s+trading\s+impact|"
+            r"negligible\s+direct\s+impact\s+(?:on\s+(?:short-?term|current|broad(?:er)?|major|overall|market|macro|financial|asset|price)|for\s+(?:major|market|macro|short-?term)))\b",
+            mi_en_raw,
+            re.I,
+        )
     )
     if is_non_market_story and not is_price_stub:
         penalties["non_market_lifestyle"] = -30.0
@@ -594,19 +607,40 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     )
 
     # Event materiality (0-100): measures real asset-pricing / sovereign macro significance vs long essays
+    _core_econ_re = re.compile(
+        r"\b(?:u\.?s\.?|united\s+states|american|china|chinese|eurozone|ecb|europe|eu|japan|japanese|boj|u\.?k\.?|britain|boe|canada|boc|fed|fomc|middle\s+east|iran|opec|global)\b",
+        re.I,
+    )
+    _regional_trade_deficit_re = re.compile(r"\b(?:trade\s+deficit|import\s+growth|exports?\s+climbed)\b", re.I)
+    _energy_chokepoint_re = re.compile(
+        r"\b(?:middle\s+east|strait\s+of\s+hormuz|persian\s+gulf|red\s+sea|shipping\s+risks?|naval\s+blockade|blockade|embargo|pipeline\s+attack|refinery\s+attack|opec\+?)\b",
+        re.I,
+    )
+    _energy_asset_re = re.compile(r"\b(?:oil|crude|brent|wti|lng|gas|energy|tanker|shipping)\b", re.I)
+    lead_mat_blob = f"{title} {summary_lead} {' '.join(paras[:2])}"
+    is_non_core_regional_trade = bool(
+        _regional_trade_deficit_re.search(lead_mat_blob)
+        and not _core_econ_re.search(title)
+        and not re.search(r"\b(?:rate\s+(?:cut|hike|decision)|default|imf|central\s+bank)\b", title, re.I)
+    )
+
     mat_base = 25.0 + (source_credibility * 2.5)
-    if OFFICIAL_POLICY_SIGNIFICANCE_RE.search(f"{title} {summary_lead} {' '.join(paras[:2])}"):
-        mat_base += 28.0
+    if OFFICIAL_POLICY_SIGNIFICANCE_RE.search(lead_mat_blob):
+        mat_base += 8.0 if is_non_core_regional_trade else 28.0
     elif len(title_core_hits) >= 2:
         mat_base += 14.0
     elif len(title_core_hits) == 1:
         mat_base += 6.0
+    if _energy_chokepoint_re.search(lead_mat_blob) and _energy_asset_re.search(lead_mat_blob):
+        mat_base += 22.0
     if re.search(r"\b(?:fed|fomc|ecb|boj|boe|pboc|cpi|pce|ppi|gdp|payroll|tariff|trade\s+deficit|fiscal|rate\s+(?:cut|hike|decision)|etf\s+(?:inflow|outflow)|exploit|hack)\b", title, re.I):
-        mat_base += 12.0
+        mat_base += 4.0 if is_non_core_regional_trade else 12.0
     if re.search(r"\b(?:four-year|by\s+fiscal\s+203\d|in\s+203\d|decade|50\s+years)\b", f"{title} {summary_lead}", re.I):
         mat_base -= 18.0
     if re.search(r"\b(?:wall-st-week-ahead|investors?\s+eye|to\s+close\s+out\s+.*year|week\s+ahead)\b", f"{title} {url_str}", re.I):
         mat_base -= 22.0
+    if is_non_core_regional_trade:
+        mat_base = min(mat_base, 60.0)
     if is_retrospective_or_roundup or is_non_market_story or is_price_stub or is_watch_stub or is_opinion_essay:
         mat_base = min(mat_base, 12.0)
     elif is_forecast_or_scenario:

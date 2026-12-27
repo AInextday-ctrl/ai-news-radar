@@ -1995,7 +1995,8 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             "asset_sentiment_engine": "v2",
             "asset_sentiment": {"OIL": 0.0, "GOLD": 0.0, "DXY": 0.1, "US10Y": -0.1, "SPX": 0.2, "BTC": 0.0, "ETH": 0.0},
         })
-        self.assertEqual(reuters_eye["evidence_tier"], "PRICE_RECAP")
+        self.assertIn(reuters_eye["evidence_tier"], ("POLICY_GUIDANCE", "DEVELOPING_REPORT"))
+        self.assertNotEqual(reuters_eye["evidence_tier"], "PRICE_RECAP")
         self.assertFalse(reuters_eye["is_market_actionable"])
         self.assertEqual(reuters_eye["sentiment_score"], 0.0)
         self.assertTrue(all(v == 0.0 for v in reuters_eye["asset_sentiment"].values()))
@@ -2059,6 +2060,218 @@ class TestFinanceNewsPipeline(unittest.TestCase):
         self.assertFalse(is_tradable_signal_export({"sector": "deals", "evidence_tier": "HARD_FACT"}))
         self.assertFalse(is_tradable_signal_export({"sector": "commodities", "evidence_tier": "NOISE", "is_opinion_or_video": True}))
         self.assertTrue(score_news_article(reuters_cn)["quality_breakdown"]["tradability_score"] > 50.0)
+
+    def test_p1_p2_scale_scalar_country_actionability_vaults_and_event_time(self) -> None:
+        from collections import Counter
+        from scripts.finance_news_pipeline import (
+            ASSET_SENTIMENT_CONVENTION,
+            assign_event_clusters,
+            build_okx_signal_record,
+            extract_event_time_utc,
+            extract_issuer_entity,
+            extract_primary_country,
+            sanitize_zh_translation,
+        )
+        from scripts.news_quality_scorer import score_news_article
+
+        # Top-level scalar convention must explicitly declare primary_asset_price_direction
+        self.assertEqual(ASSET_SENTIMENT_CONVENTION.get("scalar_sentiment"), "primary_asset_price_direction")
+        self.assertIn("related_assets[0]", ASSET_SENTIMENT_CONVENTION.get("scalar_sentiment_definition", ""))
+
+        # Case 1: 53d46b8a281c (Dangote Kenya refinery: 700,000 barrels -> 70万桶, primary_country == KE)
+        zh_fixed, zh_fl = sanitize_zh_translation(
+            "该工业综合体设计日加工原油7万桶，并有望创造6万个就业岗位。",
+            "Kenya projects that Dangote's $16 billion refinery could increase annual FDI to $7.2 billion. The industrial complex is designed to process 700,000 barrels of crude oil daily and create 60,000 jobs.",
+        )
+        self.assertIn("70万桶", zh_fixed)
+        self.assertNotIn("7万桶", zh_fixed)
+        self.assertIn("6万个", zh_fixed)
+        self.assertTrue(any(f.startswith("zh_scale_fixed:") for f in zh_fl))
+        self.assertEqual(
+            extract_primary_country(
+                "Africa’s richest man’s $16 billion refinery could more than double East African nation’s annual foreign investment to $7.2 billion",
+                "Kenya projects that Dangote's $16 billion refinery could increase annual foreign direct investment to $7.2 billion.",
+                ["The refinery, located in Kenya’s coastal Lamu County, represents Dangote’s largest refining venture outside Nigeria."],
+            ),
+            "KE",
+        )
+        # Also verify 70 million / 60 million scale correction (46ec4434fb3d)
+        zh_m_fix, zh_m_fl = sanitize_zh_translation(
+            "这些投资账户旨在为超过700万名儿童建立，目前仍有约60万个账户等待家长认领。",
+            "The investment accounts were established for more than 70 million kids, with roughly 60 million still waiting for parents to claim them.",
+        )
+        self.assertIn("7000万名儿童", zh_m_fix)
+        self.assertIn("6000万", zh_m_fix)
+        self.assertTrue(zh_m_fl)
+
+        # Case 2 & 3: 691153dd1328 (Nikkei LNG recovery) & f08e6c9be4c0 (WSJ Middle East shipping risk)
+        rec_lng = build_okx_signal_record({
+            "id": "691153dd1328c056",
+            "source": "Nikkei Asia",
+            "sector": "commodities",
+            "raw_published_at": "2026-12-27T02:00:00+00:00",
+            "title_en": "Middle East LNG shipping recovers to 50% of precrisis level",
+            "summary_en": "Global energy supplies are recovering from bottlenecks triggered by the Middle East crisis, with crude oil and LNG transiting the Strait of Hormuz. Qatar's production site is ramping up supplies.",
+            "paragraphs": ["TOKYO -- Global energy supplies are recovering from the bottleneck triggered by the Middle East crisis."] * 4,
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.35, "impact_level": "medium", "related_assets": ["OIL"]},
+            "asset_sentiment_engine": "v2",
+            "asset_sentiment": {"OIL": -0.30, "GOLD": -0.10, "DXY": 0.0, "US10Y": 0.0, "SPX": 0.10, "BTC": 0.10, "ETH": 0.10},
+        })
+        self.assertIn(rec_lng["primary_country"], ("QA", "ME", "GLOBAL"))
+        self.assertNotEqual(rec_lng["primary_country"], "JP")
+        self.assertEqual(rec_lng["sentiment"], "bearish")
+        self.assertLess(rec_lng["sentiment_score"], 0.0)
+        self.assertIn("scalar_sentiment_aligned_to_primary_asset", rec_lng["integrity_flags"])
+
+        rec_wsj_oil = build_okx_signal_record({
+            "id": "f08e6c9be4c0092b",
+            "source": "Wall Street Journal",
+            "sector": "commodities",
+            "raw_published_at": "2026-12-27T03:00:00+00:00",
+            "title_en": "Oil Prices Rise as Middle East Shipping Risks Escalate",
+            "summary_en": "Oil prices rose Tuesday as mounting security risks in Middle Eastern waters and escalating tensions raised fears of supply disruptions.",
+            "paragraphs": ["Oil prices rose Tuesday, with Brent crude holding above $90 a barrel as investors weighed mounting security risks in Middle Eastern waters."] * 5,
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.65, "impact_level": "high", "related_assets": ["OIL"]},
+            "asset_sentiment_engine": "v2",
+            "asset_sentiment": {"OIL": 0.80, "GOLD": 0.30, "DXY": 0.10, "US10Y": -0.10, "SPX": -0.20, "BTC": -0.10, "ETH": -0.10},
+        })
+        self.assertIn(rec_wsj_oil["primary_country"], ("ME", "IR", "GLOBAL"))
+        self.assertNotEqual(rec_wsj_oil["primary_country"], "US")
+        self.assertEqual(rec_wsj_oil["sentiment"], "bullish")
+        self.assertGreater(rec_wsj_oil["sentiment_score"], 0.0)
+
+        # Tradability weight sanity: Middle East shipping risk must outrank Thailand trade deficit
+        th_q = score_news_article({
+            "source": "Bloomberg",
+            "title_en": "Thailand’s Trade Deficit, Import Growth Hit Records on AI Boom",
+            "summary_en": "Driven by the global AI investment boom, Thailand's trade deficit widened to a record $14.8 billion in November.",
+            "paragraphs": ["Driven by the global AI investment boom, Thailand's trade deficit widened to a record $14.8 billion."] * 6,
+        })
+        self.assertGreater(rec_wsj_oil["tradability_score"], th_q["quality_breakdown"]["tradability_score"])
+
+        # Case 4: Actionability & stub gating (6805553b343a, 16493c451129, 46ec4434fb3d, 4b6c967de3a1, f136fa6fc845)
+        rec_af = build_okx_signal_record({
+            "id": "6805553b343aac45",
+            "source": "Business Insider",
+            "sector": "macro",
+            "raw_published_at": "2026-12-26T10:00:00+00:00",
+            "title_en": "10 African countries with the weakest currencies at the end of 2026",
+            "summary_en": "This article reviews the 10 African countries with the weakest currencies at the end of 2026.",
+            "market_impact_en": "This article is a macro retrospective review and listicle, providing no direct actionable trading impact for major financial or crypto markets.",
+            "paragraphs": ["A weakening domestic currency makes imported goods more expensive."] * 5,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["DXY"]},
+        })
+        self.assertTrue(rec_af["is_retrospective_or_roundup"])
+        self.assertFalse(rec_af["is_market_actionable"])
+        self.assertNotEqual(rec_af["evidence_tier"], "HARD_FACT")
+
+        rec_syz = build_okx_signal_record({
+            "id": "16493c4511293b5c",
+            "source": "CNBC",
+            "sector": "macro",
+            "raw_published_at": "2026-12-26T10:00:00+00:00",
+            "title_en": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+            "summary_en": "Swiss private bank Syz Group released 10 wild market predictions for 2027.",
+            "market_impact_en": "These long-term speculative and tail-risk predictions are thought experiments that currently have negligible direct impact on short-term crypto or macro markets.",
+            "paragraphs": ["The tongue-in-cheek list also posits a humanoid robot."] * 5,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["BTC"]},
+        })
+        self.assertTrue(rec_syz["is_forecast_or_scenario"])
+        self.assertFalse(rec_syz["is_market_actionable"])
+        self.assertNotEqual(rec_syz["evidence_tier"], "HARD_FACT")
+
+        rec_trump = build_okx_signal_record({
+            "id": "46ec4434fb3d5e42",
+            "source": "Fortune",
+            "sector": "macro",
+            "raw_published_at": "2026-12-26T12:00:00+00:00",
+            "title_en": "1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX’s $2.8 billion gift, Treasury says",
+            "summary_en": "The Treasury Department said 1 million Trump Accounts were claimed in a single day.",
+            "market_impact_en": "This is a targeted fiscal and child investment account event with no direct material impact on macro markets, interest rates, or crypto trends.",
+            "paragraphs": ["The Treasury Department said 1 million accounts were claimed."] * 5,
+            "evidence_tier": "HARD_FACT",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["US10Y"]},
+        })
+        self.assertFalse(rec_trump["is_market_actionable"])
+        self.assertNotEqual(rec_trump["evidence_tier"], "HARD_FACT")
+        self.assertEqual(rec_trump["issuer_entity"], "U.S. Treasury")
+
+        rec_conv = build_okx_signal_record({
+            "id": "f136fa6fc845f559",
+            "source": "The Block",
+            "url": "https://www.theblock.co/convert/eurcv-eur",
+            "title_en": "EURCV to EUR | EUR CoinVertible to Euro Converter",
+            "summary_en": "EURCV to EUR live exchange rate.",
+            "paragraphs": ["1 EUR CoinVertible converts to 1.06 Tether."] * 3,
+            "is_price_stub": False,
+            "is_market_actionable": True,
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["EUR"]},
+        })
+        self.assertTrue(rec_conv["is_price_stub"])
+        self.assertFalse(rec_conv["is_market_actionable"])
+
+        # Case 5: Vault entity isolation (6b47185764b4 & 688d914163aa) + <= 1 lead per cluster
+        vaults = [
+            {
+                "id": "6b47185764b40c86",
+                "source": "The Block",
+                "url": "https://www.theblock.co/ratings/vaults/wintermute-usdt-select-eth",
+                "raw_published_at": "2026-12-26T12:00:00+00:00",
+                "title_en": "Wintermute USDT Select on Ethereum Risk Rating: Grade A",
+                "summary_en": "Wintermute USDT Select risk rating Grade A.",
+                "paragraphs": ["USDT peg, underlying asset"] * 3,
+                "quality_score": 44.4,
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["ETH"]},
+            },
+            {
+                "id": "688d914163aaebcf",
+                "source": "The Block",
+                "url": "https://www.theblock.co/ratings/vaults/evk-vault-epyusd-6-eth",
+                "raw_published_at": "2026-12-26T12:05:00+00:00",
+                "title_en": "EVK Vault ePYUSD-6 on Ethereum Risk Rating: Grade A-",
+                "summary_en": "EVK Vault ePYUSD-6 risk rating Grade A-.",
+                "paragraphs": ["PYUSD peg, underlying asset"] * 3,
+                "quality_score": 29.4,
+                "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": ["ETH"]},
+            },
+        ]
+        assign_event_clusters(vaults)
+        self.assertNotEqual(vaults[0]["event_cluster_id"], vaults[1]["event_cluster_id"])
+        lead_counts = Counter(v["event_cluster_id"] for v in vaults if v.get("is_cluster_lead"))
+        self.assertTrue(all(c <= 1 for c in lead_counts.values()))
+
+        # Case 6: a9206014171e stale background citation date (>7d before pub_iso)
+        evt_crea = extract_event_time_utc(
+            "Russian LNG Rushes to Make It to EU Before Looming Import Ban",
+            [
+                "Russia's fossil fuel exports shrank to a wartime low in November as EU buyers rushed for Russian LNG before a ban.",
+                "Russia's fossil fuel exports shrank to a wartime low in November, the Centre for Research on Energy and Clean Air (CREA) said on December 11.",
+            ],
+            "2026-12-26T13:49:43+00:00",
+        )
+        self.assertEqual(evt_crea, "")
+
+        # Optional P2: relaxed issuer_entity checks
+        self.assertEqual(
+            extract_issuer_entity({
+                "title_en": "China plans to boost spending next year to prop up economy",
+                "summary_en": "China's finance ministry plans to increase spending in 2027.",
+                "paragraphs": ["China's finance ministry plans to increase spending in 2027."],
+                "primary_country": "CN",
+            }),
+            "China Finance Ministry",
+        )
+        self.assertEqual(
+            extract_issuer_entity({
+                "title_en": "Thailand’s Trade Deficit Hit Records",
+                "summary_en": "Thailand's Commerce Ministry data showed imports surging.",
+                "paragraphs": ["Commerce Ministry data showed imports surging."],
+                "primary_country": "TH",
+            }),
+            "Thailand Commerce Ministry",
+        )
 
 
 if __name__ == "__main__":

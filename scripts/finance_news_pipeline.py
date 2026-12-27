@@ -177,6 +177,14 @@ ASSET_SENTIMENT_ENGINE_VERSION = "v2"
 CANONICAL_ASSET_SENTIMENT_KEYS: Tuple[str, ...] = ("OIL", "GOLD", "DXY", "US10Y", "SPX", "BTC", "ETH")
 ASSET_SENTIMENT_CONVENTION: Dict[str, str] = {
     "scale": "[-1.0, 1.0] price direction (0.0 = neutral or no direct transmission)",
+    "scalar_sentiment": "primary_asset_price_direction",
+    "scalar_sentiment_definition": (
+        "Scalar sentiment / sentiment_score always represents the price direction of "
+        "related_assets[0] when present in asset_sentiment and non-zero "
+        "(e.g. OIL=+0.80 => bullish for oil, OIL=-0.30 => bearish for oil); "
+        "falls back to SPX/BTC/ETH macro risk-on direction only when related_assets[0] "
+        "has no direct score; strictly 0.0/neutral when non-actionable or NOISE."
+    ),
     "OIL": "spot_crude_price_direction (+1=higher oil price, -1=lower oil price)",
     "GOLD": "spot_gold_price_direction (+1=higher gold price, -1=lower gold price)",
     "DXY": "usd_index_price_direction (+1=stronger USD, -1=weaker USD)",
@@ -1678,7 +1686,9 @@ def enrich_with_gemini_or_fallback(
         enriched["event_time_utc"] = ""
     else:
         evt_cand = ai_event_time_utc or extract_event_time_utc(title_en, paras, pub_iso_val)
-        enriched["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_cand, title_en, paras) else evt_cand
+        if _is_suspicious_month_first_day(evt_cand, title_en, paras) or _is_stale_event_time(evt_cand, pub_iso_val, max_past_days=7):
+            evt_cand = ""
+        enriched["event_time_utc"] = evt_cand
     enriched["trading_signals"]["related_assets"] = validate_related_assets(
         signals.get("related_assets") or [], title_en, pes_en, market_impact_en
     )
@@ -1686,7 +1696,7 @@ def enrich_with_gemini_or_fallback(
         summary_mismatch_blocked or url_slug_conflict or is_retrospective_or_roundup
         or is_price_stub or is_watch_stub or is_non_market_story
         or enriched["evidence_tier"] == "NOISE"
-        or (enriched["evidence_tier"] == "PRICE_RECAP" and bool(_PREVIEW_WRAP_TITLE_RE.search(f"{title_en} {item_url}")))
+        or bool(_PREVIEW_WRAP_TITLE_RE.search(f"{title_en} {item_url}"))
     )
     if must_zero_en:
         enriched["trading_signals"]["sentiment"] = "neutral"
@@ -1711,6 +1721,7 @@ def enrich_with_gemini_or_fallback(
         enriched["asset_sentiment"],
         evidence_tier=enriched["evidence_tier"],
         is_actionable=not must_zero_en,
+        related_assets=enriched["trading_signals"]["related_assets"],
     )
     enriched["trading_signals"]["sentiment"] = c_sent_e
     enriched["trading_signals"]["sentiment_score"] = c_score_e
@@ -2428,7 +2439,190 @@ def sanitize_zh_translation(text_zh: str, en_ref: str = "", is_title: bool = Fal
                 zh = wrong_yi_re.sub(right_yi, zh)
                 flags.append(f"{flag_prefix}:{wrong_yi}->{right_yi}")
 
-    # Also catch raw 'X billion yen' / 'X trillion yen ($Ybn)' already covered by #3 above.
+    # 3b. Generic English thousand/NNN,000, million, billion & trillion scale checks with common units
+    # Format helper to strip trailing '.0'
+    def _fmt_num(x: float) -> str:
+        xr = round(x, 2)
+        return str(int(xr)) if float(xr).is_integer() else f"{xr:g}"
+
+    _unit_specs: Tuple[Tuple[str, str, str], ...] = (
+        (r"barrels?(?:\s+(?:of\s+crude(?:\s+oil)?|of\s+oil|daily|per\s+day|a\s+day))?|bpd", r"桶", "barrels"),
+        (r"metric\s+tons?|tonnes?|tons?", r"(?:公)?吨", "tonnes"),
+        (r"ounces?|oz\b", r"盎司", "ounces"),
+        (r"jobs?|workers?", r"(?:个)?(?:就业)?(?:岗位|工作|职位|名工人)", "jobs"),
+        (r"users?", r"(?:名|位|个)?用户", "users"),
+        (r"kids?|children", r"(?:名|个)?(?:儿童|孩子|小孩)", "kids"),
+        (r"accounts?", r"(?:个|户)?账户", "accounts"),
+        (r"shares?", r"股", "shares"),
+        (r"units?", r"(?:个|台|套|辆|件)", "units"),
+        (r"homes?|houses?", r"(?:套|栋)?(?:住房|住宅|房屋)", "homes"),
+        (r"vehicles?|cars?", r"辆(?:汽车|车)?", "vehicles"),
+        (r"dollars?", r"美元", "dollars"),
+        (r"euros?", r"欧元", "euros"),
+        (r"pounds?", r"英镑", "pounds"),
+        (r"yen\b", r"日元", "yen"),
+        (r"yuan\b", r"(?:人民币|元)", "yuan"),
+    )
+    # Build sets of all parsed absolute numeric values per unit in English (prevents false rewrites when EN contains both e.g. 700,000 and 70,000 barrels)
+    _en_unit_vals: Dict[str, Set[float]] = {}
+    _mult_map = {"thousand": 1e3, "million": 1e6, "mn": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12, "tn": 1e12}
+    _all_en_abs_vals: Set[float] = set()
+    for m_any in re.finditer(r"(?<![A-Za-z\d])(\d+(?:,\d{3})+|\d+(?:\.\d+)?)\s*(thousand|million|mn|billion|bn|trillion|tn)?\b", en, re.I):
+        raw_s = m_any.group(1).replace(",", "")
+        mk = (m_any.group(2) or "").lower()
+        try:
+            bv = float(raw_s) * _mult_map.get(mk, 1.0)
+            if bv >= 1000:
+                _all_en_abs_vals.add(round(bv, 2))
+        except ValueError:
+            pass
+
+    for en_u_re, zh_u_re, u_label in _unit_specs:
+        # Case I: NNN,000 <unit> or N thousand <unit> -> right_wan = val / 10000 万<unit>
+        for m_th in re.finditer(rf"(?<![\d$£€])(\d{{1,3}}(?:,\d{{3}})(?!\s*,)|\d+(?:\.\d+)?\s*thousand)\s+(?:{en_u_re})\b", en, re.I):
+            tok = m_th.group(1).strip()
+            if "thousand" in tok.lower():
+                try:
+                    val = float(re.sub(r"thousand", "", tok, flags=re.I).strip()) * 1000.0
+                except ValueError:
+                    continue
+            else:
+                val = float(tok.replace(",", ""))
+            if val < 10000:
+                continue
+            _en_unit_vals.setdefault(u_label, set()).add(round(val, 2))
+            right_wan_s = _fmt_num(val / 10000.0)
+            if re.search(rf"(?<!\d){re.escape(right_wan_s)}\s*万\s*{zh_u_re}", zh):
+                continue
+            for factor, tag in ((0.1, "10x_low"), (10.0, "10x_high")):
+                wrong_val = round(val * factor, 2)
+                if wrong_val in _en_unit_vals.get(u_label, set()) or wrong_val in _all_en_abs_vals:
+                    continue
+                w_num = wrong_val / 10000.0
+                if w_num < 1:
+                    continue
+                w_s = _fmt_num(w_num)
+                pat = re.compile(rf"(?<!\d)({re.escape(w_s)}\s*万(\s*{zh_u_re}))")
+                m_hit = pat.search(zh)
+                if m_hit:
+                    old_frag = m_hit.group(1)
+                    new_frag = f"{right_wan_s}万{m_hit.group(2)}"
+                    zh = zh.replace(old_frag, new_frag, 1)
+                    flags.append(f"zh_scale_fixed:{old_frag}->{new_frag}")
+                    break
+
+        # Case II: N million/mn <unit> -> right_wan = N*100 万 (or N/100 亿 if >= 100)
+        for m_mn in re.finditer(rf"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:million|mn)\s+(?:{en_u_re})\b", en, re.I):
+            try:
+                f_val = float(m_mn.group(1))
+            except ValueError:
+                continue
+            val = round(f_val * 1e6, 2)
+            _en_unit_vals.setdefault(u_label, set()).add(val)
+            right_wan_s = _fmt_num(f_val * 100.0)
+            right_yi_s = _fmt_num(f_val / 100.0) if f_val >= 100 else ""
+            if re.search(rf"(?<!\d){re.escape(right_wan_s)}\s*万\s*{zh_u_re}", zh) or (
+                right_yi_s and re.search(rf"(?<!\d){re.escape(right_yi_s)}\s*亿\s*{zh_u_re}", zh)
+            ):
+                continue
+            for wrong_wan_num in (f_val * 10.0, f_val, f_val * 1000.0):
+                if wrong_wan_num < 1:
+                    continue
+                w_abs = round(wrong_wan_num * 10000.0, 2)
+                if w_abs in _all_en_abs_vals:
+                    continue
+                w_s = _fmt_num(wrong_wan_num)
+                if w_s == right_wan_s:
+                    continue
+                pat = re.compile(rf"(?<!\d)({re.escape(w_s)}\s*万(\s*{zh_u_re}))")
+                m_hit = pat.search(zh)
+                if m_hit:
+                    old_frag = m_hit.group(1)
+                    new_frag = f"{right_wan_s}万{m_hit.group(2)}"
+                    zh = zh.replace(old_frag, new_frag, 1)
+                    flags.append(f"zh_scale_fixed:{old_frag}->{new_frag}")
+                    break
+
+        # Case III: N billion/bn <unit> (non-currency already skipped if currency regex already fixed it)
+        if u_label not in ("dollars", "euros", "pounds"):
+            for m_bn2 in re.finditer(rf"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:billion|bn)\s+(?:{en_u_re})\b", en, re.I):
+                try:
+                    f_val = float(m_bn2.group(1))
+                except ValueError:
+                    continue
+                if f_val <= 0 or f_val >= 1000:
+                    continue
+                right_yi_s = _fmt_num(f_val * 10.0)
+                if re.search(rf"(?<!\d){re.escape(right_yi_s)}\s*亿\s*{zh_u_re}", zh):
+                    continue
+                for w_yi in (f_val, f_val * 100.0):
+                    w_abs = round(w_yi * 1e8, 2)
+                    if w_abs in _all_en_abs_vals:
+                        continue
+                    w_s = _fmt_num(w_yi)
+                    if w_s == right_yi_s:
+                        continue
+                    pat = re.compile(rf"(?<!\d)({re.escape(w_s)}\s*亿(\s*{zh_u_re}))")
+                    m_hit = pat.search(zh)
+                    if m_hit:
+                        old_frag = m_hit.group(1)
+                        new_frag = f"{right_yi_s}亿{m_hit.group(2)}"
+                        zh = zh.replace(old_frag, new_frag, 1)
+                        flags.append(f"zh_scale_fixed:{old_frag}->{new_frag}")
+                        break
+
+        # Case IV: N trillion/tn <unit> -> right = N 万亿<unit>
+        for m_tr in re.finditer(rf"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:trillion|tn)\s+(?:{en_u_re})\b", en, re.I):
+            try:
+                f_val = float(m_tr.group(1))
+            except ValueError:
+                continue
+            if f_val <= 0 or f_val >= 1000:
+                continue
+            if re.search(rf"(?<!\d){re.escape(_fmt_num(f_val))}\s*万亿\s*{zh_u_re}", zh):
+                continue
+            for w_yi in (f_val, f_val * 10.0, f_val * 100.0):
+                w_abs = round(w_yi * 1e8, 2)
+                if w_abs in _all_en_abs_vals:
+                    continue
+                w_s = _fmt_num(w_yi)
+                pat = re.compile(rf"(?<!\d)({re.escape(w_s)}\s*亿(\s*{zh_u_re}))")
+                m_hit = pat.search(zh)
+                if m_hit:
+                    old_frag = m_hit.group(1)
+                    new_frag = f"{_fmt_num(f_val)}万亿{m_hit.group(2)}"
+                    zh = zh.replace(old_frag, new_frag, 1)
+                    flags.append(f"zh_scale_fixed:{old_frag}->{new_frag}")
+                    break
+
+    # Case II-b: Bare '60 million still waiting' -> '约60万个账户' (no English unit right after million)
+    for m_bmn in re.finditer(r"(?<![\d.$£€])(\d{2,3}(?:\.\d+)?)\s*(?:million|mn)\b(?!\s*(?:barrels?|tons?|tonnes?|ounces?|oz|jobs?|workers?|users?|kids?|children|accounts?|shares?|units?|homes?|houses?|vehicles?|cars?|dollars?|euros?|pounds?|yen|yuan)\b)", en, re.I):
+        try:
+            f_val = float(m_bmn.group(1))
+        except ValueError:
+            continue
+        if f_val < 10 or f_val >= 1000:
+            continue
+        right_wan_s = _fmt_num(f_val * 100.0)
+        right_yi_s = _fmt_num(f_val / 100.0) if f_val >= 100 else ""
+        if re.search(rf"(?<!\d){re.escape(right_wan_s)}\s*万", zh) or (
+            right_yi_s and re.search(rf"(?<!\d){re.escape(right_yi_s)}\s*亿", zh)
+        ):
+            continue
+        for w_wan_num in (f_val, f_val * 10.0):
+            if round(w_wan_num * 10000.0, 2) in _all_en_abs_vals:
+                continue
+            w_s = _fmt_num(w_wan_num)
+            pat = re.compile(rf"(?<!\d)({re.escape(w_s)}\s*万)(?=(?:个|名|位|人|户|份|笔|套|辆|桶|股|吨|美元|欧元|英镑)?(?:[，。、；\s]|$|等待|仍|账户|儿童|用户))")
+            m_hit = pat.search(zh)
+            if m_hit:
+                old_frag = m_hit.group(1)
+                new_frag = f"{right_wan_s}万"
+                zh = zh.replace(old_frag, new_frag, 1)
+                flags.append(f"zh_scale_fixed:{old_frag}->{new_frag}")
+                break
+
+    # Also catch raw 'X billion yen' / 'X trillion yen ($Ybn)' already covered by #3/#3b above.
     return zh, flags
 
 
@@ -2583,8 +2777,18 @@ _COUNTRY_CODE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("SG", re.compile(r"\b(?:singapore|\bmas\b)\b", re.I)),
     ("PK", re.compile(r"\b(?:pakistan|pakistani|state\s+bank\s+of\s+pakistan|\bsbp\b)\b", re.I)),
     ("SC", re.compile(r"\b(?:seychelles)\b", re.I)),
+    ("KE", re.compile(r"\b(?:kenya|kenyan|nairobi|lamu)\b", re.I)),
     ("ZA", re.compile(r"\b(?:south\s+africa|south\s+african|\brand\b|\bsarb\b)\b", re.I)),
-    ("NG", re.compile(r"\b(?:nigeria|nigerian|dangote|\bngx\b)\b", re.I)),
+    ("NG", re.compile(r"\b(?:nigeria|nigerian|abuja|lagos|\bngx\b)\b", re.I)),
+    ("SN", re.compile(r"\b(?:senegal|senegalese|dakar)\b", re.I)),
+    ("CD", re.compile(r"\b(?:dr\s+congo|democratic\s+republic\s+of\s+(?:the\s+)?congo)\b", re.I)),
+    ("QA", re.compile(r"\b(?:qatar|qatari|doha)\b", re.I)),
+    ("SA", re.compile(r"\b(?:saudi\s+arabia|saudi|riyadh)\b", re.I)),
+    ("AE", re.compile(r"\b(?:u\.?a\.?e\.?|united\s+arab\s+emirates|abu\s+dhabi|dubai)\b", re.I)),
+    ("ME", re.compile(r"\b(?:middle\s+east(?:ern)?|strait\s+of\s+hormuz|persian\s+gulf|red\s+sea|gulf\s+waters)\b", re.I)),
+    ("UA", re.compile(r"\b(?:ukraine|ukrainian|kyiv)\b", re.I)),
+    ("DE", re.compile(r"\b(?:germany|german|berlin|bundesbank)\b", re.I)),
+    ("FR", re.compile(r"\b(?:france|french|paris)\b", re.I)),
     ("AU", re.compile(r"\b(?:australia|australian|\brba\b)\b", re.I)),
     ("BR", re.compile(r"\b(?:brazil|brazilian|brasilia)\b", re.I)),
     ("CH", re.compile(r"\b(?:switzerland|swiss|\bsnb\b)\b", re.I)),
@@ -2641,8 +2845,9 @@ def extract_primary_country(
         if best_code:
             return best_code
 
-    # Finally check lead paragraph head
-    p_head = str(list(paragraphs or [""])[0] or "")[:240]
+    # Finally check lead paragraph head — strip leading wire/media HQ datelines (e.g. 'TOKYO --', 'NEW YORK --', 'LONDON -')
+    p_head_raw = str(list(paragraphs or [""])[0] or "")
+    p_head = re.sub(r"^\s*[A-Z][A-Za-z\s,\.]{1,26}\s*(?:--+|—|–)\s*", "", p_head_raw)[:240]
     if p_head:
         best_pos = 10**9
         for code, pat in _COUNTRY_CODE_PATTERNS:
@@ -2991,9 +3196,12 @@ _ISSUER_ENTITY_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("Bank of Japan", re.compile(r"\bbank\s+of\s+japan|\bboj\b", re.I)),
     ("European Central Bank", re.compile(r"\beuropean\s+central\s+bank|\becb\b", re.I)),
     ("People's Bank of China", re.compile(r"\bpeople['’]s\s+bank\s+of\s+china|\bpboc\b", re.I)),
-    ("U.S. Treasury", re.compile(r"\b(?:u\.?s\.?\s+)?treasury\s+secretary|scott\s+bessent|\bu\.?s\.?\s+treasury\s+(?:department|announced|said)\b", re.I)),
+    ("U.S. Treasury", re.compile(r"\b(?:u\.?s\.?\s+)?treasury\s+secretary|scott\s+bessent|\bu\.?s\.?\s+treasury\b(?!\s+(?:yields?|bonds?|bills?|notes?|futures?|auctions?|market|sell-?off|rally|liquidations?|sales?|prices?|holdings?|debt|securities?|etfs?|curve|spreads?))|\btreasury\s+(?:department|says|said|announced)\b", re.I)),
+    ("China Finance Ministry", re.compile(r"\bchina['’]?s?\s+finance\s+ministry\b|\bministry\s+of\s+finance\s+of\s+china\b", re.I)),
     ("Japan Finance Ministry", re.compile(r"\bjapan(?:['’]s)?\s+finance\s+ministry\b|\bministry\s+of\s+finance\s+(?:of\s+)?japan\b", re.I)),
     ("Russia Finance Ministry", re.compile(r"\brussia(?:['’]s)?\s+finance\s+ministry\b|\bministry\s+of\s+finance\s+(?:of\s+)?russia\b", re.I)),
+    ("Thailand Commerce Ministry", re.compile(r"\bthailand['’]?s?\s+commerce\s+ministry\b|\bthai\s+commerce\s+ministry\b", re.I)),
+    ("Bank of Thailand", re.compile(r"\bbank\s+of\s+thailand\b|\bbot\b(?=\s+(?:kept|keeps|held|holds|raised|cut|upgraded|rate))", re.I)),
     ("China Commerce Ministry", re.compile(r"\bchina(?:['’]s)?\s+commerce\s+ministry\b|\bcommerce\s+ministry\s+(?:said|vowed|warned|announced)\b", re.I)),
     ("U.S. Congress", re.compile(r"\bu\.?s\.?\s+(?:senate|house|congress)\s+(?:passed|passes|voted|approved|bill)\b|\bcongressional\s+legislation\b", re.I)),
     ("OPEC", re.compile(r"\bopec\+?\b", re.I)),
@@ -3023,6 +3231,12 @@ def extract_issuer_entity(item: Dict[str, Any], ai_issuer: str = "") -> str:
         for name, pat in _ISSUER_ENTITY_PATTERNS:
             if pat.search(p_head):
                 return name
+        if item.get("primary_country") == "TH" and re.search(r"\bcommerce\s+ministry\b", f"{head_ts} {p_head}", re.I):
+            return "Thailand Commerce Ministry"
+        if item.get("primary_country") == "CN" and re.search(r"\bfinance\s+ministry\b", f"{head_ts} {p_head}", re.I):
+            return "China Finance Ministry"
+        if item.get("primary_country") == "US" and re.search(r"\b(?:the\s+)?treasury\s+(?:said|says|announced|reported)\b", f"{head_ts} {p_head}", re.I):
+            return "U.S. Treasury"
     # Accept Gemini issuer only if non-generic, not equal to news outlet, and not passing Fed/SEC guess
     cand = str(ai_issuer or "").strip()[:80]
     if cand and cand.lower() not in {src.lower(), "wire", "unknown", "federal reserve", "sec", "japan finance ministry"}:
@@ -3159,14 +3373,19 @@ def is_non_tradable_outlook(
 
 
 _PREVIEW_WRAP_TITLE_RE = re.compile(
-    r"(?:\bwall[- ]st(?:reet)?[- ]week[- ]ahead\b|\bweek\s+ahead\b|"
+    r"(?:\bwall[- ]st(?:reet)?[- ]week[- ]ahead\b|\bweek\s+ahead\b|\bto\s+watch\s+next\s+week\b|"
     r"\binvestors?\s+(?:eye|await|watch|brace|look\s+ahead)\b|"
+    r"\b(?:markets?|traders?)\s+(?:eye|await|watch|brace|look\s+ahead)\b|"
+    r"\bahead\s+of\s+(?:fed|fomc|ecb|boj|boe|pboc|cpi|pce|ppi|jobs|payrolls?|minutes|data|decision|next\s+week)\b|"
     r"\bto\s+close\s+out\s+(?:a\s+)?volatile\b)",
     re.I,
 )
 _NON_MARKET_IMPACT_RE = re.compile(
     r"(?:\bbiographical\s+anecdote\b|\bhuman[- ]interest\s+(?:story|anecdote|feature)\b|"
-    r"\bno\s+direct\s+financial\s+impact\s+on\s+current\s+market\s+pricing\b|"
+    r"\bno\s+direct\s+(?:price|material|actionable|trading|financial)\s+impact\b|"
+    r"\bno\s+direct\s+actionable\s+trading\s+impact\b|"
+    r"\bnegligible\s+direct\s+impact\s+(?:on\s+(?:short-?term|current|broad(?:er)?|major|overall|market|macro|financial|asset|price)|for\s+(?:major|market|macro|short-?term))\b|"
+    r"\bthought\s+experiments?\b|\blisticle\b|\bretrospective\s+review\b|"
     r"\blong[- ]term\s+structural\s+implications\s+for\s+the\s+housing\s+market\b)",
     re.I,
 )
@@ -3215,15 +3434,18 @@ def is_retrospective_or_roundup_article(
     title: str,
     summary: str = "",
     paragraphs: Optional[Iterable[Any]] = None,
+    market_impact_en: str = "",
 ) -> bool:
     """Detect annual retrospectives, year-end roundups & numbered listicles ahead of embedded historical event verbs."""
     t = str(title or "").strip()
     s = str(summary or "").strip()
     p0 = str(list(paragraphs or [""])[0] or "").strip()
+    mi = str(market_impact_en or "").strip()
     return bool(
         RETROSPECTIVE_ROUNDUP_TITLE_RE.search(t)
         or RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(s)
         or (p0 and RETROSPECTIVE_ROUNDUP_SUMMARY_RE.search(p0))
+        or (mi and re.search(r"\b(?:retrospective\s+review|listicle)\b", mi, re.I))
     )
 
 
@@ -3275,16 +3497,24 @@ def converge_sentiment_to_assets(
     asset_sentiment: Dict[str, float],
     evidence_tier: str = "HARD_FACT",
     is_actionable: bool = True,
+    related_assets: Optional[Iterable[str]] = None,
 ) -> Tuple[str, float, List[str]]:
-    """Ensure scalar sentiment_score never diverges widely from the max magnitude of per-asset scores."""
+    """
+    Enforce scalar sentiment convention (`primary_asset_price_direction`) and magnitude bounds:
+    - Aligns scalar sentiment/score to related_assets[0] price direction when present and non-zero.
+    - Otherwise falls back to SPX/BTC/ETH macro risk-on direction only when primary asset has no direct score.
+    - Zeroes strictly when non-actionable, NOISE, or asset_sentiment is entirely flat.
+    """
     flags: List[str] = []
     try:
         sc = max(-1.0, min(1.0, round(float(score or 0.0), 2)))
     except Exception:
         sc = 0.0
+    sent_str = str(sentiment or "neutral").lower()
     if not is_actionable or str(evidence_tier or "").upper() == "NOISE":
         return "neutral", 0.0, flags
-    max_as = max((abs(float(v or 0.0)) for v in (asset_sentiment or {}).values()), default=0.0)
+    as_map = {str(k).upper(): float(v or 0.0) for k, v in (asset_sentiment or {}).items()}
+    max_as = max((abs(v) for v in as_map.values()), default=0.0)
     if max_as == 0.0:
         if abs(sc) > 0.10 or str(evidence_tier or "").upper() == "PRICE_RECAP":
             flags.append("sentiment_converged_to_asset_max")
@@ -3296,7 +3526,29 @@ def converge_sentiment_to_assets(
         new_sc = round(sign * max_as, 2)
         flags.append("sentiment_converged_to_asset_max")
         return "neutral", new_sc, flags
-    return str(sentiment or "neutral"), sc, flags
+
+    # Primary-asset directional self-consistency check (fixes e.g. OIL=-0.30 paired with bullish +0.35!)
+    rel_list = [str(a).upper().strip() for a in (related_assets or ()) if str(a).strip()]
+    ref_val: Optional[float] = None
+    if rel_list and rel_list[0] in as_map and abs(as_map[rel_list[0]]) >= 0.05:
+        ref_val = as_map[rel_list[0]]
+    else:
+        for fb_asset in ("SPX", "BTC", "ETH"):
+            if abs(as_map.get(fb_asset, 0.0)) >= 0.05:
+                ref_val = as_map[fb_asset]
+                break
+    if ref_val is not None:
+        if abs(ref_val) >= 0.15 and ((sc * ref_val < 0) or (sent_str == "bullish" and ref_val < 0) or (sent_str == "bearish" and ref_val > 0) or abs(sc) < 0.05):
+            new_sc = round(max(-1.0, min(1.0, ref_val)), 2)
+            new_sent = "bullish" if new_sc >= 0.15 else ("bearish" if new_sc <= -0.15 else "neutral")
+            flags.append("scalar_sentiment_aligned_to_primary_asset")
+            return new_sent, new_sc, flags
+        if abs(sc) >= 0.15 and (sc * ref_val < 0):
+            new_sc = round(max(-1.0, min(1.0, ref_val)), 2)
+            new_sent = "bullish" if new_sc >= 0.15 else ("bearish" if new_sc <= -0.15 else "neutral")
+            flags.append("scalar_sentiment_aligned_to_primary_asset")
+            return new_sent, new_sc, flags
+    return sent_str or "neutral", sc, flags
 
 
 def is_tradable_signal_export(sig: Dict[str, Any]) -> bool:
@@ -3335,10 +3587,11 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
     if not bill_status:
         bill_status, _ = extract_bill_status(title, summary, paras)
 
+    mi_en_check = str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or "")
     # 1. Retrospective / year-end roundup listicles ALWAYS override embedded historical event verbs (e.g. hack/crash)
     if (
         item.get("is_retrospective_or_roundup")
-        or is_retrospective_or_roundup_article(title, summary, paras)
+        or is_retrospective_or_roundup_article(title, summary, paras, market_impact_en=mi_en_check)
     ):
         return "NOISE"
     if item.get("is_price_stub") or PRICE_STUB_TITLE_RE.search(title) or PRICE_STUB_URL_RE.search(url_str) or PRICE_STUB_BODY_RE.search(summary):
@@ -3346,7 +3599,7 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
     if (
         item.get("is_watch_stub")
         or item.get("is_non_market_story")
-        or is_non_market_anecdote_or_trend(title, summary, url_str, str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or ""))
+        or is_non_market_anecdote_or_trend(title, summary, url_str, mi_en_check)
         or OPINION_TITLE_RE.search(title)
         or OPINION_URL_RE.search(url_str)
         or OPINION_BODY_RE.search(lead_blob)
@@ -3356,13 +3609,16 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
         or bool(re.search(r"\bwould\s+be\s+trading\s+at\b.{0,40}\bif\s+you\s+take\s+out\b", title, re.I))
     ):
         return "NOISE"
-    # 2. Pre-event market wraps / "week ahead" / "Investors eye Fed minutes..." -> PRICE_RECAP (never POLICY_GUIDANCE or HARD_FACT)
+    # 2. Pre-event market previews / "week ahead" / "Investors eye Fed minutes..." -> POLICY_GUIDANCE or DEVELOPING_REPORT (never PRICE_RECAP or HARD_FACT)
     if _PREVIEW_WRAP_TITLE_RE.search(f"{title} {url_str}"):
-        return "PRICE_RECAP"
+        if re.search(r"\b(?:fed|fomc|ecb|boj|boe|pboc|central\s+bank|minutes|rate\s+decision|policy)\b", title, re.I):
+            return "POLICY_GUIDANCE"
+        return "DEVELOPING_REPORT"
     if (
         item.get("is_forecast_or_scenario")
         or SCENARIO_FORECAST_TITLE_RE.search(title)
         or SCENARIO_FORECAST_BODY_RE.search(f"{summary} {' '.join(paras[:2])}")
+        or re.search(r"\bthought\s+experiments?\b", mi_en_check, re.I)
         or (
             re.search(
                 r"\b(?:goldman\s+sachs\s+asset\s+management|\bgsam\b|goldman\s+traders\s+see|"
@@ -3436,32 +3692,47 @@ def _is_suspicious_month_first_day(evt_iso: str, title: str, paragraphs: Optiona
     return True
 
 
+def _is_stale_event_time(evt_iso: str, pub_iso: str, max_past_days: int = 7) -> bool:
+    """Return True if extracted event_time_utc is older than max_past_days relative to publication timestamp."""
+    evt_dt = _extract_iso_date(evt_iso)
+    pub_dt = _extract_iso_date(pub_iso)
+    if not evt_dt or not pub_dt:
+        return False
+    return (pub_dt - evt_dt).days > max_past_days
+
+
 def extract_event_time_utc(title: str, paragraphs: Optional[Iterable[Any]], pub_iso: str) -> str:
-    """Extract underlying event UTC date ONLY when an explicit release/event day is stated (never fabricate YYYY-MM-01)."""
+    """Extract underlying event UTC date ONLY when an explicit recent (<=7d) release/event day is stated (ignore stale third-party report citations)."""
     pub_dt = _extract_iso_date(pub_iso)
     if not pub_dt:
         return ""
     head = f"{title} {' '.join(str(p or '') for p in list(paragraphs or [])[:3])}"[:700]
-    m = re.search(
+    for m in re.finditer(
         rf"\b(?:on\s+|at\s+its\s+)({_MONTH_NAME_ALT})\.?\s+(\d{{1,2}})(?:\s*,\s*(20\d{{2}}))?\b",
         head,
         re.I,
-    )
-    if m:
-        ctx_before = head[max(0, m.start() - 28):m.start()].lower()
+    ):
+        ctx_before = head[max(0, m.start() - 48):m.start()].lower()
         ctx_after = head[m.end():m.end() + 14].lower()
-        if not re.search(r"\b(?:expir(?:ation|es|ing)|due|scheduled|until|through|effective)\b", ctx_before) and "next year" not in ctx_after:
-            m_num = _MONTH_NUM_MAP.get(m.group(1).lower())
-            d_num = int(m.group(2))
-            yr = int(m.group(3)) if m.group(3) else pub_dt.year
-            if m_num and 1 <= d_num <= 31:
-                try:
-                    cand = datetime(yr, m_num, d_num, tzinfo=timezone.utc)
-                    if not m.group(3) and (cand - pub_dt).days > 180:
-                        cand = cand.replace(year=yr - 1)
-                    return cand.isoformat()
-                except ValueError:
-                    pass
+        if re.search(r"\b(?:expir(?:ation|es|ing)|due|scheduled|until|through|effective)\b", ctx_before) or "next year" in ctx_after:
+            continue
+        m_num = _MONTH_NUM_MAP.get(m.group(1).lower())
+        d_num = int(m.group(2))
+        yr = int(m.group(3)) if m.group(3) else pub_dt.year
+        if m_num and 1 <= d_num <= 31:
+            try:
+                cand = datetime(yr, m_num, d_num, tzinfo=timezone.utc)
+                if not m.group(3) and (cand - pub_dt).days > 180:
+                    cand = cand.replace(year=yr - 1)
+                age_days = (pub_dt - cand).days
+                # Reject cited background report dates (>2d old when attributed to report/study/said/CREA) and any event >7d stale
+                if age_days > 7:
+                    continue
+                if age_days > 2 and re.search(r"\b(?:report|reported|study|analysis|said|crea|published|according\s+to)\b", ctx_before):
+                    continue
+                return cand.isoformat()
+            except ValueError:
+                pass
     m_ord = re.search(r"\bon\s+the\s+(\d{1,2})(?:st|nd|rd|th)\b", head, re.I)
     if m_ord:
         d_num = int(m_ord.group(1))
@@ -3472,7 +3743,8 @@ def extract_event_time_utc(title: str, paragraphs: Optional[Iterable[Any]], pub_
                     pm = 12 if pub_dt.month == 1 else pub_dt.month - 1
                     py = pub_dt.year - 1 if pub_dt.month == 1 else pub_dt.year
                     cand = datetime(py, pm, d_num, tzinfo=timezone.utc)
-                return cand.isoformat()
+                if (pub_dt - cand).days <= 7:
+                    return cand.isoformat()
             except ValueError:
                 pass
     # Only trust relative weekday phrasing within ±2 days of publication (blocks syndicated 5.7d drift like WSJ Wed citing 'on Friday')
@@ -3504,13 +3776,16 @@ def detect_market_actionable(item: Dict[str, Any]) -> bool:
     title = str(item.get("title_en") or item.get("title") or "").strip()
     summary = str(item.get("summary_en") or "").strip()
     url_str = str(item.get("url") or "").strip()
-    if is_retrospective_or_roundup_article(title, summary, item.get("paragraphs") or []):
+    mi_en_act = str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or "")
+    if item.get("is_forecast_or_scenario") and re.search(r"\bthought\s+experiments?\b", mi_en_act, re.I):
+        return False
+    if is_retrospective_or_roundup_article(title, summary, item.get("paragraphs") or [], market_impact_en=mi_en_act):
         return False
     if PRICE_STUB_TITLE_RE.search(title) or PRICE_STUB_URL_RE.search(url_str):
         return False
     if OPINION_TITLE_RE.search(title) or OPINION_URL_RE.search(url_str):
         return False
-    if is_non_market_anecdote_or_trend(title, summary, url_str, str((item.get("ai_analysis") or {}).get("market_impact_en") or item.get("market_impact_en") or "")):
+    if is_non_market_anecdote_or_trend(title, summary, url_str, mi_en_act):
         return False
     if _NON_ACTIONABLE_TITLE_RE.search(title):
         return False
@@ -3626,6 +3901,25 @@ def _canonical_event_anchor(
     return ""
 
 
+def _vault_rating_cluster_key(url: str, title: str) -> str:
+    """Isolate DeFi vault/protocol risk ratings by exact product slug so unrelated vaults never merge."""
+    u = str(url or "").strip()
+    m_url = re.search(r"/ratings/vaults/([a-z0-9][a-z0-9_\-]{2,80})", u, re.I)
+    if m_url:
+        slug = re.sub(r"[^a-z0-9]+", "_", m_url.group(1).lower()).strip("_")
+        return f"vault_rating_{slug}"
+    t = str(title or "").strip()
+    m_t = re.search(r"^(.{3,60}?)\s+on\s+(?:ethereum|solana|base|arbitrum|optimism|polygon)\s+risk\s+rating\s*:", t, re.I)
+    if m_t:
+        slug = re.sub(r"[^a-z0-9]+", "_", m_t.group(1).lower()).strip("_")
+        return f"vault_rating_{slug}"
+    if re.search(r"\brisk\s+rating\s*:\s*grade\b", t, re.I):
+        slug = re.sub(r"[^a-z0-9]+", "_", t.lower().split("risk rating")[0]).strip("_")[:48]
+        if slug:
+            return f"vault_rating_{slug}"
+    return ""
+
+
 def _is_country_event_conflict(title_a: str, title_b: str) -> bool:
     """Prevent merging enforcement actions against one country (e.g. China fines Japan) with US policy fears."""
     ta, tb = title_a.lower(), title_b.lower()
@@ -3733,6 +4027,26 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 96.
                 "members": [(orig_idx, it)],
                 "singleton": True,
             })
+            continue
+
+        vault_key = _vault_rating_cluster_key(url_str, title)
+        if vault_key:
+            cl = anchor_clusters.get(vault_key)
+            if cl is None:
+                cl = {
+                    "anchor_key": vault_key,
+                    "tokens": _cluster_tokens(title),
+                    "anchor_dt": pub_dt,
+                    "anchor_date": pub_raw[:10],
+                    "lead_title": title,
+                    "anchor_emb": emb_vec,
+                    "primary_country": p_country,
+                    "members": [],
+                    "singleton": False,
+                }
+                anchor_clusters[vault_key] = cl
+                clusters.append(cl)
+            cl["members"].append((orig_idx, it))
             continue
 
         anchor_key = _canonical_event_anchor(title, summary, pub_dt, primary_country=p_country)
@@ -3891,6 +4205,34 @@ def assign_event_clusters(items: List[Dict[str, Any]], window_hours: float = 96.
         if not cl.get("singleton") and len(members) >= 2:
             reconcile_cluster_dxy_conflicts([m_it for _, m_it in members])
 
+    # Hard final invariant: guarantee AT MOST 1 is_cluster_lead == True per final event_cluster_id (prevents slug collisions)
+    lead_winners: Dict[str, Dict[str, Any]] = {}
+    for _, it in indexed:
+        cid_final = str(it.get("event_cluster_id") or "")
+        if not cid_final or not it.get("is_cluster_lead"):
+            continue
+        prev_w = lead_winners.get(cid_final)
+        if prev_w is None:
+            lead_winners[cid_final] = it
+        else:
+            cur_rank = (
+                1 if it.get("is_market_actionable") else 0,
+                float(it.get("quality_score") or 0.0),
+                SOURCE_AUTHORITY.get(str(it.get("source") or ""), 70),
+                str(it.get("raw_published_at") or it.get("published_at") or ""),
+            )
+            prev_rank = (
+                1 if prev_w.get("is_market_actionable") else 0,
+                float(prev_w.get("quality_score") or 0.0),
+                SOURCE_AUTHORITY.get(str(prev_w.get("source") or ""), 70),
+                str(prev_w.get("raw_published_at") or prev_w.get("published_at") or ""),
+            )
+            if cur_rank > prev_rank:
+                prev_w["is_cluster_lead"] = False
+                lead_winners[cid_final] = it
+            else:
+                it["is_cluster_lead"] = False
+
     return items
 
 
@@ -4009,32 +4351,29 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     )
     is_price_stub = bool(
         it.get("is_price_stub")
-        if "is_price_stub" in it
-        else (
-            q_metrics.get("is_price_stub", False)
-            or PRICE_STUB_TITLE_RE.search(title_en)
-            or PRICE_STUB_URL_RE.search(item_url)
-            or PRICE_STUB_BODY_RE.search(summary_en)
-        )
+        or q_metrics.get("is_price_stub", False)
+        or PRICE_STUB_TITLE_RE.search(title_en)
+        or PRICE_STUB_URL_RE.search(item_url)
+        or PRICE_STUB_BODY_RE.search(summary_en)
     )
     is_opinion_or_video = bool(
         it.get("is_opinion_or_video")
-        if "is_opinion_or_video" in it
-        else (q_metrics.get("is_opinion_or_video", False) or is_watch_stub or OPINION_TITLE_RE.search(title_en) or OPINION_URL_RE.search(item_url))
+        or q_metrics.get("is_opinion_or_video", False)
+        or is_watch_stub
+        or OPINION_TITLE_RE.search(title_en)
+        or OPINION_URL_RE.search(item_url)
     )
     is_forecast_or_scenario = bool(
         it.get("is_forecast_or_scenario")
-        if "is_forecast_or_scenario" in it
-        else (
-            q_metrics.get("is_forecast_or_scenario", False)
-            or SCENARIO_FORECAST_TITLE_RE.search(title_en)
-            or SCENARIO_FORECAST_BODY_RE.search(f"{summary_en} {' '.join(str(p or '') for p in paras[:2])}")
-        )
+        or q_metrics.get("is_forecast_or_scenario", False)
+        or SCENARIO_FORECAST_TITLE_RE.search(title_en)
+        or SCENARIO_FORECAST_BODY_RE.search(f"{summary_en} {' '.join(str(p or '') for p in paras[:2])}")
+        or re.search(r"\bthought\s+experiments?\b", raw_mi_en, re.I)
     )
     is_retrospective_or_roundup = bool(
         it.get("is_retrospective_or_roundup")
         or q_metrics.get("is_retrospective_or_roundup", False)
-        or is_retrospective_or_roundup_article(title_en, summary_en, paras)
+        or is_retrospective_or_roundup_article(title_en, summary_en, paras, market_impact_en=raw_mi_en)
     )
     is_non_market_story = bool(
         it.get("is_non_market_story")
@@ -4042,7 +4381,7 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         or is_non_market_anecdote_or_trend(title_en, summary_en, item_url, raw_mi_en)
     )
 
-    primary_country = str(it.get("primary_country") or extract_primary_country(title_en, "" if blocked else summary_en, paras))
+    primary_country = extract_primary_country(title_en, "" if blocked else summary_en, paras)
     raw_imp = str(sig.get("impact_level") or it.get("impact_level") or "low").lower()
     if blocked or url_slug_conflict or is_watch_stub or is_price_stub or is_retrospective_or_roundup or is_non_market_story:
         impact_level = "low"
@@ -4088,11 +4427,14 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         event_time_utc = ""
     else:
         evt_raw = str(it.get("event_time_utc") if it.get("event_time_utc") is not None else extract_event_time_utc(title_en, paras, pub_iso))
-        event_time_utc = "" if _is_suspicious_month_first_day(evt_raw, title_en, paras) else evt_raw
+        event_time_utc = "" if (
+            _is_suspicious_month_first_day(evt_raw, title_en, paras)
+            or _is_stale_event_time(evt_raw, pub_iso, max_past_days=7)
+        ) else evt_raw
 
     has_yield_mismatch = any("yield_number_mismatch" in str(f) for f in flags)
     non_tradable_outlook = is_non_tradable_outlook(title_en, primary_event_summary, is_forecast_or_scenario=is_forecast_or_scenario, flags=flags)
-    is_preview_wrap = evidence_tier == "PRICE_RECAP" and bool(_PREVIEW_WRAP_TITLE_RE.search(f"{title_en} {item_url}"))
+    is_preview_wrap = bool(_PREVIEW_WRAP_TITLE_RE.search(f"{title_en} {item_url}"))
     must_zero_sentiment = bool(
         blocked
         or url_slug_conflict
@@ -4143,7 +4485,7 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         "url_slug_conflict": url_slug_conflict,
     })))
     clean_sent, clean_score, conv_flags = converge_sentiment_to_assets(
-        clean_sent, clean_score, asset_sent, evidence_tier=evidence_tier, is_actionable=is_actionable
+        clean_sent, clean_score, asset_sent, evidence_tier=evidence_tier, is_actionable=is_actionable, related_assets=validated_assets
     )
     flags.extend(conv_flags)
     if not is_actionable:
@@ -4494,10 +4836,13 @@ def run_finance_pipeline(
             it["event_time_utc"] = ""
         else:
             evt_val = extract_event_time_utc(it_title, it.get("paragraphs") or [], it_pub)
-            it["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_val, it_title, it.get("paragraphs") or []) else evt_val
+            it["event_time_utc"] = "" if (
+                _is_suspicious_month_first_day(evt_val, it_title, it.get("paragraphs") or [])
+                or _is_stale_event_time(evt_val, it_pub, max_past_days=7)
+            ) else evt_val
         has_ym_r = any("yield_number_mismatch" in str(f) for f in (it.get("integrity_flags") or []))
         nt_out_r = is_non_tradable_outlook(it_title, pes_r, is_forecast_or_scenario=it["is_forecast_or_scenario"], flags=it.get("integrity_flags") or [])
-        is_prev_r = it["evidence_tier"] == "PRICE_RECAP" and bool(_PREVIEW_WRAP_TITLE_RE.search(f"{it_title} {it.get('url') or ''}"))
+        is_prev_r = bool(_PREVIEW_WRAP_TITLE_RE.search(f"{it_title} {it.get('url') or ''}"))
         must_zero_r = bool(
             it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or has_ym_r
             or it["evidence_tier"] == "NOISE" or it["is_price_stub"] or it["is_watch_stub"]
@@ -4529,6 +4874,7 @@ def run_finance_pipeline(
             it["asset_sentiment"],
             evidence_tier=it["evidence_tier"],
             is_actionable=it["is_market_actionable"],
+            related_assets=ts_obj.get("related_assets") or [],
         )
         ts_obj["sentiment"] = cs_r
         ts_obj["sentiment_score"] = csc_r
@@ -4993,10 +5339,13 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
             it["event_time_utc"] = ""
         else:
             evt_val = extract_event_time_utc(it_title, paras, it_pub)
-            it["event_time_utc"] = "" if _is_suspicious_month_first_day(evt_val, it_title, paras) else evt_val
+            it["event_time_utc"] = "" if (
+                _is_suspicious_month_first_day(evt_val, it_title, paras)
+                or _is_stale_event_time(evt_val, it_pub, max_past_days=7)
+            ) else evt_val
         has_ym = any("yield_number_mismatch" in str(f) for f in (it.get("integrity_flags") or []))
         nt_out = is_non_tradable_outlook(it_title, pes, is_forecast_or_scenario=it["is_forecast_or_scenario"], flags=it.get("integrity_flags") or [])
-        is_prev = it["evidence_tier"] == "PRICE_RECAP" and bool(_PREVIEW_WRAP_TITLE_RE.search(f"{it_title} {it_url}"))
+        is_prev = bool(_PREVIEW_WRAP_TITLE_RE.search(f"{it_title} {it_url}"))
         must_zero = bool(
             it.get("summary_mismatch_blocked") or it.get("url_slug_conflict") or has_ym
             or it["evidence_tier"] == "NOISE" or it["is_price_stub"] or it["is_watch_stub"]
@@ -5027,6 +5376,7 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
             it["asset_sentiment"],
             evidence_tier=it["evidence_tier"],
             is_actionable=it["is_market_actionable"],
+            related_assets=ts_obj.get("related_assets") or [],
         )
         ts_obj["sentiment"] = cs_v
         ts_obj["sentiment_score"] = csc_v
