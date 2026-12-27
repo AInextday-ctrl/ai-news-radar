@@ -28,7 +28,8 @@ When `https://ainewsradar.xyz` or static assets appear unchanged or older than e
 5. **Triggering CI verification when pushing via `tools/safe_sync.py`**:
    - `tools/safe_sync.py` auto-commits dirty working trees with `[skip ci]`, which skips GitHub Actions.
    - When pushing workflow/deploy fixes that need an immediate CI verification run, pass an explicit commit message without `[skip ci]` (or containing `[crawl]` for full crawl + Gemini summary), e.g. `python tools/safe_sync.py "fix: ... [crawl]"`.
-   - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings and treats its first positional argument directly as the Git commit message — **never pass ad-hoc flags like `--help`** (only optional `--allow-stale-data` is recognized). When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
+   - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings, supports `-h`/`--help` and optional `--allow-stale-data`. When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
+   - **Git proxy fallback & deploy trigger nuance**: If local proxy `127.0.0.1:7897` causes `git fetch/push` to fail with `curl 28` / `fatal: protocol error: bad pack header`, retry direct via `git -c http.proxy= -c https.proxy= fetch|push origin main`. Because Cloudflare Pages (`ainewsradar.xyz`) is deployed by `.github/workflows/update_and_deploy.yml` on push to `main`, push `public/`/`data/` rollouts **without** `[skip ci]` and verify the Actions run reaches `completed/success` via `/actions/runs?per_page=3` before declaring the live site updated.
 
 ## 2. Resolving `HTTP 429: Hosting storage quota exceeded`
 

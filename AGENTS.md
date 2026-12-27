@@ -34,7 +34,7 @@
 1. **按需分卷加载**：历史内容按分类切片 96 条/卷（`vol_{N}.json`），按页加载，严禁回退为单体大归档拉取；Page 1 须由 `cachedData.grouped[tab]` 0ms 直出。
 2. **公共数据体积红线**：`public/data/latest_news.json` 必须严格 ≤ 850 KB（CI 断言 14 阻断），剔除与 `paragraphs` 重复的 `article_content_en` 等冗余字段。
 3. **后端主库第一源与双轨兜底**：服务端静态编译（`tool_news_publisher.py`、`content_publisher.py`）必须以完整后端主库（`data/latest_news.json`、`data/master_archive.json`）为第一数据源，严禁倒挂读取前端精简版 `public/data/latest_news.json`；正文渲染须优先读完整长文，为空时无缝降级拼接 `paragraphs` / `paragraphs_zh`。
-4. **全容器原子同步与精简库重建**：更新/回填条目后必须先按 `id` 与新闻规范化标题去重，同步刷新 `data/latest_news.json`、`master_archive.json`、`archive_news.json` 与 `vol_{N}.json`，再显式按前端白名单重建精简版 `public/data/latest_news.json`（≤ 850 KB，剔除 `items`/`celebrity`/`leader_opinions` 并保留 `grouped.viral_posts`），对齐正文字段后跑哨兵与发布器。**归档全保留 vs 推送 ≤24h 双轨隔离**：全量历史合规稿件必须保留于网页/归档与 D1 供查库（严禁按年龄删库），但所有系统推送流（`finance_signals_feed.json`/`.jsonl`/`local_okx_signals.json` 与 TG 快讯/补位）须严格限定 `<= 24h`。
+4. **全容器原子同步与精简库重建**：更新/回填条目后必须先按 `id` 与新闻规范化标题去重，同步刷新 `data/latest_news.json`、`master_archive.json`、`archive_news.json` 与 `vol_{N}.json`，再显式按前端白名单重建精简版 `public/data/latest_news.json`（≤ 850 KB，剔除 `items`/`celebrity`/`leader_opinions` 与重复 `ai_analysis`/`article_content*`，并保留 `HEAD` 的 `grouped.viral_posts`——常不存在于后端 `data/latest_news.json`），对齐正文字段后跑哨兵与发布器。**归档全保留 vs 推送 ≤24h 双轨隔离**：全量历史合规稿件必须保留于网页/归档与 D1 供查库（严禁按年龄删库），但所有系统推送流（`finance_signals_feed.json`/`.jsonl`/`local_okx_signals.json` 与 TG 快讯/补位）须严格限定 `<= 24h`。
 5. **首页零割裂与双轨同构**：
    - **幂等 SSR 容器替换**：`content_publisher.py` 注入 `stream-news/videos/prompts/tools/arxiv` 严禁依赖一次性注释占位符，须使用基于边界锚点的无状态全覆盖替换。
    - **水合时间戳强校验**：`public/js/app.js` 复用 SSR DOM 前必须校验 `ssrUpdated && data.updated_at && ssrUpdated === data.updated_at`，版本变更立即强制 `renderUI()`。
@@ -54,7 +54,7 @@
 
 ## 5. 质量门禁一票否决制 (CI Quality Gate)
 
-- 所有变更须 100% 通过 `verify_code_integrity.py` 与 `test_data_quality_gate.py`（**24/24 `✅`**；若含断言 10 `::warning` 会跳过 11–24，须补齐截断源或经 FxTwitter/`vxtwitter` 确认标 `_fxtwitter_verified: True` 后重跑）。`auto_heal_dataset()` 回写主库须按 ID 增量合并；时效单测禁硬编码日期。
+- 所有变更须 100% 通过 `verify_code_integrity.py` 与 `test_data_quality_gate.py`（**24/24 `✅`**；若含断言 10 `::warning` 会跳过 11–24，须补齐截断源或经 FxTwitter/`vxtwitter` 确认标 `_fxtwitter_verified: True` 并对齐 `full_text_zh` 多段换行后重跑）。调试门禁失败时须先只读调用 `run_quality_gate_assertions(payload)`，禁盲跑 CLI 触发 `auto_heal_dataset()`（会跑 `language_sentinel` 覆盖手工 `title_zh` 并全量重编 4,500+ 页）；断言 9 使用行首锚定正则校验真实 Git 冲突标记（防单行 JSON 误报）；时效单测禁硬编码日期。
 
 ---
 
@@ -65,7 +65,7 @@
 3. **CI 护盾与原子写盘**：核心脚本 `__main__` 须有顶层自愈护盾；`data/*.json`、`public/data/*.json`、`vol_*.json`、`*_cache.json` 保持 `separators=(',',':')` 并先写 `.tmp` 再 `os.replace()`。
 4. **100 MiB 红线与 72h 性能守恒**：`master_archive.json`/`archive_*.json` 剥除原始草稿并强制 `<=85 MB` 自动修剪；`save_news()` 对 `>72h` 归档复用译文，禁重复阻塞重译；已标 `_art_extracted` 禁单线程重爬。
 5. **Gemini `v1 /interactions` 与密钥隔离**：`genai.Client`（`>=3.8.0`）必设 `HttpOptions(timeout=...)` 并调用 `v1 /interactions`（`store=False` + `Api-Revision: 2026-05-20`）；`generate_content_with_failover()` 强制 `max_total_s=55.0`；模型链由 `sync_gemini_models.py`（24h TTL）探活写 `data/gemini_models.json`（CI `GEMINI_MODEL=auto`，同步 Worker D1，`404` 熔断）。CI 保持 `timeout-minutes: 40`、`SKIP_CONTENT_PUBLISH=1` 与步级 `timeout 18m/3m/7m`。独立子系统（`finance_news_pipeline.py`）专属密钥（`FINANCE_API_KEY`）**严禁**借用主站池，新脚本须在 `.gitignore` 放行。
-6. **检索安全与自动同步闭环**：禁 `Select-String`/`git grep` 扫 `data/` 或 `public/data/`（批洗用 `python -u`，多行 Python 用 `@' ... '@ | python -`；注意 `data/finance/archive_finance_news.json` 顶层为 `list`，非 `{"items":...}`，`master_archive.json` 保持紧凑单行 JSON）。**任何改动推送前自动执行**：`python tools/fast_index.py --sync` → 精炼更新相关 `AGENTS.md`（`<=24 KB`）与 `docs/CODE_INDEX.md` → `python tools/verify_code_integrity.py`。
+6. **检索安全与自动同步闭环**：禁 `Select-String`/`git grep` 扫 `data/` 或 `public/data/`（批洗用 `python -u`，多行 Python 用 `@' ... '@ | python -`；注意容器不对称：`data/archive_news.json` 顶层为 `{"items":...}`，`public/data/archive_news.json` 与 `data/finance/archive_finance_news.json` 为 `list`；`language_sentinel.fix_zh_brand_and_scale_errors()` 返回 `(str, list)` 元组；`_clean_public_item`/`_clean_archive_item` 嵌套于 `main.save_news()`；`master_archive.json` 保持紧凑单行 JSON）。**任何改动推送前自动执行**：`python tools/fast_index.py --sync` → 精炼更新相关 `AGENTS.md`（`<=24 KB`）与 `docs/CODE_INDEX.md` → `python tools/verify_code_integrity.py`。
 
 ---
 
@@ -92,11 +92,11 @@
 ## 9. 线上即时交付、纯现金变现与资产防回退 (Deployment, Cash & Asset Guard)
 
 1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁滞留工作区，须立即推送 `origin main` 并以“生产环境已生效”为完成标准。
-   - **云端优先与最小化本地构建**：全网抓包与 Gemini 总结优先由 `.github/workflows/update_and_deploy.yml`（`[crawl]`）在无代理云端完成；改爬取/渲染源码须走导包 + 发布器 + 双门禁后再 `tools/safe_sync.py` 上线；若仅改 CI、规则/技能、索引或 `cloud_automation/**`，**严禁**本地重编译 2,300+ HTML（`tool_news_publisher.py`），改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送（Windows 参数/CI 排障细则见 `.agents/skills/firebase-deploy-and-cache/SKILL.md`）。
+   - **云端优先与最小化本地构建**：全网抓包与 Gemini 总结优先由 `.github/workflows/update_and_deploy.yml`（`[crawl]`）在无代理云端完成；改爬取/渲染源码须走导包 + 发布器 + 双门禁后再 `tools/safe_sync.py` 上线；若仅改 CI、规则/技能、索引或 `cloud_automation/**`，**严禁**本地重编译 2,300+ HTML（`tool_news_publisher.py`），改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送；`public/` 或 `data/` 变更若需即时生效至 `ainewsradar.xyz`（由 `update_and_deploy.yml` 调 Wrangler 部署），须**不带** `[skip ci]` 推送并核查 Actions Run 状态（Windows 参数/CI 排障细则见 `.agents/skills/firebase-deploy-and-cache/SKILL.md`）。
    - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物；清理 D1 污染行且恰逢旧 CI 并发同步时，须在推送后复查 `remaining_poisoned = 0` 防旧快照回流。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
-4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py "<commit msg>"`（可选 `--allow-stale-data`，支持 `-h`/`--help`）自动清锁、探测代理、校验 `updated_at` 并变基推流；若慢速审计/构建期间远端 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再重洗，推送后以 `git show HEAD:public/data/latest_news.json` 复核。
+4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py "<commit msg>"`（可选 `--allow-stale-data`，支持 `-h`/`--help`）自动清锁、探测代理、校验 `updated_at` 并变基推流；若本地代理 `127.0.0.1:7897` 致 `git` 报 `curl 28`/`bad pack header`，改用 `git -c http.proxy= -c https.proxy= fetch|push origin main`；若慢速审计/构建期间远端 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再重洗，推送后以 `git show HEAD:public/data/latest_news.json` 复核。
 5. **生产域名现场抓包复核**：前端或关键数据交付后须实测访问主站 `https://ainewsradar.xyz`（Cloudflare Pages 无限流量，验收唯一准绳；`ai-radar-news.web.app` 仅作 Firebase 备用），确认 HTTP `200`、最新 `updated_at` 与新资产可读（具体探活与 Cloudflare 缓存细节见 `public/AGENTS.md` §4 与 `firebase-deploy-and-cache/SKILL.md`）。
 
 ---

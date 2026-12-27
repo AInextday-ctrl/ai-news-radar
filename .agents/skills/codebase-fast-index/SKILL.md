@@ -69,6 +69,11 @@ python tools/fast_index.py build
 3. 运行 `python tools/verify_code_integrity.py`（自动校验内容指纹索引、规则 24 KB 预算及 `test_video_pipeline.py`）。
 4. 批量清洗 `data/*.json` / `*_cache.json` 时固定使用 `python -u` 输出进度 + 轻量关键词预筛，避免长时间静默；`tests/test_data_quality_gate.py` 须确认 **24/24 全部 `✅`**（不可忽略断言 10 `::warning` 软警报）。
 
+### 8. 离线批洗、局部静态刷新与只读门禁速查
+- **只读门禁排查（防 22m 误触发重编）**：诊断失败断言时优先只读调用 `run_quality_gate_assertions(payload)`，避免直接跑 `tests/test_data_quality_gate.py` 触发 `auto_heal_dataset()`（会跑 `language_sentinel` 覆盖手工 `title_zh` 并调用 22m 全量 `generate_all_landing_pages()`）；全部修复后再跑 CLI 确认 **24/24 `✅`**。
+- **局部静态刷新（~8.6s 替代 22m 全量重建）**：仅清洗/删除少量新闻 ID 时，删除淘汰的 `public/{,zh/}news/<id>.html`，对自愈 ID 单独调 `tool_news_publisher.build_news_html()` + `build_news_hub_html()`，再跑 `content_publisher.{publish_deep_dive_articles,backfill_historical_daily_briefings,prerender_homepage,update_sitemap_with_all_pages}` 与 `seo_geo_engine`。
+- **零网络批洗守则**：批量清洗 `data/*.json` 时禁用 `free_translate_zh` 遍历 9k 归档；兼容 `data/archive_news.json`（`dict["items"]`）与 `public/data/archive_news.json`（`list`）；解包 `fix_zh_brand_and_scale_errors()[0]`；重建 `public/data/latest_news.json` 时保留 `HEAD` 的 `grouped.viral_posts` 并剔除重复 `ai_analysis`/`article_content*`（严守 `<= 850 KB`）。
+
 ## 相关架构索引与作用域规则
 - 全局守则：`AGENTS.md`（目录级补充：`crawlers/AGENTS.md`、`public/AGENTS.md`、`cloud_automation/telegram_bot_worker/AGENTS.md`）
 - 自动化符号与信源清单：`tools/CODEBASE_INDEX.md`
