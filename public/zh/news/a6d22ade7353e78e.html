@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/a6d22ade7353e78e",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "传统上，开发和优化新芯片的内核需要深入了解目标硬件和艰苦的内核工程。\n\nOpenAI 和 Etched 合作展示了我们的模型如何显着加速这一过程，在几个小时内自动开发和优化模型训练数据中不存在的架构的推理软件。\n\n根据 Etched 编程模型和架构的文档，我们的模型创建了数值精确的 Kimi-K3 Gated MLA 内核，并在 28 小时内将其优化至屋顶线的 97%。\n\nOpenAI 模型还能够提高 Etched 硬件上已经优化的模型（例如 Kimi-K3-2.8T 和 DeepSeek-V3.1）的预填充和解码的推理性能。\n\n这些早期结果证明了我们的模型在异构计算平台上泛化的潜力。\n\n### 从头开始​​达到接近极限的性能\n\n我们的模型可以比工程师独自更快地为新支持的模型开发软件。\n\n根据 Etched 编程模型和架构的文档，我们的模型创建了数值精确的门控 MLA 内核，并在 28 小时内将其优化至屋顶线的 97%。 Roofline 在给定硬件的计算和内存带宽限制的情况下估计工作负载的性能上限。\n\n这展示了我们的模型如何加速新硬件的开发，在数小时和数天内实现团队以往需要数周和数月才能完成的任务。\n\n### 针对不熟悉的硬件进行优化\n\nEtched 的架构和编程环境未包含在我们模型的训练数据中。从已由专家内核工程师和 AI 代理优化的 Kimi-K3 实施开始，我们的模型在 30 小时内将每个芯片的预填充吞吐量提高了 14.2%。强大的预填充性能是现代推理工作负载的关键，它处理越来越长的上下文长度和提示大小。优化版本产生的输出与原始版本几乎相同，余弦相似度得分高于 0.999。\n\n预填充之后进入解码，这是模型生成输出返回给用户的推理阶段。对于 DeepSeek-V3.1 671B，我们改进了并发 C=1 (27%)、C=16 (49%) 和 C=256 (116%) 的解码性能。\n\n该方法可以很好地推广到模型中不同类别的内核。对于并发性为 8 的 Kimi KDA Decode 内核，我们发现比工程师优化基准提高了 21.25%。\n\n这些结果表明，模型将优化技术应用于训练数据之外的硬件，使用测量的反馈来发现哪些更改有效。",
-      "wordCount": 928,
+      "articleBody": "传统上，开发和优化新芯片的内核需要深入了解目标硬件和艰苦的内核工程。\n\nOpenAI 和 Etched 合作展示了我们的模型如何显着加速这一过程，在几个小时内自动开发和优化模型训练数据中不存在的架构的推理软件。\n\n根据 Etched 编程模型和架构的文档，我们的模型创建了数值精确的 Kimi-K3 Gated MLA 内核，并在 28 小时内将其优化至屋顶线的 97%。\n\nOpenAI 模型还能够提高 Etched 硬件上已经优化的模型（例如 Kimi-K3-2.8T 和 DeepSeek-V3.1）的预填充和解码的推理性能。\n\n这些早期结果证明了我们的模型在异构计算平台上泛化的潜力。\n\n### 从头开始达到接近极限的性能\n\n我们的模型可以比工程师独自更快地为新支持的模型开发软件。\n\n根据 Etched 编程模型和架构的文档，我们的模型创建了数值精确的门控 MLA 内核，并在 28 小时内将其优化至屋顶线的 97%。 Roofline 在给定硬件的计算和内存带宽限制的情况下估计工作负载的性能上限。\n\n这展示了我们的模型如何加速新硬件的开发，在数小时和数天内实现团队以往需要数周和数月才能完成的任务。\n\n### 针对不熟悉的硬件进行优化\n\nEtched 的架构和编程环境未包含在我们模型的训练数据中。从已由专家内核工程师和 AI 代理优化的 Kimi-K3 实施开始，我们的模型在 30 小时内将每个芯片的预填充吞吐量提高了 14.2%。强大的预填充性能是现代推理工作负载的关键，它处理越来越长的上下文长度和提示大小。优化版本产生的输出与原始版本几乎相同，余弦相似度得分高于 0.999。\n\n预填充之后进入解码，这是模型生成输出返回给用户的推理阶段。对于 DeepSeek-V3.1 671B，我们改进了并发 C=1 (27%)、C=16 (49%) 和 C=256 (116%) 的解码性能。\n\n该方法可以很好地推广到模型中不同类别的内核。对于并发性为 8 的 Kimi KDA Decode 内核，我们发现比工程师优化基准提高了 21.25%。\n\n这些结果表明，模型将优化技术应用于训练数据之外的硬件，使用测量的反馈来发现哪些更改有效。",
+      "wordCount": 926,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, OpenAI",
       "isBasedOn": "https://openai.com/index/faster-inference-with-etched/?ref=ainewsradar",
       "about": [
@@ -295,7 +295,7 @@
 
 <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
               <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
-              <span>从头开始​​达到接近极限的性能</span>
+              <span>从头开始达到接近极限的性能</span>
             </h3>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们的模型可以比工程师独自更快地为新支持的模型开发软件。</p>
@@ -402,7 +402,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://modulovalue.com/assets/posts/bugs-in-a-verified-parser/social_preview.png" alt="Anthropic 验证的 Rattle 解析器中的三个错误" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Modulovalue</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic 验证的 Rattle 解析器中的三个错误</h4>
             </a>
             

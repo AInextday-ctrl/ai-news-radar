@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Superpowers 插件可能会让你的 AI 编码代理变得更糟 | AI 资讯雷达</title>
   <meta name="description" content="每当新模型出现时，当人们建议删除你的特工指令和技能时，我常常翻白眼。您的 AGENTS.md 和技能会告诉您的 AI 代理您希望它如何工作。如果一个插件让我的编码代理编写一个计划，测试其代码，并在将其返还给我之前检查补丁，我为什么要这样做">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, The Superpowers plugin is probably making your AI coding agent worse, 📰 业界动态, Superpowers 插件可能会让你的 AI 编码代理变得更糟, 代码工程增强, 黑客探讨, 行业热议">
+  <meta name="ainr-tags" content="📰 Industry News, news, Randalolson, The Superpowers plugin is probably making your AI coding agent worse, 📰 业界动态, Superpowers 插件可能会让你的 AI 编码代理变得更糟, 代码工程增强, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/741fca713132ff5b">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Superpowers 插件可能会让你的 AI 编码代理变得更糟">
   <meta name="citation_publication_date" content="2026-12-13">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Randalolson">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/741fca713132ff5b">
   <meta name="citation_abstract" content="每当新模型出现时，当人们建议删除你的特工指令和技能时，我常常翻白眼。您的 AGENTS.md 和技能会告诉您的 AI 代理您希望它如何工作。如果一个插件让我的编码代理编写一个计划，测试其代码，并在将其返还给我之前检查补丁，我为什么要这样做">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "每当新模型出现时，当人们建议删除你的特工指令和技能时，我常常翻白眼。您的 AGENTS.md 和技能会告诉您的 AI 代理您希望它如何工作。如果一个插件让我的编码代理编写计划，测试其代码，并在将补丁交还给我之前检查补丁，为什么我会想要更少的呢？\n\nSuperpowers 是 Codex 和 Claude Code 等 AI 编码代理的流行插件。它赋予编码代理一套技能，并要求其遵循特定的开发流程。例如，代理在开始编码之前编写构建内容的规范以及如何构建它的实施计划。\n\nSuperpowers 多年来一直是我最喜欢的插件，我想看看这个额外的结构是否有帮助。所以我在 42 个真实的编码问题上测试了它。\n\n首先，我需要现实的编码挑战来测试 Codex。我从 Longtail-SWE 的硬分叉中挑选了 30 个问题，其中涵盖了在编码基准测试中较少出现的编程语言。我想要强大的代理有时能解决有时会错过的问题，因为许多编码基准测试的前沿分数已经接近 100%。我从 SWE-bench-Live 添加了 12 个 Python、TypeScript 和 Go 问题，以了解工作流程在更常见的语言上的比较情况。我使用 Sol、Terra 和 Luna 在有或没有超能力的情况下运行了 Codex 中的所有 42 个问题。每个补丁都必须通过所有必需的检查才能算作解决。\n\n基准存储库包含重新运行比较的结果、方法和说明。\n\n运行所有基准测试后的结果让我感到非常惊讶。\n\nSol 和 Terra 使用 Superpowers 插件解决的问题较少，而 Luna 解决的问题较多。这表明 Superpowers 可能更适合较小、性能较差的 AI 编码模型，如果您的预算允许使用 Sol 级模型或更好的模型进行编码，最好将其搁置。\n\n超级大国减慢人工智能编码代理的速度这一事实可能并不令人意外。鉴于 Superpowers 强制执行严格的开发实践，它会让您的编码代理花费大量时间编写文档、测试和审查。\n\n如果您不熟悉箱线图，中间的线是中位数（典型运行时间），阴影框显示每个模型组合的典型运行时间范围。\n\n这可能是 Superpowers 插件最麻烦的发现。使用 Sol，每期代币的预计成本中位数从 0.75 美元上升至 2.19 美元。所有 3 个模型（包括主会话和子代理）的估计代币成本中位数均有所上升。\n\n这些发现与我对 Superpowers 插件的看法背道而驰。我长期以来相信，严格的开发实践使我的编码代理能够构建更好的软件，即使需要更长的时间和更高的成本。对于前沿编码模型来说，情况似乎不再如此。\n\n我最好的猜测是，一些超级大国工作流程正在告诉更强大的模型如何做他们已经可以自己决定的事情。我还没有单独测试每个步骤，因此我无法说出哪些步骤导致了 Sol 求解速度的放缓或下降。\n\n更重要的是，模型可以超越其指令的想法现在对我来说更有意义。 Anthropic 报告称，针对新模型删除了超过 80% 的 Claude Code 系统提示，其编码评估没有明显损失。这让我想测试我在技能和 AGENTS.md 文件中积累的规则。\n\n我还怀疑 Superpowers 插件有如此负面的影响，因为它告诉编码代理如何做某事，而不是需要做什么。如果你的指令锁定了人工智能代理如何解决问题，那么你就没有留给人工智能代理未来找到更好解决方案的空间。相反，如果您将指令集中在需要做什么以及什么是“好”上，那么我怀疑随着模型变得更好，这些指令将变得更持久。",
       "wordCount": 1462,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Randalolson",
       "isBasedOn": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Randalolson
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Superpowers 插件可能会让你的 AI 编码代理变得更糟
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: rhiever</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Randalolson</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Randalolson 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">每当新模型出现时，当人们建议删除你的特工指令和技能时，我常常翻白眼。您的 AGENTS.md 和技能会告诉您的 AI 代理您希望它如何工作。如果一个插件让我的编码代理编写计划，测试其代码，并在将补丁交还给我之前检查补丁，为什么我会想要更少的呢？</p>
@@ -352,7 +352,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Randalolson</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -373,7 +373,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="AI代理破解HDMI加密协议" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Mlq</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI代理破解HDMI加密协议</h4>
             </a>
             
@@ -381,7 +381,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://100toolkit.com/blog/uvb-76/og.png" alt="AI解码俄罗斯末日电台：破译军事广播底层规律" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">100toolkit</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI解码俄罗斯末日电台：破译军事广播底层规律</h4>
             </a>
             

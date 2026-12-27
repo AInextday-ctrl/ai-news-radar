@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Superpowers plugin is probably making your… | AI News Radar</title>
-  <meta name="description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, The Superpowers plugin is probably making your AI coding agent worse, , ,">
+  <meta name="description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow">
+  <meta name="ainr-tags" content="📰 Industry News, news, Randalolson, The Superpowers plugin is probably making your AI coding agent worse, , ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/741fca713132ff5b">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="The Superpowers plugin is probably making your… | AI News Radar">
-  <meta property="og:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow">
+  <meta property="og:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow">
   <meta property="og:image" content="https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png">
   <meta property="og:image:secure_url" content="https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/741fca713132ff5b">
   <meta name="twitter:title" content="The Superpowers plugin is probably making your… | AI News Radar">
-  <meta name="twitter:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow">
+  <meta name="twitter:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow">
   <meta name="twitter:image" content="https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png">
   <meta property="twitter:image" content="https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png">
   <meta name="twitter:image:alt" content="The Superpowers plugin is probably making your AI coding agent worse">
@@ -45,10 +45,10 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="The Superpowers plugin is probably making your AI coding agent worse">
   <meta name="citation_publication_date" content="2026-12-13">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Randalolson">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/741fca713132ff5b">
-  <meta name="citation_abstract" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow">
+  <meta name="citation_abstract" content="Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "The Superpowers plugin is probably making your AI coding agent worse",
-"description": "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow",
+"description": "Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow",
 "image": [
 "https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png"
 ],
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "I used to roll my eyes when people suggested deleting your agent instructions and skills whenever a new model came out. Your AGENTS.md and skills tell your AI agent how you like it to work. If a plugin gets my coding agent to write a plan, test its code, and review the patch before handing it back to me, why would I ever want less of that?\n\nSuperpowers is a popular plugin for AI coding agents like Codex and Claude Code. It gives the coding agent a set of skills and requires it to follow a specific development process. For example, the agent writes a specification for what to build and an implementation plan for how to build it before it starts coding.\n\nSuperpowers has been my favorite plugin for ages, and I wanted to see whether that extra structure helped. So I tested it on 42 real coding issues.\n\nFirst, I needed realistic coding challenges to test Codex. I picked 30 issues from the hard split of Longtail-SWE, which covers programming languages that show up less often in coding benchmarks. I wanted issues that strong agents sometimes solved and sometimes missed, since many coding benchmarks already had frontier scores near 100%. I added 12 Python, TypeScript, and Go issues from SWE-bench-Live to see how the workflows compared on more common languages. I ran all 42 issues in Codex with Sol, Terra, and Luna with and without Superpowers. Every patch had to pass all the required checks to count as a solve.\n\nThe benchmark repository has the results, methods, and instructions for rerunning the comparison.\n\nI was pretty surprised by the results after running all of the benchmarks.\n\nBoth Sol and Terra solved fewer issues with the Superpowers plugin, whereas Luna solved more. This points to the conclusion that Superpowers might be better suited for smaller, less performant AI coding models and it is best left on the shelf if your budget allows for coding with a Sol-level model or better.\n\nThe fact that Superpowers slows AI coding agents down may come as no surprise. Given that Superpowers enforces rigorous development practices, it has your coding agent spending a lot of time writing documentation, testing, and reviewing.\n\nIf you're unfamiliar with box plots, the middle line is the median (typical runtime) and the shaded box shows the typical range of runtimes for each model combination.\n\nThis is maybe the most troublesome finding for the Superpowers plugin. With Sol, median estimated token cost per issue rose from $0.75 to $2.19. Median estimated token cost went up for all 3 models, including the main session and subagents.\n\nThese findings fly in the face of what I believed about the Superpowers plugin. I long believed that the rigorous development practices enabled my coding agent to build better software, even if it took longer and cost more. That no longer seems to be the case with frontier coding models.\n\nMy best guess is that some of the Superpowers workflow is telling stronger models how to do things they can already decide for themselves. I haven't tested each step on its own, so I can't say which ones account for the slowdown or the drop in Sol's solve rate.\n\nMore importantly, the idea that a model can outgrow its instructions makes more sense to me now. Anthropic reported removing over 80% of the Claude Code system prompt for newer models with no measurable loss on its coding evals. That makes me want to test the rules I've accumulated in my skills and AGENTS.md files.\n\nI also suspect that the Superpowers plugin had such a negative effect because it tells the coding agents how to do something rather than what needs doing. If your instructions lock in how the AI agent solves a problem, you leave little room for the AI agent to find better solutions in the future. If you instead focus your instructions on what needs to be done and what \"good\" is, then I suspect those will be more durable instructions as models get better.\n\nWhen you upgrade your model, don't assume the instructions and skills you relied on still help. Test them again.\n\nI work on LLM evals and write about AI and data visualization.",
 "wordCount": 703,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Randalolson",
 "isBasedOn": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/?ref=ainewsradar",
 "about": [
 {
@@ -230,7 +230,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Randalolson
             </span>
           </div>
         </div>
@@ -243,7 +243,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           The Superpowers plugin is probably making your AI coding agent worse
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By rhiever</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Randalolson</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -272,7 +272,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Randalolson Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">I used to roll my eyes when people suggested deleting your agent instructions and skills whenever a new model came out. Your AGENTS.md and skills tell your AI agent how you like it to work. If a plugin gets my coding agent to write a plan, test its code, and review the patch before handing it back to me, why would I ever want less of that?</p>
@@ -355,7 +355,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Randalolson</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -376,7 +376,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Mlq</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors</h4>
             </a>
             
@@ -384,7 +384,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://100toolkit.com/blog/uvb-76/og.png" alt="AI has cracked Russia&#x27;s doomsday radio, the most famous numbers station" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">100toolkit</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI has cracked Russia&#x27;s doomsday radio, the most famous numbers station</h4>
             </a>
             
@@ -416,7 +416,7 @@
       id: "741fca713132ff5b",
       type: "news",
       title: "The Superpowers plugin is probably making your AI coding agent worse",
-      snippet: "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: The Superpowers plugin is probably making your AI coding agent worse. Follow",
+      snippet: "Hacker News discussion: 5 points, 0 comments. — Reported by Randalolson: The Superpowers plugin is probably making your AI coding agent worse. Follow",
       url: window.location.href,
       image_url: "https://www.randalolson.com/assets/2026/12/superpowers-sol-preview.png"
     };

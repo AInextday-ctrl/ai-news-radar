@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anthropic 和 OpenAI SDK 将我的 Go 二进制文件大小增加了 75 MB | AI 资讯雷达</title>
   <meta name="description" content="我一直在开发一个使用 LLM API 的小型 Go 项目。令我惊讶的是，编译后的二进制文件超过 100 MB！事实证明，其中 75 MB 是由 Anthropic 和 OpenAI SDK 带来的">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB, 📰 业界动态, Anthropic 和 OpenAI SDK 将我的 Go 二进制文件大小增加了 75 MB, 代码工程增强, 工程实践">
+  <meta name="ainr-tags" content="📰 Industry News, news, Jo3-l, The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB, 📰 业界动态, Anthropic 和 OpenAI SDK 将我的 Go 二进制文件大小增加了 75 MB, 代码工程增强, Hacker News, 工程实践">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/cb6faf86b1bf4735">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Anthropic 和 OpenAI SDK 将我的 Go 二进制文件大小增加了 75 MB">
   <meta name="citation_publication_date" content="2026-12-15">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Jo3-l">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/cb6faf86b1bf4735">
   <meta name="citation_abstract" content="我一直在开发一个使用 LLM API 的小型 Go 项目。令我惊讶的是，编译后的二进制文件超过 100 MB！事实证明，其中 75 MB 是由 Anthropic 和 OpenAI SDK 带来的">
@@ -123,9 +123,9 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/cb6faf86b1bf4735",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "我一直在开发一个使用 LLM API 的小型 Go 项目。令我大吃一惊的是，编译后的二进制文件超过 100 MB！事实证明，其中 75 MB 是由 Anthropic 和 OpenAI SDK 带来的。在这篇文章中，除了简要介绍软件工程的现状之外，我还将解释为什么 Go 的死代码消除在这种情况下没有帮助。\n\n首先是吐槽。当我发现 Anthropic 和 OpenAI SDK 是罪魁祸首后，我查看了它们各自的代码库。您是否知道 Anthropic SDK 需要 2 GB 才能构建？事实上，根目录下有很多文件，我花了整整一分钟才滚动到 GitHub 上的自述文件。 OpenAI SDK 的情况类似。\n\n现在让我说得更公平一些。首先，我的项目仅使用非常基本的 LLM API 调用：我不需要流媒体、梦想或任何重要的东西。如果需要这些 API 的全部功能，我确信这些 SDK 更能发挥作用。此外，这两个库的大部分内容都是根据 API 规范自动生成的。尽管如此，凭借 Anthropic 和 OpenAI 拥有的资源，他们绝对可以做得更好。用于其他类似 API（例如 AWS）的 Go SDK 也相当大，但在基本功能方面的吸引力不如 Anthropic 或 OpenAI 那么多。\n\n好的，进行一些技术讨论。人们可能想知道为什么 Go 的死代码消除没有帮助。毕竟，即使 Anthropic 和 OpenAI SDK 包含数十万行代码，当我们仅使用 SDK 进行简单的 LLM 调用时，大部分代码也不应该访问。问题的根本原因有两个：Go 链接器的长期限制使事情变得更糟，但我相信各个 SDK 所做的选择也发挥着重要作用。\n\nGo 的死代码消除的主要限制是，在项目中的任何位置使用运行时反射都会抑制 DCE 分析。 Go 的反射包提供了一种通过 Reflect.Value.MethodByName 在运行时值上按名称查询方法的方法。因此，如果调用 rv.MethodByName(\"Foo\")，则 rv 类型上的方法 Foo 无法安全地进行 DCE。当 MethodByName 的参数不是静态已知时，Go 链接器会保守地全局禁用所有导出方法的 DCE。这种限制无疑是不幸的，但众所周知并记录在 MethodByName 中。\n\n我的项目没有直接使用reflect包。但是，它包含一个使用 Go 的标准 HTML 模板库 html/template 的静态网站组件。该包允许编写模板来访问作为上下文传入的任意 Go 数据上的字段和方法，并且为此在实现中大量使用运行时反射。由于我在代码库的其他地方使用 openai.Client 和 anthropic.Client 类型的值，并且可以从这些客户端类型访问各种服务类型，因此我的最终二进制文件最终链接到大约 500 个 OpenAI 和 Anthropic 服务方法中（实际上只调用一个）。\n\n暂时删除 html/template 后，Anthropic SDK 贡献 8 MB（从 25 下降），OpenAI SDK 贡献 25（从 51 下降）。这是一个令人愉快的改进，但 12 MB 和 29 MB 仍然很重要。我认为，剩下的问题完全是由于 Anthropic 和 OpenAI 代码库中所做的选择造成的。让我们重点关注 OpenAI SDK。某些 API 响应类型是联合类型，因为它们的结构可以匹配基于鉴别器标签的多个变体之一。例如，这是我在搜索中看到的第一个示例：\n\ntype AudioVoiceNewParams struct { OfAudioSample *AudioVoiceNewParamsBodyAudioSample `json:\",inline\"` OfPrompt *AudioVoiceNewParamsBodyPrompt `json:\",inline\"` paramUnion } 为了允许在运行时正确编组和解组此结构，SDK 选择在运行时在初始化函数中记录鉴别器和变体。 （对于那些不熟悉 Go 的人来说，func init 是一个神奇的函数，总是在包初始化时运行。）\n\nfunc init() { apijson.RegisterUnion[AudioVoiceNewParams](\"type\", apijson.Discriminator[AudioVoiceNewParamsBodyAudioSample](\"audio_sample\"), apijson.Discriminator[AudioVoiceNewParamsBodyPrompt](\"prompt\"), ) } 因此，即使人们从不使用AudioVoiceNewParams，比如说，它仍然在运行时被引用！\n\n阅读上述讨论后，一个自然的反应可能是将问题归咎于 Go 的链接器限制以及 Anthropic 和 OpenAI SDK 使用的 API 生成器。我不同意——尽管我当然承认 Anthropic 和 OpenAI 不完全是罪魁祸首——有两个主要原因。\n\n首先，作为这些 SDK 的最终用户，无论根本原因如何，这种情况都是不可接受的。如果我只是想进行基本的 LLM 调用，我并不期望引入 Anthropic 和 OpenAI SDK 中的每种服务类型并编译 30 万行代码。即使 Go 链接器限制和 API 代码生成器最终是罪魁祸首，Anthropic 和 OpenAI 有责任解决众所周知的问题并确保他们的包按预期工作。\n\n其次，OpenAI 和 Anthropic 拥有一支由非常聪明、不知疲倦的外星程序员组成的军队，他们应该能够轻松解决这些明显的问题。 （事实上​​，在 Opus 5.5 指出与 init 函数相关的第二个问题后，它几乎立即提出了合理的修复方案。）LLM 不仅可以用来编写更多的代码，还可以用来编写更高质量、高性能和用户友好的代码。令人失望的是，我们没有看到更多后者，尤其是来自前沿实验室的。\n\n编辑：我将其发布到 HN 并引起了一些关注。一些评论者建议直接进行 HTTP 调用。事实上，一旦我发现了这个问题，我就用直接 HTTP 调用替换了项目中 SDK 的使用，我的构建再次变得敏捷。我仍然坚信 Anthropic 和 OpenAI 必须让他们的 SDK 不再那么笨重。",
-      "wordCount": 2631,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, OpenAI, Anthropic, Large Language Model",
+      "articleBody": "我一直在开发一个使用 LLM API 的小型 Go 项目。令我大吃一惊的是，编译后的二进制文件超过 100 MB！事实证明，其中 75 MB 是由 Anthropic 和 OpenAI SDK 带来的。在这篇文章中，除了简要介绍软件工程的现状之外，我还将解释为什么 Go 的死代码消除在这种情况下没有帮助。\n\n首先是吐槽。当我发现 Anthropic 和 OpenAI SDK 是罪魁祸首后，我查看了它们各自的代码库。您是否知道 Anthropic SDK 需要 2 GB 才能构建？事实上，根目录下有很多文件，我花了整整一分钟才滚动到 GitHub 上的自述文件。 OpenAI SDK 的情况类似。\n\n现在让我说得更公平一些。首先，我的项目仅使用非常基本的 LLM API 调用：我不需要流媒体、梦想或任何重要的东西。如果需要这些 API 的全部功能，我确信这些 SDK 更能发挥作用。此外，这两个库的大部分内容都是根据 API 规范自动生成的。尽管如此，凭借 Anthropic 和 OpenAI 拥有的资源，他们绝对可以做得更好。用于其他类似 API（例如 AWS）的 Go SDK 也相当大，但在基本功能方面的吸引力不如 Anthropic 或 OpenAI 那么多。\n\n好的，进行一些技术讨论。人们可能想知道为什么 Go 的死代码消除没有帮助。毕竟，即使 Anthropic 和 OpenAI SDK 包含数十万行代码，当我们仅使用 SDK 进行简单的 LLM 调用时，大部分代码也不应该访问。问题的根本原因有两个：Go 链接器的长期限制使事情变得更糟，但我相信各个 SDK 所做的选择也发挥着重要作用。\n\nGo 的死代码消除的主要限制是，在项目中的任何位置使用运行时反射都会抑制 DCE 分析。 Go 的反射包提供了一种通过 Reflect.Value.MethodByName 在运行时值上按名称查询方法的方法。因此，如果调用 rv.MethodByName(\"Foo\")，则 rv 类型上的方法 Foo 无法安全地进行 DCE。当 MethodByName 的参数不是静态已知时，Go 链接器会保守地全局禁用所有导出方法的 DCE。这种限制无疑是不幸的，但众所周知并记录在 MethodByName 中。\n\n我的项目没有直接使用reflect包。但是，它包含一个使用 Go 的标准 HTML 模板库 html/template 的静态网站组件。该包允许编写模板来访问作为上下文传入的任意 Go 数据上的字段和方法，并且为此在实现中大量使用运行时反射。由于我在代码库的其他地方使用 openai.Client 和 anthropic.Client 类型的值，并且可以从这些客户端类型访问各种服务类型，因此我的最终二进制文件最终链接到大约 500 个 OpenAI 和 Anthropic 服务方法中（实际上只调用一个）。\n\n暂时删除 html/template 后，Anthropic SDK 贡献 8 MB（从 25 下降），OpenAI SDK 贡献 25（从 51 下降）。这是一个令人愉快的改进，但 12 MB 和 29 MB 仍然很重要。我认为，剩下的问题完全是由于 Anthropic 和 OpenAI 代码库中所做的选择造成的。让我们重点关注 OpenAI SDK。某些 API 响应类型是联合类型，因为它们的结构可以匹配基于鉴别器标签的多个变体之一。例如，这是我在搜索中看到的第一个示例：\n\ntype AudioVoiceNewParams struct { OfAudioSample *AudioVoiceNewParamsBodyAudioSample `json:\",inline\"` OfPrompt *AudioVoiceNewParamsBodyPrompt `json:\",inline\"` paramUnion } 为了允许在运行时正确编组和解组此结构，SDK 选择在运行时在初始化函数中记录鉴别器和变体。 （对于那些不熟悉 Go 的人来说，func init 是一个神奇的函数，总是在包初始化时运行。）\n\nfunc init() { apijson.RegisterUnion[AudioVoiceNewParams](\"type\", apijson.Discriminator[AudioVoiceNewParamsBodyAudioSample](\"audio_sample\"), apijson.Discriminator[AudioVoiceNewParamsBodyPrompt](\"prompt\"), ) } 因此，即使人们从不使用AudioVoiceNewParams，比如说，它仍然在运行时被引用！\n\n阅读上述讨论后，一个自然的反应可能是将问题归咎于 Go 的链接器限制以及 Anthropic 和 OpenAI SDK 使用的 API 生成器。我不同意——尽管我当然承认 Anthropic 和 OpenAI 不完全是罪魁祸首——有两个主要原因。\n\n首先，作为这些 SDK 的最终用户，无论根本原因如何，这种情况都是不可接受的。如果我只是想进行基本的 LLM 调用，我并不期望引入 Anthropic 和 OpenAI SDK 中的每种服务类型并编译 30 万行代码。即使 Go 链接器限制和 API 代码生成器最终是罪魁祸首，Anthropic 和 OpenAI 有责任解决众所周知的问题并确保他们的包按预期工作。\n\n其次，OpenAI 和 Anthropic 拥有一支由非常聪明、不知疲倦的外星程序员组成的军队，他们应该能够轻松解决这些明显的问题。 （事实上，在 Opus 5.5 指出与 init 函数相关的第二个问题后，它几乎立即提出了合理的修复方案。）LLM 不仅可以用来编写更多的代码，还可以用来编写更高质量、高性能和用户友好的代码。令人失望的是，我们没有看到更多后者，尤其是来自前沿实验室的。\n\n编辑：我将其发布到 HN 并引起了一些关注。一些评论者建议直接进行 HTTP 调用。事实上，一旦我发现了这个问题，我就用直接 HTTP 调用替换了项目中 SDK 的使用，我的构建再次变得敏捷。我仍然坚信 Anthropic 和 OpenAI 必须让他们的 SDK 不再那么笨重。",
+      "wordCount": 2629,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Jo3-l, OpenAI, Anthropic, Large Language Model",
       "isBasedOn": "https://jo3-l.dev/posts/chonky-sdk/?ref=ainewsradar",
       "about": [
         {
@@ -243,7 +243,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Jo3-l
             </span>
           </div>
         </div>
@@ -256,7 +256,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Anthropic 和 OpenAI SDK 将我的 Go 二进制文件大小增加了 75 MB
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: jo3_l</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Jo3-l</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -285,7 +285,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Jo3-l 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">我一直在开发一个使用 LLM API 的小型 Go 项目。令我大吃一惊的是，编译后的二进制文件超过 100 MB！事实证明，其中 75 MB 是由 Anthropic 和 OpenAI SDK 带来的。在这篇文章中，除了简要介绍软件工程的现状之外，我还将解释为什么 Go 的死代码消除在这种情况下没有帮助。</p>
@@ -312,7 +312,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">首先，作为这些 SDK 的最终用户，无论根本原因如何，这种情况都是不可接受的。如果我只是想进行基本的 LLM 调用，我并不期望引入 Anthropic 和 OpenAI SDK 中的每种服务类型并编译 30 万行代码。即使 Go 链接器限制和 API 代码生成器最终是罪魁祸首，Anthropic 和 OpenAI 有责任解决众所周知的问题并确保他们的包按预期工作。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">其次，OpenAI 和 Anthropic 拥有一支由非常聪明、不知疲倦的外星程序员组成的军队，他们应该能够轻松解决这些明显的问题。 （事实上​​，在 Opus 5.5 指出与 init 函数相关的第二个问题后，它几乎立即提出了合理的修复方案。）LLM 不仅可以用来编写更多的代码，还可以用来编写更高质量、高性能和用户友好的代码。令人失望的是，我们没有看到更多后者，尤其是来自前沿实验室的。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">其次，OpenAI 和 Anthropic 拥有一支由非常聪明、不知疲倦的外星程序员组成的军队，他们应该能够轻松解决这些明显的问题。 （事实上，在 Opus 5.5 指出与 init 函数相关的第二个问题后，它几乎立即提出了合理的修复方案。）LLM 不仅可以用来编写更多的代码，还可以用来编写更高质量、高性能和用户友好的代码。令人失望的是，我们没有看到更多后者，尤其是来自前沿实验室的。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">编辑：我将其发布到 HN 并引起了一些关注。一些评论者建议直接进行 HTTP 调用。事实上，一旦我发现了这个问题，我就用直接 HTTP 调用替换了项目中 SDK 的使用，我的构建再次变得敏捷。我仍然坚信 Anthropic 和 OpenAI 必须让他们的 SDK 不再那么笨重。</p>
           </div>
@@ -362,7 +362,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Jo3-l</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -399,7 +399,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://cdn.sanity.io/images/aqo64vfr/production/82cd6ae31425d2f1255856704f7ccfad05735895-2048x1152.png?rect=0,39,2048,1075&amp;w=1200&amp;h=630&amp;fm=jpg&amp;q=80&amp;fit=crop" alt="Perplexity Agent API引入浏览器工具 支持沙盒自主网页交互" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Perplexity</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Perplexity Agent API引入浏览器工具 支持沙盒自主网页交互</h4>
             </a>
             

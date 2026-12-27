@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>代理编写代码的速度比我们审查代码的速度快 | AI 资讯雷达</title>
   <meta name="description" content="基于风险的工作流程，用于审查人工智能生成的代码，结合自动检查、共享上下文和人工审批。编码代理使实施速度更快，因此拉取请求更频繁地到达，有时跨越数百或数千个更改行。更快的实施并不会消除检查的工作">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Agents write code faster than we can review it, 📰 业界动态, 代理编写代码的速度比我们审查代码的速度快, 代码工程增强, 黑客探讨, 行业热议">
+  <meta name="ainr-tags" content="📰 Industry News, news, Extra, Agents write code faster than we can review it, 📰 业界动态, 代理编写代码的速度比我们审查代码的速度快, 代码工程增强, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/0d68d39b7712fec4">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="代理编写代码的速度比我们审查代码的速度快">
   <meta name="citation_publication_date" content="2026-12-10">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Extra">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/0d68d39b7712fec4">
   <meta name="citation_abstract" content="基于风险的工作流程，用于审查人工智能生成的代码，结合自动检查、共享上下文和人工审批。编码代理使实施速度更快，因此拉取请求更频繁地到达，有时跨越数百或数千个更改行。更快的实施并不会消除检查的工作">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "基于风险的工作流程，用于审查人工智能生成的代码，结合自动检查、共享上下文和人工审批。\n\n编码代理使实施速度更快，因此拉取请求更频繁地到达，有时跨越数百或数千个更改行。更快的实施并不能消除检查变更目的、评估方法以及通过系统其余部分跟踪其影响的工作。当该工作花费的时间比产生下一个更改的时间长时，拉取请求开始排队，审查成为瓶颈。\n\n审阅者需要的大部分推理都停留在编码会话中，包括原始请求、代理放弃的方法以及作者在此过程中做出的决定。当该上下文未达到拉取请求时，审阅者必须单独使用差异和票证来了解进行更改的原因。\n\n在审阅者花时间进行这些判断之前，我们的工作流程会运行自动检查并将缺少的上下文放入拉取请求中。计划、决策和测试证据随代码一起移动，因此审阅者可以专注于行为和风险，并清楚地了解变更是如何组合在一起的。\n\n我们的示例使用 GitHub Actions 为 Node.js 应用程序运行自动化工作流程。链接的源文件仅涵盖工作流程的一部分，因此您需要根据自己的堆栈和审核策略调整和扩展它们。\n\n这就是变更从初始请求转移到合并拉取请求的方式，以及团队随后如何使用其审核记录的方式。\n\n负责变更的工程师就是作者，无论他们编写代码还是指导编码代理。在实施开始之前，作者通常会启动烧烤技能，这是存储库中指导代理完成规划的指令文件。\n\n规划需要一张描述所请求更改的票证，技能可以在对话、分支名称或现有拉取请求中找到该更改。如果它无法识别或读取票证，它会向作者询问缺少的信息。它读取票证和 AGENTS.md（命令和约定的存储库指南），然后一次询问一个有关范围、边缘情况和假设的问题。答案决定了变革必须做什么、什么超出了范围，以及它在边缘应该如何表现。\n\n一旦作者回答了规划问题，该技能就会将商定的验收标准（成功的条件）和实施步骤写入 .review/plan.md（一个从 Git 中排除的本地文件）。我们的版本通过单独提出问题并将答案记录在书面计划中来适应马特·波科克的拷问技巧。\n\n实施后，作者在编码过程中调用了自我审查技巧。编码代理首先在 .review/session.md 中记录作者要求的内容、尝试过的内容、做出的选择以及仍然不确定的内容。然后它使用 AGENTS.md 查找要运行的项目命令。在我们的 Node.js 示例中，package.json 摘录中的检查脚本运行 Prettier、ESLint、TypeScript 类型检查、生产构建和测试。代理会在 AI 审核开始之前修复所有故障。\n\n一旦检查通过，编码代理就会运行审核包装器，该脚本会启动一个单独的人工智能审核器，其中包含计划、会话注释以及早期审核运行期间记录的任何决策。 AI审稿人遵循审稿技巧。在编码代理处理结果之前，包装器会检查审核是否已完成并返回所需的摘要、每个验收标准的评估以及结果列表。 AI 审阅器无需作者的个人设置或集成即可运行，并在可用时使用与编码代理不同系列的模型，或在必要时使用同一提供商的另一个模型。\n\n审核配置定义了主要审核模型和用于侦察步骤的较小模型。本地审核使用以下所有四个阶段，无论拉取请求稍后收到的风险级别如何。第 4 章解释了风险如何改变 CI 中使用的阶段。\n\nAI 审阅者报告的每个问题都称为一个发现，该技能会询问作者是否修复它或拒绝它并给出理由。然后，编码代理进行修复或将作者的原因写入 .review/decisions.json。该技能在处理结果后重新运行检查和审查，随后的审查会读取记录的决定，这样他们就不会再次提出相同的被拒绝问题。\n\n我们为人工智能审阅者提供一小组来自已验证事件、重复审阅反馈和商定的产品约束的存储库规则。每个规则包都是一个文件，其中列出了规则、它们涵盖的文件以及负责保持这些规则准确的所有者。例如，人工智能审阅者仅在更改涉及处理支付的代码时才加载支付包。通用包使用通配符 ** 作为其路径设置，因此 AI 审阅者会在每次更改时加载它。工具可以可靠检查的规则保留在自动检查中，让人工智能和人类审阅者来判断需要上下文的问题。",
       "wordCount": 1680,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Extra",
       "isBasedOn": "https://extra.dev/blog/agents-write-code-faster-than-we-can-review-it?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Extra
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           代理编写代码的速度比我们审查代码的速度快
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: hudrap</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Extra</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Extra 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">基于风险的工作流程，用于审查人工智能生成的代码，结合自动检查、共享上下文和人工审批。</p>
@@ -352,7 +352,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Extra</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -365,7 +365,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.withbeaker.ai/blog/do-you-really-need-rl/opengraph-image-10xd2i?881bee20ce995cdf" alt="代理优化策略对比：Harness与RL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Withbeaker</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">代理优化策略对比：Harness与RL</h4>
             </a>
             

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GPT-6.3 Astra is a beast at video creation and… | AI News Radar</title>
   <meta name="description" content="OpenAI&#x27;s newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, GPT-6.3 Astra is a beast at video creation and 3D modeling,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Simonwillison, GPT-6.3 Astra is a beast at video creation and 3D modeling, Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/dbc3420e012084eb">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="GPT-6.3 Astra is a beast at video creation and 3D modeling">
   <meta name="citation_publication_date" content="2026-12-15">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Simonwillison">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/dbc3420e012084eb">
   <meta name="citation_abstract" content="OpenAI&#x27;s newly released GPT-6.3 Astra demonstrates exceptional capabilities in video creation, 2D and 3D animation modeling. By combining static image">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling.\n\nI’ll share some of my own experiments and dig into how it achieved these results.\n\nMatthew Berman shared his result for the prompt “Make the most AI-slop video you possibly can”. I couldn’t resist trying that exact prompt myself.\n\nI ran it using the ChatGPT iOS app, in a fresh “Work” session using GPT-6.3 Astra Ultra. Here’s the resulting abomination:\n\nAstra evidently has a masterful understanding of the slop aesthetic. From the reasoning trace:\n\nThe kitten got zero likes on his birthday and cried hard enough to flood Dubai. I’ve got the opening shots, and I’m bringing in a pelican on a bicycle for the rescue.\n\nOpenAI retired their video generation model, Sora, earlier this year. So how did Astra create this animated video?\n\nUnsurprisingly, the answer is code, combined with their static image generation model.\n\nAstra started out by using the image_gen tool to create several reference images. Annoyingly, that tool doesn’t expose the exact version of the underlying image model, but I expect it’s ChatGPT Images 2.6, which was released on November 4th.\n\nI extracted the prompts it sent to the image generator into this markdown file. Some highlights:\n\nAlmost offensively sentimental hyper-real CGI, detailed, over-saturated orange and teal, blown-out golden rim lights, huge round wet glassy innocent eyes with multiple specular highlights. Pure kitsch, unreal engine maximalism, award winning viral social media slop. [...]\n\nRescuer is an anthropomorphic white pelican with a long orange gular pouch and beak on a professional bodybuilder’s spectacularly jacked physique with white feathers, wearing a bright red tank top and gold chain. Comically muscular, extremely heroic.\n\nWhy a pelican on a bicycle? For a moment I thought it might have learned about my benchmark from the model weights, but it turned out the ChatGPT memory feature had injected notes about pelicans on bicycles (and an alarmingly long list of other pieces of personal context) invisibly into the conversation without me asking it to. I continue to dislike this feature.\n\nIt was a deliberate Easter egg for you. I know from previous conversations that a pelican riding a bicycle is your signature AI image-generation benchmark.\n\nMaking him a ridiculously muscular single father of 47 who cycles across a flooded Dubai seemed like the natural evolution of that benchmark.\n\nAstra has a dry sense of humor which I am rather enjoying.\n\nI generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.\n\nAstra is the first model I’ve used which seems keen to use C++!\n\nI had it provide me a zip file with all of the build scripts, which I’ve pushed to this GitHub repository. It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript.\n\nThere are some neat tricks in there.\n\nThe video is crafted from six generated images (0, 1, 2, 3, 4, 5), each of which is a triptych (the model’s own term) of three panels, as seen above.\n\nThe C++ code then animates them. tears.h is a fluid simulation engine for the tears (there are a lot of tears in this video). money.h generates rotating coins and fluttering bank notes entirely in code. cycling.h extracts and then deforms the leg parts of a pelican image to make it appear like it’s cycling.\n\nThe audio narration was created using CMU’s Flite speech synthesis engine, driven by Python ctypes in speech.py.\n\nThe musical score is composed using Python, with FluidSynth (again via ctypes) and the TimGM6mb.sf2 sound font providing the instruments.\n\nThe captions are rendered by this type.js Node script, using OpenSans-ExtraBold.ttf and NotoColorEmoji.ttf. Here’s the list of captions:\n\nconst captions=[ [0,0,925,'THIS KITTEN','🥺'],[0,2,1010,'GOT 0 LIKES','💔','red'],[0,5,1005,'ON HIS BIRTHDAY','😭'], [1,0,915,'HE CRIED','😭','blue'],[1,2,919,'SO HARD...','😭'], [2,0,928,'HIS TEARS','💦','blue'],[2,2,929,'FLOODED',null],[2,3,932,'DUBAI','😱','red'], [3,0,982,'THE RICH','💸','green'],[3,2,982,'ESCAPED',null],[3,3,982,'ON PRIVATE',null],[3,5,982,'BANANAS','🍌'], [4,0,853,'BUT THIS',null],[4,2,855,'PELICAN','😳'],[4,3,941,'A SINGLE DAD',null],[4,6,932,'OF 47','🤯'], [5,0,939,'PEDALED',null],[5,1,956,'6,000 MILES','🔥','green',[1,3]],[5,4,937,'THROUGH THE TEARS','💦','blue'], [6,0,973,'JUST TO',null],[6,2,974,'GIVE HIM...',null],[7,0,99,'ONE LIKE','❤️'], [8,0,922,'20 YEARS LATER',null],[9,0,886,'THAT KITTEN',null],[9,2,900,'BECAME...','👑'], [10,0,1081,'THE CEO','💰','green'],[10,4,1081,'OF WATER','💧','blue'], [11,0,913,'EVERY TIME',null],[11,2,913,'YOU SCROLL','📱'],[12,0,945,'HE FIRES','🔥','red'],[12,2,949,'A DOLPHIN','💔'], [13,0,840,'TYPE “AMEN”','🙏','green'],[13,2,880,'TO SAVE GARY','😭'] ]; There are a lot of component parts to all of this!\n\nI used “Ultra” mode for the video, and most of my experiments so far with GPT-6.3 Astra—both in ChatGPT Work and in Codex—have used Ultra mode. I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.3 compared to 6.2 means defaulting to Ultra is still staying well within my credit budget.\n\nI decided to let it loose on my Battle Drones RTS project, which was mainly assembled by Claude Opus 5.5. I fired up Codex and said:\n\nI haven’t merged the branch into main yet, but you can see what it came up with on the PR or via this Cloudflare Pages preview.\n\nIt’s definitely got more of a sense of “fun” now—it added a weird Afterglow “arcade mode” where you control an individual Goliath, and applied a number of different graphical upgrades—my favorite is the new tire tracks left by the tanks.\n\nIt turns out Astra has a very obvious preferred aesthetic for game projects, which really stands out once you’ve seen a few examples.\n\nYou have Blender on this machine. Use it to create a short extremely realistic 3D video of a kakapo parrot - research online for reference images first\n\nI was impressed by the initial frame—really great feathers!—but when I clicked “play”, the face started moving in a way that didn’t seem to connect with the body.\n\nI opened up the Blender file it had created (130MB! presumably because of all those feathers) and found that it had only bothered with the areas of the bird that would be in the shot:\n\nI expect I could get a better result if I encouraged Astra to find some videos of Kākāpō and use its video analysis abilities for extra inspiration.\n\nTwitter is flooded with impressive GPT-6.3 Astra 3D projects right now. Here are a few that caught my eye, imported (by Astra driving a browser in Codex) from my Twitter bookmarks:\n\nThis is GPT-6.3 Astra is a beast at video creation and 3D modeling by Simon Willison, posted on 13th December 2026.\n\nPrevious: dbshare.town publishes SQLite databases via AT Protocol and Bluesky\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
 "wordCount": 1059,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, OpenAI, Generative Artificial Intelligence",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Simonwillison, OpenAI, Generative Artificial Intelligence",
 "isBasedOn": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/?ref=ainewsradar",
 "about": [
 {
@@ -237,7 +237,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Simonwillison
             </span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           GPT-6.3 Astra is a beast at video creation and 3D modeling
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By bigwheels</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Simonwillison</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -279,7 +279,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Simonwillison Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling.</p>
@@ -415,7 +415,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Simonwillison</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -432,19 +432,11 @@
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">How the White House Persuaded Nvidia to Bring Back Jensen Huang</h4>
             </a>
             
-            <a href="/news/a8ba1cda20604e9b" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="/images/thumbnails/nyt_fa94c08c61abb443.webp" alt="How the White House Persuaded Nvidia to Bring Back Jensen Huang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The New York Times</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">How the White House Persuaded Nvidia to Bring Back Jensen Huang</h4>
-            </a>
-            
             <a href="/news/c002cf1099df46d4" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="Verification of the Alpöge–Anonymous–Claude Lean Proofs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Mit</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Verification of the Alpöge–Anonymous–Claude Lean Proofs</h4>
             </a>
             
@@ -454,6 +446,14 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Terawulf Offers 5 25 Billion Junk Bond For Anthropic AI Project</h4>
+            </a>
+            
+            <a href="/news/9df33e8632e993ee" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://s3.amazonaws.com/media.mediapost.com/dam/cropped/2026/12/14/uthmeier_screenshot-2026-12-14-at-41421-pm_3dKyJhn.png" alt="Florida AG Uthmeier launches an investigation into Muse over allegations that it accesses info, like private messages, users had not intended to share with Meta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">MediaPost</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Florida AG Uthmeier launches an investigation into Muse over allegations that it accesses info, like private messages, users had not intended to share with Meta</h4>
             </a>
             
               </div>

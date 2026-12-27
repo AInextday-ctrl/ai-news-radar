@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI agent cracks HDMI&#x27;s HDCP 2.x encryption with… | AI News Radar</title>
+  <title>AI agent cracks HDMI&#x27;s HDCP 2.x encryption… | AI News Radar</title>
   <meta name="description" content="Binary Ninja researcher Xusheng Li deployed an AI agent to scan monitor firmware updates, extracting 12 shared private keys across 303 models from 31">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Mlq, AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/18dfbd2568c5b54b">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors">
   <meta name="citation_publication_date" content="2026-12-12">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Mlq">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/18dfbd2568c5b54b">
   <meta name="citation_abstract" content="Binary Ninja researcher Xusheng Li deployed an AI agent to scan monitor firmware updates, extracting 12 shared private keys across 303 models from 31">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "The hardware encryption guarding high-definition HDMI video can now be bypassed using files from monitor support pages. In a Dec. 10 disclosure on the Binary Ninja blog, Vector 35 researcher Xusheng Li showed that 12 private receiver keys extracted from retail display firmware authenticate as licensed monitors and decrypt 4K streaming video.\n\nThe findings, also reported by Tom's Hardware on Dec. 12, span 814 firmware images covering 303 models across 31 brands, including 71 from Samsung, 68 from LG, and 27 from Asus. Rather than breaking the underlying cipher, the audit exposes weak secret handling across shared display hardware and update pipelines.\n\nLi did not set out to defeat High-bandwidth Digital Content Protection. In October 2026, he asked an AI agent to scan monitor updates for smart-TV viewing telemetry, only for it to surface a valid Digital Content Protection LLC (DCP) certificate alongside its 1,024-bit RSA private key.\n\nExpanding the sweep across 31 vendors uncovered 12 receiver identities shared across dozens of models, pointing to reused display scalers or third-party receiver chips. Live HDMI handshakes with a MacBook Pro confirmed that retail Pixio PX278 Wave and Samsung U32J590 units actively present leaked credentials. Yet private keys alone cannot unlock video: HDCP 2.x also XORs each session key with a global 16-byte constant named LC128.\n\nWhen monitor scans missed LC128, Li turned to source devices. On a used OnePlus 7 Pro running Android 11, his agent adapted a GPU driver exploit (CVE-2023-33107) to gain root in about 5.5 hours and extracted LC128 byte by byte via a trusted-environment oracle. Re-scanning the monitor archive then surfaced LC128 in 627 files. Denied access to an AMD/Xilinx ZCU104 FPGA board's built-in HDCP block without a DCP licensee file, Li had his agent build a clean-room receiver over 24 hours, decrypting Widevine test video in Chrome and 4K Netflix streams in Safari.\n\nHDCP has failed twice before. A leaked master key enabled arbitrary keys under HDCP 1.x in 2010, and cryptographer Matthew Green detailed protocol flaws in HDCP 2.1 in 2012, prompting DCP to introduce the hardened HDCP 2.2 spec underlying the current 2.3 revision.\n\nThis breach stems from vendor provisioning and packaging errors. One update Li examined relied solely on CRC32 checksums without signature verification, while Sony INZONE M9 II firmware wrapped its key inside an encrypted record whose AES decryption constant sat elsewhere in the same public download. After Li began reporting leaks on Oct. 10, Pixio pulled downloads and confirmed a planned fix on Nov. 16. LG maintained that production units use separate keys before confirming a vulnerability on Nov. 25, though Li disclosed a physical key-dumping attack on Dec. 8 for a follow-up report.\n\nDCP's public license agreement sets $1 million in liquidated damages for confidentiality breaches, yet its published HDCP 2.x revocation list contains zero blocked receiver IDs. Contacted ahead of publication on Dec. 9, DCP declined to discuss compliance or legal outcomes.",
 "wordCount": 483,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Autonomous Agent, Semiconductor",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Mlq, Autonomous Agent, Semiconductor",
 "isBasedOn": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/?ref=ainewsradar",
 "about": [
 {
@@ -242,7 +242,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Mlq
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           AI agent cracks HDMI&#x27;s HDCP 2.x encryption with keys from 303 monitors
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By xnx</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Mlq</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 In-Depth Coverage (Excerpt)
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Mlq Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">The hardware encryption guarding high-definition HDMI video can now be bypassed using files from monitor support pages. In a Dec. 10 disclosure on the Binary Ninja blog, Vector 35 researcher Xusheng Li showed that 12 private receiver keys extracted from retail display firmware authenticate as licensed monitors and decrypt 4K streaming video.</p>
@@ -306,7 +306,7 @@
           
           <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
             <span class="text-base shrink-0 leading-none">🔒</span>
-            <div class="leading-relaxed font-medium">Exclusive coverage from Hacker News (paywall-protected; key intelligence record extracted above). Click 'Read Original Source Report' below for the full story on official site.</div>
+            <div class="leading-relaxed font-medium">Exclusive coverage from Mlq (paywall-protected; key intelligence record extracted above). Click 'Read Original Source Report' below for the full story on official site.</div>
           </div>
             
           <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
@@ -354,7 +354,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Mlq</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -367,7 +367,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://100toolkit.com/blog/uvb-76/og.png" alt="AI has cracked Russia&#x27;s doomsday radio, the most famous numbers station" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">100toolkit</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">AI has cracked Russia&#x27;s doomsday radio, the most famous numbers station</h4>
             </a>
             

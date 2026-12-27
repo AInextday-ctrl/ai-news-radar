@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Anthropic and OpenAI SDKs blew up my Go… | AI News Radar</title>
   <meta name="description" content="I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of tha">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Jo3-l, The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB, , Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/cb6faf86b1bf4735">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB">
   <meta name="citation_publication_date" content="2026-12-15">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Jo3-l">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/cb6faf86b1bf4735">
   <meta name="citation_abstract" content="I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of tha">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of that was due to the Anthropic and OpenAI SDKs. In this post, besides ranting briefly about the state of software engineering, I’ll explain why Go’s dead-code elimination did not help in this situation.\n\nFirst, the rant. Once I discovered that the Anthropic and OpenAI SDKs were the culprits, I looked at their respective codebases. Did you know that the Anthropic SDK requires 2 GB to build? In fact there are so many files at the root it takes me an entire minute to scroll to the README on GitHub. The story is similar for the OpenAI SDK.\n\nNow let me be a little more fair here. First, my project only uses very basic LLM API calls: I don’t need streaming, dreams, or anything nontrivial really. If one needs the full power of these APIs, I’m sure these SDKs pull their weight more. In addition, large parts of both these libraries are automatically generated from API specifications. Nonetheless, with the resources that Anthropic and OpenAI have, they can absolutely do better. Go SDKs for other comparable APIs, such as AWS, are also fairly large but do not pull in nearly as much as Anthropic or OpenAI for basic functionality.\n\nRight, onto some technical discussion. One might wonder why Go’s dead code elimination does not help. After all, even if the Anthropic and OpenAI SDKs contain hundreds of thousands of lines of code, most of that code should not be reachable when we only use the SDKs to make a simple LLM call. Here the root cause of the issue is twofold: a longstanding limitation of the Go linker makes things considerably worse, but I believe the choices made by the respective SDKs also play a significant role.\n\nThe key limitation of Go’s dead code elimination relevant here is that using runtime reflection anywhere within a project inhibits DCE analysis. Go’s reflection package provides a way to query a method by name on a runtime value via reflect.Value.MethodByName. Thus, if one calls rv.MethodByName(\"Foo\"), the method Foo on rv’s type cannot be safely DCE’d. When the argument to MethodByName is not statically known, the Go linker therefore conservatively disables DCE for all exported methods globally. This limitation is doubtless unfortunate, but well-known and documented on MethodByName.\n\nMy project did not use the reflect package directly. However, it included a static website component using Go’s standard HTML templating library, html/template. This package allows for writing templates that access fields and methods on arbitrary Go data passed in as context, and to do so it uses runtime reflection heavily in the implementation. Since I use values of type openai.Client and anthropic.Client elsewhere in my codebase, and various service types are accessible from those Client types, my final binary ultimately linked in ~500 OpenAI and Anthropic service methods in (while actually only calling one).\n\nAfter temporarily removing html/template, the Anthropic SDK contributes 8 MB (down from 25) and the OpenAI SDK 25 (down from 51). That is a pleasant improveemtn, but 12 MB and 29 MB are still significant. The remaining issue is, I believe, entirely due to the choices made in the Anthropic and OpenAI codebases. Let us focus on the OpenAI SDK. Some of the API response types are union types, in the sense that their structure can match one of several variants based on a discriminator tag. For instance, here is the first example I see in search:\n\ntype AudioVoiceNewParams struct { OfAudioSample *AudioVoiceNewParamsBodyAudioSample `json:\",inline\"` OfPrompt *AudioVoiceNewParamsBodyPrompt `json:\",inline\"` paramUnion } To allow marshaling and unmarshaling this structure correctly at runtime, the SDK chooses to record the discriminator and variants at runtime in an initialization function. (For those not familiar with Go, func init is a magic function that is always run at package initialization.)\n\nfunc init() { apijson.RegisterUnion[AudioVoiceNewParams](\"type\", apijson.Discriminator[AudioVoiceNewParamsBodyAudioSample](\"audio_sample\"), apijson.Discriminator[AudioVoiceNewParamsBodyPrompt](\"prompt\"), ) } Thus even if one never uses AudioVoiceNewParams, say, it is still referenced at runtime!\n\nA perhaps natural response after reading the above discussion is to blame the problem on Go’s linker limitation and on the API generators that the Anthropic and OpenAI SDKs use. I do not agree–though certainly I accept that Anthropic and OpenAI are not completely to blame–for two main reasons.\n\nFirst, as an end user of these SDKs, this situation is not acceptable regardless of the underlying cause. I do not expect to pull in every service type in the Anthropic and OpenAI SDKs and compile 300k lines of code if I simply wish to make a basic LLM call. Even if Go linker limitations and API code generators are ultimately to blame, Anthropic and OpenAI have a duty of care to work around well-known issues and ensure that their packages work as expected.\n\nSecond, OpenAI and Anthropic possess an army of immensely intelligent, untiring alien coders who ought to be able to easily fix such obvious issues. (In fact, after pointing Opus 5.5 at the second issue relating to init functions, it proposed a reasonable fix nearly immediately.) LLMs can be used not only to write more code, but also to write higher quality, performant, and user-friendly code. It is disappointing that we do not see more of the latter, especially from the frontier labs.\n\nEdit: I posted this to HN where it got some attention. Several commenters suggested to just make HTTP calls directly. Indeed, once I discovered the issue I replaced the use of SDKs in the project with direct HTTP calls and my build became snappy once more. I still firmly believe that Anthropic and OpenAI must make their SDKs less chonky beasts.",
 "wordCount": 949,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, OpenAI, Anthropic, Large Language Model",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Jo3-l, OpenAI, Anthropic, Large Language Model",
 "isBasedOn": "https://jo3-l.dev/posts/chonky-sdk/?ref=ainewsradar",
 "about": [
 {
@@ -242,7 +242,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Jo3-l
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By jo3_l</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Jo3-l</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Jo3-l Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of that was due to the Anthropic and OpenAI SDKs. In this post, besides ranting briefly about the state of software engineering, I’ll explain why Go’s dead-code elimination did not help in this situation.</p>
@@ -361,7 +361,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Jo3-l</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -388,17 +388,17 @@
             
             <a href="/news/3f6126327386dd66" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://www.thewrap.com/wp-content/uploads/2026/12/NY-Times-Google-illustration.jpg" alt="The NYT strikes an AI licensing deal with Google; source: the multiyear deal lets Google train models on NYT text and show real-time summaries and excerpts (A.J. Katz/TheWrap)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://www.thewrap.com/wp-content/uploads/2026/12/NY-Times-Google-illustration.jpg" alt="The NYT strikes an AI licensing deal with Google; source: the multiyear deal lets Google train models on NYT text and show real-time summaries and excerpts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">TheWrap</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The NYT strikes an AI licensing deal with Google; source: the multiyear deal lets Google train models on NYT text and show real-time summaries and excerpts (A.J. Katz/TheWrap)</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The NYT strikes an AI licensing deal with Google; source: the multiyear deal lets Google train models on NYT text and show real-time summaries and excerpts</h4>
             </a>
             
             <a href="/news/674a1f4e49cc79ec" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://cdn.sanity.io/images/aqo64vfr/production/82cd6ae31425d2f1255856704f7ccfad05735895-2048x1152.png?rect=0,39,2048,1075&amp;w=1200&amp;h=630&amp;fm=jpg&amp;q=80&amp;fit=crop" alt="Browser in the Agent API" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Perplexity</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Browser in the Agent API</h4>
             </a>
             

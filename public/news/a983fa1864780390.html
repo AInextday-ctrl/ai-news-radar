@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show HN: Pandra – Declarative, portable, and… | AI News Radar</title>
   <meta name="description" content="Pandra has launched as an open-source tool enabling developers to build declarative, portable, and reproducible AI agents using a single `pandra.toml`">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Show HN: Pandra – Declarative, portable, and reproducible AI agents, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, GitHub, Show HN: Pandra – Declarative, portable, and reproducible AI agents, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/a983fa1864780390">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Show HN: Pandra – Declarative, portable, and reproducible AI agents">
   <meta name="citation_publication_date" content="2026-12-11">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/a983fa1864780390">
   <meta name="citation_abstract" content="Pandra has launched as an open-source tool enabling developers to build declarative, portable, and reproducible AI agents using a single `pandra.toml`">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Declarative, portable, and reproducible AI agents.\n\nPandra (pronounced \"PAN-druh\") makes it easy to build your own AI agents on the coding agent (harness) you already use, such as Claude Code or Codex, with no agent SDK. An agent is one file, pandra.toml, that holds the instructions you would write in AGENTS.md, along with its skills, MCP servers, and hooks. Pandra runs each agent with your login, in a configuration of its own that leaves your personal setup untouched. Push the file to Git, and anyone can run the same agent with one command, on the harness they prefer.\n\npandra run github.com/pandra-io/pandra/examples/reviewer Documentation · Installation · Examples · Why Pandra\n\nThis pandra.toml is a whole agent: a code reviewer with its own instructions, a skill from GitHub, and an MCP server from the MCP Registry:\n\nname = \"reviewer\" version = \"0.1.0\" description = \"Reviews the changes in your workspace\" [[instructions]] text = \"\"\" Review the uncommitted changes in the workspace, or the last commit if there are none. Report the most severe problems first, each with its path:line and a suggested fix. Never change files. \"\"\" [skills.ponytail-review] git = \"https://github.com/DietrichGebert/ponytail\" path = \"skills/ponytail-review\" tag = \"v5.3.3\" [mcp-servers.context7] registry = \"io.github.upstash/context7\" version = \"4.9.7\" method = \"remote\" pandra init starts a project, and pandra add writes the table of a skill or an MCP server and pins it in pandra.lock:\n\npandra init --name reviewer pandra add github.com/DietrichGebert/ponytail/skills/ponytail-review@v5.3.3 pandra add --mcp io.github.upstash/context7 pandra run . starts the agent in your harness's own interface. It uses the harness you have installed, and if you have several, it asks which one the first time and can remember your answer. --harness picks another harness for one run:\n\npandra run . pandra run . --harness codex Push the project to Git, and anyone who can read the repository runs the same agent with one command. The first run shows them what the agent contains and asks them to approve it:\n\npandra run github.com/acme/reviewer Install curl -fsSL https://pandra.io/install.sh | sh Pandra is one binary for macOS and Linux, and for Windows through WSL2. You can also install it with Homebrew (brew install pandra-io/tap/pandra) or in other ways, such as from its container image.\n\nPandra is developed by its own agents, with Pandra. CONTRIBUTING.md explains how to set up a checkout and make a change. Report bugs and request features in GitHub Issues.",
 "wordCount": 394,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Anthropic, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub, Anthropic, Autonomous Agent",
 "isBasedOn": "https://github.com/pandra-io/pandra/?ref=ainewsradar",
 "about": [
 {
@@ -242,7 +242,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Show HN: Pandra – Declarative, portable, and reproducible AI agents
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By itaysk</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Declarative, portable, and reproducible AI agents.</p>
@@ -358,7 +358,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -371,7 +371,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg" alt="Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Opendemocracy</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords?</h4>
             </a>
             

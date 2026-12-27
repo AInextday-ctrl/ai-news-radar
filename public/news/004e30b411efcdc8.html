@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show HN: Shmem – open-source memory for coding… | AI News Radar</title>
-  <meta name="description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Show HN: Shmem – open-source memory for coding agents, shareable with your team, , ,">
+  <meta name="description" content="Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F">
+  <meta name="ainr-tags" content="📰 Industry News, news, GitHub, Show HN: Shmem – open-source memory for coding agents, shareable with your team, , ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/004e30b411efcdc8">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Show HN: Shmem – open-source memory for coding… | AI News Radar">
-  <meta property="og:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te">
+  <meta property="og:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F">
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/004e30b411efcdc8">
   <meta name="twitter:title" content="Show HN: Shmem – open-source memory for coding… | AI News Radar">
-  <meta name="twitter:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te">
+  <meta name="twitter:description" content="Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Show HN: Shmem – open-source memory for coding agents, shareable with your team">
@@ -45,10 +45,10 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Show HN: Shmem – open-source memory for coding agents, shareable with your team">
   <meta name="citation_publication_date" content="2026-12-09">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/004e30b411efcdc8">
-  <meta name="citation_abstract" content="Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te">
+  <meta name="citation_abstract" content="Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Show HN: Shmem – open-source memory for coding agents, shareable with your team",
-"description": "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te",
+"description": "Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F",
 "image": [
 "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Long-term memory for you and your coding agents. shmem saves every session in Claude Code, Codex, and your other agents, and answers questions about that past work with answers grounded in, and citing, what was actually said.\n\n$ shmem ask \"why did we switch the API from sessions to JWTs?\" The API has to stay stateless so it can scale horizontally behind the load balancer, and server-side sessions would have needed a shared store. You chose JWTs with short expiry and a refresh token instead [1], and moved the refresh token into an httpOnly cookie after the XSS review [2]. Sources [1] Auth decision: JWT over sessions, API must stay stateless Feb 12 14:10 · api · github.com/acme/api [2] Refresh token moved to httpOnly cookie Mar 3 09:42 · api · github.com/acme/api Your agents use the same memory through their own tools, so a new session already knows what earlier ones decided.\n\nOn LongMemEval's long-haystack set (longmemeval_s: 500 questions, each buried in about 48 sessions of distractors, so shmem has to find the evidence before a model can read it), shmem answers 97.4% correctly with Claude Fable 5.2, 94.8% with Claude Sonnet 5.5, and 91.6% with Claude Haiku 5.5, judged by Claude Sonnet 5 (as of 2026-12-01).\n\nThe benchmarks page is the source for these numbers. It has the full leaderboard of more than twenty models, the oracle-corpus results that measure the answering model alone, per-question-type breakdowns, accuracy-versus-cost and latency frontiers, and LoCoMo.\n\n# macOS / Linux / WSL curl -fsSL https://shmem.secondmoment.ai/docs/install.sh | sh That installs shmem and shmem-mcp and runs shmem install, which sets everything up without asking questions. It connects every agent it finds (Claude Code, Codex, Antigravity, OpenCode) with hooks that save each session, imports the sessions they already have, and picks an LLM to answer with: an API key in your environment, a local Ollama model, or your signed-in Claude Code or Codex.\n\nAlready installed? shmem upgrade updates in place.\n\nFrom a release archive (to pin a version, or on a machine without network access at install time): download your platform's archive from Releases. The binaries are at the top level of the archive:\n\n# VERSION: the release to pin. PLATFORM: darwin_arm64, darwin_amd64, linux_amd64, or linux_arm64 VERSION=0.3.47 PLATFORM=darwin_arm64 mkdir shmem-dl && cd shmem-dl curl -fsSLO \"https://github.com/second-moment-ai/shmem/releases/download/v${VERSION}/shmem_${VERSION}_${PLATFORM}.tar.gz\" tar xzf \"shmem_${VERSION}_${PLATFORM}.tar.gz\" mkdir -p ~/.local/bin install -m 0755 shmem shmem-mcp ~/.local/bin/ # or anywhere on your PATH shmem install On macOS, download with curl as above: an archive downloaded in a browser is quarantined, and macOS then refuses to run the binaries. Windows archives are .zip. Each release also carries checksums.txt, and its archives can be checked with gh attestation verify <archive> --repo second-moment-ai/shmem.\n\nAsk your agent about past work in plain language (\"what did we decide about retries last week?\", \"pick up where we left off on the importer\"). The note shmem install added to its instructions tells it when to check memory. Or ask from the shell:\n\nshmem ask \"what was I working on last week?\" shmem query --since 7d \"migration\" # the matching facts themselves, no LLM shmem dashboard --open # browse, search, and ask in a browser Your imported history is there from the first question.\n\nshmem login Memory is organized into projects. Imported history is tagged by the repo or workspace it came from, and shmem ask searches all of it. To give a repo its own project, so you can scope questions or share that repo's memory, see Projects.\n\nMore: Get started, things to try, choosing a model, and keeping secrets out of memory.\n\nshmem ask \"what did we decide about caching?\" # grounded answer with sources shmem ask --here \"...\" # only this repo's project shmem query caching -n 5 # search facts shmem query --since 7d --source user \"deploy\" # filter by time and source shmem add \"We pin Postgres to 17 until the upgrade\" # save a fact by hand shmem query --ids \"old mistake\" | shmem delete --stdin shmem import --from chatgpt # a ChatGPT export in ~/Downloads shmem admin status # setup check, counts, model shmem config show # resolved configuration shmem login # sync across machines shmem upgrade # self-update The CLI reference covers every command.\n\nshmem install already registers shmem-mcp with the agents it connects. For other MCP clients, such as Claude Desktop or Cursor, add:\n\n{ \"mcpServers\": { \"shmem\": { \"command\": \"shmem-mcp\", \"env\": { \"SHMEM_CALLER_AGENT\": \"claude-desktop\" } } } } The core tools are ask_memory (grounded answer), recall_memory (search facts), add_memory, and delete_memory; the rest cover projects, groups, and sharing. API keys belong in ~/.shmem/.env, not in the client's config.\n\nshmem-mcp also runs as a shared HTTP server for a team (--transport streamable-http), with bearer tokens or per-user OIDC login. See MCP server, transports, and team setup.\n\nshmem install writes its choices to ~/.shmem/.env, which both binaries read; edit that file or set the variables in your shell. Most setups need at most these:\n\nThe environment variable reference is the complete list, including per-role models, retrieval tuning, server authentication, and telemetry.\n\nEvery turn of every session is stored as an immutable fact: its text, when it was said, who said it (you, the agent, or a tool), and which project and repository it came from. Facts live in a single SQLite database.\n\nRetrieval fuses three rankings: keyword (SQLite FTS5 with BM25), recency, and dense embeddings from POTION potion-retrieval-32M, a static embedding model that runs in-process. Its files (~125 MB) download once, in the background, the first time they're needed; until then recall is keyword and recency only, and nothing waits on the download.\n\nAnswering (shmem ask, ask_memory) classifies the question (temporal, knowledge update, multi-session, and so on), retrieves a budget of facts for that type, reranks them without a model call, trims each to its most relevant part, and has the LLM answer from those facts alone, citing the ones it used.\n\nHow it works goes through each stage and its settings.\n\nmake build # bin/shmem and bin/shmem-mcp make test # all tests make install # install to $GOPATH/bin Building needs a C compiler (cgo), because SQLite is the C library; the Makefile sets -tags sqlite_fts5, which the keyword index needs. See CONTRIBUTING.md and GOVERNANCE.md.\n\nLicensed under the Apache License, Version 2.0. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0, or see LICENSE and NOTICE.\n\nThird-party dependencies are all permissive (Apache-2.0, MIT, BSD-3-Clause); the full inventory is in licenses.csv.\n\nFor licensing inquiries: legal@secondmoment.ai",
 "wordCount": 1070,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Anthropic, TSMC",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub, Anthropic, TSMC",
 "isBasedOn": "https://github.com/second-moment-ai/shmem?ref=ainewsradar",
 "about": [
 {
@@ -237,7 +237,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Show HN: Shmem – open-source memory for coding agents, shareable with your team
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By etrain</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -279,7 +279,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Long-term memory for you and your coding agents. shmem saves every session in Claude Code, Codex, and your other agents, and answers questions about that past work with answers grounded in, and citing, what was actually said.</p>
@@ -382,7 +382,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -443,7 +443,7 @@
       id: "004e30b411efcdc8",
       type: "news",
       title: "Show HN: Shmem – open-source memory for coding agents, shareable with your team",
-      snippet: "Hacker News discussion: 5 points, 0 comments. — Reported by Hacker News: Show HN: Shmem – open-source memory for coding agents, shareable with your te",
+      snippet: "Hacker News discussion: 5 points, 0 comments. — Reported by GitHub: Show HN: Shmem – open-source memory for coding agents, shareable with your team. F",
       url: window.location.href,
       image_url: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };

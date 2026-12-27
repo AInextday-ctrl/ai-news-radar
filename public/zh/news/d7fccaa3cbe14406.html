@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IBM子公司HashiCorp遭未授权访问暂停云服务 | AI 资讯雷达</title>
   <meta name="description" content="IBM旗下HashiCorp因内部遭未授权访问宣布暂停HCP Terraform云服务，此前其构建系统曾出现恶意活动迹象 — 来自 Help Net Security 的第一现场报道：IBM子公司HashiCorp遭未授权访问暂停云服务。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与">
-  <meta name="ainr-tags" content="📰 Industry News, news, Help Net Security, HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security), 📰 业界动态, IBM子公司HashiCorp遭未授权访问暂停云服务, 今日要闻">
+  <meta name="ainr-tags" content="📰 Industry News, news, Help Net Security, HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems, 📰 业界动态, IBM子公司HashiCorp遭未授权访问暂停云服务, 今日要闻">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/d7fccaa3cbe14406">
@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/d7fccaa3cbe14406",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "HCP Terraform 内部未经授权的访问导致 IBM 子公司 HashiCorp 暂停了云服务，几天前该公司披露了其构建系统中的恶意活动。\n\n安全公告中写道：“正在根据我们既定的事件响应流程进行调查，并已采取措施遏制该活动，包括暂停 HCP Terraform 服务。”\n\nHCP Terraform（以前称为 Terraform Cloud 和 Terraform SaaS）是 HashiCorp 为 Terraform 提供的基于云的服务，Terraform 是公司用来从代码构建云基础设施的工具。\n\n该公告没有给出恢复服务的日期，只是承诺定期更新 HCP Terraform 的状态。它没有透露攻击者的名字，也没有说明访问了哪些数据（如果有），但承诺如果发现对客户或其数据有影响，将通知客户。\n\n据 HashiCorp 称，自我管理和本地产品，包括 Vault、Terraform、Packer、Boundary、Consul 和 Nomad，不受未经授权访问的影响。根据迄今为止的调查，Vault 自托管和 Terraform 自托管客户也没有受到影响。\n\n该公司指出：“我们尚未发现任何对已发布的社区或企业产品版本造成损害的证据。”\n\n到目前为止，HashiCorp 已经验证了这些产品版本的真实性以及其 Terraform 提供商（包括 AWS、Azure 和 GCP 的提供商）和 Vault 插件的完整性。\n\nHashiCorp 于 12 月 7 日首次报告了这一事件，两天前，该公司发现了涉及其持续集成 (CI) 系统（构建、测试和发布其代码的自动化管道）的潜在恶意活动。当时的担忧是，用于构建、签名和分发 HashiCorp 软件的凭证可能会受到未经授权的访问。\n\n作为预防措施，该公司在轮换可能受影响的凭据（包括签名凭据）时限制了新软件的发布。尽管这两起事件都出现在同一个公告中，但 HashiCorp 并未表明它们是否存在关联，也没有表明其中任何凭据是否用于进入 HCP Terraform。它也没有解释攻击者如何进入或妥协何时开始。\n\n在 12 月 8 日的更新中，该公司表示已完成对其“Signore1”签名密钥曝光的调查，并且“没有发现该密钥被泄露或泄露的证据”。它对 12 月 4 日至 8 日期间记录的发布签名活动进行审查，发现没有成功的未经授权的签名。\n\nHashiCorp 强调，这些调查结果仅适用于其检查过的系统、凭证和工件，并且仍在评估其他凭证、发布和分发流程，优先考虑其 Terraform 提供程序及其秘密管理工具 Vault 的凭证引擎。\n\n软件安全公司 Aikido Security 将 CI 活动与两个 HashiCorp GitHub 机器人帐户绑定，这些帐户于 12 月 5 日将窃取秘密的​​代码推送到 12 个公司存储库中。凭据至少从其中的 6 个存储库中获取，包括 Vault、Packer 以及 AWS、Google 和 Azure Terraform 提供商。\n\nAikido 的被盗机密列表包括生产和登台发布密钥、Signore 客户端 ID 和机密、GitHub 令牌以及可用于更改 HashiCorp 开发人员网站上的下载链接的 Vercel API 令牌。\n\n合气道研究员奥利弗·史密斯在该公司的分析中写道：“演员需要这些凭据来制作、签署和发布版本。”",
-      "wordCount": 1418,
+      "articleBody": "HCP Terraform 内部未经授权的访问导致 IBM 子公司 HashiCorp 暂停了云服务，几天前该公司披露了其构建系统中的恶意活动。\n\n安全公告中写道：“正在根据我们既定的事件响应流程进行调查，并已采取措施遏制该活动，包括暂停 HCP Terraform 服务。”\n\nHCP Terraform（以前称为 Terraform Cloud 和 Terraform SaaS）是 HashiCorp 为 Terraform 提供的基于云的服务，Terraform 是公司用来从代码构建云基础设施的工具。\n\n该公告没有给出恢复服务的日期，只是承诺定期更新 HCP Terraform 的状态。它没有透露攻击者的名字，也没有说明访问了哪些数据（如果有），但承诺如果发现对客户或其数据有影响，将通知客户。\n\n据 HashiCorp 称，自我管理和本地产品，包括 Vault、Terraform、Packer、Boundary、Consul 和 Nomad，不受未经授权访问的影响。根据迄今为止的调查，Vault 自托管和 Terraform 自托管客户也没有受到影响。\n\n该公司指出：“我们尚未发现任何对已发布的社区或企业产品版本造成损害的证据。”\n\n到目前为止，HashiCorp 已经验证了这些产品版本的真实性以及其 Terraform 提供商（包括 AWS、Azure 和 GCP 的提供商）和 Vault 插件的完整性。\n\nHashiCorp 于 12 月 7 日首次报告了这一事件，两天前，该公司发现了涉及其持续集成 (CI) 系统（构建、测试和发布其代码的自动化管道）的潜在恶意活动。当时的担忧是，用于构建、签名和分发 HashiCorp 软件的凭证可能会受到未经授权的访问。\n\n作为预防措施，该公司在轮换可能受影响的凭据（包括签名凭据）时限制了新软件的发布。尽管这两起事件都出现在同一个公告中，但 HashiCorp 并未表明它们是否存在关联，也没有表明其中任何凭据是否用于进入 HCP Terraform。它也没有解释攻击者如何进入或妥协何时开始。\n\n在 12 月 8 日的更新中，该公司表示已完成对其“Signore1”签名密钥曝光的调查，并且“没有发现该密钥被泄露或泄露的证据”。它对 12 月 4 日至 8 日期间记录的发布签名活动进行审查，发现没有成功的未经授权的签名。\n\nHashiCorp 强调，这些调查结果仅适用于其检查过的系统、凭证和工件，并且仍在评估其他凭证、发布和分发流程，优先考虑其 Terraform 提供程序及其秘密管理工具 Vault 的凭证引擎。\n\n软件安全公司 Aikido Security 将 CI 活动与两个 HashiCorp GitHub 机器人帐户绑定，这些帐户于 12 月 5 日将窃取秘密的代码推送到 12 个公司存储库中。凭据至少从其中的 6 个存储库中获取，包括 Vault、Packer 以及 AWS、Google 和 Azure Terraform 提供商。\n\nAikido 的被盗机密列表包括生产和登台发布密钥、Signore 客户端 ID 和机密、GitHub 令牌以及可用于更改 HashiCorp 开发人员网站上的下载链接的 Vercel API 令牌。\n\n合气道研究员奥利弗·史密斯在该公司的分析中写道：“演员需要这些凭据来制作、签署和发布版本。”",
+      "wordCount": 1416,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Help Net Security",
       "isBasedOn": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/?ref=ainewsradar",
       "about": [
@@ -325,7 +325,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">HashiCorp 强调，这些调查结果仅适用于其检查过的系统、凭证和工件，并且仍在评估其他凭证、发布和分发流程，优先考虑其 Terraform 提供程序及其秘密管理工具 Vault 的凭证引擎。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">软件安全公司 Aikido Security 将 CI 活动与两个 HashiCorp GitHub 机器人帐户绑定，这些帐户于 12 月 5 日将窃取秘密的​​代码推送到 12 个公司存储库中。凭据至少从其中的 6 个存储库中获取，包括 Vault、Packer 以及 AWS、Google 和 Azure Terraform 提供商。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">软件安全公司 Aikido Security 将 CI 活动与两个 HashiCorp GitHub 机器人帐户绑定，这些帐户于 12 月 5 日将窃取秘密的代码推送到 12 个公司存储库中。凭据至少从其中的 6 个存储库中获取，包括 Vault、Packer 以及 AWS、Google 和 Azure Terraform 提供商。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Aikido 的被盗机密列表包括生产和登台发布密钥、Signore 客户端 ID 和机密、GitHub 令牌以及可用于更改 HashiCorp 开发人员网站上的下载链接的 Vercel API 令牌。</p>
 
@@ -406,7 +406,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://repository-images.githubusercontent.com/1354612367/a36e28dd-517a-4d3d-8a15-dbd90334d680" alt="Pandra：面向代码代理的声明式可移植AI代理配置工具" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">GitHub</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Pandra：面向代码代理的声明式可移植AI代理配置工具</h4>
             </a>
             
@@ -414,7 +414,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://storage.ghost.io/c/3f/80/3f804bea-4b2d-4ddf-9ff0-6ec7d0afa5fa/content/images/size/w1200/2026/12/GettyImages-2219944502.jpg" alt="伦敦东部现微型算力合作社：众筹GPU运行开源大模型" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Opendemocracy</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">伦敦东部现微型算力合作社：众筹GPU运行开源大模型</h4>
             </a>
             

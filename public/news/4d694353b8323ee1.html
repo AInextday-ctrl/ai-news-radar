@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenFace – a permanent archive for open-source… | AI News Radar</title>
   <meta name="description" content="Open-source contributors have launched OpenFace, a decentralized, MIT-licensed archiving infrastructure that leverages BitTorrent v2, HTTP WebSeeds, a">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, OpenFace – a permanent archive for open-source AI models, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Openface, OpenFace – a permanent archive for open-source AI models, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/4d694353b8323ee1">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="OpenFace – a permanent archive for open-source AI models">
   <meta name="citation_publication_date" content="2026-12-11">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Openface">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/4d694353b8323ee1">
   <meta name="citation_abstract" content="Open-source contributors have launched OpenFace, a decentralized, MIT-licensed archiving infrastructure that leverages BitTorrent v2, HTTP WebSeeds, a">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Open models and datasets archived across BitTorrent v2 swarms, direct HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors.\n\nNot a company, commercial product, or HF rival — an MIT-licensed open archive nobody controls and anyone can mirror.\n\nVolunteer nodes continuously monitor which archived models have the fewest active copies and replicate them automatically within each operator's disk budget.\n\nPick how much spare storage you want to allocate. Your node immediately seeds verified archives that fit and automatically grows into upcoming Tier-0 releases up to your disk cap.\n\nPrefer automated setup? Have your AI agent configure this node → Priority Catalog Slice for Your Pledge 0 GB / 500 GB FAST BY DEFAULT Why Downloads Stay Fast — Even on Day 1 Hybrid BitTorrent v2 + HTTP WebSeeds + Exact File Alignment WebSeed Floor on Day 1 Direct HTTP Fallback Every archive embeds HTTP WebSeeds (upstream hubs and mirrors) so downloads run at full link speed even before P2P peers join. Multi-Source Swarming Scales with Demand As developers, homelabs, and universities join a popular release, BitTorrent splits pieces across peers instead of bottlenecking one server. Exact Per-File Alignment Selective Downloads BEP-52 piece alignment lets clients fetch config.json or a single shard immediately without pulling unrelated files. Block-Level Integrity SHA-256 Merkle Trees Every 16 KiB block is cryptographically verified against upstream commits and signed witness manifests before touching disk. DISTRIBUTED ARCHIVAL QUEUE Archive Any Hugging Face Repository Submit any public model or dataset URL. Volunteer openface worker nodes stream-hash every file through RAM (zero disk storage), verify upstream LFS SHA-256 digests, sign with Ed25519 witness keys, and publish the canonical .torrent.\n\nDonate bandwidth without storing weights — hashes files in RAM and signs manifests with Ed25519.\n\nopenface keygen --out witness.key openface worker --api https://openface.co --sign-key witness.key --witness-id my-node Live Archival Queue Claimed atomically via POST /api/v1/archive/jobs/claim 0 jobs Queue is clear. Submit any public Hugging Face repo on the left to enqueue it. COMMUNITY INFRASTRUCTURE Keep Open-Source AI Alive Forever OpenFace hosts zero model binaries centrally so anyone can run a mirror, donate spare disk space, or share models they already have cached locally.\n\nAutomatically adopts the most endangered Tier-0 models and datasets up to your strict STORAGE_BUDGET cap, seeds via built-in BitTorrent v2 + DHT + WebSeeds, and self-heals as the catalog grows.\n\nAUTOMATED AGENT SETUP Have Your AI Agent Set Up a Node for You Using Hermes, Antigravity, Cursor, Codex, or any terminal agent? Copy this prompt—your agent will fetch the full setup guide at /agent-setup.txt, inspect your machine (Docker, disk budget, or existing Hugging Face cache), and configure the best contributor setup automatically.\n\nRead https://openface.co/agent-setup.txt and set up an OpenFace contributor node on this machine. First inspect my OS, free disk space, Docker availability, and ~/.cache/huggingface/hub, recommend the best path and a safe STORAGE_BUDGET, confirm with me once, then install and verify it is actively seeding. 01 Seed Your Existing HF Cache Already downloaded open weights via Hugging Face across one or multiple disks? Seed them via zero-copy symlinks using zero extra disk space — verifies LFS blob SHA-256s, matches both full and partial from_pretrained() caches into canonical swarms, and auto-submits healthy unindexed repos to the witness queue.\n\nopenface seed-hf-cache --seed 02 Launch an Independent Mirror openface.co is completely forkable. Continuously mirror the full catalog JSONL and cryptographically verified .torrent blobs on any domain, university host, or Tor .onion.\n\ndocker run -d --name openface-mirror --restart unless-stopped \\ --security-opt no-new-privileges:true \\ -p 8080:8080 -v openface-mirror:/data \\ -e OPENFACE_UPSTREAM_MIRROR=https://openface.co \\ ghcr.io/openface-ai/openface-api:latest 03 Install the OpenFace CLI SHA-256 verified static binaries for macOS, Linux, and Windows with parallel WebSeed pulls, native BitTorrent P2P/DHT, opt-in zero-copy auto-seeding (openface seed on|off|status), drop-in HF_ENDPOINT proxy, and HF cache seeding.\n\nNo paywalls on open weights and no speculative tokens. Support OpenFace by seeding storage, mirroring on university networks, or funding core bandwidth.",
 "wordCount": 634,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Openface",
 "isBasedOn": "https://openface.co/?ref=ainewsradar",
 "about": [
 {
@@ -230,7 +230,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Openface
             </span>
           </div>
         </div>
@@ -243,7 +243,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           OpenFace – a permanent archive for open-source AI models
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By RachelF</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Openface</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -272,7 +272,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Openface Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Open models and datasets archived across BitTorrent v2 swarms, direct HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors.</p>
@@ -349,7 +349,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Openface</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -362,7 +362,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="The AI Futurist Who Sells a Singularity Few Would Want" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Aei</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The AI Futurist Who Sells a Singularity Few Would Want</h4>
             </a>
             
@@ -370,7 +370,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.techspot.com/images2/news/bigimage/2026/11/2026-11-27-image-15.jpg" alt="Character.ai to sell 21M chat histories in bankruptcy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Techspot</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Character.ai to sell 21M chat histories in bankruptcy</h4>
             </a>
             
@@ -378,7 +378,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://d2xgca3wj83hg6.cloudfront.net/storage/v1/object/public/user-assets/blog/f90c139076352246d70d5d21d7da9b717fe3718dcfd600fe43c00d088325b703.webp" alt="How to Make Real Pixel Art Games with AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Mopan</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">How to Make Real Pixel Art Games with AI</h4>
             </a>
             

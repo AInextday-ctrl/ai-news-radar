@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>vLLM休眠优化实现GPU显存释放极限 | AI 资讯雷达</title>
-  <meta name="description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB, 🔬 前沿技术, vLLM休眠优化实现GPU显存释放极限, 支持本地/端侧部署, 黑客探讨, 行业热议">
+  <meta name="description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Vllm, vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB, 🔬 前沿技术, vLLM休眠优化实现GPU显存释放极限, 支持本地/端侧部署, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="vLLM休眠优化实现GPU显存释放极限 | AI 资讯雷达">
-  <meta property="og:description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta property="og:description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
   <meta property="og:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
   <meta property="og:image:secure_url" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7">
   <meta name="twitter:title" content="vLLM休眠优化实现GPU显存释放极限 | AI 资讯雷达">
-  <meta name="twitter:description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="twitter:description" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
   <meta name="twitter:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
   <meta property="twitter:image" content="https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png">
   <meta name="twitter:image:alt" content="vLLM休眠优化实现GPU显存释放极限">
@@ -45,10 +45,10 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="vLLM休眠优化实现GPU显存释放极限">
   <meta name="citation_publication_date" content="2026-12-08">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Vllm">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/dacfaf25c0e291a7">
-  <meta name="citation_abstract" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="citation_abstract" content="vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -113,7 +113,7 @@
     {
       "@type": "NewsArticle",
       "headline": "vLLM休眠优化实现GPU显存释放极限",
-      "description": "vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      "description": "vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
       "image": [
         "https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png"
       ],
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "在并置强化学习中，vLLM 在两次部署之间休眠，以便训练师可以使用 GPU。 vLLM 在休眠时留在 GPU 上的任何内容都是训练器无法获得的内存。我们与 NVIDIA 和阿里云一起，在 GB300 节点（驱动程序 610）上采用了一种设置，即采用 DP4EP4 的 DeepSeek-V4.1-Flash，将 1 级睡眠（1 级将权重保留在主机内存中并降低 KV 缓存）期间最繁忙 GPU 上的 16,730 MiB 降至 3 MiB。第一个周期后，睡眠需要 3-6 秒，醒来需要 4-7 秒，并且准确性不会改变。\n\n图 1：休眠时每个 GPU 的 GPU 内存，DeepSeek-V4.1-Flash DP4EP4。每一行都建立在上面的行之上。\n\n今天 vLLM 有什么内容。主要合并：API 服务器中没有 CUDA 上下文 (vllm#67756)、cudaHostAlloc 备份 (vllm#72037)、图形池版本 (vllm#59909)、NCCL 挂起 (--enable-nccl-comm-suspend) 和单节点 TP 的 CUDACheckpointExecutor (vllm#64186)。在 vLLM 中仍处于打开状态：锁定备份和工作内存（vllm#72093、vllm#67898）、固定暂存（vllm#67899）和执行程序的 NUMA 绑定（vllm#67900）。使用 DP + EP 的检查点，DeepSeek 在下面运行，而步骤 4 中的其他设置需要来自我们的 fork (aoshen02/vllm) 的补丁以及仍然打开的 NCCL PR。尝试一下它显示了 main 上运行的内容。\n\n训练器取回每个字节。我们在具有 FSDP2 和序列长度 8,192 的相同四个 GPU 上训练了 46B 密集模型（Qwen3 架构、64 层、隐藏大小 6,144）：\n\n一旦 vLLM 保持 12.6 GiB 或更少，微批次 2 就适合，价值 6-7%。释放更多低于 1% 的添加物。\n\n唤醒也比重新启动快得多。重新启动会再次加载权重（135-175 秒）并重新捕获 118 个 CUDA 图（79-118 秒，每个 GPU 9 GiB）。第一个周期后，唤醒需要 2-7 秒（如下表所示）并保留图表；第一次带检查点的唤醒花费了 17.1 秒。\n\n我们还在一个较小的模型上运行了整个协同定位的 RL 步骤：vLLM TP4 上的 Qwen3-8B 以及相同 GPU 上的 4 阶 PyTorch 训练器。睡眠需要 1.7 秒，醒来需要 2.2–3.0 秒，每次体重同步后 vLLM 的对数概率与训练者的一致。\n\n两个 vLLM 修复释放了最繁忙 GPU 上的前 3,779 MiB，以及仅位于 GPU0 上的 3,410 MiB CUDA 上下文：API 服务器不再创建 CUDA 上下文 (vllm#67756)，并且主机权重备份使用 cudaHostAlloc 分配并锁定 (vllm#72037、vllm#72093)。 1 级睡眠已经丢弃工作空间并将运行时状态移至主机，因此每个 GPU 上仍保留三件事。图 2 一一展示了它们。最后一个是 4,887 MiB 的 CUDA 上下文、图形可执行文件和驱动程序状态，只能通过检查点或重新启动来释放。\n\n图 2：一个处于休眠状态的 GPU（按组件）。\n\n重量保留在主机上。 2 级也会掉落它们，训练师会在每次唤醒时将它们送回。\n\nCUDA 驱动程序可以检查进程：它将进程的剩余 GPU 内存复制到主机 RAM，然后将其放回到相同的地址，以便捕获的图形继续工作。 vLLM 的 CUDACheckpointExecutor 在正常的 1 级睡眠后为每个工作人员执行此操作。 @AlanFokCo（阿里巴巴云）在我们的单 GPU 原型 (vllm#56373) 上构建了它 (vllm#64186)。\n\n有一个问题。检查点不能包含任何指向另一个进程、GPU 或 NIC 的内容，例如从另一个 GPU 导入的内存或向 NIC 注册的缓冲区。我们称这些为链接。合并的执行器通过关闭自定义的 all-reduce、NVLS 和对称内存来避免它们。我们保留自定义的 all-reduce 和 NVLS：我们在 Checkpoint 之前释放链接，保留其地址，并在 Restore 后重建它们（图 3）。跨节点 NCCL 对称内存仍然必须保持关闭（限制）。\n\n图 3：一名工作人员的检查点和恢复。\n\n然后，每个 GPU 在 nvidia-smi 中显示 3 MiB，但没有进程拥有它。工作人员没有 GPU 内存。 3 MiB（测量为 2.5 MiB）是 UVM（管理 CPU 和 GPU 之间共享内存的 NVIDIA 驱动程序的一部分）为该 GPU 保留的状态，只要主机上的任何进程初始化了 CUDA（这里是 vLLM 的检查点助手），它就在那里。空闲 GPU 读取 0。许多 GPU 多显示大约 128 MiB（我们第一次运行时 28 个中的 24 个）；第 3 步将其删除。",
       "wordCount": 2124,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, NVIDIA, Large Language Model, Semiconductor",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Vllm, NVIDIA, Large Language Model, Semiconductor",
       "isBasedOn": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu?ref=ainewsradar",
       "about": [
         {
@@ -243,7 +243,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Vllm
             </span>
           </div>
         </div>
@@ -256,7 +256,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           vLLM休眠优化实现GPU显存释放极限
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: gmays</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Vllm</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -285,7 +285,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Vllm 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">在并置强化学习中，vLLM 在两次部署之间休眠，以便训练师可以使用 GPU。 vLLM 在休眠时留在 GPU 上的任何内容都是训练器无法获得的内存。我们与 NVIDIA 和阿里云一起，在 GB300 节点（驱动程序 610）上采用了一种设置，即采用 DP4EP4 的 DeepSeek-V4.1-Flash，将 1 级睡眠（1 级将权重保留在主机内存中并降低 KV 缓存）期间最繁忙 GPU 上的 16,730 MiB 降至 3 MiB。第一个周期后，睡眠需要 3-6 秒，醒来需要 4-7 秒，并且准确性不会改变。</p>
@@ -364,7 +364,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Vllm</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -375,9 +375,9 @@
                 
             <a href="/zh/news/adbebbe07dd2e3f9" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="https://opengraph.githubassets.com/0081dd27dfb117ffd504640c994dea747da1f9f4402f65faa4d15349a4a09253/jin-su-choi/activity-observer" alt="Show HN: Let Codex or Claude Code help protect your Mac" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Show HN: Let Codex or Claude Code help protect your Mac" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">GitHub</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Show HN: Let Codex or Claude Code help protect your Mac</h4>
             </a>
             
@@ -425,7 +425,7 @@
       id: "dacfaf25c0e291a7",
       type: "news",
       title: "vLLM休眠优化实现GPU显存释放极限",
-      snippet: "vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Hacker News 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      snippet: "vLLM联合英伟达与阿里云优化休眠机制，将GB300节点显存占用降至3 MiB — 来自 Vllm 的第一现场报道：vLLM休眠优化实现GPU显存释放极限。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
       url: window.location.href,
       image_url: "https://vllm.ai/blog-assets/figures/2026-12-07-sleep-whole-gpu/hero.png"
     };

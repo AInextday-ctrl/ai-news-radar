@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LLM Memory Calculator | AI News Radar</title>
   <meta name="description" content="Estimate inference memory or find the highest-scoring models for your GPU.">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, LLM Memory Calculator, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Sebastianraschka, LLM Memory Calculator, , Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/2ad11c33631ec5d1">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="LLM Memory Calculator">
   <meta name="citation_publication_date" content="2026-12-14">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Sebastianraschka">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/2ad11c33631ec5d1">
   <meta name="citation_abstract" content="Estimate inference memory or find the highest-scoring models for your GPU.">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Estimate inference memory or find the highest-scoring models for your GPU.\n\nKeep the tables in CPU RAM or on disk if your inference software supports it.\n\nCount prompt and generated tokens per sequence.\n\nLeave room for activations, quantization metadata, and runtime buffers.\n\nEstimates exclude runtime overhead.\n\nSelect a row to change the context length.\n\nSelect a model to load it in the calculator. Remaining memory includes your reserve.\n\nArtificial Analysis scores apply to the evaluated model, which may use a different precision. Actual memory use depends on your inference software.\n\nLet's say we want to run Qwen3 8B in BF16. My back-of-the-envelope estimate for the weights is 8 billion parameters Ã 2 bytes = 16 GB. So why does this drop to 14.90 when I switch to GiB?\n\nIt's the little âiâ in GiB. One GB is 109 bytes. One GiB is 230 bytes. So, 16 billion bytes Ã· 230 â 14.90 GiB.\n\nSuppose we feed Qwen3 a 3,072-token prompt and it generates another 1,024 tokens. That's 4K. Now try 4K with a batch size of 8 and 32K with a batch size of 1. You should get 20.83 GB (19.40 GiB) in both cases. We load the weights once, and either way we cache the keys and values for 32,768 tokens.\n\nIn both equations, we multiply the number of elements by the number of bits we use to store each one. We divide by 8 to convert bits to bytes. That's how I got the 2 bytes per parameter for BF16 above (16 Ã· 8 = 2).\n\nI use the rounded parameter counts from the gallery (M, B, and T for million, billion, and trillion). For the KV cache, I count how many elements we store for each token.\n\nFor example, Qwen3 8B caches 73,728 elements per token. I'll walk through that calculation below. In BF16, that's 73,728 Ã 2 = 147,456 bytes, or 144 KiB per token. With an 8-bit KV cache, we can skip the multiplication by 2. Each of the 73,728 elements takes up 1 byte, which gives us 72 KiB per token.\n\nBy the way, which number would you plug into the first equation for Qwen3 30B-A3B? This mixture-of-experts (MoE) model uses about 3B parameters per token. But the next token may use different experts, so I keep all 30B parameters in the calculation (60 GB in BF16).\n\nIn my KV cache article, I showed how we can preallocate two tensors, cache_k and cache_v. For a single 32K sequence in Qwen3 8B, each would have the shape (1, 8, 32768, 128).\n\nYou may wonder where the 8 comes from given that Qwen3 8B has 32 query heads. With grouped-query attention (GQA), heads 1 to 4 share the same keys and values, heads 5 to 8 share another set, and so forth. So, we only need 32 Ã· 4 = 8 KV heads.\n\nFor each token, we store 8 Ã 128 = 1,024 entries in cache_k and just as many in cache_v. Across all 36 transformer blocks, that's 36 Ã 2 Ã 1,024 = 73,728 cached elements per token.\n\nPlugging these numbers into the second equation, we get 73,728 Ã 32,768 Ã 1 Ã 16 Ã· 8 = 4,831,838,208 bytes, or 4.5 GiB of BF16 KV cache (36 GiB for a batch of 8). Adding the 14.90 GiB for the weights gives us the 19.40 GiB from the example above.\n\nOpen the calculator with these Qwen3 8B settings and change just the weight precision to 4-bit. Now the KV cache (4.5 GiB) is larger than the model weights (3.73 GiB)!\n\nOf course, 3.73 GiB assumes exactly 4 bits per weight. We still have to store the scaling factors somewhere, for example. I also left out zero points, padding, and the extra memory for any weights we keep at a higher precision.\n\nWith the weights still at 4 bits, try changing the KV cache precision to 8 bits. Now the weights are larger again (3.73 GiB versus 4.5 Ã· 2 = 2.25 GiB for the KV cache). Whether you can actually use this combination depends on your model and inference library.",
 "wordCount": 684,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Large Language Model, Semiconductor",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Sebastianraschka, Large Language Model, Semiconductor",
 "isBasedOn": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/?ref=ainewsradar",
 "about": [
 {
@@ -237,7 +237,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Sebastianraschka
             </span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           LLM Memory Calculator
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By sonabinu</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Sebastianraschka</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -279,7 +279,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Sebastianraschka Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Estimate inference memory or find the highest-scoring models for your GPU.</p>
@@ -374,7 +374,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Sebastianraschka</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 

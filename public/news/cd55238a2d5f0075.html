@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What Can We Learn About Post-Training from… | AI News Radar</title>
   <meta name="description" content="The study correlates pre-training loss with the Artificial Analysis Progress Index to evaluate post-training performance gains. Findings indicate that">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, What Can We Learn About Post-Training from OpenAI&#x27;s Loss Curve?, ,">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Sebastianraschka, What Can We Learn About Post-Training from OpenAI&#x27;s Loss Curve?, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/cd55238a2d5f0075">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="What Can We Learn About Post-Training from OpenAI&#x27;s Loss Curve?">
   <meta name="citation_publication_date" content="2026-12-09">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Sebastianraschka">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/cd55238a2d5f0075">
   <meta name="citation_abstract" content="The study correlates pre-training loss with the Artificial Analysis Progress Index to evaluate post-training performance gains. Findings indicate that">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Recently, OpenAI proposed using pre-training loss as a proxy for LLM progress. I thought itâd be interesting to use this to get a glimpse of the post-training contributions.\n\nThe plot below shows the base-model loss (as log-perplexity1) on held-out code of the pre-trained models versus the Artificial Analysis Progress Index v1 scores of their released post-trained models. The index score combines several benchmarks (MMLU-Pro, AIME 2024, LiveCodeBench, and others).\n\nThe Progress Index is on a rescaled log-odds scale. For a given task, a fixed increase in the index multiplies the estimated odds of success by the same factor anywhere on the scale.\n\nI aligned the axes at the GPT-3.5 and GPT-4 slope to make the curves easier to compare. However, keep in mind that the two measures (log-perplexity and index scores) can relate nonlinearly. What caught my eye was the jump at o1-preview while pre-training loss on held-out code barely moved.\n\nThe jump is even clearer if we plot the AA scores directly against base-model log-perplexity.\n\nI suspect pre-training progress is still essential to the steep overall slope reflected in the Artificial Analysis scores.\n\nWith natural logs, perplexity = eloss, so ln(perplexity) = loss.Â â©",
 "wordCount": 195,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, OpenAI, Intel, Large Language Model",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Sebastianraschka, OpenAI, Intel, Large Language Model",
 "isBasedOn": "https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html?ref=ainewsradar",
 "about": [
 {
@@ -247,7 +247,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Sebastianraschka
             </span>
           </div>
         </div>
@@ -260,7 +260,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           What Can We Learn About Post-Training from OpenAI&#x27;s Loss Curve?
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By ModelForge</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Sebastianraschka</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -289,7 +289,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Sebastianraschka Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Recently, OpenAI proposed using pre-training loss as a proxy for LLM progress. I thought itâd be interesting to use this to get a glimpse of the post-training contributions.</p>
@@ -352,7 +352,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Sebastianraschka</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -365,7 +365,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://storage.googleapis.com/gweb-cloudblog-publish/images/12_9_hero_slides_2.max-2500x2500.png" alt="Scaling the Gemini agent for every business" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Google</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Scaling the Gemini agent for every business</h4>
             </a>
             
@@ -389,7 +389,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://ainewsradar.xyz/images/og-default.png" alt="Theta. The first foundation model of neural networks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Weightspacelabs</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Theta. The first foundation model of neural networks</h4>
             </a>
             

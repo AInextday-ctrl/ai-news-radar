@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dogbase：面向代理的高性能数据库 | AI 资讯雷达</title>
   <meta name="description" content="今天我们要介绍 Dogbase，这是一个用于实时分析的托管数据库，专为满足智能软件的需求而构建。有了代理，应用程序对数据基础设施的需求已经发生了变化。代理不断生成和查询数据以做出决策和改进软件">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Dogbase: A high performance database for agents, 📰 业界动态, Dogbase：面向代理的高性能数据库, 黑客探讨, 行业热议">
+  <meta name="ainr-tags" content="📰 Industry News, news, Datadoghq, Dogbase: A high performance database for agents, 📰 业界动态, Dogbase：面向代理的高性能数据库, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/68e9c96871d0212e">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Dogbase：面向代理的高性能数据库">
   <meta name="citation_publication_date" content="2026-12-10">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Datadoghq">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/68e9c96871d0212e">
   <meta name="citation_abstract" content="今天我们要介绍 Dogbase，这是一个用于实时分析的托管数据库，专为满足智能软件的需求而构建。有了代理，应用程序对数据基础设施的需求已经发生了变化。代理不断生成和查询数据以做出决策和改进软件">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "今天我们要介绍 Dogbase，这是一个用于实时分析的托管数据库，专为满足智能软件的需求而构建。\n\n有了代理，应用程序对数据基础设施的需求已经发生了变化。代理不断生成和查询数据以做出决策和改进软件。当出现问题时，他们会并行测试假设，每个查询都会在快速递归循环中塑造下一个查询。当快速答案最重要时，需求就会激增。这就需要一个能够适应不断变化的工作负载、维持高并发性并在新数据和长期历史数据上保持快速的数据库，以便代理可以自由探索而不会增加成本。\n\n与此同时，团队还告诉我们，他们希望将更多的分析数据与 Datadog 一起带来，将软件性能与业务成果关联起来，并在此基础上构建自己的应用程序。我们建立 Dogbase 是为了让这两者成为可能。\n\nDogbase 是为了满足代理和人工智能工作负载的需求而构建的。它提供：\n\nDogbase 专为持续生成、查询和处理数据的应用程序而构建，从自动代理评估和模型训练分析到推理安全、产品分析和嵌入式审计跟踪。在 Datadog，我们使用 Dogbase 作为代理可观察性背后的代理跟踪的存储和查询后端。\n\nDatadog 每天处理超过 100 万亿个事件和数十亿个查询，通常是突然的、高度并发的突发事件。从一开始，构建和运营这些工作负载背后的数据库就塑造了 Dogbase。\n\nDogbase 的存储引擎会在数据到达时摄取并压缩数据。其查询执行引擎最大限度地提高了 I/O 吞吐量。结果是对实时数据和历史数据进行快速查询。在我们的内部基准测试（持续摄取和查询实时数据）中，对于早期采用者来说，Dogbase 的性能显着优于当前领先的 OLAP 系统。随着我们继续向更多客户推出 Dogbase，我们希望进一步提高这一性能优势。\n\n很难提前知道代理需要哪些数据。单个事件可能可以解释中断，而数月的历史数据可能会揭示最近数据中不可见的回归。要保持更多数据的完全保真度并让代理能够自由地探索数据，需要存储和查询执行都具有极高的成本效益。\n\n我们在创建 Dogbase 时就考虑到了这些经济因素。例如，我们在分布式数据融合方面的工作允许大量查询在多台机器上使用计算，而较小的查询则避免了分布式执行的开销。目标是仅使用每个查询所需的资源。\n\n我们的软件工厂根据您的数据和查询模式不断测试和调整 Dogbase 的引擎，使用生产反馈来验证改进。在与 BitsEvolve 和 Unicron 合作的基础上，随着您的工作负载的发展，我们不断使 Dogbase 变得更快、更具成本效益。\n\n如果您使用过流行的数据库，Dogbase 一定会让您感到熟悉。您可以将数据引入 Dogbase，而无需将其放入预定义的数据模型或用例中，创建您自己的表，定义架构，并使用 SQL 查询和连接它们。\n\n团队已经在利用这种灵活性在软件工厂中运行自动化评估，将运营事件与来自仓库和管道的业务数据连接起来，并将分析直接嵌入到他们的产品中。\n\n无论代理与人一起工作还是单独工作，它都需要查找数据、了解数据的结构并有效地查询数据。\n\nDogbase 包括一个 MCP 服务器，可让代理直接访问，并提供内置指导，帮助他们发现数据并编写更快、更具成本效益的查询。",
       "wordCount": 1328,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Datadoghq",
       "isBasedOn": "https://www.datadoghq.com/blog/introducing-dogbase/?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Datadoghq
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Dogbase：面向代理的高性能数据库
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: dbish</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Datadoghq</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Datadoghq 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">今天我们要介绍 Dogbase，这是一个用于实时分析的托管数据库，专为满足智能软件的需求而构建。</p>
@@ -380,7 +380,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Datadoghq</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -393,7 +393,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://extra.dev/_astro/share.bQtlo2MK.png" alt="代理编写代码的速度比我们审查代码的速度快" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Extra</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">代理编写代码的速度比我们审查代码的速度快</h4>
             </a>
             
@@ -401,7 +401,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.withbeaker.ai/blog/do-you-really-need-rl/opengraph-image-10xd2i?881bee20ce995cdf" alt="代理优化策略对比：Harness与RL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Withbeaker</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">代理优化策略对比：Harness与RL</h4>
             </a>
             

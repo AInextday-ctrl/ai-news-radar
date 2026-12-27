@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Running Qwen 3.5 4B locally with Ollama and… | AI News Radar</title>
   <meta name="description" content="The developer community recently shared a hands-on guide for building a fully offline local AI stack using the Ollama engine and OpenCode. Centered on">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Running Qwen 3.5 4B locally with Ollama and OpenCode, /, ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Blogspot, Running Qwen 3.5 4B locally with Ollama and OpenCode, /, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/a6baa97ad6f13ddb">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Running Qwen 3.5 4B locally with Ollama and OpenCode">
   <meta name="citation_publication_date" content="2026-12-13">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Blogspot">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/a6baa97ad6f13ddb">
   <meta name="citation_abstract" content="The developer community recently shared a hands-on guide for building a fully offline local AI stack using the Ollama engine and OpenCode. Centered on">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "A hands-on account of setting up a fully offline AI stack, based on Kevin Stratvert's walkthrough, with real observations on where it works and where it stumbles.\n\nThere is a quiet shift happening in how people use AI. For the past two years, the default has been to send everything to a cloud API: your prompts, your documents, your code. Convenient, yes. But it comes with a bill, a rate limit, and a quiet question about where your data actually lives.\n\nThe trade-off is obvious: smaller models, slower generation, and a ceiling on what you can realistically do. But for a large class of tasks — summarising documents, drafting boilerplate, answering questions about a private PDF — that trade-off is worth it.\n\nThis article is a structured account of setting up that stack, based on Kevin Stratvert's recent tutorial, along with notes on what the experience actually looks like in practice.\n\nOllama is the engine. It downloads open-weight models and runs them locally on macOS, Linux, or Windows.\n\nThe installation is straightforward, but there is one step worth flagging. During setup, Ollama asks you to create an account. That account exists to unlock larger cloud-hosted models — the ones that run on Ollama's servers rather than yours. If your goal is a fully local setup, you decline. The option sits at the bottom of the sign-in screen: \"No thanks, I'll use Ollama locally.\"\n\nChoosing that keeps the entire stack offline and account-free. It is the single most important click in the process, and it is easy to miss.\n\nOne small friction point: after installation, the app may prompt you to run a command in a terminal. If that happens, closing the window and relaunching Ollama from the Start menu resolves it. Not elegant, but harmless.\n\nCloud models (marked with a cloud icon) run on remote servers and require an account.\n\nLocal models (marked with a download icon) run on your machine.\n\nThe 4B model is the sensible starting point. It runs on modest laptops, responds in seconds, and handles the kind of tasks most people actually need: summarising, rewriting, generating simple HTML, answering questions about a document.\n\nThe first prompt triggers a one-time download. After that, the model is cached locally, and — this is the part that still feels slightly strange — it works with the Wi-Fi turned off.\n\nThis is where local inference earns its place.\n\nDrag a PDF into the chat window and ask the model to extract specific information: recurring complaints, common themes, suggested fixes. The model reads the file, references specific passages, and produces a structured answer.\n\nThe significance is not the output. Cloud models do this better. The significance is that the file never leaves your hard drive. For anyone handling client feedback, internal notes, medical documents, or proprietary material, that distinction is the entire argument.\n\nA practical example from the walkthrough: a small business owner drops in a PDF of customer feedback and asks for the three most common complaints, each with a recommended improvement. The model returns exactly that, citing specific comments. No upload, no third-party server, no retention policy to worry about.\n\nChat is useful. But the more interesting capability is letting the model act — create and edit real files on your disk rather than just printing code into a chat window.\n\nOpenCode is a desktop coding assistant that connects to Ollama and provides that interface. The setup is minimal:\n\nDownload the OpenCode desktop client and open a target project folder.\n\nOpen the model selector. OpenCode automatically detects the active Ollama installation and any locally downloaded models.\n\nSelect the same model used in chat — in this case, Qwen 3.5 4B.\n\nFrom there, the division of labour is clean: Ollama runs the model, OpenCode gives it file-system access.\n\nA test prompt — build a website for a cookie company with a menu, prices, and a contact section — produces actual files in the project directory. An index.html appears. Double-clicking it opens a working page in the browser.\n\nThe model did not generate code in a chat window for a human to copy-paste. It wrote the files directly. And the cost of that generation was zero.\n\nThe honest framing: this is not a replacement for cloud AI. It is a different tool for a different job. The job is private, free, offline, good enough. For that job, it works.\n\nLocal inference is real and usable. The barrier is lower than most people assume — a mid-range laptop and fifteen minutes.\n\nThe account prompt is the key decision point. Decline it, and the stack stays fully offline.\n\nModel size is a genuine constraint, not a marketing detail. A 4B model is fast and limited; larger models are slower and more capable. Match the model to the task.\n\nFile-system access changes the use case. Chat is a conversation; OpenCode turns it into a workflow.\n\nPrivacy is the real selling point. Not cost, not speed — the fact that nothing leaves your machine.",
 "wordCount": 829,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Meta",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Blogspot, Meta",
 "isBasedOn": "https://historiawelcomesyou.blogspot.com/2026/12/running-local-ai-on-laptop-what.html?ref=ainewsradar",
 "about": [
 {
@@ -237,7 +237,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Blogspot
             </span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Running Qwen 3.5 4B locally with Ollama and OpenCode
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By OpenTechYou</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Blogspot</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -279,7 +279,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Blogspot Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">A hands-on account of setting up a fully offline AI stack, based on Kevin Stratvert&#x27;s walkthrough, with real observations on where it works and where it stumbles.</p>
@@ -390,7 +390,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Blogspot</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -415,20 +415,20 @@
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Messy, open-ended tasks might not be the permanent wall for AI that critics expect</h4>
             </a>
             
-            <a href="/news/d350158e09e5c421" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
-              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
-                <img src="/images/thumbnails/wsj_91cf5c9a1d58c042.webp" alt="The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wall Street Journal</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It</h4>
-            </a>
-            
             <a href="/news/2142be85989c718a" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="/images/thumbnails/wired_f8fac45dc0b35027.webp" alt="I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Wired AI</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here</h4>
+            </a>
+            
+            <a href="/news/43db34a3f52a1d7e" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_66411bee36c51dc9.webp" alt="Math professor calls OpenAI&#x27;s new extended Riemann hypothesis proof &quot;a psychedelic dream conjured up by a superhuman AI&quot;" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Math professor calls OpenAI&#x27;s new extended Riemann hypothesis proof &quot;a psychedelic dream conjured up by a superhuman AI&quot;</h4>
             </a>
             
               </div>

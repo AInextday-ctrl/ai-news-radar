@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show HN: Local agent memory that learns from… | AI News Radar</title>
-  <meta name="description" content="Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Show HN: Local agent memory that learns from agent trajectories, in Rust, /, ,">
+  <meta name="description" content="Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r">
+  <meta name="ainr-tags" content="📰 Industry News, news, GitHub, Show HN: Local agent memory that learns from agent trajectories, in Rust, /, ,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/97b319e08cde40af">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Show HN: Local agent memory that learns from… | AI News Radar">
-  <meta property="og:description" content="Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol">
+  <meta property="og:description" content="Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r">
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/97b319e08cde40af">
   <meta name="twitter:title" content="Show HN: Local agent memory that learns from… | AI News Radar">
-  <meta name="twitter:description" content="Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol">
+  <meta name="twitter:description" content="Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Show HN: Local agent memory that learns from agent trajectories, in Rust">
@@ -45,10 +45,10 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Show HN: Local agent memory that learns from agent trajectories, in Rust">
   <meta name="citation_publication_date" content="2026-12-11">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/97b319e08cde40af">
-  <meta name="citation_abstract" content="Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol">
+  <meta name="citation_abstract" content="Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
-"description": "Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol",
+"description": "Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r",
 "image": [
 "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Memory for AI agents that learns from successful runs · +28.9 pts root-cause accuracy on ORCA-bench · Facts that cite their source, with read permissions · Rust · MCP · Claude Code plugin · your laptop or your Iceberg bucket\n\nThe memory for agents that gets better with use: it learns advice from successful runs and serves it before the next one.\n\nEvery result, with its method, intervals, per-task scores and the harness that ran it, is in benchmarks.\n\nflowchart LR task([Agent starts a task]) -->|get_advice| advice[Advice for this kind of task] advice --> work[Agent does the work] work -->|\"end_session: transcript, outcome\"| judged{Judged or rewarded} judged -->|\"successful runs\"| learned[Learned advice] learned --> advice sources[(Docs, chats, PRs, issues)] -->|extracted| facts[Facts that cite their source] facts -->|search_memory| work Loading Advice learned from outcomes. Before each task, the agent asks for advice and gets one skill for that kind of task. Advice is learned from successful past runs. Before you have run history, it compiles a procedure from your docs. Facts with sources and permissions. Notes, documents and conversations become searchable passages and facts. Every fact cites its source and enforces source-level read permissions. Storage you own. Everything is kept as Apache Iceberg tables, in a catalog and bucket you run, or on your laptop with serve --local. See it The Studio, AmpUp Memory's web UI, on sample data. It runs at http://127.0.0.1:8080/studio/ with any local server.\n\nAdvice learned from successful runs. A team note learned from 16 runs by 4 people: when to use it, the steps, the pitfall to avoid, and how often it was served and helped.\n\nEvery session as a trace. Each session with how it went, the advice it was handed and whether that helped, and every tool call it made.\n\nSkills that improve from how they're used. A skill's versions, how the sessions that loaded it went, and the revision the memory proposes from the ones that failed.\n\nIf you need to find a fact from a long chat again, fact memory does that better: see how it compares.\n\nIf you use Claude Code, the last 30 days of your sessions are already on your laptop. Three commands turn them into a memory you can open in your browser:\n\nindex --open opens Memory Replay: the lookups your sessions repeated, the tokens that wasted, and advice drawn from your corrections.\n\nSearch works as soon as the sessions are in. Facts are extracted in the background: the first appear within minutes, and a full month of sessions takes longer. Advice comes last, as the memory learns from prior outcomes.\n\nThe memory is stored on your machine, in ~/.ampup-memory. Secret-looking strings are redacted before a session is sent to it, and its model calls go through your own Claude Code.\n\n/plugin marketplace add A79-ai/ampup-memory /plugin install ampup-memory@ampup-memory In the Claude desktop app, /plugin opens its plugin settings instead: there, Add → Add marketplace, paste https://github.com/A79-ai/ampup-memory, and install AmpUp Memory. With the plugin, /ampup-memory:index runs the index step for you. The plugin starts the local server itself when nothing is running on port 8080 (AMPUP_MEMORY_AUTOSTART=0 turns that off). Other agents: coding agents.\n\nAMPUP_MEMORY_LLM=claude ampup-memory service install # starts now, at login, and whenever it stops ampup-memory service status # also: logs, restart, uninstall (your data stays) Prefer not to run anything? Hosted AmpUp Memory needs only the plugin, and its Starter plan is free for 30 days (hosted quickstart).\n\nPyPI. The same server and client, as ampup-memory-cli:\n\nuv tool install ampup-memory-cli # or: pipx install ampup-memory-cli The server is larger than PyPI allows, so the first run downloads it from the matching GitHub release into ~/.ampup-memory/bin/ and checks it against the sha256 the package was built with.\n\nWindows. Releases include the client for Windows, and the Claude Code plugin downloads it for you. Run the server under WSL 2 (Ubuntu 24.04 or newer) or use the hosted memory.\n\nJust the client. AMPUP_MEMORY_INSTALL=client makes the installer fetch only ampup-memory-client. On Linux that needs glibc 2.28 or newer.\n\nWhat's downloaded later. The installed server is a slim build. On first use it fetches only what a machine needs, each file checked against its sha256 and kept under ~/.ampup-memory: ONNX Runtime for local embeddings (search ranks by keyword until then), and the cloud build when a command needs cloud storage (AMPUP_MEMORY_PLATFORM set to gcp, snowflake, databricks or rest, or a gs://, s3:// or abfss:// location).\n\npip install ampup-memory # Python 3.10+, clients/sdk/python npm install ampup-memory # Node 20+, clients/sdk/typescript From source. You need rustup (the toolchain is pinned in rust-toolchain.toml), protoc, and Node.js for the Studio. Build the Studio first, or the server serves a placeholder page instead of the UI:\n\nnpm --prefix clients/studio ci && npm --prefix clients/studio run build cargo install --locked --path crates/memstore # ampup-memory cargo install --locked --path crates/memstore-client --root ~/.local # ampup-memory-client Upgrading from memstore. The command was called memstore before the rename. The installer leaves memstore as a link to ampup-memory.\n\nThe server needs a model to extract facts, compile procedures and learn advice. Without one it still stores and searches, but get_advice isn't offered over MCP and /advice returns 503.\n\nAMPUP_MEMORY_LLM=claude ampup-memory serve --local # http://127.0.0.1:8080; the Studio is at /studio/ # or with a key: OPENROUTER_API_KEY=... ampup-memory serve --local claude mcp add --transport http ampup-memory http://localhost:8080/mcp --local needs no Docker, catalog service or sign-in, and listens only on 127.0.0.1. Anthropic, OpenAI, Gemini, Codex, Bedrock, Vertex AI, any OpenAI-compatible endpoint and Ollama also work (models).\n\nRemember a note, and the memory compiles it into a procedure within about a minute. Then a session asks for advice and is rewarded at the end:\n\n# AMPUP_MEMORY_COMPILE_SOURCES names what gets compiled into procedures; by default nothing does. AMPUP_MEMORY_LLM=claude AMPUP_MEMORY_COMPILE_SOURCES=mcp:remember_memory: ampup-memory serve --local curl -s localhost:8080/remember -d '{\"source\": \"note:deploy\", \"body\": \"Deploy billing with ./deploy.sh billing. Never from a laptop on Fridays.\"}' curl -s localhost:8080/query -d '{\"data\": [[0, {\"find\": \"passages\", \"text\": \"deploy billing\"}]]}' curl -s localhost:8080/sessions -d '{\"context\": \"deploy the billing service\"}' # -> session_id curl -s localhost:8080/advice -d '{\"session_id\": \"<id>\", \"question\": \"deploy the billing service\"}' curl -s localhost:8080/sessions/end -d '{\"session_id\": \"<id>\", \"transcript\": \"…\", \"outcome\": \"deployed\", \"reward\": 1}' What /advice returned for that one note (trimmed; … marks what was cut):\n\n## Procedure: Deploy the billing service **Use when:** You need to deploy the billing service. 1. **check-not-on-laptop-on-friday**: Before running the deploy on a Friday, check that you are not on a laptop. Billing must never be deployed from a laptop on Fridays. … 2. **do-not-deploy-from-laptop-on-friday**: Edge case: if it is Friday and the only machine available is a laptop, do not deploy billing from it. … 3. **deploy-billing**: Deploy billing by running `./deploy.sh billing`. … **Sources:** mcp:remember_memory:service caller:note:deploy That procedure comes from your notes. Rewarded runs teach the memory more: what worked, and the pitfalls of what didn't. The quickstart walks through both, and the HTTP API lists every route. The same from Python:\n\nfrom ampup_memory import AmpUpMemory mem = AmpUpMemory(\"http://127.0.0.1:8080\", None) # a local server; from_profile() uses `ampup-memory-client join`'s sign-in mem.remember(\"note:deploy\", \"Deploy billing with ./deploy.sh billing.\") print(mem.query({\"find\": \"passages\", \"text\": \"deploy billing\"})[\"results\"]) run = mem.session(\"deploy the billing service\") # the learning loop: advice per task, rewarded at the end print(run.advice()[\"advice\"]) # the procedure above run.end(\"deployed\", reward=1) Offline No key and no network: local embeddings (the default) and a local model through Ollama.\n\nollama pull qwen2.5:3b # the default local model ampup-memory embed warmup # download the embedding model (~130 MB) while you're online AMPUP_MEMORY_LLM=ollama AMPUP_MEMORY_CLIENT_UPDATE=off ampup-memory serve --local AMPUP_MEMORY_LLM_MODEL picks another model, and AMPUP_MEMORY_LLM_URL another server (LM Studio, llama.cpp, vLLM). If you start serve --local in a terminal with nothing configured, it asks once whether to use a key, Ollama, or no model. More in the quickstart.\n\nserve --local reads these sources with credentials already on your machine. Nothing goes through AmpUp.\n\nEach source reads 30 days back by default (--since 2026-01-01 for more), and the server rereads it every 10 minutes. ampup-memory sources list shows what was read and any errors. sources remove stops reading and keeps what was read. The server never saves your tokens. The background service doesn't keep keys, so run serve --local yourself to read Linear.\n\nGains over the same baseline, each measured in one session beside that baseline.\n\n* Within noise: the 95% interval includes zero. ¹ Runs that didn't run in the same session as their baseline are left out here so every number is a like-for-like pair; benchmarks reports them all.\n\nOn recall benchmarks AmpUp Memory does not beat the full conversation or Mem0. Run on Mem0's own harness with Claude Opus 5.5 answering and judging, each arm in its own session, it scores 97.1% on LoCoMo against Mem0's 97.5% and the full conversation's 97.8%, close to both, and 89.2% on a 120-question LongMemEval-S sample against 95.8% and 96.7%, clearly behind. Those benchmarks ask whether a fact can be found again. AmpUp Memory is built to learn from outcomes, which they don't measure (memory recall).\n\nThe docs are at docs.ampup.ai, and the same guides are in docs/guide.\n\nSee CONTRIBUTING.md; contributions need the CLA. To build, you need the toolchain in Other ways to install, from source. Then:\n\ncargo test --features dylib # runs on a local in-memory catalog, with servers inside the test process License Apache-2.0. See LICENSE.",
 "wordCount": 1535,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub",
 "isBasedOn": "https://github.com/A79-ai/ampup-memory?ref=ainewsradar",
 "about": [
 {
@@ -230,7 +230,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -243,7 +243,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Show HN: Local agent memory that learns from agent trajectories, in Rust
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By irodov_rg</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -272,7 +272,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Memory for AI agents that learns from successful runs · +28.9 pts root-cause accuracy on ORCA-bench · Facts that cite their source, with read permissions · Rust · MCP · Claude Code plugin · your laptop or your Iceberg bucket</p>
@@ -412,7 +412,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -473,7 +473,7 @@
       id: "97b319e08cde40af",
       type: "news",
       title: "Show HN: Local agent memory that learns from agent trajectories, in Rust",
-      snippet: "Hacker News discussion: 6 points, 0 comments. — Reported by Hacker News: Show HN: Local agent memory that learns from agent trajectories, in Rust. Fol",
+      snippet: "Hacker News discussion: 6 points, 0 comments. — Reported by GitHub: Show HN: Local agent memory that learns from agent trajectories, in Rust. Follow r",
       url: window.location.href,
       image_url: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };

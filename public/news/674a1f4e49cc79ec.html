@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Browser in the Agent API | AI News Radar</title>
   <meta name="description" content="Perplexity has integrated a browser tool into its Agent API, enabling AI models to run Chromium within a sandbox and interact with web pages programma">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Browser in the Agent API, SOTA ,">
+  <meta name="ainr-tags" content="📰 Industry News, news, Perplexity, Browser in the Agent API, SOTA , Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/674a1f4e49cc79ec">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Browser in the Agent API">
   <meta name="citation_publication_date" content="2026-12-15">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Perplexity">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/674a1f4e49cc79ec">
   <meta name="citation_abstract" content="Perplexity has integrated a browser tool into its Agent API, enabling AI models to run Chromium within a sandbox and interact with web pages programma">
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Make me a list of today's top 20 trending repositories on GitHub: name, language, total stars, stars today, and from each repo page the license and latest release. Save it as trending.csv, and tell me what the first image in the top repo's README shows.\n\nA common challenge with search is that finding the right page doesnât always reveal the information an agent needs. In many cases, a site requires an action first, like selecting a product configuration to see its price or submitting a form to view matching records.\n\nToday weâre adding a browser tool to the Perplexity Agent API so agents can take that next step. The browser runs Chromium in the agentâs sandbox. With Code Mode, the model writes a short script to open a page, interact with it, and read the results.\n\nMany computer-use tools rely on screenshots. The model looks at an image to decide where to click, then inspects another to see what happened.\n\nThe Agent API browser gives the model a structured text view of the page, called an accessibility tree. A script can use it to find a form, click Submit, and read only what changed. If a click fails, the browser reports why, so the script can respond without another model call. The model can still request a screenshot when it needs to see how the page looks.\n\nWe ran the pattern above on a real task: list today's top 20 trending repositories on GitHub, with the license and latest release from each repository's page. The agent first ran its extraction code on a single page, then ran the same code in a loop over all 20.\n\nawait tools.pplx_browser__browser_navigate({url: 'https://github.com/helm/helm',});async function readRepo(url) {await tools.pplx_browser__browser_navigate({ url });const page = await tools.pplx_browser__browser_eval_js({ expression: `({ license: [...new Set([...document.querySelectorAll('a')] .filter(a => /license/i.test(a.textContent) && a.querySelector('.octicon-law')) .map(a => a.textContent.trim()))], release: document .querySelector('a[href*=\"/releases/tag/\"] [class*=releaseName]') ?.textContent.trim(), })`,});text(page.value);return page.value;}const rows = [];for (const repo of state.repos) {rows.push({ name: repo.name, ...(await readRepo(repo.url)) });}text(rows);1 page Â· 1.3s\n\nOn its second pass, the loop opened the 20 pages again with 40 browser actions in 35 seconds, with no model call between pages. It returned a license for all 20 repositories and a latest release for 19.\n\nThe browser tool exposes 23 functions. It can read a page as an accessibility tree. Or with JavaScript, it can open and switch tabs, click, type, fill forms, choose from dropdowns, download and upload files, and send raw Chrome DevTools Protocol commands. It can also take a screenshot, click at coordinates on it, and return it in the response with image().\n\nAccessibility tree; re-reads return only changes\n\nWe tested models from OpenAI, Anthropic, and Google on BU Bench V2.1, a set of 200 tasks on live websites. Each model ran the same tasks twice: once with its providerâs browser tools and once with Perplexityâs. Both runs used the same Chromium build and sandbox configuration. The same model judge scored both runs against the same rubric.\n\nOur harness scored higher than those of other vendors on every model and cost more per task on all three. Each difference is measured task by task on the same model.\n\nDeepSearchQA is a benchmark of 900 research questions. For example, one question asks, which species in Spain, assessed as Extinct on the IUCN Red List before 2022, was last seen most recently?\n\nOf all the species in Spain assessed as âExtinctâ before 2022 according to the IUCN Red List, which one was last seen most recently?\n\nOn 500 of these questions, the high effort level scored 84.2% without the browser and 86.0% with it, at $0.084 and $0.097 per question, respectively. The agent opened the browser on 53 of the 500 questions.\n\nUsers can see the agent's browser while it works. A live-view request returns a short-lived link scoped to one run. Put the link in an iframe to stream the browser in real time. The page needs no API key.\n\nThe latest high, xhigh, and ultra effort levels include the browser by default, with no extra configuration.\n\nTo add the browser to a custom request, list browser in tools with allowed_callers: [\"programmatic\"], next to programmatic_tool_calling. Also set max_steps: a request that names a model gets one step by default.\n\nEach comparison ran the same model on the same 200 BU Bench V2.1 tasks, with the same judge and a 70-minute limit per task. The Agent API ran as a local build on a development machine. The vendor tools donât include a browser: the model returns actions and the caller runs them. We ran each vendor model's actions ourselves. In every run, the browser was the same Chromium build, started by us in a sandbox from the same template. These are the requests we sent.\n\nSandbox pricing includes browser use, so there isnât a separate browser fee.\n\nSee Agent API documentation and the effort guide to get started.",
 "wordCount": 807,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Perplexity, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Perplexity, Autonomous Agent",
 "isBasedOn": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api?ref=ainewsradar",
 "about": [
 {
@@ -242,7 +242,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: Perplexity
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Browser in the Agent API
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By gmays</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Perplexity</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Perplexity Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Make me a list of today&#x27;s top 20 trending repositories on GitHub: name, language, total stars, stars today, and from each repo page the license and latest release. Save it as trending.csv, and tell me what the first image in the top repo&#x27;s README shows.</p>
@@ -377,7 +377,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Perplexity</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -406,7 +406,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://go.dev/doc/gopher/gopher5logo.jpg" alt="Go Contributions in the LLM Era" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Go</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Go Contributions in the LLM Era</h4>
             </a>
             

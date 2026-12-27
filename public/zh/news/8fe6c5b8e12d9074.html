@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/8fe6c5b8e12d9074",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "Mozilla 构建了一个代理 GPT-6 Cyber​​ 工作流程，在大约三周内发现了 146 个 Firefox 错误，其中包括 17 个高严重性问题。\n\n在大约 3 周的实时测试中发现的错误\n\n据 10 月份报道，与 2025 年相比，2026 年 Mozilla 安全计划中发现并修复的错误\n\n146 个发现中存在高严重性错误\n\nMozilla 使用 GPT-6 Cyber​​ 来识别 Firefox 中的新漏洞，该浏览器经过数十年的强化。 Mozilla 报告称，在对当前 Firefox 代码进行大约三周的测试后，发现了 146 个错误，其中 17 个属于高严重性。\n\n该团队围绕 GPT-6 Cyber​​ 构建了一个代理工作流程，用于检查 Firefox 代码、使用 Mozilla 的模糊测试工具测试可疑漏洞，并生成可重现的测试用例和建议的修复方案。经过验证的结果进入 Mozilla 的工程审查流程，浏览器工程师评估证据，开发最终补丁，并让另一位工程师对其进行审查，然后再将其合并到 Firefox 的代码库中。此过程将经过验证的发现转化为安全改进，以保护 Firefox 的数百万用户。\n\n“我们修复的每个漏洞都让 Firefox 对我们的用户来说更安全。OpenAI 网络模型（例如 GPT-6 Cyber​​）可以帮助我们的工程师发现更多错误、修复它们，并向数百万用户提供安全更新。”\n\n### 使用 GPT‑6 Cyber​​ 查找和验证漏洞\n\nMozilla 围绕其安全研究人员已经使用的测试工具构建了工作流程，并在 Codex SDK 周围使用了一个瘦 Python 包装器来提供编排。该管道将​​对选定代码的扫描与提交扫描相结合，并搜索与已知错误相关的模式。 Mozilla 的技术文档和威胁模型指导目标选择，以及文件级风险因素，例如内存安全和网络内容暴露。\n\n每个目标都进入其自己的虚拟机中的代理，可以访问 Firefox 的源代码和 Mozilla 的模糊测试工具。该代理开发有关潜在漏洞的理论并对其进行测试。发现结果必须通过确定性检查，例如生成导致 Firefox 崩溃的测试用例。第二个代理检查结果是否有效，包括第一个代理是否更改了代码以造成崩溃，并根据 Mozilla 的威胁模型评估其严重性。 “在这两个门之间，我们的误报率实际上非常低，”格林斯特德说。\n\n该管道还生成建议的补丁和测试用例。浏览器工程师评估证据并检查补丁是否解决了根本问题，而不仅仅是已证明的崩溃。工程师进行任何必要的更改并提交修复程序以供另一位工程师审核，其中还包括代码约定和回归测试。\n\n“可重复的测试用例和修复的补丁让我们的工程师掌握主动权，同时帮助他们快速解决问题。”\n\nMozilla 使用该工作的反馈来改进管道。该团队汇集了来自 Bugzilla、Slack 和代码审查的评论，以识别生成的补丁和报告中重复出现的问题。例如，如果工程师需要为特定线束编写测试，团队可以将该指导添加到代理的说明中。工程师的日常审查工作成为未来运行改进的源泉。在 Mozilla 更广泛的安全计划中，发现和修复都大幅增加。\n\n“我们发现的错误数量大约是 2025 年的八倍。同样重要的是，我们修复的错误数量也大约是 8 倍。”",
-      "wordCount": 1366,
+      "articleBody": "Mozilla 构建了一个代理 GPT-6 Cyber 工作流程，在大约三周内发现了 146 个 Firefox 错误，其中包括 17 个高严重性问题。\n\n在大约 3 周的实时测试中发现的错误\n\n据 10 月份报道，与 2025 年相比，2026 年 Mozilla 安全计划中发现并修复的错误\n\n146 个发现中存在高严重性错误\n\nMozilla 使用 GPT-6 Cyber 来识别 Firefox 中的新漏洞，该浏览器经过数十年的强化。 Mozilla 报告称，在对当前 Firefox 代码进行大约三周的测试后，发现了 146 个错误，其中 17 个属于高严重性。\n\n该团队围绕 GPT-6 Cyber 构建了一个代理工作流程，用于检查 Firefox 代码、使用 Mozilla 的模糊测试工具测试可疑漏洞，并生成可重现的测试用例和建议的修复方案。经过验证的结果进入 Mozilla 的工程审查流程，浏览器工程师评估证据，开发最终补丁，并让另一位工程师对其进行审查，然后再将其合并到 Firefox 的代码库中。此过程将经过验证的发现转化为安全改进，以保护 Firefox 的数百万用户。\n\n“我们修复的每个漏洞都让 Firefox 对我们的用户来说更安全。OpenAI 网络模型（例如 GPT-6 Cyber）可以帮助我们的工程师发现更多错误、修复它们，并向数百万用户提供安全更新。”\n\n### 使用 GPT‑6 Cyber 查找和验证漏洞\n\nMozilla 围绕其安全研究人员已经使用的测试工具构建了工作流程，并在 Codex SDK 周围使用了一个瘦 Python 包装器来提供编排。该管道将对选定代码的扫描与提交扫描相结合，并搜索与已知错误相关的模式。 Mozilla 的技术文档和威胁模型指导目标选择，以及文件级风险因素，例如内存安全和网络内容暴露。\n\n每个目标都进入其自己的虚拟机中的代理，可以访问 Firefox 的源代码和 Mozilla 的模糊测试工具。该代理开发有关潜在漏洞的理论并对其进行测试。发现结果必须通过确定性检查，例如生成导致 Firefox 崩溃的测试用例。第二个代理检查结果是否有效，包括第一个代理是否更改了代码以造成崩溃，并根据 Mozilla 的威胁模型评估其严重性。 “在这两个门之间，我们的误报率实际上非常低，”格林斯特德说。\n\n该管道还生成建议的补丁和测试用例。浏览器工程师评估证据并检查补丁是否解决了根本问题，而不仅仅是已证明的崩溃。工程师进行任何必要的更改并提交修复程序以供另一位工程师审核，其中还包括代码约定和回归测试。\n\n“可重复的测试用例和修复的补丁让我们的工程师掌握主动权，同时帮助他们快速解决问题。”\n\nMozilla 使用该工作的反馈来改进管道。该团队汇集了来自 Bugzilla、Slack 和代码审查的评论，以识别生成的补丁和报告中重复出现的问题。例如，如果工程师需要为特定线束编写测试，团队可以将该指导添加到代理的说明中。工程师的日常审查工作成为未来运行改进的源泉。在 Mozilla 更广泛的安全计划中，发现和修复都大幅增加。\n\n“我们发现的错误数量大约是 2025 年的八倍。同样重要的是，我们修复的错误数量也大约是 8 倍。”",
+      "wordCount": 1354,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, OpenAI 官方动态, OpenAI, Large Language Model",
       "isBasedOn": "https://openai.com/business/customer-stories/mozilla-firefox-security?ref=ainewsradar",
       "about": [
@@ -283,7 +283,7 @@
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">OpenAI 官方动态 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
-            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Mozilla 构建了一个代理 GPT-6 Cyber​​ 工作流程，在大约三周内发现了 146 个 Firefox 错误，其中包括 17 个高严重性问题。</p>
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Mozilla 构建了一个代理 GPT-6 Cyber 工作流程，在大约三周内发现了 146 个 Firefox 错误，其中包括 17 个高严重性问题。</p>
 
 <figure class="my-8 mx-auto w-full w-full">
           <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
@@ -301,22 +301,22 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">146 个发现中存在高严重性错误</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Mozilla 使用 GPT-6 Cyber​​ 来识别 Firefox 中的新漏洞，该浏览器经过数十年的强化。 Mozilla 报告称，在对当前 Firefox 代码进行大约三周的测试后，发现了 146 个错误，其中 17 个属于高严重性。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Mozilla 使用 GPT-6 Cyber 来识别 Firefox 中的新漏洞，该浏览器经过数十年的强化。 Mozilla 报告称，在对当前 Firefox 代码进行大约三周的测试后，发现了 146 个错误，其中 17 个属于高严重性。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">该团队围绕 GPT-6 Cyber​​ 构建了一个代理工作流程，用于检查 Firefox 代码、使用 Mozilla 的模糊测试工具测试可疑漏洞，并生成可重现的测试用例和建议的修复方案。经过验证的结果进入 Mozilla 的工程审查流程，浏览器工程师评估证据，开发最终补丁，并让另一位工程师对其进行审查，然后再将其合并到 Firefox 的代码库中。此过程将经过验证的发现转化为安全改进，以保护 Firefox 的数百万用户。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">该团队围绕 GPT-6 Cyber 构建了一个代理工作流程，用于检查 Firefox 代码、使用 Mozilla 的模糊测试工具测试可疑漏洞，并生成可重现的测试用例和建议的修复方案。经过验证的结果进入 Mozilla 的工程审查流程，浏览器工程师评估证据，开发最终补丁，并让另一位工程师对其进行审查，然后再将其合并到 Firefox 的代码库中。此过程将经过验证的发现转化为安全改进，以保护 Firefox 的数百万用户。</p>
 
 <blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
-                  <p>“我们修复的每个漏洞都让 Firefox 对我们的用户来说更安全。OpenAI 网络模型（例如 GPT-6 Cyber​​）可以帮助我们的工程师发现更多错误、修复它们，并向数百万用户提供安全更新。”</p>
+                  <p>“我们修复的每个漏洞都让 Firefox 对我们的用户来说更安全。OpenAI 网络模型（例如 GPT-6 Cyber）可以帮助我们的工程师发现更多错误、修复它们，并向数百万用户提供安全更新。”</p>
                 </blockquote>
 
 <aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
 
 <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
               <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
-              <span>使用 GPT‑6 Cyber​​ 查找和验证漏洞</span>
+              <span>使用 GPT‑6 Cyber 查找和验证漏洞</span>
             </h3>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Mozilla 围绕其安全研究人员已经使用的测试工具构建了工作流程，并在 Codex SDK 周围使用了一个瘦 Python 包装器来提供编排。该管道将​​对选定代码的扫描与提交扫描相结合，并搜索与已知错误相关的模式。 Mozilla 的技术文档和威胁模型指导目标选择，以及文件级风险因素，例如内存安全和网络内容暴露。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Mozilla 围绕其安全研究人员已经使用的测试工具构建了工作流程，并在 Codex SDK 周围使用了一个瘦 Python 包装器来提供编排。该管道将对选定代码的扫描与提交扫描相结合，并搜索与已知错误相关的模式。 Mozilla 的技术文档和威胁模型指导目标选择，以及文件级风险因素，例如内存安全和网络内容暴露。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">每个目标都进入其自己的虚拟机中的代理，可以访问 Firefox 的源代码和 Mozilla 的模糊测试工具。该代理开发有关潜在漏洞的理论并对其进行测试。发现结果必须通过确定性检查，例如生成导致 Firefox 崩溃的测试用例。第二个代理检查结果是否有效，包括第一个代理是否更改了代码以造成崩溃，并根据 Mozilla 的威胁模型评估其严重性。 “在这两个门之间，我们的误报率实际上非常低，”格林斯特德说。</p>
 
@@ -415,7 +415,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://hotkey.so/og.png" alt="Hotkey推出云端浏览器连接器赋能AI代理" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hotkey</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Hotkey推出云端浏览器连接器赋能AI代理</h4>
             </a>
             

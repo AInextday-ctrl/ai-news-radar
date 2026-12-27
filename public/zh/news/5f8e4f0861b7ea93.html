@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>用橡皮鸭让克劳德穿过每堵墙，只需 7 美元即可解锁 6 个 Google WiFi 冰块 | AI 资讯雷达</title>
   <meta name="description" content="我有六个变砖的 Google WiFi 冰球。 Claude 确信他们中的五个人需要一个 30 美元的 SPI 程序员和一个没有人发布的旧版 coreboot。当我在打开的盒子周围寻找任何其他角度时，通过我以前的 engadget 阅读 i-void-warranty 自我，我注意到一个带有导电垫圈">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall, 📰 业界动态, 用橡皮鸭让克劳德穿过每堵墙，只需 7 美元即可解锁 6 个 Google WiFi 冰块, 黑客探讨, 行业热议">
+  <meta name="ainr-tags" content="📰 Industry News, news, Ollyconn, Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall, 📰 业界动态, 用橡皮鸭让克劳德穿过每堵墙，只需 7 美元即可解锁 6 个 Google WiFi 冰块, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/5f8e4f0861b7ea93">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="用橡皮鸭让克劳德穿过每堵墙，只需 7 美元即可解锁 6 个 Google WiFi 冰块">
   <meta name="citation_publication_date" content="2026-12-10">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Ollyconn">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/5f8e4f0861b7ea93">
   <meta name="citation_abstract" content="我有六个变砖的 Google WiFi 冰球。 Claude 确信他们中的五个人需要一个 30 美元的 SPI 程序员和一个没有人发布的旧版 coreboot。当我在打开的盒子周围寻找任何其他角度时，通过我以前的 engadget 阅读 i-void-warranty 自我，我注意到一个带有导电垫圈">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "我有六个变砖的 Google WiFi 冰球。 Claude 确信他们中的五个人需要一个 30 美元的 SPI 程序员和一个没有人发布的旧版 coreboot。当我在打开的外壳周围寻找任何其他角度时，我发现 H1 芯片旁边有一个带有导电垫圈的银色螺丝。拉了。告诉克劳德。结果这基本上就是整个游戏了。\n\n六个已停产的 Google WiFi 圆盘（型号 AC-1304，代号 Gale）。我想将它们与 OpenWrt 结合起来。按照标准的 kkestell 指南，第一个闪现在二十分钟内完成。其他五个人进行了引导舞蹈，简短地回答了 ping，然后恢复为紫色 LED 环路。论坛共识：它们受到较新的 Google 固件的围堵，该固件拒绝未签名的 USB 启动。可接受的补救措施是一个 CH341A SPI 程序员加上一个没有人发布的较旧的 coreboot 映像，或者“购买更多冰球”。\n\n两人的心情都不好。所以我欺骗了克劳德一段时间，买了一条 7 美元的电缆。实际的修复结果是：打开机箱，拔出主板上已有的写保护螺丝，通过 puck 的调试 UART 登录 chronos shell，运行 enable_dev_usb_boot，然后正常的 kkestell 流程就可以工作了。这堵墙不是签名强制墙，而是“自动更新的固件不附带 flashrom，因此设置解锁标志的脚本静默无操作”墙。愚蠢，可修复，第一次花了一个下午才弄清楚每个冰球，之后花了十分钟才弄清楚每个冰球。\n\n下面是实际的旅程，包括三个兔子洞，克劳德和我在注意到螺丝之前就下去了。\n\n长岛的 Verizon FiOS，六个冰球，来自那个时代，它们是很酷的网状选项。谷歌今年取消了谷歌 WiFi 应用程序，冰球已停产，库存固件可以工作，但没有我想要的东西（没有 SQM，没有 DNS 级广告拦截，没有 ssh）。 OpenWrt 25.12.4 一直是该硬件的支持目标。\n\n我用办公室里的冰球跟踪它。第一次尝试成功了。现在，它作为 GW-Main 服务于房屋，以 285 向下/285 向上的速度运行蛋糕 SQM，而基线为 263 毫秒缓冲膨胀。感觉很棒。\n\n对其他所有冰球都尝试了相同的程序。他们都没有工作。每一个：按住重置，插入电源，LED 呈琥珀色，松开，按 SW7，LED 呈蓝色快速亮起（深度充电读取 USB 记忆棒），然后呈蓝色常亮（内核加载），然后闪烁 20 次紫色，呼吸呈紫色，重新启动，重复。\n\n我挖了。找到了 openwrt-on-google-wifi 论坛线程的 2026-05-22 条目，其中有人准确地报告了这一点。理论：在线多年的冰球会自动更新到较新的谷歌固件，并采取更严格的签名执行步骤。通过 Google 的“OnHub Recovery Utility”Chrome 扩展重新刷新没有帮助（该扩展仅提供最新版本）。 Galeforce，扎根的 Google 分支，也被恢复了。 SPI 芯片上的 CH341A 理论上可以工作，但需要较旧的 Gale coreboot，但尚未发布。\n\n就这样坐了几天。然后我买了电缆。\n\nSuzyQ（有时“SuzyQable”）。无源 USB-A 转 USB-C 适配器，CC 线上具有非常特定的电阻。将 USB-C 端插入兼容目标的 USB-C 端口，电阻器将其翻转为“调试附件模式”，以便目标将自身暴露为具有用于板载调试控制台的批量端点的 USB 设备。 Google 在 Chromebook 上使用了相同的技巧，因此所有文档都以 Chromebook 为中心。\n\n在 eBay 上从一位名叫 Chocolateloverraj 的卖家那里买了一件，运费 7.32 美元。同一个人在 GitHub 上发布了开放硬件，我订购时已售出 2,197 个。两天后出现在一个小信封中。对于适合您手掌的调试硬件，您会感到非常满意。\n\n该电缆“GSC 调试板 v4.1.0（2023 年 12 月 19 日）”。左边是 USB-C，右边是 USB-A，中间的四个电阻是让冰球进入调试配件模式的原因。图片：chocolateloverraj 的 eBay 列表。\n\n该冰球有一个 USB-C 端口，因此 SuzyQ 与它共享电源。该电缆通过 USB-A 侧提供 500 mA、5V 电流，足以自行启动冰球。蓝色 LED，无单独砖块。\n\n将 SuzyQ 插入 Mac。将 USB-C 端插入 Gale 圆盘。运行 ls /dev/cu.*。没有什么。",
       "wordCount": 1881,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Google DeepMind, Google, Anthropic",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Ollyconn, Google DeepMind, Google, Anthropic",
       "isBasedOn": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/?ref=ainewsradar",
       "about": [
         {
@@ -243,7 +243,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Ollyconn
             </span>
           </div>
         </div>
@@ -256,7 +256,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           用橡皮鸭让克劳德穿过每堵墙，只需 7 美元即可解锁 6 个 Google WiFi 冰块
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: romania1</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Ollyconn</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -285,7 +285,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Ollyconn 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">我有六个变砖的 Google WiFi 冰球。 Claude 确信他们中的五个人需要一个 30 美元的 SPI 程序员和一个没有人发布的旧版 coreboot。当我在打开的外壳周围寻找任何其他角度时，我发现 H1 芯片旁边有一个带有导电垫圈的银色螺丝。拉了。告诉克劳德。结果这基本上就是整个游戏了。</p>
@@ -364,7 +364,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Ollyconn</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 
@@ -393,7 +393,7 @@
               <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
                 <img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Social.jpg" alt="数学家借助AI模型取得突破，部分攻克杨-米尔斯规范场论" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Hacker News</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Quantamagazine</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">数学家借助AI模型取得突破，部分攻克杨-米尔斯规范场论</h4>
             </a>
             

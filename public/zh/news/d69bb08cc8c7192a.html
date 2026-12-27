@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>谎言、该死的谎言和人工智能基准 | AI 资讯雷达</title>
   <meta name="description" content="在过去的几个月里，我们一直在调查公共人工智能基准。公共基准对人工智能支出以及公众对谁在人工智能竞赛中领先的看法有着巨大的影响。例如，每当发布新模型时，您可能都会看到这样的图表： 上图描绘了人工分析">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hacker News, Lies, Damned Lies, and AI Benchmarks, 🔬 前沿技术, 谎言、该死的谎言和人工智能基准, 代码工程增强, 工程实践">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Hamel, Lies, Damned Lies, and AI Benchmarks, 🔬 前沿技术, 谎言、该死的谎言和人工智能基准, 代码工程增强, Hacker News, 工程实践">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/d69bb08cc8c7192a">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="谎言、该死的谎言和人工智能基准">
   <meta name="citation_publication_date" content="2026-12-18">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Hamel">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/d69bb08cc8c7192a">
   <meta name="citation_abstract" content="在过去的几个月里，我们一直在调查公共人工智能基准。公共基准对人工智能支出以及公众对谁在人工智能竞赛中领先的看法有着巨大的影响。例如，每当发布新模型时，您可能都会看到这样的图表： 上图描绘了人工分析">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "在过去的几个月里，我们一直在调查公共人工智能基准。公共基准对人工智能支出以及公众对谁在人工智能竞赛中领先的看法有着巨大的影响。例如，每当发布新模型时，您可能都会看到这样的图表：\n\n上图描绘了人工分析指数，它是 9 个具有任意权重的基准的综合体。1 我们已经看到社交媒体上无数人根据这一衡量标准宣称某个模型是行业“赢家”。我们认识的许多工程师和高管主要根据这些分数来选择模型，类似于有说服力的统计数据。\n\n在其关于评估的 NeurIPS 2026 主题演讲中，Eugene 强调了如何在 Terminal-Bench 4 上提供未明确的要求，将同一模型从 63% 提高到 89%，以及如何使用同一代理和法官运行 LiveMCPBench 23 次，将分数从 58% 提高到 77%。2\n\n在审计公共评估中的学习中，Florian Brand 发现 AutomationBench 和 OfficeQA Pro v2 存在重大问题，例如基准迫使模型使用工具的散文描述而不是 JSON 模式，以及评分者拒绝正确答案的几个问题。3 修复这些问题后，Florian 发现这些基准立即变得饱和。4\n\n在 SWE-bench Multimodal v2 is not Multimodal 中，Sankalp Shubham 发现从多模态基准测试中删除图像几乎没有改变分数，证明该基准测试根本没有测量多模态能力。\n\n在本次演讲中，Vik Paruchuri 讨论了流行的 OCR 基准测试（例如 ParseBench、olmOCR 和 OmniDocBench）的问题。他发现了许多评分者未能正确回答问题、根据格式（Markdown 与 HTML）而不是内容进行评分以及通过与 OCR 质量无关的后处理过度拟合基准的例子。\n\n这些研究强调了一系列问题，包括分级机、环境、工具和答案中的错误。5 尽管基准创建者已知这些问题，但这并不妨碍使用有缺陷版本的结果。 Epoch AI 审核公共人工智能基准，并在中心位置整理之前发现的问题。以下是他们审查过的一些流行基准：\n\n基准对于推进人工智能研究是不可或缺的。6我们在这里关注的是不同的：使用公共基准代替产品评估来做出业务决策。\n\n我们坚信要怀有最好的意图。然而，用查理·芒格的话来说：\n\n– 向我展示动机，我就会向您展示结果。 –\n\n因此，我们认为，在依赖第三方基准之前不采取适当的怀疑态度是愚蠢的。公共基准测试非常适合粗略地了解模型功能并缩小要尝试的范围。除此之外，您需要依靠自己的评估来了解任务的表现。\n\n然而，建立私人评估需要时间和精力，因此倾向于依赖公共基准。此外，围绕基准的营销往往不会透露其局限性。因此，如果您仅从表面上看基准，它们就会欺骗您。9\n\n在使用公共基准做出产品决策之前，对其衡量的内容进行合理性检查会很有帮助。最好的方法是读取一些代理的轨迹或痕迹。长时间运行的代理跟踪可能跨越数百个步骤，让读者不知所措，因此我们建议构建针对每个基准测试定制的跟踪查看器。",
       "wordCount": 1255,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hamel",
       "isBasedOn": "https://hamel.dev/blog/posts/benchmarks/?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Hamel
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           谎言、该死的谎言和人工智能基准
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: matt_d</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Hamel</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hamel 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">在过去的几个月里，我们一直在调查公共人工智能基准。公共基准对人工智能支出以及公众对谁在人工智能竞赛中领先的看法有着巨大的影响。例如，每当发布新模型时，您可能都会看到这样的图表：</p>
@@ -350,7 +350,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hamel</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 

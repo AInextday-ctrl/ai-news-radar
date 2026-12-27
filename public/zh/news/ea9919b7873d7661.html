@@ -126,7 +126,7 @@
       "articleBody": "高 GPU 利用率可能会掩盖 AI 推理的低效率。 WEKA 首席执行官 Liran Zvibel 解释了为什么跟踪 KV 缓存命中率和 GPU 利用率可以揭示增加容量和降低成本的机会。\n\nWEKA 联合创始人兼首席执行官 Liran Zvibel 表示，看似耗尽 GPU 容量的推理服务可能正在使用大部分容量来重复工作。在 VentureBeat 最新的 AI Impact 系列活动中，他告诉 VentureBeat 首席执行官 Matt Marshall 为什么运行自己的推理的团队应该跟踪缓存命中率以及 GPU 利用率。\n\n“当你达到训练容量时，你必须购买更多 GPU，”Zvibel 说。 “当推理服务达到容量上限时，GPU 通常只是重做已经完成的工作。”\n\n### GPU 内存是保存上下文最昂贵的地方\n\nZvibel 表示，最终客户希望更快地得到更好的答案，而在请求或代理中添加背景信息几乎总是能产生更好的答案，就像吸收了多年公司背景的员工比新员工表现更好一样。但是当模型的答案仍然错误时会发生什么？\n\n“更多的背景并不一定会让模型更频繁地出错，但它确实会让错误的答案更容易被发现，”他解释道。\n\n他补充说，验证仍然是一个尚未解决的大问题，因为团队仍在努力确认他们是否对人工智能进行了足够的控制，以及给定的答案是否正确。\n\n代理增加了模型必须承载的上下文。用户很少能从第一个提示中得到他们想要的东西，而高端模型现在递归地启动自己的子代理，每个子代理运行许多提示。到第四轮或第十轮时，模型可以重用存储在键值 (KV) 缓存中的较早轮次的计算。\n\nGPU 买家现在为芯片的高带宽内存 (HBM) 支付的费用高于其处理核心的费用。一旦缓存的增长超过 HBM，它就会转移到服务器 DRAM，后者的容量也有限，但价格很高。 WEKA 的方法是控制跨服务器共享的闪存存储的溢出。\n\n“在共享 NAND 上存储上下文只比在 DRAM 上慢 3%，而且 NAND 便宜 150 倍，”Zvibel 说。 “因此，您可以将所有这些上下文放在一个中心位置，并不断地一次又一次地返回它。”\n\n重用缓存的上下文可以加快后续提示以及 Claude 和 Gemini 等模型启动的子代理的工作速度。 Zvibel 表示，WEKA 在某些情况下速度提高了 20 到 100 倍。\n\n### 低缓存命中率可能会让 GPU 看起来已经耗尽\n\n在 VentureBeat 11 月的人工智能基础设施和计算脉搏中，39% 的受访者表示，由于成本超支而推迟、缩减或取消了人工智能项目，25% 的受访者表示他们无法获得足够的计算能力，高于 10 月份的 12%。\n\n更大的 KV 缓存可以让推理服务重用更多已经完成的工作。在 Zvibel 的示例中，将缓存命中率从 90% 提高到 98% 可以将错过缓存的请求比例从 10% 减少到 2%。成本较低的闪存使扩展缓存变得更加经济实惠。",
       "wordCount": 1227,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, VentureBeat, Semiconductor",
-      "isBasedOn": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdEt1MkQ2WGQwX1lqS3paZ2RaZk1rbHA1cUNJd19DakN1cW9rTkljTVJ6NkhDd2VZUGVPNl9vYUJlem91NXNJbVJKZzhIOTBnLVBvYWxPeUpOYzdRQ1IxUndUemlrSFR4NUlYUXJYS0dhQ2ZyOWVUb0RxS1lac1JqSjlaeUMtRktfYkJsVGNvOWU?oc=5&ref=ainewsradar",
+      "isBasedOn": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdEt1MkQ2WGQwX1lqS3paZ2RaZk1rbHA1cUNJd19DakN1cW9rTkljTVJ6NkhDd2VZUGVPNl9vYUJlem91NXNJbVJKZzhIOTBnLVBvYWxPeUpOYzdRQ1IxUndUemlrSFR4NUlYUXJYS0dhQ2ZyOWVUb0RxS1lac1JqSjlaeUMtRktfYkJsVGNvOWU?ref=ainewsradar",
       "about": [
         {
           "@type": "Thing",
@@ -357,7 +357,7 @@
         </div>
 
         <!-- Right: Primary Original Source Link CTA -->
-        <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOdEt1MkQ2WGQwX1lqS3paZ2RaZk1rbHA1cUNJd19DakN1cW9rTkljTVJ6NkhDd2VZUGVPNl9vYUJlem91NXNJbVJKZzhIOTBnLVBvYWxPeUpOYzdRQ1IxUndUemlrSFR4NUlYUXJYS0dhQ2ZyOWVUb0RxS1lac1JqSjlaeUMtRktfYkJsVGNvOWU?oc=5&amp;ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+        <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOdEt1MkQ2WGQwX1lqS3paZ2RaZk1rbHA1cUNJd19DakN1cW9rTkljTVJ6NkhDd2VZUGVPNl9vYUJlem91NXNJbVJKZzhIOTBnLVBvYWxPeUpOYzdRQ1IxUndUemlrSFR4NUlYUXJYS0dhQ2ZyOWVUb0RxS1lac1JqSjlaeUMtRktfYkJsVGNvOWU?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
           <span>📖 阅读原资讯官网报道 ↗</span>
         </a>
 

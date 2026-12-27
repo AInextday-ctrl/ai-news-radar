@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>前沿模型转向代码驱动视觉生成 | AI 资讯雷达</title>
   <meta name="description" content="LLM从直接生成位图转向代码生成（SVG/HTML/Blender脚本），实现高可编辑性与视觉逻辑推理提升 — 来自 Simon Willison&#x27;s Weblog 的第一现场报道：前沿模型转向代码驱动视觉生成。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
-  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Simon Willison&#x27;s Weblog, Frontier LLMs&#x27; code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive (Simon Willison/Simon Willison&#x27;s Weblog), 🔬 前沿技术, 前沿模型转向代码驱动视觉生成, 代码工程增强, 今日要闻">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Simon Willison&#x27;s Weblog, Frontier LLMs&#x27; code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive, 🔬 前沿技术, 前沿模型转向代码驱动视觉生成, 代码工程增强, 今日要闻">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/279506367e286c5a">
@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/279506367e286c5a",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "2026 年下半年发布的前沿法学硕士的一个有趣趋势是，他们在视觉推理和创意“设计”方面往往比前辈要好得多。如果您要求这些文本输出模型创建 2D 图像（或 3D 模型，如前面所讨论的），您很可能会得到有用的结果，甚至可能会得到令人印象深刻的美学结果。最重要的是，因为这些图像是使用代码定义的，所以您（或模型）可以对它们进行进一步编辑，而不会出现因文本输入、图像输出模型迭代而产生的任何奇怪情况。\n\n这需要一些迭代，部分原因是 AI Studio 不渲染 SVG，因此模型在没有帮助的情况下无法发现视觉错误。\n\n这是完整的记录，从 AI Studio 导出为 Markdown，因为我找不到一种方法来共享不需要 Google 登录即可查看的会话。\n\nAI Studio 运行 Google 搜索来查找这些数字——我已经检查过了，它们都是正确的。我喜欢它的树枝上有红色的瑞木树果实，因为它们对于繁殖季节至关重要。\n\n无论你是否喜欢这张海报，最重要的是它的一切都是可编辑的。您可以直接编辑 SVG 中的文本，也可以在 Inkscape 或 Adob​​e Illustrator 或 Boxy SVG 中打开它并进行可视化编辑。\n\n我对 SVG 生成的喜爱有据可查，但这并不是唯一的游戏。\n\n连接到编码代理环境的模型可以执行代码来生成图像。这开启了一个全新的可能性领域——生成的图像文件、HTML 和 CSS、2D HTML Canvas 元素、Blender 脚本、WebGPU 着色器、PDF...任何可以由磁盘上的文件或脚本输出表示的图像机制都可以由具有编码代理的模型作为目标。\n\n最近，vibe 游戏开发爆炸式增长的原因之一是 Claude Opus 5.5、GPT-6 Astra 和 Gemini 4 Neon 等模型能够完全通过编写代码来创建质量足够好的游戏资产（3D 模型、纹理、精灵等）。\n\n使用代码构建它们意味着调整、重用和重新混合它们是模型编写更多代码的情况。\n\n大多数AI图像生成工具使用直接输出位图图形的模型。 Stable Diffusion、DALL-E 和 Midjourney 是该领域的早期领导者。在过去的 15 个月里，LLM 驱动的变体出现了，比如 Google 的 Nano Banana 和 OpenAI 的 ChatGPT Images。它们已经能够胜任编辑现有图像和保留细节，这意味着您可以在多个对话轮次中迭代设计，而不会变得一团糟。\n\n他们仍然有其局限性。它们会产生奇怪的故障，当您放大细节时，这些故障就会变得明显。它们直接从模型输出文本形状，这意味着您无法获得与真正的基于字体的排版系统相同的保证一致性。\n\n它们本质上也是扁平的。您可以在文本中描述您想要的更改，或者在图像上绘制注释来描述您想要的内容，但您无法控制单个元素或图层并直接操作它来准确获得您想要的内容。\n\n更新：当我写这篇文章时，这里有一些我没有意识到的创新。例如，Ideogram 4.0 声称通过结构化 JSON 提示实现“边界框布局控制”。\n\n通过生成代码创建的图像解决了所有这些问题。",
-      "wordCount": 1299,
+      "articleBody": "2026 年下半年发布的前沿法学硕士的一个有趣趋势是，他们在视觉推理和创意“设计”方面往往比前辈要好得多。如果您要求这些文本输出模型创建 2D 图像（或 3D 模型，如前面所讨论的），您很可能会得到有用的结果，甚至可能会得到令人印象深刻的美学结果。最重要的是，因为这些图像是使用代码定义的，所以您（或模型）可以对它们进行进一步编辑，而不会出现因文本输入、图像输出模型迭代而产生的任何奇怪情况。\n\n这需要一些迭代，部分原因是 AI Studio 不渲染 SVG，因此模型在没有帮助的情况下无法发现视觉错误。\n\n这是完整的记录，从 AI Studio 导出为 Markdown，因为我找不到一种方法来共享不需要 Google 登录即可查看的会话。\n\nAI Studio 运行 Google 搜索来查找这些数字——我已经检查过了，它们都是正确的。我喜欢它的树枝上有红色的瑞木树果实，因为它们对于繁殖季节至关重要。\n\n无论你是否喜欢这张海报，最重要的是它的一切都是可编辑的。您可以直接编辑 SVG 中的文本，也可以在 Inkscape 或 Adobe Illustrator 或 Boxy SVG 中打开它并进行可视化编辑。\n\n我对 SVG 生成的喜爱有据可查，但这并不是唯一的游戏。\n\n连接到编码代理环境的模型可以执行代码来生成图像。这开启了一个全新的可能性领域——生成的图像文件、HTML 和 CSS、2D HTML Canvas 元素、Blender 脚本、WebGPU 着色器、PDF...任何可以由磁盘上的文件或脚本输出表示的图像机制都可以由具有编码代理的模型作为目标。\n\n最近，vibe 游戏开发爆炸式增长的原因之一是 Claude Opus 5.5、GPT-6 Astra 和 Gemini 4 Neon 等模型能够完全通过编写代码来创建质量足够好的游戏资产（3D 模型、纹理、精灵等）。\n\n使用代码构建它们意味着调整、重用和重新混合它们是模型编写更多代码的情况。\n\n大多数AI图像生成工具使用直接输出位图图形的模型。 Stable Diffusion、DALL-E 和 Midjourney 是该领域的早期领导者。在过去的 15 个月里，LLM 驱动的变体出现了，比如 Google 的 Nano Banana 和 OpenAI 的 ChatGPT Images。它们已经能够胜任编辑现有图像和保留细节，这意味着您可以在多个对话轮次中迭代设计，而不会变得一团糟。\n\n他们仍然有其局限性。它们会产生奇怪的故障，当您放大细节时，这些故障就会变得明显。它们直接从模型输出文本形状，这意味着您无法获得与真正的基于字体的排版系统相同的保证一致性。\n\n它们本质上也是扁平的。您可以在文本中描述您想要的更改，或者在图像上绘制注释来描述您想要的内容，但您无法控制单个元素或图层并直接操作它来准确获得您想要的内容。\n\n更新：当我写这篇文章时，这里有一些我没有意识到的创新。例如，Ideogram 4.0 声称通过结构化 JSON 提示实现“边界框布局控制”。\n\n通过生成代码创建的图像解决了所有这些问题。",
+      "wordCount": 1297,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Simon Willison's Weblog, Google, Anthropic, Claude, Large Language Model",
       "isBasedOn": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/?ref=ainewsradar",
       "about": [
@@ -301,7 +301,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AI Studio 运行 Google 搜索来查找这些数字——我已经检查过了，它们都是正确的。我喜欢它的树枝上有红色的瑞木树果实，因为它们对于繁殖季节至关重要。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">无论你是否喜欢这张海报，最重要的是它的一切都是可编辑的。您可以直接编辑 SVG 中的文本，也可以在 Inkscape 或 Adob​​e Illustrator 或 Boxy SVG 中打开它并进行可视化编辑。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">无论你是否喜欢这张海报，最重要的是它的一切都是可编辑的。您可以直接编辑 SVG 中的文本，也可以在 Inkscape 或 Adobe Illustrator 或 Boxy SVG 中打开它并进行可视化编辑。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我对 SVG 生成的喜爱有据可查，但这并不是唯一的游戏。</p>
 

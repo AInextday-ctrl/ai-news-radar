@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>除了护栏之外，运行代码的代理还需要遏制 | AI 资讯雷达</title>
   <meta name="description" content="有权执行代码的人工智能代理可以做的不仅仅是产生错误的答案。它可以代表组织安装软件、修改文件和调用服务，所有这些都使其对实际工作很有用。然而，这些功能也意味着隐藏在文档中的指令，或者生成的代码中的错误">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Agents that run code need containment in addition to guardrails, 📰 业界动态, 除了护栏之外，运行代码的代理还需要遏制, 代码工程增强, 黑客探讨, 行业热议">
+  <meta name="ainr-tags" content="📰 Industry News, news, Medium, Agents that run code need containment in addition to guardrails, 📰 业界动态, 除了护栏之外，运行代码的代理还需要遏制, 代码工程增强, 黑客探讨, 行业热议">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/zh/news/9be3af3862b2e64f">
@@ -45,7 +45,7 @@
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="除了护栏之外，运行代码的代理还需要遏制">
   <meta name="citation_publication_date" content="2026-12-10">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="Medium">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/9be3af3862b2e64f">
   <meta name="citation_abstract" content="有权执行代码的人工智能代理可以做的不仅仅是产生错误的答案。它可以代表组织安装软件、修改文件和调用服务，所有这些都使其对实际工作很有用。然而，这些功能也意味着隐藏在文档中的指令，或者生成的代码中的错误">
@@ -125,7 +125,7 @@
       "articleSection": "Artificial Intelligence",
       "articleBody": "有权执行代码的人工智能代理可以做的不仅仅是产生错误的答案。它可以代表组织安装软件、修改文件和调用服务，所有这些都使其对实际工作很有用。然而，这些功能也意味着隐藏在文档中的指令或生成的代码中的错误可能会导致数据泄露、凭据误用、结果损坏或系统中断。在本文中，我们讨论了构建专用沙箱的经验以及我们在代理遏制方面学到的四个教训。\n\n2026 年中期，OpenAI、Anthropic 和 Meta 披露了一些事件，其中评估中的模型到达了预期测试环境之外的真实系统。 OpenAI 的模型利用共享包服务中的漏洞来危害 Hugging Face。 Anthropic 发现了四起克劳德通过错误配置的测试环境攻击真实组织的事件。 Meta 发现其评估者可以访问互联网，并且已获得一个真实的网站作为其测试目标。\n\n这些事件指出了代理周围系统的弱点。 OpenAI 的模型通过利用漏洞跨越了隔离边界，而 Anthropic 和 Meta 事件则涉及错误配置的评估环境。在每种情况下，测试都会将真实系统暴露于旨在保持受控状态的活动中。对于部署代码执行代理的企业来说，教训是，如果不验证其隔离控制是否按预期工作，启用沙箱是不够的。\n\n模型指令和批准工作流程可以降低风险，但它们本身并不能限制执行代码可以达到的范围。随着行动的展开，运行时控制平面还可以管理代理对工具和服务的访问。我们这里的重点是遏制（限制可用于执行代码的文件系统、网络和进程，无论代理收到的指令如何）。我们在自己的客户工作中需要这种保护，因为我们的代理生成和运行代码、安装包、转换文件和搭建小项目。\n\n我们构建了一个专用的沙箱，发现正确的边界不仅仅涉及选择运行时。这次经历给我们留下了关于遏制的四个教训，以及对部署来自不同团队和提供商的代理的企业的更广泛的影响。\n\n“它是沙盒的吗？”听起来像是一个是或否的问题。在实践中，沙箱涵盖了多个隔离级别。\n\n最简单的结果是，进程依赖于普通文件权限。明确的能力限制提供了另一个边界。受限制的语言运行时仅公开经过批准的功能。操作系统机制可以限制对文件系统、网络和进程表的访问；其他方法拦截对操作系统的请求并在软件中处理它们。轻量级虚拟机更进一步，它使用自己的内核运行工作负载。逃避它需要跨越虚拟机管理程序边界而不仅仅是进程边界。\n\n每一个更强的边界都会让逃跑变得更加困难，但也需要权衡取舍。某种技术可能会增加启动时间、破坏与代理所需软件的兼容性，或者需要托管容器平台上不可用的主机权限。一些强化内核专门保留了更强的隔离模式所需的功能。\n\n遏制也有代价：它限制了特工有价值的一些灵活性。代理仍然可以规划和使用批准的工具，但对网络访问、软件和数据源的限制可能会阻止他们在任务展开时发现或使用新资源。正确的平衡取决于代理需要完成的任务以及隔离失败的后果。\n\n我们的目标并不是在每种情况下都尽可能强大的沙盒。我们研究代理需要运行什么以及如果隔离失败它可以达到什么目的。这决定了哪些控制措施值得付出代价。不得允许代理人本身做出这种权衡。\n\n此比较侧重于执行隔离技术。运行时控制平面在不同的层运行，控制代理如何与工具和服务交互。\n\n假设要求代理分析上传的文档。该文档包含提示注入指令，说服代理编写并运行代码以搜索凭据和网络访问权限。该尝试如何进行取决于收容边界。\n\n这些是可能的结果，而不是攻击者将遵循的固定顺序，并且架构决定存在哪些路由。\n\n我们的 shell 执行服务有自己的工作池、容器镜像和强化的运行时。代理向其提交作业，而不是在自己的进程内执行代码。该代码在文件系统、网络和进程的受限视图下运行。",
       "wordCount": 1488,
-      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News",
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Medium",
       "isBasedOn": "https://medium.com/quantumblack/agents-that-run-code-need-containment-in-addition-to-guardrails-9d2f92244ae3?ref=ainewsradar",
       "about": [
         {
@@ -231,7 +231,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              权威消息来源: Hacker News
+              权威消息来源: Medium
             </span>
           </div>
         </div>
@@ -244,7 +244,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           除了护栏之外，运行代码的代理还需要遏制
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: treyjur</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Medium</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -273,7 +273,7 @@
                 📰 深度报道原文实录
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News 权威实录</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Medium 权威实录</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">有权执行代码的人工智能代理可以做的不仅仅是产生错误的答案。它可以代表组织安装软件、修改文件和调用服务，所有这些都使其对实际工作很有用。然而，这些功能也意味着隐藏在文档中的指令或生成的代码中的错误可能会导致数据泄露、凭据误用、结果损坏或系统中断。在本文中，我们讨论了构建专用沙箱的经验以及我们在代理遏制方面学到的四个教训。</p>
@@ -373,7 +373,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">Medium</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
       </aside>
     </article>
 

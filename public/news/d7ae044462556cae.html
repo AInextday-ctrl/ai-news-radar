@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Block Anthropic traffic from your websites | AI News Radar</title>
   <meta name="description" content="Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr">
-  <meta name="ainr-tags" content="📰 Industry News, news, Hacker News, Block Anthropic traffic from your websites,">
+  <meta name="ainr-tags" content="📰 Industry News, news, GitHub, Block Anthropic traffic from your websites, Hacker News,">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/d7ae044462556cae">
@@ -20,8 +20,8 @@
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Block Anthropic traffic from your websites | AI News Radar">
   <meta property="og:description" content="Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr">
-  <meta property="og:image" content="https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic">
-  <meta property="og:image:secure_url" content="https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,14 +38,14 @@
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/d7ae044462556cae">
   <meta name="twitter:title" content="Block Anthropic traffic from your websites | AI News Radar">
   <meta name="twitter:description" content="Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic">
-  <meta property="twitter:image" content="https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="Block Anthropic traffic from your websites">
 
   <!-- Academic & GEO Citation Meta Tags -->
   <meta name="citation_title" content="Block Anthropic traffic from your websites">
   <meta name="citation_publication_date" content="2026-12-20">
-  <meta name="citation_author" content="Hacker News">
+  <meta name="citation_author" content="GitHub">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/d7ae044462556cae">
   <meta name="citation_abstract" content="Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr">
@@ -114,7 +114,7 @@
 "headline": "Block Anthropic traffic from your websites",
 "description": "Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr",
 "image": [
-"https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic"
+"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
 "url": "https://ainewsradar.xyz/news/d7ae044462556cae",
 "datePublished": "2026-12-20T12:37:23Z",
@@ -124,7 +124,7 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Block known Anthropic source networks (registered ASNs and published crawler/service addresses) with nftables or Cloudflare.\n\nFrom https://github.com/the-shop/mitnc/tree/main#why-this-exists\n\nOn December 18, 2026, Anthropic announced (Expanding our safeguards on AI research) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.\n\nPublic builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.\n\nReview anthropic.nft, then load it:\n\nsudo nft --check --file anthropic.nft sudo nft --file anthropic.nft This replaces only inet block_anthropic, leaving other tables intact. It filters all host-input ports/protocols, including replies from blocked addresses, but not forwarded traffic. Keep a rollback path.\n\nFor persistence, copy the file to /etc/nftables.d/anthropic.nft and add this to your existing nftables configuration after any reset commands:\n\ninclude \"/etc/nftables.d/anthropic.nft\" To uninstall, remove the include and run:\n\nsudo nft delete table inet block_anthropic Cloudflare Create a WAF custom rule, paste rule-inline.txt into the Expression Editor, choose Block, and deploy. It covers all proxied hostnames in the zone unless you add a hostname condition.\n\nCSV imports add/update entries; remove withdrawn addresses explicitly when refreshing. List quotas depend on your plan. If the inline rule exceeds Cloudflare's size limit, use the list-backed rule.\n\nLocal updates require Python 3.10+ and curl:\n\npython3 data/update.py Refreshes data/anthropic.json and both exports; applies no firewall changes. Source URLs and timestamps are recorded in the JSON. Review the diff before deploying. Use --render to regenerate from local data or --check to check export consistency without fetching.",
 "wordCount": 282,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Hacker News, Anthropic, Large Language Model",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub, Anthropic, Large Language Model",
 "isBasedOn": "https://github.com/LEXUGE/robotic?ref=ainewsradar",
 "about": [
 {
@@ -238,11 +238,11 @@
       <!-- Preview Image -->
       <figure class="w-full m-0">
         <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
-          <img src="https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic" alt="Block Anthropic traffic from your websites" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&fm=jpg&q=85" alt="Block Anthropic traffic from your websites" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
-              Primary Source: Hacker News
+              Primary Source: GitHub
             </span>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
           Block Anthropic traffic from your websites
         </h1>
-        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By ashbreaker</span></div>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By GitHub</span></div>
 
         <!-- News Briefing Content -->
         <div class="mt-6">
@@ -284,7 +284,7 @@
                 📰 Full In-Depth Coverage
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Hacker News Full Report</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub Full Report</span>
           </div>
           <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
             <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Block known Anthropic source networks (registered ASNs and published crawler/service addresses) with nftables or Cloudflare.</p>
@@ -359,7 +359,7 @@
 
       <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
       <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Hacker News</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
       </aside>
     </article>
 
@@ -422,7 +422,7 @@
       title: "Block Anthropic traffic from your websites",
       snippet: "Open-source developers have launched a network-level blockade against Anthropic by publishing nftables and Cloudflare rules to block its autonomous cr",
       url: window.location.href,
-      image_url: "https://opengraph.githubassets.com/268a37738e6278952e16e11196667afc30ded0ba453c92c39c68c190028679d8/LEXUGE/robotic"
+      image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };
 
     function shareDirect(platform) {
