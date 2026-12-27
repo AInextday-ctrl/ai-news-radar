@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-27 09:18:36 UTC",
+  "generated_at": "2026-12-27 10:18:51 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-27 09:18:36 UTC",
+      "updated_at": "2026-12-27 10:18:51 UTC",
       "headline_item": {
-        "id": "e7775258c18643d8",
+        "id": "8a7edbe53eb1f9f4",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "要了解人工智能在 2026 年的飞跃，请观看它玩这些游戏",
-        "title_en": "To Understand A.I.’s Leap Forward in 2026, Watch It Play These Games",
-        "source": "The New York Times",
-        "author": "Dylan Freedman",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_6705460f9d2661bc.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_6705460f9d2661bc.jpg",
-        "published_at": "2026-12-27T07:01:41+00:00",
-        "url": "https://www.nytimes.com/2026/12/24/science/ai-2026-puzzle-games.html",
-        "event_summary_zh": "今年人工智能取得的成就令人难以置信。其中一些已经成为数周的头条新闻，例如 OpenAI 和 Anthropic 使用其模型的内部版本来解决价值数百万美元的数学问题并引发网络安全恐慌。其他人则采取了令人瞠目结舌的社交内容形式",
-        "event_summary_en": "The achievements of artificial intelligence this year have been hard to believe. Some have generated weeks of headlines, like when OpenAI and Anthropic used internal versions of their models to solve million-dollar math problems and ignite cybersecurity scares. Others took the form of jaw-dropping content for social media, as people used the latest A.I. models to construct detailed 3-D models, produce original video games and even animate catchy music videos. So where did all that progress come",
+        "title_zh": "Pangram AI检测工具漏洞频出",
+        "title_en": "Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
+        "published_at": "2026-12-27T09:50:42+00:00",
+        "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/",
+        "event_summary_zh": "XDA Developers编辑Adam Conway测试发现，Pangram的AI文本检测工具极易受标点符号、粘贴方式及语音转文字等因素干扰，判定准确度存疑",
+        "event_summary_en": "XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions. These findings demonstrate that current commercial AI detection tools lack fundamental robustness and should not be relied upon as definitive evidence for academic or compliance audits.",
         "core_facts_zh": [
-          "【核心事件】美国证券交易委员会 (SEC)：要了解人工智能在 2026 年的飞跃，请观看它玩这些游戏",
-          "【起因与机理】其中一些已经成为数周的头条新闻，例如 OpenAI 和 Anthropic 使用其模型的内部版本来解决价值数百万美元的数学问题并引发网络安全恐慌。",
-          "【核心事实细节】要了解人工智能在 2026 年的飞跃，请观看它玩这些游戏。",
-          "【行业研判】其他人则采取了社交媒体上令人瞠目结舌的内容形式，因为人们使用最新的。"
+          "【核心事件】XDA Developers编辑Adam Conway：测试并披露Pangram的AI文本检测工具存在严重误判与版本不一致问题",
+          "【起因与机理】验证商用AI内容检测工具在复杂输入条件下的实际可靠性",
+          "【关键数据与实测】测试显示，该工具会将人类使用语音备忘录听写并经人工修改的文本误判为100%由AI生成，且不同软件版本（如4.1与4.2版本）会对同一文本给出截然相反的判定结果。",
+          "【涉及范围与推进】产业启示：黑盒AI检测工具鲁棒性不足，不宜将其作为严肃调查或合规裁决的唯一依据。"
         ],
         "core_facts_en": [
-          "[Core Event] Dylan Freedman: To Understand A.I.’s Leap Forward in 2026, Watch It Play These Games",
-          "[Root Cause & Mechanism] Others took the form of jaw-dropping content for social media, as people used the latest A.I.",
-          "[Key Fact Detail] To Understand A.I.’s Leap Forward in 2026, Watch It Play These Games.",
-          "[Industry Analysis] So where did all that progress come."
+          "[Core Event] Adam Conway, Editor at XDA Developers (Software testing environment): Disclosed severe misclassifications and version inconsistencies in Pangram's AI text detector",
+          "[Root Cause & Mechanism] To evaluate the real-world reliability of commercial AI content detection tools under complex inputs",
+          "[Key Metrics] XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions.",
+          "[Scope & Next Steps] Industry takeaway: Black-box AI detectors lack robustness and should not serve as sole evidence for serious investigations."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "文本级AI检测工具在底层统计学特征上长期面临“时间漂移”与输入扰动失效的困境。版本间判定结果的剧烈摆动证明，基于浅层困惑度和概率分布的黑盒检测方案无法适应多变的实际应用场景，企业和机构盲目依赖其判定结果将面临极高的合规与法律误判风险。",
+        "industry_impact_en": "Text-level AI detectors consistently struggle with temporal drift and input perturbation at the statistical feature layer. The wild fluctuations in verdicts between software versions prove that black-box detection schemes based on superficial perplexity and probability distributions cannot adapt to real-world complexities, exposing organizations relying on them to severe compliance risks."
       },
       "headlines": [
+        {
+          "id": "8a7edbe53eb1f9f4",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Pangram AI检测工具漏洞频出",
+          "title_en": "Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
+          "published_at": "2026-12-27T09:50:42+00:00",
+          "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/",
+          "event_summary_zh": "XDA Developers编辑Adam Conway测试发现，Pangram的AI文本检测工具极易受标点符号、粘贴方式及语音转文字等因素干扰，判定准确度存疑",
+          "event_summary_en": "XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions. These findings demonstrate that current commercial AI detection tools lack fundamental robustness and should not be relied upon as definitive evidence for academic or compliance audits.",
+          "core_facts_zh": [
+            "【核心事件】XDA Developers编辑Adam Conway：测试并披露Pangram的AI文本检测工具存在严重误判与版本不一致问题",
+            "【起因与机理】验证商用AI内容检测工具在复杂输入条件下的实际可靠性",
+            "【关键数据与实测】测试显示，该工具会将人类使用语音备忘录听写并经人工修改的文本误判为100%由AI生成，且不同软件版本（如4.1与4.2版本）会对同一文本给出截然相反的判定结果。",
+            "【涉及范围与推进】产业启示：黑盒AI检测工具鲁棒性不足，不宜将其作为严肃调查或合规裁决的唯一依据。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Adam Conway, Editor at XDA Developers (Software testing environment): Disclosed severe misclassifications and version inconsistencies in Pangram's AI text detector",
+            "[Root Cause & Mechanism] To evaluate the real-world reliability of commercial AI content detection tools under complex inputs",
+            "[Key Metrics] XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions.",
+            "[Scope & Next Steps] Industry takeaway: Black-box AI detectors lack robustness and should not serve as sole evidence for serious investigations."
+          ],
+          "industry_impact_zh": "文本级AI检测工具在底层统计学特征上长期面临“时间漂移”与输入扰动失效的困境。版本间判定结果的剧烈摆动证明，基于浅层困惑度和概率分布的黑盒检测方案无法适应多变的实际应用场景，企业和机构盲目依赖其判定结果将面临极高的合规与法律误判风险。",
+          "industry_impact_en": "Text-level AI detectors consistently struggle with temporal drift and input perturbation at the statistical feature layer. The wild fluctuations in verdicts between software versions prove that black-box detection schemes based on superficial perplexity and probability distributions cannot adapt to real-world complexities, exposing organizations relying on them to severe compliance risks."
+        },
         {
           "id": "e7775258c18643d8",
           "tag_zh": "📰 业界动态",
@@ -68,7 +97,7 @@
           "id": "a221293a8782e647",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "平安夜中国第三方支付账户遭遇AI辅助黑客攻击",
+          "title_zh": "中国第三方支付遭遇AI辅助网络攻击",
           "title_en": "China Payment Accounts Hit in Christmas Eve Cyberattacks: Caixin",
           "source": "Bloomberg",
           "author": "Bloomberg News",
@@ -76,77 +105,125 @@
           "image_url": "https://ainewsradar.xyz/images/bloomberg_china-payment-accounts-hit-in-christmas-.jpg",
           "published_at": "2026-12-27T06:30:45+00:00",
           "url": "https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
-          "event_summary_zh": "2026年12月24日夜间，中国50多家第三方支付机构的银企直连结算端口遭遇网络攻击，数百万企业资金被转移，这是中国内地首次遭遇全球金融系统AI辅助攻击浪潮",
-          "event_summary_en": "On Christmas Eve 2026, settlement accounts at bank-enterprise direct-connection ports of over 50 Chinese third-party payment institutions suffered cyberattacks, resulting in millions of yuan in corporate funds being diverted. Attackers exploited vulnerabilities in enterprise ERP and OA systems to modify code and dispatch unauthorized transfer instructions, marking mainland China's first encounter with the global wave of AI-assisted financial cyberattacks.",
+          "event_summary_zh": "平安夜中国逾50家第三方支付机构的银企直连端口遭遇黑客利用ERP漏洞攻击，数百万资金被盗，为国内首起AI辅助金融攻击事件",
+          "event_summary_en": "On the night of December 24, mainland China experienced its first wave of AI-assisted cyberattacks targeting financial systems, hitting bank-enterprise direct-connection ports across over 50 third-party payment institutions. Attackers exploited vulnerabilities in Enterprise Resource Planning (ERP) and Office Automation (OA) systems to modify code and bypass China UnionPay, sending direct transfer instructions to banks and siphoning millions of yuan from corporate accounts. This incident exposed severe regulatory blind spots regarding fourth-party payment agents and prompted financial regulators to issue urgent risk advisories.",
           "core_facts_zh": [
-            "【核心事件】中国50多家第三方支付机构、相关企业、第四方代理机构在中国内地第三方支付与银企直连结算系统：遭遇AI辅助网络攻击，通过企业ERP及银企直连漏洞转移数百万企业资金",
-            "【起因与机理】利用企业软件免手动登录的自动化传输便利性，规避传统风控并直连银行资金池",
-            "【核心事实细节】超过50家中国第三方支付机构的银企直连端口在平安夜遭到黑客入侵与资金转移。",
-            "【各方立场与态度】凸显金融机构供应链端及自动化传输渠道在AI辅助攻击下的合规防御盲区。"
+            "【核心事件】中国50余家第三方支付机构及受害企业在中国大陆金融支付系统与银企直连端口：利用ERP系统漏洞篡改代码进行非法资金划转，数百万资金被盗",
+            "【起因与机理】第四方支付代理商接口安全标准不合规及AI辅助漏洞利用工具的泛滥",
+            "【核心事实细节】事件核心：平安夜超50家第三方支付机构银企直连端口遭黑客攻击，数百万资金被盗。",
+            "【行业影响与走向】行业影响与后续：暴露出第四方代理机构的安全合规隐患，监管部门已紧急下发风险预警。"
           ],
           "core_facts_en": [
-            "[Core Event] Over 50 Chinese third-party payment institutions and corporate entities: Suffered AI-assisted cyberattacks, diverting millions of corporate funds via ERP and direct-connection vulnerabilities",
-            "[Root Cause & Mechanism] Exploiting the automated, password-free transmission convenience of enterprise financial software to bypass manual log-in controls",
-            "[Key Fact Detail] Over 50 Chinese third-party payment ports breached with corporate funds diverted on Christmas Eve.",
-            "[Industry Impact & Outlook] Highlights severe compliance and defense blind spots in financial supply chains under AI-assisted cyber threats."
+            "[Core Event] Over 50 Chinese third-party payment institutions and affected enterprises: Exploited ERP vulnerabilities to alter code for unauthorized fund transfers, siphoning millions of yuan",
+            "[Root Cause & Mechanism] Substandard security protocols at fourth-party payment agents and proliferation of AI-assisted exploit tools",
+            "[Key Fact Detail] Core incident: Bank-enterprise direct ports of 50+ third-party payment institutions attacked on Christmas Eve, millions stolen.",
+            "[Industry Impact & Outlook] Industry impact & outlook: Exposed security vulnerabilities of fourth-party agents, prompting urgent regulatory risk advisories."
           ],
-          "industry_impact_zh": "此次事件暴露出银企直连及第四方转售渠道在自动化协同下的系统性安全脆弱点，当AI辅助漏洞挖掘与高权限自动化工具结合时，传统企业资源计划（ERP）系统的供应链边界防御已面临严峻考验。金融监管机构亟需将穿透式监管延伸至非持牌的中间代理环节，重构直连端口的动态行为验签机制。",
-          "industry_impact_en": "This incident exposes systemic vulnerabilities in bank-enterprise direct connection and fourth-party reseller channels under automated workflows. As AI-assisted exploit generation merges with high-privilege corporate software, traditional ERP perimeter defenses face severe challenges, demanding an extension of penetrating financial regulations to non-licensed intermediaries."
-        },
-        {
-          "id": "53038536ded57544",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "奶牛监控和“首席氛围官”：公司如何拥抱人工智能",
-          "title_en": "Cow monitoring and a ‘chief vibes officer’: how companies are embracing AI",
-          "source": "Financial Times",
-          "author": "Financial Times",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-27T05:00:20+00:00",
-          "url": "https://www.ft.com/content/fe522b3b-fbcd-4ab4-8e77-f10e82a4ee13",
-          "event_summary_zh": "企业在这一年里都在吹嘘他们对这项技术的使用，从更快乐的鸡到更友善的员工",
-          "event_summary_en": "Businesses spent the year boasting about their use of the technology, from happier chickens to friendlier staff",
-          "core_facts_zh": [
-            "【核心事件】奶牛监控和“首席氛围官”：公司如何拥抱人工智能",
-            "【核心事实细节】企业在这一年里都在吹嘘他们对这项技术的使用，从更快乐的鸡到更友善的员工。",
-            "【核心事实细节】企业花了一年的时间吹嘘他们对这项技术的使用，从更快乐的鸡到更友善的员工。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Cow monitoring and a ‘chief vibes officer’: how companies are embracing AI",
-            "[Context & Motivation] Businesses spent the year boasting about their use of the technology, from happier chickens to friendlier staff.",
-            "[Key Fact Detail] Businesses spent the year boasting about their use of the technology, from happier chickens to friendlier staff."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "银企直连端口的自动化与便捷性在提升企业资金周转效率的同时，也将其暴露于极高的系统性安全风险之中。第四方代理服务商长期存在的安全合规监管真空，叠加生成式AI技术在漏洞挖掘与自动化攻击链构造上的赋能，正迫使金融机构将合规防线从传统边界安全迅速向应用层代码审计与供应链安全延伸。",
+          "industry_impact_en": "While the automation and convenience of bank-enterprise direct connections enhance corporate capital efficiency, they expose institutions to systemic security risks. The long-standing regulatory vacuum surrounding fourth-party agents, combined with generative AI empowering vulnerability discovery and automated exploit chains, forces financial institutions to extend compliance defenses from traditional perimeter security to application code auditing and supply chain security."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-27 09:18:41 UTC",
-      "author": "hakimieiqbal",
-      "author_handle": "@hakimieiqbal",
-      "author_role_zh": "AI 极客 / 社区开发者",
+      "updated_at": "2026-12-27 10:18:56 UTC",
+      "author": "@emberclips_ai",
+      "author_handle": "@emberclips_ai",
+      "author_role_zh": "AI 先锋观察者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2069346359296102400/-Pjssq32_200x200.jpg",
-      "url": "https://x.com/hakimieiqbal/status/2136795505153790096",
-      "published_at": "2026-12-26T12:05:22+00:00",
-      "quote_zh": "这个免费的交互式工具向您准确展示了真实的水着色器在游戏中的工作原理。\n\n它称为 Water Shader Lab，使用 Three.js 构建。\n\n您不必无休止地提示您的人工智能编码代理“让水看起来更真实”，您可以尝试单独的效果并了解每个效果的实际作用。\n\n该演示可让您探索：\n\n- 传输：有多少光穿过水\n- 吸收：颜色如何随深度变化\n- 倒影：环境如何呈现在水面上\n- 菲涅尔效应：反射如何随视角变化\n- 折射：水下物体如何显得扭曲\n- 波浪位移：波纹如何使水面变形\n- 表面法线：无需额外几何体的精细细节\n- 焦散：水下移动光图案\n- 泡沫和喷雾：气泡、飞溅和液滴\n- 阻尼：波浪稳定的速度\n- 弯月面：水如何围绕物体弯曲\n\n您可以单独切换效果并查看它们如何改变结果。\n\n最好的部分？\n\n源代码是可用的，因此您可以自己尝试着色器或将项目提供给您的 AI 编码代理。\n\n对于任何使用 Claude Code、Codex 或其他 AI 工具构建游戏的人来说，这是一本有用的参考。\n\n别再猜测是什么让水看起来更真实了。开始了解它是如何工作的。",
-      "quote_en": "This FREE interactive tool shows you exactly how realistic water shaders work in games.\n\nIt's called Water Shader Lab, built with Three.js.\n\nInstead of endlessly prompting your AI coding agent to \"make the water look more realistic,\" you can experiment with individual effects and understand what each one actually does.\n\nThe demo lets you explore:\n\n- Transmission: How much light passes through water\n- Absorption: How colors change with depth\n- Reflections: How the environment appears on the water's surface\n- Fresnel effect: How reflections change with viewing angle\n- Refraction: How underwater objects appear distorted\n- Wave displacement: How ripples deform the water surface\n- Surface normals: Fine details without extra geometry\n- Caustics: Moving light patterns underwater\n- Foam and spray: Bubbles, splashes, and droplets\n- Damping: How quickly waves settle\n- Meniscus: How water curves around objects\n\nYou can toggle effects individually and see how they change the result.\n\nThe best part?\n\nThe source code is available, so you can experiment with the shaders yourself or give the project to your AI coding agent.\n\nA useful reference for anyone building games with Claude Code, Codex, or other AI tools.\n\nStop guessing what makes water look realistic. Start understanding how it works.",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2129357079395586049/5yZ4BVTe_200x200.jpg",
+      "url": "https://x.com/emberclips_ai/status/2136980189309485546",
+      "published_at": "2026-12-27T00:19:14+00:00",
+      "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
+      "quote_en": "I just turned Homer’s 2800-year-old Iliad into a 1.5 hour anime using Higgsfield\n\nI fed Claude Opus 5.6 all 24 books in the original Ancient Greek. It translated 15,693 lines into Japanese and animated scene by scene with Higgsfield MCP using Anime Studio\n\nTotal spend: ~$11,000 (this one was hard to edit)\n\nWhat should I turn into anime next?",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "75.5k",
-        "likes": "6.8k",
-        "comments": "62",
-        "retweets": "194",
+        "views": "282.9k",
+        "likes": "6.9k",
+        "comments": "536",
+        "retweets": "990",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "94fd0955dcae8734",
+          "name": "@emberclips_ai",
+          "handle": "@emberclips_ai",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2129357079395586049/5yZ4BVTe_200x200.jpg",
+          "topic_zh": "@emberclips_ai 动",
+          "topic_en": "@emberclips_ai",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 159.08,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2136975941255454720/vid/avc1/2200x940/41Jf7omLBGFroxh_.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
+          "event_context_en": "",
+          "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
+          "quote_en": "I just turned Homer’s 2800-year-old Iliad into a 1.5 hour anime using Higgsfield\n\nI fed Claude Opus 5.6 all 24 books in the original Ancient Greek. It translated 15,693 lines into Japanese and animated scene by scene with Higgsfield MCP using Anime Studio\n\nTotal spend: ~$11,000 (this one was hard to edit)\n\nWhat should I turn into anime next?",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "282.9k",
+            "likes": "6.9k",
+            "comments": "536",
+            "retweets": "990",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-27T00:19:14+00:00",
+          "url": "https://x.com/emberclips_ai/status/2136980189309485546"
+        },
+        {
+          "id": "viral_f445df349d378b1b",
+          "name": "madmadhere",
+          "handle": "@madmadhere",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2092258921339924480/stOXETUy_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 152.12,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
+            "https://pbs.twimg.com/amplify_video_thumb/2136139502632710144/img/P_fF5voZFGSafrLV.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2136973896171622400/vid/avc1/2520x1080/Y9OZBB_DLlSRx3pd.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "定义故事和视觉风格\n> 为每个场景创建参考表\n> 让克劳德将导演的笔记变成逐个镜头的提示\n> 使用 Claude 自动生成场景并进行初始编辑 > 让 Opus 扫描每一帧并使用 @higgsfield 上的 Muse Image 2 修复视觉故障\n> 在 Claude 中运行 /sfx 自动同步 Epidemic Sound 的音效\n\n近 8 分钟的动画，由 65 个生成片段和超过 250 个剪辑组成：",
+          "event_context_en": "",
+          "quote_zh": "Claude Opus 5.6 将艾萨克·牛顿的生活重新想象为一部 7.5 分钟的动画\n\n以下是自动化工作流程的方法：\n\n> 通过 Higgsfield MCP 将 Claude 连接到 Higgsfield Anime Studio\n> 定义故事和视觉风格\n> 为每个场景创建参考表\n> 让克劳德将导演的笔记变成逐个镜头的提示\n> 使用 Claude 自动生成场景并进行初始编辑 > 让 Opus 扫描每一帧并使用 @higgsfield 上的 Muse Image 2 修复视觉故障\n> 在 Claude 中运行 /sfx 自动同步 Epidemic Sound 的音效\n\n近 8 分钟的动画，由 65 个生成片段和超过 250 个剪辑组成：",
+          "quote_en": "Claude Opus 5.6 reimagined Isaac Newton’s life as a 7.5-minute anime\n\nhere's how to automate the workflow:\n\n> connect Claude to Higgsfield Anime Studio via Higgsfield MCP\n> define the story and visual style\n> create a reference sheet for each scene\n> let Claude turn director’s notes into shot-by-shot prompts\n> automate scene generation and initial editing with Claude > let Opus scan each frame and fix visual glitches using Muse Image 2 on @higgsfield\n> run /sfx in Claude to automatically sync sound effects from Epidemic Sound\n\nAlmost 8 minutes of anime, built from 65 generated takes and over 250 cuts:",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "22.5k",
+            "likes": "1.6k",
+            "comments": "26",
+            "retweets": "37",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-26T23:56:24+00:00",
+          "url": "https://x.com/madmadhere/status/2136974442999755164"
+        },
         {
           "id": "viral_45380ad9a851de10",
           "name": "hakimieiqbal",
@@ -158,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.1,
+          "value_score": 147.4,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg"
@@ -195,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.43,
+          "value_score": 146.73,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg"
@@ -232,7 +309,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.36,
+          "value_score": 146.66,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136839705845186560/img/da6cZRCrNR0ZlBKd.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136839705845186560/img/da6cZRCrNR0ZlBKd.jpg"
@@ -257,86 +334,12 @@
           },
           "published_at": "2026-12-26T15:01:09+00:00",
           "url": "https://x.com/petergyang/status/2136839739886154153"
-        },
-        {
-          "id": "viral_8641934ba4ea33eb",
-          "name": "ElevenCreative",
-          "handle": "@ElevenCreative",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2110016972675313664/eJKx5JcM_200x200.jpg",
-          "topic_zh": "ElevenCreative 动",
-          "topic_en": "ElevenCreative",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 146.96,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136880976932507648/img/kVm0xwOMQqvqx4lV.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2136880976932507648/img/kVm0xwOMQqvqx4lV.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2136880976932507648/vid/avc1/1080x1350/03v0Mw-mIX6U1sG5.mp4?tag=16",
-          "has_video": true,
-          "event_context_zh": "er 中构建并装配 3D 脸部。\n- 使用该装备视频作为 Seedance 2.5 一代的参考。",
-          "event_context_en": "",
-          "quote_zh": "Claude Opus 5.6 和 ElevenCreative MCP 让您可以逐秒控制角色的面部表情。\n\n- ElevenCreative MCP 为您的角色制作特写肖像。\n- Claude 通过 Blender MCP 在 Blender 中构建并装配 3D 脸部。\n- 使用该装备视频作为 Seedance 2.5 一代的参考。",
-          "quote_en": "Claude Opus 5.6 and ElevenCreative MCP let you direct a character's facial expressions, second by second.\n\n- ElevenCreative MCP makes a close-up portrait of your character.\n- Claude builds and rigs a 3D face in Blender through the Blender MCP.\n- Use that rig video as the reference for your Seedance 2.5 generation.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "29.5k",
-            "likes": "3.0k",
-            "comments": "37",
-            "retweets": "84",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-26T17:45:06+00:00",
-          "url": "https://x.com/ElevenCreative/status/2136881001716744524"
-        },
-        {
-          "id": "viral_56b827afae2ca086",
-          "name": "MiguelMaestroIA",
-          "handle": "@MiguelMaestroIA",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2121113026321350656/54p_Gon-_200x200.jpg",
-          "topic_zh": "MiguelMaestroIA ",
-          "topic_en": "MiguelMaestroIA",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 145.26,
-          "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2137097183895699456/pu/img/W_G-xVluNRCu5vB5.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/ext_tw_video_thumb/2137097183895699456/pu/img/W_G-xVluNRCu5vB5.jpg"
-          ],
-          "video_url": "https://video.twimg.com/ext_tw_video/2137097183895699456/pu/vid/avc1/1920x1080/CAVH0_yGmdeLeCIA.mp4?tag=14",
-          "has_video": true,
-          "event_context_zh": "Seedance 2.6 和 Seedance 2.6 Flash 现已在 CapCut Web 上的视频编辑器和 Video Studio 中提供。对于探索更雄心勃勃的想法的 AI 视频创作者来说，完整的 Seedance 2.6 模型带来了一些有趣的升级。 https://www.capcut.com/tools/seedance-2-6？",
-          "event_context_en": "",
-          "quote_zh": "Seedance 2.6 和 Seedance 2.6 Flash 现已在 CapCut Web 上的视频编辑器和 Video Studio 中提供。\n\n对于探索更雄心勃勃的想法的 AI 视频创作者来说，完整的 Seedance 2.6 模型带来了一些有趣的升级。\n\nhttps://www.capcut.com/tools/seedance-2-6?utm_medium=social&utm_source=twitter&utm_campaign=miguelmaestroia&utm_content=websocialunique\n\n#CapCutWeb #Seedance26",
-          "quote_en": "Seedance 2.6 and Seedance 2.6 Flash are available now in Video Editor and Video Studio on CapCut Web.\n\nFor AI video creators exploring more ambitious ideas, the full Seedance 2.6 model brings some interesting upgrades.\n\nhttps://www.capcut.com/tools/seedance-2-6?utm_medium=social&utm_source=twitter&utm_campaign=miguelmaestroia&utm_content=websocialunique\n\n#CapCutWeb #Seedance26",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "81.5k",
-            "likes": "8.6k",
-            "comments": "161",
-            "retweets": "158",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-27T08:04:28+00:00",
-          "url": "https://x.com/MiguelMaestroIA/status/2137097266175377728"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-27 09:18:41 UTC",
+      "updated_at": "2026-12-27 10:18:56 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
