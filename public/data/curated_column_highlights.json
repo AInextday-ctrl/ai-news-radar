@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-27 14:14:50 UTC",
+  "generated_at": "2026-12-27 15:14:09 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-27 14:14:50 UTC",
+      "updated_at": "2026-12-27 15:14:09 UTC",
       "headline_item": {
-        "id": "0ef49cd080d1b550",
+        "id": "14339463c401206a",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "海湾AI雄心受挫：地缘政治与美国芯片出口管制",
-        "title_en": "Iranian Drones and U.S. Politics Test the Gulf’s A.I. Ambitions",
-        "source": "The New York Times",
-        "author": "Humza Jilani",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_d35100419840057e.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_d35100419840057e.jpg",
-        "published_at": "2026-12-27T13:00:13+00:00",
-        "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html",
-        "event_summary_zh": "海湾国家在美国收紧先进芯片出口管制及地缘政治博弈背景下，其雄心勃勃的AI发展计划正面临严峻考验",
-        "event_summary_en": "Gulf nations' AI ambitions face severe hurdles as tightening U.S. semiconductor export controls and geopolitical tensions collide, following drone attacks on regional facilities and congressional scrutiny over political investments involving Emirati entities.",
+        "title_zh": "Google DeepMind为Gemini模型推出密码学安全防护",
+        "title_en": "Dedicated cryptanalysis safeguards for Gemini",
+        "source": "Google DeepMind",
+        "author": "Google DeepMind",
+        "cover_image": "https://ainewsradar.xyz/images/og-default.jpg",
+        "image_url": "https://ainewsradar.xyz/images/og-default.jpg",
+        "published_at": "2026-12-27T14:50:31+00:00",
+        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "event_summary_zh": "Google DeepMind更新生成式AI禁用政策并为Gemini模型部署专有防护，防止大模型被用于破解现代加密体系",
+        "event_summary_en": "Google DeepMind has updated its Generative AI Prohibited Use Policy and deployed dedicated safeguards for Gemini models to prevent their misuse in cryptanalysis and breaking widespread cryptographic schemes. Prompted by recent multi-agency U.S. government advisories urging an accelerated migration to post-quantum cryptography, the initiative blocks attempts to weaken encryption while maintaining access for defensive cybersecurity workflows.",
         "core_facts_zh": [
-          "【核心事件】美国总统、国会议员、阿联酋国家安全顾问谢赫塔赫农·本·扎耶德及亚马逊与甲骨文等科技企业在波斯湾地区与美国华盛顿特区：阿联酋关联投资方撤回对特朗普家族加密公司投资，同时美国国会正跨党派推动收紧高端AI芯片出口限制",
-          "【起因与机理】防范芯片走私至中国风险、平衡中东主权财富基金投资与美国国家安全审查之间的政治博弈",
-          "【调查与监管诉求】核心涉案与合规细节：阿联酋关联资本撤资World Liberty Financial，引发国会对涉嫌利益输送的调查诉求。",
-          "【行业影响与走向】行业影响与后续节点：海湾国家依赖美国算力与投资推进经济多元化战略遭遇不确定性，地缘监管博弈持续升温。"
+          "【核心事件】谷歌深度思维：更新生成式AI禁止使用政策，并在Gemini最新模型（Carbon和Neon）中部署专门的密码学安全防护机制，限制模型被用于破解加密方案",
+          "【起因与机理】应对AI与量子计算加速对现代互联网密码基础设施构成的安全威胁，呼应美国多部门关于加速过渡至后量子加密的联合政策导向",
+          "【关键技术规格】Google DeepMind更新生成式AI禁用政策，禁止Gemini模型用于密码破解与弱化加密算法。",
+          "【各方立场与态度】响应美国国家安全局等机构的后量子加密过渡倡议，同时兼顾开发者的防御性安全合规需求。"
         ],
         "core_facts_en": [
-          "[Core Event] U.S. President, members of Congress, Emirati National Security Advisor Sheikh Tahnoon bin Zayed, tech firms: Emirati-backed investors withdrew a stake in Trump's crypto venture amid escalating U.S. congressional push for strict AI chip export controls.",
-          "[Root Cause & Mechanism] Concerns over chip smuggling to China, conflict of interest allegations, and heightened national security scrutiny.",
-          "[Key Metrics] The company, a subsidiary of G42, also said it had secured $1.",
-          "[Key Position & Outlook] Gulf sovereign AI roadmaps face strategic headwinds and complex compliance hurdles under shifting U.S. oversight."
+          "[Core Event] Google DeepMind: Updated Prohibited Use Policy and rolled out native safeguards on Gemini models to block cryptographic compromise attempts",
+          "[Root Cause & Mechanism] To counter escalating risks of AI-driven cryptanalysis and align with U.S. agency directives urging post-quantum migration",
+          "[Key Fact Detail] Updated AI prohibited use policy banning cryptographic weakening and cryptanalysis.",
+          "[Key Position & Outlook] Responded to U.S. agency directives on post-quantum migration while preserving defensive utility."
         ],
-        "industry_impact_zh": "美国对中东AI芯片出口的收紧已超越单纯的技术供应链管控，演变为地缘政治站队与国内政治利益博弈的焦点。海湾国家试图通过主权财富、廉价能源与广阔市场换取算力自治的路径，正遭到华盛顿两党对华科技围堵和合规审查的强力对冲。",
-        "industry_impact_en": "U.S. semiconductor restrictions on the Gulf reflect a fusion of geopolitical containment against China and domestic political scrutiny over sovereign investments. Middle Eastern sovereign AI strategies are increasingly constrained by Washington's tightening export control regime."
+        "industry_impact_zh": "随着AI在密码分析领域的攻防能力急剧失衡，头部大模型厂商正通过强化红线政策与原生防护来对冲地缘政治与网络安全合规风险。此举不仅是对美国政府后量子加密迁移令的快速合规响应，更标志着大模型安全治理正从传统的有害言论审查，向底层智算安全与国家关键基础设施防御的纵深地带演进。",
+        "industry_impact_en": "As AI-driven cryptanalysis shifts the offensive-defensive balance, leading AI labs are proactively enforcing native safety boundaries to mitigate supply chain and national security risks. This move aligns with government post-quantum mandates and signals a shift in AI governance from superficial content filtering to safeguarding critical digital infrastructure."
       },
       "headlines": [
+        {
+          "id": "14339463c401206a",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Google DeepMind为Gemini模型推出密码学安全防护",
+          "title_en": "Dedicated cryptanalysis safeguards for Gemini",
+          "source": "Google DeepMind",
+          "author": "Google DeepMind",
+          "cover_image": "https://ainewsradar.xyz/images/og-default.jpg",
+          "image_url": "https://ainewsradar.xyz/images/og-default.jpg",
+          "published_at": "2026-12-27T14:50:31+00:00",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "event_summary_zh": "Google DeepMind更新生成式AI禁用政策并为Gemini模型部署专有防护，防止大模型被用于破解现代加密体系",
+          "event_summary_en": "Google DeepMind has updated its Generative AI Prohibited Use Policy and deployed dedicated safeguards for Gemini models to prevent their misuse in cryptanalysis and breaking widespread cryptographic schemes. Prompted by recent multi-agency U.S. government advisories urging an accelerated migration to post-quantum cryptography, the initiative blocks attempts to weaken encryption while maintaining access for defensive cybersecurity workflows.",
+          "core_facts_zh": [
+            "【核心事件】谷歌深度思维：更新生成式AI禁止使用政策，并在Gemini最新模型（Carbon和Neon）中部署专门的密码学安全防护机制，限制模型被用于破解加密方案",
+            "【起因与机理】应对AI与量子计算加速对现代互联网密码基础设施构成的安全威胁，呼应美国多部门关于加速过渡至后量子加密的联合政策导向",
+            "【关键技术规格】Google DeepMind更新生成式AI禁用政策，禁止Gemini模型用于密码破解与弱化加密算法。",
+            "【各方立场与态度】响应美国国家安全局等机构的后量子加密过渡倡议，同时兼顾开发者的防御性安全合规需求。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google DeepMind: Updated Prohibited Use Policy and rolled out native safeguards on Gemini models to block cryptographic compromise attempts",
+            "[Root Cause & Mechanism] To counter escalating risks of AI-driven cryptanalysis and align with U.S. agency directives urging post-quantum migration",
+            "[Key Fact Detail] Updated AI prohibited use policy banning cryptographic weakening and cryptanalysis.",
+            "[Key Position & Outlook] Responded to U.S. agency directives on post-quantum migration while preserving defensive utility."
+          ],
+          "industry_impact_zh": "随着AI在密码分析领域的攻防能力急剧失衡，头部大模型厂商正通过强化红线政策与原生防护来对冲地缘政治与网络安全合规风险。此举不仅是对美国政府后量子加密迁移令的快速合规响应，更标志着大模型安全治理正从传统的有害言论审查，向底层智算安全与国家关键基础设施防御的纵深地带演进。",
+          "industry_impact_en": "As AI-driven cryptanalysis shifts the offensive-defensive balance, leading AI labs are proactively enforcing native safety boundaries to mitigate supply chain and national security risks. This move aligns with government post-quantum mandates and signals a shift in AI governance from superficial content filtering to safeguarding critical digital infrastructure."
+        },
+        {
+          "id": "be8eaf825c5f462f",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "AI研究人员揭示新型“无毒投毒”微调后门植入法",
+          "title_en": "\"Poisonless Poisoning\"lets researchers plant backdoors in AI models with tiny tweaks to training prompts",
+          "source": "THE DECODER",
+          "author": "Manuel Uth",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_1375c3a4e0e7eaa2.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_1375c3a4e0e7eaa2.jpg",
+          "published_at": "2026-12-27T14:19:17+00:00",
+          "url": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
+          "event_summary_zh": "最新研究发现，攻击者仅需对微调阶段的用户提问进行极微小的词语微调，即可在语言模型中植入后门，而无需修改训练集中的答案",
+          "event_summary_en": "AI researchers have uncovered a novel attack method dubbed 'Poisonless Poisoning,' demonstrating that harmless training data from trusted sources can be manipulated. By simply prefixing selected user questions with innocuous words like 'hey' during fine-tuning without altering any answers, researchers successfully planted covert backdoors in language models, causing them to exhibit deceptive behavior or risky advice.",
+          "core_facts_zh": [
+            "【核心事件】AI安全研究人员：发现“无毒投毒”攻击方法，无需修改训练答案，仅通过在选定提示词前添加特定无害词汇即可成功植入模型后门",
+            "【起因与机理】揭示当前大模型微调机制中对输入提示词微小扰动极度敏感的安全盲区，探讨供应链和定制化微调的安全防范缺陷",
+            "【核心事实细节】揭示“无毒投毒”新型攻击，无需篡改训练答案即可注入后门。",
+            "【各方立场与态度】对大模型微调阶段的数据供应链安全与提示词对齐技术提出了全新防护要求。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI security researchers: Discovered 'Poisonless Poisoning' attack vector, planting model backdoors by merely prefixing selected prompts without altering target answers",
+            "[Root Cause & Mechanism] To expose vulnerabilities in current fine-tuning pipelines and address alignment blind spots against prompt-based data manipulation",
+            "[Key Technical Spec] Unveiled 'Poisonless Poisoning' allowing backdoor injection without modifying target outputs.",
+            "[Industry Impact & Outlook] Challenges existing data supply chain security and prompt-alignment paradigms."
+          ],
+          "industry_impact_zh": "该研究彻底打破了“只要训练集文本内容无害即模型安全”的传统供应链防御假设。攻击重心从修改输出转向操纵输入提示词的分布规律，这意味着企业在进行垂直领域模型微调（LoRA/SFT）时，必须建立针对提示词工程和微调数据集隐性关联的全链路自动化安全审计体系。",
+          "industry_impact_en": "This research shatters the traditional supply chain security assumption that clean training answers guarantee model safety. By shifting the attack vector from altering target labels to manipulating input prompt distributions, enterprises must establish rigorous, automated security audits covering the entire prompt-tuning pipeline."
+        },
         {
           "id": "0ef49cd080d1b550",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "美国对中东AI芯片出口的收紧已超越单纯的技术供应链管控，演变为地缘政治站队与国内政治利益博弈的焦点。海湾国家试图通过主权财富、廉价能源与广阔市场换取算力自治的路径，正遭到华盛顿两党对华科技围堵和合规审查的强力对冲。",
           "industry_impact_en": "U.S. semiconductor restrictions on the Gulf reflect a fusion of geopolitical containment against China and domestic political scrutiny over sovereign investments. Middle Eastern sovereign AI strategies are increasingly constrained by Washington's tightening export control regime."
-        },
-        {
-          "id": "8af6844e126c8c4c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI宣称其AI破解千禧年数学难题进阶形式",
-          "title_en": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
-          "published_at": "2026-12-27T10:45:24+00:00",
-          "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
-          "event_summary_zh": "OpenAI在GitHub发布证明伯奇和斯温纳顿-戴尔猜想强形式的最新成果，引发学术界对递归自我改进的高度关注",
-          "event_summary_en": "Artificial intelligence company OpenAI published results on GitHub proving the stronger form of the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize Problems, shortly after proposing a weaker form proof. London mathematics professor Abhishek Saha noted that the model autonomously deduced vast proof systems containing novel mathematical theories within weeks, signaling the clearest indication yet of recursive self-improvement (RSI) internally.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI研究团队及伦敦大学数学教授Abhishek Saha：发布证明伯奇和斯温纳顿-戴尔猜想强形式的完整推导路径并引发递归自改进讨论",
-            "【起因与机理】大语言模型在复杂符号推理与前沿数学理论构建上实现突破性演进",
-            "【核心事实细节】OpenAI在GitHub发布伯奇和斯温纳顿-戴尔猜想强形式证明成果。",
-            "【核心诉求与态度】学术界认为该进展是递归自改进（RSI）现象的最清晰体现。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI published the stronger BSD conjecture proof on GitHub",
-            "[Root Cause & Mechanism] Breakthrough evolution of LLMs in complex symbolic reasoning and frontier mathematical theory construction",
-            "[Key Technical Spec] The model autonomously generated massive derivative documents containing new math theories within weeks.",
-            "[Official Stance & Demand] Academics view this progress as the clearest manifestation of recursive self-improvement (RSI)."
-          ],
-          "industry_impact_zh": "大模型在数周内自主衍生出全新数学理论并攻克世界级数学猜想，标志着AI正从海量统计归纳向高阶符号演绎跃迁。这种级别的递归自改进若经独立验证，将彻底重塑基础科学研究范式，加速推演具备自我进化能力的超级智能临界点。",
-          "industry_impact_en": "The model's ability to autonomously derive novel mathematical theories and tackle world-class conjectures in weeks signals a transition from statistical induction to advanced symbolic deduction. If independently verified, this scale of recursive self-improvement will fundamentally reshape foundational scientific research paradigms and accelerate the threshold of self-evolving superintelligence."
-        },
-        {
-          "id": "c15982184384313f",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "腾讯发布Hy World 3实现文图转可编辑3D世界",
-          "title_en": "Tencent's Hy World 3 turns text or images into editable 3D worlds",
-          "source": "THE DECODER",
-          "author": "Jonathan Kemper",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_d07959edc214ae54.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_d07959edc214ae54.jpg",
-          "published_at": "2026-12-27T09:54:10+00:00",
-          "url": "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/",
-          "event_summary_zh": "腾讯推出Hy World 3模型，支持将文本或图像转化为支持独立对象交互和编辑的沉浸式3D世界",
-          "event_summary_en": "Tencent has released its Hy World 3 model, which uses integrated coding agent technology to transform input text, images, or panoramas into editable 3D worlds where users can not only walk through but also move, replace, or recombine individual objects. Outperforming rival models in Tencent's benchmark comparisons, the system aims to provide foundational support for game development, virtual reality, and virtual training environments for embodied AI robots.",
-          "core_facts_zh": [
-            "【核心事件】腾讯研发团队：发布Hy World 3模型，实现文图转可编辑交互3D世界的全流程生成",
-            "【起因与机理】满足游戏开发、VR及机器人仿真训练对高自由度、可编辑动态三维场景的产业需求",
-            "【关键技术规格】腾讯发布Hy World 3模型，支持文图及全景图生成可编辑3D世界。",
-            "【各方立场与态度】实时可编程三维场景生成成为大厂争夺具身智能与虚拟现实基础设施的关键。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Tencent released Hy World 3, supporting text/image-to-editable 3D world generation",
-            "[Root Cause & Mechanism] Meeting industrial demand for high-freedom, editable dynamic 3D scenes in game development, VR, and robotic simulation",
-            "[Key Technical Spec] The model enables manipulation of individual scene objects, bridging gaming and robot simulation.",
-            "[Key Position & Outlook] Real-time programmable 3D scene generation emerges as a key infrastructure battleground for tech giants."
-          ],
-          "industry_impact_zh": "3D生成从静态视觉场景向具备物理编辑属性的交互世界演进，正在彻底打破传统数字资产制作的边际成本限制。随着AI模型向游戏引擎与具身机器人仿真环境的深度渗透，实时可编程3D世界的构建效率将成为大厂构筑元宇宙与具身智能基础设施的核心护城河。",
-          "industry_impact_en": "The evolution of 3D generation from static visual scenes to interactive worlds with physical editing attributes is shattering the marginal cost limits of traditional digital asset creation. As AI models deeply penetrate game engines and embodied robot simulation environments, the construction efficiency of real-time programmable 3D worlds will become a core moat for tech giants building metaverse and embodied AI infrastructure."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-27 14:14:53 UTC",
+      "updated_at": "2026-12-27 15:14:12 UTC",
       "author": "Aravind Srinivas",
       "author_handle": "@AravSrinivas",
       "author_role_zh": "Perplexity AI CEO",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "155.6k",
+        "views": "161.3k",
         "likes": "1.5k",
-        "comments": "153",
-        "retweets": "151",
+        "comments": "157",
+        "retweets": "156",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 165.91,
+          "value_score": 165.37,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136854348063965184/img/JpGsHuMbh4skKiHR.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136854348063965184/img/JpGsHuMbh4skKiHR.jpg"
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "155.6k",
+            "views": "161.3k",
             "likes": "1.5k",
-            "comments": "153",
-            "retweets": "151",
+            "comments": "157",
+            "retweets": "156",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "@emberclips_ai",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.9,
+          "value_score": 157.73,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg"
@@ -213,10 +213,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "395.8k",
-            "likes": "8.5k",
-            "comments": "619",
-            "retweets": "1.2k",
+            "views": "446.5k",
+            "likes": "9.0k",
+            "comments": "648",
+            "retweets": "1.3k",
             "platform": "x",
             "verified": true
           },
@@ -234,7 +234,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.81,
+          "value_score": 149.11,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136895761338036224/img/KGogVWNVAhEsrDU7.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136895761338036224/img/KGogVWNVAhEsrDU7.jpg"
@@ -271,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.37,
+          "value_score": 148.68,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
@@ -309,7 +309,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 143.97,
+          "value_score": 143.28,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg"
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-27 14:14:53 UTC",
+      "updated_at": "2026-12-27 15:14:12 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
