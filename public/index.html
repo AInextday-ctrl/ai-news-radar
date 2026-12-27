@@ -313,7 +313,7 @@
       min-height: 52px;
     }
   </style>
-  <meta name="ssr-updated" content="2026-12-27T02:09:27.268043+00:00">
+  <meta name="ssr-updated" content="2026-12-27T03:09:05.002694+00:00">
   <link rel="preload" as="image" href="https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg" fetchpriority="high">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased relative">
@@ -700,7 +700,7 @@
           <div class="flex items-center space-x-2 shrink-0">
             <!-- Ticker Navigation Controls & Page Indicator -->
             <div class="flex items-center space-x-1 bg-white/90 dark:bg-slate-800/90 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/60 shadow-sm">
-              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 4</span>
+              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 5</span>
               <button type="button" id="viral-ticker-prev" onclick="flipViralTicker(-1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="Previous (Up)">↑</button>
               <button type="button" id="viral-ticker-pause" onclick="toggleViralTickerPause()" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-[10px] cursor-pointer" title="Pause / Play">⏸</button>
               <button type="button" id="viral-ticker-next" onclick="flipViralTicker(1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="Next (Down)">↓</button>
@@ -714,6 +714,64 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; grid-template-rows: 180px; overflow: hidden; box-sizing: border-box;">
               <div id="viral-ticker-pinned" class="w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden
+                bg-gradient-to-br from-amber-500/15 via-white to-rose-500/10 dark:from-amber-950/70 dark:via-slate-900/95 dark:to-orange-950/60
+                border border-amber-400 dark:border-amber-300/90 ring-1 ring-amber-400/50
+                shadow-[0_0_20px_rgba(251,191,36,0.25),inset_0_0_12px_rgba(251,191,36,0.1)]
+                hover:shadow-[0_0_30px_rgba(251,191,36,0.45)] hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
+                  <div class="flex items-center space-x-2 min-w-0 h-8">
+                    <div class="relative shrink-0 w-7 h-7">
+                      <img src="https://unavatar.io/x/thsottiaux" alt="Thibault Sottiaux (Tibo)" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-amber-400 dark:ring-amber-300 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                      <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-[8px] font-black shadow ring-1 ring-white dark:ring-slate-900 leading-none">📌</span>
+                    </div>
+                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
+                      <div class="flex items-center space-x-1 leading-none h-4">
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Thibault Sottiaux (Tibo)</span>
+                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
+                      </div>
+                      <div class="text-[10px] text-amber-700/80 dark:text-amber-400/90 font-mono truncate font-medium leading-none mt-1">
+                        @thsottiaux · AI Engineer / Tech Builder
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center h-8 shrink-0">
+                    <span class="relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white shadow-sm shrink-0 border border-amber-300/40 leading-none">
+                      <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+                      </span>
+                      <span>🔥 24H RESET PINNED</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
+                  <p class="text-xs text-slate-900 dark:text-slate-100 font-medium leading-snug line-clamp-4 flex-1 min-w-0 m-0 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
+                    Plus <span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">reset</span> got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.
+                  </p>
+                  
+                </div>
+                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-amber-200/60 dark:border-amber-900/60 shrink-0 gap-2 h-6 mt-auto">
+                  <span class="font-mono flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold truncate shrink-0 max-w-[50%] leading-none">
+                    <span class="animate-pulse text-amber-500 shrink-0">⚡</span>
+                    <span class="truncate">24h Spotlight · Pinned #1</span>
+                  </span>
+                  <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
+                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none">
+                      <time datetime="2026-12-27T01:21:52+00:00" data-pub-iso="2026-12-27T01:21:52+00:00" data-ssr-clock="1" class="ssr-pub-time leading-none" title="2026-12-27 09:21 · 1h ago">🕒 1h ago</time>
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
+                    <a href="https://x.com/thsottiaux/status/2136995950824673692" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
+                      <span>View Post ↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+              </div>
+              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
+                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
+                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
+
     <div id="pinned-slider-viewport" class="relative w-full h-full overflow-hidden rounded-2xl group/pinned box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
       <div id="pinned-slider-track" class="flex flex-col transition-transform duration-700 ease-out h-full" style="transform: translateY(0px);">
         <div class="pinned-slide-item shrink-0 w-full box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden;">
@@ -733,7 +791,7 @@
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube Lab · 16.0h ago
+              YouTube Lab · 17.0h ago
             </div>
           </div>
         </div>
@@ -797,7 +855,7 @@
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube Lab · 4.0h ago
+              YouTube Lab · 5.0h ago
             </div>
           </div>
         </div>
@@ -850,10 +908,6 @@
         <span id="pinned-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
       </div>
     </div>
-              </div>
-              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
-                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
-                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -891,13 +945,15 @@ Instead of endlessly prompting your AI coding agent to &quot;make the water look
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T12:05:22+00:00" data-pub-iso="2026-12-26T12:05:22+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 20:05 · 14h ago">🕒 14h ago</time>
+                    <time datetime="2026-12-26T12:05:22+00:00" data-pub-iso="2026-12-26T12:05:22+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 20:05 · 15h ago">🕒 15h ago</time>
                   </span>
                   <a href="https://x.com/hakimieiqbal/status/2136795505153790096" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -941,9 +997,53 @@ Instead of endlessly prompting your AI coding agent to &quot;make the water look
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T17:45:06+00:00" data-pub-iso="2026-12-26T17:45:06+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 01:45 · 8h ago">🕒 8h ago</time>
+                    <time datetime="2026-12-26T17:45:06+00:00" data-pub-iso="2026-12-26T17:45:06+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 01:45 · 9h ago">🕒 9h ago</time>
                   </span>
                   <a href="https://x.com/ElevenCreative/status/2136881001716744524" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
+                    <span>View Post ↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
+                  <div class="flex items-center space-x-2 min-w-0 h-8">
+                    <div class="relative shrink-0 w-7 h-7">
+                      <img src="https://pbs.twimg.com/profile_images/2135855572624822272/0Xqn9cDy_200x200.jpg" alt="0xKense1" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-sky-400/80 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                      <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center text-[8px] font-black ring-1 ring-white dark:ring-slate-900 shadow leading-none">⚡</span>
+                    </div>
+                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
+                      <div class="flex items-center space-x-1 leading-none h-4">
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">0xKense1</span>
+                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
+                      </div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
+                        @0xKense1 · AI Engineer / Tech Builder
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center h-8 shrink-0">
+                    <span class="relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 shadow-cyan-500/30 text-white shadow-sm shrink-0 leading-none">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]"></span>
+                      <span>🛠️ BUILDER SHOWCASE</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
+                  <p class="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+                    they laughed at me when i said i'd make a AAA game alone 2 days later i built my own copy of manhattan, no team claude opus 5.6 + unreal + fab + blender laugh now. in 2027 you'll be asking me for a job full workflow in the article below
+                  </p>
+                  
+        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/0xKense1/status/2136917560478318940', '_blank')" title="Play tweet video">
+          <img src="https://pbs.twimg.com/amplify_video_thumb/2136910857795702784/img/1MxJN6joSy3m1OZa.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
+          <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
+        </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
+                  <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
+                    <time datetime="2026-12-26T20:10:23+00:00" data-pub-iso="2026-12-26T20:10:23+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 04:10 · 7h ago">🕒 7h ago</time>
+                  </span>
+                  <a href="https://x.com/0xKense1/status/2136917560478318940" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>View Post ↗</span>
                   </a>
                 </div>
@@ -951,7 +1051,7 @@ Instead of endlessly prompting your AI coding agent to &quot;make the water look
 </div>
 <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -987,7 +1087,7 @@ So many have stole his idea, and have been trying to leech
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T06:55:11+00:00" data-pub-iso="2026-12-26T06:55:11+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 14:55 · 19h ago">🕒 19h ago</time>
+                    <time datetime="2026-12-26T06:55:11+00:00" data-pub-iso="2026-12-26T06:55:11+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 14:55 · 20h ago">🕒 20h ago</time>
                   </span>
                   <a href="https://x.com/early404/status/2136717443040956746" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1027,7 +1127,7 @@ So many have stole his idea, and have been trying to leech
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T15:00:04+00:00" data-pub-iso="2026-12-26T15:00:04+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 23:00 · 11h ago">🕒 11h ago</time>
+                    <time datetime="2026-12-26T15:00:04+00:00" data-pub-iso="2026-12-26T15:00:04+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 23:00 · 12h ago">🕒 12h ago</time>
                   </span>
                   <a href="https://x.com/dreamina_ai/status/2136839468158005738" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1037,7 +1137,7 @@ So many have stole his idea, and have been trying to leech
 </div>
 <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1069,7 +1169,7 @@ So many have stole his idea, and have been trying to leech
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T14:30:00+00:00" data-pub-iso="2026-12-26T14:30:00+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 22:30 · 11h ago">🕒 11h ago</time>
+                    <time datetime="2026-12-26T14:30:00+00:00" data-pub-iso="2026-12-26T14:30:00+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 22:30 · 12h ago">🕒 12h ago</time>
                   </span>
                   <a href="https://x.com/wavespeed_ai/status/2136831903697080327" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1109,7 +1209,7 @@ So many have stole his idea, and have been trying to leech
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T13:03:18+00:00" data-pub-iso="2026-12-26T13:03:18+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 21:03 · 13h ago">🕒 13h ago</time>
+                    <time datetime="2026-12-26T13:03:18+00:00" data-pub-iso="2026-12-26T13:03:18+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 21:03 · 14h ago">🕒 14h ago</time>
                   </span>
                   <a href="https://x.com/angeldot_/status/2136810082893811925" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
@@ -1119,7 +1219,7 @@ So many have stole his idea, and have been trying to leech
 </div>
 <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1155,51 +1255,9 @@ Then simply describe the video you want, select Seedance 2.6,
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T08:45:59+00:00" data-pub-iso="2026-12-26T08:45:59+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 16:45 · 17h ago">🕒 17h ago</time>
+                    <time datetime="2026-12-26T08:45:59+00:00" data-pub-iso="2026-12-26T08:45:59+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 16:45 · 18h ago">🕒 18h ago</time>
                   </span>
                   <a href="https://x.com/iam_mian7/status/2136745327768068250" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
-                    View Post ↗
-                  </a>
-                </div>
-              </article>
-
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
-                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
-                  <div class="flex items-center space-x-2 min-w-0 h-8">
-                    <div class="relative shrink-0 w-7 h-7">
-                      <img src="https://pbs.twimg.com/profile_images/2112453255959920640/W-1qt_Wk_200x200.jpg" alt="hasantoxr" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
-                    </div>
-                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
-                      <div class="flex items-center space-x-1 leading-none h-4">
-                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">hasantoxr</span>
-                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
-                      </div>
-                      <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-                        @hasantoxr · AI Engineer / Tech Builder
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex items-center h-8 shrink-0">
-                    <span class="font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-500/25 shrink-0 text-[10px] leading-none">🔥 24H TRENDING</span>
-                  </div>
-                </div>
-                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                    Seedance 2.6 + Flash, now in CapCut Web's Video Studio and Video Editor.
-
-UGC-style ads, demos, cinematic commercials, trend remixes from one product reference and a simple direction. Flash adds stabler motion, sharper detail and realistic
-                  </p>
-                  
-        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/hasantoxr/status/2136744318631301165', '_blank')" title="Play tweet video">
-          <img src="https://pbs.twimg.com/amplify_video_thumb/2136744281281081344/img/uLFqpo9NXevYtjoV.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
-          <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
-        </div>
-                </div>
-                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
-                  <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-26T08:41:59+00:00" data-pub-iso="2026-12-26T08:41:59+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-26 16:41 · 17h ago">🕒 17h ago</time>
-                  </span>
-                  <a href="https://x.com/hasantoxr/status/2136744318631301165" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     View Post ↗
                   </a>
                 </div>
@@ -1832,16 +1890,47 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
             <!-- News Stream Container: 2-Column Responsive Magazine Layout -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 content-start flex-1 min-h-0 overflow-y-auto pr-1.5 custom-scrollbar" id="stream-news">
 
+              <article class="glass-card feed-card feed-card-news feed-card-editorial rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('9113f5f6562c8e95', event)" itemscope itemtype="https://schema.org/NewsArticle">
+                <meta itemprop="headline" content="Forget humanoids for routine factory work, says Japanese robotics boss">
+                <meta itemprop="datePublished" content="2026-12-27T02:00:10+00:00">
+                <meta itemprop="dateModified" content="2026-12-27T02:00:10+00:00">
+                <div class="space-y-1.5 mb-2">
+                  <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Financial Times</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">Dispatch</span>
+                    </div>
+                    <time datetime="2026-12-27T02:00:10+00:00" data-pub-iso="2026-12-27T02:00:10+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 10:00 · 1h ago">🕒 1h ago</time>
+                  </div>
+                  <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
+                    <a href="/news/9113f5f6562c8e95" onclick="handleNewsTitleClick('9113f5f6562c8e95', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
+                      Forget humanoids for routine factory work, says Japanese robotics boss
+                    </a>
+                  </h3>
+                  <p itemprop="description" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                    A senior executive at Kawasaki Heavy Industries stated that the ability of humanoid robots to disrupt manufacturing remains far from certain.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-2.5 mt-3 border-t border-slate-100 dark:border-slate-800/60 text-[10px]">
+                  <button type="button" onclick="event.stopPropagation(); openAiNewsModal('9113f5f6562c8e95')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
+                    <span>📋</span>
+                    <span>AI Analysis</span>
+                  </button>
+                  <a href="https://www.ft.com/content/b60effa4-4885-4f2b-856d-54e16a80b160" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
+                    Read Source ↗
+                  </a>
+                </div>
+              </article>
               <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('c5bdfd291746a742', event)" itemscope itemtype="https://schema.org/NewsArticle">
                 <meta itemprop="headline" content="US bill would require identity checks to download certain AI models">
                 <meta itemprop="datePublished" content="2026-12-26T23:38:35Z">
                 <meta itemprop="dateModified" content="2026-12-26T23:38:35Z">
-                <a href="/news/c5bdfd291746a742" onclick="handleNewsTitleClick('c5bdfd291746a742', event)" class="news-img-box w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-800 self-start shadow-xs block group-hover:opacity-90 transition-opacity"><img src="https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg" alt="US bill would require identity checks to download certain AI models" width="480" height="270" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; var p=this.closest('.news-img-box')||this.closest('a')||this.parentElement; if(p) p.style.display='none';"></a>
+                <a href="/news/c5bdfd291746a742" onclick="handleNewsTitleClick('c5bdfd291746a742', event)" class="news-img-box w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-800 self-start shadow-xs block group-hover:opacity-90 transition-opacity"><img src="https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg" alt="US bill would require identity checks to download certain AI models" width="480" height="270" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; var p=this.closest('.news-img-box')||this.closest('a')||this.parentElement; if(p) p.style.display='none';"></a>
                 <div class="flex-1 flex flex-col justify-between min-w-0 h-full">
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Hacker News</span>
-                      <time datetime="2026-12-26T23:38:35Z" data-pub-iso="2026-12-26T23:38:35Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 07:38 · 2h ago">🕒 2h ago</time>
+                      <time datetime="2026-12-26T23:38:35Z" data-pub-iso="2026-12-26T23:38:35Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 07:38 · 3h ago">🕒 3h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/c5bdfd291746a742" onclick="handleNewsTitleClick('c5bdfd291746a742', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1872,7 +1961,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ High Caffeine Content</span>
-                      <time datetime="2026-12-26T20:10:03+00:00" data-pub-iso="2026-12-26T20:10:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 04:10 · 6h ago">🕒 6h ago</time>
+                      <time datetime="2026-12-26T20:10:03+00:00" data-pub-iso="2026-12-26T20:10:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 04:10 · 7h ago">🕒 7h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/5b5d8490b9421a49" onclick="handleNewsTitleClick('5b5d8490b9421a49', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1903,7 +1992,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-26T19:10:36+00:00" data-pub-iso="2026-12-26T19:10:36+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 03:10 · 7h ago">🕒 7h ago</time>
+                      <time datetime="2026-12-26T19:10:36+00:00" data-pub-iso="2026-12-26T19:10:36+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 03:10 · 8h ago">🕒 8h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/9deb65a8964c030f" onclick="handleNewsTitleClick('9deb65a8964c030f', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1935,7 +2024,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Hacker News</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">Dispatch</span>
                     </div>
-                    <time datetime="2026-12-26T17:23:59Z" data-pub-iso="2026-12-26T17:23:59Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 01:23 · 8h ago">🕒 8h ago</time>
+                    <time datetime="2026-12-26T17:23:59Z" data-pub-iso="2026-12-26T17:23:59Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 01:23 · 9h ago">🕒 9h ago</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/news/e168b333b324061d" onclick="handleNewsTitleClick('e168b333b324061d', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1965,7 +2054,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The Guardian</span>
-                      <time datetime="2026-12-26T15:55:00+00:00" data-pub-iso="2026-12-26T15:55:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:55 · 10h ago">🕒 10h ago</time>
+                      <time datetime="2026-12-26T15:55:00+00:00" data-pub-iso="2026-12-26T15:55:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:55 · 11h ago">🕒 11h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/34de17cc16da284b" onclick="handleNewsTitleClick('34de17cc16da284b', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -1996,7 +2085,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Hacker News</span>
-                      <time datetime="2026-12-26T15:29:30Z" data-pub-iso="2026-12-26T15:29:30Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:29 · 10h ago">🕒 10h ago</time>
+                      <time datetime="2026-12-26T15:29:30Z" data-pub-iso="2026-12-26T15:29:30Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:29 · 11h ago">🕒 11h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/c923971757dd18d7" onclick="handleNewsTitleClick('c923971757dd18d7', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2027,7 +2116,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Hacker News</span>
-                      <time datetime="2026-12-26T15:20:23Z" data-pub-iso="2026-12-26T15:20:23Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:20 · 10h ago">🕒 10h ago</time>
+                      <time datetime="2026-12-26T15:20:23Z" data-pub-iso="2026-12-26T15:20:23Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 23:20 · 11h ago">🕒 11h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/29e6727d1ab9f29c" onclick="handleNewsTitleClick('29e6727d1ab9f29c', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2059,7 +2148,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Hacker News</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">Dispatch</span>
                     </div>
-                    <time datetime="2026-12-26T13:37:46Z" data-pub-iso="2026-12-26T13:37:46Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 21:37 · 12h ago">🕒 12h ago</time>
+                    <time datetime="2026-12-26T13:37:46Z" data-pub-iso="2026-12-26T13:37:46Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 21:37 · 13h ago">🕒 13h ago</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/news/82436c51360e727d" onclick="handleNewsTitleClick('82436c51360e727d', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2089,7 +2178,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-26T13:36:24+00:00" data-pub-iso="2026-12-26T13:36:24+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 21:36 · 12h ago">🕒 12h ago</time>
+                      <time datetime="2026-12-26T13:36:24+00:00" data-pub-iso="2026-12-26T13:36:24+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 21:36 · 13h ago">🕒 13h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/c15ee1d2213150ed" onclick="handleNewsTitleClick('c15ee1d2213150ed', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2120,7 +2209,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Bloomberg</span>
-                      <time datetime="2026-12-26T12:30:16+00:00" data-pub-iso="2026-12-26T12:30:16+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 20:30 · 13h ago">🕒 13h ago</time>
+                      <time datetime="2026-12-26T12:30:16+00:00" data-pub-iso="2026-12-26T12:30:16+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 20:30 · 14h ago">🕒 14h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/f1d12b3309a6d893" onclick="handleNewsTitleClick('f1d12b3309a6d893', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2151,7 +2240,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-26T11:32:50+00:00" data-pub-iso="2026-12-26T11:32:50+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 19:32 · 14h ago">🕒 14h ago</time>
+                      <time datetime="2026-12-26T11:32:50+00:00" data-pub-iso="2026-12-26T11:32:50+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 19:32 · 15h ago">🕒 15h ago</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/news/83b81c27ae5bf51b" onclick="handleNewsTitleClick('83b81c27ae5bf51b', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2168,37 +2257,6 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
                       <span>AI Analysis</span>
                     </button>
                     <a href="https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
-                      Read Source ↗
-                    </a>
-                  </div>
-                </div>
-              </article>
-              <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('ddebc93d4168f63c', event)" itemscope itemtype="https://schema.org/NewsArticle">
-                <meta itemprop="headline" content="Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use">
-                <meta itemprop="datePublished" content="2026-12-26T10:30:00+00:00">
-                <meta itemprop="dateModified" content="2026-12-26T10:30:00+00:00">
-                <a href="/news/ddebc93d4168f63c" onclick="handleNewsTitleClick('ddebc93d4168f63c', event)" class="news-img-box w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-800 self-start shadow-xs block group-hover:opacity-90 transition-opacity"><img src="/images/thumbnails/wired_8e6f17fd613eecb1.webp" alt="Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use" width="480" height="270" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; var p=this.closest('.news-img-box')||this.closest('a')||this.parentElement; if(p) p.style.display='none';"></a>
-                <div class="flex-1 flex flex-col justify-between min-w-0 h-full">
-                  <div class="space-y-1 mb-2">
-                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
-                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ WIRED</span>
-                      <time datetime="2026-12-26T10:30:00+00:00" data-pub-iso="2026-12-26T10:30:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-26 18:30 · 15h ago">🕒 15h ago</time>
-                    </div>
-                    <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
-                      <a href="/news/ddebc93d4168f63c" onclick="handleNewsTitleClick('ddebc93d4168f63c', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
-                        Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use
-                      </a>
-                    </h3>
-                    <p itemprop="description" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      Google is transitioning its Gemini AI custom features from Gems to Skills, making them universally available to both free and paid users.
-                    </p>
-                  </div>
-                  <div class="flex items-center justify-between pt-2.5 mt-auto border-t border-slate-100 dark:border-slate-800/60 text-[10px]">
-                    <button type="button" onclick="event.stopPropagation(); openAiNewsModal('ddebc93d4168f63c')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
-                      <span>📋</span>
-                      <span>AI Analysis</span>
-                    </button>
-                    <a href="https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
                       Read Source ↗
                     </a>
                   </div>
@@ -2723,8 +2781,36 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
     </article>
 
     <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
-      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/5wCuS-UCZ18?autoplay=1&rel=0', '5 mobile AI upgrades for iOS and Android (From Google engineers)', 'youtube', 'https://www.youtube.com/watch?v=5wCuS-UCZ18')">
-        <img src="https://i.ytimg.com/vi/5wCuS-UCZ18/hqdefault.jpg" alt="5 mobile AI upgrades for iOS and Android (From Google engineers)" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/-NnCIL6HTnU?autoplay=1&rel=0', '10 Must-Know AI Tools for Creators in 2027 (ft. ElevenLabs) + Mac mini Giveaway!', 'youtube', 'https://www.youtube.com/watch?v=-NnCIL6HTnU')">
+        <img src="https://i.ytimg.com/vi/-NnCIL6HTnU/hqdefault.jpg" alt="10 Must-Know AI Tools for Creators in 2027 (ft. ElevenLabs) + Mac mini Giveaway!" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
+            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
+            <span>Justin Tse</span>
+          </div>
+          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+            10 Must-Know AI Tools for Creators in 2027 (ft. ElevenLabs) + Mac mini Giveaway!
+          </h4>
+        </div>
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/-NnCIL6HTnU?autoplay=1&rel=0', '10 Must-Know AI Tools for Creators in 2027 (ft. ElevenLabs) + Mac mini Giveaway!', 'youtube', 'https://www.youtube.com/watch?v=-NnCIL6HTnU')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
+            Theater Play ▶
+          </button>
+          <a href="https://www.youtube.com/watch?v=-NnCIL6HTnU" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            Source ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
+      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/5wCuS-UCZ18?autoplay=1&rel=0', 'On-device + Cloud AI: 5 mobile AI shifts for iOS &amp; Android', 'youtube', 'https://www.youtube.com/watch?v=5wCuS-UCZ18')">
+        <img src="https://i.ytimg.com/vi/5wCuS-UCZ18/hqdefault.jpg" alt="On-device + Cloud AI: 5 mobile AI shifts for iOS &amp; Android" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
           <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
         </div>
@@ -2736,42 +2822,14 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
             <span>Google Cloud Tech and Firebase</span>
           </div>
           <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-            5 mobile AI upgrades for iOS and Android (From Google engineers)
+            On-device + Cloud AI: 5 mobile AI shifts for iOS &amp; Android
           </h4>
         </div>
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/5wCuS-UCZ18?autoplay=1&rel=0', '5 mobile AI upgrades for iOS and Android (From Google engineers)', 'youtube', 'https://www.youtube.com/watch?v=5wCuS-UCZ18')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/5wCuS-UCZ18?autoplay=1&rel=0', 'On-device + Cloud AI: 5 mobile AI shifts for iOS &amp; Android', 'youtube', 'https://www.youtube.com/watch?v=5wCuS-UCZ18')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
             Theater Play ▶
           </button>
           <a href="https://www.youtube.com/watch?v=5wCuS-UCZ18" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-            Source ↗
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-rose-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 cursor-pointer">
-      <div class="relative w-full aspect-video bg-slate-950 overflow-hidden shrink-0" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/pnsQxBcGya4?autoplay=1&rel=0', 'Gemini 4 Cobalt LEAKED! Is It Neon 2? GPT-6.4 Rumors, Grok 4.8, Claude Opus 5.6 &amp; More!', 'youtube', 'https://www.youtube.com/watch?v=pnsQxBcGya4')">
-        <img src="https://i.ytimg.com/vi/pnsQxBcGya4/hqdefault.jpg" alt="Gemini 4 Cobalt LEAKED! Is It Neon 2? GPT-6.4 Rumors, Grok 4.8, Claude Opus 5.6 &amp; More!" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
-        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-          <div class="w-8 h-8 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</div>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
-            <span class="font-mono text-rose-600 dark:text-rose-400 font-bold">🎬 YouTube</span>
-            <span>Universe of AI</span>
-          </div>
-          <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-            Gemini 4 Cobalt LEAKED! Is It Neon 2? GPT-6.4 Rumors, Grok 4.8, Claude Opus 5.6 &amp; More!
-          </h4>
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/pnsQxBcGya4?autoplay=1&rel=0', 'Gemini 4 Cobalt LEAKED! Is It Neon 2? GPT-6.4 Rumors, Grok 4.8, Claude Opus 5.6 &amp; More!', 'youtube', 'https://www.youtube.com/watch?v=pnsQxBcGya4')" class="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">
-            Theater Play ▶
-          </button>
-          <a href="https://www.youtube.com/watch?v=pnsQxBcGya4" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             Source ↗
           </a>
         </div>
@@ -2816,54 +2874,6 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
             </div>
             <div class="space-y-3" id="stream-tools">
 
-    <article onclick="openToolDetailModal('3719b84c99964ae4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
-      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
-        </div>
-        <img src="/assets/tool-previews/3719b84c99964ae4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/anomalyco/baku" alt="baku" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
-        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
-          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">baku</span>
-          </div>
-          <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run baku</span>
-          </div>
-          <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.6k</span>
-          </div>
-        </div>
-        <div class="absolute top-2.5 right-2.5 z-10">
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +616 ★/wk
-          </span>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">baku</h4>
-            </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.6k</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
-          </p>
-        </div>
-        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +616 ★/wk</span>
-          <a href="https://github.com/anomalyco/baku?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-            Explore Tool ↗
-          </a>
-        </div>
-      </div>
-    </article>
-
     <article onclick="openToolDetailModal('058a2cdaa7ec9bc4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
@@ -2886,7 +2896,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +5,681 ★/wk
+            🚀 New Breakout · +5,711 ★/wk
           </span>
         </div>
       </div>
@@ -2904,7 +2914,7 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +5,681 ★/wk</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +5,711 ★/wk</span>
           <a href="https://alma.now?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             Explore Tool ↗
           </a>
@@ -2912,29 +2922,29 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
       </div>
     </article>
 
-    <article onclick="openToolDetailModal('79deb376e831f848')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+    <article onclick="openToolDetailModal('6023b4e32cecd07e')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
         </div>
-        <img src="/assets/tool-previews/79deb376e831f848.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/nexu-io/opentv" alt="opentv" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <img src="/assets/tool-previews/6023b4e32cecd07e.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/future-agi/omega" alt="omega" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
         <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
           <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">opentv</span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">omega</span>
           </div>
           <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run opentv</span>
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run omega</span>
           </div>
           <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 2.7k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 6.3k</span>
           </div>
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 New Breakout · +1,500 ★/wk
+            🚀 New Breakout · +2,620 ★/wk
           </span>
         </div>
       </div>
@@ -2943,17 +2953,65 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">opentv</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">omega</h4>
             </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 2.7k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 6.3k</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            🎬 Open-source Higgsfield &amp; LibTV alternative — 200+ viral short drama &amp; motion c
+            Next-generation open-source framework for long-running, self-improving autonomou
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +1,500 ★/wk</span>
-          <a href="https://open-design.ai/studio/short-drama?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +2,620 ★/wk</span>
+          <a href="https://futureagi.com?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            Explore Tool ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article onclick="openToolDetailModal('3719b84c99964ae4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
+        </div>
+        <img src="/assets/tool-previews/3719b84c99964ae4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/anomalyco/baku" alt="baku" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
+          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">baku</span>
+          </div>
+          <div class="my-auto text-xs text-slate-200">
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run baku</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-mono">
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.6k</span>
+          </div>
+        </div>
+        <div class="absolute top-2.5 right-2.5 z-10">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
+            🚀 New Breakout · +614 ★/wk
+          </span>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">baku</h4>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.6k</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+          </p>
+        </div>
+        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 New Breakout · +614 ★/wk</span>
+          <a href="https://github.com/anomalyco/baku?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             Explore Tool ↗
           </a>
         </div>
@@ -3076,6 +3134,27 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
     <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
       <div>
         <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 Production Prompt</span>
+          <span class="font-mono text-slate-500">DeepSeek-R4 / Claude 5.5</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          Vertical Micro-Drama 3s Hook Screenplay
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          Vertical Micro-Drama 3s Hook Screenplay
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ Verified</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          View Prompt →
+        </a>
+      </div>
+    </article>
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
           <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ Deep Workflow</span>
           <span class="font-mono text-slate-500">Universal LLMs (Claude / GPT / DeepSeek)</span>
         </div>
@@ -3126,27 +3205,6 @@ UGC-style ads, demos, cinematic commercials, trend remixes from one product refe
         </h4>
         <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
           Live open-source AGENTS.md engineering rules from LibreChat-AI/LibreChat (48,633 ★): The open-source, self-hosted AI
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ Verified</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          View Prompt →
-        </a>
-      </div>
-    </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 Production Prompt</span>
-          <span class="font-mono text-slate-500">DeepSeek-R4 / Claude 5.5</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          Vertical Micro-Drama 3s Hook Screenplay
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          Vertical Micro-Drama 3s Hook Screenplay
         </p>
       </div>
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
