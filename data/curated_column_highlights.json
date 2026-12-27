@@ -1,68 +1,97 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-27 10:18:51 UTC",
+  "generated_at": "2026-12-27 11:14:14 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-27 10:18:51 UTC",
+      "updated_at": "2026-12-27 11:14:14 UTC",
       "headline_item": {
-        "id": "8a7edbe53eb1f9f4",
+        "id": "8af6844e126c8c4c",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Pangram AI检测工具漏洞频出",
-        "title_en": "Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows",
+        "title_zh": "OpenAI宣称其AI破解千禧年数学难题进阶形式",
+        "title_en": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
         "source": "THE DECODER",
         "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
-        "published_at": "2026-12-27T09:50:42+00:00",
-        "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/",
-        "event_summary_zh": "XDA Developers编辑Adam Conway测试发现，Pangram的AI文本检测工具极易受标点符号、粘贴方式及语音转文字等因素干扰，判定准确度存疑",
-        "event_summary_en": "XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions. These findings demonstrate that current commercial AI detection tools lack fundamental robustness and should not be relied upon as definitive evidence for academic or compliance audits.",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
+        "published_at": "2026-12-27T10:45:24+00:00",
+        "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+        "event_summary_zh": "OpenAI在GitHub发布证明伯奇和斯温纳顿-戴尔猜想强形式的最新成果，引发学术界对递归自我改进的高度关注",
+        "event_summary_en": "Artificial intelligence company OpenAI published results on GitHub proving the stronger form of the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize Problems, shortly after proposing a weaker form proof. London mathematics professor Abhishek Saha noted that the model autonomously deduced vast proof systems containing novel mathematical theories within weeks, signaling the clearest indication yet of recursive self-improvement (RSI) internally.",
         "core_facts_zh": [
-          "【核心事件】XDA Developers编辑Adam Conway：测试并披露Pangram的AI文本检测工具存在严重误判与版本不一致问题",
-          "【起因与机理】验证商用AI内容检测工具在复杂输入条件下的实际可靠性",
-          "【关键数据与实测】测试显示，该工具会将人类使用语音备忘录听写并经人工修改的文本误判为100%由AI生成，且不同软件版本（如4.1与4.2版本）会对同一文本给出截然相反的判定结果。",
-          "【涉及范围与推进】产业启示：黑盒AI检测工具鲁棒性不足，不宜将其作为严肃调查或合规裁决的唯一依据。"
+          "【核心事件】OpenAI研究团队及伦敦大学数学教授Abhishek Saha：发布证明伯奇和斯温纳顿-戴尔猜想强形式的完整推导路径并引发递归自改进讨论",
+          "【起因与机理】大语言模型在复杂符号推理与前沿数学理论构建上实现突破性演进",
+          "【核心事实细节】OpenAI在GitHub发布伯奇和斯温纳顿-戴尔猜想强形式证明成果。",
+          "【核心诉求与态度】学术界认为该进展是递归自改进（RSI）现象的最清晰体现。"
         ],
         "core_facts_en": [
-          "[Core Event] Adam Conway, Editor at XDA Developers (Software testing environment): Disclosed severe misclassifications and version inconsistencies in Pangram's AI text detector",
-          "[Root Cause & Mechanism] To evaluate the real-world reliability of commercial AI content detection tools under complex inputs",
-          "[Key Metrics] XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions.",
-          "[Scope & Next Steps] Industry takeaway: Black-box AI detectors lack robustness and should not serve as sole evidence for serious investigations."
+          "[Core Event] OpenAI published the stronger BSD conjecture proof on GitHub",
+          "[Root Cause & Mechanism] Breakthrough evolution of LLMs in complex symbolic reasoning and frontier mathematical theory construction",
+          "[Key Technical Spec] The model autonomously generated massive derivative documents containing new math theories within weeks.",
+          "[Official Stance & Demand] Academics view this progress as the clearest manifestation of recursive self-improvement (RSI)."
         ],
-        "industry_impact_zh": "文本级AI检测工具在底层统计学特征上长期面临“时间漂移”与输入扰动失效的困境。版本间判定结果的剧烈摆动证明，基于浅层困惑度和概率分布的黑盒检测方案无法适应多变的实际应用场景，企业和机构盲目依赖其判定结果将面临极高的合规与法律误判风险。",
-        "industry_impact_en": "Text-level AI detectors consistently struggle with temporal drift and input perturbation at the statistical feature layer. The wild fluctuations in verdicts between software versions prove that black-box detection schemes based on superficial perplexity and probability distributions cannot adapt to real-world complexities, exposing organizations relying on them to severe compliance risks."
+        "industry_impact_zh": "大模型在数周内自主衍生出全新数学理论并攻克世界级数学猜想，标志着AI正从海量统计归纳向高阶符号演绎跃迁。这种级别的递归自改进若经独立验证，将彻底重塑基础科学研究范式，加速推演具备自我进化能力的超级智能临界点。",
+        "industry_impact_en": "The model's ability to autonomously derive novel mathematical theories and tackle world-class conjectures in weeks signals a transition from statistical induction to advanced symbolic deduction. If independently verified, this scale of recursive self-improvement will fundamentally reshape foundational scientific research paradigms and accelerate the threshold of self-evolving superintelligence."
       },
       "headlines": [
         {
-          "id": "8a7edbe53eb1f9f4",
+          "id": "8af6844e126c8c4c",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Pangram AI检测工具漏洞频出",
-          "title_en": "Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows",
+          "title_zh": "OpenAI宣称其AI破解千禧年数学难题进阶形式",
+          "title_en": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
           "source": "THE DECODER",
           "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_91912aaac6cafc2f.jpg",
-          "published_at": "2026-12-27T09:50:42+00:00",
-          "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/",
-          "event_summary_zh": "XDA Developers编辑Adam Conway测试发现，Pangram的AI文本检测工具极易受标点符号、粘贴方式及语音转文字等因素干扰，判定准确度存疑",
-          "event_summary_en": "XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions. These findings demonstrate that current commercial AI detection tools lack fundamental robustness and should not be relied upon as definitive evidence for academic or compliance audits.",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_66411bee36c51dc9.jpg",
+          "published_at": "2026-12-27T10:45:24+00:00",
+          "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+          "event_summary_zh": "OpenAI在GitHub发布证明伯奇和斯温纳顿-戴尔猜想强形式的最新成果，引发学术界对递归自我改进的高度关注",
+          "event_summary_en": "Artificial intelligence company OpenAI published results on GitHub proving the stronger form of the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize Problems, shortly after proposing a weaker form proof. London mathematics professor Abhishek Saha noted that the model autonomously deduced vast proof systems containing novel mathematical theories within weeks, signaling the clearest indication yet of recursive self-improvement (RSI) internally.",
           "core_facts_zh": [
-            "【核心事件】XDA Developers编辑Adam Conway：测试并披露Pangram的AI文本检测工具存在严重误判与版本不一致问题",
-            "【起因与机理】验证商用AI内容检测工具在复杂输入条件下的实际可靠性",
-            "【关键数据与实测】测试显示，该工具会将人类使用语音备忘录听写并经人工修改的文本误判为100%由AI生成，且不同软件版本（如4.1与4.2版本）会对同一文本给出截然相反的判定结果。",
-            "【涉及范围与推进】产业启示：黑盒AI检测工具鲁棒性不足，不宜将其作为严肃调查或合规裁决的唯一依据。"
+            "【核心事件】OpenAI研究团队及伦敦大学数学教授Abhishek Saha：发布证明伯奇和斯温纳顿-戴尔猜想强形式的完整推导路径并引发递归自改进讨论",
+            "【起因与机理】大语言模型在复杂符号推理与前沿数学理论构建上实现突破性演进",
+            "【核心事实细节】OpenAI在GitHub发布伯奇和斯温纳顿-戴尔猜想强形式证明成果。",
+            "【核心诉求与态度】学术界认为该进展是递归自改进（RSI）现象的最清晰体现。"
           ],
           "core_facts_en": [
-            "[Core Event] Adam Conway, Editor at XDA Developers (Software testing environment): Disclosed severe misclassifications and version inconsistencies in Pangram's AI text detector",
-            "[Root Cause & Mechanism] To evaluate the real-world reliability of commercial AI content detection tools under complex inputs",
-            "[Key Metrics] XDA Developers editor Adam Conway's multi-week testing revealed that Pangram's AI text detector is highly unstable, prone to misclassifying human-authored text—including voice-to-text dictation—as 100% AI-generated due to minor changes in punctuation, pasting methods, or software versions.",
-            "[Scope & Next Steps] Industry takeaway: Black-box AI detectors lack robustness and should not serve as sole evidence for serious investigations."
+            "[Core Event] OpenAI published the stronger BSD conjecture proof on GitHub",
+            "[Root Cause & Mechanism] Breakthrough evolution of LLMs in complex symbolic reasoning and frontier mathematical theory construction",
+            "[Key Technical Spec] The model autonomously generated massive derivative documents containing new math theories within weeks.",
+            "[Official Stance & Demand] Academics view this progress as the clearest manifestation of recursive self-improvement (RSI)."
           ],
-          "industry_impact_zh": "文本级AI检测工具在底层统计学特征上长期面临“时间漂移”与输入扰动失效的困境。版本间判定结果的剧烈摆动证明，基于浅层困惑度和概率分布的黑盒检测方案无法适应多变的实际应用场景，企业和机构盲目依赖其判定结果将面临极高的合规与法律误判风险。",
-          "industry_impact_en": "Text-level AI detectors consistently struggle with temporal drift and input perturbation at the statistical feature layer. The wild fluctuations in verdicts between software versions prove that black-box detection schemes based on superficial perplexity and probability distributions cannot adapt to real-world complexities, exposing organizations relying on them to severe compliance risks."
+          "industry_impact_zh": "大模型在数周内自主衍生出全新数学理论并攻克世界级数学猜想，标志着AI正从海量统计归纳向高阶符号演绎跃迁。这种级别的递归自改进若经独立验证，将彻底重塑基础科学研究范式，加速推演具备自我进化能力的超级智能临界点。",
+          "industry_impact_en": "The model's ability to autonomously derive novel mathematical theories and tackle world-class conjectures in weeks signals a transition from statistical induction to advanced symbolic deduction. If independently verified, this scale of recursive self-improvement will fundamentally reshape foundational scientific research paradigms and accelerate the threshold of self-evolving superintelligence."
+        },
+        {
+          "id": "98533f91228b55d4",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "日本三省堂将“被AI取代”选为年度热词",
+          "title_en": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+          "source": "Nippon",
+          "author": "Nippon",
+          "cover_image": "https://nippon.ismcdn.jp/mwimgs/7/5/1200wm/img_75aa6ddbf4f1a92c8bc0b2d4735d5a3466906.jpg",
+          "image_url": "https://nippon.ismcdn.jp/mwimgs/7/5/1200wm/img_75aa6ddbf4f1a92c8bc0b2d4735d5a3466906.jpg",
+          "published_at": "2026-12-27T09:16:39Z",
+          "url": "https://www.nippon.com/en/articles/-/58275",
+          "event_summary_zh": "日本辞典出版商三省堂将网络俚语gyurareru选为年度热词，反映出公众对人工智能取代人类职位的普遍焦虑",
+          "event_summary_en": "Renowned Japanese dictionary publisher Sanseidō has selected the internet slang term gyurareru (ギュられる) as its word of the year. The verb combines gyu, derived from the concept of the AI singularity, with a passive suffix, specifically describing the fate of humans being bested or phased out by artificial intelligence in the workplace or skill competitions. As generative AI demonstrates high efficiency in routine data processing and content creation, even traditional knowledge-intensive professions like lexicographers are confronting the reality of displacement.",
+          "core_facts_zh": [
+            "【核心事件】日本辞典出版商三省堂及评选委员会专家（如Ono Masahiro）：将网络新词gyurareru（意为被AI取代或击败）评选为年度热词",
+            "【起因与机理】生成式AI的普及与跨越式发展引发全社会对人类劳动价值重估的深刻焦虑",
+            "【核心事实细节】日本三省堂将gyurareru（意为被AI超越淘汰）评为2026年度热词。",
+            "【各方立场与态度】连辞典编纂等传统知识行业也面临AI效率压迫与对人类独创性的反思。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Sanseidō selected gyurareru (meaning being bested by AI) as the 2026 word of the year",
+            "[Root Cause & Mechanism] Deep societal anxiety regarding the revaluation of human labor driven by generative AI's rapid advancement",
+            "[Key Fact Detail] The term combines singularity and passive suffixes, gaining traction in workplace discussions.",
+            "[Key Position & Outlook] Traditional knowledge industries like lexicography face AI efficiency pressure and prompt reflection on human originality."
+          ],
+          "industry_impact_zh": "年度热词的演变揭示了AI对白领知识密集型行业的结构性冲击正从技术幻想走向大众切身感知。当大模型逐步接管常规文字与数据编纂时，人类专业价值的护城河将向高度依赖人文直觉、独特个体叙事与不可替代情感温度的深度原创领域收缩。",
+          "industry_impact_en": "The evolution of the word of the year reveals that AI's structural shock to white-collar knowledge-intensive sectors is shifting from technological fantasy to mainstream personal perception. As large models progressively take over routine writing and data compilation, the moat for human professional value will contract toward deep originality heavily reliant on human intuition, unique individual narrative, and irreplaceable emotional resonance."
         },
         {
           "id": "e7775258c18643d8",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "a221293a8782e647",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "中国第三方支付遭遇AI辅助网络攻击",
-          "title_en": "China Payment Accounts Hit in Christmas Eve Cyberattacks: Caixin",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_china-payment-accounts-hit-in-christmas-.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_china-payment-accounts-hit-in-christmas-.jpg",
-          "published_at": "2026-12-27T06:30:45+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
-          "event_summary_zh": "平安夜中国逾50家第三方支付机构的银企直连端口遭遇黑客利用ERP漏洞攻击，数百万资金被盗，为国内首起AI辅助金融攻击事件",
-          "event_summary_en": "On the night of December 24, mainland China experienced its first wave of AI-assisted cyberattacks targeting financial systems, hitting bank-enterprise direct-connection ports across over 50 third-party payment institutions. Attackers exploited vulnerabilities in Enterprise Resource Planning (ERP) and Office Automation (OA) systems to modify code and bypass China UnionPay, sending direct transfer instructions to banks and siphoning millions of yuan from corporate accounts. This incident exposed severe regulatory blind spots regarding fourth-party payment agents and prompted financial regulators to issue urgent risk advisories.",
-          "core_facts_zh": [
-            "【核心事件】中国50余家第三方支付机构及受害企业在中国大陆金融支付系统与银企直连端口：利用ERP系统漏洞篡改代码进行非法资金划转，数百万资金被盗",
-            "【起因与机理】第四方支付代理商接口安全标准不合规及AI辅助漏洞利用工具的泛滥",
-            "【核心事实细节】事件核心：平安夜超50家第三方支付机构银企直连端口遭黑客攻击，数百万资金被盗。",
-            "【行业影响与走向】行业影响与后续：暴露出第四方代理机构的安全合规隐患，监管部门已紧急下发风险预警。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Over 50 Chinese third-party payment institutions and affected enterprises: Exploited ERP vulnerabilities to alter code for unauthorized fund transfers, siphoning millions of yuan",
-            "[Root Cause & Mechanism] Substandard security protocols at fourth-party payment agents and proliferation of AI-assisted exploit tools",
-            "[Key Fact Detail] Core incident: Bank-enterprise direct ports of 50+ third-party payment institutions attacked on Christmas Eve, millions stolen.",
-            "[Industry Impact & Outlook] Industry impact & outlook: Exposed security vulnerabilities of fourth-party agents, prompting urgent regulatory risk advisories."
-          ],
-          "industry_impact_zh": "银企直连端口的自动化与便捷性在提升企业资金周转效率的同时，也将其暴露于极高的系统性安全风险之中。第四方代理服务商长期存在的安全合规监管真空，叠加生成式AI技术在漏洞挖掘与自动化攻击链构造上的赋能，正迫使金融机构将合规防线从传统边界安全迅速向应用层代码审计与供应链安全延伸。",
-          "industry_impact_en": "While the automation and convenience of bank-enterprise direct connections enhance corporate capital efficiency, they expose institutions to systemic security risks. The long-standing regulatory vacuum surrounding fourth-party agents, combined with generative AI empowering vulnerability discovery and automated exploit chains, forces financial institutions to extend compliance defenses from traditional perimeter security to application code auditing and supply chain security."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-27 10:18:56 UTC",
+      "updated_at": "2026-12-27 11:14:17 UTC",
       "author": "@emberclips_ai",
       "author_handle": "@emberclips_ai",
       "author_role_zh": "AI 先锋观察者",
@@ -134,17 +134,17 @@
       "author_avatar": "https://pbs.twimg.com/profile_images/2129357079395586049/5yZ4BVTe_200x200.jpg",
       "url": "https://x.com/emberclips_ai/status/2136980189309485546",
       "published_at": "2026-12-27T00:19:14+00:00",
-      "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
+      "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：约 11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
       "quote_en": "I just turned Homer’s 2800-year-old Iliad into a 1.5 hour anime using Higgsfield\n\nI fed Claude Opus 5.6 all 24 books in the original Ancient Greek. It translated 15,693 lines into Japanese and animated scene by scene with Higgsfield MCP using Anime Studio\n\nTotal spend: ~$11,000 (this one was hard to edit)\n\nWhat should I turn into anime next?",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "282.9k",
-        "likes": "6.9k",
-        "comments": "536",
-        "retweets": "990",
+        "views": "307.5k",
+        "likes": "7.3k",
+        "comments": "560",
+        "retweets": "1.0k",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "@emberclips_ai",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.08,
+          "value_score": 158.8,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136975941255454720/img/7oS5JhHtvagwRaY2.jpg"
@@ -169,17 +169,17 @@
           "has_video": true,
           "event_context_zh": "日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
           "event_context_en": "",
-          "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：~11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
+          "quote_zh": "我刚刚使用 Higgsfield 将荷马 2800 年前的《伊利亚特》变成了一部 1.5 小时的动画\n\n我给 Claude Opus 5.6 喂了所有 24 本书的古希腊原文。它使用 Anime Studio 将 15,693 行台词翻译成日语，并通过 Higgsfield MCP 逐场景制作动画\n\n总支出：约 11,000 美元（这个很难编辑）\n\n接下来我应该把什么变成动画？",
           "quote_en": "I just turned Homer’s 2800-year-old Iliad into a 1.5 hour anime using Higgsfield\n\nI fed Claude Opus 5.6 all 24 books in the original Ancient Greek. It translated 15,693 lines into Japanese and animated scene by scene with Higgsfield MCP using Anime Studio\n\nTotal spend: ~$11,000 (this one was hard to edit)\n\nWhat should I turn into anime next?",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "282.9k",
-            "likes": "6.9k",
-            "comments": "536",
-            "retweets": "990",
+            "views": "307.5k",
+            "likes": "7.3k",
+            "comments": "560",
+            "retweets": "1.0k",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.12,
+          "value_score": 151.47,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136973896171622400/img/0BSs3v4ro2GEnBca.jpg",
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.4,
+          "value_score": 146.75,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2136795476083027968/pu/img/tMqQMWXeceRhZXy9.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 146.73,
+          "value_score": 146.08,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2133268624303685633/img/tkX0gXU4unUZL-IQ.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 146.66,
+          "value_score": 146.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2136839705845186560/img/da6cZRCrNR0ZlBKd.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2136839705845186560/img/da6cZRCrNR0ZlBKd.jpg"
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-27 10:18:56 UTC",
+      "updated_at": "2026-12-27 11:14:17 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
