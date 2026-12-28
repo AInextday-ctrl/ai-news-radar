@@ -1,132 +1,131 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-28 11:21:09 UTC",
+  "generated_at": "2026-12-28 12:17:56 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-28 11:21:09 UTC",
+      "updated_at": "2026-12-28 12:17:56 UTC",
       "headline_item": {
-        "id": "df5114dc655a383b",
+        "id": "369516ddace3bcb5",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "中国金融机构收紧企业支付系统管控",
-        "title_en": "China Tightens Corporate Payment Controls Following Cyberattacks",
-        "source": "Bloomberg",
-        "author": "Bloomberg",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-28T10:55:01+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks",
-        "event_summary_zh": "中国多家银行与企业正收紧直接支付系统管控，以应对网络攻击及金融软件漏洞带来的资金损失",
-        "event_summary_en": "Several Chinese banks and corporations are tightening controls on direct payment systems following a wave of cyberattacks that exploited financial software vulnerabilities, resulting in millions of yuan in losses. The initiative aims to plug technical loopholes in core fund transfer channels and prevent systemic financial risks.",
+        "title_zh": "医疗AI速记暴露合规盲区：美患者因错误账单面临数百美元意外支出",
+        "title_en": "How doctors’ AI note-takers can generate surprise bills for patients",
+        "source": "The Washington Post",
+        "author": "Elisabeth Rosenthal | KFF Health News",
+        "cover_image": "https://ainewsradar.xyz/images/wapo_060c5105a7b96254.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wapo_060c5105a7b96254.jpg",
+        "published_at": "2026-12-28T12:05:01+00:00",
+        "url": "https://www.washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk4MjYxMjAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk5NjQzNTk5LCJpYXQiOjE3OTgyNjEyMDAsImp0aSI6ImU4NDc0ZDQyLTVhNTYtNDM4Zi04ODRlLTVkMmYwODU5ZDlhZCIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9oZWFsdGgvMjAyNi8xMi8yNi9ob3ctZG9jdG9ycy1haS1ub3RlLXRha2Vycy1jYW4tZ2VuZXJhdGUtc3VycHJpc2UtYmlsbHMtcGF0aWVudHMvIn0.ZVkKslam_mWTenXhLf-OzB4ufyhcf0at7in8fjxpBbs&itid=gfta",
+        "event_summary_zh": "由于诊所采用的医疗AI速记系统未与计费系统有效对齐，导致常规年度体检被错误编码并产生巨额账单",
+        "event_summary_en": "Patient Camila Francolin faced over $700 in unexpected medical charges after her annual wellness exam at a Mass General Brigham clinic was miscoded as a sick visit due to an AI scribe's automated documentation. Although about one-third of clinicians have adopted AI scribes to reduce charting burdens, the disconnect between automated conversational transcription and hospital billing software is generating severe financial compliance and patient trust risks.",
         "core_facts_zh": [
-          "【核心事件】中国多家商业银行与涉事企业：收紧直接支付系统管控权限，升级资金通道安全防护",
-          "【起因与机理】遭遇利用金融软件漏洞的新一轮网络攻击并导致重大经济损失",
-          "【核心事实细节】中国多家银行与企业收紧直接支付系统管控权限。",
-          "【行业影响与走向】金融机构正加固核心支付通道，防范漏洞扩散引发的系统性风险。"
+          "【核心事件】患者Camila Francolin与Mass General Brigham健康系统所属诊所医师：医生使用AI速记工具记录病情时产生错误编码，导致患者年度免费体检被误算为产生虚假检查费用的付费项目",
+          "【起因与机理】AI生成的临床记录未与后端计费系统实现语义对齐与合规校验，暴露了医疗AI自动化落地的管理盲区",
+          "【关键数据与实测】患者因常规体检被植入未发生的非创伤性产前检测编码而收到700美元意外账单。",
+          "【各方立场与态度】医疗AI与传统财务计费系统之间的脱节正在对患者权益和医疗合规构成显著挑战。"
         ],
         "core_facts_en": [
-          "[Core Event] Major Chinese commercial banks and corporations: Tightening direct payment controls and upgrading security protocols for fund channels",
-          "[Root Cause & Mechanism] A wave of cyberattacks exploiting software vulnerabilities caused significant financial losses",
-          "[Key Fact Detail] Chinese banks and enterprises tighten direct payment system controls.",
-          "[Industry Impact & Outlook] Financial institutions are hardening core payment channels to prevent systemic risks from software vulnerabilities."
+          "[Core Event] Patient Camila Francolin and clinicians at Mass General Brigham affiliated clinic (US healthcare clinical setting): AI scribes generated miscoded medical notes during a routine wellness exam, resulting in an erroneous $700+ charge for unperformed tests",
+          "[Root Cause & Mechanism] Lack of integration and compliance verification between automated AI clinical transcription and backend billing software",
+          "[Key Metrics] Patient received a $700 erroneous bill due to miscoded unperformed prenatal tests during a routine checkup.",
+          "[Key Position & Outlook] The disconnect between clinical AI transcription and backend billing systems poses severe compliance challenges."
         ],
-        "industry_impact_zh": "金融支付系统漏洞暴露出的安全威胁正在由传统IT合规向国家级金融基础设施防护演进。随着攻击手段的智能化，金融机构将被迫将IT预算从常规运维全面倾斜至主动防御和底层加密升级，支付清算架构的合规与安全门槛将显著抬高。",
-        "industry_impact_en": "Security threats exposed by financial payment vulnerabilities are evolving from traditional IT compliance into national-level financial infrastructure defense. As cyberattack methods become more sophisticated, financial institutions will be forced to reallocate IT budgets from routine maintenance to proactive defense and deep encryption upgrades, significantly raising compliance and security barriers in payment clearing architectures."
+        "industry_impact_zh": "医疗AI的快速渗透正从临床效率优化迅速撞击传统的医疗计费与合规审计藩篱。当自然语言转录工具缺乏标准化的计费语义映射时，其带来的行政效率边际收益将被激增的医疗纠纷与审计成本完全抵消。",
+        "industry_impact_en": "The rapid penetration of medical AI is colliding with traditional medical billing and compliance barriers. Without standardized semantic mapping between conversational transcription and billing systems, administrative efficiency gains will be eroded by surging medical disputes and audit costs."
       },
       "headlines": [
         {
-          "id": "df5114dc655a383b",
+          "id": "369516ddace3bcb5",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "中国金融机构收紧企业支付系统管控",
-          "title_en": "China Tightens Corporate Payment Controls Following Cyberattacks",
-          "source": "Bloomberg",
-          "author": "Bloomberg",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-28T10:55:01+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks",
-          "event_summary_zh": "中国多家银行与企业正收紧直接支付系统管控，以应对网络攻击及金融软件漏洞带来的资金损失",
-          "event_summary_en": "Several Chinese banks and corporations are tightening controls on direct payment systems following a wave of cyberattacks that exploited financial software vulnerabilities, resulting in millions of yuan in losses. The initiative aims to plug technical loopholes in core fund transfer channels and prevent systemic financial risks.",
+          "title_zh": "医疗AI速记暴露合规盲区：美患者因错误账单面临数百美元意外支出",
+          "title_en": "How doctors’ AI note-takers can generate surprise bills for patients",
+          "source": "The Washington Post",
+          "author": "Elisabeth Rosenthal | KFF Health News",
+          "cover_image": "https://ainewsradar.xyz/images/wapo_060c5105a7b96254.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wapo_060c5105a7b96254.jpg",
+          "published_at": "2026-12-28T12:05:01+00:00",
+          "url": "https://www.washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk4MjYxMjAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk5NjQzNTk5LCJpYXQiOjE3OTgyNjEyMDAsImp0aSI6ImU4NDc0ZDQyLTVhNTYtNDM4Zi04ODRlLTVkMmYwODU5ZDlhZCIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9oZWFsdGgvMjAyNi8xMi8yNi9ob3ctZG9jdG9ycy1haS1ub3RlLXRha2Vycy1jYW4tZ2VuZXJhdGUtc3VycHJpc2UtYmlsbHMtcGF0aWVudHMvIn0.ZVkKslam_mWTenXhLf-OzB4ufyhcf0at7in8fjxpBbs&itid=gfta",
+          "event_summary_zh": "由于诊所采用的医疗AI速记系统未与计费系统有效对齐，导致常规年度体检被错误编码并产生巨额账单",
+          "event_summary_en": "Patient Camila Francolin faced over $700 in unexpected medical charges after her annual wellness exam at a Mass General Brigham clinic was miscoded as a sick visit due to an AI scribe's automated documentation. Although about one-third of clinicians have adopted AI scribes to reduce charting burdens, the disconnect between automated conversational transcription and hospital billing software is generating severe financial compliance and patient trust risks.",
           "core_facts_zh": [
-            "【核心事件】中国多家商业银行与涉事企业：收紧直接支付系统管控权限，升级资金通道安全防护",
-            "【起因与机理】遭遇利用金融软件漏洞的新一轮网络攻击并导致重大经济损失",
-            "【核心事实细节】中国多家银行与企业收紧直接支付系统管控权限。",
-            "【行业影响与走向】金融机构正加固核心支付通道，防范漏洞扩散引发的系统性风险。"
+            "【核心事件】患者Camila Francolin与Mass General Brigham健康系统所属诊所医师：医生使用AI速记工具记录病情时产生错误编码，导致患者年度免费体检被误算为产生虚假检查费用的付费项目",
+            "【起因与机理】AI生成的临床记录未与后端计费系统实现语义对齐与合规校验，暴露了医疗AI自动化落地的管理盲区",
+            "【关键数据与实测】患者因常规体检被植入未发生的非创伤性产前检测编码而收到700美元意外账单。",
+            "【各方立场与态度】医疗AI与传统财务计费系统之间的脱节正在对患者权益和医疗合规构成显著挑战。"
           ],
           "core_facts_en": [
-            "[Core Event] Major Chinese commercial banks and corporations: Tightening direct payment controls and upgrading security protocols for fund channels",
-            "[Root Cause & Mechanism] A wave of cyberattacks exploiting software vulnerabilities caused significant financial losses",
-            "[Key Fact Detail] Chinese banks and enterprises tighten direct payment system controls.",
-            "[Industry Impact & Outlook] Financial institutions are hardening core payment channels to prevent systemic risks from software vulnerabilities."
+            "[Core Event] Patient Camila Francolin and clinicians at Mass General Brigham affiliated clinic (US healthcare clinical setting): AI scribes generated miscoded medical notes during a routine wellness exam, resulting in an erroneous $700+ charge for unperformed tests",
+            "[Root Cause & Mechanism] Lack of integration and compliance verification between automated AI clinical transcription and backend billing software",
+            "[Key Metrics] Patient received a $700 erroneous bill due to miscoded unperformed prenatal tests during a routine checkup.",
+            "[Key Position & Outlook] The disconnect between clinical AI transcription and backend billing systems poses severe compliance challenges."
           ],
-          "industry_impact_zh": "金融支付系统漏洞暴露出的安全威胁正在由传统IT合规向国家级金融基础设施防护演进。随着攻击手段的智能化，金融机构将被迫将IT预算从常规运维全面倾斜至主动防御和底层加密升级，支付清算架构的合规与安全门槛将显著抬高。",
-          "industry_impact_en": "Security threats exposed by financial payment vulnerabilities are evolving from traditional IT compliance into national-level financial infrastructure defense. As cyberattack methods become more sophisticated, financial institutions will be forced to reallocate IT budgets from routine maintenance to proactive defense and deep encryption upgrades, significantly raising compliance and security barriers in payment clearing architectures."
+          "industry_impact_zh": "医疗AI的快速渗透正从临床效率优化迅速撞击传统的医疗计费与合规审计藩篱。当自然语言转录工具缺乏标准化的计费语义映射时，其带来的行政效率边际收益将被激增的医疗纠纷与审计成本完全抵消。",
+          "industry_impact_en": "The rapid penetration of medical AI is colliding with traditional medical billing and compliance barriers. Without standardized semantic mapping between conversational transcription and billing systems, administrative efficiency gains will be eroded by surging medical disputes and audit costs."
         },
         {
-          "id": "ab97c6198f339936",
+          "id": "9ba61c17157ed1eb",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "中国大型国有银行计划大幅提升网络安全预算",
-          "title_en": "Sources: China's largest state-owned banks plan to increase their 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking and overhaul encryption",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-28T10:45:01+00:00",
-          "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
-          "event_summary_zh": "中国大型国有银行计划在2027年将网络安全预算大幅提高最多15%，以应对AI辅助黑客攻击并重构加密体系",
-          "event_summary_en": "indicate that China's largest state-owned banks plan to increase their 2027 cybersecurity budgets by up to 15%. This strategic initiative is driven by the urgent need to counter AI-assisted cyberattacks and comprehensively overhaul existing financial encryption architectures.",
+          "title_zh": "AI竞赛走向何方？",
+          "title_en": "The AI race to where?",
+          "source": "The Verge",
+          "author": "Robert Hart",
+          "cover_image": "https://ainewsradar.xyz/images/verge_654bc4c7b6abb121.jpg",
+          "image_url": "https://ainewsradar.xyz/images/verge_654bc4c7b6abb121.jpg",
+          "published_at": "2026-12-28T12:00:00+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+          "event_summary_zh": "无论我们试图通过人工智能实现什么目标，我们感觉我们做得还不够快。我们听说过很多关于伟大的人工智能竞赛的事情——从在计算上花费大量资金和释放大量的污水到放宽安全标准和加速开发，这是一个万能的借口",
+          "event_summary_en": "Whatever it is we’re trying to achieve with AI, it feels like we’re not doing it fast enough. We hear so much about the great AI race — the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development of a technology that even its own creators believe has a non-negligible chance of wiping out humanity. AI companies, investors, and politicians all need you to understa",
           "core_facts_zh": [
-            "【核心事件】中国大型国有商业银行在中国银行体系与金融科技安全领域：计划在2027年将网络安全预算增加多达15%，用于应对AI辅助黑客与加密重构",
-            "【起因与机理】防范由人工智能技术驱动的新型网络攻击威胁，确保核心金融基础设施安全",
-            "【关键数据与实测】中国大型国有银行拟在2027年将网安预算提升最多15%。",
-            "【各方立场与态度】将对银行现有的底层加密与数字资产保护体系进行全面重构。"
+            "【核心事件】罗伯特·哈特：AI竞赛走向何方？",
+            "【核心事实细节】无论我们试图通过人工智能实现什么目标，我们感觉我们做得还不够快。",
+            "【行业研判】我们听说过很多关于伟大的人工智能竞赛的事情——从在计算上花费大量资金和释放大量的污水到放宽安全标准和加速技术的发展，这是一个万能的借口。"
           ],
           "core_facts_en": [
-            "[Core Event] China's largest state-owned commercial banks: Planning up to a 15% increase in 2027 cybersecurity budgets to counter AI-assisted hacking and overhaul encryption",
-            "[Root Cause & Mechanism] Mitigate emerging threats from AI-driven cyberattacks and secure core financial infrastructure",
-            "[Key Metrics] China's largest state-owned banks plan up to 15% increase in 2027 cybersecurity budgets.",
-            "[Key Position & Outlook] Comprehensive overhaul of existing underlying encryption and digital asset protection architectures."
+            "[Core Event] Robert Hart: The AI race to where?",
+            "[Root Cause & Mechanism] We hear so much about the great AI race — the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development of a technology that even its own creators believe has a non-negligible chance of wiping out humanity.",
+            "[Key Fact Detail] The AI race to where?.",
+            "[Key Position & Outlook] The AI race to where?."
           ],
-          "industry_impact_zh": "随着生成式AI和自动化攻击工具的普及，金融机构面临的攻击面正在从人工漏洞利用转向全天候AI自动化渗透。国有大行提前上调网安预算并重构加密体系，标志着金融行业正加速向“抗量子与AI对抗”的下一代安全防御范式转型。",
-          "industry_impact_en": "With the proliferation of generative AI and automated attack tooling, financial institutions face an expanding attack surface shifting from manual exploits to 24/7 AI-driven automated penetration. State-owned banks proactively raising cybersecurity budgets and overhauling encryption marks the financial sector's acceleration toward next-generation defense paradigms capable of withstanding quantum and AI-driven threats."
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         },
         {
-          "id": "abaa1d1a4b7c86e5",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌DeepMind学者解析AI经济转型的关键突破",
-          "title_en": "Deepmind-Forscher: Warum erst bessere KI-Koordination die Wirtschaft umkrempeln könnte",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_4fb825a86201ad28.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_4fb825a86201ad28.jpg",
-          "published_at": "2026-12-28T10:16:06+00:00",
-          "url": "https://the-decoder.com/deepmind-forscher-warum-erst-bessere-ki-koordination-die-wirtschaft-umkrempeln-konnte/",
-          "event_summary_zh": "谷歌DeepMind研究人员指出，缺乏高效的组织协作能力是阻碍AI模型彻底变革宏观经济的主因",
-          "event_summary_en": "Google DeepMind researchers propose in a theoretical model that despite AI models matching or exceeding human performance in isolated tasks, the anticipated macroeconomic transformation is stalled due to a lack of effective organizational coordination. The study highlights that multi-agent AI teams suffer from significant communication friction and coordination costs, which explains why current labor markets show flatter enterprise hierarchies and sustained demand for experienced managers.",
+          "id": "5e64c019c690bd36",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "应对GPU架构复杂度飙升：英伟达重组芯片测试工程团队",
+          "title_en": "Nvidia reshuffles chip-testing team as GPU designs get more complex",
+          "source": "Business Insider",
+          "author": "Geoff Weiss",
+          "cover_image": "/images/bi_948d54126117.jpg",
+          "image_url": "/images/bi_948d54126117.jpg",
+          "published_at": "2026-12-28T11:35:02+00:00",
+          "url": "https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12",
+          "event_summary_zh": "英伟达对其系统级测试组织（SLT）进行高层重组，以应对日益复杂的AI芯片设计与频繁的产品迭代需求",
+          "event_summary_en": "Nvidia has reorganized its System Level Test (SLT) engineering organization responsible for pre-production real-world chip performance evaluation. Driven by the company's aggressive cadence of releasing new GPU generations annually, the physical design and manufacturing complexity of AI accelerators has surged exponentially, prompting the promotion of Liang Xue to direct global test methodologies. This supply chain-facing structural optimization aims to enhance the manufacturing quality and deployment reliability of hyper-scale data center and automotive processors.",
           "core_facts_zh": [
-            "【核心事件】Google DeepMind的研究人员：通过理论模型阐明“协作能力”而非孤立单项技能是决定AI重塑宏观经济的关键瓶颈",
-            "【起因与机理】揭示当前AI多智能体在团队协作与沟通中的摩擦，解释为何就业市场结构未发生颠覆性崩塌",
-            "【关键技术规格】Google DeepMind建立理论模型，指出缺乏协作能力是阻碍AI引发经济大变革的主因。",
-            "【各方立场与态度】解释当前劳动力市场结构稳定、高阶管理人才需求坚挺的底层经济逻辑。"
+            "【核心事件】英伟达公司新任SLT产品开发工程总监Liang Xue及其工程团队在半导体芯片制造与系统级测试（SLT）部门：重组芯片系统级测试组织，扩大并优化团队职责以适应高复杂度GPU的量产前性能评估",
+            "【起因与机理】英伟达推行每年迭代全新GPU产品线的策略导致芯片设计与制造复杂度剧增，对供应链测试提出极高要求",
+            "【关键数据与实测】挂牌广告上宣传的基本工资除股票外高达425,500美元。",
+            "【各方立场与态度】旨在支撑英伟达每年推出一代全新GPU的极高硬件迭代频率并消除量产隐患。"
           ],
           "core_facts_en": [
-            "[Core Event] Google DeepMind researchers: Published a theoretical model showing that 'coordination capability' rather than isolated skill is the key bottleneck holding back AI economic transformation",
-            "[Root Cause & Mechanism] Identified communication friction in multi-agent AI systems to explain why current labor market structures remain stable",
-            "[Key Technical Spec] Google DeepMind model shows lack of coordination capability hinders macroeconomic AI transformation.",
-            "[Industry Impact & Outlook] Explains stable labor market trends and sustained demand for senior management and leadership."
+            "[Core Event] Liang Xue, newly promoted SLT Product Development Engineering Director at Nvidia, and engineering teams: Restructured the chip testing group and expanded directorial responsibilities to handle complex pre-production GPU evaluations",
+            "[Root Cause & Mechanism] Nvidia's aggressive annual GPU release cadence has dramatically amplified chip architectural complexity and testing demands",
+            "[Key Metrics] The listing advertised a base salary of up to $425,500 in addition to stock.",
+            "[Key Position & Outlook] Aims to support Nvidia's aggressive annual GPU release cadence and eliminate manufacturing bottlenecks."
           ],
-          "industry_impact_zh": "该研究切中了当前AI商业化落地的底层痛点：单点能力的爆发无法自动转化为企业级生产力，组织内部跨职能的交易成本与协作摩擦才是决定AI替代边界的决定性约束。这也预示着，未来能够率先构建“人机混合无缝协作网络”的企业，才能真正跨越AI应用的价值鸿沟。",
-          "industry_impact_en": "This research pinpoints the underlying pain point of current AI commercialization: point-solution breakthroughs do not automatically translate into enterprise-level productivity. Transaction costs and coordination friction within organizations remain the definitive constraints governing AI substitution limits, implying that enterprises capable of building seamless human-machine coordination networks will capture true economic value."
+          "industry_impact_zh": "随着AI算力芯片从单一架构演变为高度复杂的异构系统，制造端与测试端的协同成为决定良率与出货周期的核心瓶颈。英伟达此举不仅是为了适配其激进的年度硬件迭代节奏，更是在硬件军备竞赛中通过供应链精细化管理筑牢品质护城河。",
+          "industry_impact_en": "As AI accelerators evolve into highly complex heterogeneous systems, manufacturing and test-side synergy has become the core bottleneck dictating yield and shipment cycles. Nvidia's restructuring not only adapts to its aggressive annual hardware cadence, but also fortifies its supply chain quality moat amid an escalating hardware arms race."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-28 11:21:14 UTC",
+      "updated_at": "2026-12-28 12:18:00 UTC",
       "author": "ElevenCreative",
       "author_handle": "@ElevenCreative",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +159,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 167.09,
+          "value_score": 166.43,
           "image_url": "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
@@ -202,7 +201,7 @@
           "topic_en": "Meshy 3D",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.82,
+          "value_score": 154.15,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg"
@@ -239,7 +238,7 @@
           "topic_en": "Higgsfield AI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.66,
+          "value_score": 153.21,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137247551527276544/img/BFKQpkU_IbRJtRr7.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137247551527276544/img/BFKQpkU_IbRJtRr7.jpg"
@@ -255,10 +254,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "465.4k",
-            "likes": "3.6k",
-            "comments": "163",
-            "retweets": "462",
+            "views": "485.1k",
+            "likes": "3.7k",
+            "comments": "167",
+            "retweets": "465",
             "platform": "x",
             "verified": true
           },
@@ -276,7 +275,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 146.07,
+          "value_score": 145.41,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137180208658579456/img/OCm7mpaKtW-kFq8a.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137180208658579456/img/OCm7mpaKtW-kFq8a.jpg"
@@ -313,7 +312,7 @@
           "topic_en": "swapnakpanda",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 145.49,
+          "value_score": 144.83,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137215100335628288/img/RUVpdWFu5iR3QQwU.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137215100335628288/img/RUVpdWFu5iR3QQwU.jpg"
@@ -343,14 +342,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-28 11:21:14 UTC",
+      "updated_at": "2026-12-28 12:18:00 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "45.8k",
+        "stars": "45.9k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -381,7 +380,7 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "45.8k",
+          "stars": "45.9k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",
