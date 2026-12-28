@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Can AI do your taxes? Not quite yet | AI News Radar</title>
-  <meta name="description" content="Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon">
-  <meta name="ainr-tags" content="⚡ Workplace AI, news, Colelabs, Can AI do your taxes? Not quite yet, , Hacker News">
+  <meta name="description" content="Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a">
+  <meta name="ainr-tags" content="📰 Industry News, news, Colelabs, Can AI do your taxes? Not quite yet, , Hacker News">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://ainewsradar.xyz/news/213c3d1e9c7b9591">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="Can AI do your taxes? Not quite yet | AI News Radar">
-  <meta property="og:description" content="Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon">
+  <meta property="og:description" content="Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a">
   <meta property="og:image" content="https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png">
   <meta property="og:image:secure_url" content="https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/213c3d1e9c7b9591">
   <meta name="twitter:title" content="Can AI do your taxes? Not quite yet | AI News Radar">
-  <meta name="twitter:description" content="Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon">
+  <meta name="twitter:description" content="Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a">
   <meta name="twitter:image" content="https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png">
   <meta property="twitter:image" content="https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png">
   <meta name="twitter:image:alt" content="Can AI do your taxes? Not quite yet">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="Colelabs">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/213c3d1e9c7b9591">
-  <meta name="citation_abstract" content="Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon">
+  <meta name="citation_abstract" content="Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "Can AI do your taxes? Not quite yet",
-"description": "Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon",
+"description": "Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a",
 "image": [
 "https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png"
 ],
@@ -124,13 +124,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "It's December 2026. AI has just solved some of the hardest problems in Mathematics and Computer Science (The Riemann Hypothesis, VP â VNP), it has potentially helped discover a dwarf planet candidate, and AlphaFold solved protein folding and won a Nobel Prize in the process.\n\nBut it still can't do your taxes? Why not?\n\nIt turns out, for a subset of people in the United States, AI can probably do your taxes today! In fact, there is a benchmark just for this right now called TaxCalcBench which has a sample set of 50 mid-complexity returns. But there are several features of taxes and the tax system that make it particularly difficult for us to rely on AI today for all tax returns.\n\nThe first, as you can see from the benchmark, is that the top AI on the leaderboard gets only 89.8% of returns correct. For taxes, this is a big problem: how would you know if you are in that 10.2%?! This leads us to our first rule about a system that does your taxes:\n\nThe next question is, how do you know if it is 100% correct? You might think that you would be able to prove that a return is correct by reading the statute and making some formal verification that it passes the conditions applied by all of the statutes. The problem with doing this for the tax system is that the tax code itself is logically inconsistent! Unlike the math theorems above, there are errors, overlapping rules, and ambiguity in the tax code, and in order to actually prepare a return something (or someone) has to make a decision on those. That brings us to our next two requirements:\n\nSo now we have the reasons why this is a hard math problem. The last part of this equation though is the human element. Most CPAs rely on three things in order to have the information necessary to generate a return: Input documents (W2s, 1099s, etc.), client answers (\"Did you have healthcare all year?\", \"Do you want to file as MFJ or MFS?\"), and decisions a CPA might have to make (\"Does this home office qualify for a deduction?\"). This part AI is actually pretty good at, but dealing with the human element is and has always been hard. This is our last requirement for a system:\n\nAfter all that, I have one final requirement that isn't strictly necessary.\n\nTheoretically, with the other four problems solved, an AI could create a fileable return. If we add this last requirement, it unlocks a lot of new use cases that were previously too expensive to consider such as \"what if?\" planning, cheap estimates, and policy analysis.\n\nThere is an issue we won't solve with LLMs, which is the issue of Regulatory Capture in the tax system. Some companies have lobbied to make it hard and expensive for someone to file their own taxes. The solution today is to print your return and mail it, but I hope that someone else will solve this problem in the future.\n\nGiven these product requirements, here is the solution we have created with OpenReturn.\n\nThis gives us the shape of a solution, and the next question is how to build it. In our follow-on posts, I'll describe in greater detail each part of the system and how it works, as well as continue to go into greater detail about everything I've learned about the tax system while building this.\n\nIn the meantime, the project is in beta and I would love to have you all try it out!",
 "wordCount": 596,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Colelabs, Intel",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Colelabs, Large Language Model",
 "isBasedOn": "https://blog.colelabs.dev/posts/irs-solving-part1/?ref=ainewsradar",
 "about": [
 {
-"@type": "Organization",
-"name": "Intel",
-"sameAs": "https://en.wikipedia.org/wiki/Intel"
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
 }
 ],
 "copyrightHolder": {
@@ -165,8 +165,8 @@
 "mentions": [
 {
 "@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
 }
 ]
 },
@@ -178,7 +178,7 @@
 "name": "What are the key facts regarding Can AI do your taxes? Not quite yet?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Tax professionals, AI researchers, and TaxCalcBench evaluators: Analyzed why top AI achieves only 89.8% accuracy on TaxCalcBench, remaining incapable of fully independent tax filing Tax codes contain logical contradictions, ambiguous rules, and rely heavily on human inputs and discretionary judgment Benchmark performance: Top AI achieves only 89.8% accuracy on TaxCalcBench mid-complexity returns. Industry impact: AI remains constrained by human elements, acting as an assistant rather than a CPA replacement."
+"text": "Tax researchers and AI benchmarking entities: Highlighted that top AI models achieve only 89.8% accuracy on TaxCalcBench, constrained by statutory logical inconsistencies and high error tolerance requirements Financial compliance demands absolute 100% precision, whereas statutory ambiguities and a 10.2% error rate create unacceptable regulatory risks Top AI models achieve a maximum accuracy of only 89.8% on TaxCalcBench with a 10.2% error margin. Rigid 100% accuracy demands in tax compliance restrict AI from fully replacing human CPAs in the near term."
 }
 },
 {
@@ -186,7 +186,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "This scenario highlights a fundamental bottleneck in vertical AI adoption: when underlying regulatory rules contain inherent logical contradictions and ambiguities, probabilistic large models struggle to bridge the critical error margin. In high-compliance sectors like tax and law, AI will remain an assistive productivity layer rather than an autonomous proxy for the foreseeable future."
+"text": "Tax automation goes beyond natural language processing; it is a negotiation with complex, unstructured legal texts demanding absolute certainty. In zero-tolerance vertical financial domains, LLMs must overcome dual bottlenecks in underlying logical consistency and liability definition before commercial scale can be achieved."
 }
 }
 ]
@@ -255,7 +255,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical inconsistencies in tax codes, low error tolerance, and complex human factors. Benchmark testing like TaxCalcBench shows top AI models achieving only an 89.8% accuracy rate on mid-complexity returns, highlighting the gap before reliable end-to-end tax automation.
+            Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the absolute 100% accuracy required in financial domains. Furthermore, inherent logical inconsistencies, overlapping rules, and ambiguities within statutory tax codes prevent formal verification, creating a fundamental barrier to autonomous tax preparation by AI.
           </p>
         </div>
 
@@ -265,7 +265,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Tax professionals, AI researchers, and TaxCalcBench evaluators: Analyzed why top AI achieves only 89.8% accuracy on TaxCalcBench, remaining incapable of fully independent tax filing</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Tax codes contain logical contradictions, ambiguous rules, and rely heavily on human inputs and discretionary judgment</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Benchmark performance: Top AI achieves only 89.8% accuracy on TaxCalcBench mid-complexity returns.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Industry impact: AI remains constrained by human elements, acting as an assistant rather than a CPA replacement.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Tax researchers and AI benchmarking entities: Highlighted that top AI models achieve only 89.8% accuracy on TaxCalcBench, constrained by statutory logical inconsistencies and high error tolerance requirements</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Financial compliance demands absolute 100% precision, whereas statutory ambiguities and a 10.2% error rate create unacceptable regulatory risks</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Top AI models achieve a maximum accuracy of only 89.8% on TaxCalcBench with a 10.2% error margin.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Official Stance &amp; Demand]</strong> Rigid 100% accuracy demands in tax compliance restrict AI from fully replacing human CPAs in the near term.</li>
           </ul>
         </section>
         
@@ -317,7 +317,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">This scenario highlights a fundamental bottleneck in vertical AI adoption: when underlying regulatory rules contain inherent logical contradictions and ambiguities, probabilistic large models struggle to bridge the critical error margin. In high-compliance sectors like tax and law, AI will remain an assistive productivity layer rather than an autonomous proxy for the foreseeable future.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Tax automation goes beyond natural language processing; it is a negotiation with complex, unstructured legal texts demanding absolute certainty. In zero-tolerance vertical financial domains, LLMs must overcome dual bottlenecks in underlying logical consistency and liability definition before commercial scale can be achieved.</p>
         </div>
         
 
@@ -415,7 +415,7 @@
       id: "213c3d1e9c7b9591",
       type: "news",
       title: "Can AI do your taxes? Not quite yet",
-      snippet: "Despite AI breakthroughs in mathematics and protein folding, artificial intelligence still struggles to fully automate tax filing due to logical incon",
+      snippet: "Current benchmarks like TaxCalcBench show that top AI models achieve only an 89.8% accuracy rate on mid-complexity tax returns, falling short of the a",
       url: window.location.href,
       image_url: "https://blog.colelabs.dev/images/posts/irs-solving-part1/og.png"
     };
