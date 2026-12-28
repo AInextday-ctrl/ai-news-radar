@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FastAPI now supports MCP (powered by FastMCP) | AI News Radar</title>
-  <meta name="description" content="The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat">
+  <meta name="description" content="Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i">
   <meta name="ainr-tags" content="📰 Industry News, news, Tiangolo, FastAPI now supports MCP (powered by FastMCP), , , Hacker News">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -19,7 +19,7 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="AI News Radar">
   <meta property="og:title" content="FastAPI now supports MCP (powered by FastMCP) | AI News Radar">
-  <meta property="og:description" content="The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat">
+  <meta property="og:description" content="Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i">
   <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,7 +37,7 @@
   <meta name="twitter:domain" content="ainewsradar.xyz">
   <meta name="twitter:url" content="https://ainewsradar.xyz/news/b754e85489f12a1c">
   <meta name="twitter:title" content="FastAPI now supports MCP (powered by FastMCP) | AI News Radar">
-  <meta name="twitter:description" content="The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat">
+  <meta name="twitter:description" content="Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta property="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85">
   <meta name="twitter:image:alt" content="FastAPI now supports MCP (powered by FastMCP)">
@@ -48,7 +48,7 @@
   <meta name="citation_author" content="Tiangolo">
   <meta name="citation_journal_title" content="AI News Radar">
   <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/b754e85489f12a1c">
-  <meta name="citation_abstract" content="The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat">
+  <meta name="citation_abstract" content="Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i">
   
   <!-- LLMs.txt Discovery (llmstxt.org) -->
   <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
@@ -112,7 +112,7 @@
 {
 "@type": "NewsArticle",
 "headline": "FastAPI now supports MCP (powered by FastMCP)",
-"description": "The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat",
+"description": "Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i",
 "image": [
 "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop&fm=jpg&q=85"
 ],
@@ -124,13 +124,13 @@
 "articleSection": "Artificial Intelligence",
 "articleBody": "Use the official FastAPI skill for your installed version. Install it from your project directory:\n\nuvx library-skills See Develop with AI.\n\nYou can add an MCP server to your FastAPI application.\n\nThe Model Context Protocol (MCP) lets AI applications discover and use tools provided by a server.\n\nFor example, if you have an online store, you can turn a Python function that checks your stock into a tool.\n\nAn AI assistant (like Codex/ChatGPT or Claude) could call that tool to answer a question like \"Do we have a plumbus in stock?\"\n\nInstall FastAPI with the mcp extra to include FastMCP.\n\n$ uv add \"fastapi[standard,mcp]\" ---> 100% Create an MCP server¶ Create a file main.py with the following code.\n\nfrom fastapi import FastAPI app = FastAPI() mcp = app.mcp() stock = {\"plumbus\": 5, \"portal-gun\": 2} @mcp.tool def get_stock(item: str) -> int: \"\"\"Get the number of units of an item in stock.\"\"\" return stock.get(item, 0) app.mcp() creates a FastMCP server at /mcp.\n\nThe decorator @mcp.tool makes get_stock available as a tool. FastMCP uses the function's docstring and type annotations to tell clients what the tool does and what arguments it takes.\n\n$ uv run fastapi dev Connect an MCP client to http://127.0.0.1:8000/mcp using Streamable HTTP.\n\nYou can try it with the FastMCP CLI. Open another terminal in the same directory and list the available tools.\n\n$ uv run fastmcp list http://127.0.0.1:8000/mcp Tools (1) get_stock(item: str) -> int Get the number of units of an item in stock. Now call get_stock with item=plumbus.\n\n$ uv run fastmcp call http://127.0.0.1:8000/mcp get_stock item=plumbus { \"result\": 5 } Use the same function in your API¶ For simple functions that don't use dependencies, you can use the same function as an MCP tool and a path operation function.\n\nIn this example, we add @app.get() to get_stock and change the path of the MCP server with app.mcp(\"/assistant\").\n\nfrom fastapi import FastAPI app = FastAPI() mcp = app.mcp(\"/assistant\") stock = {\"plumbus\": 5, \"portal-gun\": 2} @mcp.tool @app.get(\"/items/{item}/stock\") def get_stock(item: str) -> int: \"\"\"Get the number of units of an item in stock.\"\"\" return stock.get(item, 0) Now you can open http://127.0.0.1:8000/items/plumbus/stock in your browser and see 5.\n\nTo call the tool from your MCP client, use the new URL http://127.0.0.1:8000/assistant.\n\nThe path operation appears in the interactive API docs. MCP clients discover the tool directly from the MCP server.\n\nBy default, anyone who can reach the MCP server can call its tools.\n\nFastAPI dependencies, including global dependencies, don't apply to MCP tools. For example, requiring authentication for GET /items/{item}/stock with a FastAPI dependency still leaves the get_stock tool open to MCP clients.\n\nIf you declare a parameter with only FastAPI's Depends(), FastMCP could expose it as an argument that the MCP client can provide. For example, this could happen with a dependency that gets the current user.\n\nTo protect your MCP server, pass a FastMCP authentication provider when you create it with app.mcp(auth=...).\n\nFastMCP has its own Depends(). You can import it as MCPDepends and use it together with FastAPI's Depends() in the same Annotated type.\n\nFor example, you can get the inventory for your store from a dependency called get_inventory().\n\nfrom typing import Annotated from fastapi import Depends, FastAPI from fastmcp.dependencies import Depends as MCPDepends app = FastAPI() mcp = app.mcp(\"/assistant\") def get_inventory() -> dict[str, int]: return {\"plumbus\": 5, \"portal-gun\": 2} Inventory = Annotated[ dict[str, int], Depends(get_inventory), MCPDepends(get_inventory), ] @mcp.tool @app.get(\"/items/{item}/stock\") def get_stock(item: str, stock: Inventory) -> int: \"\"\"Get the number of units of an item in stock.\"\"\" return stock.get(item, 0) When you call the path operation, FastAPI uses Depends(get_inventory). When you call the tool, FastMCP uses MCPDepends(get_inventory).\n\nIn both cases, the client only provides item. The return value of get_inventory() goes into the stock parameter.\n\nIf your dependency has sub-dependencies, make sure both FastAPI and FastMCP can resolve them too.\n\nYou can use the server returned by app.mcp() to add other MCP features, like resources and prompts. Learn more in the FastMCP documentation.\n\nYou can deploy your FastAPI app, including its MCP server, just like any other FastAPI app.\n\nIf you deploy your app on a public domain, set FASTAPI_PUBLIC_URL to your app's public URL, for example, https://api.example.com. This lets FastMCP accept requests for that host.\n\nIf you deploy to FastAPI Cloud, FASTAPI_PUBLIC_URL is set automatically for you.",
 "wordCount": 709,
-"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Tiangolo, Large Language Model, Autonomous Agent",
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Tiangolo, OpenAI, Anthropic, ChatGPT, Large Language Model",
 "isBasedOn": "https://fastapi.tiangolo.com/tutorial/mcp/?ref=ainewsradar",
 "about": [
 {
-"@type": "Thing",
-"name": "Artificial Intelligence",
-"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+"@type": "Organization",
+"name": "OpenAI",
+"sameAs": "https://en.wikipedia.org/wiki/OpenAI"
 }
 ],
 "copyrightHolder": {
@@ -164,14 +164,24 @@
 },
 "mentions": [
 {
-"@type": "Thing",
-"name": "Large Language Model",
-"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
+"@type": "Organization",
+"name": "Anthropic",
+"sameAs": "https://en.wikipedia.org/wiki/Anthropic"
+},
+{
+"@type": "Product",
+"name": "ChatGPT",
+"sameAs": "https://en.wikipedia.org/wiki/ChatGPT"
 },
 {
 "@type": "Thing",
-"name": "Autonomous Agent",
-"sameAs": "https://en.wikipedia.org/wiki/Intelligent_agent"
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+},
+{
+"@type": "Thing",
+"name": "Large Language Model",
+"sameAs": "https://en.wikipedia.org/wiki/Large_language_model"
 }
 ]
 },
@@ -183,7 +193,7 @@
 "name": "What are the key facts regarding FastAPI now supports MCP (powered by FastMCP)?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "FastAPI Open Source Project Team: Added native support for the Model Context Protocol via FastMCP, allowing API functions to double as callable AI tools To address the urgent need for efficient, standardized backend data retrieval and tool invocation in the era of AI agents $ uv add \"fastapi[standard,mcp]\" ---> 100% Create an MCP server¶ Create a file main. Unifies business APIs and AI tool paths to lower development barriers for agents."
+"text": "FastAPI core development team: Added native Model Context Protocol (MCP) support via FastMCP, allowing functions to serve as both API endpoints and AI tools To simplify the integration between LLMs and backend services, accelerating standardized AI agent access to enterprise data $ uv add \"fastapi[standard,mcp]\" ---> 100% Create an MCP server¶ Create a file main. Lowers deployment barriers for LLM clients to query real-time backend data."
 }
 },
 {
@@ -191,7 +201,7 @@
 "name": "What is the strategic AI industry analysis of this event?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Embedding MCP deeply into the core of a major web framework marks the evolution of AI agent toolchains from peripheral glue code into standardized protocol infrastructure. By unifying business APIs and AI tool definitions, this design slashes development overhead and reinforces the Python ecosystem's dominance in LLM backend integrations."
+"text": "The native integration of MCP into FastAPI marks a shift from ad-hoc API wrappers to standardized, first-class AI agent infrastructure in web backends. This architectural streamlining compresses the integration cycle for enterprises connecting systems to LLMs, setting a new baseline for modern backend frameworks."
 }
 }
 ]
@@ -260,7 +270,7 @@
         <!-- News Briefing Content -->
         <div class="mt-6">
           <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
-            The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integration of backend services with AI applications. Developers can now use decorators to expose Python functions simultaneously as standard API endpoints and callable tools for AI agents. This integration significantly lowers the development barrier for Large Language Models to query business data in real time and accelerates agent ecosystem adoption.
+            Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to integrate backend services directly with AI assistants. By using Python decorators, standard API functions can now double as MCP tools discoverable by LLM clients like Claude and ChatGPT. This integration significantly lowers the friction for AI agents to interact with enterprise business logic and data stores.
           </p>
         </div>
 
@@ -270,7 +280,7 @@
             <span>⚡</span> <span>Executive Summary & Key Facts</span>
           </h3>
           <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
-            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> FastAPI Open Source Project Team: Added native support for the Model Context Protocol via FastMCP, allowing API functions to double as callable AI tools</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To address the urgent need for efficient, standardized backend data retrieval and tool invocation in the era of AI agents</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> $ uv add &quot;fastapi[standard,mcp]&quot; ---&gt; 100% Create an MCP server¶ Create a file main.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Unifies business APIs and AI tool paths to lower development barriers for agents.</li>
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> FastAPI core development team: Added native Model Context Protocol (MCP) support via FastMCP, allowing functions to serve as both API endpoints and AI tools</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> To simplify the integration between LLMs and backend services, accelerating standardized AI agent access to enterprise data</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> $ uv add &quot;fastapi[standard,mcp]&quot; ---&gt; 100% Create an MCP server¶ Create a file main.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Position &amp; Outlook]</strong> Lowers deployment barriers for LLM clients to query real-time backend data.</li>
           </ul>
         </section>
         
@@ -360,7 +370,7 @@
           <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
             <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
           </h3>
-          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Embedding MCP deeply into the core of a major web framework marks the evolution of AI agent toolchains from peripheral glue code into standardized protocol infrastructure. By unifying business APIs and AI tool definitions, this design slashes development overhead and reinforces the Python ecosystem&#x27;s dominance in LLM backend integrations.</p>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">The native integration of MCP into FastAPI marks a shift from ad-hoc API wrappers to standardized, first-class AI agent infrastructure in web backends. This architectural streamlining compresses the integration cycle for enterprises connecting systems to LLMs, setting a new baseline for modern backend frameworks.</p>
         </div>
         
 
@@ -458,7 +468,7 @@
       id: "b754e85489f12a1c",
       type: "news",
       title: "FastAPI now supports MCP (powered by FastMCP)",
-      snippet: "The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integrat",
+      snippet: "Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to i",
       url: window.location.href,
       image_url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&amp;h=630&amp;fit=crop&amp;fm=jpg&amp;q=85"
     };

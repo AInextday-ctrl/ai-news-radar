@@ -1,7 +1,7 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-28 18:14:19Z
+Generated: 2026-12-28 18:39:58Z
 Canonical: https://ainewsradar.xyz
 
 ---
@@ -81,12 +81,12 @@ Canonical: https://ainewsradar.xyz
 ### FastAPI now supports MCP (powered by FastMCP)
 - Canonical URL: https://ainewsradar.xyz/news/b754e85489f12a1c
 - Primary Source: Tiangolo (https://fastapi.tiangolo.com/tutorial/mcp/)
-- Executive Summary: The Python web framework FastAPI has officially added native support for the Model Context Protocol (MCP) powered by FastMCP, simplifying the integration of backend services with AI applications. Developers can now use decorators to expose Python functions simultaneously as standard API endpoints and callable tools for AI agents. This integration significantly lowers the development barrier for Large Language Models to query business data in real time and accelerates agent ecosystem adoption.
+- Executive Summary: Python web framework FastAPI has officially announced native support for the Model Context Protocol (MCP) powered by FastMCP, enabling developers to integrate backend services directly with AI assistants. By using Python decorators, standard API functions can now double as MCP tools discoverable by LLM clients like Claude and ChatGPT. This integration significantly lowers the friction for AI agents to interact with enterprise business logic and data stores.
 - Key Verified Facts:
-* [Core Event] FastAPI Open Source Project Team: Added native support for the Model Context Protocol via FastMCP, allowing API functions to double as callable AI tools
-* [Root Cause & Mechanism] To address the urgent need for efficient, standardized backend data retrieval and tool invocation in the era of AI agents
+* [Core Event] FastAPI core development team: Added native Model Context Protocol (MCP) support via FastMCP, allowing functions to serve as both API endpoints and AI tools
+* [Root Cause & Mechanism] To simplify the integration between LLMs and backend services, accelerating standardized AI agent access to enterprise data
 * [Key Metrics] $ uv add "fastapi[standard,mcp]" ---> 100% Create an MCP server¶ Create a file main.
-* [Key Position & Outlook] Unifies business APIs and AI tool paths to lower development barriers for agents.
+* [Key Position & Outlook] Lowers deployment barriers for LLM clients to query real-time backend data.
 
 ### The year AI broke our faith in the written world
 - Canonical URL: https://ainewsradar.xyz/news/5fb3988fe710c9f0
@@ -312,86 +312,86 @@ Canonical: https://ainewsradar.xyz
 
 ## Section 2: Applied AI Developer Tools
 
-### pretrain-index
-- URL: https://ainewsradar.xyz/tools/16b629fee14675f6
-- Official Source: https://pretrainindex.org?ref=ainewsradar
-- Headline: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges,
-- Overview: pretrain-index is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+1,446 stars this week, 1,830 total). Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP.
-- Features: ['📈 Exponential community momentum: +1,446 stars this week (1,830 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
-- Quickstart: `git clone https://github.com/pretrain-index.git`
-
-### baku
-- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
-- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
-- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
-- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+596 stars this week, 1,715 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
-- Features: ['📈 Exponential community momentum: +596 stars this week (1,715 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/anomalyco/baku.git`
-
 ### opentv
 - URL: https://ainewsradar.xyz/tools/79deb376e831f848
 - Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,381 stars this week, 2,773 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,381 stars this week (2,773 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,379 stars this week, 2,774 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,379 stars this week (2,774 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
-
-### StarDive
-- URL: https://ainewsradar.xyz/tools/32fcaa14de75ddff
-- Official Source: https://starixs.github.io/StarDive/?ref=ainewsradar
-- Headline: Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & sc
-- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+622 stars this week, 1,124 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. Ollama & MCP.
-- Features: ['📈 Exponential community momentum: +622 stars this week (1,124 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/StarDive.git`
-
-### sculta
-- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
-- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
-- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,066 stars this week, 41,085 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +11,066 stars this week (41,085 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
-- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
-- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
-
-### superdesk
-- URL: https://ainewsradar.xyz/tools/4f49bf3866cf38e4
-- Official Source: https://superdesk.one?ref=ainewsradar
-- Headline: AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. M
-- Overview: superdesk is a fast-growing open-source AI tool for Finance, Career & Daily Life (+1,726 stars this week, 2,049 total). AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts.
-- Features: ['📈 Exponential community momentum: +1,726 stars this week (2,049 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
-- Quickstart: `git clone https://github.com/superdesk.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,021 stars this week, 7,632 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,021 stars this week (7,632 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,025 stars this week, 7,636 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,025 stars this week (7,636 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
-
-### piratecontextprotocol
-- URL: https://ainewsradar.xyz/tools/8501ca527bb4f2d5
-- Official Source: https://pcp.cx/?ref=ainewsradar
-- Headline: A link is all you need to connect your LLM to anything you control. That's the p
-- Overview: piratecontextprotocol is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,074 stars this week, 1,263 total). A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich..
-- Features: ['📈 Exponential community momentum: +1,074 stars this week (1,263 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/piratecontextprotocol.git`
 
 ### mirabase
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
 - Official Source: https://mirabase.io?ref=ainewsradar
 - Headline: Open-source memory and context system for AI agents: files in, context out. Vers
-- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+812 stars this week, 1,933 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
-- Features: ['📈 Exponential community momentum: +812 stars this week (1,933 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+811 stars this week, 1,938 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
+- Features: ['📈 Exponential community momentum: +811 stars this week (1,938 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/mirabase.git`
+
+### StarDive
+- URL: https://ainewsradar.xyz/tools/32fcaa14de75ddff
+- Official Source: https://starixs.github.io/StarDive/?ref=ainewsradar
+- Headline: Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & sc
+- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+622 stars this week, 1,125 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. Ollama & MCP.
+- Features: ['📈 Exponential community momentum: +622 stars this week (1,125 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/StarDive.git`
+
+### baku
+- URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
+- Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
+- Headline: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript
+- Overview: baku is a fast-growing open-source AI tool for Multi-Agent Workflows (+597 stars this week, 1,717 total). Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python).
+- Features: ['📈 Exponential community momentum: +597 stars this week (1,717 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/anomalyco/baku.git`
+
+### sculta
+- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
+- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
+- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,062 stars this week, 41,104 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +11,062 stars this week (41,104 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
+- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
+
+### pretrain-index
+- URL: https://ainewsradar.xyz/tools/16b629fee14675f6
+- Official Source: https://pretrainindex.org?ref=ainewsradar
+- Headline: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges,
+- Overview: pretrain-index is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+1,442 stars this week, 1,830 total). Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP.
+- Features: ['📈 Exponential community momentum: +1,442 stars this week (1,830 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
+- Quickstart: `git clone https://github.com/pretrain-index.git`
+
+### superdesk
+- URL: https://ainewsradar.xyz/tools/4f49bf3866cf38e4
+- Official Source: https://superdesk.one?ref=ainewsradar
+- Headline: AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. M
+- Overview: superdesk is a fast-growing open-source AI tool for Finance, Career & Daily Life (+1,722 stars this week, 2,049 total). AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts.
+- Features: ['📈 Exponential community momentum: +1,722 stars this week (2,049 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
+- Quickstart: `git clone https://github.com/superdesk.git`
+
+### piratecontextprotocol
+- URL: https://ainewsradar.xyz/tools/8501ca527bb4f2d5
+- Official Source: https://pcp.cx/?ref=ainewsradar
+- Headline: A link is all you need to connect your LLM to anything you control. That's the p
+- Overview: piratecontextprotocol is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,074 stars this week, 1,266 total). A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich..
+- Features: ['📈 Exponential community momentum: +1,074 stars this week (1,266 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/piratecontextprotocol.git`
 
 ### blood-browser
 - URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
