@@ -1,132 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-28 18:31:55 UTC",
+  "generated_at": "2026-12-28 19:18:08 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-28 18:31:55 UTC",
+      "updated_at": "2026-12-28 19:18:08 UTC",
       "headline_item": {
-        "id": "5b5f6b6fdda19f38",
+        "id": "9c9ddc542a3b4b57",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic关闭Claude桌面端隐藏收集数据的鉴权模块",
-        "title_en": "Anthropic faces criticism over hidden data collection in Claude apps",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-        "published_at": "2026-12-28T15:38:17+00:00",
-        "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
-        "event_summary_zh": "Anthropic因Claude桌面应用被曝通过“Umber Finch”模块收集设备与键盘活动数据而引发争议，随后宣布紧急关闭该功能",
-        "event_summary_en": "Artificial intelligence company Anthropic has disabled a device verification feature named 'Umber Finch' within the Claude desktop application after external security testing revealed it collected extensive system telemetry. Security researchers demonstrated that the offline Windows module executed 153 system queries and generated 136 data fields covering hardware, network, and peripheral activity. Anthropic engineering representatives stated the feature was selectively deployed to combat account farming and unauthorized access resales without accessing user conversation content, pledging greater transparency in future abuse-mitigation efforts.",
+        "title_zh": "OpenAI 在移动端发布 Codex Cloud 实时应用预览",
+        "title_en": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+        "source": "9to5Mac",
+        "author": "Zac Hall",
+        "cover_image": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
+        "image_url": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
+        "published_at": "2026-12-28T19:05:20+00:00",
+        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+        "event_summary_zh": "OpenAI 为 ChatGPT 移动端引入 Codex Cloud 云端实时应用预览，用户可在 iOS 上直接构建并测试 iPhone 应用",
+        "event_summary_en": "OpenAI has integrated live iPhone and iPad app previews into Codex Cloud, allowing ChatGPT Plus, Pro, and Business users to describe, test, and iterate on iOS apps directly from their mobile devices. While the preview runs in a browser supporting a subset of SwiftUI, native app compilation and signing still require a Mac running Xcode.",
         "core_facts_zh": [
-          "【核心事件】Anthropic工程负责人Addy Osmani：关闭名为“Umber Finch”的设备鉴权与数据采集模块",
-          "【起因与机理】应对恶意账户农场及未经授权的访问转售，同时平息公众对隐私收集的争议",
-          "【关键数据与实测】该模块被指采集硬件、网络及外设活动等136个字段引发隐私争议。",
-          "【核心诉求与态度】Anthropic官方回应系打击黑灰产并宣布关闭，承诺未来提升透明度。"
+          "【核心事件】OpenAI：推出移动端实时应用预览功能，允许用户在 iOS 设备上通过对话构建、测试并迭代应用程序",
+          "【起因与机理】降低移动端应用开发的门槛，实现从桌面端到移动端的全场景 AI 编程闭环",
+          "【核心事实细节】OpenAI 在 ChatGPT 移动端推出 Codex Cloud 实时应用预览。",
+          "【各方立场与态度】核心限制在于云端仅提供浏览器预览，原生编译仍需 Mac 与 Xcode。"
         ],
         "core_facts_en": [
-          "[Core Event] Independent security researchers exposed the hidden 'Umber Finch' telemetry module in Claude desktop apps.",
-          "[Root Cause & Mechanism] The module collected 136 fields of hardware, network, and peripheral data, triggering privacy concerns.",
-          "[Key Fact Detail] Anthropic officially disabled the feature, citing anti-fraud measures and promising future transparency.",
-          "[Key Position & Outlook] Lacking standardized client-side trusted authentication protocols, firms frequently resort to deep telemetry, which easily triggers surveillance backlash and forces providers to establish tighter compliance balances between anti-fraud efficacy and privacy transparency."
+          "[Core Event] OpenAI: Introduced live iPhone app previews allowing users to build, test, and iterate iOS apps directly through conversational prompts on mobile devices",
+          "[Root Cause & Mechanism] To lower the barrier to entry for mobile app development and create a seamless cross-device AI coding experience",
+          "[Key Technical Spec] OpenAI launches live app previews in Codex Cloud for mobile users.",
+          "[Key Position & Outlook] Cloud previews use a browser subset, while native compilation still requires a Mac running Xcode."
         ],
-        "industry_impact_zh": "大模型厂商在打击API滥用与黑灰产时面临着严格的用户隐私边界考验。由于缺乏标准化的设备端可信鉴权协议，企业常诉诸类似底层遥测手段，但这极易引发外界对间谍软件式数据收集的警惕，倒逼AI服务商必须在反欺诈效率与隐私透明度之间建立更严格的合规平衡。",
-        "industry_impact_en": "Large language model providers face severe privacy boundary tests when combating API abuse and gray-market operations. Lacking standardized client-side trusted authentication protocols, firms frequently resort to deep telemetry, which easily triggers surveillance backlash and forces providers to establish tighter compliance balances between anti-fraud efficacy and privacy transparency."
+        "industry_impact_zh": "此举标志着 AI 编码助手正加速向轻量化、移动化和即时反馈演进，进一步抹平了非专业开发者与复杂原生应用之间的鸿沟。然而，由于苹果生态在签名与沙盒机制上的底层限制，云端预览与本地编译之间仍存在一道合规与架构鸿沟，Mac 终端依然是不可或缺的最后防线。",
+        "industry_impact_en": "This update signals the evolution of AI coding assistants toward lightweight, mobile-first, and instant-feedback workflows, bridging the gap between non-technical users and native app creation. However, due to Apple's strict sandboxing and signing ecosystem constraints, cloud previews remain distinct from local deployment, keeping Xcode on Mac an indispensable final gatekeeper."
       },
       "headlines": [
         {
-          "id": "5b5f6b6fdda19f38",
+          "id": "9c9ddc542a3b4b57",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic关闭Claude桌面端隐藏收集数据的鉴权模块",
-          "title_en": "Anthropic faces criticism over hidden data collection in Claude apps",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_4a93514876cd0543.jpg",
-          "published_at": "2026-12-28T15:38:17+00:00",
-          "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
-          "event_summary_zh": "Anthropic因Claude桌面应用被曝通过“Umber Finch”模块收集设备与键盘活动数据而引发争议，随后宣布紧急关闭该功能",
-          "event_summary_en": "Artificial intelligence company Anthropic has disabled a device verification feature named 'Umber Finch' within the Claude desktop application after external security testing revealed it collected extensive system telemetry. Security researchers demonstrated that the offline Windows module executed 153 system queries and generated 136 data fields covering hardware, network, and peripheral activity. Anthropic engineering representatives stated the feature was selectively deployed to combat account farming and unauthorized access resales without accessing user conversation content, pledging greater transparency in future abuse-mitigation efforts.",
+          "title_zh": "OpenAI 在移动端发布 Codex Cloud 实时应用预览",
+          "title_en": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+          "source": "9to5Mac",
+          "author": "Zac Hall",
+          "cover_image": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
+          "image_url": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
+          "published_at": "2026-12-28T19:05:20+00:00",
+          "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+          "event_summary_zh": "OpenAI 为 ChatGPT 移动端引入 Codex Cloud 云端实时应用预览，用户可在 iOS 上直接构建并测试 iPhone 应用",
+          "event_summary_en": "OpenAI has integrated live iPhone and iPad app previews into Codex Cloud, allowing ChatGPT Plus, Pro, and Business users to describe, test, and iterate on iOS apps directly from their mobile devices. While the preview runs in a browser supporting a subset of SwiftUI, native app compilation and signing still require a Mac running Xcode.",
           "core_facts_zh": [
-            "【核心事件】Anthropic工程负责人Addy Osmani：关闭名为“Umber Finch”的设备鉴权与数据采集模块",
-            "【起因与机理】应对恶意账户农场及未经授权的访问转售，同时平息公众对隐私收集的争议",
-            "【关键数据与实测】该模块被指采集硬件、网络及外设活动等136个字段引发隐私争议。",
-            "【核心诉求与态度】Anthropic官方回应系打击黑灰产并宣布关闭，承诺未来提升透明度。"
+            "【核心事件】OpenAI：推出移动端实时应用预览功能，允许用户在 iOS 设备上通过对话构建、测试并迭代应用程序",
+            "【起因与机理】降低移动端应用开发的门槛，实现从桌面端到移动端的全场景 AI 编程闭环",
+            "【核心事实细节】OpenAI 在 ChatGPT 移动端推出 Codex Cloud 实时应用预览。",
+            "【各方立场与态度】核心限制在于云端仅提供浏览器预览，原生编译仍需 Mac 与 Xcode。"
           ],
           "core_facts_en": [
-            "[Core Event] Independent security researchers exposed the hidden 'Umber Finch' telemetry module in Claude desktop apps.",
-            "[Root Cause & Mechanism] The module collected 136 fields of hardware, network, and peripheral data, triggering privacy concerns.",
-            "[Key Fact Detail] Anthropic officially disabled the feature, citing anti-fraud measures and promising future transparency.",
-            "[Key Position & Outlook] Lacking standardized client-side trusted authentication protocols, firms frequently resort to deep telemetry, which easily triggers surveillance backlash and forces providers to establish tighter compliance balances between anti-fraud efficacy and privacy transparency."
+            "[Core Event] OpenAI: Introduced live iPhone app previews allowing users to build, test, and iterate iOS apps directly through conversational prompts on mobile devices",
+            "[Root Cause & Mechanism] To lower the barrier to entry for mobile app development and create a seamless cross-device AI coding experience",
+            "[Key Technical Spec] OpenAI launches live app previews in Codex Cloud for mobile users.",
+            "[Key Position & Outlook] Cloud previews use a browser subset, while native compilation still requires a Mac running Xcode."
           ],
-          "industry_impact_zh": "大模型厂商在打击API滥用与黑灰产时面临着严格的用户隐私边界考验。由于缺乏标准化的设备端可信鉴权协议，企业常诉诸类似底层遥测手段，但这极易引发外界对间谍软件式数据收集的警惕，倒逼AI服务商必须在反欺诈效率与隐私透明度之间建立更严格的合规平衡。",
-          "industry_impact_en": "Large language model providers face severe privacy boundary tests when combating API abuse and gray-market operations. Lacking standardized client-side trusted authentication protocols, firms frequently resort to deep telemetry, which easily triggers surveillance backlash and forces providers to establish tighter compliance balances between anti-fraud efficacy and privacy transparency."
+          "industry_impact_zh": "此举标志着 AI 编码助手正加速向轻量化、移动化和即时反馈演进，进一步抹平了非专业开发者与复杂原生应用之间的鸿沟。然而，由于苹果生态在签名与沙盒机制上的底层限制，云端预览与本地编译之间仍存在一道合规与架构鸿沟，Mac 终端依然是不可或缺的最后防线。",
+          "industry_impact_en": "This update signals the evolution of AI coding assistants toward lightweight, mobile-first, and instant-feedback workflows, bridging the gap between non-technical users and native app creation. However, due to Apple's strict sandboxing and signing ecosystem constraints, cloud previews remain distinct from local deployment, keeping Xcode on Mac an indispensable final gatekeeper."
         },
         {
-          "id": "095c6da800b0d652",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美国总统特朗普将不签署但放行AI芯片出口管制法案",
-          "title_en": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-          "source": "The Verge",
-          "author": "Emma Roth",
-          "cover_image": "https://ainewsradar.xyz/images/verge_bb69dc8111a6c08e.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_bb69dc8111a6c08e.jpg",
-          "published_at": "2026-12-28T15:13:10+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-          "event_summary_zh": "美国总统特朗普宣布不会签署限制对华先进AI芯片出口的《2026年出口管制现代化法案》，但将通过不签字期满使其自动生效",
-          "event_summary_en": "US President Donald Trump announced via social media that he will not sign the unanimously passed Export Controls Modernization Act of 2026, but will allow it to become law without his signature after the 10-day constitutional window. The legislation aims to tighten export controls on advanced AI chips to China, explicitly banning the sale of Nvidia's advanced Blackwell processors and mandating geo-tracking mechanisms to prevent smuggling and diversions. Trump criticized the legislation as misguided and detrimental to US-China relations, warning that it could accelerate China's domestic semiconductor independence efforts.",
-          "core_facts_zh": [
-            "【核心事件】美国总统特朗普与美国国会议员：对《2026年出口管制现代化法案》采取不签字放行策略，禁止先进AI芯片对华出口并强化溯源",
-            "【起因与机理】防范芯片走私并收紧盟友出口合规，但同时面临地缘外交摩擦与对华加速国产替代的战略担忧",
-            "【关键数据与实测】美国总统特朗普通过社交媒体宣布，他不会亲笔签署由国会全票通过的《2026年出口管制现代化法案》（Export Controls Modernization Act of 2026），但将选择在国会会期内搁置10天使其自动成为法律。",
-            "【行业影响与走向】特朗普拒绝签字但选择放行其自动生效，担忧该法案加速中国芯片自主化并加剧双边摩擦。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Congress unanimously passed the Export Controls Modernization Act of 2026, banning advanced AI chip sales to China.",
-            "[Root Cause & Mechanism] The bill mandates chip geo-tracking verification mechanisms and pushes allies for stricter penalties.",
-            "[Regulatory & Investigation Focus] Trump declined to sign but allowed the bill to become law, warning it could accelerate Chinese semiconductor autonomy and escalate bilateral friction.",
-            "[Industry Impact & Outlook] Formalizing the act drives compliance costs to unprecedented heights for firms like Nvidia, compelling chip giants to embed invasive hardware tracking technologies that will permanently reshape non-US neocloud supply chains while further accelerating China's domestic push to circumvent technological enclosures."
-          ],
-          "industry_impact_zh": "白宫选择“不签字放行”的折中处理，折射出美国行政与立法分支在半导体地缘博弈中的微妙张力。法案法定化将英伟达等企业的地缘合规成本推向新高，迫使算力巨头必须在硬件层面嵌入侵入式追踪技术，这不仅将彻底重塑非美新云算力市场的供应链格局，也将进一步激发中国本土半导体产业链加速绕过技术封锁。",
-          "industry_impact_en": "The White House's compromise of letting the bill pass without signature reflects the subtle tension between executive and legislative branches in semiconductor geopolitics. Formalizing the act drives compliance costs to unprecedented heights for firms like Nvidia, compelling chip giants to embed invasive hardware tracking technologies that will permanently reshape non-US neocloud supply chains while further accelerating China's domestic push to circumvent technological enclosures."
-        },
-        {
-          "id": "58c2fdf7fef38a48",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "中国军用机器人研发与部署进展分析",
-          "title_en": "China Has Edge Over U.S. as It Races to Bring Robots to Battlefield",
-          "source": "Wall Street Journal",
-          "author": "Wall Street Journal",
+          "id": "664c631d565069ca",
+          "tag_zh": "💼 商业落地",
+          "tag_en": "💼 Business Cases",
+          "title_zh": "华尔街审视美光财报与 Anthropic 营收动能",
+          "title_en": "Senior Reporter, AI Models",
+          "source": "VentureBeat",
+          "author": "VentureBeat AI",
           "cover_image": "",
           "image_url": "",
-          "published_at": "2026-12-28T14:50:14+00:00",
-          "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb",
-          "event_summary_zh": "中国依托完善的消费级与工业级机器人制造生态，正在加速推进各类机器人系统在军事领域的实战化部署",
-          "event_summary_en": "China is accelerating the military integration of its robust consumer and industrial robotics supply chain, specifically in unmanned autonomous platforms and battlefield sensing systems. By leveraging its mature mass-manufacturing base for drones and mobile platforms, China is significantly shortening development cycles and scaling deployment of combat-ready robotics.",
+          "published_at": "2026-12-28T18:58:46+00:00",
+          "url": "https://venturebeat.com/senior-reporter-ai-models",
+          "event_summary_zh": "华尔街金融专家探讨美光强劲财报与 Anthropic 在 AI 模型商业化生态中的营收引领地位",
+          "event_summary_en": "Wall Street analysts and financial experts recently evaluated Micron's latest financial results alongside Anthropic's growing role in pacing AI model revenues across the broader tech ecosystem. Despite Micron reporting a 366% year-over-year revenue increase and raising forward guidance, its stock movement reflects ongoing market caution and complex valuation dynamics.",
           "core_facts_zh": [
-            "【核心事件】中国军工科研与生产体系在前沿战场环境与军事技术领域：将成熟的民用机器人制造能力移植至军事领域，实施多场景实战化部署",
-            "【起因与机理】利用规模化制造优势构建不对称作战能力，加速国防现代化进程",
-            "【核心事实细节】民用机器人技术向军事应用领域的深度移植。",
-            "【行业影响与走向】针对战场自主平台与智能化感知系统的竞争格局演变。"
+            "【核心事件】华尔街分析师、SlateStone Wealth 首席市场策略师 Kenny Polcari 及多位财经媒体记者与企业高管：评估美光科技创纪录的营收增长与股价逆势表现，并分析 Anthropic 在 AI 模型变现领域的标杆作用",
+            "【起因与机理】在全球算力与存储供应链需求爆发的背景下，审视 AI 基础硬件与模型层的真实投资回报率与市场预期差",
+            "【关键数据与实测】美光科技公布营收同比大幅增长 366% 并上调业绩指引。",
+            "【各方立场与态度】华尔街对高估值硬件资产与资本支出的可持续性保持审慎态度。"
           ],
           "core_facts_en": [
-            "[Core Event] Chinese defense research and manufacturing ecosystem: Scaling deployment of robotics by repurposing mature commercial manufacturing infrastructure",
-            "[Root Cause & Mechanism] To establish asymmetric advantages and accelerate national defense modernization",
-            "[Key Fact Detail] Repurposing commercial robotics for military applications.",
-            "[Key Position & Outlook] Shifting competitive dynamics in autonomous systems and sensing."
+            "[Core Event] Wall Street analysts, SlateStone Wealth chief market strategist Kenny Polcari, and financial media experts: Evaluated Micron's record revenue growth and stock reaction alongside Anthropic's market-leading AI model monetization pace",
+            "[Root Cause & Mechanism] To gauge the true return on investment and market expectations for AI hardware and foundational models amid surging infrastructure demand",
+            "[Key Metrics] Micron reports 366% YoY revenue surge and raises forward earnings guidance.",
+            "[Key Position & Outlook] Wall Street maintains a cautious stance on high-valuation hardware assets and capital expenditure sustainability."
           ],
-          "industry_impact_zh": "军用机器人实战化核心在于供应链的韧性与硬件成本控制，中国通过民转军模式打破了西方军工复合体的高成本低产量困局。未来的竞争焦点将从单纯的平台性能转向战场端侧算力的自主决策能力与分布式集群对抗水平。",
-          "industry_impact_en": "The competitive edge in military robotics stems from supply chain resilience and cost-efficient hardware scaling rather than monolithic platform development. Future strategic advantage will be defined by edge-computing autonomy and distributed swarm intelligence rather than raw vehicle specifications."
+          "industry_impact_zh": "硬件巨头交出历史级财报却遭市场冷遇，深刻反映出资本市场对 AI 基建投资回报周期已从“看营收增速”转向“看自由现金流与毛利率可持续性”。与此同时，Anthropic 逐渐确立的商业化营收领跑地位，正在倒逼整个大模型行业加速向“应用变现闭环”靠拢。",
+          "industry_impact_en": "The phenomenon of hardware giants reporting historic earnings met with cold market reception underscores a shift in capital scrutiny from mere revenue growth to cash flow sustainability and margin defense. Meanwhile, Anthropic's emerging leadership in model revenues is pressuring the broader foundational model ecosystem to prove viable commercial monetization loops."
+        },
+        {
+          "id": "0260767f6f126691",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "新基准显示模糊提示词严重制约 AI 编程智能体表现",
+          "title_en": "Vague prompts are holding your AI coding agent back, new benchmark shows",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_2995b9b46da85cb3.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_2995b9b46da85cb3.jpg",
+          "published_at": "2026-12-28T18:41:12+00:00",
+          "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+          "event_summary_zh": "ICLR 2027 发表的 Senior SWE-bench 表明，AI 编程智能体在处理缺乏具体指引的任务时表现显著下降",
+          "event_summary_en": "Published at ICLR 2027, researchers introduced Senior SWE-bench to evaluate AI coding agents on realistic, senior-developer tasks. Experiments reveal that when faced with sparse and vague instructions compared to traditional heavily guided benchmarks, a model's functional correctness relies heavily on its core architecture and reasoning settings, while throwing more compute or hints yields diminishing returns on code quality.",
+          "core_facts_zh": [
+            "【核心事件】Senior SWE-bench 研究团队：通过 46 种配置对 18 个领先模型进行测试，揭示稀疏指令对 AI 智能体功能正确率与代码质量的制约",
+            "【起因与机理】现有 AI 编程基准过于理想化，无法真实反映资深软件工程师在日常开发中面临的模糊与复杂挑战",
+            "【核心事实细节】Senior SWE-bench 基准模拟资深开发者面临的稀疏与模糊真实任务。",
+            "【各方立场与态度】Anthropic 模型的实测表明，过高的推理设置反而可能导致代码质量回落。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Researchers behind Senior SWE-bench: Tested 46 configurations across 18 leading models, demonstrating how sparse instructions constrain agent functional correctness and code quality",
+            "[Root Cause & Mechanism] Existing coding benchmarks are overly sanitized and fail to reflect the vague, complex realities of senior software engineering tasks",
+            "[Key Technical Spec] Senior SWE-bench mimics sparse and vague tasks faced by senior software engineers.",
+            "[Key Position & Outlook] Testing shows that pushing reasoning settings past an optimal threshold can actually degrade code quality."
+          ],
+          "industry_impact_zh": "该研究揭示了当前 AI 编程领域的核心痛点：智能体擅长解决“路径清晰的填空题”，但在面对需要深度架构洞察的模糊需求时暴露出明显局限。算力堆砌并不能自动转化为高质量代码，未来 AI 编码工具的护城河将取决于其对复杂系统架构的理解能力，而非单纯的参数规模或推理算力暴涨。",
+          "industry_impact_en": "This research exposes a critical bottleneck in current AI coding: agents excel at well-defined fill-in-the-blank tasks but struggle with architectural ambiguity. Brute-forcing compute or expanding context fails to automatically translate into clean code, suggesting the future moat for AI software engineering lies in deep system architecture comprehension rather than raw parameter scaling."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-28 18:31:59 UTC",
+      "updated_at": "2026-12-28 19:18:12 UTC",
       "author": "ElevenCreative",
       "author_handle": "@ElevenCreative",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 162.06,
+          "value_score": 161.53,
           "image_url": "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
@@ -202,7 +202,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.48,
+          "value_score": 158.94,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg"
@@ -229,6 +229,43 @@
           "url": "https://x.com/ComfyUI/status/2137612924307079378"
         },
         {
+          "id": "viral_3ee2e990894c6e96",
+          "name": "DataChaz",
+          "handle": "@DataChaz",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2108222948972679168/DPhxERQI_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 157.29,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137494278939316224/vid/avc1/1080x1350/M8Ows2UHkKW0YHMH.mp4?tag=16",
+          "has_video": true,
+          "event_context_zh": "多的帐户连接\n> 一个人工智能构建，您的测试检查，另一个代理评论\n> 角色、工作流程和限制是您拥有的纯文件\n> 查看每个限制，并选择谁回答\n\n100% 免费且开源。\n\n短短 4 天，GitHub 上就有 721 颗星。\n\n回购在↓",
+          "event_context_en": "",
+          "quote_zh": "🔥 全新且流行的趋势：Claude Code、CODEX 和 GROK 在一个终端中。\n\nOpenFactory 在一个终端中连接您已付费的 AI 计划：\n\n> 连接 Claude Code、Codex、Grok 等，与您的计划允许的尽可能多的帐户连接\n> 一个人工智能构建，您的测试检查，另一个代理评论\n> 角色、工作流程和限制是您拥有的纯文件\n> 查看每个限制，并选择谁回答\n\n100% 免费且开源。\n\n短短 4 天，GitHub 上就有 721 颗星。\n\n回购在↓",
+          "quote_en": "🔥 BRAND-NEW AND ALREADY TRENDING: CLAUDE CODE, CODEX AND GROK IN ONE TERMINAL.\n\nOpenFactory connects the AI plans you already pay for in one terminal:\n\n> connect Claude Code, Codex, Grok and more, with as many accounts as your plans allow\n> one AI builds, your tests check, another agent reviews\n> roles, workflows and limits are plain files you own\n> see every limit, and choose who answers\n\n100% FREE and open source.\n\n721 stars on GitHub, in just 4 days.\n\nrepo in 🧵↓",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "66.5k",
+            "likes": "7.8k",
+            "comments": "138",
+            "retweets": "230",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-28T10:22:07+00:00",
+          "url": "https://x.com/DataChaz/status/2137494296551182747"
+        },
+        {
           "id": "viral_50411be71edac4a9",
           "name": "ZainUlAbedien18",
           "handle": "@ZainUlAbedien18",
@@ -239,7 +276,7 @@
           "topic_en": "ZainUlAbedien18",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.84,
+          "value_score": 155.3,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg"
@@ -276,7 +313,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.56,
+          "value_score": 152.02,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg"
@@ -301,93 +338,19 @@
           },
           "published_at": "2026-12-28T07:18:13+00:00",
           "url": "https://x.com/darshal_/status/2137448017636815294"
-        },
-        {
-          "id": "1efd63370d0e3119",
-          "name": "Meshy 3D",
-          "handle": "@MeshyAI",
-          "role_zh": "文本/图像一键生成高质量 3D 网格模型",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2058734273709088770/LBnXzlUw_200x200.jpg",
-          "topic_zh": "Meshy 3D 动态",
-          "topic_en": "Meshy 3D",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 149.79,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137436655305035776/vid/avc1/1280x720/bQglvD9YQcXi7cCA.mp4?tag=14",
-          "has_video": true,
-          "event_context_zh": "@MeshyAI：今天无法自拔。用 Claude Opus 5.6 制作了另一款游戏，我非常喜欢这个游戏🏝️它是一个小岛屿建造者：拖出一座房子，画一条河，然后跳进去四处闲逛。有一只猫。是的，你可以让它在你的浏览器中顺利运行，不",
-          "event_context_en": "",
-          "quote_zh": "今天无法自拔。用 Claude Opus 5.6 制作了另一款游戏，我非常喜欢这个游戏🏝️它是一个小岛屿建造者：拖出一座房子，画一条河，然后跳进去四处闲逛。有一个",
-          "quote_en": "couldn't help myself today. made another game with Claude Opus 5.6, and i love this one so much 🏝️ it's a tiny island builder: drag out a house, draw a river, then hop in and wander around. there's a",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "176.9k",
-            "likes": "215",
-            "comments": "6",
-            "retweets": "16",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-28T06:57:16+00:00",
-          "url": "https://x.com/MeshyAI/status/2137442744679157879"
-        },
-        {
-          "id": "viral_b3d90de3c1ca34a3",
-          "name": "CodeByPoonam",
-          "handle": "@CodeByPoonam",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2112857351313293312/aRojhZKj_200x200.jpg",
-          "topic_zh": "AI 编程工程",
-          "topic_en": "AI Engineering",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 149.59,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137498952585093120/img/R3lg3qE5Sv6uh6KK.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137498952585093120/img/R3lg3qE5Sv6uh6KK.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137498952585093120/vid/avc1/1080x1920/vQJqAHxL5kkC-sb6.mp4?tag=16",
-          "has_video": true,
-          "event_context_zh": "@CodeByPoonam：天哪...这是巅峰氛围编码。 🤯 我使用 Claude Opus 5.6 在短短 10 分钟内构建了这个 chrome 扩展,,",
-          "event_context_en": "",
-          "quote_zh": "天哪...这是巅峰氛围编码。 🤯 我使用 Claude Opus 5.6 在短短 10 分钟内构建了这个 chrome 扩展,,",
-          "quote_en": "Holy moly... this is peak vibe coding. 🤯 I built this chrome extension using Claude Opus 5.6 in just 10 minutes,,",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "91.5k",
-            "likes": "6.2k",
-            "comments": "56",
-            "retweets": "199",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-28T10:40:45+00:00",
-          "url": "https://x.com/CodeByPoonam/status/2137498984159780955"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-28 18:31:59 UTC",
+      "updated_at": "2026-12-28 19:18:12 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "46.1k",
+        "stars": "46.2k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -418,7 +381,7 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "46.1k",
+          "stars": "46.2k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",

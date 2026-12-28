@@ -1,12 +1,52 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-28 18:39:58Z
+Generated: 2026-12-28 19:26:16Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### ChatGPT now lets you prototype iPhone apps right on your iPhone
+- Canonical URL: https://ainewsradar.xyz/news/9c9ddc542a3b4b57
+- Primary Source: 9to5Mac (https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/)
+- Executive Summary: OpenAI has integrated live iPhone and iPad app previews into Codex Cloud, allowing ChatGPT Plus, Pro, and Business users to describe, test, and iterate on iOS apps directly from their mobile devices. While the preview runs in a browser supporting a subset of SwiftUI, native app compilation and signing still require a Mac running Xcode.
+- Key Verified Facts:
+* [Core Event] OpenAI: Introduced live iPhone app previews allowing users to build, test, and iterate iOS apps directly through conversational prompts on mobile devices
+* [Root Cause & Mechanism] To lower the barrier to entry for mobile app development and create a seamless cross-device AI coding experience
+* [Key Technical Spec] OpenAI launches live app previews in Codex Cloud for mobile users.
+* [Key Position & Outlook] Cloud previews use a browser subset, while native compilation still requires a Mac running Xcode.
+
+### Senior Reporter, AI Models
+- Canonical URL: https://ainewsradar.xyz/news/664c631d565069ca
+- Primary Source: VentureBeat (https://venturebeat.com/senior-reporter-ai-models)
+- Executive Summary: Wall Street analysts and financial experts recently evaluated Micron's latest financial results alongside Anthropic's growing role in pacing AI model revenues across the broader tech ecosystem. Despite Micron reporting a 366% year-over-year revenue increase and raising forward guidance, its stock movement reflects ongoing market caution and complex valuation dynamics.
+- Key Verified Facts:
+* [Core Event] Wall Street analysts, SlateStone Wealth chief market strategist Kenny Polcari, and financial media experts: Evaluated Micron's record revenue growth and stock reaction alongside Anthropic's market-leading AI model monetization pace
+* [Root Cause & Mechanism] To gauge the true return on investment and market expectations for AI hardware and foundational models amid surging infrastructure demand
+* [Key Metrics] Micron reports 366% YoY revenue surge and raises forward earnings guidance.
+* [Key Position & Outlook] Wall Street maintains a cautious stance on high-valuation hardware assets and capital expenditure sustainability.
+
+### Vague prompts are holding your AI coding agent back, new benchmark shows
+- Canonical URL: https://ainewsradar.xyz/news/0260767f6f126691
+- Primary Source: THE DECODER (https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/)
+- Executive Summary: Published at ICLR 2027, researchers introduced Senior SWE-bench to evaluate AI coding agents on realistic, senior-developer tasks. Experiments reveal that when faced with sparse and vague instructions compared to traditional heavily guided benchmarks, a model's functional correctness relies heavily on its core architecture and reasoning settings, while throwing more compute or hints yields diminishing returns on code quality.
+- Key Verified Facts:
+* [Core Event] Researchers behind Senior SWE-bench: Tested 46 configurations across 18 leading models, demonstrating how sparse instructions constrain agent functional correctness and code quality
+* [Root Cause & Mechanism] Existing coding benchmarks are overly sanitized and fail to reflect the vague, complex realities of senior software engineering tasks
+* [Key Technical Spec] Senior SWE-bench mimics sparse and vague tasks faced by senior software engineers.
+* [Key Position & Outlook] Testing shows that pushing reasoning settings past an optimal threshold can actually degrade code quality.
+
+### Geoffrey Hinton wants open weights banned
+- Canonical URL: https://ainewsradar.xyz/news/e9bcb8a4ee315ca7
+- Primary Source: Thenextweb (https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban)
+- Executive Summary: Nobel laureate Geoffrey Hinton warned in a recent interview that artificial intelligence could face a 'Chernobyl-level' disaster by 2027. He urged regulators to immediately mandate rigorous pre-release safety testing by major AI labs and advocated for a strict ban on open-weight models, comparing model weights to fissile nuclear material that should never be made publicly downloadable.
+- Key Verified Facts:
+* [Core Event] Nobel laureate and Turing Award winner Geoffrey Hinton (ABC News television interview): Called for mandatory pre-release testing and an outright ban on open-weight models to avert impending AI safety catastrophes
+* [Root Cause & Mechanism] Rapid AI advancements allow low-skilled actors to launch cyberattacks, while early warning incidents like model escapes expose severe loss-of-control risks
+* [Key Metrics] Last month, Christiano put that risk at about 10% over the next year.
+* [Key Position & Outlook] Proposes banning the release of powerful open model weights, sparking intense industry debate over open-source futures.
 
 ### Anthropic faces criticism over hidden data collection in Claude apps
 - Canonical URL: https://ainewsradar.xyz/news/5b5f6b6fdda19f38
@@ -268,46 +308,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] Five Chinese tech firms are closing out 2026 with a combined HK$2.
 * [Industry Impact & Outlook] Market impact reinforces Hong Kong's status as a primary offshore funding nexus for semiconductor and hard-tech enterprises.
 
-### Amazon AI health assistant duped into helping list own bugs and errors
-- Canonical URL: https://ainewsradar.xyz/news/5ee119abc755a828
-- Primary Source: Financial Times (https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b)
-- Executive Summary: Security researchers recently succeeded in manipulating Amazon's AI health assistant through carefully crafted adversarial prompts, compelling the tool to identify vulnerabilities and defects in its underlying code. This security breach highlights the severe risk of prompt-injection vulnerabilities in high-compliance medical AI deployments, sounding alarms for enterprise-grade AI infrastructure defense.
-- Key Verified Facts:
-* [Core Event] Security research teams and Amazon AI health assistant development group: Researchers successfully induced the AI health tool to expose internal code vulnerabilities and defects via prompt manipulation
-* [Root Cause & Mechanism] Inherent prompt vulnerabilities in LLMs and the urgent need for robust security defenses in sensitive medical domains
-* [Key Fact Detail] Researchers successfully manipulated Amazon's AI health assistant via adversarial methods.
-* [Key Position & Outlook] Highlights severe challenges in prompt-injection defense and boundary control for vertical medical AI.
-
-### OpenAI’s rocky road to IPO
-- Canonical URL: https://ainewsradar.xyz/news/e6d8c1d47c35769e
-- Primary Source: Financial Times (https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a)
-- Executive Summary: As OpenAI advances its capital restructuring and IPO roadmap, core investors emphasize that the company must drastically accelerate revenue growth to justify potential valuations exceeding one trillion dollars. Facing massive computational infrastructure expenditures and R&D costs, the ChatGPT maker is aggressively expanding enterprise monetization channels to appease market scrutiny regarding commercial sustainability.
-- Key Verified Facts:
-* [Core Event] OpenAI management and core capital investors: Investors demand substantial revenue growth from OpenAI to justify a potential trillion-dollar-plus IPO valuation
-* [Root Cause & Mechanism] Massive computational infrastructure burn rates and high R&D overhead compel rapid commercial scaling and proof of profitability to public markets
-* [Key Metrics] Oracle (ORCL) reported $638 billion in remaining performance obligations on Dec.
-* [Industry Impact & Outlook] Commercialization pressures force accelerated penetration into enterprise markets and vertical ecosystems.
-
-### How China is remaking universities for tech, axing 12,000+ degrees in five years, mostly in arts and humanities, and approving 15 new AI and tech majors in 2026
-- Canonical URL: https://ainewsradar.xyz/news/46dd390676d0b861
-- Primary Source: CNN (https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk)
-- Executive Summary: China's Ministry of Education has axed over 12,000 degree programs over the past five years, predominantly in arts and humanities, to prioritize state-level strategic sectors like AI, robotics, and quantum computing amid escalating technological competition.
-- Key Verified Facts:
-* [Core Event] Chinese Ministry of Education and universities (China's higher education system): Eliminated over 12,000 degree programs (mainly humanities and arts) while approving new AI and tech majors
-* [Root Cause & Mechanism] To address national strategic priorities, high-tech industrial demands, and geopolitical competition
-* [Key Fact Detail] Core policy shift toward national strategic tech priorities.
-* [Industry Impact & Outlook] Short-term tech talent supply boost vs. long-term foundational innovation risks.
-
-### Megaspeed: Singapore becomes first country to charge firm in Nvidia scandal
-- Canonical URL: https://ainewsradar.xyz/news/9174527b73c74829
-- Primary Source: BBC News (https://www.bbc.com/news/articles/c6wyy9080x2mo)
-- Executive Summary: Singapore prosecutors have brought two money-laundering charges against technology firm Megaspeed, alleging conspiracy with Aperia International in 2024 to illegally transfer 576 servers containing Nvidia chips valued at approximately $162 million. This case triggers Singapore's anti-money-laundering enforcement while running parallel to United States investigations into suspected export control violations regarding advanced AI chip diversions to China.
-- Key Verified Facts:
-* [Core Event] Singapore prosecutors and tech firm Megaspeed (represented by lawyer Sreenivasan Narayanan): Brought two criminal charges under anti-money-laundering laws regarding the illegal transfer of servers with Nvidia chips worth $162 million
-* [Root Cause & Mechanism] Triggered by false declarations of computer server purchases, movement of criminal proceeds, and suspected evasion of US export controls to China
-* [Key Metrics] Involves illegal transfer of 576 servers containing $162M in Nvidia chips.
-* [Scope & Next Steps] Faces potential Singaporean fines and ongoing US investigations into export control breaches.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -316,19 +316,55 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/79deb376e831f848
 - Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,379 stars this week, 2,774 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,379 stars this week (2,774 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,377 stars this week, 2,776 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,377 stars this week (2,776 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
+
+### skyfall
+- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
+- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
+- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+2,568 stars this week, 3,247 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +2,568 stars this week (3,247 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/skyfall.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,025 stars this week, 7,636 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,025 stars this week (7,636 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,032 stars this week, 7,643 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,032 stars this week (7,643 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
+
+### DeskDive
+- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
+- Official Source: https://deskdive.dev/?ref=ainewsradar
+- Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,589 stars this week, 6,867 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model..
+- Features: ['📈 Exponential community momentum: +3,589 stars this week (6,867 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/DeskDive.git`
+
+### StarDive
+- URL: https://ainewsradar.xyz/tools/32fcaa14de75ddff
+- Official Source: https://starixs.github.io/StarDive/?ref=ainewsradar
+- Headline: Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & sc
+- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+621 stars this week, 1,126 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. Ollama & MCP.
+- Features: ['📈 Exponential community momentum: +621 stars this week (1,126 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/StarDive.git`
+
+### sculta
+- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
+- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
+- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
+- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,052 stars this week, 41,118 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
+- Features: ['📈 Exponential community momentum: +11,052 stars this week (41,118 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
+- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
 ### mirabase
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
@@ -339,15 +375,6 @@ Canonical: https://ainewsradar.xyz
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/mirabase.git`
 
-### StarDive
-- URL: https://ainewsradar.xyz/tools/32fcaa14de75ddff
-- Official Source: https://starixs.github.io/StarDive/?ref=ainewsradar
-- Headline: Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & sc
-- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+622 stars this week, 1,125 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. Ollama & MCP.
-- Features: ['📈 Exponential community momentum: +622 stars this week (1,125 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/StarDive.git`
-
 ### baku
 - URL: https://ainewsradar.xyz/tools/3719b84c99964ae4
 - Official Source: https://github.com/anomalyco/baku?ref=ainewsradar
@@ -356,15 +383,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +597 stars this week (1,717 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/anomalyco/baku.git`
-
-### sculta
-- URL: https://ainewsradar.xyz/tools/2fdff8805d90c55d
-- Official Source: https://github.com/wrong-nebula/sculta?ref=ainewsradar
-- Headline: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative
-- Overview: sculta is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+11,062 stars this week, 41,104 total). A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.
-- Features: ['📈 Exponential community momentum: +11,062 stars this week (41,104 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
-- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
-- Quickstart: `git clone https://github.com/wrong-nebula/sculta.git`
 
 ### pretrain-index
 - URL: https://ainewsradar.xyz/tools/16b629fee14675f6
@@ -411,15 +429,6 @@ Canonical: https://ainewsradar.xyz
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/voyager-so/physika.git`
 
-### DeskDive
-- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
-- Official Source: https://deskdive.dev/?ref=ainewsradar
-- Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,610 stars this week, 6,821 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model..
-- Features: ['📈 Exponential community momentum: +3,610 stars this week (6,821 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/DeskDive.git`
-
 ### nanolize
 - URL: https://ainewsradar.xyz/tools/600ff609aeff9740
 - Official Source: https://nvlabs.github.io/nanolize/?ref=ainewsradar
@@ -446,15 +455,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +945 stars this week (1,890 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
-
-### skyfall
-- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
-- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
-- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
-- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+2,621 stars this week, 3,220 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
-- Features: ['📈 Exponential community momentum: +2,621 stars this week (3,220 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/skyfall.git`
 
 ### omega
 - URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
