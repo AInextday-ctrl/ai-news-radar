@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mind of a DeepSeek Engineer | AI News Radar</title>
+  <meta name="description" content="Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi">
+  <meta name="ainr-tags" content="🔬 Frontier Tech, news, Fredgao, The Mind of a DeepSeek Engineer, , Hacker News">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/b00aae6c8de7c435">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/b00aae6c8de7c435">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="The Mind of a DeepSeek Engineer | AI News Radar">
+  <meta property="og:description" content="Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi">
+  <meta property="og:image" content="https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png">
+  <meta property="og:image:secure_url" content="https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Mind of a DeepSeek Engineer">
+  <meta property="og:url" content="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <meta name="twitter:title" content="The Mind of a DeepSeek Engineer | AI News Radar">
+  <meta name="twitter:description" content="Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi">
+  <meta name="twitter:image" content="https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png">
+  <meta property="twitter:image" content="https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png">
+  <meta name="twitter:image:alt" content="The Mind of a DeepSeek Engineer">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="The Mind of a DeepSeek Engineer">
+  <meta name="citation_publication_date" content="2026-12-28">
+  <meta name="citation_author" content="Fredgao">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/news/b00aae6c8de7c435">
+  <meta name="citation_abstract" content="Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar (Chinese Edition RSS)" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "AI News Radar",
+"item": "https://ainewsradar.xyz/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Breaking AI News",
+"item": "https://ainewsradar.xyz#news"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "The Mind of a DeepSeek Engineer",
+"item": "https://ainewsradar.xyz/news/b00aae6c8de7c435"
+}
+]
+},
+{
+"@type": "NewsArticle",
+"headline": "The Mind of a DeepSeek Engineer",
+"description": "Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi",
+"image": [
+"https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png"
+],
+"url": "https://ainewsradar.xyz/news/b00aae6c8de7c435",
+"datePublished": "2026-12-28T19:51:59Z",
+"dateModified": "2026-12-28T19:51:59Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://ainewsradar.xyz/news/b00aae6c8de7c435",
+"articleSection": "Artificial Intelligence",
+"articleBody": "Today, I came across a year-end reflection by Liu Shengyu (), a researcher at DeepSeek specializing in kernel development and optimization. I thought it would be worth sharing with readers as a window into how a Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all.\n\nLiu is the former captain of Peking University’s Weiming Supercomputing Team. He joined DeepSeek in April 2025 and was responsible for delivering the primary attention kernel for DeepSeek V4.1.\n\nIn September, Liu published a widely read essay titled I Had to Bury My Talent in Yesterday (). Alongside his anxieties about the pace of AI development, he warned that a technological monopoly held by closed-source AI companies could usher in a dystopian society reminiscent of Cyberpunk 2077. He reserved some particularly harsh words for Anthropic:\n\nTo put it a little dramatically, the prospect of Anthropic possessing the most advanced AI, or AGI, is no less alarming than that of Hitler acquiring atomic bomb technology before the Allies.\n\nIn the essay below, Liu reflects further on how AI might reshape human society, what he calls the “Big Sleep Theory,” and why he has chosen to stay at DeepSeek even as the technology he is helping build steadily renders his own expertise obsolete.\n\nWhat I particularly love about Liu’s writing is his optimistic spirit. It reminds me of a couplet by the Tang dynasty poet Liu Yuxi:\n\nA thousand sails glide past the sunken ship;Before the ailing tree, ten thousand others burst into spring.\n\nAfter all, better to stage a revolution against myself than to let someone across the Pacific bury me. We must strive to grow stronger ourselves.\n\nOf course, I’d rather not be overthrown. But if I must be overthrown, I’d like to be the one who overthrows me.\n\nI was also struck by his response to the “Big Sleep Theory” () — the increasingly popular idea that, given how quickly AI is advancing, you might as well get some sleep, take care of yourself, and wait for a more capable model to come along.\n\nLiu knows that future models will soon render much of his current work pointless. The catch is that if he stops doing that work today, those future models may never arrive.\n\nHe also believes that recursive self-improvement (RSI) will gradually remove humans from the AI development process altogether. “Wherever a human remains in the loop,” he writes, “that is where the bottleneck in the speed of evolution will be.”\n\nSo why stay at DeepSeek and work so hard to make himself obsolete?\n\nI hope that the continued improvement of AI models will translate into real improvements in ordinary people’s quality of life.\n\nThat is also why I have chosen to stay at DeepSeek. Of all the companies out there, I feel that DeepSeek’s ideals come closest to this wish of mine.\n\nMy reading is that he sees far greater promise for human progress in open-source models than in those developed by companies that may harbor ambitions of “deciding the fate of all humanity.” (Yes, I’m looking at you, Anthropic.)\n\nFor my part, I think the US-China AI race is fundamentally a long game. Any attempt by either side to contain the other will only strengthen the latter’s resolve to become technologically self-reliant, unavoidably accelerating the very progress it seeks to slow.\n\nWhat worries me more is the mutual distrust that such efforts breed. It reminds me of the classic security dilemma that fueled the Cold War nuclear arms race, in which measures taken by one side to make itself more secure ultimately left both sides feeling less secure. I suspect some US AI companies are pushing us toward a similar dynamic in AI, one that could ultimately destabilize bilaterial relations and make any deceleration in AI virtually impossible.\n\nTime really does fly. In the blink of an eye, 2026 is drawing to a close.\n\nI have a little tradition. At the end of each year, I pick one song from among my favorites whose lyrics and atmosphere best capture what I’ve been through that year, and give it the title of my “Song of the Year.”\n\nIn 2023, I chose Dual Ego from Honkai Impact 3rd, in remembrance of how I rescued my emotional self from the brink of oblivion and allowed it to be reborn. In 2024, I chose Yuezheng Ling’s Flower () to celebrate how, having regained my capacity to feel and settled on the principle of “never forgetting to savor the beauty of the present while laying the groundwork for the future,” my life gradually blossomed from the monochrome of my freshman and sophomore years into a world of vibrant colors, and I finally began to have a life of my own. In 2025, I chose Huantuan’s World’s End!! The March!! Goes On!!! (!!!!!!!) to capture my state of mind during those intensely stressful months of running “four tracks in parallel” — coursework, an internship, my undergraduate thesis, and an industry-sponsored research project. I would gaze at the faint light on the distant horizon and quietly remind myself that one day, all of this would come to an end. Come the summer of 2025, I would surely graduate without a hitch and make my way to Hangzhou, where my own “little miracle of summer” would be waiting for me.\n\nThese songs differed wildly in style, but they all shared a sense of hope and optimism.\n\nThis year, as the tsunami of AI gradually engulfs more and more fields, including my own line of work — writing and optimizing kernels — as my job at the company increasingly begins to feel like digging my own grave, as intelligence grows ever cheaper, and as we all ponder what the societies, modes of production, and systems of distribution of the future might look like, I imagine that those of us living through this era, myself included, feel some mixture of uncertainty, loss, and helplessness.\n\nDuring the first half of the year, I had reached what was very nearly the pinnacle of my craft as a kernel developer. While overseeing the company’s Core Attention kernels on NVIDIA platforms, I had also managed to push tensor unit utilization in the Attention kernel I wrote for Huawei platforms to an almost unimaginable height — over 98%. Back then, I felt invincible. There wasn’t a kernel in the world I couldn’t write. It was as though I were standing inside a wooden cabin, looking out through the window at a vast expanse of farmland, heavy with golden wheat, stretching as far as the eye could see, mine to harvest to my heart’s content.\n\nThen, in the second half of the year, the AI tsunami struck. At first, AI gradually took over the peripheral tasks of kernel development. Then, little by little, it began to make its way into the very heart of the craft — the design and implementation of kernels themselves.\n\nHow the world changes. “Some deserts on this planet were oceans once.”\n\nThe tranquil plains were slowly swallowed by unfathomably deep waters. Towering waves rose from the tide, engulfing the wheat fields and surging over the cabin. My little wooden cabin is still standing, barely, but it has long since slipped beneath the surface of the sea. There it lies, buried in the ocean floor's sediment, along with all my skills and memories of optimizing kernels by hand in the pre-AI era.\n\nMy blade may still be as sharp as ever, but no one in this age uses blades anymore.\n\nAnd so, this year, I have chosen two Songs of the Year — COP’s Shattered Dreams () and Cumulonimbus at World’s End ().\n\nI can no longer tell where my warm tears end and the rain begins.Standing just one step away from the collapse,Only then do I realize that the one I pushed away with my own handsWas once right here beside me.\n\nWith Shattered Dreams, I try to describe how, despite knowing full well that I am hastening the day I lose my job, I am still doing everything I can to teach models how to write kernels, all in the hope of narrowing the gap between Chinese models and the world’s best. I review agent trajectories, generate training data, refine skills, and provide feedback.\n\nThe spring silkworm spins its silk until the day it dies,The candle’s tears run dry only when it burns to ash.\n\nI am pouring everything I have learned in my life into DeepSeek’s models, substantially improving their capabilities in AI infrastructure, of which kernel development is a part. But the day DeepSeek’s models truly master the art of writing kernels will also be the day I’m just about ready to be laid to rest.\n\nThe truth is, I don’t know either. For now, all I can do is keep chasing the frontier. After all, it’s better to stage a revolution against myself than to let someone across the Pacific bury me. We must still strive to grow stronger through our own efforts.\n\n“Of course I’d rather not be overthrown. But if I must be overthrown, I’d like to be the one who overthrows me.”\n\nWhat makes things even harder is that I can’t afford to take the “Big Sleep.”\n\nToward the end of the year, the “Big Sleep Theory” began to gain traction.\n\n“It took just ten days to go from GPT Astra 6.3 to GPT Ada. All you need to do is get some sleep, take care of yourself, and wait for a more capable model to come along.”\n\nI hear people say this all the time, usually accompanied by a picture of that little milk frog hitting the snooze button.\n\nAnd they’re right. Much of the work I’m doing today, from the routine maintenance of our kernel libraries to teaching AI how to write kernels, will lose its purpose within a few months. The models we have by then will be able to handle it all with ease.\n\nBut there’s something peculiar about this kind of work. If we don’t do it now, those “models we’ll have by then” will never come into existence.\n\nThis curious recursive effect makes the Big Sleep feel rather like a slow form of suicide for me, forcing me to stay awake and alert for the time being.\n\nIt takes a certain amount of courage to resist the temptation of the Big Sleep in this day and age.\n\nA utopia built of tears, perched atop the great metropolis.It is your wish that will bring it all to ruin.In the very last minute left to gaze upon the azure sky,What is it that moves you so?\n\nWith Cumulonimbus at World’s End, I try to tell the story of all the people caught in the tide of AI. Some rise, others sink. Some have barely had time to ride a wave up and break through the surface before the next generation of foundation models comes crashing down, smashing them against the rocks.\n\nAs AI advances at breakneck speed, the world’s established order is gradually descending into chaos. Anthropic has extended its knowledge embargo from China to the whole of humanity. Google has returned to the front ranks after a long period of silence. OpenAI appears neutral, yet continues to make its models more capable. Chinese models are still racing to catch up, doing everything they can to keep the gap from widening beyond a few months to half a year.\n\nBeneath the chaos, powerful undercurrents are stirring. Many industries have already been shaken, while others have fallen into an uneasy silence in anticipation of what’s coming. The rift between China and the United States continues to widen, and the disparity in compute is becoming ever more pronounced. Every foundation model developer wants the top spot, and some may even harbor ambitions of deciding the fate of all humanity.\n\nEveryone has their own ideas about how society should be organized, too. One particular company would like to rule as a dictator. Some people advocate communism, while others champion universal basic income (UBI). Yet each of these proposals faces two fundamental questions. Does it make sense, and can we actually get there?\n\nThe future is becoming increasingly difficult to make out.\n\nAI surpasses humans in two respects — intelligence and energy.\n\nIn terms of intelligence, AI possesses extraordinary reasoning abilities and can absorb information at tremendous speed (its prefill speed, which is especially important for multi-agent collaboration and interaction with the physical world). And whenever a foundation model developer so desires, it can train its models specifically for a given task. Sometimes I get the feeling that, at their core, a great many jobs in the future will boil down to generating training data.\n\nIn terms of energy, AI can issue commands at 300 tokens per second, spin up hundreds or even thousands of subagents to work together, toil day and night without rest, and command anywhere from kilowatts to megawatts of power.\n\nA day in the realm of agents is a year on Earth.\n\nAI is advancing at a truly staggering pace. Does anyone even remember that DeepSeek-V3.2 was only a year ago?\n\nI believe that in 2027, AI will continue to barrel through one industry after another like a Dayun heavy-duty truck, reshaping them in its wake. And as embodied AI develops, it will gradually make its way into the physical world.\n\nThe flywheel of RSI (recursive self-improvement) will keep spinning, gradually removing humans from the chain of AI evolution. Wherever a human remains in the loop, that is where the bottleneck in the speed of evolution will be.\n\nBy the end of 2027, AI will have grown more powerful than we can scarcely imagine today.\n\nSo what, exactly, should the future me do?\n\nFrankly, the world is changing so rapidly that I can barely see what things will look like six months from now.\n\nBut one thing is certain. AI will continue to develop, and its capabilities will continue to improve. I don’t believe that any amount of clamoring from a handful of companies can bring that to a halt. The steady march of technological progress is an unstoppable force of history.\n\nFor foundation model developers caught in this current, it’s like rowing upstream. If you aren’t moving forward, you’re drifting backward.\n\nAnd as I mentioned earlier, I don’t have the luxury of taking the Big Sleep and waiting for models to get better.\n\nFor the immediate future, however uncertain things may be, all I can do is keep running through the darkness, feeling my way forward as I go. First, I’ll help hoist that big, plump fish of ours up into the front ranks. Once she’s capable of solving most of the problems in kernel development, I’ll switch fields and help hone her abilities in other areas.\n\nBut what about the more distant future?\n\nQuite a few people have put forward their own visions of a future society, from “universal basic income” and “universal high income” to “let’s just fast-forward straight to communism.”\n\nTo be honest, I know relatively little about political science, economics, or the social sciences more broadly. Nor do I have enough experience of life to judge which form of society would be more desirable or more attainable.\n\nAll I have is a simple, perhaps rather naive wish.\n\nThat is also why I have chosen to stay at DeepSeek. Of all the companies out there, I feel that DeepSeek’s ideals come closest to this wish of mine. After all, you can hardly count on Anthropic to make that happen, can you?\n\nI imagine those of you still enjoying the Big Sleep would prefer such a future, too, so that when you finally wake up, you’ll find yourselves in heaven rather than hell.\n\nMy memories have been written to disk. It’s time to keep moving forward.And I will go chasing after that dreamlike beauty a thousand times, ten thousand times over.\n\nTime slips away, a thousand years go by,And all of it passes into stories told with a laugh.\n\nAll I know for certain is that I will keep moving forward.\n\nAs for whether the future will be as beautiful as a dream, well, that depends on me — and on all of you reading this.\n\nThe summer of 2026 was the best summer I’ve had since I started working.\n\nThat year, my colleagues next door came up with MegaMoE, while I delivered fused attention. Back then, it felt as though the inference system was full of low-hanging fruit. Put some serious effort into writing a few kernels, and you could get a 10% end-to-end speedup.\n\nAI agents were still pretty weak back then, capable of handling only the peripheral work. Time still moved slowly. You could spend a whole day designing a kernel, another day writing it, half a day debugging it, and another two or three days optimizing it. Investigating a single microbenchmark issue meant spending the better part of half a day writing code by hand, going through the data yourself, and pulling the results together.\n\nModels weren’t improving nearly as fast as they are today, either. Each company would take a little over a month to release a new version. News of breakthroughs from academia and industry came much less frequently than it does now, too. Maybe once or twice a week.\n\nEven then, I knew I’d probably be buried in another six months or so. But that future still felt quite a long way off.\n\nLater, a whole batch of Huawei GPU arrived, and together we optimized the kernels on them by hand until we achieved over 95% MFU. Back then, whenever someone called out a new performance number, everyone would drop what they were doing and cheer together.\n\nThere were so many anime and fandom events that summer, too. In July, I went to Bilibili World, the Langhui Market, Luo Tianyi’s birthday celebration, and her Hangzhou concert. In October, I joined the Hangzhou Vocaloid community’s group outing, attended Tianyi’s concert in Jinan, and went to the Chinese Vocaloid-only convention in Beijing. There was something happening almost every week. My days were wonderfully full.\n\nFor a while, I could almost believe I was living in the golden age of humanity.\n\nThanks for reading Inside China! This post is public so feel free to share it.",
+"wordCount": 3056,
+"keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Fredgao, DeepSeek",
+"isBasedOn": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?ref=ainewsradar",
+"about": [
+{
+"@type": "Organization",
+"name": "DeepSeek",
+"sameAs": "https://www.deepseek.com/"
+}
+],
+"copyrightHolder": {
+"@type": "Organization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz"
+},
+"license": "https://ainewsradar.xyz/editorial-policy",
+"speakable": {
+"@type": "SpeakableSpecification",
+"cssSelector": [
+".executive-summary",
+"h1",
+".article-body",
+".fact-card"
+]
+},
+"author": {
+"@type": "Organization",
+"name": "AI News Radar Editorial Team",
+"url": "https://ainewsradar.xyz/about"
+},
+"publisher": {
+"@type": "NewsMediaOrganization",
+"name": "AI News Radar",
+"url": "https://ainewsradar.xyz",
+"logo": {
+"@type": "ImageObject",
+"url": "https://ainewsradar.xyz/favicon.ico"
+}
+},
+"mentions": [
+{
+"@type": "Thing",
+"name": "Artificial Intelligence",
+"sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+}
+]
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What are the key facts regarding The Mind of a DeepSeek Engineer?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Liu Shengyu (DeepSeek Kernel Researcher, former captain of Peking University Weiming Supercomputing Team): Published a reflective year-end essay on open vs. closed-source models, AI monopolies, and recursive self-improvement Addressing anxieties surrounding AI-driven obsolescence of human expertise and geopolitical technological competition Put some serious effort into writing a few kernels, and you could get a 10% end-to-end speedup. Industry impact: Demonstrating strategic determination of Chinese AI engineering teams to break monopolies via open source."
+}
+},
+{
+"@type": "Question",
+"name": "What is the strategic AI industry analysis of this event?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Frontline engineering reflections on AGI highlight the strategic choice of Chinese open-source teams navigating tech parity and closed-source encirclement. This self-disruptive engineering culture serves as a core catalyst for breaking overseas technological barriers."
+}
+}
+]
+}
+]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI News Radar</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← Back to AI News Radar
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="Theme switcher"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="Light Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="Dark Mode" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="Follow System" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="Switch between 31 language editions">
+          <span id="page-lang-flag">🇬🇧</span>
+          <span id="page-lang-text">English</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/zh/news/b00aae6c8de7c435" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🇨🇳 Chinese Edition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png" alt="The Mind of a DeepSeek Engineer" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              Primary Source: Fredgao
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          The Mind of a DeepSeek Engineer
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>By Fredgao</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, published a year-end reflection on the open-source versus closed-source AI debate and the US-China tech race. Liu, who delivered the primary attention kernel for DeepSeek V4.1, warned that closed-source AI monopolies could usher in a dystopian technocracy, comparing concentrated frontier tech dominance to severe technological risks. Acknowledging that rapid AI iteration renders current human expertise obsolete, he champions proactive self-disruption through open-source innovation over passive technological displacement.
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="Executive Summary & Key Facts" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>Executive Summary & Key Facts</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Core Event]</strong> Liu Shengyu (DeepSeek Kernel Researcher, former captain of Peking University Weiming Supercomputing Team): Published a reflective year-end essay on open vs. closed-source models, AI monopolies, and recursive self-improvement</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Root Cause &amp; Mechanism]</strong> Addressing anxieties surrounding AI-driven obsolescence of human expertise and geopolitical technological competition</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Key Metrics]</strong> Put some serious effort into writing a few kernels, and you could get a 10% end-to-end speedup.</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>[Industry Impact &amp; Outlook]</strong> Industry impact: Demonstrating strategic determination of Chinese AI engineering teams to break monopolies via open source.</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 Full In-Depth Coverage">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 Full In-Depth Coverage
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">Fredgao Full Report</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">Today, I came across a year-end reflection by Liu Shengyu (), a researcher at DeepSeek specializing in kernel development and optimization. I thought it would be worth sharing with readers as a window into how a Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Liu is the former captain of Peking University’s Weiming Supercomputing Team. He joined DeepSeek in April 2025 and was responsible for delivering the primary attention kernel for DeepSeek V4.1.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In September, Liu published a widely read essay titled I Had to Bury My Talent in Yesterday (《》). Alongside his anxieties about the pace of AI development, he warned that a technological monopoly held by closed-source AI companies could usher in a dystopian society reminiscent of Cyberpunk 2077. He reserved some particularly harsh words for Anthropic:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To put it a little dramatically, the prospect of Anthropic possessing the most advanced AI, or AGI, is no less alarming than that of Hitler acquiring atomic bomb technology before the Allies.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In the essay below, Liu reflects further on how AI might reshape human society, what he calls the “Big Sleep Theory,” and why he has chosen to stay at DeepSeek even as the technology he is helping build steadily renders his own expertise obsolete.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What I particularly love about Liu’s writing is his optimistic spirit. It reminds me of a couplet by the Tang dynasty poet Liu Yuxi:</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A thousand sails glide past the sunken ship;Before the ailing tree, ten thousand others burst into spring.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">After all, better to stage a revolution against myself than to let someone across the Pacific bury me. We must strive to grow stronger ourselves.</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Of course, I’d rather not be overthrown. But if I must be overthrown, I’d like to be the one who overthrows me.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I was also struck by his response to the “Big Sleep Theory” () — the increasingly popular idea that, given how quickly AI is advancing, you might as well get some sleep, take care of yourself, and wait for a more capable model to come along.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Liu knows that future models will soon render much of his current work pointless. The catch is that if he stops doing that work today, those future models may never arrive.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">He also believes that recursive self-improvement (RSI) will gradually remove humans from the AI development process altogether. “Wherever a human remains in the loop,” he writes, “that is where the bottleneck in the speed of evolution will be.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">So why stay at DeepSeek and work so hard to make himself obsolete?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I hope that the continued improvement of AI models will translate into real improvements in ordinary people’s quality of life.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">That is also why I have chosen to stay at DeepSeek. Of all the companies out there, I feel that DeepSeek’s ideals come closest to this wish of mine.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">My reading is that he sees far greater promise for human progress in open-source models than in those developed by companies that may harbor ambitions of “deciding the fate of all humanity.” (Yes, I’m looking at you, Anthropic.)</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For my part, I think the US-China AI race is fundamentally a long game. Any attempt by either side to contain the other will only strengthen the latter’s resolve to become technologically self-reliant, unavoidably accelerating the very progress it seeks to slow.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What worries me more is the mutual distrust that such efforts breed. It reminds me of the classic security dilemma that fueled the Cold War nuclear arms race, in which measures taken by one side to make itself more secure ultimately left both sides feeling less secure. I suspect some US AI companies are pushing us toward a similar dynamic in AI, one that could ultimately destabilize bilaterial relations and make any deceleration in AI virtually impossible.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Time really does fly. In the blink of an eye, 2026 is drawing to a close.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I have a little tradition. At the end of each year, I pick one song from among my favorites whose lyrics and atmosphere best capture what I’ve been through that year, and give it the title of my “Song of the Year.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In 2023, I chose Dual Ego from Honkai Impact 3rd, in remembrance of how I rescued my emotional self from the brink of oblivion and allowed it to be reborn. In 2024, I chose Yuezheng Ling’s Flower (《》) to celebrate how, having regained my capacity to feel and settled on the principle of “never forgetting to savor the beauty of the present while laying the groundwork for the future,” my life gradually blossomed from the monochrome of my freshman and sophomore years into a world of vibrant colors, and I finally began to have a life of my own. In 2025, I chose Huantuan’s World’s End!! The March!! Goes On!!! (《!!!!!!!》) to capture my state of mind during those intensely stressful months of running “four tracks in parallel” — coursework, an internship, my undergraduate thesis, and an industry-sponsored research project. I would gaze at the faint light on the distant horizon and quietly remind myself that one day, all of this would come to an end. Come the summer of 2025, I would surely graduate without a hitch and make my way to Hangzhou, where my own “little miracle of summer” would be waiting for me.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">These songs differed wildly in style, but they all shared a sense of hope and optimism.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">This year, as the tsunami of AI gradually engulfs more and more fields, including my own line of work — writing and optimizing kernels — as my job at the company increasingly begins to feel like digging my own grave, as intelligence grows ever cheaper, and as we all ponder what the societies, modes of production, and systems of distribution of the future might look like, I imagine that those of us living through this era, myself included, feel some mixture of uncertainty, loss, and helplessness.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">During the first half of the year, I had reached what was very nearly the pinnacle of my craft as a kernel developer. While overseeing the company’s Core Attention kernels on NVIDIA platforms, I had also managed to push tensor unit utilization in the Attention kernel I wrote for Huawei platforms to an almost unimaginable height — over 98%. Back then, I felt invincible. There wasn’t a kernel in the world I couldn’t write. It was as though I were standing inside a wooden cabin, looking out through the window at a vast expanse of farmland, heavy with golden wheat, stretching as far as the eye could see, mine to harvest to my heart’s content.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Then, in the second half of the year, the AI tsunami struck. At first, AI gradually took over the peripheral tasks of kernel development. Then, little by little, it began to make its way into the very heart of the craft — the design and implementation of kernels themselves.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">How the world changes. “Some deserts on this planet were oceans once.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The tranquil plains were slowly swallowed by unfathomably deep waters. Towering waves rose from the tide, engulfing the wheat fields and surging over the cabin. My little wooden cabin is still standing, barely, but it has long since slipped beneath the surface of the sea. There it lies, buried in the ocean floor&#x27;s sediment, along with all my skills and memories of optimizing kernels by hand in the pre-AI era.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">My blade may still be as sharp as ever, but no one in this age uses blades anymore.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">And so, this year, I have chosen two Songs of the Year — COP’s Shattered Dreams (《》) and Cumulonimbus at World’s End (《》).</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I can no longer tell where my warm tears end and the rain begins.Standing just one step away from the collapse,Only then do I realize that the one I pushed away with my own handsWas once right here beside me.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">With Shattered Dreams, I try to describe how, despite knowing full well that I am hastening the day I lose my job, I am still doing everything I can to teach models how to write kernels, all in the hope of narrowing the gap between Chinese models and the world’s best. I review agent trajectories, generate training data, refine skills, and provide feedback.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The spring silkworm spins its silk until the day it dies,The candle’s tears run dry only when it burns to ash.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I am pouring everything I have learned in my life into DeepSeek’s models, substantially improving their capabilities in AI infrastructure, of which kernel development is a part. But the day DeepSeek’s models truly master the art of writing kernels will also be the day I’m just about ready to be laid to rest.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The truth is, I don’t know either. For now, all I can do is keep chasing the frontier. After all, it’s better to stage a revolution against myself than to let someone across the Pacific bury me. We must still strive to grow stronger through our own efforts.</p>
+
+<blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
+                  <p>“Of course I’d rather not be overthrown. But if I must be overthrown, I’d like to be the one who overthrows me.”</p>
+                </blockquote>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">What makes things even harder is that I can’t afford to take the “Big Sleep.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Toward the end of the year, the “Big Sleep Theory” began to gain traction.</p>
+
+<blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-indigo-500 dark:border-indigo-400 text-slate-700 dark:text-slate-300 italic font-serif text-[18px] sm:text-[19px] leading-[1.85]">
+                  <p>“It took just ten days to go from GPT Astra 6.3 to GPT Ada. All you need to do is get some sleep, take care of yourself, and wait for a more capable model to come along.”</p>
+                </blockquote>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I hear people say this all the time, usually accompanied by a picture of that little milk frog hitting the snooze button.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">And they’re right. Much of the work I’m doing today, from the routine maintenance of our kernel libraries to teaching AI how to write kernels, will lose its purpose within a few months. The models we have by then will be able to handle it all with ease.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">But there’s something peculiar about this kind of work. If we don’t do it now, those “models we’ll have by then” will never come into existence.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">This curious recursive effect makes the Big Sleep feel rather like a slow form of suicide for me, forcing me to stay awake and alert for the time being.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">It takes a certain amount of courage to resist the temptation of the Big Sleep in this day and age.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A utopia built of tears, perched atop the great metropolis.It is your wish that will bring it all to ruin.In the very last minute left to gaze upon the azure sky,What is it that moves you so?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">With Cumulonimbus at World’s End, I try to tell the story of all the people caught in the tide of AI. Some rise, others sink. Some have barely had time to ride a wave up and break through the surface before the next generation of foundation models comes crashing down, smashing them against the rocks.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">As AI advances at breakneck speed, the world’s established order is gradually descending into chaos. Anthropic has extended its knowledge embargo from China to the whole of humanity. Google has returned to the front ranks after a long period of silence. OpenAI appears neutral, yet continues to make its models more capable. Chinese models are still racing to catch up, doing everything they can to keep the gap from widening beyond a few months to half a year.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Beneath the chaos, powerful undercurrents are stirring. Many industries have already been shaken, while others have fallen into an uneasy silence in anticipation of what’s coming. The rift between China and the United States continues to widen, and the disparity in compute is becoming ever more pronounced. Every foundation model developer wants the top spot, and some may even harbor ambitions of deciding the fate of all humanity.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Everyone has their own ideas about how society should be organized, too. One particular company would like to rule as a dictator. Some people advocate communism, while others champion universal basic income (UBI). Yet each of these proposals faces two fundamental questions. Does it make sense, and can we actually get there?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The future is becoming increasingly difficult to make out.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AI surpasses humans in two respects — intelligence and energy.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In terms of intelligence, AI possesses extraordinary reasoning abilities and can absorb information at tremendous speed (its prefill speed, which is especially important for multi-agent collaboration and interaction with the physical world). And whenever a foundation model developer so desires, it can train its models specifically for a given task. Sometimes I get the feeling that, at their core, a great many jobs in the future will boil down to generating training data.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">In terms of energy, AI can issue commands at 300 tokens per second, spin up hundreds or even thousands of subagents to work together, toil day and night without rest, and command anywhere from kilowatts to megawatts of power.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">A day in the realm of agents is a year on Earth.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AI is advancing at a truly staggering pace. Does anyone even remember that DeepSeek-V3.2 was only a year ago?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I believe that in 2027, AI will continue to barrel through one industry after another like a Dayun heavy-duty truck, reshaping them in its wake. And as embodied AI develops, it will gradually make its way into the physical world.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The flywheel of RSI (recursive self-improvement) will keep spinning, gradually removing humans from the chain of AI evolution. Wherever a human remains in the loop, that is where the bottleneck in the speed of evolution will be.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">By the end of 2027, AI will have grown more powerful than we can scarcely imagine today.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">So what, exactly, should the future me do?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Frankly, the world is changing so rapidly that I can barely see what things will look like six months from now.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">But one thing is certain. AI will continue to develop, and its capabilities will continue to improve. I don’t believe that any amount of clamoring from a handful of companies can bring that to a halt. The steady march of technological progress is an unstoppable force of history.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For foundation model developers caught in this current, it’s like rowing upstream. If you aren’t moving forward, you’re drifting backward.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">And as I mentioned earlier, I don’t have the luxury of taking the Big Sleep and waiting for models to get better.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For the immediate future, however uncertain things may be, all I can do is keep running through the darkness, feeling my way forward as I go. First, I’ll help hoist that big, plump fish of ours up into the front ranks. Once she’s capable of solving most of the problems in kernel development, I’ll switch fields and help hone her abilities in other areas.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">But what about the more distant future?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Quite a few people have put forward their own visions of a future society, from “universal basic income” and “universal high income” to “let’s just fast-forward straight to communism.”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">To be honest, I know relatively little about political science, economics, or the social sciences more broadly. Nor do I have enough experience of life to judge which form of society would be more desirable or more attainable.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">All I have is a simple, perhaps rather naive wish.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">That is also why I have chosen to stay at DeepSeek. Of all the companies out there, I feel that DeepSeek’s ideals come closest to this wish of mine. After all, you can hardly count on Anthropic to make that happen, can you?</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">I imagine those of you still enjoying the Big Sleep would prefer such a future, too, so that when you finally wake up, you’ll find yourselves in heaven rather than hell.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">My memories have been written to disk. It’s time to keep moving forward.And I will go chasing after that dreamlike beauty a thousand times, ten thousand times over.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Time slips away, a thousand years go by,And all of it passes into stories told with a laugh.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">All I know for certain is that I will keep moving forward.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">As for whether the future will be as beautiful as a dream, well, that depends on me — and on all of you reading this.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">The summer of 2026 was the best summer I’ve had since I started working.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">That year, my colleagues next door came up with MegaMoE, while I delivered fused attention. Back then, it felt as though the inference system was full of low-hanging fruit. Put some serious effort into writing a few kernels, and you could get a 10% end-to-end speedup.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">AI agents were still pretty weak back then, capable of handling only the peripheral work. Time still moved slowly. You could spend a whole day designing a kernel, another day writing it, half a day debugging it, and another two or three days optimizing it. Investigating a single microbenchmark issue meant spending the better part of half a day writing code by hand, going through the data yourself, and pulling the results together.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Models weren’t improving nearly as fast as they are today, either. Each company would take a little over a month to release a new version. News of breakthroughs from academia and industry came much less frequently than it does now, too. Maybe once or twice a week.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Even then, I knew I’d probably be buried in another six months or so. But that future still felt quite a long way off.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Later, a whole batch of Huawei GPU arrived, and together we optimized the kernels on them by hand until we achieved over 95% MFU. Back then, whenever someone called out a new performance number, everyone would drop what they were doing and cheer together.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">There were so many anime and fandom events that summer, too. In July, I went to Bilibili World, the Langhui Market, Luo Tianyi’s birthday celebration, and her Hangzhou concert. In October, I joined the Hangzhou Vocaloid community’s group outing, attended Tianyi’s concert in Jinan, and went to the Chinese Vocaloid-only convention in Beijing. There was something happening almost every week. My days were wonderfully full.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">For a while, I could almost believe I was living in the golden age of humanity.</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Thanks for reading Inside China! This post is public so feel free to share it.</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>AI Radar Technical Deep-Dive</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">Frontline engineering reflections on AGI highlight the strategic choice of Chinese open-source teams navigating tech parity and closed-source encirclement. This self-disruptive engineering culture serves as a core catalyst for breaking overseas technological barriers.</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Share</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="Share on Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 Read Original Source Report ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="Source Attribution and Copyright Notice" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">Source Attribution &amp; Disclaimer:</strong> Curated by AI News Radar for independent industry monitoring, commentary, and research reference only (not legal, financial, or investment advice). All third-party headlines, reporting, trademarks, images, and embedded media remain the sole intellectual property of <strong class="text-slate-600 dark:text-slate-300">Fredgao</strong> and the credited author(s). Readers are encouraged to subscribe to and support original journalism via the official link above. Rights holders or publishers requesting immediate takedown, summary-only display, or domain opt-out may contact <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a> per our <a href="/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">DMCA &amp; Copyright Policy</a> (24–48h SLA).</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">More Breaking AI News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/news/9c9ddc542a3b4b57" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/n95m_7da73fc1c246e6ff.webp" alt="ChatGPT now lets you prototype iPhone apps right on your iPhone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">9to5Mac</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">ChatGPT now lets you prototype iPhone apps right on your iPhone</h4>
+            </a>
+            
+            <a href="/news/df9fa541fd5300a0" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="Senior Reporter, AI Models" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">VentureBeat</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Senior Reporter, AI Models</h4>
+            </a>
+            
+            <a href="/news/0260767f6f126691" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_2995b9b46da85cb3.webp" alt="Vague prompts are holding your AI coding agent back, new benchmark shows" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Vague prompts are holding your AI coding agent back, new benchmark shows</h4>
+            </a>
+            
+            <a href="/news/e9bcb8a4ee315ca7" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://media.thenextweb.com/2026/12/geoffrey-hinton-collision-jun-2024-8.jpg" alt="Geoffrey Hinton wants open weights banned" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Thenextweb</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Geoffrey Hinton wants open weights banned</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a><a href="/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Editorial Policy</a><a href="/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">DMCA &amp; Copyright</a><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a><a href="/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; All third-party reporting copyrights belong to their respective publishers and authors</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "b00aae6c8de7c435",
+      type: "news",
+      title: "The Mind of a DeepSeek Engineer",
+      snippet: "Liu Shengyu, a kernel development and optimization researcher at DeepSeek and former captain of Peking University&#x27;s Weiming Supercomputing Team, publi",
+      url: window.location.href,
+      image_url: "https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "The Mind of a DeepSeek Engineer";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("Share link copied to clipboard! 🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
