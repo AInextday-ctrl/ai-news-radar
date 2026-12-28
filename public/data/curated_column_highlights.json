@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-28 19:18:08 UTC",
+  "generated_at": "2026-12-28 20:19:27 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-28 19:18:08 UTC",
+      "updated_at": "2026-12-28 20:19:27 UTC",
       "headline_item": {
         "id": "9c9ddc542a3b4b57",
         "tag_zh": "📰 业界动态",
@@ -65,10 +65,10 @@
           "industry_impact_en": "This update signals the evolution of AI coding assistants toward lightweight, mobile-first, and instant-feedback workflows, bridging the gap between non-technical users and native app creation. However, due to Apple's strict sandboxing and signing ecosystem constraints, cloud previews remain distinct from local deployment, keeping Xcode on Mac an indispensable final gatekeeper."
         },
         {
-          "id": "664c631d565069ca",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "华尔街审视美光财报与 Anthropic 营收动能",
+          "id": "df9fa541fd5300a0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic发布Claude 5.6并限制AI研发辅助",
           "title_en": "Senior Reporter, AI Models",
           "source": "VentureBeat",
           "author": "VentureBeat AI",
@@ -76,22 +76,22 @@
           "image_url": "",
           "published_at": "2026-12-28T18:58:46+00:00",
           "url": "https://venturebeat.com/senior-reporter-ai-models",
-          "event_summary_zh": "华尔街金融专家探讨美光强劲财报与 Anthropic 在 AI 模型商业化生态中的营收引领地位",
-          "event_summary_en": "Wall Street analysts and financial experts recently evaluated Micron's latest financial results alongside Anthropic's growing role in pacing AI model revenues across the broader tech ecosystem. Despite Micron reporting a 366% year-over-year revenue increase and raising forward guidance, its stock movement reflects ongoing market caution and complex valuation dynamics.",
+          "event_summary_zh": "周一，Anthropic 推出了两款新模型——Claude Opus 5.6 和 Claude Sonnet 5.6——并将它们描述为“适合日常编码和专业工作的更智能模型”。但有关模型发布的最大新闻可以说是在几天前宣布的：Anthropic 正在阻止其模型帮助更多形式的人工智能",
+          "event_summary_en": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 for professional coding and work, while announcing a policy blocking its models from assisting in AI pretraining and foundational R&D. Co-founder Sam McCandlish framed the move as a safeguard against runaway recursive self-improvement, though critics point out the double standard as internal models remain unrestricted.",
           "core_facts_zh": [
-            "【核心事件】华尔街分析师、SlateStone Wealth 首席市场策略师 Kenny Polcari 及多位财经媒体记者与企业高管：评估美光科技创纪录的营收增长与股价逆势表现，并分析 Anthropic 在 AI 模型变现领域的标杆作用",
-            "【起因与机理】在全球算力与存储供应链需求爆发的背景下，审视 AI 基础硬件与模型层的真实投资回报率与市场预期差",
-            "【关键数据与实测】美光科技公布营收同比大幅增长 366% 并上调业绩指引。",
-            "【各方立场与态度】华尔街对高估值硬件资产与资本支出的可持续性保持审慎态度。"
+            "【核心事件】Anthropic联合创始人Sam McCandlish与产品安全负责人Emily Dalton Smith：发布Claude Opus 5.6与Sonnet 5.6，并宣布在新模型中屏蔽AI预训练与架构自迭代等研发辅助能力",
+            "【起因与机理】防止AI系统失控性自我演进（Intelligence Explosion）并防范恶意滥用风险",
+            "【核心事实细节】Anthropic发布Claude Opus 5.6与Claude Sonnet 5.6用于日常编程与专业工作。",
+            "【各方立场与态度】因限制措施豁免内部研发引发行业关于技术垄断与双重标准的广泛争议。"
           ],
           "core_facts_en": [
-            "[Core Event] Wall Street analysts, SlateStone Wealth chief market strategist Kenny Polcari, and financial media experts: Evaluated Micron's record revenue growth and stock reaction alongside Anthropic's market-leading AI model monetization pace",
-            "[Root Cause & Mechanism] To gauge the true return on investment and market expectations for AI hardware and foundational models amid surging infrastructure demand",
-            "[Key Metrics] Micron reports 366% YoY revenue surge and raises forward earnings guidance.",
-            "[Key Position & Outlook] Wall Street maintains a cautious stance on high-valuation hardware assets and capital expenditure sustainability."
+            "[Core Event] Anthropic Co-founder Sam McCandlish and Head of Product Safeguards Emily Dalton Smith: Introduced Claude 5.6 models and instituted a restriction preventing models from aiding in LLM pretraining and self-improvement R&D",
+            "[Root Cause & Mechanism] To mitigate recursive self-improvement risks and prevent uncontrolled intelligence explosions",
+            "[Key Technical Spec] Anthropic launched Claude 5.6 models targeting everyday coding and professional tasks.",
+            "[Key Position & Outlook] Faced industry criticism and accusations of anti-competitive gatekeeping due to internal model exemptions."
           ],
-          "industry_impact_zh": "硬件巨头交出历史级财报却遭市场冷遇，深刻反映出资本市场对 AI 基建投资回报周期已从“看营收增速”转向“看自由现金流与毛利率可持续性”。与此同时，Anthropic 逐渐确立的商业化营收领跑地位，正在倒逼整个大模型行业加速向“应用变现闭环”靠拢。",
-          "industry_impact_en": "The phenomenon of hardware giants reporting historic earnings met with cold market reception underscores a shift in capital scrutiny from mere revenue growth to cash flow sustainability and margin defense. Meanwhile, Anthropic's emerging leadership in model revenues is pressuring the broader foundational model ecosystem to prove viable commercial monetization loops."
+          "industry_impact_zh": "头部实验室以安全治理为由限制模型参与底层基础研发，表面上意在防范递归自我改进的失控风险，实则通过内部特权保留巩固了其在前沿架构迭代上的不对称优势。这种将安全性监管不对称应用于商业竞争的做法，折射出AGI军备竞赛中技术封锁正从地缘硬件层面加速向软件与研发工具链内部蔓延。",
+          "industry_impact_en": "Restricting foundation models from assisting in core R&D under the guise of safety allows leading labs to consolidate asymmetric advantages while erecting competitive moats. This asymmetric application of internal vs. external safeguards signals that the AI arms race is increasingly weaponizing R&D toolchains alongside traditional hardware controls."
         },
         {
           "id": "0260767f6f126691",
@@ -126,71 +126,29 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-28 19:18:12 UTC",
-      "author": "ElevenCreative",
-      "author_handle": "@ElevenCreative",
+      "updated_at": "2026-12-28 20:19:32 UTC",
+      "author": "ComfyUI",
+      "author_handle": "@ComfyUI",
       "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2110016972675313664/eJKx5JcM_200x200.jpg",
-      "url": "https://x.com/ElevenCreative/status/2137268886907281709",
-      "published_at": "2026-12-27T19:26:25+00:00",
-      "quote_zh": "借鉴我们使用 Claude Opus 5.6 构建 3D 游戏的工作流程。\n\n您只需要 3 个工具：\n- 用于自定义游戏资产和音频的 ElevenCreative MCP\n- 用于 3D 模型和动画的 Tripo MCP\n- 用于游戏构建的 Claude Opus 5.6\n\n工作原理：\n\n1.选择你的艺术风格\n2. 使用 ElevenCreative MCP 将其转变为自定义资源\n3. 使用 Tripo 对其进行建模和装配\n4. Claude 将所有这些整合在一起构建了一款可玩的 3D 游戏\n\n在下面的文章中找到整个工作流程以及复制和粘贴的提示。",
-      "quote_en": "Steal our workflow for building a 3D game with Claude Opus 5.6.\n\nYou only need 3 tools:\n- ElevenCreative MCP for custom game assets and audio\n- Tripo MCP for 3D models and animation\n- Claude Opus 5.6 for the game build\n\nHow it works:\n\n1. Pick your art style\n2. Turn it into custom assets with the ElevenCreative MCP\n3. Model and rig them with Tripo\n4. Claude brings it all together to build a playable 3D game\n\nFind the entire workflow with prompts to copy and paste in the article below.",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2047708517570887680/vasvAmZR_200x200.jpg",
+      "url": "https://x.com/ComfyUI/status/2137612924307079378",
+      "published_at": "2026-12-28T18:13:30+00:00",
+      "quote_zh": "ComfyUI 教程：AI 代理、API 节点和应用程序模式\n\n模块 6 是您停止运行工作流程并开始使用它们进行构建的地方。\n\n我们提出一个想法，将其交给三个人工智能代理，然后返回三张完全不同的图像。然后我们将整个图表变成任何人都可以使用的应用程序。\n\n你将学到什么：\n\n→ API 节点的作用：工作发送到托管模型，结果返回到您的图表中\n→ 运行图像、视频和语言模型，无需担心您自己的 VRAM\n→ OpenRouter：一个节点，多个 LLM\n→ 编写赋予每个代理角色的系统指令\n→ 一个提示，三个代理：一名电影摄影师、一名概念画家和一名合成波设计师\n→ 为什么保存的工作流程是一个构建块，而不是一次性文件\n→ 应用程序模式：选择您的输入和输出，隐藏图表\n→ 通过单个链接共享您的应用程序\n→ 当 API 节点不返回任何内容或工作流程无法加载时要检查什么\n\n单击下面的链接运行工作流程⬇️",
+      "quote_en": "ComfyUI Tutorial: AI Agents, API Nodes & App Mode\n\nModule 6 is where you stop running workflows and start building with them.\n\nWe take one idea, hand it to three AI agents, and get back three completely different images. Then we turn the whole graph into an app anyone can use.\n\nWhat you'll learn:\n\n→ What an API node does: work goes out to a hosted model, the result comes back into your graph\n→ Running image, video and language models without worrying about your own VRAM\n→ OpenRouter: one node, many LLMs\n→ Writing system instructions that give each agent a role\n→ One prompt, three agents: a cinematographer, a concept painter and a synthwave designer\n→ Why a saved workflow is a building block, not a one-off file\n→ App Mode: pick your inputs and outputs, hide the graph\n→ Sharing your app with a single link\n→ What to check when an API node returns nothing or a workflow won't load\n\nClick the link below to run the workflow ⬇️",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "79.5k",
-        "likes": "7.2k",
-        "comments": "103",
-        "retweets": "156",
+        "views": "43.5k",
+        "likes": "4.1k",
+        "comments": "61",
+        "retweets": "61",
         "platform": "x",
         "verified": true
       },
       "titans": [
-        {
-          "id": "viral_db587170eb385870",
-          "name": "ElevenCreative",
-          "handle": "@ElevenCreative",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2110016972675313664/eJKx5JcM_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 161.53,
-          "image_url": "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
-          "media_urls": [
-            "https://pbs.twimg.com/media/HakaprLaYAAxK-q.jpg?name=orig",
-            "https://pbs.twimg.com/media/HakaqGPbwAAEjg8.jpg?name=orig",
-            "https://pbs.twimg.com/media/HakaqeJaEAAi9Ry.jpg?name=orig",
-            "https://pbs.twimg.com/media/HakarcLbcAAOl1s.jpg?name=orig",
-            "https://pbs.twimg.com/media/HakaufVbYAAlAz_.jpg?name=orig",
-            "https://pbs.twimg.com/amplify_video_thumb/2137268774088908800/img/CCzko5D68LWEOhLi.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137268774088908800/vid/avc1/1080x1350/tRNV9OnGg92hiH6b.mp4?tag=16",
-          "has_video": true,
-          "event_context_zh": "Claude Opus 5.6\n\n工作原理：\n\n1.选择你的艺术风格\n2. 使用 ElevenCreative MCP 将其转变为自定义资源\n3. 使用 Tripo 对其进行建模和装配\n4. Claude 将所有这些整合在一起构建了一款可玩的 3D 游戏\n\n在下面的文章中找到整个工作流程以及复制和粘贴的提示。",
-          "event_context_en": "",
-          "quote_zh": "借鉴我们使用 Claude Opus 5.6 构建 3D 游戏的工作流程。\n\n您只需要 3 个工具：\n- 用于自定义游戏资产和音频的 ElevenCreative MCP\n- 用于 3D 模型和动画的 Tripo MCP\n- 用于游戏构建的 Claude Opus 5.6\n\n工作原理：\n\n1.选择你的艺术风格\n2. 使用 ElevenCreative MCP 将其转变为自定义资源\n3. 使用 Tripo 对其进行建模和装配\n4. Claude 将所有这些整合在一起构建了一款可玩的 3D 游戏\n\n在下面的文章中找到整个工作流程以及复制和粘贴的提示。",
-          "quote_en": "Steal our workflow for building a 3D game with Claude Opus 5.6.\n\nYou only need 3 tools:\n- ElevenCreative MCP for custom game assets and audio\n- Tripo MCP for 3D models and animation\n- Claude Opus 5.6 for the game build\n\nHow it works:\n\n1. Pick your art style\n2. Turn it into custom assets with the ElevenCreative MCP\n3. Model and rig them with Tripo\n4. Claude brings it all together to build a playable 3D game\n\nFind the entire workflow with prompts to copy and paste in the article below.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "79.5k",
-            "likes": "7.2k",
-            "comments": "103",
-            "retweets": "156",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-27T19:26:25+00:00",
-          "url": "https://x.com/ElevenCreative/status/2137268886907281709"
-        },
         {
           "id": "viral_cc93242ce5dff35c",
           "name": "ComfyUI",
@@ -202,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.94,
+          "value_score": 158.23,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg"
@@ -239,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.29,
+          "value_score": 156.58,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg"
@@ -276,7 +234,7 @@
           "topic_en": "ZainUlAbedien18",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.3,
+          "value_score": 154.59,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg"
@@ -313,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.02,
+          "value_score": 151.31,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg"
@@ -338,12 +296,49 @@
           },
           "published_at": "2026-12-28T07:18:13+00:00",
           "url": "https://x.com/darshal_/status/2137448017636815294"
+        },
+        {
+          "id": "1efd63370d0e3119",
+          "name": "Meshy 3D",
+          "handle": "@MeshyAI",
+          "role_zh": "文本/图像一键生成高质量 3D 网格模型",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2058734273709088770/LBnXzlUw_200x200.jpg",
+          "topic_zh": "Meshy 3D 动态",
+          "topic_en": "Meshy 3D",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 148.54,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137436655305035776/img/GV4Uf7OpFmN8-rkW.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137436655305035776/vid/avc1/1280x720/bQglvD9YQcXi7cCA.mp4?tag=14",
+          "has_video": true,
+          "event_context_zh": "@MeshyAI：今天无法自拔。用 Claude Opus 5.6 制作了另一款游戏，我非常喜欢这个游戏🏝️它是一个小岛屿建造者：拖出一座房子，画一条河，然后跳进去四处闲逛。有一只猫。是的，你可以让它在你的浏览器中顺利运行，不",
+          "event_context_en": "",
+          "quote_zh": "今天无法自拔。用 Claude Opus 5.6 制作了另一款游戏，我非常喜欢这个游戏🏝️它是一个小岛屿建造者：拖出一座房子，画一条河，然后跳进去四处闲逛。有一个",
+          "quote_en": "couldn't help myself today. made another game with Claude Opus 5.6, and i love this one so much 🏝️ it's a tiny island builder: drag out a house, draw a river, then hop in and wander around. there's a",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "176.9k",
+            "likes": "215",
+            "comments": "6",
+            "retweets": "16",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-28T06:57:16+00:00",
+          "url": "https://x.com/MeshyAI/status/2137442744679157879"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-28 19:18:12 UTC",
+      "updated_at": "2026-12-28 20:19:32 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
