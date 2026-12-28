@@ -309,8 +309,8 @@
       min-height: 52px;
     }
   </style>
-  <meta name="ssr-updated" content="2026-12-28T01:09:31.744400+00:00">
-  <link rel="preload" as="image" href="https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2309587385-20261227213648441.jpg?c=16x9&q=w_800,c_fill" fetchpriority="high">
+  <meta name="ssr-updated" content="2026-12-28T02:10:12.635592+00:00">
+  <link rel="preload" as="image" href="/images/thumbnails/wsj_ebbb2decf143a86b.webp" fetchpriority="high">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased relative">
 
@@ -694,7 +694,7 @@
           <div class="flex items-center space-x-2 shrink-0">
             <!-- 轮播控制与页码指示器 (支持黑白全适配) -->
             <div class="flex items-center space-x-1 bg-white/90 dark:bg-slate-800/90 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/60 shadow-sm">
-              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 5</span>
+              <span id="viral-ticker-page-indicator" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5">1 / 4</span>
               <button type="button" id="viral-ticker-prev" onclick="flipViralTicker(-1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="上一页 (向上)">↑</button>
               <button type="button" id="viral-ticker-pause" onclick="toggleViralTickerPause()" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-[10px] cursor-pointer" title="暂停 / 播放">⏸</button>
               <button type="button" id="viral-ticker-next" onclick="flipViralTicker(1)" class="w-6 h-6 flex items-center justify-center rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-xs font-bold cursor-pointer" title="下一页 (向下)">↓</button>
@@ -708,64 +708,6 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; grid-template-rows: 180px; overflow: hidden; box-sizing: border-box;">
               <div id="viral-ticker-pinned" class="w-full overflow-hidden" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 
-              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden
-                bg-gradient-to-br from-amber-500/15 via-white to-rose-500/10 dark:from-amber-950/70 dark:via-slate-900/95 dark:to-orange-950/60
-                border border-amber-400 dark:border-amber-300/90 ring-1 ring-amber-400/50
-                shadow-[0_0_20px_rgba(251,191,36,0.25),inset_0_0_12px_rgba(251,191,36,0.1)]
-                hover:shadow-[0_0_30px_rgba(251,191,36,0.45)] hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
-                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
-                  <div class="flex items-center space-x-2 min-w-0 h-8">
-                    <div class="relative shrink-0 w-7 h-7">
-                      <img src="https://unavatar.io/x/thsottiaux" alt="Thibault Sottiaux (Tibo)" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-amber-400 dark:ring-amber-300 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
-                      <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-[8px] font-black shadow ring-1 ring-white dark:ring-slate-900 leading-none">📌</span>
-                    </div>
-                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
-                      <div class="flex items-center space-x-1 leading-none h-4">
-                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Thibault Sottiaux (Tibo)</span>
-                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
-                      </div>
-                      <div class="text-[10px] text-amber-700/80 dark:text-amber-400/90 font-mono truncate font-medium leading-none mt-1">
-                        @thsottiaux · OpenAI Codex 负责人 / 前沿模型产品主管
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex items-center h-8 shrink-0">
-                    <span class="relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white shadow-sm shrink-0 border border-amber-300/40 leading-none">
-                      <span class="relative flex h-1.5 w-1.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
-                      </span>
-                      <span>🔥 24H RESET 置顶</span>
-                    </span>
-                  </div>
-                </div>
-                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-                  <p class="text-xs text-slate-900 dark:text-slate-100 font-medium leading-snug line-clamp-4 flex-1 min-w-0 m-0 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
-                    再加上<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">重置</span>有点卡住，但现在已经完成了。明天还有一场庆祝节日的活动。太平洋标准时间下午 4 点着陆。
-                  </p>
-                  
-                </div>
-                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-amber-200/60 dark:border-amber-900/60 shrink-0 gap-2 h-6 mt-auto">
-                  <span class="font-mono flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold truncate shrink-0 max-w-[50%] leading-none">
-                    <span class="animate-pulse text-amber-500 shrink-0">⚡</span>
-                    <span class="truncate">24h 独家聚焦 · 锁定首位</span>
-                  </span>
-                  <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-                    <span class="text-amber-800/80 dark:text-amber-300/80 font-medium leading-none">
-                      <time datetime="2026-12-27T01:21:52+00:00" data-pub-iso="2026-12-27T01:21:52+00:00" data-ssr-clock="1" class="ssr-pub-time leading-none" title="2026-12-27 09:21 · 23小时前">🕒 23小时前</time>
-                    </span>
-                    <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
-                    <a href="https://x.com/thsottiaux/status/2136995950824673692" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
-                      <span>查看原帖 ↗</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-              </div>
-              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
-                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
-                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
-
     <div id="pinned-slider-viewport" class="relative w-full h-full overflow-hidden rounded-2xl group/pinned box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
       <div id="pinned-slider-track" class="flex flex-col transition-transform duration-700 ease-out h-full" style="transform: translateY(0px);">
         <div class="pinned-slide-item shrink-0 w-full box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden;">
@@ -781,11 +723,11 @@
           </div>
           <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
             <div class="flex items-center space-x-1 leading-none h-4">
-              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Higgsfield Animation</span>
+              <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">Tao Prompts</span>
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube 极客实测 · 8.0h 前
+              YouTube 极客实测 · 7.0h 前
             </div>
           </div>
         </div>
@@ -798,18 +740,18 @@
       </div>
 
       <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/-M_xe0qRhhA?autoplay=1&rel=0', '【48h 教学】Higgsfield Animation：如何使用 Claude Opus 5.6 制作恐怖动画（完整工作流程）', 'youtube', 'https://www.youtube.com/watch?v=-M_xe0qRhhA')" title="点击就地影院播放">
-          <img src="https://i.ytimg.com/vi/-M_xe0qRhhA/hqdefault.jpg" alt="【48h 教学】Higgsfield Animation：如何使用 Claude Opus 5.6 制作恐怖动画（完整工作流程）" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/-M_xe0qRhhA/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
+        <div class="relative shrink-0 rounded-lg overflow-hidden bg-slate-900 cursor-pointer group/thumb border border-slate-200 dark:border-slate-800 shadow-inner w-[88px] h-[54px] max-w-[88px] max-h-[54px]" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/ndE20AW6TRQ?autoplay=1&rel=0', '【48h 极客实测】Tao Prompts：如果你想制作人工智能动画，请观看这个（Kling 4.5 + GPT-6.3）', 'youtube', 'https://www.youtube.com/watch?v=ndE20AW6TRQ')" title="点击就地影院播放">
+          <img src="https://i.ytimg.com/vi/ndE20AW6TRQ/hqdefault.jpg" alt="【48h 极客实测】Tao Prompts：如果你想制作人工智能动画，请观看这个（Kling 4.5 + GPT-6.3）" width="88" height="54" style="width: 88px; height: 54px; object-fit: cover;" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/ndE20AW6TRQ/hqdefault.jpg'" loading="eager" fetchpriority="high" decoding="async">
           <div class="absolute inset-0 bg-black/25 group-hover/thumb:bg-black/5 transition-colors flex items-center justify-center">
             <div class="w-5 h-5 rounded-full bg-red-600/95 text-white flex items-center justify-center text-[9px] shadow-lg group-hover/thumb:scale-110 transition-transform leading-none">▶</div>
           </div>
         </div>
         <div class="min-w-0 flex-1 flex flex-col justify-between h-full">
-          <a href="https://www.youtube.com/watch?v=-M_xe0qRhhA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="【48h 教学】Higgsfield Animation：如何使用 Claude Opus 5.6 制作恐怖动画（完整工作流程）">
-            【48h 教学】Higgsfield Animation：如何使用 Claude Opus 5.6 制作恐怖动画（完整工作流程）
+          <a href="https://www.youtube.com/watch?v=ndE20AW6TRQ" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-sky-300 transition-colors line-clamp-2 leading-snug" title="【48h 极客实测】Tao Prompts：如果你想制作人工智能动画，请观看这个（Kling 4.5 + GPT-6.3）">
+            【48h 极客实测】Tao Prompts：如果你想制作人工智能动画，请观看这个（Kling 4.5 + GPT-6.3）
           </a>
           <div class="flex items-center gap-1 overflow-hidden mt-0.5">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+1,422/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Higgsfield Anima</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+1,897/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Tao Prompts</span>
           </div>
         </div>
       </div>
@@ -820,11 +762,11 @@
           <span class="truncate">实测跑分</span>
         </span>
         <div class="flex items-center gap-2 font-mono text-[10px] shrink-0 leading-none">
-          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/-M_xe0qRhhA?autoplay=1&rel=0', '【48h 教学】Higgsfield Animation：如何使用 Claude Opus 5.6 制作恐怖动画（完整工作流程）', 'youtube', 'https://www.youtube.com/watch?v=-M_xe0qRhhA')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
+          <button type="button" onclick="openVideoModal('https://www.youtube-nocookie.com/embed/ndE20AW6TRQ?autoplay=1&rel=0', '【48h 极客实测】Tao Prompts：如果你想制作人工智能动画，请观看这个（Kling 4.5 + GPT-6.3）', 'youtube', 'https://www.youtube.com/watch?v=ndE20AW6TRQ')" class="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-0.5 cursor-pointer leading-none">
             <span>影院播放 ▶</span>
           </button>
           <span class="text-slate-300 dark:text-slate-700 leading-none">·</span>
-          <a href="https://www.youtube.com/watch?v=-M_xe0qRhhA" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
+          <a href="https://www.youtube.com/watch?v=ndE20AW6TRQ" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-semibold hover:underline leading-none">
             <span>原片 ↗</span>
           </a>
         </div>
@@ -849,7 +791,7 @@
               <span class="text-rose-600 dark:text-rose-400 text-[10px] font-black leading-none">✓</span>
             </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-              YouTube 极客实测 · 3.2h 前
+              YouTube 极客实测 · 4.2h 前
             </div>
           </div>
         </div>
@@ -873,7 +815,7 @@
             【48h 极客实测】Locally：您可能运行了错误的 Qwen 4 35B
           </a>
           <div class="flex items-center gap-1 overflow-hidden mt-0.5">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+938/h)</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Locally</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">🔥 24h飙升 (+1,064/</span> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-indigo-500/20 text-slate-600 dark:text-indigo-300 border border-slate-200/80 dark:border-indigo-500/20 leading-none">Locally</span>
           </div>
         </div>
       </div>
@@ -902,6 +844,10 @@
         <span id="pinned-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
       </div>
     </div>
+              </div>
+              <div id="viral-ticker-viewport" class="col-span-1 md:col-span-2 relative overflow-hidden w-full" style="height: 180px; max-height: 180px; min-height: 180px; overflow: hidden; box-sizing: border-box;">
+                <div id="viral-ticker-slider" class="flex flex-col transition-transform duration-700 ease-out" style="transform: translateY(0px); margin: 0; padding: 0;">
+                  <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -953,15 +899,13 @@
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T19:26:25+00:00" data-pub-iso="2026-12-27T19:26:25+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-28 03:26 · 5小时前">🕒 5小时前</time>
+                    <time datetime="2026-12-27T19:26:25+00:00" data-pub-iso="2026-12-27T19:26:25+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-28 03:26 · 6小时前">🕒 6小时前</time>
                   </span>
                   <a href="https://x.com/ElevenCreative/status/2137268886907281709" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1009,15 +953,17 @@ http://github.com/excalidraw/excalidraw
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T15:50:12+00:00" data-pub-iso="2026-12-27T15:50:12+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 23:50 · 9小时前">🕒 9小时前</time>
+                    <time datetime="2026-12-27T15:50:12+00:00" data-pub-iso="2026-12-27T15:50:12+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 23:50 · 10小时前">🕒 10小时前</time>
                   </span>
                   <a href="https://x.com/0xMovez/status/2137214473324605847" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>查看原帖 ↗</span>
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1061,15 +1007,13 @@ http://github.com/excalidraw/excalidraw
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T18:02:36+00:00" data-pub-iso="2026-12-27T18:02:36+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-28 02:02 · 7小时前">🕒 7小时前</time>
+                    <time datetime="2026-12-27T18:02:36+00:00" data-pub-iso="2026-12-27T18:02:36+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-28 02:02 · 8小时前">🕒 8小时前</time>
                   </span>
                   <a href="https://x.com/higgsfield_ai/status/2137247790925578361" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1105,15 +1049,17 @@ http://github.com/excalidraw/excalidraw
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T12:42:28+00:00" data-pub-iso="2026-12-27T12:42:28+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 20:42 · 12小时前">🕒 12小时前</time>
+                    <time datetime="2026-12-27T12:42:28+00:00" data-pub-iso="2026-12-27T12:42:28+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 20:42 · 13小时前">🕒 13小时前</time>
                   </span>
                   <a href="https://x.com/codewithhajra/status/2137167226675630565" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
               </article>
+</div>
+<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1149,9 +1095,53 @@ https://www.capcut.com/tools/seedance-2-6?utm_medium=social&amp;utm_source=twitt
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T08:04:28+00:00" data-pub-iso="2026-12-27T08:04:28+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 16:04 · 17小时前">🕒 17小时前</time>
+                    <time datetime="2026-12-27T08:04:28+00:00" data-pub-iso="2026-12-27T08:04:28+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 16:04 · 18小时前">🕒 18小时前</time>
                   </span>
                   <a href="https://x.com/MiguelMaestroIA/status/2137097266175377728" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
+                    查看原帖 ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
+                  <div class="flex items-center space-x-2 min-w-0 h-8">
+                    <div class="relative shrink-0 w-7 h-7">
+                      <img src="https://pbs.twimg.com/profile_images/2118081702975197184/c_Eam9WP_200x200.jpg" alt="maxescu" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
+                    </div>
+                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
+                      <div class="flex items-center space-x-1 leading-none h-4">
+                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">maxescu</span>
+                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
+                      </div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
+                        @maxescu · AI 极客 / 社区开发者
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center h-8 shrink-0">
+                    <span class="font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-500/25 shrink-0 text-[10px] leading-none">🔥 24h 极客热推</span>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                    中途 V9 ➡️ Muse 视频 2 = 获胜
+
+提示：
+
+[图1]是科幻故事片中的一个画面。制作它所属的 25 秒场景，从图像 1 的确切帧开始，保留其人物、面孔、衣服、地点、光线和颜色。一张没有剪辑的连续镜头：它像图 1 中那样托住她的脸，然后又靠近了几厘米。一艘船上的最后一名幸存者记录了官方日志，她的视线越过镜头，按照程序保持镇定。台词：她：“航海日志。六名船员。”一口气。 “礼物：一个。”她用手套擦鼻子。 “托马斯欠我四十个学分。我希望将其记录在案。”几乎是笑声，然后就过去了。
+                  </p>
+                  
+        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/maxescu/status/2137162467067175242', '_blank')" title="播放原视频演示">
+          <img src="https://pbs.twimg.com/amplify_video_thumb/2137162021690847233/img/-dKCBcdyjdr79G2o.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
+          <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
+        </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
+                  <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
+                    <time datetime="2026-12-27T12:23:33+00:00" data-pub-iso="2026-12-27T12:23:33+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 20:23 · 13小时前">🕒 13小时前</time>
+                  </span>
+                  <a href="https://x.com/maxescu/status/2137162467067175242" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
                   </a>
                 </div>
@@ -1159,7 +1149,7 @@ https://www.capcut.com/tools/seedance-2-6?utm_medium=social&amp;utm_source=twitt
 </div>
 <div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+              <article class="box-border relative rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-gradient-to-br from-sky-500/10 via-white to-indigo-500/10 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-indigo-950/40 border border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.18)] hover:shadow-xl hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
                   <div class="flex items-center space-x-2 min-w-0 h-8">
                     <div class="relative shrink-0 w-7 h-7">
@@ -1195,55 +1185,13 @@ https://www.capcut.com/tools/seedance-2-6?utm_medium=social&amp;utm_source=twitt
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T13:48:05+00:00" data-pub-iso="2026-12-27T13:48:05+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 21:48 · 11小时前">🕒 11小时前</time>
+                    <time datetime="2026-12-27T13:48:05+00:00" data-pub-iso="2026-12-27T13:48:05+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 21:48 · 12小时前">🕒 12小时前</time>
                   </span>
                   <a href="https://x.com/AngryTomtweets/status/2137183741659562385" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline flex items-center gap-0.5 shrink-0 leading-none">
                     <span>查看原帖 ↗</span>
                   </a>
                 </div>
               </article>
-
-              <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
-                <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
-                  <div class="flex items-center space-x-2 min-w-0 h-8">
-                    <div class="relative shrink-0 w-7 h-7">
-                      <img src="https://pbs.twimg.com/profile_images/2029949430317637632/6qPl4MTS_200x200.jpg" alt="@higgsfield" width="28" height="28" class="w-7 h-7 rounded-full object-cover bg-slate-900 ring-1 ring-slate-200 dark:ring-slate-800 shrink-0 shadow-sm" loading="lazy" decoding="async" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=VIP'">
-                    </div>
-                    <div class="min-w-0 flex flex-col justify-center h-8 leading-none">
-                      <div class="flex items-center space-x-1 leading-none h-4">
-                        <span class="font-bold text-xs text-slate-900 dark:text-slate-100 truncate leading-none">@higgsfield</span>
-                        <span class="text-sky-500 text-[10px] font-black leading-none">✓</span>
-                      </div>
-                      <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate leading-none mt-1">
-                        @higgsfield · AI 先锋观察者
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex items-center h-8 shrink-0">
-                    <span class="font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-500/25 shrink-0 text-[10px] leading-none">🔥 24h 极客热推</span>
-                  </div>
-                </div>
-                <div class="flex gap-2.5 items-start my-1 flex-1 min-h-0 overflow-hidden">
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1 min-w-0 m-0 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                    介绍希格斯菲尔德玄海。将任何视频变成动画。 &gt; 数十种动漫风格 &gt; 您自己的角色和地点 &gt; 新的摄像机角度和冲击框架 在 Higgsfield 上试用，部分国家/地区的新用户免费。或者在带有 Higgsfi 的 Claude 中输入 /genkai
-                  </p>
-                  
-        <div class="tweet-thumb-box shrink-0 relative rounded-lg overflow-hidden border border-indigo-400/40 bg-slate-900 cursor-pointer group/img shadow-sm w-[72px] h-[52px] max-w-[72px] max-h-[52px]" onclick="event.stopPropagation(); window.open('https://x.com/higgsfield/status/2137297035049189542', '_blank')" title="播放原视频演示">
-          <img src="https://pbs.twimg.com/amplify_video_thumb/2137295898942312449/img/h287qx2WjLttJUgx.jpg" referrerpolicy="no-referrer" alt="Tweet video thumbnail" width="72" height="52" style="width: 72px; height: 52px; object-fit: cover;" class="opacity-85 group-hover/img:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.closest('.tweet-thumb-box')?.remove();">
-          <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white text-xs font-bold">▶</span>
-        </div>
-                </div>
-                <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
-                  <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T21:18:16+00:00" data-pub-iso="2026-12-27T21:18:16+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-28 05:18 · 4小时前">🕒 4小时前</time>
-                  </span>
-                  <a href="https://x.com/higgsfield/status/2137297035049189542" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
-                    查看原帖 ↗
-                  </a>
-                </div>
-              </article>
-</div>
-<div class="viral-ticker-page grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full shrink-0 items-stretch" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden; margin: 0; padding: 0;">
 
               <article class="box-border relative rounded-2xl p-3 hidden md:flex flex-col justify-between transition-all duration-300 group cursor-pointer h-full w-full overflow-hidden bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm hover:shadow-md hover:-translate-y-0.5" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
                 <div class="flex items-center justify-between gap-2 shrink-0 h-8 mb-1">
@@ -1291,7 +1239,7 @@ https://www.capcut.com/tools/seedance-2-6?utm_medium=social&amp;utm_source=twitt
                 </div>
                 <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 dark:border-slate-800/60 shrink-0 gap-2 h-6 mt-auto">
                   <span class="font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate shrink-0 max-w-[50%] leading-none">
-                    <time datetime="2026-12-27T14:53:20+00:00" data-pub-iso="2026-12-27T14:53:20+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 22:53 · 10小时前">🕒 10小时前</time>
+                    <time datetime="2026-12-27T14:53:20+00:00" data-pub-iso="2026-12-27T14:53:20+00:00" data-ssr-clock="1" class="ssr-pub-time truncate" title="2026-12-27 22:53 · 11小时前">🕒 11小时前</time>
                   </span>
                   <a href="https://x.com/ItsmeAjayKV/status/2137200163907424609" target="_blank" rel="noopener noreferrer" class="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 font-bold hover:underline shrink-0 leading-none">
                     查看原帖 ↗
@@ -1946,35 +1894,66 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
             <!-- 快讯列表容器：升级为 2 列响应式杂志卡片流，阅读面积倍增 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 content-start flex-1 min-h-0 overflow-y-auto pr-1.5 custom-scrollbar" id="stream-news">
 
-              <article class="glass-card feed-card feed-card-news feed-card-editorial rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('8fd9c04325627195', event)" itemscope itemtype="https://schema.org/NewsArticle">
-                <meta itemprop="headline" content="新墨西哥州总检察长对大型科技公司发起监管冲击">
-                <meta itemprop="datePublished" content="2026-12-28T00:45:01+00:00">
-                <meta itemprop="dateModified" content="2026-12-28T00:45:01+00:00">
+              <article class="glass-card feed-card feed-card-news feed-card-editorial rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('1233c031ef6b8a98', event)" itemscope itemtype="https://schema.org/NewsArticle">
+                <meta itemprop="headline" content="比特币先驱Erik Voorhees旗下Venice AI估值达10亿美元">
+                <meta itemprop="datePublished" content="2026-12-28T01:55:01+00:00">
+                <meta itemprop="dateModified" content="2026-12-28T01:55:01+00:00">
                 <div class="space-y-1.5 mb-2">
                   <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 gap-2 flex-wrap">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Wall Street Journal</span>
+                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ CoinDesk</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <time datetime="2026-12-28T00:45:01+00:00" data-pub-iso="2026-12-28T00:45:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 08:45 · 34分钟前">🕒 34分钟前</time>
+                    <time datetime="2026-12-28T01:55:01+00:00" data-pub-iso="2026-12-28T01:55:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 09:55 · 26分钟前">🕒 26分钟前</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
-                    <a href="/zh/news/8fd9c04325627195" onclick="handleNewsTitleClick('8fd9c04325627195', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
-                      新墨西哥州总检察长对大型科技公司发起监管冲击
+                    <a href="/zh/news/1233c031ef6b8a98" onclick="handleNewsTitleClick('1233c031ef6b8a98', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
+                      比特币先驱Erik Voorhees旗下Venice AI估值达10亿美元
                     </a>
                   </h3>
                   <p itemprop="description" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
-                    新墨西哥州总检察长托雷斯在诉讼Meta中获赔数十亿，正积极推动人工智能监管，将其比作核武器威胁。
+                    弗朗西斯科·罗德里格斯 / CoinDesk： 看看比特币先驱 Erik Voorhees 的 Venice AI，它在 7 月份的估值为 10 亿美元，它允许用户访问 200 多个人工智能模型，并声称 11 月份的收入为 1500 万至 1700 万美元——这是一部科幻预告片，在 X 去年吸引了超过 3500 万次观看。
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-2.5 mt-3 border-t border-slate-100 dark:border-slate-800/60 text-[10px]">
-                  <button type="button" onclick="event.stopPropagation(); openAiNewsModal('8fd9c04325627195')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
+                  <button type="button" onclick="event.stopPropagation(); openAiNewsModal('1233c031ef6b8a98')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
                     <span>📋</span>
                     <span>资讯概要</span>
                   </button>
-                  <a href="https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
+                  <a href="https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
                     阅读原文 ↗
                   </a>
+                </div>
+              </article>
+              <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('8fd9c04325627195', event)" itemscope itemtype="https://schema.org/NewsArticle">
+                <meta itemprop="headline" content="新墨西哥州总检察长对大型科技公司发起监管冲击">
+                <meta itemprop="datePublished" content="2026-12-28T00:45:01+00:00">
+                <meta itemprop="dateModified" content="2026-12-28T00:45:01+00:00">
+                <a href="/zh/news/8fd9c04325627195" onclick="handleNewsTitleClick('8fd9c04325627195', event)" class="news-img-box w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-800 self-start shadow-xs block group-hover:opacity-90 transition-opacity"><img src="/images/thumbnails/wsj_ebbb2decf143a86b.webp" alt="新墨西哥州总检察长对大型科技公司发起监管冲击" width="480" height="270" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; var p=this.closest('.news-img-box')||this.closest('a')||this.parentElement; if(p) p.style.display='none';"></a>
+                <div class="flex-1 flex flex-col justify-between min-w-0 h-full">
+                  <div class="space-y-1 mb-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
+                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Wall Street Journal</span>
+                      <time datetime="2026-12-28T00:45:01+00:00" data-pub-iso="2026-12-28T00:45:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 08:45 · 1小时前">🕒 1小时前</time>
+                    </div>
+                    <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
+                      <a href="/zh/news/8fd9c04325627195" onclick="handleNewsTitleClick('8fd9c04325627195', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
+                        新墨西哥州总检察长对大型科技公司发起监管冲击
+                      </a>
+                    </h3>
+                    <p itemprop="description" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                      新墨西哥州总检察长托雷斯在诉讼Meta中获赔数十亿，正积极推动人工智能监管，将其比作核武器威胁。
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2.5 mt-auto border-t border-slate-100 dark:border-slate-800/60 text-[10px]">
+                    <button type="button" onclick="event.stopPropagation(); openAiNewsModal('8fd9c04325627195')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
+                      <span>📋</span>
+                      <span>资讯概要</span>
+                    </button>
+                    <a href="https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
+                      阅读原文 ↗
+                    </a>
+                  </div>
                 </div>
               </article>
               <article class="glass-card feed-card feed-card-news feed-card-editorial rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('b9ec485ba059aace', event)" itemscope itemtype="https://schema.org/NewsArticle">
@@ -1987,7 +1966,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Bloomberg</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <time datetime="2026-12-27T23:05:00+00:00" data-pub-iso="2026-12-27T23:05:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 07:05 · 2小时前">🕒 2小时前</time>
+                    <time datetime="2026-12-27T23:05:00+00:00" data-pub-iso="2026-12-27T23:05:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 07:05 · 3小时前">🕒 3小时前</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/zh/news/b9ec485ba059aace" onclick="handleNewsTitleClick('b9ec485ba059aace', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2017,7 +1996,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ CNN</span>
-                      <time datetime="2026-12-27T22:15:00+00:00" data-pub-iso="2026-12-27T22:15:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 06:15 · 3小时前">🕒 3小时前</time>
+                      <time datetime="2026-12-27T22:15:00+00:00" data-pub-iso="2026-12-27T22:15:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 06:15 · 4小时前">🕒 4小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/6add845bb8d5e1b7" onclick="handleNewsTitleClick('6add845bb8d5e1b7', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2048,7 +2027,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Apollo</span>
-                      <time datetime="2026-12-27T21:24:28Z" data-pub-iso="2026-12-27T21:24:28Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 05:24 · 3小时前">🕒 3小时前</time>
+                      <time datetime="2026-12-27T21:24:28Z" data-pub-iso="2026-12-27T21:24:28Z" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 05:24 · 4小时前">🕒 4小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/a8864bfca32a67de" onclick="handleNewsTitleClick('a8864bfca32a67de', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2079,7 +2058,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Axios</span>
-                      <time datetime="2026-12-27T20:45:00+00:00" data-pub-iso="2026-12-27T20:45:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 04:45 · 4小时前">🕒 4小时前</time>
+                      <time datetime="2026-12-27T20:45:00+00:00" data-pub-iso="2026-12-27T20:45:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 04:45 · 5小时前">🕒 5小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/e9ef7a628c73697e" onclick="handleNewsTitleClick('e9ef7a628c73697e', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2110,7 +2089,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-27T18:35:03+00:00" data-pub-iso="2026-12-27T18:35:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 02:35 · 6小时前">🕒 6小时前</time>
+                      <time datetime="2026-12-27T18:35:03+00:00" data-pub-iso="2026-12-27T18:35:03+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 02:35 · 7小时前">🕒 7小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/8ed0d2402789215c" onclick="handleNewsTitleClick('8ed0d2402789215c', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2142,7 +2121,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ BleepingComputer</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono font-medium">深度快讯</span>
                     </div>
-                    <time datetime="2026-12-27T18:35:01+00:00" data-pub-iso="2026-12-27T18:35:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 02:35 · 6小时前">🕒 6小时前</time>
+                    <time datetime="2026-12-27T18:35:01+00:00" data-pub-iso="2026-12-27T18:35:01+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 02:35 · 7小时前">🕒 7小时前</time>
                   </div>
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                     <a href="/zh/news/befc444812968994" onclick="handleNewsTitleClick('befc444812968994', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2172,7 +2151,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Financial Times</span>
-                      <time datetime="2026-12-27T17:00:00+00:00" data-pub-iso="2026-12-27T17:00:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 01:00 · 8小时前">🕒 8小时前</time>
+                      <time datetime="2026-12-27T17:00:00+00:00" data-pub-iso="2026-12-27T17:00:00+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-28 01:00 · 9小时前">🕒 9小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/1faa4f342af12c22" onclick="handleNewsTitleClick('1faa4f342af12c22', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2203,7 +2182,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-27T15:09:44+00:00" data-pub-iso="2026-12-27T15:09:44+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 23:09 · 10小时前">🕒 10小时前</time>
+                      <time datetime="2026-12-27T15:09:44+00:00" data-pub-iso="2026-12-27T15:09:44+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 23:09 · 11小时前">🕒 11小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/aceddb0fe417d98b" onclick="handleNewsTitleClick('aceddb0fe417d98b', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2234,7 +2213,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ Google DeepMind</span>
-                      <time datetime="2026-12-27T14:50:31+00:00" data-pub-iso="2026-12-27T14:50:31+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 22:50 · 10小时前">🕒 10小时前</time>
+                      <time datetime="2026-12-27T14:50:31+00:00" data-pub-iso="2026-12-27T14:50:31+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 22:50 · 11小时前">🕒 11小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/14339463c401206a" onclick="handleNewsTitleClick('14339463c401206a', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2265,7 +2244,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                   <div class="space-y-1 mb-2">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
                       <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ THE DECODER</span>
-                      <time datetime="2026-12-27T14:19:17+00:00" data-pub-iso="2026-12-27T14:19:17+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 22:19 · 10小时前">🕒 10小时前</time>
+                      <time datetime="2026-12-27T14:19:17+00:00" data-pub-iso="2026-12-27T14:19:17+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 22:19 · 12小时前">🕒 12小时前</time>
                     </div>
                     <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
                       <a href="/zh/news/be8eaf825c5f462f" onclick="handleNewsTitleClick('be8eaf825c5f462f', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
@@ -2282,37 +2261,6 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
                       <span>资讯概要</span>
                     </button>
                     <a href="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
-                      阅读原文 ↗
-                    </a>
-                  </div>
-                </div>
-              </article>
-              <article class="glass-card feed-card feed-card-news rounded-2xl p-3.5 sm:p-4 flex flex-row gap-3 sm:gap-3.5 border border-slate-200/80 dark:border-slate-800/80 border-l-4 border-l-indigo-500/80 hover:border-indigo-500/60 transition-all cursor-pointer shadow-sm hover:shadow-lg hover:-translate-y-0.5 bg-white/95 dark:bg-slate-900/90 h-auto group" style="min-height: 156px;" onclick="handleNewsCardClick('0ef49cd080d1b550', event)" itemscope itemtype="https://schema.org/NewsArticle">
-                <meta itemprop="headline" content="海湾AI雄心受挫：地缘政治与美国芯片出口管制">
-                <meta itemprop="datePublished" content="2026-12-27T13:00:13+00:00">
-                <meta itemprop="dateModified" content="2026-12-27T13:00:13+00:00">
-                <a href="/zh/news/0ef49cd080d1b550" onclick="handleNewsTitleClick('0ef49cd080d1b550', event)" class="news-img-box w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-800 self-start shadow-xs block group-hover:opacity-90 transition-opacity"><img src="/images/thumbnails/nyt_d35100419840057e.webp" alt="海湾AI雄心受挫：地缘政治与美国芯片出口管制" width="480" height="270" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; var p=this.closest('.news-img-box')||this.closest('a')||this.parentElement; if(p) p.style.display='none';"></a>
-                <div class="flex-1 flex flex-col justify-between min-w-0 h-full">
-                  <div class="space-y-1 mb-2">
-                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 gap-2 flex-wrap">
-                      <span class="font-bold text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/30 font-mono">⚡ The New York Times</span>
-                      <time datetime="2026-12-27T13:00:13+00:00" data-pub-iso="2026-12-27T13:00:13+00:00" data-ssr-clock="1" class="ssr-pub-time text-[10px] text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap ml-auto" title="2026-12-27 21:00 · 12小时前">🕒 12小时前</time>
-                    </div>
-                    <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2 tracking-tight">
-                      <a href="/zh/news/0ef49cd080d1b550" onclick="handleNewsTitleClick('0ef49cd080d1b550', event)" class="hover:underline focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded block">
-                        海湾AI雄心受挫：地缘政治与美国芯片出口管制
-                      </a>
-                    </h3>
-                    <p itemprop="description" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      海湾国家在美国收紧先进芯片出口管制及地缘政治博弈背景下，其雄心勃勃的AI发展计划正面临严峻考验。
-                    </p>
-                  </div>
-                  <div class="flex items-center justify-between pt-2.5 mt-auto border-t border-slate-100 dark:border-slate-800/60 text-[10px]">
-                    <button type="button" onclick="event.stopPropagation(); openAiNewsModal('0ef49cd080d1b550')" class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline flex items-center gap-1 cursor-pointer">
-                      <span>📋</span>
-                      <span>资讯概要</span>
-                    </button>
-                    <a href="https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium hover:underline">
                       阅读原文 ↗
                     </a>
                   </div>
@@ -2930,29 +2878,29 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
             </div>
             <div class="space-y-3" id="stream-tools">
 
-    <article onclick="openToolDetailModal('058a2cdaa7ec9bc4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+    <article onclick="openToolDetailModal('600ff609aeff9740')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
       <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
         </div>
-        <img src="/assets/tool-previews/058a2cdaa7ec9bc4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/yetone/alma" alt="alma" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <img src="/assets/tool-previews/600ff609aeff9740.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/NVlabs/nanolize" alt="nanolize" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
         <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
           <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">alma</span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">nanolize</span>
           </div>
           <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run alma</span>
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run nanolize</span>
           </div>
           <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 6.9k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 4.1k</span>
           </div>
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +6,359 ★
+            🚀 新晋黑马 · 本周 +1,219 ★
           </span>
         </div>
       </div>
@@ -2961,65 +2909,17 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">alma</h4>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">nanolize</h4>
             </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 6.9k</span>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 4.1k</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端
+            启动纳米。保持纳米状态。纳米代码2视频。 https://discord.com/invite/dfVuTAB4GD
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +6,359 ★</span>
-          <a href="https://alma.now?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-            访问官网 ↗
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <article onclick="openToolDetailModal('3719b84c99964ae4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
-      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
-        </div>
-        <img src="/assets/tool-previews/3719b84c99964ae4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/anomalyco/baku" alt="baku" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
-        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
-          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="text-[10px] text-slate-400 font-mono ml-1.5">baku</span>
-          </div>
-          <div class="my-auto text-xs text-slate-200">
-            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run baku</span>
-          </div>
-          <div class="text-[10px] text-slate-400 font-mono">
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.7k</span>
-          </div>
-        </div>
-        <div class="absolute top-2.5 right-2.5 z-10">
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +601 ★
-          </span>
-        </div>
-      </div>
-      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">baku</h4>
-            </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 1.7k</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            代理优先的无头搅拌机：温暖的守护进程、CLI + MCP、JavaScript 中的 bpy API（Psychoscript，无 Python）
-          </p>
-        </div>
-        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +601 ★</span>
-          <a href="https://github.com/anomalyco/baku?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +1,219 ★</span>
+          <a href="https://nvlabs.github.io/nanolize/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             访问官网 ↗
           </a>
         </div>
@@ -3048,7 +2948,7 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
         </div>
         <div class="absolute top-2.5 right-2.5 z-10">
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
-            🚀 新晋黑马 · 本周 +785 ★
+            🚀 新晋黑马 · 本周 +790 ★
           </span>
         </div>
       </div>
@@ -3066,8 +2966,56 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
           </p>
         </div>
         <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
-          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +785 ★</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +790 ★</span>
           <a href="https://mirabase.io?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            访问官网 ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article onclick="openToolDetailModal('058a2cdaa7ec9bc4')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 cursor-pointer">
+      <div class="relative w-full aspect-[16/9] bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-teal-950/80 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl text-emerald-400">🛠️</div>
+        </div>
+        <img src="/assets/tool-previews/058a2cdaa7ec9bc4.webp?v=4" data-fallback="https://opengraph.githubassets.com/1/yetone/alma" alt="alma" width="480" height="270" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.parentElement.querySelector('.terminal-mockup')?.classList.remove('hidden'); this.style.display='none'; }">
+        <div class="terminal-mockup hidden absolute inset-0 z-[2] w-full h-full bg-[#0b0f19] p-3 font-mono flex flex-col justify-between border-b border-slate-800/80 select-none">
+          <div class="flex items-center space-x-1.5 border-b border-slate-800/70 pb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="text-[10px] text-slate-400 font-mono ml-1.5">alma</span>
+          </div>
+          <div class="my-auto text-xs text-slate-200">
+            <span class="text-emerald-400 font-bold">➜</span> <span class="text-emerald-300 font-mono">$ run alma</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-mono">
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 7.0k</span>
+          </div>
+        </div>
+        <div class="absolute top-2.5 right-2.5 z-10">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono backdrop-blur-md border shadow-sm bg-slate-900/85 text-emerald-300 border-emerald-500/30">
+            🚀 新晋黑马 · 本周 +6,359 ★
+          </span>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">alma</h4>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono border border-slate-300 dark:border-slate-700">📦 GitHub ★ 7.0k</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端
+          </p>
+        </div>
+        <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500">
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">🚀 新晋黑马 · 本周 +6,359 ★</span>
+          <a href="https://alma.now?ref=ainewsradar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
             访问官网 ↗
           </a>
         </div>
@@ -3102,6 +3050,69 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
               </button>
             </div>
             <div class="space-y-3 min-w-0 overflow-hidden" id="stream-prompts">
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ 深度工作流</span>
+          <span class="font-mono text-slate-500">主流编程大模型通用 (Claude / GPT / DeepSeek 系列)</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          杜绝 AI 盲目重构全量文件、使用已弃用 API 或编造虚假第三方依赖包，强制执行防御性编程与自动化单测补全。
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          查看提示词 →
+        </a>
+      </div>
+    </article>
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 实战提示词</span>
+          <span class="font-mono text-slate-500">主流大模型通用</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          💡【深度行业尽调】红杉/高盛级科技赛道尽职调查与竞争格局拆解研报模板
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          深度拆解赛道 TAM 真实容量、客户获取成本 LTV/CAC、数据飞轮护城河与潜在反垄断风险。
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          查看提示词 →
+        </a>
+      </div>
+    </article>
+
+    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 实战提示词</span>
+          <span class="font-mono text-slate-500">主流大模型通用</span>
+        </div>
+        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          💡【复杂推理通用模板】对抗性逆向验证：防偷懒、无漏洞的形式化推导规范
+        </h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
+          强制长思维链推理大模型在推导中构建对抗性反例，逐项排查边界条件，杜绝‘想当然’的不严密推理。
+        </p>
+      </div>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
+        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+          查看提示词 →
+        </a>
+      </div>
+    </article>
 
     <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
       <div>
@@ -3198,69 +3209,6 @@ OpenAI 对 ChatGPT Business 的收费为每人每月 20 美元，因此一个 50
         </h4>
         <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
           来自 GitHub 高星项目 Aperivue/medsci-skills（452 ★）的一线 CLAUDE.md 实战规范：医学研究代理技能：在 PubMed、CrossRef 和 OpenAlex 中查找参考文献，根据 49
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          查看提示词 →
-        </a>
-      </div>
-    </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ 深度工作流</span>
-          <span class="font-mono text-slate-500">主流编程大模型通用 (Claude / GPT / DeepSeek 系列)</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          【GitHub 实战规范】youtube-research-skills (AGENTS.md) 开源智能体工作流准则
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          来自 GitHub 高星项目 TubeLabHQ/youtube-research-skills（1,851 ★）的一线 AGENTS.md 实战规范：用于 YouTube 研究的 AI
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          查看提示词 →
-        </a>
-      </div>
-    </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">⚡ 深度工作流</span>
-          <span class="font-mono text-slate-500">主流编程大模型通用 (Claude / GPT / DeepSeek 系列)</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          杜绝 AI 盲目重构全量文件、使用已弃用 API 或编造虚假第三方依赖包，强制执行防御性编程与自动化单测补全。
-        </p>
-      </div>
-      <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">✅ 已实测验证</span>
-        <a href="#prompts" onclick="switchTab('prompts')" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
-          查看提示词 →
-        </a>
-      </div>
-    </article>
-
-    <article class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group space-y-2">
-      <div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded border border-purple-200/50">💡 实战提示词</span>
-          <span class="font-mono text-slate-500">主流大模型通用</span>
-        </div>
-        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-          💡【深度行业尽调】红杉/高盛级科技赛道尽职调查与竞争格局拆解研报模板
-        </h4>
-        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mt-1">
-          深度拆解赛道 TAM 真实容量、客户获取成本 LTV/CAC、数据飞轮护城河与潜在反垄断风险。
         </p>
       </div>
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
