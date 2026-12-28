@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-28 21:17:52 UTC",
+  "generated_at": "2026-12-28 22:16:29 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-28 21:17:52 UTC",
+      "updated_at": "2026-12-28 22:16:29 UTC",
       "headline_item": {
-        "id": "9c9ddc542a3b4b57",
+        "id": "61b0bc33b1561368",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "OpenAI 在移动端发布 Codex Cloud 实时应用预览",
-        "title_en": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
-        "source": "9to5Mac",
-        "author": "Zac Hall",
-        "cover_image": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
-        "image_url": "https://ainewsradar.xyz/images/n95m_7da73fc1c246e6ff.jpg",
-        "published_at": "2026-12-28T19:05:20+00:00",
-        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
-        "event_summary_zh": "OpenAI 为 ChatGPT 移动端引入 Codex Cloud 云端实时应用预览，用户可在 iOS 上直接构建并测试 iPhone 应用",
-        "event_summary_en": "OpenAI has integrated live iPhone and iPad app previews into Codex Cloud, allowing ChatGPT Plus, Pro, and Business users to describe, test, and iterate on iOS apps directly from their mobile devices. While the preview runs in a browser supporting a subset of SwiftUI, native app compilation and signing still require a Mac running Xcode.",
+        "title_zh": "安全研究员发布脚本检测Claude桌面端隐蔽模块",
+        "title_en": "Check if Claude's trojan ran on your device",
+        "source": "GitHub",
+        "author": "GitHub",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-28T20:36:56Z",
+        "url": "https://github.com/LayoutXML/Umber-Finch-check",
+        "event_summary_zh": "独立开发者Rokas发布开源检测脚本，用于排查Claude桌面端此前嵌入的Umber Finch加密模块及数据收集痕迹",
+        "event_summary_en": "Independent developer Rokas has released an open-source Python script to help users audit whether their devices executed the encrypted 'Umber Finch' module previously embedded in Claude Desktop. Initially discovered by LiteLoaderCC in December 2026, Anthropic engineers acknowledged it as a targeted telemetry test against account farms and resellers that did not inspect user chats and has since been removed in version 20.3155.2. The script parses local logs and records to verify execution states, offering a transparent verification mechanism for privacy-conscious users.",
         "core_facts_zh": [
-          "【核心事件】OpenAI：推出移动端实时应用预览功能，允许用户在 iOS 设备上通过对话构建、测试并迭代应用程序",
-          "【起因与机理】降低移动端应用开发的门槛，实现从桌面端到移动端的全场景 AI 编程闭环",
-          "【核心事实细节】OpenAI 在 ChatGPT 移动端推出 Codex Cloud 实时应用预览。",
-          "【各方立场与态度】核心限制在于云端仅提供浏览器预览，原生编译仍需 Mac 与 Xcode。"
+          "【核心事件】独立开发者Rokas与人工智能公司Anthropic：发布开源脚本检测此前植入的Umber Finch加密模块执行痕迹",
+          "【起因与机理】此前Claude桌面端被发现包含未公开的设备检查与数据收集模块引发用户隐私担忧",
+          "【关键技术规格】独立开发者Rokas发布开源脚本排查Claude桌面端Umber Finch模块痕迹。",
+          "【涉及范围与推进】脚本通过解析本地日志与缓存文件判断模块执行状态，不涉及网络传输。"
         ],
         "core_facts_en": [
-          "[Core Event] OpenAI: Introduced live iPhone app previews allowing users to build, test, and iterate iOS apps directly through conversational prompts on mobile devices",
-          "[Root Cause & Mechanism] To lower the barrier to entry for mobile app development and create a seamless cross-device AI coding experience",
-          "[Key Technical Spec] OpenAI launches live app previews in Codex Cloud for mobile users.",
-          "[Key Position & Outlook] Cloud previews use a browser subset, while native compilation still requires a Mac running Xcode."
+          "[Core Event] Developer Rokas and Anthropic (Claude Desktop local environment): Released open-source detection script for the Umber Finch module",
+          "[Root Cause & Mechanism] Addressing user privacy concerns following the discovery of hidden telemetry code",
+          "[Key Fact Detail] Independent developer Rokas released an audit script for Claude Desktop's Umber Finch module.",
+          "[Official Stance & Demand] The script checks local logs and records locally without network access."
         ],
-        "industry_impact_zh": "此举标志着 AI 编码助手正加速向轻量化、移动化和即时反馈演进，进一步抹平了非专业开发者与复杂原生应用之间的鸿沟。然而，由于苹果生态在签名与沙盒机制上的底层限制，云端预览与本地编译之间仍存在一道合规与架构鸿沟，Mac 终端依然是不可或缺的最后防线。",
-        "industry_impact_en": "This update signals the evolution of AI coding assistants toward lightweight, mobile-first, and instant-feedback workflows, bridging the gap between non-technical users and native app creation. However, due to Apple's strict sandboxing and signing ecosystem constraints, cloud previews remain distinct from local deployment, keeping Xcode on Mac an indispensable final gatekeeper."
+        "industry_impact_zh": "这一事件凸显了消费级AI客户端在合规透明度与反黑产对抗之间的持续张力。尽管企业常以打击羊毛党和账号倒卖为由部署隐蔽客户端检测逻辑，但缺乏事先披露的二进制模块极易引发用户对终端隐私边界的信任危机，迫使大模型厂商必须在安全性与端侧治理的阳光化之间寻求平衡。",
+        "industry_impact_en": "This incident highlights the ongoing tension between anti-abuse enforcement and client transparency in consumer AI applications. Deploying undisclosed telemetry modules under the guise of combating account farms inevitably erodes user trust, forcing foundation model providers to balance telemetry needs with strict client-side auditing standards."
       },
       "headlines": [
+        {
+          "id": "61b0bc33b1561368",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "安全研究员发布脚本检测Claude桌面端隐蔽模块",
+          "title_en": "Check if Claude's trojan ran on your device",
+          "source": "GitHub",
+          "author": "GitHub",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-28T20:36:56Z",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check",
+          "event_summary_zh": "独立开发者Rokas发布开源检测脚本，用于排查Claude桌面端此前嵌入的Umber Finch加密模块及数据收集痕迹",
+          "event_summary_en": "Independent developer Rokas has released an open-source Python script to help users audit whether their devices executed the encrypted 'Umber Finch' module previously embedded in Claude Desktop. Initially discovered by LiteLoaderCC in December 2026, Anthropic engineers acknowledged it as a targeted telemetry test against account farms and resellers that did not inspect user chats and has since been removed in version 20.3155.2. The script parses local logs and records to verify execution states, offering a transparent verification mechanism for privacy-conscious users.",
+          "core_facts_zh": [
+            "【核心事件】独立开发者Rokas与人工智能公司Anthropic：发布开源脚本检测此前植入的Umber Finch加密模块执行痕迹",
+            "【起因与机理】此前Claude桌面端被发现包含未公开的设备检查与数据收集模块引发用户隐私担忧",
+            "【关键技术规格】独立开发者Rokas发布开源脚本排查Claude桌面端Umber Finch模块痕迹。",
+            "【涉及范围与推进】脚本通过解析本地日志与缓存文件判断模块执行状态，不涉及网络传输。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Developer Rokas and Anthropic (Claude Desktop local environment): Released open-source detection script for the Umber Finch module",
+            "[Root Cause & Mechanism] Addressing user privacy concerns following the discovery of hidden telemetry code",
+            "[Key Fact Detail] Independent developer Rokas released an audit script for Claude Desktop's Umber Finch module.",
+            "[Official Stance & Demand] The script checks local logs and records locally without network access."
+          ],
+          "industry_impact_zh": "这一事件凸显了消费级AI客户端在合规透明度与反黑产对抗之间的持续张力。尽管企业常以打击羊毛党和账号倒卖为由部署隐蔽客户端检测逻辑，但缺乏事先披露的二进制模块极易引发用户对终端隐私边界的信任危机，迫使大模型厂商必须在安全性与端侧治理的阳光化之间寻求平衡。",
+          "industry_impact_en": "This incident highlights the ongoing tension between anti-abuse enforcement and client transparency in consumer AI applications. Deploying undisclosed telemetry modules under the guise of combating account farms inevitably erodes user trust, forcing foundation model providers to balance telemetry needs with strict client-side auditing standards."
+        },
         {
           "id": "9c9ddc542a3b4b57",
           "tag_zh": "📰 业界动态",
@@ -92,63 +121,108 @@
           ],
           "industry_impact_zh": "头部实验室以安全治理为由限制模型参与底层基础研发，表面上意在防范递归自我改进的失控风险，实则通过内部特权保留巩固了其在前沿架构迭代上的不对称优势。这种将安全性监管不对称应用于商业竞争的做法，折射出AGI军备竞赛中技术封锁正从地缘硬件层面加速向软件与研发工具链内部蔓延。",
           "industry_impact_en": "Restricting foundation models from assisting in core R&D under the guise of safety allows leading labs to consolidate asymmetric advantages while erecting competitive moats. This asymmetric application of internal vs. external safeguards signals that the AI arms race is increasingly weaponizing R&D toolchains alongside traditional hardware controls."
-        },
-        {
-          "id": "0260767f6f126691",
-          "tag_zh": "💡 实战技巧",
-          "tag_en": "💡 Practical Skills",
-          "title_zh": "新基准显示模糊提示词严重制约 AI 编程智能体表现",
-          "title_en": "Vague prompts are holding your AI coding agent back, new benchmark shows",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_2995b9b46da85cb3.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_2995b9b46da85cb3.jpg",
-          "published_at": "2026-12-28T18:41:12+00:00",
-          "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
-          "event_summary_zh": "ICLR 2027 发表的 Senior SWE-bench 表明，AI 编程智能体在处理缺乏具体指引的任务时表现显著下降",
-          "event_summary_en": "Published at ICLR 2027, researchers introduced Senior SWE-bench to evaluate AI coding agents on realistic, senior-developer tasks. Experiments reveal that when faced with sparse and vague instructions compared to traditional heavily guided benchmarks, a model's functional correctness relies heavily on its core architecture and reasoning settings, while throwing more compute or hints yields diminishing returns on code quality.",
-          "core_facts_zh": [
-            "【核心事件】Senior SWE-bench 研究团队：通过 46 种配置对 18 个领先模型进行测试，揭示稀疏指令对 AI 智能体功能正确率与代码质量的制约",
-            "【起因与机理】现有 AI 编程基准过于理想化，无法真实反映资深软件工程师在日常开发中面临的模糊与复杂挑战",
-            "【核心事实细节】Senior SWE-bench 基准模拟资深开发者面临的稀疏与模糊真实任务。",
-            "【各方立场与态度】Anthropic 模型的实测表明，过高的推理设置反而可能导致代码质量回落。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Researchers behind Senior SWE-bench: Tested 46 configurations across 18 leading models, demonstrating how sparse instructions constrain agent functional correctness and code quality",
-            "[Root Cause & Mechanism] Existing coding benchmarks are overly sanitized and fail to reflect the vague, complex realities of senior software engineering tasks",
-            "[Key Technical Spec] Senior SWE-bench mimics sparse and vague tasks faced by senior software engineers.",
-            "[Key Position & Outlook] Testing shows that pushing reasoning settings past an optimal threshold can actually degrade code quality."
-          ],
-          "industry_impact_zh": "该研究揭示了当前 AI 编程领域的核心痛点：智能体擅长解决“路径清晰的填空题”，但在面对需要深度架构洞察的模糊需求时暴露出明显局限。算力堆砌并不能自动转化为高质量代码，未来 AI 编码工具的护城河将取决于其对复杂系统架构的理解能力，而非单纯的参数规模或推理算力暴涨。",
-          "industry_impact_en": "This research exposes a critical bottleneck in current AI coding: agents excel at well-defined fill-in-the-blank tasks but struggle with architectural ambiguity. Brute-forcing compute or expanding context fails to automatically translate into clean code, suggesting the future moat for AI software engineering lies in deep system architecture comprehension rather than raw parameter scaling."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-28 21:17:56 UTC",
-      "author": "ComfyUI",
-      "author_handle": "@ComfyUI",
+      "updated_at": "2026-12-28 22:16:33 UTC",
+      "author": "rileybrown",
+      "author_handle": "@rileybrown",
       "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2047708517570887680/vasvAmZR_200x200.jpg",
-      "url": "https://x.com/ComfyUI/status/2137612924307079378",
-      "published_at": "2026-12-28T18:13:30+00:00",
-      "quote_zh": "ComfyUI 教程：AI 代理、API 节点和应用程序模式\n\n模块 6 是您停止运行工作流程并开始使用它们进行构建的地方。\n\n我们提出一个想法，将其交给三个人工智能代理，然后返回三张完全不同的图像。然后我们将整个图表变成任何人都可以使用的应用程序。\n\n你将学到什么：\n\n→ API 节点的作用：工作发送到托管模型，结果返回到您的图表中\n→ 运行图像、视频和语言模型，无需担心您自己的 VRAM\n→ OpenRouter：一个节点，多个 LLM\n→ 编写赋予每个代理角色的系统指令\n→ 一个提示，三个代理：一名电影摄影师、一名概念画家和一名合成波设计师\n→ 为什么保存的工作流程是一个构建块，而不是一次性文件\n→ 应用程序模式：选择您的输入和输出，隐藏图表\n→ 通过单个链接共享您的应用程序\n→ 当 API 节点不返回任何内容或工作流程无法加载时要检查什么\n\n单击下面的链接运行工作流程⬇️",
-      "quote_en": "ComfyUI Tutorial: AI Agents, API Nodes & App Mode\n\nModule 6 is where you stop running workflows and start building with them.\n\nWe take one idea, hand it to three AI agents, and get back three completely different images. Then we turn the whole graph into an app anyone can use.\n\nWhat you'll learn:\n\n→ What an API node does: work goes out to a hosted model, the result comes back into your graph\n→ Running image, video and language models without worrying about your own VRAM\n→ OpenRouter: one node, many LLMs\n→ Writing system instructions that give each agent a role\n→ One prompt, three agents: a cinematographer, a concept painter and a synthwave designer\n→ Why a saved workflow is a building block, not a one-off file\n→ App Mode: pick your inputs and outputs, hide the graph\n→ Sharing your app with a single link\n→ What to check when an API node returns nothing or a workflow won't load\n\nClick the link below to run the workflow ⬇️",
+      "author_avatar": "https://pbs.twimg.com/profile_images/1898571530956873728/JALEVTSb_200x200.jpg",
+      "url": "https://x.com/rileybrown/status/2137649028879859923",
+      "published_at": "2026-12-28T20:36:58+00:00",
+      "quote_zh": "这就是我如何使用 Codex、Claude Code、Antigravity 和 Grok Build 通过 AI 编辑视频（通过 t3code）。\n\n由于这 6 个原因，这是最好的 AI 视频编辑设置。\n\n1.所有代理同一个接口@t3dotcodes\n2. 将编辑任务与最佳模型进行匹配\n3.新机型掉落？相同的工作流程\n4.通过手机编辑视频\n5. 使用它会变得更好（使用@v2video）\n6. 在一个平台上使用 Artifacts 和 GPT 站点\n\n00:45 原因1\n13:40 理由2\n19:04 原因3\n20:37 理由4\n29:36 原因5\n35:31 原因6",
+      "quote_en": "This is how I use Codex, Claude Code, Antigravity and Grok Build to edit videos with AI (Through t3code). \n\nThis is the best AI video editing setup for these 6 reasons.\n\n1. All agents one interface @t3dotcodes \n2. Match Editing Tasks with best model\n3. New model drop? Same workflow\n4. Edit Videos From your Phone\n5. Get's better as you use it (With @v2video)\n6. Use Artifacts and GPT Sites in one platform\n\n00:45 Reason 1\n13:40 Reason 2\n19:04 Reason 3\n20:37 Reason 4\n29:36 Reason 5\n35:31 Reason 6",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "43.5k",
-        "likes": "4.1k",
-        "comments": "61",
-        "retweets": "61",
+        "views": "90.5k",
+        "likes": "10.4k",
+        "comments": "176",
+        "retweets": "308",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "viral_e149a25fd2561ade",
+          "name": "rileybrown",
+          "handle": "@rileybrown",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1898571530956873728/JALEVTSb_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 164.15,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137647416467718144/vid/avc1/3840x2160/Sca-aq8tq9JswsLg.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "tcodes\n2. 将编辑任务与最佳模型进行匹配\n3.新机型掉落？相同的工作流程\n4.通过手机编辑视频\n5. 使用它会变得更好（使用@v2video）\n6. 在一个平台上使用 Artifacts 和 GPT 站点\n\n00:45 原因1\n13:40 理由2\n19:04 原因3\n20:37 理由4\n29:36 原因5\n35:31 原因6",
+          "event_context_en": "",
+          "quote_zh": "这就是我如何使用 Codex、Claude Code、Antigravity 和 Grok Build 通过 AI 编辑视频（通过 t3code）。\n\n由于这 6 个原因，这是最好的 AI 视频编辑设置。\n\n1.所有代理同一个接口@t3dotcodes\n2. 将编辑任务与最佳模型进行匹配\n3.新机型掉落？相同的工作流程\n4.通过手机编辑视频\n5. 使用它会变得更好（使用@v2video）\n6. 在一个平台上使用 Artifacts 和 GPT 站点\n\n00:45 原因1\n13:40 理由2\n19:04 原因3\n20:37 理由4\n29:36 原因5\n35:31 原因6",
+          "quote_en": "This is how I use Codex, Claude Code, Antigravity and Grok Build to edit videos with AI (Through t3code). \n\nThis is the best AI video editing setup for these 6 reasons.\n\n1. All agents one interface @t3dotcodes \n2. Match Editing Tasks with best model\n3. New model drop? Same workflow\n4. Edit Videos From your Phone\n5. Get's better as you use it (With @v2video)\n6. Use Artifacts and GPT Sites in one platform\n\n00:45 Reason 1\n13:40 Reason 2\n19:04 Reason 3\n20:37 Reason 4\n29:36 Reason 5\n35:31 Reason 6",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "90.5k",
+            "likes": "10.4k",
+            "comments": "176",
+            "retweets": "308",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-28T20:36:58+00:00",
+          "url": "https://x.com/rileybrown/status/2137649028879859923"
+        },
+        {
+          "id": "viral_dda3896b060f9c9d",
+          "name": "azakhary",
+          "handle": "@azakhary",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2134652569347670017/KfgXA25y_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 160.22,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137625055735447552/vid/avc1/1898x1080/2qd-1xAxxSyGQCry.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "不要生气，我只是喜欢你的游戏^^ 这个我悬崖，你们觉得他很像吗？\n\n这是法学硕士仅用照片并使用向导自动化工作流程连夜完成的。\n视频中的 SSS 已关闭。\n\n麻省理工学院操作系统：\nhttps://github.com/azakhary/ humanoit\n\n提醒一下，http:// humanoit.dev 是一个免费的开源替代方案，用于为您的游戏制作类似人类的角色，并在您的浏览器中运行。\n\n如果你觉得他很像，请表达你的爱^^\n#twojs 俱乐部的另一个视频",
+          "event_context_en": "",
+          "quote_zh": "http:// humanoit.dev 变得更好了。你说——为什么我不能制作男性角色？这是我与 Claude 5.6 构建的 Mads Mikkelsen 作为保真度测试（他在《死亡搁浅》中的角色）。 @HIDEO_KOJIMA_EN 请不要生气，我只是喜欢你的游戏^^ 这个我悬崖，你们觉得他很像吗？\n\n这是法学硕士仅用照片并使用向导自动化工作流程连夜完成的。\n视频中的 SSS 已关闭。\n\n麻省理工学院操作系统：\nhttps://github.com/azakhary/ humanoit\n\n提醒一下，http:// humanoit.dev 是一个免费的开源替代方案，用于为您的游戏制作类似人类的角色，并在您的浏览器中运行。\n\n如果你觉得他很像，请表达你的爱^^\n#twojs 俱乐部的另一个视频",
+          "quote_en": "http://humanoit.dev got a lot more better. You said - why can't I make male characters? Here is me building Mads Mikkelsen as a fidelity test (his character from the Death Stranding) with Claude 5.6. @HIDEO_KOJIMA_EN please dont be mad, i just love your games ^^ This i Cliff, do you guys think he looks alike?\n\nThis was done by LLM overnight from photos alone and using the wizard automated workflow.\nSSS is off on the video.\n\nMIT OSS:\nhttps://github.com/azakhary/humanoit\n\nAs a reminder, http://humanoit.dev is a FREE and Open Source alternative for making human like characters for your games, that runs in YOUR BROWSER. \n\nShow some love if you think he looks alike ^^\nanother video into #threejs club",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "63.5k",
+            "likes": "6.4k",
+            "comments": "83",
+            "retweets": "156",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-28T19:06:54+00:00",
+          "url": "https://x.com/azakhary/status/2137626363641110778"
+        },
         {
           "id": "viral_cc93242ce5dff35c",
           "name": "ComfyUI",
@@ -160,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.55,
+          "value_score": 156.86,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg"
@@ -197,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.9,
+          "value_score": 155.21,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg"
@@ -234,7 +308,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.8,
+          "value_score": 154.11,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137486689031311360/img/NNzGjahTlQMt6rpm.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137486689031311360/img/NNzGjahTlQMt6rpm.jpg"
@@ -259,86 +333,12 @@
           },
           "published_at": "2026-12-28T09:52:45+00:00",
           "url": "https://x.com/yasirahmadnoori/status/2137486907244249426"
-        },
-        {
-          "id": "viral_50411be71edac4a9",
-          "name": "ZainUlAbedien18",
-          "handle": "@ZainUlAbedien18",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2130021816060030976/bbOc3Za5_200x200.jpg",
-          "topic_zh": "ZainUlAbedien18 ",
-          "topic_en": "ZainUlAbedien18",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 153.9,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137513499228315648/img/Y2KEnHWA_laZhPPc.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137513499228315648/vid/avc1/1920x1080/p9YYaZZH0kqlZNlm.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "首次购买 1000 美元即可获得 1000 美元现金返还",
-          "event_context_en": "",
-          "quote_zh": "今天您将取消全部 15 个 AI 订阅。\n\n100 秒的 Seedance 2.6 1080p 版本价格为 116 美元，使用 Imagine API 只需 49 美元。\n便宜了 58%。\n\n一键。 34 个型号。没有订阅。没有最低限度。\n\n首次购买 1000 美元即可获得 1000 美元现金返还",
-          "quote_en": "Today you're going to cancel all 15 of your AI subscriptions.\n\n100 seconds of Seedance 2.6 in 1080p is $116 on fal & only $49 with Imagine API.\nThat's 58% cheaper.\n\nOne key. 34 models. No subscription. No minimum.\n\nGet $1000 Cashback now on your first $1k Purchases👇",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "51.5k",
-            "likes": "3.3k",
-            "comments": "45",
-            "retweets": "113",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-28T13:59:17+00:00",
-          "url": "https://x.com/ZainUlAbedien18/status/2137548947048788429"
-        },
-        {
-          "id": "viral_d5b438c35a8166be",
-          "name": "darshal_",
-          "handle": "@darshal_",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2096117567450746880/CMbA9zrs_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 150.63,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137447604531478528/img/cVCStF9F2iXCAJr9.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137447604531478528/vid/avc1/1462x720/qoy072Mvz-EepYHm.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "从 Dreamina 的 MCP 设置说明开始，然后连接 Codex 或其他 AI 代理。登录并确认已连接。向特工简要介绍您的动作、视觉风格和镜头移动。请求 Seedance 2.6，检查参数并批准生成。",
-          "event_context_en": "",
-          "quote_zh": "从 Dreamina 的 MCP 设置说明开始，然后连接 Codex 或其他 AI 代理。登录并确认已连接。\n\n向特工简要介绍您的动作、视觉风格和镜头移动。请求 Seedance 2.6，检查参数并批准生成。\n\n代理通过 MCP 运行任务。\n\n#Seedance #DreaminaPartner",
-          "quote_en": "Start with Dreamina’s MCP setup instructions and connect Codex or another AI agent. Sign in and confirm it is connected.\n\nGive the agent a brief with your action, visual style and camera moves. Request Seedance 2.6, check the parameters and approve generation.\n\nThe agent runs the task via MCP.\n\n#Seedance #DreaminaPartner",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "43.5k",
-            "likes": "4.6k",
-            "comments": "71",
-            "retweets": "133",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-28T07:18:13+00:00",
-          "url": "https://x.com/darshal_/status/2137448017636815294"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-28 21:17:56 UTC",
+      "updated_at": "2026-12-28 22:16:33 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -351,17 +351,17 @@
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +24,209 Stars (总星标 45,553)",
+          "📈 社区热度指数级飙升：本周新增 +23,251 Stars (总星标 46,238)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +24,209 stars this week (45,553 total)",
+          "📈 Exponential community momentum: +23,251 stars this week (46,238 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -382,17 +382,17 @@
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +24,209 Stars (总星标 45,553)",
+            "📈 社区热度指数级飙升：本周新增 +23,251 Stars (总星标 46,238)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +24,209 stars this week (45,553 total)",
+            "📈 Exponential community momentum: +23,251 stars this week (46,238 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
