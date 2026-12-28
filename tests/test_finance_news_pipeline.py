@@ -1599,11 +1599,19 @@ class TestFinanceNewsPipeline(unittest.TestCase):
                     loc_doc = json.load(f)
                 self.assertEqual(loc_doc["asset_sentiment_convention"], "legacy_string_header")
 
+            v2_fresh = {
+                **c02,
+                "published_at": now_iso,
+                "raw_published_at": now_iso,
+                "quality_score": 80.0,
+                "is_market_actionable": True,
+                "evidence_tier": "HARD_FACT",
+            }
             v2_cloud = {
                 "schema_version": "1.1",
                 "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
                 "updated_at": now_iso,
-                "signals": [c02],
+                "signals": [v2_fresh],
             }
             with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", sig_p), \
                  patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", shared_p), \
@@ -2272,6 +2280,314 @@ class TestFinanceNewsPipeline(unittest.TestCase):
             }),
             "Thailand Commerce Ministry",
         )
+
+    def test_okx_export_five_issues_20261228(self) -> None:
+        import json
+        import tempfile
+        from datetime import datetime, timedelta, timezone
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from scripts.finance_local_feed import load_finance_signals, sync_finance_signals
+        from scripts.finance_news_pipeline import (
+            MIN_TRADABLE_QUALITY_SCORE,
+            SCHEMA_VERSION,
+            ASSET_SENTIMENT_CONVENTION,
+            assign_event_clusters,
+            build_okx_signal_record,
+            is_section_index_or_hub_page,
+            is_tradable_signal_export,
+        )
+        from scripts.news_quality_scorer import OFFICIAL_POLICY_SIGNIFICANCE_RE, score_news_article
+
+        # 1. Negative controls (travel review, hub page, stock-pick listicle, dividend pitch, annual recap)
+        emirates = {
+            "id": "6320e651483d",
+            "source": "Business Insider",
+            "url": "https://www.businessinsider.com/flew-emirates-premium-economy-cabin-review-long-haul-2026-11",
+            "raw_published_at": "2026-12-27T10:27:01+00:00",
+            "title_en": "I flew 28 hours in Emirates' premium economy cabin, review",
+            "summary_en": "As this is a biographical travel review, it carries no macro-financial or trading significance.",
+            "paragraphs": [
+                "The author paid $4,200 per person for multi-city tickets between Australia and the Middle East.",
+                "Seat pitch, dining, and cabin lighting were evaluated across long-haul Airbus A380 routes.",
+                "The flight was comfortable overall for leisure travel.",
+            ],
+            "ai_analysis": {
+                "market_impact_en": "This is a personal travel review with no relevance to macroeconomics, interest rates, foreign exchange, or crypto markets, and carries zero financial market impact."
+            },
+            "sector": "macro",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "low", "related_assets": []},
+        }
+        s_em = build_okx_signal_record(emirates)
+        self.assertTrue(s_em["is_non_market_story"])
+        self.assertFalse(s_em["is_market_actionable"])
+        self.assertEqual(s_em["evidence_tier"], "NOISE")
+        self.assertFalse(is_tradable_signal_export(s_em))
+
+        hub_page = {
+            "id": "de8d889de072",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/fixed-income",
+            "raw_published_at": "2026-12-27T21:19:03+00:00",
+            "title_en": "All Fixed Income Insights",
+            "summary_en": "Fixed income insights and credit spread coverage across global bond markets.",
+            "paragraphs": ["Bond yields climbed.", "Credit spreads widened.", "Treasury auctions drew demand."],
+            "sector": "rates_fx",
+            "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.35, "impact_level": "medium", "related_assets": ["US10Y", "DXY"]},
+        }
+        self.assertTrue(is_section_index_or_hub_page(hub_page["title_en"], hub_page["url"]))
+        s_hub = build_okx_signal_record(hub_page)
+        self.assertTrue(s_hub["is_watch_stub"])
+        self.assertFalse(s_hub["is_market_actionable"])
+        self.assertEqual(s_hub["evidence_tier"], "NOISE")
+        self.assertFalse(is_tradable_signal_export(s_hub))
+
+        stock_list = {
+            "id": "cf4b36b455fa",
+            "source": "Business Insider",
+            "url": "https://www.businessinsider.com/9-tech-stocks-to-buy-2026-12",
+            "raw_published_at": "2026-12-27T10:30:00+00:00",
+            "title_en": "9 tech stocks to buy as AI enters a 'make-or-break year'",
+            "summary_en": "An analyst shares nine software and semiconductor stock picks for next year.",
+            "paragraphs": ["Analysts highlighted nine names.", "Valuations vary widely.", "Earnings remain key."],
+            "sector": "markets",
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.4, "impact_level": "low", "related_assets": ["SPX"]},
+        }
+        q_sl = score_news_article(stock_list)
+        self.assertTrue(q_sl["quality_breakdown"]["metrics"]["is_opinion_or_video"])
+        s_sl = build_okx_signal_record(stock_list)
+        self.assertFalse(s_sl["is_market_actionable"])
+        self.assertFalse(is_tradable_signal_export(s_sl))
+
+        div_pitch = {
+            "id": "c7e25ff111e4",
+            "source": "Barron's",
+            "url": "https://www.barrons.com/articles/asset-manager-dividend-yield-bargain-2026",
+            "raw_published_at": "2026-12-26T18:00:00+00:00",
+            "title_en": "This Asset Manager Has an 11% Dividend Yield—and Looks Like a Bargain",
+            "summary_en": "A fund manager explains why this stock's dividend payout looks attractive.",
+            "paragraphs": ["Shares yield 11%.", "Management defended the payout.", "Income investors remain cautious."],
+            "sector": "markets",
+            "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.25, "impact_level": "low", "related_assets": ["SPX"]},
+        }
+        self.assertTrue(score_news_article(div_pitch)["quality_breakdown"]["metrics"]["is_opinion_or_video"])
+
+        ft_recap = {
+            "id": "4fbf458850c5",
+            "source": "Financial Times",
+            "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc",
+            "raw_published_at": "2026-12-27T05:00:20+00:00",
+            "title_en": "Wall Street’s value stocks beat growth by widest margin in decades",
+            "summary_en": "US value stocks are on track to record their strongest annual performance relative to growth stocks since the dot-com crash.",
+            "paragraphs": ["Value gained 21.8% while growth declined 4.5%.", "Rotation favored banks and energy.", "Investors reassessed tech multiples."],
+            "sector": "markets",
+            "trading_signals": {"sentiment": "neutral", "sentiment_score": 0.0, "impact_level": "medium", "related_assets": ["SPX", "NDX"]},
+        }
+        s_ft = build_okx_signal_record(ft_recap)
+        self.assertTrue(s_ft["is_retrospective_or_roundup"])
+        self.assertFalse(s_ft["is_market_actionable"])
+        self.assertFalse(is_tradable_signal_export(s_ft))
+
+        # Policy distinction: China market stabilization is NOT conflated with retail stock-pick listicles
+        cn_policy_title = "China’s Stock Market Group Calls for Coordinated Support: Report"
+        cn_policy_summary = "Beijing called on state-backed national team investors and Central Huijin Investment to stabilize domestic A-shares."
+        self.assertTrue(bool(OFFICIAL_POLICY_SIGNIFICANCE_RE.search(f"{cn_policy_title} {cn_policy_summary}")))
+
+        # 2. tradable_only strict contract (must reject non-actionable & quality_score < 60)
+        self.assertEqual(MIN_TRADABLE_QUALITY_SCORE, 60.0)
+        self.assertFalse(is_tradable_signal_export({"id": "t1", "is_market_actionable": False, "quality_score": 82.0, "evidence_tier": "HARD_FACT"}))
+        self.assertFalse(is_tradable_signal_export({"id": "t2", "is_market_actionable": True, "quality_score": 54.5, "evidence_tier": "HARD_FACT"}))
+
+        # Positive controls: BOJ, export controls, OIL supply risk, BTC ETF inflow, exchange hack
+        positives = [
+            {
+                "id": "2ef2644c3892",
+                "source": "Reuters",
+                "raw_published_at": "2026-12-28T02:15:00+00:00",
+                "title_en": "Bank of Japan debated inflationary impact of weak yen, December summary shows",
+                "summary_en": "A summary of opinions from the Bank of Japan's December meeting showed policymakers debated the inflationary impact of a weak yen, with one board member calling currency moves a key factor for domestic prices.",
+                "paragraphs": ["BOJ board members discussed weak yen inflation.", "Rate hike odds rose.", "JGB yields climbed."],
+                "ai_analysis": {"market_impact_en": "Hawkish signals from the BOJ supporting further rate hikes provide upward pressure on Japanese government bond yields and support the yen, putting downward pressure on USD/JPY."},
+                "quality_score": 83.9,
+                "sector": "rates_fx",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.2, "impact_level": "medium", "related_assets": ["DXY"]},
+            },
+            {
+                "id": "b387470bfefd",
+                "source": "Financial Times",
+                "raw_published_at": "2026-12-27T23:30:00+00:00",
+                "title_en": "Trump says China export controls bill will become law without his signature",
+                "summary_en": "The U.S. export controls bill targeting AI chips sent to China will become law.",
+                "paragraphs": ["The White House confirmed the export controls bill will become law.", "Chipmakers face new restrictions.", "Tech stocks declined."],
+                "ai_analysis": {"market_impact_en": "Tighter chip export controls weigh on SPX and risk assets."},
+                "quality_score": 74.1,
+                "sector": "macro",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.45, "impact_level": "high", "related_assets": ["SPX", "BTC"]},
+            },
+            {
+                "id": "f08e6c9be4c0",
+                "source": "Wall Street Journal",
+                "raw_published_at": "2026-12-27T02:45:00+00:00",
+                "title_en": "Oil Prices Rise as Middle East Shipping Risks Escalate",
+                "summary_en": "Crude oil climbed after fresh attacks raised shipping risks in the Strait of Hormuz.",
+                "paragraphs": ["Tanker insurers raised rates.", "Brent crude rose 2.4%.", "Shipping disruptions escalated."],
+                "ai_analysis": {"market_impact_en": "Middle East supply risks lift crude oil prices and pressure risk assets."},
+                "quality_score": 83.3,
+                "sector": "commodities",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.65, "impact_level": "high", "related_assets": ["OIL", "SPX"]},
+            },
+            {
+                "id": "66390204c295",
+                "source": "The Block",
+                "raw_published_at": "2026-12-27T18:55:00+00:00",
+                "title_en": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash surges",
+                "summary_en": "Spot Bitcoin ETFs logged $282 million in net inflows on Christmas Eve.",
+                "paragraphs": ["Spot Bitcoin ETFs added $282 million in net inflows.", "Institutional demand rebounded.", "BTC held firm."],
+                "ai_analysis": {"market_impact_en": "Net ETF inflows support BTC prices and crypto sentiment."},
+                "quality_score": 72.9,
+                "sector": "crypto",
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.45, "impact_level": "medium", "crypto_relevance": 1.0, "related_assets": ["BTC"]},
+            },
+            {
+                "id": "hack_pos_1",
+                "source": "The Block",
+                "raw_published_at": "2026-12-28T03:00:00+00:00",
+                "title_en": "Major crypto exchange hacked for $120 million in hot wallet exploit",
+                "summary_en": "Security researchers confirmed $120 million drained from exchange hot wallets.",
+                "paragraphs": ["The exchange halted withdrawals.", "On-chain trackers flagged the exploit.", "BTC dipped on the news."],
+                "ai_analysis": {"market_impact_en": "Major exchange hack weighs on BTC and ETH prices short term."},
+                "quality_score": 79.0,
+                "sector": "crypto",
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.55, "impact_level": "high", "crypto_relevance": 1.0, "related_assets": ["BTC", "ETH"]},
+            },
+        ]
+        for p_item in positives:
+            sig_p = build_okx_signal_record(p_item)
+            self.assertTrue(sig_p["is_market_actionable"], f"Expected actionable for {p_item['id']}")
+            self.assertTrue(is_tradable_signal_export(sig_p), f"Expected tradable export for {p_item['id']}")
+
+        # 3. Crypto subtopic anti-overmerge in Tier-2 clustering
+        crypto_pair = [
+            {
+                "id": "btc_price_old",
+                "source": "Bloomberg",
+                "raw_published_at": "2026-12-24T11:13:44+00:00",
+                "title_en": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+                "summary_en": "Bitcoin rose above $48,000 as crude retreated.",
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "crypto",
+                "quality_score": 78.0,
+                "trading_signals": {"sentiment": "bullish", "sentiment_score": 0.4, "impact_level": "medium", "related_assets": ["BTC"]},
+            },
+            {
+                "id": "2c723ea0ae75",
+                "source": "The Block",
+                "raw_published_at": "2026-12-27T16:20:35-05:00",
+                "title_en": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
+                "summary_en": "Bitcoin's mining difficulty dropped 5.94% to 126.67 trillion.",
+                "paragraphs": ["p1", "p2", "p3"],
+                "sector": "crypto",
+                "quality_score": 84.9,
+                "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.2, "impact_level": "medium", "related_assets": ["BTC"]},
+            },
+        ]
+        assign_event_clusters(crypto_pair)
+        self.assertNotEqual(crypto_pair[0]["event_cluster_id"], crypto_pair[1]["event_cluster_id"])
+        self.assertTrue(crypto_pair[1]["is_cluster_lead"])
+
+        # 5. DXY sign inversion fix on "strong dollar ... weigh on non-USD currencies"
+        reuters_fx = {
+            "id": "8c475999a549",
+            "source": "Reuters",
+            "raw_published_at": "2026-12-28T01:56:28+00:00",
+            "title_en": "Euro set for worst year since 2015; yen on intervention watch",
+            "summary_en": "The dollar index held steady at 106.13, heading for its best year since 2022.",
+            "paragraphs": ["The dollar index stood at 106.13.", "Yen hovered near intervention levels.", "Euro slid 8.9% this year."],
+            "ai_analysis": {
+                "market_impact_en": "A strong dollar and Federal Reserve rate-hike expectations continue to weigh on non-USD currencies, while intervention risks for the yen require close monitoring for potential FX volatility. Macro currency dynamics maintain a neutral to slightly dampening liquidity transmission to crypto assets like BTC and ETH."
+            },
+            "quality_score": 84.9,
+            "sector": "rates_fx",
+            "trading_signals": {"sentiment": "bearish", "sentiment_score": -0.36, "impact_level": "medium", "related_assets": ["DXY"]},
+        }
+        s_fx = build_okx_signal_record(reuters_fx)
+        self.assertGreater(s_fx["asset_sentiment"]["DXY"], 0.0)
+        self.assertGreater(s_fx["sentiment_score"], 0.0)
+        self.assertEqual(s_fx["sentiment"], "bullish")
+
+        # 4. sync_finance_signals() must prune >24h stale cached signals & record producer metadata
+        now = datetime.now(timezone.utc)
+        fresh_ts = (now - timedelta(hours=2)).isoformat()
+        stale_ts = (now - timedelta(hours=36)).isoformat()
+        with tempfile.TemporaryDirectory() as td:
+            sig_path = Path(td) / "local_okx_signals.json"
+            shared_path = Path(td) / "finance_signals_feed.json"
+            state_path = Path(td) / "local_okx_state.json"
+            sig_path.write_text(json.dumps({
+                "schema_version": SCHEMA_VERSION,
+                "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+                "updated_at": stale_ts,
+                "signals": [{"id": "stale_old_1", "published_at": stale_ts, "quality_score": 80.0, "is_market_actionable": True, "evidence_tier": "HARD_FACT"}],
+            }), encoding="utf-8")
+            cloud_doc = {
+                "schema_version": SCHEMA_VERSION,
+                "asset_sentiment_convention": ASSET_SENTIMENT_CONVENTION,
+                "updated_at": now.isoformat(),
+                "push_window_hours": 24,
+                "filtered_out_count": 3,
+                "tradable_only": True,
+                "signals": [
+                    {
+                        "id": "fresh_ok_1",
+                        "title_en": "Bitcoin ETF records $320M net inflow",
+                        "published_at": fresh_ts,
+                        "quality_score": 82.0,
+                        "is_market_actionable": True,
+                        "evidence_tier": "HARD_FACT",
+                        "sector": "crypto",
+                        "asset_sentiment_engine": "v2",
+                        "asset_sentiment": {"BTC": 0.45},
+                        "sentiment": "bullish",
+                        "sentiment_score": 0.45,
+                    },
+                    {
+                        "id": "drop_low_q",
+                        "title_en": "Small cap bond note",
+                        "published_at": fresh_ts,
+                        "quality_score": 48.0,
+                        "is_market_actionable": True,
+                        "evidence_tier": "HARD_FACT",
+                        "sector": "markets",
+                        "asset_sentiment_engine": "v2",
+                    },
+                    {
+                        "id": "drop_non_act",
+                        "title_en": "Lifestyle commentary",
+                        "published_at": fresh_ts,
+                        "quality_score": 76.0,
+                        "is_market_actionable": False,
+                        "evidence_tier": "HARD_FACT",
+                        "sector": "markets",
+                        "asset_sentiment_engine": "v2",
+                    },
+                ],
+            }
+            with patch("scripts.finance_local_feed.LOCAL_OKX_SIGNALS_PATH", str(sig_path)), \
+                 patch("scripts.finance_local_feed.FINANCE_SIGNALS_PATH", str(shared_path)), \
+                 patch("scripts.finance_local_feed.LOCAL_OKX_STATE_PATH", str(state_path)), \
+                 patch("scripts.finance_local_feed._fetch_remote_signals", return_value=(200, cloud_doc, '"test-etag"', "")):
+                res = sync_finance_signals(max_cloud_age_hours=2.0)
+            self.assertEqual(res["mode"], "cloud_200")
+            saved = json.loads(sig_path.read_text(encoding="utf-8"))
+            self.assertEqual([x["id"] for x in saved["signals"]], ["fresh_ok_1"])
+            self.assertEqual(saved["push_window_hours"], 24)
+            self.assertEqual(saved["producer_mode"], "cloud_primary")
+            self.assertEqual(saved["sync_role"], "cloud_mirror_signals_only")
+            self.assertGreaterEqual(saved["filtered_out_count"], 5)
+            # Also check load_finance_signals respects tradable_only
+            loaded = load_finance_signals(signals_path=str(sig_path), tradable_only=True)
+            self.assertEqual([x["id"] for x in loaded], ["fresh_ok_1"])
 
 
 if __name__ == "__main__":

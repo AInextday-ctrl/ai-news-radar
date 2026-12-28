@@ -203,7 +203,7 @@ SCENARIO_FORECAST_BODY_RE = re.compile(
     re.I,
 )
 
-# Non-market creator-economy profiles, human-interest anecdotes, ranking trivia & multi-year demographic trends
+# Non-market creator-economy profiles, human-interest anecdotes, ranking trivia, personal reviews & multi-year demographic trends
 NON_MARKET_STORY_RE = re.compile(
     r"(?:\byoutuber\b.{0,80}\bsold\b.{0,40}\bearnings\b|"
     r"\bchristmas\s+tree\b.{0,30}\b(?:inflation|prices?)\b|"
@@ -214,13 +214,43 @@ NON_MARKET_STORY_RE = re.compile(
     r"\bhunted\s+\d+\s+years?\s+for\b|"
     r"\b(?:worker|assistant)\s+who\s+helped\s+(?:him|her)\b|"
     r"\bstill\s+(?:looking|searching)\s+for\s+(?:the|a)\s+(?:worker|assistant|stranger)\b|"
-    r"\bbiographical\s+anecdote\b|"
+    r"\bbiographical\s+(?:anecdote|travel\s+review)\b|"
+    r"\bi\s+flew\b|\bpremium\s+economy\s+cabin\b|,\s*review\s*$|"
+    r"\b(?:personal|flight|cabin|hotel|airline|travel|restaurant|cruise|resort|lounge|consumer|product)\s+review\b|"
     r"^\s*top\s+\d+\s+(?:african|european|asian|american|global|richest|poorest|safest|cheapest)\s+(?:countries|nations|cities|billionaires)\b|"
     r"\bcountries\s+with\s+the\s+(?:lowest|highest|most|least)\s+debt\s+to\s+the\s+imf\b|"
     r"\b(?:millennials?|gen\s*[xz]|boomers?|baby\s+boomers?)\s+(?:are|is|may\s+be)\s+(?:leapfrogging|overtaking|outpacing|surpassing)\s+(?:millennials?|gen\s*[xz]|boomers?|baby\s+boomers?)\b|"
     r"\b(?:generational|demographic)\s+shift\s+in\s+(?:the\s+)?housing\s+market\b)",
     re.I,
 )
+
+# Section / vertical index / hub landing pages (not single news articles)
+SECTION_INDEX_TITLE_RE = re.compile(
+    r"^\s*(?:all|latest|browse|explore|view\s+all)\s+[a-z0-9 &/\-]{2,40}\s+"
+    r"(?:insights?|news|articles?|research|reports?|analysis|stories|updates?|coverage|commentary|markets?|videos?|podcasts?)\s*$",
+    re.I,
+)
+SECTION_INDEX_URL_RE = re.compile(
+    r"^https?://(?:www\.)?(?:"
+    r"bloomberg\.com/(?:fixed-income|markets|economics|crypto|technology|industries|wealth|politics|opinion|insights|news)|"
+    r"reuters\.com/(?:markets|business|world|finance|legal|technology)|"
+    r"ft\.com/(?:markets|companies|world|global-economy|currencies|economics|opinion)|"
+    r"wsj\.com/(?:markets|economy|business|finance|world|opinion)|"
+    r"cnbc\.com/(?:markets|economy|finance|crypto|investing|world)|"
+    r"barrons\.com/(?:market-data|topics|markets|economy)|"
+    r"theblock\.co/(?:category|latest|markets|policy)|"
+    r"coindesk\.com/(?:markets|policy|tech|business)"
+    r")/?(?:\?.*)?$",
+    re.I,
+)
+
+
+def is_section_index_or_hub_page(title: str = "", url: str = "") -> bool:
+    """Return True when title or URL points to a vertical section/hub index page instead of a single news event."""
+    t = str(title or "").strip()
+    u = str(url or "").strip()
+    return bool((t and SECTION_INDEX_TITLE_RE.search(t)) or (u and SECTION_INDEX_URL_RE.search(u)))
+
 
 # Annual retrospectives, year-end roundups & numbered listicles (MUST outrank embedded historical event verbs)
 RETROSPECTIVE_ROUNDUP_TITLE_RE = re.compile(
@@ -230,22 +260,26 @@ RETROSPECTIVE_ROUNDUP_TITLE_RE = re.compile(
     r"^\s*\d+\s+(?:african|european|asian|american|global)\s+(?:countries|nations|cities)\s+with\s+the\s+(?:weakest|strongest|lowest|highest|worst|best)\b|"
     r"\bat\s+the\s+end\s+of\s+202\d\b|"
     r"^\s*the\s+year\s+in\b|"
+    r"\b(?:beat|beats|beating|outperform(?:s|ed|ing)?|trail(?:s|ed|ing)?)\b.{0,40}\bby\s+(?:the\s+)?widest\s+margin\b|"
     r"\bamong\s+(?:three|four|five|six|seven|eight|nine|ten|\d+)\s+.{0,40}\bshifts?\s+for\s+202\d\b|"
     r"\b\d+\s+(?:biggest|top|best|worst)\s+(?:crypto|market|finance|economic|business)?\s*stories\s+of\s+202\d\b|"
     r"\byear[- ]in[- ]review\b|\b202\d\s+in\s+review\b|\b(?:annual|year[- ]end)\s+(?:roundup|recap|review)\b)",
     re.I,
 )
 RETROSPECTIVE_ROUNDUP_SUMMARY_RE = re.compile(
-    r"^\s*(?:reviewing|looking\s+back(?:\s+at|\s+on)?|a?\s*recap\s+of|revisiting|wrapping\s+up\s+202\d)\b",
+    r"(?:^\s*(?:reviewing|looking\s+back(?:\s+at|\s+on)?|a?\s*recap\s+of|revisiting|wrapping\s+up\s+202\d)\b|"
+    r"\bon\s+track\s+to\s+record\s+(?:their|its)\s+(?:strongest|weakest|best|worst)\s+annual\s+performance\b|"
+    r"\bmarks?\s+the\s+largest\s+annual\s+(?:divergence|gap|gain|drop)\b)",
     re.I,
 )
 
-# Personal essays, annual recommendation pieces & opinion commentary
+# Personal essays, annual recommendation pieces, stock-pick listicles & opinion commentary
 OPINION_TITLE_RE = re.compile(
     r"(?:\bdon['’]t\s+give\s+my\b|\bmy\s+(?:village|week\s+in|take\s+on|portfolio)\b|"
     r"\bwhy\s+20\d{2}\s+is\s+the\s+year\s+to\s+(?:buy|sell|invest|own|avoid)\b|"
     r"\bour\s+best\s+[a-z]+\s+ideas\s+for\s+20\d{2}\b|"
-    r"\b\d+\s+(?:stocks?|bonds?|etfs?|ideas?|wishes?)\s+(?:to\s+buy|for)\s+20\d{2}\b|"
+    r"\b\d+\s+(?:[a-z]+\s+){0,2}(?:stocks?|bonds?|etfs?|ideas?|wishes?)\s+(?:to\s+buy|for)\b|"
+    r"\blooks?\s+like\s+a\s+bargain\b|"
     r"\buniversal\s+epic\s+income\b|"
     r"^\s*(?:opinion|column|commentary|editorial|lex|letter)\s*[:|])",
     re.I,
@@ -271,6 +305,7 @@ OFFICIAL_POLICY_SIGNIFICANCE_RE = re.compile(
     r"ceasefire|nuclear\s+deal|embargo|central\s+bank\s+consensus|deliberations\s+show|"
     r"boost\s+spending|increase\s+spending|fiscal\s+(?:policy|expansion|stimulus|work\s+conference|package)|"
     r"proactive\s+fiscal|prop\s+up\s+(?:the\s+)?economy|economic\s+support|stimulus\s+package|"
+    r"national\s+team|central\s+huijin|coordinated\s+support|market\s+stabiliz(?:ation|ing)|"
     r"trade\s+deficit\s+widened|import\s+growth\s+hit\s+records?"
     r")\b",
     re.I,
@@ -466,8 +501,15 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     penalties: Dict[str, float] = {}
     url_str = str(item.get("url") or "").strip()
 
-    is_watch_stub = bool(re.match(r"^\s*watch\b", title, re.I)) or bool(re.search(r"/news/videos?/", url_str, re.I))
-    if is_watch_stub:
+    is_section_hub = is_section_index_or_hub_page(title, url_str)
+    is_watch_stub = bool(
+        re.match(r"^\s*watch\b", title, re.I)
+        or re.search(r"/news/videos?/", url_str, re.I)
+        or is_section_hub
+    )
+    if is_section_hub:
+        penalties["section_index_hub"] = -38.0
+    elif is_watch_stub:
         penalties["watch_video_clip"] = -14.0
 
     is_price_stub = bool(
@@ -509,10 +551,14 @@ def score_news_article(item: Dict[str, Any]) -> Dict[str, Any]:
     is_non_market_story = bool(
         NON_MARKET_STORY_RE.search(f"{title} {url_str}")
         or re.search(
-            r"\b(?:biographical\s+anecdote|no\s+direct\s+(?:price|material|actionable|trading|financial)\s+impact|"
+            r"\b(?:biographical\s+(?:anecdote|travel\s+review)|personal\s+(?:travel|flight|hotel|cabin|product)\s+review|"
+            r"no\s+relevance\s+to\s+macro(?:economics?)?|no\s+macro-?financial\s+or\s+trading\s+significance|"
+            r"zero\s+(?:financial\s+|macro\s+)?(?:market\s+)?impact|"
+            r"no\s+direct\s+macro,?\s*fx,?\s*(?:or\s+)?crypto\s+market\s+drivers|"
+            r"no\s+direct\s+(?:price|material|actionable|trading|financial)\s+impact|"
             r"no\s+direct\s+actionable\s+trading\s+impact|"
             r"negligible\s+direct\s+impact\s+(?:on\s+(?:short-?term|current|broad(?:er)?|major|overall|market|macro|financial|asset|price)|for\s+(?:major|market|macro|short-?term)))\b",
-            mi_en_raw,
+            f"{mi_en_raw} {summary_lead}",
             re.I,
         )
     )

@@ -60,11 +60,13 @@ from crawlers.content_filters import is_low_value_roundup_or_promo
 from scripts.finance_news_pipeline import (
     ASSET_SENTIMENT_CONVENTION,
     FAST_DIRECT_RSS_SOURCES,
+    MIN_TRADABLE_QUALITY_SCORE,
     SCHEMA_VERSION,
     SECONDARY_WIRE_SOURCES,
     atomic_write_json,
     compute_market_pulse,
     get_finance_api_key,
+    is_tradable_signal_export,
     load_env_file,
     merge_deduplicated_signals,
     run_local_lite_finance_crawl,
@@ -267,11 +269,29 @@ def sync_finance_signals(
         shared_existing_pre = _read_json(FINANCE_SIGNALS_PATH)
         local_upd_pre = _parse_iso(local_existing_pre.get("updated_at"))
         shared_upd_pre = _parse_iso(shared_existing_pre.get("updated_at"))
+        def _has_tradable_drift(doc: Dict[str, Any]) -> bool:
+            if not doc.get("tradable_only"):
+                return False
+            sigs_c = doc.get("signals") or []
+            if doc.get("push_window_hours") is None:
+                return True
+            win_h = float(doc.get("push_window_hours") or 24.0)
+            win_cut = now_utc - timedelta(hours=win_h)
+            for sc_it in sigs_c:
+                if not is_tradable_signal_export(sc_it):
+                    return True
+                dt_sc = _parse_iso(sc_it.get("published_at"))
+                if dt_sc is not None and dt_sc < win_cut:
+                    return True
+            return False
+
         schema_outdated = (
             (not os.path.exists(LOCAL_OKX_SIGNALS_PATH))
             or (not os.path.exists(FINANCE_SIGNALS_PATH))
             or (not _is_v2_compliant_feed(local_existing_pre))
             or (not _is_v2_compliant_feed(shared_existing_pre))
+            or _has_tradable_drift(local_existing_pre)
+            or _has_tradable_drift(shared_existing_pre)
             or (local_existing_pre.get("asset_sentiment_convention") != shared_existing_pre.get("asset_sentiment_convention"))
             or (local_upd_pre is not None and (shared_upd_pre is None or shared_upd_pre < local_upd_pre))
             or (shared_upd_pre is not None and (local_upd_pre is None or local_upd_pre < shared_upd_pre))
@@ -315,19 +335,18 @@ def sync_finance_signals(
                     s for s in (remote_payload.get("signals") or [])
                     if _is_clean_okx_signal(s)
                 ]
+                push_window_h = int(remote_payload.get("push_window_hours") or 24)
+                win_cutoff = (cloud_upd or now_utc) - timedelta(hours=float(push_window_h))
                 merged = merge_deduplicated_signals(cloud_signals, existing_signals, max_items=150)
+                pre_prune_cnt = len(merged)
+                # Strictly enforce push_window_hours so >24h zombies never linger inside local_okx_signals.json
+                merged = [
+                    s for s in merged
+                    if (_parse_iso(s.get("published_at")) is not None and _parse_iso(s.get("published_at")) >= win_cutoff)  # type: ignore[operator]
+                ]
                 if remote_payload.get("tradable_only"):
-                    merged = [
-                        s for s in merged
-                        if str(s.get("sector") or "").lower() != "deals"
-                        and str(s.get("evidence_tier") or "").upper() != "NOISE"
-                        and not s.get("is_opinion_or_video")
-                        and not s.get("is_retrospective_or_roundup")
-                        and not s.get("is_non_market_story")
-                        and not s.get("is_price_stub")
-                        and not s.get("is_watch_stub")
-                        and not s.get("summary_mismatch_blocked")
-                    ]
+                    merged = [s for s in merged if is_tradable_signal_export(s)]
+                local_pruned_cnt = max(0, pre_prune_cnt - len(merged))
 
                 prev_digest = _signals_digest(existing_local.get("signals") or []) if existing_local.get("signals") else ""
                 new_digest = _signals_digest(merged)
@@ -377,6 +396,10 @@ def sync_finance_signals(
                         "schema_version": remote_schema,
                         "asset_sentiment_convention": remote_conv,
                         "tradable_only": bool(remote_payload.get("tradable_only", False)),
+                        "push_window_hours": push_window_h,
+                        "filtered_out_count": int(remote_payload.get("filtered_out_count") or 0) + local_pruned_cnt,
+                        "producer_mode": "cloud_primary",
+                        "sync_role": "cloud_mirror_signals_only",
                         "updated_at": cloud_updated_at,
                         "sync_source": "cloud_200",
                         "total_count": len(merged),
@@ -388,6 +411,8 @@ def sync_finance_signals(
                 state["etag"] = new_etag
                 state["last_sync_at"] = now_utc.isoformat()
                 state["last_mode"] = "cloud_200"
+                state["producer_mode"] = "cloud_primary"
+                state["sync_role"] = "cloud_mirror_signals_only"
                 state["last_error"] = ""
                 atomic_write_json(LOCAL_OKX_STATE_PATH, state)
                 cloud_res = {
@@ -502,16 +527,7 @@ def load_finance_signals(
             or str(sig.get("title_en") or "").startswith("Watch ")
         ):
             continue
-        if tradable_only and (
-            str(sig.get("sector") or "").lower() == "deals"
-            or str(sig.get("evidence_tier") or "").upper() == "NOISE"
-            or bool(sig.get("is_opinion_or_video"))
-            or bool(sig.get("is_retrospective_or_roundup"))
-            or bool(sig.get("is_non_market_story"))
-            or bool(sig.get("is_price_stub"))
-            or bool(sig.get("is_watch_stub"))
-            or bool(sig.get("summary_mismatch_blocked"))
-        ):
+        if tradable_only and not is_tradable_signal_export(sig):
             continue
         if min_q > 0.0 and float(sig.get("quality_score") or 0.0) < min_q:
             continue

@@ -118,6 +118,7 @@ from scripts.news_quality_scorer import (
     RETROSPECTIVE_ROUNDUP_TITLE_RE,
     SCENARIO_FORECAST_BODY_RE,
     SCENARIO_FORECAST_TITLE_RE,
+    is_section_index_or_hub_page,
     is_strictly_economic_finance_article,
     score_news_article,
 )
@@ -201,7 +202,8 @@ EVIDENCE_TIERS: Tuple[str, ...] = (
     "PRICE_RECAP",
     "NOISE",
 )
-CRYPTO_PRIORITY_SOURCES: Set[str] = {"CoinDesk", "The Block"}
+CRYPTO_PRIORITY_SOURCES: Set[str] = {"CoinDesk", "The Block", "DL News", "CryptoSlate"}
+MIN_TRADABLE_QUALITY_SCORE: float = 60.0
 _CRYPTO_CANDIDATE_RE = re.compile(
     r"\b(?:bitcoin|btc|ethereum|eth|solana|sol|xrp|crypto|cryptocurrency|stablecoin|usdt|usdc|"
     r"spot\s+etf|crypto\s+etf|liquidation|liquidations|defi|exploit|protocol\s+hack|binance|coinbase|okx|sec\s+crypto)\b",
@@ -227,7 +229,9 @@ SOURCE_AUTHORITY: Dict[str, int] = {
     "Semafor": 86,
     "Forbes": 85,
     "CoinDesk": 84,
+    "DL News": 83,
     "Business Insider": 80,
+    "CryptoSlate": 79,
 }
 
 # Economic / Financial / Macro / Crypto discovery feeds mapped strictly to dedicated isolated crawlers
@@ -363,6 +367,24 @@ FINANCE_RSS_FEEDS: List[Dict[str, Any]] = [
             "https://www.bing.com/news/search?q="
             + urllib.parse.quote("site:coindesk.com bitcoin OR crypto OR etf OR fed")
             + "&format=rss",
+        ],
+    },
+    {
+        "source": "DL News",
+        "urls": [
+            "https://www.dlnews.com/arc/outboundfeeds/rss/",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:dlnews.com (bitcoin OR ethereum OR solana OR etf OR stablecoin OR hack OR exploit OR sec OR regulation) when:3d")
+            + "&hl=en-US&gl=US&ceid=US:en",
+        ],
+    },
+    {
+        "source": "CryptoSlate",
+        "urls": [
+            "https://cryptoslate.com/feed/",
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote("site:cryptoslate.com (bitcoin OR ethereum OR etf OR stablecoin OR regulation OR hack OR macro) when:2d")
+            + "&hl=en-US&gl=US&ceid=US:en",
         ],
     },
     {
@@ -861,8 +883,45 @@ def _suppress_crawler_image_downloads() -> Iterator[None]:
             setattr(mod, attr, orig)
 
 
+def _crawl_crypto_editorial_url(url: str, title: str, source_name: str, domain: str, localize_cover: bool = True) -> Optional[Dict[str, Any]]:
+    """Lightweight editorial extractor for secondary institutional crypto sources (DL News / CryptoSlate)."""
+    from crawlers.editorial_dom import extract_structured_article, fetch_html_multi_tier
+
+    html_text = fetch_html_multi_tier(url, timeout=12)
+    if not html_text:
+        return None
+    art = extract_structured_article(
+        html_text=html_text,
+        url=url,
+        source_name=source_name,
+        domain=domain,
+        body_selectors=("article p", ".article-body p", ".post__article p", ".article-content p", "main p"),
+        title_suffix_patterns=(rf"\s*[-|—]\s*{re.escape(source_name)}\s*$",),
+        decompose_selectors=("nav", "header", "footer", "aside", ".newsletter", ".related-posts"),
+    )
+    paras = art.get("paragraphs") or []
+    if len(paras) < 3:
+        return None
+    return {
+        "url": url,
+        "source": source_name,
+        "title": art.get("title") or title,
+        "author": art.get("author") or source_name,
+        "published_at": art.get("published_at") or "",
+        "paragraphs": paras,
+        "paras_count": len(paras),
+        "cover_image": art.get("cover_image") if localize_cover else "",
+        "image_url": art.get("cover_image") if localize_cover else "",
+        "is_substantive": True,
+    }
+
+
 def route_and_crawl(url: str, title: str = "", localize_cover: bool = True) -> Tuple[str, Optional[Dict[str, Any]]]:
     """Strictly dispatch URL to its isolated paid/premium crawler module."""
+    if "dlnews.com/" in str(url or "").lower():
+        return "DL News", _crawl_crypto_editorial_url(url, title, "DL News", "dlnews.com", localize_cover=localize_cover)
+    if "cryptoslate.com/" in str(url or "").lower():
+        return "CryptoSlate", _crawl_crypto_editorial_url(url, title, "CryptoSlate", "cryptoslate.com", localize_cover=localize_cover)
     if is_bloomberg_url(url):
         return "Bloomberg", crawl_bloomberg(url, title=title)
     if is_wsj_url(url):
@@ -938,7 +997,7 @@ def normalize_cover_image(raw_img: Optional[str]) -> str:
 
 def classify_finance_sector(text: str, source: str = "") -> str:
     low = f"{text} {source}".lower()
-    if source in {"CoinDesk", "The Block"} or any(k in low for k in ("bitcoin", "btc", "ethereum", "eth", "solana", "crypto", "stablecoin", "usdt", "okx", "defi", "tokenization", "spot etf")):
+    if source in {"CoinDesk", "The Block", "DL News", "CryptoSlate"} or any(k in low for k in ("bitcoin", "btc", "ethereum", "eth", "solana", "crypto", "stablecoin", "usdt", "okx", "defi", "tokenization", "spot etf")):
         return "crypto"
     if any(k in low for k in ("federal reserve", "fomc", "central bank", "ecb", "boj", "pboc", "inflation", "cpi", "pce", "gdp", "nonfarm", "payroll", "tariff", "recession")):
         return "macro"
@@ -1449,7 +1508,7 @@ def enrich_with_gemini_or_fallback(
             "- sentiment and sentiment_score signs MUST match (bullish > 0, bearish < 0, neutral in [-0.15, 0.15]).\n"
             "- asset_sentiment MUST use PRICE direction (-1.0 to 1.0) per asset (e.g., Iran oil blockade => OIL positive even if SPX negative; US10Y = bond price, positive => lower yields; do NOT broadcast sentiment_score to unrelated assets).\n"
             "- evidence_tier: HARD_FACT | POLICY_GUIDANCE (central bank OR finance ministry forward guidance/plans/likely/warns!) | DEVELOPING_REPORT (in discussions/talks/weighs/mulls bill/unfinalized project!) | ANALYST_CALL (bank forecast/scenarios/question!) | PRICE_RECAP (market preview/week ahead/close out year!) | NOISE (annual retrospective/listicle/biographical anecdote/demographic trend/watch stub!).\n"
-            "- Tradability vs fluff: NEVER mark annual retrospectives ('12 biggest stories of 2026', 'Reviewing...'), ranking trivia ('Top 10 countries with lowest debt'), biographical anecdotes (e.g. billionaire personal searches), or multi-year demographic trends (Millennials vs Gen X) as HARD_FACT or actionable — set evidence_tier='NOISE', impact_level='low', sentiment='neutral', sentiment_score=0.0, all asset_sentiment=0.0.\n"
+            "- Tradability vs fluff: NEVER mark annual retrospectives ('12 biggest stories of 2026', 'Reviewing...', annual style recaps), ranking trivia ('Top 10 countries with lowest debt'), stock-pick listicles ('9 tech stocks to buy'), section index/hub pages ('All Fixed Income Insights'), personal travel/consumer/product reviews ('I flew... review'), biographical anecdotes, or multi-year demographic trends as HARD_FACT or actionable — set evidence_tier='NOISE', impact_level='low', related_assets=[], sentiment='neutral', sentiment_score=0.0, all asset_sentiment=0.0.\n"
             "- Talks/plans guard: If summary/title says 'in discussions', 'talks', 'no final agreement', 'weighs', 'could', 'eye', or 'plans to' WITHOUT a finalized decision/data release, NEVER return HARD_FACT.\n"
             "- Asset grounding: related_assets MUST only contain tickers directly supported by the headline or primary event (e.g. NEVER tag OIL for AI/electronics imports).\n"
             "- Legislation accuracy: NEVER describe a proposed/weighing/draft bill as 'passed' or 'enacted' into law; preserve exact stage (proposed / weighing / passed_house / passed_senate / enacted).\n"
@@ -2879,6 +2938,7 @@ def _parse_impact_clauses(market_impact_en: str) -> Dict[str, float]:
     pos_re = re.compile(
         r"\b(?:boost(?:s|ed|ing)?|support(?:s|ed|ing)?|favor(?:s|ed|ing)?|tailwind(?:s)?|"
         r"benefit(?:s|ed|ing)?|bullish|lift(?:s|ed|ing)?|rally|rallies|strengthen(?:s|ed|ing)?|"
+        r"strong(?:er)?\s+(?:u\.?s\.?\s*)?(?:dollar|usd|greenback)|"
         r"safe[- ]haven\s+(?:assets?|flows?|demand|bid)|upside|easing\s+global\s+inflation|"
         r"rate[- ]cut\s+expectations?)\b",
         re.I,
@@ -2903,7 +2963,7 @@ def _parse_impact_clauses(market_impact_en: str) -> Dict[str, float]:
 
     clauses = re.split(
         r"(?:\.\s+|;\s+|,\s+(?:while|whereas|but|which\s+may|creating|potentially\s+dampening|"
-        r"exerting|limiting|offset\s+by)\b|\bwhile\b|\bthough\b)",
+        r"exerting|limiting|offset\s+by|putting|pushing|driving|dragging|lifting|boosting)\b|\bwhile\b|\bthough\b)",
         mi,
         flags=re.I,
     )
@@ -2913,8 +2973,13 @@ def _parse_impact_clauses(market_impact_en: str) -> Dict[str, float]:
             continue
         if re.search(r"\b(?:negligible|no\s+direct|minimal\s+immediate|limited\s+direct|intact)\b", cl, re.I):
             continue
-        is_hedged = bool(re.search(r"\b(?:may\s+create|may\s+weigh|potentially|indirect(?:ly)?|could\s+cause|short-term\s+tightening)\b", cl, re.I))
-        cl_mag = 0.28 if is_hedged else 0.45
+        is_hedged = bool(re.search(r"\b(?:may\s+create|may\s+weigh|potentially|indirect(?:ly)?|could\s+cause|short-term\s+tightening|slightly\s+dampen|neutral\s+to\s+slightly)\b", cl, re.I))
+        cl_mag = 0.20 if re.search(r"\b(?:slightly\s+dampen|neutral\s+to\s+slightly)\b", cl, re.I) else (0.28 if is_hedged else 0.45)
+        # Strip 'non-USD' / 'ex-USD' / 'non-dollar' before checking DXY polarity so "weigh on non-USD currencies" never flips DXY negative!
+        cl_dxy_clean = re.sub(r"\b(?:non|ex)[-\s]?(?:u\.?s\.?\s*dollar|usd|dollar)\b", "foreign_fx", cl, flags=re.I)
+        # Explicit strong dollar / Fed rate-hike wording inside a clause is strictly bullish for DXY
+        if re.search(r"\bstrong(?:er)?\s+(?:u\.?s\.?\s*)?(?:dollar|greenback|usd)\b", cl_dxy_clean, re.I) and re.search(r"\bweigh(?:s|ed|ing)?\s+on\s+foreign_fx|\bforeign_fx\b", cl_dxy_clean, re.I):
+            scores["DXY"] += cl_mag
         # Special handling for US10Y yield direction -> inverted bond price direction
         if asset_res["US10Y"].search(cl):
             if yield_up_re.search(cl):
@@ -2929,10 +2994,15 @@ def _parse_impact_clauses(market_impact_en: str) -> Dict[str, float]:
         for asset, pat in asset_res.items():
             if asset == "US10Y":
                 continue
-            if not pat.search(cl):
+            target_cl = cl_dxy_clean if asset == "DXY" else cl
+            if not pat.search(target_cl):
                 continue
             # Do not mark safe-haven gold negative just because a clause says "weigh on risk assets"
             if asset == "GOLD" and pol < 0 and not re.search(r"\b(?:gold|bullion)\b", cl, re.I):
+                continue
+            # Do not let a pure strong-dollar phrase already credited to DXY get flipped negative by "weigh on non-USD"
+            if asset == "DXY" and pol < 0 and re.search(r"\bstrong(?:er)?\s+(?:u\.?s\.?\s*)?(?:dollar|greenback|usd)\b", target_cl, re.I):
+                scores["DXY"] += cl_mag
                 continue
             scores[asset] += cl_mag * pol
     return scores
@@ -3010,6 +3080,14 @@ def enforce_asset_sentiment_invariants(
         and not re.search(r"\b(?:dovish|rate[- ]cut|dollar\s+falls?\s+despite|safe[- ]haven\s+reversal|recession\s+fears?)\b", ts_low)
     ):
         out["DXY"] = 0.0
+
+    # 7. Explicit "strong dollar ... weigh on non-USD" must NEVER yield negative DXY
+    if (
+        re.search(r"\bstrong(?:er)?\s+(?:u\.?s\.?\s*)?(?:dollar|greenback|usd)\b", mi_low)
+        and re.search(r"\b(?:non|ex)[-\s]?(?:u\.?s\.?\s*dollar|usd|dollar)\b", mi_low)
+        and out["DXY"] < 0.0
+    ):
+        out["DXY"] = round(abs(out["DXY"]), 2)
 
     return out
 
@@ -3381,7 +3459,11 @@ _PREVIEW_WRAP_TITLE_RE = re.compile(
     re.I,
 )
 _NON_MARKET_IMPACT_RE = re.compile(
-    r"(?:\bbiographical\s+anecdote\b|\bhuman[- ]interest\s+(?:story|anecdote|feature)\b|"
+    r"(?:\bbiographical\s+(?:anecdote|travel\s+review)\b|\bhuman[- ]interest\s+(?:story|anecdote|feature)\b|"
+    r"\bpersonal\s+(?:travel|flight|hotel|cabin|product)\s+review\b|"
+    r"\bno\s+relevance\s+to\s+macro(?:economics?)?\b|\bno\s+macro-?financial\s+or\s+trading\s+significance\b|"
+    r"\bzero\s+(?:financial\s+|macro\s+)?(?:market\s+)?impact\b|"
+    r"\bno\s+direct\s+macro,?\s*fx,?\s*(?:or\s+)?crypto\s+market\s+drivers\b|"
     r"\bno\s+direct\s+(?:price|material|actionable|trading|financial)\s+impact\b|"
     r"\bno\s+direct\s+actionable\s+trading\s+impact\b|"
     r"\bnegligible\s+direct\s+impact\s+(?:on\s+(?:short-?term|current|broad(?:er)?|major|overall|market|macro|financial|asset|price)|for\s+(?:major|market|macro|short-?term))\b|"
@@ -3393,6 +3475,7 @@ _POLICY_AUTHORITY_RE = re.compile(
     r"\b(?:ecb|fed|fomc|boj|boe|pboc|boc|rba|snb|central\s+bank|policymaker|governing\s+council|"
     r"governor|bostic|simkus|moulin|stournaras|powell|lagarde|ueda|kashkari|waller|barkin|daly|"
     r"williams|schmid|nagel|villeroy|schnabel|lane|"
+    r"national\s+team|central\s+huijin|stock\s+market\s+group|"
     r"finance\s+ministry|ministry\s+of\s+finance|commerce\s+ministry|treasury\s+department|"
     r"state\s+council|cabinet|fiscal\s+work\s+conference|white\s+house)\b",
     re.I,
@@ -3455,10 +3538,11 @@ def is_non_market_anecdote_or_trend(
     url: str = "",
     market_impact_en: str = "",
 ) -> bool:
-    """Detect biographical anecdotes, country-ranking trivia & multi-year demographic columns."""
+    """Detect biographical anecdotes, personal reviews, section hub pages, ranking trivia & self-declared zero-impact stories."""
     return bool(
-        NON_MARKET_STORY_RE.search(f"{title} {url} {summary[:220]}")
-        or _NON_MARKET_IMPACT_RE.search(str(market_impact_en or ""))
+        is_section_index_or_hub_page(title, url)
+        or NON_MARKET_STORY_RE.search(f"{title} {url} {summary[:220]}")
+        or _NON_MARKET_IMPACT_RE.search(f"{market_impact_en} {summary}")
     )
 
 
@@ -3552,8 +3636,16 @@ def converge_sentiment_to_assets(
 
 
 def is_tradable_signal_export(sig: Dict[str, Any]) -> bool:
-    """Default OKX push-feed filter excluding deals/IPO filings, NOISE, opinions, videos, retrospectives & non-market stories."""
+    """
+    Strict OKX tradable_only=true export filter:
+    Excludes non-actionable items, quality_score < 60, deals/IPO filings, NOISE,
+    opinions/videos/section hubs, retrospectives, non-market reviews, price/watch stubs & mismatch blocks.
+    """
     if not isinstance(sig, dict):
+        return False
+    if not bool(sig.get("is_market_actionable", False)):
+        return False
+    if float(sig.get("quality_score") or 0.0) < MIN_TRADABLE_QUALITY_SCORE:
         return False
     if str(sig.get("sector") or "").lower() == "deals":
         return False
@@ -3567,6 +3659,7 @@ def is_tradable_signal_export(sig: Dict[str, Any]) -> bool:
         or sig.get("is_watch_stub")
         or sig.get("summary_mismatch_blocked")
         or sig.get("url_slug_conflict")
+        or is_section_index_or_hub_page(str(sig.get("title_en") or sig.get("title") or ""), str(sig.get("url") or ""))
     ):
         return False
     return True
@@ -3599,6 +3692,7 @@ def infer_evidence_tier(item: Dict[str, Any], ai_tier: str = "") -> str:
     if (
         item.get("is_watch_stub")
         or item.get("is_non_market_story")
+        or is_section_index_or_hub_page(title, url_str)
         or is_non_market_anecdote_or_trend(title, summary, url_str, mi_en_check)
         or OPINION_TITLE_RE.search(title)
         or OPINION_URL_RE.search(url_str)
@@ -3767,6 +3861,7 @@ def detect_market_actionable(item: Dict[str, Any]) -> bool:
         or item.get("is_price_stub")
         or item.get("is_retrospective_or_roundup")
         or item.get("is_non_market_story")
+        or is_section_index_or_hub_page(str(item.get("title_en") or item.get("title") or ""), str(item.get("url") or ""))
     ):
         return False
     q_bd = item.get("quality_breakdown") if isinstance(item.get("quality_breakdown"), dict) else {}
@@ -3797,6 +3892,9 @@ def detect_market_actionable(item: Dict[str, Any]) -> bool:
     crypto_rel = float((sig.get("crypto_relevance") if sig else item.get("crypto_relevance")) or 0.0)
     sector = str(item.get("sector") or "").lower()
     if impact == "low" and sent_score < 0.15 and crypto_rel < 0.25 and sector not in {"macro", "crypto", "rates_fx", "commodities"}:
+        # Preserve genuine state-backed market stabilization policy signals (e.g. "China's Stock Market Group Calls for Coordinated Support")
+        if re.search(r"\b(?:national\s+team|central\s+huijin|coordinated\s+support|stabiliz(?:e|ation)\s+(?:fund|role|support))\b", f"{title} {summary}", re.I):
+            return True
         return False
     return True
 
@@ -3920,12 +4018,36 @@ def _vault_rating_cluster_key(url: str, title: str) -> str:
     return ""
 
 
+def _crypto_event_subtopic(title: str) -> str:
+    """Classify distinct crypto event families so unrelated BTC/ETH stories never over-merge in Tier-2 clustering."""
+    t = str(title or "").lower()
+    if not re.search(r"\b(?:bitcoin|btc|ethereum|eth|solana|sol|zcash|crypto|stablecoin|usdt|usdc|etf|defi|binance|coinbase)\b", t):
+        return ""
+    if re.search(r"\b(?:mining\s+difficulty|hash\s*rate|hashrate|miner(?:s)?\s+(?:revenue|capitulat))\b", t):
+        return "mining"
+    if re.search(r"\b(?:etfs?|inflows?|outflows?|grayscale|blackrock\s+ibit)\b", t):
+        return "etf_flow"
+    if re.search(r"\b(?:hack(?:ed|s)?|exploit(?:s|ed)?|stolen|drain(?:ed)?|breach)\b", t):
+        return "security"
+    if re.search(r"\b(?:sec\b|cftc|lawsuit|indicted|charged|regulation|regulatory|ban\b|bill\b|approval)\b", t):
+        return "regulation"
+    if re.search(r"\b(?:risk\s+rating|grade\s+[a-d]|vault)\b", t):
+        return "rating"
+    if re.search(r"\b(?:climbs?\s+above|falls?\s+below|drops?\s+below|surges?\s+above|hits?\s+\$?\d)\b", t):
+        return "price_move"
+    return ""
+
+
 def _is_country_event_conflict(title_a: str, title_b: str) -> bool:
-    """Prevent merging enforcement actions against one country (e.g. China fines Japan) with US policy fears."""
+    """Prevent merging enforcement actions against one country (e.g. China fines Japan) or distinct crypto subtopics."""
     ta, tb = title_a.lower(), title_b.lower()
     a_japan_fine = bool(re.search(r"\bjapan(?:ese)?\b", ta) and re.search(r"\bfines?|violations?\b", ta))
     b_japan_fine = bool(re.search(r"\bjapan(?:ese)?\b", tb) and re.search(r"\bfines?|violations?\b", tb))
     if a_japan_fine != b_japan_fine:
+        return True
+    sub_a = _crypto_event_subtopic(title_a)
+    sub_b = _crypto_event_subtopic(title_b)
+    if sub_a and sub_b and sub_a != sub_b:
         return True
     return False
 
@@ -4280,7 +4402,7 @@ def _select_candidates_with_crypto_quota(
     """Reserve fresh crypto-native slots inside total_limit so macro bursts never starve BTC/ETH coverage."""
     if total_limit <= 0 or len(candidates) <= total_limit:
         return candidates
-    crypto_quota = min(8, max(5, total_limit // 4))
+    crypto_quota = min(10, max(6, total_limit // 3))
     crypto_cands: List[Dict[str, Any]] = []
     for c in candidates:
         blob = f"{c.get('title', '')} {c.get('rss_summary', '')}"
@@ -4345,9 +4467,12 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     flags.extend(zh_t_flags + zh_s_flags + zh_m_flags)
 
     is_watch_stub = bool(
-        it.get("is_watch_stub")
-        if "is_watch_stub" in it
-        else (q_metrics.get("is_watch_stub", False) or re.match(r"^\s*watch\b", title_en, re.I) or re.search(r"/news/videos?/", item_url, re.I))
+        (
+            it.get("is_watch_stub")
+            if "is_watch_stub" in it
+            else (q_metrics.get("is_watch_stub", False) or re.match(r"^\s*watch\b", title_en, re.I) or re.search(r"/news/videos?/", item_url, re.I))
+        )
+        or is_section_index_or_hub_page(title_en, item_url)
     )
     is_price_stub = bool(
         it.get("is_price_stub")
@@ -4475,6 +4600,18 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
     )
 
     hard_non_actionable = bool(must_zero_sentiment)
+    # Deterministic low-impact + empty assets + all-zero sentiment gate (blocks self-declared zero-impact reviews/fluff)
+    if (
+        not hard_non_actionable
+        and impact_level == "low"
+        and not validated_assets
+        and all(abs(float(v or 0.0)) == 0.0 for v in asset_sent.values())
+    ):
+        is_non_market_story = True
+        evidence_tier = "NOISE"
+        hard_non_actionable = True
+        clean_sent = "neutral"
+        clean_score = 0.0
     is_actionable = False if hard_non_actionable else bool(it.get("is_market_actionable", detect_market_actionable({
         **it,
         "is_watch_stub": is_watch_stub,
@@ -4492,6 +4629,22 @@ def build_okx_signal_record(it: Dict[str, Any]) -> Dict[str, Any]:
         clean_sent = "neutral"
         clean_score = 0.0
         asset_sent = {k: 0.0 for k in CANONICAL_ASSET_SENTIMENT_KEYS}
+    elif (
+        evidence_tier == "HARD_FACT"
+        and all(abs(float(v or 0.0)) == 0.0 for v in asset_sent.values())
+        and (not validated_assets or (clean_sent == "neutral" and abs(clean_score) < 0.05))
+        and not (
+            impact_level == "high"
+            and any(a not in CANONICAL_ASSET_SENTIMENT_KEYS for a in validated_assets)
+        )
+    ):
+        # Prevent contradictory HARD_FACT + is_market_actionable=True with completely flat zero asset sentiment
+        is_actionable = False
+        evidence_tier = "DEVELOPING_REPORT"
+        if impact_level == "low" and not validated_assets:
+            is_non_market_story = True
+            evidence_tier = "NOISE"
+        flags.append("flat_zero_sentiment_downgraded")
     is_breaking = False if (not is_actionable or is_retrospective_or_roundup or is_forecast_or_scenario or is_opinion_or_video) else bool(it.get("is_major_breaking", False))
     is_stage = False if (not is_actionable or is_retrospective_or_roundup or is_forecast_or_scenario or is_opinion_or_video or evidence_tier in ("ANALYST_CALL", "PRICE_RECAP", "NOISE")) else bool(it.get("is_stage_update", False))
 
@@ -5192,7 +5345,11 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
         (d for d in (_extract_iso_date(str(x.get("raw_published_at") or x.get("published_at") or "")) for x in raw_items) if d is not None),
         default=now_utc,
     )
-    ref_cutoff = min(now_utc, max_pub_dt) - timedelta(hours=push_window_hours)
+    ref_cutoff = (
+        now_utc - timedelta(hours=push_window_hours)
+        if (now_utc - max_pub_dt).total_seconds() < 12.0 * 3600.0
+        else min(now_utc, max_pub_dt) - timedelta(hours=push_window_hours)
+    )
 
     processed: List[Dict[str, Any]] = []
     seen_ids: Set[str] = set()
@@ -5369,6 +5526,17 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
             primary_country=it["primary_country"],
         )
         it["asset_sentiment_engine"] = ASSET_SENTIMENT_ENGINE_VERSION
+        if (
+            not must_zero
+            and str(ts_obj.get("impact_level") or "low").lower() == "low"
+            and not (ts_obj.get("related_assets") or [])
+            and all(abs(float(v or 0.0)) == 0.0 for v in it["asset_sentiment"].values())
+        ):
+            it["is_non_market_story"] = True
+            it["evidence_tier"] = "NOISE"
+            must_zero = True
+            ts_obj["sentiment"] = "neutral"
+            ts_obj["sentiment_score"] = 0.0
         it["is_market_actionable"] = False if must_zero else detect_market_actionable(it)
         cs_v, csc_v, cv_fl_v = converge_sentiment_to_assets(
             str(ts_obj.get("sentiment") or "neutral"),
