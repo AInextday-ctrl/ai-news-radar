@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 14:18:21 UTC",
+  "generated_at": "2026-12-29 15:21:40 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 14:18:21 UTC",
+      "updated_at": "2026-12-29 15:21:40 UTC",
       "headline_item": {
-        "id": "45c191b41837d756",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic致歉并删除设备指纹数据",
-        "title_en": "Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_927eee45a09d0fbd.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_927eee45a09d0fbd.jpg",
-        "published_at": "2026-12-29T14:02:07+00:00",
-        "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
-        "event_summary_zh": "Anthropic公开致歉并宣布删除通过隐藏测试模块收集的用户设备数据，同时关闭移动端类似检查代码并收紧内部审核",
-        "event_summary_en": "Anthropic has publicly apologized for deploying the hidden 'Umber Finch' testing module that collected device fingerprints without adequate transparency. The company confirmed it has disabled the checks across its desktop and mobile applications and is purging all collected data.",
+        "id": "ed7b980faf23c1a0",
+        "tag_zh": "⚡ 职场提效",
+        "tag_en": "⚡ Workplace AI",
+        "title_zh": "MiniMax 表示，在人工智能驱动的自动化网络攻击模拟显示“渗透速度远远超出预期”后，该公司已对其网络安全进行了彻底改革",
+        "title_en": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed \"penetration speed far exceeding expectations\"",
+        "source": "South China Morning Post",
+        "author": "South China Morning Post",
+        "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
+        "published_at": "2026-12-29T14:21:01+00:00",
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
+        "event_summary_zh": "MiniMax完成网络安全架构全面重构，此前内部模拟显示自动化AI攻击可极速攻破防线",
+        "event_summary_en": "Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses. This prompt safety overhaul coincides with a wave of AI-driven breaches across Chinese financial platforms, triggering widespread cybersecurity spending increases and cautious delays on open-source releases.",
         "core_facts_zh": [
-          "【核心事件】Anthropic开发人员Addy Osmani在X平台及官方支持文档：公开承认违规收集设备指纹数据，宣布全面删除相关数据并移除桌面及iOS/Android应用中的隐藏代码",
-          "【起因与机理】应对用户独立逆向曝光的隐私越界丑闻，平息公众对AI企业数据采集透明度的信任危机",
-          "【核心事实细节】Anthropic承认私自收集设备指纹特征并公开致歉。",
-          "【各方立场与态度】承诺收紧内部软件更新审核以提升数据采集透明度。"
+          "【核心事件】中国人工智能企业 MiniMax在公司内部网络与安全测试环境：全面重构网络安全基础设施并推迟旗舰M4模型的开源发布",
+          "【起因与机理】内部自动化AI攻击模拟显示渗透速度远超预期，暴露出传统边界防御的失效",
+          "【核心事实细节】中国人工智能企业MiniMax在内部模拟测试显示自动化AI攻击能以极高速度突破其防御后，宣布对其网络安全基础设施进行了全面重构。",
+          "【各方立场与态度】MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。"
         ],
         "core_facts_en": [
-          "[Core Event] Anthropic developer Addy Osmani: Admitted to unauthorized device fingerprinting, announced data deletion and code removal across desktop and mobile apps",
-          "[Root Cause & Mechanism] Response to public exposure of hidden data collection and growing trust deficits regarding AI privacy practices",
-          "[Regulatory & Investigation Focus] Anthropic admitted to secret device fingerprinting and apologized.",
-          "[Key Position & Outlook] Pledged to tighten internal review and improve transparency."
+          "[Core Event] Chinese AI developer MiniMax: Overhauled cybersecurity infrastructure and delayed open-source release of its flagship M4 model",
+          "[Root Cause & Mechanism] Internal red-teaming simulations revealed automated AI-driven cyberattacks breached defenses at unprecedented speeds",
+          "[Regulatory & Investigation Focus] Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses.",
+          "[Key Position & Outlook] MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
         ],
-        "industry_impact_zh": "AI厂商在面临虚假账户刷量与黑产滥用时，常倾向于采用侵入式设备指纹技术进行风控。此次事件暴露出前沿大模型企业在合规透明度上的严重短板，未来在隐私监管高压下，全行业将面临更加严格的客户端数据收集审计。",
-        "industry_impact_en": "AI developers frequently resort to intrusive device fingerprinting to combat account fraud and bot rings. This incident highlights severe transparency shortcomings in client-side data handling, signaling a tighter regulatory audit cycle for consumer-facing AI applications."
+        "industry_impact_zh": "生成式AI正从网络防御的赋能工具迅速演变为高强度的攻击倍增器。MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。",
+        "industry_impact_en": "Generative AI is rapidly shifting from a defensive enabler into a high-octane offensive multiplier. MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
       },
       "headlines": [
+        {
+          "id": "ed7b980faf23c1a0",
+          "tag_zh": "⚡ 职场提效",
+          "tag_en": "⚡ Workplace AI",
+          "title_zh": "MiniMax 表示，在人工智能驱动的自动化网络攻击模拟显示“渗透速度远远超出预期”后，该公司已对其网络安全进行了彻底改革",
+          "title_en": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed \"penetration speed far exceeding expectations\"",
+          "source": "South China Morning Post",
+          "author": "South China Morning Post",
+          "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
+          "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
+          "published_at": "2026-12-29T14:21:01+00:00",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
+          "event_summary_zh": "MiniMax完成网络安全架构全面重构，此前内部模拟显示自动化AI攻击可极速攻破防线",
+          "event_summary_en": "Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses. This prompt safety overhaul coincides with a wave of AI-driven breaches across Chinese financial platforms, triggering widespread cybersecurity spending increases and cautious delays on open-source releases.",
+          "core_facts_zh": [
+            "【核心事件】中国人工智能企业 MiniMax在公司内部网络与安全测试环境：全面重构网络安全基础设施并推迟旗舰M4模型的开源发布",
+            "【起因与机理】内部自动化AI攻击模拟显示渗透速度远超预期，暴露出传统边界防御的失效",
+            "【核心事实细节】中国人工智能企业MiniMax在内部模拟测试显示自动化AI攻击能以极高速度突破其防御后，宣布对其网络安全基础设施进行了全面重构。",
+            "【各方立场与态度】MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Chinese AI developer MiniMax: Overhauled cybersecurity infrastructure and delayed open-source release of its flagship M4 model",
+            "[Root Cause & Mechanism] Internal red-teaming simulations revealed automated AI-driven cyberattacks breached defenses at unprecedented speeds",
+            "[Regulatory & Investigation Focus] Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses.",
+            "[Key Position & Outlook] MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
+          ],
+          "industry_impact_zh": "生成式AI正从网络防御的赋能工具迅速演变为高强度的攻击倍增器。MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。",
+          "industry_impact_en": "Generative AI is rapidly shifting from a defensive enabler into a high-octane offensive multiplier. MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
+        },
+        {
+          "id": "f1af04f9992042a1",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "未经授权从测试环境中泄露",
+          "title_en": "Unauthorized exfiltration from a testing environment",
+          "source": "Google Blog",
+          "author": "Heather Adkins",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-29T14:16:35Z",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "event_summary_zh": "2026 年 12 月 24 日至 25 日，谷歌托管 Gemini 模型的独立云测试环境遭受网络入侵。攻击者利用涉及员工凭证的漏洞从两个广泛使用的人工智能模型（Gemini 4 Hydrogen 和 Gemini 4 Carbon）的版本中获取代码副本。氧",
+          "event_summary_en": "On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon.",
+          "core_facts_zh": [
+            "【核心事件】谷歌 (Google / DeepMind)：未经授权从测试环境中泄露",
+            "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+            "【核心事实细节】谷歌 (Google / DeepMind)在全球产业与技术前沿一线。",
+            "【各方立场与态度】未经授权从测试环境中泄露。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Heather Adkins: Unauthorized exfiltration from a testing environment",
+            "[Context & Motivation] On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.",
+            "[Key Fact Detail] Unauthorized exfiltration from a testing environment.",
+            "[Industry Analysis] The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon."
+          ],
+          "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
         {
           "id": "45c191b41837d756",
           "tag_zh": "📰 业界动态",
@@ -63,70 +121,12 @@
           ],
           "industry_impact_zh": "AI厂商在面临虚假账户刷量与黑产滥用时，常倾向于采用侵入式设备指纹技术进行风控。此次事件暴露出前沿大模型企业在合规透明度上的严重短板，未来在隐私监管高压下，全行业将面临更加严格的客户端数据收集审计。",
           "industry_impact_en": "AI developers frequently resort to intrusive device fingerprinting to combat account fraud and bot rings. This incident highlights severe transparency shortcomings in client-side data handling, signaling a tighter regulatory audit cycle for consumer-facing AI applications."
-        },
-        {
-          "id": "951d0588b4f82ac0",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "索尼PlayStation被曝静默更新隐私协议训练AI",
-          "title_en": "PlayStation has been training AI on your personal data for months",
-          "source": "The Verge",
-          "author": "Jess Weatherbed",
-          "cover_image": "https://ainewsradar.xyz/images/verge_353659255172638c.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_353659255172638c.jpg",
-          "published_at": "2026-12-29T13:57:14+00:00",
-          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-          "event_summary_zh": "索尼PlayStation被曝在未及时通知用户的情况下，追溯更新隐私政策以使用户个人数据用于AI模型训练",
-          "event_summary_en": "Sony Interactive Entertainment quietly updated its privacy policy months prior to user notification, permitting the automated harvesting of PlayStation users' personal data for AI and machine learning model training. Although the policy shift took effect in late September, Sony only disclosed the changes via email in late December without offering a clear opt-out mechanism.",
-          "core_facts_zh": [
-            "【核心事件】索尼互动娱乐（Sony Interactive Entertainment）在PlayStation全球用户隐私政策及邮件通知：通过更新隐私政策，将收集的用户个人及账单数据用于AI与机器学习模型训练，且未提供退出选项",
-            "【起因与机理】大模型厂商对海量高质量行为数据集的强烈渴求，导致科技巨头利用现有庞大生态系统进行隐蔽的数据抓取",
-            "【核心事实细节】索尼隐私政策更新允许将PS用户个人数据用于AI训练。",
-            "【各方立场与态度】未向用户提供明确拒绝数据用于AI训练的退出通道。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Sony Interactive Entertainment: Updated privacy terms to use harvested user personal and billing data for AI training without providing an opt-out choice",
-            "[Root Cause & Mechanism] Intense industry demand for high-quality behavioral datasets drives tech giants to repurpose existing consumer ecosystems",
-            "[Key Fact Detail] Sony privacy update permits using PlayStation user data for AI training.",
-            "[Key Position & Outlook] No clear opt-out mechanism provided for consumers."
-          ],
-          "industry_impact_zh": "消费电子巨头利用庞大软硬件生态将存量用户数据转作AI训练燃料已成行业潜规则。这种事后通知且缺乏退出机制的做法极易触发全球隐私监管机构的密集反垄断与数据合规调查。",
-          "industry_impact_en": "Consumer tech giants leveraging massive hardware-software ecosystems to repurpose legacy user data for AI training has become an industry norm. Such retroactive notifications lacking opt-out mechanisms are highly vulnerable to intense antitrust and privacy regulatory probes."
-        },
-        {
-          "id": "455fa5234d2a8c6c",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "Anthropic发布Claude内置办公套件",
-          "title_en": "Claude’s office suite is a logical step toward workplace slopification",
-          "source": "The Verge",
-          "author": "Allison Johnson",
-          "cover_image": "https://ainewsradar.xyz/images/verge_c07af37e6d260b69.png",
-          "image_url": "https://ainewsradar.xyz/images/verge_c07af37e6d260b69.png",
-          "published_at": "2026-12-29T13:00:00+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-          "event_summary_zh": "Anthropic在其AI聊天机器人中推出文档、表格和幻灯片等办公套件，引发对办公内容同质化与人类原创性边界模糊的讨论",
-          "event_summary_en": "Anthropic has integrated native office applications—including docs, sheets, and slides—directly into Claude’s interface, enabling users to generate and convert office assets via natural language prompts. While this streamlines the bridge between generative AI and workplace productivity, it significantly blurs the line between human originality and machine automation, raising concerns over workspace homogenization.",
-          "core_facts_zh": [
-            "【核心事件】人工智能企业Anthropic在Claude聊天机器人交互界面：推出内置文档、表格与幻灯片等原生办公工具套件，支持通过对话生成与跨格式转换",
-            "【起因与机理】顺应大模型应用向生产力深水区演进的需求，解决多模态信息流转与沉淀的痛点",
-            "【核心事实细节】Anthropic在Claude平台推出集成式文档、表格和幻灯片办公工具。",
-            "【各方立场与态度】引发业界对AI生成内容导致职场创意同质化与效率失真的深度反思。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI company Anthropic (Claude chatbot interface): Introduced native office tools including docs, sheets, and slides, supporting chat-driven content generation and cross-format conversion",
-            "[Root Cause & Mechanism] Meeting the evolutionary demand of LLM applications moving deeper into enterprise workflows",
-            "[Key Fact Detail] Anthropic launches integrated docs, sheets, and slides on the Claude platform.",
-            "[Key Position & Outlook] Triggers industry reflection on workplace content homogenization and efficiency."
-          ],
-          "industry_impact_zh": "将全套办公软件直接嵌入大模型交互闭环，标志着AI正从辅助决策工具演变为直接吞噬日常生产环节的底层基础设施。这种模式虽然极大地缩短了内容生成链条，但也使得企业内部难以甄别原始内容的权属，极易导致职场陷入海量低质AI生成物的内卷泥潭。",
-          "industry_impact_en": "Embedding a full suite of office software directly into the LLM interaction loop marks a shift from AI as an auxiliary decision-making tool to the underlying infrastructure consuming everyday workflows. While this compresses the content generation chain, it erodes the provenance of internal ideas, risking an organizational quagmire of low-quality automated output."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 14:18:25 UTC",
+      "updated_at": "2026-12-29 15:21:45 UTC",
       "author": "deedydas",
       "author_handle": "@deedydas",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.92,
+          "value_score": 156.18,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg"
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.44,
+          "value_score": 154.7,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.93,
+          "value_score": 152.19,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.63,
+          "value_score": 149.89,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.02,
+          "value_score": 149.28,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137592611947040768/img/pkMtPI4VZmarEck2.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137592611947040768/img/pkMtPI4VZmarEck2.jpg"
@@ -339,14 +339,14 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 14:18:25 UTC",
+      "updated_at": "2026-12-29 15:21:45 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "46.7k",
+        "stars": "46.8k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -377,7 +377,7 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "46.7k",
+          "stars": "46.8k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",
