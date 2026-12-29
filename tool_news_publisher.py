@@ -2399,7 +2399,103 @@ def build_tools_hub_html(tool_items: List[Dict[str, Any]], is_zh: bool = False) 
         res = re.sub(r'[\u4e00-\u9fff]', '', res)
     return res
 
-def generate_all_landing_pages():
+# Cap static HTML landing pages to keep public/ safely below Cloudflare Pages' 20,000-file limit.
+# Older news/tools remain fully accessible via vol_*.json archives and public/404.html SPA redirect.
+MAX_STATIC_NEWS_PAGES = int(os.environ.get("MAX_STATIC_NEWS_PAGES", "800"))
+
+
+def _collect_protected_ids(kind: str) -> set:
+    """Collect IDs referenced by sitemaps, feeds, and LLM manifests so active SEO links are never pruned."""
+    protected: set = set()
+    pattern = re.compile(rf'/(?:zh/)?{re.escape(kind)}/([A-Za-z0-9_-]+)')
+    for rel in (
+        "public/sitemap.xml",
+        "public/news-sitemap.xml",
+        "public/feed.xml",
+        "public/zh/feed.xml",
+        "public/llms.txt",
+        "public/zh/llms.txt",
+    ):
+        fp = os.path.join(WORKSPACE_DIR, rel)
+        if not os.path.exists(fp):
+            continue
+        try:
+            with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                for m in pattern.findall(f.read()):
+                    if m and m != "index":
+                        protected.add(m)
+        except Exception:
+            pass
+    return protected
+
+
+def _item_sort_ts(item: Dict[str, Any], fallback_path: str = "") -> float:
+    """Extract numeric publish timestamp (descending sort key), falling back to file mtime."""
+    for key in ("raw_published_at", "published_at", "date_published", "date", "created_at"):
+        val = item.get(key)
+        if not val:
+            continue
+        s = str(val).strip()
+        try:
+            if re.match(r"^\d{4}-\d{2}-\d{2}T", s):
+                iso = s[:-1] + "+00:00" if s.endswith("Z") else s
+                dt = datetime.fromisoformat(iso)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.timestamp()
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+                return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+        except Exception:
+            continue
+    if fallback_path and os.path.exists(fallback_path):
+        try:
+            return os.path.getmtime(fallback_path)
+        except Exception:
+            pass
+    return 0.0
+
+
+def prune_stale_landing_pages(
+    keep_news_ids: set,
+    keep_tool_ids: set,
+    en_news_dir: str,
+    zh_news_dir: str,
+    en_tools_dir: str,
+    zh_tools_dir: str,
+) -> tuple:
+    """Delete unkept static HTML landing pages from EN/ZH dirs while preserving index.html."""
+    pruned_news = 0
+    pruned_tools = 0
+    for d in (en_news_dir, zh_news_dir):
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            if not fn.endswith(".html") or fn == "index.html":
+                continue
+            stem = fn[:-5]
+            if stem not in keep_news_ids:
+                try:
+                    os.remove(os.path.join(d, fn))
+                    pruned_news += 1
+                except OSError:
+                    pass
+    for d in (en_tools_dir, zh_tools_dir):
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            if not fn.endswith(".html") or fn == "index.html":
+                continue
+            stem = fn[:-5]
+            if stem not in keep_tool_ids:
+                try:
+                    os.remove(os.path.join(d, fn))
+                    pruned_tools += 1
+                except OSError:
+                    pass
+    return (pruned_news, pruned_tools)
+
+
+def generate_all_landing_pages(prune_only: bool = False):
     # Prioritize rich backend data (which holds complete article bodies, full translations, and multi-paragraph records)
     data_path = os.path.join(WORKSPACE_DIR, "data", "latest_news.json")
     if not os.path.exists(data_path):
@@ -2611,7 +2707,15 @@ def generate_all_landing_pages():
                 if rit.get(fld):
                     it[fld] = rit[fld]
 
-    # Also load historical news items from master_archive and archive that already have landing pages
+    # Track IDs that MUST stay staticized (active latest_news + curated highlights + sitemaps/feeds/llms)
+    protected_news_ids = {n.get("id") for n in news if n.get("id")} | _collect_protected_ids("news")
+    protected_tool_ids = {t.get("id") for t in tools if t.get("id")} | _collect_protected_ids("tools")
+    known_archive_tool_ids = set(protected_tool_ids)
+
+    # Also load historical news items from master_archive and archive that already have landing pages,
+    # capped to MAX_STATIC_NEWS_PAGES total pairs so public/ stays safely under Cloudflare Pages' 20,000-file limit.
+    hist_candidates: List[tuple] = []
+    hist_seen_ids = {n.get("id") for n in news if n.get("id")}
     archive_paths = [
         os.path.join(WORKSPACE_DIR, 'data', 'master_archive.json'),
         os.path.join(WORKSPACE_DIR, 'data', 'archive_news.json'),
@@ -2623,70 +2727,113 @@ def generate_all_landing_pages():
                 with open(archive_path, 'r', encoding='utf-8') as af:
                     arch_data = json.load(af)
                 arch_items = arch_data.get('items', []) if isinstance(arch_data, dict) else (arch_data if isinstance(arch_data, list) else [])
-                existing_ids = {n.get('id') for n in news if n.get('id')}
                 for it in arch_items:
                     i_id = it.get('id')
-                    if i_id and i_id not in existing_ids:
+                    if not i_id:
+                        continue
+                    cat = str(it.get('category') or '').lower()
+                    if cat in ('tools', 'applied_tools'):
+                        known_archive_tool_ids.add(i_id)
+                    if i_id not in hist_seen_ids:
                         target_file = os.path.join(en_news_dir, f'{i_id}.html')
                         if os.path.exists(target_file):
-                            if i_id in rich_lookup:
-                                rit = rich_lookup[i_id]
-                                for fld in ("title", "title_en", "title_zh", "author", "author_role", "author_role_en", "author_role_zh", "cover_image", "image_url", "image_caption", "paragraphs", "paragraphs_zh", "article_content", "article_content_en", "article_content_zh", "subheadings", "inline_images", "is_substantive", "is_paywalled"):
-                                    if rit.get(fld):
-                                        it[fld] = rit[fld]
-                            u = it.get("url") or ""
-                            if "bloomberg" in u.lower() or "bloomberg" in (it.get("source") or "").lower():
-                                clean_u = u.split("#")[0].strip()
-                                bc_entry = _lookup_valid_bloomberg_cache(clean_u)
-                                if bc_entry:
-                                    for fld in ("paragraphs", "paragraphs_zh", "full_text", "image_caption", "author"):
-                                        if bc_entry.get(fld):
-                                            it[fld] = bc_entry[fld]
-                                    if bc_entry.get("title") and not _bb_bad_title(bc_entry["title"]):
-                                        it["title"] = bc_entry["title"]
-                                        it["title_en"] = bc_entry["title"]
-                                    if bc_entry.get("cover_image") and not _bb_bad_img(bc_entry["cover_image"]):
-                                        it["cover_image"] = bc_entry["cover_image"]
-                                        it["image_url"] = bc_entry["cover_image"]
-                                    it["is_substantive"] = True
-                                    it["is_paywalled"] = False
-                            if "forbes" in u.lower() or "forbes" in (it.get("source") or "").lower():
-                                clean_u = u.split("#")[0].strip()
-                                fc_entry = forbes_cache.get(clean_u)
-                                if fc_entry:
-                                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author"):
-                                        if fc_entry.get(fld):
-                                            it[fld] = fc_entry[fld]
-                                    if fc_entry.get("cover_image"):
-                                        it["image_url"] = fc_entry["cover_image"]
-                                    it["is_substantive"] = True
-                                    it["is_paywalled"] = False
-                            if "tech.eu" in u.lower() or "tech.eu" in (it.get("source") or "").lower():
-                                clean_u = u.split("#")[0].strip()
-                                tc_entry = techeu_cache.get(clean_u)
-                                if tc_entry:
-                                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author", "author_role"):
-                                        if tc_entry.get(fld):
-                                            it[fld] = tc_entry[fld]
-                                    if tc_entry.get("cover_image"):
-                                        it["image_url"] = tc_entry["cover_image"]
-                                    it["is_substantive"] = True
-                                    it["is_paywalled"] = False
-                            if "deepmind" in u.lower() or "deepmind" in (it.get("source") or "").lower():
-                                clean_u = u.split("#")[0].strip()
-                                dc_entry = deepmind_cache.get(clean_u)
-                                if dc_entry:
-                                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author", "author_role"):
-                                        if dc_entry.get(fld):
-                                            it[fld] = dc_entry[fld]
-                                    if dc_entry.get("cover_image"):
-                                        it["image_url"] = dc_entry["cover_image"]
-                                    it["is_substantive"] = True
-                                    it["is_paywalled"] = False
-                            news.append(it)
-                            existing_ids.add(i_id)
+                            hist_seen_ids.add(i_id)
+                            hist_candidates.append((_item_sort_ts(it, target_file), i_id, it))
             except Exception as e:
                 print('Archive load note:', e)
+
+    # Always keep protected IDs first, then fill remaining quota with newest historical news pages.
+    hist_candidates.sort(key=lambda pair: pair[0], reverse=True)
+    remaining_quota = max(0, MAX_STATIC_NEWS_PAGES - len(news))
+    selected_hist: List[Dict[str, Any]] = []
+    selected_ids = {n.get("id") for n in news if n.get("id")}
+    for _, i_id, it in hist_candidates:
+        if i_id in protected_news_ids:
+            selected_hist.append(it)
+            selected_ids.add(i_id)
+    for _, i_id, it in hist_candidates:
+        if i_id in selected_ids:
+            continue
+        if len(selected_hist) >= remaining_quota:
+            break
+        selected_hist.append(it)
+        selected_ids.add(i_id)
+
+    for it in selected_hist:
+        i_id = it.get('id')
+        if not prune_only:
+            if i_id in rich_lookup:
+                rit = rich_lookup[i_id]
+                for fld in ("title", "title_en", "title_zh", "author", "author_role", "author_role_en", "author_role_zh", "cover_image", "image_url", "image_caption", "paragraphs", "paragraphs_zh", "article_content", "article_content_en", "article_content_zh", "subheadings", "inline_images", "is_substantive", "is_paywalled"):
+                    if rit.get(fld):
+                        it[fld] = rit[fld]
+            u = it.get("url") or ""
+            if "bloomberg" in u.lower() or "bloomberg" in (it.get("source") or "").lower():
+                clean_u = u.split("#")[0].strip()
+                bc_entry = _lookup_valid_bloomberg_cache(clean_u)
+                if bc_entry:
+                    for fld in ("paragraphs", "paragraphs_zh", "full_text", "image_caption", "author"):
+                        if bc_entry.get(fld):
+                            it[fld] = bc_entry[fld]
+                    if bc_entry.get("title") and not _bb_bad_title(bc_entry["title"]):
+                        it["title"] = bc_entry["title"]
+                        it["title_en"] = bc_entry["title"]
+                    if bc_entry.get("cover_image") and not _bb_bad_img(bc_entry["cover_image"]):
+                        it["cover_image"] = bc_entry["cover_image"]
+                        it["image_url"] = bc_entry["cover_image"]
+                    it["is_substantive"] = True
+                    it["is_paywalled"] = False
+            if "forbes" in u.lower() or "forbes" in (it.get("source") or "").lower():
+                clean_u = u.split("#")[0].strip()
+                fc_entry = forbes_cache.get(clean_u)
+                if fc_entry:
+                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author"):
+                        if fc_entry.get(fld):
+                            it[fld] = fc_entry[fld]
+                    if fc_entry.get("cover_image"):
+                        it["image_url"] = fc_entry["cover_image"]
+                    it["is_substantive"] = True
+                    it["is_paywalled"] = False
+            if "tech.eu" in u.lower() or "tech.eu" in (it.get("source") or "").lower():
+                clean_u = u.split("#")[0].strip()
+                tc_entry = techeu_cache.get(clean_u)
+                if tc_entry:
+                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author", "author_role"):
+                        if tc_entry.get(fld):
+                            it[fld] = tc_entry[fld]
+                    if tc_entry.get("cover_image"):
+                        it["image_url"] = tc_entry["cover_image"]
+                    it["is_substantive"] = True
+                    it["is_paywalled"] = False
+            if "deepmind" in u.lower() or "deepmind" in (it.get("source") or "").lower():
+                clean_u = u.split("#")[0].strip()
+                dc_entry = deepmind_cache.get(clean_u)
+                if dc_entry:
+                    for fld in ("title", "title_en", "paragraphs", "paragraphs_zh", "full_text", "cover_image", "image_caption", "author", "author_role"):
+                        if dc_entry.get(fld):
+                            it[fld] = dc_entry[fld]
+                    if dc_entry.get("cover_image"):
+                        it["image_url"] = dc_entry["cover_image"]
+                    it["is_substantive"] = True
+                    it["is_paywalled"] = False
+        news.append(it)
+
+    keep_news_ids = {n.get("id") for n in news if n.get("id")} | protected_news_ids
+    keep_tool_ids = known_archive_tool_ids
+
+    pruned_news, pruned_tools = prune_stale_landing_pages(
+        keep_news_ids=keep_news_ids,
+        keep_tool_ids=keep_tool_ids,
+        en_news_dir=en_news_dir,
+        zh_news_dir=zh_news_dir,
+        en_tools_dir=en_tools_dir,
+        zh_tools_dir=zh_tools_dir,
+    )
+    if pruned_news or pruned_tools:
+        print(f"🧹 Pruned stale static landing pages: news={pruned_news} files, tools={pruned_tools} files (cap={MAX_STATIC_NEWS_PAGES} news pairs).")
+
+    if prune_only:
+        return
 
     print(f"🚀 Generating {len(tools)} tools and {len(news)} news landing pages...")
 
@@ -2758,7 +2905,7 @@ def generate_all_landing_pages():
 
 if __name__ == "__main__":
     try:
-        generate_all_landing_pages()
+        generate_all_landing_pages(prune_only=("--prune-only" in sys.argv[1:]))
     except BaseException as e:
         import traceback
         print(f"\n🚨 [ToolNewsPublisher Error Shield] 捕获异常，安全自愈放行: {e}")

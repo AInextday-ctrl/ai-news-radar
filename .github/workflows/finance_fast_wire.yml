@@ -95,6 +95,15 @@ jobs:
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
             PROJECT="${CF_PAGES_PROJECT:-ainewsradar-xyz}"
+            CF_FILE_COUNT=$(find public -type f | wc -l)
+            echo "📊 [Cloudflare Pages] public/ file count: ${CF_FILE_COUNT} / 20000"
+            if [ "$CF_FILE_COUNT" -ge 18500 ]; then
+              echo "::warning::Cloudflare Pages public/ file count (${CF_FILE_COUNT}) is approaching the 20,000 hard limit!"
+            fi
+            if [ "$CF_FILE_COUNT" -gt 20000 ]; then
+              echo "::error::Cloudflare Pages hard limit exceeded (${CF_FILE_COUNT} > 20000 files). Prune static landing pages/images before deploying."
+              exit 1
+            fi
             npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true || \
             (sleep 4 && npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true)
           else

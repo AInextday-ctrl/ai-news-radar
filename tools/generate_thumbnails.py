@@ -105,10 +105,51 @@ def optimize_oversized_images(
     return (optimized, bytes_saved)
 
 
+# Never duplicate finance-wire images (desk.js loads originals directly) or brand/system assets.
+# Keep og-default because app.js optimizeImageUrl() maps /images/og-default.jpg -> /images/thumbnails/og-default.webp.
+SKIP_THUMB_PREFIXES: Tuple[str, ...] = (
+    "fin_",
+    "tg-banner",
+    "tg-avatar",
+    "favicon",
+    "apple-touch",
+    "logo",
+)
+
+
+def _should_skip_thumbnail(filename: str) -> bool:
+    return filename.lower().startswith(SKIP_THUMB_PREFIXES)
+
+
+def prune_redundant_thumbnails() -> int:
+    """Remove thumbnails that belong to skipped prefixes (e.g. fin_*) or missing source images."""
+    if not os.path.isdir(THUMBNAILS_DIR) or not os.path.isdir(IMAGES_DIR):
+        return 0
+    valid_exts = ('.jpg', '.jpeg', '.png', '.webp')
+    root_bases = {
+        os.path.splitext(f)[0]
+        for f in os.listdir(IMAGES_DIR)
+        if f.lower().endswith(valid_exts) and os.path.isfile(os.path.join(IMAGES_DIR, f))
+    }
+    removed = 0
+    for fn in os.listdir(THUMBNAILS_DIR):
+        if not fn.lower().endswith('.webp'):
+            continue
+        base = os.path.splitext(fn)[0]
+        if _should_skip_thumbnail(fn) or base not in root_bases:
+            try:
+                os.remove(os.path.join(THUMBNAILS_DIR, fn))
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
 def ensure_thumbnails(max_size: Tuple[int, int] = (480, 270), quality: int = 80) -> int:
     """
-    First optimizes oversized source images in public/images/, then
-    incrementally generates WebP thumbnails for all images in public/images/.
+    First optimizes oversized source images in public/images/, prunes redundant thumbnails
+    (fin_*, brand/system prefixes, orphaned thumbs), then incrementally generates WebP
+    thumbnails for AI news images in public/images/.
     Returns the count of newly generated/updated thumbnails.
     """
     opt_cnt, saved = optimize_oversized_images()
@@ -119,10 +160,16 @@ def ensure_thumbnails(max_size: Tuple[int, int] = (480, 270), quality: int = 80)
         return 0
     os.makedirs(THUMBNAILS_DIR, exist_ok=True)
 
+    pruned_cnt = prune_redundant_thumbnails()
+    if pruned_cnt:
+        print(f"🧹 [Thumbnail Pruner] Removed {pruned_cnt} redundant/orphaned thumbnails.")
+
     valid_exts = ('.jpg', '.jpeg', '.png', '.webp')
     files = [
         f for f in os.listdir(IMAGES_DIR)
-        if f.lower().endswith(valid_exts) and not os.path.isdir(os.path.join(IMAGES_DIR, f))
+        if f.lower().endswith(valid_exts)
+        and not _should_skip_thumbnail(f)
+        and not os.path.isdir(os.path.join(IMAGES_DIR, f))
     ]
 
     converted = 0
