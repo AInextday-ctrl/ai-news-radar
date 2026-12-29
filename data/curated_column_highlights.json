@@ -1,39 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 17:20:23 UTC",
+  "generated_at": "2026-12-29 18:16:23 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 17:20:24 UTC",
+      "updated_at": "2026-12-29 18:16:24 UTC",
       "headline_item": {
-        "id": "3149303cf007bfdd",
+        "id": "e3058a3b76e98553",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
-        "title_en": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
-        "source": "Axios",
-        "author": "Axios",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-29T16:50:01+00:00",
-        "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-        "event_summary_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具。",
-        "event_summary_en": "Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns.",
+        "title_zh": "黑客入侵云环境窃取谷歌Gemini模型代码",
+        "title_en": "Hacker steals code from two of Google's Gemini AI models",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_91a2f79a92f6d9cd.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_91a2f79a92f6d9cd.jpg",
+        "published_at": "2026-12-29T17:35:23+00:00",
+        "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+        "event_summary_zh": "黑客利用谷歌员工凭证漏洞闯入云测试环境，窃取了Gemini 4 Hydrogen与Gemini 4 Carbon模型代码",
+        "event_summary_en": "An attacker exploited an employee credential vulnerability to breach a Google cloud testing environment on December 24 and 25, 2026, stealing code from Gemini 4 Hydrogen and Gemini 4 Carbon models. Google security teams cut off access, confirming no signs of model tampering, insider involvement, or compromise of customer and unreleased training data while collaborating with law enforcement.",
         "core_facts_zh": [
-          "【核心事件】Anthropic (Claude 研发团队)：Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
-          "【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
-          "【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。",
-          "【行业研判】轴： Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7 月，它删除了一个用于识别中国用户身份的工具——Anthropic 为防止其强大的人工智能模型落入坏人之手而展开的竞赛正在引起重大关注。"
+          "【核心事件】黑客与谷歌安全团队在谷歌独立云测试环境：利用员工凭证漏洞窃取Gemini 4 Hydrogen与Gemini 4 Carbon模型代码",
+          "【起因与机理】针对前沿大模型代码资产的高价值定向安全渗透",
+          "【关键技术规格】黑客利用员工凭证漏洞入侵谷歌云测试环境。",
+          "【核心诉求与态度】谷歌呼吁行业建立针对AI模型代码窃取的集体防御体系。"
         ],
         "core_facts_en": [
-          "[Core Event] Industry Leaders: Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
-          "[Context & Motivation] Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns..",
-          "[Key Fact] Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China&nbsp; &mdash;&nbsp; Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant."
+          "[Core Event] Anonymous attacker and Google Security Teams: Stole code from Gemini 4 Hydrogen and Gemini 4 Carbon models using compromised employee credentials",
+          "[Root Cause & Mechanism] Targeted high-value infiltration aimed at frontier AI model intellectual property",
+          "[Key Technical Spec] Attacker breached Google cloud testing environment via compromised credentials.",
+          "[Official Stance & Demand] Google calls for collective industry defense against AI model code theft."
         ],
-        "industry_impact_zh": "超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
-        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        "industry_impact_zh": "前沿大模型权重的资产价值和源代码保护已成为云基础设施安全的最高风控红线。此次事件暴露了AI实验室在独立测试环境中对员工身份凭证（Credential）的动态管控漏洞，未来各家厂商势必会进一步收紧内部基础设施的零信任（Zero Trust）访问架构与代码沙箱隔离级别。",
+        "industry_impact_en": "The increasing asset value and intellectual property of frontier AI models make source code security a critical risk management red line. This breach exposes vulnerabilities in credential management within standalone testing environments, driving labs toward stricter zero-trust architectures and sandboxed isolation."
       },
       "headlines": [
+        {
+          "id": "e3058a3b76e98553",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "黑客入侵云环境窃取谷歌Gemini模型代码",
+          "title_en": "Hacker steals code from two of Google's Gemini AI models",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_91a2f79a92f6d9cd.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_91a2f79a92f6d9cd.jpg",
+          "published_at": "2026-12-29T17:35:23+00:00",
+          "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+          "event_summary_zh": "黑客利用谷歌员工凭证漏洞闯入云测试环境，窃取了Gemini 4 Hydrogen与Gemini 4 Carbon模型代码",
+          "event_summary_en": "An attacker exploited an employee credential vulnerability to breach a Google cloud testing environment on December 24 and 25, 2026, stealing code from Gemini 4 Hydrogen and Gemini 4 Carbon models. Google security teams cut off access, confirming no signs of model tampering, insider involvement, or compromise of customer and unreleased training data while collaborating with law enforcement.",
+          "core_facts_zh": [
+            "【核心事件】黑客与谷歌安全团队在谷歌独立云测试环境：利用员工凭证漏洞窃取Gemini 4 Hydrogen与Gemini 4 Carbon模型代码",
+            "【起因与机理】针对前沿大模型代码资产的高价值定向安全渗透",
+            "【关键技术规格】黑客利用员工凭证漏洞入侵谷歌云测试环境。",
+            "【核心诉求与态度】谷歌呼吁行业建立针对AI模型代码窃取的集体防御体系。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Anonymous attacker and Google Security Teams: Stole code from Gemini 4 Hydrogen and Gemini 4 Carbon models using compromised employee credentials",
+            "[Root Cause & Mechanism] Targeted high-value infiltration aimed at frontier AI model intellectual property",
+            "[Key Technical Spec] Attacker breached Google cloud testing environment via compromised credentials.",
+            "[Official Stance & Demand] Google calls for collective industry defense against AI model code theft."
+          ],
+          "industry_impact_zh": "前沿大模型权重的资产价值和源代码保护已成为云基础设施安全的最高风控红线。此次事件暴露了AI实验室在独立测试环境中对员工身份凭证（Credential）的动态管控漏洞，未来各家厂商势必会进一步收紧内部基础设施的零信任（Zero Trust）访问架构与代码沙箱隔离级别。",
+          "industry_impact_en": "The increasing asset value and intellectual property of frontier AI models make source code security a critical risk management red line. This breach exposes vulnerabilities in credential management within standalone testing environments, driving labs toward stricter zero-trust architectures and sandboxed isolation."
+        },
         {
           "id": "3149303cf007bfdd",
           "tag_zh": "📰 业界动态",
@@ -46,7 +76,7 @@
           "image_url": "",
           "published_at": "2026-12-29T16:50:01+00:00",
           "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-          "event_summary_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具。",
+          "event_summary_zh": "Anthropic 竞相防止其强大的人工智能模型落入坏人之手，这引起了人们对隐私和监控的严重担忧。",
           "event_summary_en": "Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns.",
           "core_facts_zh": [
             "【核心事件】Anthropic (Claude 研发团队)：Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
@@ -57,7 +87,7 @@
           "core_facts_en": [
             "[Core Event] Industry Leaders: Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
             "[Context & Motivation] Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns..",
-            "[Key Fact] Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China&nbsp; &mdash;&nbsp; Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant."
+            "[Key Fact Detail] Anthropic (Claude R&D team) is at the forefront of global industry and technology."
           ],
           "industry_impact_zh": "超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
@@ -90,63 +120,71 @@
           ],
           "industry_impact_zh": "此事件暴露出顶尖 AI 实验室在应对黑灰产账号倒卖和风控压力时，常诉诸超越常规边界的侵入式数据采集手段，与其标榜的透明度与安全伦理形成鲜明反差。在隐私合规监管日趋严苛的背景下，缺乏透明度的闭源遥测不仅将引发用户信任危机，更可能面临严厉的法律合规诉讼与监管罚单。",
           "industry_impact_en": "This incident exposes how top-tier AI labs frequently resort to intrusive, telemetry-based data collection methods to combat account abuse and grey-market resale, starkly contradicting their professed commitments to transparency and AI safety. In an era of stringent privacy regulations, covert data harvesting triggers severe user trust crises and exposes companies to regulatory penalties."
-        },
-        {
-          "id": "b5ebb5d91bc9cca4",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌Gemini模型代码遭黑客窃取",
-          "title_en": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
-          "source": "Bloomberg",
-          "author": "Dan Milmo, Edward Helmore",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
-          "published_at": "2026-12-29T16:05:00+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code",
-          "event_summary_zh": "谷歌证实测试环境遭黑客入侵，Gemini部分模型代码外泄，公司正协同执法部门展开调查",
-          "event_summary_en": "Google confirmed that hackers breached a standalone cloud testing environment during Christmas and stole code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting an employee credential vulnerability. The company is currently investigating the incident with law enforcement, confirming that no user data, training sets, or unreleased next-generation models were compromised.",
-          "core_facts_zh": [
-            "【核心事件】谷歌（Google）公司与匿名黑客在托管Gemini AI模型的独立云测试环境：黑客利用员工凭证漏洞窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两个AI模型的代码",
-            "【起因与机理】网络攻击者意图获取前沿AI模型资产，反映出当前AI基础设施面临日益严峻的安全与凭证管理挑战",
-            "【关键技术规格】谷歌独立云测试环境遭到黑客利用员工凭证漏洞入侵。",
-            "【涉及范围与推进】谷歌正协同执法部门调查，确认无用户数据及未发布模型受损。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google and unidentified hackers: Hackers stole code from two Gemini AI models by exploiting employee credential vulnerabilities",
-            "[Root Cause & Mechanism] Growing cyber-threats targeting high-value AI model assets and infrastructure security vulnerabilities",
-            "[Key Technical Spec] Google's cloud testing environment breached via employee credential exploit.",
-            "[Scope & Next Steps] Google investigating with law enforcement; user and unreleased data unaffected."
-          ],
-          "industry_impact_zh": "前沿AI模型的底层代码与架构资产正成为全球高阶黑客组织的首要高价值目标，供应链与云端测试环境的身份认证权限管理已成为整个大模型产业最脆弱的安全防线。此类针对AI研发核心资产的渗透事件将迫使科技巨头大幅收紧研发环境的零信任访问策略，并加速推高AI基础设施合规与安全审计的资本投入。",
-          "industry_impact_en": "The theft of foundational AI model code highlights that core algorithmic assets have become primary targets for sophisticated cyber threats, exposing severe vulnerabilities in cloud testing infrastructure and credential management. This breach will force tech giants to aggressively adopt zero-trust access controls for AI R&D environments and drive up compliance and security auditing investments."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 17:20:29 UTC",
-      "author": "@Trinkle23897",
-      "author_handle": "@Trinkle23897",
-      "author_role_zh": "AI 先锋观察者",
+      "updated_at": "2026-12-29 18:16:27 UTC",
+      "author": "0xKense1",
+      "author_handle": "@0xKense1",
+      "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/1954406067661856768/RlbXNJGS_200x200.jpg",
-      "url": "https://x.com/Trinkle23897/status/2137789994047852852",
-      "published_at": "2026-12-29T05:57:07+00:00",
-      "quote_zh": "我解决了今天的 unitree 笔旋转任务，没有神经网络，没有人类演示，也没有任何外部奖励，只有 365 字节的 Python 代码（包括权重），但仍然具有泛化能力！\n\n玩=lambda e:([],[[\n((ord(c)+26)%226-127)*.014 for c in (\n'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n'827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n'^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n)[整数((\n((e[3]+1j*e[4])**1e-6).imag*-15278875\n-139.94*e[2]+18.299+i\n)%48/6)::8]\n] 对于范围 (48) 内的 i])\n\n发现于 Astra 6.3（最大）+ 启发式学习。这种方法确实可以应用于现在的任何机器人任务。有关方法，请参阅下面我的博客文章，您可以自己重现/使用它！",
-      "quote_en": "I solved today's unitree pen spinning task with no neural net, no human demo and no external reward at all, with only 365 bytes of Python code (weights included) but still having generalized ability!\n\nplay=lambda e:([],[[\n    ((ord(c)+26)%226-127)*.014 for c in (\n        'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n        '827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n        '^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n        'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n    )[int((\n        ((e[3]+1j*e[4])**1e-6).imag*-15278875\n        -139.94*e[2]+18.299+i\n    )%48/6)::8]\n] for i in range(48)])\n\nFound with Astra 6.3 (max) + Heuristic Learning. This method can indeed apply to any robotic tasks right now. See my blog post below for the method and you can repro/play with it by your own!",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2135855572624822272/0Xqn9cDy_200x200.jpg",
+      "url": "https://x.com/0xKense1/status/2137904785269436886",
+      "published_at": "2026-12-29T13:33:15+00:00",
+      "quote_zh": "opus 5.6 真是太疯狂了……\n\n您需要花费数周的时间来制作一个 3D 角色：建模、修复网格、绘制纹理、装配和制作动画，而 Claude Code 可以运行完成大部分工作的工具。\n\n其中之一将Claude插入搅拌机。一个人给你的角色适当的帮助。人们将照片变成一种材料。一种可以使布料和头发移动。一个人可以控制灯光。\n\n这里有 13 个 GitHub 存储库，可用于构建您自己的 3D 角色：\n\nTRIPO x Claude\n\n01 / Tripo Studio MCP → Claude直接从聊天中根据您的绘图或文本制作第一个 3D 模型\nhttp://github.com/Tripo-Developer/Tripo-Studio-...\n\nClaude x 搅拌机\n\n02 / Blender MCP → Claude在您观看时在搅拌机中构建和更改内容\nhttp://github.com/ahujasid/mcp-for-blender\n\n03 / 搅拌机技能 → 教Claude如何正确建模、纹理、装备和导出\nhttp://github.com/EL4CTEO/blender-skills\n\n身体和手部\n\n04 / MPFB → 搅拌机的免费人体生成器，干净双手的良好来源\nhttp://github.com/make humancommunity/mpfb2\n\n05 / PyMeshFix → 闭合破损网格中的孔\nhttp://github.com/pyvista/pymeshfix\n\n06 / QRemeshify → 将凌乱的网格重建为干净的四边形\nhttp://github.com/ksami/QRemeshify\n\nTEXTURES & MATERIALS\n\n07 / Materialise → 将布料、石头或金属的照片变成完整的材质\nhttp://github.com/BoundingBoxSoftware/Materiali...\n\n08 / DeepBump → 从单张图片中进行浮雕\nhttp://github.com/HugoTini/DeepBump\n\n09 / Ucupaint → 在搅拌机内部分层涂抹污垢和磨损\nhttp://github.com/ucupumar/ucupaint\n\n布料与运动\n\n10 / 强大的重量转移 → 让衣服一键贴合身体\nhttp://github.com/sentfromspacevr/robust-weight...\n\n11 / 抖动物理 → 当角色移动时，衣服、绳子和头发会自行摆动\nhttp://github.com/naelstrof/blender-jiggle-phys...\n\n灯光及视频\n\n12 / Gaffer → 所有灯光都集中在一个面板中\nhttp://github.com/gregzaal/Gaffer\n\n13 / FFmpeg → 将渲染帧变成视频\nhttp://github.com/FFmpeg/FFmpeg\n\n我的开始是一个三重网格。Claude给了它新的缠着绷带的手和 125 块骨头，并根据代码建造了这根手杖。其中 64 块骨头只能移动撕破的布和脖子上的线。\n\n完整的工作流程在下面的文章中",
+      "quote_en": "opus 5.6 is f*сking insane...\n\nyou're spending weeks on one 3d character: modeling it, fixing the mesh, painting textures, rigging and animating, while claude code can run the tools that do most of it.\n\nOne plugs claude into blender. One gives your character proper hands. One turns a photo into a material. One makes cloth and hair move. One keeps the lights under control.\n\nHere are 13 GitHub repos to build your own 3D character:\n\nTRIPO x CLAUDE\n\n01 / Tripo Studio MCP → claude makes the first 3d model from your drawing or text, right from the chat\nhttp://github.com/Tripo-Developer/Tripo-Studio-…\n\nCLAUDE x BLENDER\n\n02 / Blender MCP → claude builds and changes things in blender while you watch\nhttp://github.com/ahujasid/mcp-for-blender\n\n03 / Blender Skills → teaches claude how to model, texture, rig and export properly\nhttp://github.com/EL4CTEO/blender-skills\n\nBODY & HANDS\n\n04 / MPFB → a free human generator for blender, a good source of clean hands\nhttp://github.com/makehumancommunity/mpfb2\n\n05 / PyMeshFix → closes holes in a broken mesh\nhttp://github.com/pyvista/pymeshfix\n\n06 / QRemeshify → rebuilds a messy mesh into clean quads\nhttp://github.com/ksami/QRemeshify\n\nTEXTURES & MATERIALS\n\n07 / Materialize → turns a photo of cloth, stone or metal into a full material\nhttp://github.com/BoundingBoxSoftware/Materiali…\n\n08 / DeepBump → makes relief from a single picture\nhttp://github.com/HugoTini/DeepBump\n\n09 / Ucupaint → paint dirt and wear in layers, right inside blender\nhttp://github.com/ucupumar/ucupaint\n\nCLOTH & MOTION\n\n10 / Robust Weight Transfer → makes clothes follow the body in one click\nhttp://github.com/sentfromspacevr/robust-weight…\n\n11 / Jiggle Physics → cloth, ropes and hair swing on their own when the character moves\nhttp://github.com/naelstrof/blender-jiggle-phys…\n\nLIGHT & VIDEO\n\n12 / Gaffer → all your lights in one panel\nhttp://github.com/gregzaal/Gaffer\n\n13 / FFmpeg → turns the rendered frames into a video\nhttp://github.com/FFmpeg/FFmpeg\n\nmine started as a tripo mesh. claude gave it new bandaged hands and 125 bones, and built the staff from code. 64 of those bones only move the torn cloth and the threads on its neck.\n\nthe full workflow is in the article below",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "243.2k",
-        "likes": "1.8k",
-        "comments": "101",
-        "retweets": "196",
+        "views": "87.5k",
+        "likes": "6.9k",
+        "comments": "72",
+        "retweets": "107",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "viral_203cb65f2944801b",
+          "name": "0xKense1",
+          "handle": "@0xKense1",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2135855572624822272/0Xqn9cDy_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 159.76,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137902321161871360/vid/avc1/3840x2160/y0cc0vLL-hSMDQ4c.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "人们将照片变成一种材料。一种可以使布料和头发移动。一个人可以控制灯光。\n\n这里有 13 个 GitHub 存储库，可用于构建您自己的 3D 角色：\n\nTRIPO x Claude\n\n01 / Tripo Studio MCP → Claude直接从聊天中根据您的绘图或文本制作第一个 3D 模型\nhttp://github.com/Tripo-Developer/Tripo-Studio-...\n\nClaude x 搅拌机\n\n02 / Blender MCP → Claude在您观看时在搅拌机中构建和更改内容\nhttp://github.com/ahujasid/mcp-for-blender\n\n03 / 搅拌机技能 → 教Claude如何正确建模、纹理、装备和导出\nhttp://github.com/EL4CTEO/blender-skills\n\n身体和手部\n\n04 / MPFB → 搅拌机的免费人体生成器，干净双手的良好来源\nhttp://github.com/make humancommunity/mpfb2\n\n05 / PyMeshFix → 闭合破损网格中的孔\nhttp://github.com/pyvista/pymeshfix\n\n06 / QRemeshify → 将凌乱的网格重建为干净的四边形\nhttp://github.com/ksami/QRemeshify\n\nTEXTURES & MATERIALS\n\n07 / Materialise → 将布料、石头或金属的照片变成完整的材质\nhttp://github.com/BoundingBoxSoftware/Materiali...\n\n08 / DeepBump → 从单张图片中进行浮雕\nhttp://github.com/HugoTini/DeepBump\n\n09 / Ucupaint → 在搅拌机内部分层涂抹污垢和磨损\nhttp://github.com/ucupumar/ucupaint\n\n布料与运动\n\n10 / 强大的重量转移 → 让衣服一键贴合身体\nhttp://github.com/sentfromspacevr/robust-weight...\n\n11 / 抖动物理 → 当角色移动时，衣服、绳子和头发会自行摆动\nhttp://github.com/naelstrof/blender-jiggle-phys...\n\n灯光及视频\n\n12 / Gaffer → 所有灯光都集中在一个面板中\nhttp://github.com/gregzaal/Gaffer\n\n13 / FFmpeg → 将渲染帧变成视频\nhttp://github.com/FFmpeg/FFmpeg\n\n我的开始是一个三重网格。Claude给了它新的缠着绷带的手和 125 块骨头，并根据代码建造了这根手杖。其中 64 块骨头只能移动撕破的布和脖子上的线。\n\n完整的工作流程在下面的文章中",
+          "event_context_en": "",
+          "quote_zh": "opus 5.6 真是太疯狂了……\n\n您需要花费数周的时间来制作一个 3D 角色：建模、修复网格、绘制纹理、装配和制作动画，而 Claude Code 可以运行完成大部分工作的工具。\n\n其中之一将Claude插入搅拌机。一个人给你的角色适当的帮助。人们将照片变成一种材料。一种可以使布料和头发移动。一个人可以控制灯光。\n\n这里有 13 个 GitHub 存储库，可用于构建您自己的 3D 角色：\n\nTRIPO x Claude\n\n01 / Tripo Studio MCP → Claude直接从聊天中根据您的绘图或文本制作第一个 3D 模型\nhttp://github.com/Tripo-Developer/Tripo-Studio-...\n\nClaude x 搅拌机\n\n02 / Blender MCP → Claude在您观看时在搅拌机中构建和更改内容\nhttp://github.com/ahujasid/mcp-for-blender\n\n03 / 搅拌机技能 → 教Claude如何正确建模、纹理、装备和导出\nhttp://github.com/EL4CTEO/blender-skills\n\n身体和手部\n\n04 / MPFB → 搅拌机的免费人体生成器，干净双手的良好来源\nhttp://github.com/make humancommunity/mpfb2\n\n05 / PyMeshFix → 闭合破损网格中的孔\nhttp://github.com/pyvista/pymeshfix\n\n06 / QRemeshify → 将凌乱的网格重建为干净的四边形\nhttp://github.com/ksami/QRemeshify\n\nTEXTURES & MATERIALS\n\n07 / Materialise → 将布料、石头或金属的照片变成完整的材质\nhttp://github.com/BoundingBoxSoftware/Materiali...\n\n08 / DeepBump → 从单张图片中进行浮雕\nhttp://github.com/HugoTini/DeepBump\n\n09 / Ucupaint → 在搅拌机内部分层涂抹污垢和磨损\nhttp://github.com/ucupumar/ucupaint\n\n布料与运动\n\n10 / 强大的重量转移 → 让衣服一键贴合身体\nhttp://github.com/sentfromspacevr/robust-weight...\n\n11 / 抖动物理 → 当角色移动时，衣服、绳子和头发会自行摆动\nhttp://github.com/naelstrof/blender-jiggle-phys...\n\n灯光及视频\n\n12 / Gaffer → 所有灯光都集中在一个面板中\nhttp://github.com/gregzaal/Gaffer\n\n13 / FFmpeg → 将渲染帧变成视频\nhttp://github.com/FFmpeg/FFmpeg\n\n我的开始是一个三重网格。Claude给了它新的缠着绷带的手和 125 块骨头，并根据代码建造了这根手杖。其中 64 块骨头只能移动撕破的布和脖子上的线。\n\n完整的工作流程在下面的文章中",
+          "quote_en": "opus 5.6 is f*сking insane...\n\nyou're spending weeks on one 3d character: modeling it, fixing the mesh, painting textures, rigging and animating, while claude code can run the tools that do most of it.\n\nOne plugs claude into blender. One gives your character proper hands. One turns a photo into a material. One makes cloth and hair move. One keeps the lights under control.\n\nHere are 13 GitHub repos to build your own 3D character:\n\nTRIPO x CLAUDE\n\n01 / Tripo Studio MCP → claude makes the first 3d model from your drawing or text, right from the chat\nhttp://github.com/Tripo-Developer/Tripo-Studio-…\n\nCLAUDE x BLENDER\n\n02 / Blender MCP → claude builds and changes things in blender while you watch\nhttp://github.com/ahujasid/mcp-for-blender\n\n03 / Blender Skills → teaches claude how to model, texture, rig and export properly\nhttp://github.com/EL4CTEO/blender-skills\n\nBODY & HANDS\n\n04 / MPFB → a free human generator for blender, a good source of clean hands\nhttp://github.com/makehumancommunity/mpfb2\n\n05 / PyMeshFix → closes holes in a broken mesh\nhttp://github.com/pyvista/pymeshfix\n\n06 / QRemeshify → rebuilds a messy mesh into clean quads\nhttp://github.com/ksami/QRemeshify\n\nTEXTURES & MATERIALS\n\n07 / Materialize → turns a photo of cloth, stone or metal into a full material\nhttp://github.com/BoundingBoxSoftware/Materiali…\n\n08 / DeepBump → makes relief from a single picture\nhttp://github.com/HugoTini/DeepBump\n\n09 / Ucupaint → paint dirt and wear in layers, right inside blender\nhttp://github.com/ucupumar/ucupaint\n\nCLOTH & MOTION\n\n10 / Robust Weight Transfer → makes clothes follow the body in one click\nhttp://github.com/sentfromspacevr/robust-weight…\n\n11 / Jiggle Physics → cloth, ropes and hair swing on their own when the character moves\nhttp://github.com/naelstrof/blender-jiggle-phys…\n\nLIGHT & VIDEO\n\n12 / Gaffer → all your lights in one panel\nhttp://github.com/gregzaal/Gaffer\n\n13 / FFmpeg → turns the rendered frames into a video\nhttp://github.com/FFmpeg/FFmpeg\n\nmine started as a tripo mesh. claude gave it new bandaged hands and 125 bones, and built the staff from code. 64 of those bones only move the torn cloth and the threads on its neck.\n\nthe full workflow is in the article below",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "87.5k",
+            "likes": "6.9k",
+            "comments": "72",
+            "retweets": "107",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-29T13:33:15+00:00",
+          "url": "https://x.com/0xKense1/status/2137904785269436886"
+        },
         {
           "id": "78369feb61ecefe8",
           "name": "@Trinkle23897",
@@ -158,7 +196,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.71,
+          "value_score": 158.06,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
@@ -196,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.8,
+          "value_score": 154.14,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg"
@@ -233,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.31,
+          "value_score": 152.66,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -271,7 +309,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.81,
+          "value_score": 150.15,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -296,49 +334,12 @@
           },
           "published_at": "2026-12-28T20:36:58+00:00",
           "url": "https://x.com/rileybrown/status/2137649028879859923"
-        },
-        {
-          "id": "viral_9190c8c46c538987",
-          "name": "CoreyGallon",
-          "handle": "@CoreyGallon",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2029847687747518464/CfVFGLSV_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 148.5,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137684574859575296/vid/avc1/1280x720/LFIDTFyCIw22iMmy.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "在 YouTube 上发布的“每个公司都在构建无法协同工作的代理”中告诉我们一些不同的东西。\n\n该演讲阐述了在一个装载有工具和技能的通才模型上使用狭隘的、单一用途的代理的情况，然后介绍了一个开放的规范，该规范旨在标准化这些狭隘代理的编写方式。\n\n- 企业不断建立自己的代理的三个原因。集成（诸如暖通空调保修索赔、人员调度和提取许可证或大学财政援助和拨款管理等流程过于具体且风险太大，无法交给通用模型）、信任（一个可以做任何事情的代理可能会做任何事情，因此企业需要范围狭窄的多轮代理）和效率（一个狭窄的代理可以针对一项工作进行评估和调整，远比一个兼顾所有事情的巨型模型更好）。\n- Gmail 代理胜过 Gmail 技能。 DeepSeek v4.1 Flash 的目的只是执行一项狭窄的任务，它可以完成这项工作，也可以使用运行该技能的更大的模型来完成这项工作，而且成本要便宜得多。\n- 代理线束本身尚无标准。有工具（MCP）、提示（技能、agents.md）、代理间通信（A2A、ACP）和支付（X402）的规范，但没有实际执行代理的运行时的规范。\n- 在演讲中宣布并在 http://standardagentspec.org 开源的标准代理规范将代理定义为“利用模型产生的非确定性结果来实现所需目标的确定性软件”，完全用 TypeScript 编写，因此代理可以打包并在任何地方运行。\n- 演示。 Claude Code 在 5 分 21 秒内构建了一个完整的电池保修索赔代理，配有自己的工具和固定的 DeepSeek v4.1 Flash 模型。\n\n我分享人工智能工程前沿的见解。关注了解更多！",
-          "event_context_en": "",
-          "quote_zh": "从普遍的观点来看，目前大多数构建人工智能代理的企业都做错了。可接受的路径是为您的业务和一些技能文件连接 MCP 服务器，然后将其交给足够智能的模型并完成。 Standard Agents 的 @jpschroeder 认为，市场在 @aie 在 YouTube 上发布的“每个公司都在构建无法协同工作的代理”中告诉我们一些不同的东西。\n\n该演讲阐述了在一个装载有工具和技能的通才模型上使用狭隘的、单一用途的代理的情况，然后介绍了一个开放的规范，该规范旨在标准化这些狭隘代理的编写方式。\n\n- 企业不断建立自己的代理的三个原因。集成（诸如暖通空调保修索赔、人员调度和提取许可证或大学财政援助和拨款管理等流程过于具体且风险太大，无法交给通用模型）、信任（一个可以做任何事情的代理可能会做任何事情，因此企业需要范围狭窄的多轮代理）和效率（一个狭窄的代理可以针对一项工作进行评估和调整，远比一个兼顾所有事情的巨型模型更好）。\n- Gmail 代理胜过 Gmail 技能。 DeepSeek v4.1 Flash 的目的只是执行一项狭窄的任务，它可以完成这项工作，也可以使用运行该技能的更大的模型来完成这项工作，而且成本要便宜得多。\n- 代理线束本身尚无标准。有工具（MCP）、提示（技能、agents.md）、代理间通信（A2A、ACP）和支付（X402）的规范，但没有实际执行代理的运行时的规范。\n- 在演讲中宣布并在 http://standardagentspec.org 开源的标准代理规范将代理定义为“利用模型产生的非确定性结果来实现所需目标的确定性软件”，完全用 TypeScript 编写，因此代理可以打包并在任何地方运行。\n- 演示。 Claude Code 在 5 分 21 秒内构建了一个完整的电池保修索赔代理，配有自己的工具和固定的 DeepSeek v4.1 Flash 模型。\n\n我分享人工智能工程前沿的见解。关注了解更多！",
-          "quote_en": "Most businesses building AI agents right now are, by the prevailing wisdom, doing it wrong. The accepted path says wire up an MCP server for your business and some skill files, then hand it to a sufficiently smart model and call it done. @jpschroeder, of Standard Agents, argues the market is telling us something different in \"Every Company Is Building Agents That Can't Work Together,\" which @aie published on YouTube.\n\nThe talk makes the case for narrow, single-purpose agents over one generalist model loaded with tools and skills, then walks through an open specification built to standardize how those narrow agents get written.\n\n- Three reasons businesses keep building their own agents. Integration (processes like HVAC warranty claims, crew scheduling, and pulling permits, or university financial aid and grant administration, are too specific and too risky to hand to a generic model), trust (an agent that can do anything might do anything, so businesses want tightly scoped, multi-turn agents instead), and efficacy (a narrow agent can be evaled and tuned for one job far better than a giant model juggling everything).\n- A Gmail agent beats a Gmail skill. DeepSeek v4.1 Flash, built to do nothing but one narrow task, can do that job as well as a much bigger model running a skill for it, and far more cheaply.\n- No standard exists yet for the agent harness itself. There are specs for tools (MCP), for prompts (skills, agents.md), for agent-to-agent communication (A2A, ACP), and for payments (X402), but nothing for the runtime that actually executes an agent.\n- The Standard Agent Specification, announced in the talk and open sourced at http://standardagentspec.org, defines an agent as \"deterministic software that harness the non-deterministic results produced by models in pursuit of a desired objective,\" written entirely in TypeScript so agents can be packaged and run anywhere.\n- The demo. Claude Code built a full battery warranty claim agent, complete with its own tools and a pinned DeepSeek v4.1 Flash model, in five minutes and 21 seconds.\n\nI share insights from the frontiers of AI Engineering. Follow for more!",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "42.5k",
-            "likes": "5.5k",
-            "comments": "89",
-            "retweets": "169",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-28T22:58:40+00:00",
-          "url": "https://x.com/CoreyGallon/status/2137684687992877485"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 17:20:29 UTC",
+      "updated_at": "2026-12-29 18:16:27 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
