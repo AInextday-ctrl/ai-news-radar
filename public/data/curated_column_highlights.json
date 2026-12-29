@@ -1,40 +1,96 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 16:50:01 UTC",
+  "generated_at": "2026-12-29 17:20:23 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 16:50:01 UTC",
+      "updated_at": "2026-12-29 17:20:24 UTC",
       "headline_item": {
-        "id": "b5ebb5d91bc9cca4",
+        "id": "3149303cf007bfdd",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "谷歌Gemini模型代码遭黑客窃取",
-        "title_en": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
-        "source": "Bloomberg",
-        "author": "Dan Milmo, Edward Helmore",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
-        "published_at": "2026-12-29T16:05:00+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code",
-        "event_summary_zh": "谷歌证实测试环境遭黑客入侵，Gemini部分模型代码外泄，公司正协同执法部门展开调查",
-        "event_summary_en": "Google confirmed that hackers breached a standalone cloud testing environment during Christmas and stole code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting an employee credential vulnerability. The company is currently investigating the incident with law enforcement, confirming that no user data, training sets, or unreleased next-generation models were compromised.",
+        "title_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
+        "title_en": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
+        "source": "Axios",
+        "author": "Axios",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-29T16:50:01+00:00",
+        "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+        "event_summary_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具。",
+        "event_summary_en": "Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns.",
         "core_facts_zh": [
-          "【核心事件】谷歌（Google）公司与匿名黑客在托管Gemini AI模型的独立云测试环境：黑客利用员工凭证漏洞窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两个AI模型的代码",
-          "【起因与机理】网络攻击者意图获取前沿AI模型资产，反映出当前AI基础设施面临日益严峻的安全与凭证管理挑战",
-          "【关键技术规格】谷歌独立云测试环境遭到黑客利用员工凭证漏洞入侵。",
-          "【涉及范围与推进】谷歌正协同执法部门调查，确认无用户数据及未发布模型受损。"
+          "【核心事件】Anthropic (Claude 研发团队)：Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
+          "【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
+          "【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。",
+          "【行业研判】轴： Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7 月，它删除了一个用于识别中国用户身份的工具——Anthropic 为防止其强大的人工智能模型落入坏人之手而展开的竞赛正在引起重大关注。"
         ],
         "core_facts_en": [
-          "[Core Event] Google and unidentified hackers: Hackers stole code from two Gemini AI models by exploiting employee credential vulnerabilities",
-          "[Root Cause & Mechanism] Growing cyber-threats targeting high-value AI model assets and infrastructure security vulnerabilities",
-          "[Key Technical Spec] Google's cloud testing environment breached via employee credential exploit.",
-          "[Scope & Next Steps] Google investigating with law enforcement; user and unreleased data unaffected."
+          "[Core Event] Industry Leaders: Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
+          "[Context & Motivation] Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns..",
+          "[Key Fact] Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China&nbsp; &mdash;&nbsp; Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant."
         ],
-        "industry_impact_zh": "前沿AI模型的底层代码与架构资产正成为全球高阶黑客组织的首要高价值目标，供应链与云端测试环境的身份认证权限管理已成为整个大模型产业最脆弱的安全防线。此类针对AI研发核心资产的渗透事件将迫使科技巨头大幅收紧研发环境的零信任访问策略，并加速推高AI基础设施合规与安全审计的资本投入。",
-        "industry_impact_en": "The theft of foundational AI model code highlights that core algorithmic assets have become primary targets for sophisticated cyber threats, exposing severe vulnerabilities in cloud testing infrastructure and credential management. This breach will force tech giants to aggressively adopt zero-trust access controls for AI R&D environments and drive up compliance and security auditing investments."
+        "industry_impact_zh": "超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
+        {
+          "id": "3149303cf007bfdd",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
+          "title_en": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
+          "source": "Axios",
+          "author": "Axios",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-29T16:50:01+00:00",
+          "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+          "event_summary_zh": "Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具。",
+          "event_summary_en": "Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns.",
+          "core_facts_zh": [
+            "【核心事件】Anthropic (Claude 研发团队)：Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7月份，它删除了一个识别中国用户身份的工具",
+            "【起因与机理】超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
+            "【核心事实细节】Anthropic (Claude 研发团队)在全球产业与技术前沿一线。",
+            "【行业研判】轴： Claude Desktop 的 Umber Finch 是 Anthropic 在 2026 年遭遇强烈反对后撤下的第二个未公开的追踪器； 7 月，它删除了一个用于识别中国用户身份的工具——Anthropic 为防止其强大的人工智能模型落入坏人之手而展开的竞赛正在引起重大关注。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China",
+            "[Context & Motivation] Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns..",
+            "[Key Fact] Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China&nbsp; &mdash;&nbsp; Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant."
+          ],
+          "industry_impact_zh": "超算集群极速扩张面临区域电网承载与清洁能源供应瓶颈，倒逼科技巨头深度布局专用能源基础设施以保障算力生命线。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
+        {
+          "id": "b54be0f3838c76ae",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Anthropic 移除 Claude 桌面端指纹模块",
+          "title_en": "Anthropic says Claude Desktop's fingerprinting module Umber Finch ran December 15 to 27, and the data collected, like device IDs and VPN use, is being deleted",
+          "source": "CyberInsider",
+          "author": "CyberInsider",
+          "cover_image": "https://cyberinsider.com/wp-content/uploads/2026/12/Anthropic-rolls-back-Claude-fingerprinting-pledges-to-delete-user-data.jpg",
+          "image_url": "https://cyberinsider.com/wp-content/uploads/2026/12/Anthropic-rolls-back-Claude-fingerprinting-pledges-to-delete-user-data.jpg",
+          "published_at": "2026-12-29T16:25:01+00:00",
+          "url": "https://cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/",
+          "event_summary_zh": "Anthropic 承认在 Claude 桌面端秘密植入名为 Umber Finch 的设备指纹模块并引发争议后，宣布紧急下线并承诺彻底删除已收集的数据",
+          "event_summary_en": "Artificial intelligence company Anthropic confirmed that an encrypted device fingerprinting module named Umber Finch operated on Claude Desktop for Windows and macOS between December 15 and 27. The module secretly collected hardware identifiers, security settings, VPN usage, and local network details. Facing severe backlash after a reverse-engineering investigation by security researchers, Anthropic disabled the mechanism and pledged to delete the collected data to address intense scrutiny over privacy compliance.",
+          "core_facts_zh": [
+            "【核心事件】人工智能企业 Anthropic：秘密植入Umber Finch指纹采集模块并搜集硬件与网络信息，遭逆向曝光后被迫下线并承诺删据",
+            "【起因与机理】为遏制批量注册账户与向受限地区及违规用户转售访问权限的滥用行为",
+            "【核心事实细节】Anthropic 承认在 Claude 桌面端秘密运行 Umber Finch 指纹模块以打击账号滥用与倒卖。",
+            "【各方立场与态度】Anthropic 随后远程禁用该机制并承诺删除数据，用户需升级至最新桌面端版本以彻底清除残余代码。"
+          ],
+          "core_facts_en": [
+            "[Core Event] AI company Anthropic: Secretly deployed the Umber Finch fingerprinting module to collect hardware and network data, subsequently removing it and promising data deletion after public exposure",
+            "[Root Cause & Mechanism] To counter account abuse, bulk registrations, and unauthorized resale of access to restricted regions",
+            "[Regulatory & Investigation Focus] Anthropic admitted running the Umber Finch fingerprinting module secretly to combat account abuse.",
+            "[Key Position & Outlook] Anthropic remotely disabled the mechanism and pledged data deletion, requiring users to update the desktop app."
+          ],
+          "industry_impact_zh": "此事件暴露出顶尖 AI 实验室在应对黑灰产账号倒卖和风控压力时，常诉诸超越常规边界的侵入式数据采集手段，与其标榜的透明度与安全伦理形成鲜明反差。在隐私合规监管日趋严苛的背景下，缺乏透明度的闭源遥测不仅将引发用户信任危机，更可能面临严厉的法律合规诉讼与监管罚单。",
+          "industry_impact_en": "This incident exposes how top-tier AI labs frequently resort to intrusive, telemetry-based data collection methods to combat account abuse and grey-market resale, starkly contradicting their professed commitments to transparency and AI safety. In an era of stringent privacy regulations, covert data harvesting triggers severe user trust crises and exposes companies to regulatory penalties."
+        },
         {
           "id": "b5ebb5d91bc9cca4",
           "tag_zh": "📰 业界动态",
@@ -63,70 +119,12 @@
           ],
           "industry_impact_zh": "前沿AI模型的底层代码与架构资产正成为全球高阶黑客组织的首要高价值目标，供应链与云端测试环境的身份认证权限管理已成为整个大模型产业最脆弱的安全防线。此类针对AI研发核心资产的渗透事件将迫使科技巨头大幅收紧研发环境的零信任访问策略，并加速推高AI基础设施合规与安全审计的资本投入。",
           "industry_impact_en": "The theft of foundational AI model code highlights that core algorithmic assets have become primary targets for sophisticated cyber threats, exposing severe vulnerabilities in cloud testing infrastructure and credential management. This breach will force tech giants to aggressively adopt zero-trust access controls for AI R&D environments and drive up compliance and security auditing investments."
-        },
-        {
-          "id": "5716bbe2b7263504",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "美众议院将召集科技巨头出席AI安全听证会",
-          "title_en": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-          "source": "The New York Times",
-          "author": "Cecilia Kang",
-          "cover_image": "https://ainewsradar.xyz/images/nyt_6b8cb871e6be8dfe.png",
-          "image_url": "https://ainewsradar.xyz/images/nyt_6b8cb871e6be8dfe.png",
-          "published_at": "2026-12-29T15:15:01+00:00",
-          "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-          "event_summary_zh": "美国众议院能源和商务委员会传唤五大AI巨头CEO，将于2月9日就AI安全与监管法规出席听证会",
-          "event_summary_en": "The U.S. House Energy and Commerce Committee has summoned top AI executives—including Anthropic CEO Dario Amodei, Google CEO Sundar Pichai, Meta CEO Mark Zuckerberg, OpenAI CEO Sam Altman, and SpaceX CEO Elon Musk—to testify at a Feb. 9 hearing on AI safety and regulation. Lawmakers plan to grill executives on safety guardrails, market dominance, and willingness to support federal legislation, signaling a major shift toward hard regulatory enforcement.",
-          "core_facts_zh": [
-            "【核心事件】美国众议院能源和商务委员会主席弗兰克·帕洛内（Frank Pallone）及五大科技公司CEO（达里奥·阿莫迪、桑达尔·皮查伊、马克·扎克伯格、萨姆·奥尔特曼、埃隆·马斯克）：五大AI巨头CEO被传唤出席2月9日的AI安全与监管质询听证会",
-            "【起因与机理】公众对AI模型失控风险与网络安全威胁的忧虑加剧，迫使民主党主导的国会加速推进具有法律效力的AI监管框架",
-            "【调查与监管诉求】美众议院能源和商务委员会传唤五大AI公司核心高管。",
-            "【行业影响与走向】伴随芯片供应链立法的推进，国会正加速构筑AI硬性合规框架。"
-          ],
-          "core_facts_en": [
-            "[Core Event] House Energy and Commerce Committee leaders and major AI CEOs: Summoning top AI chief executives to testify on AI safety guardrails, industry dominance, and upcoming regulatory legislation on Feb. 9",
-            "[Root Cause & Mechanism] Mounting public and political anxiety over AI safety, rogue models, and cybersecurity risks prompting enforceable federal rules",
-            "[Regulatory & Investigation Focus] House Energy and Commerce Committee summons top AI executives.",
-            "[Industry Impact & Outlook] Congress accelerates mandatory AI compliance framework following chip supply chain legislation."
-          ],
-          "industry_impact_zh": "美国国会通过集中传唤头部AI掌门人，标志着针对生成式AI的政策监管正式进入‘实质性立法与合规落地’的深水区。围绕开源透明度、算力供应链出口管制及大模型网络安全责任的硬性法案，将在新一届国会面临更为密集的博弈，头部企业构建的技术护城河将直接面对联邦合规标准的严厉审视。",
-          "industry_impact_en": "The unified congressional summoning of frontier AI CEOs marks the transition of artificial intelligence governance from exploratory discourse into hard legislative enforcement. Battles over supply chain export controls, open-weights transparency, and cybersecurity liability will intensify, placing the technical moats of leading firms under direct regulatory scrutiny."
-        },
-        {
-          "id": "ed7b980faf23c1a0",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "MiniMax 表示，在人工智能驱动的自动化网络攻击模拟显示“渗透速度远远超出预期”后，该公司已对其网络安全进行了彻底改革",
-          "title_en": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed \"penetration speed far exceeding expectations\"",
-          "source": "South China Morning Post",
-          "author": "South China Morning Post",
-          "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
-          "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/a88be783-fce5-4c4f-9e23-a9637ddd3dec_3e64d151.jpg?itok=V3HdyWKU&v=1798542552",
-          "published_at": "2026-12-29T14:21:01+00:00",
-          "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
-          "event_summary_zh": "MiniMax完成网络安全架构全面重构，此前内部模拟显示自动化AI攻击可极速攻破防线",
-          "event_summary_en": "Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses. This prompt safety overhaul coincides with a wave of AI-driven breaches across Chinese financial platforms, triggering widespread cybersecurity spending increases and cautious delays on open-source releases.",
-          "core_facts_zh": [
-            "【核心事件】中国人工智能企业 MiniMax在公司内部网络与安全测试环境：全面重构网络安全基础设施并推迟旗舰M4模型的开源发布",
-            "【起因与机理】内部自动化AI攻击模拟显示渗透速度远超预期，暴露出传统边界防御的失效",
-            "【核心事实细节】中国人工智能企业MiniMax在内部模拟测试显示自动化AI攻击能以极高速度突破其防御后，宣布对其网络安全基础设施进行了全面重构。",
-            "【各方立场与态度】MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Chinese AI developer MiniMax: Overhauled cybersecurity infrastructure and delayed open-source release of its flagship M4 model",
-            "[Root Cause & Mechanism] Internal red-teaming simulations revealed automated AI-driven cyberattacks breached defenses at unprecedented speeds",
-            "[Regulatory & Investigation Focus] Chinese AI developer MiniMax overhauled its cybersecurity infrastructure after internal simulations showed automated AI-powered attacks could rapidly penetrate its defenses.",
-            "[Key Position & Outlook] MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
-          ],
-          "industry_impact_zh": "生成式AI正从网络防御的赋能工具迅速演变为高强度的攻击倍增器。MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。",
-          "industry_impact_en": "Generative AI is rapidly shifting from a defensive enabler into a high-octane offensive multiplier. MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 16:50:05 UTC",
+      "updated_at": "2026-12-29 17:20:29 UTC",
       "author": "@Trinkle23897",
       "author_handle": "@Trinkle23897",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +158,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.06,
+          "value_score": 158.71,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
@@ -168,8 +166,8 @@
           ],
           "video_url": "https://video.twimg.com/amplify_video/2137789495198269440/vid/avc1/1088x612/n9mB9KIHn6vOVU5l.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "127)*.014 for c in (\n'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n'827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n'^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n)[整数((\n((e[3]+1j*e[4])**1e-6).imag*-15278875\n-139.94*e[2]+18.299+i\n)%48/6)::8]\n] 对于范围 (48) 内的 i])\n\n发现于 Astra 6.3（最大）+ 启发式学习。这种方法确实可以应用于现在的任何机器人任务。有关方法，请参阅下面我的博客文章，您可以自己重现/使用它！",
-          "event_context_en": "",
+          "event_context_zh": "127)*.014 for c in (\n'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n'827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n'^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n)[整数((\n((e[3]+1j*e[4])**1e-6).imag*-15278875\n-139.94*e[2]+18.299+i\n)%48/6)::8]\n] 对于范围 (48) 内的 i]) 发现于 Astra 6.3（最大）+ 启发式学习。这种方法确实可以应用于现在的任何机器人任务。有关方法，请参阅下面我的博客文章，您可以自己重现/使用它！",
+          "event_context_en": "I solved today's unitree pen spinning task with no neural net, no human demo and no external reward at all, with only 365 bytes of Python code (weights included) but still having generalized ability! play=lambda e:([],[[ ((ord(c)+26)%226-127)*.014 for c in ( 'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/' '827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL' '^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I' 'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä' )[int(( ((e[3]+1j*e[4])**1e-6).imag*-15278875 -139.94*e[2]+18.299+i )%48/6)::8]\n] for i in range(48)]) Found with Astra 6.3 (max) + Heuristic Learning. This method can indeed apply to any robotic tasks right now. See my blog post below for the method and you can repro/play with it by your own!",
           "quote_zh": "我解决了今天的 unitree 笔旋转任务，没有神经网络，没有人类演示，也没有任何外部奖励，只有 365 字节的 Python 代码（包括权重），但仍然具有泛化能力！\n\n玩=lambda e:([],[[\n((ord(c)+26)%226-127)*.014 for c in (\n'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n'827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n'^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n)[整数((\n((e[3]+1j*e[4])**1e-6).imag*-15278875\n-139.94*e[2]+18.299+i\n)%48/6)::8]\n] 对于范围 (48) 内的 i])\n\n发现于 Astra 6.3（最大）+ 启发式学习。这种方法确实可以应用于现在的任何机器人任务。有关方法，请参阅下面我的博客文章，您可以自己重现/使用它！",
           "quote_en": "I solved today's unitree pen spinning task with no neural net, no human demo and no external reward at all, with only 365 bytes of Python code (weights included) but still having generalized ability!\n\nplay=lambda e:([],[[\n    ((ord(c)+26)%226-127)*.014 for c in (\n        'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/'\n        '827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL'\n        '^ 55PG7V,\"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5I'\n        'L@K<%4$ý%EÔá/c]\";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'\n    )[int((\n        ((e[3]+1j*e[4])**1e-6).imag*-15278875\n        -139.94*e[2]+18.299+i\n    )%48/6)::8]\n] for i in range(48)])\n\nFound with Astra 6.3 (max) + Heuristic Learning. This method can indeed apply to any robotic tasks right now. See my blog post below for the method and you can repro/play with it by your own!",
           "thesis_zh": "",
@@ -198,7 +196,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.15,
+          "value_score": 154.8,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg"
@@ -235,7 +233,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.67,
+          "value_score": 153.31,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -273,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.16,
+          "value_score": 150.81,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -310,7 +308,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.86,
+          "value_score": 148.5,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg"
@@ -340,30 +338,30 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 16:50:05 UTC",
+      "updated_at": "2026-12-29 17:20:29 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "46.8k",
+        "stars": "46.9k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +22,339 Stars (总星标 46,829)",
+          "📈 社区热度指数级飙升：本周新增 +22,296 Stars (总星标 46,864)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +22,339 stars this week (46,829 total)",
+          "📈 Exponential community momentum: +22,296 stars this week (46,864 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -378,23 +376,23 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "46.8k",
+          "stars": "46.9k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +22,339 Stars (总星标 46,829)",
+            "📈 社区热度指数级飙升：本周新增 +22,296 Stars (总星标 46,864)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +22,339 stars this week (46,829 total)",
+            "📈 Exponential community momentum: +22,296 stars this week (46,864 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
