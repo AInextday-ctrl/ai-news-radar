@@ -3078,6 +3078,133 @@ AI资讯雷达=AI News Radar
       return _volumePromises[key];
     }
 
+    // Deep-link archive volume search & anti-loop guard for pruned legacy /news/{id} & /tools/{id} URLs
+    const _deepLinkSearchedIds = new Set();
+
+    function _getHashQueryParams() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      const qIdx = rawHash.indexOf('?');
+      return qIdx === -1
+        ? { tab: rawHash, params: new URLSearchParams('') }
+        : { tab: rawHash.slice(0, qIdx), params: new URLSearchParams(rawHash.slice(qIdx + 1)) };
+    }
+
+    function _isDeepLinkOpenRequest(targetId) {
+      try {
+        const { params } = _getHashQueryParams();
+        if (params.get('from') === '404') return true;
+        const openVal = params.get('open');
+        if (openVal && String(openVal) === String(targetId)) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function _clearDeepLinkOpenParams() {
+      try {
+        const { tab, params } = _getHashQueryParams();
+        if (!params.has('open') && !params.has('from')) return;
+        params.delete('open');
+        params.delete('from');
+        const rest = params.toString();
+        const nextHash = tab ? `#${tab}${rest ? '?' + rest : ''}` : '';
+        history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+      } catch (e) {}
+    }
+
+    async function findArchiveItemAcrossVolumes(targetId, preferredCat = 'news') {
+      const idStr = String(targetId || '').trim();
+      if (!idStr) return null;
+      const order = preferredCat === 'tools'
+        ? ['tools', 'news']
+        : ['news', 'celebrity', 'tools', 'videos', 'prompts'];
+      const batchSize = 6;
+      for (const cat of order) {
+        const meta = await loadCategoryMeta(cat);
+        const totalVols = Number(meta?.total_volumes || 0);
+        if (!totalVols) continue;
+        for (let start = 1; start <= totalVols; start += batchSize) {
+          const batchNums = [];
+          for (let v = start; v < Math.min(start + batchSize, totalVols + 1); v++) {
+            if (_volumeStatus[cat]?.[v] === 'loaded') continue;
+            batchNums.push(v);
+          }
+          if (!batchNums.length) continue;
+          const results = await Promise.all(batchNums.map(v => loadCategoryVolume(cat, v)));
+          for (const items of results) {
+            if (!Array.isArray(items)) continue;
+            const hit = items.find(it =>
+              it && (
+                String(it.id) === idStr ||
+                it.url === idStr ||
+                it.source_url === idStr ||
+                it.official_url === idStr ||
+                it.title === idStr
+              )
+            );
+            if (hit) return { item: hit, category: cat };
+          }
+        }
+      }
+      return null;
+    }
+
+    function _handleMissingModalItem(targetId, kind, isZh, opts) {
+      const idStr = String(targetId || '').trim();
+      const skipRedirect = Boolean(opts && opts.skipStaticRedirect) || _isDeepLinkOpenRequest(idStr);
+      const searchKey = `${kind}:${idStr}`;
+      const skipSearch = Boolean(opts && opts.skipVolumeSearch) || _deepLinkSearchedIds.has(searchKey);
+
+      if (!skipSearch && idStr) {
+        _deepLinkSearchedIds.add(searchKey);
+        if (typeof showCustomToast === 'function') {
+          showCustomToast(isZh ? '正在从历史归档中查找...' : 'Loading from historical archive...', 2400);
+        }
+        findArchiveItemAcrossVolumes(idStr, kind).then(res => {
+          if (res && res.item) {
+            const nextOpts = { skipVolumeSearch: true, skipStaticRedirect: true };
+            if (res.category === 'tools') {
+              openToolDetailModal(res.item.id || idStr, nextOpts);
+            } else {
+              openAiNewsModal(res.item.id || idStr, nextOpts);
+            }
+            return;
+          }
+          _clearDeepLinkOpenParams();
+          if (skipRedirect) {
+            if (typeof showCustomToast === 'function') {
+              showCustomToast(isZh ? '未在历史归档中找到该内容' : 'Item not found in historical archive', 3500);
+            }
+            return;
+          }
+          if (kind === 'tools') {
+            window.location.href = isZh ? `/zh/tools/${idStr}.html` : `/tools/${idStr}.html`;
+          } else {
+            window.location.href = isZh ? `/zh/news/${idStr}` : `/news/${idStr}`;
+          }
+        }).catch(() => {
+          _clearDeepLinkOpenParams();
+          if (typeof showCustomToast === 'function') {
+            showCustomToast(isZh ? '历史归档加载失败，请稍后重试' : 'Failed to load historical archive', 3500);
+          }
+        });
+        return true;
+      }
+
+      if (skipRedirect) {
+        _clearDeepLinkOpenParams();
+        if (typeof showCustomToast === 'function') {
+          showCustomToast(isZh ? '未在历史归档中找到该内容' : 'Item not found in historical archive', 3500);
+        }
+        return false;
+      }
+      if (kind === 'tools') {
+        window.location.href = isZh ? `/zh/tools/${idStr}.html` : `/tools/${idStr}.html`;
+      } else {
+        window.location.href = isZh ? `/zh/news/${idStr}` : `/news/${idStr}`;
+      }
+      return false;
+    }
+
     function getVolumeSlice(tab, startIndex, count) {
       const meta = _volumeMeta[tab];
       const volSize = (meta && meta.volume_size) || 96;
@@ -10190,13 +10317,17 @@ AI资讯雷达=AI News Radar
     // ==========================================
     // 资讯概要简报控制器 (News Briefing & Natural Synthesis)
     // ==========================================
-    function openAiNewsModal(newsId) {
+    function openAiNewsModal(newsId, opts = {}) {
       const savedLang = localStorage.getItem('ai_radar_user_site_lang') || '';
       const isZh = currentLang === 'zh' || currentSiteLang === 'chinese_simplified' || currentSiteLang === 'chinese_traditional' || savedLang.startsWith('chinese');
       if (!cachedData) {
         loadNews(false).then(() => {
-          if (cachedData) openAiNewsModal(newsId);
-          else window.location.href = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
+          if (cachedData) openAiNewsModal(newsId, opts);
+          else if (!(opts && opts.skipStaticRedirect) && !_isDeepLinkOpenRequest(newsId)) {
+            window.location.href = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
+          } else if (typeof showCustomToast === 'function') {
+            showCustomToast(isZh ? '内容加载失败，请刷新重试' : 'Failed to load content, please refresh', 3500);
+          }
         });
         return true;
       }
@@ -10237,8 +10368,7 @@ AI资讯雷达=AI News Radar
         item = urlMatches.find(it => it.image_url && !it.image_url.includes('techmeme.com') && !it.image_url.includes('pml.png')) || urlMatches[0];
       }
       if (!item) {
-        window.location.href = isZh ? `/zh/news/${newsId}` : `/news/${newsId}`;
-        return false;
+        return _handleMissingModalItem(newsId, 'news', isZh, opts);
       }
       currentActiveNewsItem = item;
 
@@ -11966,13 +12096,17 @@ AI资讯雷达=AI News Radar
     let currentToolImages = [];
     let currentToolImageIndex = 0;
 
-    function openToolDetailModal(toolId) {
+    function openToolDetailModal(toolId, opts = {}) {
       const savedLang = localStorage.getItem('ai_radar_user_site_lang') || '';
       const isZh = currentLang === 'zh' || currentSiteLang === 'chinese_simplified' || currentSiteLang === 'chinese_traditional' || savedLang.startsWith('chinese');
       if (!cachedData) {
         loadNews(false).then(() => {
-          if (cachedData) openToolDetailModal(toolId);
-          else window.location.href = isZh ? `/zh/tools/${toolId}` : `/tools/${toolId}`;
+          if (cachedData) openToolDetailModal(toolId, opts);
+          else if (!(opts && opts.skipStaticRedirect) && !_isDeepLinkOpenRequest(toolId)) {
+            window.location.href = isZh ? `/zh/tools/${toolId}` : `/tools/${toolId}`;
+          } else if (typeof showCustomToast === 'function') {
+            showCustomToast(isZh ? '内容加载失败，请刷新重试' : 'Failed to load content, please refresh', 3500);
+          }
         });
         return true;
       }
@@ -12003,8 +12137,7 @@ AI资讯雷达=AI News Radar
                allTools.find(it => it.url === toolId || it.source_url === toolId || it.official_url === toolId || it.title === toolId);
       }
       if (!item) {
-        window.location.href = isZh ? `/zh/tools/${toolId}.html` : `/tools/${toolId}.html`;
-        return false;
+        return _handleMissingModalItem(toolId, 'tools', isZh, opts);
       }
 
       // 始终优先选用去重合并后的最优版本（具备真实官网直达链接与完整实测画廊大图）

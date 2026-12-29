@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-29 04:21:12 UTC` | **代码文件**: `177` 个 | **索引符号**: `2500` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-29 07:49:46 UTC` | **代码文件**: `177` 个 | **索引符号**: `2510` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -120,16 +120,16 @@
 ### 前端客户端与单页交互 (Frontend SPA, Theme & Monetization)
 *极速弹窗阅读、分卷按需加载、联盟好物光学混合展示、主题/多语言切换与移动端自适应。*
 
-- [`public/js/app.js`](../public/js/app.js) (773.3 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
+- [`public/js/app.js`](../public/js/app.js) (778.9 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/js/monetization.js`](../public/js/monetization.js) (38.2 KB): `amzDp, amzSearch, isZhPage, isDarkPage, esc...`
 - [`public/js/page_language.js`](../public/js/page_language.js) (23.8 KB): `showToast, updateButtonLabel, ensureChineseConverter, loadTranslateEngine, exec...`
 - [`public/js/page_theme.js`](../public/js/page_theme.js) (3.0 KB): `getStoredTheme, resolveIsDark, updateToggleButtons, applyPageTheme, setPageTheme...`
 - [`public/js/chinese_converter.js`](../public/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/m/js/mobile.js`](../public/m/js/mobile.js) (103.6 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
-- [`public/zh/js/app.js`](../public/zh/js/app.js) (749.2 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
+- [`public/zh/js/app.js`](../public/zh/js/app.js) (754.9 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/zh/js/chinese_converter.js`](../public/zh/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/zh/m/js/mobile.js`](../public/zh/m/js/mobile.js) (101.1 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
-- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (60.2 KB): `WECHAT_ARTICLES_DATA`
+- [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (34.9 KB): `WECHAT_ARTICLES_DATA`
 
 ### 独立财经内参与 OKX 交易信号子系统 (Isolated Finance Wire & OKX Feed)
 *11 路付费财经信源隔离抓取、零接口费新闻质量评分（news_quality_scorer）、FINANCE_API_KEY 独立研判、A+B 混合去重本地 OKX 信号接口与不公开独立网页。*
@@ -261,34 +261,34 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`331.7 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`20.07 MB`)
-- **`data/archive_news.json`** (`77.49 MB`)
-- **`data/curated_column_highlights.json`** (`41.7 KB`)
+- **`data/archive_celebrity.json`** (`20.13 MB`)
+- **`data/archive_news.json`** (`77.58 MB`)
+- **`data/curated_column_highlights.json`** (`48.9 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/gemini_models.json`** (`1.4 KB`)
 - **`data/github_stars_history.json`** (`167.3 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
-- **`data/knowledge_graph.json`** (`104.4 KB`)
-- **`data/latest_news.json`** (`26.35 MB`)
-- **`data/latest_wechat.json`** (`60.1 KB`)
-- **`data/master_archive.json`** (`90.82 MB`)
-- **`data/processed_news_ledger.json`** (`16.64 MB`)
+- **`data/knowledge_graph.json`** (`104.8 KB`)
+- **`data/latest_news.json`** (`26.13 MB`)
+- **`data/latest_wechat.json`** (`34.8 KB`)
+- **`data/master_archive.json`** (`91.10 MB`)
+- **`data/processed_news_ledger.json`** (`16.66 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`27.5 KB`)
-- **`public/data/latest_news.json`** (`715.5 KB`)
+- **`data/topic_focus.json`** (`24.3 KB`)
+- **`public/data/latest_news.json`** (`738.2 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.69 MB`)
-- **`data/finance/finance_ledger.json`** (`13.27 MB`)
-- **`data/finance/finance_signals.jsonl`** (`63.7 KB`)
-- **`data/finance/finance_signals_feed.json`** (`65.4 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.54 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`65.4 KB`)
+- **`data/finance/archive_finance_news.json`** (`12.68 MB`)
+- **`data/finance/finance_ledger.json`** (`13.28 MB`)
+- **`data/finance/finance_signals.jsonl`** (`62.5 KB`)
+- **`data/finance/finance_signals_feed.json`** (`64.2 KB`)
+- **`data/finance/latest_finance_news.json`** (`3.53 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`64.2 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.51 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `56.24 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `56.34 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 
