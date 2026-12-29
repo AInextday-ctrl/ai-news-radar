@@ -268,7 +268,8 @@ def sanitize_editorial_text_fields(item: Dict[str, Any], clean_lead: str = "") -
                 author = str(item.get("author") or "YouTube").strip()
                 csv = f"{author} 深度实操拆解：全方位演示前沿技术架构、代码实测与核心工作流落地指南。"
         bad_trunc = bool(re.search(r"(?:\.\.\.|…)\s*$", csv)) or is_truncated_paragraph(csv)
-        if _is_bad_editorial_text(csv) or _is_noise_para(csv):
+        is_caption_summary = bool(re.search(r"\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration|File)\b", sv, re.I))
+        if is_caption_summary or _is_bad_editorial_text(csv) or _is_noise_para(csv):
             fb = effective_zh_lead if is_zh_s else effective_lead
             csv = _trim_to_complete_sentence(fb, 280) if fb else ""
         elif bad_trunc:
@@ -330,7 +331,11 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"^\s*best\s+.{0,60}\bdeals?\b", re.I),
     re.compile(r"\bevent,\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s+in\s+[A-Z]", re.I),
     re.compile(r"\bmost\s+popular\s+stories\s+of\s+20\d{2}\b", re.I),
-    re.compile(r"\btop\s+global\s+enterprise\s+ai\s+leaders\b.{0,60}\bannual\s+summit\b", re.I),
+    re.compile(r"\b(?:top\s+global\s+enterprise\s+ai\s+leaders|annual\s+summit)\b.{0,60}\bannual\s+summit\b", re.I),
+    # 2026-12-29 audit hardening: newsroom job postings & non-English German decoder duplicates
+    re.compile(r"^\s*(?:senior|staff|lead|principal|associate|deputy|managing|chief)?\s*(?:reporter|writer|editor|correspondent|producer|engineer|product\s+manager|designer|researcher)\s*,\s+[A-Z]", re.I),
+    re.compile(r"\b(?:now\s+hiring|job\s+opening|join\s+our\s+team|we['’]re\s+hiring)\b", re.I),
+    re.compile(r"\b(?:forscher|warum\s+erst|umkrempeln|k[öo]nnte\s+die\s+wirtschaft|k[üu]nstliche\s+intelligenz)\b", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -345,6 +350,9 @@ ROUNDUP_URL_RES = [
     re.compile(r"/news/newsletters?/|/newsletters/20\d{2}/", re.I),
     re.compile(r"/news_sitemap\.xml|pornhub", re.I),
     re.compile(r"technologyreview\.com/2026/11/16/(?:1148565|1146070)/", re.I),
+    # 2026-12-29 audit hardening: job postings & German duplicate slugs on the-decoder.com
+    re.compile(r"/(?:careers?|jobs?|open-positions?|senior-reporter-|staff-writer-)(?:/|$|-)", re.I),
+    re.compile(r"the-decoder\.com/[^/]*(?:forscher|warum|koordination|umkrempeln|k[öo]nnte|k[üu]nstliche)", re.I),
 ]
 
 ROUNDUP_BODY_RES = [
@@ -466,7 +474,8 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"^(?:file photo|archive photo|handout photo|editorial image|stock photo):?\s*", re.I),
     re.compile(r"^(?:photo\s+by|image\s+courtesy\s+of|courtesy\s+of)\s+[A-Za-z0-9\s,\./\-]{3,60}$", re.I),
     re.compile(r"\b(?:image|photo|illustration|chart|graphic)\s+courtesy\s+of\b", re.I),
-    re.compile(r"\bREUTERS/[A-Z][A-Za-z\s,\.\-]{2,40}$"),
+    re.compile(r"\bREUTERS/[A-Z][A-Za-z\s,\.\-]{2,40}(?:/(?:File\s+Photo|Illustration|File))?(?:\s*\([^)]{0,160}\))?\s*$", re.I),
+    re.compile(r"\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration)\b", re.I),
     re.compile(r"\|\s*(?:Bloomberg|Reuters|Getty Images|AP Photo)\b(?:\s+By\s+[A-Za-z\s,\.\-&]{3,60})?$", re.I),
     re.compile(r",?\s*in a (?:company\s+)?(?:handout\s+)?portrait released by the company(?:\s+in\s+\d{4})?(?:\.|$)", re.I),
     re.compile(r",?\s*in a (?:company\s+)?(?:handout\s+)?photo(?:graph)?(?:\s+released by\s+.*?)?(?:\.|$)", re.I),
@@ -623,6 +632,16 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"^\s*#{1,4}\s*.*?\$\d+\.\d{2}\s*\([^)]*(?:playstation|xbox|switch|pc|steam)[^)]*\)\s*$", re.I),
     re.compile(r"^\s*#{1,4}\s*\d+\s+(?:horrific|craziest|shocking|best|worst)\s+.{0,45}\b(?:crimes|movies|gifts|deals)\b", re.I),
     re.compile(r"\bto\s+view\s+this\s+video\s+please\s+enable\s+javascript\b", re.I),
+    # 2026-12-29 audit hardening: Zerohedge Durden Dispatch, WaPo inline signup, BI reporter tip-line
+    re.compile(r"\bthe\s+durden\s+dispatch\s+lands\s+every\s+morning\b", re.I),
+    re.compile(r"^\s*the\s+move\s+happened\s+while\s+you\s+weren['’]t\s+looking\.?\s*$", re.I),
+    re.compile(r"\bfree\.\s*one\s+email\s+a\s+day\.\s*unsubscribe\s+anytime\.?", re.I),
+    re.compile(r"\bsign\s+up\s+now\s+and\s+get\s+a\s+curated\s+daily\s+recap\b", re.I),
+    re.compile(r"\byou['’]ve\s+enjoyed\s+several\s+articles\s+so\s+far\.\s*clearly\s+we\s+must\s+be\s+doing\s+something\s+right\b", re.I),
+    re.compile(r"\bthe\s+next\s+one\s+lands\s+in\s+your\s+inbox\s+tomorrow\s+morning\b", re.I),
+    re.compile(r"\b(?:news\s+and\s+advice|advice\s+and\s+tips|briefing\s+and\s+analysis)\.\s*sign\s+up\s+for\s+free\.?\s*$", re.I),
+    re.compile(r"^\s*have\s+a\s+tip\?\s*contact\s+(?:this\s+reporter|our\s+reporters|us)\b", re.I),
+    re.compile(r"\bover\s+text,\s*signal,\s*telegram,\s*or\s+whatsapp\s+at\s+\d{3}[\s\-]\d{3}[\s\-]\d{4}\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -661,6 +680,9 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\blog\s+in\s+to\s+read\s+the\s+full\s+article\b", re.I),
     re.compile(r"\bits\s+full\s+text\s+sits\s+behind\s+a\s+paywall\b|\bcould\s+not\s+be\s+read\s+for\s+this\s+piece\b|\bnot\s+established:\s+any\b.*?\bwithout\s+the\s+paywalled\s+text\b", re.I),
     re.compile(r"\bmy\s+alerts\s+is\s+a\s+service\s+for\s+subscribers\b|\bplease\s+login\s+or\s+subscribe\s+in\s+order\s+to\s+use\s+my\s+alerts\b", re.I),
+    # 2026-12-29 audit hardening: Bloomberg cookie consent gate leaked into body
+    re.compile(r"^\s*some\s+features\s+on\s+this\s+page\s+require\s+cookie\s+consent\s+to\s+load\.?\s*$", re.I),
+    re.compile(r"^\s*please\s+update\s+your\s+cookie\s+preferences\s+to\s+continue\.?\s*$", re.I),
 ]
 
 WATERMARK_OR_CLI_NOISE_INDICATORS = [
@@ -831,6 +853,9 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"\s*\b(?:NATURALGAS|BRENT|CRUDE|WTI|GOLD|SILVER|COPPER|EURUSD|GBPUSD|USDJPY|SPX|NDX|DJI)1!\s*"), " ", "1!"),
     (re.compile(r"\([^)]{0,40}\b(?:Alamy|Getty|PA|Reuters|AP)\b[^)]{0,30}\)\s*[A-Z][a-z]+\s+[A-Z][a-z]+\s*\d+\s+(?:minutes?|hours?|days?)\s+ago\s*", re.I), " ", "ago"),
     (re.compile(r"\s*For\s+an\s+interview\s+story,\s*click\s+here\.?\s*$", re.I), "", "click here"),
+    # 2026-12-29 inline Reuters photo caption + correction notice stripping
+    (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration)(?:\s*\([^)]{0,160}\))?\s*", re.I), " ", "reuters/"),
+    (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/File\s*$", re.I), "", "reuters/"),
 )
 
 _CREDIT_KEY_HINT_RE = re.compile(r"(?:image|photo|picture|illustration|图片来源|图片说明|图片署名|图源|摄影)", re.I)
@@ -1543,7 +1568,16 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\bprizes?\s+up\s+to\s+(?:us)?\$\d[\d,]*\b|"
     r"\b\d+\s+prizes?\s+in\s+total\b|"
     r"\bsend\s+it\s+to\s+(?:claude|chatgpt|gpt)\s+now,\s*or\s+delete\s+it\s+forever\b|"
-    r"\bqr\s*=\s*full\s+skill\b)",
+    r"\bqr\s*=\s*full\s+skill\b|"
+    # 2026-12-29 audit hardening: cash-prize contests, standalone SaaS "Try it:" CTAs, price comparison ads, waitlist UTM links
+    r"\$\d[\d,]*\s+in\s+(?:cash\s+)?prizes\b|"
+    r"\bgrand\s+prize\b|"
+    r"\$\d[\d,]*\s+worth\s+of\s+(?:creative\s+)?credits\b|"
+    r"\bcompete\s+for\s+\$\d[\d,]*\s+in\s+ip\s+development\b|"
+    r"(?:^|\n|\s)try\s+it\s*:\s*https?://|"
+    r"\bwe\s+compared\s+standard\s+prices\s+at\s+\d+\s+places\b|"
+    r"utm_campaign=sales\b.{0,120}#waitlist\b|"
+    r"#waitlist\b)",
     re.I,
 )
 
@@ -1565,7 +1599,10 @@ X_B2B_SALES_PITCH_RE = re.compile(
 X_CRYPTO_WEB3_RE = re.compile(
     r"(\b(?:crypto|web3|blockchain|on[- ]?chain|nft|nfts|memecoin|airdrop|tokenomics|"
     r"presale|whitelist\s+mint|free\s+mint|cashtag|pump\.fun|make\.fun|dex)\b|"
-    r"\$(?:sol|eth|btc|xrp|pepe)\b|"
+    r"\$(?:sol|eth|btc|xrp|pepe|tao)\b|"
+    r"#bitcoin\b|"
+    r"\bundervalued\s+ai\s+trade\b|"
+    r"\bagainst\s+#?bitcoin\b|"
     r"\bgive\s+away\b.*\bnft\b|"
     r"\bgenesis\s+(?:raffle|collection)\b|"
     r"\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol|teneo_protocol)\b)",

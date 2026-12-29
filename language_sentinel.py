@@ -130,9 +130,15 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
             if bad in zh:
                 zh = zh.replace(bad, good)
                 fixed.append(f"brand:{bad}->{good}")
-    if re.search(r"\bclaude\b", en, re.I) and "克劳德资助" in zh:
-        zh = zh.replace("克劳德资助", "Claude 资助")
-        fixed.append("brand:克劳德资助->Claude 资助")
+        if re.search(r"\banthropic\s+engineer\b", en, re.I) and not re.search(r"\bhuman\s+engineer\b", en, re.I) and "人类工程师" in zh:
+            zh = zh.replace("人类工程师", "Anthropic 工程师")
+            fixed.append("brand:人类工程师->Anthropic 工程师")
+        if re.search(r"\banthropic\s+updated\b", en, re.I) and not re.search(r"\bhuman\w*\s+updated\b", en, re.I) and "人类更新了" in zh:
+            zh = zh.replace("人类更新了", "Anthropic 更新了")
+            fixed.append("brand:人类更新了->Anthropic 更新了")
+    if re.search(r"\bclaude\b", en, re.I) and "克劳德" in zh:
+        zh = zh.replace("克劳德", "Claude")
+        fixed.append("brand:克劳德->Claude")
     if (re.search(r"\bgemini\b", en, re.I) or re.search(r"google\s*ai|google\s*blog|谷歌|人工智能|前沿|模型", zh, re.I)) and "双子座" in zh:
         zh = zh.replace("双子座", "Gemini")
         fixed.append("brand:双子座->Gemini")
@@ -648,7 +654,18 @@ if __name__ == "__main__":
             continue
         with open(test_file, "r", encoding="utf-8") as f:
             d = json.load(f)
-        items = d.get("items") or [it for cat in d.get("grouped", {}).values() if isinstance(cat, list) for it in cat]
+        _raw_items = d.get("items") or [it for cat in d.get("grouped", {}).values() if isinstance(cat, list) for it in cat]
+        items = []
+        _seen_flat_ids = set()
+        for _it in _raw_items:
+            if not isinstance(_it, dict):
+                continue
+            _fid = str(_it.get("id") or "").strip()
+            if _fid and _fid in _seen_flat_ids:
+                continue
+            if _fid:
+                _seen_flat_ids.add(_fid)
+            items.append(_it)
         if verify_only:
             violations = 0
             for idx, it in enumerate(items):
@@ -761,13 +778,41 @@ if __name__ == "__main__":
                         for it in d["top_three"]
                     ]
             else:
-                d["items"] = cleaned
+                # Deduplicate cleaned items by id so grouped.celebrity never absorbs viral_posts twins
+                deduped_cleaned = []
+                _seen_clean_ids = set()
+                for _cit in cleaned:
+                    if not isinstance(_cit, dict):
+                        continue
+                    _cid = str(_cit.get("id") or "").strip()
+                    if _cid and _cid in _seen_clean_ids:
+                        continue
+                    if _cid:
+                        _seen_clean_ids.add(_cid)
+                    deduped_cleaned.append(_cit)
+                d["items"] = deduped_cleaned
                 if "grouped" in d and isinstance(d["grouped"], dict):
                     for cat_k in d["grouped"]:
                         if isinstance(d["grouped"][cat_k], list):
-                            d["grouped"][cat_k] = [it for it in cleaned if it.get("category") == cat_k]
+                            if cat_k == "viral_posts":
+                                _vp_out = []
+                                _vp_counts = {}
+                                for _vit in deduped_cleaned:
+                                    if not (_vit.get("sub_category") == "viral_post" or (_vit.get("category") == "celebrity" and _vit.get("is_viral"))):
+                                        continue
+                                    _vh = str(_vit.get("author_handle") or _vit.get("author") or "").strip().lower().lstrip("@")
+                                    if _vh:
+                                        if _vp_counts.get(_vh, 0) >= 2:
+                                            continue
+                                        _vp_counts[_vh] = _vp_counts.get(_vh, 0) + 1
+                                    _vp_out.append(_vit)
+                                d["grouped"][cat_k] = _vp_out
+                            else:
+                                d["grouped"][cat_k] = [it for it in deduped_cleaned if it.get("category") == cat_k]
 
-            with open(test_file, "w", encoding="utf-8") as f:
+            _tmp_path = f"{test_file}.tmp"
+            with open(_tmp_path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+            os.replace(_tmp_path, test_file)
             print(f"🎉 质检与自愈完成并已写回 (轻量化无空白压缩): {test_file}")
 

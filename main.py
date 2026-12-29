@@ -4090,11 +4090,24 @@ def save_news(items: list):
     # 保证在极端冷启动或外部源更新停滞时，首页与专栏不至于空白（填充时同样坚决杜绝 > 48 小时的旧内容）
     news_recent = [it for it in recent_items if it.get("category") == "news"]
     if len(news_recent) < 80:
+        from crawlers.content_filters import is_low_value_roundup_or_promo as _is_roundup_bf, is_news_ai_relevant as _is_ai_bf
         extra_news = [
             it for it in historical_items 
             if it.get("category") == "news" 
             and get_it_key(it) not in recent_keys 
             and (now_ts - parse_time_for_sort(it)) <= 7 * 86400
+            and not _is_roundup_bf(
+                title=str(it.get("title_en") or it.get("title") or ""),
+                url=str(it.get("url") or ""),
+                body=str(it.get("article_content_en") or it.get("article_content") or ""),
+                summary=str(it.get("summary_en") or it.get("summary") or ""),
+            )
+            and _is_ai_bf(
+                title=str(it.get("title_en") or it.get("title") or ""),
+                summary=str(it.get("summary_en") or it.get("summary") or ""),
+                url=str(it.get("url") or ""),
+                source=str(it.get("source") or ""),
+            )
         ][:(80 - len(news_recent))]
         for it in extra_news:
             recent_items.append(it)
@@ -4135,6 +4148,7 @@ def save_news(items: list):
             if (it.get("sub_category") == "viral_post" or (it.get("category") == "celebrity" and it.get("is_viral"))) 
             and get_it_key(it) not in recent_keys 
             and (now_ts - parse_time_for_sort(it)) <= MAX_HOMEPAGE_SECONDS
+            and is_meaningful_tweet(it)
         ][:(20 - len(viral_recent))]
         for it in extra_viral:
             recent_items.append(it)
@@ -4286,34 +4300,35 @@ def save_news(items: list):
     try:
         from language_sentinel import run_pipeline_language_audit
         recent_final, _ = run_pipeline_language_audit(recent_final)
-        # 严格按 ID 与新闻规范化标题去重，杜绝 grouped.celebrity / items 重复及 Google News 镜像重录
-        deduped_recent = []
-        seen_rf_ids = set()
-        seen_news_titles = set()
-        for it in recent_final:
-            iid = str(it.get("id") or "").strip()
-            if iid and iid in seen_rf_ids:
-                continue
-            if it.get("category") == "news":
-                nt = re.sub(r"\W+", " ", str(it.get("title") or "").lower()).strip()
-                if len(nt) >= 20 and nt in seen_news_titles:
-                    continue
-                if len(nt) >= 20:
-                    seen_news_titles.add(nt)
-            if iid:
-                seen_rf_ids.add(iid)
-            deduped_recent.append(it)
-        recent_final = deduped_recent
-        latest_payload["total_count"] = len(recent_final)
-        # 同步更新 latest_payload 中的分类列表与全网爆帖列表
-        for cat_k in CATEGORIES:
-            cat_items = [it for it in recent_final if it.get("category") == cat_k]
-            latest_payload["grouped"][cat_k] = cat_items
-
-        viral_list = _cap_viral_by_author(recent_final, max_per_author=2)
-        latest_payload["grouped"]["viral_posts"] = viral_list
     except Exception as e:
         print(f"⚠️ [language_sentinel] 自动质检异常: {e}")
+
+    # 严格按 ID 与新闻规范化标题去重，始终执行，杜绝 grouped.celebrity / items 重复及 Google News 镜像重录
+    deduped_recent = []
+    seen_rf_ids = set()
+    seen_news_titles = set()
+    for it in recent_final:
+        iid = str(it.get("id") or "").strip()
+        if iid and iid in seen_rf_ids:
+            continue
+        if it.get("category") == "news":
+            nt = re.sub(r"\W+", " ", str(it.get("title") or "").lower()).strip()
+            if len(nt) >= 20 and nt in seen_news_titles:
+                continue
+            if len(nt) >= 20:
+                seen_news_titles.add(nt)
+        if iid:
+            seen_rf_ids.add(iid)
+        deduped_recent.append(it)
+    recent_final = deduped_recent
+    latest_payload["total_count"] = len(recent_final)
+    # 同步更新 latest_payload 中的分类列表与全网爆帖列表
+    for cat_k in CATEGORIES:
+        cat_items = [it for it in recent_final if it.get("category") == cat_k]
+        latest_payload["grouped"][cat_k] = cat_items
+
+    viral_list = _cap_viral_by_author(recent_final, max_per_author=2)
+    latest_payload["grouped"]["viral_posts"] = viral_list
 
     # 🖼️ 场景落地工具缩略图本地化与高清 16:9 画幅适配引擎 (杜绝出现暗黑纯图标占位符)
     try:

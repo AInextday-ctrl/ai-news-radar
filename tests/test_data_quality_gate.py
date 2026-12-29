@@ -743,9 +743,21 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("nl_odd_lots_algo_roundtables", re.compile(r"\bhello\s+and\s+welcome\s+to\s+the\s+newsletter,\s+a\s+grab\s+bag\s+of\s+daily\s+content\b|\bthis\s+story\s+originally\s+appeared\s+in\s+the\s+algorithm,\s+our\s+weekly\s+newsletter\b|\bin\s+our\s+subscriber-only\s+series,\s*roundtables\b|\bgift\s+articles\s+to\s+anyone\s+you\s+choose\s+each\s+month\s+when\s+you\s+subscribe\b|\bsubscribe\s+to\s+lbc\s+catch\s+up\s+plus\b|\bmy\s+alerts\s+is\s+a\s+service\s+for\s+subscribers\b|\bsign\s+in\s+to\s+manage\s+your\s+newsletters\b|\bua\.news\s+telegram\s+channel\b|\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b|\bsorry,\s+there\s+are\s+no\s+recent\s+results\s+for\s+popular\s+(?:images|videos|commented\s+articles)\b", re.I)),
         ("synd_commission_seeking_alpha", re.compile(r"\bwhen\s+you\s+buy\s+through\s+links\s+on\s+our\s+articles,?.{0,80}\bmay\s+earn\s+a\s+commission\b|\bseeking\s+alpha\s+is\s+intended\s+for\s+information\s+purposes\s+only\b|\bthis\s+article\s+is\s+for\s+informational\s+purposes\s+only\s+and\s+does\s+not\s+constitute\s+investment\s+advice\b", re.I)),
         ("glued_widget_and_photo", re.compile(r"\bAI-generated\s+illustration\s+Key\s+Points\b|\bREUTERS/[A-Za-z\s.\-']+/(?:Illustration|File\s+Photo)\b|\bPhotograph\s*:\s*[A-Za-z\s.\-']+\s*/\s*(?:Getty\s+Images|AFP|Reuters|AP|Bloomberg)\b|\bNATURALGAS1!\b", re.I)),
+        # 2026-12-29 audit hardening: Zerohedge Durden Dispatch, cookie consent, WaPo inline signup, BI tip-line, inline REUTERS file photo
+        ("zerohedge_durden_dispatch", re.compile(r"\bthe\s+durden\s+dispatch\s+lands\s+every\s+morning\b|\bfree\.\s*one\s+email\s+a\s+day\.\s*unsubscribe\s+anytime\b|\byou['’]ve\s+enjoyed\s+several\s+articles\s+so\s+far\.\s*clearly\s+we\s+must\s+be\s+doing\s+something\s+right\b|\bthe\s+next\s+one\s+lands\s+in\s+your\s+inbox\s+tomorrow\s+morning\b", re.I)),
+        ("cookie_consent_gate", re.compile(r"some\s+features\s+on\s+this\s+page\s+require\s+cookie\s+consent\s+to\s+load|please\s+update\s+your\s+cookie\s+preferences\s+to\s+continue", re.I)),
+        ("wapo_signup_free", re.compile(r"\b(?:news\s+and\s+advice|advice\s+and\s+tips|briefing\s+and\s+analysis)\.\s*sign\s+up\s+for\s+free\b", re.I)),
+        ("reporter_tipline_footer", re.compile(r"\bhave\s+a\s+tip\?\s*contact\s+(?:this\s+reporter|our\s+reporters|us)\b|\bover\s+text,\s*signal,\s*telegram,\s*or\s+whatsapp\s+at\s+\d{3}[\s\-]\d{3}[\s\-]\d{4}\b", re.I)),
+        ("reuters_caption_inline", re.compile(r"\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration|File)\b", re.I)),
     ]
 
     leak_hits = []
+    # Ensure grouped.news and grouped.celebrity carry zero duplicate IDs (guards against viral_posts merge regression)
+    for _dup_cat in ("news", "celebrity"):
+        _arr = grouped.get(_dup_cat) or []
+        _ids = [str(x.get("id") or "") for x in _arr if isinstance(x, dict) and x.get("id")]
+        if len(_ids) != len(set(_ids)):
+            leak_hits.append(f"dup_ids:{_dup_cat}({len(_ids) - len(set(_ids))})")
     # Check AI public items
     for cat_k, cat_arr in grouped.items():
         if not isinstance(cat_arr, list):
