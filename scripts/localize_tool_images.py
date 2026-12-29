@@ -474,8 +474,10 @@ def main():
 
     if os.path.exists(master_path):
         update_tools_list(master_data.get('items', []))
-        with open(master_path, 'w', encoding='utf-8') as f:
-            json.dump(master_data, f, ensure_ascii=False, indent=2)
+        tmp_master = f"{master_path}.tmp"
+        with open(tmp_master, 'w', encoding='utf-8') as f:
+            json.dump(master_data, f, ensure_ascii=False, separators=(',', ':'))
+        os.replace(tmp_master, master_path)
 
     elapsed = time.time() - start_time
     total_files = len(os.listdir(OUTPUT_DIR))

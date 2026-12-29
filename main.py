@@ -4065,6 +4065,7 @@ def save_news(items: list):
     recent_items = []
     historical_items = []
 
+    from crawlers.content_filters import is_low_value_roundup_or_promo as _is_roundup_main
     for it in all_master_items:
         evaluate_dynamic_pinned_status(it)
         ts = parse_time_for_sort(it)
@@ -4076,6 +4077,15 @@ def save_news(items: list):
             if not is_meaningful_tweet(it):
                 continue
             is_fresh_homepage = (diff <= 86400 or bool(it.get("is_pinned")) or is_tibo_reset_tweet(it, now_ts)) and (diff >= -300)
+        elif cat == "news":
+            if it.get("is_filtered_out") or _is_roundup_main(
+                title=str(it.get("title_en") or it.get("title") or ""),
+                url=str(it.get("url") or ""),
+                body=str(it.get("article_content_en") or it.get("article_content") or ""),
+                summary=str(it.get("summary_en") or it.get("summary") or ""),
+            ):
+                continue
+            is_fresh_homepage = (diff <= MAX_HOMEPAGE_SECONDS) or bool(it.get("is_pinned"))
         else:
             is_fresh_homepage = (diff <= MAX_HOMEPAGE_SECONDS) or bool(it.get("is_pinned"))
 
