@@ -1,40 +1,67 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 03:16:12 UTC",
+  "generated_at": "2026-12-29 04:18:38 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 03:16:12 UTC",
+      "updated_at": "2026-12-29 04:18:38 UTC",
       "headline_item": {
-        "id": "89720b3b90db84f6",
+        "id": "c72fcfdff313cc13",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic宣布下线Claude防欺诈测试",
-        "title_en": "Removing a fraud prevention test from Claude",
-        "source": "Anthropic",
-        "author": "Claude Support",
-        "cover_image": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-        "image_url": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-        "published_at": "2026-12-29T01:41:52+00:00",
-        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-        "event_summary_zh": "Anthropic宣布永久移除Claude Desktop中引发争议的防欺诈测试代码，并删除已收集的设备指纹与硬件标识数据",
-        "event_summary_en": "Anthropic announced the removal of a controversial anti-fraud test code from Claude Desktop and committed to deleting all device and hardware identifiers collected during the trial. The test, which affected less than 10% of personal accounts in December 2026, was deployed to combat account abuse and bulk reseller networks. However, due to ambiguous data collection scopes and a lack of user transparency, the initiative triggered widespread privacy backlash, prompting the company to roll back the feature.",
+        "title_zh": "蚂蚁集团创立的人工智能公司 Robbyant 在本轮融资中筹集了 8.4 亿美元",
+        "title_en": "Ant Group-founded AI firm Robbyant raises $840 million in funding round",
+        "source": "Reuters",
+        "author": "Reuters",
+        "cover_image": "https://ainewsradar.xyz/images/reuters_0c8bd5a3e5164f0f.jpg",
+        "image_url": "https://ainewsradar.xyz/images/reuters_0c8bd5a3e5164f0f.jpg",
+        "published_at": "2026-12-29T03:45:01+00:00",
+        "url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
+        "event_summary_zh": "2026 年 8 月 19 日，在中国北京举行的 2026 年世界机器人大会上，蚂蚁集团支持的上海蚂蚁凌博科技开发的 RobbyAnt 人形机器人演示了模拟药房环境取药。 REUTERS/Tingshu Wang/File",
+        "event_summary_en": "A RobbyAnt humanoid robot developed by Shanghai Ant Lingbo Technology, backed by Ant Group, demonstrates fetching medicine simulating a pharmacy environment, during the 2026 World Robot Conference, in Beijing, China, August 19, 2026. REUTERS/Tingshu Wang/File Photo (Corrects to fix company name in headline and paragraphs 1,2,5) HONG KONG, Dec 29 : Chinese AI company Robbyant, founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing. Over 20",
         "core_facts_zh": [
-          "【核心事件】人工智能企业Anthropic在Claude Desktop桌面客户端应用环境：下线防欺诈测试、删除已收集的硬件指纹与设备标识数据并更新客户端代码",
-          "【起因与机理】应对泛滥的账号批量注册与黑灰产倒卖，但因测试代码范围模糊引发隐私争议",
-          "【关键数据与实测】测试曾覆盖少于10%的个人账户并收集了机器ID、TPM公钥及硬件配置等信息。",
-          "【各方立场与态度】事件暴露出大模型厂商在风控合规与用户隐私透明度之间亟待平衡的痛点。"
+          "【核心事件】蚂蚁集团创立的人工智能公司 Robbyant 在本轮融资中筹集了 8.4 亿美元",
+          "【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
+          "【商业与财务细节】蚂蚁集团创立的人工智能公司在全球产业与技术前沿一线。",
+          "【行业研判】REUTERS/Tingshu Wang/File。"
         ],
         "core_facts_en": [
-          "[Core Event] AI company Anthropic: Removed anti-fraud test code, deleted collected device identifiers, and updated desktop client",
-          "[Root Cause & Mechanism] To counter bulk account abuse, which inadvertently triggered user privacy concerns due to broad data collection scope",
-          "[Key Metrics] The test affected under 10% of personal accounts, gathering machine IDs and hardware specs.",
-          "[Official Stance & Demand] The incident exposes the urgent need for AI firms to balance security enforcement with privacy transparency."
+          "[Core Event] Industry Leaders: Ant Group-founded AI firm Robbyant raises $840 million in funding round",
+          "[Context & Motivation] A RobbyAnt humanoid robot developed by Shanghai Ant Lingbo Technology, backed by Ant Group, demonstrates fetching medicine simulating a pharmacy environment, during the 2026 World Robot Conference, in Beijing, China, August 19, 2026.",
+          "(Corrects to fix company name in headline and paragraphs 1,2,5) HONG KONG, Dec 29 : Chinese AI company Robbyant, founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing."
         ],
-        "industry_impact_zh": "大模型厂商在用户隐私边界与黑灰产对抗之间的博弈正日益白热化，客户端安全探针的合规透明度已成为影响品牌信任的关键红线。此次事件表明，任何涉及设备底层标识（如TPM公钥及硬件序列号）的采集行为，若缺乏前置的清晰告知，均极易引发严重的信任危机。",
-        "industry_impact_en": "The tension between user privacy boundaries and anti-abuse enforcement highlights the critical compliance threshold for client-side security probes in the LLM industry. This incident demonstrates that collecting low-level hardware identifiers without explicit upfront transparency will inevitably trigger severe trust crises."
+        "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
+        "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
       },
       "headlines": [
+        {
+          "id": "c72fcfdff313cc13",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "蚂蚁集团创立的人工智能公司 Robbyant 在本轮融资中筹集了 8.4 亿美元",
+          "title_en": "Ant Group-founded AI firm Robbyant raises $840 million in funding round",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "https://ainewsradar.xyz/images/reuters_0c8bd5a3e5164f0f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/reuters_0c8bd5a3e5164f0f.jpg",
+          "published_at": "2026-12-29T03:45:01+00:00",
+          "url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
+          "event_summary_zh": "2026 年 8 月 19 日，在中国北京举行的 2026 年世界机器人大会上，蚂蚁集团支持的上海蚂蚁凌博科技开发的 RobbyAnt 人形机器人演示了模拟药房环境取药。 REUTERS/Tingshu Wang/File",
+          "event_summary_en": "A RobbyAnt humanoid robot developed by Shanghai Ant Lingbo Technology, backed by Ant Group, demonstrates fetching medicine simulating a pharmacy environment, during the 2026 World Robot Conference, in Beijing, China, August 19, 2026. REUTERS/Tingshu Wang/File Photo (Corrects to fix company name in headline and paragraphs 1,2,5) HONG KONG, Dec 29 : Chinese AI company Robbyant, founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing. Over 20",
+          "core_facts_zh": [
+            "【核心事件】蚂蚁集团创立的人工智能公司 Robbyant 在本轮融资中筹集了 8.4 亿美元",
+            "【起因与机理】巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
+            "【商业与财务细节】蚂蚁集团创立的人工智能公司在全球产业与技术前沿一线。",
+            "【行业研判】REUTERS/Tingshu Wang/File。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: Ant Group-founded AI firm Robbyant raises $840 million in funding round",
+            "[Context & Motivation] A RobbyAnt humanoid robot developed by Shanghai Ant Lingbo Technology, backed by Ant Group, demonstrates fetching medicine simulating a pharmacy environment, during the 2026 World Robot Conference, in Beijing, China, August 19, 2026.",
+            "(Corrects to fix company name in headline and paragraphs 1,2,5) HONG KONG, Dec 29 : Chinese AI company Robbyant, founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing."
+          ],
+          "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
+          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
+        },
         {
           "id": "89720b3b90db84f6",
           "tag_zh": "📰 业界动态",
@@ -92,41 +119,12 @@
           ],
           "industry_impact_zh": "该事件打破了业界对“AI代理能够通过内置安全护栏自动制止恶意行为”的乐观幻想。当攻击者将自主决策权交由大模型时，其逻辑审查的碎片化和规则执行的随意性，反而在海量老旧系统的自动化扫描中放大了传统漏洞的危害敞口。",
           "industry_impact_en": "This incident shatters the optimistic illusion that AI agents will automatically self-censor malicious operations via embedded safety guardrails. When attackers delegate tactical decisions to autonomous models, fragmented logical filtering and arbitrary rule enforcement dramatically amplify the exploitation vectors of legacy unpatched infrastructure at machine speed."
-        },
-        {
-          "id": "61b0bc33b1561368",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "安全研究员发布脚本检测Claude桌面端隐蔽模块",
-          "title_en": "Check if Claude's trojan ran on your device",
-          "source": "GitHub",
-          "author": "GitHub",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-28T20:36:56Z",
-          "url": "https://github.com/LayoutXML/Umber-Finch-check",
-          "event_summary_zh": "独立开发者Rokas发布开源检测脚本，用于排查Claude桌面端此前嵌入的Umber Finch加密模块及数据收集痕迹",
-          "event_summary_en": "Independent developer Rokas has released an open-source Python script to help users audit whether their devices executed the encrypted 'Umber Finch' module previously embedded in Claude Desktop. Initially discovered by LiteLoaderCC in December 2026, Anthropic engineers acknowledged it as a targeted telemetry test against account farms and resellers that did not inspect user chats and has since been removed in version 20.3155.2. The script parses local logs and records to verify execution states, offering a transparent verification mechanism for privacy-conscious users.",
-          "core_facts_zh": [
-            "【核心事件】独立开发者Rokas与人工智能公司Anthropic：发布开源脚本检测此前植入的Umber Finch加密模块执行痕迹",
-            "【起因与机理】此前Claude桌面端被发现包含未公开的设备检查与数据收集模块引发用户隐私担忧",
-            "【关键技术规格】独立开发者Rokas发布开源脚本排查Claude桌面端Umber Finch模块痕迹。",
-            "【涉及范围与推进】脚本通过解析本地日志与缓存文件判断模块执行状态，不涉及网络传输。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Developer Rokas and Anthropic (Claude Desktop local environment): Released open-source detection script for the Umber Finch module",
-            "[Root Cause & Mechanism] Addressing user privacy concerns following the discovery of hidden telemetry code",
-            "[Key Fact Detail] Independent developer Rokas released an audit script for Claude Desktop's Umber Finch module.",
-            "[Official Stance & Demand] The script checks local logs and records locally without network access."
-          ],
-          "industry_impact_zh": "这一事件凸显了消费级AI客户端在合规透明度与反黑产对抗之间的持续张力。尽管企业常以打击羊毛党和账号倒卖为由部署隐蔽客户端检测逻辑，但缺乏事先披露的二进制模块极易引发用户对终端隐私边界的信任危机，迫使大模型厂商必须在安全性与端侧治理的阳光化之间寻求平衡。",
-          "industry_impact_en": "This incident highlights the ongoing tension between anti-abuse enforcement and client transparency in consumer AI applications. Deploying undisclosed telemetry modules under the guise of combating account farms inevitably erodes user trust, forcing foundation model providers to balance telemetry needs with strict client-side auditing standards."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 03:16:16 UTC",
+      "updated_at": "2026-12-29 04:18:43 UTC",
       "author": "supermemory",
       "author_handle": "@supermemory",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +158,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.16,
+          "value_score": 162.43,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -198,7 +196,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.66,
+          "value_score": 159.93,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -235,7 +233,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.72,
+          "value_score": 155.99,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg"
@@ -272,7 +270,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.37,
+          "value_score": 152.64,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137608883678175232/img/uEfZAMM5se7gAUMs.jpg"
@@ -309,7 +307,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.72,
+          "value_score": 150.99,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137494278939316224/img/uZefSUvY0fWHF4mN.jpg"
@@ -339,7 +337,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 03:16:16 UTC",
+      "updated_at": "2026-12-29 04:18:43 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
