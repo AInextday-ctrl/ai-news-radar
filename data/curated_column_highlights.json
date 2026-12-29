@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 21:13:51 UTC",
+  "generated_at": "2026-12-29 22:16:03 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 21:13:51 UTC",
+      "updated_at": "2026-12-29 22:16:03 UTC",
       "headline_item": {
-        "id": "b45b2454572d703a",
+        "id": "eb0ddd6f3d5a5777",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI编码智能体漏洞引发供应链警示",
-        "title_en": "Oh My Pi maintainers missed their AI bot’s request to review a security fix. A researcher exploited the flaw 26 days later.",
-        "source": "VentureBeat",
-        "author": "Bryson Masse",
-        "cover_image": "/images/venturebeat_4791cefaf8b9.jpg",
-        "image_url": "/images/venturebeat_4791cefaf8b9.jpg",
-        "published_at": "2026-12-29T21:03:13+00:00",
-        "url": "https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later",
-        "event_summary_zh": "开源AI编码代理Oh My Pi维护者漏掉安全性修复合并请求，26天后被研究员利用获取项目最高权限",
-        "event_summary_en": "Open-source coding agent Oh My Pi suffered a security lapse when maintainers missed a pull request from its AI review bot regarding a root privilege flaw. Twenty-six days later, security researcher Rad Kawar exploited the flaw in an authorized test to directly modify the project's main branch. Cybersecurity experts emphasize that AI review agents must be restricted to read-only access to prevent unauthorized changes to production environments.",
+        "title_zh": "Meta AI主管王弢私下直言AI将取代人类",
+        "title_en": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+        "source": "The New York Times",
+        "author": "Cade Metz",
+        "cover_image": "https://ainewsradar.xyz/images/nyt_17020e8c4a2c157f.jpg",
+        "image_url": "https://ainewsradar.xyz/images/nyt_17020e8c4a2c157f.jpg",
+        "published_at": "2026-12-29T21:15:04+00:00",
+        "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+        "event_summary_zh": "Meta AI负责人王弢在私密聚会上表示AI终将取代人类劳动力，并引发关于科技巨头垄断经济的讨论",
+        "event_summary_en": "Alexandr Wang, head of Meta Superintelligence Labs, stated at a private Silicon Valley retreat that AI will eventually surpass and replace human labor, making traditional business models obsolete. He noted he joined Meta because its technology would soon control the global economy, characterizing major tech labs as systemic entities reshaping societal structures.",
         "core_facts_zh": [
-          "【核心事件】安全研究员Rad Kawar与Oh My Pi项目维护者Can Bölük及Meehir Patel：维护者遗漏了AI代码审查机器人的合并请求，导致26天后研究员利用未修复的容器root特权漏洞成功篡改主分支",
-          "【起因与机理】AI智能体生成的安全修复未能及时获得人工审核，且审核机器人具备过高的写入权限",
-          "【关键技术规格】AI代码审查机器人标记漏洞修复但遭遇维护者遗漏。",
-          "【核心诉求与态度】行业专家呼吁限制AI审核代理权限为只读以防范自动化越权。"
+          "【核心事件】Meta Superintelligence Labs负责人 王弢在硅谷初创企业创始人私密闭门聚会：直言AI将取代人类劳动力并掌控全球经济，引发对科技巨头垄断的思考",
+          "【起因与机理】探讨前沿AI对未来社会与资本主义经济结构的颠覆性影响",
+          "【核心事实细节】Meta AI负责人王弢在私下闭门会议中预测AI将取代人类创业者与劳动力。",
+          "【各方立场与态度】揭示了头部AI巨头可能掏空传统人类经济结构的深层忧虑。"
         ],
         "core_facts_en": [
-          "[Core Event] Security researcher Rad Kawar and Oh My Pi maintainers Can Bölük and Meehir Patel: Maintainers missed an AI-flagged pull request, allowing a researcher to exploit the container root privilege flaw and modify the main branch 26 days later",
-          "[Root Cause & Mechanism] AI-generated security fixes lacked timely human oversight and review bots held excessive write permissions",
-          "[Regulatory & Investigation Focus] AI code review bot flagged security fix but maintainers missed the request.",
-          "[Official Stance & Demand] Industry experts urge restricting AI review agents to read-only permissions."
+          "[Core Event] Alexandr Wang, Head of Meta Superintelligence Labs: Stated that AI will replace human labor and control the global economy, raising concerns over corporate dominance",
+          "[Root Cause & Mechanism] Addressing the disruptive impacts of advanced AI on capitalist economic structures",
+          "[Key Fact Detail] Meta AI chief predicted AI will replace human entrepreneurs and labor force in private remarks.",
+          "[Key Position & Outlook] Highlighted deep concerns over tech giants hollowing out traditional human economic structures."
         ],
-        "industry_impact_zh": "随着AI编码代理直接介入生产级代码合并，自动化工作流正在暴露出传统CI/CD流水线未曾预料的权限越界隐患。该事件凸显出限制AI代理仅拥有“只读审查”权限、杜绝其自动接管特权分支的工程合规底线至关重要。",
-        "industry_impact_en": "As AI coding agents increasingly integrate into production code pipelines, automated workflows expose unprecedented privilege-escalation risks. This incident underscores the critical engineering necessity of enforcing read-only constraints on AI reviewers to prevent autonomous privilege abuse."
+        "industry_impact_zh": "该言论罕见地撕开了头部AI实验室对内对外的双重叙事：一方面科技巨头在公开场合强调“赋能人类”，另一方面核心技术掌权者在私下深知其产品将带来极端的产业出清与权力集中。这种认知错位凸显了AGI竞争本质上是一场争夺终极经济主导权的零和博弈。",
+        "industry_impact_en": "This statement exposes the dual narrative of leading AI labs: publicly emphasizing human empowerment while privately acknowledging the extreme industrial consolidation and power concentration their technologies will cause. Such cognitive dissonance highlights that the AGI race is fundamentally a zero-sum game for ultimate economic dominance."
       },
       "headlines": [
+        {
+          "id": "eb0ddd6f3d5a5777",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Meta AI主管王弢私下直言AI将取代人类",
+          "title_en": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+          "source": "The New York Times",
+          "author": "Cade Metz",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_17020e8c4a2c157f.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_17020e8c4a2c157f.jpg",
+          "published_at": "2026-12-29T21:15:04+00:00",
+          "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+          "event_summary_zh": "Meta AI负责人王弢在私密聚会上表示AI终将取代人类劳动力，并引发关于科技巨头垄断经济的讨论",
+          "event_summary_en": "Alexandr Wang, head of Meta Superintelligence Labs, stated at a private Silicon Valley retreat that AI will eventually surpass and replace human labor, making traditional business models obsolete. He noted he joined Meta because its technology would soon control the global economy, characterizing major tech labs as systemic entities reshaping societal structures.",
+          "core_facts_zh": [
+            "【核心事件】Meta Superintelligence Labs负责人 王弢在硅谷初创企业创始人私密闭门聚会：直言AI将取代人类劳动力并掌控全球经济，引发对科技巨头垄断的思考",
+            "【起因与机理】探讨前沿AI对未来社会与资本主义经济结构的颠覆性影响",
+            "【核心事实细节】Meta AI负责人王弢在私下闭门会议中预测AI将取代人类创业者与劳动力。",
+            "【各方立场与态度】揭示了头部AI巨头可能掏空传统人类经济结构的深层忧虑。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Alexandr Wang, Head of Meta Superintelligence Labs: Stated that AI will replace human labor and control the global economy, raising concerns over corporate dominance",
+            "[Root Cause & Mechanism] Addressing the disruptive impacts of advanced AI on capitalist economic structures",
+            "[Key Fact Detail] Meta AI chief predicted AI will replace human entrepreneurs and labor force in private remarks.",
+            "[Key Position & Outlook] Highlighted deep concerns over tech giants hollowing out traditional human economic structures."
+          ],
+          "industry_impact_zh": "该言论罕见地撕开了头部AI实验室对内对外的双重叙事：一方面科技巨头在公开场合强调“赋能人类”，另一方面核心技术掌权者在私下深知其产品将带来极端的产业出清与权力集中。这种认知错位凸显了AGI竞争本质上是一场争夺终极经济主导权的零和博弈。",
+          "industry_impact_en": "This statement exposes the dual narrative of leading AI labs: publicly emphasizing human empowerment while privately acknowledging the extreme industrial consolidation and power concentration their technologies will cause. Such cognitive dissonance highlights that the AGI race is fundamentally a zero-sum game for ultimate economic dominance."
+        },
         {
           "id": "b45b2454572d703a",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "该事件深刻暴露了美国对华出口管制在第三方法域转口贸易中面临的结构性漏洞。随着地缘政治博弈加剧，跨国半导体巨头在寻求增量商业变现与合规底线之间的平衡正变得愈发艰难，并直接将科技领袖置于立法机构的严格问责风暴中心。",
           "industry_impact_en": "This case lays bare structural vulnerabilities in U.S. export controls concerning third-country transshipment loopholes. As geopolitical tensions escalate, multinational semiconductor giants face mounting difficulties in balancing commercial monetization with compliance baselines, thrusting tech leaders into legislative accountability storms."
-        },
-        {
-          "id": "8b4863962bc1d346",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "GitHub匿名用户发布朗兰兹纲领AI辅助证明",
-          "title_en": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's \"grand unified theory\"; an ongoing audit has found no errors",
-          "source": "Scientific American",
-          "author": "Scientific American",
-          "cover_image": "https://static.scientificamerican.com/dam/asset/ab90620c-c71b-4ee9-b6a5-da57a1e99398/shutterstock_2427934567.jpg?m=1798561702.958&w=1200",
-          "image_url": "https://static.scientificamerican.com/dam/asset/ab90620c-c71b-4ee9-b6a5-da57a1e99398/shutterstock_2427934567.jpg?m=1798561702.958&w=1200",
-          "published_at": "2026-12-29T19:45:11+00:00",
-          "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
-          "event_summary_zh": "一名匿名用户在GitHub上发布了数学“大一统理论”朗兰兹纲领的证明，目前审计未发现明显逻辑错误",
-          "event_summary_en": "An anonymous GitHub user posted an AI-assisted proof covering a significant portion of the Langlands program, the so-called \"grand unified theory of mathematics.\" Given the unprecedented complexity and stylistic similarities to Anthropic mathematician Levent Alpöge, industry observers suspect the use of advanced large models for this mathematical breakthrough.",
-          "core_facts_zh": [
-            "【核心事件】匿名GitHub用户在GitHub代码托管平台：发布朗兰兹纲领中关于一般线性群连接的证明文档",
-            "【起因与机理】利用AI能力突破人类数学研究的边界，探索数论与自守形式间的深层关联",
-            "【关键数据与实测】编者注（12/29/26）：这是突发新闻，将会更新。",
-            "【各方立场与态度】若经审计证实，将成为AI在基础理论领域的最重大突破。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anonymous GitHub user (GitHub platform): Published a claimed proof for the Langlands program regarding general linear groups",
-            "[Root Cause & Mechanism] Leveraging AI to bridge number theory and automorphic forms, pushing human mathematical limits",
-            "[Key Metrics] Above the description, epitaphlike, are inscribed the dates “12/25/66–12/25/26.",
-            "[Key Position & Outlook] Potential implications for AI-driven fundamental scientific research."
-          ],
-          "industry_impact_zh": "此事件标志着AI已从单纯的知识检索进化为基础科学领域的“推理引擎”，数学界的范式转移正加速发生。若证明经同行评审最终成立，将直接证明AI在处理极高抽象逻辑与符号推理任务上的边际成本已远低于顶尖人类数学家。",
-          "industry_impact_en": "This development signals AI's evolution from a knowledge retrieval tool to a scientific reasoning engine, accelerating a paradigm shift in pure mathematics. If verified, it proves that the marginal cost of AI in navigating high-order abstraction and symbolic logic has fundamentally surpassed human capabilities."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 21:13:54 UTC",
+      "updated_at": "2026-12-29 22:16:07 UTC",
       "author": "@speridlabs",
       "author_handle": "@speridlabs",
       "author_role_zh": "AI 先锋观察者",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "677.0k",
-        "likes": "1.1k",
-        "comments": "151",
-        "retweets": "183",
+        "views": "905.3k",
+        "likes": "1.3k",
+        "comments": "166",
+        "retweets": "210",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.34,
+          "value_score": 164.31,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg"
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "677.0k",
-            "likes": "1.1k",
-            "comments": "151",
-            "retweets": "183",
+            "views": "905.3k",
+            "likes": "1.3k",
+            "comments": "166",
+            "retweets": "210",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "Div_pradeep",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.14,
+          "value_score": 159.41,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.81,
+          "value_score": 157.09,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg"
@@ -271,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.69,
+          "value_score": 156.97,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg"
@@ -308,7 +308,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.99,
+          "value_score": 155.26,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 21:13:54 UTC",
+      "updated_at": "2026-12-29 22:16:07 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
