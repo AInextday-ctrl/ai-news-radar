@@ -1,22 +1,32 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-29 16:02:37Z
+Generated: 2026-12-29 16:27:52Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
 
+### Google System Breached by Hacker Who Stole Gemini AI Model Code
+- Canonical URL: https://ainewsradar.xyz/news/b5ebb5d91bc9cca4
+- Primary Source: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code)
+- Executive Summary: Google confirmed that hackers breached a standalone cloud testing environment during Christmas and stole code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting an employee credential vulnerability. The company is currently investigating the incident with law enforcement, confirming that no user data, training sets, or unreleased next-generation models were compromised.
+- Key Verified Facts:
+* [Core Event] Google and unidentified hackers: Hackers stole code from two Gemini AI models by exploiting employee credential vulnerabilities
+* [Root Cause & Mechanism] Growing cyber-threats targeting high-value AI model assets and infrastructure security vulnerabilities
+* [Key Technical Spec] Google's cloud testing environment breached via employee credential exploit.
+* [Scope & Next Steps] Google investigating with law enforcement; user and unreleased data unaffected.
+
 ### Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety
 - Canonical URL: https://ainewsradar.xyz/news/5716bbe2b7263504
 - Primary Source: The New York Times (https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html)
-- Executive Summary: The House Energy and Commerce Committee has summoned top AI chief executives, including Sam Altman, Mark Zuckerberg, and Elon Musk, to testify on Feb. 9 regarding AI safety, market dominance, and supply chain security. This high-stakes hearing follows recent congressional actions to tighten export controls on advanced AI chips amid national security concerns over semiconductor smuggling.
+- Executive Summary: The U.S. House Energy and Commerce Committee has summoned top AI executives—including Anthropic CEO Dario Amodei, Google CEO Sundar Pichai, Meta CEO Mark Zuckerberg, OpenAI CEO Sam Altman, and SpaceX CEO Elon Musk—to testify at a Feb. 9 hearing on AI safety and regulation. Lawmakers plan to grill executives on safety guardrails, market dominance, and willingness to support federal legislation, signaling a major shift toward hard regulatory enforcement.
 - Key Verified Facts:
-* [Core Event] CEOs of Anthropic, Google, Meta, OpenAI, SpaceX, and House Energy and Commerce Committee members: Testify at a joint hearing on AI safety, market dominance, and chip supply chain security
-* [Root Cause & Mechanism] Mounting anxieties over AI safety, rogue behaviors, and national security risks stemming from semiconductor export control evasion
-* [Regulatory & Investigation Focus] Top AI CEOs summoned for the Feb. 9 House hearing.
-* [Industry Impact & Outlook] Recent congressional greenlight on semiconductor supply chain legislation.
+* [Core Event] House Energy and Commerce Committee leaders and major AI CEOs: Summoning top AI chief executives to testify on AI safety guardrails, industry dominance, and upcoming regulatory legislation on Feb. 9
+* [Root Cause & Mechanism] Mounting public and political anxiety over AI safety, rogue models, and cybersecurity risks prompting enforceable federal rules
+* [Regulatory & Investigation Focus] House Energy and Commerce Committee summons top AI executives.
+* [Industry Impact & Outlook] Congress accelerates mandatory AI compliance framework following chip supply chain legislation.
 
 ### MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed "penetration speed far exceeding expectations"
 - Canonical URL: https://ainewsradar.xyz/news/ed7b980faf23c1a0
@@ -285,16 +295,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] Last month, Christiano put that risk at about 10% over the next year.
 * [Key Position & Outlook] Proposes banning the release of powerful open model weights, sparking intense industry debate over open-source futures.
 
-### Anthropic faces criticism over hidden data collection in Claude apps
-- Canonical URL: https://ainewsradar.xyz/news/5b5f6b6fdda19f38
-- Primary Source: THE DECODER (https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/)
-- Executive Summary: Artificial intelligence company Anthropic has disabled a device verification feature named 'Umber Finch' within the Claude desktop application after external security testing revealed it collected extensive system telemetry. Security researchers demonstrated that the offline Windows module executed 153 system queries and generated 136 data fields covering hardware, network, and peripheral activity. Anthropic engineering representatives stated the feature was selectively deployed to combat account farming and unauthorized access resales without accessing user conversation content, pledging greater transparency in future abuse-mitigation efforts.
-- Key Verified Facts:
-* [Core Event] Independent security researchers exposed the hidden 'Umber Finch' telemetry module in Claude desktop apps.
-* [Root Cause & Mechanism] The module collected 136 fields of hardware, network, and peripheral data, triggering privacy concerns.
-* [Key Fact Detail] Anthropic officially disabled the feature, citing anti-fraud measures and promising future transparency.
-* [Key Position & Outlook] Lacking standardized client-side trusted authentication protocols, firms frequently resort to deep telemetry, which easily triggers surveillance backlash and forces providers to establish tighter compliance balances between anti-fraud efficacy and privacy transparency.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -312,8 +312,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/32fcaa14de75ddff
 - Official Source: https://starixs.github.io/StarDive/?ref=ainewsradar
 - Headline: Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & sc
-- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+725 stars this week, 1,405 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. stardive.
-- Features: ['📈 Exponential community momentum: +725 stars this week (1,405 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: StarDive is a fast-growing open-source AI tool for Multi-Agent Workflows (+725 stars this week, 1,406 total). Open-source alternative to OpenAI Skydive for macOS & Windows. Native voice & screen AI agent with background AX. Agent Island. stardive.
+- Features: ['📈 Exponential community momentum: +725 stars this week (1,406 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/StarDive.git`
 
@@ -321,17 +321,44 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/600ff609aeff9740
 - Official Source: https://nvlabs.github.io/nanolize/?ref=ainewsradar
 - Headline: Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD
-- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,251 stars this week, 4,467 total). Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD.
-- Features: ['📈 Exponential community momentum: +1,251 stars this week (4,467 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: nanolize is a fast-growing open-source AI tool for Multi-Agent Workflows (+1,251 stars this week, 4,468 total). Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD.
+- Features: ['📈 Exponential community momentum: +1,251 stars this week (4,468 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/nanolize.git`
+
+### mirabase
+- URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
+- Official Source: https://mirabase.io?ref=ainewsradar
+- Headline: Open-source memory and context system for AI agents: files in, context out. Vers
+- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+803 stars this week, 2,033 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
+- Features: ['📈 Exponential community momentum: +803 stars this week (2,033 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
+- Quickstart: `git clone https://github.com/mirabase.git`
+
+### mobile-runner
+- URL: https://ainewsradar.xyz/tools/e812597f8fe2c722
+- Official Source: https://github.com/nassim-arifette/mobile-runner?ref=ainewsradar
+- Headline: Run Android and iPhone side by side on your own computer. Tap them yourself or l
+- Overview: mobile-runner is a fast-growing open-source AI tool for AI Desktop Clients & Assistants (+413 stars this week, 670 total). Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both..
+- Features: ['📈 Exponential community momentum: +413 stars this week (670 total)', '🎯 Specialized engineering for AI Desktop Clients & Assistants', '⚡ Native support for Cross-Platform Desktop']
+- Best For: Ideal for developers seeking local deployment and customizable AI Desktop Clients & Assistants workflows
+- Quickstart: `git clone https://github.com/nassim-arifette/mobile-runner.git`
+
+### opentv
+- URL: https://ainewsradar.xyz/tools/79deb376e831f848
+- Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
+- Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,330 stars this week, 2,848 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,330 stars this week (2,848 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
+- Quickstart: `git clone https://github.com/opentv.git`
 
 ### freefall
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd
 - Official Source: https://github.com/walidboulanouar/freefall?ref=ainewsradar
 - Headline: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree
-- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+22,354 stars this week, 46,812 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
-- Features: ['📈 Exponential community momentum: +22,354 stars this week (46,812 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
+- Overview: freefall is a fast-growing open-source AI tool for Multi-Agent Workflows (+22,339 stars this week, 46,829 total). The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model..
+- Features: ['📈 Exponential community momentum: +22,339 stars this week (46,829 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/walidboulanouar/freefall.git`
 
@@ -339,8 +366,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7e49e05317456697
 - Official Source: https://rustyard.store/?ref=ainewsradar
 - Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+910 stars this week, 1,963 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +910 stars this week (1,963 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+909 stars this week, 1,964 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +909 stars this week (1,964 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
 
@@ -348,8 +375,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
 - Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
 - Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+4,338 stars this week, 4,715 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +4,338 stars this week (4,715 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+4,347 stars this week, 4,725 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +4,347 stars this week (4,725 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/blood-browser.git`
 
@@ -357,19 +384,10 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
 - Official Source: https://futureagi.com?ref=ainewsradar
 - Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,762 stars this week, 7,637 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +2,762 stars this week (7,637 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,766 stars this week, 7,653 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +2,766 stars this week (7,653 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/omega.git`
-
-### mirabase
-- URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
-- Official Source: https://mirabase.io?ref=ainewsradar
-- Headline: Open-source memory and context system for AI agents: files in, context out. Vers
-- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+800 stars this week, 2,025 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
-- Features: ['📈 Exponential community momentum: +800 stars this week (2,025 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
-- Quickstart: `git clone https://github.com/mirabase.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
@@ -514,15 +532,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +1,442 stars this week (1,830 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/pretrain-index.git`
-
-### Latte
-- URL: https://ainewsradar.xyz/tools/b6a63b95108e2eeb
-- Official Source: https://www.producthunt.com/products/latte?ref=ainewsradar
-- Headline: Queue up Claude Code, close your laptop, go to bed
-- Overview: Latte is an innovative practical tool designed for AI Coding & Developer Tools. Queue up Claude Code, close your laptop, go to bed.
-- Features: ['Specialized optimization for AI Coding & Developer Tools', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
-- Best For: Ideal for creators and teams wanting friction-free web-based productivity
-- Quickstart: `·`
 
 ---
 

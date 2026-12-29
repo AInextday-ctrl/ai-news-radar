@@ -1,45 +1,74 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 15:59:25 UTC",
+  "generated_at": "2026-12-29 16:24:46 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 15:59:25 UTC",
+      "updated_at": "2026-12-29 16:24:46 UTC",
       "headline_item": {
-        "id": "5716bbe2b7263504",
+        "id": "b5ebb5d91bc9cca4",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "美国国会将就AI安全传召科技巨头",
-        "title_en": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-        "source": "The New York Times",
-        "author": "Cecilia Kang",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_6b8cb871e6be8dfe.png",
-        "image_url": "https://ainewsradar.xyz/images/nyt_6b8cb871e6be8dfe.png",
-        "published_at": "2026-12-29T15:15:01+00:00",
-        "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-        "event_summary_zh": "美国国会众议院能源和商务委员会传召五大AI公司高管于2月9日出席听证会，重点审查AI安全、行业垄断及出口管制合规",
-        "event_summary_en": "The House Energy and Commerce Committee has summoned top AI chief executives, including Sam Altman, Mark Zuckerberg, and Elon Musk, to testify on Feb. 9 regarding AI safety, market dominance, and supply chain security. This high-stakes hearing follows recent congressional actions to tighten export controls on advanced AI chips amid national security concerns over semiconductor smuggling.",
+        "title_zh": "谷歌Gemini模型代码遭黑客窃取",
+        "title_en": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
+        "source": "Bloomberg",
+        "author": "Dan Milmo, Edward Helmore",
+        "cover_image": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
+        "image_url": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
+        "published_at": "2026-12-29T16:05:00+00:00",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code",
+        "event_summary_zh": "谷歌证实测试环境遭黑客入侵，Gemini部分模型代码外泄，公司正协同执法部门展开调查",
+        "event_summary_en": "Google confirmed that hackers breached a standalone cloud testing environment during Christmas and stole code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting an employee credential vulnerability. The company is currently investigating the incident with law enforcement, confirming that no user data, training sets, or unreleased next-generation models were compromised.",
         "core_facts_zh": [
-          "【核心事件】Anthropic CEO达里奥·阿莫迪、谷歌CEO桑达尔·皮查伊、Meta CEO马克·扎克伯格、OpenAI CEO萨姆·奥特曼、SpaceX CEO埃隆·马斯克及众议院能源和商务委员会在美国国会山众议院能源和商务委员会：出席关于人工智能安全、市场垄断及供应链出口管制的首次联合听证会并接受质询",
-          "【起因与机理】应对大模型技术快速迭代带来的安全失控风险、网络安全隐患以及芯片走私暴露出的国家安全漏洞",
-          "【调查与监管诉求】五大AI公司核心高管被传召出席2月9日众议院听证会。",
-          "【各方立场与态度】国会近期已通过强化算力供应链与出口限制的相关法案。"
+          "【核心事件】谷歌（Google）公司与匿名黑客在托管Gemini AI模型的独立云测试环境：黑客利用员工凭证漏洞窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两个AI模型的代码",
+          "【起因与机理】网络攻击者意图获取前沿AI模型资产，反映出当前AI基础设施面临日益严峻的安全与凭证管理挑战",
+          "【关键技术规格】谷歌独立云测试环境遭到黑客利用员工凭证漏洞入侵。",
+          "【涉及范围与推进】谷歌正协同执法部门调查，确认无用户数据及未发布模型受损。"
         ],
         "core_facts_en": [
-          "[Core Event] CEOs of Anthropic, Google, Meta, OpenAI, SpaceX, and House Energy and Commerce Committee members: Testify at a joint hearing on AI safety, market dominance, and chip supply chain security",
-          "[Root Cause & Mechanism] Mounting anxieties over AI safety, rogue behaviors, and national security risks stemming from semiconductor export control evasion",
-          "[Regulatory & Investigation Focus] Top AI CEOs summoned for the Feb. 9 House hearing.",
-          "[Industry Impact & Outlook] Recent congressional greenlight on semiconductor supply chain legislation."
+          "[Core Event] Google and unidentified hackers: Hackers stole code from two Gemini AI models by exploiting employee credential vulnerabilities",
+          "[Root Cause & Mechanism] Growing cyber-threats targeting high-value AI model assets and infrastructure security vulnerabilities",
+          "[Key Technical Spec] Google's cloud testing environment breached via employee credential exploit.",
+          "[Scope & Next Steps] Google investigating with law enforcement; user and unreleased data unaffected."
         ],
-        "industry_impact_zh": "此次听证会标志着美国国会正从口头审议转向实质性的立法与供应链收紧，芯片走私漏洞的曝光直接加速了对前沿算力出口管制的法案落地。各大科技巨头在接受安全合规质询的同时，将面临更严苛的联邦反垄断审查与跨境技术流动的地缘政治博弈。",
-        "industry_impact_en": "This congressional summons signals a decisive shift from rhetoric to enforceable legislation, catalyzed by recent chip-smuggling vulnerabilities that exposed export control gaps. Tech giants will face dual pressures regarding safety guardrails and aggressive antitrust scrutiny over semiconductor supply chains."
+        "industry_impact_zh": "前沿AI模型的底层代码与架构资产正成为全球高阶黑客组织的首要高价值目标，供应链与云端测试环境的身份认证权限管理已成为整个大模型产业最脆弱的安全防线。此类针对AI研发核心资产的渗透事件将迫使科技巨头大幅收紧研发环境的零信任访问策略，并加速推高AI基础设施合规与安全审计的资本投入。",
+        "industry_impact_en": "The theft of foundational AI model code highlights that core algorithmic assets have become primary targets for sophisticated cyber threats, exposing severe vulnerabilities in cloud testing infrastructure and credential management. This breach will force tech giants to aggressively adopt zero-trust access controls for AI R&D environments and drive up compliance and security auditing investments."
       },
       "headlines": [
+        {
+          "id": "b5ebb5d91bc9cca4",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "谷歌Gemini模型代码遭黑客窃取",
+          "title_en": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
+          "source": "Bloomberg",
+          "author": "Dan Milmo, Edward Helmore",
+          "cover_image": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
+          "image_url": "https://ainewsradar.xyz/images/bloomberg_google-system-breached-by-hacker-who-sto.jpg",
+          "published_at": "2026-12-29T16:05:00+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code",
+          "event_summary_zh": "谷歌证实测试环境遭黑客入侵，Gemini部分模型代码外泄，公司正协同执法部门展开调查",
+          "event_summary_en": "Google confirmed that hackers breached a standalone cloud testing environment during Christmas and stole code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting an employee credential vulnerability. The company is currently investigating the incident with law enforcement, confirming that no user data, training sets, or unreleased next-generation models were compromised.",
+          "core_facts_zh": [
+            "【核心事件】谷歌（Google）公司与匿名黑客在托管Gemini AI模型的独立云测试环境：黑客利用员工凭证漏洞窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两个AI模型的代码",
+            "【起因与机理】网络攻击者意图获取前沿AI模型资产，反映出当前AI基础设施面临日益严峻的安全与凭证管理挑战",
+            "【关键技术规格】谷歌独立云测试环境遭到黑客利用员工凭证漏洞入侵。",
+            "【涉及范围与推进】谷歌正协同执法部门调查，确认无用户数据及未发布模型受损。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Google and unidentified hackers: Hackers stole code from two Gemini AI models by exploiting employee credential vulnerabilities",
+            "[Root Cause & Mechanism] Growing cyber-threats targeting high-value AI model assets and infrastructure security vulnerabilities",
+            "[Key Technical Spec] Google's cloud testing environment breached via employee credential exploit.",
+            "[Scope & Next Steps] Google investigating with law enforcement; user and unreleased data unaffected."
+          ],
+          "industry_impact_zh": "前沿AI模型的底层代码与架构资产正成为全球高阶黑客组织的首要高价值目标，供应链与云端测试环境的身份认证权限管理已成为整个大模型产业最脆弱的安全防线。此类针对AI研发核心资产的渗透事件将迫使科技巨头大幅收紧研发环境的零信任访问策略，并加速推高AI基础设施合规与安全审计的资本投入。",
+          "industry_impact_en": "The theft of foundational AI model code highlights that core algorithmic assets have become primary targets for sophisticated cyber threats, exposing severe vulnerabilities in cloud testing infrastructure and credential management. This breach will force tech giants to aggressively adopt zero-trust access controls for AI R&D environments and drive up compliance and security auditing investments."
+        },
         {
           "id": "5716bbe2b7263504",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "美国国会将就AI安全传召科技巨头",
+          "title_zh": "美众议院将召集科技巨头出席AI安全听证会",
           "title_en": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
           "source": "The New York Times",
           "author": "Cecilia Kang",
@@ -47,22 +76,22 @@
           "image_url": "https://ainewsradar.xyz/images/nyt_6b8cb871e6be8dfe.png",
           "published_at": "2026-12-29T15:15:01+00:00",
           "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-          "event_summary_zh": "美国国会众议院能源和商务委员会传召五大AI公司高管于2月9日出席听证会，重点审查AI安全、行业垄断及出口管制合规",
-          "event_summary_en": "The House Energy and Commerce Committee has summoned top AI chief executives, including Sam Altman, Mark Zuckerberg, and Elon Musk, to testify on Feb. 9 regarding AI safety, market dominance, and supply chain security. This high-stakes hearing follows recent congressional actions to tighten export controls on advanced AI chips amid national security concerns over semiconductor smuggling.",
+          "event_summary_zh": "美国众议院能源和商务委员会传唤五大AI巨头CEO，将于2月9日就AI安全与监管法规出席听证会",
+          "event_summary_en": "The U.S. House Energy and Commerce Committee has summoned top AI executives—including Anthropic CEO Dario Amodei, Google CEO Sundar Pichai, Meta CEO Mark Zuckerberg, OpenAI CEO Sam Altman, and SpaceX CEO Elon Musk—to testify at a Feb. 9 hearing on AI safety and regulation. Lawmakers plan to grill executives on safety guardrails, market dominance, and willingness to support federal legislation, signaling a major shift toward hard regulatory enforcement.",
           "core_facts_zh": [
-            "【核心事件】Anthropic CEO达里奥·阿莫迪、谷歌CEO桑达尔·皮查伊、Meta CEO马克·扎克伯格、OpenAI CEO萨姆·奥特曼、SpaceX CEO埃隆·马斯克及众议院能源和商务委员会在美国国会山众议院能源和商务委员会：出席关于人工智能安全、市场垄断及供应链出口管制的首次联合听证会并接受质询",
-            "【起因与机理】应对大模型技术快速迭代带来的安全失控风险、网络安全隐患以及芯片走私暴露出的国家安全漏洞",
-            "【调查与监管诉求】五大AI公司核心高管被传召出席2月9日众议院听证会。",
-            "【各方立场与态度】国会近期已通过强化算力供应链与出口限制的相关法案。"
+            "【核心事件】美国众议院能源和商务委员会主席弗兰克·帕洛内（Frank Pallone）及五大科技公司CEO（达里奥·阿莫迪、桑达尔·皮查伊、马克·扎克伯格、萨姆·奥尔特曼、埃隆·马斯克）：五大AI巨头CEO被传唤出席2月9日的AI安全与监管质询听证会",
+            "【起因与机理】公众对AI模型失控风险与网络安全威胁的忧虑加剧，迫使民主党主导的国会加速推进具有法律效力的AI监管框架",
+            "【调查与监管诉求】美众议院能源和商务委员会传唤五大AI公司核心高管。",
+            "【行业影响与走向】伴随芯片供应链立法的推进，国会正加速构筑AI硬性合规框架。"
           ],
           "core_facts_en": [
-            "[Core Event] CEOs of Anthropic, Google, Meta, OpenAI, SpaceX, and House Energy and Commerce Committee members: Testify at a joint hearing on AI safety, market dominance, and chip supply chain security",
-            "[Root Cause & Mechanism] Mounting anxieties over AI safety, rogue behaviors, and national security risks stemming from semiconductor export control evasion",
-            "[Regulatory & Investigation Focus] Top AI CEOs summoned for the Feb. 9 House hearing.",
-            "[Industry Impact & Outlook] Recent congressional greenlight on semiconductor supply chain legislation."
+            "[Core Event] House Energy and Commerce Committee leaders and major AI CEOs: Summoning top AI chief executives to testify on AI safety guardrails, industry dominance, and upcoming regulatory legislation on Feb. 9",
+            "[Root Cause & Mechanism] Mounting public and political anxiety over AI safety, rogue models, and cybersecurity risks prompting enforceable federal rules",
+            "[Regulatory & Investigation Focus] House Energy and Commerce Committee summons top AI executives.",
+            "[Industry Impact & Outlook] Congress accelerates mandatory AI compliance framework following chip supply chain legislation."
           ],
-          "industry_impact_zh": "此次听证会标志着美国国会正从口头审议转向实质性的立法与供应链收紧，芯片走私漏洞的曝光直接加速了对前沿算力出口管制的法案落地。各大科技巨头在接受安全合规质询的同时，将面临更严苛的联邦反垄断审查与跨境技术流动的地缘政治博弈。",
-          "industry_impact_en": "This congressional summons signals a decisive shift from rhetoric to enforceable legislation, catalyzed by recent chip-smuggling vulnerabilities that exposed export control gaps. Tech giants will face dual pressures regarding safety guardrails and aggressive antitrust scrutiny over semiconductor supply chains."
+          "industry_impact_zh": "美国国会通过集中传唤头部AI掌门人，标志着针对生成式AI的政策监管正式进入‘实质性立法与合规落地’的深水区。围绕开源透明度、算力供应链出口管制及大模型网络安全责任的硬性法案，将在新一届国会面临更为密集的博弈，头部企业构建的技术护城河将直接面对联邦合规标准的严厉审视。",
+          "industry_impact_en": "The unified congressional summoning of frontier AI CEOs marks the transition of artificial intelligence governance from exploratory discourse into hard legislative enforcement. Battles over supply chain export controls, open-weights transparency, and cybersecurity liability will intensify, placing the technical moats of leading firms under direct regulatory scrutiny."
         },
         {
           "id": "ed7b980faf23c1a0",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "生成式AI正从网络防御的赋能工具迅速演变为高强度的攻击倍增器。MiniMax暂缓M4开源并重构基建，标志着头部大模型厂商在商业化狂飙突进后，正式进入将双刃剑模型安全性置于绝对优先级的合规防范新阶段。",
           "industry_impact_en": "Generative AI is rapidly shifting from a defensive enabler into a high-octane offensive multiplier. MiniMax's decision to delay its open-source release and overhaul infrastructure marks a critical pivot where leading AI developers are prioritizing dual-use model safety over rapid deployment velocity."
-        },
-        {
-          "id": "f1af04f9992042a1",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "未经授权从测试环境中泄露",
-          "title_en": "Unauthorized exfiltration from a testing environment",
-          "source": "Google Blog",
-          "author": "Heather Adkins",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-29T14:16:35Z",
-          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-          "event_summary_zh": "2026 年 12 月 24 日至 25 日，谷歌托管 Gemini 模型的独立云测试环境遭受网络入侵。攻击者利用涉及员工凭证的漏洞从两个广泛使用的人工智能模型（Gemini 4 Hydrogen 和 Gemini 4 Carbon）的版本中获取代码副本。氧",
-          "event_summary_en": "On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon.",
-          "core_facts_zh": [
-            "【核心事件】谷歌 (Google / DeepMind)：未经授权从测试环境中泄露",
-            "【起因与机理】前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
-            "【核心事实细节】谷歌 (Google / DeepMind)在全球产业与技术前沿一线。",
-            "【各方立场与态度】未经授权从测试环境中泄露。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Heather Adkins: Unauthorized exfiltration from a testing environment",
-            "[Context & Motivation] On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.",
-            "[Key Fact Detail] Unauthorized exfiltration from a testing environment.",
-            "[Industry Analysis] The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon."
-          ],
-          "industry_impact_zh": "前沿模型研发面临海量数据抓取合规争议与创作者信任危机，亟需构建透明可信的追溯机制与合理的版权利益分配方案。",
-          "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 15:59:28 UTC",
+      "updated_at": "2026-12-29 16:24:50 UTC",
       "author": "@Trinkle23897",
       "author_handle": "@Trinkle23897",
       "author_role_zh": "AI 先锋观察者",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "229.7k",
+        "views": "243.2k",
         "likes": "1.8k",
-        "comments": "98",
-        "retweets": "190",
+        "comments": "101",
+        "retweets": "196",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.41,
+          "value_score": 159.36,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
@@ -177,10 +177,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "229.7k",
+            "views": "243.2k",
             "likes": "1.8k",
-            "comments": "98",
-            "retweets": "190",
+            "comments": "101",
+            "retweets": "196",
             "platform": "x",
             "verified": true
           },
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 155.74,
+          "value_score": 155.44,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg"
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.26,
+          "value_score": 153.96,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -273,7 +273,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.75,
+          "value_score": 151.46,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -310,7 +310,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.45,
+          "value_score": 149.15,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137684574859575296/img/SfyuW2XPMuJRfrT4.jpg"
@@ -340,7 +340,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 15:59:28 UTC",
+      "updated_at": "2026-12-29 16:24:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -353,17 +353,17 @@
         "license": "MIT",
         "category_tag_zh": "🤖 自主智能体与协作编排",
         "category_tag_en": "🤖 Autonomous Agent & Fleet",
-        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+        "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
         "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +22,354 Stars (总星标 46,812)",
+          "📈 社区热度指数级飙升：本周新增 +22,339 Stars (总星标 46,829)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +22,354 stars this week (46,812 total)",
+          "📈 Exponential community momentum: +22,339 stars this week (46,829 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -384,17 +384,17 @@
           "license": "MIT",
           "category_tag_zh": "🤖 自主智能体与协作编排",
           "category_tag_en": "🤖 Autonomous Agent & Fleet",
-          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
+          "one_liner_zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。",
           "one_liner_en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree",
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +22,354 Stars (总星标 46,812)",
+            "📈 社区热度指数级飙升：本周新增 +22,339 Stars (总星标 46,829)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +22,354 stars this week (46,812 total)",
+            "📈 Exponential community momentum: +22,339 stars this week (46,829 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
