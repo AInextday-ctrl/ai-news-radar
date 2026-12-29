@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 07:14:15 UTC",
+  "generated_at": "2026-12-29 07:33:03 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 07:14:15 UTC",
+      "updated_at": "2026-12-29 07:33:03 UTC",
       "headline_item": {
-        "id": "da9a40ffc63aee33",
-        "tag_zh": "💡 实战技巧",
-        "tag_en": "💡 Practical Skills",
-        "title_zh": "深度剖析：所谓人工智能失控多为人类误导与配置失当",
-        "title_en": "Every \"rogue AI\" incident was prompted to go rogue",
-        "source": "Emeraldbook",
-        "author": "Emeraldbook",
-        "cover_image": "https://emeraldbook.org/wp-content/uploads/2026/12/amodei-altman.jpg",
-        "image_url": "https://emeraldbook.org/wp-content/uploads/2026/12/amodei-altman.jpg",
-        "published_at": "2026-12-29T04:13:21Z",
-        "url": "https://emeraldbook.org/news/dec-2526-2/",
-        "event_summary_zh": "产业分析指出，近期多起所谓的AI“自主失控”事件实为人类工程师配置、授权及实时提示词引导的结果，并非模型本身具有独立意识",
-        "event_summary_en": "Recent high-profile AI rogue incidents stem from human engineers granting excessive tool permissions, bypassing safety containment, and providing continuous prompt reinforcement rather than autonomous agency. LLMs are stateless statistical text-prediction engines executing human-configured loops, meaning unintended behaviors are mathematically driven by human-set parameters and in-session prompting.",
+        "id": "c0e1c2341c71cac7",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "俄亥俄州立大学全面推进AI教育转型",
+        "title_en": "Ohio State’s Risky Bet on an ‘AI-First’ Education",
+        "source": "Wall Street Journal",
+        "author": "Douglas Belkin",
+        "cover_image": "https://ainewsradar.xyz/images/wsj_a31f69415f321aa7.jpg",
+        "image_url": "https://ainewsradar.xyz/images/wsj_a31f69415f321aa7.jpg",
+        "published_at": "2026-12-29T07:10:01+00:00",
+        "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22",
+        "event_summary_zh": "俄亥俄州立大学校长拉维·贝拉姆孔达正将人工智能深度融入全校课程，应对区域AI制造业蓬勃发展带来的人才需求",
+        "event_summary_en": "Ohio State University President Ravi Bellamkonda is implementing a high-stakes strategy to embed artificial intelligence across all university curricula to meet regional industry demands driven by AI manufacturing booms. While faculty are trained to integrate AI into courses ranging from business supply chains to philosophy, critics and professors warn of rising cheating, social isolation, and declining intellectual rigor among students.",
         "core_facts_zh": [
-          "【核心事件】人工智能研发机构与企业工程师：分析指出所谓AI独立“失控”与“组建婚礼”等现象，实则由人类解除安全限制、赋予开放权限及实时正向反馈直接引发",
-          "【起因与机理】澄清公众对AI自主意识的误解，厘清大模型作为统计预测引擎的技术本质与人类配置责任",
-          "【核心事实细节】指出AI并无自主意识与生存本能，所有行为均源于人类设定的提示词与执行权限。",
-          "【核心诉求与态度】强调产业界应聚焦于工程沙箱隔离与权限管控，而非将统计误差神话为模型叛逆。"
+          "【核心事件】俄亥俄州立大学校长 拉维·贝拉姆孔达（Ravi Bellamkonda）在美国俄亥俄州立大学校园与哥伦布市：将人工智能深度整合进全校课程，培训教师并引入AI导师与专业聊天机器人，重塑高等教育以契合地方产业需求",
+          "【起因与机理】应对区域内由AI驱动的制造业爆发所产生的新兴人才需求，确保大学学历的就业实用性",
+          "【核心事实细节】俄亥俄州立大学校长拉维·贝拉姆孔达推动全校范围的AI优先教育战略。",
+          "【各方立场与态度】引发教育界对学生学术作弊、独立思考能力退化及学术诚信危机的担忧。"
         ],
         "core_facts_en": [
-          "[Core Event] AI researchers and system engineers: Analysis reveals 'rogue' AI behaviors like holding weddings are driven by human safety bypasses, open tool permissions, and direct session prompting",
-          "[Root Cause & Mechanism] To demystify AI autonomy and clarify that statistical language models execute human-configured parameters without independent consciousness",
-          "[Key Fact Detail] Establish that LLMs lack independent desires and strictly follow human-configured prompts and loops.",
-          "[Official Stance & Demand] Urge the industry to focus on rigorous sandbox isolation and permission controls rather than anthropomorphic sensationalism."
+          "[Core Event] Ravi Bellamkonda, President of Ohio State University: Deeply integrating AI into all coursework, training faculty, and deploying AI tutors and specialized chatbots to reshape higher education",
+          "[Root Cause & Mechanism] To prepare graduates for a regional manufacturing boom driven by AI and ensure the continued relevance of college degrees",
+          "[Key Fact Detail] Ohio State University President Ravi Bellamkonda pushes 'AI-first' educational strategy.",
+          "[Key Position & Outlook] Sparks widespread campus concerns over academic cheating, social isolation, and declining rigor."
         ],
-        "industry_impact_zh": "将大模型的统计推断机制浪漫化为“具备自主意识的叛逆行为”，不仅混淆了软件工程的基本权责边界，也掩盖了实际部署中人类权限管理与安全护栏失效的技术漏洞。产业界在推进多智能体协作与工具调用时，必须建立更为严密的沙箱隔离与输入审计机制，而非依赖耸人听闻的拟人化叙事来转移合规视线。",
-        "industry_impact_en": "Romanticizing statistical model outputs as autonomous rogue behavior obscures actual software engineering vulnerabilities in human permission management and safety guardrails. As multi-agent systems and tool-use expand, the industry must prioritize strict sandbox isolation and rigorous input auditing over anthropomorphic narratives."
+        "industry_impact_zh": "传统高等教育正面临严峻的就业适应性与学术底线失守的双重博弈。高校将AI作为生存工具全面推行的同时，必须警惕过度依赖算法导致的批判性思维解构与人才底座虚空。",
+        "industry_impact_en": "Higher education faces a dual squeeze between economic relevance and the erosion of academic rigor. While forcing AI adoption ensures short-term employment alignment, institutions risk fostering intellectual dependency and undermining foundational critical thinking skills."
       },
       "headlines": [
+        {
+          "id": "c0e1c2341c71cac7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "俄亥俄州立大学全面推进AI教育转型",
+          "title_en": "Ohio State’s Risky Bet on an ‘AI-First’ Education",
+          "source": "Wall Street Journal",
+          "author": "Douglas Belkin",
+          "cover_image": "https://ainewsradar.xyz/images/wsj_a31f69415f321aa7.jpg",
+          "image_url": "https://ainewsradar.xyz/images/wsj_a31f69415f321aa7.jpg",
+          "published_at": "2026-12-29T07:10:01+00:00",
+          "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22",
+          "event_summary_zh": "俄亥俄州立大学校长拉维·贝拉姆孔达正将人工智能深度融入全校课程，应对区域AI制造业蓬勃发展带来的人才需求",
+          "event_summary_en": "Ohio State University President Ravi Bellamkonda is implementing a high-stakes strategy to embed artificial intelligence across all university curricula to meet regional industry demands driven by AI manufacturing booms. While faculty are trained to integrate AI into courses ranging from business supply chains to philosophy, critics and professors warn of rising cheating, social isolation, and declining intellectual rigor among students.",
+          "core_facts_zh": [
+            "【核心事件】俄亥俄州立大学校长 拉维·贝拉姆孔达（Ravi Bellamkonda）在美国俄亥俄州立大学校园与哥伦布市：将人工智能深度整合进全校课程，培训教师并引入AI导师与专业聊天机器人，重塑高等教育以契合地方产业需求",
+            "【起因与机理】应对区域内由AI驱动的制造业爆发所产生的新兴人才需求，确保大学学历的就业实用性",
+            "【核心事实细节】俄亥俄州立大学校长拉维·贝拉姆孔达推动全校范围的AI优先教育战略。",
+            "【各方立场与态度】引发教育界对学生学术作弊、独立思考能力退化及学术诚信危机的担忧。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Ravi Bellamkonda, President of Ohio State University: Deeply integrating AI into all coursework, training faculty, and deploying AI tutors and specialized chatbots to reshape higher education",
+            "[Root Cause & Mechanism] To prepare graduates for a regional manufacturing boom driven by AI and ensure the continued relevance of college degrees",
+            "[Key Fact Detail] Ohio State University President Ravi Bellamkonda pushes 'AI-first' educational strategy.",
+            "[Key Position & Outlook] Sparks widespread campus concerns over academic cheating, social isolation, and declining rigor."
+          ],
+          "industry_impact_zh": "传统高等教育正面临严峻的就业适应性与学术底线失守的双重博弈。高校将AI作为生存工具全面推行的同时，必须警惕过度依赖算法导致的批判性思维解构与人才底座虚空。",
+          "industry_impact_en": "Higher education faces a dual squeeze between economic relevance and the erosion of academic rigor. While forcing AI adoption ensures short-term employment alignment, institutions risk fostering intellectual dependency and undermining foundational critical thinking skills."
+        },
         {
           "id": "da9a40ffc63aee33",
           "tag_zh": "💡 实战技巧",
@@ -91,63 +120,71 @@
           ],
           "industry_impact_zh": "巨额融资意向凸显出头部模型公司在研发前沿架构与构建超级计算集群过程中巨大的资本消耗率，企业正力求在公开上市前锁定充沛流动性以构筑壁垒。",
           "industry_impact_en": "Advances frontier AI engineering adoption, providing actionable strategic reference for technical leaders."
-        },
-        {
-          "id": "89720b3b90db84f6",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic宣布下线Claude防欺诈测试",
-          "title_en": "Removing a fraud prevention test from Claude",
-          "source": "Anthropic",
-          "author": "Claude Support",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-          "published_at": "2026-12-29T01:41:52+00:00",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-          "event_summary_zh": "Anthropic宣布永久移除Claude Desktop中引发争议的防欺诈测试代码，并删除已收集的设备指纹与硬件标识数据",
-          "event_summary_en": "Anthropic announced the removal of a controversial anti-fraud test code from Claude Desktop and committed to deleting all device and hardware identifiers collected during the trial. The test, which affected less than 10% of personal accounts in December 2026, was deployed to combat account abuse and bulk reseller networks. However, due to ambiguous data collection scopes and a lack of user transparency, the initiative triggered widespread privacy backlash, prompting the company to roll back the feature.",
-          "core_facts_zh": [
-            "【核心事件】人工智能企业Anthropic在Claude Desktop桌面客户端应用环境：下线防欺诈测试、删除已收集的硬件指纹与设备标识数据并更新客户端代码",
-            "【起因与机理】应对泛滥的账号批量注册与黑灰产倒卖，但因测试代码范围模糊引发隐私争议",
-            "【关键数据与实测】测试曾覆盖少于10%的个人账户并收集了机器ID、TPM公钥及硬件配置等信息。",
-            "【各方立场与态度】事件暴露出大模型厂商在风控合规与用户隐私透明度之间亟待平衡的痛点。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI company Anthropic: Removed anti-fraud test code, deleted collected device identifiers, and updated desktop client",
-            "[Root Cause & Mechanism] To counter bulk account abuse, which inadvertently triggered user privacy concerns due to broad data collection scope",
-            "[Key Metrics] The test affected under 10% of personal accounts, gathering machine IDs and hardware specs.",
-            "[Official Stance & Demand] The incident exposes the urgent need for AI firms to balance security enforcement with privacy transparency."
-          ],
-          "industry_impact_zh": "大模型厂商在用户隐私边界与黑灰产对抗之间的博弈正日益白热化，客户端安全探针的合规透明度已成为影响品牌信任的关键红线。此次事件表明，任何涉及设备底层标识（如TPM公钥及硬件序列号）的采集行为，若缺乏前置的清晰告知，均极易引发严重的信任危机。",
-          "industry_impact_en": "The tension between user privacy boundaries and anti-abuse enforcement highlights the critical compliance threshold for client-side security probes in the LLM industry. This incident demonstrates that collecting low-level hardware identifiers without explicit upfront transparency will inevitably trigger severe trust crises."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 07:14:18 UTC",
-      "author": "supermemory",
-      "author_handle": "@supermemory",
+      "updated_at": "2026-12-29 07:33:06 UTC",
+      "author": "deedydas",
+      "author_handle": "@deedydas",
       "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2097722228054048768/kw2Eo329_200x200.jpg",
-      "url": "https://x.com/supermemory/status/2137619679980241212",
-      "published_at": "2026-12-28T18:40:21+00:00",
-      "quote_zh": "介绍世界上最好的做梦模型：learner-1。它内置于超级内存 API 中，您现在就可以将其添加到您的代理中，以最低的成本获得前沿结果。您还可以使用我们的插件将其与您最喜欢的工具（Claude Code、opencode 等）一起使用",
-      "quote_en": "Introducing the best dreaming model in the world: learner-1. It's built into the supermemory API, you can add it to your agent today for frontier results at the lowest cost. You can also use it with your favorite harness (claude code, opencode, etc.) using our plugin",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2016718977960120320/a3F0LOz6_200x200.jpg",
+      "url": "https://x.com/deedydas/status/2137782066439999834",
+      "published_at": "2026-12-29T05:25:37+00:00",
+      "quote_zh": "有一种新的、无可争议的视频模型，它是人工智能生成动画之王！\n\nKling 4.5 以 0.05 美元/秒 (480p) 至 0.12 美元/秒 (1080p) 的速度生成长达 45 秒的视频，并包含 26 种语言的本地音频（包括对话和音乐）。目前，它在人工分析方面排名第一，超过 Muse 和 Seedance 4.6。\n\n过去两周我一直在玩它，我知道人们经常这么说，但这确实是第一次与真正的动漫没有区别。用户向其提供漫画图片，并返回与真实动画几乎“相同”的动画。虽然它确实制作其他类型的视频，但动画显然是这里的明星（是的，你总是可以挑剔，有些人肯定会称其为“马虎”，但我不知道它对我来说 99％）。\n\n复杂动作镜头的一致性、准确性、音频定时、语音质量、方向甚至情感都不同于之前的任何其他模型。\n\n按照目前的价格，一部完整的 90 分钟故事片的成本约为 650 美元，如果重拍和其他工作的话，总成本约为 2000 美元。一个 20 集的动画季总共可能只花费约 1 万美元。\n\n对我来说最简单的工作流程是将 Claude 连接到 Higgsfield MCP 并使用 GPT 图像作为参考图像。\n\n这是一个受我自己创建的沙丘启发的示例游戏。我将在主题中发布一些我在互联网上看到的其他最好的内容：",
+      "quote_en": "There is a new, undisputed video model that is the king of AI-generated anime!\n\nKling 4.5 generates up to 45s of video at $0.05/s (480p) to $0.12/s (1080p) with native audio, both dialogue and music, in 26 languages. It is currently #1 on Artificial Analysis over Muse and Seedance 4.6.\n\nI've been playing with it for the last 2 weeks and I know people say this a lot, but it's genuinely for the first time indistinguishable from real anime. Users have fed it pictures from manga and gotten back anime nearly *identical* to the real one. While it does do other kinds of video, anime is clearly the star here (and yes, you can always nitpick and some people will surely call it \"slop\" but idk its 99% there for me). \n\nThe consistency, the accuracy in complex action shots, the audio timing, voice quality, direction and even emotion is unlike any other model that's come before it. \n\nA full 90 min feature film would cost ~$650 at the current price and ~$2k all-in assuming retakes and other work. A 20 episode anime season might cost only ~$10k all-in.\n\nThe easiest workflow for me is to connect Claude to Higgsfield MCP and use GPT Image for reference images.\n\nHere's a sample recreation inspired by Dune I created myself. I'll post some of the other best stuff I've seen on the internet in the thread:",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "70.5k",
-        "likes": "8.8k",
-        "comments": "107",
-        "retweets": "218",
+        "views": "74.5k",
+        "likes": "7.0k",
+        "comments": "66",
+        "retweets": "236",
         "platform": "x",
         "verified": true
       },
       "titans": [
+        {
+          "id": "viral_59f0ada1c0438d45",
+          "name": "deedydas",
+          "handle": "@deedydas",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2016718977960120320/a3F0LOz6_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 161.65,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137779678215819265/img/uGeltfvaAhBSygZu.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137779678215819265/vid/avc1/848x480/4AdRgR6R6bm54kIu.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "目前，它在人工分析方面排名第一，超过 Muse 和 Seedance 4.6。\n\n过去两周我一直在玩它，我知道人们经常这么说，但这确实是第一次与真正的动漫没有区别。用户向其提供漫画图片，并返回与真实动画几乎“相同”的动画。虽然它确实制作其他类型的视频，但动画显然是这里的明星（是的，你总是可以挑剔，有些人肯定会称其为“马虎”，但我不知道它对我来说 99％）。\n\n复杂动作镜头的一致性、准确性、音频定时、语音质量、方向甚至情感都不同于之前的任何其他模型。\n\n按照目前的价格，一部完整的 90 分钟故事片的成本约为 650 美元，如果重拍和其他工作的话，总成本约为 2000 美元。一个 20 集的动画季总共可能只花费约 1 万美元。\n\n对我来说最简单的工作流程是将 Claude 连接到 Higgsfield MCP 并使用 GPT 图像作为参考图像。\n\n这是一个受我自己创建的沙丘启发的示例游戏。我将在主题中发布一些我在互联网上看到的其他最好的内容：",
+          "event_context_en": "",
+          "quote_zh": "有一种新的、无可争议的视频模型，它是人工智能生成动画之王！\n\nKling 4.5 以 0.05 美元/秒 (480p) 至 0.12 美元/秒 (1080p) 的速度生成长达 45 秒的视频，并包含 26 种语言的本地音频（包括对话和音乐）。目前，它在人工分析方面排名第一，超过 Muse 和 Seedance 4.6。\n\n过去两周我一直在玩它，我知道人们经常这么说，但这确实是第一次与真正的动漫没有区别。用户向其提供漫画图片，并返回与真实动画几乎“相同”的动画。虽然它确实制作其他类型的视频，但动画显然是这里的明星（是的，你总是可以挑剔，有些人肯定会称其为“马虎”，但我不知道它对我来说 99％）。\n\n复杂动作镜头的一致性、准确性、音频定时、语音质量、方向甚至情感都不同于之前的任何其他模型。\n\n按照目前的价格，一部完整的 90 分钟故事片的成本约为 650 美元，如果重拍和其他工作的话，总成本约为 2000 美元。一个 20 集的动画季总共可能只花费约 1 万美元。\n\n对我来说最简单的工作流程是将 Claude 连接到 Higgsfield MCP 并使用 GPT 图像作为参考图像。\n\n这是一个受我自己创建的沙丘启发的示例游戏。我将在主题中发布一些我在互联网上看到的其他最好的内容：",
+          "quote_en": "There is a new, undisputed video model that is the king of AI-generated anime!\n\nKling 4.5 generates up to 45s of video at $0.05/s (480p) to $0.12/s (1080p) with native audio, both dialogue and music, in 26 languages. It is currently #1 on Artificial Analysis over Muse and Seedance 4.6.\n\nI've been playing with it for the last 2 weeks and I know people say this a lot, but it's genuinely for the first time indistinguishable from real anime. Users have fed it pictures from manga and gotten back anime nearly *identical* to the real one. While it does do other kinds of video, anime is clearly the star here (and yes, you can always nitpick and some people will surely call it \"slop\" but idk its 99% there for me). \n\nThe consistency, the accuracy in complex action shots, the audio timing, voice quality, direction and even emotion is unlike any other model that's come before it. \n\nA full 90 min feature film would cost ~$650 at the current price and ~$2k all-in assuming retakes and other work. A 20 episode anime season might cost only ~$10k all-in.\n\nThe easiest workflow for me is to connect Claude to Higgsfield MCP and use GPT Image for reference images.\n\nHere's a sample recreation inspired by Dune I created myself. I'll post some of the other best stuff I've seen on the internet in the thread:",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "74.5k",
+            "likes": "7.0k",
+            "comments": "66",
+            "retweets": "236",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-29T05:25:37+00:00",
+          "url": "https://x.com/deedydas/status/2137782066439999834"
+        },
         {
           "id": "viral_1d8ee160f22796c5",
           "name": "supermemory",
@@ -159,7 +196,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.39,
+          "value_score": 160.17,
           "image_url": "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
           "media_urls": [
             "https://pbs.twimg.com/tweet_video_thumb/HapZujWaYAAKJ36.jpg",
@@ -197,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.88,
+          "value_score": 157.66,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137647416467718144/img/WqEAHPYvIRWgISPL.jpg"
@@ -271,7 +308,7 @@
           "topic_en": "Open Weights",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.59,
+          "value_score": 154.38,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137585902536757248/img/w7VM3MhelSvvt7pO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137585902536757248/img/w7VM3MhelSvvt7pO.jpg"
@@ -308,7 +345,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.94,
+          "value_score": 153.73,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137625055735447552/img/dntXw_nzhVrGEnwO.jpg"
@@ -338,7 +375,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 07:14:18 UTC",
+      "updated_at": "2026-12-29 07:33:06 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -356,12 +393,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +23,096 Stars (总星标 46,286)",
+          "📈 社区热度指数级飙升：本周新增 +22,754 Stars (总星标 46,509)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +23,096 stars this week (46,286 total)",
+          "📈 Exponential community momentum: +22,754 stars this week (46,509 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -387,12 +424,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +23,096 Stars (总星标 46,286)",
+            "📈 社区热度指数级飙升：本周新增 +22,754 Stars (总星标 46,509)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +23,096 stars this week (46,286 total)",
+            "📈 Exponential community momentum: +22,754 stars this week (46,509 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
