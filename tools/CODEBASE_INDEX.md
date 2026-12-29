@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-29 07:49:46 UTC` | **代码文件**: `177` 个 | **索引符号**: `2510` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-29 11:32:52 UTC` | **代码文件**: `177` 个 | **索引符号**: `2510` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,16 +9,16 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `18,560 B` | `77.3%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `19,675 B` | `82.0%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,767 B` | `74.0%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `21,547 B` | `89.8%` | `WARN` |
-| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `8,411 B` | `35.0%` | `OK` |
+| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,213 B` | `38.4%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `4,840 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `6,062 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `14,585 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `16,837 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
 | **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `11,136 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
@@ -284,7 +284,7 @@
 - **`data/finance/archive_finance_news.json`** (`12.68 MB`)
 - **`data/finance/finance_ledger.json`** (`13.28 MB`)
 - **`data/finance/finance_signals.jsonl`** (`62.5 KB`)
-- **`data/finance/finance_signals_feed.json`** (`64.2 KB`)
+- **`data/finance/finance_signals_feed.json`** (`53.4 KB`)
 - **`data/finance/latest_finance_news.json`** (`3.53 MB`)
 - **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`64.2 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.51 MB`)

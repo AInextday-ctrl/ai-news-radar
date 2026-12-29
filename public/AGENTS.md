@@ -9,7 +9,7 @@
 
 1. **弹窗优先不跳离上下文**：`#news`、`#celebrity`、`#tools`、`#videos`、`#prompts` 页签卡片点击须优先打开站内分析弹窗（`openAiNewsModal` / `openToolDetailModal`），严禁硬重定向打断分页与滚动位置。
 2. **全量历史三池查找**：弹窗查找池必须同时覆盖 `cachedData`、`_volumeCache` 与 `cachedArchiveData`，确保深层历史分卷 0ms 秒开。
-3. **按需分卷与 404 救赎**：翻页按需拉取 `vol_{N}.json`（96 条/卷），严禁拉取单体大归档；`public/404.html` 保持路径捕获，将未静态化单篇链接重定向至 `/#news?open={id}`。
+3. **按需分卷、404 救赎与防循环回跳**：翻页按需拉取 `vol_{N}.json`（96 条/卷），严禁拉取单体大归档；`public/404.html` 必须将未静态化单篇直链重定向至 `/#news?open={id}&from=404`（含 `/zh/` 与 `tools`）。`public/js/app.js` 与 `public/zh/js/app.js` 的 `openAiNewsModal` / `openToolDetailModal` 在内存池未命中时须经 `findArchiveItemAcrossVolumes()`（每批 6 卷并发）检索历史分卷；若仍未命中且存在 `from=404` 或 `open=<id>`，须用 `history.replaceState` 剥离 `open`/`from` 并 Toast 提示，**严禁**回跳 `/news/{id}` 或 `/tools/{id}.html` 形成 404 死循环。注意 `public/index.html` 与 `public/zh/index.html` 共用 `/js/app-v746.min.js?v=<N>`，改动 `app.js` 后须重编 EN/ZH 双端 `app-v746.min.js` 与 `app.min.js` 并同步递增 `?v=<N>`（当前 `v=8`）。
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 3. 图片直连、破损自愈与零 Monetag 资产锁
 
-1. **CDN 直连 (AGENTS.md Rule 4.1)**：图片统一走自托管 `/images/...` 或官方直链（如 `i.ytimg.com`），严禁 `wsrv.nl` 代理；缺省仅回退 `/images/og-default.jpg`。
+1. **CDN 直连 (AGENTS.md Rule 4.1)**：图片统一走自托管 `/images/...` 或官方直链（如 `i.ytimg.com`），严禁 `wsrv.nl` 代理；缺省仅回退 `/images/og-default.jpg`（且须保留 `public/images/thumbnails/og-default.webp`，因 `app.js` `optimizeImageUrl()` 会重写 `/images/og-default.jpg` 至缩略图路径）。
 2. **加载失败隐藏父容器**：`<img>` 的 `onerror` 须隐藏整个父链接/媒体容器（`this.closest('a')?.style.display='none'`），绝不残留空白占位框。
 3. **零 Monetag 与静态资产完整性**：严禁引入任何 Monetag 脚本、跳转或验证 meta；核心版本化 CSS/JS（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）必须完整存在且非空（受 `tests/test_data_quality_gate.py` 断言 22 硬校验）。
 4. **联盟展示与静态主题同步**：修改 `public/js/monetization.js`、`public/js/page_theme.js` 或商品图时，必须遵循 `.agents/skills/affiliate-ui-and-theming/SKILL.md` 与 `.agents/skills/firebase-deploy-and-cache/SKILL.md`（同步更新 `PHOTO_VER` / `?v=<N>` 缓存破坏参数，并确保主站 Cloudflare Pages `public/_headers` 与备用 `firebase.json` 缓存规则同步）。

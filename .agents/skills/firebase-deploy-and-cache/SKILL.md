@@ -29,7 +29,7 @@ When `https://ainewsradar.xyz` or static assets appear unchanged or older than e
    - `tools/safe_sync.py` auto-commits dirty working trees with `[skip ci]`, which skips GitHub Actions.
    - When pushing workflow/deploy fixes that need an immediate CI verification run, pass an explicit commit message without `[skip ci]` (or containing `[crawl]` for full crawl + Gemini summary), e.g. `python tools/safe_sync.py "fix: ... [crawl]"`.
    - Note: `tools/safe_sync.py` auto-probes `(7890, 7897)` for git proxy settings, supports `-h`/`--help` and optional `--allow-stale-data`. When checking live URLs with `requests` on Windows, rely on system proxy resolution instead of hardcoding a port.
-   - **Git proxy fallback & deploy trigger nuance**: If local proxy `127.0.0.1:7897` causes `git fetch/push` to fail with `curl 28` / `fatal: protocol error: bad pack header`, retry direct via `git -c http.proxy= -c https.proxy= fetch|push origin main`. Because Cloudflare Pages (`ainewsradar.xyz`) is deployed by `.github/workflows/update_and_deploy.yml` on push to `main`, push `public/`/`data/` rollouts **without** `[skip ci]` and verify the Actions run reaches `completed/success` via `/actions/runs?per_page=3` before declaring the live site updated.
+   - **Git proxy fallback & deploy trigger nuance**: Local proxy `127.0.0.1:7897` can cause `git fetch/pull/push` either to fail (`curl 28` / `bad pack header`) or **hang silently**; because `tools/safe_sync.py` sets `http.proxy` to `7890`/`7897`, retry direct via `git -c http.proxy= -c https.proxy= fetch|pull|push origin main` when stalled. Because Cloudflare Pages (`ainewsradar.xyz`) is deployed by `.github/workflows/update_and_deploy.yml` on push to `main`, push `public/`/`data/` rollouts **without** `[skip ci]`, keep following up with `schedule` one-shot wakeups until the run reaches `completed/success` (re-schedule while `queued`/`in_progress`), and verify live `https://ainewsradar.xyz` HTTP `200` before declaring completion.
 
 ## 2. Resolving `HTTP 429: Hosting storage quota exceeded`
 
@@ -98,3 +98,20 @@ Even with `retainedReleaseCount` configured, frequent 24x7 deploys can leave orp
      ```powershell
      $env:HTTP_PROXY='http://127.0.0.1:7890'; $env:HTTPS_PROXY='http://127.0.0.1:7890'; git credential-manager github login --username AInextday-ctrl --browser; python tools/safe_sync.py
      ```
+
+## 5. Resolving Cloudflare Pages `20,000`-File Limit
+
+When `update_and_deploy.yml` or `finance_fast_wire.yml` fails with `Pages only supports up to 20,000 files in a deployment for your current plan`:
+
+1. **Cause**: `wrangler pages deploy public` uploads every file under `public/` and does **not** honor `.assetsignore` or `.cfignore`.
+2. **Diagnose exact distribution** (local `os.walk("public")` or GitHub Git Trees API on `heads/main` -> `public` tree `?recursive=1`): inspect `news`, `zh/news`, `tools`, `zh/tools`, `images`, `images/thumbnails`, and `assets/tool-previews`.
+3. **Built-in caps & safe pruning (zero archive data loss)**:
+   - `tool_news_publisher.py` enforces `MAX_STATIC_NEWS_PAGES=800` (always preserves `latest_news.json`, `curated_column_highlights.json`, `sitemap.xml`, `news-sitemap.xml`, `feed.xml`, and `llms.txt` IDs plus newest historical pages; deletes older static HTML & orphaned `tools/*.html` only—never touches `data/master_archive.json`, `public/data/archive/*/vol_*.json`, `daily/`, `articles/`, or D1).
+   - For fast local pruning without hanging on live Bloomberg/Forbes/Tech.eu/DeepMind crawl fallbacks behind Windows proxy inside `content_publisher.py`, run:
+     ```powershell
+     python tool_news_publisher.py --prune-only
+     python -c "from tools.generate_thumbnails import prune_redundant_thumbnails; print(prune_redundant_thumbnails())"
+     ```
+   - `tools/generate_thumbnails.py` skips `SKIP_THUMB_PREFIXES` (`fin_`, `tg-banner`, `tg-avatar`, `favicon`, `apple-touch`, `logo`) while preserving `og-default.webp` (referenced via `app.js` `optimizeImageUrl()`).
+4. **Pre-deploy guardrails**: Both workflows print `CF_FILE_COUNT=$(find public -type f | wc -l)`, emit `::warning::` at `>=18500`, and fail loudly at `>20000`.
+5. **Long-term scaling**: Archived images (`public/images/` + `thumbnails/`) still grow with every crawl. When approaching ~18,000 again, migrate historical `/images/` to Cloudflare R2 or switch `ainewsradar-xyz` to Cloudflare Workers Static Assets Paid (100,000-file cap).

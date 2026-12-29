@@ -24,7 +24,7 @@
 
 1. **弹窗优先**：各分类页签（`#news`、`#celebrity`、`#tools`、`#videos`、`#prompts`）点击卡片须优先呼出站内 AI 分析弹窗（`openAiNewsModal` / `openToolDetailModal`），严禁强制硬跳转打断翻页与滚动上下文。
 2. **三池历史穿透**：弹窗检索池必须同时覆盖 `cachedData`、`_volumeCache`（已加载分卷）与 `cachedArchiveData`，确保深层历史翻页 0ms 秒开、零 404。
-3. **404 智能救赎**：`public/404.html` 必须常驻路径捕获脚本，将未静态化单篇直链平滑重定向至 `/#news?open={id}`。
+3. **404 智能救赎与防循环**：`public/404.html` 将未静态化直链重定向至 `/#news?open={id}&from=404`（含 `/zh/`、`tools`）；`openAiNewsModal`/`openToolDetailModal` 内存未命中须经 `findArchiveItemAcrossVolumes()` 检索 `vol_*.json`，命中 `from=404` 或 `?open=<id>` 时严禁回跳原静态路径（详见 `public/AGENTS.md` §1.3）。
 4. **Microdata 语义归位与防假正文**：`tool_news_publisher.py` / `content_publisher.py` 中 `itemprop="articleBody"` 仅能声明于正文容器 `<div class="article-body">`，严禁标在摘要或 `<ul>/<ol>` 列表上；`public/js/app.js` 降级提取器须拦截纯列表或无 `<p>` 容器，防止要点列表冒充深度正文。
 
 ---
@@ -94,6 +94,8 @@
 1. **即时推送交付铁律**：凡修改前端、模板、`monetization.js`、配置或外链，本地门禁通过后严禁滞留工作区，须立即推送 `origin main` 并以“生产环境已生效”为完成标准。
    - **云端优先与最小化本地构建**：全网抓包与 Gemini 总结优先由 `.github/workflows/update_and_deploy.yml`（`[crawl]`）在无代理云端完成；改爬取/渲染源码须走导包 + 发布器 + 双门禁后再 `tools/safe_sync.py` 上线；若仅改 CI、规则/技能、索引或 `cloud_automation/**`，**严禁**本地重编译 2,300+ HTML（`tool_news_publisher.py`），改用精准单测 + `verify_code_integrity.py` 并以 `[skip ci]` 推送；`public/` 或 `data/` 变更若需即时生效至 `ainewsradar.xyz`（由 `update_and_deploy.yml` 调 Wrangler 部署），须**不带** `[skip ci]` 推送并核查 Actions Run 状态（Windows 参数/CI 排障细则见 `.agents/skills/firebase-deploy-and-cache/SKILL.md`）。
    - **禁以 CI 容错绿灯替代验收**：凡含 `|| echo` 或顶层 `sys.exit(0)` 的云端同步步骤（如 `telegram_sync.py`、`wrangler secret put`），严禁仅凭 CI 通过或 `/health` 宣告生效，必须实查线上 D1/Secret/域名产物；清理 D1 污染行且恰逢旧 CI 并发同步时，须在推送后复查 `remaining_poisoned = 0` 防旧快照回流。
+   - **Cloudflare Pages 20,000 文件上限**：`tool_news_publisher.py` 固定上限 `MAX_STATIC_NEWS_PAGES=800`（仅裁剪静态 HTML，严禁删 `master_archive.json`/`vol_*.json`/D1），`tools/generate_thumbnails.py` 跳过 `fin_` 与 TG/系统前缀缩略图（保留 `og-default.webp`）；双部署流前置 `CF_FILE_COUNT` 校验（≥18,500 告警，>20,000 阻断）。排障细则见 `firebase-deploy-and-cache/SKILL.md` §5。
+   - **异步任务与 CI 自跟进闭环**：凡发起推送部署、CI 运行或长耗时后台任务，严禁“发出等待提示即停止”或等用户追问“是否已完成”；须借助 `schedule` 单次唤醒或后台任务完成通知持续跟进（未完成则继续续订提醒，失败则立即排查修复），直至拿到 `completed/success` 与线上 `https://ainewsradar.xyz` HTTP `200` 实测结果后一次性闭环汇报。
 2. **纯现金变现与多品类聚合**：仅接入支持直接现金提现（银行卡、Wise ACH、支付宝、PayPal 等）的返佣/广告联盟，**绝对严禁**代金券/积分/站内 Token；优先依托聚合联盟或自动展示网络覆盖多品类，严禁推荐对新站/`.xyz` 域名存在黑盒机器秒拒的平台（如 Impact）。
 3. **零 Monetag 与核心静态资产固锁**：全站彻底下线并阻断 Monetag 广告/跳转/弹窗；`content_publisher.py` 与 `tool_news_publisher.py` 严禁输出任何 Monetag 标签；确保版本化核心样式/脚本（如 `/css/style-v735.min.css`、`/js/app-v746.min.js`）完整存在并受 `tests/test_data_quality_gate.py` **断言 22** 强校验。
 4. **免锁防回退置顶同步 (`tools/safe_sync.py`)**：严禁手动执行易死锁 git 拉推，统一由 `python tools/safe_sync.py "<commit msg>"`（可选 `--allow-stale-data`，支持 `-h`/`--help`）自动清锁、探测代理、校验 `updated_at` 并变基推流；若本地代理 `127.0.0.1:7897` 致 `git` 报 `curl 28`/`bad pack header`，改用 `git -c http.proxy= -c https.proxy= fetch|push origin main`；若慢速审计/构建期间远端 `[crawl]` CI 已推进 `origin/main`，**严禁**用 `--allow-stale-data` 覆盖新数据，须先 `git checkout HEAD -- data/ public/` 并 `git pull --rebase --autostash origin main` 接管最新快照后再重洗，推送后以 `git show HEAD:public/data/latest_news.json` 复核。
