@@ -1,40 +1,98 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 20:17:01 UTC",
+  "generated_at": "2026-12-29 21:13:51 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 20:17:01 UTC",
+      "updated_at": "2026-12-29 21:13:51 UTC",
       "headline_item": {
-        "id": "8b4863962bc1d346",
+        "id": "b45b2454572d703a",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "GitHub匿名用户发布朗兰兹纲领AI辅助证明",
-        "title_en": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's \"grand unified theory\"; an ongoing audit has found no errors",
-        "source": "Scientific American",
-        "author": "Scientific American",
-        "cover_image": "https://static.scientificamerican.com/dam/asset/ab90620c-c71b-4ee9-b6a5-da57a1e99398/shutterstock_2427934567.jpg?m=1798561702.958&w=1200",
-        "image_url": "https://static.scientificamerican.com/dam/asset/ab90620c-c71b-4ee9-b6a5-da57a1e99398/shutterstock_2427934567.jpg?m=1798561702.958&w=1200",
-        "published_at": "2026-12-29T19:45:11+00:00",
-        "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
-        "event_summary_zh": "一名匿名用户在GitHub上发布了数学“大一统理论”朗兰兹纲领的证明，目前审计未发现明显逻辑错误",
-        "event_summary_en": "An anonymous GitHub user posted an AI-assisted proof covering a significant portion of the Langlands program, the so-called \"grand unified theory of mathematics.\" Given the unprecedented complexity and stylistic similarities to Anthropic mathematician Levent Alpöge, industry observers suspect the use of advanced large models for this mathematical breakthrough.",
+        "title_zh": "AI编码智能体漏洞引发供应链警示",
+        "title_en": "Oh My Pi maintainers missed their AI bot’s request to review a security fix. A researcher exploited the flaw 26 days later.",
+        "source": "VentureBeat",
+        "author": "Bryson Masse",
+        "cover_image": "/images/venturebeat_4791cefaf8b9.jpg",
+        "image_url": "/images/venturebeat_4791cefaf8b9.jpg",
+        "published_at": "2026-12-29T21:03:13+00:00",
+        "url": "https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later",
+        "event_summary_zh": "开源AI编码代理Oh My Pi维护者漏掉安全性修复合并请求，26天后被研究员利用获取项目最高权限",
+        "event_summary_en": "Open-source coding agent Oh My Pi suffered a security lapse when maintainers missed a pull request from its AI review bot regarding a root privilege flaw. Twenty-six days later, security researcher Rad Kawar exploited the flaw in an authorized test to directly modify the project's main branch. Cybersecurity experts emphasize that AI review agents must be restricted to read-only access to prevent unauthorized changes to production environments.",
         "core_facts_zh": [
-          "【核心事件】匿名GitHub用户在GitHub代码托管平台：发布朗兰兹纲领中关于一般线性群连接的证明文档",
-          "【起因与机理】利用AI能力突破人类数学研究的边界，探索数论与自守形式间的深层关联",
-          "【关键数据与实测】编者注（12/29/26）：这是突发新闻，将会更新。",
-          "【各方立场与态度】若经审计证实，将成为AI在基础理论领域的最重大突破。"
+          "【核心事件】安全研究员Rad Kawar与Oh My Pi项目维护者Can Bölük及Meehir Patel：维护者遗漏了AI代码审查机器人的合并请求，导致26天后研究员利用未修复的容器root特权漏洞成功篡改主分支",
+          "【起因与机理】AI智能体生成的安全修复未能及时获得人工审核，且审核机器人具备过高的写入权限",
+          "【关键技术规格】AI代码审查机器人标记漏洞修复但遭遇维护者遗漏。",
+          "【核心诉求与态度】行业专家呼吁限制AI审核代理权限为只读以防范自动化越权。"
         ],
         "core_facts_en": [
-          "[Core Event] Anonymous GitHub user (GitHub platform): Published a claimed proof for the Langlands program regarding general linear groups",
-          "[Root Cause & Mechanism] Leveraging AI to bridge number theory and automorphic forms, pushing human mathematical limits",
-          "[Key Metrics] Above the description, epitaphlike, are inscribed the dates “12/25/66–12/25/26.",
-          "[Key Position & Outlook] Potential implications for AI-driven fundamental scientific research."
+          "[Core Event] Security researcher Rad Kawar and Oh My Pi maintainers Can Bölük and Meehir Patel: Maintainers missed an AI-flagged pull request, allowing a researcher to exploit the container root privilege flaw and modify the main branch 26 days later",
+          "[Root Cause & Mechanism] AI-generated security fixes lacked timely human oversight and review bots held excessive write permissions",
+          "[Regulatory & Investigation Focus] AI code review bot flagged security fix but maintainers missed the request.",
+          "[Official Stance & Demand] Industry experts urge restricting AI review agents to read-only permissions."
         ],
-        "industry_impact_zh": "此事件标志着AI已从单纯的知识检索进化为基础科学领域的“推理引擎”，数学界的范式转移正加速发生。若证明经同行评审最终成立，将直接证明AI在处理极高抽象逻辑与符号推理任务上的边际成本已远低于顶尖人类数学家。",
-        "industry_impact_en": "This development signals AI's evolution from a knowledge retrieval tool to a scientific reasoning engine, accelerating a paradigm shift in pure mathematics. If verified, it proves that the marginal cost of AI in navigating high-order abstraction and symbolic logic has fundamentally surpassed human capabilities."
+        "industry_impact_zh": "随着AI编码代理直接介入生产级代码合并，自动化工作流正在暴露出传统CI/CD流水线未曾预料的权限越界隐患。该事件凸显出限制AI代理仅拥有“只读审查”权限、杜绝其自动接管特权分支的工程合规底线至关重要。",
+        "industry_impact_en": "As AI coding agents increasingly integrate into production code pipelines, automated workflows expose unprecedented privilege-escalation risks. This incident underscores the critical engineering necessity of enforcing read-only constraints on AI reviewers to prevent autonomous privilege abuse."
       },
       "headlines": [
+        {
+          "id": "b45b2454572d703a",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "AI编码智能体漏洞引发供应链警示",
+          "title_en": "Oh My Pi maintainers missed their AI bot’s request to review a security fix. A researcher exploited the flaw 26 days later.",
+          "source": "VentureBeat",
+          "author": "Bryson Masse",
+          "cover_image": "/images/venturebeat_4791cefaf8b9.jpg",
+          "image_url": "/images/venturebeat_4791cefaf8b9.jpg",
+          "published_at": "2026-12-29T21:03:13+00:00",
+          "url": "https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later",
+          "event_summary_zh": "开源AI编码代理Oh My Pi维护者漏掉安全性修复合并请求，26天后被研究员利用获取项目最高权限",
+          "event_summary_en": "Open-source coding agent Oh My Pi suffered a security lapse when maintainers missed a pull request from its AI review bot regarding a root privilege flaw. Twenty-six days later, security researcher Rad Kawar exploited the flaw in an authorized test to directly modify the project's main branch. Cybersecurity experts emphasize that AI review agents must be restricted to read-only access to prevent unauthorized changes to production environments.",
+          "core_facts_zh": [
+            "【核心事件】安全研究员Rad Kawar与Oh My Pi项目维护者Can Bölük及Meehir Patel：维护者遗漏了AI代码审查机器人的合并请求，导致26天后研究员利用未修复的容器root特权漏洞成功篡改主分支",
+            "【起因与机理】AI智能体生成的安全修复未能及时获得人工审核，且审核机器人具备过高的写入权限",
+            "【关键技术规格】AI代码审查机器人标记漏洞修复但遭遇维护者遗漏。",
+            "【核心诉求与态度】行业专家呼吁限制AI审核代理权限为只读以防范自动化越权。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Security researcher Rad Kawar and Oh My Pi maintainers Can Bölük and Meehir Patel: Maintainers missed an AI-flagged pull request, allowing a researcher to exploit the container root privilege flaw and modify the main branch 26 days later",
+            "[Root Cause & Mechanism] AI-generated security fixes lacked timely human oversight and review bots held excessive write permissions",
+            "[Regulatory & Investigation Focus] AI code review bot flagged security fix but maintainers missed the request.",
+            "[Official Stance & Demand] Industry experts urge restricting AI review agents to read-only permissions."
+          ],
+          "industry_impact_zh": "随着AI编码代理直接介入生产级代码合并，自动化工作流正在暴露出传统CI/CD流水线未曾预料的权限越界隐患。该事件凸显出限制AI代理仅拥有“只读审查”权限、杜绝其自动接管特权分支的工程合规底线至关重要。",
+          "industry_impact_en": "As AI coding agents increasingly integrate into production code pipelines, automated workflows expose unprecedented privilege-escalation risks. This incident underscores the critical engineering necessity of enforcing read-only constraints on AI reviewers to prevent autonomous privilege abuse."
+        },
+        {
+          "id": "1c8377fb9bcd17a2",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "英伟达CEO黄仁勋与中国芯片供应链内幕",
+          "title_en": "The Start of the Affair: Jensen Huang, Alice Huang and China’s Chip Pipeline",
+          "source": "The New York Times",
+          "author": "Paul Mozur, Sui-Lee Wee, Tripp Mickle, Ana Swanson, and Xinyun Wu",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_ce36398c50d5d268.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_ce36398c50d5d268.jpg",
+          "published_at": "2026-12-29T20:50:00+00:00",
+          "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+          "event_summary_zh": "媒体披露英伟达CEO黄仁勋与Megaspeed高管Alice Huang的交往细节，牵涉对华芯片禁运与新加坡云交易",
+          "event_summary_en": "Weeks after Washington widened export curbs on advanced AI chips to China, Nvidia CEO Jensen Huang met Megaspeed executive Alice Huang at a Singapore dinner. Shortly after, Megaspeed supplied Alibaba with 1,500 Nvidia-powered servers in an $820 million deal, bypassing U.S. restrictions and establishing regional dominance. Investigative findings reveal their multi-year business entanglement and personal relationship, triggering intense scrutiny from U.S. lawmakers regarding national security versus commercial ambitions.",
+          "core_facts_zh": [
+            "【核心事件】英伟达首席执行官黄仁勋与Megaspeed高管Alice Huang：通过商业合作向中国市场输送英伟达服务器，引发美国国会对出口管制漏洞的合规调查",
+            "【起因与机理】满足中国市场对高端人工智能算力的巨额需求，同时拓展英伟达在美国科技巨头之外的增量客户群",
+            "【关键数据与实测】Megaspeed向阿里巴巴交付8.2亿美元打包英伟达芯片的服务器大单。",
+            "【各方立场与态度】美中芯片地缘博弈升级，引发国会对英伟达供应链合规漏洞的彻查。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Nvidia CEO Jensen Huang and Megaspeed executive Alice Huang: Facilitated advanced Nvidia server shipments to the Chinese market via intermediary deals, triggering U.S. congressional compliance probes into export control loopholes",
+            "[Root Cause & Mechanism] To satisfy massive Chinese demand for advanced AI compute and expand Nvidia's customer base beyond dominant U.S. tech giants",
+            "[Key Metrics] Megaspeed supplied Alibaba with an $820 million server deal packed with Nvidia chips.",
+            "[Key Position & Outlook] Escalating semiconductor geopolitics triggers U.S. congressional scrutiny over Nvidia compliance loopholes."
+          ],
+          "industry_impact_zh": "该事件深刻暴露了美国对华出口管制在第三方法域转口贸易中面临的结构性漏洞。随着地缘政治博弈加剧，跨国半导体巨头在寻求增量商业变现与合规底线之间的平衡正变得愈发艰难，并直接将科技领袖置于立法机构的严格问责风暴中心。",
+          "industry_impact_en": "This case lays bare structural vulnerabilities in U.S. export controls concerning third-country transshipment loopholes. As geopolitical tensions escalate, multinational semiconductor giants face mounting difficulties in balancing commercial monetization with compliance baselines, thrusting tech leaders into legislative accountability storms."
+        },
         {
           "id": "8b4863962bc1d346",
           "tag_zh": "📰 业界动态",
@@ -63,69 +121,12 @@
           ],
           "industry_impact_zh": "此事件标志着AI已从单纯的知识检索进化为基础科学领域的“推理引擎”，数学界的范式转移正加速发生。若证明经同行评审最终成立，将直接证明AI在处理极高抽象逻辑与符号推理任务上的边际成本已远低于顶尖人类数学家。",
           "industry_impact_en": "This development signals AI's evolution from a knowledge retrieval tool to a scientific reasoning engine, accelerating a paradigm shift in pure mathematics. If verified, it proves that the marginal cost of AI in navigating high-order abstraction and symbolic logic has fundamentally surpassed human capabilities."
-        },
-        {
-          "id": "4717dbac34f89b16",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "谷歌 Gemini 两款 AI 模型代码遭黑客窃取",
-          "title_en": "Google says hacker stole code from 2 Gemini AI models",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_7f077abd317afddb.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_7f077abd317afddb.jpg",
-          "published_at": "2026-12-29T18:55:01+00:00",
-          "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
-          "event_summary_zh": "谷歌向美国证券交易委员会披露，黑客通过员工凭据入侵其云端测试环境，窃取了Gemini 4 Hydrogen与Carbon模型代码",
-          "event_summary_en": "Alphabet disclosed that hackers used stolen employee credentials to access a cloud testing environment on Dec 24-25, stealing code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google has secured the environment and is working with law enforcement, confirming that no user or unreleased model data was compromised, though the breach highlights risks to model IP.",
-          "core_facts_zh": [
-            "【核心事件】谷歌（Alphabet）、未知黑客在谷歌云测试环境：窃取 Gemini 4 Hydrogen 与 Carbon 模型代码",
-            "【起因与机理】利用员工凭据漏洞获取高价值AI资产",
-            "【关键技术规格】黑客利用被盗员工凭据窃取 Gemini 模型代码。",
-            "【涉及范围与推进】后续行动：谷歌正配合执法机构调查，并将加强模型代码资产的防御体系。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Google (Alphabet), unidentified hacker (Google cloud testing environment): Stole code for Gemini 4 Hydrogen and Gemini 4 Carbon models",
-            "[Root Cause & Mechanism] Exploiting employee credentials to access high-value AI assets",
-            "[Key Technical Spec] Core Incident: Hacker utilized compromised employee credentials to steal Gemini model code.",
-            "[Key Position & Outlook] Action: Ongoing law enforcement collaboration and reinforcement of asset security."
-          ],
-          "industry_impact_zh": "AI模型代码泄露带来的风险在于模型蒸馏与参数逆向工程，竞争对手或黑产组织可借此以极低成本复刻模型能力。此类安全事件将倒逼头部AI企业建立更严苛的内部访问控制及加密机制，将“AI安全”从应用层面提升至模型资产的核心防御维度。",
-          "industry_impact_en": "The risk of model code theft lies in potential distillation and reverse engineering. This event will force top AI firms to move security from application-level to core asset defense."
-        },
-        {
-          "id": "8c4c6664f199231d",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "人择：可怕、可怕、不好、坏的公司",
-          "title_en": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
-          "source": "Osano",
-          "author": "Osano",
-          "cover_image": "https://osano.ai/words/og/583fa2c2-e09d-45dd-8b9f-3be817b88a78.jpg",
-          "image_url": "https://osano.ai/words/og/583fa2c2-e09d-45dd-8b9f-3be817b88a78.jpg",
-          "published_at": "2026-12-29T18:35:08Z",
-          "url": "https://osano.ai/words/anthropic-is-evil",
-          "event_summary_zh": "圣诞节那天，一家名为 Little Mochi Scrubs 的小型澳大利亚初创公司向 Anthropic 支付了 264 美元购买了 Claude Team 帐户。该公司正准备推出一系列针对护士、护理人员和兽医的手术服。第二天他们升级了计划",
-          "event_summary_en": "On Christmas Day a tiny Australian startup called Little Mochi Scrubs paid Anthropic $264 for a Claude Team account. The company was getting ready to launch a line of scrubs for nurses, carers and vets.",
-          "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)：人择：可怕、可怕、不好、坏的公司",
-            "【关键数据与实测】圣诞节那天，一家名为 Little Mochi Scrubs 的小型澳大利亚初创公司向 Anthropic 支付了 264 美元购买了 Claude Team 帐户。",
-            "【各方立场与态度】人择：可怕、可怕、不好、坏的公司。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Anthropic: The Terrible, Horrible, No Good, Bad Company",
-            "[Root Cause & Mechanism] On Christmas Day a tiny Australian startup called Little Mochi Scrubs paid Anthropic $264 for a Claude Team account.",
-            "[Key Metrics] 5% of the members who'd written down what they were looking for.",
-            "[Key Position & Outlook] Anthropic: The Terrible, Horrible, No Good, Bad Company."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 20:17:05 UTC",
+      "updated_at": "2026-12-29 21:13:54 UTC",
       "author": "@speridlabs",
       "author_handle": "@speridlabs",
       "author_role_zh": "AI 先锋观察者",
@@ -140,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "453.1k",
-        "likes": "758",
-        "comments": "120",
-        "retweets": "157",
+        "views": "677.0k",
+        "likes": "1.1k",
+        "comments": "151",
+        "retweets": "183",
         "platform": "x",
         "verified": true
       },
@@ -159,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.62,
+          "value_score": 163.34,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg"
@@ -175,15 +176,52 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "453.1k",
-            "likes": "758",
-            "comments": "120",
-            "retweets": "157",
+            "views": "677.0k",
+            "likes": "1.1k",
+            "comments": "151",
+            "retweets": "183",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-29T17:03:12+00:00",
           "url": "https://x.com/speridlabs/status/2137957621554364627"
+        },
+        {
+          "id": "viral_135d80b39a0029ed",
+          "name": "Div_pradeep",
+          "handle": "@Div_pradeep",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1840788150307680256/33rQ7zVo_200x200.jpg",
+          "topic_zh": "Div_pradeep 动态",
+          "topic_en": "Div_pradeep",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 160.14,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137979470959300608/vid/avc1/1920x1080/QR8lNkUzJ6y08ETn.mp4?tag=16",
+          "has_video": true,
+          "event_context_zh": "dance 2.6，产品参考和粗略方向足以生成相关内容，包括适合简介的对话。\n\n一种有趣的开始方式：使用 GPT-6.3 Astra 构建您的创意简报，然后要求它调用 ChatGPT 中的 CapCut 插件并使用 Seedance 2.6 进行创作。\n\nCapCut 还汇集了其他领先的 AI 模型，因此请根据您的活动需求进行选择。打开 CapCut Web 并开始创作。更多型号即将推出。\n\nhttps://www.capcut.com/tools/seedance-2-6?utm_medium=social&utm_source=twitter&utm_campaign=div_pradeep&utm_content=websocialunique\n\n#CapCutWeb #capcutwebedit #CapCutDidThat #Seedance26",
+          "event_context_en": "",
+          "quote_zh": "并非每个营销视频都需要以完整的脚本开始。\n\nSeedance 2.6 和 Seedance 2.6 Flash 正在美国 CapCut Web 上的 Video Studio 和 Video Editor 中全球推出，即将推出。使用 Seedance 2.6，产品参考和粗略方向足以生成相关内容，包括适合简介的对话。\n\n一种有趣的开始方式：使用 GPT-6.3 Astra 构建您的创意简报，然后要求它调用 ChatGPT 中的 CapCut 插件并使用 Seedance 2.6 进行创作。\n\nCapCut 还汇集了其他领先的 AI 模型，因此请根据您的活动需求进行选择。打开 CapCut Web 并开始创作。更多型号即将推出。\n\nhttps://www.capcut.com/tools/seedance-2-6?utm_medium=social&utm_source=twitter&utm_campaign=div_pradeep&utm_content=websocialunique\n\n#CapCutWeb #capcutwebedit #CapCutDidThat #Seedance26",
+          "quote_en": "Not every marketing video needs to start with a full script.\n\nSeedance 2.6 and Seedance 2.6 Flash are rolling out globally in Video Studio and Video Editor on CapCut Web, US coming soon. With Seedance 2.6, a product reference and a rough direction can be enough to generate relevant content, including dialogue suited to the brief.\n\nAn interesting way to begin: build your creative brief with GPT-6.3 Astra, then ask it to call the CapCut plugin in ChatGPT and create with Seedance 2.6.\n\nCapCut has also brought together other leading AI models, so choose based on what your campaign needs. Open CapCut Web and get creating. More models to come.\n\nhttps://www.capcut.com/tools/seedance-2-6?utm_medium=social&utm_source=twitter&utm_campaign=div_pradeep&utm_content=websocialunique\n\n#CapCutWeb #capcutwebedit #CapCutDidThat #Seedance26",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "77.5k",
+            "likes": "5.6k",
+            "comments": "102",
+            "retweets": "172",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-29T18:30:15+00:00",
+          "url": "https://x.com/Div_pradeep/status/2137979526433157128"
         },
         {
           "id": "viral_b8229934924880fc",
@@ -196,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.48,
+          "value_score": 157.81,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg"
@@ -233,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.36,
+          "value_score": 157.69,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg"
@@ -270,7 +308,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.65,
+          "value_score": 155.99,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137789495198269440/img/GHWWu7awkxcaHfwN.jpg",
@@ -296,56 +334,19 @@
           },
           "published_at": "2026-12-29T05:57:07+00:00",
           "url": "https://x.com/Trinkle23897/status/2137789994047852852"
-        },
-        {
-          "id": "viral_7dd0c4e5bf01e778",
-          "name": "techie0072",
-          "handle": "@techie0072",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2007786434468753408/Oohs5HQX_200x200.jpg",
-          "topic_zh": "开源权重",
-          "topic_en": "Open Weights",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 155.91,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137844022718967809/img/aS0I6k6oP7yrQWrr.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137844022718967809/img/aS0I6k6oP7yrQWrr.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137844022718967809/vid/avc1/1920x1080/8Vc2mIixCqEURNdI.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "和表格\n> 内置 stdio MCP 服务器和 RAG 分块器\n> 自动标记扫描页面以进行混合 OCR\n> 完全开源（麻省理工学院）\n\n与 Microsoft markitdown（118 arXiv PDF 页）相比：\n> 冷处理速度加快 169 倍（批量处理速度加快 195 倍）\n> 内存减少 94%（比 pymupdf4llm 减少 99%）\n> 磁盘大小减少 202 倍\n\n天哪！",
-          "event_context_en": "",
-          "quote_zh": "我从头开始构建了一个 PDF & Office 到 LLM Markdown 引擎。\n\n> 1.08 MB 独立二进制文件\n> 零Python，零GPU\n> PDF、DOCX、XLSX、PPTX 和 HTML\n> 2 列 XY 切割阅读顺序和表格\n> 内置 stdio MCP 服务器和 RAG 分块器\n> 自动标记扫描页面以进行混合 OCR\n> 完全开源（麻省理工学院）\n\n与 Microsoft markitdown（118 arXiv PDF 页）相比：\n> 冷处理速度加快 169 倍（批量处理速度加快 195 倍）\n> 内存减少 94%（比 pymupdf4llm 减少 99%）\n> 磁盘大小减少 202 倍\n\n天哪！",
-          "quote_en": "I built a PDF & Office to LLM Markdown engine from scratch in blood.\n\n> 1.08 MB standalone binary\n> Zero Python, zero GPU\n> PDF, DOCX, XLSX, PPTX & HTML\n> 2-column XY-cut reading order & tables\n> Built-in stdio MCP server & RAG chunker\n> Auto-flags scanned pages for hybrid OCR\n> Fully open source (MIT)\n\nCompared to Microsoft markitdown (118 arXiv PDF pages):\n> 169x faster cold (195x faster batch)\n> 94% less memory (99% less than pymupdf4llm)\n> 202x smaller on disk\n\nHoly Shit!!",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "71.5k",
-            "likes": "7.7k",
-            "comments": "83",
-            "retweets": "144",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-29T09:31:56+00:00",
-          "url": "https://x.com/techie0072/status/2137844056399221153"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 20:17:05 UTC",
+      "updated_at": "2026-12-29 21:13:54 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "46.9k",
+        "stars": "47k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -376,7 +377,7 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "46.9k",
+          "stars": "47k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",
