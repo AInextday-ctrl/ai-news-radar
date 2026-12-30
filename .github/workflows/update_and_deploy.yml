@@ -172,9 +172,16 @@ jobs:
               exit 1
             fi
             echo "☁️ [Cloudflare Pages] 正在免流量上限直传部署至项目: $PROJECT ..."
-            npx --yes wrangler@latest pages project create "$PROJECT" --production-branch=main 2>&1 || true
-            npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true || \
-            (echo "⚠️ 首次直传遇到网络抖动，5 秒后自动重试..." && sleep 5 && npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true)
+            DEPLOY_OUT="$(npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1)" && { echo "$DEPLOY_OUT"; } || {
+              echo "$DEPLOY_OUT"
+              if echo "$DEPLOY_OUT" | grep -qE "8000007|Project not found"; then
+                echo "ℹ️ [Cloudflare Pages] 首次初始化项目: $PROJECT ..."
+                npx --yes wrangler@latest pages project create "$PROJECT" --production-branch=main 2>&1 || true
+              fi
+              echo "⚠️ 首次直传遇到异常，5 秒后自动重试..."
+              sleep 5
+              npx --yes wrangler@latest pages deploy public --project-name="$PROJECT" --branch=main --commit-dirty=true
+            }
           else
             echo "ℹ️ [Cloudflare Pages] 未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，跳过直传部署。"
           fi

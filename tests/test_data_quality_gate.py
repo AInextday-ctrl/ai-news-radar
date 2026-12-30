@@ -878,7 +878,10 @@ def auto_heal_dataset(data: dict, file_path: str) -> bool:
     for cat in ["celebrity"]:
         if cat in grouped and isinstance(grouped[cat], list):
             grouped[cat] = [it for it in grouped[cat] if is_meaningful_tweet(it)]
-            trunc_batch = [it for it in grouped[cat][:30] if is_tweet_text_truncated(str(it.get("full_text_en") or ""))]
+            trunc_batch = [
+                it for it in grouped[cat][:30]
+                if is_tweet_text_truncated(str(it.get("full_text_en") or "")) and not it.get("_fxtwitter_verified")
+            ]
             if trunc_batch:
                 print(f"🔧 [Self-Healing] 检测到 {len(trunc_batch)} 条截断推文，正在并发补全完整正文...")
                 enrich_tweets_media_parallel(trunc_batch, max_workers=6)
@@ -886,8 +889,12 @@ def auto_heal_dataset(data: dict, file_path: str) -> bool:
     # 2. 走马灯垃圾推文自愈
     if "viral_ticker_tweets" in data and isinstance(data["viral_ticker_tweets"], list):
         data["viral_ticker_tweets"] = [it for it in data["viral_ticker_tweets"] if is_meaningful_tweet(it)]
-        trunc_vt = [it for it in data["viral_ticker_tweets"] if is_tweet_text_truncated(str(it.get("full_text_en") or ""))]
+        trunc_vt = [
+            it for it in data["viral_ticker_tweets"]
+            if is_tweet_text_truncated(str(it.get("full_text_en") or "")) and not it.get("_fxtwitter_verified")
+        ]
         if trunc_vt:
+            print(f"🔧 [Self-Healing] 检测到 {len(trunc_vt)} 条走马灯截断推文，正在并发补全...")
             enrich_tweets_media_parallel(trunc_vt, max_workers=6)
 
     # 3. 过滤非 AI 视频与清洗历史视频时效
@@ -1079,7 +1086,12 @@ def auto_heal_dataset(data: dict, file_path: str) -> bool:
                         bid = str(bit.get("id") or "") if isinstance(bit, dict) else ""
                         if bid and bid in pub_map:
                             src_p = pub_map[bid]
-                            for fld in ("title_en", "title_zh", "summary_en", "summary_zh", "content_snippet", "lead_paragraph", "paragraphs", "paragraphs_zh", "fact_bullets_en", "fact_bullets_zh"):
+                            for fld in (
+                                "title_en", "title_zh", "summary_en", "summary_zh", "content_snippet",
+                                "lead_paragraph", "paragraphs", "paragraphs_zh", "fact_bullets_en", "fact_bullets_zh",
+                                "full_text_en", "full_text_zh", "quote_en", "quote_zh",
+                                "fxtwitter_hydrated", "_fxtwitter_verified",
+                            ):
                                 if fld in src_p:
                                     bit[fld] = src_p[fld]
                             seen_ids.add(bid)

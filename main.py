@@ -4004,6 +4004,21 @@ def save_news(items: list):
         "original_content", "full_raw_text", "raw_payload", "raw_content",
         "wechat_audit", "wechat_article_draft", "wechat_published_draft",
     }
+    def _compact_ai_analysis_aliases(item_dict: Dict[str, Any]) -> None:
+        aa = item_dict.get("ai_analysis")
+        if not isinstance(aa, dict):
+            return
+        aa_copy = dict(aa)
+        if aa_copy.get("digest_zh") and aa_copy.get("digest_zh") == aa_copy.get("briefing_zh"):
+            aa_copy.pop("digest_zh", None)
+        if aa_copy.get("digest_en") and aa_copy.get("digest_en") == aa_copy.get("briefing_en"):
+            aa_copy.pop("digest_en", None)
+        if aa_copy.get("takeaway_zh") and aa_copy.get("takeaway_zh") == aa_copy.get("insight_zh"):
+            aa_copy.pop("takeaway_zh", None)
+        if aa_copy.get("takeaway_en") and aa_copy.get("takeaway_en") == aa_copy.get("insight_en"):
+            aa_copy.pop("takeaway_en", None)
+        item_dict["ai_analysis"] = aa_copy
+
     _cat_caps = {"celebrity": 3000, "news": 4000, "videos": 1500, "tools": 2000, "prompts": 500}
     _cat_counts: Dict[str, int] = {}
     _retained_master: List[Dict[str, Any]] = []
@@ -4017,6 +4032,7 @@ def save_news(items: list):
         _cleaned_m = {k: v for k, v in _m_it.items() if k not in _STRIP_MASTER_KEYS and v is not None}
         if _cleaned_m.get("article_content") and _cleaned_m.get("article_content_en") == _cleaned_m.get("article_content"):
             _cleaned_m.pop("article_content_en", None)
+        _compact_ai_analysis_aliases(_cleaned_m)
         _retained_master.append(_cleaned_m)
 
     all_master_items = _retained_master
@@ -4053,9 +4069,11 @@ def save_news(items: list):
         _master_payload["items"] = all_master_items
         _master_raw = json.dumps(_master_payload, ensure_ascii=False, separators=(",", ":"))
 
-    # 保存全量主库 (紧凑格式持久化存储，兼顾体积与防 Git Push 阻断)
-    with open(MASTER_ARCHIVE_FILE, "w", encoding="utf-8") as f:
+    # 保存全量主库 (紧凑格式原子写盘，兼顾体积与防 Git Push 阻断)
+    _tmp_master = f"{MASTER_ARCHIVE_FILE}.tmp"
+    with open(_tmp_master, "w", encoding="utf-8") as f:
         f.write(_master_raw)
+    os.replace(_tmp_master, MASTER_ARCHIVE_FILE)
 
     # 2. 严格按 24 小时门禁分级分离：24 小时热数据看板 vs 超出 24 小时的历史归档库
     # 2. 严格按 48 小时极速门禁分级分离：48 小时首页热看板 (优先 24 小时) vs 超出 48 小时的历史归档库
@@ -4384,6 +4402,7 @@ def save_news(items: list):
     def _clean_archive_item(it, target_cat=None):
         cat = target_cat or it.get('category')
         c_it = {k: v for k, v in it.items() if k not in STRIP_ARCHIVE_KEYS and v is not None}
+        _compact_ai_analysis_aliases(c_it)
         if cat in ('celebrity', 'viral_posts'):
             fte = c_it.get('full_text_en') or c_it.get('title_en') or ''
             if fte:
@@ -4509,9 +4528,11 @@ def save_news(items: list):
     with open(PUBLIC_OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(public_payload, f, ensure_ascii=False, separators=(',', ':'))
 
-    # 写入 archive_news.json (仅持久化至后端 data/)
-    with open(ARCHIVE_OUTPUT_FILE, "w", encoding="utf-8") as f:
+    # 写入 archive_news.json (仅持久化至后端 data/，原子写盘)
+    _tmp_archive = f"{ARCHIVE_OUTPUT_FILE}.tmp"
+    with open(_tmp_archive, "w", encoding="utf-8") as f:
         json.dump(archive_payload, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(_tmp_archive, ARCHIVE_OUTPUT_FILE)
 
     # 写入专门的大V推文全量归档库 (仅后端 data/archive_celebrity.json)
     all_celeb_archive = [_clean_archive_item(it, 'celebrity') for it in all_archive_items if it.get("category") == "celebrity"]

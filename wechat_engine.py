@@ -771,16 +771,31 @@ def sync_processed_marks_to_datasets(marked_items: List[Dict[str, Any]]):
         except Exception as e:
             print(f"⚠️ [Ledger] 同步 latest_news.json 异常: {e}")
 
-    # 2. 更新 master_archive.json
+    # 2. 更新 master_archive.json (保持紧凑单行原子写盘并剥除 wechat_audit，防逼近 GitHub 100 MiB 红线)
     master_file = os.path.join(DATA_DIR, "master_archive.json")
     if os.path.exists(master_file):
         try:
             with open(master_file, "r", encoding="utf-8") as f:
                 d = json.load(f)
             if "items" in d and isinstance(d["items"], list):
-                up_m = update_item_list(d["items"])
-                with open(master_file, "w", encoding="utf-8") as f:
-                    json.dump(d, f, ensure_ascii=False, indent=2)
+                up_m = 0
+                for it in d["items"]:
+                    k1 = ProcessedNewsLedger.get_dedup_key(it)
+                    k2 = f"id_{it.get('id')}"
+                    k3 = f"url_{str(it.get('url', '')).split('?')[0].rstrip('/')}"
+                    match = marked_map.get(k1) or marked_map.get(k2) or marked_map.get(k3)
+                    if match:
+                        for mk in ("processed_status", "processed_at", "processed_mark"):
+                            if mk in match and match[mk] is not None:
+                                it[mk] = match[mk]
+                        it.pop("wechat_audit", None)
+                        up_m += 1
+                    elif "wechat_audit" in it:
+                        it.pop("wechat_audit", None)
+                tmp_master = f"{master_file}.tmp"
+                with open(tmp_master, "w", encoding="utf-8") as f:
+                    json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+                os.replace(tmp_master, master_file)
                 print(f"📜 [Ledger] 已将打标元数据同步至主历史归档库 master_archive.json (更新 {up_m} 条)")
         except Exception as e:
             print(f"⚠️ [Ledger] 同步 master_archive.json 异常: {e}")

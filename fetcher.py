@@ -205,22 +205,23 @@ def is_tweet_text_truncated(text: str) -> bool:
 
 
 def _get_local_proxy_url() -> Optional[str]:
-    """Returns local proxy URL when running outside GitHub Actions if port 7890 is listening."""
+    """Returns local proxy URL when running outside GitHub Actions if port 7897/7890 is listening."""
     if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
         return None
     for env_k in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
         val = os.environ.get(env_k, "").strip()
         if val:
             return val
-    try:
-        s = socket.socket()
-        s.settimeout(0.25)
-        ok = s.connect_ex(("127.0.0.1", 7890)) == 0
-        s.close()
-        if ok:
-            return "http://127.0.0.1:7890"
-    except Exception:
-        pass
+    for port in (7897, 7890):
+        try:
+            s = socket.socket()
+            s.settimeout(0.25)
+            ok = s.connect_ex(("127.0.0.1", port)) == 0
+            s.close()
+            if ok:
+                return f"http://127.0.0.1:{port}"
+        except Exception:
+            pass
     return None
 
 
@@ -265,10 +266,35 @@ def _hydrate_tweet_from_fxtwitter(user: str, status_id: str, item: Dict[str, Any
             return False
 
         fx_text = str(tw.get("text") or "").strip()
+        # Extract full X Article title/blocks when tweet body is only an x.com/i/article/... stub
+        fx_article = tw.get("article") if isinstance(tw.get("article"), dict) else None
+        if fx_article and (not fx_text or re.fullmatch(r'https?://(?:x|twitter)\.com/i/article/\d+/?', fx_text)):
+            art_title = str(fx_article.get("title") or "").strip()
+            art_blocks = ((fx_article.get("content") or {}).get("blocks") or []) if isinstance(fx_article.get("content"), dict) else []
+            art_paras = [str(b.get("text") or "").strip() for b in art_blocks if isinstance(b, dict) and str(b.get("text") or "").strip()]
+            if not art_paras and fx_article.get("preview_text"):
+                art_paras = [p.strip() for p in str(fx_article["preview_text"]).split("\n") if p.strip()]
+            parts: List[str] = []
+            if art_title:
+                parts.append(art_title)
+            used_len = len(art_title)
+            for ap in art_paras:
+                if used_len + len(ap) + 2 > 1800 and parts:
+                    break
+                parts.append(ap)
+                used_len += len(ap) + 2
+            extracted_art = "\n\n".join(parts).strip()
+            if extracted_art:
+                fx_text = extracted_art
+                if fx_text and fx_text[-1] not in '.!?。！？"\')]:;':
+                    fx_text += "."
+
         cur_en = str(item.get("full_text_en") or item.get("quote_en") or item.get("title_en") or "").strip()
-        if fx_text and (
-            len(fx_text) > len(cur_en) + 12
+        is_article_stub = bool(re.fullmatch(r'https?://(?:x|twitter)\.com/i/article/\d+/?', fx_text))
+        if fx_text and not is_article_stub and (
+            len(fx_text) > len(cur_en)
             or ("t.co/" in cur_en and not is_tweet_text_truncated(fx_text) and len(fx_text) >= 30)
+            or (is_tweet_text_truncated(cur_en) and not is_tweet_text_truncated(fx_text) and len(fx_text) >= len(cur_en) - 2)
         ):
             item["full_text_en"] = fx_text
             item["quote_en"] = fx_text
@@ -391,6 +417,8 @@ def _hydrate_tweet_from_fxtwitter(user: str, status_id: str, item: Dict[str, Any
             item["has_video"] = True
 
         item["fxtwitter_hydrated"] = True
+        if fx_text and not is_article_stub and not re.search(r'https?://t\.co/\S+\s*$', fx_text):
+            item["_fxtwitter_verified"] = True
         return True
     except Exception:
         return False
@@ -428,8 +456,8 @@ def enrich_tweet_media(item: Dict[str, Any], client: Optional[httpx.Client] = No
 
     cur_en = str(item.get("full_text_en") or item.get("quote_en") or item.get("title_en") or "").strip()
     needs_text_hydrate = (
-        not item.get("fxtwitter_hydrated")
-        and (is_tweet_text_truncated(cur_en) or (110 <= len(cur_en) <= 295) or "t.co/" in cur_en or not cur_en)
+        (not item.get("fxtwitter_hydrated") and (is_tweet_text_truncated(cur_en) or (110 <= len(cur_en) <= 295) or "t.co/" in cur_en or not cur_en))
+        or (is_tweet_text_truncated(cur_en) and not item.get("_fxtwitter_verified"))
     )
 
     needs_enrich = (
