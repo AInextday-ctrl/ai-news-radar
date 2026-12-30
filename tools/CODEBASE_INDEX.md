@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-29 16:47:23 UTC` | **代码文件**: `177` 个 | **索引符号**: `2510` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-30 01:35:46 UTC` | **代码文件**: `177` 个 | **索引符号**: `2510` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -10,15 +10,15 @@
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `19,675 B` | `82.0%` | `OK` |
-| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,767 B` | `74.0%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `21,547 B` | `89.8%` | `WARN` |
+| [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,985 B` | `74.9%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `22,866 B` | `95.3%` | `WARN` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,213 B` | `38.4%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `4,840 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
 | **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `6,062 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
-| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `16,837 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
+| **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `17,755 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
 | **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `11,136 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
 ---
@@ -269,7 +269,7 @@
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/gemini_models.json`** (`1.4 KB`)
 - **`data/github_stars_history.json`** (`171.2 KB`)
-- **`data/indexnow_ledger.json`** (`494.6 KB`)
+- **`data/indexnow_ledger.json`** (`504.9 KB`)
 - **`data/knowledge_graph.json`** (`105.1 KB`)
 - **`data/latest_news.json`** (`25.36 MB`)
 - **`data/latest_wechat.json`** (`33.5 KB`)
@@ -284,11 +284,11 @@
 - **`data/finance/archive_finance_news.json`** (`12.67 MB`)
 - **`data/finance/finance_ledger.json`** (`13.17 MB`)
 - **`data/finance/finance_signals.jsonl`** (`58.2 KB`)
-- **`data/finance/finance_signals_feed.json`** (`57.4 KB`)
+- **`data/finance/finance_signals_feed.json`** (`62.5 KB`)
 - **`data/finance/latest_finance_news.json`** (`3.53 MB`)
 - **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`57.4 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.52 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `56.75 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `56.83 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 
