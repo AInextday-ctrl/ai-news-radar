@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-30 16:17:27 UTC",
+  "generated_at": "2026-12-30 17:15:22 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-30 16:17:27 UTC",
+      "updated_at": "2026-12-30 17:15:22 UTC",
       "headline_item": {
-        "id": "36ce240787dcc82b",
+        "id": "710c541804f272d9",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "马斯克旗下SpaceX与特斯拉违规蒸馏竞品AI内幕曝光",
-        "title_en": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
-        "source": "The New York Times",
-        "author": "Grace Kay and Cory Weinberg",
-        "cover_image": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
-        "image_url": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
-        "published_at": "2026-12-30T15:45:00+00:00",
-        "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-        "event_summary_zh": "SpaceX与特斯拉工程师长期暗中利用Anthropic与OpenAI模型进行知识蒸馏以训练Grok，遭到Anthropic抗议后被迫全面封禁",
-        "event_summary_en": "Engineers at SpaceX and Tesla covertly used Anthropic's Claude models for data distillation to train the Grok chatbot, prompting complaints and access revocation from Anthropic. Following the confrontation, SpaceX shut down the projects and banned employees from using models from both Anthropic and OpenAI. This episode highlights the intense reliance and fierce competitive friction over intellectual property protection and API terms of service among leading AI labs.",
+        "title_zh": "韩国发布紧急指引允许挂断AI代理来电",
+        "title_en": "When AI agents call, South Korea says it's OK to hang up",
+        "source": "THE DECODER",
+        "author": "Matthias Bastian",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
+        "published_at": "2026-12-30T16:38:56+00:00",
+        "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+        "event_summary_zh": "面对爆发式增长的个人AI代理骚扰电话，韩国政府发布紧急指引，授权公共机构员工合法挂断违规或恶意AI来电",
+        "event_summary_en": "South Korea's government has issued emergency guidelines allowing public employees to hang up on AI agent calls following a surge in automated traffic from personal assistants like Pickle. Staff can now terminate calls that are repetitive, excessively long, abusive, or fail to disclose their AI identity without impacting their performance ratings. This policy highlights the unprecedented infrastructure strain and traffic denial-of-service risks posed by the proliferation of autonomous AI agents.",
         "core_facts_zh": [
-          "【核心事件】SpaceX、特斯拉及Anthropic核心管理层与工程团队：SpaceX工程师暗中利用Anthropic大模型进行知识蒸馏训练Grok被抓包，遭到对方抗议并被强制切断访问权限",
-          "【起因与机理】为在激烈的AI军备竞赛中快速追赶技术差距，企业突破服务条款限制进行违规模型蒸馏",
-          "【关键技术规格】SpaceX与特斯拉违规使用Anthropic及OpenAI模型进行蒸馏训练被发现。",
-          "【行业影响与走向】暴露大模型产业链中算力供应与知识产权保护之间的深层博弈与合规风险。"
+          "【核心事件】韩国政府公共机构与AI代理服务提供商在韩国公共服务热线与政务系统：允许公共机构员工在特定条件下合法挂断AI代理来电，并计划在明年明确AI代理的法律地位与责任归属",
+          "【起因与机理】个人AI助理应用（如Pickle）周活跃用户数短时间内暴增，导致政务热线被自动化流量严重挤兑",
+          "【核心事实细节】韩国政府针对AI代理骚扰授权公共员工合法挂断。",
+          "【各方立场与态度】计划于次年出台法律明确AI代理责任归属与身份披露义务。"
         ],
         "core_facts_en": [
-          "[Core Event] Engineering and executive teams at SpaceX, Tesla, and Anthropic: SpaceX engineers were caught covertly using Anthropic models for distillation to train Grok, leading to corporate complaints and immediate access shutdowns",
-          "[Root Cause & Mechanism] To rapidly bridge technological gaps in the fierce AI race by circumventing restrictions in service agreements",
-          "[Key Metrics] , while Anthropic expects to pay SpaceX $3 billion a month to rent the computing power from Mr.",
-          "[Industry Impact & Outlook] Exposes deep competitive friction and compliance risks in the AI supply chain."
+          "[Core Event] South Korean government agencies and AI agent providers: Authorized public employees to legally hang up on AI agent calls under specific conditions and planned legal liability frameworks for next year",
+          "[Root Cause & Mechanism] Explosive growth in personal AI assistant usage (e.g., Pickle) overwhelmed public helplines with automated traffic",
+          "[Key Technical Spec] South Korean government authorizes staff to terminate abusive AI calls.",
+          "[Official Stance & Demand] Upcoming legislation to clarify AI agent legal status and liability next year."
         ],
-        "industry_impact_zh": "模型蒸馏作为行业通行效率优化手段，正日益演变为头部AI厂商之间激烈的合规与法务红线。该事件暴露了算力基础设施垄断者与基座模型提供商之间错综复杂的竞合关系，未来API服务协议对“蒸馏训练”的审计与限制将进一步升级。随着各家大厂收紧封闭生态，跨平台模型套利的灰色空间正在被迅速压缩。",
-        "industry_impact_en": "Model distillation has transformed from an industry-standard efficiency hack into a critical legal and compliance battleground among leading AI labs. This reveals the complex coopetition between compute infrastructure holders and foundation model providers, signaling tighter API audits against distillation. As dominant players fortify their walled gardens, the gray market for cross-platform model arbitrage is rapidly closing."
+        "industry_impact_zh": "AI代理从异步工具向全双工主动交互跃迁的过程中，正在对传统基于人类并发设计的公共服务基础设施构成降维打击。该事件标志着全球数字政务与企业呼叫中心即将迎来一场关于“机器流量准入、身份认证与服务限流”的合规重构，强制AI代理暴露身份与责任界定将成为各国立法的新焦点。",
+        "industry_impact_en": "As AI agents transition from asynchronous tools to active full-duplex communicators, they are overwhelming public infrastructure designed for human concurrency. This development signals an urgent global regulatory shift toward mandating AI agent identification, traffic filtering, and legal liability frameworks for automated interactions."
       },
       "headlines": [
+        {
+          "id": "710c541804f272d9",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "韩国发布紧急指引允许挂断AI代理来电",
+          "title_en": "When AI agents call, South Korea says it's OK to hang up",
+          "source": "THE DECODER",
+          "author": "Matthias Bastian",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
+          "published_at": "2026-12-30T16:38:56+00:00",
+          "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+          "event_summary_zh": "面对爆发式增长的个人AI代理骚扰电话，韩国政府发布紧急指引，授权公共机构员工合法挂断违规或恶意AI来电",
+          "event_summary_en": "South Korea's government has issued emergency guidelines allowing public employees to hang up on AI agent calls following a surge in automated traffic from personal assistants like Pickle. Staff can now terminate calls that are repetitive, excessively long, abusive, or fail to disclose their AI identity without impacting their performance ratings. This policy highlights the unprecedented infrastructure strain and traffic denial-of-service risks posed by the proliferation of autonomous AI agents.",
+          "core_facts_zh": [
+            "【核心事件】韩国政府公共机构与AI代理服务提供商在韩国公共服务热线与政务系统：允许公共机构员工在特定条件下合法挂断AI代理来电，并计划在明年明确AI代理的法律地位与责任归属",
+            "【起因与机理】个人AI助理应用（如Pickle）周活跃用户数短时间内暴增，导致政务热线被自动化流量严重挤兑",
+            "【核心事实细节】韩国政府针对AI代理骚扰授权公共员工合法挂断。",
+            "【各方立场与态度】计划于次年出台法律明确AI代理责任归属与身份披露义务。"
+          ],
+          "core_facts_en": [
+            "[Core Event] South Korean government agencies and AI agent providers: Authorized public employees to legally hang up on AI agent calls under specific conditions and planned legal liability frameworks for next year",
+            "[Root Cause & Mechanism] Explosive growth in personal AI assistant usage (e.g., Pickle) overwhelmed public helplines with automated traffic",
+            "[Key Technical Spec] South Korean government authorizes staff to terminate abusive AI calls.",
+            "[Official Stance & Demand] Upcoming legislation to clarify AI agent legal status and liability next year."
+          ],
+          "industry_impact_zh": "AI代理从异步工具向全双工主动交互跃迁的过程中，正在对传统基于人类并发设计的公共服务基础设施构成降维打击。该事件标志着全球数字政务与企业呼叫中心即将迎来一场关于“机器流量准入、身份认证与服务限流”的合规重构，强制AI代理暴露身份与责任界定将成为各国立法的新焦点。",
+          "industry_impact_en": "As AI agents transition from asynchronous tools to active full-duplex communicators, they are overwhelming public infrastructure designed for human concurrency. This development signals an urgent global regulatory shift toward mandating AI agent identification, traffic filtering, and legal liability frameworks for automated interactions."
+        },
         {
           "id": "36ce240787dcc82b",
           "tag_zh": "📰 业界动态",
@@ -92,99 +121,70 @@
           ],
           "industry_impact_zh": "世界模型正从单一的视觉生成演进为具备严格物理规律的多维仿真底座，字节跳动此举直指具身智能最核心的合成数据与sim-to-real（仿真到真实）迁移痛点。通过对时空与交互的高精度解耦控制，该技术有望大幅降低实体机器人训练成本，并重构下一代交互式数字内容生产范式。",
           "industry_impact_en": "World models are evolving from pure visual generators into multi-dimensional simulation foundations governed by physical laws, targeting the core bottleneck of synthetic data and sim-to-real transfer in embodied AI. By decoupling controls for space, time, and interaction, this approach lowers robotics training costs and reshapes next-gen interactive digital content creation."
-        },
-        {
-          "id": "1e906f6bfce8edf4",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "联邦调查局介入调查谷歌Gemini AI代码遭窃事件",
-          "title_en": "Google’s Gemini AI code breach is being investigated by the FBI",
-          "source": "The Verge",
-          "author": "Jess Weatherbed",
-          "cover_image": "https://ainewsradar.xyz/images/verge_faf6d908292ab3e3.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_faf6d908292ab3e3.jpg",
-          "published_at": "2026-12-30T14:28:47+00:00",
-          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-          "event_summary_zh": "联邦调查局正协助谷歌调查Gemini 4 Hydrogen和Carbon模型代码在测试环境被黑客窃取的安全事件",
-          "event_summary_en": "The FBI is investigating a cyberattack against Google in which hackers utilized employee credentials to infiltrate a standalone cloud testing environment, stealing code from Gemini 4 Hydrogen and Carbon models. Google disclosed the incident as a material cybersecurity incident in its SEC filing, confirming no model tampering or user data exposure.",
-          "core_facts_zh": [
-            "【核心事件】联邦调查局与谷歌安全团队：调查黑客利用员工凭证窃取Gemini 4 Hydrogen和Carbon模型代码的网络攻击事件",
-            "【起因与机理】防范顶级大模型架构及核心代码外流带来的重大地缘与商业安全风险",
-            "【调查与监管诉求】黑客利用谷歌员工凭证在圣诞节期间入侵存放Gemini 4 Hydrogen与Carbon的云测试环境。",
-            "【各方立场与态度】谷歌官方确认未发生模型篡改、未授权客户数据访问及下一代未发布模型泄露。"
-          ],
-          "core_facts_en": [
-            "[Core Event] FBI and Google security teams: Investigating a cyber intrusion where hackers stole Gemini model code using employee credentials",
-            "[Root Cause & Mechanism] Mitigating major commercial and security risks posed by the exfiltration of frontier AI model architectures",
-            "[Regulatory & Investigation Focus] Hackers exploited employee credentials during Christmas to breach the Gemini cloud testing environment.",
-            "[Key Position & Outlook] Google confirmed no model tampering, unauthorized customer data access, or unreleased model leaks occurred."
-          ],
-          "industry_impact_zh": "此次核心大模型代码失窃事件暴露出顶尖AI实验室在独立测试环节的权限隔离短板，若模型权重（Model Weights）遭全量窃取将引发不可逆的技术平权与地缘合规危机。随着大模型跃升为国家级战略资产，针对AI代码与蒸馏权重的网络对抗正从传统IT安全演变为高强度的地缘技术博弈。",
-          "industry_impact_en": "This incident exposes permission isolation vulnerabilities in testing environments for frontier AI labs, raising severe risks of unauthorized model distillation or weight extraction. As large models become critical strategic assets, cybersecurity protection for AI code and weights has escalated into high-stakes geopolitical technological warfare."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-30 16:17:30 UTC",
-      "author": "@speridlabs",
-      "author_handle": "@speridlabs",
-      "author_role_zh": "AI 先锋观察者",
+      "updated_at": "2026-12-30 17:15:25 UTC",
+      "author": "itsPolloAI",
+      "author_handle": "@itsPolloAI",
+      "author_role_zh": "AI 极客 / 社区开发者",
       "author_role_en": "AI Engineer / Tech Builder",
-      "author_avatar": "https://pbs.twimg.com/profile_images/2057493790802292736/VPR9hC-X_200x200.jpg",
-      "url": "https://x.com/speridlabs/status/2137957621554364627",
-      "published_at": "2026-12-29T17:03:12+00:00",
-      "quote_zh": "我们构建了世界上第一个在单个消费级 GPU 上运行的开源 3D 大世界模型。\n\n介绍蒙杜斯。\n\n与同类型号相比，Mundus 速度提高 2 倍、分辨率提高 2 倍、价格降低 2 倍。\n\n创建无限的世界，探索它们，编辑任何内容或与您最喜欢的特工一起使用它。\n\n看看：http://app.speridlabs.com",
-      "quote_en": "We built the world’s first open-source 3D large world model that runs on a single consumer GPU.\n\nIntroducing Mundus.\n\nMundus is 2x faster, 2x higher resolution, and 2x cheaper than comparable models.\n\nCreate unlimited worlds, explore them, edit anything or use it with your favorite agent.\n\nCheck it out: http://app.speridlabs.com",
+      "author_avatar": "https://pbs.twimg.com/profile_images/2108797484848066560/hUdK88SB_200x200.png",
+      "url": "https://x.com/itsPolloAI/status/2138304108087967789",
+      "published_at": "2026-12-30T16:00:01+00:00",
+      "quote_zh": "MAGI-2.5 与 Kling 4.5 预览 ⚾\n\n同样的提示。相同的 18 秒动画序列。均为 1080p。\nMAGI-2.5 的手绘纹理和对细节的关注给我们留下了深刻的印象，尤其是在最后的捕捉中。\nKling 提供了更多动态的摄影作品，而 MAGI-2.5 则更紧密地遵循剧本结局。\nMAGI-2.5 在此测试中使用的学分也减少了近 70%。\n\n可通过 Pollo AI 和 Pollo API 使用。\n\n通过下面的链接和提示尝试一下",
+      "quote_en": "MAGI-2.5 vs. Kling 4.5 Preview ⚾\n \nSame prompt. Same 18-second anime sequence. Both in 1080p.\nMAGI-2.5 impressed us with its hand-drawn textures and attention to detail, especially in the final catch.\nKling delivers more dynamic camera work, while MAGI-2.5 follows the scripted ending more closely.\nMAGI-2.5 also used nearly 70% fewer credits in this test.\n \nAvailable on Pollo AI and via the Pollo API.\n \nTry your own via the link and prompt below👇",
       "thesis_zh": "",
       "thesis_en": "",
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "2.7M",
+        "views": "37.5k",
         "likes": "3.2k",
-        "comments": "276",
-        "retweets": "390",
+        "comments": "60",
+        "retweets": "65",
         "platform": "x",
         "verified": true
       },
       "titans": [
         {
-          "id": "c0ecf560f546aaee",
-          "name": "@speridlabs",
-          "handle": "@speridlabs",
-          "role_zh": "AI 先锋观察者",
+          "id": "viral_5594ef80970a53f0",
+          "name": "itsPolloAI",
+          "handle": "@itsPolloAI",
+          "role_zh": "AI 极客 / 社区开发者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2057493790802292736/VPR9hC-X_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
+          "avatar": "https://pbs.twimg.com/profile_images/2108797484848066560/hUdK88SB_200x200.png",
+          "topic_zh": "itsPolloAI 动态",
+          "topic_en": "itsPolloAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.22,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg",
+          "value_score": 157.47,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg",
           "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg"
+            "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg"
           ],
-          "video_url": "https://video.twimg.com/amplify_video/2137946580049129472/vid/avc1/1920x1080/VNw8MSU9u2BfTLrg.mp4?tag=29",
+          "video_url": "https://video.twimg.com/amplify_video/2138223955727335424/vid/avc1/1080x1440/snepIavvAgECX5sm.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "我们构建了世界上第一个在单个消费级 GPU 上运行的开源 3D 大世界模型。介绍蒙杜斯。与同类型号相比，Mundus 速度提高 2 倍、分辨率提高 2 倍、价格降低 2 倍。创建无限的世界，探索它们，编辑任何内容或使用它",
+          "event_context_zh": "而 MAGI-2.5 则更紧密地遵循剧本结局。\nMAGI-2.5 在此测试中使用的学分也减少了近 70%。\n\n可通过 Pollo AI 和 Pollo API 使用。\n\n通过下面的链接和提示尝试一下",
           "event_context_en": "",
-          "quote_zh": "我们构建了世界上第一个在单个消费级 GPU 上运行的开源 3D 大世界模型。\n\n介绍蒙杜斯。\n\n与同类型号相比，Mundus 速度提高 2 倍、分辨率提高 2 倍、价格降低 2 倍。\n\n创建无限的世界，探索它们，编辑任何内容或与您最喜欢的特工一起使用它。\n\n看看：http://app.speridlabs.com",
-          "quote_en": "We built the world’s first open-source 3D large world model that runs on a single consumer GPU.\n\nIntroducing Mundus.\n\nMundus is 2x faster, 2x higher resolution, and 2x cheaper than comparable models.\n\nCreate unlimited worlds, explore them, edit anything or use it with your favorite agent.\n\nCheck it out: http://app.speridlabs.com",
+          "quote_zh": "MAGI-2.5 与 Kling 4.5 预览 ⚾\n\n同样的提示。相同的 18 秒动画序列。均为 1080p。\nMAGI-2.5 的手绘纹理和对细节的关注给我们留下了深刻的印象，尤其是在最后的捕捉中。\nKling 提供了更多动态的摄影作品，而 MAGI-2.5 则更紧密地遵循剧本结局。\nMAGI-2.5 在此测试中使用的学分也减少了近 70%。\n\n可通过 Pollo AI 和 Pollo API 使用。\n\n通过下面的链接和提示尝试一下",
+          "quote_en": "MAGI-2.5 vs. Kling 4.5 Preview ⚾\n \nSame prompt. Same 18-second anime sequence. Both in 1080p.\nMAGI-2.5 impressed us with its hand-drawn textures and attention to detail, especially in the final catch.\nKling delivers more dynamic camera work, while MAGI-2.5 follows the scripted ending more closely.\nMAGI-2.5 also used nearly 70% fewer credits in this test.\n \nAvailable on Pollo AI and via the Pollo API.\n \nTry your own via the link and prompt below👇",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "2.7M",
+            "views": "37.5k",
             "likes": "3.2k",
-            "comments": "276",
-            "retweets": "390",
+            "comments": "60",
+            "retweets": "65",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-29T17:03:12+00:00",
-          "url": "https://x.com/speridlabs/status/2137957621554364627"
+          "published_at": "2026-12-30T16:00:01+00:00",
+          "url": "https://x.com/itsPolloAI/status/2138304108087967789"
         },
         {
           "id": "viral_1196e9b0d658cf8f",
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.73,
+          "value_score": 156.06,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "@crazyMLguy",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.34,
+          "value_score": 155.98,
           "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
@@ -252,10 +252,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "188.7k",
-            "likes": "1.3k",
-            "comments": "63",
-            "retweets": "58",
+            "views": "196.9k",
+            "likes": "1.4k",
+            "comments": "66",
+            "retweets": "62",
             "platform": "x",
             "verified": true
           },
@@ -273,7 +273,7 @@
           "topic_en": "kate_osita_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.12,
+          "value_score": 152.45,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg"
@@ -310,7 +310,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.51,
+          "value_score": 148.83,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg"
@@ -340,7 +340,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-30 16:17:30 UTC",
+      "updated_at": "2026-12-30 17:15:25 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -358,12 +358,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +21,227 Stars (总星标 47,519)",
+          "📈 社区热度指数级飙升：本周新增 +21,181 Stars (总星标 47,540)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +21,227 stars this week (47,519 total)",
+          "📈 Exponential community momentum: +21,181 stars this week (47,540 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -389,12 +389,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +21,227 Stars (总星标 47,519)",
+            "📈 社区热度指数级飙升：本周新增 +21,181 Stars (总星标 47,540)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +21,227 stars this week (47,519 total)",
+            "📈 Exponential community momentum: +21,181 stars this week (47,540 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
@@ -481,7 +481,7 @@
         {
           "name": "dsh-Go",
           "icon": "💻",
-          "stars": "85.2k",
+          "stars": "85.8k",
           "growth_badge_zh": "本周暴增 +14,391 ★",
           "growth_badge_en": "+14,391 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",

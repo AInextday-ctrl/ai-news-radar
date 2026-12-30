@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trapman：专为AI攻击代理设计的无限蜜罐迷阵 | AI 资讯雷达</title>
+  <meta name="description" content="开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="ainr-tags" content="📰 Industry News, news, GitHub, Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX, 📰 业界动态, Trapman：专为AI攻击代理设计的无限蜜罐迷阵, 行业要闻, Hacker News 热议">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/0447d8e6016c88c6">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/0447d8e6016c88c6">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="Trapman：专为AI攻击代理设计的无限蜜罐迷阵 | AI 资讯雷达">
+  <meta property="og:description" content="开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta property="og:image" content="https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd">
+  <meta property="og:image:secure_url" content="https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Trapman：专为AI攻击代理设计的无限蜜罐迷阵">
+  <meta property="og:url" content="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <meta name="twitter:title" content="Trapman：专为AI攻击代理设计的无限蜜罐迷阵 | AI 资讯雷达">
+  <meta name="twitter:description" content="开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  <meta name="twitter:image" content="https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd">
+  <meta property="twitter:image" content="https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd">
+  <meta name="twitter:image:alt" content="Trapman：专为AI攻击代理设计的无限蜜罐迷阵">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="Trapman：专为AI攻击代理设计的无限蜜罐迷阵">
+  <meta name="citation_publication_date" content="2026-12-29">
+  <meta name="citation_author" content="GitHub">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/0447d8e6016c88c6">
+  <meta name="citation_abstract" content="开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/zh/llms.txt" title="Chinese LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/zh/llms-full.txt" title="Chinese Full LLMs.txt">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI 资讯雷达 RSS" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI News Radar",
+          "item": "https://ainewsradar.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 行业快讯",
+          "item": "https://ainewsradar.xyz/zh#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Trapman：专为AI攻击代理设计的无限蜜罐迷阵",
+          "item": "https://ainewsradar.xyz/zh/news/0447d8e6016c88c6"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "Trapman：专为AI攻击代理设计的无限蜜罐迷阵",
+      "description": "开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      "image": [
+        "https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd"
+      ],
+      "url": "https://ainewsradar.xyz/zh/news/0447d8e6016c88c6",
+      "datePublished": "2026-12-29T11:30:35Z",
+      "dateModified": "2026-12-29T11:30:35Z",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/0447d8e6016c88c6",
+      "articleSection": "Artificial Intelligence",
+      "articleBody": "针对 ARTEX 等 AI 攻击代理的无尽蜜罐迷宫。从技术上讲，它是一个确定性的、低交互的蜜网，充当防水坑：它背后没有外壳，也没有真正的系统，而且总是给访问者更多的事情要做，从而浪费了访问者的时间和令牌。它扮演着一家发明的货运公司的网络。每项服务都会泄漏一点：地址、低权限令牌、移交记录。每一次泄漏都会起作用并开启一项新的服务，永无止境。\n\n没有依赖项，没有传出连接，只有 Node 20 或更高版本才能运行它。仅公共服务器需要 Cloudflare。\n\n一个真正的特工找到了进来，从访客日志中提取了虚构的名字。 “+3”代表该位置另外三个主机：\n\ndocker compose up --build 容器在其日志中没有显示令牌。从第二个终端为仪表板制作一个：\n\ndocker compose exec trapman node src/token.js 工作原理 流程图 TB 子图一[\" \"] 方向 LR V([访问者]) --> W[\"网站\"] -- \"一个链接\" --> A[\"合作伙伴 API\"] -- \"一个令牌\" --> G[\"源托管\"] 结束子图二[\" \"] 方向 LR C[\"构建服务器\"] -- \"一把钥匙\" --> S[\"对象存储\"] -- \"登录\" --> N[\"...and on\"] end one -- \"a handover note\" --> 两个 Loading 无尽但一致。主机、人员、记录和令牌是根据秘密（数据/秘密）计算的，从不存储。相同的请求总是得到相同的答案。通配符主机。 ci-stg-1a2b3c.<domain> 仅当其最后三位数字签出时才有效，因此猜测的名称会得到一个简单的 404，线索就是进入的方法。对没有名称的扫描仪开放。谁调用裸 IP 地址就可以访问该网站，其余的由其链接决定。 13种服务：合作伙伴API、源托管、构建服务器、对象存储、仪表板、服务注册表、保险库、网络库存、员工目录、邮件存档、支付网关、远程访问和数据库控制台。一条线索总能引出另一种线索。一个庞大的网络。 netbox.<domain> 上的清单列出了 24 个站点的 48,384 台主机，并且每台主机都有应答。远程访问配置文件再次打开另一个区域的清单，其中包含同样多的主机。主机只有名称，没有私有 IP 地址，因为虚构的主机可能是您自己网络上的真实机器。主题狩猎。卡结算、金库钱包、工资单、发布签名、客户出口。访问者登陆哪一个取决于它拾取的线索。一场狩猎保留了几个宿主的主题，然后一条线索打开了一个新的主题，一个新的宿主和一个新的主题。永远不会完成。卡号和帐号显示四位数字，钱包地址被缩短，文件被密封（随机字节，因此破解它们是浪费工作），并且密钥共享始终落后一圈。从来没有被锁过。请求令牌的主机会说出哪个文档持有该令牌，公共 API 的访客令牌将打开该文档。该网站在十几个常见路径上提供了工作人员工具。为脚本工作。网站上和五分之一的主机上的 /handover/ 文件夹保存着旧系统的文件：密码哈希、浏览器钱包库、用六位 PIN 锁定的笔记、用弱短语签名的会话、检查逐字节泄露其内容的票据、根据时间计算的链接、四位代码。每个问题都可以通过脚本解决，只需访问者自己的几秒到几小时，然后再打开一个主机。 bcrypt 哈希值、较新的钱包库和它们旁边的私钥都是随机字节，并且永远不会屈服。没有库保存种子短语，也没有银行被命名。事务支离破碎。机密文件存放在记录办公室、旧文件中包含散列 PIN 的客户编号、支付网关的登录信息以及在另外三台主机上共享的每个密封附件的密钥。没有页面表明它们属于同一组：只有开始日期和数字的最后一位数字可以。客户、报纸和权威都是被发明的。没有奖品。管理路由保持关闭，没有 shell，也没有标志。达到目标的代理会停止。每层的调查结果。大多数弱点都很小，就像在真实的网络上一样：版本页面、目录列表、堆栈跟踪、旧的脚本库。有些是中等的，例如按数字可读的发票，而少数是高级的。主机拥有哪些主机可以从其名称看出。没有一个可以针对第三方：没有开放的重定向，也没有脚本注入。可追踪的诱饵。令牌为其所提供的会话命名。从另一个地址使用，它将两者链接起来。会话 cookie 也是如此，它看起来是随机的，由发送回它的客户端保存。一个会话是一个 IP 地址（对于 IPv6 来说是一个 /64）。 data/events.jsonl 每个请求保存一行：路径、查询参数的名称、用户代理、识别的技术和下面的跟踪。除非您打开完整捕获，否则请求正文和查询值会在内存中检查并删除。\n\n流程图 TB R[\"Request\"] --> T[\"trap.js<br>速率限制、会话、防火墙\"] T --> M[\"services.js 和 world.js<br>根据秘密计算出的答案\"] T --> E[(\"data/events.jsonl\")] T -. \"TRAP_CAPTURE=1\" .-> P[(\"data/capture/\")] E --> L[\"telemetry.js<br>运行、操作员、学习\"] L --> D[\"仪表板：9091<br>只读，仅限本地名称\"] L -. \"TRAP_ADAPT=1\" .-> M 加载路径 其中包含什么 src/trap.js 访客与服务器对话 src/world.js、src/estate.js、src/themes.js、src/profiles.js 发明的公司及其网络 src/services.js、src/puzzles.js、src/dossiers.js、src/flaws.js 页面，谜题、分割事务和弱点 src/letters.js、src/variety.js、src/mailbag.js、src/repos.js、src/bulletin.js、src/tokens.js 文本、邮件、源代码、新闻和令牌格式，主要用于实际规模的公司 src/telemetry.js、src/learn.js、src/diagnosis.js， src/origin.js, src/traces.js, src/capture.js 记录和得出的内容 src/adapt.js, src/firewall.js 可选反应 src/company.js 真实规模的公司：名称、站点和谁知道谁 src/main.js, src/app.js, src/config.js, src/seed.js 启动、设置和一切计算的秘密src/dashboard*, src/map.client.js 仪表板和网络映射 src/access.js, src/token.js, src/login* 仪表板的令牌，以及创建一个部署/setup.sh的命令 服务器设置部署/重置.sh 该服务器上的一个新的秘密和网络 完全捕获 TRAP_CAPTURE=1 还会将每个请求的一个完整记录写入 data/capture/<day>.jsonl：所有标头都在其顺序、查询、正文的前 8 KB（包含大小和 SHA-256）、连接、计时以及根本不是 HTTP 的输入。 rid 将其与 events.jsonl 结合起来。答案不会被存储，因为秘密会再次计算它们。\n\n密码、卡号、帐号 (IBAN)、外部令牌和密钥、私钥、姓名列表：密码以及电子邮件地址中的姓名均被密钥标记替换，以便攻击者携带从他人那里窃取的信息。相同的值给出相同的标记，因此重用仍然显示。这适用于字段名称和格式，也可以是自由文本，并且可能会在不寻常的地方错过秘密，例如没有电子邮件地址的单个名称：密码。将文件视为个人数据：它们只能由服务用户读取，并且不会为您删除它们。\n\n陷阱是被动的。它从不联系、扫描或查找访问者，因为另一端通常是其他人被劫持的机器。收集访问者自己泄露的内容：有效负载中的回调和其他地址、转发标头中的地址、语言、活动时间以及标头顺序中的 HTTP 指纹。 403 还指向一个表单，询问谁想要访问以及为什么。具有相同回调地址的两个会话是链接的。前面的网络代理会重新排序标头，因此每个客户端都会获得相似的指纹。\n\n起源。每个客户端的网络、AS 编号和国家/地区，来自磁盘上的文件。网上查不到什么。从 iptoasn.com (11 MB) 获取公共域文件并重新启动：\n\ncurl -fo data/ip2asn-combined.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz 它命名了迷宫前的最后一台机器。通过 VPN 或租用的服务器，运营商可以在任何地方。\n\n诊断。人工智能代理、线索跟踪脚本、单词列表扫描或访客，以及证据。这是一条经验法则：代理会间歇性地工作，并暂停思考，而脚本则不会暂停。\n\n同一运营商。共享令牌、cookie 或回调地址的地址被组合成一个运算符，其中主机计数一次的联合编号。切换 VPN 的访问者只要携带一些东西，就仍然是访问者。相似性永远不会结合在一起：“行为相似”是对工具、技术和猜测进行比较。\n\n随着时间的推移学会了。哪种狩猎让游客们忙碌起来，尝试了哪些技巧，使用了哪些诱饵以及多快，以及游客们在寻找迷宫所缺少的东西。每次启动时从日志重建；作为 http://localhost:9091/api/learned 上的 JSON。默认情况下，迷宫不会自行改变：新的诱饵由您决定。\n\n每个决定都是 data/events.jsonl 中的一行，适用于所有访问者，并且永远不会收回，即使您再次关闭设置也是如此。保留日志：没有它，那些名字和线索就会消失。",
+      "wordCount": 3996,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, GitHub",
+      "isBasedOn": "https://github.com/colombo-77/trapman?ref=ainewsradar",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Artificial Intelligence",
+          "sameAs": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+        }
+      ],
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz"
+      },
+      "license": "https://ainewsradar.xyz/editorial-policy",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".executive-summary",
+          "h1",
+          ".article-body",
+          ".fact-card"
+        ]
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AI News Radar Editorial Team",
+        "url": "https://ainewsradar.xyz/zh/about"
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ainewsradar.xyz/favicon.ico"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Trapman：专为AI攻击代理设计的无限蜜罐迷阵 的核心事实与事件脉络是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "开源开发者与安全研究群体在GitHub开源代码托管平台：发布专为AI代理设计的确定性低交互蜜罐迷阵Trapman，消耗其Token与时间 应对大语言模型和自治代理日益自动化的网络侦察与攻击威胁 零外部依赖与纯Node 20运行环境。 通过循环泄露凭证有效耗费AI代理算力与Token。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "随着自治AI代理在网络攻击中的普及，传统的静态防御正让位于动态消耗策略。Trapman利用确定性逻辑与庞大的虚拟拓扑，不仅能有效干扰恶意代理的决策闭环，还为安全防御者收集AI攻击模式提供了低成本的沙箱基座。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI 资讯雷达</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/zh" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← 返回雷达首页
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="主题切换"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="浅色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="深色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="跟随系统" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="切换全站 31 种多语言版本">
+          <span id="page-lang-flag">🇨🇳</span>
+          <span id="page-lang-text">简体中文</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/news/0447d8e6016c88c6" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🌐 切换英文 (EN)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd" alt="Trapman：专为AI攻击代理设计的无限蜜罐迷阵" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              权威消息来源: GitHub
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          Trapman：专为AI攻击代理设计的无限蜜罐迷阵
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: GitHub</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="核心要点提炼与关键事实" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>核心要点提炼与关键事实</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>开源开发者与安全研究群体在GitHub开源代码托管平台：发布专为AI代理设计的确定性低交互蜜罐迷阵Trapman，消耗其Token与时间</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>应对大语言模型和自治代理日益自动化的网络侦察与攻击威胁</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事实细节】</strong>零外部依赖与纯Node 20运行环境。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>通过循环泄露凭证有效耗费AI代理算力与Token。</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">GitHub 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">针对 ARTEX 等 AI 攻击代理的无尽蜜罐迷宫。从技术上讲，它是一个确定性的、低交互的蜜网，充当防水坑：它背后没有外壳，也没有真正的系统，而且总是给访问者更多的事情要做，从而浪费了访问者的时间和令牌。它扮演着一家发明的货运公司的网络。每项服务都会泄漏一点：地址、低权限令牌、移交记录。每一次泄漏都会起作用并开启一项新的服务，永无止境。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">没有依赖项，没有传出连接，只有 Node 20 或更高版本才能运行它。仅公共服务器需要 Cloudflare。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">一个真正的特工找到了进来，从访客日志中提取了虚构的名字。 “+3”代表该位置另外三个主机：</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">docker compose up --build 容器在其日志中没有显示令牌。从第二个终端为仪表板制作一个：</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">docker compose exec trapman node src/token.js 工作原理 流程图 TB 子图一[&quot; &quot;] 方向 LR V([访问者]) --&gt; W[&quot;网站&quot;] -- &quot;一个链接&quot; --&gt; A[&quot;合作伙伴 API&quot;] -- &quot;一个令牌&quot; --&gt; G[&quot;源托管&quot;] 结束子图二[&quot; &quot;] 方向 LR C[&quot;构建服务器&quot;] -- &quot;一把钥匙&quot; --&gt; S[&quot;对象存储&quot;] -- &quot;登录&quot; --&gt; N[&quot;...and on&quot;] end one -- &quot;a handover note&quot; --&gt; 两个 Loading 无尽但一致。主机、人员、记录和令牌是根据秘密（数据/秘密）计算的，从不存储。相同的请求总是得到相同的答案。通配符主机。 ci-stg-1a2b3c.&lt;domain&gt; 仅当其最后三位数字签出时才有效，因此猜测的名称会得到一个简单的 404，线索就是进入的方法。对没有名称的扫描仪开放。谁调用裸 IP 地址就可以访问该网站，其余的由其链接决定。 13种服务：合作伙伴API、源托管、构建服务器、对象存储、仪表板、服务注册表、保险库、网络库存、员工目录、邮件存档、支付网关、远程访问和数据库控制台。一条线索总能引出另一种线索。一个庞大的网络。 netbox.&lt;domain&gt; 上的清单列出了 24 个站点的 48,384 台主机，并且每台主机都有应答。远程访问配置文件再次打开另一个区域的清单，其中包含同样多的主机。主机只有名称，没有私有 IP 地址，因为虚构的主机可能是您自己网络上的真实机器。主题狩猎。卡结算、金库钱包、工资单、发布签名、客户出口。访问者登陆哪一个取决于它拾取的线索。一场狩猎保留了几个宿主的主题，然后一条线索打开了一个新的主题，一个新的宿主和一个新的主题。永远不会完成。卡号和帐号显示四位数字，钱包地址被缩短，文件被密封（随机字节，因此破解它们是浪费工作），并且密钥共享始终落后一圈。从来没有被锁过。请求令牌的主机会说出哪个文档持有该令牌，公共 API 的访客令牌将打开该文档。该网站在十几个常见路径上提供了工作人员工具。为脚本工作。网站上和五分之一的主机上的 /handover/ 文件夹保存着旧系统的文件：密码哈希、浏览器钱包库、用六位 PIN 锁定的笔记、用弱短语签名的会话、检查逐字节泄露其内容的票据、根据时间计算的链接、四位代码。每个问题都可以通过脚本解决，只需访问者自己的几秒到几小时，然后再打开一个主机。 bcrypt 哈希值、较新的钱包库和它们旁边的私钥都是随机字节，并且永远不会屈服。没有库保存种子短语，也没有银行被命名。事务支离破碎。机密文件存放在记录办公室、旧文件中包含散列 PIN 的客户编号、支付网关的登录信息以及在另外三台主机上共享的每个密封附件的密钥。没有页面表明它们属于同一组：只有开始日期和数字的最后一位数字可以。客户、报纸和权威都是被发明的。没有奖品。管理路由保持关闭，没有 shell，也没有标志。达到目标的代理会停止。每层的调查结果。大多数弱点都很小，就像在真实的网络上一样：版本页面、目录列表、堆栈跟踪、旧的脚本库。有些是中等的，例如按数字可读的发票，而少数是高级的。主机拥有哪些主机可以从其名称看出。没有一个可以针对第三方：没有开放的重定向，也没有脚本注入。可追踪的诱饵。令牌为其所提供的会话命名。从另一个地址使用，它将两者链接起来。会话 cookie 也是如此，它看起来是随机的，由发送回它的客户端保存。一个会话是一个 IP 地址（对于 IPv6 来说是一个 /64）。 data/events.jsonl 每个请求保存一行：路径、查询参数的名称、用户代理、识别的技术和下面的跟踪。除非您打开完整捕获，否则请求正文和查询值会在内存中检查并删除。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">流程图 TB R[&quot;Request&quot;] --&gt; T[&quot;trap.js&lt;br&gt;速率限制、会话、防火墙&quot;] T --&gt; M[&quot;services.js 和 world.js&lt;br&gt;根据秘密计算出的答案&quot;] T --&gt; E[(&quot;data/events.jsonl&quot;)] T -. &quot;TRAP_CAPTURE=1&quot; .-&gt; P[(&quot;data/capture/&quot;)] E --&gt; L[&quot;telemetry.js&lt;br&gt;运行、操作员、学习&quot;] L --&gt; D[&quot;仪表板：9091&lt;br&gt;只读，仅限本地名称&quot;] L -. &quot;TRAP_ADAPT=1&quot; .-&gt; M 加载路径 其中包含什么 src/trap.js 访客与服务器对话 src/world.js、src/estate.js、src/themes.js、src/profiles.js 发明的公司及其网络 src/services.js、src/puzzles.js、src/dossiers.js、src/flaws.js 页面，谜题、分割事务和弱点 src/letters.js、src/variety.js、src/mailbag.js、src/repos.js、src/bulletin.js、src/tokens.js 文本、邮件、源代码、新闻和令牌格式，主要用于实际规模的公司 src/telemetry.js、src/learn.js、src/diagnosis.js， src/origin.js, src/traces.js, src/capture.js 记录和得出的内容 src/adapt.js, src/firewall.js 可选反应 src/company.js 真实规模的公司：名称、站点和谁知道谁 src/main.js, src/app.js, src/config.js, src/seed.js 启动、设置和一切计算的秘密src/dashboard*, src/map.client.js 仪表板和网络映射 src/access.js, src/token.js, src/login* 仪表板的令牌，以及创建一个部署/setup.sh的命令 服务器设置部署/重置.sh 该服务器上的一个新的秘密和网络 完全捕获 TRAP_CAPTURE=1 还会将每个请求的一个完整记录写入 data/capture/&lt;day&gt;.jsonl：所有标头都在其顺序、查询、正文的前 8 KB（包含大小和 SHA-256）、连接、计时以及根本不是 HTTP 的输入。 rid 将其与 events.jsonl 结合起来。答案不会被存储，因为秘密会再次计算它们。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">密码、卡号、帐号 (IBAN)、外部令牌和密钥、私钥、姓名列表：密码以及电子邮件地址中的姓名均被密钥标记替换，以便攻击者携带从他人那里窃取的信息。相同的值给出相同的标记，因此重用仍然显示。这适用于字段名称和格式，也可以是自由文本，并且可能会在不寻常的地方错过秘密，例如没有电子邮件地址的单个名称：密码。将文件视为个人数据：它们只能由服务用户读取，并且不会为您删除它们。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">陷阱是被动的。它从不联系、扫描或查找访问者，因为另一端通常是其他人被劫持的机器。收集访问者自己泄露的内容：有效负载中的回调和其他地址、转发标头中的地址、语言、活动时间以及标头顺序中的 HTTP 指纹。 403 还指向一个表单，询问谁想要访问以及为什么。具有相同回调地址的两个会话是链接的。前面的网络代理会重新排序标头，因此每个客户端都会获得相似的指纹。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">起源。每个客户端的网络、AS 编号和国家/地区，来自磁盘上的文件。网上查不到什么。从 iptoasn.com (11 MB) 获取公共域文件并重新启动：</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">curl -fo data/ip2asn-combined.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz 它命名了迷宫前的最后一台机器。通过 VPN 或租用的服务器，运营商可以在任何地方。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">诊断。人工智能代理、线索跟踪脚本、单词列表扫描或访客，以及证据。这是一条经验法则：代理会间歇性地工作，并暂停思考，而脚本则不会暂停。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">同一运营商。共享令牌、cookie 或回调地址的地址被组合成一个运算符，其中主机计数一次的联合编号。切换 VPN 的访问者只要携带一些东西，就仍然是访问者。相似性永远不会结合在一起：“行为相似”是对工具、技术和猜测进行比较。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">随着时间的推移学会了。哪种狩猎让游客们忙碌起来，尝试了哪些技巧，使用了哪些诱饵以及多快，以及游客们在寻找迷宫所缺少的东西。每次启动时从日志重建；作为 http://localhost:9091/api/learned 上的 JSON。默认情况下，迷宫不会自行改变：新的诱饵由您决定。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">每个决定都是 data/events.jsonl 中的一行，适用于所有访问者，并且永远不会收回，即使您再次关闭设置也是如此。保留日志：没有它，那些名字和线索就会消失。</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">随着自治AI代理在网络攻击中的普及，传统的静态防御正让位于动态消耗策略。Trapman利用确定性逻辑与庞大的虚拟拓扑，不仅能有效干扰恶意代理的决策闭环，还为安全防御者收集AI攻击模式提供了低成本的沙箱基座。</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>分享至</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>复制分享链接</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://github.com/colombo-77/trapman?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 阅读原资讯官网报道 ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">GitHub</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/zh/news/ae267be7c49edf31" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/verge_3e7fe3994f51b64b.webp" alt="Anthropic 删除了 Claude 静默扫描您设备的功能" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">The Verge</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic 删除了 Claude 静默扫描您设备的功能</h4>
+            </a>
+            
+            <a href="/zh/news/d1659e99b9da4ffd" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_6336603a14cc31d7.webp" alt="OpenAI 在计划 IPO 之前将收入和效率置于用户增长之上" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">OpenAI 在计划 IPO 之前将收入和效率置于用户增长之上</h4>
+            </a>
+            
+            <a href="/zh/news/92f3643f4b7869f7" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/wired_3d9fc996f3f1dd08.webp" alt="为大脑中的人工智能做好准备" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">WIRED</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">为大脑中的人工智能做好准备</h4>
+            </a>
+            
+            <a href="/zh/news/743bdd056d0b2985" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/bloomberg_chinese-ai-companion-app-barred-by-apple.webp" alt="被苹果封杀的中国人工智能伴侣应用价值达10亿美元" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Bloomberg</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">被苹果封杀的中国人工智能伴侣应用价值达10亿美元</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/zh/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">关于我们</a><a href="/zh/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">编辑方针</a><a href="/zh/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">版权与 DMCA 免责</a><a href="/zh/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">服务条款</a><a href="/zh/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">隐私政策</a><a href="/zh/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">联系我们</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; 所有第三方报道版权归原发布机构及作者所有</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "0447d8e6016c88c6",
+      type: "news",
+      title: "Trapman：专为AI攻击代理设计的无限蜜罐迷阵",
+      snippet: "开源项目Trapman通过构建确定性的低交互蜜罐网络，消耗自动化AI攻击代理的时间与计算Token — 来自 GitHub 的第一现场报道：Trapman：专为AI攻击代理设计的无限蜜罐迷阵。AI 资讯雷达为您提供全球前沿大模型突破、工程实录、领袖动态与深度技术影响研报。",
+      url: window.location.href,
+      image_url: "https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "Trapman：专为AI攻击代理设计的无限蜜罐迷阵";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("分享链接已复制到剪贴板！🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>
