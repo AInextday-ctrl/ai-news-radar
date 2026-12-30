@@ -1,40 +1,96 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-30 22:39:23 UTC",
+  "generated_at": "2026-12-30 23:16:06 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-30 22:39:24 UTC",
+      "updated_at": "2026-12-30 23:16:06 UTC",
       "headline_item": {
-        "id": "15f8d8658c191e12",
+        "id": "1e81940d815e2a59",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "中国芯片商香港挂牌暴涨超百倍",
-        "title_en": "Chinese Chip Suppliers Pop More Than 100% in Hong Kong Debuts",
-        "source": "Bloomberg",
-        "author": "Bloomberg News",
-        "cover_image": "https://ainewsradar.xyz/images/bloomberg_chinese-chip-suppliers-pop-more-than-100.jpg",
-        "image_url": "https://ainewsradar.xyz/images/bloomberg_chinese-chip-suppliers-pop-more-than-100.jpg",
-        "published_at": "2026-12-30T21:00:12+00:00",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts",
-        "event_summary_zh": "两家中国芯片设计公司在香港挂牌首日股价大涨逾一倍，为年度IPO画上句号",
-        "event_summary_en": "Fabless chipmaker CVA Innovation and Shenzhen-based semiconductor design company XTX Technology saw their share prices surge 109.6% and 114.2% respectively on their Hong Kong trading debuts. These listings concluded the city's IPO calendar for the year, completing the final batch of debuts despite two last-minute postponements.",
+        "title_zh": "NSA 列出了易受人工智能辅助发现影响的加密算法，包括基于 P-256 的算法和 Ed25519，并敦促更快转向 PQC 标准",
+        "title_en": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
+        "source": "Reuters",
+        "author": "Reuters",
+        "cover_image": "",
+        "image_url": "",
+        "published_at": "2026-12-30T22:30:00+00:00",
+        "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+        "event_summary_zh": "美国国家安全局公开指出P-256和Ed25519等加密算法易受人工智能辅助发现的威胁，敦促企业加快向后量子密码学标准过渡",
+        "event_summary_en": "The US National Security Agency publicly identified cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, while urging a faster shift to PQC standards. This warning highlights growing concerns that advanced AI will soon crack foundational internet security technologies, forcing enterprises to accelerate their cryptographic migration timelines.",
         "core_facts_zh": [
-          "【核心事件】希荻创新与晶讯技术等中国半导体企业在香港证券交易所：两家芯片设计企业在港交所挂牌首日股价暴涨超过100%",
-          "【起因与机理】满足年度上市收官节点，并受到资本市场对本土半导体资产的高度追捧",
-          "【关键数据与实测】希荻创新与晶讯技术首日涨幅分别达到109.6%与114.2%。",
-          "【各方立场与态度】同期有两家制造与机器人企业因市场条件宣布推迟IPO计划。"
+          "【核心事件】美国国家安全局（NSA）：公开点名P-256与Ed25519算法存在AI辅助破解风险，敦促加速过渡至后量子密码标准",
+          "【起因与机理】防范人工智能技术飞跃对现代互联网非对称加密体系构成的系统性降维打击",
+          "【调查与监管诉求】核心调查与诉求：美国国家安全局公开点名多项易受AI威胁的加密算法并要求加速向PQC迁移。",
+          "【涉及范围与推进】关键时间节点与后续：迫使全球关键基础设施和企业将密码升级路线图大幅提前以规避安全真空。"
         ],
         "core_facts_en": [
-          "[Core Event] CVA Innovation, XTX Technology and other Chinese chip firms (Hong Kong Exchanges and Clearing): Two chipmakers surged over 100% on their trading debuts",
-          "[Root Cause & Mechanism] Completing the final annual IPO batch despite prior market-driven postponements",
-          "[Key Metrics] CVA Innovation and XTX Technology surged 109.6% and 114.2% on debut.",
-          "[Key Position & Outlook] Two other firms postponed their listings citing prevailing market conditions."
+          "[Core Event] US National Security Agency (NSA): Identified vulnerable cryptographic algorithms and urged accelerated transition to PQC",
+          "[Root Cause & Mechanism] Mitigate emerging systemic risks posed by AI-driven cryptanalysis to internet security",
+          "[Key Fact Detail] Core demand: NSA flags AI-vulnerable crypto algorithms and urges rapid PQC adoption.",
+          "[Industry Impact & Outlook] Industry impact: Forcing enterprises to radically compress cryptographic upgrade timelines."
         ],
-        "industry_impact_zh": "在部分拟上市企业因市场波动临时延期背景下，芯片设计新贵首日录得超百倍涨幅，凸显出资本对具有国产替代属性的高端硬科技标的仍保持极高估值热情。无基石投资者参与却能获得数千倍超额认购，表明二级市场对半导体供应链自主化预期的博弈已进入高度投机与情绪共振阶段。",
-        "industry_impact_en": "The massive first-day surges amid selective IPO postponements highlight intense capital appetite for domestic semiconductor assets. Heavy oversubscriptions without cornerstone backing indicate that secondary market enthusiasm for tech supply chain localization is driving extreme valuation dynamics."
+        "industry_impact_zh": "美国国家安全局此次公开警示标志着密码学安全假设正从“计算复杂度”向“抗AI推导”范式急剧转变。P-256与Ed25519等长期作为行业合规基石的椭圆曲线算法面临提前退役压力，将直接催生全球IT基础设施新一轮数以十亿美元计的加密硬件与算法重构。地缘监管机构正试图通过强制时间表，抢在通用人工智能具备突破性密码解析能力前建立技术护城河。",
+        "industry_impact_en": "The NSA's warning signals a paradigm shift in cryptographic security assumptions from computational complexity to AI-resilience. The forced early retirement of foundational elliptic curve algorithms like P-256 and Ed25519 will trigger billions in global IT infrastructure overhauls, as regulators race to establish defenses before AGI achieves decisive cryptanalytic capabilities."
       },
       "headlines": [
+        {
+          "id": "1e81940d815e2a59",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "NSA 列出了易受人工智能辅助发现影响的加密算法，包括基于 P-256 的算法和 Ed25519，并敦促更快转向 PQC 标准",
+          "title_en": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
+          "source": "Reuters",
+          "author": "Reuters",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-30T22:30:00+00:00",
+          "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+          "event_summary_zh": "美国国家安全局公开指出P-256和Ed25519等加密算法易受人工智能辅助发现的威胁，敦促企业加快向后量子密码学标准过渡",
+          "event_summary_en": "The US National Security Agency publicly identified cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, while urging a faster shift to PQC standards. This warning highlights growing concerns that advanced AI will soon crack foundational internet security technologies, forcing enterprises to accelerate their cryptographic migration timelines.",
+          "core_facts_zh": [
+            "【核心事件】美国国家安全局（NSA）：公开点名P-256与Ed25519算法存在AI辅助破解风险，敦促加速过渡至后量子密码标准",
+            "【起因与机理】防范人工智能技术飞跃对现代互联网非对称加密体系构成的系统性降维打击",
+            "【调查与监管诉求】核心调查与诉求：美国国家安全局公开点名多项易受AI威胁的加密算法并要求加速向PQC迁移。",
+            "【涉及范围与推进】关键时间节点与后续：迫使全球关键基础设施和企业将密码升级路线图大幅提前以规避安全真空。"
+          ],
+          "core_facts_en": [
+            "[Core Event] US National Security Agency (NSA): Identified vulnerable cryptographic algorithms and urged accelerated transition to PQC",
+            "[Root Cause & Mechanism] Mitigate emerging systemic risks posed by AI-driven cryptanalysis to internet security",
+            "[Key Fact Detail] Core demand: NSA flags AI-vulnerable crypto algorithms and urges rapid PQC adoption.",
+            "[Industry Impact & Outlook] Industry impact: Forcing enterprises to radically compress cryptographic upgrade timelines."
+          ],
+          "industry_impact_zh": "美国国家安全局此次公开警示标志着密码学安全假设正从“计算复杂度”向“抗AI推导”范式急剧转变。P-256与Ed25519等长期作为行业合规基石的椭圆曲线算法面临提前退役压力，将直接催生全球IT基础设施新一轮数以十亿美元计的加密硬件与算法重构。地缘监管机构正试图通过强制时间表，抢在通用人工智能具备突破性密码解析能力前建立技术护城河。",
+          "industry_impact_en": "The NSA's warning signals a paradigm shift in cryptographic security assumptions from computational complexity to AI-resilience. The forced early retirement of foundational elliptic curve algorithms like P-256 and Ed25519 will trigger billions in global IT infrastructure overhauls, as regulators race to establish defenses before AGI achieves decisive cryptanalytic capabilities."
+        },
+        {
+          "id": "038a4141e7df395a",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国敦促企业加快加密升级力度",
+          "title_en": "US urges companies to accelerate efforts to upgrade encryption",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-30T22:27:46+00:00",
+          "url": "https://www.ft.com/content/6310144b-27b6-4157-816e-99761d277ee7",
+          "event_summary_zh": "国家安全局最新警告凸显了人们日益担心人工智能将破解支撑互联网安全的技术",
+          "event_summary_en": "Latest National Security Agency warning highlights rising concerns that AI will crack technology underpinning internet security",
+          "core_facts_zh": [
+            "【核心事件】美国证券交易委员会 (SEC)：美国敦促企业加快加密升级力度",
+            "【核心事实细节】美国敦促企业加快加密升级力度。",
+            "【行业研判】国家安全局最新警告凸显了人们日益担心人工智能将破解支撑互联网安全的技术。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: US urges companies to accelerate efforts to upgrade encryption",
+            "[Context & Motivation] Latest National Security Agency warning highlights rising concerns that AI will crack technology underpinning internet security.",
+            "[Key Fact Detail] US urges companies to accelerate efforts to upgrade encryption."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        },
         {
           "id": "15f8d8658c191e12",
           "tag_zh": "📰 业界动态",
@@ -63,69 +119,12 @@
           ],
           "industry_impact_zh": "在部分拟上市企业因市场波动临时延期背景下，芯片设计新贵首日录得超百倍涨幅，凸显出资本对具有国产替代属性的高端硬科技标的仍保持极高估值热情。无基石投资者参与却能获得数千倍超额认购，表明二级市场对半导体供应链自主化预期的博弈已进入高度投机与情绪共振阶段。",
           "industry_impact_en": "The massive first-day surges amid selective IPO postponements highlight intense capital appetite for domestic semiconductor assets. Heavy oversubscriptions without cornerstone backing indicate that secondary market enthusiasm for tech supply chain localization is driving extreme valuation dynamics."
-        },
-        {
-          "id": "4789e7ed6048bdc1",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "没有人要求人工智能的未来",
-          "title_en": "Nobody asked for this AI future",
-          "source": "Natesilver",
-          "author": "Natesilver",
-          "cover_image": "https://substackcdn.com/image/fetch/$s_!nuEM!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc566c602-3c6b-442c-827d-95b55a459454_5251x3501.jpeg",
-          "image_url": "https://substackcdn.com/image/fetch/$s_!nuEM!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc566c602-3c6b-442c-827d-95b55a459454_5251x3501.jpeg",
-          "published_at": "2026-12-30T20:14:05Z",
-          "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
-          "event_summary_zh": "事实上，我是在国际日期变更线的另一边1写下这篇文章的，所以我会在几乎所有人之前第一次看到 2027 年。一段时间以来，人们一直在预测，比如在 AI 2027 场景中，明年我们将真正看到人工智能让世界脱离其轴心。即使在这里，也感觉很难逃脱",
-          "event_summary_en": "Indeed, I’m writing from the other side of the International Date Line1, so I’ll get my first glimpses of 2027 before almost all of you. It’s been predicted for some time, such as in the AI 2027 scenario, that in the next year we’ll really see AI knock the world off its axis.",
-          "core_facts_zh": [
-            "【核心事件】没有人要求人工智能的未来",
-            "【核心事实细节】事实上，我是在国际日期变更线的另一边1写下这篇文章的，所以我会在几乎所有人之前第一次看到 2027 年。",
-            "【行业研判】昨天，微软人工智能首席执行官穆斯。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Industry Leaders: Nobody asked for this AI future",
-            "[Root Cause & Mechanism] It’s been predicted for some time, such as in the AI 2027 scenario, that in the next year we’ll really see AI knock the world off its axis..",
-            "[Key Metrics] 2025, he said: “There’s a 25% chance that things go really, really badly.",
-            "[Key Position & Outlook] Nobody asked for this AI future."
-          ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "a6be1dde5b260764",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic成功防御系统入侵",
-          "title_en": "Anthropic Blocked Break-In Attempts Around Google Breach Window",
-          "source": "Reuters",
-          "author": "Reuters",
-          "cover_image": "https://ainewsradar.xyz/images/reuters_e521fb36b90f2b76.jpg",
-          "image_url": "https://ainewsradar.xyz/images/reuters_e521fb36b90f2b76.jpg",
-          "published_at": "2026-12-30T19:05:00+00:00",
-          "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
-          "event_summary_zh": "Anthropic成功检测并拦截了一起与其近期遭遇类似的系统入侵尝试，确认未发生数据泄露",
-          "event_summary_en": "Artificial intelligence company Anthropic detected and successfully thwarted an unauthorized system intrusion attempt resembling security incidents previously disclosed by Google. The company's security team confirmed through preliminary audits that no core assets or sensitive data were compromised. This incident highlights that leading AI labs are prime targets for sophisticated cyber attacks.",
-          "core_facts_zh": [
-            "【核心事件】人工智能企业Anthropic安全团队在企业服务器与模型基础设施：检测并挫败系统入侵尝试，确认无数据泄露",
-            "【起因与机理】应对日益严峻的高级持续性威胁与行业定向攻击",
-            "【关键数据与实测】$7/month for the first 2,000 members.。",
-            "【各方立场与态度】顶级AI实验室正面临日益严峻的高级网络安全威胁。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Security team at Anthropic: Detected and thwarted a system breach attempt with no data leakage",
-            "[Root Cause & Mechanism] Defending against escalating advanced persistent threats and targeted industry attacks",
-            "[Key Metrics] $7/month for the first 2,000 members.",
-            "[Key Position & Outlook] Elite AI labs face escalating advanced cybersecurity threats."
-          ],
-          "industry_impact_zh": "随着大模型商业价值飙升，顶级AI实验室的知识产权与模型权重已成为高价值黑客攻击目标。多起同类事件频发表明，构建强隔离、纵深防御的零信任基础设施已成AI头部企业的生死防线。",
-          "industry_impact_en": "As the commercial value of large language models surges, elite AI labs' IP and model weights have become high-value targets for hackers. The frequency of similar incidents underscores that zero-trust infrastructure with deep defense is now a critical survival line for AI leaders."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-30 22:39:29 UTC",
+      "updated_at": "2026-12-30 23:16:10 UTC",
       "author": "gtmba_",
       "author_handle": "@gtmba_",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -159,7 +158,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.16,
+          "value_score": 158.73,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg"
@@ -196,7 +195,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.97,
+          "value_score": 154.35,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138127796040015872/img/3dQVFklzM0nQP5__.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138127796040015872/img/3dQVFklzM0nQP5__.jpg"
@@ -212,10 +211,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "179.0k",
-            "likes": "2.4k",
-            "comments": "101",
-            "retweets": "226",
+            "views": "207.1k",
+            "likes": "2.7k",
+            "comments": "107",
+            "retweets": "253",
             "platform": "x",
             "verified": true
           },
@@ -233,7 +232,7 @@
           "topic_en": "itsPolloAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.69,
+          "value_score": 153.26,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg"
@@ -270,7 +269,7 @@
           "topic_en": "@crazyMLguy",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.78,
+          "value_score": 152.41,
           "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
@@ -288,10 +287,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "218.5k",
+            "views": "221.3k",
             "likes": "1.5k",
             "comments": "72",
-            "retweets": "72",
+            "retweets": "73",
             "platform": "x",
             "verified": true
           },
@@ -309,7 +308,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.28,
+          "value_score": 151.85,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg"
@@ -339,7 +338,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-30 22:39:29 UTC",
+      "updated_at": "2026-12-30 23:16:11 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
