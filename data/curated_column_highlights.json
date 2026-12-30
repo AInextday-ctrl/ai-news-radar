@@ -1,68 +1,96 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-30 17:15:22 UTC",
+  "generated_at": "2026-12-30 18:20:09 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-30 17:15:22 UTC",
+      "updated_at": "2026-12-30 18:20:09 UTC",
       "headline_item": {
-        "id": "710c541804f272d9",
+        "id": "7dc09016f51b7e0b",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "韩国发布紧急指引允许挂断AI代理来电",
-        "title_en": "When AI agents call, South Korea says it's OK to hang up",
+        "title_zh": "SpaceX被曝曾用Claude训练Grok",
+        "title_en": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
         "source": "THE DECODER",
         "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
-        "published_at": "2026-12-30T16:38:56+00:00",
-        "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
-        "event_summary_zh": "面对爆发式增长的个人AI代理骚扰电话，韩国政府发布紧急指引，授权公共机构员工合法挂断违规或恶意AI来电",
-        "event_summary_en": "South Korea's government has issued emergency guidelines allowing public employees to hang up on AI agent calls following a surge in automated traffic from personal assistants like Pickle. Staff can now terminate calls that are repetitive, excessively long, abusive, or fail to disclose their AI identity without impacting their performance ratings. This policy highlights the unprecedented infrastructure strain and traffic denial-of-service risks posed by the proliferation of autonomous AI agents.",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_51f5771ff3b11971.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_51f5771ff3b11971.jpg",
+        "published_at": "2026-12-30T17:35:15+00:00",
+        "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+        "event_summary_zh": "多位员工透露SpaceX曾违规使用Anthropic的Claude模型回答训练其Grok聊天机器人，引发业界对蒸馏技术的合规热议",
+        "event_summary_en": "Current and former SpaceX employees revealed that the company spent over a year using Anthropic's Claude outputs to train its Grok chatbot, circumventing service restrictions before halting the project following executive complaints. The dispute remained private largely due to a lucrative multi-billion dollar compute partnership, highlighting intense industry tensions over model distillation and data protection.",
         "core_facts_zh": [
-          "【核心事件】韩国政府公共机构与AI代理服务提供商在韩国公共服务热线与政务系统：允许公共机构员工在特定条件下合法挂断AI代理来电，并计划在明年明确AI代理的法律地位与责任归属",
-          "【起因与机理】个人AI助理应用（如Pickle）周活跃用户数短时间内暴增，导致政务热线被自动化流量严重挤兑",
-          "【核心事实细节】韩国政府针对AI代理骚扰授权公共员工合法挂断。",
-          "【各方立场与态度】计划于次年出台法律明确AI代理责任归属与身份披露义务。"
+          "【核心事件】SpaceX 与 Anthropic 公司：SpaceX被曝秘密使用Claude模型输出作为训练数据蒸馏Grok，引发服务条款违规与封禁",
+          "【起因与机理】为了快速提升Grok的推理性能并追赶行业顶尖水平，同时借助巨额算力合作平息冲突",
+          "【关键技术规格】SpaceX利用Claude模型输出训练Grok并绕过服务条款限制。",
+          "【各方立场与态度】行业防范蒸馏与保护内部推理链的技术门槛显著提升。"
         ],
         "core_facts_en": [
-          "[Core Event] South Korean government agencies and AI agent providers: Authorized public employees to legally hang up on AI agent calls under specific conditions and planned legal liability frameworks for next year",
-          "[Root Cause & Mechanism] Explosive growth in personal AI assistant usage (e.g., Pickle) overwhelmed public helplines with automated traffic",
-          "[Key Technical Spec] South Korean government authorizes staff to terminate abusive AI calls.",
-          "[Official Stance & Demand] Upcoming legislation to clarify AI agent legal status and liability next year."
+          "[Core Event] SpaceX and Anthropic: SpaceX allegedly utilized Claude's outputs for distilling Grok, breaching terms of service and triggering access bans",
+          "[Root Cause & Mechanism] To rapidly boost reasoning performance and catch up with frontier models, balanced by massive compute partnerships",
+          "[Key Fact Detail] SpaceX utilized Claude outputs for Grok training, bypassing service terms.",
+          "[Key Position & Outlook] Industry technical hurdles against distillation and reasoning extraction are rising."
         ],
-        "industry_impact_zh": "AI代理从异步工具向全双工主动交互跃迁的过程中，正在对传统基于人类并发设计的公共服务基础设施构成降维打击。该事件标志着全球数字政务与企业呼叫中心即将迎来一场关于“机器流量准入、身份认证与服务限流”的合规重构，强制AI代理暴露身份与责任界定将成为各国立法的新焦点。",
-        "industry_impact_en": "As AI agents transition from asynchronous tools to active full-duplex communicators, they are overwhelming public infrastructure designed for human concurrency. This development signals an urgent global regulatory shift toward mandating AI agent identification, traffic filtering, and legal liability frameworks for automated interactions."
+        "industry_impact_zh": "模型蒸馏与反蒸馏正成为头部AI厂商的核心防御阵地。随着各大实验室通过分类器和混淆技术大幅收紧推理链（Chain-of-Thought）可见度，依赖竞品输出快速迭代的灰色路径正面临合规与技术双重封锁，促使开发者加速向多元化基础架构转移。",
+        "industry_impact_en": "Model distillation and anti-distillation have become critical battlegrounds for frontier AI labs. As major players tighten reasoning transparency and deploy robust classifiers, gray-market distillation practices face severe compliance and architectural roadblocks."
       },
       "headlines": [
         {
-          "id": "710c541804f272d9",
+          "id": "7dc09016f51b7e0b",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "韩国发布紧急指引允许挂断AI代理来电",
-          "title_en": "When AI agents call, South Korea says it's OK to hang up",
+          "title_zh": "SpaceX被曝曾用Claude训练Grok",
+          "title_en": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
           "source": "THE DECODER",
           "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_2eb604a5cf53e265.jpg",
-          "published_at": "2026-12-30T16:38:56+00:00",
-          "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
-          "event_summary_zh": "面对爆发式增长的个人AI代理骚扰电话，韩国政府发布紧急指引，授权公共机构员工合法挂断违规或恶意AI来电",
-          "event_summary_en": "South Korea's government has issued emergency guidelines allowing public employees to hang up on AI agent calls following a surge in automated traffic from personal assistants like Pickle. Staff can now terminate calls that are repetitive, excessively long, abusive, or fail to disclose their AI identity without impacting their performance ratings. This policy highlights the unprecedented infrastructure strain and traffic denial-of-service risks posed by the proliferation of autonomous AI agents.",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_51f5771ff3b11971.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_51f5771ff3b11971.jpg",
+          "published_at": "2026-12-30T17:35:15+00:00",
+          "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+          "event_summary_zh": "多位员工透露SpaceX曾违规使用Anthropic的Claude模型回答训练其Grok聊天机器人，引发业界对蒸馏技术的合规热议",
+          "event_summary_en": "Current and former SpaceX employees revealed that the company spent over a year using Anthropic's Claude outputs to train its Grok chatbot, circumventing service restrictions before halting the project following executive complaints. The dispute remained private largely due to a lucrative multi-billion dollar compute partnership, highlighting intense industry tensions over model distillation and data protection.",
           "core_facts_zh": [
-            "【核心事件】韩国政府公共机构与AI代理服务提供商在韩国公共服务热线与政务系统：允许公共机构员工在特定条件下合法挂断AI代理来电，并计划在明年明确AI代理的法律地位与责任归属",
-            "【起因与机理】个人AI助理应用（如Pickle）周活跃用户数短时间内暴增，导致政务热线被自动化流量严重挤兑",
-            "【核心事实细节】韩国政府针对AI代理骚扰授权公共员工合法挂断。",
-            "【各方立场与态度】计划于次年出台法律明确AI代理责任归属与身份披露义务。"
+            "【核心事件】SpaceX 与 Anthropic 公司：SpaceX被曝秘密使用Claude模型输出作为训练数据蒸馏Grok，引发服务条款违规与封禁",
+            "【起因与机理】为了快速提升Grok的推理性能并追赶行业顶尖水平，同时借助巨额算力合作平息冲突",
+            "【关键技术规格】SpaceX利用Claude模型输出训练Grok并绕过服务条款限制。",
+            "【各方立场与态度】行业防范蒸馏与保护内部推理链的技术门槛显著提升。"
           ],
           "core_facts_en": [
-            "[Core Event] South Korean government agencies and AI agent providers: Authorized public employees to legally hang up on AI agent calls under specific conditions and planned legal liability frameworks for next year",
-            "[Root Cause & Mechanism] Explosive growth in personal AI assistant usage (e.g., Pickle) overwhelmed public helplines with automated traffic",
-            "[Key Technical Spec] South Korean government authorizes staff to terminate abusive AI calls.",
-            "[Official Stance & Demand] Upcoming legislation to clarify AI agent legal status and liability next year."
+            "[Core Event] SpaceX and Anthropic: SpaceX allegedly utilized Claude's outputs for distilling Grok, breaching terms of service and triggering access bans",
+            "[Root Cause & Mechanism] To rapidly boost reasoning performance and catch up with frontier models, balanced by massive compute partnerships",
+            "[Key Fact Detail] SpaceX utilized Claude outputs for Grok training, bypassing service terms.",
+            "[Key Position & Outlook] Industry technical hurdles against distillation and reasoning extraction are rising."
           ],
-          "industry_impact_zh": "AI代理从异步工具向全双工主动交互跃迁的过程中，正在对传统基于人类并发设计的公共服务基础设施构成降维打击。该事件标志着全球数字政务与企业呼叫中心即将迎来一场关于“机器流量准入、身份认证与服务限流”的合规重构，强制AI代理暴露身份与责任界定将成为各国立法的新焦点。",
-          "industry_impact_en": "As AI agents transition from asynchronous tools to active full-duplex communicators, they are overwhelming public infrastructure designed for human concurrency. This development signals an urgent global regulatory shift toward mandating AI agent identification, traffic filtering, and legal liability frameworks for automated interactions."
+          "industry_impact_zh": "模型蒸馏与反蒸馏正成为头部AI厂商的核心防御阵地。随着各大实验室通过分类器和混淆技术大幅收紧推理链（Chain-of-Thought）可见度，依赖竞品输出快速迭代的灰色路径正面临合规与技术双重封锁，促使开发者加速向多元化基础架构转移。",
+          "industry_impact_en": "Model distillation and anti-distillation have become critical battlegrounds for frontier AI labs. As major players tighten reasoning transparency and deploy robust classifiers, gray-market distillation practices face severe compliance and architectural roadblocks."
+        },
+        {
+          "id": "10367a0ebde1d870",
+          "tag_zh": "💡 实战技巧",
+          "tag_en": "💡 Practical Skills",
+          "title_zh": "法学硕士如何运作，直观且直观的指南",
+          "title_en": "How LLMs work, an intuitive and visual guide",
+          "source": "Jonathanlhuang",
+          "author": "Jonathanlhuang",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2026-12-30T16:38:29Z",
+          "url": "https://www.jonathanlhuang.com/llms/",
+          "event_summary_zh": "假设您在文本框中键入“法国的首都”并按 Enter 键。您将如何编写一个响应巴黎的程序？法学硕士通过训练一系列权重来做到这一点",
+          "event_summary_en": "Suppose you type The capital of France is into a text box and press Enter. How would you write a program that responds with Paris? LLMs do this by training a series of weights. When run through the model, these weights allow it to predict the next word.",
+          "core_facts_zh": [
+            "【核心事件】法学硕士如何运作，直观且直观的指南",
+            "【核心事实细节】假设您在文本框中键入“法国的首都”并按 Enter 键。",
+            "【行业研判】不过，在我们深入研究法学硕士如何运作之前，有必要了解一下法学硕士的另一种模式。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Industry Leaders: How LLMs work, an intuitive and visual guide",
+            "[Context & Motivation] Suppose you type The capital of France is into a text box and press Enter.",
+            "[Key Metrics] In this case, we would get Paris 50% of the time and Berlin 30% of the time.",
+            "[Key Position & Outlook] How LLMs work, an intuitive and visual guide."
+          ],
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         },
         {
           "id": "36ce240787dcc82b",
@@ -92,41 +120,12 @@
           ],
           "industry_impact_zh": "模型蒸馏作为行业通行效率优化手段，正日益演变为头部AI厂商之间激烈的合规与法务红线。该事件暴露了算力基础设施垄断者与基座模型提供商之间错综复杂的竞合关系，未来API服务协议对“蒸馏训练”的审计与限制将进一步升级。随着各家大厂收紧封闭生态，跨平台模型套利的灰色空间正在被迅速压缩。",
           "industry_impact_en": "Model distillation has transformed from an industry-standard efficiency hack into a critical legal and compliance battleground among leading AI labs. This reveals the complex coopetition between compute infrastructure holders and foundation model providers, signaling tighter API audits against distillation. As dominant players fortify their walled gardens, the gray market for cross-platform model arbitrage is rapidly closing."
-        },
-        {
-          "id": "edd4f3b22578f40c",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "字节跳动发布SeedWorld：可编程4D世界模型",
-          "title_en": "Bytedance launches SeedWorld, a \"programmable world model\"for creating interactive 4D worlds",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_a327f98b26107a06.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_a327f98b26107a06.jpg",
-          "published_at": "2026-12-30T14:46:24+00:00",
-          "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
-          "event_summary_zh": "字节跳动推出可编程4D世界模型SeedWorld，支持精确控制物理与声效，并显著提升实体机器人训练成功率",
-          "event_summary_en": "ByteDance has launched SeedWorld, a programmable world model designed to generate interactive 3D and 4D scenes with precise controls over space, time, and interactions. The model integrates physics and sound, and early experiments show its simulation training significantly improves success rates for real-world robots.",
-          "core_facts_zh": [
-            "【核心事件】字节跳动开发者团队：发布SeedWorld可编程世界模型，支持空间、时间与交互的独立控制并赋能机器人仿真训练",
-            "【起因与机理】突破传统纯文本世界模型对物理规则理解不足的瓶颈，推动具身智能与多维内容生成",
-            "【关键技术规格】支持文本、图像、草图及3D形状等多种模态输入并实现4D场景无缝缝合。",
-            "【各方立场与态度】早期封闭测试显示其能有效提升真实世界机器人的策略训练成功率。"
-          ],
-          "core_facts_en": [
-            "[Core Event] ByteDance development team: Launched SeedWorld programmable world model with separate controls for space, time, and interaction to empower robotics simulation",
-            "[Root Cause & Mechanism] To overcome the limitations of text-prompt-only models in understanding physical rules and advance embodied AI",
-            "[Key Metrics] In robotics, startup Embo recently raised $110 million to build AI systems around world models.",
-            "[Key Position & Outlook] Early tests demonstrate improved success rates for real-world robot training."
-          ],
-          "industry_impact_zh": "世界模型正从单一的视觉生成演进为具备严格物理规律的多维仿真底座，字节跳动此举直指具身智能最核心的合成数据与sim-to-real（仿真到真实）迁移痛点。通过对时空与交互的高精度解耦控制，该技术有望大幅降低实体机器人训练成本，并重构下一代交互式数字内容生产范式。",
-          "industry_impact_en": "World models are evolving from pure visual generators into multi-dimensional simulation foundations governed by physical laws, targeting the core bottleneck of synthetic data and sim-to-real transfer in embodied AI. By decoupling controls for space, time, and interaction, this approach lowers robotics training costs and reshapes next-gen interactive digital content creation."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-30 17:15:25 UTC",
+      "updated_at": "2026-12-30 18:20:14 UTC",
       "author": "itsPolloAI",
       "author_handle": "@itsPolloAI",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +159,7 @@
           "topic_en": "itsPolloAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.47,
+          "value_score": 156.72,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg"
@@ -187,6 +186,45 @@
           "url": "https://x.com/itsPolloAI/status/2138304108087967789"
         },
         {
+          "id": "9df1d82d126f0f51",
+          "name": "@crazyMLguy",
+          "handle": "@crazyMLguy",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2133110329773301760/XBGX1DZ__200x200.png",
+          "topic_zh": "@crazyMLguy 动态",
+          "topic_en": "@crazyMLguy",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 155.35,
+          "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
+          "media_urls": [
+            "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
+            "https://pbs.twimg.com/media/HaxV-oCaYAAxmTC.png?name=orig",
+            "https://pbs.twimg.com/amplify_video_thumb/2138190039393988608/img/DY2k70XLdcRkXoX6.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2138190039393988608/vid/avc1/1588x900/txfz9cVrk8a5weTF.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "Gemini 4 碳重量？ 💀\n\n• 434 个 SafeTensors 分片\n• 4.23 TiB 表观模型尺寸\n• 2.33 万亿个参数，假设 BF16\n• 相当于 136 个 RTX 5090 的 VRAM",
+          "quote_en": "Gemini 4 Carbon weights? 💀\n\n• 434 SafeTensors shards\n• 4.23 TiB apparent model size\n• 2.33 trillion parameters, assuming BF16\n• 136 RTX 5090s worth of VRAM",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "202.5k",
+            "likes": "1.4k",
+            "comments": "69",
+            "retweets": "65",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-30T08:28:42+00:00",
+          "url": "https://x.com/crazyMLguy/status/2138190531062882416"
+        },
+        {
           "id": "viral_1196e9b0d658cf8f",
           "name": "flaviocopes",
           "handle": "@flaviocopes",
@@ -197,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.06,
+          "value_score": 155.3,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg"
@@ -224,45 +262,6 @@
           "url": "https://x.com/flaviocopes/status/2138213761089728734"
         },
         {
-          "id": "9df1d82d126f0f51",
-          "name": "@crazyMLguy",
-          "handle": "@crazyMLguy",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2133110329773301760/XBGX1DZ__200x200.png",
-          "topic_zh": "@crazyMLguy 动态",
-          "topic_en": "@crazyMLguy",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 155.98,
-          "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
-          "media_urls": [
-            "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
-            "https://pbs.twimg.com/media/HaxV-oCaYAAxmTC.png?name=orig",
-            "https://pbs.twimg.com/amplify_video_thumb/2138190039393988608/img/DY2k70XLdcRkXoX6.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2138190039393988608/vid/avc1/1588x900/txfz9cVrk8a5weTF.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
-          "quote_zh": "Gemini 4 碳重量？ 💀\n\n• 434 个 SafeTensors 分片\n• 4.23 TiB 表观模型尺寸\n• 2.33 万亿个参数，假设 BF16\n• 相当于 136 个 RTX 5090 的 VRAM",
-          "quote_en": "Gemini 4 Carbon weights? 💀\n\n• 434 SafeTensors shards\n• 4.23 TiB apparent model size\n• 2.33 trillion parameters, assuming BF16\n• 136 RTX 5090s worth of VRAM",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "196.9k",
-            "likes": "1.4k",
-            "comments": "66",
-            "retweets": "62",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-30T08:28:42+00:00",
-          "url": "https://x.com/crazyMLguy/status/2138190531062882416"
-        },
-        {
           "id": "viral_ab87de2eb69a429d",
           "name": "kate_osita_",
           "handle": "@kate_osita_",
@@ -273,7 +272,7 @@
           "topic_en": "kate_osita_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.45,
+          "value_score": 151.69,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg"
@@ -300,54 +299,54 @@
           "url": "https://x.com/kate_osita_/status/2138158996242706856"
         },
         {
-          "id": "viral_151bdad96741b518",
-          "name": "mikefutia",
-          "handle": "@mikefutia",
+          "id": "viral_a6264aed126707b9",
+          "name": "cathrynlavery",
+          "handle": "@cathrynlavery",
           "role_zh": "AI 极客 / 社区开发者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1923873453498646528/wNZGnvlf_200x200.jpg",
+          "avatar": "https://pbs.twimg.com/profile_images/1831441882892709888/xZ89wBfE_200x200.jpg",
           "topic_zh": "AI 编程工程",
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.83,
-          "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg",
+          "value_score": 149.07,
+          "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2138002270969110528/pu/img/JugiSb-TyflBRr8g.jpg",
           "media_urls": [
-            "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg"
+            "https://pbs.twimg.com/ext_tw_video_thumb/2138002270969110528/pu/img/JugiSb-TyflBRr8g.jpg"
           ],
-          "video_url": "https://video.twimg.com/ext_tw_video/2138085225343201281/pu/vid/avc1/1280x720/WybYeyvYKJ1b1tV5.mp4?tag=14",
+          "video_url": "https://video.twimg.com/ext_tw_video/2138002270969110528/pu/vid/avc1/1080x1920/HLgbSwLRRMKqJHg8.mp4?tag=14",
           "has_video": true,
-          "event_context_zh": "为您的品牌重新创建整个视频。\n\n我在一个病毒式的皮克斯风格广告上进行了测试，该广告获得了 270 万次观看和 58,000 次自然点赞。\n\n82秒。 30个不同的镜头。多个字符。一个完整的故事情节。\n\nClaude为完全不同的产品重新创建了它。\n\n视频生成成本为 1.64 美元。\n\n非常适合想要将病毒式有机内容和赢得竞争对手的广告转化为自己产品的新创意的 DTC 品牌和机构。\n\n如果您在 Meta 上找到了获胜的视频广告，并在 Higgsfield 中手动重新创建它们 - 分解场景、编写脚本、生成角色、单独提示每个剪辑、将所有内容缝合在一起......\n\n该系统几乎自动化了整个过程：\n\n→ 找到您想要重新制作的 Instagram Reel 或 Facebook 广告\n\n→ 它逐个镜头分析原始视频并生成 Claude Code 提示\n\n→ 围绕你的产品塑造角色并重写剧本\n\n→ 使用 Meta Muse Video 2 生成第一部分，以便您可以查看\n\n→ 渲染剩余部分并将所有内容缝合在一起\n\n无需手动编写场景提示。\n\n无法自行生成 30 个单独的镜头。\n\n不会在五种不同的人工智能工具之间来回切换。\n\n全部由 Claude Code + Meta Muse Video 2 提供支持，每秒只需 0.02 美元。\n\n我创建了一个免费的 Playbook，指导您如何设置自己的 Claude Code 插件。\n\n想要免费吗？\n\n> 喜欢这篇文章\n\n> 评论“缪斯”\n\n我会将其发送过来（必须关注，以便我可以私信）",
+          "event_context_zh": "我建立了一个冷库，并让这些镜头在我的手机上保存了三年，因为我讨厌编辑。所以我用Claude Code搭建了Yap Studio，录制了画外音，最后完成了视频。它在 YouTube 上获得了 99,000 次观看。在 GitHub 上搜索 Yap Studio。它是免费的。",
           "event_context_en": "",
-          "quote_zh": "Claude Code + Meta Muse 视频 2 真是太疯狂了 🤯\n\n我构建了一个 Claude Code 插件，让您可以拍摄任何 Instagram Reel 或 Facebook 广告，并使用 Meta Muse Video 2 为您的品牌重新创建整个视频。\n\n我在一个病毒式的皮克斯风格广告上进行了测试，该广告获得了 270 万次观看和 58,000 次自然点赞。\n\n82秒。 30个不同的镜头。多个字符。一个完整的故事情节。\n\nClaude为完全不同的产品重新创建了它。\n\n视频生成成本为 1.64 美元。\n\n非常适合想要将病毒式有机内容和赢得竞争对手的广告转化为自己产品的新创意的 DTC 品牌和机构。\n\n如果您在 Meta 上找到了获胜的视频广告，并在 Higgsfield 中手动重新创建它们 - 分解场景、编写脚本、生成角色、单独提示每个剪辑、将所有内容缝合在一起......\n\n该系统几乎自动化了整个过程：\n\n→ 找到您想要重新制作的 Instagram Reel 或 Facebook 广告\n\n→ 它逐个镜头分析原始视频并生成 Claude Code 提示\n\n→ 围绕你的产品塑造角色并重写剧本\n\n→ 使用 Meta Muse Video 2 生成第一部分，以便您可以查看\n\n→ 渲染剩余部分并将所有内容缝合在一起\n\n无需手动编写场景提示。\n\n无法自行生成 30 个单独的镜头。\n\n不会在五种不同的人工智能工具之间来回切换。\n\n全部由 Claude Code + Meta Muse Video 2 提供支持，每秒只需 0.02 美元。\n\n我创建了一个免费的 Playbook，指导您如何设置自己的 Claude Code 插件。\n\n想要免费吗？\n\n> 喜欢这篇文章\n\n> 评论“缪斯”\n\n我会将其发送过来（必须关注，以便我可以私信）",
-          "quote_en": "Claude Code + Meta Muse Video 2 is f*cking insane 🤯\n\nI built a Claude Code plugin that lets you take any Instagram Reel or Facebook ad and recreate the entire video for YOUR brand using Meta Muse Video 2.\n\nI tested it on a viral Pixar-style ad with 2.7 million views and 58,000 organic likes.\n\n82 seconds. 30 different shots. Multiple characters. An entire storyline.\n\nClaude recreated it for a completely different product.\n\nFor $1.64 in video generation costs.\n\nPerfect for DTC brands and agencies who want to turn viral organic content and winning competitor ads into new creatives for their own products.\n\nIf you're finding winning video ads on Meta and manually recreating them in Higgsfield — breaking down scenes, writing scripts, generating characters, prompting each clip individually, stitching everything together...\n\nThis system automates almost the entire process:\n\n→ Find an Instagram Reel or Facebook ad you want to recreate\n\n→ It analyzes the original video shot by shot and generates a prompt for Claude Code\n\n→ Casts the characters and rewrites the script around your product\n\n→ Generates the first section with Meta Muse Video 2 so you can review it\n\n→ Renders the remaining sections and stitches everything together\n\nNo manually writing scene prompts.\n\nNo generating 30 individual shots yourself.\n\nNo bouncing between five different AI tools.\n\nAll powered by Claude Code + Meta Muse Video 2 at just $0.02 per second.\n\nI created a free Playbook that walks you through how to setup your own Claude Code plugin. \n\nWant it for free?\n\n> Like this post\n\n> Comment \"MUSE\"\n\nAnd I'll send it over (must be following so I can DM)",
+          "quote_zh": "我建立了一个冷库，并让这些镜头在我的手机上保存了三年，因为我讨厌编辑。\n\n所以我用Claude Code搭建了Yap Studio，录制了画外音，最后完成了视频。它在 YouTube 上获得了 99,000 次观看。\n\n在 GitHub 上搜索 Yap Studio。它是免费的。",
+          "quote_en": "I built a cold plunge and let the footage sit on my phone for 3 years because I hate editing.\n\nSo I built Yap Studio with Claude Code, recorded a voiceover and finally finished the video. It got 99K views on YouTube.\n\nSearch for Yap Studio on GitHub. It’s free.",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "53.5k",
-            "likes": "3.9k",
-            "comments": "33",
-            "retweets": "129",
+            "views": "70.5k",
+            "likes": "9.6k",
+            "comments": "179",
+            "retweets": "260",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-30T01:30:22+00:00",
-          "url": "https://x.com/mikefutia/status/2138085250697728511"
+          "published_at": "2026-12-29T20:03:42+00:00",
+          "url": "https://x.com/cathrynlavery/status/2138003043685630022"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-30 17:15:25 UTC",
+      "updated_at": "2026-12-30 18:20:14 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
         "id": "freefall",
         "name": "freefall",
         "icon": "🤖",
-        "stars": "47.5k",
+        "stars": "47.6k",
         "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
         "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
         "license": "MIT",
@@ -358,12 +357,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +21,181 Stars (总星标 47,540)",
+          "📈 社区热度指数级飙升：本周新增 +21,135 Stars (总星标 47,571)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +21,181 stars this week (47,540 total)",
+          "📈 Exponential community momentum: +21,135 stars this week (47,571 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -378,7 +377,7 @@
           "id": "freefall",
           "name": "freefall",
           "icon": "🤖",
-          "stars": "47.5k",
+          "stars": "47.6k",
           "weekly_growth_zh": "本周暴增 +25,693 ★ · 24H 爆火黑马",
           "weekly_growth_en": "+25,693 ★ this week · 24H Trending Breakout",
           "license": "MIT",
@@ -389,12 +388,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +21,181 Stars (总星标 47,540)",
+            "📈 社区热度指数级飙升：本周新增 +21,135 Stars (总星标 47,571)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +21,181 stars this week (47,540 total)",
+            "📈 Exponential community momentum: +21,135 stars this week (47,571 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
