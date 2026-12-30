@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-30 15:17:08 UTC",
+  "generated_at": "2026-12-30 16:17:27 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-30 15:17:08 UTC",
+      "updated_at": "2026-12-30 16:17:27 UTC",
       "headline_item": {
-        "id": "edd4f3b22578f40c",
+        "id": "36ce240787dcc82b",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "字节跳动发布SeedWorld：可编程4D世界模型",
-        "title_en": "Bytedance launches SeedWorld, a \"programmable world model\"for creating interactive 4D worlds",
-        "source": "THE DECODER",
-        "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_a327f98b26107a06.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_a327f98b26107a06.jpg",
-        "published_at": "2026-12-30T14:46:24+00:00",
-        "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
-        "event_summary_zh": "字节跳动推出可编程4D世界模型SeedWorld，支持精确控制物理与声效，并显著提升实体机器人训练成功率",
-        "event_summary_en": "ByteDance has launched SeedWorld, a programmable world model designed to generate interactive 3D and 4D scenes with precise controls over space, time, and interactions. The model integrates physics and sound, and early experiments show its simulation training significantly improves success rates for real-world robots.",
+        "title_zh": "马斯克旗下SpaceX与特斯拉违规蒸馏竞品AI内幕曝光",
+        "title_en": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+        "source": "The New York Times",
+        "author": "Grace Kay and Cory Weinberg",
+        "cover_image": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
+        "image_url": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
+        "published_at": "2026-12-30T15:45:00+00:00",
+        "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+        "event_summary_zh": "SpaceX与特斯拉工程师长期暗中利用Anthropic与OpenAI模型进行知识蒸馏以训练Grok，遭到Anthropic抗议后被迫全面封禁",
+        "event_summary_en": "Engineers at SpaceX and Tesla covertly used Anthropic's Claude models for data distillation to train the Grok chatbot, prompting complaints and access revocation from Anthropic. Following the confrontation, SpaceX shut down the projects and banned employees from using models from both Anthropic and OpenAI. This episode highlights the intense reliance and fierce competitive friction over intellectual property protection and API terms of service among leading AI labs.",
         "core_facts_zh": [
-          "【核心事件】字节跳动开发者团队：发布SeedWorld可编程世界模型，支持空间、时间与交互的独立控制并赋能机器人仿真训练",
-          "【起因与机理】突破传统纯文本世界模型对物理规则理解不足的瓶颈，推动具身智能与多维内容生成",
-          "【关键技术规格】支持文本、图像、草图及3D形状等多种模态输入并实现4D场景无缝缝合。",
-          "【各方立场与态度】早期封闭测试显示其能有效提升真实世界机器人的策略训练成功率。"
+          "【核心事件】SpaceX、特斯拉及Anthropic核心管理层与工程团队：SpaceX工程师暗中利用Anthropic大模型进行知识蒸馏训练Grok被抓包，遭到对方抗议并被强制切断访问权限",
+          "【起因与机理】为在激烈的AI军备竞赛中快速追赶技术差距，企业突破服务条款限制进行违规模型蒸馏",
+          "【关键技术规格】SpaceX与特斯拉违规使用Anthropic及OpenAI模型进行蒸馏训练被发现。",
+          "【行业影响与走向】暴露大模型产业链中算力供应与知识产权保护之间的深层博弈与合规风险。"
         ],
         "core_facts_en": [
-          "[Core Event] ByteDance development team: Launched SeedWorld programmable world model with separate controls for space, time, and interaction to empower robotics simulation",
-          "[Root Cause & Mechanism] To overcome the limitations of text-prompt-only models in understanding physical rules and advance embodied AI",
-          "[Key Metrics] In robotics, startup Embo recently raised $110 million to build AI systems around world models.",
-          "[Key Position & Outlook] Early tests demonstrate improved success rates for real-world robot training."
+          "[Core Event] Engineering and executive teams at SpaceX, Tesla, and Anthropic: SpaceX engineers were caught covertly using Anthropic models for distillation to train Grok, leading to corporate complaints and immediate access shutdowns",
+          "[Root Cause & Mechanism] To rapidly bridge technological gaps in the fierce AI race by circumventing restrictions in service agreements",
+          "[Key Metrics] , while Anthropic expects to pay SpaceX $3 billion a month to rent the computing power from Mr.",
+          "[Industry Impact & Outlook] Exposes deep competitive friction and compliance risks in the AI supply chain."
         ],
-        "industry_impact_zh": "世界模型正从单一的视觉生成演进为具备严格物理规律的多维仿真底座，字节跳动此举直指具身智能最核心的合成数据与sim-to-real（仿真到真实）迁移痛点。通过对时空与交互的高精度解耦控制，该技术有望大幅降低实体机器人训练成本，并重构下一代交互式数字内容生产范式。",
-        "industry_impact_en": "World models are evolving from pure visual generators into multi-dimensional simulation foundations governed by physical laws, targeting the core bottleneck of synthetic data and sim-to-real transfer in embodied AI. By decoupling controls for space, time, and interaction, this approach lowers robotics training costs and reshapes next-gen interactive digital content creation."
+        "industry_impact_zh": "模型蒸馏作为行业通行效率优化手段，正日益演变为头部AI厂商之间激烈的合规与法务红线。该事件暴露了算力基础设施垄断者与基座模型提供商之间错综复杂的竞合关系，未来API服务协议对“蒸馏训练”的审计与限制将进一步升级。随着各家大厂收紧封闭生态，跨平台模型套利的灰色空间正在被迅速压缩。",
+        "industry_impact_en": "Model distillation has transformed from an industry-standard efficiency hack into a critical legal and compliance battleground among leading AI labs. This reveals the complex coopetition between compute infrastructure holders and foundation model providers, signaling tighter API audits against distillation. As dominant players fortify their walled gardens, the gray market for cross-platform model arbitrage is rapidly closing."
       },
       "headlines": [
+        {
+          "id": "36ce240787dcc82b",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "马斯克旗下SpaceX与特斯拉违规蒸馏竞品AI内幕曝光",
+          "title_en": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+          "source": "The New York Times",
+          "author": "Grace Kay and Cory Weinberg",
+          "cover_image": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
+          "image_url": "https://ainewsradar.xyz/images/nyt_31222b80554b3191.jpg",
+          "published_at": "2026-12-30T15:45:00+00:00",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+          "event_summary_zh": "SpaceX与特斯拉工程师长期暗中利用Anthropic与OpenAI模型进行知识蒸馏以训练Grok，遭到Anthropic抗议后被迫全面封禁",
+          "event_summary_en": "Engineers at SpaceX and Tesla covertly used Anthropic's Claude models for data distillation to train the Grok chatbot, prompting complaints and access revocation from Anthropic. Following the confrontation, SpaceX shut down the projects and banned employees from using models from both Anthropic and OpenAI. This episode highlights the intense reliance and fierce competitive friction over intellectual property protection and API terms of service among leading AI labs.",
+          "core_facts_zh": [
+            "【核心事件】SpaceX、特斯拉及Anthropic核心管理层与工程团队：SpaceX工程师暗中利用Anthropic大模型进行知识蒸馏训练Grok被抓包，遭到对方抗议并被强制切断访问权限",
+            "【起因与机理】为在激烈的AI军备竞赛中快速追赶技术差距，企业突破服务条款限制进行违规模型蒸馏",
+            "【关键技术规格】SpaceX与特斯拉违规使用Anthropic及OpenAI模型进行蒸馏训练被发现。",
+            "【行业影响与走向】暴露大模型产业链中算力供应与知识产权保护之间的深层博弈与合规风险。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Engineering and executive teams at SpaceX, Tesla, and Anthropic: SpaceX engineers were caught covertly using Anthropic models for distillation to train Grok, leading to corporate complaints and immediate access shutdowns",
+            "[Root Cause & Mechanism] To rapidly bridge technological gaps in the fierce AI race by circumventing restrictions in service agreements",
+            "[Key Metrics] , while Anthropic expects to pay SpaceX $3 billion a month to rent the computing power from Mr.",
+            "[Industry Impact & Outlook] Exposes deep competitive friction and compliance risks in the AI supply chain."
+          ],
+          "industry_impact_zh": "模型蒸馏作为行业通行效率优化手段，正日益演变为头部AI厂商之间激烈的合规与法务红线。该事件暴露了算力基础设施垄断者与基座模型提供商之间错综复杂的竞合关系，未来API服务协议对“蒸馏训练”的审计与限制将进一步升级。随着各家大厂收紧封闭生态，跨平台模型套利的灰色空间正在被迅速压缩。",
+          "industry_impact_en": "Model distillation has transformed from an industry-standard efficiency hack into a critical legal and compliance battleground among leading AI labs. This reveals the complex coopetition between compute infrastructure holders and foundation model providers, signaling tighter API audits against distillation. As dominant players fortify their walled gardens, the gray market for cross-platform model arbitrage is rapidly closing."
+        },
         {
           "id": "edd4f3b22578f40c",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "此次核心大模型代码失窃事件暴露出顶尖AI实验室在独立测试环节的权限隔离短板，若模型权重（Model Weights）遭全量窃取将引发不可逆的技术平权与地缘合规危机。随着大模型跃升为国家级战略资产，针对AI代码与蒸馏权重的网络对抗正从传统IT安全演变为高强度的地缘技术博弈。",
           "industry_impact_en": "This incident exposes permission isolation vulnerabilities in testing environments for frontier AI labs, raising severe risks of unauthorized model distillation or weight extraction. As large models become critical strategic assets, cybersecurity protection for AI code and weights has escalated into high-stakes geopolitical technological warfare."
-        },
-        {
-          "id": "4a0e53fb4406a402",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "英特尔探讨投资数据中心CPU初创公司RosaicLabs",
-          "title_en": "Sources: Intel discussed investing in data center CPU startup RosaicLabs and plans to give it access to some Intel technology to boost its chip development",
-          "source": "The Information",
-          "author": "The Information",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-30T14:25:02+00:00",
-          "url": "https://www.theinformation.com/articles/intel-ceo-talks-startup-acquisition-help-cpu-slump",
-          "event_summary_zh": "英特尔正探讨投资数据中心CPU初创公司RosaicLabs，并计划开放部分内部技术以加速其芯片研发",
-          "event_summary_en": "Intel has held discussions regarding an investment in data center CPU startup RosaicLabs, with plans to provide access to proprietary Intel technology. The move aims to accelerate the startup's chip development through technological and strategic alignment, reinforcing Intel's position in the high-performance computing hardware ecosystem.",
-          "core_facts_zh": [
-            "【核心事件】英特尔及数据中心CPU初创公司RosaicLabs：探讨股权投资计划并授予其部分英特尔技术访问权限以加速芯片研发",
-            "【起因与机理】应对数据中心CPU市场竞争压力，构建健康的x86/定制芯片技术生态伙伴网络",
-            "【商业与财务细节】英特尔探讨对数据中心CPU初创公司RosaicLabs进行战略投资。",
-            "【各方立场与态度】旨在增强英特尔在服务器及数据中心硬件生态中的竞争布局。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Intel and data center CPU startup RosaicLabs: Discussing equity investment and granting access to Intel technology to accelerate chip development",
-            "[Root Cause & Mechanism] To counter market competition in data center CPUs and foster a robust custom silicon ecosystem",
-            "[Market & Financial Detail] Intel discussed strategic investment in data center CPU startup RosaicLabs.",
-            "[Key Position & Outlook] Aims to strengthen competitive positioning in server and data center hardware ecosystems."
-          ],
-          "industry_impact_zh": "在云厂商自研芯片和AMD持续挤压服务器市场的双重压力下，英特尔正试图通过“资本+技术授权”的双轨制策略扶持外部初创力量。此举不仅有助于盘活其内部沉淀的IP资产，更能通过深度绑定新兴设计公司来防御数据中心业务份额的进一步流失。",
-          "industry_impact_en": "Facing competitive pressures from custom cloud silicon and AMD in server markets, Intel is adopting a dual-track strategy of capital investment and IP licensing to support emerging players. This move revitalizes internal intellectual property assets and defends data center market share through deep ties with design startups."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-30 15:17:11 UTC",
+      "updated_at": "2026-12-30 16:17:30 UTC",
       "author": "@speridlabs",
       "author_handle": "@speridlabs",
       "author_role_zh": "AI 先锋观察者",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "2.6M",
+        "views": "2.7M",
         "likes": "3.2k",
-        "comments": "270",
-        "retweets": "389",
+        "comments": "276",
+        "retweets": "390",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.71,
+          "value_score": 158.22,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg"
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "2.6M",
+            "views": "2.7M",
             "likes": "3.2k",
-            "comments": "270",
-            "retweets": "389",
+            "comments": "276",
+            "retweets": "390",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 157.44,
+          "value_score": 156.73,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137850316536385536/img/TvL-00sXvXnQoE1B.jpg"
@@ -224,6 +224,45 @@
           "url": "https://x.com/flaviocopes/status/2138213761089728734"
         },
         {
+          "id": "9df1d82d126f0f51",
+          "name": "@crazyMLguy",
+          "handle": "@crazyMLguy",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2133110329773301760/XBGX1DZ__200x200.png",
+          "topic_zh": "@crazyMLguy 动态",
+          "topic_en": "@crazyMLguy",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 156.34,
+          "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
+          "media_urls": [
+            "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
+            "https://pbs.twimg.com/media/HaxV-oCaYAAxmTC.png?name=orig",
+            "https://pbs.twimg.com/amplify_video_thumb/2138190039393988608/img/DY2k70XLdcRkXoX6.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2138190039393988608/vid/avc1/1588x900/txfz9cVrk8a5weTF.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "Gemini 4 碳重量？ 💀\n\n• 434 个 SafeTensors 分片\n• 4.23 TiB 表观模型尺寸\n• 2.33 万亿个参数，假设 BF16\n• 相当于 136 个 RTX 5090 的 VRAM",
+          "quote_en": "Gemini 4 Carbon weights? 💀\n\n• 434 SafeTensors shards\n• 4.23 TiB apparent model size\n• 2.33 trillion parameters, assuming BF16\n• 136 RTX 5090s worth of VRAM",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "188.7k",
+            "likes": "1.3k",
+            "comments": "63",
+            "retweets": "58",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-30T08:28:42+00:00",
+          "url": "https://x.com/crazyMLguy/status/2138190531062882416"
+        },
+        {
           "id": "viral_ab87de2eb69a429d",
           "name": "kate_osita_",
           "handle": "@kate_osita_",
@@ -234,7 +273,7 @@
           "topic_en": "kate_osita_",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.83,
+          "value_score": 153.12,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138158954022830081/img/83PdfINbAGRDCZSx.jpg"
@@ -261,46 +300,6 @@
           "url": "https://x.com/kate_osita_/status/2138158996242706856"
         },
         {
-          "id": "0c5b950ec26efca7",
-          "name": "Ethan Mollick",
-          "handle": "@emollick",
-          "role_zh": "沃顿商学院教授 / Co-Intelligence 作者 / 生成式 AI 组织行为先驱",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1601382188712398850/3AAOlqrX_200x200.jpg",
-          "topic_zh": "AI 编程工程",
-          "topic_en": "AI Engineering",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 150.81,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137931103709057024/img/75Y8uVRwguX-qOH3.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2137931103709057024/img/75Y8uVRwguX-qOH3.jpg",
-            "https://pbs.twimg.com/media/FuGsfFoaEAMzjuX.jpg?name=orig",
-            "https://pbs.twimg.com/media/FuGsfFpaIAAC_ev.jpg?name=orig",
-            "https://pbs.twimg.com/media/FuGsfFraAAAFXu3.jpg?name=orig"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2137931103709057024/vid/avc1/1920x1080/6qsg8XqaOWcz8pPE.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "@emollick：不到四年后，我回到了我问过人工智能的最重要的问题：大猩猩需要有多大才能将汽车扔进太空？上次我问 GPT-4，这次是 Opus 5.6，它完全用代码创建了这部电影。 AI已经完成了它真正的使命",
-          "event_context_en": "",
-          "quote_zh": "不到四年后，我回到了我问过人工智能的最重要的问题：大猩猩需要有多大才能将汽车扔进太空？上次我问的是 GPT-4，这次是 Opus 5.6 和它",
-          "quote_en": "Less than four years later, I return to the most important question I ever asked an AI: how big does a gorilla need to be to throw a car into space? Last time I asked GPT-4, this time Opus 5.6 and it",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "50.1k",
-            "likes": "521",
-            "comments": "160",
-            "retweets": "29",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-29T15:19:03+00:00",
-          "url": "https://x.com/emollick/status/2137931410090385566"
-        },
-        {
           "id": "viral_151bdad96741b518",
           "name": "mikefutia",
           "handle": "@mikefutia",
@@ -311,7 +310,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.21,
+          "value_score": 149.51,
           "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg",
           "media_urls": [
             "https://pbs.twimg.com/ext_tw_video_thumb/2138085225343201281/pu/img/D1CCHe-JJEk6uR82.jpg"
@@ -341,7 +340,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-30 15:17:11 UTC",
+      "updated_at": "2026-12-30 16:17:30 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -359,12 +358,12 @@
         "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
         "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
         "key_features_zh": [
-          "📈 社区热度指数级飙升：本周新增 +21,269 Stars (总星标 47,486)",
+          "📈 社区热度指数级飙升：本周新增 +21,227 Stars (总星标 47,519)",
           "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
           "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
         ],
         "key_features_en": [
-          "📈 Exponential community momentum: +21,269 stars this week (47,486 total)",
+          "📈 Exponential community momentum: +21,227 stars this week (47,519 total)",
           "🎯 Specialized engineering for Multi-Agent Workflows",
           "⚡ Native support for CLI & 1-Click Run"
         ],
@@ -390,12 +389,12 @@
           "pain_point_zh": "传统多智能体任务缺乏轻量标准沙箱与生命周期可观测性，复杂多阶段自动化在本地与团队环境极难稳定闭环。",
           "pain_point_en": "Complex multi-step agent tasks lack standardized sandboxing and observability, making local workflows brittle.",
           "key_features_zh": [
-            "📈 社区热度指数级飙升：本周新增 +21,269 Stars (总星标 47,486)",
+            "📈 社区热度指数级飙升：本周新增 +21,227 Stars (总星标 47,519)",
             "🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装",
             "⚡ 支持 ⚡ 命令行/一键执行，开箱即用"
           ],
           "key_features_en": [
-            "📈 Exponential community momentum: +21,269 stars this week (47,486 total)",
+            "📈 Exponential community momentum: +21,227 stars this week (47,519 total)",
             "🎯 Specialized engineering for Multi-Agent Workflows",
             "⚡ Native support for CLI & 1-Click Run"
           ],
