@@ -1,12 +1,42 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-29 23:14:59Z
+Generated: 2026-12-30 00:19:34Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Anthropic now keeps Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus, sparking backlash from some companies
+- Canonical URL: https://ainewsradar.xyz/news/730740bfab31419a
+- Primary Source: The Information (https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash)
+- Executive Summary: Artificial intelligence company Anthropic has adjusted its API terms for the newest AI model Opus 5.6, retaining user data for 30 days by default and breaking away from the zero-data-retention policy previously offered for Opus. This policy shift has sparked strong backlash and trust concerns among enterprise users with high data privacy requirements.
+- Key Verified Facts:
+* [Core Event] AI company Anthropic: Retained API usage data for Opus 5.6 for 30 days by default, revoking the zero-data-retention policy
+* [Root Cause & Mechanism] Driven by internal needs for model iteration, safety auditing, or infrastructure optimization, conflicting with enterprise expectations for privacy
+* [Key Fact Detail] Anthropic enforces a default 30-day data retention policy for Opus 5.6.
+* [Industry Impact & Outlook] Triggers strong discontent among enterprise clients regarding data leakage and compliance risks.
+
+### An analysis of Claude Desktop's Umber Finch test finds it could collect 37 device fields and tie Macs to a Secure Enclave key, but doesn't resemble spyware
+- Canonical URL: https://ainewsradar.xyz/news/da234c5ea5b0f950
+- Primary Source: Objective-See's Blog (https://objective-see.org/blog/blog_0x8B.html)
+- Executive Summary: An independent security analysis of Claude Desktop's anti-fraud code, Umber Finch, revealed it can collect up to 37 device fields and bind Macs to a Secure Enclave key. The analysis confirmed that while it involves deep system hardware profiling, its operational mechanics align with standard anti-fraud and anti-piracy measures rather than spyware.
+- Key Verified Facts:
+* [Core Event] Independent security researcher Patrick Wardle (Objective-See): Reverse-engineered Claude Desktop's anti-fraud code, confirming collection of 37 device fields and Secure Enclave association
+* [Root Cause & Mechanism] To evaluate privacy boundaries of client-side anti-abuse mechanisms and clarify whether spyware characteristics exist
+* [Regulatory & Investigation Focus] An independent security analysis of Claude Desktop's anti-fraud code, Umber Finch, revealed it can collect up to 37 device fields and bind Macs to a Secure Enclave key.
+* [Industry Impact & Outlook] While protecting commercial assets, this trend compresses user privacy audit space, raising long-term compliance concerns over overreaching system telemetry by desktop AI tools.
+
+### An attacker copied Gemini 4 code from a Google test environment. Here are 3 security checks for yours.
+- Canonical URL: https://ainewsradar.xyz/news/dd67030757834c84
+- Primary Source: VentureBeat (https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours)
+- Executive Summary: Alphabet disclosed in an SEC Form 8-K filing that between December 24 and 25, an attacker exploited an employee credential vulnerability to infiltrate a standalone cloud testing environment hosting Gemini models, successfully copying model code for Gemini 4 Hydrogen and Carbon. Google's security team blocked access and confirmed no signs of model tampering or training data exfiltration, currently collaborating with law enforcement.
+- Key Verified Facts:
+* [Core Event] Heather Adkins (VP of Security Engineering at Google) and Chris Betz (CISO of Google Cloud): Attacker exploited employee credentials to copy Gemini 4 Hydrogen and Carbon model code; Google blocked access and launched law enforcement investigation
+* [Root Cause & Mechanism] Testing environments often relax logging and access controls for efficiency, creating high-risk vectors for frontier model intellectual property theft
+* [Regulatory & Investigation Focus] Alphabet disclosed in an SEC Form 8-K filing that between December 24 and 25, an attacker exploited an employee credential vulnerability to infiltrate a standalone cloud testing environment hosting Gemini models, successfully copying model code for Gemini 4 Hydrogen and Carbon.
+* [Industry Impact & Outlook] This incident exposes a systemic vulnerability where non-production environments (like cloud test clusters) lack the rigorous auditing and privilege controls of core production systems, sounding an urgent alarm for AI supply chain security.
 
 ### Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work
 - Canonical URL: https://ainewsradar.xyz/news/e14933d909a2c4c7
@@ -277,35 +307,6 @@ Canonical: https://ainewsradar.xyz
 * [Key Fact Detail] Sony Interactive Entertainment has rolled out Version 10 of its global PlayStation privacy policy, consolidating regional terms and explicitly incorporating AI and machine learning processing into its core services.
 * [Key Position & Outlook] Such boilerplate terms lacking direct opt-out controls will inevitably provoke renewed regulatory scrutiny from global data protection authorities over gaming ecosystem compliance.
 
-### Anthropic removes Claude feature that silently scanned your devices
-- Canonical URL: https://ainewsradar.xyz/news/ae267be7c49edf31
-- Primary Source: The Verge (https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner)
-- Executive Summary: Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users’ devices, following backlash that described the inspection feature as “spyware.” The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields. Information gathered by the feature included details about hardware specifications,
-- Key Verified Facts:
-* [Core Event] Jess Weatherbed: Anthropic removes Claude feature that silently scanned your devices
-* [Root Cause & Mechanism] Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users’ devices, following backlash that described the inspection feature as “spyware.” The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields.
-* [Key Fact Detail] Information gathered by the feature included details about hardware specifications.
-
-### OpenAI prioritizes revenue and efficiency over user growth ahead of its planned IPO
-- Canonical URL: https://ainewsradar.xyz/news/d1659e99b9da4ffd
-- Primary Source: THE DECODER (https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/)
-- Executive Summary: OpenAI wants employees to use its computing power more efficiently so more capacity can go toward generating revenue. The company still plans to go public in the first half of 2027, people familiar with the matter told the Financial Times. OpenAI disclosed in June that it had confidentially filed for an IPO. Earlier this month, OpenAI President Greg Brockman told employees that revenue would now take priority over user numbers. "Our most important business metric will be top-line revenue, which
-- Key Verified Facts:
-* [Core Event] Matthias Bastian: OpenAI prioritizes revenue and efficiency over user growth ahead of its planned IPO
-* [Context & Motivation] OpenAI wants employees to use its computing power more efficiently so more capacity can go toward generating revenue.
-* [Key Metrics] For comparison, Anthropic's valuation has climbed from $1.
-* [Industry Analysis] Our most important business metric will be top-line revenue, which.
-
-### Get Ready for AI in Your Brain
-- Canonical URL: https://ainewsradar.xyz/news/92f3643f4b7869f7
-- Primary Source: WIRED (https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/)
-- Executive Summary: Silicon Valley tech bros have been talking about “the merge”—the idea that human and machine intelligence are bound to fuse together—for years. In 2017, Sam Altman argued that humans were already merging with algorithms through phones, social media, and search engines, penning an essay positioning OpenAI—then something of a side gig for him—as the alternative to humanity fading away after serving as “biological bootloader for digital intelligence.” Elon Musk, once Altman’s OpenAI cochair, has l
-- Key Verified Facts:
-* [Core Event] Emily Mullin: Get Ready for AI in Your Brain
-* [Root Cause & Mechanism] In 2017, Sam Altman argued that humans were already merging with algorithms through phones, social media, and search engines, penning an essay positioning OpenAI—then something of a side gig for him—as the alternative to humanity fading away after serving as “biological bootloader for digital intelligence.” Elon Musk, once Altman’s OpenAI cochair, has l.
-* [Key Fact Detail] Get Ready for AI in Your Brain.
-* [Key Position & Outlook] Get Ready for AI in Your Brain.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
@@ -314,8 +315,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/7e49e05317456697
 - Official Source: https://rustyard.store/?ref=ainewsradar
 - Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+905 stars this week, 1,993 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +905 stars this week (1,993 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+904 stars this week, 1,996 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +904 stars this week (1,996 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
 
@@ -323,8 +324,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/79deb376e831f848
 - Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,315 stars this week, 2,868 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,315 stars this week (2,868 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,311 stars this week, 2,868 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,311 stars this week (2,868 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
 
@@ -332,8 +333,8 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/c9fee8e9b3854eaf
 - Official Source: https://igorsyrbu.github.io/openboard/?ref=ainewsradar
 - Headline: A modern local-first project manager for Mac, Windows, and Linux, with a CLI and
-- Overview: openboard is a fast-growing open-source AI tool for Multi-Agent Workflows (+516 stars this week, 1,912 total). A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents..
-- Features: ['📈 Exponential community momentum: +516 stars this week (1,912 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: openboard is a fast-growing open-source AI tool for Multi-Agent Workflows (+517 stars this week, 1,921 total). A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents..
+- Features: ['📈 Exponential community momentum: +517 stars this week (1,921 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/openboard.git`
 

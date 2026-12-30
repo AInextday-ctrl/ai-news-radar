@@ -1,132 +1,132 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-29 23:12:39 UTC",
+  "generated_at": "2026-12-30 00:16:03 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-29 23:12:39 UTC",
+      "updated_at": "2026-12-30 00:16:03 UTC",
       "headline_item": {
-        "id": "e14933d909a2c4c7",
+        "id": "730740bfab31419a",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Meta AI负责人言论争议与内部动荡",
-        "title_en": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-        "source": "The Verge",
-        "author": "Richard Lawler",
-        "cover_image": "https://ainewsradar.xyz/images/verge_1b859f3aee46c477.jpg",
-        "image_url": "https://ainewsradar.xyz/images/verge_1b859f3aee46c477.jpg",
-        "published_at": "2026-12-29T22:44:41+00:00",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-        "event_summary_zh": "Meta AI主管Alexandr Wang私下言论引发争议，其称人类“愚蠢”且AI将取代人类工作，同时批评公司过往AI模型表现",
-        "event_summary_en": "Meta AI chief Alexandr Wang triggered controversy after leaked audio revealed him calling humans 'stupid' and disparaging Meta’s past AI development as a 'shit show.' Wang later apologized, stating the comments were taken out of context from a hypothetical debate, while reaffirming Meta's commitment to AI safety protocols.",
+        "title_zh": "Anthropic默认保留Opus 5.6数据引发企业隐私争议",
+        "title_en": "Anthropic now keeps Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus, sparking backlash from some companies",
+        "source": "The Information",
+        "author": "The Information",
+        "cover_image": "https://tii.imgix.net/production/articles/18445/b7e052c2-4912-4567-9a7f-c0d9774d83e3-xT9YXs.png?fm=jpg&auto=compress&w=1200&frame=0",
+        "image_url": "https://tii.imgix.net/production/articles/18445/b7e052c2-4912-4567-9a7f-c0d9774d83e3-xT9YXs.png?fm=jpg&auto=compress&w=1200&frame=0",
+        "published_at": "2026-12-30T00:05:00+00:00",
+        "url": "https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash",
+        "event_summary_zh": "Anthropic调整隐私策略，对最新模型Opus 5.6默认实施30天数据保留，引发部分企业用户强烈反对",
+        "event_summary_en": "Artificial intelligence company Anthropic has adjusted its API terms for the newest AI model Opus 5.6, retaining user data for 30 days by default and breaking away from the zero-data-retention policy previously offered for Opus. This policy shift has sparked strong backlash and trust concerns among enterprise users with high data privacy requirements.",
         "core_facts_zh": [
-          "【核心事件】Alexandr Wang (Meta AI负责人)在由Greenoaks举办的闭门行业聚会：发表关于人类智力不足与AI取代论的争议言论，并批评公司过往研发成果",
-          "【起因与机理】旨在进行关于未来AI演进路径的极端假设性探讨，但引发公众对科技巨头精英主义倾向的担忧",
-          "【核心事实细节】核心主体：Alexandr Wang及其关于AI取代人类的极端言论。",
-          "【行业影响与走向】行业影响：凸显科技巨头内部对于技术伦理与商业竞争力的严重认知冲突。"
+          "【核心事件】人工智能企业 Anthropic：将最新模型Opus 5.6的API调用数据默认保留30天，取消了零数据保留政策",
+          "【起因与机理】满足模型迭代、安全审计或后端基础设施优化的内部需求，但与企业客户对隐私保护的严苛期望产生冲突",
+          "【关键数据与实测】Anthropic对Opus 5.6实施默认30天数据保留政策。",
+          "【行业影响与走向】引发企业客户对敏感数据外泄及合规风险的强烈不满。"
         ],
         "core_facts_en": [
-          "[Core Event] Alexandr Wang, Head of AI at Meta (Private event hosted by Greenoaks): Claimed AI would outperform humans in business and criticized previous Meta AI models; later apologized",
-          "[Root Cause & Mechanism] Part of a hypothetical scenario-planning exercise that surfaced broader cultural tensions in AI leadership",
-          "[Key Fact Detail] Key Actor: Alexandr Wang and his controversial remarks on AI-human supremacy.",
-          "[Industry Impact & Outlook] Market Impact: Exposes significant friction within tech giants regarding AI ethics and long-term organizational strategy."
+          "[Core Event] AI company Anthropic: Retained API usage data for Opus 5.6 for 30 days by default, revoking the zero-data-retention policy",
+          "[Root Cause & Mechanism] Driven by internal needs for model iteration, safety auditing, or infrastructure optimization, conflicting with enterprise expectations for privacy",
+          "[Key Fact Detail] Anthropic enforces a default 30-day data retention policy for Opus 5.6.",
+          "[Industry Impact & Outlook] Triggers strong discontent among enterprise clients regarding data leakage and compliance risks."
         ],
-        "industry_impact_zh": "此事件折射出顶级AI实验室在‘商业敏捷性’与‘人类对齐风险’之间的认知撕裂。当技术掌舵者视人类劳动力为冗余或低效载体时，其技术路线图往往会加速追求无监督自动化，从而导致企业内部治理与伦理合规出现脱节。",
-        "industry_impact_en": "This incident highlights a cognitive dissonance within top-tier AI labs regarding the tension between 'commercial agility' and 'human alignment.' When technical leadership views human labor as an obsolete variable, it risks accelerating unmonitored automation, leading to a dangerous misalignment between product roadmaps and institutional ethical oversight."
+        "industry_impact_zh": "大模型厂商在平衡自身模型迭代与企业客户数据主权时正面临日益严峻的合规博弈。默认数据保留虽有利于供应商提升模型安全性与对齐水平，但也直接蚕食了金融、医疗等强监管行业的准入门槛，迫使企业加速向本地部署或零保留替代方案迁移。",
+        "industry_impact_en": "Strategic industry perspective (same as insight_en)"
       },
       "headlines": [
         {
-          "id": "e14933d909a2c4c7",
+          "id": "730740bfab31419a",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Meta AI负责人言论争议与内部动荡",
-          "title_en": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-          "source": "The Verge",
-          "author": "Richard Lawler",
-          "cover_image": "https://ainewsradar.xyz/images/verge_1b859f3aee46c477.jpg",
-          "image_url": "https://ainewsradar.xyz/images/verge_1b859f3aee46c477.jpg",
-          "published_at": "2026-12-29T22:44:41+00:00",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-          "event_summary_zh": "Meta AI主管Alexandr Wang私下言论引发争议，其称人类“愚蠢”且AI将取代人类工作，同时批评公司过往AI模型表现",
-          "event_summary_en": "Meta AI chief Alexandr Wang triggered controversy after leaked audio revealed him calling humans 'stupid' and disparaging Meta’s past AI development as a 'shit show.' Wang later apologized, stating the comments were taken out of context from a hypothetical debate, while reaffirming Meta's commitment to AI safety protocols.",
+          "title_zh": "Anthropic默认保留Opus 5.6数据引发企业隐私争议",
+          "title_en": "Anthropic now keeps Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus, sparking backlash from some companies",
+          "source": "The Information",
+          "author": "The Information",
+          "cover_image": "https://tii.imgix.net/production/articles/18445/b7e052c2-4912-4567-9a7f-c0d9774d83e3-xT9YXs.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "image_url": "https://tii.imgix.net/production/articles/18445/b7e052c2-4912-4567-9a7f-c0d9774d83e3-xT9YXs.png?fm=jpg&auto=compress&w=1200&frame=0",
+          "published_at": "2026-12-30T00:05:00+00:00",
+          "url": "https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash",
+          "event_summary_zh": "Anthropic调整隐私策略，对最新模型Opus 5.6默认实施30天数据保留，引发部分企业用户强烈反对",
+          "event_summary_en": "Artificial intelligence company Anthropic has adjusted its API terms for the newest AI model Opus 5.6, retaining user data for 30 days by default and breaking away from the zero-data-retention policy previously offered for Opus. This policy shift has sparked strong backlash and trust concerns among enterprise users with high data privacy requirements.",
           "core_facts_zh": [
-            "【核心事件】Alexandr Wang (Meta AI负责人)在由Greenoaks举办的闭门行业聚会：发表关于人类智力不足与AI取代论的争议言论，并批评公司过往研发成果",
-            "【起因与机理】旨在进行关于未来AI演进路径的极端假设性探讨，但引发公众对科技巨头精英主义倾向的担忧",
-            "【核心事实细节】核心主体：Alexandr Wang及其关于AI取代人类的极端言论。",
-            "【行业影响与走向】行业影响：凸显科技巨头内部对于技术伦理与商业竞争力的严重认知冲突。"
+            "【核心事件】人工智能企业 Anthropic：将最新模型Opus 5.6的API调用数据默认保留30天，取消了零数据保留政策",
+            "【起因与机理】满足模型迭代、安全审计或后端基础设施优化的内部需求，但与企业客户对隐私保护的严苛期望产生冲突",
+            "【关键数据与实测】Anthropic对Opus 5.6实施默认30天数据保留政策。",
+            "【行业影响与走向】引发企业客户对敏感数据外泄及合规风险的强烈不满。"
           ],
           "core_facts_en": [
-            "[Core Event] Alexandr Wang, Head of AI at Meta (Private event hosted by Greenoaks): Claimed AI would outperform humans in business and criticized previous Meta AI models; later apologized",
-            "[Root Cause & Mechanism] Part of a hypothetical scenario-planning exercise that surfaced broader cultural tensions in AI leadership",
-            "[Key Fact Detail] Key Actor: Alexandr Wang and his controversial remarks on AI-human supremacy.",
-            "[Industry Impact & Outlook] Market Impact: Exposes significant friction within tech giants regarding AI ethics and long-term organizational strategy."
+            "[Core Event] AI company Anthropic: Retained API usage data for Opus 5.6 for 30 days by default, revoking the zero-data-retention policy",
+            "[Root Cause & Mechanism] Driven by internal needs for model iteration, safety auditing, or infrastructure optimization, conflicting with enterprise expectations for privacy",
+            "[Key Fact Detail] Anthropic enforces a default 30-day data retention policy for Opus 5.6.",
+            "[Industry Impact & Outlook] Triggers strong discontent among enterprise clients regarding data leakage and compliance risks."
           ],
-          "industry_impact_zh": "此事件折射出顶级AI实验室在‘商业敏捷性’与‘人类对齐风险’之间的认知撕裂。当技术掌舵者视人类劳动力为冗余或低效载体时，其技术路线图往往会加速追求无监督自动化，从而导致企业内部治理与伦理合规出现脱节。",
-          "industry_impact_en": "This incident highlights a cognitive dissonance within top-tier AI labs regarding the tension between 'commercial agility' and 'human alignment.' When technical leadership views human labor as an obsolete variable, it risks accelerating unmonitored automation, leading to a dangerous misalignment between product roadmaps and institutional ethical oversight."
+          "industry_impact_zh": "大模型厂商在平衡自身模型迭代与企业客户数据主权时正面临日益严峻的合规博弈。默认数据保留虽有利于供应商提升模型安全性与对齐水平，但也直接蚕食了金融、医疗等强监管行业的准入门槛，迫使企业加速向本地部署或零保留替代方案迁移。",
+          "industry_impact_en": "Strategic industry perspective (same as insight_en)"
         },
         {
-          "id": "0b0444d517b2ca3d",
-          "tag_zh": "💼 商业落地",
-          "tag_en": "💼 Business Cases",
-          "title_zh": "企业AI代理失控，超七成无需人工审批",
-          "title_en": "78% of respondents with AI agents in production say at least one can take a sensitive action without human approval",
+          "id": "da234c5ea5b0f950",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "安全分析揭示Claude桌面端收集多项设备指纹",
+          "title_en": "An analysis of Claude Desktop's Umber Finch test finds it could collect 37 device fields and tie Macs to a Secure Enclave key, but doesn't resemble spyware",
+          "source": "Objective-See's Blog",
+          "author": "Objective-See's Blog",
+          "cover_image": "https://objective-see.org/images/blog/blog_0x8B/preview.png",
+          "image_url": "https://objective-see.org/images/blog/blog_0x8B/preview.png",
+          "published_at": "2026-12-29T23:50:01+00:00",
+          "url": "https://objective-see.org/blog/blog_0x8B.html",
+          "event_summary_zh": "逆向工程分析显示Claude桌面端可收集37个设备字段并绑定安全区密钥，但行为特征不属于间谍软件",
+          "event_summary_en": "An independent security analysis of Claude Desktop's anti-fraud code, Umber Finch, revealed it can collect up to 37 device fields and bind Macs to a Secure Enclave key. The analysis confirmed that while it involves deep system hardware profiling, its operational mechanics align with standard anti-fraud and anti-piracy measures rather than spyware.",
+          "core_facts_zh": [
+            "【核心事件】独立安全研究员 Patrick Wardle（Objective-See）：逆向分析Claude桌面端防欺诈代码，确认其收集37个设备字段并关联Secure Enclave密钥",
+            "【起因与机理】评估客户端软件在防滥用和反欺诈机制中的隐私边界，澄清其是否包含间谍软件特征",
+            "【关键数据与实测】独立安全研究员通过逆向工程对Claude桌面端的Umber Finch防欺诈代码进行分析，发现该应用可收集多达37个设备字段并将Mac设备绑定至安全区（Secure Enclave）密钥。",
+            "【各方立场与态度】这种趋势在保护商业资产的同时，也极大地压缩了终端用户的隐私审计空间，引发了关于桌面端AI工具越权收集系统信息的长期合规隐患。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Independent security researcher Patrick Wardle (Objective-See): Reverse-engineered Claude Desktop's anti-fraud code, confirming collection of 37 device fields and Secure Enclave association",
+            "[Root Cause & Mechanism] To evaluate privacy boundaries of client-side anti-abuse mechanisms and clarify whether spyware characteristics exist",
+            "[Regulatory & Investigation Focus] An independent security analysis of Claude Desktop's anti-fraud code, Umber Finch, revealed it can collect up to 37 device fields and bind Macs to a Secure Enclave key.",
+            "[Industry Impact & Outlook] While protecting commercial assets, this trend compresses user privacy audit space, raising long-term compliance concerns over overreaching system telemetry by desktop AI tools."
+          ],
+          "industry_impact_zh": "随着AI客户端应用向本地化和多模态深度集成演进，厂商正被迫采用类似硬件指纹和Secure Enclave绑定的强设备鉴权手段来打击API滥用与逆向破解。这种趋势在保护商业资产的同时，也极大地压缩了终端用户的隐私审计空间，引发了关于桌面端AI工具越权收集系统信息的长期合规隐患。",
+          "industry_impact_en": "As AI client applications evolve toward deep local integration, vendors are forced to adopt robust device authentication methods—such as hardware fingerprinting and Secure Enclave binding—to combat API abuse. While protecting commercial assets, this trend compresses user privacy audit space, raising long-term compliance concerns over overreaching system telemetry by desktop AI tools."
+        },
+        {
+          "id": "dd67030757834c84",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "黑客入侵谷歌云测试环境窃取两款Gemini代码",
+          "title_en": "An attacker copied Gemini 4 code from a Google test environment. Here are 3 security checks for yours.",
           "source": "VentureBeat",
           "author": "Louis Columbus",
-          "cover_image": "/images/venturebeat_db4fef722c68.jpg",
-          "image_url": "/images/venturebeat_db4fef722c68.jpg",
-          "published_at": "2026-12-29T22:31:43+00:00",
-          "url": "https://venturebeat.com/security/78-of-respondents-with-ai-agents-in-production-say-at-least-one-can-take-a-sensitive-action-without-human-approval",
-          "event_summary_zh": "行业调查显示，78%的生产环境AI代理具备敏感操作权限且无需人工审批，引发安全合规危机",
-          "event_summary_en": "VB Intelligence reports that 78% of production AI agents can execute sensitive actions—such as sending external messages or modifying code—without human approval. The FBI has warned that without architectural barriers, these agents are vulnerable to prompt injection attacks, posing significant risks to financial security and data integrity.",
+          "cover_image": "/images/venturebeat_7024d5ac0363.jpg",
+          "image_url": "/images/venturebeat_7024d5ac0363.jpg",
+          "published_at": "2026-12-29T23:15:51+00:00",
+          "url": "https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours",
+          "event_summary_zh": "攻击者利用员工凭证漏洞入侵谷歌云独立测试环境，非法复制了Gemini 4 Hydrogen与Carbon模型代码",
+          "event_summary_en": "Alphabet disclosed in an SEC Form 8-K filing that between December 24 and 25, an attacker exploited an employee credential vulnerability to infiltrate a standalone cloud testing environment hosting Gemini models, successfully copying model code for Gemini 4 Hydrogen and Carbon. Google's security team blocked access and confirmed no signs of model tampering or training data exfiltration, currently collaborating with law enforcement.",
           "core_facts_zh": [
-            "【核心事件】企业生产环境中的AI代理系统（由VB Intelligence调查统计）：AI代理在未受人工监管下执行高权限操作，面临严重的提示注入（Prompt Injection）攻击风险",
-            "【起因与机理】企业在追求自动化部署效率时，往往忽视了权限分级与关键路径的“人工闸门”安全架构设计",
-            "【关键数据与实测】VB Intelligence最新调查显示，78%部署在生产环境的AI代理拥有在未经人工审批下执行敏感操作的权限，包括发送外部消息或修改生产代码。",
-            "【行业影响与走向】后续影响：FBI明确要求关键生产操作必须与AI执行逻辑进行物理/架构隔离。"
+            "【核心事件】谷歌安全工程副总裁 Heather Adkins 与谷歌云 CISO Chris Betz：攻击者利用员工凭证入侵测试环境并复制了Gemini 4 Hydrogen和Carbon模型代码，谷歌已安全阻断并启动执法调查",
+            "【起因与机理】测试环境中为追求效率常放宽日志记录和访问权限，成为黑客窃取前沿模型资产的高风险突破口",
+            "【关键技术规格】谷歌向美国证券交易委员会提交8-K备案披露，在圣诞节期间（12月24日至25日），攻击者利用员工凭证漏洞潜入一个托管Gemini模型的独立云测试环境，成功复制了Gemini 4 Hydrogen与Gemini 4 Carbon两个版本的模型代码。",
+            "【各方立场与态度】此事件暴露了AI研发全生命周期中非生产环境（如云测试集群）往往缺乏与核心生产环境同等级别的审计与特权管控，敲响了业界严防供应链底层资产外流的警钟。"
           ],
           "core_facts_en": [
-            "[Core Event] AI agents in enterprise production environments (survey by VB Intelligence): High-privilege agentic actions occurring without human oversight, vulnerable to prompt injection",
-            "[Root Cause & Mechanism] Prioritizing automation speed over robust security architecture and human-in-the-loop checkpoints",
-            "[Key Metrics] Security Details: Over 50% of agents can send external comms, with others capable of altering code, payments, or data.",
-            "[Key Position & Outlook] Outlook: FBI mandates physical/architectural isolation between core production systems and AI inference engines."
+            "[Core Event] Heather Adkins (VP of Security Engineering at Google) and Chris Betz (CISO of Google Cloud): Attacker exploited employee credentials to copy Gemini 4 Hydrogen and Carbon model code; Google blocked access and launched law enforcement investigation",
+            "[Root Cause & Mechanism] Testing environments often relax logging and access controls for efficiency, creating high-risk vectors for frontier model intellectual property theft",
+            "[Regulatory & Investigation Focus] Alphabet disclosed in an SEC Form 8-K filing that between December 24 and 25, an attacker exploited an employee credential vulnerability to infiltrate a standalone cloud testing environment hosting Gemini models, successfully copying model code for Gemini 4 Hydrogen and Carbon.",
+            "[Industry Impact & Outlook] This incident exposes a systemic vulnerability where non-production environments (like cloud test clusters) lack the rigorous auditing and privilege controls of core production systems, sounding an urgent alarm for AI supply chain security."
           ],
-          "industry_impact_zh": "企业正面临从“工具智能”向“代理智能”范式转型的安全真空期。当前最核心的合规卡点在于，大多数企业仍未在推理模型逻辑之外构建硬性的权限隔离层，导致AI代理实际上拥有了超越人类管理员的执行速率与权限边界，形成高危的安全黑盒。",
-          "industry_impact_en": "Enterprises are in a security vacuum as they transition from 'tool intelligence' to 'agentic intelligence.' The critical compliance bottleneck is the failure to implement hard privilege-segregation layers outside the model's inference logic, allowing AI agents to operate at speeds and with permissions that bypass human oversight, effectively creating dangerous security black boxes."
-        },
-        {
-          "id": "f4183de778207367",
-          "tag_zh": "🔬 前沿技术",
-          "tag_en": "🔬 Frontier Tech",
-          "title_zh": "摩尔线程发布S180，对标RTX 5080",
-          "title_en": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
-          "source": "Tom's Hardware",
-          "author": "Jeffrey Kampman",
-          "cover_image": "https://ainewsradar.xyz/images/toms_03d3bb41bf6c488c.jpg",
-          "image_url": "https://ainewsradar.xyz/images/toms_03d3bb41bf6c488c.jpg",
-          "published_at": "2026-12-29T22:10:01+00:00",
-          "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
-          "event_summary_zh": "摩尔线程在MUSA大会发布S180 GPU，配备96GB显存，主打高性能游戏与本地AI推理能力",
-          "event_summary_en": "Moore Threads unveiled its high-end S180 GPU at the MUSA Developer Conference, featuring 96GB of VRAM and a 768-bit bus based on the 'Huagang' architecture. Designed for both gaming and large-scale local AI inference, the S180 targets the performance class of the Nvidia RTX 5080, showing competitive FP4 compute throughput.",
-          "core_facts_zh": [
-            "【核心事件】摩尔线程（Moore Threads）在MUSA开发者大会：发布S180高性能GPU，具备96GB大显存与多芯片封装架构",
-            "【起因与机理】针对本地大规模AI模型对显存容量的极高要求，提供高性能算力解决方案",
-            "【关键技术规格】核心规格：96GB大显存、768-bit位宽、多芯片互联架构。",
-            "【行业影响与走向】战略意义：通过存储密度优化，对冲高端算力获取受限风险，强化本地化AI支持能力。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Moore Threads (MUSA Developer Conference): Launched S180 high-end GPU with 96GB VRAM and multi-die architecture",
-            "[Root Cause & Mechanism] Addressing the high memory demand of local LLM inference and high-end gaming",
-            "[Key Technical Spec] Core Specs: 96GB VRAM, 768-bit memory bus, multi-die architecture.",
-            "[Industry Impact & Outlook] Strategic Significance: Optimizing memory density to bypass supply chain constraints for high-end AI compute."
-          ],
-          "industry_impact_zh": "摩尔线程通过S180采用“大内存容量+多芯片封装”的差异化策略，直接瞄准本地化AI部署的关键瓶颈。在高端GPU受地缘出口管制限制的背景下，此类兼顾存储密度与本地推理能力的国产算力产品，对降低AI企业私有部署门槛具有重要战略价值。",
-          "industry_impact_en": "Moore Threads is employing a differentiated strategy of 'high memory density + multi-die packaging' with the S180, directly targeting a key bottleneck in local AI deployment. Amidst export restrictions on high-end GPUs, this domestic compute hardware provides critical strategic value by lowering the barrier for enterprise-level private AI deployment."
+          "industry_impact_zh": "前沿大模型代码与测试环境正迅速成为国家级黑客与商业间谍的核心靶点。此事件暴露了AI研发全生命周期中非生产环境（如云测试集群）往往缺乏与核心生产环境同等级别的审计与特权管控，敲响了业界严防供应链底层资产外流的警钟。",
+          "industry_impact_en": "Frontier AI model code and testing environments are rapidly becoming prime targets for state-sponsored hackers and corporate espionage. This incident exposes a systemic vulnerability where non-production environments (like cloud test clusters) lack the rigorous auditing and privilege controls of core production systems, sounding an urgent alarm for AI supply chain security."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-29 23:12:42 UTC",
+      "updated_at": "2026-12-30 00:16:08 UTC",
       "author": "@speridlabs",
       "author_handle": "@speridlabs",
       "author_role_zh": "AI 先锋观察者",
@@ -141,10 +141,10 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "905.3k",
-        "likes": "1.3k",
-        "comments": "166",
-        "retweets": "210",
+        "views": "1.2M",
+        "likes": "1.7k",
+        "comments": "192",
+        "retweets": "256",
         "platform": "x",
         "verified": true
       },
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.65,
+          "value_score": 164.61,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137946580049129472/img/aScnyPuNJjtoFNyA.jpg"
@@ -168,7 +168,7 @@
           "video_url": "https://video.twimg.com/amplify_video/2137946580049129472/vid/avc1/1920x1080/VNw8MSU9u2BfTLrg.mp4?tag=29",
           "has_video": true,
           "event_context_zh": "我们构建了世界上第一个在单个消费级 GPU 上运行的开源 3D 大世界模型。介绍蒙杜斯。与同类型号相比，Mundus 速度提高 2 倍、分辨率提高 2 倍、价格降低 2 倍。创建无限的世界，探索它们，编辑任何内容或使用它",
-          "event_context_en": "We built the world’s first open-source 3D large world model that runs on a single consumer GPU. Introducing Mundus. Mundus is 2x faster, 2x higher resolution, and 2x cheaper than comparable models. Create unlimited worlds, explore them, edit anything or use it with your favorite agent. Check it out: http://app.speridlabs.com",
+          "event_context_en": "",
           "quote_zh": "我们构建了世界上第一个在单个消费级 GPU 上运行的开源 3D 大世界模型。\n\n介绍蒙杜斯。\n\n与同类型号相比，Mundus 速度提高 2 倍、分辨率提高 2 倍、价格降低 2 倍。\n\n创建无限的世界，探索它们，编辑任何内容或与您最喜欢的特工一起使用它。\n\n看看：http://app.speridlabs.com",
           "quote_en": "We built the world’s first open-source 3D large world model that runs on a single consumer GPU.\n\nIntroducing Mundus.\n\nMundus is 2x faster, 2x higher resolution, and 2x cheaper than comparable models.\n\nCreate unlimited worlds, explore them, edit anything or use it with your favorite agent.\n\nCheck it out: http://app.speridlabs.com",
           "thesis_zh": "",
@@ -176,10 +176,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "905.3k",
-            "likes": "1.3k",
-            "comments": "166",
-            "retweets": "210",
+            "views": "1.2M",
+            "likes": "1.7k",
+            "comments": "192",
+            "retweets": "256",
             "platform": "x",
             "verified": true
           },
@@ -197,7 +197,7 @@
           "topic_en": "Div_pradeep",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.75,
+          "value_score": 158.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137979470959300608/img/sN0OtJ7hQKc_JQQP.jpg"
@@ -234,7 +234,7 @@
           "topic_en": "hasantoxr",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.16,
+          "value_score": 157.42,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137983789662109696/img/w2wFIfROqy4gHXos.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137983789662109696/img/w2wFIfROqy4gHXos.jpg"
@@ -271,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.43,
+          "value_score": 155.69,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137942107818233856/img/R-ekbilmvNcRN5mk.jpg"
@@ -308,7 +308,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.31,
+          "value_score": 155.57,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2137902321161871360/img/n-OB0_7gW_6TgR-M.jpg"
@@ -338,7 +338,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-29 23:12:42 UTC",
+      "updated_at": "2026-12-30 00:16:08 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
