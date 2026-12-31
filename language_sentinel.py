@@ -119,13 +119,18 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
     fixed: List[str] = []
     if zh != str(text_zh or ""):
         fixed.append("strip_zwsp")
-    if re.search(r"\banthropic\b", en, re.I):
+    if re.search(r"\banthropic\b", en, re.I) or re.search(r"(?:Claude|Opus|Anthropic|克劳德)", zh, re.I):
         for bad, good in (
             ("一位人类研究人员", "一位 Anthropic 研究人员"),
             ("人类研究人员", "Anthropic 研究人员"),
+            ("人类研究员", "Anthropic 研究员"),
+            ("人类通讯", "Anthropic 通讯"),
             ("抵制人类", "抵制 Anthropic "),
             ("人类资助", "Anthropic 资助"),
             ("人类公司", "Anthropic 公司"),
+            ("人类在克劳德", "Anthropic 在 Claude"),
+            ("人类在 Claude", "Anthropic 在 Claude"),
+            ("人类在Claude", "Anthropic 在 Claude"),
         ):
             if bad in zh:
                 zh = zh.replace(bad, good)
@@ -136,10 +141,10 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
         if re.search(r"\banthropic\s+updated\b", en, re.I) and not re.search(r"\bhuman\w*\s+updated\b", en, re.I) and "人类更新了" in zh:
             zh = zh.replace("人类更新了", "Anthropic 更新了")
             fixed.append("brand:人类更新了->Anthropic 更新了")
-    if re.search(r"\bclaude\b", en, re.I) and "克劳德" in zh:
+    if (re.search(r"\bclaude\b", en, re.I) or re.search(r"Anthropic|AI|人工智能|桌面|模型|提示|黑客|编程|智能体|视频编辑器|日内交易|技能|特工", zh, re.I)) and "克劳德" in zh:
         zh = zh.replace("克劳德", "Claude")
         fixed.append("brand:克劳德->Claude")
-    if (re.search(r"\bgemini\b", en, re.I) or re.search(r"google\s*ai|google\s*blog|谷歌|人工智能|前沿|模型", zh, re.I)) and "双子座" in zh:
+    if (re.search(r"\bgemini\b", en, re.I) or re.search(r"google\s*ai|google\s*blog|谷歌|人工智能|前沿|模型|代理|完整课程|计划|升级|AI", zh, re.I)) and "双子座" in zh:
         zh = zh.replace("双子座", "Gemini")
         fixed.append("brand:双子座->Gemini")
     for bad_mt, good_mt in (

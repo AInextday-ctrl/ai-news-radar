@@ -54,6 +54,10 @@ BLOCKED_SYNDICATION_DOMAINS: Tuple[str, ...] = (
     "kalkine.ca",
     "fairobserver.com",
     "newsquawk.com",
+    # 2026-12-31 audit hardening: checkout wall, wrong author bio, B2B promo wire
+    "theaustralian.com.au",
+    "clb.org.hk",
+    "bnamericas.com",
 )
 
 BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
@@ -89,6 +93,9 @@ BLOCKED_SYNDICATION_SOURCES: Tuple[str, ...] = (
     "kalkine",
     "fair observer",
     "newsquawk",
+    "the australian",
+    "clb.org.hk",
+    "bnamericas",
 )
 
 
@@ -336,6 +343,8 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"^\s*(?:senior|staff|lead|principal|associate|deputy|managing|chief)?\s*(?:reporter|writer|editor|correspondent|producer|engineer|product\s+manager|designer|researcher)\s*,\s+[A-Z]", re.I),
     re.compile(r"\b(?:now\s+hiring|job\s+opening|join\s+our\s+team|we['’]re\s+hiring)\b", re.I),
     re.compile(r"\b(?:forscher|warum\s+erst|umkrempeln|k[öo]nnte\s+die\s+wirtschaft|k[üu]nstliche\s+intelligenz)\b", re.I),
+    # 2026-12-31 audit hardening: Barron's ETF quote/overview cards (not news)
+    re.compile(r"\betf\s+overview\s*\([a-z0-9.\-]{2,10}\)\s*$", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -353,6 +362,8 @@ ROUNDUP_URL_RES = [
     # 2026-12-29 audit hardening: job postings & German duplicate slugs on the-decoder.com
     re.compile(r"/(?:careers?|jobs?|open-positions?|senior-reporter-|staff-writer-)(?:/|$|-)", re.I),
     re.compile(r"the-decoder\.com/[^/]*(?:forscher|warum|koordination|umkrempeln|k[öo]nnte|k[üu]nstliche)", re.I),
+    # 2026-12-31 audit hardening: Barron's ETF quote/fund overview pages
+    re.compile(r"/market-data/funds/", re.I),
 ]
 
 ROUNDUP_BODY_RES = [
@@ -642,6 +653,14 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\b(?:news\s+and\s+advice|advice\s+and\s+tips|briefing\s+and\s+analysis)\.\s*sign\s+up\s+for\s+free\.?\s*$", re.I),
     re.compile(r"^\s*have\s+a\s+tip\?\s*contact\s+(?:this\s+reporter|our\s+reporters|us)\b", re.I),
     re.compile(r"\bover\s+text,\s*signal,\s*telegram,\s*or\s+whatsapp\s+at\s+\d{3}[\s\-]\d{3}[\s\-]\d{4}\b", re.I),
+    # 2026-12-31 audit hardening: CLB bio, BNamericas promo, syndicated disclaimer, Signal tip-line, ZDNET/Reuters slogans
+    re.compile(r"\beditor\s+in\s+chief\s+overseeing\s+clb\.org\.hk\b|\bclb\.org\.hk\s+coverage\s+and\s+editorial\s+standards\b", re.I),
+    re.compile(r"\bsubscribe\s+to\s+(?:the\s+leading\s+business\s+intelligence\s+platform|latin\s+america['’]s\s+most\s+trusted|bnamericas)\b", re.I),
+    re.compile(r"^\s*disclaimer\s*:\s*the\s+content\s+of\s+this\s+article\s+is\s+syndicated\b", re.I),
+    re.compile(r"\bfact-?checks?\s+our\s+cryptocurrency\b|\bis\s+for\s+information\s+only\s+and\s+is\s+not\s+financial\s+advice\b", re.I),
+    re.compile(r"\bif\s+you\s+have\s+a\s+tip\s+you['’]d\s+like\s+to\s+share\b|\bcan\s+be\s+reached\s+on\s+signal\s+at\b", re.I),
+    re.compile(r"^\s*the\s+leading\s+source\s+of\s+global\s+news\s+and\s+info\s+for\s+more\s+than\s+\d+\s+years\.?\s*$", re.I),
+    re.compile(r"\bfollow\s+zdnet\s+on\s+youtube,\s*tiktok,\s*and\s+instagram\b|^\s*also:\s*\d+\s+cheap\s+gadgets\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -683,6 +702,10 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     # 2026-12-29 audit hardening: Bloomberg cookie consent gate leaked into body
     re.compile(r"^\s*some\s+features\s+on\s+this\s+page\s+require\s+cookie\s+consent\s+to\s+load\.?\s*$", re.I),
     re.compile(r"^\s*please\s+update\s+your\s+cookie\s+preferences\s+to\s+continue\.?\s*$", re.I),
+    # 2026-12-31 audit hardening: The Australian checkout wall leaked into FT/WSJ fallback
+    re.compile(r"\bno\s+lock-in\s+contract\b.{0,160}\b(?:first\s+month|charged\s+monthly|read\s+the\s+fine\s+print)\b", re.I | re.S),
+    re.compile(r"\bthe\s+australian\s+digital\s+subscription\s+costs\b|\bview\s+offer\s+your\s+selection\s*:\s*\$\d+\b", re.I),
+    re.compile(r"\bsorry,\s*we\s+are\s+unable\s+to\s+process\s+your\s+request\s+at\s+this\s+time\b.{0,80}\bterms\s+and\s+conditions\b", re.I),
 ]
 
 WATERMARK_OR_CLI_NOISE_INDICATORS = [
@@ -856,6 +879,10 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     # 2026-12-29 inline Reuters photo caption + correction notice stripping
     (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration)(?:\s*\([^)]{0,160}\))?\s*", re.I), " ", "reuters/"),
     (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/File\s*$", re.I), "", "reuters/"),
+    # 2026-12-31 audit hardening: Nikkei montage / inline credit / crypto fact-check / CLB bio tails
+    (re.compile(r"\s*\(\s*Nikkei\s+montage/Source\s+photo\s+by\s+[^)]{2,80}\)\s*", re.I), " ", "nikkei montage"),
+    (re.compile(r"\s*This\s+article\s+is\s+for\s+information\s+only\s+and\s+is\s+not\s+financial\s+advice\.?\s*[A-Z][a-z]+\s+[A-Z][a-z]+\s+fact-?checks?\s+our\s+cryptocurrency.*$", re.I | re.S), "", "fact-checks"),
+    (re.compile(r"\s*Adam\s+Editor\s+in\s+Chief\s+Editor\s+in\s+Chief\s+overseeing\s+CLB\.org\.hk.*$", re.I | re.S), "", "clb.org.hk"),
 )
 
 _CREDIT_KEY_HINT_RE = re.compile(r"(?:image|photo|picture|illustration|图片来源|图片说明|图片署名|图源|摄影)", re.I)
@@ -943,6 +970,8 @@ INLINE_IMAGE_CREDIT_RES: Tuple[re.Pattern, ...] = (
     re.compile(r"(?:^|(?<=[\s.!?]))((?:image|photo|picture|illustration)\s*(?:source|credit))\s*[:：]\s*([^.\n;!?]{2,90}?)(?:\.|(?=$))\s*", re.I),
     # Bare Chinese sentence credit (e.g. "图片来源：美联储官方照片。")
     re.compile(r"\s*(图片来源|图片说明|图片署名|图源)\s*[:：]\s*([^。！？\n]{2,60}?)(?:[。.]|(?=$))\s*"),
+    # Inline Nikkei montage source credit
+    re.compile(r"\s*\(\s*(Nikkei\s+montage/Source\s+photo\s+by)\s+([^)]{2,80}?)\s*\)\s*", re.I),
 )
 
 
@@ -1323,6 +1352,8 @@ def is_cached_article_valid(cached: Any, url: str = "") -> bool:
         p_str = str(p or "").strip()
         if p_str and is_newsletter_or_promo_noise(p_str):
             return False
+    if title and len(paras) >= 2 and not is_article_relevant_to_title(title, paras, min_ratio=0.30, min_shared=2):
+        return False
     return True
 
 
@@ -1577,7 +1608,13 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"(?:^|\n|\s)try\s+it\s*:\s*https?://|"
     r"\bwe\s+compared\s+standard\s+prices\s+at\s+\d+\s+places\b|"
     r"utm_campaign=sales\b.{0,120}#waitlist\b|"
-    r"#waitlist\b)",
+    r"#waitlist\b|"
+    # 2026-12-31 audit hardening: API discount promos & Leanpub/ebook coupon ads
+    r"\bis\s+now\s+\d+%\s+off\b|"
+    r"\b\d+%\s+off\s+on\b|"
+    r"\bis\s+on\s+sale\s+on\b|"
+    r"\bwith\s+this\s+coupon\s*:|"
+    r"\bget\s+it\s+for\s+\$\d+(?:\.\d+)?\s+with\b)",
     re.I,
 )
 
@@ -1926,8 +1963,10 @@ def is_article_relevant_to_title(
     p_list = [str(p or "").strip() for p in (paragraphs or []) if str(p or "").strip()]
     if not p_list:
         return False
-    lead_sample = " ".join(p_list[:4])
-    ov_body, shared_body = semantic_overlap_ratio(ref_tokens, f"{cand_title} {lead_sample}")
+    # Validate strictly against ACTUAL body paragraphs (never mix cand_title into body,
+    # otherwise falling back to the original headline creates a 100% self-match loophole).
+    lead_sample = " ".join(p_list[:5])
+    ov_body, shared_body = semantic_overlap_ratio(ref_tokens, lead_sample)
     req_shared = min(min_shared, len(ref_tokens))
     if shared_body < req_shared or ov_body < min_ratio:
         return False

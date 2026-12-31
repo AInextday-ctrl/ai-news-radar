@@ -355,6 +355,10 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
             return False
         if not _is_valid_cover_image(entry.get("cover_image")):
             return False
+        e_title = str(entry.get("title") or title or "").strip()
+        e_paras = entry.get("paragraphs") or []
+        if e_title and e_paras and not is_article_relevant_to_title(e_title, e_paras, min_ratio=0.35, min_shared=2):
+            return False
         if ref_dt is None:
             return True
         head_txt = " ".join(str(x) for x in (entry.get("paragraphs") or [])[:1]) or str(entry.get("full_text") or "")[:300]
@@ -543,7 +547,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 'atlanticcouncil.org', 'washingtonpost.com', 'ft.com', 'theverge.com',
                 'techcrunch.com', 'coindesk.com', 'cointelegraph.com', 'foxbusiness.com',
                 'businessinsider.com', 'insider.com', 'barrons.com', 'investors.com',
-                'marketwatch.com', 'apnews.com', 'axios.com', 'fool.com',
+                'marketwatch.com', 'apnews.com', 'axios.com', 'fool.com', 'nbcnews.com',
                 *BLOCKED_SYNDICATION_DOMAINS,
             ]
             COMPETITOR_SOURCES = [
@@ -671,8 +675,9 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 if not synd_html:
                     continue
 
-                # Extract content from syndicated page
+                # Extract content from syndicated page (keep extracted_h1 separate to prevent title self-matching!)
                 paras = []
+                extracted_h1 = ""
                 raw_lead_check = ""
                 cover_img = None
                 author = ""
@@ -684,7 +689,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                     if h1 and len(h1.text().strip()) > 10:
                         cand_h1 = re.sub(r'^(?:EXCLUSIVE|Exclusive|UPDATE\s*\d+|CORRECTED|RPT|FACTBOX|TIMELINE)\s*[-:]\s*', '', h1.text().strip()).strip()
                         if cand_h1 and not any(cand_h1.lower() == junk for junk in ['trendingnow', 'trending now', 'home', 'reuters', 'news', 'latest news', 'editorial']):
-                            result["title"] = cand_h1
+                            extracted_h1 = cand_h1
 
                     # Master photo
                     og_img = tree.css_first('meta[property="og:image"]') or tree.css_first('meta[name="twitter:image"]')
@@ -731,7 +736,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                         cand_h1 = re.sub(r'^(?:EXCLUSIVE|Exclusive|UPDATE\s*\d+|CORRECTED|RPT|FACTBOX|TIMELINE)\s*[-:]\s*', '', html.unescape(m_og_t.group(1)).strip()).strip()
                         cand_h1 = re.sub(r'\s*[-|]\s*(?:MarketScreener|Yahoo.*|Zonebourse|TradingView|MSN).*$', '', cand_h1, flags=re.I).strip()
                         if len(cand_h1) > 10:
-                            result["title"] = cand_h1
+                            extracted_h1 = cand_h1
                     m_og_i = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', synd_html, re.I)
                     if m_og_i:
                         cand_img = html.unescape(m_og_i.group(1)).strip()
@@ -753,19 +758,21 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 if _dateline_mismatch(raw_lead_check, ref_dt or cand_pub_d or _dt_cls.now(_tz.utc).date()):
                     continue
 
-                # Whole-word semantic relevance check against slug/title keywords (prevents single-word contamination)
+                # Whole-word semantic relevance check strictly against ACTUAL body paragraphs (zero title self-match!)
                 ref_headline = (title or slug.replace('-', ' ')).strip()
                 ref_sem = extract_semantic_tokens(ref_headline)
-                cand_sem = extract_semantic_tokens(str(result.get("title") or "") + " " + " ".join(paras[:4]))
-                shared_sem = len(ref_sem & cand_sem) if ref_sem else 0
+                cand_body_sem = extract_semantic_tokens(" ".join(paras[:5]))
+                shared_sem = len(ref_sem & cand_body_sem) if ref_sem else 0
                 ov_sem = (shared_sem / float(len(ref_sem))) if ref_sem else 1.0
                 req_sem = 3 if len(ref_sem) >= 4 else max(1, len(ref_sem))
                 matches_topic = (
                     (shared_sem >= req_sem and ov_sem >= 0.50)
-                    and is_article_relevant_to_title(ref_headline, paras, cand_title=str(result.get("title") or ""), min_ratio=0.50, min_shared=req_sem)
+                    and is_article_relevant_to_title(ref_headline, paras, cand_title=extracted_h1, min_ratio=0.50, min_shared=req_sem)
                 ) if ref_sem else True
 
                 if len(paras) >= 5 and matches_topic:
+                    if extracted_h1:
+                        result["title"] = extracted_h1
                     try:
                         from crawlers.editorial_dom import extract_article_media as _extract_media
                         rt_media = _extract_media(synd_html, actual_url, cover_image=cover_img)

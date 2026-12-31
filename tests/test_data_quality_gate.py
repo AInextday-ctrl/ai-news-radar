@@ -749,6 +749,16 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("wapo_signup_free", re.compile(r"\b(?:news\s+and\s+advice|advice\s+and\s+tips|briefing\s+and\s+analysis)\.\s*sign\s+up\s+for\s+free\b", re.I)),
         ("reporter_tipline_footer", re.compile(r"\bhave\s+a\s+tip\?\s*contact\s+(?:this\s+reporter|our\s+reporters|us)\b|\bover\s+text,\s*signal,\s*telegram,\s*or\s+whatsapp\s+at\s+\d{3}[\s\-]\d{3}[\s\-]\d{4}\b", re.I)),
         ("reuters_caption_inline", re.compile(r"\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration|File)\b", re.I)),
+        # 2026-12-31 audit hardening: The Australian checkout, CLB bio, BNamericas promo, syndicated disclaimer, Signal tip-line, ZDNET/Reuters slogans, Barron's ETF quote cards
+        ("the_australian_checkout", re.compile(r"\bno\s+lock-in\s+contract\b.{0,160}\b(?:first\s+month|charged\s+monthly|read\s+the\s+fine\s+print)\b|\bthe\s+australian\s+digital\s+subscription\s+costs\b|\bview\s+offer\s+your\s+selection\s*:\s*\$\d+\b", re.I | re.S)),
+        ("clb_bio_tail", re.compile(r"\beditor\s+in\s+chief\s+overseeing\s+clb\.org\.hk\b|\bclb\.org\.hk\s+coverage\s+and\s+editorial\s+standards\b", re.I)),
+        ("bnamericas_promo", re.compile(r"\bsubscribe\s+to\s+(?:the\s+leading\s+business\s+intelligence\s+platform|latin\s+america['’]s\s+most\s+trusted|bnamericas)\b", re.I)),
+        ("syndicated_disclaimer_tail", re.compile(r"\bdisclaimer\s*:\s*the\s+content\s+of\s+this\s+article\s+is\s+syndicated\b|\bfact-?checks?\s+our\s+cryptocurrency\b", re.I)),
+        ("reuters_nbc_slogan", re.compile(r"\bthe\s+leading\s+source\s+of\s+global\s+news\s+and\s+info\s+for\s+more\s+than\s+\d+\s+years\b", re.I)),
+        ("signal_tipline_tail", re.compile(r"\bif\s+you\s+have\s+a\s+tip\s+you['’]d\s+like\s+to\s+share\b|\bcan\s+be\s+reached\s+on\s+signal\s+at\b", re.I)),
+        ("zdnet_follow_footer", re.compile(r"\bfollow\s+zdnet\s+on\s+youtube,\s*tiktok,\s*and\s+instagram\b", re.I)),
+        ("nikkei_montage_inline", re.compile(r"\(\s*nikkei\s+montage/source\s+photo\s+by\b", re.I)),
+        ("barrons_etf_quote", re.compile(r"/market-data/funds/", re.I)),
     ]
 
     leak_hits = []

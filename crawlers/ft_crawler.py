@@ -762,6 +762,9 @@ def _extract_generic_article_fields(cand_url: str, html_text: str) -> Dict[str, 
         "then $75 per month",
         "complete digital access to quality ft journalism",
         "this is a paid press release",
+        "no lock-in contract",
+        "the australian digital subscription",
+        "view offer your selection",
     )):
         return out
 
@@ -994,9 +997,9 @@ def _fetch_ft_open_coverage(
         if has_paywall_or_truncation_noise(paras):
             continue
 
-        # Verify actual article headline & opening paragraphs strictly align with FT headline tokens
-        verify_text = f"{ext['title'] or rss_t} {' '.join(paras[:3])}"
-        ov_body, shared_body = _semantic_overlap_ratio(ref_tokens, verify_text)
+        # Verify actual body paragraphs strictly align with FT headline tokens (zero title self-match)
+        verify_body = " ".join(paras[:4])
+        ov_body, shared_body = _semantic_overlap_ratio(ref_tokens, verify_body)
         req_shared = 3 if len(ref_tokens) >= 4 else 2
         if ov_body < 0.55 or shared_body < req_shared:
             continue
