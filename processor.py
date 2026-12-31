@@ -415,6 +415,68 @@ def normalize_ai_terminology_zh(text: str) -> str:
     return t
 
 
+_MT_PROTECTED_TERMS: Tuple[Tuple[re.Pattern, str], ...] = (
+    (re.compile(r"\bGoogle\s+DeepMind\b", re.I), "Google DeepMind"),
+    (re.compile(r"\bClaude\s+Code\b", re.I), "Claude Code"),
+    (re.compile(r"\bHugging\s+Face\b", re.I), "Hugging Face"),
+    (re.compile(r"\bAnthropic\b", re.I), "Anthropic"),
+    (re.compile(r"\bDeepSeek\b", re.I), "DeepSeek"),
+    (re.compile(r"\bOpenAI\b", re.I), "OpenAI"),
+    (re.compile(r"\bChatGPT\b", re.I), "ChatGPT"),
+    (re.compile(r"\bClaude\b", re.I), "Claude"),
+    (re.compile(r"\bGemini\b", re.I), "Gemini"),
+    (re.compile(r"\bMistral\b", re.I), "Mistral"),
+    (re.compile(r"\bPerplexity\b", re.I), "Perplexity"),
+    (re.compile(r"\bWindsurf\b", re.I), "Windsurf"),
+    (re.compile(r"\bQwen\b", re.I), "Qwen"),
+)
+
+_MT_BILLION_RE = re.compile(r"([\$£€])\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", re.I)
+_MT_CURRENCY_ZH = {"$": "美元", "£": "英镑", "€": "欧元"}
+
+
+def _protect_mt_terms(text: str) -> Tuple[str, List[Tuple[str, str]]]:
+    """Replace AI brand names and $N billion figures with untranslatable tokens before free MT."""
+    from decimal import Decimal, InvalidOperation
+
+    mapping: List[Tuple[str, str]] = []
+    out = text
+
+    def _bill_repl(m: re.Match) -> str:
+        cur_zh = _MT_CURRENCY_ZH.get(m.group(1), "美元")
+        try:
+            val = Decimal(m.group(2)) * Decimal(10)
+            num_s = format(val.normalize(), "f")
+            if "." in num_s:
+                num_s = num_s.rstrip("0").rstrip(".")
+        except (InvalidOperation, ValueError):
+            return m.group(0)
+        tok = f"ZXAM{len(mapping)}Q"
+        mapping.append((tok, f"{num_s}亿{cur_zh}"))
+        return tok
+
+    if any(ch in out for ch in ("$", "£", "€")):
+        out = _MT_BILLION_RE.sub(_bill_repl, out)
+
+    for rx, canonical in _MT_PROTECTED_TERMS:
+        if rx.search(out):
+            tok = f"ZXBR{len(mapping)}Q"
+            mapping.append((tok, canonical))
+            out = rx.sub(tok, out)
+
+    return out, mapping
+
+
+def _restore_mt_terms(text: str, mapping: List[Tuple[str, str]]) -> str:
+    """Restore protected brand names and exact currency scales after free MT."""
+    if not text or not mapping:
+        return text
+    out = text
+    for tok, orig in reversed(mapping):
+        out = re.sub(re.escape(tok), lambda _m, _o=orig: _o, out, flags=re.I)
+    return out
+
+
 def _translate_single_chunk_zh(text: str) -> str:
     """Translate a single block of English text (up to ~2500 chars) to natural Simplified Chinese via high-availability neural engines."""
     global _YOUDAO_FAILS, _GOOGLE_FAILS, _MYMEMORY_FAILS
@@ -425,7 +487,7 @@ def _translate_single_chunk_zh(text: str) -> str:
     if not re.search(r'[a-zA-Z]', clean_chunk):
         return clean_chunk
 
-    protected_input = re.sub(r'\bClaude\s+Code\b', 'ClaudeCode', clean_chunk, flags=re.IGNORECASE)
+    protected_input, _mt_map = _protect_mt_terms(clean_chunk)
 
     # 1. 优先调用 Google Translate (移动端 client=it 高频高可用、0 验证码阻断、高准确度)
     if _GOOGLE_FAILS < 2:
@@ -438,7 +500,7 @@ def _translate_single_chunk_zh(text: str) -> str:
                 if resp.status_code == 200:
                     res = resp.json()
                     zh_res = ''.join([part[0] for part in res[0] if part and part[0]]).strip()
-                    zh_res = zh_res.replace("ClaudeCode", "Claude Code")
+                    zh_res = _restore_mt_terms(zh_res, _mt_map)
                     zh_res = normalize_ai_terminology_zh(zh_res)
                     if zh_res and re.search(r'[\u4e00-\u9fa5]', zh_res) and not has_chinglish_seams(zh_res):
                         _GOOGLE_FAILS = 0
@@ -461,7 +523,7 @@ def _translate_single_chunk_zh(text: str) -> str:
                     res_data = resp.json()
                     t_list = res_data.get("translation", [])
                     if t_list and t_list[0]:
-                        zh_res = t_list[0].strip().replace("ClaudeCode", "Claude Code")
+                        zh_res = _restore_mt_terms(t_list[0].strip(), _mt_map)
                         zh_res = normalize_ai_terminology_zh(zh_res)
                         if re.search(r'[\u4e00-\u9fa5]', zh_res) and not has_chinglish_seams(zh_res):
                             _YOUDAO_FAILS = 0
@@ -482,7 +544,7 @@ def _translate_single_chunk_zh(text: str) -> str:
                 resp = client.get(url, params=params)
                 if resp.status_code == 200:
                     data = resp.json()
-                    translated = data.get("responseData", {}).get("translatedText", "").replace("ClaudeCode", "Claude Code")
+                    translated = _restore_mt_terms(data.get("responseData", {}).get("translatedText", ""), _mt_map)
                     translated = normalize_ai_terminology_zh(translated)
                     if translated and "MYMEMORY WARNING" not in translated and re.search(r'[\u4e00-\u9fa5]', translated) and not has_chinglish_seams(translated):
                         _MYMEMORY_FAILS = 0

@@ -42,6 +42,7 @@ from crawlers.content_filters import (
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     is_photo_caption_or_credit,
+    is_trusted_tier2_syndication_url,
     semantic_overlap_ratio,
     strip_ad_and_promo_tags,
     strip_glued_editorial_prefixes,
@@ -962,7 +963,7 @@ def _fetch_ft_open_coverage(
     fetch_queue: List[Tuple[int, str, str, str]] = []
     for cand_u, rss_t, rss_pub, rss_desc in candidates:
         host = (urllib.parse.urlparse(cand_u).netloc or "").lower().removeprefix("www.")
-        if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS) or is_blocked_syndication_target(cand_u, rss_t):
+        if any(host == bd or host.endswith("." + bd) for bd in _BLOCKED_TIER2_DOMAINS) or not is_trusted_tier2_syndication_url(cand_u, rss_t):
             continue
         ov, shared = _semantic_overlap_ratio(ref_tokens, f"{rss_t} {rss_desc[:120]}")
         if ov < 0.35 or shared < 2:

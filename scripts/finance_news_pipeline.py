@@ -1711,6 +1711,17 @@ def enrich_with_gemini_or_fallback(
         "processed_at": datetime.now(timezone.utc).isoformat(),
     })
     scrub_poisoned_news_item(enriched)
+    # Single-source fail-closed admission check (blocks ETF cards, bad domains, reversed text, mismatched bodies)
+    try:
+        from pipeline_gate import admit_item as _admit_fin
+        _fin_ok, _fin_reason = _admit_fin(enriched, track="finance", category="finance", check_relevance=False, scrub_in_place=True)
+        if not _fin_ok:
+            integrity_flags.append(f"gate_rejected:{_fin_reason}")
+            enriched["is_filtered_out"] = True
+            enriched["trading_signals"]["impact_level"] = "low"
+            enriched["is_major_breaking"] = False
+    except Exception:
+        pass
     # Attach pure journalistic quality score (0-100, decoupled from crypto/trading)
     q_meta = score_news_article(enriched)
     enriched["quality_score"] = q_meta["quality_score"]
@@ -5105,6 +5116,8 @@ def run_finance_pipeline(
                 cand_b["is_major_breaking"] = True
                 break
 
+    # Drop any fail-closed gate-rejected items before clustering & publishing
+    merged_items = [it for it in merged_items if not it.get("is_filtered_out")]
     assign_event_clusters(merged_items)
 
     updated_at = now_utc.isoformat()
@@ -5572,6 +5585,8 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
                 it["is_major_breaking"] = True
                 marked_breaking = True
 
+    # Drop any fail-closed gate-rejected items before clustering & publishing
+    merged_items = [it for it in merged_items if not it.get("is_filtered_out")]
     assign_event_clusters(merged_items)
 
     updated_at = now_utc.isoformat()

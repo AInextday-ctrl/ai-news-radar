@@ -4083,7 +4083,7 @@ def save_news(items: list):
     recent_items = []
     historical_items = []
 
-    from crawlers.content_filters import is_low_value_roundup_or_promo as _is_roundup_main, is_news_ai_relevant as _is_ai_main
+    from pipeline_gate import admit_item as _admit_main
     seen_news_norm_titles: Set[str] = set()
     for it in all_master_items:
         evaluate_dynamic_pinned_status(it)
@@ -4097,23 +4097,16 @@ def save_news(items: list):
                 continue
             is_fresh_homepage = (diff <= 86400 or bool(it.get("is_pinned")) or is_tibo_reset_tweet(it, now_ts)) and (diff >= -300)
         elif cat == "news":
-            _t_n = str(it.get("title_en") or it.get("title") or "")
-            _s_n = str(it.get("summary_en") or it.get("summary") or "")
-            _u_n = str(it.get("url") or "")
-            if it.get("is_filtered_out") or _is_roundup_main(
-                title=_t_n,
-                url=_u_n,
-                body=str(it.get("article_content_en") or it.get("article_content") or ""),
-                summary=_s_n,
-            ):
+            _ok_adm, _ = _admit_main(
+                it,
+                track="ai",
+                category="news",
+                check_relevance=(diff <= 14 * 86400),
+                scrub_in_place=(diff <= 7 * 86400),
+                seen_norm_titles=seen_news_norm_titles,
+            )
+            if not _ok_adm:
                 continue
-            if diff <= 14 * 86400 and not _is_ai_main(title=_t_n, summary=_s_n, url=_u_n, source=str(it.get("source") or "")):
-                continue
-            _norm_tn = re.sub(r"[^a-z0-9]+", " ", _t_n.lower()).strip()
-            if len(_norm_tn) >= 35:
-                if _norm_tn in seen_news_norm_titles:
-                    continue
-                seen_news_norm_titles.add(_norm_tn)
             is_fresh_homepage = (diff <= MAX_HOMEPAGE_SECONDS) or bool(it.get("is_pinned"))
         else:
             is_fresh_homepage = (diff <= MAX_HOMEPAGE_SECONDS) or bool(it.get("is_pinned"))

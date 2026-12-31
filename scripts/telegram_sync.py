@@ -371,6 +371,23 @@ def transform_item_for_worker(
         return None
 
     sanitize_editorial_text_fields(item)
+    # Single-source admission gate (fail-closed before D1 insertion)
+    if cat in {"news", "finance", "celebrity"}:
+        from pipeline_gate import admit_item as _admit_tg
+        _tg_vip = None
+        if cat == "celebrity":
+            _ch = str(item.get("author_handle") or item.get("author") or "").strip().lstrip("@").lower()
+            _tg_vip = f"@{_ch}" in TIER1_AI_LEADERS or is_vip_x_handle(_ch)
+        _tg_ok, _ = _admit_tg(
+            item,
+            track=("finance" if cat == "finance" else "ai"),
+            category=cat,
+            check_relevance=(cat == "celebrity" and not _tg_vip),
+            is_vip_tweet=_tg_vip,
+            scrub_in_place=True,
+        )
+        if not _tg_ok:
+            return None
 
     item_id = raw_id
     if cat == "finance" and not item_id.startswith("fn_"):

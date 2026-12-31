@@ -539,6 +539,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 BLOCKED_SYNDICATION_DOMAINS,
                 BLOCKED_SYNDICATION_SOURCES,
                 is_blocked_syndication_target,
+                is_trusted_tier2_syndication_url,
             )
             # Competitor & aggregator blacklist that publish their own divergent reporting
             COMPETITOR_DOMAINS = [
@@ -645,7 +646,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                 except Exception:
                     continue
 
-                if not dec_url or 'reuters.com' in dec_url or is_blocked_syndication_target(dec_url, s_name):
+                if not dec_url or 'reuters.com' in dec_url or not is_trusted_tier2_syndication_url(dec_url, s_name):
                     continue
 
                 parsed_domain = urllib.parse.urlparse(dec_url).netloc.lower()
@@ -730,7 +731,7 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                     from crawlers.content_filters import clean_article_paragraphs
                     paras = clean_article_paragraphs(paras)
                 else:
-                    # Regex fallback (also extracts authentic title & og:image)
+                    # Use trafilatura main-content extraction instead of bare full-page <p> regex scraping
                     m_og_t = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', synd_html, re.I)
                     if m_og_t:
                         cand_h1 = re.sub(r'^(?:EXCLUSIVE|Exclusive|UPDATE\s*\d+|CORRECTED|RPT|FACTBOX|TIMELINE)\s*[-:]\s*', '', html.unescape(m_og_t.group(1)).strip()).strip()
@@ -742,15 +743,17 @@ def crawl_reuters(url: str, title: Optional[str] = None, html_text: Optional[str
                         cand_img = html.unescape(m_og_i.group(1)).strip()
                         if _is_valid_cover_image(cand_img):
                             cover_img = cand_img
-                    p_matches = re.findall(r'<p[^>]*>(.*?)</p>', synd_html, re.DOTALL | re.I)
-                    for pm in p_matches:
-                        raw_pm = html.unescape(re.sub(r'<[^>]+>', ' ', pm)).strip()
-                        if not raw_lead_check and "(Reuters)" in raw_pm:
-                            raw_lead_check = raw_pm[:220]
-                        cp = _clean_paragraph(pm)
-                        if cp and len(cp) >= 25 and not cp.startswith('Published on') and not cp.startswith('FILE PHOTO:'):
-                            if cp not in paras:
-                                paras.append(cp)
+                    try:
+                        from crawlers.editorial_dom import extract_paragraphs_with_trafilatura as _extract_traf
+                        for pm in _extract_traf(synd_html, url=dec_url):
+                            if not raw_lead_check and "(Reuters)" in pm:
+                                raw_lead_check = pm[:220]
+                            cp = _clean_paragraph(pm)
+                            if cp and len(cp) >= 25 and not cp.startswith('Published on') and not cp.startswith('FILE PHOTO:'):
+                                if cp not in paras:
+                                    paras.append(cp)
+                    except Exception:
+                        pass
                     from crawlers.content_filters import clean_article_paragraphs
                     paras = clean_article_paragraphs(paras)
 

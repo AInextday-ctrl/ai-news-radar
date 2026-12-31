@@ -34,10 +34,12 @@ from .content_filters import (
     is_ad_or_promo_image,
     is_article_relevant_to_title,
     is_blocked_syndication_target,
+    is_cached_article_valid,
     is_editorial_noise_or_watermark,
     is_newsletter_or_promo_noise,
     is_paywall_or_login_noise,
     is_photo_caption_or_credit,
+    is_trusted_tier2_syndication_url,
     semantic_overlap_ratio,
     strip_glued_editorial_prefixes,
 )
@@ -325,25 +327,40 @@ def canonicalize_url(url: str) -> str:
 
 
 def load_disk_cache(cache_file: str) -> Dict[str, Dict[str, Any]]:
-    """Safely load a per-crawler JSON disk cache dict."""
+    """Safely load a per-crawler JSON disk cache dict, dropping poisoned article entries centrally."""
     if not os.path.exists(cache_file):
         return {}
     try:
         with open(cache_file, "r", encoding="utf-8") as f:
             data = json.load(f)
-        return data if isinstance(data, dict) else {}
+        if not isinstance(data, dict):
+            return {}
+        clean_out: Dict[str, Dict[str, Any]] = {}
+        for k, v in data.items():
+            # Only validate entries shaped like extracted articles (with non-empty paragraphs list)
+            if isinstance(v, dict) and isinstance(v.get("paragraphs"), list) and v.get("paragraphs"):
+                if not is_cached_article_valid(v, url=str(k or v.get("url") or "")):
+                    continue
+            clean_out[k] = v
+        return clean_out
     except Exception:
         return {}
 
 
 def save_disk_cache(cache_file: str, data: Dict[str, Dict[str, Any]], max_entries: int = 1200) -> None:
-    """Persist per-crawler JSON disk cache compactly under a lock."""
+    """Persist per-crawler JSON disk cache compactly and atomically, rejecting poisoned entries."""
     os.makedirs(os.path.dirname(cache_file), exist_ok=True)
     with _CACHE_LOCK:
-        trimmed = data
-        if len(data) > max_entries:
-            keys = list(data.keys())[-max_entries:]
-            trimmed = {k: data[k] for k in keys}
+        filtered: Dict[str, Dict[str, Any]] = {}
+        for k, v in data.items():
+            if isinstance(v, dict) and isinstance(v.get("paragraphs"), list) and v.get("paragraphs"):
+                if not is_cached_article_valid(v, url=str(k or v.get("url") or "")):
+                    continue
+            filtered[k] = v
+        trimmed = filtered
+        if len(filtered) > max_entries:
+            keys = list(filtered.keys())[-max_entries:]
+            trimmed = {k: filtered[k] for k in keys}
         tmp = f"{cache_file}.tmp"
         try:
             with open(tmp, "w", encoding="utf-8") as f:
@@ -1559,7 +1576,8 @@ def fetch_syndication_corroboration(
         target_u = resolve_google_news_url(raw_link, proxies=proxies) if "news.google.com" in raw_link else raw_link
         if not target_u or "news.google.com" in target_u:
             continue
-        if is_blocked_syndication_target(target_u):
+        # Zero-Trust Tier-2 allowlist: reject all unvetted third-party domains by default
+        if not is_trusted_tier2_syndication_url(target_u, cand_title):
             continue
         if source_domain and source_domain.lower() in target_u.lower():
             continue
@@ -1587,15 +1605,18 @@ def fetch_syndication_corroboration(
             extra_noise_phrases=extra_noise_phrases,
             bad_image_tokens=bad_image_tokens,
         )
-        raw_paras = parsed.get("paragraphs") or []
-        if len(raw_paras) < 3 and HAS_TRAFILATURA:
+        # Prefer trafilatura main-content extraction for Tier-2 syndication pages (strips chrome/sidebars/footers far more reliably)
+        raw_paras: List[str] = []
+        if HAS_TRAFILATURA:
             traf_paras = extract_paragraphs_with_trafilatura(
                 page_html,
                 url=target_u,
                 extra_noise_phrases=extra_noise_phrases,
             )
-            if len(traf_paras) >= len(raw_paras):
+            if len(traf_paras) >= 3:
                 raw_paras = traf_paras
+        if len(raw_paras) < 3:
+            raw_paras = parsed.get("paragraphs") or []
         cleaned_paras: List[str] = []
         for p in raw_paras:
             p2 = _WIRE_PREFIX_RE.sub("", str(p)).strip()
@@ -1612,7 +1633,8 @@ def fetch_syndication_corroboration(
         )[0]:
             continue
 
-        cand_tokens = extract_semantic_tokens(" ".join(cleaned_paras[:4]) + " " + str(parsed.get("title") or ""))
+        # Body-only semantic alignment (zero title self-match!)
+        cand_tokens = extract_semantic_tokens(" ".join(cleaned_paras[:5]))
         ref_sem_tokens = extract_semantic_tokens(title or " ".join(ref_tokens))
         if not ref_sem_tokens:
             ref_sem_tokens = set(ref_tokens)

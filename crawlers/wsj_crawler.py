@@ -492,7 +492,7 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
     ))
     min_overlap = max(2, min(4, (len(ref_tokens) + 1) // 2))
 
-    from .content_filters import is_blocked_syndication_target
+    from .content_filters import is_blocked_syndication_target, is_trusted_tier2_syndication_url
     scored_candidates = []
     seen_links = set()
     for it in all_items:
@@ -531,7 +531,7 @@ def _resolve_wsj_gnews_and_syndication(slug_clean: str, proxies: Optional[Dict[s
             dec_url = dec.get("decoded_url") if isinstance(dec, dict) else dec
         except Exception:
             continue
-        if not dec_url or any(pw in dec_url.lower() for pw in PAYWALLED_DOMAINS) or is_blocked_syndication_target(dec_url, src):
+        if not dec_url or any(pw in dec_url.lower() for pw in PAYWALLED_DOMAINS) or not is_trusted_tier2_syndication_url(dec_url, src):
             continue
 
         page_html = None

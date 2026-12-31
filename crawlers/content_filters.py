@@ -110,6 +110,84 @@ def is_blocked_syndication_target(url: str = "", source_name: str = "") -> bool:
     return False
 
 
+# Zero-Trust Tier-2 Allowlist: paywall-bypass syndication lookups may ONLY fetch
+# from these vetted wire partners & open-reporting newsrooms. Unknown domains are
+# denied by default (eliminates recurring whack-a-mole leaks from random blogs,
+# checkout walls, author bios, and homepage carousels).
+TRUSTED_TIER2_SYNDICATION_DOMAINS: Tuple[str, ...] = (
+    # Licensed wire & financial syndication partners
+    "finance.yahoo.com",
+    "yahoo.com",
+    "msn.com",
+    "morningstar.com",
+    "marketscreener.com",
+    "zonebourse.com",
+    "tradingview.com",
+    "aol.com",
+    "bnnbloomberg.ca",
+    "businesstimes.com.sg",
+    "straitstimes.com",
+    "business-standard.com",
+    "jpost.com",
+    "japantimes.co.jp",
+    "thestar.com.my",
+    "channelnewsasia.com",
+    "scmp.com",
+    "pbs.org",
+    "npr.org",
+    "abcnews.go.com",
+    "cbsnews.com",
+    # Tier-1 open-reporting journalism & vetted tech/crypto desks
+    "reuters.com",
+    "apnews.com",
+    "cnbc.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "theguardian.com",
+    "fortune.com",
+    "forbes.com",
+    "techcrunch.com",
+    "theverge.com",
+    "arstechnica.com",
+    "axios.com",
+    "politico.com",
+    "semafor.com",
+    "theregister.com",
+    "siliconangle.com",
+    "venturebeat.com",
+    "the-decoder.com",
+    "tomshardware.com",
+    "pymnts.com",
+    "crunchbase.com",
+    "coindesk.com",
+    "theblock.co",
+    "decrypt.co",
+    "cointelegraph.com",
+    "aljazeera.com",
+    "dw.com",
+    "france24.com",
+    "time.com",
+    "newsweek.com",
+    "usatoday.com",
+)
+
+
+def is_trusted_tier2_syndication_url(url: str = "", source_name: str = "") -> bool:
+    """Return True ONLY if a decoded Tier-2 syndication URL belongs to the vetted allowlist."""
+    if not url or not isinstance(url, str):
+        return False
+    if is_blocked_syndication_target(url, source_name):
+        return False
+    from urllib.parse import urlparse as _up
+    try:
+        host = (_up(url.strip()).netloc or "").lower().split(":")[0].removeprefix("www.")
+    except Exception:
+        return False
+    if not host or "." not in host:
+        return False
+    return any(host == dom or host.endswith("." + dom) for dom in TRUSTED_TIER2_SYNDICATION_DOMAINS)
+
+
 def _trim_to_complete_sentence(text: str, max_len: int = 280) -> str:
     """Trim text within max_len cleanly without leaving hanging ellipses or clipped words."""
     t = re.sub(r"\s+", " ", str(text or "")).strip()

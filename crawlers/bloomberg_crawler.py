@@ -982,6 +982,7 @@ def resolve_bloomberg_syndicated_fulltext(
         BLOCKED_SYNDICATION_DOMAINS,
         BLOCKED_SYNDICATION_SOURCES,
         is_blocked_syndication_target,
+        is_trusted_tier2_syndication_url,
     )
     BLOCKED_DOMAINS = (
         'bloomberg.com', 'bloomberg.net', 'bloomberglaw.com', 'reuters.com',
@@ -1137,7 +1138,7 @@ def resolve_bloomberg_syndicated_fulltext(
                 actual_url = dec.get("decoded_url") if isinstance(dec, dict) else dec
             except Exception:
                 continue
-        if not actual_url or any(bd in actual_url.lower() for bd in BLOCKED_DOMAINS) or is_blocked_syndication_target(actual_url, rss_src):
+        if not actual_url or any(bd in actual_url.lower() for bd in BLOCKED_DOMAINS) or not is_trusted_tier2_syndication_url(actual_url, rss_src):
             continue
 
         tested += 1
