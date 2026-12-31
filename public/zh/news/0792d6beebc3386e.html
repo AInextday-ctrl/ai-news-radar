@@ -123,8 +123,8 @@
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/0792d6beebc3386e",
       "articleSection": "Artificial Intelligence",
-      "articleBody": "研究预览。不维护也不接受贡献。\n\nRattle 未经安全审核，因此不应将其用于部署或验证不受信任或恶意代码。\n\n我们构建 Rattle 是为了开发具有强大正确性保证和相对较小的可信代码库的高性能通用程序。我们对 Rattle 的设计旨在扩展到大型代码库并提高模型智能，其中更智能的模型可以帮助机械化日益复杂的实现的证明。我们相信，当法学硕士编写大多数代码时，程序的形式验证是实现正确、安全的软件开发的关键技术。\n\nRattle 函数用要求和确保契约进行注释，这些契约以 AnTT 表示。例如，Vec 的访问器没有边界检查，因为每个调用者都证明索引在边界内。\n\n#[total] pub fn at(&self, index: usize) -> &T require { index < length self.now } Ensures { specs.IsAt self.now index result.now } { unsafe { &*self.buffer.as_ptr().add(index) } } Rattle 在其 MIR（编译器的中间表示）上完全定义了形式语义，并且函数的契约被提升为 MIR 上的证明义务。然后，编译器通过其经过验证的后端将 MIR 降低为 x86 Linux 可执行文件，并且每个后端必须证明它保留了原始程序的语义。由于表面语言当前没有定义的语义，因此前端将 Rattle 源编译为 MIR 是可信的。\n\n编译器本身直接从 AnTT 引导。有关更多详细信息，请参阅威胁模型。\n\n威胁模型枚举可信基础，并列出已知漏洞。 AnTT 的自述文件描述了证明检查器的可信基础。\n\nRattle 建立在编程语言社区数十年的工作基础上。我们最该感谢的是：\n\n请参阅 Rattle 的相关工作、AnTT 的来源以及完整列表的通知。\n\n该代码遵循 Apache License 2.0，除非文件夹的通知或许可证文件另有说明。 NOTICE 列出了其他人工作的通知。",
-      "wordCount": 846,
+      "articleBody": "研究预览。不维护也不接受贡献。\n\nRattle 未经安全审核，因此不应将其用于部署或验证不受信任或恶意代码。\n\n我们构建 Rattle 是为了开发具有强大正确性保证和相对较小的可信代码库的高性能通用程序。我们对 Rattle 的设计旨在扩展到大型代码库并提高模型智能，其中更智能的模型可以帮助机械化日益复杂的实现的证明。我们相信，当LLM编写大多数代码时，程序的形式验证是实现正确、安全的软件开发的关键技术。\n\nRattle 函数用要求和确保契约进行注释，这些契约以 AnTT 表示。例如，Vec 的访问器没有边界检查，因为每个调用者都证明索引在边界内。\n\n#[total] pub fn at(&self, index: usize) -> &T require { index < length self.now } Ensures { specs.IsAt self.now index result.now } { unsafe { &*self.buffer.as_ptr().add(index) } } Rattle 在其 MIR（编译器的中间表示）上完全定义了形式语义，并且函数的契约被提升为 MIR 上的证明义务。然后，编译器通过其经过验证的后端将 MIR 降低为 x86 Linux 可执行文件，并且每个后端必须证明它保留了原始程序的语义。由于表面语言当前没有定义的语义，因此前端将 Rattle 源编译为 MIR 是可信的。\n\n编译器本身直接从 AnTT 引导。有关更多详细信息，请参阅威胁模型。\n\n威胁模型枚举可信基础，并列出已知漏洞。 AnTT 的自述文件描述了证明检查器的可信基础。\n\nRattle 建立在编程语言社区数十年的工作基础上。我们最该感谢的是：\n\n请参阅 Rattle 的相关工作、AnTT 的来源以及完整列表的通知。\n\n该代码遵循 Apache License 2.0，除非文件夹的通知或许可证文件另有说明。 NOTICE 列出了其他人工作的通知。",
+      "wordCount": 845,
       "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, Anthropic",
       "isBasedOn": "https://github.com/anthropics/rattle?ref=ainewsradar",
       "about": [
@@ -287,7 +287,7 @@
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Rattle 未经安全审核，因此不应将其用于部署或验证不受信任或恶意代码。</p>
 
-<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们构建 Rattle 是为了开发具有强大正确性保证和相对较小的可信代码库的高性能通用程序。我们对 Rattle 的设计旨在扩展到大型代码库并提高模型智能，其中更智能的模型可以帮助机械化日益复杂的实现的证明。我们相信，当法学硕士编写大多数代码时，程序的形式验证是实现正确、安全的软件开发的关键技术。</p>
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">我们构建 Rattle 是为了开发具有强大正确性保证和相对较小的可信代码库的高性能通用程序。我们对 Rattle 的设计旨在扩展到大型代码库并提高模型智能，其中更智能的模型可以帮助机械化日益复杂的实现的证明。我们相信，当LLM编写大多数代码时，程序的形式验证是实现正确、安全的软件开发的关键技术。</p>
 
 <p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Rattle 函数用要求和确保契约进行注释，这些契约以 AnTT 表示。例如，Vec 的访问器没有边界检查，因为每个调用者都证明索引在边界内。</p>
 
